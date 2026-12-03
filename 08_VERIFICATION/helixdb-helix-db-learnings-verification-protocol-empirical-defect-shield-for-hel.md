@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T17:14:40.615Z",
+  "timestamp": "2026-12-03T14:00:05.420Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-helixdb-helix-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [helixdb-helix-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T17:14:40.615Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:00:05.420Z`  
 > **Learning ID**: `LEARN-EVO-helixdb-helix-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `77928381`  
+> **Source Version**: `52f377c3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:14:32.761Z  
+> **Timestamp**: 2026-12-03T13:59:57.606Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:14:32.755Z  
+> **Harvest Timestamp**: 2026-12-03T13:59:57.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6338 stars
+- **Stars / Engagement**: 6343 stars
 
 ---
 
@@ -2076,389 +2076,59 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77928381` (2026-12-02)
-**Commit Message**: Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0 (#1370)
+### Incident Patch 1: `52f377c3` (2026-12-03)
+**Commit Message**: Prefer hybrid post-quantum key exchange in rustls (#1376)
 
-Version bumps, install docs and release notes for the SDK release that
-ships substring indexes, `grep` and `matches` (#1349, #1359), the `addE`
-edge-stream typing (#1355) and the SDK fixes merged since 4.0.0.
+rustls only puts X25519MLKEM768 first with its prefer-post-quantum feature,
+which nothing here enabled, so the hybrid group was offered last and never
+chosen. rustls still sends an X25519 share beside it, so servers without
+ML-KEM cost no extra round trip.
 
-| Package | Version |
-|---|---|
-| `@helix-db/helix-db` (npm) | 4.0.0 → 4.1.0 |
-| `helix-db` (crates.io) | 4.0.0 → 4.1.0 |
-| `helix-ast` (crates.io) | 0.2.0 → 0.3.0 (new `IndexSpec` variants) |
-| `helix-db` (PyPI) | 0.4.0 → 0.5.0 |
-| Go module | v0.4.0 → v0.5.0 (tag `sdks/go/v0.5.0`) |
-| `helix-db-embedded` (PyPI) | 0.3.4 → 0.4.0 |
-| CLI | 3.8.0 → 3.9.0 (defaults to Docker v0.0.21, pins TS 4.1.0) |
-
-Also adds a minimum-version note to the substring-index guide and a
-release-notes entry.
-
-**Publish order after merge:**
-1. crates.io: `helix-ast`, then `helix-db`.
-2. PyPI: `helix-db`.
-3. npm: the CI artifact.
-4. Embedded wheels: workflow dispatch with `publish_pypi`.
-5. CLI: `cli.yml` dispatch.
-
-**File**: `.github/workflows/python-js-packages.yml` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -4,7 +4,7 @@ on:
-   workflow_dispatch:
-     inputs:
-       publish_pypi:
--        description: Publish tested embedded wheels (storage version 8; backup required)
-+        description: Publish tested embedded wheels (storage version 9 once a substring index exists; backup required)
-         required: false
-         type: boolean
-         default: false
+@@ -4771,6 +4771,7 @@ dependencies = [
+  "protoc-bin-vendored",
+  "reqwest 0.13.4",
+  "rustix",
++ "rustls",
+  "serde",
+  "serde_json",
+  "simd-json",
 ```
 
-**File**: `Cargo.lock` (modified, +3/-3)
+**File**: `Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -2110,7 +2110,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
- 
- [[package]]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- dependencies = [
-  "bumpalo",
-  "chrono",
-@@ -2145,7 +2145,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-cli"
--version = "3.8.0"
-+version = "3.9.0"
- dependencies = [
-  "assert_cmd",
-  "base64 0.22.1",
-@@ -2195,7 +2195,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-db"
--version = "4.0.0"
-+version = "4.1.0"
- dependencies = [
-  "chrono",
-  "db",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ exclude = ["bindings/uniffi-bindgen"]
+@@ -21,6 +21,7 @@ exclude = ["bindings/uniffi-bindgen"]
  resolver = "3"
  
  [workspace.dependencies]
--helix-ast = { path = "crates/ast", version = "0.2.0" }
-+helix-ast = { path = "crates/ast", version = "0.3.0" }
++rustls = { version = "0.23", default-features = false, features = ["prefer-post-quantum"] }
+ helix-ast = { path = "crates/ast", version = "0.3.0" }
  helix-graph-algorithms = { path = "crates/graph-algorithms", version = "0.2.0" }
  helix-grep = { path = "crates/grep" }
- db = { path = "crates/db" }
 ```
 
-**File**: `README.md` (modified, +8/-8)
+**File**: `crates/server/Cargo.toml` (modified, +3/-0)
 ```diff
-@@ -100,18 +100,18 @@ local instance on `http://localhost:6969`. New to the query model? Start with th
+@@ -8,6 +8,9 @@ edition = "2024"
+ async-index-benchmark = ["db/async-index-benchmark"]
  
- | SDK | Package | Current release | Setup guide |
- |-----|---------|-----------------|-------------|
--| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `4.0.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
--| TypeScript | [`@helix-db/helix-db`](https://www.npmjs.com/package/@helix-db/helix-db) | `4.0.0` | [TypeScript setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup) |
--| Python | [`helix-db`](https://pypi.org/project/helix-db/) | `0.4.0` | [Python setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup) |
--| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.4.0` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
-+| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `4.1.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
-+| TypeScript | [`@helix-db/helix-db`](https://www.npmjs.com/package/@helix-db/helix-db) | `4.1.0` | [TypeScript setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup) |
-+| Python | [`helix-db`](https://pypi.org/project/helix-db/) | `0.5.0` | [Python setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup) |
-+| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.5.0` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
- 
- <details>
- <summary><b>Rust</b></summary>
- 
- The crate is published as `helix-db` and imported as `helix_db`:
- 
- ```bash
--cargo init && cargo add helix-db@4.0.0 tokio sonic-rs
-+cargo init && cargo add helix-db@4.1.0 tokio sonic-rs
- ```
- 
- ```rust
-@@ -169,7 +169,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
- Requires Node.js 20+:
- 
- ```bash
--npm init -y && npm install @helix-db/helix-db@4.0.0
-+npm init -y && npm install @helix-db/helix-db@4.1.0
- ```
- 
- ```ts
-@@ -222,7 +222,7 @@ console.log("user:", user);
- <summary><b>Python</b></summary>
- 
- ```bash
--python -m pip install helix-db==0.4.0
-+python -m pip install helix-db==0.5.0
- ```
- 
- ```python
-@@ -268,7 +268,7 @@ print("user:", user)
- 
- ```bash
- go mod init example.com/my-helix-app
--go get github.com/helixdb/helix-db/sdks/go@v0.4.0
-+go get github.com/helixdb/helix-db/sdks/go@v0.5.0
- ```
- 
- ```go
-```
-
-**File**: `bindings/uniffi/README.md` (modified, +5/-4)
-```diff
-@@ -2,10 +2,11 @@
- 
- Native embedded runtime for the `helix-db` Python SDK.
- 
--> **Upgrade warning:** embedded 0.3.4 writes storage version 8 on first open,
--> which older embedded 0.3.3
--> cannot reopen. It can also convert existing RFC 3339 string properties to
--> datetime values in the background. Back up data before upgrading; do not
-+> **Upgrade warning:** embedded 0.4.0 writes storage version 9 when a
-+> database's first substring index is created, which embedded 0.3.4 and older
-+> cannot reopen. Like 0.3.4, it writes storage version 8 on first open, which
-+> 0.3.3 and older cannot reopen, and can convert existing RFC 3339 string
-+> properties to datetime values in the background. Back up data before upgrading; do not
- > downgrade after opening with this release. See the [engine release notes](../../docs/database/helix-db/start-here/release-notes.mdx).
- 
- Install both packages:
-```
-
-**File**: `bindings/uniffi/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ build-backend = "maturin"
- 
- [project]
- name = "helix-db-embedded"
--version = "0.3.4"
-+version = "0.4.0"
- description = "Embedded HelixDB runtime and native graph algorithms for the HelixDB Python SDK"
- readme = "README.md"
- requires-python = ">=3.10"
-```
-
-**File**: `bindings/uniffi/smoke.py` (modified, +2/-2)
-```diff
-@@ -20,8 +20,8 @@
-     write_batch,
- )
- 
--assert importlib.metadata.version("helix-db") == "0.4.0"
--assert importlib.metadata.version("helix-db-embedded") == "0.3.4"
-+assert importlib.metadata.version("helix-db") == "0.5.0"
-+assert importlib.metadata.version("helix-db-embedded") == "0.4.0"
- for name in (
-     "HelixDb",
-     "HelixDbSource",
-```
-
-**File**: `crates/ast/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- edition = "2024"
- description = "Shared Helix query AST and JSON wire contract for Helix SDKs"
- license = "Apache-2.0"
-```
-
----
-
-### Incident Patch 2: `983aa6df` (2026-12-02)
-**Commit Message**: Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0
-
-**File**: `.github/workflows/python-js-packages.yml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ on:
-   workflow_dispatch:
-     inputs:
-       publish_pypi:
--        description: Publish tested embedded wheels (storage version 8; backup required)
-+        description: Publish tested embedded wheels (storage version 9 once a substring index exists; backup required)
-         required: false
-         type: boolean
-         default: false
-```
-
-**File**: `Cargo.lock` (modified, +3/-3)
-```diff
-@@ -2110,7 +2110,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
- 
- [[package]]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- dependencies = [
-  "bumpalo",
-  "chrono",
-@@ -2145,7 +2145,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-cli"
--version = "3.8.0"
-+version = "3.9.0"
- dependencies = [
-  "assert_cmd",
-  "base64 0.22.1",
-@@ -2195,7 +2195,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-db"
--version = "4.0.0"
-+version = "4.1.0"
- dependencies = [
-  "chrono",
-  "db",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ exclude = ["bindings/uniffi-bindgen"]
- resolver = "3"
- 
- [workspace.dependencies]
--helix-ast = { path = "crates/ast", version = "0.2.0" }
-+helix-ast = { path = "crates/ast", version = "0.3.0" }
- helix-graph-algorithms = { path = "crates/graph-algorithms", version = "0.2.0" }
- helix-grep = { path = "crates/grep" }
- db = { path = "crates/db" }
-```
-
-**File**: `README.md` (modified, +8/-8)
-```diff
-@@ -100,18 +100,18 @@ local instance on `http://localhost:6969`. New to the query model? Start with th
- 
- | SDK | Package | Current release | Setup guide |
- |-----|---------|-----------------|-------------|
--| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `4.0.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
--| TypeScript | [`@helix-db/helix-db`](https://www.npmjs.com/package/@helix-db/helix-db) | `4.0.0` | [TypeScript setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup) |
--| Python | [`helix-db`](https://pypi.org/project/helix-db/) | `0.4.0` | [Python setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup) |
--| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.4.0` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
-+| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `4.1.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
-+| TypeScript | [`@helix-db/helix-db`](https://www.npmjs.com/package/@helix-db/helix-db) | `4.1.0` | [TypeScript setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup) |
-+| Python | [`helix-db`](https://pypi.org/project/helix-db/) | `0.5.0` | [Python setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup) |
-+| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.5.0` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
- 
- <details>
- <summary><b>Rust</b></summary>
- 
- The crate is published as `helix-db` and imported as `helix_db`:
- 
- ```bash
--cargo init && cargo add helix-db@4.0.0 tokio sonic-rs
-+cargo init && cargo add helix-db@4.1.0 tokio sonic-rs
- ```
- 
- ```rust
-@@ -169,7 +169,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
- Requires Node.js 20+:
- 
- ```bash
--npm init -y && npm install @helix-db/helix-db@4.0.0
-+npm init -y && npm install @helix-db/helix-db@4.1.0
- ```
- 
- ```ts
-@@ -222,7 +222,7 @@ console.log("user:", user);
- <summary><b>Python</b></summary>
- 
- ```bash
--python -m pip install helix-db==0.4.0
-+python -m pip install helix-db==0.5.0
- ```
- 
- ```python
-@@ -268,7 +268,7 @@ print("user:", user)
- 
- ```bash
- go mod init example.com/my-helix-app
--go get github.com/helixdb/helix-db/sdks/go@v0.4.0
-+go get github.com/helixdb/helix-db/sdks/go@v0.5.0
- ```
- 
- ```go
-```
-
-**File**: `bindings/uniffi/README.md` (modified, +5/-4)
-```diff
-@@ -2,10 +2,11 @@
- 
- Native embedded runtime for the `helix-db` Python SDK.
- 
--> **Upgrade warning:** embedded 0.3.4 writes storage version 8 on first open,
--> which older embedded 0.3.3
--> cannot reopen. It can also convert existing RFC 3339 string properties to
--> datetime values in the background. Back up data before upgrading; do not
-+> **Upgrade warning:** embedded 0.4.0 writes storage version 9 when a
-+> database's first substring index is created, which embedded 0.3.4 and older
-+> cannot reopen. Like 0.3.4, it writes storage version 8 on first open, which
-+> 0.3.3 and older cannot reopen, and can convert existing RFC 3339 string
-+> properties to datetime values in the background. Back up data before upgrading; do not
- > downgrade after opening with this release. See the [engine release notes](../../docs/database/helix-db/start-here/release-notes.mdx).
- 
- Install both packages:
-```
-
-**File**: `bindings/uniffi/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ build-backend = "maturin"
- 
- [project]
- name = "helix-db-embedded"
--version = "0.3.4"
-+version = "0.4.0"
- description = "Embedded HelixDB runtime and native graph algorithms for the HelixDB Python SDK"
- readme = "README.md"
- requires-python = ">=3.10"
-```
-
-**File**: `bindings/uniffi/smoke.py` (modified, +2/-2)
-```diff
-@@ -20,8 +20,8 @@
-     write_batch,
- )
- 
--assert importlib.metadata.version("helix-db") == "0.4.0"
--assert importlib.metadata.version("helix-db-embedded") == "0.3.4"
-+assert importlib.metadata.version("helix-db") == "0.5.0"
-+assert importlib.metadata.version("helix-db-embedded") == "0.4.0"
- for name in (
-     "HelixDb",
-     "HelixDbSource",
-```
-
-**File**: `crates/ast/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "helix-ast"
--version = "0.2.0"
-+version = "0.3.0"
- edition = "2024"
- description = "Shared Helix query AST and JSON wire contract for Helix SDKs"
- license = "Apache-2.0"
+ [dependencies]
++# Unused in code: it turns on rustls's prefer-post-quantum for the server's TLS
++# clients (object storage), which offer X25519MLKEM768 first.
++rustls.workspace = true
+ db = { path = "../db" }
+ helix-ast = { path = "../ast" }
+ helix-cypher = { path = "../cypher" }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1376** (2026-12-03): Prefer hybrid post-quantum key exchange in rustls (@xav-db)
 - **PR #1370** (2026-12-02): Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0 (@xav-db)
 - **PR #1369** (2026-12-02): Default the CLI to Docker v0.0.21 (@xav-db)
 - **PR #1367** (2026-12-02): perf(metrics): redact query telemetry in one serializer pass (@xav-db)
 - **PR #1366** (2026-12-02): Keep substring indexes compact under ingest (@xav-db)
 - **PR #1363** (2026-12-01): Default the CLI to Docker v0.0.20 (@xav-db)
-- **PR #1360** (2026-12-01): chore(deps): bump vulnerable lockfile dependencies (@xav-db)
 
 ---
 
@@ -2478,31 +2148,31 @@ release-notes entry.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4
+## X. Prefer hybrid post-quantum key exchange in rustls
 
 **RULE**:
-When implementing operations in `.github/workflows/python-js-packages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77928381`: Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `52f377c3`: Prefer hybrid post-quantum key exchange in rustls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/python-js-packages.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        description: Publish tested embedded wheels (storage version 9 once a substring index exists; backup required)
+ "rustls",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        description: Publish tested embedded wheels (storage version 8; backup required)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77928381` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `52f377c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

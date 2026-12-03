@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T13:48:25.589Z",
+  "last_updated": "2026-12-03T14:00:07.697Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29746,
+  "total_items": 29751,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "43be54377741104e752c7326169d8bbdc5e69e1132cd7d6aaa1b19b35e5e6fc3",
+      "content_hash": "ea38459a818e22c01d121118f5f1cf3fc3867a7b81bdcb57aa43add77974b36a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:12:30.594Z"
+      "persisted_at": "2026-12-03T14:00:07.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a3233e7c1951582742c7bb8f342a10a8e0fb80dac74eaaca068ef4cf99ac0624",
+      "content_hash": "b87c958272d1595bf5471b30b30755011e69599e3a10714c0c4021c795dedef7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:12:30.816Z"
+      "persisted_at": "2026-12-03T14:00:07.697Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -230512,8 +230512,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "77928381",
-      "content_hash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
+      "source_version": "52f377c3",
+      "content_hash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -230576,6 +230576,11 @@
           "number": 11812,
           "title": "Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12015,
+          "title": "Prefer hybrid post-quantum key exchange in rustls",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230583,7 +230588,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:14:33.855Z",
+      "verified_at": "2026-12-03T13:59:58.909Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230625,10 +230630,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "fd063b15",
-      "content_hash": "bdf4f9970ff11a6f7e116b61de81dbbf8d5878e4949e2f034d72a567de426a7f",
+      "source_version": "52f377c3",
+      "content_hash": "851c1382faf78bbb7fdb903737b8112b27cd75061035177632be51c2b52f56d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:54:15.000Z"
+      "persisted_at": "2026-12-03T14:00:00.018Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -230637,10 +230642,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "77928381",
-      "content_hash": "c36d0ea6151dc6c21504234e4b0ac952ba4f208babfba0dfe3cbffd502cb8401",
+      "source_version": "52f377c3",
+      "content_hash": "ea064798e868d307b839a51aea317ecd5f46ef45d27a428b9512489f30d71ede",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:14:35.083Z"
+      "persisted_at": "2026-12-03T14:00:00.316Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -230674,9 +230679,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "014fb8b1dfa2cb82a2b75a1cc6f5057a87b5f00cadbe3b5b6168501542617a99",
+      "content_hash": "da926f74b3fb93a0616ce3c44ff6ce4e79a7975c7626f06d066dc0293a30cb5c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:54:54.622Z"
+      "persisted_at": "2026-12-03T14:00:05.901Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -230686,9 +230691,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6977f6863eedfe1efbb9e7ae7325c64b2c83f0adb1b7860040106d5647d96f4",
+      "content_hash": "59217c5db0474dc2d84293e533524e1f5c982dda9f09cc44362ec0fc5c95c4d2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:14:41.330Z"
+      "persisted_at": "2026-12-03T14:00:06.228Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -255684,8 +255689,8 @@
       "slug": "jarvis322-macos-sysdata",
       "platform": "github",
       "source_url": "https://github.com/Jarvis322/macos-sysdata",
-      "source_version": "63fb10a2",
-      "content_hash": "4caf90df2317367dda64bf71c832b36e3bd392799f9b8ac0cfe39e3adb82acce",
+      "source_version": "5f7ffd32",
+      "content_hash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
       "dossier_path": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md",
       "promoted_rules": [
@@ -255698,6 +255703,11 @@
           "number": 10688,
           "title": "count each hard-linked file once",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12014,
+          "title": "keep hero rows visible and drawers clear",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255705,7 +255715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:35:58.464Z",
+      "verified_at": "2026-12-03T13:59:52.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255747,10 +255757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jarvis322-macos-sysdata-technical-construction-intelligence-jarvis322-macos-sysd.md",
       "title": "Technical Construction Intelligence: Jarvis322/macos-sysdata Core Invariants",
       "repository": "Jarvis322/macos-sysdata",
-      "source_version": "63fb10a2",
-      "content_hash": "39ede6e6ecc53e77ba6f565eacb79ddc7f32b344c0328f2791a6d7729f551a47",
+      "source_version": "5f7ffd32",
+      "content_hash": "e20db132bf19491fae1d232aed34313e556faf5b602fd5b11d0f480329a2983e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T13:35:59.155Z"
+      "persisted_at": "2026-12-03T13:59:53.586Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata",
@@ -255759,10 +255769,10 @@
       "relative_path": "08_VERIFICATION/jarvis322-macos-sysdata-verification-protocol-empirical-defect-shield-for-jarvis.md",
       "title": "Verification Protocol: Empirical Defect Shield for Jarvis322/macos-sysdata",
       "repository": "Jarvis322/macos-sysdata",
-      "source_version": "63fb10a2",
-      "content_hash": "0a2ed7264f2d8e7242c8f5e76fef462177e0acf920512c4eab9957fbd616b430",
+      "source_version": "5f7ffd32",
+      "content_hash": "802025c9183fe90fa1d339d55593ea98fd18eaee53518151af47950d642d4f6f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:35:59.346Z"
+      "persisted_at": "2026-12-03T13:59:53.890Z"
     },
     "rule-8628": {
       "learning_id": "rule-8628",
@@ -255822,9 +255832,9 @@
       "title": "Technical Construction Intelligence: jarvis322-macos-sysdata-learnings Core Invariants",
       "repository": "jarvis322-macos-sysdata-learnings",
       "source_version": "HEAD",
-      "content_hash": "1be33db3a82c8a21c9d678fed024e83de43d5ddaef59964cf69b6509969b2258",
+      "content_hash": "59c9e301390bb2ea1f20564c9f010260a345d0b34213003249be74f4fd5a098e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T13:36:13.062Z"
+      "persisted_at": "2026-12-03T14:00:04.533Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jarvis322-macos-sysdata-learni",
@@ -255834,9 +255844,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jarvis322-macos-sysdata-learnings",
       "repository": "jarvis322-macos-sysdata-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d6efcdbd85e460b041cb9efad542a599ac11bed64afd5c5d1f42829340f98a4",
+      "content_hash": "6cc00b37b09868e11c467c16ab1f0e27bda65044e1f7f11608f82bdafebdbd17",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T13:36:13.257Z"
+      "persisted_at": "2026-12-03T14:00:04.868Z"
     },
     "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines": {
       "item_id": "candidate_directive-prober-deflake-testhttpbandwidth-on-coarse-clock-machines",
@@ -366573,13 +366583,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GUIV-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GEBZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "859ff3f6dc8bff644386c9c86f0fee37e0f7259887b1fdfc8686387892346d6d",
+      "content_hash": "f54a0b7c8db5d213e7fabbd5aa100cd9a55ee7906c274224e048dbb484c616ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T11:12:30.346Z"
+      "persisted_at": "2026-12-03T14:00:07.061Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -411558,6 +411568,70 @@
       "content_hash": "776347b9c0aaba246e21c569c365fca358a412b708f4222a7011c11aa066dadf",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T13:48:25.156Z"
+    },
+    "rule-12014": {
+      "learning_id": "rule-12014",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12014,
+      "title": "keep hero rows visible and drawers clear",
+      "source_url": "https://github.com/Jarvis322/macos-sysdata",
+      "source_version": "5f7ffd32",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:59:52.500Z"
+    },
+    "candidate_directive-keep-hero-rows-visible-and-drawers-clear": {
+      "item_id": "candidate_directive-keep-hero-rows-visible-and-drawers-clear",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3OY-keep-hero-rows-visible-and-drawers-clear.md",
+      "title": "keep hero rows visible and drawers clear",
+      "repository": "Jarvis322/macos-sysdata",
+      "source_version": "5f7ffd32",
+      "content_hash": "0b09177e9ef8335b7b54a9d34b6eb8f37bda78da7499a8db361a34da927bd7c2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:59:53.273Z"
+    },
+    "rule-12015": {
+      "learning_id": "rule-12015",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12015,
+      "title": "Prefer hybrid post-quantum key exchange in rustls",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "52f377c3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:59:58.909Z"
+    },
+    "candidate_directive-prefer-hybrid-post-quantum-key-exchange-in-rustls": {
+      "item_id": "candidate_directive-prefer-hybrid-post-quantum-key-exchange-in-rustls",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GD77-prefer-hybrid-post-quantum-key-exchange-in-rustls.md",
+      "title": "Prefer hybrid post-quantum key exchange in rustls",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9d3bce7dc69d5cfcd38a40704127a05eccf3b950124711945253af5c5a486304",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T14:00:05.594Z"
+    },
+    "candidate_directive-site-keep-hero-rows-visible-and-drawers-clear": {
+      "item_id": "candidate_directive-site-keep-hero-rows-visible-and-drawers-clear",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GC53-site-keep-hero-rows-visible-and-drawers-clear.md",
+      "title": "site): keep hero rows visible and drawers clear",
+      "repository": "jarvis322-macos-sysdata-learnings",
+      "source_version": "HEAD",
+      "content_hash": "757f7bf1ae4540f5c8387bcefac8db580168ce7c489e0e0fb24235e74e7546e5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T14:00:04.222Z"
     }
   },
   "ai-builder-brain": {

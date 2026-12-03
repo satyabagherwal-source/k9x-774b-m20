@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T13:36:12.728Z",
+  "timestamp": "2026-12-03T14:00:04.043Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-jarvis322-macos-sysdata-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [jarvis322-macos-sysdata-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T13:36:12.728Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:00:04.043Z`  
 > **Learning ID**: `LEARN-EVO-jarvis322-macos-sysdata-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 73%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jarvis322-macos-sysdata-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source**: github ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
-> **Source Version**: `63fb10a2`  
+> **Source Version**: `5f7ffd32`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T13:35:57.503Z  
+> **Timestamp**: 2026-12-03T13:59:51.135Z  
 > **Learning ID**: `learn-github-jarvis322-macos-sysdata`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jarvis322-macos-sysdata-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Jarvis322/macos-sysdata](https://github.com/Jarvis322/macos-sysdata))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T13:35:57.498Z  
+> **Harvest Timestamp**: 2026-12-03T13:59:50.956Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: See what is really inside macOS System Data and delete it item by item. A free menu bar app that explains every category and shows each command before it runs.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2345 stars
+- **Stars / Engagement**: 2426 stars
 
 ---
 
@@ -1493,6 +1493,11 @@ struct RuntimeProbe: StorageProbe {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #32** (2026-11-29): **Spotify download rec as safe removable**
+  *Symptoms*: **macOS version:** 27.2.1 **App version:** (Settings menu, or `brew info --cask sysdata`) 1.13.3  <img width="914" height="1270" alt="CleanShot_2026-11-29_21-14-06" src="https://github.com/user-attachments/assets/f0a2c1ca-db93-4c3b-8e85-e157cdcaaa4e" />
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for catching this — the row was wrong, and your screenshot made the cause clear.  `~/Library/Application Support/Spotify/PersistentCache/Storage` is not only the streamed-audio cache: it is also Spotify's default **Offline storage location**, so downloaded songs and podcasts live in the same encrypted files and can't be separated from the cache. The row said downloads were kept elsewhere and marked the whole folder safe, which would have deleted your downloads.  In **v1.13.4** the row is renamed "Spotify cache and downloads", is marked **Review** instead of Safe (so "Select safe", space plans and unattended cleans no longer pick it), and says plainly that downloads will have to be downloaded again.  Release: https://github.com/Jarvis322/macos-sysdata/releases/tag/v1.13.4 — `brew upgrade --cask sysdata` or the in-app updater.  If you deselected it before deleting, nothing of yours was touched. If it was deleted, Spotify will show those playlists as no longer downloaded; toggling 
+
 - **Issue #27** (2026-11-06): **Bug: Scanning hangs at the last location (22/23 completed), progress cannot finish**
   *Symptoms*: **macOS version:** macOS 27.2 (Apple M1 Pro)  **App version:** 1.11.1  **What you did** 1. Launched the application. 2. Started the system data scan/calculation. 3. Waited for the progress to iterate through the scanned locations.  **What happened** The progress bar got stuck at "Calculating size... Completed 22 of 23 locations" (the 23rd/last location). It hangs indefinitely with no further progress, preventing the scan from finishing.  **What expected** The application should successfully iterate through all 23 locations, complete the scan, and display the final results without freezing.  A screenshot of the row involved usually tells the whole story. [Optional: Attach a screenshot here if you can] 
   **Post-Mortem & Fix Analysis**:
@@ -1514,405 +1519,148 @@ struct RuntimeProbe: StorageProbe {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bdf2df1` (2026-11-24)
-**Commit Message**: fix(size): count each hard-linked file once
+### Incident Patch 1: `5f7ffd32` (2026-12-03)
+**Commit Message**: fix(site): keep hero rows visible and drawers clear
 
-Every link to a file reports the file's whole allocated size, so both
-walks counted the same blocks once per link. Spotlight's store under
-~/Library/Metadata showed 11 GB for 2.5 GB on disk. Like du, a walk now
-counts the first link it meets and skips the rest, keyed by device and
-inode; only files with more than one link pay for the extra lstat.
+Turning off a row's fade-in for its highlight restarted the animation
+when the highlight went, leaving the row invisible; the rounded corners
+also bent every row's bottom rule. The tint now sits on its own layer.
 
-Fixes #31
+A hovered 3D layer slid towards the reader and covered the thin layer
+under it; it now slides out sideways. A figure that loads after the bar
+has unpacked opens on arrival instead of appearing already open.
 
-**File**: `Sources/SysDataMenu/Services/DiskSize.swift` (modified, +40/-6)
+**File**: `docs/index.html` (modified, +8/-2)
 ```diff
-@@ -29,6 +29,30 @@ enum DiskSize {
-         var count: Int { entries.withLock { $0 } }
-     }
- 
-+    /// Files a walk has already counted that have more than one hard link.
-+    ///
-+    /// Every link to a file reports the file's full allocated size, so a walk
-+    /// that summed them all counted the same blocks once per link: Spotlight's
-+    /// store under ~/Library/Metadata showed 11 GB for 2.5 GB on disk (#31).
-+    /// Like `du`, the first link a walk meets is counted and the rest are not.
-+    /// Only multi-link files reach the `lstat`, so an ordinary tree pays nothing.
-+    struct HardLinks {
-+        private struct Inode: Hashable {
-+            let device: dev_t
-+            let inode: ino_t
-+        }
-+
-+        private var seen: Set<Inode> = []
-+
-+        /// Whether this is the first time the walk meets the file at `url`.
-+        mutating func isFirstSighting(of url: URL, linkCount: Int?) -> Bool {
-+            guard let linkCount, linkCount > 1 else { return true }
-+            var info = stat()
-+            guard lstat(url.path, &info) == 0 else { return true }
-+            return seen.insert(Inode(device: info.st_dev, inode: info.st_ino)).inserted
-+        }
-+    }
-+
-     /// How many walks read the disk at once. The concurrency pool used to
-     /// set this by having one thread per core; dispatch has no such limit,
-     /// and forty walks at once made the scan slower, not faster.
-@@ -138,11 +162,12 @@ enum DiskSize {
-         }
- 
-         let keys: Set<URLResourceKey> = [
--            .totalFileAllocatedSizeKey, .isRegularFileKey, .contentModificationDateKey,
-+            .totalFileAllocatedSizeKey, .isRegularFileKey, .contentModificationDateKey, .linkCountKey,
-         ]
- 
-         if !isDirectory.boolValue {
--            return measure(of: url, keys: keys, cutoff: cutoff)
-+            var hardLinks = HardLinks()
-+            return measure(of: url, keys: keys, cutoff: cutoff, hardLinks: &hardLinks)
-         }
- 
-         guard let enumerator = fileManager.enumerator(
-@@ -153,9 +178,10 @@ enum DiskSize {
-         ) else { return Measurement(bytes: 0, lastModified: nil) }
- 
-         var total = Measurement(bytes: 0, lastModified: nil)
-+        var hardLinks = HardLinks()
-         for case let child as URL in enumerator {
-             progress?.advance()
--            let child = measure(of: child, keys: keys, cutoff: cutoff)
-+            let child = measure(of: child, keys: keys, cutoff: cutoff, hardLinks: &hardLinks)
-             total.bytes += child.bytes
-             if let modified = child.lastModified,
-                modified > (total.lastModified ?? .distantPast) {
-@@ -185,7 +211,7 @@ enum DiskSize {
-         let rootPath = realPath(root.path)
-         let skipped = Set(skipping.map(realPath))
-         let keys: Set<URLResourceKey> = [
--            .totalFileAllocatedSizeKey, .isRegularFileKey, .volumeIdentifierKey,
-+            .totalFileAllocatedSizeKey, .isRegularFileKey, .volumeIdentifierKey, .linkCountKey,
-         ]
-         let rootURL = URL(fileURLWithPath: rootPath)
-         // The walk stays on the volume it started on. A directory on another
-@@ -202,6 +228,7 @@ enum DiskSize {
-         ) else { return [:] }
- 
-         var sizes: [String: Int64] = [:]
-+        var hardLinks = HardLinks()
-         for case let file as URL in enumerator {
-             progress?.advance()
-             guard let values = try? file.resourceValues(forKeys: keys) else { continue }
-@@ -215,7 +242,9 @@ enum DiskSize {
-                 }
-                 continue
-             }
--            guard let size = values.totalFileAllocatedSize, size > 0 else { continue }
-+            guard let size = values.totalFileAllocatedSize, size > 0,
-+                  hardLinks.isFirstSighting(of: file, linkCount: values.linkCount)
-+            else { continue }
- 
-             let relative = file.path.dropFirst(rootPath.count + 1)
-             let components = relative.split(separator: "/", omittingEmptySubsequences: true).dropLast()
-@@ -302,12 +331,17 @@ enum DiskSize {
-     /// One file's contribution. A file excluded by `cutoff` contributes
-     /// neither its bytes nor its date, so a pruning item's age describes what
-     /// it would actually delete.
--    private static func measure(of url: URL, keys: Set<URLResourceKey>, cutoff: Date?) -> Measurement {
-+    private static func measure(
-+        of url: URL, keys: Set<URLResourceKey>, cutoff: Date?, hardLinks: inout HardLinks
-+    ) -> Measurement {
-         guard let values = try? url.resourceValues(forKeys: keys),
-               values.isRegularFile == true else { return Measurement(bytes: 0, lastModified: nil) }
-         if let cutoff, let modified = values.contentModificationDate, modified > cutoff {
-             return Measurement(bytes: 0, lastModified: nil)
-         }
-+        guard hardLinks.isFirstSighting(of: url, linkCount: values.linkCount) else {
-+            return Measurement(bytes: 0, lastModified: nil)
-+        }
-         return Measuremen
+@@ -150,8 +150,14 @@
+     opacity: 0; animation: fade-in .5s ease forwards; animation-delay: calc(1.3s + var(--i) * 0.09s);
+   }
+   .parts i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); transform: translateY(1px); }
+-  .parts li { margin: 0 -8px; padding-inline: 8px; transition: background-color .2s ease; border-radius: 6px; }
+-  .parts li.lit { background: color-mix(in srgb, var(--c) 12%, transparent); animation: none; opacity: 1; }
++  /* The row the 3D figure points at. The tint sits on a layer of its own so
++     the row keeps its fade-in animation and its straight bottom rule. */
++  .parts li { position: relative; isolation: isolate; }
++  .parts li::before {
++    content: ""; position: absolute; inset: 0 -8px; z-index: -1; border-radius: 6px;
++    background: color-mix(in srgb, var(--c) 12%, transparent); opacity: 0; transition: opacity .2s ease;
++  }
++  .parts li.lit::before { opacity: 1; }
+   .parts em { font-style: normal; color: var(--soft); font-size: 14px; }
+   .parts b { font-weight: 600; }
+   .note { color: var(--soft); font-size: 14px; margin: 16px 0 0; }
 ```
 
-**File**: `Tests/SysDataMenuTests/HardLinkSizeTests.swift` (added, +40/-0)
+**File**: `scripts/site/hero-scene.js` (modified, +12/-4)
 ```diff
-@@ -0,0 +1,40 @@
-+import Foundation
+@@ -33,11 +33,18 @@ const START_MS = 900;
+ const STEP_MS = 90;
+ const UNPACK_MS = 900;
+ 
++// Screen-right as seen from the camera, so a drawer slides out beside the
++// stack rather than over the layer below it.
++const DRAWER = { x: 0.8 * 0.42, z: -0.6 * 0.42 };
++
+ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+ const clamp01 = (t) => Math.min(Math.max(t, 0), 1);
+ 
+ export function mount(container) {
+   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
++  // The figure unpacks with the bar below when it arrives in time. Loaded
++  // later than that, it unpacks on arrival instead of appearing already open.
++  const start = Math.max(START_MS, performance.now() + 300);
+   const darkScheme = matchMedia("(prefers-color-scheme: dark)");
+ 
+   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
+@@ -189,7 +196,7 @@ export function mount(container) {
+     let moving = false;
+ 
+     layers.forEach((layer, i) => {
+-      const target = still ? 1 : clamp01((now - START_MS - i * STEP_MS) / UNPACK_MS);
++      const target = still ? 1 : clamp01((now - start - i * STEP_MS) / UNPACK_MS);
+       if (target < 1) moving = true;
+       const p = easeOut(target);
+       const liftTarget = i === hovered ? 1 : 0;
+@@ -199,9 +206,10 @@ export function mount(container) {
+       const mesh = layer.mesh;
+       mesh.position.y = layer.packedY + (layer.unpackedY - layer.packedY) * p;
+       mesh.rotation.y = layer.yaw * p;
+-      // A hovered layer slides out towards the reader like a drawer.
+-      mesh.position.x = layer.lift * 0.32;
+-      mesh.position.z = layer.lift * 0.32;
++      // A hovered layer slides out sideways like a drawer. Towards the reader
++      // it would cover the thin layer under it.
++      mesh.position.x = layer.lift * DRAWER.x;
++      mesh.position.z = layer.lift * DRAWER.z;
+       layer.material.color.copy(layer.grey).lerp(layer.color, p);
+       layer.material.emissive.copy(layer.color).multiplyScalar(layer.lift * 0.12);
+     });
+```
+
+---
+
+### Incident Patch 2: `4115ecc5` (2026-11-29)
+**Commit Message**: fix(probes): stop offering Spotify downloads as safe
+
+Spotify's PersistentCache/Storage is also its default offline storage
+location, so downloaded songs and podcasts share encrypted files with
+the streamed cache and cannot be told apart. The row was marked safe
+and said downloads were kept elsewhere; it now asks first and says the
+downloads go with it.
+
+Fixes #32
+
+**File**: `Sources/SysDataMenu/Probes/MediaProbes.swift` (modified, +8/-4)
+```diff
+@@ -55,15 +55,15 @@ struct VirtualMachineProbe: StorageProbe {
+ /// Apps that keep multi-gigabyte caches outside ~/Library/Caches, where the
+ /// generic scan would only see the parent folder.
+ struct AppCacheProbe: StorageProbe {
+-    private struct Entry {
++    struct Entry {
+         let id: String
+         let name: String
+         let path: String
+         let detail: String
+         let safety: Safety
+     }
+ 
+-    private static let entries: [Entry] = [
++    static let entries: [Entry] = [
+         Entry(id: "slack", name: "Slack cache", path: "Library/Application Support/Slack/Cache",
+               detail: "Message and file previews. Rebuilt as you use Slack.", safety: .safe),
+         Entry(id: "slack-sw", name: "Slack service worker cache", path: "Library/Application Support/Slack/Service Worker/CacheStorage",
+@@ -74,8 +74,12 @@ struct AppCacheProbe: StorageProbe {
+               detail: "Rebuilt as you use Teams.", safety: .safe),
+         Entry(id: "zoom", name: "Zoom data", path: "Library/Application Support/zoom.us",
+               detail: "Update packages and logs. Zoom re-downloads what it needs.", safety: .review),
+-        Entry(id: "spotify", name: "Spotify cache", path: "Library/Application Support/Spotify/PersistentCache",
+-              detail: "Streamed audio cache. Downloaded playlists are kept elsewhere.", safety: .safe),
++        // Storage inside it is also Spotify's default "Offline storage
++        // location": downloaded songs and podcasts sit next to the streamed
++        // cache, in the same encrypted files, so the two cannot be told apart
++        // (#32).
++        Entry(id: "spotify", name: "Spotify cache and downloads", path: "Library/Application Support/Spotify/PersistentCache",
++              detail: "Streamed audio and downloaded songs. Downloads have to be downloaded again.", safety: .review),
+         Entry(id: "safari", name: "Safari cache", path: "Library/Containers/com.apple.Safari/Data/Library/Caches",
+               detail: "Page cache. History and logins stay.", safety: .safe),
+         Entry(id: "adobe-media", name: "Adobe media cache", path: "Library/Application Support/Adobe/Common/Media Cache Files",
+```
+
+**File**: `Tests/SysDataMenuTests/AppCacheSafetyTests.swift` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
 +import Testing
 +@testable import SysDataMenu
 +
-+/// Every link to a file reports the file's whole size, so a walk that added
-+/// them up counted the same blocks once per link (#31).
-+@Suite struct HardLinkSizeTests {
-+    private func makeTree() throws -> (root: URL, single: Int64) {
-+        let fileManager = FileManager.default
-+        let root = fileManager.temporaryDirectory.appending(path: "sysdata-links-\(UUID().uuidString)")
-+        for path in ["a", "b"] {
-+            try fileManager.createDirectory(at: root.appending(path: path), withIntermediateDirectories: true)
-+        }
-+        let original = root.appending(path: "a/data.bin")
-+        try Data(count: 200_000).write(to: original)
-+        for link in ["a/second.bin", "b/third.bin"] {
-+            try fileManager.linkItem(at: original, to: root.appending(path: link))
-+        }
-+        let single = Int64(try #require(original.resourceValues(forKeys: [.totalFileAllocatedSizeKey])
-+            .totalFileAllocatedSize))
-+        return (root, single)
-+    }
-+
-+    @Test func aWalkCountsAHardLinkedFileOnce() throws {
-+        let (root, single) = try makeTree()
-+        defer { try? FileManager.default.removeItem(at: root) }
-+
-+        #expect(DiskSize.allocatedSync(at: root) == single)
-+    }
-+
-+    @Test func directorySizesCountAHardLinkedFileOnce() throws {
-+        let (root, single) = try makeTree()
-+        defer { try? FileManager.default.removeItem(at: root) }
-+
-+        let sizes = DiskSize.directorySizes(under: root, maxDepth: 2)
-+        let rootPath = DiskSize.realPath(root.path)
-+        #expect(sizes[rootPath] == single)
-+        #expect((sizes[rootPath + "/a"] ?? 0) + (sizes[rootPath + "/b"] ?? 0) == single)
++@Suite struct AppCacheSafetyTests {
++    /// Spotify keeps downloaded songs in the same folder as its streamed
++    /// cache, so emptying it is not something to do without asking (#32).
++    @Test func spotifyDownloadsAreNotOfferedAsSafe() throws {
++        let spotify = try #require(AppCacheProbe.entries.first { $0.id == "spotify" })
++        #expect(spotify.safety == .review)
 +    }
 +}
-```
-
----
-
-### Incident Patch 2: `1ee7de79` (2026-11-24)
-**Commit Message**: fix(history): keep the log and its views accurate
-
-A scan finishing after history was turned off wrote the file again;
-writers now check the setting under the lock. Rows deleted in one batch
-shared a ForEach id and drew wrong or repeated names. The charts wrote
-an English GB and showed days under half a gigabyte as 0 GB. The weekly
-summary named the item that grew most over months under a this-week
-title.
-
-**File**: `Sources/SysDataMenu/Model/ScanModel.swift` (modified, +3/-2)
-```diff
-@@ -149,7 +149,7 @@ final class ScanModel {
-     private static let hiddenKey = "hiddenItemIDs"
-     private static let shrunkKey = "shrunkItemDates"
-     private static let sortKey = "sortOrder"
--    private static let historyKey = "keepsHistory"
-+    private static let historyKey = ScanHistory.enabledKey
-     private static let menuBarKey = "menuBarContent"
-     /// Read by the app scene too, which needs `@AppStorage` to notice the
-     /// change: an app scene does not track this model the way a view does.
-@@ -658,7 +658,8 @@ final class ScanModel {
-             await Task.detached(priority: .utility) {
-                 ScanHistory.record(measured, freeBytes: free)
-             }.value
--            setHistory(ScanHistory.load())
-+            // Switched off while the record was being written: keep it empty.
-+            if keepsHistory { setHistory(ScanHistory.load()) }
-         }
-         await LowSpaceAlert.check(freeBytes: freeBytes, reclaimable: safeBytes)
-         publishToWidget()
-```
-
-**File**: `Sources/SysDataMenu/Services/ScanHistory.swift` (modified, +15/-2)
-```diff
-@@ -105,10 +105,21 @@ enum ScanHistory {
- 
-     // MARK: Writing
- 
-+    /// The setting the app writes when history is switched on or off.
-+    static let enabledKey = "keepsHistory"
-+
-+    /// Read under the write lock by every writer. A scan that began while
-+    /// history was on records from a background task when it ends; checking
-+    /// only at the start let it write the file again after it was turned off
-+    /// and deleted.
-+    private static var isEnabled: Bool {
-+        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
-+    }
-+
-     static func record(_ items: [StorageItem], freeBytes: Int64, at date: Date = .now) {
-         writeLock.lock()
-         defer { writeLock.unlock() }
--        guard var log = loadForWriting() else { return }
-+        guard isEnabled, var log = loadForWriting() else { return }
-         var sizes: [String: Int64] = [:]
-         var names: [String: String] = [:]
-         var categories: [String: String] = [:]
-@@ -138,7 +149,7 @@ enum ScanHistory {
-         guard !batch.isEmpty else { return }
-         writeLock.lock()
-         defer { writeLock.unlock() }
--        guard var log = loadForWriting() else { return }
-+        guard isEnabled, var log = loadForWriting() else { return }
-         for (item, bytes) in batch {
-             log.deletions.append(Deletion(
-                 date: date,
-@@ -153,6 +164,8 @@ enum ScanHistory {
-     }
- 
-     static func forget() {
-+        writeLock.lock()
-+        defer { writeLock.unlock() }
-         try? FileManager.default.removeItem(at: fileURL)
-     }
- 
-```
-
-**File**: `Sources/SysDataMenu/Services/WeeklyDigest.swift` (modified, +6/-2)
-```diff
-@@ -33,8 +33,12 @@ enum WeeklyDigest {
- 
-         let content = UNMutableNotificationContent()
-         content.title = L("System Data grew %@ this week", change.delta.byteString)
--        if let top = ScanHistory.fastestGrowing(in: log, limit: 1).first {
--            content.body = L("Mostly %@, up %@.", top.name, top.bytes.byteString)
-+        // Measured against the same week-old scan as the title. The all-time
-+        // leader could have grown 40 GB over months and none of it this week.
-+        if let top = ScanHistory.itemChanges(overPastDays: 7, in: log).max(by: { $0.value < $1.value }),
-+           top.value > 0 {
-+            let name = log.scans.last?.names[top.key] ?? top.key
-+            content.body = L("Mostly %@, up %@.", name, top.value.byteString)
-         } else {
-             content.body = L("Open Unpacked to see what grew.")
-         }
-```
-
-**File**: `Sources/SysDataMenu/Views/HistoryPanel.swift` (modified, +9/-5)
-```diff
-@@ -123,7 +123,7 @@ struct HistoryPanel: View {
-                 .chartYAxis {
-                     AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { value in
-                         AxisGridLine().foregroundStyle(.quaternary)
--                        AxisValueLabel { if let gb = value.as(Double.self) { Text(verbatim: "\(Int(gb.rounded())) GB") } }
-+                        AxisValueLabel { if let gb = value.as(Double.self) { Text(verbatim: Int64(gb * 1e9).byteString) } }
-                     }
-                 }
-                 .chartXAxis {
-@@ -147,7 +147,9 @@ struct HistoryPanel: View {
-                     }
-                     .chartYAxis {
-                         AxisMarks(position: .trailing, values: .automatic(desiredCount: 2)) { value in
--                            AxisValueLabel { if let gb = value.as(Double.self) { Text(verbatim: String(format: "%.0f GB", gb)) } }
-+                            // Formatted like every other size in the app: in the reader's
-+                            // locale, and a day that freed 300 MB no longer reads "0 GB".
-+                            AxisValueLabel { if let gb = value.as(Double.self) { Text(verbatim: Int64(gb * 1e9).byteString) } }
-                         }
-                     }
-                     .chartXAxis(.hidden)
-@@ -171,7 +173,8 @@ struct HistoryPanel: View {
-     /// the app around rather than clean once and forget.
-     private var returnedSection: some View {
-         HistoryCard {
--            ForEach(returned, id: \.name) { entry in
-+            // Names repeat (two projects' node_modules), so position is the identity.
-+            ForEach(Array(returned.enumerated()), id: \.offset) { _, entry in
-                 row(
-                     entry.name,
-                     detail: L("Deleted %@, back by %@", Self.day(entry.deleted), Self.day(entry.seen)),
-@@ -192,7 +195,7 @@ struct HistoryPanel: View {
- 
-     private var growthSection: some View {
-         HistoryCard {
--            ForEach(growth, id: \.name) { entry in
-+            ForEach(Array(growth.enumerated()), id: \.offset) { _, entry in
-                 row(
-                     entry.name,
-                     detail: L("Since %@", Self.day(entry.since)),
-@@ -209,7 +212,8 @@ struct HistoryPanel: View {
- 
-     private var deletionsSection: some View {
-         HistoryCard {
--            ForEach(log.deletions.reversed(), id: \.date) { entry in
-+            // A batch shares one timestamp, so the date cannot tell its rows apart.
-+            ForEach(Array(log.deletions.reversed().enumerated()), id: \.offset) { _, entry in
-                 row(
-                     entry.name,
-                     detail: entry.paths.isEmpty
-```
-
----
-
-### Incident Patch 3: `8d632de5` (2026-11-24)
-**Commit Message**: fix(probes): keep tools and user data out of Safe
-
-Safe rows are what the weekly clean deletes unasked. ~/.deno is
-Deno's install, not its cache; ~/.ivy2 holds publishLocal artifacts
-and credentials beside the cache; unknown ~/.cache folders hold models
-and chats. With the Command Line Tools selected the only Xcode read as
-inactive. brew cleanup also removed old Cellar versions the row never
-measured, so the row now empties the download cache itself.
-
-**File**: `Sources/SysDataMenu/Probes/CatchAllProbes.swift` (modified, +13/-4)
-```diff
-@@ -45,7 +45,10 @@ struct DeveloperToolProbe: StorageProbe {
-         Known("anaconda3", "Anaconda", "Conda environments and packages.", .review),
-         Known(".conda/pkgs", "Conda package cache", "Downloaded packages.", .safe, tool: ("conda", ["clean", "--all", "-y"])),
-         Known(".m2/repository", "Maven repository", "Downloaded jars. Re-fetched on the next build.", .safe),
--        Known(".ivy2", "Ivy cache", "Downloaded jars for sbt.", .safe),
-+        // Only the cache: the rest of ~/.ivy2 holds `sbt publishLocal`
-+        // artifacts that exist nowhere else, and the credentials file sbt's
-+        // documentation tells people to keep there.
-+        Known(".ivy2/cache", "Ivy cache", "Downloaded jars for sbt.", .safe),
-         Known(".cocoapods/repos", "CocoaPods specs repos", "`pod setup` rebuilds them.", .safe),
-         Known(".gradle/wrapper/dists", "Gradle distributions", "Downloaded Gradle versions.", .safe),
-         Known(".android/cache", "Android SDK download cache", "Re-downloaded on demand.", .safe),
-@@ -54,7 +57,10 @@ struct DeveloperToolProbe: StorageProbe {
-         // Found unexplained under "Other large folders" at 0.8 GB. `npm cache
-         // clean` does not touch it.
-         Known(".npm/_npx", "npx cache", "Packages npx downloaded to run once. npx fetches them again the next time.", .safe),
--        Known(".deno", "Deno cache", "Cached modules.", .safe),
-+        // Deno's installer puts the deno binary and `deno install -g` tools
-+        // here; its module cache is ~/Library/Caches/deno, which the app cache
-+        // scan already lists. Safe would have let auto-clean uninstall Deno.
-+        Known(".deno", "Deno installation", "The deno binary and globally installed Deno tools. Run the installer again to get them back.", .review),
-         Known(".vscode/extensions", "VS Code extensions", "Installed extensions. Reinstall from the marketplace.", .review),
-         Known(".cursor/extensions", "Cursor extensions", "Installed extensions.", .review),
-         Known(".docker", "Docker CLI data", "Contexts and build history, not images.", .review),
-@@ -133,8 +139,11 @@ struct DeveloperToolProbe: StorageProbe {
-             if let item = await ProbeSupport.directoryItem(
-                 id: "tool-cache-\(folder.lastPathComponent)", category: .tools,
-                 name: "Cache: \(folder.lastPathComponent)",
--                detail: "~/.cache entry. Tools rebuild their caches on demand.",
--                url: folder, safety: .safe, action: .removePaths([folder]), minimumBytes: Self.threshold
-+                detail: "~/.cache entry. Usually a cache, but some tools keep downloaded models or their own data here.",
-+                // Review, not Safe: unknown tools use ~/.cache for models
-+                // (Whisper) and even chats (older LM Studio), and Safe rows are
-+                // what the unattended clean deletes without asking.
-+                url: folder, safety: .review, action: .removePaths([folder]), minimumBytes: Self.threshold
-             ) {
-                 items.append(item)
-             }
-```
-
-**File**: `Sources/SysDataMenu/Probes/DeveloperProbes.swift` (modified, +4/-0)
-```diff
-@@ -344,6 +344,10 @@ struct XcodeProbe: StorageProbe {
-         // Without an answer there is no telling which Xcode is in use, and
-         // offering the active one for deletion is the mistake to avoid.
-         guard let active = await ProbeSupport.activeDeveloperDirectory() else { return items }
-+        // With the Command Line Tools selected no Xcode is the active one, but
-+        // none is unused either: calling the only Xcode "Inactive" offered it
-+        // for deletion.
-+        guard !active.hasPrefix("/Library/Developer/CommandLineTools") else { return items }
-         // Compared with symlinks resolved: Xcodes.app can make Xcode.app a
-         // link to Xcode-16.0.app and select the link, and the real bundle
-         // behind it must not read as inactive.
-```
-
-**File**: `Sources/SysDataMenu/Probes/PackageProbe.swift` (modified, +4/-1)
-```diff
-@@ -19,8 +19,11 @@ struct PackageProbe: StorageProbe {
- 
-     func probe() async -> [StorageItem] {
-         var caches: [Cache] = [
-+            // The folder itself rather than `brew cleanup`, which also
-+            // uninstalls older versions of installed formulae from the Cellar:
-+            // more than this row measures, and more than a Safe row should do.
-             Cache(id: "brew", name: "Homebrew downloads", url: .home("Library/Caches/Homebrew"),
--                  tool: "brew", arguments: ["cleanup", "--prune=all", "-s"], detail: "Bottles and source tarballs."),
-+                  tool: nil, arguments: [], detail: "Bottles and source tarballs. Homebrew downloads them again when needed."),
-             Cache(id: "npm", name: "npm cache", url: .home(".npm/_cacache"),
-                   tool: "npm", arguments: ["cache", "clean", "--force"], detail: "Package tarballs and metadata."),
-             Cache(id: "yarn", name: "Yarn cache", url: .home("Library/Caches/Yarn"),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1941,61 +1689,39 @@ measured, so the row now empties the download cache itself.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. size): count each hard-linked file once
+## X. site): keep hero rows visible and drawers clear
 
 **RULE**:
-When implementing operations in `Sources/SysDataMenu/Services/DiskSize.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/index.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Jarvis322/macos-sysdata. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bdf2df1`: size): count each hard-linked file once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f7ffd32`: site): keep hero rows visible and drawers clear. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/SysDataMenu/Services/DiskSize.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/index.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    /// Files a walk has already counted that have more than one hard link.
-    ///
-    /// Every link to a file reports the file's full allocated size, so a walk
-    /// that summed them all counted the same blocks once per link: Spotlight's
-    /// store under ~/Library/Metadata showed 11 GB for 2.5 GB on disk (#31).
-    /// Like `du`, the first link a walk meets is counted and the rest are not.
-    /// Only multi-link files reach the `lstat`, so an ordinary tree pays nothing.
-    struct HardLinks {
-        private struct Inode: Hashable {
-            let device: dev_t
-            let inode: ino_t
-        }
-
-        private var seen: Set<Inode> = []
-
-        /// Whether this is the first time the walk meets the file at `url`.
-        mutating func isFirstSighting(of url: URL, linkCount: Int?) -> Bool {
-            guard let linkCount, linkCount > 1 else { return true }
-            var info = stat()
-            guard lstat(url.path, &info) == 0 else { return true }
-            return seen.insert(Inode(device: info.st_dev, inode: info.st_ino)).inserted
-        }
-    }
-
-            .totalFileAllocatedSizeKey, .isRegularFileKey, .contentModificationDateKey, .linkCountKey,
-           
+  /* The row the 3D figure points at. The tint sits on a layer of its own so
+     the row keeps its fade-in animation and its straight bottom rule. */
+  .parts li { position: relative; isolation: isolate; }
+  .parts li::before {
+    content: ""; position: absolute; inset: 0 -8px; z-index: -1; border-radius: 6px;
+    background: color-mix(in srgb, var(--c) 12%, transparent); opacity: 0; transition: opacity .2s ease;
+  }
+  .parts li.lit::before { opacity: 1; }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-            .totalFileAllocatedSizeKey, .isRegularFileKey, .contentModificationDateKey,
-            return measure(of: url, keys: keys, cutoff: cutoff)
-            let child = measure(of: child, keys: keys, cutoff: cutoff)
-            .totalFileAllocatedSizeKey, .isRegularFileKey, .volumeIdentifierKey,
-            guard let size = values.totalFileAllocatedSize, size > 0 else { continue }
-    private static func measure(of url: URL, keys: Set<URLResourceKey>, cutoff: Date?) -> Measurement {
+  .parts li { margin: 0 -8px; padding-inline: 8px; transition: background-color .2s ease; border-radius: 6px; }
+  .parts li.lit { background: color-mix(in srgb, var(--c) 12%, transparent); animation: none; opacity: 1; }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bdf2df1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f7ffd32` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,24 +4,24 @@
 {
   "source_repository": "HelixDB/helix-db",
   "source_url": "https://github.com/HelixDB/helix-db",
-  "source_version": "fd063b15",
+  "source_version": "52f377c3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T20:54:14.639Z",
+  "timestamp": "2026-12-03T13:59:59.654Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-helixdb-helix-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `fd063b15`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T20:54:14.639Z`  
+> **Provenance**: Harvested from [HelixDB/helix-db](https://github.com/HelixDB/helix-db) (Revision: `52f377c3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T13:59:59.654Z`  
 > **Learning ID**: `learn-github-helixdb-helix-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from HelixDB/helix-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:54:12.807Z  
+> **Harvest Timestamp**: 2026-12-03T13:59:57.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6331 stars
+- **Stars / Engagement**: 6343 stars
 
 ---
 
@@ -880,14 +880,15 @@ const DEFAULT_SCAN_FETCH_TASKS: usize = 4;
 // Secondary steps are mostly durable commits, so tasks overlap their WAL
 // uploads: one tenant's first 122 empty builds take 24 s with eight and 54 s
 // with two (`examples/index_build_throughput.rs`). More vector or text tasks
-// did not help. Every family lane and the queued-publication lane (one task per
-// vector and text task) fits in the total at once, so secondary work never
-// holds the permits vector, text or publication need.
+// did not help. Every family lane, the queued-publication lane (one task per
+// vector and text task) and the two lanes of the Active text compactor fit in
+// the total at once, so secondary work never holds the permits vector, text,
+// publication or compaction need.
 const DEFAULT_SECONDARY_TASKS: usize = 8;
 const DEFAULT_VECTOR_TASKS: usize = 1;
 const DEFAULT_TEXT_TASKS: usize = 1;
 const DEFAULT_TOTAL_OPERATION_TASKS: usize =
-    DEFAULT_SECONDARY_TASKS + 2 * (DEFAULT_VECTOR_TASKS + DEFAULT_TEXT_TASKS);
+    DEFAULT_SECONDARY_TASKS + 2 * (DEFAULT_VECTOR_TASKS + DEFAULT_TEXT_TASKS) + 2;
 // Share of the memory ceiling an automatic bulk-build budget leaves free, for
 // what no configured limit bounds: request buffers, thread stacks, and memory
 // the allocator holds for the rest of the process. Serial vector builds in
@@ -1099,9 +1100,7 @@ pub enum VectorBulkBuildMemory {
     /// its writer, while a bulk build is in progress: turn bulk builds on
     /// only once every process that can become the writer runs a release
     /// that has them.
-    #[default]
-    Off,
-    /// What the process's memory ceiling leav
+    #[de
 ```
 
 ### Core Architecture Module: `crates/db/src/config/index_operation_queue.rs`
@@ -2066,272 +2065,59 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a06c101f` (2026-12-01)
-**Commit Message**: test(ts-sdk): fix the typed datetime parameter test on main (#1358)
+### Incident Patch 1: `52f377c3` (2026-12-03)
+**Commit Message**: Prefer hybrid post-quantum key exchange in rustls (#1376)
 
-* test(ts-sdk): pass the declared labels field in the typed datetime parameter test
+rustls only puts X25519MLKEM768 first with its prefer-post-quantum feature,
+which nothing here enabled, so the hybrid group was offered last and never
+chosen. rustls still sends an X25519 share beside it, so servers without
+ML-KEM cost no extra round trip.
 
-#1294's test was written before labels became param.object({ status }),
-so typecheck on main fails with TS2322 at basic.test.ts:483.
-
-* test(ts-sdk): expect nullable datetimes to accept millisecond timestamps
-
-#1294 made typed datetime parameters accept millisecond timestamps, so
-the older nullable test that expected 1 to be rejected no longer holds.
-Assert the conversion instead, and keep a rejection case with true.
-
-**File**: `sdks/typescript/test/basic.test.ts` (modified, +6/-2)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -480,7 +480,9 @@ assert.throws(
- assert.throws(() => QueryRequest.read(readBatch()).withSearchConsistency("sometimes" as SearchConsistency), /unknown search consistency/);
- for (const input of [1_776_000_000_000, 1_776_000_000_000n, DateTime.fromMillis(1_776_000_000_000), "2026-04-12T15:20:00+02:00"]) {
-   const typed = parsed(QueryRequest.read(readBatch()).withTypedParameter("created_after", QueryParamType.dateTime(), input));
--  const schema = parsed(readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: {} }));
-+  const schema = parsed(
-+    readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: { status: "active" } }),
-+  );
-   assert.equal(typed.parameters.created_after, "2026-04-12T13:20:00.000Z");
-   assert.equal(typed.parameters.created_after, schema.parameters.created_after);
- }
-@@ -692,7 +694,9 @@ assert.deepEqual(
-   ).parameters,
-   { a: null, b: [null, "2026-05-31T20:00:00.000Z"] },
- );
--assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1));
-+// Typed datetimes take millisecond timestamps, and so does their nullable form.
-+assert.equal(parsed(QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1)).parameters.a, "1970-01-01T00:00:00.001Z");
-+assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, true), TypeError);
+@@ -4771,6 +4771,7 @@ dependencies = [
+  "protoc-bin-vendored",
+  "reqwest 0.13.4",
+  "rustix",
++ "rustls",
+  "serde",
+  "serde_json",
+  "simd-json",
+```
+
+**File**: `Cargo.toml` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ exclude = ["bindings/uniffi-bindgen"]
+ resolver = "3"
  
- const bytesParams = defineParams({ payload: param.bytes() });
- assert.throws(() => readBatch().toQueryJson(bytesParams, { payload: new Uint8Array([1, 2, 3]) }), QueryError);
+ [workspace.dependencies]
++rustls = { version = "0.23", default-features = false, features = ["prefer-post-quantum"] }
+ helix-ast = { path = "crates/ast", version = "0.3.0" }
+ helix-graph-algorithms = { path = "crates/graph-algorithms", version = "0.2.0" }
+ helix-grep = { path = "crates/grep" }
 ```
 
----
-
-### Incident Patch 2: `ec0dd6bd` (2026-12-01)
-**Commit Message**: fix(db): preserve failed index DDL durability errors (#1323)
-
-* test(db): cover durability failures after partial index DDL
-
-Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
-
-* fix(db): surface index DDL durability failures
-
-Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
-
-**File**: `crates/db-testkit/tests/commit_durability.rs` (modified, +70/-0)
+**File**: `crates/server/Cargo.toml` (modified, +3/-0)
 ```diff
-@@ -380,6 +380,76 @@ async fn empty_durable_write_stops_at_its_deadline() {
-     db.close().await.unwrap();
- }
+@@ -8,6 +8,9 @@ edition = "2024"
+ async-index-benchmark = ["db/async-index-benchmark"]
  
-+/// A later definition conflict does not undo the first CREATE. Callers must
-+/// see why its durability wait failed rather than treat the batch as unapplied.
-+#[tokio::test(flavor = "multi_thread")]
-+async fn partial_index_ddl_failure_reports_durability_error() {
-+    for close_writer in [false, true] {
-+        let store = Arc::new(GatedWalStore::default());
-+        let config = db::config::DbConfig::new().with_secondary_index_lifecycle_tuning(
-+            db::config::SecondaryIndexLifecycleTuning::default()
-+                .with_worker_mode(db::config::SecondaryIndexLifecycleWorkerMode::Disabled),
-+        );
-+        let db = Arc::new(
-+            HelixDB::open_with_object_store_and_config(PATH, Arc::clone(&store) as _, config)
-+                .await
-+                .expect("writer opens"),
-+        );
-+        let service = HelixQueryService::new(Arc::clone(&db));
-+        let request = QueryRequest::write(
-+            batch::write_batch()
-+                .var_as(
-+                    "first",
-+                    traversal::g()
-+                        .create_index_if_not_exists(IndexSpec::node_equality("User", "email")),
-+                )
-+                .var_as(
-+                    "second",
-+                    traversal::g().create_index_if_not_exists(IndexSpec::node_unique_equality(
-+                        "User", "email",
-+                    )),
-+                ),
-+        );
-+        let before = db.visible_sequence().await.unwrap();
-+        store.hold();
-+        let request = service.execute_query_with_mode_scoped_controlled(
-+            request,
-+            QueryMode::Execute,
-+            DataScope::LegacyUnscoped,
-+            if close_writer {
-+                ExecutionControl::unlimited()
-+            } else {
-+                ExecutionControl::from_timeout(Duration::from_millis(500))
-+            },
-+        );
-+        let request = assert_pending(Box::pin(request)).await;
-+        let after = db.visible_sequence().await.unwrap();
-+        if close_writer {
-+            store.fail();
-+        }
-+        let result = tokio::time::timeout(RETURNS, request).await;
-+        store.release();
-+        if !close_writer {
-+            db.close().await.unwrap();
-+        }
-+
-+        assert!(after > before, "the first CREATE is applied");
-+        let error = result
-+            .expect("the durability wait ends")
-+            .expect_err("the first CREATE never became durable");
-+        let expected = if close_writer {
-+            helix_ast::error_code::QueryErrorCode::StorageError
-+        } else {
-+            helix_ast::error_code::QueryErrorCode::QueryDeadlineExceeded
-+        };
-+        assert_eq!(
-+            error.error_code(),
-+            expected,
-+            "durability failure was hidden: {error}"
-+        );
-+    }
-+}
-+
- #[tokio::test(flavor = "multi_thread")]
- async fn no_op_index_ddl_stops_at_its_deadline() {
-     let store = Arc::new(GatedWalStore::default());
-```
-
-**File**: `crates/db/src/execution/interpreter/mod.rs` (modified, +9/-1)
-```diff
-@@ -288,7 +288,15 @@ impl<'db> Interpreter<'db> {
-                         commit: None,
-                         durable: Some(durable_started.elapsed()),
-                     });
--                result.and_then(|value| durable.map(|()| value))
-+                // Applied writes still need reconciliation if durability fails,
-+                // even when a later statement failed too. Keep that error in
-+                // the log without hiding the durability failure from the caller.
-+                if let Err(error) = &result
-+                    && let Err(durable_error) = &durable
-+                {
-+                    tracing::warn!(%error, %durable_error, "Index DDL execution and durability wait failed");
-+                }
-+                durable.and(result)
-             }
-             RequestExecutionMode::Read | RequestExecutionMode::GraphWrite => result,
-         };
-```
-
-**File**: `crates/db/src/lib.rs` (modified, +6/-1)
-```diff
-@@ -2845,7 +2845,12 @@ impl HelixDB {
-                 actual: self.mode().as_str(),
-             });
-         };
--        let sequence = writer.db().snapshot().await?.seq();
-+        let sequence = writer
-+            .db()
-+            .snapshot()
-+            .await
-+            .map_err(HelixDbError::from_storage_commit)?
-+            .seq();
-         transaction::await_durable_through(writer.db(), sequence)
-             .await
-             .map_err(HelixDbError::from_storage_commit)
-```
-
----
-
-### Incident Patch 3: `d409c310` (2026-12-01)
-**Commit Message**: fix(go): keep the body batch's error in ForEachParam so a bad loop body fails Validate instead of being sent or silently trimmed (#1331)
-
-Co-authored-by: xav-db <[REDACTED_EMAIL]>
-
-**File**: `sdks/go/dsl.go` (modified, +13/-0)
-```diff
-@@ -2395,6 +2395,10 @@ func (b *ReadBatch) VarAsIf(name string, condition BatchCondition, traversal *Tr
- }
- func (b *ReadBatch) ForEachParam(param string, body *ReadBatch) *ReadBatch {
- 	if body != nil {
-+		// The body's VarAs calls record their errors on the body, not on b.
-+		if body.err != nil && b.err == nil {
-+			b.err = body.err
-+		}
- 		b.queries = append(b.queries, forEachParamEntry(param, body.queries))
- 	}
- 	return b
-@@ -2446,6 +2450,9 @@ func (b *WriteBatch) VarAsIf(name string, condition BatchCondition, traversal *T
- }
- func (b *WriteBatch) ForEachParam(param string, body *WriteBatch) *WriteBatch {
- 	if body != nil {
-+		if body.err != nil && b.err == nil {
-+			b.err = body.err
-+		}
- 		b.queries = append(b.queries, forEachParamEntry(param, body.queries))
- 	}
- 	return b
-@@ -3005,6 +3012,9 @@ func (q *ReadQueryBuilder) VarAsIf(name string, condition BatchCondition, traver
- }
- func (q *ReadQueryBuilder) ForEachParam(param string, body *ReadBatch) *ReadQueryBuilder {
- 	if body != nil {
-+		if body.err != nil && q.err == nil {
-+			q.err = body.err
-+		}
- 		q.batch.queries = append(q.batch.queries, forEachParamEntry(param, body.queries))
- 	}
- 	return q
-@@ -3080,6 +3090,9 @@ func (q *WriteQueryBuilder) VarAsIf(name string, condition BatchCondition, trave
- }
- func (q *WriteQueryBuilder) ForEachParam(param string, body *WriteBatch) *WriteQueryBuilder {
- 	if body != nil {
-+		if body.err != nil && q.err == nil {
-+			q.err = body.err
-+		}
- 		q.batch.queries = append(q.batch.queries, forEachParamEntry(param, body.queries))
- 	}
- 	return q
-```
-
-**File**: `sdks/go/dsl_test.go` (modified, +19/-0)
-```diff
-@@ -250,6 +250,25 @@ func TestReadQueryRejectsWriteTraversal(t *testing.T) {
- 	}
- }
- 
-+func TestForEachParamKeepsBodyErrors(t *testing.T) {
-+	writeInRead := Read().VarAs("created", G().AddN("User", Props{Prop("name", "Ada")}))
-+	if err := Read().ForEachParam("rows", writeInRead).Validate(); !errors.Is(err, ErrWriteTraversalInReadBatch) {
-+		t.Fatalf("read batch: got %v, want ErrWriteTraversalInReadBatch", err)
-+	}
-+	if err := ReadQuery("q").ForEachParam("rows", writeInRead).Returning().Validate(); !errors.Is(err, ErrWriteTraversalInReadBatch) {
-+		t.Fatalf("read query: got %v, want ErrWriteTraversalInReadBatch", err)
-+	}
-+
-+	var missing *Traversal
-+	partial := Write().VarAs("a", G().AddN("A", Props{Prop("k", 1)})).VarAs("b", missing)
-+	if err := Write().ForEachParam("rows", partial).Validate(); err == nil {
-+		t.Fatal("write batch: a nil traversal in the body must not be dropped silently")
-+	}
-+	if body, err := MarshalRequest(WriteQuery("q").ForEachParam("rows", partial).Returning()); err == nil {
-+		t.Fatalf("write query: a nil traversal in the body must not be dropped silently: %s", body)
-+	}
-+}
-+
- func TestAddWithNilPropsSendsEmptyProperties(t *testing.T) {
- 	for name, traversal := range map[string]*Traversal{
- 		"AddN": G().AddN("Marker", nil),
+ [dependencies]
++# Unused in code: it turns on rustls's prefer-post-quantum for the server's TLS
++# clients (object storage), which offer X25519MLKEM768 first.
++rustls.workspace = true
+ db = { path = "../db" }
+ helix-ast = { path = "../ast" }
+ helix-cypher = { path = "../cypher" }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1376** (2026-12-03): Prefer hybrid post-quantum key exchange in rustls (@xav-db)
+- **PR #1370** (2026-12-02): Release SDKs TypeScript 4.1.0, Rust 4.1.0, Python 0.5.0, Go v0.5.0, embedded 0.4.0 and CLI 3.9.0 (@xav-db)
+- **PR #1369** (2026-12-02): Default the CLI to Docker v0.0.21 (@xav-db)
+- **PR #1367** (2026-12-02): perf(metrics): redact query telemetry in one serializer pass (@xav-db)
+- **PR #1366** (2026-12-02): Keep substring indexes compact under ingest (@xav-db)
 - **PR #1363** (2026-12-01): Default the CLI to Docker v0.0.20 (@xav-db)
-- **PR #1360** (2026-12-01): chore(deps): bump vulnerable lockfile dependencies (@xav-db)
-- **PR #1359** (2026-12-01): Add a substring index for fast literal and regex search (@xav-db)
-- **PR #1358** (2026-12-01): test(ts-sdk): fix the typed datetime parameter test on main (@xav-db)
-- **PR #1357** (2026-12-01): Share property-name resolution across wide Values projections (@xav-db)
-- **PR #1356** (2026-12-01): perf(db): deserialize only selected nested property values (@xav-db)
 
 ---
 
@@ -2351,37 +2137,31 @@ Co-authored-by: xav-db <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(ts-sdk): fix the typed datetime parameter test on main
+## X. Prefer hybrid post-quantum key exchange in rustls
 
 **RULE**:
-When implementing operations in `sdks/typescript/test/basic.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a06c101f`: test(ts-sdk): fix the typed datetime parameter test on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `52f377c3`: Prefer hybrid post-quantum key exchange in rustls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdks/typescript/test/basic.test.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  const schema = parsed(
-    readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: { status: "active" } }),
-  );
-// Typed datetimes take millisecond timestamps, and so does their nullable form.
-assert.equal(parsed(QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1)).parameters.a, "1970-01-01T00:00:00.001Z");
-assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, true), TypeError);
+ "rustls",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  const schema = parsed(readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: {} }));
-assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a06c101f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `52f377c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

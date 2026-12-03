@@ -15712,3 +15712,5 @@ Every entry in this ledger must capture:
 | `learn-github-fastapi-fastapi` | `https://github.com/tiangolo/fastapi` | `1cdd8731` | Multi-dimensional audit evidence | 2026-12-03T13:48:07.367Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `96d16bfb` | Multi-dimensional audit evidence | 2026-12-03T13:48:11.774Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `6801abe9` | Multi-dimensional audit evidence | 2026-12-03T13:48:17.493Z |
+| `learn-github-jarvis322-macos-sysdata` | `https://github.com/Jarvis322/macos-sysdata` | `5f7ffd32` | Multi-dimensional audit evidence | 2026-12-03T13:59:52.873Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `52f377c3` | Multi-dimensional audit evidence | 2026-12-03T13:59:59.268Z |

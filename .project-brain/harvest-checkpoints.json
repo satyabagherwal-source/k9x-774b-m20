@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T13:48:17.501Z",
+  "last_updated": "2026-12-03T13:59:59.280Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
-      "verified_at": "2026-12-02T17:14:34.236Z",
+      "content_hash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
+      "verified_at": "2026-12-03T13:59:59.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:14:34.236Z"
+      "last_updated": "2026-12-03T13:59:59.280Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -17961,14 +17961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jarvis322-macos-sysdata",
-      "content_hash": "4caf90df2317367dda64bf71c832b36e3bd392799f9b8ac0cfe39e3adb82acce",
-      "verified_at": "2026-11-26T13:35:58.727Z",
+      "content_hash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
+      "verified_at": "2026-12-03T13:59:52.884Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T13:35:58.727Z"
+      "last_updated": "2026-12-03T13:59:52.884Z"
     },
     "nvidia/NVIDIA-NemotronLabs-RE-USE": {
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",

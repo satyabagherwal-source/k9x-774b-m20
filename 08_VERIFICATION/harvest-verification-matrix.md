@@ -15679,3 +15679,5 @@
 | `CYCLE-20261203-0Z0J` | `2026-12-03T13:48:07.363Z` | `fastapi/fastapi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12011` | Yes (`7b4e170e...`) |
 | `CYCLE-20261203-12EX` | `2026-12-03T13:48:11.769Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12012` | Yes (`9ac54fa8...`) |
 | `CYCLE-20261203-16TS` | `2026-12-03T13:48:17.488Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12013` | Yes (`5399b22f...`) |
+| `CYCLE-20261203-G3DW` | `2026-12-03T13:59:52.868Z` | `Jarvis322/macos-sysdata` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12014` | Yes (`401fff18...`) |
+| `CYCLE-20261203-G8BJ` | `2026-12-03T13:59:59.263Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12015` | Yes (`45192e64...`) |

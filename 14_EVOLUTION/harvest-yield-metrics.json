@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T13:48:17.498Z",
-  "total_cycles_completed": 14859,
-  "total_learnings_persisted": 14859,
-  "total_rules_promoted": 13021,
+  "last_updated": "2026-12-03T13:59:59.276Z",
+  "total_cycles_completed": 14861,
+  "total_learnings_persisted": 14861,
+  "total_rules_promoted": 13023,
   "history": [
-    {
-      "timestamp": "2026-12-02T22:26:16.324Z",
-      "repository": "svenstaro/miniserve",
-      "learningId": "learn-github-svenstaro-miniserve",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T22:26:23.117Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T22:26:28.179Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T13:48:17.498Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:59:52.880Z",
+      "repository": "Jarvis322/macos-sysdata",
+      "learningId": "learn-github-jarvis322-macos-sysdata",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:59:59.276Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

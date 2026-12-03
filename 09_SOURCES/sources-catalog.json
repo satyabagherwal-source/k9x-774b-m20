@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "77928381",
+    "sourceVersion": "52f377c3",
     "license": "Apache-2.0",
-    "contentHash": "549167c6649c26eaac92399f3113709eb6370a5937b604598dc501797a711298",
-    "lastHarvestedAt": "2026-12-02T17:14:34.228Z",
+    "contentHash": "45192e644d124041ec1f43f1ab7efbea8ffe6b88ab06e38af3b85fc05ade8620",
+    "lastHarvestedAt": "2026-12-03T13:59:59.268Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -11933,10 +11933,10 @@
     "repository": "Jarvis322/macos-sysdata",
     "platform": "github",
     "sourceUrl": "https://github.com/Jarvis322/macos-sysdata",
-    "sourceVersion": "63fb10a2",
+    "sourceVersion": "5f7ffd32",
     "license": "NOASSERTION",
-    "contentHash": "4caf90df2317367dda64bf71c832b36e3bd392799f9b8ac0cfe39e3adb82acce",
-    "lastHarvestedAt": "2026-11-26T13:35:58.705Z",
+    "contentHash": "401fff18edecb3e441a4cc21c3408c59e2f9d9394360db5acc7d6cc8bcae7829",
+    "lastHarvestedAt": "2026-12-03T13:59:52.873Z",
     "learningId": "learn-github-jarvis322-macos-sysdata"
   },
   "hf-nvidia-nvidia-nemotronlabs-re-use": {
