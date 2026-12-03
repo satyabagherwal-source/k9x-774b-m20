@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T03:01:50.681Z",
-    "lastVerified": "2026-12-03T03:01:50.681Z",
+    "lastChecked": "2026-12-03T03:12:41.180Z",
+    "lastVerified": "2026-12-03T03:12:41.180Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T02:28:17.236Z",
-    "lastVerified": "2026-12-03T02:28:17.236Z",
+    "lastChecked": "2026-12-03T03:12:34.318Z",
+    "lastVerified": "2026-12-03T03:12:34.318Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -182,11 +182,21 @@
     "lastVerified": "2026-12-03T01:16:17.462Z"
   },
   "meilisearch-meilisearch": {
-    "name": "meilisearch",
+    "name": "meilisearch/meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
-    "lastChecked": "2026-12-02T06:15:09.183Z",
-    "revisionIdentifier": "d90220d8",
-    "lastVerified": "2026-12-02T06:15:09.183Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T03:12:35.640Z",
+    "lastVerified": "2026-12-03T03:12:35.640Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
@@ -1041,14 +1051,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T22:26:26.749Z",
-    "lastVerified": "2026-12-02T22:26:26.749Z",
+    "lastChecked": "2026-12-03T03:12:34.027Z",
+    "lastVerified": "2026-12-03T03:12:34.027Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
+    "contentHash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1382,9 +1392,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-12-02T07:32:02.409Z",
+    "lastChecked": "2026-12-03T03:12:26.834Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-12-02T07:32:02.409Z"
+    "lastVerified": "2026-12-03T03:12:26.834Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -5378,9 +5388,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-02T00:46:51.241Z",
+    "lastChecked": "2026-12-03T03:12:19.297Z",
     "revisionIdentifier": "ac6adcc6",
-    "lastVerified": "2026-12-02T00:46:51.241Z"
+    "lastVerified": "2026-12-03T03:12:19.297Z"
   },
   "hf-openai-clip-vit-base-patch32": {
     "name": "openai/clip-vit-base-patch32",
@@ -10207,5 +10217,29 @@
     "lastChecked": "2026-12-03T03:01:38.366Z",
     "revisionIdentifier": "19825faa",
     "lastVerified": "2026-12-03T03:01:38.366Z"
+  },
+  "cheeriojs-dom-serializer": {
+    "name": "cheeriojs/dom-serializer",
+    "officialUrl": "https://github.com/cheeriojs/dom-serializer",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T03:12:25.752Z",
+    "lastVerified": "2026-12-03T03:12:25.752Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-cheeriojs-dom-serializer",
+    "contentHash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "relatedcode-progresshud": {
+    "name": "ProgressHUD",
+    "officialUrl": "https://github.com/relatedcode/ProgressHUD",
+    "lastChecked": "2026-12-03T03:12:24.277Z",
+    "revisionIdentifier": "25471d6e",
+    "lastVerified": "2026-12-03T03:12:24.277Z"
   }
 }

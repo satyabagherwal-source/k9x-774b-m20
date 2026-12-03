@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T03:01:56.469Z",
+  "last_updated": "2026-12-03T03:12:48.851Z",
   "total_records": 3199,
   "domains": {
     "A": {
@@ -9303,10 +9303,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "358c4e41a276b5ebb410ee5c895e7e35841a6a698193feb689ab3d9412f004a9",
-      "created_at": "2026-12-03T00:54:39.383Z"
+      "content_hash": "ac966f901535f38fd92048f1262d3438dd8736b5f31ea5c658f647b46aff4961",
+      "created_at": "2026-12-03T03:12:35.969Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -9959,8 +9959,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "b83c3e40b97da8b694d5bda2c86219d56a80abf77e38d2988afa02a2324e7b15",
-      "created_at": "2026-11-30T21:36:30.967Z"
+      "content_hash": "bf972ae077e04b4da452fbc45b09f50eff6b7aad0772284652df805955331e61",
+      "created_at": "2026-12-03T03:12:38.033Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -10028,8 +10028,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "810dc99d56f729eed8965ee60ca49003ebd1837fb51ee5fb7b7140a0f0ff3a3f",
-      "created_at": "2026-11-30T21:36:37.698Z"
+      "content_hash": "4b769abafc346c27db3a4bace05262f0cafd0ca55cc85c2ea5106b9d33842af4",
+      "created_at": "2026-12-03T03:12:48.851Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -10538,8 +10538,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "bb8ffbc760e9311db1119f25b99e3210a09bb01fc058a79b45326fe88f54446e",
-      "created_at": "2026-12-02T22:26:36.214Z"
+      "content_hash": "834aa7ede02b46997d826ef6d7420a8567938c90f6daf31b0e98403c32fe3529",
+      "created_at": "2026-12-03T03:12:46.714Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -25655,8 +25655,8 @@
       "title": "Technical Construction Intelligence: cheeriojs/dom-serializer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-technical-construction-intelligence-cheeriojs-dom-seria.md",
       "repository": "cheeriojs/dom-serializer",
-      "content_hash": "3fc7efd3af34712a6aa3d7c32e8a4353a44be25efef7204ad07cc3a34e7ca6ed",
-      "created_at": "2026-11-28T02:31:05.597Z"
+      "content_hash": "a615844cb62ab2b7d0be54444ac430ef39ad6c17a189846293822ec4e8711d32",
+      "created_at": "2026-12-03T03:12:28.217Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-superhighfives-pika-core-invariants",
@@ -25715,8 +25715,8 @@
       "title": "Technical Construction Intelligence: cheeriojs-dom-serializer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-learnings-technical-construction-intelligence-cheeriojs.md",
       "repository": "cheeriojs-dom-serializer-learnings",
-      "content_hash": "e1659c1c78496ef8703eae18868e0a6368706b3026715bc69b0404a654c66e59",
-      "created_at": "2026-11-28T02:32:21.768Z"
+      "content_hash": "2952e8f6f6fd213eacd2d696ed105552407dd24cd0dc53807803fb8012f82424",
+      "created_at": "2026-12-03T03:12:45.024Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants",

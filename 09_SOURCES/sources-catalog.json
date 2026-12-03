@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "48a6c6a1",
+    "sourceVersion": "967b2d84",
     "license": "Apache-2.0",
-    "contentHash": "2282d82059c6b2d5bb7ad8c45a838ada0c70df0c6168e6405fa132a7e2eb96f8",
-    "lastHarvestedAt": "2026-12-02T22:26:28.173Z",
+    "contentHash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
+    "lastHarvestedAt": "2026-12-03T03:12:35.239Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "d90220d8",
+    "sourceVersion": "4517b22a",
     "license": "NOASSERTION",
-    "contentHash": "0bb1e55b0b3cb99e6c8e1549754180d6721f1a9b5121df1983ba9641c1cfdbcc",
-    "lastHarvestedAt": "2026-11-30T21:36:30.403Z",
+    "contentHash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+    "lastHarvestedAt": "2026-12-03T03:12:37.348Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -9413,10 +9413,10 @@
     "repository": "cheeriojs/dom-serializer",
     "platform": "github",
     "sourceUrl": "https://github.com/cheeriojs/dom-serializer",
-    "sourceVersion": "c64fe929",
+    "sourceVersion": "b3d9f9c8",
     "license": "MIT",
-    "contentHash": "b7ac080c37b2daf62ca5df3a9336120216f3b3d6167a33c47527ec2a84cf0b3c",
-    "lastHarvestedAt": "2026-11-28T02:31:05.101Z",
+    "contentHash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
+    "lastHarvestedAt": "2026-12-03T03:12:27.543Z",
     "learningId": "learn-github-cheeriojs-dom-serializer"
   },
   "paololeonardi-waterfallgrid": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T03:01:47.276Z",
+  "last_updated": "2026-12-03T03:12:37.360Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "a255c3bfe19b8f3b9546932ee4b89832ec153dee25836e1729e836991427effe",
-      "verified_at": "2026-12-03T00:54:38.786Z",
+      "content_hash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
+      "verified_at": "2026-12-03T03:12:35.250Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:54:38.786Z"
+      "last_updated": "2026-12-03T03:12:35.250Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -9726,14 +9726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meilisearch-meilisearch",
-      "content_hash": "0bb1e55b0b3cb99e6c8e1549754180d6721f1a9b5121df1983ba9641c1cfdbcc",
-      "verified_at": "2026-11-30T21:36:30.412Z",
+      "content_hash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+      "verified_at": "2026-12-03T03:12:37.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:36:30.412Z"
+      "last_updated": "2026-12-03T03:12:37.359Z"
     },
     "dip/cmdk": {
       "repository": "dip/cmdk",
@@ -14166,14 +14166,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cheeriojs-dom-serializer",
-      "content_hash": "b7ac080c37b2daf62ca5df3a9336120216f3b3d6167a33c47527ec2a84cf0b3c",
-      "verified_at": "2026-11-28T02:31:05.110Z",
+      "content_hash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
+      "verified_at": "2026-12-03T03:12:27.553Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T02:31:05.110Z"
+      "last_updated": "2026-12-03T03:12:27.553Z"
     },
     "paololeonardi/WaterfallGrid": {
       "repository": "paololeonardi/WaterfallGrid",

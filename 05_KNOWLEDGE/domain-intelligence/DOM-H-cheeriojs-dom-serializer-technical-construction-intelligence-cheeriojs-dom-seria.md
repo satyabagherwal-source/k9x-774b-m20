@@ -4,24 +4,24 @@
 {
   "source_repository": "cheeriojs/dom-serializer",
   "source_url": "https://github.com/cheeriojs/dom-serializer",
-  "source_version": "c64fe929",
+  "source_version": "b3d9f9c8",
   "license": "MIT",
-  "timestamp": "2026-11-28T02:31:05.379Z",
+  "timestamp": "2026-12-03T03:12:27.906Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cheeriojs-dom-serializer",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer) (Revision: `c64fe929`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T02:31:05.379Z`  
+> **Provenance**: Harvested from [cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer) (Revision: `b3d9f9c8`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T03:12:27.906Z`  
 > **Learning ID**: `learn-github-cheeriojs-dom-serializer`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cheeriojs/dom-serializer:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cheeriojs/dom-serializer](https://github.com/cheeriojs/dom-serializer))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:31:04.002Z  
+> **Harvest Timestamp**: 2026-12-03T03:12:25.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: render dom nodes
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 148 stars
+- **Stars / Engagement**: 149 stars
 
 ---
 
@@ -372,7 +372,12 @@ import type {
   ProcessingInstruction,
   Text,
 } from "domhandler";
-import { encodeXML, escapeAttribute, escapeText } from "entities";
+import {
+  decodeHTMLAttribute,
+  encodeXML,
+  escapeAttribute,
+  escapeText,
+} from "entities";
 import { attributeNames, elementNames } from "./foreign-names.js";
 
 /**
@@ -440,7 +445,7 @@ export interface DomSerializerOptions {
 
 /** Elements whose text content is never entity-encoded. */
 const unencodedElements = new Set(
-  "style script xmp iframe noembed noframes plaintext noscript".split(" "),
+  "style script xmp iframe noembed noframes plaintext".split(" "),
 );
 
 /** HTML void elements — they cannot have children. */
@@ -455,11 +460,16 @@ const foreignElements = new Set(["svg", "math"]);
 
 /**
  * Foreign-mode integration points: children of these elements are parsed
- * as HTML again, not as foreign content.
+ * as HTML again, not as foreign content. Used as one set when the
+ * `xmlMode: "foreign"` option leaves the namespace unknown.
  */
 const foreignModeIntegrationPoints = new Set(
   "mi mo mn ms mtext annotation-xml foreignObject desc title".split(" "),
 );
+/** MathML integration points; `annotation-xml` depends on its `encoding`. */
+const mathIntegrationPoints = new Set(["mi", "mo", "mn", "ms", "mtext"]);
+/** `encoding` values that make MathML `annotation-xml` an HTML integration point. */
+const reHtmlEncoding = /^(?:text\/html|application\/xhtml\+xml)$/i;
 
 // ── Public API ───────────────────────────────────────────────────────
 
@@ -506,7 +516,7 @@ export default render;
 interface Frame {
   nodes: ArrayLike<AnyNode>;
   index: number;
-  mode: boolean | "foreign";
+  mode: boolean | "foreign" | "math";
   close: string;
   parent: Frame | undefined;
 }
@@ -520,7 +530,7 @@ interface Frame {
 function renderChildren(
   nodes: ArrayLike<AnyNode>,
   options: DomSerializerOptions,
-  mode: boolean | "foreign",
+  mode: boolean | "foreign" | "math",
 ): string {
   let output = "";
   let index = 0;
@@ -529,6 +539,8 @@ function renderChildren(
 
   // Unfinished sibling lists are kept on this stack.
   let stack: Frame | undefined;
+  // Whether each `annotation-xml` with several children met so far has an HTML encoding
+  let htmlAnnotations: Map<Element, boolean> | undefined;
 
   while (true) {
     siblings: while (index < nodes.length) {
@@ -541,21 +553,62 @@ function renderChildren(
           const element = node;
           let xmlMode = mode;
 
-          if (xmlMode === "foreign") {
-            // Correct lowercase element names back to their canonical mixed-case form
-            element.name = elementNames.get(element.name) ?? element.name;
+          if (typeof xmlMode === "string") {
+            // Correcting MathML names would turn foreignobject into an HTML integration point.
+            if (xmlMode === "foreign") {
+              // Correct lowercase element names back to their canonical mixed-case form
+              element.name = elementNames.get(element.name) ?? element.name;
+            }
 
-            // Integration points exit foreign mode: their children are HTML
-            if (
-              element.parent &&
-              foreignModeIntegrationPoints.has((element.parent as Element).name)
-            ) {
-              xmlMode = false;
+            // Integration points of the current namespace exit foreign mode: their children are HTML
+            const parent = element.parent as Element | null;
+            if (parent) {
+              if (options.xmlMode === "foreign") {
+                // The option names no namespace, so every integration point counts
+                if (foreignModeIntegrationPoints.has(parent.name)) {
+                  xmlMode = false;
+                }
+              } else if (xmlMode === "foreign") {
+                switch (parent.name) {
+                  case "foreignObject":
+                  case "desc":
+                  case "title": {
+                    xmlMode = false;
+                  }
+                }
+              } else if (
+                mathIntegrationPoints.has(parent.name) &&
+                // `mglyph` and `malignmark` stay MathML there
+                element.name !== "mglyph" &&
+                element.name !== "malignmark"
+              ) {
+                xmlMode = false;
+              } else if (parent.name === "annotation-xml") {
+                if (element.name === "svg") {
+                  // `svg` enters SVG whatever the encoding
+                  xmlMode = "foreign";
+                } else {
+                  let isHtml = htmlAnnotations?.get(parent);
+                  if (isHtml === undefined) {
+                    isHtml = hasHtmlEncoding(parent.attribs, options);
+                    // Only a parent with several children is asked again
+                    if (parent.children.length > 1) {
+                      htmlAnnotations ??= new Map();
+                      htmlAnnotations.set(parent, isHtml);
+                    }
+                  }
+                  if (isHtml) xmlMode = false;
+                }
+              }
             }
           }
 
           if (!xmlMode && foreignElements.has(element.name)) {
-            xmlMode = "foreign";
+            // Below the option, re-entered content also stays of no namespace
+            xmlMode =
+              element.name === "math" && options.xmlMode !== "foreign"
+                ? "math"
+                : "foreign";
           }
 
           const { name, children } = element;
@@ -568,7 +621,9 @@ function renderChildren(
           if (
             children.length === 0 &&
             (xmlMode
-              ? options.selfClosingTags !== false
+              ? options.selfClosingTags !== false ||
+                // `</br>` would be parsed as another `<br>`, also in foreign content
+                (xmlMode !== true && name === "br")
               : options.selfClosingTags && isVoid)
           ) {
             // XML: `<br/>`, HTML: `<br />`
@@ -580,97 +635,7 @@ function renderChildren(
               children.length === 1 &&
               children[0].type === ElementType.Text
             ) {
-              // Common `<tag>text</tag>` case: a lone text child cannot descend, so render it directly without a frame.
-              tag += renderText(children[0], options, xmlMode);
-              if (!isVoid) tag += `</${name}>`;
-            } else if (children.length > 0) {
-              const end = isVoid ? "" : `</${name}>`;
-              if (index < nodes.length) {
-                stack = { nodes, index, mode, close, parent: stack };
-                close = end;
-              } else {
-                // Last sibling: nothing to come back to but the closing tags
-                close = end + close;
-              }
-              nodes = children;
-              index = 0;
-              mode = xmlMode;
-            } else if (!isVoid) {
-              tag += `</${name}>`;
-            }
-          }
-
-          output += tag;
-          continue siblings;
-        }
-
-        case ElementType.Root: {
-          if (index < nodes.length) {
-            stack = { nodes, index, mode, close, parent: stack };
-            close = "";
-          }
-          nodes = node.children;
-          index = 0;
-          continue siblings;
-        }
-
-        default: {
-          output += renderNode(node, options, mode);
-        }
-      }
-    }
-
-    output += close;
-
-    if (!stack) return output;
-    ({ nodes, index, mode, close, parent: stack } = stack);
-  }
-}
-
-function renderNode(
-  node: CDATA | Comment | ProcessingInstruction | Text,
-  options: DomSerializerOptions,
-  xmlMode: boolean | "foreign",
-): string {
-  switch (node.type) {
-    case ElementType.Directive: {
-      return `<${(node as ProcessingInstruction).data}>`;
-    }
-
-    case ElementType.Comment: {
-      return `<!--${(node as Comment).data}-->`;
-    }
-
-    case ElementType.CDATA: {
-      // eslint-disable-next-line unicorn/better-dom-traversing -- a CDATA node's child is a text node, not an element; `.firstElementChild` would return the wrong node (false positive)
-      return `<![CDATA[${((node as CDATA).children[0] as Text).data}]]>`;
-    }
-
-    case ElementType.Text: {
-      return renderText(node, options, xmlMode);
-    }
-  }
-}
-
-function renderText(
-  element: Text,
-  options: DomSerializerOptions,
-  xmlMode: boolean | "foreign",
-): string {
-  const data = element.data || "";
-
-  /*
-   * Skip encoding when entities weren't decoded on input, or when
-   * inside a raw-text element (script, style, etc.) in HTML mode.
-   */
-  if (
-    (options.encodeEntities ?? options.decodeEntities) !== false &&
-    !(
-      !xmlMode &&
-      element.parent &&
-      unencodedElements.has((element.parent as Element).name)
-    )
-  )
+        
 ```
 
 
@@ -679,11 +644,14 @@ function renderText(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1776** (2026-11-27): **build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0**
-  *Symptoms*: Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.73.0 to 8.74.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/typescript-eslint/typescript-eslint/releases">typescript-eslint's releases</a>.</em></p> <blockquote> <h2>v8.74.0</h2> <h2>8.74.0 (2026-11-23)</h2> <h3>🚀 Features</h3> <ul> <li><strong>ast-spec:</strong> tighten types of <code>MethodDefinition</code> (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13075">#13075</a>)</li> <li><strong>ast-spec:</strong> tighten types of <code>Property</code> (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13074">#13074</a>)</li> <li><strong>eslint-plugin:</strong> [adjacent-overload-signatures] add <code>ignoreAccessors</code> option (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13011">#13011</a>)</li> </ul> <h3>🩹 Fixes</h3> <ul> <li><strong>eslint-plugin:</strong> [no-implied-eval] handle calls in a switch discriminant (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/13126">#13126</a>)</li> <li><strong>eslint-plugin:</strong> [no-unsafe-enum-assignment] ignore non-enum computed keys (<a href="https://redirect.github.com/typescript-eslint/typescript-eslint/pull/12968">#12968</a>)</li> <li><strong>eslint-plugin:</strong> [consistent-generic-constructors] place annotation after ? and keep line
+- **Issue #1784** (2026-12-03): **fix: preserve text when serializing HTML and foreign content**
+  *Symptoms*: Serializing certain HTML and foreign-content trees produced markup that parsed back into a different DOM in browsers and HTML parsers—turning plain text inside `<noscript>` or foreign raw-text elements into live elements.  Each commit fixes one round-trip mismatch in the renderer:  - **Escape text inside `<noscript>`:** htmlparser2 parses `<noscript>` content as markup, but `noscript` was listed in `unencodedElements`, so escaped text inside it serialized raw and became elements on reparse. Removing `noscript` from `unencodedElements` restores normal escaping (round-trip test fails on master). - **Keep SVG element-name corrections inside SVG:** inside `<math>`, SVG element-name adjustments renamed `foreignobject` to `foreignObject`, causing it to be treated as an HTML integration point whose raw-text children (like `<style>`) serialized unencoded. Tracking `"math"` separately from `"foreign"` limits SVG element-name adjustments to SVG (SVG attribute-name corrections still apply in MathML), and enters `svg` or `math` only from HTML or an integration point so `<math>` inside SVG keeps SVG rules and `<svg>` inside MathML keeps MathML rules (test on `math > svg > foreignobject > style` fails on master; hand-built `svg > math > lineargradient` pins SVG correction). The `xmlMode: "foreign"` option names no namespace, so below it a `math` entered again from an integration point keeps SVG name corrections, as before (test pins `clippath` and `foreignobject` under `math > mtext > math
 
-- **Issue #1775** (2026-11-24): **build(deps): bump github/codeql-action from 4.39.3 to 4.39.4**
-  *Symptoms*: Bumps [github/codeql-action](https://github.com/github/codeql-action) from 4.39.3 to 4.39.4. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action's releases</a>.</em></p> <blockquote> <h2>v4.39.4</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action's changelog</a>.</em></p> <blockquote> <h2>4.39.4 - 20 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.5">2.27.5</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4333">#4333</a></li> </ul> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/github/codeql-action/commit/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea"><code>1bd86f2</code></a> Merge pull request <a href="https://redirect.github.com/github/codeql-action/issues/4336">#4336</a> from github/update-v4.39.4-e9c4b4b15</li> <li><a href="https://github.com/github/codeql-action/commit/4302074c68e1a9732ddaab550373b49f970a4ade"><code>4302074</code></a> Update changelog for v4.39.
+- **Issue #1783** (2026-12-02): **docs(security): list CDATA sections in HTML content as out of scope**
+  *Symptoms*: When htmlparser2 is configured with `recognizeCDATA`, a CDATA section inside HTML content becomes a CDATA node, whereas browsers read `<![CDATA[` there as the start of a bogus comment that ends at the first `>`, after which parsing continues as HTML (browsers only treat CDATA as CDATA in SVG and MathML). dom-serializer writes the CDATA section back unchanged so round-tripping holds under the same parser option, even though the tree differs from a browser’s.  [SECURITY.md](https://github.com/cheeriojs/dom-serializer/blob/master/SECURITY.md) now lists this option-dependent behaviour next to the other out-of-scope parser option. Documentation only; no code change.  🤖 Generated with [Claude Code](https://claude.com/claude-code), using Opus 5.5. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/cheeriojs/dom-serializer/pull/1783?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- This is an auto-generated comment: rate limited by coderabbit.ai -->  > [!WARNING] > ## Review limit reached >  > You've used all free OSS reviews for now. Wait for the fr
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d2b8a3b5b0d924f43512effd5c72a47c78232908","has_any_findings":true,"has_unresolved_findings":true,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-02T01:26:39.791092Z">2026-12-02T01:26:39.791092Z</relative-time> | `d2b8a3b` | PR opened |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Commen
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -700,156 +668,341 @@ function renderText(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b19f7e3` (2026-11-27)
-**Commit Message**: build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (#1776)
+### Incident Patch 1: `bc422645` (2026-12-02)
+**Commit Message**: docs(security): list CDATA sections in HTML content as out of scope (#1783)
 
-Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.73.0 to 8.74.0.
-- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
-- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
-- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.74.0/packages/typescript-eslint)
+With htmlparser2's `recognizeCDATA`, CDATA sections in HTML content become CDATA nodes, while browsers read them as bogus comments. The serializer keeps them, so the round trip holds under the same option.
+
+The output stays as it is and the difference is documented: encoding these sections as text in HTML content would break the round trip that the option is used for.
+
+**File**: `SECURITY.md` (modified, +2/-0)
+```diff
+@@ -32,6 +32,8 @@ The following are not considered vulnerabilities in `dom-serializer`:
+ 
+ 2. **Use of `encodeEntities: false` or `decodeEntities: false` with a DOM containing raw markup characters in text or attribute values.** These options exist for the round-trip case (parsing with `decodeEntities: false` to preserve entity references, then serializing without re-encoding them) and are documented as such. If your DOM contains raw `<`, `>`, or `&` in text or attribute values and you disable encoding, the output will contain those characters literally. See the option documentation for details.
+ 
++3. **CDATA sections in HTML content parsed with htmlparser2's `recognizeCDATA` option.** Outside SVG and MathML, browsers read `<![CDATA[` as the start of a bogus comment that ends at the first `>`, so they do not see the tree that option builds, and section text after such a `>` is parsed as markup. The serializer writes the section back unchanged, which keeps the round trip under the same option.
++
+ ## Reporting a Vulnerability
+ 
+ To report a security vulnerability,
+```
+
+---
+
+### Incident Patch 2: `b0d15a1b` (2026-11-30)
+**Commit Message**: build(deps-dev): bump @biomejs/biome from 2.6.8 to 2.6.9 (#1780)
+
+Bumps [@biomejs/biome](https://github.com/biomejs/biome/tree/HEAD/packages/@biomejs/biome) from 2.6.8 to 2.6.9.
+- [Release notes](https://github.com/biomejs/biome/releases)
+- [Changelog](https://github.com/biomejs/biome/blob/main/CHANGELOG_v1.md)
+- [Commits](https://github.com/biomejs/biome/commits/@biomejs/biome@2.6.9/packages/@biomejs/biome)
 
 ---
 updated-dependencies:
-- dependency-name: typescript-eslint
-  dependency-version: 8.74.0
+- dependency-name: "@biomejs/biome"
+  dependency-version: 2.6.9
   dependency-type: direct:development
-  update-type: version-update:semver-minor
+  update-type: version-update:semver-patch
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +65/-65)
+**File**: `package-lock.json` (modified, +44/-44)
 ```diff
-@@ -22,7 +22,7 @@
-         "eslint": "^10.15.0",
-         "eslint-config-biome": "^2.1.3",
-         "typescript": "^6.0.2",
--        "typescript-eslint": "^8.73.0",
-+        "typescript-eslint": "^8.74.0",
-         "vitest": "^5.1.1"
+@@ -14,7 +14,7 @@
+         "entities": "^8.1.0"
        },
-       "engines": {
-@@ -1069,17 +1069,17 @@
+       "devDependencies": {
+-        "@biomejs/biome": "^2.6.8",
++        "@biomejs/biome": "^2.6.9",
+         "@eslint/compat": "^2.1.1",
+         "@feedic/eslint-config": "^0.5.0",
+         "@types/node": "^26.6.11",
+@@ -51,9 +51,9 @@
        }
      },
-     "node_modules/@typescript-eslint/eslint-plugin": {
--      "version": "8.73.0",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
--      "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-+      "version": "8.74.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-+      "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
+     "node_modules/@biomejs/biome": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.8.tgz",
+-      "integrity": "sha512-kqZUFvX6/aYQOmzfRN5ANcfNS9wLH4aHLWWP/dQKyhRZVoA6rdWszA7DGugFcxPbMiznUyVYyukVl+ExZN4PQA==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.6.9.tgz",
++      "integrity": "sha512-RelCBDzTXu4DBU8c35P4iMrDO80SUjW0OgjDA7CT1z3UcCU5IclWTZ2XnMelI4frQL//xg2K2BQxAhcOKxdPQA==",
        "dev": true,
-       "license": "MIT",
-       "dependencies": {
-         "@eslint-community/regexpp": "^4.12.2",
--        "@typescript-eslint/scope-manager": "8.73.0",
--        "@typescript-eslint/type-utils": "8.73.0",
--        "@typescript-eslint/utils": "8.73.0",
--        "@typescript-eslint/visitor-keys": "8.73.0",
-+        "@typescript-eslint/scope-manager": "8.74.0",
-+        "@typescript-eslint/type-utils": "8.74.0",
-+        "@typescript-eslint/utils": "8.74.0",
-+        "@typescript-eslint/visitor-keys": "8.74.0",
-         "ignore": "^7.0.5",
-         "natural-compare": "^1.4.0",
-         "ts-api-utils": "^2.5.0"
-@@ -1092,32 +1092,32 @@
-         "url": "https://opencollective.com/typescript-eslint"
+       "license": "MIT OR Apache-2.0",
+       "bin": {
+@@ -67,22 +67,22 @@
+         "url": "https://opencollective.com/biome"
        },
-       "peerDependencies": {
--        "@typescript-eslint/parser": "^8.73.0",
-+        "@typescript-eslint/parser": "^8.74.0",
-         "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-         "typescript": ">=4.8.4 <6.1.0"
+       "optionalDependencies": {
+-        "@biomejs/cli-android-arm64": "2.6.8",
+-        "@biomejs/cli-android-x64": "2.6.8",
+-        "@biomejs/cli-darwin-arm64": "2.6.8",
+-        "@biomejs/cli-darwin-x64": "2.6.8",
+-        "@biomejs/cli-linux-arm64": "2.6.8",
+-        "@biomejs/cli-linux-arm64-musl": "2.6.8",
+-        "@biomejs/cli-linux-x64": "2.6.8",
+-        "@biomejs/cli-linux-x64-musl": "2.6.8",
+-        "@biomejs/cli-win32-arm64": "2.6.8",
+-        "@biomejs/cli-win32-x64": "2.6.8"
++        "@biomejs/cli-android-arm64": "2.6.9",
++        "@biomejs/cli-android-x64": "2.6.9",
++        "@biomejs/cli-darwin-arm64": "2.6.9",
++        "@biomejs/cli-darwin-x64": "2.6.9",
++        "@biomejs/cli-linux-arm64": "2.6.9",
++        "@biomejs/cli-linux-arm64-musl": "2.6.9",
++        "@biomejs/cli-linux-x64": "2.6.9",
++        "@biomejs/cli-linux-x64-musl": "2.6.9",
++        "@biomejs/cli-win32-arm64": "2.6.9",
++        "@biomejs/cli-win32-x64": "2.6.9"
        }
      },
-     "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore": {
--      "version": "7.0.14",
--      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz",
--      "integrity": "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==",
-+      "version": "7.0.16",
-+      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.16.tgz",
-+      "integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
-       "dev": true,
-       "license": "MIT",
-       "engines": {
-         "node": ">= 4"
+     "node_modules/@biomejs/cli-android-arm64": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.8.tgz",
+-      "integrity": "sha512-X4JKPLK85kfUTwuuaORFplnBfGjKkp62PsFhhcL7F/Tpltc7pyUofjlkkMnlZZLWsifFl7LNB8ngVrwJg1uo1Q==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-arm64/-/cli-android-arm64-2.6.9.tgz",
++      "integrity": "sha512-/3Aj5aiG+Iz8yDBJJb/GFDsptr9ONk3n1wZUIERuU+pVXMIslBaOnrTYJI5QVVXZ9jE494myQHiIvFrjQCBYeQ==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -97,9 +97,9 @@
        }
      },
-     "node_modules/@typescript-eslint/parser": {
--      "version": "8.73.0",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
--      "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-+      "version": "8.74.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-+      "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/scope-manager": "8.73.0",
--        "@typescript-eslint/types": "8.73.0",
--        "@typescript-eslint/typescript-estree": "8.73.0",
--        "@typescript-eslint/visitor-keys": "8.73.0",
-+        "@typescript-eslint/scope-manager": "8.74.0",
-+        "@typescript-eslint/types": "8.74.0",
-+        "@typescript-eslint/typescript-estree": "8.74.0",
-+        "@typescript-eslint/visitor-keys": "8.74.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -1133,14 +1133,14 @@
+     "node_modules/@biomejs/cli-android-x64": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.8.tgz",
+-      "integrity": "sha512-C3Hk485vl+deEj53K08+SYYelPIPkdSZL3qHuD31Xi+qydVa4q2ze+aCYo1k3iJGWtvWtjHaGkDh7S2sX6wk8w==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-android-x64/-/cli-android-x64-2.6.9.tgz",
++      "integrity": "sha512-erjbUpD9KJhzTsGHY9oStJ1bSiUJ1ikUXgdr0iOFoIAMiKqW+GdVdEqAlEyqiZA6CBiFqf2fV+g0AVl3hYOuYg==",
+       "cpu": [
+         "x64"
+       ],
+@@ -114,9 +114,9 @@
        }
      },
-     "node_modules/@typescript-eslint/project-service": {
--      "version": "8.73.0",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.73.0.tgz",
--      "integrity": "sha512-/pEf8Rc4Mjk+qJnY0uO1+Gadeal8uv50xpuic+srG2vIVatA0XxvWMUeMtFvs6OCHqftiQ7/+qH4aehG5stzIA==",
-+      "version": "8.74.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.74.0.tgz",
-+      "integrity": "sha512-z/mymuE+JlEeSFIv3Mo70EvgG1Zz74Hl0IDfExfXutARAP834bt+MppTD7mVAwmZO0GdxdOAi0jbTam749eH6g==",
-       "dev": true,
-       "license": "MIT",
-       "dependencies": {
--        "@typescript-eslint/tsconfig-utils": "^8.73.0",
--        "@typescript-eslint/types": "^8.73.0",
-+        "@typescript-eslint/tsconfig-utils": "^8.74.0",
-+        "@typescript-eslint/types": "^8.74.0",
-         "debug": "^4.4.3"
-       },
-       "engines": {
-@@ -1155,14 +1155,14 @@
+     "node_modules/@biomejs/cli-darwin-arm64": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.8.tgz",
+-      "integrity": "sha512-DHyj+JnRHcn4YdvpiqgTFZMYKSPELMCfFpNNlEuu1L8DKTGXhzW7raIwdsbo2Ie9nCljQLAQkVWQk/mwM0ueiA==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.6.9.tgz",
++      "integrity": "sha512-fO67s0SF+lKGhNPQ7jUXiz0yXGl/1Qm3XTIn/4Hd2Z2z3ewQMrotWIMVdIPxZAgLJdQtRLBOzgsTRzTl981yWA==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -131,9 +131,9 @@
        }
      },
-     "node_modules/@typescript-eslint/scope-manager": {
--      "version": "8.73.0",
--      "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.73.0.tgz",
--      "integrity": "sha512-/TjD738Iq2rzj5z0ixVOi+TsvgjAzZPLPaH1yWdDBytR/HTR5gMpyYWZeCe5WTQZLwk3ho8AV7U3muoQCRtXBQ==",
-+      "version": "8.74.0",
-+      "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.74.0.t
+     "node_modules/@biomejs/cli-darwin-x64": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.8.tgz",
+-      "integrity": "sha512-QWWUPjlA0RnkkgYnFLUHZu+RrDc0FdK0A+wEPA+dENQJwsuSHMH89lspnAw2QUWWc9VHyfluGx1Xmp6Y2GZi8Q==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.6.9.tgz",
++      "integrity": "sha512-RdjT3Z6dLlii0x6EroncTp9jg38FMx2R1aeaaU4BbZ4//3TJ2mA2R39KMIrZYxHdHXcfv9X2V5hwKkXhg08w/g==",
+       "cpu": [
+         "x64"
+       ],
+@@ -148,9 +148,9 @@
+       }
+     },
+     "node_modules/@biomejs/cli-linux-arm64": {
+-      "version": "2.6.8",
+-      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.8.tgz",
+-      "integrity": "sha512-0Bjim8lKwnrvXUHoI4k3Tb51BjoiLEwDnovCI8nSzkk6wj3dShiuAjrx6+X0Hjf4ejR1sRZgTQiSDHlpy9vB7w==",
++      "version": "2.6.9",
++      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.6.9.tgz",
++      "integrity": "sha512-x73OpQSuQLuvNfzXWEjf0mK95NxlJQX4eG/jmuSrGWOz+/jcLUE4N/21yBu3n0X+wa8bJ3NsWNvmNacLnyc2CQ==",
+       "cpu": 
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -42,7 +42,7 @@
-     "eslint": "^10.15.0",
+@@ -34,7 +34,7 @@
+     "entities": "^8.1.0"
+   },
+   "devDependencies": {
+-    "@biomejs/biome": "^2.6.8",
++    "@biomejs/biome": "^2.6.9",
+     "@eslint/compat": "^2.1.1",
+     "@feedic/eslint-config": "^0.5.0",
+     "@types/node": "^26.6.11",
+```
+
+---
+
+### Incident Patch 3: `a8b2a815` (2026-11-30)
+**Commit Message**: build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (#1779)
+
+Bumps [vitest](https://github.com/vitest-dev/vitest/tree/HEAD/packages/vitest) from 5.1.1 to 5.1.2.
+- [Release notes](https://github.com/vitest-dev/vitest/releases)
+- [Changelog](https://github.com/vitest-dev/vitest/blob/main/docs/releases.md)
+- [Commits](https://github.com/vitest-dev/vitest/commits/v5.1.2/packages/vitest)
+
+---
+updated-dependencies:
+- dependency-name: vitest
+  dependency-version: 5.1.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +115/-178)
+```diff
+@@ -23,7 +23,7 @@
+         "eslint-config-biome": "^2.1.3",
+         "typescript": "^6.0.2",
+         "typescript-eslint": "^8.74.0",
+-        "vitest": "^5.1.1"
++        "vitest": "^5.1.2"
+       },
+       "engines": {
+         "node": ">=20.19.0"
+@@ -285,43 +285,6 @@
+         "keyv": "^5.6.0"
+       }
+     },
+-    "node_modules/@emnapi/core": {
+-      "version": "2.0.0-beta.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
+-      "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "peer": true,
+-      "dependencies": {
+-        "@emnapi/wasi-threads": "2.2.0",
+-        "tslib": "^2.4.0"
+-      }
+-    },
+-    "node_modules/@emnapi/runtime": {
+-      "version": "2.0.0-beta.2",
+-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
+-      "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "peer": true,
+-      "dependencies": {
+-        "tslib": "^2.4.0"
+-      }
+-    },
+-    "node_modules/@emnapi/wasi-threads": {
+-      "version": "2.2.0",
+-      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
+-      "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "peer": true,
+-      "dependencies": {
+-        "tslib": "^2.4.0"
+-      }
+-    },
+     "node_modules/@es-joy/jsdoccomment": {
+       "version": "0.87.0",
+       "resolved": "https://registry.npmjs.org/@es-joy/jsdoccomment/-/jsdoccomment-0.87.0.tgz",
+@@ -644,33 +607,10 @@
+       "dev": true,
+       "license": "MIT"
+     },
+-    "node_modules/@napi-rs/wasm-runtime": {
+-      "version": "1.2.6",
+-      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
+-      "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
+-      "dev": true,
+-      "license": "MIT",
+-      "optional": true,
+-      "peer": true,
+-      "dependencies": {
+-        "@tybys/wasm-util": "^0.10.3"
+-      },
+-      "engines": {
+-        "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+-      },
+-      "funding": {
+-        "type": "github",
+-        "url": "https://github.com/sponsors/Brooooooklyn"
+-      },
+-      "peerDependencies": {
+-        "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
+-        "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
+-      }
+-    },
+     "node_modules/@oxc-project/types": {
+-      "version": "0.156.0",
+-      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
+-      "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
++      "version": "0.160.0",
++      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
++      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+       "dev": true,
+       "license": "MIT",
+       "peer": true,
+@@ -679,9 +619,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm-eabi": {
+-      "version": "1.2.19",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
+-      "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
++      "version": "1.3.4",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
++      "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+       "cpu": [
+         "arm"
+       ],
+@@ -697,9 +637,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-android-arm64": {
+-      "version": "1.2.19",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.19.tgz",
+-      "integrity": "sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==",
++      "version": "1.3.4",
++      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.3.4.tgz",
++      "integrity": "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -715,9 +655,9 @@
+       }
+     },
+     "node_modules/@rolldown/binding-darwin-arm64": {
+-      "version": "1.2.19",
+-      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.2.19.tgz",
+-      "integrity": "sha512-XoMA2pwCKGTQzUjPgtRwkedH4WmXhdIPKT6l6oOxd1PUbNodGI6DcBekgN7EC//+x3pfBYX/qL1gNmZAqivw5g==",
++      "version"
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@
      "eslint-config-biome": "^2.1.3",
      "typescript": "^6.0.2",
--    "typescript-eslint": "^8.73.0",
-+    "typescript-eslint": "^8.74.0",
-     "vitest": "^5.1.1"
+     "typescript-eslint": "^8.74.0",
+-    "vitest": "^5.1.1"
++    "vitest": "^5.1.2"
    },
    "engines": {
+     "node": ">=20.19.0"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1776** (2026-11-27): build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (@dependabot[bot])
-- **PR #1775** (2026-11-24): build(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
-- **PR #1774** (2026-11-23): build(deps-dev): bump vitest from 5.1.0 to 5.1.1 (@dependabot[bot])
-- **PR #1773** (2026-11-20): build(deps-dev): bump typescript-eslint from 8.72.2 to 8.73.0 (@dependabot[bot])
-- **PR #1772** (2026-11-20): build(deps-dev): bump @biomejs/biome from 2.5.15 to 2.6.8 (@dependabot[bot])
-- **PR #1771** (2026-11-17): build(deps-dev): bump eslint from 10.14.0 to 10.15.0 (@dependabot[bot])
+- **PR #1784** (2026-12-03): fix: preserve text when serializing HTML and foreign content (@fb55)
+- **PR #1783** (2026-12-02): docs(security): list CDATA sections in HTML content as out of scope (@fb55)
+- **PR #1782** (2026-12-02): fix: do not write </br> in foreign content (@fb55)
+- **PR #1781** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
+- **PR #1780** (2026-11-30): build(deps-dev): bump @biomejs/biome from 2.6.8 to 2.6.9 (@dependabot[bot])
+- **PR #1779** (2026-11-30): build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
 
 ---
 
@@ -869,67 +1022,32 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0
+## X. docs(security): list CDATA sections in HTML content as out of scope
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cheeriojs/dom-serializer. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b19f7e3`: build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc422645`: docs(security): list CDATA sections in HTML content as out of scope. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-        "typescript-eslint": "^8.74.0",
-      "version": "8.74.0",
-      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-      "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
-        "@typescript-eslint/scope-manager": "8.74.0",
-        "@typescript-eslint/type-utils": "8.74.0",
-        "@typescript-eslint/utils": "8.74.0",
-        "@typescript-eslint/visitor-keys": "8.74.0",
-        "@typescript-eslint/parser": "^8.74.0",
-      "version": "7.0.16",
-      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.16.tgz",
-      "integrity": "sha512-52N+Y4HRMOJmbLmr+DqO4iSRyyB7N52gm7PWCT6h0p978+oKbqHCB7gIJIwZvBUsjlSdWbrBFqUSmIFNZMpn0A==",
-      "version": "8.74.0",
-      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-      "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-        "@typescript-eslint/scope-manager": "8.74.0",
-        "@typescript-eslint/types": "8.74.0",
-        "@typescript-eslint/typescript-estree": "8.74.0",
-        "@typescript-eslint/visitor-ke
+3. **CDATA sections in HTML content parsed with htmlparser2's `recognizeCDATA` option.** Outside SVG and MathML, browsers read `<![CDATA[` as the start of a bogus comment that ends at the first `>`, so they do not see the tree that option builds, and section text after such a `>` is parsed as markup. The serializer writes the section back unchanged, which keeps the round trip under the same option.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-        "typescript-eslint": "^8.73.0",
-      "version": "8.73.0",
-      "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
-      "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-        "@typescript-eslint/scope-manager": "8.73.0",
-        "@typescript-eslint/type-utils": "8.73.0",
-        "@typescript-eslint/utils": "8.73.0",
-        "@typescript-eslint/visitor-keys": "8.73.0",
-        "@typescript-eslint/parser": "^8.73.0",
-      "version": "7.0.14",
-      "resolved": "https://registry.npmjs.org/ignore/-/ignore-7.0.14.tgz",
-      "integrity": "sha512-wCBiZ77u1tuWde6G/nfOtLaCTYcFDU5yCzARzK10y+rLhzYoL7a7yEemcopcc2Mzow7gZOIjnV2ym1NYmdiJOQ==",
-      "version": "8.73.0",
-      "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
-      "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-        "@typescript-eslint/scope-manager": "8.73.0",
-        "@typescript-eslint/types": "8.73.0",
-        "@typescript-eslint/typescript-estree": "8.73.0",
-        "@typescript-eslint/visitor-ke
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b19f7e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc422645` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

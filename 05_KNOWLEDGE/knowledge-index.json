@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:01:56.469Z",
+  "last_updated": "2026-12-03T03:12:49.163Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29422,
+  "total_items": 29426,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "17b2ba24",
-      "content_hash": "358c4e41a276b5ebb410ee5c895e7e35841a6a698193feb689ab3d9412f004a9",
+      "source_version": "967b2d84",
+      "content_hash": "ac966f901535f38fd92048f1262d3438dd8736b5f31ea5c658f647b46aff4961",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:54:39.383Z"
+      "persisted_at": "2026-12-03T03:12:35.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "17b2ba24",
-      "content_hash": "3e5c24fd90653e384f88bc1071cab1f46158aafdf9685c3fa5321e64f41ec996",
+      "source_version": "967b2d84",
+      "content_hash": "6d491c813f7feb6adcfeaa01077f6b790a2fb7597d7d43144ec51ecbaa4e940a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:54:39.633Z"
+      "persisted_at": "2026-12-03T03:12:36.289Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113817,10 +113817,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "d90220d8",
-      "content_hash": "b83c3e40b97da8b694d5bda2c86219d56a80abf77e38d2988afa02a2324e7b15",
+      "source_version": "4517b22a",
+      "content_hash": "bf972ae077e04b4da452fbc45b09f50eff6b7aad0772284652df805955331e61",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:36:30.967Z"
+      "persisted_at": "2026-12-03T03:12:38.033Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113829,10 +113829,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "d90220d8",
-      "content_hash": "7adecf6b3176fa9e13e3ec6c2aefb9731c7a5d38325ae324d146536d0015bfef",
+      "source_version": "4517b22a",
+      "content_hash": "a76f55405f3776380181d3f0fe1ca09188b151d28093b150272c4f99b7bb7cf5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:36:31.220Z"
+      "persisted_at": "2026-12-03T03:12:38.330Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113890,9 +113890,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "810dc99d56f729eed8965ee60ca49003ebd1837fb51ee5fb7b7140a0f0ff3a3f",
+      "content_hash": "4b769abafc346c27db3a4bace05262f0cafd0ca55cc85c2ea5106b9d33842af4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:36:37.698Z"
+      "persisted_at": "2026-12-03T03:12:48.851Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113902,9 +113902,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "651fb7bd239fdc37bcfb46626057327b27032bbc4e1b727ae6d6aaa77f4f44bc",
+      "content_hash": "00624c88581ae3cc787a7689da38c4599910c25a02286996275aa55c591b5ac6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:36:37.977Z"
+      "persisted_at": "2026-12-03T03:12:49.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb8ffbc760e9311db1119f25b99e3210a09bb01fc058a79b45326fe88f54446e",
+      "content_hash": "834aa7ede02b46997d826ef6d7420a8567938c90f6daf31b0e98403c32fe3529",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:26:36.214Z"
+      "persisted_at": "2026-12-03T03:12:46.714Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -216743,13 +216743,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "17b2ba24",
-      "content_hash": "a255c3bfe19b8f3b9546932ee4b89832ec153dee25836e1729e836991427effe",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "967b2d84",
+      "content_hash": "67e8079dcb9f87b11931accd3be637377cc6a7282aaeb392af4709e43b90f5f3",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216924,7 +216924,7 @@
         {
           "number": 11870,
           "title": "Log the CUDA MSM cutoff at startup in cuda builds",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216932,7 +216932,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:54:38.422Z",
+      "verified_at": "2026-12-03T03:12:34.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221982,9 +221982,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "825d45046ff0d701bdddeb27c461bc5adde596841f1672db0e920ceb5ccfd139",
+      "content_hash": "9e04d2439599bcc72cf932a4cdd2fa8413dae24190f2c92ce0f266294391abbd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:26:36.471Z"
+      "persisted_at": "2026-12-03T03:12:47.032Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -264822,8 +264822,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "d90220d8",
-      "content_hash": "0bb1e55b0b3cb99e6c8e1549754180d6721f1a9b5121df1983ba9641c1cfdbcc",
+      "source_version": "4517b22a",
+      "content_hash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -264861,6 +264861,11 @@
           "number": 11444,
           "title": "Empirical Invariant Guard in publish-apt-brew-pkg.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11899,
+          "title": "Check in CI that no schema property has a null default",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264868,7 +264873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:36:29.984Z",
+      "verified_at": "2026-12-03T03:12:36.993Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269435,8 +269440,8 @@
       "slug": "cheeriojs-dom-serializer",
       "platform": "github",
       "source_url": "https://github.com/cheeriojs/dom-serializer",
-      "source_version": "dbc3d929",
-      "content_hash": "0920831538f07956f1b943e5d2db3455f51a232a3ce7ced852ce443cc7782a6c",
+      "source_version": "b3d9f9c8",
+      "content_hash": "7a475b0127fe5746eb8230ee4ed525740c12e1d5f2ff439d43fa1b508c96de48",
       "dossier_path": "07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cheeriojs-dom-serializer-learnings.md",
       "promoted_rules": [
@@ -269454,6 +269459,11 @@
           "number": 10268,
           "title": "build(deps): bump github/codeql-action from 4.39.3 to 4.39.4",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11898,
+          "title": "docs(security): list CDATA sections in HTML content as out of scope",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269461,7 +269471,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T17:51:56.626Z",
+      "verified_at": "2026-12-03T03:12:27.186Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269477,10 +269487,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-cheeriojs-dom-serializer-technical-construction-intelligence-cheeriojs-dom-seria.md",
       "title": "Technical Construction Intelligence: cheeriojs/dom-serializer Core Invariants",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "c64fe929",
-      "content_hash": "3fc7efd3af34712a6aa3d7c32e8a4353a44be25efef7204ad07cc3a34e7ca6ed",
+      "source_version": "b3d9f9c8",
+      "content_hash": "a615844cb62ab2b7d0be54444ac430ef39ad6c17a189846293822ec4e8711d32",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:31:05.597Z"
+      "persisted_at": "2026-12-03T03:12:28.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer",
@@ -269489,10 +269499,10 @@
       "relative_path": "08_VERIFICATION/cheeriojs-dom-serializer-verification-protocol-empirical-defect-shield-for-cheer.md",
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs/dom-serializer",
       "repository": "cheeriojs/dom-serializer",
-      "source_version": "c64fe929",
-      "content_hash": "ba5047c40a45d73a237c88c1b1004531a082323ce8766589cc4091d349b21162",
+      "source_version": "b3d9f9c8",
+      "content_hash": "df125ba726c48d4cd97c62c8413ac3ab762911ac357fcaf490a03c8d802dfd99",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:31:05.814Z"
+      "persisted_at": "2026-12-03T03:12:28.521Z"
     },
     "learn-github-superhighfives-pika": {
       "learning_id": "learn-github-superhighfives-pika",
@@ -269611,9 +269621,9 @@
       "title": "Technical Construction Intelligence: cheeriojs-dom-serializer-learnings Core Invariants",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "e1659c1c78496ef8703eae18868e0a6368706b3026715bc69b0404a654c66e59",
+      "content_hash": "2952e8f6f6fd213eacd2d696ed105552407dd24cd0dc53807803fb8012f82424",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:32:21.768Z"
+      "persisted_at": "2026-12-03T03:12:45.024Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cheeriojs-dom-serializer-learn",
@@ -269623,9 +269633,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cheeriojs-dom-serializer-learnings",
       "repository": "cheeriojs-dom-serializer-learnings",
       "source_version": "HEAD",
-      "content_hash": "a88d0e600d0df5b7724839a14851fb562a26bb54944726c817c25dffa7e57a22",
+      "content_hash": "d801db51e5304684f5ab3d97a57b4c10f8411ff8cd1c1248864508fbdcba62b2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:32:22.032Z"
+      "persisted_at": "2026-12-03T03:12:45.322Z"
     },
     "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-superhighfives-pika-learnings-core-invariants",
@@ -405702,26 +405712,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11870,
       "title": "Log the CUDA MSM cutoff at startup in cuda builds",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "17b2ba24",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "967b2d84",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T00:54:38.422Z"
+      "verified_at": "2026-12-03T03:12:34.879Z"
     },
     "candidate_directive-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds": {
       "item_id": "candidate_directive-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EMEV-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BWOY-log-the-cuda-msm-cutoff-at-startup-in-cuda-builds.md",
       "title": "Log the CUDA MSM cutoff at startup in cuda builds",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "04563ddd26b5e25e1ed804c95474bd3c9e73794bbbe09c92b4b17ac2c88a2e10",
+      "content_hash": "2a905a5ee09f888824de766e939bfe4900ec7e85141a143bbe6da8cf84a15e10",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:54:54.973Z"
+      "persisted_at": "2026-12-03T03:12:46.408Z"
     },
     "rule-11871": {
       "learning_id": "rule-11871",
@@ -406821,6 +406831,58 @@
       "content_hash": "7db884340ae7a948db61d9a4ff5466b9ffb87e72e1102401a8221f1884e3538b",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T03:01:54.587Z"
+    },
+    "rule-11898": {
+      "learning_id": "rule-11898",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11898,
+      "title": "docs(security): list CDATA sections in HTML content as out of scope",
+      "source_url": "https://github.com/cheeriojs/dom-serializer",
+      "source_version": "b3d9f9c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:12:27.186Z"
+    },
+    "candidate_directive-docs-security-list-cdata-sections-in-html-content-as-out-of-scope": {
+      "item_id": "candidate_directive-docs-security-list-cdata-sections-in-html-content-as-out-of-scope",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BVDQ-docs-security-list-cdata-sections-in-html-content-as-out-of-scope.md",
+      "title": "docs(security): list CDATA sections in HTML content as out of scope",
+      "repository": "cheeriojs-dom-serializer-learnings",
+      "source_version": "HEAD",
+      "content_hash": "196e7e5932057f11e94cf43a79c5f094e02b69f41c05d1b0c8a44d9abba3612c",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-03T03:12:44.703Z"
+    },
+    "rule-11899": {
+      "learning_id": "rule-11899",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11899,
+      "title": "Check in CI that no schema property has a null default",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "4517b22a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:12:36.993Z"
+    },
+    "candidate_directive-check-in-ci-that-no-schema-property-has-a-null-default": {
+      "item_id": "candidate_directive-check-in-ci-that-no-schema-property-has-a-null-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BYCE-check-in-ci-that-no-schema-property-has-a-null-default.md",
+      "title": "Check in CI that no schema property has a null default",
+      "repository": "meilisearch-meilisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2982dc2ce446ff99f21a22f70c02c5e84253c84791369f9762940ae91f95c881",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T03:12:48.548Z"
     }
   },
   "ai-builder-brain": {

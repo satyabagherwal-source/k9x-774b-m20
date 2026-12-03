@@ -15531,3 +15531,6 @@
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T02:52:10.635Z` | `apache-shardingsphere` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E43BA3BD` [Domain H] | Yes (`19f12d44...`) |
 | `CYCLE-20261203-XOXD` | `2026-12-03T03:01:43.153Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11896` | Yes (`efb82863...`) |
 | `CYCLE-20261203-XS3I` | `2026-12-03T03:01:47.262Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11897` | Yes (`29130d33...`) |
+| `CYCLE-20261203-BI4X` | `2026-12-03T03:12:27.537Z` | `cheeriojs/dom-serializer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11898` | Yes (`7a475b01...`) |
+| `CYCLE-20261203-BO2Q` | `2026-12-03T03:12:35.234Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11870` | Yes (`67e8079d...`) |
+| `CYCLE-20261203-BPPB` | `2026-12-03T03:12:37.343Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11899` | Yes (`2ca2e461...`) |

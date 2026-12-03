@@ -15564,3 +15564,6 @@ Every entry in this ledger must capture:
 | `learn-dom-h-e43ba3bd` | `project://apache-shardingsphere` | `d601720d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md` | 2026-12-03T02:52:10.635Z |
 | `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `aa884e8c` | Multi-dimensional audit evidence | 2026-12-03T03:01:43.158Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `6e7c5c23` | Multi-dimensional audit evidence | 2026-12-03T03:01:47.267Z |
+| `learn-github-cheeriojs-dom-serializer` | `https://github.com/cheeriojs/dom-serializer` | `b3d9f9c8` | Multi-dimensional audit evidence | 2026-12-03T03:12:27.543Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `967b2d84` | Multi-dimensional audit evidence | 2026-12-03T03:12:35.239Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `4517b22a` | Multi-dimensional audit evidence | 2026-12-03T03:12:37.348Z |
