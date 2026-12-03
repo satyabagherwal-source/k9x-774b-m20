@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T06:33:43.060Z",
+  "last_updated": "2026-12-03T06:43:54.186Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "12608d4d81be902542b76e49e58f408c3015ef0e720093b2dc21f5de7ae64cd0",
-      "verified_at": "2026-12-02T04:23:59.851Z",
+      "content_hash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
+      "verified_at": "2026-12-03T06:43:47.978Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:23:59.851Z"
+      "last_updated": "2026-12-03T06:43:47.978Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -14721,14 +14721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sozercan-kaset",
-      "content_hash": "3d761cdcaee4c8f626b35ba1ac21ebd2890dba404f7eadcb5707317ad3a3c98b",
-      "verified_at": "2026-11-28T10:10:47.668Z",
+      "content_hash": "3d637718e2a66c41ebf0414bbd3aa14591d590b4fcfbbe62a31ecfe51eb1eca4",
+      "verified_at": "2026-12-03T06:43:54.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T10:10:47.668Z"
+      "last_updated": "2026-12-03T06:43:54.185Z"
     },
     "digitalbazaar/pyld": {
       "repository": "digitalbazaar/pyld",

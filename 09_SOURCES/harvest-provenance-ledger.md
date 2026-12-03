@@ -15608,3 +15608,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `f1f6673e` | Multi-dimensional audit evidence | 2026-12-03T06:33:41.572Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `c102900d` | Multi-dimensional audit evidence | 2026-12-03T06:33:43.048Z |
 | `learn-dom-d-a9c40460` | `project://beclab-olares` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/beclab-olares-learnings.md` | 2026-12-03T06:34:15.392Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `0e7e4ab1` | Multi-dimensional audit evidence | 2026-12-03T06:43:47.971Z |
+| `learn-github-sozercan-kaset` | `https://github.com/sozercan/kaset` | `5e0b1e1b` | Multi-dimensional audit evidence | 2026-12-03T06:43:54.177Z |

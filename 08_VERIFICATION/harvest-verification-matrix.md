@@ -15575,3 +15575,5 @@
 | `CYCLE-20261203-IAIP` | `2026-12-03T06:33:41.569Z` | `beclab/Olares` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/beclab-olares-learnings.md` | Yes (`b9036789...`) |
 | `CYCLE-20261203-IBNP` | `2026-12-03T06:33:43.045Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11929` | Yes (`ac480fe2...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T06:34:15.392Z` | `beclab-olares` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A9C40460` [Domain D] | Yes (`2a848ecd...`) |
+| `CYCLE-20261203-VAF2` | `2026-12-03T06:43:47.966Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md` | Yes (`4836342a...`) |
+| `CYCLE-20261203-VF7G` | `2026-12-03T06:43:54.172Z` | `sozercan/kaset` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11930` | Yes (`3d637718...`) |

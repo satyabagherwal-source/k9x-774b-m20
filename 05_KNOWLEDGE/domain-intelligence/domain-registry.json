@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T06:34:20.776Z",
-  "total_records": 3207,
+  "last_updated": "2026-12-03T06:44:01.912Z",
+  "total_records": 3209,
   "domains": {
     "A": {
       "total": 31,
@@ -1413,7 +1413,7 @@
       ]
     },
     "G": {
-      "total": 529,
+      "total": 531,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1943,7 +1943,9 @@
         "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-core-invariants",
         "domain_intelligence-architecture-intelligence-scrapy-plugins-scrapy-zyte-api-learnings-core-invarian",
         "domain_intelligence-architecture-intelligence-rdflib-rdflib-core-invariants",
-        "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants",
+        "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants"
       ]
     },
     "H": {
@@ -14328,8 +14330,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "dfbe3925217cd1e44df5583973bcc5c6010c2c189e15ed2c632f973ee108e886",
-      "created_at": "2026-12-02T04:24:00.345Z"
+      "content_hash": "59376e223dc653795f13658a24bc62cacb2504b2402e504a8b7c6c5ac258591f",
+      "created_at": "2026-12-03T06:43:48.253Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14346,8 +14348,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "adff41324591167a102525de2e0a94a85c6ff89276fc89cf847cbce4647ed3cb",
-      "created_at": "2026-12-02T04:24:21.220Z"
+      "content_hash": "7fa0c8b1462b32be2f3966152ac50770174de412a86559055a6d319dd6c84ae8",
+      "created_at": "2026-12-03T06:43:59.846Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -15998,8 +16000,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "adb0625e9836fd214e30e79cc220931fbaaab75b130485bda40c98694556d1e6",
-      "created_at": "2026-12-03T06:14:59.202Z"
+      "content_hash": "ceab91f666a91b56db5dbc0f78ccb18f2ab7335ac8295c8fe7a789bea1fdb118",
+      "created_at": "2026-12-03T06:44:01.912Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -55187,6 +55189,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T06:34:15.351Z"
+    },
+    "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: sozercan/kaset Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-architecture-intelligence-sozercan-kaset-core-invariants.md",
+      "repository": "sozercan/kaset",
+      "content_hash": "3bbd7a834aaea9777cd59e2e8cf9afac95d5e222bc8d660a12a22f67aa33665f",
+      "created_at": "2026-12-03T06:43:54.716Z"
+    },
+    "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: sozercan-kaset-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-learnings-architecture-intelligence-sozercan-kaset-learnings-core.md",
+      "repository": "sozercan-kaset-learnings",
+      "content_hash": "8cd4b27e155b77b496b8d3773ebae57d8e2219279d4d5f88a232830fe6141d87",
+      "created_at": "2026-12-03T06:44:00.687Z"
     }
   }
 }

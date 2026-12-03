@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T06:34:21.017Z",
+  "last_updated": "2026-12-03T06:44:02.325Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-03T06:14:58.321Z",
+      "processed_at": "2026-12-03T06:44:01.138Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1238,9 +1238,9 @@
       "staged_for_review": 1
     },
     "domcyrus-rustnet-learnings.md": {
-      "processed_at": "2026-12-02T04:24:19.493Z",
+      "processed_at": "2026-12-03T06:43:58.918Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "jestjs-jest-learnings.md": {
       "processed_at": "2026-11-12T21:31:22.990Z",
@@ -3218,7 +3218,7 @@
       "staged_for_review": 1
     },
     "sozercan-kaset-learnings.md": {
-      "processed_at": "2026-11-28T10:11:05.164Z",
+      "processed_at": "2026-12-03T06:44:00.107Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7185,
+  "total_dossiers_evaluated": 7188,
   "total_canonical_promoted": 688,
-  "total_staged_for_review": 5422
+  "total_staged_for_review": 5424
 }

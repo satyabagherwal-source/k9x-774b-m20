@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T06:34:20.776Z",
+  "last_updated": "2026-12-03T06:44:02.132Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29510,
+  "total_items": 29515,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227040,8 +227040,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "73d99fe2",
-      "content_hash": "12608d4d81be902542b76e49e58f408c3015ef0e720093b2dc21f5de7ae64cd0",
+      "source_version": "0e7e4ab1",
+      "content_hash": "4836342aba86c2d7688bee17de1f60a9e986510fb6d11153cadc75abb86443db",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -227111,7 +227111,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:23:59.584Z",
+      "verified_at": "2026-12-03T06:43:47.691Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227153,10 +227153,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "73d99fe2",
-      "content_hash": "dfbe3925217cd1e44df5583973bcc5c6010c2c189e15ed2c632f973ee108e886",
+      "source_version": "0e7e4ab1",
+      "content_hash": "59376e223dc653795f13658a24bc62cacb2504b2402e504a8b7c6c5ac258591f",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T04:24:00.345Z"
+      "persisted_at": "2026-12-03T06:43:48.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -227281,9 +227281,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "adff41324591167a102525de2e0a94a85c6ff89276fc89cf847cbce4647ed3cb",
+      "content_hash": "7fa0c8b1462b32be2f3966152ac50770174de412a86559055a6d319dd6c84ae8",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T04:24:21.220Z"
+      "persisted_at": "2026-12-03T06:43:59.846Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -231986,9 +231986,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "adb0625e9836fd214e30e79cc220931fbaaab75b130485bda40c98694556d1e6",
+      "content_hash": "ceab91f666a91b56db5dbc0f78ccb18f2ab7335ac8295c8fe7a789bea1fdb118",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:14:59.202Z"
+      "persisted_at": "2026-12-03T06:44:01.912Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231998,9 +231998,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bd3446d549b4203f5212150b13a67780b660a0314971d41bc1fd394f38fbbed",
+      "content_hash": "40dedc40437e7c422e0078950cf9a58f33c522f05ec9eaee3340202cc95518c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T06:14:59.458Z"
+      "persisted_at": "2026-12-03T06:44:02.132Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -271151,8 +271151,8 @@
       "slug": "sozercan-kaset",
       "platform": "github",
       "source_url": "https://github.com/sozercan/kaset",
-      "source_version": "59e95c8a",
-      "content_hash": "3d761cdcaee4c8f626b35ba1ac21ebd2890dba404f7eadcb5707317ad3a3c98b",
+      "source_version": "5e0b1e1b",
+      "content_hash": "3d637718e2a66c41ebf0414bbd3aa14591d590b4fcfbbe62a31ecfe51eb1eca4",
       "dossier_path": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sozercan-kaset-learnings.md",
       "promoted_rules": [
@@ -271175,6 +271175,11 @@
           "number": 11088,
           "title": "route bare Space to play/pause and stop hidden WebView swallowing ⌘←/",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11930,
+          "title": "give UI test launch flags values so the app opens a window",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271182,7 +271187,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T10:10:47.192Z",
+      "verified_at": "2026-12-03T06:43:53.894Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271236,10 +271241,10 @@
       "relative_path": "08_VERIFICATION/sozercan-kaset-verification-protocol-empirical-defect-shield-for-sozercan-kaset.md",
       "title": "Verification Protocol: Empirical Defect Shield for sozercan/kaset",
       "repository": "sozercan/kaset",
-      "source_version": "49c8bb52",
-      "content_hash": "7cf79338b345c6454d93dfd6320c44601eefd8dbc99a643b14dada5d51104f1e",
+      "source_version": "5e0b1e1b",
+      "content_hash": "833c2c869185bba28eb82514337f19fa96470f51950c9f70ab6b4102b6974941",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T06:44:06.036Z"
+      "persisted_at": "2026-12-03T06:43:54.946Z"
     },
     "rule-8808": {
       "learning_id": "rule-8808",
@@ -271335,9 +271340,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sozercan-kaset-learnings",
       "repository": "sozercan-kaset-learnings",
       "source_version": "HEAD",
-      "content_hash": "bce179a6e02210ff26129127c6cb4f9fc9efde1f6c6d5959b2500f15f7936a67",
+      "content_hash": "755f5dd84eb2bd242875d5285f8ba5a2dea4514658d2dedafc37af90d6154dca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T10:11:06.154Z"
+      "persisted_at": "2026-12-03T06:44:00.906Z"
     },
     "learn-github-urllib3-urllib3": {
       "learning_id": "learn-github-urllib3-urllib3",
@@ -355240,13 +355245,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6QVU-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VKZD-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "339475ec0a6991f83725a6e2fbdb820d0493e0272b3fe13d8256a19c7828aa20",
+      "content_hash": "d2993971dad0f8adcaa6b8fcd0a3cbb93bb7cbf06f29998d2a8044f102a84c88",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:24:42.906Z"
+      "persisted_at": "2026-12-03T06:44:01.658Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -408099,6 +408104,68 @@
       "content_hash": "4eb74cb2cc5a46cdc224cd7e2a907d77102dee3754f086f8cbe0132d0166cf94",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T06:34:18.526Z"
+    },
+    "rule-11930": {
+      "learning_id": "rule-11930",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11930,
+      "title": "give UI test launch flags values so the app opens a window",
+      "source_url": "https://github.com/sozercan/kaset",
+      "source_version": "5e0b1e1b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T06:43:53.894Z"
+    },
+    "candidate_directive-give-ui-test-launch-flags-values-so-the-app-opens-a-window": {
+      "item_id": "candidate_directive-give-ui-test-launch-flags-values-so-the-app-opens-a-window",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VFF9-give-ui-test-launch-flags-values-so-the-app-opens-a-window.md",
+      "title": "give UI test launch flags values so the app opens a window",
+      "repository": "sozercan/kaset",
+      "source_version": "5e0b1e1b",
+      "content_hash": "c36f094d38519f73e44c1685dc58122194279b62b4e6aaa1ab89783e8b881e1f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T06:43:54.457Z"
+    },
+    "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-architecture-intelligence-sozercan-kaset-core-invariants.md",
+      "title": "Architecture Intelligence: sozercan/kaset Core Invariants",
+      "repository": "sozercan/kaset",
+      "source_version": "5e0b1e1b",
+      "content_hash": "3bbd7a834aaea9777cd59e2e8cf9afac95d5e222bc8d660a12a22f67aa33665f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T06:43:54.716Z"
+    },
+    "candidate_directive-tests-give-ui-test-launch-flags-values-so-the-app-opens-a-window": {
+      "item_id": "candidate_directive-tests-give-ui-test-launch-flags-values-so-the-app-opens-a-window",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VK1P-tests-give-ui-test-launch-flags-values-so-the-app-opens-a-window.md",
+      "title": "tests): give UI test launch flags values so the app opens a window",
+      "repository": "sozercan-kaset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57756185205328943f2dac87c4515200d76eaf29a3d34e50de352f09be27f5d9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T06:44:00.448Z"
+    },
+    "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sozercan-kaset-learnings-architecture-intelligence-sozercan-kaset-learnings-core.md",
+      "title": "Architecture Intelligence: sozercan-kaset-learnings Core Invariants",
+      "repository": "sozercan-kaset-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8cd4b27e155b77b496b8d3773ebae57d8e2219279d4d5f88a232830fe6141d87",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T06:44:00.687Z"
     }
   },
   "ai-builder-brain": {
