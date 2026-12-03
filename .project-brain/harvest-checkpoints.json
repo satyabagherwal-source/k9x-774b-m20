@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:32:49.844Z",
+  "last_updated": "2026-12-03T21:42:54.612Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
-      "verified_at": "2026-12-03T00:40:24.188Z",
+      "content_hash": "01cbe76b693d50f7a3d8879d7907680148426c4c5ea518ea60d4ac0479aec6ea",
+      "verified_at": "2026-12-03T21:42:54.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:40:24.188Z"
+      "last_updated": "2026-12-03T21:42:54.611Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -17136,14 +17136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "content_hash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
-      "verified_at": "2026-11-29T00:55:49.403Z",
+      "content_hash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
+      "verified_at": "2026-12-03T21:42:38.473Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:55:49.403Z"
+      "last_updated": "2026-12-03T21:42:38.473Z"
     },
     "openbmb/MiniCPM-OCR-1.0": {
       "repository": "openbmb/MiniCPM-OCR-1.0",

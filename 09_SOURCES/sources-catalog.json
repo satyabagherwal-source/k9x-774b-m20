@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "85526b5a",
+    "sourceVersion": "f77eea91",
     "license": "MIT",
-    "contentHash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
-    "lastHarvestedAt": "2026-12-03T00:40:24.180Z",
+    "contentHash": "01cbe76b693d50f7a3d8879d7907680148426c4c5ea518ea60d4ac0479aec6ea",
+    "lastHarvestedAt": "2026-12-03T21:42:54.603Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -11405,8 +11405,8 @@
     "sourceUrl": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
     "sourceVersion": "hf-prithivmlmods-gender-classifier-mini",
     "license": "Open-Source",
-    "contentHash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
-    "lastHarvestedAt": "2026-11-29T00:55:49.396Z",
+    "contentHash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
+    "lastHarvestedAt": "2026-12-03T21:42:38.465Z",
     "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini"
   },
   "hf-openbmb-minicpm-ocr-1.0": {

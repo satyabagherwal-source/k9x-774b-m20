@@ -15869,3 +15869,5 @@ Every entry in this ledger must capture:
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `ccb1c859` | Multi-dimensional audit evidence | 2026-12-03T21:22:38.107Z |
 | `learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8` | `https://huggingface.co/tencent/Hy-SimulMT-30B-A3B-FP8` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-03T21:32:29.915Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `e6dd82ba` | Multi-dimensional audit evidence | 2026-12-03T21:32:49.833Z |
+| `learn-huggingface-prithivmlmods-gender-classifier-mini` | `https://huggingface.co/prithivMLmods/Gender-Classifier-Mini` | `hf-prithiv` | Multi-dimensional audit evidence | 2026-12-03T21:42:38.465Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `f77eea91` | Multi-dimensional audit evidence | 2026-12-03T21:42:54.603Z |

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
   "source_version": "hf-prithivmlmods-gender-classifier-mini",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T00:55:49.621Z",
+  "timestamp": "2026-12-03T21:42:38.723Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-prithivmlmods-gender-classifier-mini",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prithivMLmods/Gender-Classifier-Mini](https://huggingface.co/prithivMLmods/Gender-Classifier-Mini) (Revision: `hf-prithiv`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T00:55:49.621Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:42:38.723Z`  
 > **Learning ID**: `learn-huggingface-prithivmlmods-gender-classifier-mini`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/prithivMLmods/Gender-Classifier-Mini](https://huggingface.co/prithivMLmods/Gender-Classifier-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:55:48.711Z  
+> **Harvest Timestamp**: 2026-12-03T21:42:37.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 256858 downloads | 23 likes
+- **Stars / Engagement**: 10632 downloads | 6 likes
 
 ---
 

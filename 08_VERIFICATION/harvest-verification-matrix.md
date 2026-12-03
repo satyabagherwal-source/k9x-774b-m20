@@ -15836,3 +15836,5 @@
 | `CYCLE-20261203-9H92` | `2026-12-03T21:22:38.102Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12108` | Yes (`a3b1686f...`) |
 | `CYCLE-20261203-M5W6` | `2026-12-03T21:32:29.910Z` | `tencent/Hy-SimulMT-30B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-simulmt-30b-a3b-fp8-learnings.md` | Yes (`0611f4c0...`) |
 | `CYCLE-20261203-ML9G` | `2026-12-03T21:32:49.828Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12109` | Yes (`3ef40b97...`) |
+| `CYCLE-20261203-Z7GB` | `2026-12-03T21:42:38.459Z` | `prithivMLmods/Gender-Classifier-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md` | Yes (`71636571...`) |
+| `CYCLE-20261203-ZJWL` | `2026-12-03T21:42:54.597Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12110` | Yes (`01cbe76b...`) |

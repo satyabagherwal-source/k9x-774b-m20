@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T21:32:57.585Z",
+  "last_updated": "2026-12-03T21:43:01.356Z",
   "total_verified_learnings": 9205,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30007,
+  "total_items": 30009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "36abc04d63824f7a762f47ede63a1b19caf9b0614d48722654e2cfb450bbe102",
+      "content_hash": "c282c7f11453e1a56019e83fb5c09da009b39d88dd9bda0353aceec61d049aee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:00:55.920Z"
+      "persisted_at": "2026-12-03T21:43:00.905Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec0e9ecd0d9a101abe20ce73d8ada0c497da020409fe14502d7ad0dc533d69a4",
+      "content_hash": "0a4dc9fd2ca1423e7cea5c91c21f13587be532d3bd80b36694e68469336b476c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:00:56.154Z"
+      "persisted_at": "2026-12-03T21:43:01.151Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ded3dc22d533d6a91470e07820e3e6e315916512e32943add847bc1f19eb336",
+      "content_hash": "a820dbea0c78ab2cd1ff521da11b041b588c0fc6903129e083739cc4f7355e80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:00:56.361Z"
+      "persisted_at": "2026-12-03T21:43:01.356Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "85526b5a",
-      "content_hash": "aced89a74eb1c303bff91623f14ac294eca96f2d2edf95270c5ea05db1c786c5",
+      "source_version": "f77eea91",
+      "content_hash": "0c1502608effa7b060c3fa7bf38d1434ae5ce15cb0af6474dfc005602c9b8c04",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:40:24.695Z"
+      "persisted_at": "2026-12-03T21:42:55.129Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "85526b5a",
-      "content_hash": "573b781ca7986fa656717ca5da70eeb4afdd1f4ed9b193eb55e09c3ece141ee5",
+      "source_version": "f77eea91",
+      "content_hash": "9c4aa6820304ea04b5b77c9c05b687ee785e25074f0401cb1a49e8863008cbb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:40:24.917Z"
+      "persisted_at": "2026-12-03T21:42:55.362Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -114718,9 +114718,9 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "67383999c80742d1a04acb5e0e2a449a0cd67c618afb1d173eb7ea4e9d6baa0e",
+      "content_hash": "c1da44f7c9a148c9d8765c23d2916a8fecb371e174419d68277f5ff892380cf6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:56:12.499Z"
+      "persisted_at": "2026-12-03T21:42:58.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -245152,8 +245152,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "85526b5a",
-      "content_hash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
+      "source_version": "f77eea91",
+      "content_hash": "01cbe76b693d50f7a3d8879d7907680148426c4c5ea518ea60d4ac0479aec6ea",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -245231,6 +245231,11 @@
           "number": 11868,
           "title": "Keep row order and bounded memory in ordered COPY of a UNION ALL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12110,
+          "title": "Skip the 64-worker concurrent radix sink test on 32-bit builds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245238,7 +245243,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:40:23.898Z",
+      "verified_at": "2026-12-03T21:42:54.294Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245329,9 +245334,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8570d0534cfee874cf414dafe1d50009120e184a7b4daacd739ea0ec7afd7694",
+      "content_hash": "9aa9a60e993fe13b4a54d2e512a4cd568fb9ab96b808829cf67c66f1f18c7de0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:40:29.897Z"
+      "persisted_at": "2026-12-03T21:42:59.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -245341,9 +245346,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c228372446f9da225dff41e25f074d88ef3929b81c102a8620c2e94b9c7daf4f",
+      "content_hash": "8c222700bad1df3abe516f1eb61cd7d29e55614fd548fd54ea722f3313fca986",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:40:30.117Z"
+      "persisted_at": "2026-12-03T21:42:59.721Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -295268,7 +295273,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/prithivMLmods/Gender-Classifier-Mini",
       "source_version": "hf-prithivmlmods-gender-classifier-mini",
-      "content_hash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
+      "content_hash": "7163657148df410967955147ed1226b866d365e918c5fbd4e029d3855e9eabc3",
       "dossier_path": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-prithivmlmods-gender-classifier-mini-learnings.md",
       "promoted_rules": [],
@@ -295277,7 +295282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:55:49.135Z",
+      "verified_at": "2026-12-03T21:42:38.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295294,9 +295299,9 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
       "source_version": "hf-prithivmlmods-gender-classifier-mini",
-      "content_hash": "446a84eada19f51a5ecf70fe74e74235b6732f6fab4f394053e2bd7f1de8566d",
+      "content_hash": "1d1871aacb085d1d0448b68968c2bd80301adda2a5981d9accfbd20630252d1a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:55:49.622Z"
+      "persisted_at": "2026-12-03T21:42:38.724Z"
     },
     "rule-9135": {
       "learning_id": "rule-9135",
@@ -409557,13 +409562,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MLMB-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZOL3-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "b361740af629234ba8007d7b3cce9fc30f0a0e04d6dff406b52059cb3a0ddeb6",
+      "content_hash": "f636887df4e671bd8364845d9cc005ec4e8467f2044dcb9cc05d332d0fe82e90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:00:55.671Z"
+      "persisted_at": "2026-12-03T21:43:00.666Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -415430,6 +415435,32 @@
       "content_hash": "ce9e7a7b7abd8ccf8b6ccb353182ccc0c7d01df92844b0008a4fda8784793fde",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T21:32:55.428Z"
+    },
+    "rule-12110": {
+      "learning_id": "rule-12110",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12110,
+      "title": "Skip the 64-worker concurrent radix sink test on 32-bit builds",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "f77eea91",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T21:42:54.294Z"
+    },
+    "candidate_directive-skip-the-64-worker-concurrent-radix-sink-test-on-32-bit-builds": {
+      "item_id": "candidate_directive-skip-the-64-worker-concurrent-radix-sink-test-on-32-bit-builds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZNHM-skip-the-64-worker-concurrent-radix-sink-test-on-32-bit-builds.md",
+      "title": "Skip the 64-worker concurrent radix sink test on 32-bit builds",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "175361d196e717afd44b25b0699a26f6b1143119b1aabc9677af5cb497391b66",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T21:42:59.246Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:32:57.313Z",
+  "last_updated": "2026-12-03T21:43:00.905Z",
   "total_records": 3265,
   "domains": {
     "A": {
@@ -9035,8 +9035,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "36abc04d63824f7a762f47ede63a1b19caf9b0614d48722654e2cfb450bbe102",
-      "created_at": "2026-12-03T15:00:55.920Z"
+      "content_hash": "c282c7f11453e1a56019e83fb5c09da009b39d88dd9bda0353aceec61d049aee",
+      "created_at": "2026-12-03T21:43:00.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -9161,8 +9161,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "aced89a74eb1c303bff91623f14ac294eca96f2d2edf95270c5ea05db1c786c5",
-      "created_at": "2026-12-03T00:40:24.695Z"
+      "content_hash": "0c1502608effa7b060c3fa7bf38d1434ae5ce15cb0af6474dfc005602c9b8c04",
+      "created_at": "2026-12-03T21:42:55.129Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -10613,8 +10613,8 @@
       "title": "Research & Knowledge Intelligence: prithivMLmods/Gender-Classifier-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-research-knowledge-intelligence-prithivm.md",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "content_hash": "446a84eada19f51a5ecf70fe74e74235b6732f6fab4f394053e2bd7f1de8566d",
-      "created_at": "2026-11-29T00:55:49.622Z"
+      "content_hash": "1d1871aacb085d1d0448b68968c2bd80301adda2a5981d9accfbd20630252d1a",
+      "created_at": "2026-12-03T21:42:38.724Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-core-invariants",
@@ -10691,8 +10691,8 @@
       "title": "Research & Knowledge Intelligence: hf-prithivmlmods-gender-classifier-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prithivmlmods-gender-classifier-mini-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-prithivmlmods-gender-classifier-mini-learnings",
-      "content_hash": "67383999c80742d1a04acb5e0e2a449a0cd67c618afb1d173eb7ea4e9d6baa0e",
-      "created_at": "2026-11-29T00:56:12.499Z"
+      "content_hash": "c1da44f7c9a148c9d8765c23d2916a8fecb371e174419d68277f5ff892380cf6",
+      "created_at": "2026-12-03T21:42:58.611Z"
     },
     "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-laurent22-joplin-learnings-core-invariants",
@@ -19438,8 +19438,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "8570d0534cfee874cf414dafe1d50009120e184a7b4daacd739ea0ec7afd7694",
-      "created_at": "2026-12-03T00:40:29.897Z"
+      "content_hash": "9aa9a60e993fe13b4a54d2e512a4cd568fb9ab96b808829cf67c66f1f18c7de0",
+      "created_at": "2026-12-03T21:42:59.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",

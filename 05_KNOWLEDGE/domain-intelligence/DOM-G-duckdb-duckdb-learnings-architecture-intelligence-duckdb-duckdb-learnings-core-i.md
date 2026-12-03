@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:40:29.505Z",
+  "timestamp": "2026-12-03T21:42:59.093Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:40:29.505Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:42:59.093Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `85526b5a`  
+> **Source Version**: `f77eea91`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:40:22.828Z  
+> **Timestamp**: 2026-12-03T21:42:53.189Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:40:22.822Z  
+> **Harvest Timestamp**: 2026-12-03T21:42:53.184Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43641 stars
+- **Stars / Engagement**: 43687 stars
 
 ---
 
@@ -1976,14 +1976,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29714** (2026-12-02): **Print FLOAT and DOUBLE using unrounded scaling**
-  *Symptoms*: Casting `FLOAT`/`DOUBLE` to `VARCHAR` used `duckdb_fmt::format("{}")`, i.e. fmt 6.1.2's Grisu with its bignum fallback. This replaces it with a port of the "unrounded scaling" algorithm by Russ Cox ([blog post](https://research.swtch.com/fp), [proof](https://research.swtch.com/fp-proof)), which is also what Go 1.27 uses for `strconv`. It needs only 2-3 64x64-bit multiplications per value and a 696-entry table of 128-bit powers of ten. The code lives in `third_party/fpfmt/fpfmt.hpp` (a port of [rsc/fpfmt](https://github.com/rsc/fpfmt), BSD-3 licensed), and the layout of the output is kept identical to what fmt produced: fixed notation for decimal exponents in [-4, 16), `1e+20`-style exponents otherwise, and a trailing `.0` for integral values.  This makes the casts about 2x faster (median of 5 runs, 10M values):  | benchmark | threads | fmt | uscale | |---|---|---|---| | `cast_double_string` (`i*0.8`) | 1 | 0.765s | 0.383s | | | 32 | 0.0296s | 0.0149s | | `cast_double_string_full_precision` (17 digits) | 1 | 1.105s | 0.564s | | | 32 | 0.0475s | 0.0220s | | `cast_double_string_exponents` (1e-300..1e300) | 1 | 1.399s | 0.580s | | | 32 | 0.0523s | 0.0230s | | `cast_float_string` | 1 | 0.956s | 0.459s | | | 32 | 0.0366s | 0.0174s |  It also fixes a bug where fmt did not always print the shortest text that reads back as the same value. For `FLOAT` this happened when two candidates of the same length were exactly equally close, in which case fmt printed all digits of the exact value
+- **Issue #29794** (2026-12-03): **C API v2: let copy functions write in parallel**
+  *Symptoms*: Copy functions registered through the C API v2 never set `execution_mode`, so every `COPY ... TO` an extension implements ran its sink on a single thread. They now pick a mode the same way Parquet does: `BATCH_COPY_TO_FILE` when the insertion order is kept and the source has batch indexes, a parallel copy when `preserve_insertion_order` is off, and the regular copy otherwise.  <details> <summary>Details</summary>  ## Problem  `CopyFunction::execution_mode` defaults to `nullptr`, which the planner reads as `REGULAR_COPY_TO_FILE`. The C API v2 wiring sets up both the batch interface (`prepare_batch`/`flush_batch`) and the chunk sink, but because the execution mode was never set, `COPY TO` always took the regular path: one global lock around the sink, so effectively one thread prepared and flushed every chunk.  ## Solution  `CV2CopyToExecutionMode` returns: - `PARALLEL_COPY_TO_FILE` without `preserve_insertion_order`. Threads prepare their chunks concurrently, and `flush_lock` already serializes the flushes for a file. - `BATCH_COPY_TO_FILE` when the order is kept and batch indexes are available. Batches are prepared on any thread and flushed in order. - `REGULAR_COPY_TO_FILE` otherwise, as before.  In the parallel mode every sunk chunk becomes its own batch, so the batch size callback is not consulted there.  ## Testing  - New `V2 copy: COPY TO execution mode` C++ test. It checks the plan (`EXPLAIN (FORMAT json)`) for each mode with 4 threads, plus the row and callback counts. 
 
-- **Issue #29703** (2026-12-02): **Speed Up Grouping, DISTINCT And Joins On A List That Comes From UNNEST**
-  *Symptoms*: Hashing a list taken from the unnested structs of a table is very slow. Grouping by it takes 33 seconds in the example below, and grouping by the elements of that list takes half a second. The same applies to `DISTINCT` and to joins on the list.  A list vector can reference only a small part of its child vector. This happens to the list field of a struct after `UNNEST`. `ListLoopHash` hashes every entry of the child anyway, on every call. So the cost of hashing a row depends on the size of the child, not on the size of its own list.  With this change, `ListLoopHash` first counts the child entries that its rows reference. When the child has at least `STANDARD_VECTOR_SIZE` entries and the rows reference less than half of them, only those entries are hashed. Otherwise nothing changes. The hash of a list is the same as before.  **Example**  A table with 20 million elements, grouped by a list field of the unnested structs:  ```sql SET threads = 16; CREATE TABLE variants AS SELECT i AS id,        [{'sample': 's' || s, 'calls': [(hash(i * 1000 + s) % 2)::INTEGER, (hash(s * 20000 + i) % 2)::INTEGER]} FOR s IN range(1000)] AS genotypes FROM range(20000) r(i);  .timer on SELECT g.calls, count(*) AS n FROM (SELECT UNNEST(genotypes) AS g FROM variants) GROUP BY ALL ORDER BY n DESC, g.calls; ```  The result is the same before and after.  ``` ┌─────────┬─────────┐ │  calls  │    n    │ │ int32[] │  int64  │ ├─────────┼─────────┤ │ [0, 0]  │ 5005603 │ │ [0, 1]  │ 5000503 │ │ [1, 0]  │ 50005
-  **Post-Mortem & Fix Analysis**:
-  > Thanks!
-  > Would like to preemptively request backport to 2.0 if this is merged. 
+- **Issue #29784** (2026-12-03): **Push down query() with a constant argument to remote catalogs**
+  *Symptoms*:   `RemotePushdownOptimizer` runs before binding and treats `query()` as an opaque local table function, so `FROM query('SELECT ... FROM remote.t GROUP BY ...')` only pushes down the table scan and runs the aggregate locally.  **Change**  If the argument of `query()` folds to a constant string and the call resolves to the built-in `query()`, replace the call with the subquery that `QueryBindReplace` would produce, keeping the alias and column aliases. All other cases go to the binder as before and give the same errors.  **Tests**  `test/api/test_remote_pushdown_query_function.cpp` covers: - calls that are now pushed down - queries that mix local and remote tables - calls that must not be inlined: non-constant or parameterized arguments, invalid strings, `WITH ORDINALITY`, and a user-defined `query` macro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2000,579 +1997,156 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d24f8c83` (2026-12-02)
-**Commit Message**: Keep row order and bounded memory in ordered COPY of a UNION ALL (#29129)
+### Incident Patch 1: `ad0e1cd9` (2026-12-03)
+**Commit Message**: Skip the 64-worker concurrent radix sink test on 32-bit builds (#29770)
 
-An order-preserving COPY of a `UNION ALL` sinks one pipeline per branch,
-one after another. The batch writer stopped repartitioning once the
-first branch's threads finished, so every later branch stayed in memory
-until the end and the COPY ran out of memory. With one thread, the
-sequential writer flushed the next branch's full row groups before the
-previous branch's leftover rows, which wrote them out of order. This
-tracks finishing per pipeline, ends a branch's partial batch at the
-branch boundary, and has the sequential writer continue the previous
-branch's leftover rows.
+Skip `Concurrent aggregate sinks preserve results after partition
+growth` (`test/common/test_radix_ht_sink.cpp`) on 32-bit builds. Its
+precondition needs a memory limit above 2 GB, and on `Windows (32 Bit)`
+it crashes its test batch.
 
-**File**: `src/execution/operator/persistent/physical_batch_copy_to_file.cpp` (modified, +161/-315)
+<details><summary>Details</summary>
+
+The test (added in 44856a1475b) has 64 workers grow their aggregate hash
+tables under an `8GB` memory limit, and first asserts that the sink
+stays in memory (`REQUIRE_FALSE(global.external)`). Lowering only that
+limit on a 64-bit reldebug build:
+
+| memory limit | result |
+|---|---|
+| `8GB` (as committed) | passes |
+| `2GB` | fails `REQUIRE_FALSE(global.external)`: the sink goes external
+|
+| `1GB` | fails the same assertion |
+
+A 32-bit process can't use more than about 2 GB, so on 32-bit the test
+can't meet its own precondition. Capping its limit there would make it
+fail rather than test anything.
+
+On `Windows (32 Bit)` this shows up as a batch that aborts with exit
+code `3221226505` (`0xC0000409`, a fail-fast) on its last attempt. The
+tests after it never run, so the job fails with zero failed tests:
+
+```
+run_tests process exited with return c
+
+**File**: `test/common/test_radix_ht_sink.cpp` (modified, +4/-0)
 ```diff
-@@ -6,12 +6,10 @@
- #include "duckdb/common/types/batched_data_collection.hpp"
- #include "duckdb/common/vector_operations/vector_operations.hpp"
- #include "duckdb/execution/operator/persistent/batch_memory_manager.hpp"
--#include "duckdb/execution/operator/persistent/batch_task_manager.hpp"
- #include "duckdb/execution/operator/persistent/copy_batch_slicer.hpp"
- #include "duckdb/execution/operator/persistent/copy_output_lifecycle.hpp"
- #include "duckdb/execution/operator/persistent/physical_copy_to_file.hpp"
--#include "duckdb/parallel/base_pipeline_event.hpp"
--#include "duckdb/parallel/executor_task.hpp"
-+#include "duckdb/parallel/task_executor.hpp"
- #include "duckdb/storage/buffer_manager.hpp"
- #include "duckdb/storage/storage_info.hpp"
- #include "duckdb/logging/logger.hpp"
-@@ -57,14 +55,6 @@ OperatorPartitionInfo PhysicalBatchCopyToFile::RequiredPartitionInfo() const {
- //===--------------------------------------------------------------------===//
- // States
- //===--------------------------------------------------------------------===//
--class BatchCopyTask {
--public:
--	virtual ~BatchCopyTask() {
--	}
--
--	virtual void Execute(const PhysicalBatchCopyToFile &op, ClientContext &context, GlobalSinkState &gstate_p) = 0;
--};
--
- struct FixedRawBatchData {
- 	FixedRawBatchData(idx_t memory_usage_p, unique_ptr<ColumnDataCollection> collection_p)
- 	    : memory_usage(memory_usage_p), collection(std::move(collection_p)) {
-@@ -88,16 +78,17 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
- public:
- 	explicit FixedBatchCopyGlobalState(ClientContext &context_p, idx_t minimum_memory_per_thread)
- 	    : output_lifecycle(context_p), memory_manager(context_p, minimum_memory_per_thread), rows_copied(0),
--	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false), any_finished(false),
-+	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false),
- 	      minimum_memory_per_thread(minimum_memory_per_thread) {
- 	}
+@@ -900,6 +900,10 @@ TEST_CASE("Intermediate partition growth preserves the size-driven minimum", "[r
  
- 	//! Destroy after global_state so its handle closes before cleanup.
- 	CopyOutputLifecycle output_lifecycle;
- 	BatchMemoryManager memory_manager;
--	BatchTaskManager<BatchCopyTask> task_manager;
--	mutex lock;
--	mutex flush_lock;
-+	annotated_mutex lock;
-+	//! Serializes batch assembly without holding the state lock while copying or preparing.
-+	annotated_mutex repartition_lock;
-+	annotated_mutex flush_lock;
- 	atomic<bool> initialized {false};
- 	//! The total number of rows copied to the file
- 	atomic<idx_t> rows_copied;
-@@ -116,17 +107,15 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
- 	//! Files a rotating copy has written, in order (for RETURN_FILES and RETURN_STATS)
- 	vector<unique_ptr<CopyToFileInfo>> rotated_files;
- 	//! Unpartitioned batches
--	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches;
-+	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches DUCKDB_GUARDED_BY(lock);
- 	//! The prepared batch data by batch index - ready to flush
--	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data;
-+	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data DUCKDB_GUARDED_BY(lock);
- 	//! The index of the latest batch index that has been scheduled
- 	atomic<idx_t> scheduled_batch_index;
- 	//! The index of the latest batch index that has been flushed
- 	atomic<idx_t> flushed_batch_index;
- 	//! Whether or not any thread is flushing
- 	atomic<bool> any_flushing;
--	//! Whether or not any threads are finished
--	atomic<bool> any_finished;
- 	//! Minimum memory per thread
- 	idx_t minimum_memory_per_thread;
- 	//! Written file info (for RETURN_STATS)
-@@ -136,7 +125,7 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
- 		if (initialized.load(std::memory_order_acquire)) {
- 			return;
- 		}
--		lock_guard<mutex> guard(lock);
-+		annotated_lock_guard<annotated_mutex> guard(lock);
- 		if (initialized.load(std::memory_order_relaxed)) {
- 			return;
- 		}
-@@ -181,7 +170,7 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
- 	void AddBatchData(idx_t batch_index, unique_ptr<PreparedBatchData> new_batch, idx_t memory_usage,
- 	                  const CopyFunctionBatchAnalyzer &batch_analyzer) {
- 		// move the batch data to the set of prepared batch data
--		lock_guard<mutex> l(lock);
-+		annotated_lock_guard<annotated_mutex> l(lock);
- 		auto prepared_data = unique_ptr<FixedPreparedBatchData>(
- 		    new FixedPreparedBatchData {memory_usage, std::move(new_batch), batch_analyzer});
- 		auto entry = batch_data.insert(make_pair(batch_index, std::move(prepared_data)));
-@@ -198,8 +187,6 @@ class FixedBatchCopyGlobalState : public GlobalSinkState {
- 	}
- };
- 
--enum class FixedBatchCopyState : uint8_t { SINKING_DATA = 1, PROCESSING_TASKS = 2 };
--
- class FixedBatchCopyLocalState : public LocalSinkState {
- public:
- 	explicit FixedBatchCopyLocalState(unique_ptr<LocalFunctionData> local_state_p)
-@@ -218,8 +205,6 @@ class FixedBatchCopyLocalState : public LocalSinkState {
- 	idx_t local_memory_usage;
- 	//! The current batch index
- 	optional_idx batch_index;
--	//! Current task
--	Fixed
-```
-
-**File**: `src/execution/operator/persistent/physical_copy_to_file.cpp` (modified, +9/-1)
-```diff
-@@ -5035,7 +5035,15 @@ SinkResultType PhysicalCopyToFile::Sink(ExecutionContext &context, DataChunk &ch
- 	idx_t offset = 0;
- 	while (offset < chunk.size()) {
- 		if (!lstate.batch) {
--			lstate.batch = make_uniq<ColumnDataCollection>(context.client, expected_types);
-+			if (!parallel && !per_thread_output) {
-+				// a sequential copy sinks its pipelines (e.g. the children of a UNION ALL) one after another:
-+				// continue the leftover of the previous pipeline, so that its rows are written before this one's
-+				annotated_lock_guard<annotated_mutex> guard(gstate.last_batch_lock);
-+				lstate.batch = std::move(gstate.last_batch);
-+			}
-+			if (!lstate.batch) {
-+				lstate.batch = make_uniq<ColumnDataCollection>(context.client, expected_types);
-+			}
- 			lstate.batch->InitializeAppend(lstate.batch_append_state);
- 		}
- 		auto &slice = lstate.batch_slicer->Slice(chunk, offset, *lstate.batch);
-```
-
-**File**: `src/include/duckdb/execution/operator/persistent/physical_batch_copy_to_file.hpp` (modified, +1/-4)
-```diff
-@@ -93,11 +93,8 @@ class PhysicalBatchCopyToFile : public PhysicalOperator {
- 	void AddLocalBatch(ClientContext &context, GlobalSinkState &gstate, LocalSinkState &state) const;
- 	void AddRawBatchData(ClientContext &context, GlobalSinkState &gstate_p, idx_t batch_index,
- 	                     unique_ptr<FixedRawBatchData> collection) const;
--	void RepartitionBatches(ClientContext &context, GlobalSinkState &gstate_p, idx_t min_index,
--	                        bool final = false) const;
-+	void RepartitionBatches(ClientContext &context, GlobalSinkState &gstate_p, bool final = false) const;
- 	void FlushBatchData(ClientContext &context, GlobalSinkState &gstate_p) const;
--	bool ExecuteTask(ClientContext &context, GlobalSinkState &gstate_p) const;
--	void ExecuteTasks(ClientContext &context, GlobalSinkState &gstate_p) const;
- 	SinkFinalizeType FinalFlush(ClientContext &context, GlobalSinkState &gstate_p) const;
- 
- private:
-```
-
-**File**: `test/sql/copy/csv/batched_write/batch_csv_write.test_slow` (modified, +25/-0)
-```diff
-@@ -2,6 +2,31 @@
- # description: Batched copy to file
- # group: [batched_write]
- 
-+# Without a size target, a batch still has to become ready before it can be prepared.
-+statement ok
-+CREATE TABLE ready_input AS FROM range(10) t(i)
-+
-+foreach threads 1 4
-+
-+statement ok
-+SET threads={threads}
-+
-+foreach rows 0 10
-+
-+statement ok
-+COPY (FROM ready_input WHERE i < {rows}) TO '{TEST_DIR}/ready_{threads}_{rows}.csv' (FORMAT CSV, HEADER, PRESERVE_ORDER)
-+
-+query II
-+SELECT count(*) = {rows}, coalesce(bool_and(i = pos - 1), true)
-+FROM (SELECT i, row_number() OVER () AS pos
-+      FROM read_csv('{TEST_DIR}/ready_{threads}_{rows}.csv', header=true, columns={'i': 'BIGINT'}))
-+----
-+true	true
-+
-+endloop
-+
-+endloop
-+
- statement ok
- CREATE TABLE integers AS SELECT i, i // 5 AS j FROM range(1000000) t(i) ;
- 
-```
-
-**File**: `test/sql/copy/parquet/batched_write/batch_copy_union_flushes_each_branch.test_slow` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# name: test/sql/copy/parquet/batched_write/batch_copy_union_flushes_each_branch.test_slow
-+# description: An order-preserving COPY with FILE_SIZE_BYTES of a UNION ALL flushes the batches of a finished branch while the next one runs
-+# group: [batched_write]
-+
-+require parquet
-+
-+statement ok
-+COPY (SELECT i AS k, md5(i::VARCHAR) || md5((i + 1)::VARCHAR) || md5((i + 2)::VARCHAR) AS s FROM range(4000000) t(i))
-+TO '{TEST_DIR}/union_branches_source.parquet' (FORMAT parquet);
-+
-+# the whole source does not fit in memory and cannot spill, one branch does
-+statement ok
-+SET memory_limit='420MB';
-+
-+statement ok
-+SET temp_directory='';
-+
-+statement ok
-+CREATE VIEW src AS FROM '{TEST_DIR}/union_branches_source.parquet';
-+
-+# More workers than matching row groups makes some workers finish before the branch has drained.
-+foreach threads 4 16 32
-+
-+statement ok
-+SET threads={threads};
-+
-+statement ok
-+COPY (
-+	(SELECT * FROM src WHERE k < 500000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 500000 AND k < 1000000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 1000000 AND k < 1500000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 1500000 AND k < 2000000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 2000000 AND k < 2500000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 2500000 AND k < 3000000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 3000000 AND k < 3500000) UNION ALL
-+	(SELECT * FROM src WHERE k >= 3500000)
-+) TO '{TEST_DIR}/union_branches_{threads}' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '10GB');
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_branches_{threads}/*.parquet', file_row_number = true);
-+----
-+4000000	true
-+
-+endloop
-```
-
-**File**: `test/sql/copy/parquet/batched_write/batch_copy_union_partial_row_groups.test` (added, +111/-0)
-```diff
-@@ -0,0 +1,111 @@
-+# name: test/sql/copy/parquet/batched_write/batch_copy_union_partial_row_groups.test
-+# description: Order-preserving COPY packs partial batches across UNION branches and input files
-+# group: [batched_write]
-+
-+require parquet
-+
-+statement ok
-+SET threads=4;
-+
-+loop i 0 3
-+
-+statement ok
-+COPY (SELECT {i} * 256000 + j AS k FROM range(256000) t(j)) TO '{TEST_DIR}/union_partial_{i}.parquet' (FORMAT parquet, ROW_GROUP_SIZE 102400);
-+
-+endloop
-+
-+# Partial row groups are filled using rows from the next branch.
-+statement ok
-+COPY (
-+	FROM '{TEST_DIR}/union_partial_0.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_partial_1.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_partial_2.parquet'
-+) TO '{TEST_DIR}/union_partial' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB', ROW_GROUP_SIZE 102400);
-+
-+query I
-+SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/union_partial/*.parquet');
-+----
-+[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_partial/*.parquet', file_row_number = true);
-+----
-+768000	true
-+
-+# without FILE_SIZE_BYTES the rows keep their order too
-+statement ok
-+COPY (
-+	FROM '{TEST_DIR}/union_partial_0.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_partial_1.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_partial_2.parquet'
-+) TO '{TEST_DIR}/union_partial_single.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 102400);
-+
-+query I
-+SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/union_partial_single.parquet');
-+----
-+[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_partial_single.parquet', file_row_number = true);
-+----
-+768000	true
-+
-+# The same batch sizes in a single scan use the same packing policy.
-+statement ok
-+COPY (
-+	FROM read_parquet(['{TEST_DIR}/union_partial_0.parquet', '{TEST_DIR}/union_partial_1.parquet', '{TEST_DIR}/union_partial_2.parquet'])
-+) TO '{TEST_DIR}/scan_partial.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 102400);
-+
-+query I
-+SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/scan_partial.parquet');
-+----
-+[102400, 102400, 102400, 102400, 102400, 102400, 102400, 51200]
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/scan_partial.parquet', file_row_number = true);
-+----
-+768000	true
-+
-+# A tiny remainder must also wait for the following branch.
-+statement ok
-+COPY (FROM range(4097) t(k)) TO '{TEST_DIR}/tiny_tail.parquet' (FORMAT parquet, ROW_GROUP_SIZE 4096);
-+
-+statement ok
-+COPY (FROM range(4097, 8193) t(k)) TO '{TEST_DIR}/after_tiny_tail.parquet' (FORMAT parquet, ROW_GROUP_SIZE 4096);
-+
-+statement ok
-+COPY (
-+	FROM '{TEST_DIR}/tiny_tail.parquet' UNION ALL
-+	FROM '{TEST_DIR}/after_tiny_tail.parquet'
-+) TO '{TEST_DIR}/filled_tiny_tail.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 4096);
-+
-+query I
-+SELECT list(row_group_num_rows ORDER BY row_group_id) FROM parquet_metadata('{TEST_DIR}/filled_tiny_tail.parquet');
-+----
-+[4096, 4097]
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/filled_tiny_tail.parquet', file_row_number = true);
-+----
-+8193	true
-+
-+# branches smaller than a row group are still merged
-+loop i 0 4
-+
-+statement ok
-+COPY (SELECT {i} AS k) TO '{TEST_DIR}/union_small_{i}.parquet' (FORMAT parquet);
-+
-+endloop
-+
-+statement ok
-+COPY (
-+	FROM '{TEST_DIR}/union_small_0.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_small_1.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_small_2.parquet' UNION ALL
-+	FROM '{TEST_DIR}/union_small_3.parquet'
-+) TO '{TEST_DIR}/union_small' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB');
-+
-+query II
-+SELECT count(*), list(row_group_num_rows) FROM parquet_metadata('{TEST_DIR}/union_small/*.parquet');
-+----
-+1	[4]
-```
-
-**File**: `test/sql/copy/parquet/copy_rotation_union_order.test` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+# name: test/sql/copy/parquet/copy_rotation_union_order.test
-+# description: A sequential order-preserving COPY, with and without file rotation, writes the leftover rows of each UNION ALL child before the next child's rows
-+# group: [parquet]
-+
-+require parquet
-+
-+# one thread: the copy sinks the children one after another instead of using batch indexes
-+statement ok
-+SET threads=1;
-+
-+# each child leaves rows that do not fill a row group: 4596 = 2 * 2048 + 500 and 5896 = 2 * 2048 + 1800
-+statement ok
-+COPY (
-+	(SELECT i AS k FROM range(0, 4596) r(i) ORDER BY k) UNION ALL
-+	(SELECT i AS k FROM range(4596, 10492) r(i) ORDER BY k) UNION ALL
-+	(SELECT i AS k FROM range(10492, 15088) r(i) ORDER BY k)
-+) TO '{TEST_DIR}/rotation_union_order' (FORMAT parquet, PRESERVE_ORDER, FILE_SIZE_BYTES '1GB', ROW_GROUP_SIZE 2048);
-+
-+query II
-+SELECT count(*), count(DISTINCT k) FROM '{TEST_DIR}/rotation_union_order/*.parquet'
-+----
-+15088	15088
-+
-+query I
-+SELECT count(*) FROM (
-+	SELECT k, lag(k) OVER (PARTITION BY filename ORDER BY file_row_number) AS previous
-+	FROM read_parquet('{TEST_DIR}/rotation_union_order/*.parquet', filename = true, file_row_number = true))
-+WHERE k < previous
-+----
-+0
-+
-+# the same holds without rotation
-+statement ok
-+COPY (
-+	(SELECT i AS k FROM range(0, 4596) r(i) ORDER BY k) UNION ALL
-+	(SELECT i AS k FROM range(4596, 10492) r(i) ORDER BY k) UNION ALL
-+	(SELECT i AS k FROM range(10492, 15088) r(i) ORDER BY k)
-+) TO '{TEST_DIR}/union_order.parquet' (FORMAT parquet, PRESERVE_ORDER, ROW_GROUP_SIZE 2048);
-+
-+query II
-+SELECT count(*), bool_and(k = file_row_number) FROM read_parquet('{TEST_DIR}/union_order.parquet', file_row_number = true)
-+----
-+15088	true
+ #ifndef DUCKDB_NO_THREADS
+ TEST_CASE("Concurrent aggregate sinks preserve results after partition growth", "[radix_ht_sink]") {
++	// Growing 64 hash tables without going external needs a memory limit above 2GB, out of reach for 32-bit
++	if (sizeof(void *) != 8) {
++		return;
++	}
+ 	const idx_t worker_count = 64;
+ 	RadixSinkFixture fixture("8GB", true, LogicalType::BIGINT, worker_count, "count(*)");
+ 	auto &global = fixture.Global();
 ```
 
 ---
 
-### Incident Patch 2: `aaeea864` (2026-12-02)
-**Commit Message**: Fix segment pruning for shredded geometry columns (#29587)
+### Incident Patch 2: `f77eea91` (2026-12-03)
+**Commit Message**: Use static AES tables in mbedtls to avoid a data race on lazy table init (#29705)
 
-Fix #29554
+Use static AES tables in the bundled mbedtls, so concurrent encryption
+no longer races on its lazy table initialization.
 
-A pushed-down geometry predicate could skip an entire segment after
-checkpointing. On the reported multipolygon table, `WHERE
-ST_Dimension(g) >= 0` returned 27,120 rows while an aggregate `FILTER`
-counted all 150,000. [DuckDB issue
-#29554](https://github.com/duckdb/duckdb/issues/29554)
+<details><summary>Details</summary>
 
-`GeoColumnData::CheckZonemap` now delegates WKB checks to the backing
-column. For other encodings, it allows direct `IS NULL` and `IS NOT
-NULL` checks to use the outer validity bitmap. Computed predicates
-evaluate the logical geometries when the physical segment statistics
-cannot answer the filter.
+`mbedtls_aes_setkey_enc` generates the AES lookup tables the first time
+a key is set, behind a plain global flag:
 
-### Verification
-
-- Added a core-only, two-row regression that failed before the fix, and
-a profiling regression that checks direct NULL pruning still skips rows.
-- The original query returned all 150,000 rows after the fix. All 56
-row-ID comparisons matched their materialized references, including
-cases with uncommitted deletes and inserts.
-- The formatter and all 52 geometry and nested-pruning tests passed
-locally. The optional encryption configuration stopped at startup
-because the local build lacked a write-capable `httpfs` crypt
-
-**File**: `src/include/duckdb/storage/table/geo_column_data.hpp` (modified, +2/-0)
-```diff
-@@ -34,6 +34,8 @@ class GeoColumnData final : public ColumnData {
- 	                        idx_t end_row) override;
- 	void InitializeScan(ColumnScanState &state) override;
- 	void InitializeScanWithOffset(ColumnScanState &state, idx_t row_idx) override;
-+	FilterPropagateResult CheckZonemap(ColumnScanState &state, const ScanFilter &filter,
-+	                                   optional_idx &checked_end) override;
- 
- 	idx_t Scan(TransactionData transaction, idx_t vector_index, ColumnScanState &state, Vector &result,
- 	           idx_t scan_count) override;
+```c
+if (aes_init_done == 0) {
+    aes_gen_tables();
+    aes_init_done = 1;
+}
 ```
 
-**File**: `src/storage/table/geo_column_data.cpp` (modified, +9/-0)
-```diff
-@@ -58,6 +58,15 @@ void GeoColumnData::InitializeScanWithOffset(ColumnScanState &state, idx_t row_i
- 	return base_column->InitializeScanWithOffset(state, row_idx);
- }
- 
-+FilterPropagateResult GeoColumnData::CheckZonemap(ColumnScanState &state, const ScanFilter &filter,
-+                                                  optional_idx &checked_end) {
-+	// Only the outer validity of an encoded geometry describes the logical rows.
-+	if (storage_type != GeometryStorageType::WKB && !IsDirectNullCheckFilter(filter.filter)) {
-+		return FilterPropagateResult::NO_PRUNING_POSSIBLE;
-+	}
-+	return base_column->CheckZonemap(state, filter, checked_end);
-+}
-+
- idx_t GeoColumnData::Scan(TransactionData transaction, idx_t vector_index, ColumnScanState &state, Vector &result,
-                           idx_t target_count) {
- 	// Not a shredded column, so just emit the binary format immediately
+There is no synchronization, so two threads that set a key at the same
+time both write the tables while the other may already be reading them.
+Parquet encryption sets keys from several threads at once (e.g.
+`PrepareBatchTask` in a batch `COPY ... TO`), and the Thread Sanitizer
+job reports this race intermittently on unrelated PRs (seen on
+`fix_nested_prepare_rebind` and
+`hjiang/approx-partition-stats-for-zonemap-bound`, in the batch with the
+`test/sql/copy/parquet/encryption/*` tests):
+
+```
+SUMMARY: ThreadSanitizer: data race third_party/mbedtls/library/aes.cpp:650:9 in mbedtls_aes_setkey_enc
+  Location is global 'aes_init_done' of size 1
 ```
 
-**File**: `test/sql/optimizer/nested_null_segment_pruning.test` (modified, +39/-1)
+Defining `MBEDTLS_AES_ROM_TABLES` compiles the tables in as `static
+const` data (mbedtls's own option for th
+
+**File**: `third_party/mbedtls/include/mbedtls/mbedtls_config.h` (modified, +2/-0)
 ```diff
-@@ -1,5 +1,5 @@
- # name: test/sql/optimizer/nested_null_segment_pruning.test
--# description: Segment pruning for IS NULL on STRUCT/LIST/ARRAY columns
-+# description: Segment pruning for direct NULL checks on nested and geometry columns
- # group: [optimizer]
+@@ -3,6 +3,8 @@
+ // that break if mbedtls features are changed
  
- require json
-@@ -51,3 +51,41 @@ SELECT query.total_rows_scanned
- FROM '{TEST_DIR}/nested_null_profile.json'
- ----
- 54944
-+
-+# Put all-NULL validity segments and a non-NULL tail in the same shredded geometry row group.
-+statement ok
-+ATTACH '{TEST_DIR}/geo_validity_segments.db' AS geo_db (ROW_GROUP_SIZE 262144, BLOCK_SIZE 16384, STORAGE_VERSION 'v1.5.0')
-+
-+statement ok
-+SET geometry_minimum_shredding_size = 0
-+
-+statement ok
-+SET force_compression = 'uncompressed'
-+
-+statement ok
-+CREATE TABLE geo_db.geoms AS
-+SELECT (CASE WHEN i >= 131072 THEN 'MULTIPOINT (1 2, 3 4)' END)::GEOMETRY('OGC:CRS84') AS g
-+FROM range(135168) r(i)
-+
-+statement ok
-+CHECKPOINT geo_db
-+
-+statement ok
-+SET enable_profiling = 'json'
-+
-+statement ok
-+SET profiling_output = '{TEST_DIR}/geo_validity_profile.json'
-+
-+query I
-+SELECT count(*) FROM geo_db.geoms WHERE g IS NOT NULL
-+----
-+4096
-+
-+statement ok
-+PRAGMA disable_profiling
-+
-+query I
-+SELECT query.total_rows_scanned BETWEEN 1 AND 135167
-+FROM '{TEST_DIR}/geo_validity_profile.json'
-+----
-+true
+ #define MBEDTLS_AES_C
++// static AES tables: the lazily generated ones are not thread-safe
++#define MBEDTLS_AES_ROM_TABLES
+ #define MBEDTLS_ASN1_PARSE_C
+ #define MBEDTLS_ASN1_WRITE_C
+ #define MBEDTLS_BASE64_C
 ```
 
-**File**: `test/sql/types/geo/geometry_shred_filter.test` (added, +37/-0)
+---
+
+### Incident Patch 3: `a0ae79b7` (2026-12-03)
+**Commit Message**: Give the relassert smoke step the default 300 second batch timeout (#29720)
+
+Raise the batch timeout of `make smoke` (the `Linux Relassert` smoke
+step) from 120 to 300 seconds, so `tpcds_smoke.test_slow` no longer
+times out on slower runners.
+
+<details><summary>Details</summary>
+
+87652f74f84 ("CI: broaden relassert smoke coverage") added
+`test/sql/tpcds/tpcds_smoke.test_slow` to `test/smoke_tests.list`. It
+runs all of TPC-DS SF0.01 (99 queries, with `debug_verify_serializer`)
+and in passing smoke runs takes 74, 91, 94, 103 and 109 seconds. The
+smoke step uses a 120 second **batch** timeout, and the test shares its
+batch with other tests, so a slower runner pushes it over the limit.
+Both attempts then time out and the job fails, e.g. on
+`cast-child-casts` and `fix_shredded_variant_stats_getchildstats`:
+
+```
+error: FAIL sql:test/sql/tpcds/tpcds_smoke.test_slow
+batch timed out after 120.0 seconds
+```
+
+Every other smoke test stays below 10 seconds in the same logs, so only
+this test is near the limit.
+
+300 seconds is the runner's default batch timeout, which the other
+suites use. A hanging smoke test is still caught, just after 5 minutes
+instead of 2; the step itself takes about 6 minu
+
+**File**: `Makefile` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,37 @@
-+# name: test/sql/types/geo/geometry_shred_filter.test
-+# description: Filter CRS-typed geometries stored in shredded list segments
-+# group: [geo]
-+
-+load {TEST_DIR}/geometry_shred_filter.db readwrite v1.5.0
-+
-+statement ok
-+SET geometry_minimum_shredding_size = 0;
-+
-+statement ok
-+CREATE TABLE geoms (g GEOMETRY('OGC:CRS84'));
-+
-+statement ok
-+INSERT INTO geoms VALUES (NULL), ('MULTIPOINT (1 2, 3 4)');
-+
-+statement ok
-+CHECKPOINT;
-+
-+query T
-+SELECT segment_type FROM pragma_storage_info('geoms') WHERE column_path = '[0]';
-+----
-+STRUCT(x DOUBLE, y DOUBLE)[]
-+
-+query I
-+SELECT rowid FROM geoms WHERE g IS NULL;
-+----
-+0
-+
-+query I
-+SELECT rowid FROM geoms WHERE g IS NOT NULL;
-+----
-+1
-+
-+query I
-+SELECT rowid FROM geoms WHERE ST_AsText(g) <> '';
-+----
-+1
+@@ -650,7 +650,7 @@ unittest_relassert:
+ 	build/relassert/test/run $(UNITTEST_SLOW_FLAGS) $(T)
+ 
+ smoke:
+-	$(SMOKE_RUNNER) --batch-timeout 120 --test-list test/smoke_tests.list $(T)
++	$(SMOKE_RUNNER) --batch-timeout 300 --test-list test/smoke_tests.list $(T)
+ 
+ unittestarrow:
+ 	build/debug/test/run "[arrow]"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29714** (closed): Print FLOAT and DOUBLE using unrounded scaling (@JelteF)
-- **PR #29703** (2026-12-02): Speed Up Grouping, DISTINCT And Joins On A List That Comes From UNNEST (@Richard-Durkee)
-- **PR #29701** (2026-12-02): Reduce PR runtime benchmarks to execution and parser jobs (@smvv)
-- **PR #29700** (2026-12-02): Add Operator and TableFunction::SetOperator to the C++ API (@Robinho-MR)
-- **PR #29699** (2026-12-02): Reduce repeated discovery in CTE filter pushdown (@lnkuiper)
-- **PR #29698** (2026-12-03): Run V2 C API cast functions in index keys (@h4nsmuller)
+- **PR #29794** (2026-12-03): C API v2: let copy functions write in parallel (@Robinho-MR)
+- **PR #29784** (closed): Push down query() with a constant argument to remote catalogs (@fastio)
+- **PR #29781** (2026-12-03): fix committing transactions that create window functions (@lghavami)
+- **PR #29773** (2026-12-03): duckdb_index_types(): list index types with the extension that registered each one (@carlopi)
+- **PR #29770** (2026-12-03): Skip the 64-worker concurrent radix sink test on 32-bit builds (@Robinho-MR)
+- **PR #29768** (2026-12-03): Apply join-local PRFs before hashing probe keys (@lnkuiper)
 
 ---
 
@@ -2592,64 +2166,34 @@ because the local build lacked a write-capable `httpfs` crypt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep row order and bounded memory in ordered COPY of a UNION ALL
+## X. Skip the 64-worker concurrent radix sink test on 32-bit builds
 
 **RULE**:
-When implementing operations in `src/execution/operator/persistent/physical_batch_copy_to_file.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/common/test_radix_ht_sink.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d24f8c83`: Keep row order and bounded memory in ordered COPY of a UNION ALL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ad0e1cd9`: Skip the 64-worker concurrent radix sink test on 32-bit builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/execution/operator/persistent/physical_batch_copy_to_file.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/common/test_radix_ht_sink.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include "duckdb/parallel/task_executor.hpp"
-	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false),
-	annotated_mutex lock;
-	//! Serializes batch assembly without holding the state lock while copying or preparing.
-	annotated_mutex repartition_lock;
-	annotated_mutex flush_lock;
-	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches DUCKDB_GUARDED_BY(lock);
-	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data DUCKDB_GUARDED_BY(lock);
-		annotated_lock_guard<annotated_mutex> guard(lock);
-		annotated_lock_guard<annotated_mutex> l(lock);
+	// Growing 64 hash tables without going external needs a memory limit above 2GB, out of reach for 32-bit
+	if (sizeof(void *) != 8) {
+		return;
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#include "duckdb/execution/operator/persistent/batch_task_manager.hpp"
-#include "duckdb/parallel/base_pipeline_event.hpp"
-#include "duckdb/parallel/executor_task.hpp"
-class BatchCopyTask {
-public:
-	virtual ~BatchCopyTask() {
-	}
-
-	virtual void Execute(const PhysicalBatchCopyToFile &op, ClientContext &context, GlobalSinkState &gstate_p) = 0;
-};
-
-	      scheduled_batch_index(0), flushed_batch_index(0), any_flushing(false), any_finished(false),
-	BatchTaskManager<BatchCopyTask> task_manager;
-	mutex lock;
-	mutex flush_lock;
-	map<idx_t, unique_ptr<FixedRawBatchData>> raw_batches;
-	map<idx_t, unique_ptr<FixedPreparedBatchData>> batch_data;
-	//! Whether or not any threads are finished
-	atomic<bool> any_finished;
-		lock_guard<mutex> guard(lock);
-		lock_guard<mutex> l(lock);
-enum class FixedBatchCopyState : uint8_t { SINKING_DATA = 1, PROCESSING_TASKS = 2 };
-
-	//! Current task
-	Fixed
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d24f8c83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ad0e1cd9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
