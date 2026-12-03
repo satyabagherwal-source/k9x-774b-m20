@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T13:38:17.646Z",
+  "last_updated": "2026-12-03T13:48:17.501Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
-      "verified_at": "2026-12-02T10:51:46.312Z",
+      "content_hash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
+      "verified_at": "2026-12-03T13:48:02.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T10:51:46.312Z"
+      "last_updated": "2026-12-03T13:48:02.535Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -3111,14 +3111,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fastapi-fastapi",
-      "content_hash": "67e9437dc988d3aabac5118980656436314475e53efacb6e081d19207b1d3748",
-      "verified_at": "2026-11-21T04:48:30.088Z",
+      "content_hash": "7b4e170eb3335284400a544a059a28ff7fea8cf22773f9c0110cd376172f67c9",
+      "verified_at": "2026-12-03T13:48:07.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-21T04:48:30.088Z"
+      "last_updated": "2026-12-03T13:48:07.375Z"
     },
     "pallets/flask": {
       "repository": "pallets/flask",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
-      "verified_at": "2026-12-02T17:04:43.727Z",
+      "content_hash": "5399b22f7b24c4875bc8bb422882a6011ea10626dd1a9bfe93af9b90ce9436d9",
+      "verified_at": "2026-12-03T13:48:17.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:04:43.727Z"
+      "last_updated": "2026-12-03T13:48:17.501Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "46c9610f1147f0b4b0e56005519e02e79291b82f3f701e0a9e714bade86a6a9c",
-      "verified_at": "2026-12-02T18:27:57.142Z",
+      "content_hash": "9ac54fa8c2d1c98cc4df5f614aace38b667149c9e8da2c7a693bdb189d4c04d8",
+      "verified_at": "2026-12-03T13:48:11.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T18:27:57.142Z"
+      "last_updated": "2026-12-03T13:48:11.782Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

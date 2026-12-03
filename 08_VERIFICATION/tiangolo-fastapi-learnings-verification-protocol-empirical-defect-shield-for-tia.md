@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-21T04:48:37.067Z",
+  "timestamp": "2026-12-03T13:48:22.963Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tiangolo-fastapi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tiangolo-fastapi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-21T04:48:37.067Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:48:22.963Z`  
 > **Learning ID**: `LEARN-EVO-tiangolo-fastapi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source**: github ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
-> **Source Version**: `05e6df7e`  
+> **Source Version**: `1cdd8731`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-21T04:48:29.610Z  
+> **Timestamp**: 2026-12-03T13:48:06.085Z  
 > **Learning ID**: `learn-github-fastapi-fastapi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tiangolo/fastapi](https://github.com/tiangolo/fastapi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T04:48:29.606Z  
+> **Harvest Timestamp**: 2026-12-03T13:48:06.080Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FastAPI framework, high performance, easy to learn, fast to code, ready for production
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 104987 stars
+- **Stars / Engagement**: 105214 stars
 
 ---
 
@@ -296,17 +296,14 @@ def ensure_multipart_is_installed() -> None:
         try:
             # __version__ is available in both multiparts, and can be mocked
             from multipart import (  # type: ignore[no-redef,import-untyped]
-                __version__,
+                __version__,  # noqa: F401
             )
 
-            assert __version__
             try:
                 # parse_options_header is only available in the right multipart
                 from multipart.multipart import (  # type: ignore[import-untyped]
-                    parse_options_header,
+                    parse_options_header,  # noqa: F401
                 )
-
-                assert parse_options_header
             except ImportError:
                 logger.error(multipart_incorrect_install_error)
                 raise RuntimeError(multipart_incorrect_install_error) from None
@@ -481,7 +478,9 @@ def get_dependant(
     parent_oauth_scopes: list[str] | None = None,
     use_cache: bool = True,
     scope: Literal["function", "request"] | None = None,
-    concurrency: _DependencyConcurrency | N
+    concurrency: _DependencyConcurrency | None = None,
+) -> Dependant:
+    dependant = Depe
 ```
 
 ### Core Architecture Module: `fastapi/openapi/utils.py`
@@ -1247,7 +1246,7 @@ def replace_markdown_links(
 ```
 """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
 
-__version__ = "0.165.0"
+__version__ = "0.165.1"
 
 from starlette import status as status
 
@@ -1438,15 +1437,15 @@ from .v2 import (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16861** (2026-12-03): **🐛 Fix multiple file upload pickers in Swagger UI**
+  *Symptoms*: 🐛 Fix multiple file upload pickers in Swagger UI  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6.2-astra`, manually reviewed.
+  **Post-Mortem & Fix Analysis**:
+  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fswagger-ui-file-arrays?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/swagger-ui-file-arrays</code> (655dee4) with <code>master</code> (ea96c78)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fastapi/fastapi/branche
+
 - **Issue #16739** (2026-11-13): **🐛 Fix async yield dependency cleanup on cancellation**
   *Symptoms*: 🐛 Fix async yield dependency cleanup on cancellation  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.
   **Post-Mortem & Fix Analysis**:
   > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Fresume-async-dependency-cleanup?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/resume-async-dependency-cleanup</code> (c8e9dbe) with <code>master</code> (e51ee3b)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fasta
-
-- **Issue #16734** (2026-11-11): **🐛 Fix synchronous dependency cleanup on cancellation**
-  *Symptoms*: 🐛 Fix synchronous dependency cleanup on cancellation  ## AI Disclaimer  Made with the help of AI, using Codex with `gpt-6-astra`, manually reviewed.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance**  <details> <summary><b>1 warning</b></summary>  > :warning: **20 benchmarks are dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/fastapi/fastapi/branches/codex%2Ffix-sync-dependency-cancellation?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `✅ 24` untouched benchmarks        ---  <sub>Comparing <code>codex/fix-sync-dependency-cancellation</code> (a163a0d) with <code>master</code> (1c78a21)[^unexpected-base]</sub>  <a href="https://app.codspeed.io/fas
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1463,65 +1462,399 @@ from .v2 import (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05e6df7e` (2026-11-18)
-**Commit Message**: 🔖 Release version 0.165.0 (#16785)
+### Incident Patch 1: `8f57e886` (2026-12-03)
+**Commit Message**: 🐛 Fix multiple file upload pickers in Swagger UI (#16861)
 
-Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
-
-**File**: `docs/en/docs/release-notes.md` (modified, +2/-0)
+**File**: `fastapi/_compat/v2.py` (modified, +32/-1)
 ```diff
-@@ -7,6 +7,8 @@ hide:
+@@ -411,10 +411,41 @@ def get_missing_field_error(loc: tuple[int | str, ...]) -> dict[str, Any]:
+     return error  # type: ignore[return-value]  # ty: ignore[invalid-explicit-return]
  
- ## Latest Changes
  
-+## 0.165.0 (2026-11-18)
++def _add_swagger_ui_file_format(schema: JsonSchemaValue) -> None:
++    # Swagger UI needs format: binary on array items to render file pickers.
++    # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
++    if (
++        schema.get("contentMediaType") == "application/octet-stream"
++        and "contentEncoding" not in schema
++    ):
++        schema.setdefault("format", "binary")
++    if isinstance(items := schema.get("items"), dict):
++        _add_swagger_ui_file_format(items)
++    for keyword in ("anyOf", "prefixItems"):
++        for item in schema.get(keyword, []):
++            if isinstance(item, dict):
++                _add_swagger_ui_file_format(item)
 +
- ### Features
- 
- * ✨ Add configurable form parsing limits. PR [#16784](https://github.com/fastapi/fastapi/pull/16784) by [@tiangolo](https://github.com/tiangolo).
++
+ def create_body_model(
+     *, fields: Sequence[ModelField], model_name: str, config: ConfigDict | None = None
+ ) -> type[BaseModel]:
+-    field_params = {f.name: (f.field_info.annotation, f.field_info) for f in fields}
++    from fastapi import params
++
++    field_params = {}
++    for field in fields:
++        field_info = field.field_info
++        annotation = field_info.annotation
++        if isinstance(field_info, params.File) and (
++            shared.is_bytes_or_nonable_bytes_annotation(annotation)
++            or shared.is_bytes_sequence_annotation(annotation)
++        ):
++            field_info = copy(field_info)
++            field_info.metadata = [
++                Field(json_schema_extra=_add_swagger_ui_file_format),
++                *field_info.metadata,
++            ]
++        field_params[field.name] = (annotation, field_info)
+     BodyModel: type[BaseModel] = create_model(
+         model_name, __config__=config, **field_params
+     )  # type: ignore[call-overload]  # ty: ignore[no-matching-overload]
 ```
 
-**File**: `fastapi/__init__.py` (modified, +1/-1)
+**File**: `fastapi/datastructures.py` (modified, +6/-1)
 ```diff
-@@ -1,6 +1,6 @@
- """FastAPI framework, high performance, easy to learn, fast to code, ready for production"""
+@@ -139,7 +139,12 @@ def _validate(cls, __input_value: Any, _: Any) -> "UploadFile":
+     def __get_pydantic_json_schema__(
+         cls, core_schema: Mapping[str, Any], handler: GetJsonSchemaHandler
+     ) -> dict[str, Any]:
+-        return {"type": "string", "contentMediaType": "application/octet-stream"}
++        return {
++            "type": "string",
++            # Swagger UI needs this hint for file pickers in arrays of UploadFile.
++            "format": "binary",
++            "contentMediaType": "application/octet-stream",
++        }
  
--__version__ = "0.164.0"
-+__version__ = "0.165.0"
- 
- from starlette import status as status
- 
+     @classmethod
+     def __get_pydantic_core_schema__(
 ```
 
----
-
-### Incident Patch 2: `57be707b` (2026-11-18)
-**Commit Message**: 📝 Update release notes
-
-[skip ci]
-
-**File**: `docs/en/docs/release-notes.md` (modified, +4/-0)
+**File**: `tests/test_request_params/test_file/test_list.py` (modified, +38/-0)
 ```diff
-@@ -7,6 +7,10 @@ hide:
+@@ -1,8 +1,10 @@
++from collections.abc import Sequence
+ from typing import Annotated
  
- ## Latest Changes
+ import pytest
+ from fastapi import FastAPI, File, UploadFile
+ from fastapi.testclient import TestClient
++from pydantic import Field
  
-+### Features
+ from .utils import get_body_model_name
+ 
+@@ -39,6 +41,7 @@ def test_list_schema(path: str):
+                 "type": "array",
+                 "items": {
+                     "type": "string",
++                    "format": "binary",
+                     "contentMediaType": "application/octet-stream",
+                 },
+                 "title": "P",
+@@ -50,6 +53,38 @@ def test_list_schema(path: str):
+     }
+ 
+ 
++def test_swagger_ui_file_format_only_applies_to_uploaded_bytes():
++    app = FastAPI()
 +
-+* ✨ Add configurable form parsing limits. PR [#16784](https://github.com/fastapi/fastapi/pull/16784) by [@tiangolo](https://github.com/tiangolo).
++    Text = Annotated[
++        str, Field(json_schema_extra={"contentMediaType": "application/octet-stream"})
++    ]
 +
- ## 0.164.0 (2026-11-18)
- 
- ### Features
++    @app.post("/")
++    def upload(
++        files: Annotated[Sequence[bytes], File()], text: Annotated[list[Text], File()]
++    ) -> Sequence[bytes]:
++        return files
++
++    openapi = app.openapi()
++    body = get_body_model_name(openapi, "/")
++    properties = openapi["components"]["schemas"][body]["properties"]
++    assert properties["files"]["items"]["format"] == "binary"
++    assert properties["text"]["items"] == {
++        "type": "string",
++        "contentMediaType": "application/octet-stream",
++    }
++    response = openapi["paths"]["/"]["post"]["responses"]["200"]["content"]
++    assert "format" not in response["application/json"]["schema"]["items"]
++
++    client = TestClient(app)
++    result = client.post(
++        "/", files={"files": ("a.txt", b"hello"), "text": (None, "label")}
++    )
++    assert result.status_code == 200, result.text
++    assert result.json() == ["hello"]
++
++
+ @pytest.mark.parametrize(
+     "path",
+     [
+@@ -120,6 +155,7 @@ def test_list_alias_schema(path: str):
+                 "type": "array",
+                 "items": {
+                     "type": "string",
++                    "format": "binary",
+                     "contentMediaType": "application/octet-stream",
+                 },
+                 "title": "P Alias",
+@@ -229,6 +265,7 @@ def test_list_validation_alias_schema(path: str):
+                 "type": "array",
+                 "items": {
+                     "type": "string",
++                    "format": "binary",
+                     "contentMediaType": "application/octet-stream",
+                 },
+                 "title": "P Val Alias",
+@@ -349,6 +386,7 @@ def test_list_alias_and_validation_alias_schema(path: str):
+                 "type": "array",
+                 "items": {
+                     "type": "string",
++                    "format": "binary",
+                     "contentMediaType": "application/octet-stream",
+                 },
+                 "title": "P Val Alias",
+```
+
+**File**: `tests/test_request_params/test_file/test_nullable_and_defaults.py` (modified, +10/-0)
+```diff
+@@ -648,6 +648,7 @@ def test_openapi_schema():
+                                 "anyOf": [
+                                     {
+                                         "type": "string",
++                                        "format": "binary",
+                                         "contentMediaType": "application/octet-stream",
+                                     },
+                                     {"type": "null"},
+@@ -660,6 +661,7 @@ def test_openapi_schema():
+                                     {
+                                         "items": {
+                                             "type": "string",
++                                            "format": "binary",
+                                             "contentMediaType": "application/octet-stream",
+                                         },
+                                         "type": "array",
+@@ -678,6 +680,7 @@ def test_openapi_schema():
+                                 "anyOf": [
+                                     {
+                                         "type": "string",
++                                        "format": "binary",
+                                         "contentMediaType": "application/octet-stream",
+                                     },
+                                     {"type": "null"},
+@@ -689,6 +692,7 @@ def test_openapi_schema():
+                                     {
+                                         "items": {
+                                             "type": "string",
++                                            "format": "binary",
+                                             "contentMediaType": "application/octet-stream",
+                                         },
+                                         "type": "array",
+@@ -707,6 +711,7 @@ def test_openapi_schema():
+                                 "anyOf": [
+                                     {
+                                         "type": "string",
++                                        "format": "binary",
+                                         "contentMediaType": "application/octet-stream",
+                                     },
+                                     {"type": "null"},
+@@ -718,6 +723,7 @@ def test_openapi_schema():
+                                     {
+                                         "items": {
+                                             "type": "string",
++                                            "format": "binary",
+                                             "contentMediaType": "application/octet-stream",
+                                         },
+                                         "type": "array",
+@@ -736,6 +742,7 @@ def test_openapi_schema():
+                                 "anyOf": [
+                                     {
+                                         "type": "string",
++                                        "format": "binary",
+                                         "contentMediaType": "application/octet-stream",
+                                     },
+                                     {"type": "null"},
+@@ -747,6 +754,7 @@ def test_openapi_schema():
+                                     {
+                                         "items": {
+                                             "type": "string",
++                                            "format": "binary",
+                                             "contentMediaType": "application/octet-stream",
+                                         },
+                                         "type": "array",
+@@ -766,6 +774,7 @@ def test_openapi_schema():
+                                 "anyOf": [
+                                     {
+                                         "type": "string",
++                                        "format": "binary",
+                                         "contentMediaType": "application/octet-stream",
+                                     },
+                                     {"type": "null"},
+@@ -777,6 +786,7 @@ def test_openapi_schema():
+                                     {
+                                         "items": {
+                                             "type": "string",
++                                            "format": "binary",
+                                             "contentMediaType": "application/octet-stream",
+                                         },
+                                         "type": "array",
+```
+
+**File**: `tests/test_request_params/test_file/test_optional.py` (modified, +20/-4)
+```diff
+@@ -37,7 +37,11 @@ def test_optional_schema(path: str):
+         "properties": {
+             "p": {
+                 "anyOf": [
+-                    {"type": "string", "contentMediaType": "application/octet-stream"},
++                    {
++                        "type": "string",
++                        "format": "binary",
++                        "contentMediaType": "application/octet-stream",
++                    },
+                     {"type": "null"},
+                 ],
+                 "title": "P",
+@@ -109,7 +113,11 @@ def test_optional_alias_schema(path: str):
+         "properties": {
+             "p_alias": {
+                 "anyOf": [
+-                    {"type": "string", "contentMediaType": "application/octet-stream"},
++                    {
++                        "type": "string",
++                        "format": "binary",
++                        "contentMediaType": "application/octet-stream",
++                    },
+                     {"type": "null"},
+                 ],
+                 "title": "P Alias",
+@@ -200,7 +208,11 @@ def test_optional_validation_alias_schema(path: str):
+         "properties": {
+             "p_val_alias": {
+                 "anyOf": [
+-                    {"type": "string", "contentMediaType": "application/octet-stream"},
++                    {
++                        "type": "string",
++                        "format": "binary",
++                        "contentMediaType": "application/octet-stream",
++                    },
+                     {"type": "null"},
+                 ],
+                 "title": "P Val Alias",
+@@ -296,7 +308,11 @@ def test_optional_alias_and_validation_alias_schema(path: str):
+         "properties": {
+             "p_val_alias": {
+                 "anyOf": [
+-                    {"type": "string", "contentMediaType": "application/octet-stream"},
++                    {
++                        "type": "string",
++                        "format": "binary",
++                        "contentMediaType": "application/octet-stream",
++                    },
+                     {"type": "null"},
+                 ],
+                 "title": "P Val Alias",
+```
+
+**File**: `tests/test_request_params/test_file/test_optional_list.py` (modified, +4/-0)
+```diff
+@@ -43,6 +43,7 @@ def test_optional_list_schema(path: str):
+                         "type": "array",
+                         "items": {
+                             "type": "string",
++                            "format": "binary",
+                             "contentMediaType": "application/octet-stream",
+                         },
+                     },
+@@ -121,6 +122,7 @@ def test_optional_list_alias_schema(path: str):
+                         "type": "array",
+                         "items": {
+                             "type": "string",
++                            "format": "binary",
+                             "contentMediaType": "application/octet-stream",
+                         },
+                     },
+@@ -213,6 +215,7 @@ def test_optional_validation_alias_schema(path: str):
+                         "type": "array",
+                         "items": {
+                             "type": "string",
++                            "format": "binary",
+                             "contentMediaType": "application/octet-stream",
+                         },
+                     },
+@@ -312,6 +315,7 @@ def test_optional_list_alias_and_validation_alias_schema(path: str):
+                         "type": "array",
+                         "items": {
+                             "type": "string",
++                            "format": "binary",
+                             "contentMediaType": "application/octet-stream",
+                         },
+                     },
+```
+
+**File**: `tests/test_request_params/test_file/test_required.py` (modified, +4/-0)
+```diff
+@@ -38,6 +38,7 @@ def test_required_schema(path: str):
+             "p": {
+                 "title": "P",
+                 "type": "string",
++                "format": "binary",
+                 "contentMediaType": "application/octet-stream",
+             },
+         },
+@@ -116,6 +117,7 @@ def test_required_alias_schema(path: str):
+             "p_alias": {
+                 "title": "P Alias",
+                 "type": "string",
++                "format": "binary",
+                 "contentMediaType": "application/octet-stream",
+             },
+         },
+@@ -224,6 +226,7 @@ def test_required_validation_alias_schema(path: str):
+             "p_val_alias": {
+                 "title": "P Val Alias",
+                 "type": "string",
++                "format": "binary",
+                 "contentMediaType": "application/octet-stream",
+             },
+         },
+@@ -337,6 +340,7 @@ def test_required_alias_and_validation_alias_schema(path: str):
+             "p_val_alias": {
+                 "title": "P Val Alias",
+                 "type": "string",
++                "format": "binary",
+                 "contentMediaType": "application/octet-stream",
+             },
+         },
+```
+
+**File**: `tests/test_tutorial/test_request_files/test_tutorial001.py` (modified, +2/-0)
+```diff
+@@ -162,6 +162,7 @@ def test_openapi_schema(client: TestClient):
+                         "properties": {
+                             "file": {
+                                 "title": "File",
++                                "format": "binary",
+                                 "contentMediaType": "application/octet-stream",
+                                 "type": "string",
+                             }
+@@ -175,6 +176,7 @@ def test_openapi_schema(client: TestClient):
+                             "file": {
+                                 "title": "File",
+                                 "type": "string",
++                                "format": "binary",
+                                 "contentMediaType": "application/octet-stream",
+                             }
+                         },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16789** (closed): docs: add comprehensive root-level CONTRIBUTING.md (@bigwalkdoe)
-- **PR #16785** (2026-11-18): 🔖 Release version 0.165.0 (@pr-submit[bot])
-- **PR #16784** (2026-11-18): ✨ Add configurable form parsing limits (@tiangolo)
-- **PR #16782** (2026-11-18): 🔖 Release version 0.164.0 (@pr-submit[bot])
-- **PR #16781** (2026-11-18): ✨ Add configurable request body size limits (@tiangolo)
-- **PR #16780** (2026-11-17): 🔖 Release version 0.163.2 (@pr-submit[bot])
+- **PR #16862** (2026-12-03): 🔖 Release version 0.165.1 (@pr-submit[bot])
+- **PR #16861** (2026-12-03): 🐛 Fix multiple file upload pickers in Swagger UI (@tiangolo)
+- **PR #16856** (2026-12-01): 🔧 Update sponsors: remove SerpApi (@tiangolo)
+- **PR #16855** (2026-12-01): 👥 Update FastAPI GitHub topic repositories (@pr-submit[bot])
+- **PR #16854** (2026-12-02): ⬆ Bump pre-commit hooks (@pr-submit[bot])
+- **PR #16853** (2026-12-02): ⬆ Bump annotated-doc from 0.0.5 to 0.0.7 (@dependabot[bot])
 
 ---
 
@@ -1541,32 +1874,60 @@ Co-authored-by: pr-submit[bot] <pr-submit[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🔖 Release version 0.165.0
+## X. 🐛 Fix multiple file upload pickers in Swagger UI
 
 **RULE**:
-When implementing operations in `docs/en/docs/release-notes.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fastapi/_compat/v2.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fastapi/fastapi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05e6df7e`: 🔖 Release version 0.165.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8f57e886`: 🐛 Fix multiple file upload pickers in Swagger UI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/docs/release-notes.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `fastapi/_compat/v2.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 0.165.0 (2026-11-18)
+def _add_swagger_ui_file_format(schema: JsonSchemaValue) -> None:
+    # Swagger UI needs format: binary on array items to render file pickers.
+    # If Swagger UI support is dropped, remove this hook and the format in UploadFile.
+    if (
+        schema.get("contentMediaType") == "application/octet-stream"
+        and "contentEncoding" not in schema
+    ):
+        schema.setdefault("format", "binary")
+    if isinstance(items := schema.get("items"), dict):
+        _add_swagger_ui_file_format(items)
+    for keyword in ("anyOf", "prefixItems"):
+        for item in schema.get(keyword, []):
+            if isinstance(item, dict):
+                _add_swagger_ui_file_format(item)
 
+
+    from fastapi import params
+
+    field_params = {}
+    for field in fields:
+        field_info = field.field_info
+        annotation = field_info.annotation
+        if isinstance(field_info, params.File) and (
+            shared.is_bytes_or_nonable_bytes_annotation(annotation)
+            or shared.is_bytes_sequence_annotation(annotation)
+        ):
+            field_info = copy(field_info)
+            field_info.metadata = [
+                Field(json_schema_extra=_add_swagger_ui_file_format),
+             
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    field_params = {f.name: (f.field_info.annotation, f.field_info) for f in fields}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05e6df7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8f57e886` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T13:38:26.728Z",
+  "last_updated": "2026-12-03T13:48:25.769Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T10:30:11.120Z",
@@ -183,7 +183,7 @@
       "staged_for_review": 1
     },
     "tw93-pake-learnings.md": {
-      "processed_at": "2026-12-02T10:51:56.386Z",
+      "processed_at": "2026-12-03T13:48:21.250Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1058,7 +1058,7 @@
       "staged_for_review": 0
     },
     "meshery-meshery-learnings.md": {
-      "processed_at": "2026-12-02T18:28:00.723Z",
+      "processed_at": "2026-12-03T13:48:23.763Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1338,7 +1338,7 @@
       "staged_for_review": 1
     },
     "tiangolo-fastapi-learnings.md": {
-      "processed_at": "2026-11-21T04:48:36.740Z",
+      "processed_at": "2026-12-03T13:48:22.340Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4313,7 +4313,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7293,
+  "total_dossiers_evaluated": 7296,
   "total_canonical_promoted": 694,
-  "total_staged_for_review": 5524
+  "total_staged_for_review": 5527
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T13:38:26.523Z",
+  "last_updated": "2026-12-03T13:48:25.589Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29737,
+  "total_items": 29746,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "6743cce579b967db2e45916bdc7b3da22e7759e6aeacd8832d3e01ddc0c65d09",
+      "content_hash": "aa9a1a1ec6552567c023cdabb322fc14899099694996a9a7fe6a2949cf2609a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:28:01.489Z"
+      "persisted_at": "2026-12-03T13:48:25.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -230199,8 +230199,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "09b9d9a4",
-      "content_hash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
+      "source_version": "6801abe9",
+      "content_hash": "5399b22f7b24c4875bc8bb422882a6011ea10626dd1a9bfe93af9b90ce9436d9",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -230298,6 +230298,11 @@
           "number": 11811,
           "title": "Shut down controllers gracefully on SIGTERM",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12013,
+          "title": "update dependency tar to v8 [security]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230305,7 +230310,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T17:04:43.436Z",
+      "verified_at": "2026-12-03T13:48:17.236Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230347,10 +230352,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "bdc127dc",
-      "content_hash": "fcf3cdf70a6d2d827bcfe38521ec9169f0a56cba3315ae4eb595684248402dac",
+      "source_version": "6801abe9",
+      "content_hash": "08ca68e365c6f6550668756ec8e5746feceb4acdfd95ac41bd1fa9d52a8bcac7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:31:02.984Z"
+      "persisted_at": "2026-12-03T13:48:17.965Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -230359,10 +230364,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "09b9d9a4",
-      "content_hash": "d7bd36d8979d516725caedcd53538dbfb69e49134444e97c6d99da1dd9da44fd",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:04:44.466Z"
+      "source_version": "6801abe9",
+      "content_hash": "7f1ea770b8fd0c05f3fdd5e2c60e298c2c45f10a1bf2fb97511f14d1b51485ba",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T13:48:18.166Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -230371,10 +230376,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "09b9d9a4",
-      "content_hash": "1f8064f054288fce4ca6315b2d22038a15165b64cae6151099e4f5483e36ddc1",
+      "source_version": "6801abe9",
+      "content_hash": "3924856d1c88a53020540ee5919a4af96a9af37f6ab66a708a137825fd1be156",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:04:44.664Z"
+      "persisted_at": "2026-12-03T13:48:18.345Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -241463,8 +241468,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "e8ebe186",
-      "content_hash": "ab642756bd8ae5970a72d5f1c862e9088e73fe11795250af5d5c628fe0a8d127",
+      "source_version": "0975c38f",
+      "content_hash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -241527,6 +241532,11 @@
           "number": 11761,
           "title": "skip the system proxy for downloads where the page does",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12010,
+          "title": "docs(skills): add release trigger words and merge the duplicated hotfix quality",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241534,7 +241544,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T10:51:46.016Z",
+      "verified_at": "2026-12-03T13:48:02.247Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241576,10 +241586,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "e8ebe186",
-      "content_hash": "3a7613f7b4184b75eadc138c0007e8fbec317843f8a2c6cf00285a3ed90ac476",
+      "source_version": "0975c38f",
+      "content_hash": "455bb979d6eba7e6f54ad60fd57ba93df39db9130e9ae264bd3bcee2fdc6f686",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:51:46.795Z"
+      "persisted_at": "2026-12-03T13:48:03.035Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -241588,10 +241598,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "e8ebe186",
-      "content_hash": "28388ff0d622c0201380e7773abf34a6ebbb70cc2753f3cf213ffa109d59a21d",
+      "source_version": "0975c38f",
+      "content_hash": "b24b7cad5fd73a4f8568cb9982331c134733bafa2de9713cbbd324d4902a9874",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:51:47.012Z"
+      "persisted_at": "2026-12-03T13:48:03.241Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -241787,9 +241797,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ac87a4b57d356b0f119cb413919f3ba7c05e7d5e94ec9521a14977bec6961e0",
+      "content_hash": "a6e9cdbd4c0fa79ac3aadc39399aa394828aff87ead6578b93fae8dd704bd5f8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:51:57.819Z"
+      "persisted_at": "2026-12-03T13:48:21.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -241799,9 +241809,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "74a866a3863f6db6669e4593c83711b507ea3bda1b6eba044a9ed61fce88e7a1",
+      "content_hash": "736d7ec9a44fef816da96a706a6e3263a244cfd63cbb00996df3d1ebbdda08b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:51:58.072Z"
+      "persisted_at": "2026-12-03T13:48:22.124Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -243335,8 +243345,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "7eb48299",
-      "content_hash": "46c9610f1147f0b4b0e56005519e02e79291b82f3f701e0a9e714bade86a6a9c",
+      "source_version": "96d16bfb",
+      "content_hash": "9ac54fa8c2d1c98cc4df5f614aace38b667149c9e8da2c7a693bdb189d4c04d8",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -243439,6 +243449,11 @@
           "number": 11820,
           "title": "Empirical Invariant Guard in perf.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12012,
+          "title": "revert unrelated meshery.yaml fixture change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243446,7 +243461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T18:27:56.850Z",
+      "verified_at": "2026-12-03T13:48:11.508Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243500,10 +243515,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "7eb48299",
-      "content_hash": "7363e6c1cd839c4429bdd66a4ed01a5cb8298a6288fc240b072c1c0f21fa60ba",
+      "source_version": "96d16bfb",
+      "content_hash": "7e3be53ff452d138e2f195677effb06c14d678051183eba982a7b98e2218eef3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:27:57.817Z"
+      "persisted_at": "2026-12-03T13:48:12.465Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -282756,8 +282771,8 @@
       "slug": "tiangolo-fastapi",
       "platform": "github",
       "source_url": "https://github.com/tiangolo/fastapi",
-      "source_version": "05e6df7e",
-      "content_hash": "67e9437dc988d3aabac5118980656436314475e53efacb6e081d19207b1d3748",
+      "source_version": "1cdd8731",
+      "content_hash": "7b4e170eb3335284400a544a059a28ff7fea8cf22773f9c0110cd376172f67c9",
       "dossier_path": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tiangolo-fastapi-learnings.md",
       "promoted_rules": [
@@ -282765,6 +282780,11 @@
           "number": 4847,
           "title": "📝 Update release notes",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12011,
+          "title": "🐛 Fix multiple file upload pickers in Swagger UI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -282772,7 +282792,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-21T04:48:29.862Z",
+      "verified_at": "2026-12-03T13:48:07.106Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282800,10 +282820,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tiangolo-fastapi-technical-construction-intelligence-fastapi-fastapi-core-invari.md",
       "title": "Technical Construction Intelligence: fastapi/fastapi Core Invariants",
       "repository": "fastapi/fastapi",
-      "source_version": "05e6df7e",
-      "content_hash": "a4619b96ad38b7d6b520485d4b0416ec631091756ee4ef6246c2de418b319f52",
+      "source_version": "1cdd8731",
+      "content_hash": "7b640a08a9bd3e2260488fc34c08cba3c9662c6231457e73cc2639b2ea5ad551",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T04:48:30.451Z"
+      "persisted_at": "2026-12-03T13:48:07.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fastapi-fastapi",
@@ -282812,10 +282832,10 @@
       "relative_path": "08_VERIFICATION/tiangolo-fastapi-verification-protocol-empirical-defect-shield-for-fastapi-fasta.md",
       "title": "Verification Protocol: Empirical Defect Shield for fastapi/fastapi",
       "repository": "fastapi/fastapi",
-      "source_version": "05e6df7e",
-      "content_hash": "018ebfa61ded5936a4a4ca6754a8733ea4d09ffc4acab3fdd8cc9f3f809a8d60",
+      "source_version": "1cdd8731",
+      "content_hash": "650784b5307dde71f1c75b386675cf9b9d0bc28278cece7b41358d2b94776b21",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T04:48:30.609Z"
+      "persisted_at": "2026-12-03T13:48:08.102Z"
     },
     "rule-8960": {
       "learning_id": "rule-8960",
@@ -282875,9 +282895,9 @@
       "title": "Technical Construction Intelligence: tiangolo-fastapi-learnings Core Invariants",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "180d7cda87ee5d4c96478926c47e220a6b24bf76ca077194a27befe6d2e265bc",
+      "content_hash": "99dc7c8a757ad2e95e7cd4276b3519b90f79cb50f70e434ee5fd783649fe3e71",
       "domain_letter": "H",
-      "persisted_at": "2026-11-21T04:48:37.313Z"
+      "persisted_at": "2026-12-03T13:48:23.325Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tiangolo-fastapi-learnings",
@@ -282887,9 +282907,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tiangolo-fastapi-learnings",
       "repository": "tiangolo-fastapi-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f714d07ed98540d2173fe6116bfea9a5c2e88da04ddc12f93faad1c5613d9f8",
+      "content_hash": "0815c6fb240b2ec6b43368477df6810a12adaa02d61a3fb65d560d087bfccf5c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T04:48:37.458Z"
+      "persisted_at": "2026-12-03T13:48:23.545Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-react-navigation-react-navigation-learnings-",
@@ -370438,10 +370458,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshery-meshery-quality-verification-intelligence-meshery-meshery-core-invariant.md",
       "title": "Quality & Verification Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "b5047de7",
-      "content_hash": "e656cca08cf1625e94d71f87e2016ea626ecbb07cdd0de201e9231bacbbc04df",
+      "source_version": "96d16bfb",
+      "content_hash": "1e0c7948ff3eb7b78034a3b4da40421f26e504284653db2748e4e8fca2056628",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T13:23:11.309Z"
+      "persisted_at": "2026-12-03T13:48:12.252Z"
     },
     "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-meshery-meshery-learnings-core-invariants",
@@ -370451,9 +370471,9 @@
       "title": "Quality & Verification Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "7226b1865d91c2711b838e6d17cb5253f471f86c76b4bca8c629faa22eff6901",
+      "content_hash": "30cb7938ec9dcafaa25b1167e1694a039f8e57cf6e0e3990d603ed71a757e1dc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T13:23:15.092Z"
+      "persisted_at": "2026-12-03T13:48:25.370Z"
     },
     "rule-10908": {
       "learning_id": "rule-10908",
@@ -411422,6 +411442,122 @@
       "content_hash": "2d7e0005ef2c67922e50c8fb28a178092631999983a5e7a9a9c68bf37922a112",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T13:38:23.454Z"
+    },
+    "rule-12010": {
+      "learning_id": "rule-12010",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12010,
+      "title": "docs(skills): add release trigger words and merge the duplicated hotfix quality",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "0975c38f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:48:02.247Z"
+    },
+    "candidate_directive-docs-skills-add-release-trigger-words-and-merge-the-duplicated-hotfix-quality": {
+      "item_id": "candidate_directive-docs-skills-add-release-trigger-words-and-merge-the-duplicated-hotfix-quality",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1A1W-docs-skills-add-release-trigger-words-and-merge-the-duplicated-hotfix-quality.md",
+      "title": "docs(skills): add release trigger words and merge the duplicated hotfix quality",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5df690e3366c617890813d1585739aa288d555b5a1c8ba7949289ed0a3be6bdf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T13:48:21.669Z"
+    },
+    "rule-12011": {
+      "learning_id": "rule-12011",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12011,
+      "title": "🐛 Fix multiple file upload pickers in Swagger UI",
+      "source_url": "https://github.com/tiangolo/fastapi",
+      "source_version": "1cdd8731",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:48:07.106Z"
+    },
+    "candidate_directive-fix-multiple-file-upload-pickers-in-swagger-ui": {
+      "item_id": "candidate_directive-fix-multiple-file-upload-pickers-in-swagger-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1B5S-fix-multiple-file-upload-pickers-in-swagger-ui.md",
+      "title": "🐛 Fix multiple file upload pickers in Swagger UI",
+      "repository": "tiangolo-fastapi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2bd9a447df703a535b8c5e33567dd633cd6d3cc90e3490d47ba55054d6636d31",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T13:48:23.107Z"
+    },
+    "rule-12012": {
+      "learning_id": "rule-12012",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12012,
+      "title": "revert unrelated meshery.yaml fixture change",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "96d16bfb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:48:11.508Z"
+    },
+    "candidate_directive-revert-unrelated-meshery-yaml-fixture-change": {
+      "item_id": "candidate_directive-revert-unrelated-meshery-yaml-fixture-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-12M7-revert-unrelated-meshery-yaml-fixture-change.md",
+      "title": "revert unrelated meshery.yaml fixture change",
+      "repository": "meshery/meshery",
+      "source_version": "96d16bfb",
+      "content_hash": "510b00636cc7ae41abcc76e2acea4938c8f90c6267840de93cb972e0b9ff8346",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T13:48:12.033Z"
+    },
+    "rule-12013": {
+      "learning_id": "rule-12013",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12013,
+      "title": "update dependency tar to v8 [security]",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "6801abe9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T13:48:17.236Z"
+    },
+    "candidate_directive-update-dependency-tar-to-v8-security": {
+      "item_id": "candidate_directive-update-dependency-tar-to-v8-security",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1712-update-dependency-tar-to-v8-security.md",
+      "title": "update dependency tar to v8 [security]",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "6801abe9",
+      "content_hash": "634f87178e2c6af8fcef3c06f862fcd517074d924ed57794570cc75c952e0bbb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T13:48:17.751Z"
+    },
+    "candidate_directive-mesheryctl-revert-unrelated-meshery-yaml-fixture-change": {
+      "item_id": "candidate_directive-mesheryctl-revert-unrelated-meshery-yaml-fixture-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1CQR-mesheryctl-revert-unrelated-meshery-yaml-fixture-change.md",
+      "title": "mesheryctl): revert unrelated meshery.yaml fixture change",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "776347b9c0aaba246e21c569c365fca358a412b708f4222a7011c11aa066dadf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T13:48:25.156Z"
     }
   },
   "ai-builder-brain": {

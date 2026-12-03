@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-QZSS",
-    "timestamp": "2026-12-01T23:24:53.308Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-4011",
-    "timestamp": "2026-12-01T23:35:00.133Z",
-    "repository": "Aleph-Alpha/Kolibri-1",
-    "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-    "contentHash": "1ed7d2e7c7001764c195c617bfa1e419d9575906603449bdacb086e6e8fd7e99",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-487Q",
-    "timestamp": "2026-12-01T23:35:10.742Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "c4c1990d1e3d2ded6d5bfe00dab9967ccf54b8224869736dbb7fe5006eba14e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-4C4T",
-    "timestamp": "2026-12-01T23:35:15.821Z",
-    "repository": "etcd-io/etcd",
-    "learningId": "learn-github-etcd-io-etcd",
-    "contentHash": "20847d09ae1371c6476fab24ba1ebd81d4329e630494563702066961db49c314",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-4D7S",
     "timestamp": "2026-12-01T23:35:17.224Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7430,66 @@
     "repository": "crossplane/crossplane",
     "learningId": "learn-github-crossplane-crossplane",
     "contentHash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-0VA0",
+    "timestamp": "2026-12-03T13:48:02.520Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-0Z0J",
+    "timestamp": "2026-12-03T13:48:07.363Z",
+    "repository": "fastapi/fastapi",
+    "learningId": "learn-github-fastapi-fastapi",
+    "contentHash": "7b4e170eb3335284400a544a059a28ff7fea8cf22773f9c0110cd376172f67c9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-12EX",
+    "timestamp": "2026-12-03T13:48:11.769Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "9ac54fa8c2d1c98cc4df5f614aace38b667149c9e8da2c7a693bdb189d4c04d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-16TS",
+    "timestamp": "2026-12-03T13:48:17.488Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "5399b22f7b24c4875bc8bb422882a6011ea10626dd1a9bfe93af9b90ce9436d9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

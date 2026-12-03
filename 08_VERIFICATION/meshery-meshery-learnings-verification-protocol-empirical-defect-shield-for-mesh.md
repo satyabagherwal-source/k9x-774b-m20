@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:28:00.912Z",
+  "timestamp": "2026-12-03T13:48:25.031Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:28:00.912Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T13:48:25.031Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `7eb48299`  
+> **Source Version**: `96d16bfb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:27:55.779Z  
+> **Timestamp**: 2026-12-03T13:48:10.486Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:27:55.622Z  
+> **Harvest Timestamp**: 2026-12-03T13:48:10.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12397 stars
+- **Stars / Engagement**: 12407 stars
 
 ---
 
@@ -829,11 +829,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24857** (2026-12-02): **[Docs] Clarify spreadsheet credential setup for mesheryctl**
-  *Symptoms*: **Notes for Reviewers**  - Fixes #11077. - The model-generation guide now shows how to create a Google service account, share the sheet using the key’s `client_email`, and encode the JSON key in the current shell. - It explains why the spreadsheet workflow needs Editor access and published CSV tabs, and points readers with private data to the local CSV workflow.  **Validation**  - Verified that the patch applies cleanly and that the encoding command round-trips a dummy JSON file as single-line base64. - Checked the access requirements against the registry generation code and the pinned MeshKit version.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)**  - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the spreadsheet setup guide with steps for copying the sheet, enabling the Sheets API, creating a service account and JSON key, and granting Editor access.   * Added a shell-variable example for credentials, cautions to keep keys and encoded values secret, and a check for empty variables when troubleshooting “Invalid JWT Token” errors.   * Clarified that publishing tabs as CSV is only for data safe to share publicly; private data should be exported as three CSV files and used with the CSV workflow.   * Added a requirement for each relationship row to have a distinct, nonempty `.json` f
+- **Issue #24900** (2026-12-03): **[UI] Migrate Playwright E2E suite, page objects, and config to TypeScript**
+  *Symptoms*: **Notes for Reviewers**  This PR completes **Phase D** of #17019 for the Playwright E2E suite by migrating all 19 remaining JavaScript files in `ui/tests/e2e/` along with `ui/playwright.config.js` to TypeScript (`.ts`), leaving zero `.js` files in `ui/tests/e2e/`.  ### Changes - **Playwright Configuration & Worker Allocation Test:**   - Migrated `ui/playwright.config.js` → `ui/playwright.config.ts` using `defineConfig<ProjectFixtures>` for type-safe custom `provider` options, and updated `reporter` (`./tests/e2e/custom-playwright-reporter.ts`) and setup `testMatch` (`local.setup.ts`, `remote.setup.ts`) entries.   - Updated `ui/tests/playwrightWorkers.test.ts` to import `../playwright.config` so Vitest resolves the TypeScript config without `MODULE_NOT_FOUND` on CommonJS `require('./tests/e2e/delays')`. - **E2E Helpers, Custom Reporter, Fixtures & Mocks:**   - `ui/tests/e2e/delays.ts` & `ui/tests/e2e/env.ts`: Typed dynamic timeout helpers and environment configuration (preserving `__dirname` CommonJS compatibility).   - `ui/tests/e2e/custom-playwright-reporter.ts`: Implemented Playwright's `Reporter` interface with typed `TestTableRow`, `FailedTestDetail`, `RelationshipTestData`, `FullConfig`, `Suite`, `TestCase`, `TestResult`, and `FullResult`.   - `ui/tests/e2e/fixtures/project.ts`, `pages.ts`, `relationships/index.ts`: Exported typed `ProjectFixtures` (`provider`, `clusterMetaData`), typed `KubeConfig`, `DesignsPage`, and `ConnectionsPage`.   - `ui/tests/e2e/moc
 
-- **Issue #24850** (2026-12-02): **fix(mesheryctl): honor absolute registry output paths**
-  *Symptoms*: ## Intent  `mesheryctl registry generate --output <absolute path>` writes the generated models under `<cwd>/<absolute path>` instead of the given directory, because the output location was always joined onto the working directory. Fixes #24840.  This change uses an absolute `--output` as given and still resolves a relative `--output`, and the auto-detected default, against the working directory. `registry update --input` has the same pattern; open PR #23990 already covers it, so it is left out here.  `TestGenerateCmdOutputLocation` runs the real `generateCmd.RunE` with an empty `--directory`, so it stops right after resolving the output location, and checks the result for an absolute and a relative `--output`. The absolute case fails on master and passes with this change. Locally (macOS arm64, Go 1.26.5): `go test -race ./internal/cli/root/registry/... -count=1`, `go test --short ./... -count=1` and `go vet ./internal/cli/root/registry/...` in `mesheryctl/` pass, and a built binary run with the template CSVs writes the models to the absolute directory.  ## What Changed  - Preserve absolute `--output` paths for `mesheryctl registry generate` and resolve relative paths against the working directory. - Add regression coverage for absolute and relative output locations. Fixes `#24840`.  ## Risk Assessment  🚨 High: The review could not inspect either changed file because the command host was unavailable, so source correctness and intent conformance remain unverified.  ## Testing 
+- **Issue #24899** (2026-12-03): **[UI] Migrate Playwright E2E page objects, helpers, fixtures, setups, and config to TypeScript**
+  *Symptoms*: ### Current Behavior While Meshery UI's core application code (`components/`, `pages/`, `rtk-query/`, `store/`, `utils/`) and most Playwright specs have been migrated to TypeScript under #17019, the Playwright E2E infrastructure under `ui/tests/e2e/` and `ui/playwright.config.js` still contain 20 JavaScript files:  - **Config:** `ui/playwright.config.js` - **Helpers, Reporter, Setups & Spec:**   - `ui/tests/e2e/delays.js`   - `ui/tests/e2e/env.js`   - `ui/tests/e2e/custom-playwright-reporter.js`   - `ui/tests/e2e/local.setup.js`   - `ui/tests/e2e/remote.setup.js`   - `ui/tests/e2e/relationship_evaluation_properties.spec.js` - **Fixtures & Mocks:**   - `ui/tests/e2e/fixtures/pages.js`   - `ui/tests/e2e/fixtures/project.js`   - `ui/tests/e2e/fixtures/relationships/index.js`   - `ui/tests/e2e/mocks/mockPerfApi.js` - **Page Objects:**   - `ui/tests/e2e/pages/DashboardPage.js`   - `ui/tests/e2e/pages/DesignConfiguratorPage.js`   - `ui/tests/e2e/pages/ExtensionsPage.js`   - `ui/tests/e2e/pages/LoginPage.js`   - `ui/tests/e2e/pages/ProviderSelectionPage.js`   - `ui/tests/e2e/pages/DesignPage/DesignPage.js`   - `ui/tests/e2e/pages/DesignPage/components/DeployModal.js`   - `ui/tests/e2e/pages/DesignPage/components/ImportModal.js`   - `ui/tests/e2e/pages/DesignPage/utils/mockApiRoutes.js`  Because these files are untyped JavaScript, refactoring selectors, fixture options (`provider`, `clusterMetaData`), or API mock payloads lacks compile-time verification. Additionally, converting `del
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -850,370 +850,145 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `baaf41a4` (2026-12-02)
-**Commit Message**: Merge pull request #24375 from invincible2308/fix/perf-subcmd-empty-panic
+### Incident Patch 1: `f4c0d739` (2026-12-03)
+**Commit Message**: fix(mesheryctl): revert unrelated meshery.yaml fixture change
 
-fix(mesheryctl): prevent panic on empty perf subcommand
+Signed-off-by: Sachin Chandra Yadav <[REDACTED_EMAIL]>
 
-**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml` (modified, +10/-13)
 ```diff
-@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
- 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
- 
- 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
--			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
-+			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
- 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
- 			}
- 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
-```
-
-**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
- 		ExpectError bool
- 	}{
- 		{"Invalid command", []string{"invalid"}, true},
-+		{"Empty command argument", []string{""}, true},
- 	}
- 
- 	// Run tests
-```
-
-**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
-```diff
-@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
- 
- // IsValidSubcommand checks if the passed subcommand is supported by the parent command
- func IsValidSubcommand(available []*cobra.Command, sub string) bool {
-+	if sub == "" {
-+		return false
-+	}
- 	for _, s := range available {
--		if sub == s.CalledAs() {
-+		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
- 			return true
- 		}
- 	}
-```
-
-**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
-```diff
-@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
- 	}
- }
- 
-+func TestIsValidSubcommand(t *testing.T) {
-+	available := []*cobra.Command{
-+		{Use: "apply"},
-+		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
-+	}
-+
-+	tests := []struct {
-+		name      string
-+		available []*cobra.Command
-+		sub       string
-+		want      bool
-+	}{
-+		{
-+			name:      "empty string is rejected with uninvoked subcommands",
-+			available: available,
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "empty string is rejected with empty Use command",
-+			available: []*cobra.Command{{}},
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "valid command name matches",
-+			available: available,
-+			sub:       "apply",
-+			want:      true,
-+		},
-+		{
-+			name:      "command name extracted from usage string matches",
-+			available: available,
-+			sub:       "profile",
-+			want:      true,
-+		},
-+		{
-+			name:      "command alias matches",
-+			available: available,
-+			sub:       "prof",
-+			want:      true,
-+		},
-+		{
-+			name:      "unknown command is rejected",
-+			available: available,
-+			sub:       "invalid",
-+			want:      false,
-+		},
-+		{
-+			name:      "whitespace command is rejected",
-+			available: available,
-+			sub:       "   ",
-+			want:      false,
-+		},
-+		{
-+			name:      "nil command entry is ignored",
-+			available: []*cobra.Command{nil, {Use: "apply"}},
-+			sub:       "apply",
-+			want:      true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
-+				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
- // TestSubcommandNames pins the contract that makes an "invalid subcommand"
- // message self-maintaining: the advertised list is derived from the same slice
- // the command validates against, so adding a subcommand cannot leave the error
+@@ -1,33 +1,30 @@
+ services:
+     meshery:
+-        image: meshery/meshery:stable-latest
+-        labels:
+-            - com.centurylinklabs.watchtower.enable=true
+         environment:
+-            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
+-            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
++            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
+             - EVENT=mesheryLocal
++            - KUBECONFIG_FOLDER=/home/appuser/.kube
+             - PORT=9081
+-            - MESHERY_SERVER_CALLBACK_URL=
+-            - PROVIDER=
+-            - MESHERY_SERVER_CALLBACK_URL=
+-            - PROVIDER=
++        image: meshery/meshery:stable-latest
++        labels:
++            - com.centurylinklabs.watchtower.enable=true
++        ports:
++            - 9081:9081
+         volumes:
+             - $HOME/.kube:/home/appuser/.kube:ro
+             - $HOME/.minikube:$HOME/.minikube:ro
+-        ports:
+-            - 9081:9081
++            - /var/run/docker.sock:/var/run/docker.sock
+     meshery-istio:
+         image: meshery/meshery-istio:stable-latest
+         labels:
+             - com.centurylinklabs.watchtower.enable=true
+         ports:
+             - 10000:10000
+     watchtower:
++        command: --label-enable
+         image: containrrr/watchtower
+         labels:
+             - com.centurylinklabs.watchtower.enable=true
+         volumes:
+             - /var/run/docker.sock:/var/run/docker.sock
+-        command:
+-            - --label-enable
++version: "3"
 ```
 
 ---
 
-### Incident Patch 2: `76570dac` (2026-11-26)
-**Commit Message**: [mesheryctl] Prevent index out of range panic in perf command on empty argument
+### Incident Patch 2: `2d31e682` (2026-12-03)
+**Commit Message**: Merge pull request #24775 from purnimaraj864-star/fix/docs-build-and-release-bugs
 
-Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+[Docs] Fix broken links, typos, and phrasing in build-and-release guide
 
-**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
+**File**: `docs/content/en/project/contributing/build-and-release.md` (modified, +7/-7)
 ```diff
-@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
- 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
+@@ -25,9 +25,9 @@ Artifacts produced in the build processes are published and persisted in differe
+ | ---------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+ | Docker Hub | Meshery                                         | [https://hub.docker.com/r/meshery/meshery](https://hub.docker.com/r/meshery/meshery)                                   |
+ | GitHub     | mesheryctl                                      | [https://github.com/meshery/meshery/releases](https://github.com/meshery/meshery/releases)                         |
+-| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name>\>                                                             |
++| Docker Hub | Meshery Adapter for \<adapter-name\>            | https://hub.docker.com/r/meshery/meshery-\<adapter-name\>                                                             |
+ | Docs       | Meshery Documentation                           | [https://docs.meshery.io](https://docs.meshery.io)                                                                   |
+-| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
++| GitHub     | [Cloud Native Performance](https://smp-spec.io) | [https://github.com/service-mesh-performance/service-mesh-performance](https://github.com/service-mesh-performance/service-mesh-performance)         |
+ | Github     | Helm charts                                     | [https://github.com/meshery/meshery.io/tree/master/charts](https://github.com/meshery/meshery.io/tree/master/charts) |
  
- 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
--			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
-+			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
- 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
- 			}
- 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
-```
-
-**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
- 		ExpectError bool
- 	}{
- 		{"Invalid command", []string{"invalid"}, true},
-+		{"Empty command argument", []string{""}, true},
- 	}
+ ## Secrets
+@@ -146,7 +146,7 @@ tests in adapters are end-to-end tests and use patternfile. The reusable workflo
+ ### Pre-requisite for referencing this workflow
  
- 	// Run tests
-```
-
-**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
-```diff
-@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
+ 1. Using actions/upload-artifact@v2 a patternfile has to be uploaded as an artifact with the name as "patternfile".
+-2. The name of the uploaded patterfile should be passed in
++2. The name of the uploaded patternfile should be passed in
  
- // IsValidSubcommand checks if the passed subcommand is supported by the parent command
- func IsValidSubcommand(available []*cobra.Command, sub string) bool {
-+	if sub == "" {
-+		return false
-+	}
- 	for _, s := range available {
--		if sub == s.CalledAs() {
-+		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
- 			return true
- 		}
- 	}
-```
-
-**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
-```diff
-@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
- 	}
- }
+ ---
  
-+func TestIsValidSubcommand(t *testing.T) {
-+	available := []*cobra.Command{
-+		{Use: "apply"},
-+		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
-+	}
-+
-+	tests := []struct {
-+		name      string
-+		available []*cobra.Command
-+		sub       string
-+		want      bool
-+	}{
-+		{
-+			name:      "empty string is rejected with uninvoked subcommands",
-+			available: available,
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "empty string is rejected with empty Use command",
-+			available: []*cobra.Command{{}},
-+			sub:       "",
-+			want:      false,
-+		},
-+		{
-+			name:      "valid command name matches",
-+			available: available,
-+			sub:       "apply",
-+			want:      true,
-+		},
-+		{
-+			name:      "command name extracted from usage string matches",
-+			available: available,
-+			sub:       "profile",
-+			want:      true,
-+		},
-+		{
-+			name:      "command alias matches",
-+			available: available,
-+			sub:       "prof",
-+			want:      true,
-+		},
-+		{
-+			name:      "unknown command is rejected",
-+			available: available,
-+			sub:       "invalid",
-+			want:      false,
-+		},
-+		{
-+			name:      "whitespace command is rejected",
-+			available: available,
-+			sub:       "   ",
-+			want:      false,
-+		},
-+		{
-+			name:      "nil command entry is ignored",
-+			available: []*cobra.Command{nil, {Use: "apply"}},
-+			sub:       "apply",
-+			want:      true,
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
-+				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
-+			}
-+		})
-+	}
-+}
-+
- // TestSubcommandNames pins the contract that makes an "invalid subcommand"
- // message self-maintaining: the advertised list is derived from the same slice
- // the command validates against, so adding a subcommand cannot leave the error
+@@ -300,7 +300,7 @@ The same job additionally runs `install/scripts/check-operator-chart-appversions
+ 
+ ### Release Helm Charts to Github and Artifact Hub
+ 
+-New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub] (https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
++New Meshery Helm charts are published upon trigger of a release event in the `meshery/meshery` repo. New versions of Meshery's Helm charts are published to [Meshery's Helm charts release page](https://github.com/meshery/meshery.io/tree/master/charts). [Artifact Hub](https://artifacthub.io/packages/helm/meshery/meshery) syncs with these updated Meshery Helm charts.
+ 
+ ## Release Versioning
+ 
+@@ -498,11 +498,11 @@ Users can use mesheryctl to switch between release channels, e.g. `mesheryctl sy
+ 
+ #### Viewing Release Channel and Version Information in Meshery UI
+ 
+-Users are shown their Meshery deployment’s release channel subscription enient new setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
++Users are shown their Meshery deployment’s release channel subscription setting in the Preferences area of the Meshery UI, so that people can alternatively use the UI to switch between channels if they like. Version numbers for Meshery adapters are also shown in the UI.
+ 
+ ## Release Cadence
+ 
+-Minor releases of the Meshery project are release frequently (on a monthly basis on average) with patch releases made on-demand in-between those times. The project does not have long term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
++Minor releases of the Meshery project are released frequently (on a monthly basis on average) with patch releases made on demand in between those times. The project does not have long-term releases that are sustained with bug fixes, yet. Bug fixes and patches will be released as needed on the latest release version.
+ 
+ ### Release Support
+ 
+@@ -514,7 +514,7 @@ Project focuses on functionality, quality and adoption, while retaining the flex
+ 
+ #### Post v1.0
+ 
+-Once a 1.0 release has been made, Around once a month or so, the project maintainers will take one of these daily builds and run it through a number of additional qualification tests and tag the build as a Stable release. Around once a quarter or so, the project maintainers take one of these Stable releases, run through 
 ```
 
 ---
 
-### Incident Patch 3: `c4761214` (2026-12-02)
-**Commit Message**: Merge pull request #23832 from tejaswiverma121-byte/fix/docs-model-component-dark-mode
+### Incident Patch 3: `96d16bfb` (2026-12-03)
+**Commit Message**: Merge pull request #21665 from Salmaan-M/fix/perf-config-mesh-schema
 
-[Docs] Fix dark mode logo switching for model component badges
-
-**File**: `docs/layouts/_default/baseof.html` (modified, +1/-1)
+**File**: `.github/integration-test-config.yaml` (modified, +2/-4)
 ```diff
-@@ -37,7 +37,7 @@
-         function applyTheme(dark) {
-           document.body.classList.toggle("dark-mode", dark);
+@@ -22,7 +22,5 @@ test:
+         - 'https://meshery.io'
+   duration: 2s
  
--          document.querySelectorAll(".logo-dark-light").forEach(logo => {
-+          document.querySelectorAll(".logo-dark-light, #logo-dark-light").forEach(logo => {
-             logo.src = dark
-               ? logo.dataset.logoForDark
-               : logo.dataset.logoForLight;
-```
-
-**File**: `docs/layouts/models/single.html` (modified, +4/-3)
-```diff
-@@ -18,7 +18,7 @@ <h3>
-             {{ if .name }}
-             <div class="maincontainer">
-                 <div class="componentimg">
--                    <img id="logo-dark-light"
-+                    <img class="logo-dark-light"
-                         src="{{ strings.TrimPrefix "/" .colorIcon | relURL }}"
-                         alt="{{ .name }}"
-                         onerror="handleImageError(this)"
-@@ -140,8 +140,9 @@ <h3 id="related-tutorials-header">
- 
- <script>
-     function handleImageError(image) {
--        image.onerror = null;
--        image.src = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
-+        const fallbackSrc = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
-+        if (image.getAttribute('src') === fallbackSrc) return;
-+        image.src = fallbackSrc;
-     }
-     const designLinks = document.querySelectorAll('.design-link');
-     if (designLinks.length === 0) {
-```
-
-**File**: `docs/layouts/partials/compatibility/adapter-status.html` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
-   <th>Adapter Version</th>
-   <th>Earliest Supported Infrastructure Version</th>
-   <tr>
--    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" id="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
-+    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" class="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
-     <td><a href="{{ .Params.github_link }}">{{ .Params.project_status }}</a></td>
-     <td>{{ .Params.adapter_version }}</td>
-     <td>{{ .Params.earliest_version }}</td>
-```
-
-**File**: `docs/layouts/shortcodes/adapters-table.html` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@
-           </td>
-           <td style="text-align: center; padding: 10px;">
-             <a href="{{ .RelPermalink }}" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
--              <img src="{{ .Params.image | relURL }}" style="height: 24px; width: auto; display: inline-block;" 
-+              <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="height: 24px; width: auto; display: inline-block;" 
-                    data-logo-for-dark="{{ .Params.white_image | relURL }}" 
-                    data-logo-for-light="{{ .Params.image | relURL }}" 
-                    loading="lazy" alt="{{ .Params.name }}" />
-```
-
-**File**: `docs/layouts/shortcodes/network-ports.html` (modified, +1/-1)
-```diff
-@@ -77,7 +77,7 @@
-       {{- if .Params.port -}}
-     <tr style="border-bottom: 1px solid #eee;">
-       <td style="padding: 10px;">
--        <img src="{{ .Params.image | relURL }}" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
-+        <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
-              data-logo-for-dark="{{ .Params.white_image | relURL }}" 
-              data-logo-for-light="{{ .Params.image | relURL }}" 
-              loading="lazy"/>
-```
-
-**File**: `docs/static/js/navbar.js` (modified, +1/-1)
-```diff
-@@ -96,7 +96,7 @@ function setMode() {
- }
- 
- function updateLogos() {
--    const allLogos = document.querySelectorAll(".logo-dark-light");
-+    const allLogos = document.querySelectorAll(".logo-dark-light, #logo-dark-light");
-     allLogos.forEach(logo => {
-         if (document.body.classList.contains("dark-mode")) {
-             logo.src = logo.dataset.logoForDark;
+-# Service mesh under test in Service Mesh Performance Spec format
+-# See: https://github.com/service-mesh-performance/service-mesh-performance/blob/master/protos/service_mesh.proto
+-mesh:
+-  type: 3
++# Meshery Registry model name under test
++mesh: istio
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24865** (2026-12-02): [Docs] Mention WSL 2 requirement for Docker Desktop on Windows (@Yaren144)
-- **PR #24857** (2026-12-02): [Docs] Clarify spreadsheet credential setup for mesheryctl (@aakanshajagga14)
-- **PR #24850** (closed): fix(mesheryctl): honor absolute registry output paths (@maindevhoon)
-- **PR #24847** (2026-12-02): fix(mesheryctl): honor absolute registry generate output paths (@sapnasingh4852-source)
-- **PR #24839** (2026-12-02): fix(mesheryctl): validate model import sources (@sapnasingh4852-source)
-- **PR #24838** (2026-12-02): [Docs] Fix grammar and spacing typos in Environments concept guide (@purnimaraj864-star)
+- **PR #24900** (2026-12-03): [UI] Migrate Playwright E2E suite, page objects, and config to TypeScript (@Amansingh0807)
+- **PR #24896** (2026-12-03): fix(mesheryctl): respect --all=false in context view (@SachinyadavAug20)
+- **PR #24890** (2026-12-03): [Server] Handle missing metadata, empty cluster IDs, and nil DB in SelectivelyFetchNamespaces (@patelshivani2283-lab)
+- **PR #24881** (2026-12-02): [Docs] Add troubleshooting guidance for no-mistakes quality gate pitfalls (@AliRana30)
+- **PR #24876** (2026-12-02): [CI] Refresh archived meeting minutes after Discourse edits (@aakanshajagga14)
+- **PR #24872** (2026-12-02): [Docs] Fix the Network Policy Playground link in the relationships shortcode (@vamshi10296)
 
 ---
 
@@ -1233,31 +1008,52 @@ Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in perf.go
+## X. mesheryctl): revert unrelated meshery.yaml fixture change
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/perf/perf.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `baaf41a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f4c0d739`: mesheryctl): revert unrelated meshery.yaml fixture change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/perf.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/system/fixtures/.meshery/meshery.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
+            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://cloud.acme.io
+            - KUBECONFIG_FOLDER=/home/appuser/.kube
+        image: meshery/meshery:stable-latest
+        labels:
+            - com.centurylinklabs.watchtower.enable=true
+        ports:
+            - 9081:9081
+            - /var/run/docker.sock:/var/run/docker.sock
+        command: --label-enable
+version: "3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
+        image: meshery/meshery:stable-latest
+        labels:
+            - com.centurylinklabs.watchtower.enable=true
+            - PROVIDER_BASE_URLS=https://cloud.meshery.io,https://perf.smp-spec.io,https://cloud.layer5.io,https://platform.tata-consulting.co.uk,https://collab.eti.cisco.com,https://kickstart.metabit.com,https://provider.od10.in
+            - ADAPTER_URLS=meshery-istio:10000 meshery-linkerd:10001 meshery-consul:10002 meshery-nsm:10004 meshery-kuma:10007 meshery-traefik-mesh:10006 meshery-cilium:10012
+            - MESHERY_SERVER_CALLBACK_URL=
+            - PROVIDER=
+            - MESHERY_SERVER_CALLBACK_URL=
+            - PROVIDER=
+        ports:
+            - 9081:9081
+        command:
+            - --label-enable
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `baaf41a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f4c0d739` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

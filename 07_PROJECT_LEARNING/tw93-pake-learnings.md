@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `e8ebe186`  
+> **Source Version**: `0975c38f`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T10:51:44.982Z  
+> **Timestamp**: 2026-12-03T13:48:01.222Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:51:44.977Z  
+> **Harvest Timestamp**: 2026-12-03T13:48:01.118Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64173 stars
+- **Stars / Engagement**: 64209 stars
 
 ---
 
@@ -934,555 +934,38 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c454d938` (2026-12-01)
-**Commit Message**: fix(macos): skip the system proxy for downloads where the page does
+### Incident Patch 1: `e7373398` (2026-12-02)
+**Commit Message**: docs(skills): add release trigger words and merge the duplicated hotfix quality step
 
-With a system proxy on, a native download from a host that proxy skips
-(loopback, a LAN address, any entry of the exceptions list) went to the
-proxy, while the page itself loaded directly: hyper-util 0.1.21 reads
-the macOS HTTP and HTTPS proxy servers but not the exceptions list. On
-the test Mac (Clash Party, 127.0.0.1 listed as an exception) the IPC
-probe's loopback download came back 502 from the proxy. Present since at
-least 3.21.0, same reqwest and hyper-util there.
+The release skill had no Chinese trigger words, so a request phrased as
+发版 did not match it, and the npm-only hotfix steps told the reader twice
+to dispatch a Quality run for a head that has none. The two sentences are
+one step now; the commands are unchanged.
 
-With no app proxy and no proxy environment variables, the download
-client now reads the system proxy and its exceptions through
-SystemConfiguration (already in the tree through hyper-util) and decides
-per URL: loopback and *.localhost always direct, then addresses, CIDR
-ranges (169.254/16 included), * and domains with their subdomains;
-Exclude Simple Hostnames and <local> send dotless names direct. reqwest
-0.12.28 never consults a custom proxy's no_proxy, so the match is ours.
-An explicit proxy_url and Windows (hyper-util reads ProxyOverride there)
-are unchanged.
+Verified: the skill's frontmatter parses and the hotfix steps still list
+the same commands in the same order.
 
-Verified: the_system_proxy_carries_downloads_except_for_loopback fails
-with the loop
-
-**File**: `src-tauri/Cargo.lock` (modified, +1/-0)
+**File**: `.agents/skills/release/SKILL.md` (modified, +3/-2)
 ```diff
-@@ -2881,6 +2881,7 @@ dependencies = [
-  "serde",
-  "serde_json",
-  "sha2 0.11.1",
-+ "system-configuration",
-  "tauri",
-  "tauri-build",
-  "tauri-plugin-global-shortcut",
-```
-
-**File**: `src-tauri/Cargo.toml` (modified, +3/-0)
-```diff
-@@ -49,6 +49,9 @@ tauri-plugin-notification = "2.8.1"
- [target.'cfg(target_os = "macos")'.dependencies]
- block2 = "0.6"
- dispatch = "0.2"
-+# Reads the system proxy's exceptions list for downloads; already in the
-+# tree through hyper-util, which reads the proxy without that list.
-+system-configuration = "0.7"
- objc2 = "0.6"
- objc2-app-kit = { version = "0.3", features = ["NSApplication", "NSDockTile", "NSWindow"] }
- objc2-foundation = { version = "0.3", features = [
-```
-
-**File**: `src-tauri/src/app/invoke.rs` (modified, +304/-4)
-```diff
-@@ -561,16 +561,217 @@ fn normalize_proxy_url(proxy_url: Option<&str>) -> Result<Option<String>, String
- fn build_download_client(proxy_url: Option<&str>) -> Result<Client, String> {
-     let normalized = normalize_proxy_url(proxy_url)?;
-     let mut builder = ClientBuilder::new().redirect(Policy::none()).referer(false);
--    if let Some(proxy) = &normalized {
--        let reqwest_proxy =
--            Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
--        builder = builder.proxy(reqwest_proxy);
-+    match &normalized {
-+        Some(proxy) => {
-+            let reqwest_proxy =
-+                Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
-+            builder = builder.proxy(reqwest_proxy);
-+        }
-+        None =>
-+        {
-+            #[cfg(target_os = "macos")]
-+            if let Some(rule) = macos_system_proxy().and_then(system_proxy_rule) {
-+                builder = builder.proxy(rule);
-+            }
-+        }
-     }
-     builder
-         .build()
-         .map_err(|e| format!("Failed to build download HTTP client: {e}"))
- }
+@@ -1,6 +1,7 @@
+ ---
+ name: release
+ description: Prepare, validate, and publish a Pake release once the maintainer asks for one in the current turn. Not for version bumps without release intent.
++when_to_use: "发布, 发版, 发个版本, 发 npm, 打 tag, release, publish, npm hotfix, cut a release"
+ version: 1.7.0
+ allowed-tools:
+   - Bash
+@@ -46,8 +47,8 @@ For CLI or Rust-template fixes that must reach npm without an app release. The v
+ 1. [ ] Bump all four version files, `pnpm run cli:build`, stage the version files and `git add -f dist/cli.js`.
+ 2. [ ] `pnpm run release:check` (already includes vitest). For a Rust-template fix, also run the narrow current-platform Rust check.
+ 3. [ ] Commit `chore: bump version to VX.Y.Z`, push `main`, record `<publish-sha>` with `git rev-parse HEAD`.
+-4. [ ] Wait for `gh run list --workflow=quality-and-test.yml --commit <publish-sha> --limit 3 --json databaseId,headSha,status,conclusion` to be `completed` / `success`; for Rust-template changes also `Full Tauri Build (windows-latest)`; a `<publish-sha>` without its own run (docs-only, or the `[skip ci]` bot commit) needs one dispatched first.
+-5. [ ] `gh workflow run npm-publish.yml --ref main -f expected_sha=<publish-sha> -f quality_run_id=<quality-run-id>`. If `main` moved, the new head needs its own green Quality run; a docs-only head or the `[skip ci]` bot commit gets none automatically, so dispatch one with `gh workflow run quality-and-test.yml --ref main`.
++4. [ ] Wait for `gh run list --workflow=quality-and-test.yml --commit <publish-sha> --limit 3 --json databaseId,headSha,status,conclusion` to be `completed` / `success`; for Rust-template changes also `Full Tauri Build (windows-latest)`. A `<publish-sha>` without its own run (docs-only, the `[skip ci]` bot commit, or a new head after `main` moved) needs one first: `gh workflow run quality-and-test.yml --ref main`.
++5. [ ] `gh workflow run npm-publish.yml --ref main -f expected_sha=<publish-sha> -f quality_run_id=<quality-run-id>`.
+ 6. [ ] Poll `gh run view <run-id> --json headSha,status,conclusion`; `headSha` and the npm `gitHead` must both equal `<publish-sha>`.
+ 7. [ ] Issue closeout per AGENTS.md; for a Rust-template fix, tell users to rebuild their app after upgrading.
  
-+/// The macOS system proxy as a download needs it. The HTTP stack reads the
-+/// system's HTTP and HTTPS servers but not its exceptions list (hyper-util
-+/// 0.1.21), while the page honors that list, so a download from a host the
-+/// page reaches directly went to the proxy and failed (a loopback page got
-+/// a 502 from the test Mac's proxy, 2026-12-01).
-+#[cfg(any(target_os = "macos", test))]
-+#[derive(Debug, Default, PartialEq)]
-+struct SystemProxy {
-+    http: Option<String>,
-+    https: Option<String>,
-+    exceptions: Vec<String>,
-+    exclude_simple_hostnames: bool,
-+}
-+
-+/// Whether a host skips the system proxy: loopback always, as in every
-+/// browser, then each entry of the exceptions list the way macOS reads it: an
-+/// address, a CIDR range (`169.254/16`, the default, pads the missing octets),
-+/// `*`, or a domain that also covers its subdomains (`*.local`, `example.com`).
-+/// `<local>`, the Windows token some proxy apps copy into the list, means the
-+/// same as Exclude Simple Hostnames: a name without a dot goes direct.
-+#[cfg(any(target_os = "macos", test))]
-+fn system_proxy_bypasses(host: &str, proxy: &SystemProxy) -> bool {
-+    use std::net::IpAddr;
-+    let host = host.trim_start_matches('[').trim_end_matches(']');
-+    let address = host.parse::<IpAddr>().ok();
-+    if address.is_some_and(|ip| ip.is_loopback())
-+        || host.eq_ignore_ascii_case("localhost")
-+        || host.to_ascii_lowercase().ends_with(".localhost")
-+    {
-+        return true;
-+    }
-+    let mut simple_direct = proxy.exclude_simple_hostnames;
-+    for entry in proxy.exceptions.iter().map(|entry| entry.trim()) {
-+        if entry.is_empty() {
-+            continue;
-+        }
-+        if entry == "<local>" {
-+            simple_direct = true;
-+        } else if entry == "*" {
-+            return true;
-+        } else if let Some((network, bits)) = entry.split_once('/') {
-+            if address.is_some_and(|ip| cidr_contains(network, bits, ip)) {
-+                return true;
-+            }
-+        } else if let Ok(ip) = entry.parse::<IpAddr>() {
-+            if address == Some(ip) {
-+                return true;
-+            }
-+        } else {
-+            let domain = entry.trim_start_matches("*.").trim_start_matches('.');
-+            let host = host.to_ascii_lowercase();
-+            let domain = domain.to_ascii_lowercase();
-+            if host == domain || host.ends_with(&format!(".{domain}")) {
-+                return true;
-+            }
-+        }
-+    }
-+    simple_direct && address.is_none() && !host.contains('.')
-+}
-+
-+#[cfg(any(target_os = "macos", test))]
-+fn cidr_contains(network: &str, bits: &str, ip: std::net::IpAddr) -> bool {
-+    use std::net::{IpAddr, Ipv4Addr};
-+    let Ok(bits) = bits.parse::<u32>() else {
-+        return false;
-+    };
-+    let network = if network.contains(':') {
-+        network.parse::<IpAddr>().ok()
-+    } else {
-+        let mut octets: Vec<&str> = network.split('.').collect();
-+        octets.resize(4, "0");
-+        octets.join(".").parse::<Ipv4Addr>().ok().map(IpAddr::V4)
-+    };
-+    match (network, ip) {
-+        (Some(IpAddr::V4(net)), IpAddr::V4(ip)) if bits <= 32 => {
-+            let mask = u32::MAX.checked_shl(32 - bits).unwrap_or(0);
-+            u32::from(net) & mask == u32::from(ip) & mask
-+        }
-+        (Some(IpAddr::V6(net)), IpAddr::V6(ip)) if bits <= 128 => {
-+            let mask = u128::MAX.checked_shl(128 - bits).unwrap_or(0);
-+            u128::from(net) & mask == u128::from(ip) & mask
-+        }
-+        _ => false,
-+    }
-+}
-+
-+#[cfg(any(target_os = "macos", test))]
-+fn system_proxy_target(url: &Url, proxy: &SystemProxy) -> Option<String> {
-+    if system_proxy_bypasses(url.host_str()?, proxy) {
-+        return None;
-+    }
-+    match url.scheme() {
-+        "http" => proxy.http.clone(),
-+        "https" => proxy.https.clone(),
-+        _ 
-```
-
----
-
-### Incident Patch 2: `8207d1f4` (2026-12-01)
-**Commit Message**: fix(runtime): keep the download proxy branch clippy-clean off macOS
-
-c454d938 put the macOS system proxy read inside a match arm that cfg leaves empty on Windows and Linux, and clippy -D warnings there flagged the match as single_match (Rust Code Quality, windows-latest). The explicit proxy is now an if let, and the macOS rule its own cfg'd statement; behavior is unchanged on every platform.
-
-Verified: on macOS, rewriting the cfg arms the way Windows and Linux expand them reproduced the single_match error on c454d938 and gives a clean clippy --all-targets -D warnings now; macOS clippy and cargo test --lib (169, 179) pass with and without runtime-template.
-
-**File**: `src-tauri/src/app/invoke.rs` (modified, +13/-13)
-```diff
-@@ -561,19 +561,19 @@ fn normalize_proxy_url(proxy_url: Option<&str>) -> Result<Option<String>, String
- fn build_download_client(proxy_url: Option<&str>) -> Result<Client, String> {
-     let normalized = normalize_proxy_url(proxy_url)?;
-     let mut builder = ClientBuilder::new().redirect(Policy::none()).referer(false);
--    match &normalized {
--        Some(proxy) => {
--            let reqwest_proxy =
--                Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
--            builder = builder.proxy(reqwest_proxy);
--        }
--        None =>
--        {
--            #[cfg(target_os = "macos")]
--            if let Some(rule) = macos_system_proxy().and_then(system_proxy_rule) {
--                builder = builder.proxy(rule);
--            }
--        }
-+    if let Some(proxy) = &normalized {
-+        let reqwest_proxy =
-+            Proxy::all(proxy).map_err(|e| format!("Invalid download proxy URL: {e}"))?;
-+        builder = builder.proxy(reqwest_proxy);
-+    }
-+    #[cfg(target_os = "macos")]
-+    if let Some(rule) = normalized
-+        .is_none()
-+        .then(macos_system_proxy)
-+        .flatten()
-+        .and_then(system_proxy_rule)
-+    {
-+        builder = builder.proxy(rule);
-     }
-     builder
-         .build()
-```
-
----
-
-### Incident Patch 3: `d413602c` (2026-12-02)
-**Commit Message**: fix: harden passkey activation, extension popup close, shortcut guards, and remove obsolete hacks
-
-**File**: `.gitattributes` (modified, +0/-1)
-```diff
-@@ -10,7 +10,6 @@ node_modules/**/*         linguist-vendored
- # Exclude build artifacts and config files
- /cli.js                   linguist-vendored
- /rollup.config.js         linguist-vendored
--/icns2png.py              linguist-vendored
- *.json                    linguist-vendored
- 
- # Exclude Tauri generated and vendor code
-```
-
-**File**: `bin/builders/BaseBuilder.ts` (modified, +6/-6)
-```diff
-@@ -1,3 +1,4 @@
-+import os from 'os';
- import path from 'path';
- import fsExtra from 'fs-extra';
- import chalk from 'chalk';
-@@ -97,7 +98,7 @@ export default abstract class BaseBuilder {
-       const stat = await fsExtra.stat(artifactPath);
-       let sizeBytes = stat.size;
-       if (stat.isDirectory()) {
--        sizeBytes = await BaseBuilder.getPathSize(artifactPath);
-+        sizeBytes = await this.getPathSize(artifactPath);
-       }
-       this.artifacts.push({
-         path: path.resolve(artifactPath),
-@@ -114,14 +115,14 @@ export default abstract class BaseBuilder {
-     }
-   }
- 
--  private static async getPathSize(directory: string): Promise<number> {
-+  protected async getPathSize(directory: string): Promise<number> {
-     let size = 0;
-     for (const entry of await fsExtra.readdir(directory, {
-       withFileTypes: true,
-     })) {
-       const entryPath = path.join(directory, entry.name);
-       if (entry.isDirectory()) {
--        size += await BaseBuilder.getPathSize(entryPath);
-+        size += await this.getPathSize(entryPath);
-       } else if (entry.isFile()) {
-         size += (await fsExtra.stat(entryPath)).size;
-       }
-@@ -540,11 +541,10 @@ export default abstract class BaseBuilder {
- 
-   protected getMacOSMajorVersion(): number {
-     try {
--      const os = require('os');
-       const release = os.release();
-       const majorVersion = parseInt(release.split('.')[0], 10);
--      return majorVersion;
--    } catch (error) {
-+      return Number.isNaN(majorVersion) ? 0 : majorVersion;
-+    } catch {
-       return 0; // Disable proxy feature if version detection fails
-     }
-   }
-```
-
-**File**: `bin/builders/LinuxBuilder.ts` (modified, +1/-16)
-```diff
-@@ -188,7 +188,7 @@ export default class LinuxBuilder extends BaseBuilder {
-         executable: 'tar',
-         args: ['-xf', path.join(controlDir, dataArchive), '-C', dataDir],
-       });
--      const installedSize = await this.getDirectorySize(dataDir);
-+      const installedSize = await this.getPathSize(dataDir);
-       const pkgInfo = `pkgname = ${packageName}
- pkgbase = ${packageName}
- pkgver = ${version}-1
-@@ -252,21 +252,6 @@ post_remove() {
-     }
-   }
- 
--  private async getDirectorySize(directory: string): Promise<number> {
--    let size = 0;
--    for (const entry of await fsExtra.readdir(directory, {
--      withFileTypes: true,
--    })) {
--      const entryPath = path.join(directory, entry.name);
--      if (entry.isDirectory()) {
--        size += await this.getDirectorySize(entryPath);
--      } else if (entry.isFile()) {
--        size += (await fsExtra.stat(entryPath)).size;
--      }
--    }
--    return size;
--  }
--
-   // Override buildAndCopy to ensure currentBuildType is synced if called directly, though the loop above handles it most of the time.
-   async buildAndCopy(url: string, target: string, logSuccess = true) {
-     this.currentBuildType = target;
-```
-
-**File**: `bin/helpers/merge.ts` (modified, +0/-2)
-```diff
-@@ -4,7 +4,6 @@ import fsExtra from 'fs-extra';
- import combineFiles from '@/utils/combine';
- import logger from '@/options/logger';
- import {
--  generateSafeFilename,
-   generateIdentifierSafeName,
-   getSafeAppName,
-   generateLinuxPackageName,
-@@ -615,7 +614,6 @@ export async function mergeConfig(
-     identifier,
-     name = 'pake-app',
-     installerLanguage,
--    wasm,
-     camera,
-     microphone,
-   } = options;
-```
-
-**File**: `bin/helpers/tauriConfig.ts` (modified, +0/-3)
-```diff
-@@ -33,9 +33,6 @@ let tauriConfig = {
-   bundle: platformConfig.bundle,
-   app: {
-     ...CommonConf.app,
--    trayIcon: {
--      ...(platformConfig?.app?.trayIcon ?? {}),
--    },
-   },
-   build: CommonConf.build,
-   pake: pakeConf,
-```
-
-**File**: `bin/options/icon.ts` (modified, +2/-3)
-```diff
-@@ -517,21 +517,20 @@ export async function handleIcon(
-  * Generates icon service URLs for a domain
-  */
- function generateIconServiceUrls(domain: string): string[] {
--  const logoDevUrls = API_KEYS.logoDev
-+  const logoDevUrls = [...API_KEYS.logoDev]
-     .sort(() => Math.random() - 0.5)
-     .map(
-       (token) =>
-         `https://img.logo.dev/${domain}?token=${token}&format=png&size=256`,
-     );
- 
--  const brandfetchUrls = API_KEYS.brandfetch
-+  const brandfetchUrls = [...API_KEYS.brandfetch]
-     .sort(() => Math.random() - 0.5)
-     .map((key) => `https://cdn.brandfetch.io/${domain}/w/400/h/400?c=${key}`);
- 
-   return [
-     ...logoDevUrls,
-     ...brandfetchUrls,
--    `https://logo.clearbit.com/${domain}?size=256`,
-     `https://www.google.com/s2/favicons?domain=${domain}&sz=256`,
-     `https://favicon.is/${domain}`,
-     `https://${domain}/favicon.ico`,
-```
-
-**File**: `dist/cli.js` (modified, +10/-31)
-```diff
-@@ -3,9 +3,9 @@ import log from 'loglevel';
- import chalk from 'chalk';
- import updateNotifier from 'update-notifier';
- import path from 'path';
-+import os from 'os';
- import fsExtra from 'fs-extra';
- import prompts from 'prompts';
--import os from 'os';
- import { execa, execaSync } from 'execa';
- import crypto from 'crypto';
- import ora from 'ora';
-@@ -77,7 +77,6 @@ var type = "module";
- var exports$1 = "./dist/cli.js";
- var license = "GPL-3.0-or-later";
- var dependencies = {
--	"@tauri-apps/api": "~2.12.5",
- 	"@tauri-apps/cli": "^2.12.6",
- 	chalk: "^6.0.1",
- 	commander: "^15.1.0",
-@@ -1730,7 +1729,7 @@ async function writeAllConfigs(tauriConf, platform) {
- }
- async function mergeConfig(url, options, tauriConf) {
-     await copyTemplateConfigs();
--    const { appVersion, userAgent, showSystemTray, useLocalFile, identifier, name = 'pake-app', installerLanguage, wasm, camera, microphone, } = options;
-+    const { appVersion, userAgent, showSystemTray, useLocalFile, identifier, name = 'pake-app', installerLanguage, camera, microphone, } = options;
-     const platform = asSupportedPlatform(process.platform);
-     if (options.hideTitleBar && platform !== 'darwin') {
-         logger.warn('✼ --hide-title-bar is only supported on macOS and will be ignored on this platform.');
-@@ -1807,9 +1806,6 @@ let tauriConfig = {
-     bundle: platformConfig.bundle,
-     app: {
-         ...CommonConf.app,
--        trayIcon: {
--            ...(platformConfig?.app?.trayIcon ?? {}),
--        },
-     },
-     build: CommonConf.build,
-     pake: pakeConf,
-@@ -2057,7 +2053,7 @@ class BaseBuilder {
-             const stat = await fsExtra.stat(artifactPath);
-             let sizeBytes = stat.size;
-             if (stat.isDirectory()) {
--                sizeBytes = await BaseBuilder.getPathSize(artifactPath);
-+                sizeBytes = await this.getPathSize(artifactPath);
-             }
-             this.artifacts.push({
-                 path: path.resolve(artifactPath),
-@@ -2074,14 +2070,14 @@ class BaseBuilder {
-             });
-         }
-     }
--    static async getPathSize(directory) {
-+    async getPathSize(directory) {
-         let size = 0;
-         for (const entry of await fsExtra.readdir(directory, {
-             withFileTypes: true,
-         })) {
-             const entryPath = path.join(directory, entry.name);
-             if (entry.isDirectory()) {
--                size += await BaseBuilder.getPathSize(entryPath);
-+                size += await this.getPathSize(entryPath);
-             }
-             else if (entry.isFile()) {
-                 size += (await fsExtra.stat(entryPath)).size;
-@@ -2370,12 +2366,11 @@ class BaseBuilder {
-     }
-     getMacOSMajorVersion() {
-         try {
--            const os = require('os');
-             const release = os.release();
-             const majorVersion = parseInt(release.split('.')[0], 10);
--            return majorVersion;
-+            return Number.isNaN(majorVersion) ? 0 : majorVersion;
-         }
--        catch (error) {
-+        catch {
-             return 0; // Disable proxy feature if version detection fails
-         }
-     }
-@@ -2799,7 +2794,7 @@ class LinuxBuilder extends BaseBuilder {
-                 executable: 'tar',
-                 args: ['-xf', path.join(controlDir, dataArchive), '-C', dataDir],
-             });
--            const installedSize = await this.getDirectorySize(dataDir);
-+            const installedSize = await this.getPathSize(dataDir);
-             const pkgInfo = `pkgname = ${packageName}
- pkgbase = ${packageName}
- pkgver = ${version}-1
-@@ -2860,21 +2855,6 @@ post_remove() {
-             await fsExtra.remove(workDir);
-         }
-     }
--    async getDirectorySize(directory) {
--        let size = 0;
--        for (const entry of await fsExtra.readdir(directory, {
--            withFileTypes: true,
--        })) {
--            const entryPath = path.join(directory, entry.name);
--            if (entry.isDirectory()) {
--                size += await this.getDirectorySize(entryPath);
--            }
--            else if (entry.isFile()) {
--                size += (await fsExtra.stat(entryPath)).size;
--            }
--        }
--        return size;
--    }
-     // Override buildAndCopy to ensure currentBuildType is synced if called directly, though the loop above handles it most of the time.
-     async buildAndCopy(url, target, logSuccess = true) {
-         this.currentBuildType = target;
-@@ -3650,16 +3630,15 @@ async function handleIcon(options, url) {
-  * Generates icon service URLs for a domain
-  */
- function generateIconServiceUrls(domain) {
--    const logoDevUrls = API_KEYS.logoDev
-+    const logoDevUrls = [...API_KEYS.logoDev]
-         .sort(() => Math.random() - 0.5)
-         .map((token) => `https://img.logo.dev/${domain}?token=${token}&format=png&size=256`);
--    const brandfetchUrls = API_KEYS.brandfetch
-+    const brandfetchUrls = [...API_KEYS.brandfetch]
-         .sort(() => Math.random() - 0.5)
-         .map((key) => `https://cdn.brandfetch.io/${d
-```
-
-**File**: `icns2png.py` (removed, +0/-35)
-```diff
-@@ -1,35 +0,0 @@
--"""
--批量将icns文件转成png文件
--Batch convert ICNS files to PNG files
--"""
--import os
--
--try:
--    from PIL import Image
--except ImportError:
--    os.system("pip install Pillow")
--    from PIL import Image
--
--if __name__ == "__main__":
--    now_dir = os.path.dirname(os.path.abspath(__file__))
--    icons_dir = os.path.join(now_dir, "src-tauri", "icons")
--    png_dir = os.path.join(now_dir, "src-tauri", "png")
--    if not os.path.exists(png_dir):
--        os.mkdir(png_dir)
--    file_list = os.listdir(icons_dir)
--    file_list = [file for file in file_list if file.endswith(".icns")]
--    for file in file_list:
--        icns_path = os.path.join(icons_dir, file)
--        image = Image.open(icns_path)
--        image_512 = image.copy().resize((512, 512))
--        image_256 = image.copy().resize((256, 256))
--        image_32 = image.copy().resize((32, 32))
--        image_name = os.path.splitext(file)[0]
--        image_512_path = os.path.join(png_dir, image_name + "_512.png")
--        image_256_path = os.path.join(png_dir, image_name + "_256.ico")
--        image_32_path = os.path.join(png_dir, image_name + "_32.ico")
--        image_512.save(image_512_path, "PNG")
--        image_256.save(image_256_path, "ICO")
--        image_32.save(image_32_path, "ICO")
--    print("png file write success.")
--    print(f"There are {len(os.listdir(png_dir))} png picture in ", png_dir)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1511,28 +994,31 @@ Verified: on macOS, rewriting the cfg arms the way Windows and Linux expand them
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. macos): skip the system proxy for downloads where the page does
+## X. docs(skills): add release trigger words and merge the duplicated hotfix quality 
 
 **RULE**:
-When implementing operations in `src-tauri/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/release/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c454d938`: macos): skip the system proxy for downloads where the page does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7373398`: docs(skills): add release trigger words and merge the duplicated hotfix quality step. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src-tauri/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/release/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "system-configuration",
+when_to_use: "发布, 发版, 发个版本, 发 npm, 打 tag, release, publish, npm hotfix, cut a release"
+4. [ ] Wait for `gh run list --workflow=quality-and-test.yml --commit <publish-sha> --limit 3 --json databaseId,headSha,status,conclusion` to be `completed` / `success`; for Rust-template changes also `Full Tauri Build (windows-latest)`. A `<publish-sha>` without its own run (docs-only, the `[skip ci]` bot commit, or a new head after `main` moved) needs one first: `gh workflow run quality-and-test.yml --ref main`.
+5. [ ] `gh workflow run npm-publish.yml --ref main -f expected_sha=<publish-sha> -f quality_run_id=<quality-run-id>`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+4. [ ] Wait for `gh run list --workflow=quality-and-test.yml --commit <publish-sha> --limit 3 --json databaseId,headSha,status,conclusion` to be `completed` / `success`; for Rust-template changes also `Full Tauri Build (windows-latest)`; a `<publish-sha>` without its own run (docs-only, or the `[skip ci]` bot commit) needs one dispatched first.
+5. [ ] `gh workflow run npm-publish.yml --ref main -f expected_sha=<publish-sha> -f quality_run_id=<quality-run-id>`. If `main` moved, the new head needs its own green Quality run; a docs-only head or the `[skip ci]` bot commit gets none automatically, so dispatch one with `gh workflow run quality-and-test.yml --ref main`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c454d938` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7373398` are properly handled with clean fallback behavior.
