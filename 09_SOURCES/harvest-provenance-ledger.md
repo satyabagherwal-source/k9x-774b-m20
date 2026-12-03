@@ -15757,3 +15757,6 @@ Every entry in this ledger must capture:
 | `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `70036709` | Multi-dimensional audit evidence | 2026-12-03T16:25:47.374Z |
 | `learn-huggingface-reflection-beam-1-0-501b-a23b` | `https://huggingface.co/reflection/Beam-1.0-501B-A23B` | `hf-reflect` | Multi-dimensional audit evidence | 2026-12-03T16:36:45.759Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `cd7ded4d` | Multi-dimensional audit evidence | 2026-12-03T16:37:05.634Z |
+| `learn-huggingface-openbmb-minicpm5-15b-a2-5b` | `https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-03T16:48:18.353Z |
+| `learn-huggingface-lodestones-moss-image-sft-8-steps-dmd` | `https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd` | `hf-lodesto` | Multi-dimensional audit evidence | 2026-12-03T16:48:20.851Z |
+| `learn-dom-d-58891f4a` | `project://hf-openbmb-minicpm5-15b-a2.5b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | 2026-12-03T16:49:05.902Z |

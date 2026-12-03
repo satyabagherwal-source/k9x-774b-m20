@@ -5634,3 +5634,7 @@ https://github.com/goodnight000/api-anything
 # --- Automatically Discovered by AI Scout Engine [2026-12-03T12:57:04.343Z] ---
 # [MOBILE-CROSS-PLATFORM] gee1k/uPic (2209 score) - 📤 uPic — Native image & file uploader for macOS, iOS, and iPadOS. Upload direct
 https://github.com/gee1k/uPic
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T16:48:11.400Z] ---
+# [HUGGINGFACE-AI-MODELS] openbmb/MiniCPM5-15B-A2.5B (1495 score) - Verified Hugging Face Model: openbmb/MiniCPM5-15B-A2.5B (148 likes, 15 downloads
+https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B

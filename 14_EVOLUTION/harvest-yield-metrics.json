@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T16:37:05.641Z",
-  "total_cycles_completed": 14903,
-  "total_learnings_persisted": 14903,
+  "last_updated": "2026-12-03T16:48:20.858Z",
+  "total_cycles_completed": 14905,
+  "total_learnings_persisted": 14905,
   "total_rules_promoted": 13057,
   "history": [
-    {
-      "timestamp": "2026-12-03T01:57:22.027Z",
-      "repository": "ArchiveBox/ArchiveBox",
-      "learningId": "learn-github-archivebox-archivebox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T01:57:31.885Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T02:08:43.470Z",
       "repository": "salvo-rs/salvo",
@@ -1403,6 +1389,20 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:48:18.360Z",
+      "repository": "openbmb/MiniCPM5-15B-A2.5B",
+      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:48:20.858Z",
+      "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+      "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T16:37:09.579Z",
-    "lastVerified": "2026-12-03T16:37:09.579Z",
+    "lastChecked": "2026-12-03T16:48:32.259Z",
+    "lastVerified": "2026-12-03T16:48:32.259Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -200,9 +200,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T15:57:07.533Z",
+    "lastChecked": "2026-12-03T16:48:32.250Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T15:57:07.533Z"
+    "lastVerified": "2026-12-03T16:48:32.250Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -440,9 +440,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-03T11:49:01.684Z",
+    "lastChecked": "2026-12-03T16:48:27.363Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-03T11:49:01.684Z"
+    "lastVerified": "2026-12-03T16:48:27.363Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -5028,12 +5028,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "sqlpage/SQLPage",
+    "name": "SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T19:56:57.658Z",
-    "lastVerified": "2026-12-02T19:56:57.658Z",
+    "lastChecked": "2026-12-03T16:48:29.845Z",
+    "lastVerified": "2026-12-03T16:48:29.845Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
@@ -5042,7 +5042,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "a9875975"
   },
   "salvo-rs-salvo": {
     "name": "salvo-rs/salvo",
@@ -6009,9 +6010,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-02T21:19:35.986Z",
+    "lastChecked": "2026-12-03T16:48:24.888Z",
     "revisionIdentifier": "21183338",
-    "lastVerified": "2026-12-02T21:19:35.986Z"
+    "lastVerified": "2026-12-03T16:48:24.888Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -12144,5 +12145,46 @@
     "lastChecked": "2026-12-03T16:36:47.228Z",
     "revisionIdentifier": "483e54ba",
     "lastVerified": "2026-12-03T16:36:47.228Z"
+  },
+  "hf-openbmb-minicpm5-15b-a2.5b": {
+    "name": "openbmb/MiniCPM5-15B-A2.5B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T16:48:17.375Z",
+    "lastVerified": "2026-12-03T16:48:17.375Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+    "contentHash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lodestones-moss-image-sft-8-steps-dmd": {
+    "name": "lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "officialUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T16:48:20.039Z",
+    "lastVerified": "2026-12-03T16:48:20.039Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
+    "contentHash": "1db39879b6189329eec64ad5f6d2d4219d997c17221973e36d1dc0421dd79c86",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oshai-kotlin-logging": {
+    "name": "kotlin-logging",
+    "officialUrl": "https://github.com/oshai/kotlin-logging",
+    "lastChecked": "2026-12-03T16:48:22.487Z",
+    "revisionIdentifier": "5d29bb85",
+    "lastVerified": "2026-12-03T16:48:22.487Z"
   }
 }

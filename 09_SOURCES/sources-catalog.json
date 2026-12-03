@@ -10385,8 +10385,8 @@
     "sourceUrl": "https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd",
     "sourceVersion": "hf-lodestones-moss-image-sft-8-steps-dmd",
     "license": "Open-Source",
-    "contentHash": "5bec7a285058dd83132c92266030cdc3633cf53c041251683e0c3b61f7ba88a4",
-    "lastHarvestedAt": "2026-11-28T20:05:28.013Z",
+    "contentHash": "1db39879b6189329eec64ad5f6d2d4219d997c17221973e36d1dc0421dd79c86",
+    "lastHarvestedAt": "2026-12-03T16:48:20.851Z",
     "learningId": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd"
   },
   "ahmadhassan-bted-autoswarm-shadow-adapter": {
@@ -14028,5 +14028,15 @@
     "contentHash": "cbd9637fd4067c18d61e77da29697be42958c20935b28a19a6c5a88fabb47fd9",
     "lastHarvestedAt": "2026-12-03T12:57:16.122Z",
     "learningId": "learn-github-gee1k-upic"
+  },
+  "hf-openbmb-minicpm5-15b-a2.5b": {
+    "repository": "openbmb/MiniCPM5-15B-A2.5B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "sourceVersion": "hf-openbmb-minicpm5-15b-a2.5b",
+    "license": "Open-Source",
+    "contentHash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
+    "lastHarvestedAt": "2026-12-03T16:48:18.353Z",
+    "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T16:37:05.646Z",
+  "last_updated": "2026-12-03T16:48:20.862Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -15591,14 +15591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lodestones-moss-image-sft-8-steps-dmd",
-      "content_hash": "5bec7a285058dd83132c92266030cdc3633cf53c041251683e0c3b61f7ba88a4",
-      "verified_at": "2026-11-28T20:05:28.024Z",
+      "content_hash": "1db39879b6189329eec64ad5f6d2d4219d997c17221973e36d1dc0421dd79c86",
+      "verified_at": "2026-12-03T16:48:20.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:05:28.024Z"
+      "last_updated": "2026-12-03T16:48:20.861Z"
     },
     "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter": {
       "repository": "AhmadHassan-BTed/AutoSwarm-Shadow-Adapter",
@@ -21209,6 +21209,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T12:57:16.132Z"
+    },
+    "openbmb/MiniCPM5-15B-A2.5B": {
+      "repository": "openbmb/MiniCPM5-15B-A2.5B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
+      "content_hash": "37a73073995f4399c56a8354b2afe1a21d418328a0ff41bd9baa929b113b3cbf",
+      "verified_at": "2026-12-03T16:48:18.363Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T16:48:18.363Z"
     }
   },
   "repos": {

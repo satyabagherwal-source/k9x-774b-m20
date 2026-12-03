@@ -15724,3 +15724,6 @@
 | `CYCLE-20261203-NQEG` | `2026-12-03T16:25:47.368Z` | `NihilDigit/piko` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12045` | Yes (`7a80e8d6...`) |
 | `CYCLE-20261203-1UEX` | `2026-12-03T16:36:45.753Z` | `reflection/Beam-1.0-501B-A23B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reflection-beam-1.0-501b-a23b-learnings.md` | Yes (`8a4045cb...`) |
 | `CYCLE-20261203-29R0` | `2026-12-03T16:37:05.628Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12046` | Yes (`92f100f1...`) |
+| `CYCLE-20261203-GOTN` | `2026-12-03T16:48:18.347Z` | `openbmb/MiniCPM5-15B-A2.5B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md` | Yes (`37a73073...`) |
+| `CYCLE-20261203-GQR2` | `2026-12-03T16:48:20.846Z` | `lodestones/MOSS-Image-SFT-8-steps-dmd` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md` | Yes (`1db39879...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T16:49:05.902Z` | `hf-openbmb-minicpm5-15b-a2.5b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58891F4A` [Domain D] | Yes (`9d48bfdc...`) |

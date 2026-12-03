@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T15:36:47.975Z",
+  "updated_at": "2026-12-03T16:49:05.898Z",
   "statistics": {
-    "total_nodes": 699,
-    "total_edges": 273,
+    "total_nodes": 700,
+    "total_edges": 274,
     "domain_distribution": {
-      "D": 408,
+      "D": 409,
       "M": 1,
       "H": 145,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 266,
+      "CONSTRAINED_BY_ARCHITECTURE": 267,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15597,6 +15597,29 @@
       ],
       "created_at": "2026-12-03T15:36:47.975Z",
       "updated_at": "2026-12-03T15:36:47.975Z"
+    },
+    "DOM-D-58891F4A": {
+      "id": "DOM-D-58891F4A",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): openbmb/MiniCPM5-15B-A2.5B",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openbmb-minicpm5-15b-a2.5b-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openbmb-minicpm5-15b-a2.5b/hf-openbmb-minicpm5-15b-a2.5b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-03T16:48:32.451Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openbmb-minicpm5-15b-a2.5b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-03T16:49:05.898Z",
+      "updated_at": "2026-12-03T16:49:05.898Z"
     }
   },
   "edges": [
@@ -18329,6 +18352,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-879496B6 [K] with Domain G",
       "created_at": "2026-12-03T10:20:38.789Z"
+    },
+    {
+      "id": "EDGE-120DC580AEC0",
+      "sourceId": "DOM-D-58891F4A",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-58891F4A [D] with Domain M",
+      "created_at": "2026-12-03T16:49:05.898Z"
     }
   ]
 }

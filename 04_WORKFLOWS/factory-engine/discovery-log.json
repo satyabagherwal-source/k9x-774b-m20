@@ -23056,5 +23056,17 @@
     "qualityScore": 2209,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-03T12:55:14.192Z"
+  },
+  {
+    "name": "openbmb/MiniCPM5-15B-A2.5B",
+    "fullName": "openbmb/MiniCPM5-15B-A2.5B",
+    "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: openbmb/MiniCPM5-15B-A2.5B (148 likes, 15 downloads)",
+    "likes": 148,
+    "downloads": 15,
+    "qualityScore": 1495,
+    "discoveredAt": "2026-12-03T16:46:02.679Z"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T16:37:14.788Z",
+  "last_updated": "2026-12-03T16:49:09.051Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T16:13:32.049Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-03T16:37:13.320Z",
+      "processed_at": "2026-12-03T16:49:07.545Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1493,7 +1493,7 @@
       "staged_for_review": 0
     },
     "hf-lodestones-moss-image-sft-8-steps-dmd-learnings.md": {
-      "processed_at": "2026-11-28T20:05:50.199Z",
+      "processed_at": "2026-12-03T16:49:06.780Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4311,9 +4311,14 @@
       "processed_at": "2026-12-03T12:57:31.245Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-openbmb-minicpm5-15b-a2.5b-learnings.md": {
+      "processed_at": "2026-12-03T16:49:05.902Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7341,
-  "total_canonical_promoted": 695,
-  "total_staged_for_review": 5565
+  "total_dossiers_evaluated": 7344,
+  "total_canonical_promoted": 696,
+  "total_staged_for_review": 5566
 }
