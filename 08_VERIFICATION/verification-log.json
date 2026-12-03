@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-TACP",
-    "timestamp": "2026-12-02T05:02:35.689Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-44XK",
-    "timestamp": "2026-12-02T05:11:01.880Z",
-    "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-    "contentHash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-46IV",
-    "timestamp": "2026-12-02T05:11:03.943Z",
-    "repository": "crate-ci/typos",
-    "learningId": "learn-github-crate-ci-typos",
-    "contentHash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-4GBX",
-    "timestamp": "2026-12-02T05:11:16.653Z",
-    "repository": "apache/pinot",
-    "learningId": "learn-github-apache-pinot",
-    "contentHash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-L68M",
     "timestamp": "2026-12-02T05:24:16.726Z",
     "repository": "LiquidAI/d1-3B",
@@ -7490,6 +7430,66 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "df113c2160643a463f5991c01f288df44d4dd30acc6a67acd94f772bc0bfb423",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-2PBB",
+    "timestamp": "2026-12-03T18:57:23.879Z",
+    "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
+    "contentHash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-2QWO",
+    "timestamp": "2026-12-03T18:57:25.944Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-2WKA",
+    "timestamp": "2026-12-03T18:57:33.274Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-32P4",
+    "timestamp": "2026-12-03T18:57:41.224Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

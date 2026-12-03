@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T18:47:47.156Z",
+  "last_updated": "2026-12-03T18:57:48.729Z",
   "total_records": 3252,
   "domains": {
     "A": {
@@ -11011,8 +11011,8 @@
       "title": "Content & Information Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mattermost-mattermost-content-information-intelligence-mattermost-mattermost-cor.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "da9ab3e2cf397f1eb3fda8cf842f13310418808c48bd7789aeacbf735824282f",
-      "created_at": "2026-11-13T19:27:25.545Z"
+      "content_hash": "830547a17ed1c52a6d2ffc77a3e6b934473e022770a8c7626ee6c067d330441d",
+      "created_at": "2026-12-03T18:57:33.857Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-core-invariants",
@@ -11056,8 +11056,8 @@
       "title": "Content & Information Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mattermost-mattermost-learnings-content-information-intelligence-mattermost-matt.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "cf39afa43e032c1265c8ca1b78301a5e44040603b4ccaf980f8124ad99f82595",
-      "created_at": "2026-11-13T19:27:35.837Z"
+      "content_hash": "67eec865485bddc866c98894ce6899f88ee0fa72ab7fab3b5ea4347536256d9b",
+      "created_at": "2026-12-03T18:57:48.729Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -18239,8 +18239,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "d44275c43db9adaf721a885457f631893853fd6898c86400d55a2e02c044ec5a",
-      "created_at": "2026-12-02T01:26:05.556Z"
+      "content_hash": "42674b62a260fb09e1c7834d7b234b24956f7d740e6076cb53f1a6ed2424dff8",
+      "created_at": "2026-12-03T18:57:41.802Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19902,8 +19902,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "f19abb139755048a349240d99f9f0c38f412e2d50098886d131c11a31dbccda7",
-      "created_at": "2026-12-01T13:50:43.881Z"
+      "content_hash": "8c74039f646b01a217ba4f537706ea6127081ffddd9c968442357ea22c8e6add",
+      "created_at": "2026-12-03T18:57:26.532Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -19920,8 +19920,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "8dcda97cf60dca2a6f62e671d404c55007822a4db49c38f9cf4644ec45776999",
-      "created_at": "2026-12-01T13:50:53.595Z"
+      "content_hash": "398484e6afa4d2ddbfcacbb7882687afc36fb3f33fa0a467378129eae68b2b8a",
+      "created_at": "2026-12-03T18:57:46.487Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",
@@ -29454,17 +29454,17 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-research-knowledge-intellig.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
-      "content_hash": "f25afc241b27087d583526599bf8dc0ca42fc2ef3b234667fcd5eb8fe17b1b92",
-      "created_at": "2026-11-28T22:08:37.777Z"
+      "content_hash": "86ef030df02ef5e407d223359d1487fdc167e99f758fd12fd0b51315e38435b6",
+      "created_at": "2026-12-03T18:57:24.165Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
-      "content_hash": "34c5c9415cff28f7c19c7ac97abe421b719a6c2d39d9522d3d3f66da057aa03a",
-      "created_at": "2026-11-29T06:59:21.897Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
+      "content_hash": "4853f9a9e50aaaccc710c1bdb918f30662532901fc69ef8c51177408115ba3f2",
+      "created_at": "2026-12-03T18:57:47.296Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",

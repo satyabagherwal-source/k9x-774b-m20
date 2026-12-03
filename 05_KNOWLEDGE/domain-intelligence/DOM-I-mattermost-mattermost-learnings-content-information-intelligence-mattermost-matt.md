@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T19:27:35.648Z",
+  "timestamp": "2026-12-03T18:57:48.311Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T19:27:35.648Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T18:57:48.311Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mattermost-mattermost-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `2c67adc2`  
+> **Source Version**: `bb260302`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T19:27:24.564Z  
+> **Timestamp**: 2026-12-03T18:57:31.793Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T19:27:24.558Z  
+> **Harvest Timestamp**: 2026-12-03T18:57:31.787Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39602 stars
+- **Stars / Engagement**: 39784 stars
 
 ---
 
@@ -93,6 +93,10 @@ func userCreatePostPermissionCheckWithContext(c *Context, channelId string) {
 
 	if !hasPermission {
 		c.SetPermissionError(model.PermissionCreatePost)
+		return
+	}
+
+	if !requireChannelWriteAccessByID(c, channelId) {
 		return
 	}
 }
@@ -198,6 +202,46 @@ func checkEditFileAttachmentPermission(c *Context, newFileIds []string, original
 	}
 }
 
+// postAttributeValuesForCreate turns the submitted metadata values into PropertyValues to
+// write with the post.
+//
+// When nothing was submitted this returns (nil, nil) before any lookup, channel or property,
+// which is what keeps createPost byte-identical to its pre-feature behaviour — the reason
+// this is safe to add to the most-used endpoint in the product.
+func postAttributeValuesForCreate(c *Context, post *model.Post) ([]*model.PropertyValue, *model.AppError) {
+	items := post.Metadata.GetPropertyValues()
+	if len(items) == 0 {
+		return nil, nil
+	}
+
+	if !c.App.Config().FeatureFlags.PostAttributes {
+		return nil, model.NewAppError("Api4.createPost", "api.post.create_post.attributes_feature_disabled.app_error", nil, "", http.StatusBadRequest)
+	}
+	if !model.MinimumEnterpriseAdvancedLicense(c.App.License()) {
+		return nil, model.NewAppError("Api4.createPost", "api.property.post_attributes.license.app_error", nil, "", http.StatusNotImplemented)
+	}
+
+	// Fetched only once there are values to check: the team ID decides which team-scoped
+	// fields apply. CreatePostAsUserWithFlags reads the same channel again a moment later.
+	channel, appErr := c.App.GetChannel(c.AppContext, post.ChannelId)
+	if appErr != nil {
+		return nil, appErr
+	}
+
+	values, fields, err := c.App.PreparePostPropertyValuesForCreate(c.AppContext, items, channel)
+	if err != nil {
+		return nil, model.AsAppError(err)
+	}
+
+	for _, field := range fields {
+		if !c.App.CanSetPostPropertyValueOnCreate(c.AppContext, c.AppContext.Session().UserId, field, channel) {
+			return nil, model.NewAppError("Api4.createPost", "api.post.create_post.attribute_no_permission.app_error", nil, "", http.StatusForbidden)
+		}
+	}
+
+	return values, nil
+}
+
 ```
 
 ### Core Architecture Module: `server/channels/api4/webhook.go`
@@ -208,6 +252,7 @@ func checkEditFileAttachmentPermission(c *Context, newFileIds []string, original
 package api4
 
 import (
+	"cmp"
 	"encoding/json"
 	"net/http"
 
@@ -254,7 +299,8 @@ func createIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if ok, _ := c.App.SessionHasPermissionToReadChannel(c.AppContext, *c.AppContext.Session(), channel); !ok {
+	// Channel access policies do not apply to incoming webhooks, so this is the RBAC check alone.
+	if ok, _ := c.App.SessionHasPermissionToReadChannelRBACOnly(c.AppContext, *c.AppContext.Session(), channel); !ok {
 		c.LogAudit("fail - bad channel permissions")
 		c.SetPermissionError(model.PermissionReadChannelContent)
 		return
@@ -274,9 +320,9 @@ func createIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		if appErr := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUser(c.AppContext, *c.AppContext.Session(), hookUser, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 
@@ -337,9 +383,7 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddEventPriorState(oldHook)
 	auditRec.AddEventObjectType("incoming_webhook")
 
-	if updatedHook.TeamId == "" {
-		updatedHook.TeamId = oldHook.TeamId
-	}
+	updatedHook.TeamId = cmp.Or(updatedHook.TeamId, oldHook.TeamId)
 
 	if updatedHook.TeamId != oldHook.TeamId {
 		c.Err = model.NewAppError("updateIncomingHook", "api.webhook.team_mismatch.app_error", nil, "user_id="+c.AppContext.Session().UserId, http.StatusBadRequest)
@@ -371,7 +415,7 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	}
 
 	if channel.Type != model.ChannelTypeOpen {
-		if ok, _ := c.App.SessionHasPermissionToReadChannel(c.AppContext, *c.AppContext.Session(), channel); !ok {
+		if ok, _ := c.App.SessionHasPermissionToReadChannelRBACOnly(c.AppContext, *c.AppContext.Session(), channel); !ok {
 			c.LogAudit("fail - bad channel permissions")
 			c.SetPermissionError(model.PermissionReadChannelContent)
 			return
@@ -380,9 +424,9 @@ func updateIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 
 	// Moving the hook must not attribute its owner's posts to a channel they cannot access.
 	if updatedHook.ChannelId != oldHook.ChannelId {
-		if appErr := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); appErr != nil {
+		if err := c.App.ValidateIncomingWebhookUserChannelAccess(c.AppContext, oldHook.UserId, channel); err != nil {
 			c.LogAudit("fail - invalid webhook user")
-			c.Err = appErr
+			c.SetError(err)
 			return
 		}
 	}
@@ -501,13 +545,7 @@ func getIncomingHook(c *Context, w http.ResponseWriter, r *http.Request) {
 	auditRec.AddMeta("team_id", hook.TeamId)
 	c.LogAudit("attempt")
 
-	channel, err = c.App.GetChannel(c.AppContext, hook.ChannelId)
-	if err != nil {
-		c.Err = err
-		return
-	}
-
-	i
+	channe
 ```
 
 ### Core Architecture Module: `server/channels/api4/webhook_local.go`
@@ -636,6 +674,8 @@ func localCreateOutgoingHook(c *Context, w http.ResponseWriter, r *http.Request)
 package email
 
 import (
+	"cmp"
+
 	"github.com/mattermost/mattermost/server/v8/channels/utils"
 	"github.com/mattermost/mattermost/server/v8/platform/shared/mail"
 )
@@ -644,9 +684,7 @@ func (es *Service) mailServiceConfig(replyToAddress string) *mail.SMTPConfig {
 	emailSettings := es.config().EmailSettings
 	hostname := utils.GetHostnameFromSiteURL(*es.config().ServiceSettings.SiteURL)
 
-	if replyToAddress == "" {
-		replyToAddress = *emailSettings.ReplyToAddress
-	}
+	replyToAddress = cmp.Or(replyToAddress, *emailSettings.ReplyToAddress)
 
 	cfg := mail.SMTPConfig{
 		Hostname:                          hostname,
@@ -677,6 +715,247 @@ func (es *Service) GetTrackFlowStartedByRole(isFirstAdmin bool, isSystemAdmin bo
 	}
 
 	return trackFlowStartedByRole
+}
+
+```
+
+### Core Architecture Module: `server/channels/app/entities/core.go`
+```
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+package entities
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"regexp"
+	"strconv"
+	"strings"
+	"time"
+	"unicode"
+
+	"github.com/mattermost/mattermost/server/public/model"
+)
+
+const (
+	CoreTimeTypeID         = CoreOwner + refSeparator + "time"
+	coreTimeRFC3339Pattern = `[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,9})?(?:[Zz]|[+-][0-9]{2}:[0-9]{2})`
+	// Clock + required zone keeps bare times and issue ids from matching.
+	// Accepts 16:30 CET, 16.30 CET, 4:30pm CET, 4.30 p.m. CET, 4pm CET.
+	coreTimeClockZonePattern = `(?i)(?:(?:[01]?\d|2[0-3])[:.][0-5]\d(?::[0-5]\d)?(?:\s*[ap]\.?m\.?)?|(?:0?[1-9]|1[0-2])(?:[:.][0-5]\d)?\s*[ap]\.?m\.?)\s*(?:UTC|GMT|Z|CET|CEST|EET|EEST|WET|WEST|BST|EST|EDT|CST|CDT|MST|MDT|PST|PDT|AKST|AKDT|HST|IST|JST|KST|AEST|AEDT|ACST|ACDT|AWST|NZST|NZDT)`
+)
+
+// Fixed offsets for the abbreviations we recognize. The abbreviation itself
+// encodes daylight-saving (CET vs CEST), so we do not need a geo zone database.
+var coreTimeZoneOffsets = map[string]int{
+	"UTC": 0, "GMT": 0, "Z": 0,
+	"CET": 3600, "CEST": 7200,
+	"EET": 7200, "EEST": 10800,
+	"WET": 0, "WEST": 3600, "BST": 3600,
+	"EST": -5 * 3600, "EDT": -4 * 3600,
+	"CST": -6 * 3600, "CDT": -5 * 3600,
+	"MST": -7 * 3600, "MDT": -6 * 3600,
+	"PST": -8 * 3600, "PDT": -7 * 3600,
+	"AKST": -9 * 3600, "AKDT": -8 * 3600,
+	"HST": -10 * 3600,
+	"IST": 5*3600 + 30*60,
+	"JST": 9 * 3600, "KST": 9 * 3600,
+	"AEST": 10 * 3600, "AEDT": 11 * 3600,
+	"ACST": 9*3600 + 30*60, "ACDT": 10*3600 + 30*60,
+	"AWST": 8 * 3600,
+	"NZST": 12 * 3600, "NZDT": 13 * 3600,
+}
+
+var (
+	coreTimeClockZoneRE = regexp.MustCompile(`(?i)^(\d{1,2})(?:[:.](\d{2}))?(?::(\d{2}))?\s*([ap]\.?m\.?)?\s*([A-Za-z]{1,5})$`)
+	coreTimeHourPMRE    = regexp.MustCompile(`(?i)^(\d{1,2})\s*([ap]\.?m\.?)\s*([A-Za-z]{1,5})$`)
+)
+
+func init() {
+	ensureCore()
+}
+
+func ensureCore() {
+	must(AddType(CoreOwner, &model.EntityType{Name: "time", DisplayName: "Time"}))
+	must(AddMatcher(CoreOwner, &model.EntityMatcher{Name: "time.rfc3339", Type: "time", Pattern: coreTimeRFC3339Pattern, Boundary: "token"}))
+	must(AddMatcher(CoreOwner, &model.EntityMatcher{Name: "time.clock_zone", Type: "time", Pattern: coreTimeClockZonePattern, Boundary: "token"}))
+}
+
+func must(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+
+// CoreLookup describes a value using a built-in type. createAt is the post's
+// creation time in Unix milliseconds. It dates a clock that names no day.
+// Zero means the current time.
+func CoreLookup(_ context.Context, typeID, value string, createAt int64) (*model.EntityCard, error) {
+	switch typeID {
+	case CoreTimeTypeID:
+		return coreTimeCard(value, createAt)
+	default:
+		return nil, fmt.Errorf("unsupported entity")
+	}
+}
+
+func coreTimeCard(value string, createAt int64) (*model.EntityCard, error) {
+	parsed, err := parseCoreTime(value, createAt)
+	if err != nil {
+		return nil, err
+	}
+	utc := parsed.UTC()
+	blocks, err := json.Marshal([]map[string]any{
+		{
+			"type": "text",
+			"text": fmt.Sprintf("**UTC:** %s", utc.Format("15:04 MST")),
+		},
+		{
+			"type":      "text",
+			"text":      fmt.Sprintf("As written: %s", value),
+			"is_subtle": true,
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+	return &model.EntityCard{
+		TypeID:  CoreTimeTypeID,
+		Value:   value,
+		Title:   "Timestamp",
+		Instant: utc.UnixMilli(),
+		Blocks:  blocks,
+	}, nil
+}
+
+func parseCoreTime(value string, createAt int64) (time.Time, error) {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return time.Time{}, fmt.Errorf("unsupported entity")
+	}
+	normalized := strings.ToUpper(value)
+	if parsed, err := time.Parse(time.RFC3339Nano, normalized); err == nil {
+		return parsed, nil
+	}
+	if parsed, err := time.Parse(time.RFC3339, normalized); err == nil {
+		return parsed, nil
+	}
+	if parsed, err := parseCoreTimeClockZone(value, createAt); err == nil {
+		return parsed, nil
+	}
+	return time.Time{}, fmt.Errorf("unsupported entity")
+}
+
+func parseCoreTimeClockZone(value string, createAt int64) (time.Time, error) {
+	compact := collapseSpaces(value)
+	if m := coreTimeClockZoneRE.FindStringSubmatch(compact); m != nil {
+		hour, err := strconv.Atoi(m[1])
+		if err != nil {
+			return time.Time{}, fmt.Errorf("unsupported entity")
+		}
+		minute := 0
+		if m[2] != "" {
+			minute, err = strconv.Atoi(m[2])
+			if err != nil {
+				return time.Time{}, fmt.Errorf("unsupported entity")
+			}
+		}
+		second := 0
+		if m[3] != "" {
+			second, err = strconv.Atoi(m[3])
+			if err != nil {
+				return time.Time{}, fmt.Errorf("unsupported entity")
+			}
+		}
+		meridiem := m[4]
+		zone := strings.ToUpper(m[5])
+		if meridiem == "" && m[2] == "" {
+			return time.Time{}, fmt.Errorf("unsupported entity")
+		}
+		hour, err = applyMeridiem(hour, meridiem)
+		if err != nil {
+			return time.Time{}, err
+		}
+		return clockInZone(hour, minute, second, zone, createAt)
+	}
+	if m := coreTimeHourPMRE.FindStringSubmatch(compact); m != nil {
+		hour, err := strconv.Atoi(m[1])
+		if err != nil {
+			return time.Time{}, fmt.Errorf("unsupported entity")
+		}
+		hour, err = applyMeridiem(hour, m[2])
+		if err != nil {
+			return time.Time{}, err
+		}
+		return clockInZone(hour, 0, 0, strings.ToUpper(m[3]), createAt)
+	}
+	return time.Time{}, fmt.Errorf("unsupported entity")
+}
+
+func collapseSpaces(value string) string {
+	var b strings.Builder
+	b.Grow(len(value))
+	prevSpace := false
+	for _, r := range value {
+		if unicode.IsSpace(r) {
+			if !prevSpace {
+				b.WriteByte(' ')
+				prevSpace = true
+			}
+			continue
+		}
+		prevSpace = false
+		b.WriteRune(r)
+	}
+	return strings.TrimSpace(b.String())
+}
+
+func applyMeridiem(hour int, meridiem string) (int, error) {
+	meridiem = strings.ToLower(strings.ReplaceAll(meridiem, ".", ""))
+	switch meridiem {
+	case "":
+		if hour < 0 || hour > 23 {
+			return 0, fmt.Errorf("unsupported entity")
+		}
+		return hour, nil
+	case "am":
+		if hour < 1 || hour > 12 {
+			return 0, fmt.Errorf("unsupported entity")
+		}
+		if hour == 12 {
+			return 0, nil
+		}
+		return hour, nil
+	case "pm":
+		if hour < 1 || hour > 12 {
+			return 0, fmt.Errorf("unsupported entity")
+		}
+		if hour == 12 {
+			return 12, nil
+		}
+		return hour + 12, nil
+	default:
+		return 0, fmt.Errorf("unsupported entity")
+	}
+}
+
+func clockInZone(hour, minute, second int, zone string, createAt int64) (time.Time, error) {
+	if minute < 0 || minute > 59 || second < 0 || second > 59 {
+		return time.Time{}, fmt.Errorf("unsupported entity")
+	}
+	offset, ok := coreTimeZoneOffsets[zone]
+	if !ok {
+		return time.Time{}, fmt.Errorf("unsupported entity")
+	}
+	loc := time.FixedZone(zone, offset)
+	ref := time.Now()
+	if createAt > 0 {
+		ref = time.UnixMilli(createAt)
+	}
+	ref = ref.In(loc)
+	return time.Date(ref.Year(), ref.Month(), ref.Day(), hour, minute, second, 0, loc), nil
 }
 
 ```
@@ -831,11 +1110,7 @@ func (a *App) runGuardedMessageWillBePosted(rctx request.CTX, post *model.Post) 
 		}
 		if replacementPost != nil {
 			post = replacementPost
-			if post.Metadata != nil && metadata != nil {
-				post.Metadata.Priority = metadata.Priority
-			} else {
-				post.Metadata = metadata
-			}
+			restorePriorityAndValues(post, metadata)
 		}
 		return true
 	}, plugin.MessageWillBePostedID)
@@ -863,11 +1138,7 @@ func (a *App) runGuardedMessageWillBePosted(rctx request.CTX, post *model.Post) 
 		}
 		if replacement != nil {
 			post = replacement
-			if post.Metadata != nil && metadata != nil {
-				post.Metadata.Priority = metadata.Priority
-			} else {
-				post.Metadata = metadata
-			}
+			restorePriorityAndValues(post, metadata)
 		}
 		if trackPluginDelivery {
 			deliveredPluginIDs = append(deliveredPluginIDs, g.PluginId)
@@ -875,6 +1146,18 @@ func (a *App) runGuardedMessageWillBePosted(rctx request.CTX, post *model.Post) 
 	}
 
 	return post, deliveredPluginIDs, nil
+}
+
+// restorePriorityAndValues puts the original post's priority and property values back on a
+// plugin's replacement post. Values are validated before the hooks run, and a plugin sets
+// values through the plugin API, not by rewriting the post here.
+func restorePriorityAndValues(replacement *model.Post, original *model.PostMetadata) {
+	if replacement.Metadata != nil && original != nil {
+		replacement.Metadata.Priority = original.Priority
+		replacement.Metadata.PropertyValues = original.PropertyValues
+	} else {
+		replacement.Metadata = original
+	}
 }
 
 // runGuardedMessageWillBeUpdated dispatches MessageWillBeUpdated. In the non-guarded
@@ -906,12 +1189,7 @@ func (a *App) runGuardedMessageWillBeUpdated(rctx request.CTX, newPost, oldPost 
 	}()
 
 	// Phase A: fan out to non-guard plugins, fail-open. With empty guards the exclude list is
-	// empty and behavior is identical to plain RunMultiHook.
-	var rejectionReason string
-	pCtx := pluginContext(rctx)
-	a.ch.RunMultiHookExcluding(pluginIDsOf(guards), func(hooks plugin.Hooks, manifest *model.Manifest) bool {
-		newPost, rejectionReason = hooks.MessageWillBeUpdated(pCtx, newPost.ForPlugin(), oldPost.ForPlugin())
-		if newPost != nil && trackPluginDelivery &
+	// empty 
 ```
 
 ### Core Architecture Module: `server/channels/app/imaging/utils.go`
@@ -1598,36 +1876,6 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 			w.ps.backfill
 ```
 
-### Core Architecture Module: `server/channels/app/platform/utils.go`
-```
-// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-// See LICENSE.txt for license information.
-
-package platform
-
-import (
-	"crypto/sha256"
-	"encoding/base64"
-)
-
-func getKeyHash(key string) string {
-	hash := sha256.New()
-	hash.Write([]byte(key))
-	return base64.StdEncoding.EncodeToString(hash.Sum(nil))
-}
-
-// allocateCacheTargets is used to fill target value types
-// for getting items from cache.
-func allocateCacheTargets[T any](l int) []any {
-	toPass := make([]any, 0, l)
-	for range l {
-		toPass = append(toPass, new(T))
-	}
-	return toPass
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1658,957 +1906,848 @@ func allocateCacheTargets[T any](l int) []any {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d59b084` (2026-11-13)
-**Commit Message**: Fix post list height shift for posts with multiple image attachments (#39016)
+### Incident Patch 1: `76507043` (2026-12-03)
+**Commit Message**: MM-71694 - Refuse required channel attributes nobody can fill and deleting options channels use (#40282)
 
-* Fix post list height shift for posts with multiple image attachments
+* MM-70717 - Warn admins before required channel attributes and let them fix values from System Console
 
-Posts with several images or videos jumped in height shortly after they
-appeared, pushing the rest of the post list around.
+* Enhance channel attribute handling and notifications for required values
 
-MediaGallery packed its tiles into rows in JavaScript based on the
-measured width of its container. On the first render that width is not
-known yet, so it packed against a hardcoded 700px fallback. The
-virtualized post list measures each post's height in a layout effect on
-mount, which runs after the gallery's own layout effect but before the
-gallery can re-render with the real width. The list therefore recorded
-the 700px layout. Once the gallery re-rendered at the real width the row
-count usually changed (for five landscape images in a ~1000px channel:
-three rows of 2+2+1 at 664px became two rows of 3+2 at 440px), and the
-list only picked up the new height via its ResizeObserver, which
-updates offsets without re-rendering, so the correction showed up as a
-visible shift.
+* seed required fields past the create gate in tests, fill i18n descriptions, fix stylelint order
 
-No JS-side width measurement can fix this, because the parent always
-measures before the child's corrected render commits. Instead, let the
-b
+* Enhance channel queries to handle missing team associations and improve test coverage for channels without teams
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/media_gallery.scss` (modified, +25/-11)
+* Fix attribute naming, list paging, flag gating and focus issues found in QA of required channel attributes
+
+* Add missing banner alignment and improve class handling for attention state
+
+* Document channel attribute compliance endpoints and fix channel attribute e2e locators
+
+* Remove unused channel list endpoint for unsaved channel attributes
+
+* fix e2e tests
+
+* Address review feedback on required attribute compliance flow
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* Backfill default channels before the Required compliance check in e2e
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* Address review feedback: escape channel names in notification, use queued terminology, r
+
+**File**: `api/v4/source/properties.yaml` (modified, +95/-4)
 ```diff
-@@ -4,7 +4,7 @@
-     box-sizing: border-box;
-     margin: 8px 0;
-     clear: both;
--    container-type: inline-size;
-+    container: media-gallery / inline-size;
- 
-     .post--compact & {
-         display: block;
-@@ -121,6 +121,8 @@
-     }
- 
-     &__rows {
-+        --media-gallery-row-height: 216px;
+@@ -683,8 +683,11 @@
+           $ref: "#/components/responses/NotFound"
+         "409":
+           description: >
+-            Name conflict with an existing field, or cannot change type of a
+-            field that has active linked dependents.
++            Name conflict with an existing field, cannot change type of a
++            field that has active linked dependents, or the update drops
++            options that channels use. Such an option is applied to one or
++            more channels, archived ones included, and can't be removed; the
++            error ID is `api.property_field.options.delete.in_use.app_error`.
+           content:
+             application/json:
+               schema:
+@@ -1088,14 +1091,102 @@
+           $ref: "#/components/responses/NotFound"
+         "409":
+           description: >
+-            The field changed while the request was being processed. Retry the
+-            request.
++            Either the field changed while the request was being processed,
++            and the request can be retried, or an option is applied to one or
++            more channels, archived ones included, and can't be deleted. The
++            second case has the error ID
++            `api.property_field.options.delete.in_use.app_error` and deletes
++            nothing.
+           content:
+             application/json:
+               schema:
+                 $ref: "#/components/schemas/AppError"
+         "501":
+           $ref: "#/components/responses/NotImplemented"
++  "/api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}/options/in_use":
++    post:
++      tags:
++        - properties
++      summary: Get which property field options are in use
++      description: >
++        Report which of the given options can't be deleted because a value of
++        any channel, archived or not, holds them on the field or on any channel
++        field linking to it. Only those options are returned: never how many
++        channels hold them, or which. None are returned while required channel
++        attributes are not enforced, or for a field its plugin or sync source
++        manages, since their options can be deleted.
 +
-         display: grid;
-         overflow: hidden;
-         min-width: 0;
-@@ -143,29 +145,41 @@
-         display: flex;
-         overflow: hidden;
-         min-width: 0;
--        flex-direction: column;
-+        flex-flow: row wrap;
-+        align-content: flex-start;
-         align-items: flex-start;
-         justify-content: flex-start;
-         gap: 8px;
-     }
- 
--    &__row {
--        display: flex;
--        width: 100%;
--        min-width: 0;
--        flex-direction: row;
--        align-items: stretch;
--        justify-content: flex-start;
--        gap: 8px;
--        text-align: left;
-+    &--compact &__rows {
-+        --media-gallery-row-height: 144px;
-+    }
-+}
 +
-+// Sized in CSS rather than from a measured width so the post list sees the
-+// final height on first render, including in narrow containers like the RHS.
-+// CSS has no hysteresis, so the RHS reserves its scrollbar gutter to keep a
-+// scrollbar appearing from toggling the row height near 480px.
-+@container media-gallery (width < 480px) {
-+    .MediaGallery__rows {
-+        --media-gallery-row-height: 144px;
-     }
- }
- 
- .MediaGallery__tile {
-+    // Scale to the row height by aspect ratio, without upscaling past the
-+    // file's native width, clamped to 50-500px.
-+    --tile-width: max(50px, min(calc(var(--tile-ratio, 1.5) * var(--media-gallery-row-height)), var(--tile-native-width, 500px), 500px));
++        __Minimum server version__: 12.0
 +
-     position: relative;
-     display: flex;
-     overflow: hidden;
-+    width: var(--tile-width);
-+    max-width: 100%;
-+    height: var(--media-gallery-row-height);
-     box-sizing: border-box;
-+    flex: 0 0 var(--tile-width);
-     align-items: center;
-     justify-content: center;
-     border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
++
++        ##### Permissions
++
++
++        Reading the field's options (any authenticated user for a
++        system-level field, `view_team` on the team for a team-level field,
++        and `read_channel` on the channel for a channel-level field), plus
++        permission to manage the field's options, as deleting them requires.
++      operationId: GetPropertyFieldOptionsInUse
++      parameters:
++        - name: group_name
++          in: path
++          description: The name of the property group
++          required: true
++          schema:
++            type: string
++        - name: object_type
++          in: path
++          description: The object type of the property field
++          required: true
++          schema:
++            type: string
++        - name: field_id
++          in: path
++          description: Property field ID
++          required: true
++          schema:
++            type: string
++      requestBody:
++        description: >
++          The option IDs to check. At least one is required, and at most 200
++          are accepted.
++        required: true
++        content:
++          application/json:
++            schema:
++              type: array
++              items:
++                type: string
++      responses:
++        "200":
++          description: Options in use retrieval successful
++          content:
++            application/json:
++              schema:
++                type: object
++                properties:
++                  option_ids:
++                    type: array
++                    description: The requested options that are in use
++                    items:
++                      type: string
++        "400":
++          description: >
++            No option ID was sent, more than 200 were, or one is not a valid
++            ID.
++          content:
++            application/json:
++              schema:
++                $ref: "#/components/schemas/AppError"
++        "401":
++          $ref: "#/components/responses/Unauthorized"
++        "403":
++          $ref: "#/components/responses/Forbidden"
++        "404":
++          $ref: "#/components/responses/NotFound"
++        "501":
++          $ref: "#/components/responses/NotImplemented"
+   "/api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}/missing_values":
+     get:
+       tags:
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/media_gallery.test.tsx` (modified, +132/-45)
+**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sections/system_attributes/global_attributes.ts` (modified, +19/-0)
 ```diff
-@@ -10,7 +10,7 @@ import type {FileInfo} from '@mattermost/types/files';
- import {renderWithContext} from 'tests/react_testing_utils';
+@@ -244,6 +244,25 @@ export default class GlobalAttributes {
+         return this.container.getByTestId('saveSetting');
+     }
  
- import {ArchiveFileError, ArchiveTooLargeError, buildFileArchive} from './file_archive';
--import MediaGallery, {nextNarrowState} from './media_gallery';
-+import MediaGallery from './media_gallery';
- 
- jest.mock('./file_archive', () => ({
-     ...jest.requireActual('./file_archive'),
-@@ -39,37 +39,6 @@ function fileInfo(overrides: Partial<FileInfo>): FileInfo {
-     };
- }
- 
--describe('nextNarrowState', () => {
--    const SCROLLBAR_WIDTH = 15;
--
--    it('switches to compact rows below the enter threshold', () => {
--        expect(nextNarrowState(false, 479)).toBe(true);
--        expect(nextNarrowState(false, 480)).toBe(false);
--    });
--
--    it('stays compact until well past the enter threshold so a vanishing scrollbar cannot flip it back', () => {
--        expect(nextNarrowState(true, 479 + SCROLLBAR_WIDTH)).toBe(true);
--        expect(nextNarrowState(true, 511)).toBe(true);
--        expect(nextNarrowState(true, 512)).toBe(false);
--    });
--
--    it('settles at every width in the worst case, where tall rows scroll and compact rows do not', () => {
--        for (let unscrolledWidth = 400; unscrolledWidth <= 600; unscrolledWidth++) {
--            const scrolledWidth = unscrolledWidth - SCROLLBAR_WIDTH;
--
--            // Going compact hides the scrollbar, which widens the container back out.
--            if (nextNarrowState(false, scrolledWidth)) {
--                expect(nextNarrowState(true, unscrolledWidth)).toBe(true);
--            }
--
--            // Going tall shows the scrollbar, which narrows the container again.
--            if (!nextNarrowState(true, unscrolledWidth)) {
--                expect(nextNarrowState(false, scrolledWidth)).toBe(false);
--            }
--        }
--    });
--});
--
- describe('MediaGallery', () => {
-     const baseState = {
-         entities: {
-@@ -149,28 +118,146 @@ describe('MediaGallery', () => {
-         expect(onToggle).toHaveBeenCalledWith('p1');
++    get saveError() {
++        return this.container.getByTestId('attributeSaveError');
++    }
++
++    optionChip(name: string) {
++        return this.container.getByTestId('attributeOptionsValues__chip').filter({
++            has: this.container.page().getByTestId('attributeOptionsValues__chipLabel').getByText(name, {exact: true}),
++        });
++    }
++
++    /**
++     * Clicks an option's remove button. A saved option of an attribute applied to
++     * channels is removed only once the server says no channel uses it, so assert
++     * the outcome rather than assuming the chip is gone.
++     */
++    async removeOption(name: string) {
++        await this.optionChip(name).getByRole('button', {name: 'Remove option'}).click();
++    }
++
+     async gotoListing() {
+         await this.container.page().goto(GLOBAL_ATTRIBUTES_PATH);
+         await expect(this.container.page().getByTestId(LISTING_TEST_IDS.search)).toBeVisible();
+```
+
+**File**: `e2e-tests/playwright/specs/functional/channels/archived_channels/unarchive_required_attribute.spec.ts` (modified, +24/-3)
+```diff
+@@ -189,8 +189,8 @@ test.describe('Unarchive - required channel attributes', {tag: ['@channel_attrib
      });
  
--    it('uses compact rows in a narrow container', () => {
--        const rectSpy = jest.spyOn(Element.prototype, 'getBoundingClientRect').mockReturnValue({
--            width: 400,
--            height: 144,
--        } as DOMRect);
-+    it('leaves tile sizing to CSS so a narrow container does not need to be measured', () => {
-+        renderWithContext(
-+            <MediaGallery
-+                fileInfos={[
-+                    fileInfo({id: 'a', name: 'a.png', width: 800, height: 600}),
-+                    fileInfo({id: 'v', name: 'clip.mp4', extension: 'mp4', mime_type: 'video/mp4', width: 0, height: 0}),
-+                ]}
-+                postId='p1'
-+                onItemClick={jest.fn()}
-+            />,
-+            baseState,
-+        );
-+
-+        const [image, video] = screen.getAllByTestId('media-gallery-tile');
-+        expect(image.style.getPropertyValue('--tile-ratio')).toBe(String(800 / 600));
-+        expect(image.style.getPropertyValue('--tile-native-width')).toBe('800px');
-+        expect(video.style.getPropertyValue('--tile-ratio')).toBe('1.5');
-+        expect(video.style.getPropertyValue('--tile-native-width')).toBe('');
-+
-+        for (const tile of [image, video]) {
-+            expect(tile.style.width).toBe('');
-+            expect(tile.style.height).toBe('');
-+        }
-+    });
-+
-+    describe('layout', () => {
-+        const mixedFiles = [
-+            fileInfo({id: 'landscape', name: 'landscape.png', width: 1600, height: 900}),
-+            fileInfo({id: 'portrait', name: 'portrait.png', width: 600, height: 1200}),
-+            fileInfo({id: 'small', name: 'small.png', width: 40, height: 40}),
-+            fileInfo({id: 'panorama', name: 'panorama.png', width: 6000, height: 1000}),
-+            fileInfo({id: 'clip', name: 'clip.mp4', extension: 'mp4', mime_type: 'video/mp4', width: 0, height: 0}),
-+        ];
-+
-+        // Everything that decides the gallery's height: its row-height classes,
-+        // how tiles are grouped into wrapper elements, and each tile's sizing styles.
-+        function layoutOf(root: Element) {
-+            const gallery = root.querySelector('.MediaGallery')!;
-+            const tiles = Array.from(root.querySelectorAll<HTMLElement>('.MediaGallery__tile'));
-+            const groupSizes = new Map<Element, number>();
-+            for (const tile of tiles) {
-+                groupSizes.set(tile.parentElement!, (groupSizes.get(tile.parentElement!) ?? 0) + 1);
+     /**
+-     * @objective Verify a team admin who cannot set a sysadmin-level required value sees the flagged notice
+-     * instead of the field, and can still unarchive the channel.
++     * @objective Verify a channel and team admin whose scheme strips manage_channel_roles cannot set an
++     * admin-level required value, sees the flagged notice instead of the field, and can still unarchive.
+      */
+     test('flags the channel for a team admin who cannot set the value and restores it', async ({pw}) => {
+         test.setTimeout(REQUIRED_FIELD_TEST_TIMEOUT);
+@@ -200,6 +200,7 @@ test.describe('Unarchive - required channel attributes', {tag: ['@channel_attrib
+         const {adminClient} = await adminOrThrow();
+         const suffix = pw.random.id();
+         const created: PropertyField[] = [];
++        let schemeId: string | undefined;
+ 
+         try {
+             await purgeAttributes(adminClient);
+@@ -211,12 +212,29 @@ test.describe('Unarchive - required channel attributes', {tag: ['@channel_attrib
+             const channel = await createChannelForAttributes(creatorClient, team, `unarchive-flag-${suffix}`);
+             await creatorClient.deleteChannel(channel.id);
+ 
++            // The admin tier is checked as manage_channel_roles, which both admin roles
++            // carry by default. A team scheme without it leaves the creator, a member who
++            // can read the values, unable to set this one.
++            await pw.ensurePhase2MigrationCompleted();
++            const scheme = await adminClient.createScheme({
++                display_name: `Unarchive flag ${suffix}`,
++                scope: 'team',
++            });
++            schemeId = scheme.id;
++            for (const roleName of [scheme.default_team_admin_role, scheme.default_channel_admin_role]) {
++                const role = await adminClient.getRoleByName(roleName);
++                await adminClient.patchRole(role.id, {
++                    permissions: role.permissions.filter((permission) => permission !== 'manage_channel_roles'),
++                });
 +            }
-+            return {
-+                galleryClassName: gallery.className,
-+                tileGroups: Array.from(groupSizes.values()),
-+                tiles: tiles.map((tile) => ({
-+                    ratio: tile.style.getPropertyValue('--tile-ratio'),
-+                    nativeWidth: tile.style.getPropertyValue('--tile-native-width'),
-+                    width: tile.style.width,
-+                    height: tile.style.height,
-+                    flex: t
++            await adminClient.updateTeamScheme(team.id, scheme.id);
++
+             created.push(
+                 await createAttribute(adminClient, attributeName('unarchive_flag', suffix), {
+                     type: 'select',
+                     options: OPTIONS,
+                     required: true,
+-                    permissionValues: 'sysadmin',
++                    permissionValues: 'admin',
+                 }),
+             );
+ 
+@@ -240,6 +258,9 @@ test.describe('Unarchive - required channel attributes', {tag: ['@channel_attrib
+             expect((await adminClient.getChannel(channel.id)).delete_at).toBe(0);
+         } finally {
+             await deleteAttributes(adminClient, created);
++            if (schemeId) {
++                await adminClient.deleteScheme(schemeId);
++            }
+         }
+     });
+ });
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/media_gallery.tsx` (modified, +13/-75)
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_display.spec.ts` (modified, +1/-1)
 ```diff
-@@ -21,11 +21,9 @@ import {getFileType} from 'utils/utils';
- import type {GlobalState} from 'types/store';
+@@ -308,7 +308,7 @@ test.describe('Channel attribute display and editing', {tag: ['@channel_attribut
+                 required: true,
+             });
+             created.push(undesignated);
+-            await unarchiveWithoutRequiredValues(adminClient, channel.id, [undesignated]);
++            await unarchiveWithoutRequiredValues(pw, adminClient, team.id, channel.id);
  
- import {ArchiveFileError, ArchiveTooLargeError, archiveFilename, buildFileArchive} from './file_archive';
--import {packRows} from './pack_rows';
- import ImageTile from './tiles/image_tile';
- import VideoTile from './tiles/video_tile';
- import type {ClassifiedFile, TileKind} from './types';
--import {useContainerDimensions} from './use_container_dimensions';
- 
- import './media_gallery.scss';
- 
-@@ -38,20 +36,6 @@ type Props = {
-     onToggleCollapse?: (postId: string) => void;
- };
- 
--const ROW_HEIGHT = 216;
--const COMPACT_ROW_HEIGHT = 144;
--const MIN_TILE_WIDTH = 50;
--const MAX_TILE_WIDTH = 500;
--const GAP = 8;
--const FALLBACK_WIDTH = 700;
--
--const NARROW_ENTER_WIDTH = 480;
--const NARROW_EXIT_WIDTH = 512;
--
--export function nextNarrowState(isNarrow: boolean, width: number): boolean {
--    return isNarrow ? width < NARROW_EXIT_WIDTH : width < NARROW_ENTER_WIDTH;
--}
--
- function tileKindFor(fileInfo: FileInfo): TileKind | null {
-     const type = getFileType(fileInfo.extension);
-     if (type === FileTypes.IMAGE) {
-@@ -75,16 +59,6 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
- 
-     useEffect(() => () => downloadAbortRef.current?.abort(), []);
- 
--    const containerRef = useRef<HTMLDivElement | null>(null);
--    const {width: containerWidth} = useContainerDimensions(containerRef);
--
--    const effectiveWidth = containerWidth > 0 ? containerWidth : FALLBACK_WIDTH;
--    const [isNarrow, setIsNarrow] = useState(false);
--
--    useEffect(() => {
--        setIsNarrow((prev) => nextNarrowState(prev, effectiveWidth));
--    }, [effectiveWidth]);
--
-     const tiles: ClassifiedFile[] = useMemo(() => {
-         const out: ClassifiedFile[] = [];
-         for (const file of fileInfos) {
-@@ -96,16 +70,6 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
-         return out;
-     }, [fileInfos]);
- 
--    const rows = useMemo(() => {
--        return packRows(tiles, {
--            containerWidth: effectiveWidth,
--            rowHeight: (compactDisplay || isNarrow) ? COMPACT_ROW_HEIGHT : ROW_HEIGHT,
--            minTileWidth: MIN_TILE_WIDTH,
--            maxTileWidth: MAX_TILE_WIDTH,
--            gap: GAP,
--        });
--    }, [tiles, effectiveWidth, isNarrow, compactDisplay]);
--
-     const handleClick = useCallback((index: number) => {
-         const file = tiles[index]?.file;
-         if (!file) {
-@@ -193,11 +157,8 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
-     // Collapsed single videos need a header, otherwise the tile disappears with no toggle.
-     const showHeader = Boolean(onToggleCollapse) && (!isSingle || !isEmbedVisible);
- 
--    let tileIdx = 0;
--
-     return (
-         <div
--            ref={containerRef}
-             className={classNames('MediaGallery', {
-                 'MediaGallery--compact': compactDisplay,
-                 'MediaGallery--single': isSingle,
-@@ -269,42 +230,19 @@ const MediaGallery = ({fileInfos, postId, compactDisplay, isEmbedVisible = true,
-                 aria-hidden={!isEmbedVisible}
-             >
-                 <div className='MediaGallery__rows_inner'>
--                    {rows.map((row, rIdx) => (
--                        <div
--                            key={`row-${rIdx}`}
--                            className='MediaGallery__row'
--                            style={{height: `${row.height}px`}}
--                        >
--                            {row.tiles.map((packed) => {
--                                const current = tileIdx;
--                                tileIdx += 1;
--                                const tile = packed.tile;
--                                return tile.kind === 'image' ? (
--                                    <ImageTile
--                                        key={tile.file.id}
--                                        fileInfo={tile.file}
--                                        index={current}
--                                        total={tiles.length}
--                                        width={packed.width}
--                                        height={row.height}
--                                        enablePublicLink={enablePublicLink}
--                                        onClick={handleClick}
--                                    />
--                                ) : (
--                                    <VideoTile
--                                        key={tile.file.id}
--                                        fileInfo={tile.file}
--                                        index={current}
--                                        total={tiles.length}
--                                        width={packed.width}
--                                        height={row.height}
--                                        enablePublicLink={enablePublicLink}
--                                        onClick={handleClick}
-- 
+             // # Look at the incomplete channel as an ordinary member
+             const asMember = await pw.testBrowser.login(user);
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/pack_rows.test.ts` (removed, +0/-97)
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_editing.spec.ts` (modified, +1/-1)
 ```diff
-@@ -1,97 +0,0 @@
--// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
--// See LICENSE.txt for license information.
--
--import type {FileInfo} from '@mattermost/types/files';
--
--import {packRows} from './pack_rows';
--import type {ClassifiedFile} from './types';
--
--function tile(width: number, height: number, id = 'f'): ClassifiedFile {
--    return {
--        file: {id, width, height} as FileInfo,
--        kind: 'image',
--    };
--}
--
--describe('packRows', () => {
--    const baseOpts = {
--        containerWidth: 700,
--        rowHeight: 216,
--        minTileWidth: 50,
--        maxTileWidth: 500,
--        gap: 8,
--    };
--
--    it('returns no rows when there are no tiles', () => {
--        expect(packRows([], baseOpts)).toEqual([]);
--    });
--
--    it('returns no rows when the container has zero width', () => {
--        expect(packRows([tile(800, 600)], {...baseOpts, containerWidth: 0})).toEqual([]);
--    });
--
--    it('keeps every row at the configured (predictable) row height', () => {
--        const tiles = [
--            tile(800, 600, 'a'),
--            tile(800, 600, 'b'),
--            tile(800, 600, 'c'),
--            tile(800, 600, 'd'),
--            tile(800, 600, 'e'),
--        ];
--        const rows = packRows(tiles, baseOpts);
--        for (const row of rows) {
--            expect(row.height).toBe(baseOpts.rowHeight);
--        }
--    });
--
--    it('leaves the last row ragged on the right rather than scaling tiles to fill', () => {
--        const tiles = [
--            tile(800, 600, 'a'),
--            tile(800, 600, 'b'),
--            tile(800, 600, 'c'),
--            tile(800, 600, 'd'),
--        ];
--        const rows = packRows(tiles, baseOpts);
--
--        const last = rows[rows.length - 1];
--        const lastWidth = last.tiles.reduce((acc, t) => acc + t.width, 0) +
--            ((last.tiles.length - 1) * baseOpts.gap);
--        expect(lastWidth).toBeLessThanOrEqual(baseOpts.containerWidth + 0.5);
--    });
--
--    it('never packs a row wider than the container', () => {
--        const tiles = [
--            tile(1600, 600, 'a'),
--            tile(1600, 600, 'b'),
--            tile(1600, 600, 'c'),
--        ];
--        const rows = packRows(tiles, baseOpts);
--        for (const row of rows) {
--            const width = row.tiles.reduce((acc, t) => acc + t.width, 0) +
--                ((row.tiles.length - 1) * baseOpts.gap);
--            expect(width).toBeLessThanOrEqual(baseOpts.containerWidth + 0.5);
--        }
--    });
--
--    it('floors a sub-min tile at minTileWidth (the image inside still renders at native size via inline caps)', () => {
--        const rows = packRows([tile(40, 40)], baseOpts);
--        const packed = rows[0].tiles[0];
--        expect(packed.width).toBe(baseOpts.minTileWidth);
--    });
--
--    it('caps very wide tiles at maxTileWidth', () => {
--        const rows = packRows([tile(4000, 1000)], baseOpts);
--        const packed = rows[0].tiles[0];
--        expect(packed.width).toBeLessThanOrEqual(baseOpts.maxTileWidth);
--    });
--
--    it('uses a 1.5 default aspect ratio when a file is missing dimensions', () => {
--        const noDimsTile: ClassifiedFile = {
--            file: {id: 'x'} as FileInfo,
--            kind: 'image',
--        };
--        const rows = packRows([noDimsTile], baseOpts);
--        expect(rows).toHaveLength(1);
--        expect(rows[0].tiles[0].width).toBeCloseTo(baseOpts.rowHeight * 1.5);
--    });
--});
+@@ -324,7 +324,7 @@ test.describe('Channel attribute editing', {tag: ['@channel_attributes']}, () =>
+                 required: true,
+             });
+             created.push(marking);
+-            await unarchiveWithoutRequiredValues(adminClient, channel.id, [marking]);
++            await unarchiveWithoutRequiredValues(pw, adminClient, team.id, channel.id);
+ 
+             const {channelsPage} = await pw.testBrowser.login(channelAdmin);
+             await channelsPage.goto(team.name, channel.name);
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/pack_rows.ts` (removed, +0/-90)
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_lifecycle.spec.ts` (modified, +1/-1)
 ```diff
-@@ -1,90 +0,0 @@
--// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
--// See LICENSE.txt for license information.
--
--import type {FileInfo} from '@mattermost/types/files';
--
--import type {ClassifiedFile} from './types';
--
--export type PackOptions = {
--    containerWidth: number;
--    rowHeight: number;
--    minTileWidth: number;
--    maxTileWidth: number;
--    gap: number;
--};
--
--export type PackedTile = {
--    tile: ClassifiedFile;
--    width: number;
--    height: number;
--};
--
--export type PackedRow = {
--    tiles: PackedTile[];
--    height: number;
--};
--
--const DEFAULT_ASPECT_RATIO = 1.5;
--
--function ratioOf(file: FileInfo): number {
--    if (file.width && file.height && file.width > 0 && file.height > 0) {
--        return file.width / file.height;
--    }
--    return DEFAULT_ASPECT_RATIO;
--}
--
--function tileSize(tile: ClassifiedFile, opts: PackOptions): {width: number; height: number} {
--    const ratio = ratioOf(tile.file);
--    let width = ratio * opts.rowHeight;
--    let height = opts.rowHeight;
--
--    if (tile.file.width && tile.file.height) {
--        if (width > tile.file.width) {
--            width = tile.file.width;
--            height = tile.file.height;
--        }
--    }
--
--    const upperBound = Math.min(opts.maxTileWidth, opts.containerWidth);
--    if (width > upperBound) {
--        height *= upperBound / width;
--        width = upperBound;
--    }
--    if (width < opts.minTileWidth) {
--        height *= opts.minTileWidth / width;
--        width = opts.minTileWidth;
--    }
--
--    return {width, height};
--}
--
--export function packRows(tiles: ClassifiedFile[], opts: PackOptions): PackedRow[] {
--    const rows: PackedRow[] = [];
--    if (tiles.length === 0 || opts.containerWidth <= 0 || opts.rowHeight <= 0) {
--        return rows;
--    }
--
--    let current: PackedTile[] = [];
--    let currentWidth = 0;
--
--    for (const tile of tiles) {
--        const {width, height} = tileSize(tile, opts);
--        const addedWidth = current.length === 0 ? width : currentWidth + opts.gap + width;
--
--        if (current.length > 0 && addedWidth > opts.containerWidth) {
--            rows.push({tiles: current, height: opts.rowHeight});
--            current = [{tile, width, height}];
--            currentWidth = width;
--            continue;
--        }
--
--        current.push({tile, width, height});
--        currentWidth = addedWidth;
--    }
--
--    if (current.length > 0) {
--        rows.push({tiles: current, height: opts.rowHeight});
--    }
--
--    return rows;
--}
+@@ -168,7 +168,7 @@ test.describe('Channel attribute lifecycle', {tag: ['@channel_attributes']}, ()
+                 required: true,
+             });
+             created.push(required);
+-            await unarchiveWithoutRequiredValues(adminClient, channel.id, [required]);
++            await unarchiveWithoutRequiredValues(pw, adminClient, team.id, channel.id);
+ 
+             const {page, channelsPage} = await pw.testBrowser.login(user);
+             await channelsPage.goto(team.name, channel.name);
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/tile_size.test.ts` (added, +25/-0)
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/helpers.ts` (modified, +12/-36)
 ```diff
-@@ -0,0 +1,25 @@
+@@ -7,6 +7,8 @@ import type {PropertyField, PropertyValue} from '@mattermost/types/properties';
+ import type {Team} from '@mattermost/types/teams';
+ import type {Page} from '@playwright/test';
+ 
++import type {PlaywrightExtended} from '@mattermost/playwright-lib';
++
+ // Channel attributes share the access_control group with Classification Markings.
+ export const GROUP = 'access_control';
+ export const TARGET_TYPE = 'system';
+@@ -198,47 +200,21 @@ export async function assignAttributeOwner(
+ }
+ 
+ /**
+- * Unarchives a channel that still lacks values for the given required fields.
+- *
+- * A person's unarchive must supply every required value they can set, so each
+- * field's value writes are locked for the restore and its permissions put back
+- * afterwards. Required is already on, so the field patches don't trip the
+- * required gate.
++ * Unarchives a channel through a team admin who is not a channel member, so
++ * required attributes stay unset. That admin can restore the channel but cannot
++ * set a member-tier value, so the restore skips it. Fields must be member-tier.
+  */
+ export async function unarchiveWithoutRequiredValues(
++    pw: PlaywrightExtended,
+     adminClient: Client4,
++    teamId: string,
+     channelId: string,
+-    fields: PropertyField[],
+ ): Promise<void> {
+-    type Permissions = {restrictions: {value: {write: string}}};
+-    const saved: Array<{field: PropertyField; permissions: Permissions}> = [];
+-    try {
+-        for (const field of fields) {
+-            const current = (
+-                await adminClient.getPropertyFields(GROUP, field.object_type, {
+-                    targetType: TARGET_TYPE,
+-                    targetId: '',
+-                } as Parameters<Client4['getPropertyFields']>[2])
+-            ).find((f) => f.id === field.id);
+-            const permissions = (current as unknown as {permissions?: Permissions} | undefined)?.permissions;
+-            if (!permissions) {
+-                throw new Error(`field ${field.name} has no permissions to lock`);
+-            }
+-            const locked = structuredClone(permissions);
+-            locked.restrictions.value.write = 'none';
+-            await adminClient.patchPropertyField(GROUP, field.object_type, field.id, {
+-                permissions: locked,
+-            } as Partial<PropertyField>);
+-            saved.push({field, permissions});
+-        }
+-        await adminClient.unarchiveChannel(channelId);
+-    } finally {
+-        for (const {field, permissions} of saved) {
+-            await adminClient.patchPropertyField(GROUP, field.object_type, field.id, {
+-                permissions,
+-            } as Partial<PropertyField>);
+-        }
+-    }
++    const restorer = await pw.createNewUserProfile(adminClient, {prefix: 'restorer'});
++    await adminClient.addToTeam(teamId, restorer.id);
++    await adminClient.updateTeamMemberSchemeRoles(teamId, restorer.id, true, true);
++    const {client} = await pw.makeClient({username: restorer.username, password: restorer.password});
++    await client.unarchiveChannel(channelId);
+ }
+ 
+ export async function createChannelForAttributes(
+```
+
+**File**: `e2e-tests/playwright/specs/functional/system_console/global_attributes/option_delete_helpers.ts` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
 +// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 +// See LICENSE.txt for license information.
 +
-+import type {FileInfo} from '@mattermost/types/files';
++import type {Client4} from '@mattermost/client';
++import type {Channel} from '@mattermost/types/channels';
++import type {PropertyField} from '@mattermost/types/properties';
++import type {Team} from '@mattermost/types/teams';
 +
-+import {tileSizeVars} from './tile_size';
++import {GROUP, createChannelForAttributes, setChannelValue} from '../../channels/channel_attributes/helpers';
 +
-+function file(width?: number, height?: number): FileInfo {
-+    return {id: 'f', width, height} as FileInfo;
++import {getChannelPropertyField} from './required_gate_helpers';
++
++export const OPTION_IN_USE_ERROR_ID = 'api.property_field.options.delete.in_use.app_error';
++export const OPTION_IN_USE_MESSAGE = "This option is applied to channels and can't be deleted.";
++
++// The TS Client4 has no wrapper for the options DELETE route, so it is called directly.
++export async function deleteFieldOptions(adminClient: Client4, field: PropertyField, optionIds: string[]) {
++    return (adminClient as any).doFetch(adminClient.getPropertyFieldOptionsRoute(GROUP, field.object_type, field.id), {
++        method: 'delete',
++        body: JSON.stringify(optionIds),
++    });
 +}
 +
-+describe('tileSizeVars', () => {
-+    it('exposes the image aspect ratio and native width', () => {
-+        expect(tileSizeVars(file(800, 600))).toEqual({
-+            '--tile-ratio': String(800 / 600),
-+            '--tile-native-width': '800px',
++// Reads a standalone channel field's options, or with objectType 'template' the
++// options a System Console attribute keeps on its template.
++export async function optionNames(
++    adminClient: Client4,
++    fieldId: string,
++    objectType: 'channel' | 'template' = 'channel',
++): Promise<string[]> {
++    const field =
++        objectType === 'channel'
++            ? await getChannelPropertyField(adminClient, fieldId)
++            : (await adminClient.getPropertyFields(GROUP, objectType, {targetType: 'system', perPage: 200})).find(
++                  (f) => f.id === fieldId,
++              );
++    if (!field) {
++        throw new Error(`${objectType} property field ${fieldId} not found`);
++    }
++    return ((field.attrs?.options ?? []) as Array<{name: string}>).map((option) => option.name);
++}
++
++export async function createValuedChannel(
++    adminClient: Client4,
++    team: Team,
++    suffix: string,
++    field: PropertyField,
++    value: unknown,
++): Promise<Channel> {
++    const channel = await createChannelForAttributes(adminClient, team, suffix);
++    await setChannelValue(adminClient, channel.id, field, value);
++    return channel;
++}
++
++export async function archiveChannels(adminClient: Client4, channels: Channel[]) {
++    for (const channel of channels) {
++        await adminClient.deleteChannel(channel.id).catch(() => undefined);
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `759ac76a` (2026-12-02)
+**Commit Message**: Fix wide tables in dialog header (#40484)
+
+* Fix wide tables in dialog header
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+* Assert dialog table scrollbar is visible
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+* Drop fragile scrollbar-height assertion in wide-table dialog test
+
+The horizontal-scrollbar-height check failed under overlay scrollbars
+(macOS automatic scroll bars with a trackpad), where the scrollbar takes
+no layout height. Horizontal overflow and scrolling are already covered
+by the scrollWidth and scrollLeft assertions in the same test.
+
+Co-Authored-By: Claude Opus 4.8 (1M context) <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 4.8 (1M context) <[REDACTED_EMAIL]>
+
+**File**: `e2e-tests/cypress/tests/integration/channels/interactive_dialog/full_dialog_spec.js` (modified, +34/-0)
+```diff
+@@ -70,6 +70,40 @@ describe('Interactive Dialog - Apps Form', () => {
+         cy.reload();
+     });
+ 
++    [700, 375].forEach((width) => {
++        it(`MM-72184 - Wide introduction table is scrollable at ${width}px`, () => {
++            cy.viewport(width, 800);
++            cy.uiPostMessageQuickly('| Post header | Value |\n| --- | --- |\n| Normal | Table |');
++            cy.contains('.markdown__table th', 'Post header').should('have.css', 'position', 'static').
++                closest('.table-responsive').should('have.css', 'max-height', 'none');
++
++            cy.postMessage(`/${createdCommand.trigger} wide_table`);
++
++            cy.get('#appsModal .AppsFormHeader').within(() => {
++                cy.contains('Dialog introduction').should('be.visible');
++                cy.contains('Scroll horizontally to see more columns.').should('be.visible');
++                cy.get('.table-responsive').should('have.attr', 'tabindex', '0').and('have.attr', 'role', 'region').
++                    should(($wrapper) => {
++                        const wrapper = $wrapper[0];
++                        expect(wrapper.scrollWidth).to.be.greaterThan(wrapper.clientWidth);
++                        expect(wrapper.scrollHeight).to.be.greaterThan(wrapper.clientHeight);
++                        expect(wrapper.clientHeight).to.be.at.most(400);
++                    }).
++                    then(($wrapper) => {
++                        const wrapper = $wrapper[0];
++                        const cell = wrapper.querySelector('th');
++                        wrapper.scrollTop = 200;
++                        wrapper.scrollLeft = 200;
++                        expect(wrapper.scrollTop).to.be.greaterThan(0);
++                        expect(wrapper.scrollLeft).to.be.greaterThan(0);
++                        expect(cell.getBoundingClientRect().top).to.be.closeTo(wrapper.getBoundingClientRect().top, 2);
++                    });
++            });
++
++            cy.get('#realname').should('exist').and('have.value', 'default text');
 +        });
 +    });
 +
-+    it('uses a 1.5 default aspect ratio and no native width when a file is missing dimensions', () => {
-+        expect(tileSizeVars(file())).toEqual({
-+            '--tile-ratio': '1.5',
+     it('MM-T2491 - UI check', () => {
+         // # Post a slash command
+         cy.get('#postListContent').should('be.visible');
+```
+
+**File**: `e2e-tests/cypress/webhook_serve.js` (modified, +14/-1)
+```diff
+@@ -337,8 +337,21 @@ async function openDialog(dialog) {
+     }
+ }
+ 
++function getWideTableDialog(triggerId, webhookUrl) {
++    const dialog = webhookUtils.getFullDialog(triggerId, webhookUrl);
++    dialog.dialog.introduction_text = [
++        'Dialog introduction',
++        '',
++        '| One | Two | Three | Four | Five | Six |',
++        '| --- | --- | --- | --- | --- | --- |',
++        ...Array.from({length: 30}, (_, i) => `| Row ${i} | ${'Long cell text '.repeat(8)} | Data | ${'Long cell text '.repeat(8)} | Data | Last |`),
++    ].join('\n');
++    return dialog;
++}
++
+ function onDialogRequest(req, res) {
+-    return handleDialogOpen(req, res, webhookUtils.getFullDialog, 'Full dialog triggered via slash command!');
++    const getDialog = req.body.text?.trim() === 'wide_table' ? getWideTableDialog : webhookUtils.getFullDialog;
++    return handleDialogOpen(req, res, getDialog, 'Full dialog triggered via slash command!');
+ }
+ 
+ function onSimpleDialogRequest(req, res) {
+```
+
+**File**: `webapp/channels/src/components/apps_form/apps_form_header.scss` (added, +35/-0)
+```diff
+@@ -0,0 +1,35 @@
++.AppsFormHeader {
++    .table-responsive {
++        overflow: auto;
++        max-height: 50vh;
++
++        &:focus-visible {
++            outline: 2px solid var(--link-color);
++            outline-offset: -2px;
++        }
++    }
++
++    .markdown__table {
++        width: max-content;
++
++        th,
++        td {
++            max-width: 32rem;
++            overflow-wrap: anywhere;
++        }
++
++        // Sticky cells lose collapsed borders
++        th {
++            position: sticky;
++            z-index: 1;
++            top: -1px;
++            background: var(--center-channel-bg);
++            box-shadow: inset 0 1px 0 #ddd, inset 0 -1px 0 #ddd;
++        }
++    }
++
++    &__scrollHint {
++        color: rgba(var(--center-channel-color-rgb), 0.72);
++        font-size: 12px;
++    }
++}
+```
+
+**File**: `webapp/channels/src/components/apps_form/apps_form_header.test.tsx` (added, +100/-0)
+```diff
+@@ -0,0 +1,100 @@
++// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
++// See LICENSE.txt for license information.
++
++import {act, screen, within} from '@testing-library/react';
++import React from 'react';
++
++import {renderWithContext} from 'tests/react_testing_utils';
++
++import AppsFormHeader from './apps_form_header';
++
++describe('components/apps_form/AppsFormHeader', () => {
++    let resize: ResizeObserverCallback;
++    let observe: jest.Mock;
++    let disconnect: jest.Mock;
++
++    beforeEach(() => {
++        observe = jest.fn();
++        disconnect = jest.fn();
++        jest.spyOn(global, 'ResizeObserver').mockImplementation((callback) => {
++            resize = callback;
++            return {observe, disconnect, unobserve: jest.fn()};
 +        });
++    });
++
++    afterEach(() => {
++        jest.restoreAllMocks();
++    });
++
++    test('should render message with supported values', () => {
++        const props = {
++            id: 'testsupported',
++            value: '**bold** *italic* [link](https://mattermost.com/) <br/> [link target blank](!https://mattermost.com/)',
++        };
++        renderWithContext(<AppsFormHeader {...props}/>);
++        expect(screen.getByText('bold').tagName).toBe('STRONG');
++        expect(screen.getByText('italic').tagName).toBe('EM');
++        expect(screen.getByRole('link', {name: 'link'})).toHaveAttribute('href', 'https://mattermost.com/');
++        expect(screen.queryByText('Scroll horizontally to see more columns.')).not.toBeInTheDocument();
++    });
++
++    test('should not fail on empty value', () => {
++        const props = {
++            id: 'testblankvalue',
++            value: '',
++        };
++        const {container} = renderWithContext(<AppsFormHeader {...props}/>);
++        expect(container.querySelector('.AppsFormHeader span')).toBeEmptyDOMElement();
++    });
++
++    test('renders tables and indicates overflow only when needed', () => {
++        const value = [
++            'Introduction **text**',
++            '',
++            '| One | Two | Three | Four | Five | Six |',
++            '| --- | --- | --- | --- | --- | --- |',
++            '| a | b | c | d | e | f |',
++            '',
++            '| Small | Table |',
++            '| --- | --- |',
++            '| g | h |',
++        ].join('\n');
++        const {container, unmount} = renderWithContext(<AppsFormHeader value={value}/>);
++        const header = container.querySelector('.AppsFormHeader')!;
++        const tables = header.querySelectorAll<HTMLDivElement>('.table-responsive');
++        expect(tables).toHaveLength(2);
++        expect(within(header as HTMLElement).getByText('text')).toBeInTheDocument();
++        expect(within(tables[0]).getAllByRole('columnheader')).toHaveLength(6);
++        expect(observe).toHaveBeenCalledTimes(4);
++        expect(screen.queryByText('Scroll horizontally to see more columns.')).not.toBeInTheDocument();
++
++        Object.defineProperties(tables[0], {
++            scrollWidth: {configurable: true, value: 900},
++            clientWidth: {configurable: true, value: 500},
++            scrollHeight: {configurable: true, value: 700},
++            clientHeight: {configurable: true, value: 300},
++        });
++        act(() => resize([], {} as ResizeObserver));
++
++        const hint = screen.getByText('Scroll horizontally to see more columns.');
++        expect(tables[0]).toHaveAttribute('tabindex', '0');
++        expect(tables[0]).toHaveAttribute('role', 'region');
++        expect(tables[0]).toHaveAttribute('aria-label', 'Scrollable table');
++        expect(tables[0]).toHaveAttribute('aria-describedby', hint.id);
++        expect(tables[1]).not.toHaveAttribute('tabindex');
++
++        Object.defineProperty(tables[0], 'scrollWidth', {configurable: true, value: 500});
++        act(() => resize([], {} as ResizeObserver));
++        expect(screen.queryByText('Scroll horizontally to see more columns.')).not.toBeInTheDocument();
++        expect(tables[0]).toHaveAttribute('tabindex', '0');
++        expect(tables[0]).not.toHaveAttribute('aria-describedby');
++
++        Object.defineProperty(tables[0], 'scrollHeight', {configurable: true, value: 300});
++        act(() => resize([], {} as ResizeObserver));
++        expect(tables[0]).not.toHaveAttribute('tabindex');
++        expect(tables[0]).not.toHaveAttribute('role');
++
++        unmount();
++        expect(disconnect).toHaveBeenCalled();
 +    });
 +});
 ```
 
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/tile_size.ts` (added, +31/-0)
+**File**: `webapp/channels/src/components/apps_form/apps_form_header.tsx` (modified, +77/-5)
 ```diff
-@@ -0,0 +1,31 @@
-+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
-+// See LICENSE.txt for license information.
-+
-+import type {CSSProperties} from 'react';
-+
-+import type {FileInfo} from '@mattermost/types/files';
-+
-+const DEFAULT_ASPECT_RATIO = 1.5;
-+
-+function ratioOf(file: FileInfo): number {
-+    if (file.width && file.height && file.width > 0 && file.height > 0) {
-+        return file.width / file.height;
-+    }
-+    return DEFAULT_ASPECT_RATIO;
-+}
-+
-+// Tiles are sized in CSS from these variables against the gallery's row height,
-+// which a container query shrinks in narrow containers, and they wrap into rows
-+// via CSS flex-wrap. Nothing depends on measuring the container, so the post has
-+// its final height on first render.
-+export function tileSizeVars(file: FileInfo): CSSProperties {
-+    const vars: Record<string, string> = {
-+        '--tile-ratio': String(ratioOf(file)),
-+    };
-+
-+    if (file.width && file.width > 0) {
-+        vars['--tile-native-width'] = `${file.width}px`;
-+    }
-+
-+    return vars as CSSProperties;
-+}
-```
-
-**File**: `webapp/channels/src/components/file_attachment_list/media_gallery/tiles/image_tile.tsx` (modified, +4/-10)
-```diff
-@@ -13,17 +13,17 @@ import {isGIFImage} from 'utils/utils';
+@@ -1,22 +1,94 @@
+ // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+ // See LICENSE.txt for license information.
  
- import TileUtilityButtons from './tile_utility_buttons';
+-import React from 'react';
++import React, {useEffect, useId, useRef, useState} from 'react';
++import {defineMessages, FormattedMessage, useIntl} from 'react-intl';
  
-+import {tileSizeVars} from '../tile_size';
+ import Markdown from 'components/markdown';
+ 
++import './apps_form_header.scss';
 +
  type Props = {
-     fileInfo: FileInfo;
-     index: number;
-     total: number;
--    width: number;
--    height: number;
-     enablePublicLink: boolean;
-     onClick: (index: number) => void;
+     value: string;
  };
  
--const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, onClick}: Props) => {
-+const ImageTile = ({fileInfo, index, total, enablePublicLink, onClick}: Props) => {
-     const {formatMessage} = useIntl();
+ const markdownOptions = {singleline: false, mentionHighlight: false};
  
-     const handleActivate = useCallback(() => {
-@@ -52,12 +52,6 @@ const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, onC
-         {current: index + 1, total, name: fileInfo.name || ''},
++const messages = defineMessages({
++    scrollableTable: {
++        id: 'apps_form.header.scrollableTable',
++        defaultMessage: 'Scrollable table',
++    },
++});
++
+ const AppsFormHeader: React.FC<Props> = (props: Props) => {
++    const headerRef = useRef<HTMLDivElement>(null);
++    const hintId = useId();
++    const intl = useIntl();
++    const [hasHorizontalOverflow, setHasHorizontalOverflow] = useState(false);
++
++    useEffect(() => {
++        const tables = Array.from(headerRef.current?.querySelectorAll<HTMLDivElement>('.table-responsive') || []);
++        const updateOverflow = () => {
++            let hasOverflow = false;
++            for (const table of tables) {
++                const horizontal = table.scrollWidth > table.clientWidth;
++                const vertical = table.scrollHeight > table.clientHeight;
++                hasOverflow ||= horizontal;
++
++                if (horizontal || vertical) {
++                    table.setAttribute('tabindex', '0');
++                    table.setAttribute('role', 'region');
++                    table.setAttribute('aria-label', intl.formatMessage(messages.scrollableTable));
++                } else {
++                    table.removeAttribute('tabindex');
++                    table.removeAttribute('role');
++                    table.removeAttribute('aria-label');
++                }
++
++                if (horizontal) {
++                    table.setAttribute('aria-describedby', hintId);
++                } else {
++                    table.removeAttribute('aria-describedby');
++                }
++            }
++            setHasHorizontalOverflow(hasOverflow);
++        };
++
++        updateOverflow();
++        const observer = new ResizeObserver(updateOverflow);
++        for (const table of tables) {
++            observer.observe(table);
++            const content = table.querySelector('table');
++            if (content) {
++                observer.observe(content);
++            }
++        }
++
++        return () => observer.disconnect();
++    }, [props.value, hintId, intl]);
++
+     return (
+-        <Markdown
+-            message={props.value}
+-            options={markdownOptions}
+-        />
++        <div
++            ref={headerRef}
++            className='AppsFormHeader'
++        >
++            {hasHorizontalOverflow && (
++                <div
++                    id={hintId}
++                    className='AppsFormHeader__scrollHint'
++                >
++                    <FormattedMessage
++                        id='apps_form.header.scrollHint'
++                        defaultMessage='Scroll horizontally to see more columns.'
++                    />
++                </div>
++            )}
++            <Markdown
++                message={props.value}
++                options={markdownOptions}
++            />
++        </div>
      );
+ };
  
--    const tileStyle: CSSProperties = {
--        width: `${width}px`,
--        height: `${height}px`,
--        flex: `0 0 ${width}px`,
--    };
--
-     const imgStyle: CSSProperties = {};
-     if (fileInfo.width && fileInfo.height) {
-         imgStyle.maxWidth = `${fileInfo.width}px`;
-@@ -72,7 +66,7 @@ const ImageTile = ({fileInfo, index, total, width, height, enablePublicLink, onC
-             aria-label={label}
-             data-testid='media-gallery-tile'
-             data-file-name={fileInfo.name || ''}
--            style={tileStyle}
-+            style={tileSizeVars(fileInfo)}
-             onKeyDown={handleKeyDown}
-         >
-             <img
+```
+
+**File**: `webapp/channels/src/i18n/en.json` (modified, +8/-0)
+```diff
+@@ -18747,6 +18747,14 @@
+     "defaultMessage": "Times in {timezone}",
+     "description": "Hint below a date-time field in an apps form telling the user which timezone applies; {timezone} is the timezone name."
+   },
++  "apps_form.header.scrollableTable": {
++    "defaultMessage": "Scrollable table",
++    "description": "Screen reader label for a table in an interactive dialog's introduction text that can be scrolled because it is wider or taller than the dialog."
++  },
++  "apps_form.header.scrollHint": {
++    "defaultMessage": "Scroll horizontally to see more columns.",
++    "description": "Hint shown above a table in an interactive dialog's introduction text when the table is wider than the dialog."
++  },
+   "apps.error": {
+     "defaultMessage": "Error: {error}",
+     "description": "Generic error wrapper for responses from the Apps framework (interactive integrations); {error} is the error detail text returned by the app or server."
 ```
 
 ---
 
-### Incident Patch 2: `75dd22f3` (2026-11-13)
-**Commit Message**: docs: fix Calls deployment guide links that break the offline docs build (#39990)
+### Incident Patch 3: `21235538` (2026-12-02)
+**Commit Message**: Update mobile-security.mdx (#40369)
 
-* docs: fix Calls deployment guide links that break the offline docs build
+* Update mobile-security.mdx
 
-The guide linked to /../../<path>. Under the offline bundle's base URL
-(/_documentation/) those links escape the base URL and fail the build since
-#39953 made broken links throw. That build gates the enterprise image in the
-platform delivery pipeline, so master images stopped being published.
-Use relative .mdx file links, which resolve under any base URL.
+Follow up iterations based on: https://hub.mattermost.com/private-core/pl/chj1jquqt3ri5rnignkiaqxeca
 
-* ci(docs): build the offline docs shape with BASE_URL=/_documentation/ (#39991)
+* Update mobile-security.mdx
 
-The server ships the docs bundle under /_documentation/, and the platform
-delivery pipeline builds it with that base URL. Docs CI rebuilt the offline
-shape with BASE_URL=/, so links that only break under /_documentation/ passed
-here and failed later in delivery, which blocked the enterprise image.
-Use the shipped base URL, and run Docs CI when this workflow changes.
-
-**File**: `.github/workflows/docs-ci.yaml` (modified, +7/-2)
+**File**: `docs/main/security-guide/mobile-security.mdx` (modified, +13/-3)
 ```diff
-@@ -3,13 +3,15 @@ name: Docs CI
- on:
-   pull_request:
-     paths:
-+      - ".github/workflows/docs-ci.yaml"
-       - "docs/**"
-       - "api/v4/source/**"
-       - "api/playbooks/**"
-   push:
-     branches:
-       - master
-     paths:
-+      - ".github/workflows/docs-ci.yaml"
-       - "docs/**"
-       - "api/v4/source/**"
-       - "api/playbooks/**"
-@@ -65,11 +67,14 @@ jobs:
+@@ -34,6 +34,8 @@ Without an EMM, there is no device inventory, device log collection, or operatin
  
-       # Hosted Algolia injects SearchBar preconnects; do not scan that artifact.
-       # Rebuild without ALGOLIA_* (prebuild already ran) for the offline shape.
--      - name: Rebuild without Algolia for egress scan
-+      # BASE_URL matches the offline bundle the server ships (mattermost/delivery-platform
-+      # builds it with BASE_URL=/_documentation/), so links that only break under that
-+      # base URL fail here instead of in the release pipeline.
-+      - name: Rebuild offline bundle shape for egress scan
-         working-directory: docs/site
-         run: npx docusaurus build && npm run postbuild
-         env:
--          BASE_URL: /
-+          BASE_URL: /_documentation/
+ Mattermost supports the ability for an EMM provider to push Mattermost Mobile apps to EMM-enrolled devices. This approach is recommended for organizations that typically use EMM solutions to deploy Mobile apps to meet security and compliance policies. Learn more about [deploying Mattermost mobile using an EMM provider](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider).
  
-       - name: Scan built site for egress
-         working-directory: docs/site
-```
-
-**File**: `docs/main/deployment-guide/calls/calls-deployment-guide.mdx` (modified, +6/-6)
-```diff
-@@ -69,11 +69,11 @@ Use this checklist to confirm you have the infrastructure, skills, and access re
++Mattermost supports the AppConfig standard, so EMM providers can pre-configure server URLs, apply a per-app VPN, prevent app backup, enforce encryption policies, and distribute the app as a managed application. Learn more about [AppConfig values and settings](/deployment-guide/mobile/deploy-mobile-apps-using-emm-provider#manage-app-configuration-using-appconfig).
++
+ ### Remote wipe capability
  
- - [ ] Your Mattermost server is configured to use HTTPS.
+ Administrators can remotely wipe Mattermost data from mobile devices in case of loss or theft. This capability prevents unauthorized access to sensitive information by ensuring that data is erased from compromised devices.
+@@ -68,26 +70,34 @@ Session attributes let the mobile app report the posture of the current connecti
  
--  _See [Configure TLS](/../../deployment-guide/server/setup-tls) if you need to set up HTTPS._
-+  _See [Configure TLS](../server/setup-tls.mdx) if you need to set up HTTPS._
+ Reporting the Wi-Fi network name requires the user to grant location access, because both iOS and Android gate Wi-Fi information behind that permission. Learn more about Mattermost [mobile session attribute collection](/deployment-guide/mobile/mobile-security-features#session-attribute-collection) and how administrators [enable and use session attributes](/administration-guide/manage/admin/session-attributes).
  
- - [ ] You know how many active users you have in your current Mattermost deployment
++## Session management
++ 
++Set how long mobile sessions last with [Session length for mobile](/administration-guide/configure/environment-configuration-settings#session-length-for-mobile). To require users to authenticate again when they return to the app, enable [biometric authentication](#biometric-authentication). The [session idle timeout](/administration-guide/configure/environment-configuration-settings#session-idle-timeout) applies to the web and desktop apps, not to mobile.
++
+ ## Biometric authentication
  
--  _See [Site Statistics](/../../administration-guide/manage/statistics) to access usage metrics._
-+  _See [Site Statistics](../../administration-guide/manage/statistics.mdx) to access usage metrics._
+ Native biometric authentication ensures only the authorized device owner can access the Mattermost application. By utilizing hardware-level security, biometrics significantly enhance data protection, especially in cases of lost or stolen devices. This advanced security measure is far more robust and user-friendly compared to traditional passwords, adding a resilient layer of protection against unauthorized access.
  
- - [ ] You can provision at least one dedicated Linux server or VM if you plan to use the RTCD service.
+-Administrators can mandate biometric authentication each time users attempt to open the Mattermost application, further safeguarding customer data and mitigating risks. Learn more about Mattermost [mobile biometric authentication](/deployment-guide/mobile/mobile-security-features#biometric-authentication), and the [user workflows in which users must authenticate](/administration-guide/configure/environment-configuration-settings#enable-biometric-authentication), when biometric authentication is enabled.
++Administrators can mandate biometric authentication each time users attempt to open the Mattermost application, further safeguarding customer data and mitigating risks. When enabled, the app enforces this on the device: it requires a device PIN or biometric lock and prompts users again after the app has been in the background for 5 minutes or more. Biometric authentication and jailbreak and root detection are enabled independently. Learn more about Mattermost [mobile biometric authentication](/deployment-guide/mobile/mobile-security-features#biometric-authentication), and the [user workflows in which users must authenticate](/administration-guide/configure/environment-configuration-settings#enable-biometric-authentication), when biometric authentication is enabled.
  
-@@ -84,7 +84,7 @@ Use this checklist to confirm you have the infrastructure, skills, and access re
+ ## Screenshot and screen recording prevention
  
-   _See [Networking Decisions](#13-networking-decisions) (Step 1.3) if you're unsure if you need a TURN server._
+ Preventing screenshots and screen recordings protects sensitive information from being inadvertently or maliciously shared. This control is essential in ensuring that confidential communications and data remain within the secure confines of the app. By blocking unauthorized screen captures, Mattermost significantly reduces the risk of data leakage via visual content by preventing users from taking screenshots or recording their screens on the mobile device. This feature ensures that users can not intentionally or inadvertently capture an image of any information shared in Mattermost. Learn more about Mattermost [mobile screenshot and screen recording prevention](/deployment-guide/mobile/mobile-security-features#screenshot-and-screen-recording-prevention).
  
--- [ ] You have the appropriate [Mattermost edition and license](/../../product-overview/editions-and-offerings) for the features you need:
-+- [ ] You have the appropriate [Mattermost edition and license](../../product-overview/editions-and-offerings.mdx) for the features you need:
-   - **Mattermost Entry or Team Edition**: 1-1 calling and screen sharing (Up to 40 minutes)
-   - **Mattermost Professional**: Group calling and screen sharing (No time limit)
-   - **Mattermost Enterprise or Enterprise Advanced**: Required for:
-@@ -96,7 +96,7 @@ Use this checklist to confirm you have the infrastructure, skills, and access re
- - [ ] You are comfortable with basic Linux administration, or you have someone available who is. You will need to connect to servers over SSH, edit configuration files, manage systemd services, inspect logs, and run shell commands.
- - [ ] You have System Admin access to your Mattermost server.
+ ## App sandboxing and secure data storage
  
--  _See [Mattermost roles](/../../end-user-guide/collaborate/learn-about-roles) to learn about roles and permissions._
-+  _See [Mattermost roles](../../end-user-guide/collaborate/learn-about-roles.mdx) to learn about roles and permissions._
- 
- #### Networking Requirements
- 
-@@ -115,7 +115,7 @@ Use this checklist to confirm you have the infrastructure, skills, and access re
- 
- - [ ] You know how to open a [request](https://support.mattermost.com) with Mattermost support if you encounter issues.
- 
--  _Please include the exact **step number** (e.g. 2A.2.1) that failed, along with your [Mattermost support packet](/../../administration-guide/manage/admin/generating-support-packet) and [Calls logs](calls-logging.mdx)._
-+  _Please include the exact **step number** (e.g. 2A.2.1) that failed, along with your [Mattermost support packet](../../administration-guide/manage/admin/generating-support-packet.mdx) and [Calls logs](calls-logging.mdx)._
- 
- <Note>
- 
-@@ -157,7 +157,7 @@ To determine if you'll need RTCD, start by answering the following questions abo
- - **Are you deploying Calls on Kubernetes?**
-   - **Yes:** You'll need to deploy RTCD as it's the only supported way to run Calls. See the [Kubernetes](calls-kubernetes.mdx) Calls deployment guide for details.
-   - **No:** Continue to the next question.
--- **What is the *Total User* count of your existing Mattermost deployment?** _(Check [Site Statistics](/../../administration-guide/manage/statistics))_
-+- **What is the *Total User* count of your existing Mattermost deployment?** _(Check [Site Statistics](../../administration-guide/manage/statistics.mdx))_
-   - **Up to 50:** You can use the **Integrated** deployment model.
-   - **More than 50:** You'll need to deploy RTCD to avoid impacting messaging performance of the Mattermost server.
- 
-```
-
----
-
-### Incident Patch 3: `9750d5ac` (2026-11-12)
-**Commit Message**: Fix escaped braces that render literally inside code (#39911)
-
-Many pages escaped curly braces as &#123; and &#125; inside inline code
-spans and fenced code blocks, likely left over from the RST to MDX
-conversion. MDX doesn't decode character references inside code, so
-the pages show the escape sequences verbatim, for example
-`&#123;mattermost-server-IP&#125;`. Replace them with literal braces,
-which are safe inside code. Escapes in regular prose, where MDX needs
-them, are unchanged.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/main/administration-guide/configure/environment-configuration-settings.mdx` (modified, +13/-13)
-```diff
-@@ -1039,17 +1039,17 @@ For more information on Aurora replication stats, see the [AWS Aurora documentai
- Example
- 
- ``` json
--&#123;
--  "SqlSettings": &#123;
-+{
-+  "SqlSettings": {
-       "ReplicaLagSettings": [
--        &#123;
-+        {
-             "DataSource": "replica-1",
-             "QueryAbsoluteLag": "select server_id, highest_lsn_rcvd-durable_lsn as bindiff from aurora_global_db_instance_status() where server_id=<>",
-             "QueryTimeLag": "select server_id, visibility_lag_in_msec from aurora_global_db_instance_status() where server_id=<>"
--        &#125;
-+        }
-       ]
--  &#125;
--&#125;
-+  }
-+}
- ```
- 
- </TabItem>
-@@ -1062,17 +1062,17 @@ For more information on group replication stats, see the [MySQL documentation](h
- Example
- 
- ``` json
--&#123;
--  "SqlSettings": &#123;
-+{
-+  "SqlSettings": {
-       "ReplicaLagSettings": [
--        &#123;
-+        {
-             "DataSource": "replica-1",
-             "QueryAbsoluteLag": "select member_id, count_transactions_remote_in_applier_queue FROM performance_schema.replication_group_member_stats where member_id=<>",
-             "QueryTimeLag": ""
--        &#125;
-+        }
-       ]
--  &#125;
--&#125;
-+  }
-+}
- ```
- 
- </TabItem>
-@@ -1181,7 +1181,7 @@ If indexing is disabled and then re-enabled after an index is created, purge and
- 
- Before permanently deleting a large number of channels, turn off **Enable Elasticsearch indexing**. Each permanent delete reindexes every member of that channel, and that indexing work can exhaust Mattermost memory on a delete of about 100,000 memberships.
- 
--Leave the Elasticsearch or OpenSearch cluster running. Save and restart, run the deletes with [`mmctl channel delete`](/administration-guide/manage/mmctl-command-line-tool#mmctl-channel-delete) or `DELETE /api/v4/channels/&#123;channel_id&#125;?permanent=true`, then turn indexing back on and run **Index Now** so changes made while indexing was off are included. The System Console clears search queries and autocomplete when indexing is turned off, because the server will not store those while indexing is off. Turn them back on with indexing.
-+Leave the Elasticsearch or OpenSearch cluster running. Save and restart, run the deletes with [`mmctl channel delete`](/administration-guide/manage/mmctl-command-line-tool#mmctl-channel-delete) or `DELETE /api/v4/channels/{channel_id}?permanent=true`, then turn indexing back on and run **Index Now** so changes made while indexing was off are included. The System Console clears search queries and autocomplete when indexing is turned off, because the server will not store those while indexing is off. Turn them back on with indexing.
- 
- Documents for those channels can remain in the search index, because indexing is off while they are deleted. Post search only queries channels the user currently belongs to, then loads the posts from the database. Channel search also loads its matches from the database, so a permanently deleted channel is left out. A full index purge is not required to restore search results. Retention requirements may require a scoped cleanup of those leftover copies.
- 
-```
-
-**File**: `docs/main/administration-guide/configure/environment-variables.mdx` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ The name of the environment variable for any setting can be derived from the nam
- <Note>
- 
- - If Mattermost is run from an initialization file, environment variables can be set via `Environment=<>`, or `EnvironmentFile=<path/to/file>`. In the second case, the file specified contains the list of environment variables to set.
--- From Mattermost v7.5, environment configuration parsing supports JSON for `MM_PLUGINSETTINGS_PLUGINS` and `MM_PLUGINSETTINGS_PLUGINSTATES`. This is especially helpful for Helm configuration files, provided all plugins are configured at the same time. For example, `MM_PLUGINSETTINGS_PLUGINSTATES="&#123;\"com.mattermost.calls\":&#123;\"Enable\":true&#125;,\"com.mattermost.nps\":&#123;\"Enable\":true&#125;&#125;"`.
-+- From Mattermost v7.5, environment configuration parsing supports JSON for `MM_PLUGINSETTINGS_PLUGINS` and `MM_PLUGINSETTINGS_PLUGINSTATES`. This is especially helpful for Helm configuration files, provided all plugins are configured at the same time. For example, `MM_PLUGINSETTINGS_PLUGINSTATES="{\"com.mattermost.calls\":{\"Enable\":true},\"com.mattermost.nps\":{\"Enable\":true}}"`.
- - When settings are configured through an environment variable, system admins can't modify them in the System Console. If a setting is configured through an environment variable, and any other changes are made in the System Console, the value stored of the environment variable will be written back to the `config.json` as that setting's value.
- - For any setting that's not set in `config.json` or in environment variables, the Mattermost server uses the setting's default value as documented in the sections below on this page.
- 
-```
-
-**File**: `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx` (modified, +1/-1)
-```diff
-@@ -88,7 +88,7 @@ The mmctl tool comes bundled with Mattermost package. For customers that want to
- <Tabs>
- <TabItem value="release-package" label="Release package">
- 
--If you're using a release page for Linux, macOS, or Windows, we recommend downloading the mmctl builds through their release URL: `https://releases.mattermost.com/mmctl/$&#123;MATTERMOST_VERSION&#125;/$&#123;PLATFORM&#125;_$&#123;ARCHITECTURE&#125;.tar` (for windows, substitute the `.tar` suffix with `.zip`)
-+If you're using a release page for Linux, macOS, or Windows, we recommend downloading the mmctl builds through their release URL: `https://releases.mattermost.com/mmctl/${MATTERMOST_VERSION}/${PLATFORM}_${ARCHITECTURE}.tar` (for windows, substitute the `.tar` suffix with `.zip`)
- 
- E.g. to download version `v10.7.0` of the mmctl amd64 build for linux, you can run the following:
- 
-```
-
-**File**: `docs/main/administration-guide/onboard/sso-gitlab.mdx` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ Follow these steps to configure Mattermost to use GitLab as a Single Sign-on (SS
- 
- ### Step 1: Add a Mattermost application to your GitLab account
- 
--1.  Log in to your GitLab account, then go to `https://&#123;gitlab-site-name&#125;/profile/applications`. For *&#123;gitlab-site-name&#125;* use the name of your GitLab instance. If you're using GitLab itself as your service provider, use `gitlab.com`.
-+1.  Log in to your GitLab account, then go to `https://{gitlab-site-name}/profile/applications`. For *&#123;gitlab-site-name&#125;* use the name of your GitLab instance. If you're using GitLab itself as your service provider, use `gitlab.com`.
- 2.  Add a new application:
- 
- > 1.  In the **Name** field, enter `Mattermost`.
-```
-
-**File**: `docs/main/administration-guide/onboard/sso-google.mdx` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ The [Google People API](https://developers.google.com/people) has replaced the G
- 3.  Select **Create Credentials**, then select **OAuth client ID**.
- 4.  Select the **Web application** as the application type.
- 5.  Enter `Mattermost-<your-company-name>` as the **Name**, replacing `<your-company-name>` with the name of your organization.
--6.  Under **Authorized redirect URIs**, select **Add URL**, then enter `&#123;your-mattermost-url&#125;/signup/google/complete`. For example: `http://localhost:8065/signup/google/complete`.
-+6.  Under **Authorized redirect URIs**, select **Add URL**, then enter `{your-mattermost-url}/signup/google/complete`. For example: `http://localhost:8065/signup/google/complete`.
- 7.  Select **Create**.
- 8.  Copy and paste the **Your Client ID** and **Your Client Secret** values to a temporary location. You will enter these values in the Mattermost System Console.
- 
-```
-
-**File**: `docs/main/administration-guide/onboard/sso-openidconnect.mdx` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ Follow these steps to configure a service provider using OpenID Connect.
- ## Step 1: Create an OpenID Connect Application
- 
- 1.  Follow service provider documentation for creating an OpenID Connect application. Most OpenID Connect service providers require authorization of all redirect URIs.
--2.  In the appropriate field, enter `&#123;your-mattermost-url&#125;/signup/openid/complete` For example: `http://domain.com/signup/openid/complete`
-+2.  In the appropriate field, enter `{your-mattermost-url}/signup/openid/complete` For example: `http://domain.com/signup/openid/complete`
- 3.  Copy and paste values for the **Discovery Endpoint**, **Client ID**, and **Client Secret** values to a temporary location. You will enter these values when you configure Mattermost.
- 
- ## Step 2: Configure Mattermost for an OpenID Connect SSO
-```
-
-**File**: `docs/main/administration-guide/scale/deploy-grafana-loki-for-centralized-logging.mdx` (modified, +2/-2)
-```diff
-@@ -375,7 +375,7 @@ The PostgreSQL configuration handles common Ubuntu/Debian JSON log paths (`/var/
- 
- </Note>
- 
--Once running, PostgreSQL logs appear in Grafana under the label `&#123;service_name="postgres"&#125;`:
-+Once running, PostgreSQL logs appear in Grafana under the label `{service_name="postgres"}`:
- 
- ``` text
- {service_name="postgres"} | json | detected_level="error"
-@@ -399,7 +399,7 @@ Once running, PostgreSQL logs appear in Grafana under the label `&#123;service_n
-     # Look for export successful messages or lack of errors
-     ```
- 
--3.  Logs are visible in Grafana: Go to **Explore**, select the **Loki** data source, and run `&#123;service_name="mattermost"&#125;`. You should see recent log lines.
-+3.  Logs are visible in Grafana: Go to **Explore**, select the **Loki** data source, and run `{service_name="mattermost"}`. You should see recent log lines.
- 
- 4.  The dashboard loads: Open the **Mattermost Log Aggregation** dashboard and confirm panels are populated. (Note: You may need to update dashboard queries to use <code>service_name</code> and <code>service_instance_id</code>).
- 
-```
-
-**File**: `docs/main/administration-guide/upgrade/upgrading-mattermost-server.mdx` (modified, +4/-4)
-```diff
-@@ -64,11 +64,11 @@ Make sure that you understand how to [prepare for your upgrade](/administration-
-   - This command won't return anything if `/opt/mattermost/bin` wasn't added to the PATH.
-   - Alternatively, you can use the `find / -executable -type f -iname mattermost 2> /dev/null` command to find the `mattermost` binary.
-   - The output should be similar to `/opt/mattermost/bin/mattermost`.
--  - The install directory is everything before the first occurrence of the string `/mattermost`. In this example, the `&#123;install-path&#125;` is `/opt`.
-+  - The install directory is everything before the first occurrence of the string `/mattermost`. In this example, the `{install-path}` is `/opt`.
-   - If that command doesn't produce any results, it's likely because your version is older; try `whereis platform` instead.
- - **Location and size of your local storage directory**: The local storage directory contains all the files that users have attached to their messages.
-   - If you don't know its location, open the System Console and go to **Environment \> File Storage**, then read the value in **Local Storage Directory**.
--  - Paths are relative to the `mattermost` directory. For example, if the local storage directory is `./data/` then the absolute path is `&#123;install-path&#125;/mattermost/data`.
-+  - Paths are relative to the `mattermost` directory. For example, if the local storage directory is `./data/` then the absolute path is `{install-path}/mattermost/data`.
- - **Database disk space**: If you're upgrading a Mattermost deployment on the same server as your database, we recommend a minimum 2GB of free disk space to allow for extraction, copy, and cleanup, and a minimum of twice the size of your Mattermost installation available for the database.
- 
- <Tip>
-@@ -228,8 +228,8 @@ wget https://releases.mattermost.com/X.X.X/mattermost-team-X.X.X-linux-amd64.tar
- 
-     </div>
- 
--    - If you didn't use `mattermost` as the owner and group of the install directory, run `sudo chown -hR &#123;owner&#125;:&#123;group&#125; &#123;install-path&#125;/mattermost`.
--    - If you're uncertain what owner or group was defined, use the `ls -l &#123;install-path&#125;/mattermost/bin/mattermost` command to obtain them.
-+    - If you didn't use `mattermost` as the owner and group of the install directory, run `sudo chown -hR {owner}:{group} {install-path}/mattermost`.
-+    - If you're uncertain what owner or group was defined, use the `ls -l {install-path}/mattermost/bin/mattermost` command to obtain them.
- 
-     </div>
- 
+-Sandboxing is a critical defense that isolates the application’s data from other apps—even if malicious software is present on the device. This isolation helps maintain user privacy and data integrity by ensuring that only Mattermost has access to its stored data. Learn mo
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40032** (2026-11-13): docs: add Out-of-Band Communications use case page (@esarafianou)
-- **PR #40026** (2026-11-13): [MM-71856] Note Mobile v2.47 requirement for biometric_authenticated (@devinbinnie)
-- **PR #40024** (2026-11-13): Require manage_system to update some environment config settings (@cursor[bot])
-- **PR #40023** (2026-11-13): [MM-71873] Remove translate.mattermost.com links from webapp (@cursor[bot])
-- **PR #40021** (closed): Skip translate.mattermost.com in external link check (@NARSimoes)
-- **PR #40020** (2026-11-13): Automated cherry pick of #38810 (@mattermost-build)
+- **PR #40603** (closed): Automated cherry pick of #40551 (@mattermost-code)
+- **PR #40591** (2026-12-03): Add missing request import to support_packet_test.go (@lieut-data)
+- **PR #40590** (2026-12-03): [MM-71646] Only notify active system admins when a bot owner is deactivated (@cursor[bot])
+- **PR #40589** (2026-12-03): Bumping prepackaged mscalendar version to v2.0.1 (@avasconcelos114)
+- **PR #40588** (2026-12-03): Bumping prepackaged mscalendar version to v2.0.1 (@avasconcelos114)
+- **PR #40587** (2026-12-03): Bumping prepackaged mscalendar version to v2.0.1 (@avasconcelos114)
 
 ---
 
@@ -2628,65 +2767,54 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. post list height shift for posts with multiple image attachments
+## X. MM-71694 - Refuse required channel attributes nobody can fill and deleting optio
 
 **RULE**:
-When implementing operations in `webapp/channels/src/components/file_attachment_list/media_gallery/media_gallery.scss`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/v4/source/properties.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d59b084`: post list height shift for posts with multiple image attachments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `76507043`: MM-71694 - Refuse required channel attributes nobody can fill and deleting options channels use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `webapp/channels/src/components/file_attachment_list/media_gallery/media_gallery.scss`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v4/source/properties.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    container: media-gallery / inline-size;
-        --media-gallery-row-height: 216px;
-
-        flex-flow: row wrap;
-        align-content: flex-start;
-    &--compact &__rows {
-        --media-gallery-row-height: 144px;
-    }
-}
-
-// Sized in CSS rather than from a measured width so the post list sees the
-// final height on first render, including in narrow containers like the RHS.
-// CSS has no hysteresis, so the RHS reserves its scrollbar gutter to keep a
-// scrollbar appearing from toggling the row height near 480px.
-@container media-gallery (width < 480px) {
-    .MediaGallery__rows {
-        --media-gallery-row-height: 144px;
-    // Scale to the row height by aspect ratio, without upscaling past the
-    // file's native width, clamped to 50-500px.
-    --tile-width: max(50px, min(calc(var(--tile-ratio, 1.5) * var(--media-gallery-row-height)), var(--tile-native-width, 500px), 500px));
-
-    width: var(--tile-width);
-    max-width: 100%;
-    height: var(--media-gallery-row-height);
-    flex: 0 0 var(--tile-width);
+            Name conflict with an existing field, cannot change type of a
+            field that has active linked dependents, or the update drops
+            options that channels use. Such an option is applied to one or
+            more channels, archived ones included, and can't be removed; the
+            error ID is `api.property_field.options.delete.in_use.app_error`.
+            Either the field changed while the request was being processed,
+            and the request can be retried, or an option is applied to one or
+            more channels, archived ones included, and can't be deleted. The
+            second case has the error ID
+            `api.property_field.options.delete.in_use.app_error` and deletes
+            nothing.
+  "/api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}/options/in_use":
+    post:
+      tags:
+        - properties
+      summary: Get which property field options are in use
+      description: >
+        Report which of the given options can't be deleted because a value of
+        any channel, archived or not, holds them on the field or on any channel
+        field linking to it. Only those options are returned: never how many
+    
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    container-type: inline-size;
-        flex-direction: column;
-    &__row {
-        display: flex;
-        width: 100%;
-        min-width: 0;
-        flex-direction: row;
-        align-items: stretch;
-        justify-content: flex-start;
-        gap: 8px;
-        text-align: left;
+            Name conflict with an existing field, or cannot change type of a
+            field that has active linked dependents.
+            The field changed while the request was being processed. Retry the
+            request.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d59b084` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `76507043` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15775,3 +15775,7 @@
 | `CYCLE-20261203-Q024` | `2026-12-03T18:47:31.276Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12073` | Yes (`a864cda1...`) |
 | `CYCLE-20261203-Q5Z6` | `2026-12-03T18:47:38.946Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`8b66b787...`) |
 | `CYCLE-20261203-Q6JK` | `2026-12-03T18:47:39.680Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12074` | Yes (`df113c21...`) |
+| `CYCLE-20261203-2PBB` | `2026-12-03T18:57:23.879Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md` | Yes (`2bac520f...`) |
+| `CYCLE-20261203-2QWO` | `2026-12-03T18:57:25.944Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12075` | Yes (`bd78e180...`) |
+| `CYCLE-20261203-2WKA` | `2026-12-03T18:57:33.274Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12076` | Yes (`a2874391...`) |
+| `CYCLE-20261203-32P4` | `2026-12-03T18:57:41.224Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12077` | Yes (`0ba18879...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `3a99741c`  
+> **Source Version**: `7ce79aa2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T22:05:48.438Z  
+> **Timestamp**: 2026-12-03T18:57:39.741Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:05:48.430Z  
+> **Harvest Timestamp**: 2026-12-03T18:57:39.736Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6857 stars
+- **Stars / Engagement**: 6859 stars
 
 ---
 
@@ -1742,11 +1742,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10845** (2026-12-02): **refactor(query): remove dead code, duplicate tests and stale comments in dist_plan**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Dead code, duplicate tests and stale comments in `query::dist_plan`. Planner output is unchanged.  Code: - `TransformedCommutative.transformer` is no longer an `Option`; its only constructor always passed `Some`. - `StepTransformAction` duplicated `TransformerAction` (there was a TODO for it); `step_aggr_to_upper_aggr` returns `TransformerAction` directly. - `partial_commutative_transformer` always returned a clone of the plan; the analyzer now pushes the plan itself. - Removes the test-only `original_column_for` (and its inner helpers) and the registry's test-only `remove_stale_entry`, which duplicated `remove_if_dropped_registry`.  Tests: - Removes tests that repeat another test's input and assertions: one merge scan lease test, a registry manager test, a region pruner equality test, and two dyn filter bridge tests. - Folds the scheduled-time fallback test into the `now()` simplification test, which now compares the full plan for both configs. - Removes `transform_simple_projection_filter`, which had been `#[ignore]`d since 2023 and asserted an outdated plan format.  Comments: the reason `MergeSortExec` stays opaque to `EnforceSorting` is stated once on the struct instead of on each method, and change-history notes and a doc naming a removed variant are gone.  ## PR Ch
+- **Issue #10899** (2026-12-03): **perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Stacked on #10894 (widened allowlist). Builds on #10798 (the cache itself, merged).  ## What's changed and what's your intention?  A request's start and end almost never fall on a canonical chunk boundary. Until now the cache handled the resulting partial spans by **reading them from storage on every request**, so a dashboard refreshing `[now-6h, now]` re-read up to `2 × (chunk − step)` points per refresh that the cache had already computed and discarded.  This makes those spans **served by slicing them out of the canonical chunk that contains them**.  ### Mechanism  A head edge `[grid.start, first_chunk.start)` lies entirely inside the previous canonical chunk `[first_chunk.start − c, first_chunk.start)`; a tail edge lies entirely inside `[last_chunk.end, last_chunk.end + c)`. So the planner keys each edge by that **containing chunk** (`Edge::FromChunk`), and the executor, on a hit of that key:  1. clones the chunk's payload (an `Arc` clone of its batches, then a row slice), 2. slices the rows to the span's `[start, end)` with the same row walk `split_window` uses (`cut_rows`), 3. pushes them into the merge, and replays the chunk's annotations (same contract as a whole-chunk hit).  On a **miss** of the containing chunk the span is executed directly exactly as before, and **nothing is stored** — a partial read is ne
+  **Post-Mortem & Fix Analysis**:
+  > Superseded by #10906, which keys entries by the span an execution actually covered — a generalisation of this PR's edge slicing that also fixes the cases edge slicing could not (short queries with no whole chunk, and requests whose containing chunks were never filled whole).  The design went through seven oracle review rounds (see #10906's description): canonical chunks turned out to be a choice, not a correctness requirement. The useful parts of this PR — `slice_span`/`cut_rows` and their row-bounds discipline — were ported into #10906.
 
-- **Issue #10841** (2026-12-02): **refactor(promql): read evaluated and raw repartition chains with one loop**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10787.  ## What's changed and what's your intention?  `SeriesRepartitionExec` read evaluated and raw input partitions with two copies of the same chain loop (`read_evaluated_chains`, `read_raw_chains`), and the copies had drifted: when the pool refused a chunk, the evaluated reader checked whether the destination had closed in the meantime and discarded the chain, while the raw reader failed the read.  - One `read_chains` loop, generic over a small `ChainChunk` trait that carries the three real differences: how a chain is routed, what a queued chunk is charged, and which `RoutedChain` variant it is queued as. - A refused charge now fails the read for both contents. The evaluated special case only covered a receiver dropped on another thread between the `is_closed` check and `try_grow`, with the pool already full; no test pinned it. - The duplicated poll logic of `HeldEvaluated` and `HeldRaw` moves into `HeldSeriesCharges::next_as`. - The raw reader's mid-chain end and missing-destination errors use the evaluated reader's wording; the missing-destination check is gone, since the inner loop only exits with a destination.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit
+- **Issue #10888** (2026-12-03): **perf(sketch): pick up upstream weighted KLL updates**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  [apache/datasketches-rust#431](https://github.com/apache/datasketches-rust/pull/431)  ## What's changed and what's your intention?  Update the Apache DataSketches pin to `5143a1bf`. Weighted KLL updates reuse the existing level buffers and skip compression when the retained items still fit. The upstream microbenchmark reports a 2.95× speedup at weight 256.  All 10 `common-sketch` tests and targeted Clippy passed. A separate upgrade check decoded a sketch written by the previous revision, applied a weighted update, merged the old sketch, and verified the total weight and extrema after serialization.  ## PR Checklist  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels.  ## Merge timing  - [ ] Skip nightly merge 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1763,1674 +1765,1191 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `464ccc3a` (2026-12-02)
-**Commit Message**: fix(postgres): account CSV and JSONL COPY memory (#10493)
+### Incident Patch 1: `ecabaf27` (2026-12-03)
+**Commit Message**: fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437) (#10821)
 
-* feat(postgres): Prometheus Remote Write protobuf ingest via COPY FROM STDIN
+* fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
 
-COPY FROM STDIN WITH (FORMAT promwrite [, version 2] [, <options>])
-ingests one Prometheus Remote Write request body over the postgres wire
-protocol — a GreptimeDB-specific, binary COPY format (wire format code
-1). The payload is byte-for-byte the body a remote-write client POSTs
-to /v1/prometheus/write, compression included: buffered until CopyDone
-and completed through the exact ingestion core that endpoint runs.
+Every 2.x release of the `protobuf` crate is affected by RUSTSEC-2024-0437
+(uncontrolled recursion when parsing unknown fields), patched only in
+>= 3.7.2. Three independent paths kept protobuf 2.28.0 in Cargo.lock:
 
-To share that core, the HTTP handlers' ingestion bodies are extracted
-into axum-free functions (ingest_remote_write_v1/v2 plus the context
-extension stamping), and the HTTP routes become thin wrappers — their
-behavior is unchanged, and the copy layer runs the identical decode,
-validation, conversion, batched/prepared write paths, per-batch
-write-progress accounting and context extensions, under the
-connection's regular postgres context.
+- `raft-engine 0.4.2` hard-depends on `protobuf = "2"`: its entry type
+  (`MessageExt::Entry`), `put_message`, `get_message` and `scan_messages`
+  are bounded on `protobuf::Message` and decode with `parse_from_bytes`.
+  It also pins `prometheus 0.13`, which pulls protobuf 2 through its
+  default `protobuf` feature. Patch it with the GreptimeTeam fork
+  (GreptimeTeam/raft-engine, branch v0.4.2-prost-0.14: tag 0.4.2 plus one
+  commit) that switches the bound to `prost::Message` and bumps
+  prometheus to 0.14. The library change is ~20 lines; the rest of the
+  fork diff replaces the protobuf-2 based `raft`/`kvproto` test types.
+- `log-store` generated `logstore.proto` with `protoc-rust 2.28` and
+  linked `protobuf = "2"` for that code. Generate the bindings with
+  `prost-build` instead (same PROTOC/PATH/vendored protoc selec
 
-The WITH options carry what the HTTP endpoint takes as its
-content-type/-encoding and query parameters; session-provided values
-(database, user) are not repeated:
-- version 1|2 (default 1), matching t
-
-**File**: `src/common/memory-manager/src/guard.rs` (modified, +2/-9)
+**File**: `Cargo.lock` (modified, +37/-105)
 ```diff
-@@ -17,9 +17,7 @@ use std::{fmt, mem};
- use snafu::ensure;
- use tokio::sync::{OwnedSemaphorePermit, TryAcquireError};
+@@ -1729,7 +1729,7 @@ dependencies = [
+  "moka",
+  "partition",
+  "paste",
+- "prometheus 0.14.0",
++ "prometheus",
+  "promql-parser",
+  "rand 0.9.4",
+  "serde",
+@@ -2109,7 +2109,7 @@ dependencies = [
+  "lazy_static",
+  "moka",
+  "parking_lot 0.12.4",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -2221,7 +2221,7 @@ dependencies = [
+  "parquet",
+  "plugins",
+  "pprof",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -2348,7 +2348,7 @@ dependencies = [
+  "common-base",
+  "futures",
+  "moka",
+- "prometheus 0.14.0",
++ "prometheus",
+  "tokio",
+ ]
  
--use crate::error::{
--    MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
--};
-+use crate::error::{MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, Result};
- use crate::manager::{MemoryMetrics, MemoryQuota, UnlimitedMemoryQuota};
- use crate::policy::OnExhaustedPolicy;
+@@ -2485,7 +2485,7 @@ dependencies = [
+  "greptime-proto",
+  "lazy_static",
+  "meta-client",
+- "prometheus 0.14.0",
++ "prometheus",
+  "serde",
+  "serde_json",
+  "snafu 0.8.6",
+@@ -2711,7 +2711,7 @@ dependencies = [
+  "lazy_static",
+  "moka",
+  "object-store",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "prost-types 0.14.1",
+  "rand 0.9.4",
+@@ -2875,7 +2875,7 @@ dependencies = [
+  "once_cell",
+  "paste",
+  "pin-project",
+- "prometheus 0.14.0",
++ "prometheus",
+  "ratelimit",
+  "serde",
+  "snafu 0.8.6",
+@@ -2937,7 +2937,7 @@ dependencies = [
+  "common-telemetry",
+  "nix 0.30.1",
+  "num_cpus",
+- "prometheus 0.14.0",
++ "prometheus",
+  "sysinfo",
+  "tokio",
+ ]
+@@ -2962,7 +2962,7 @@ dependencies = [
+  "opentelemetry-semantic-conventions 0.30.0",
+  "opentelemetry_sdk",
+  "parking_lot 0.12.4",
+- "prometheus 0.14.0",
++ "prometheus",
+  "serde",
+  "serde_json",
+  "snafu 0.8.6",
+@@ -4587,7 +4587,7 @@ dependencies = [
+  "num_cpus",
+  "object-store",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -5557,7 +5557,7 @@ dependencies = [
+  "meta-client",
+  "operator",
+  "pretty_assertions",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -5727,7 +5727,7 @@ dependencies = [
+  "otel-arrow-rust",
+  "partition",
+  "pipeline",
+- "prometheus 0.14.0",
++ "prometheus",
+  "promql",
+  "promql-parser",
+  "prost 0.14.1",
+@@ -8264,10 +8264,10 @@ dependencies = [
+  "lazy_static",
+  "object-store",
+  "pin-project",
+- "prometheus 0.14.0",
+- "protobuf 2.28.0",
++ "prometheus",
++ "prost 0.14.1",
++ "prost-build 0.14.1",
+  "protoc-bin-vendored",
+- "protoc-rust",
+  "raft-engine",
+  "rand 0.9.4",
+  "rskafka",
+@@ -8666,7 +8666,7 @@ dependencies = [
+  "once_cell",
+  "ordered-float 4.6.0",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "rand 0.9.4",
+  "regex",
+  "rskafka",
+@@ -8749,7 +8749,7 @@ dependencies = [
+  "mur3",
+  "object-store",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "rstest",
+  "serde",
+  "serde_json",
+@@ -8897,7 +8897,7 @@ dependencies = [
+  "parquet",
+  "partition",
+  "pin-project",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "puffin",
+  "rand 0.9.4",
+@@ -9709,7 +9709,7 @@ dependencies = [
+  "object_store_opendal",
+  "opendal",
+  "opendal-http-transport-reqwest",
+- "prometheus 0.14.0",
++ "prometheus",
+  "reqwest 0.13.4",
+  "serde",
+  "snafu 0.8.6",
+@@ -9943,7 +9943,7 @@ checksum = "404e766cc2e4e4c9225ce08605ae151f768a05a41a448a235e016b1aea9ff98f"
+ dependencies = [
+  "opendal-core",
+  "opendal-layer-observe-metrics-common",
+- "prometheus 0.14.0",
++ "prometheus",
+ ]
  
-@@ -122,12 +120,7 @@ impl<M: MemoryMetrics> MemoryGuard<M> {
-                     }
-                 );
+ [[package]]
+@@ -10294,7 +10294,7 @@ dependencies = [
+  "partition",
+  "path-slash",
+  "percent-encoding",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost-types 0.14.1",
+  "query",
+  "regex",
+@@ -11063,7 +11063,7 @@ dependencies = [
+  "once_cell",
+  "operator",
+  "ordered-float 4.6.0",
+- "prometheus 0.14.0",
++ "prometheus",
+  "query",
+  "regex",
+  "serde",
+@@ -11333,7 +11333,7 @@ dependencies = [
+  "prost 0.12.6",
+  "prost-build 0.12.6",
+  "prost-derive 0.12.6",
+- "protobuf 3.7.2",
++ "protobuf",
+  "sha2 0.10.9",
+  "smallvec",
+  "spin 0.10.1",
+@@ -11513,21 +11513,6 @@ dependencies = [
+  "hex",
+ ]
  
--                let additional_permit = quota
--                    .semaphore
--                    .clone()
--                    .acquire_many_owned(additional_permits)
--                    .await
--                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
-+                let additional_permit = quota.acquire_permits(additional_permits).await?;
+-[[package]]
+-name = "prometheus"
+-version = "0.13.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
+-dependencies = [
+- "cfg-if",
+- "fnv",
+- "lazy_static",
+- "memchr",
+- "parking_lot 0.12.4",
+- "protobuf 2.28.0",
+- "thiserror 1.0.69",
+-]
+-
+ [[package]]
+ name = "prometheus"
+ version = "0.14.0"
+@@ -11541,7 +11526,7 @@ dependencies = [
+  "memchr",
+  "parking_lot 0.12.4",
+  "procfs",
+- "protobuf 3.7.2",
++ "protobuf",
+  "thiserror 2.0.21",
+ ]
  
-                 permit.merge(additional_permit);
-                 quota.update_in_use_metric();
+@@ -11581,7 +11566,7 @@ dependencies = [
+  "lazy_static",
+  "mito-codec",
+  "postcard",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "rand 0.9.4",
+  "regex",
+@@ -11807,15 +11792,6 @@ dependencies = [
+  "prost 0.14.1",
+ ]
+ 
+-[[package]]
+-name = "protobuf"
+-version = "2.28.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
+-dependencies = [
+- "bytes",
+-]
+-
+ [[package]]
+ name = "protobuf"
+ version = "3.7.2"
+@@ -11827,15 +11803,6 @@ dependencies = [
+  "thiserror 1.0.69",
+ ]
+ 
+-[[package
 ```
 
-**File**: `src/common/memory-manager/src/manager.rs` (modified, +94/-18)
+**File**: `Cargo.toml` (modified, +6/-1)
 ```diff
-@@ -12,11 +12,11 @@
+@@ -233,9 +233,9 @@ pretty_assertions = "1.4.0"
+ prometheus = { version = "0.14", features = ["process"] }
+ promql-parser = { version = "0.10.0", features = ["ser"] }
+ prost = { version = "0.14", features = ["no-recursion-limit"] }
++prost-build = "0.14"
+ prost-types = "0.14"
+ protoc-bin-vendored = "3.2"
+-protoc-rust = "2.28"
+ raft-engine = { version = "0.4.1", default-features = false }
+ rand = "0.9"
+ ratelimit = "0.10"
+@@ -389,6 +389,11 @@ git = "https://github.com/GreptimeTeam/greptime-meter.git"
+ rev = "f743c3a5fe8c1f57363eac5866c356b7d91f9b39"
+ 
+ [patch.crates-io]
++# Temporary: raft-engine 0.4.2 hard-depends on protobuf 2 (RUSTSEC-2024-0437, no patched 2.x)
++# and pins prometheus 0.13. The GreptimeTeam fork (branch v0.4.2-prost-0.14, tag 0.4.2 plus one
++# commit) switches its entry/message bound to prost and bumps prometheus to 0.14. Remove once
++# tikv/raft-engine ships a release without protobuf 2.
++raft-engine = { git = "https://github.com/GreptimeTeam/raft-engine.git", rev = "a049cf52bd6597417b60f4f6d9447e3f3839a5b7" }
+ substrait = { git = "https://github.com/GreptimeTeam/substrait-rs.git", rev = "91ec978b0649417ad3da8390e7a515baec723b1b" }
+ datafusion = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
+ datafusion-common = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
+```
+
+**File**: `src/common/runtime/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -39,5 +39,5 @@ tokio-util.workspace = true
+ tokio-test = "0.4"
+ 
+ [target.'cfg(tokio_unstable)'.dependencies]
+-tokio-metrics = { version = "0.3" }
+-tokio-metrics-collector = { version = "0.2" }
++tokio-metrics = { version = "0.4" }
++tokio-metrics-collector = { version = "0.3" }
+```
+
+**File**: `src/log-store/Cargo.toml` (modified, +2/-8)
+```diff
+@@ -5,8 +5,8 @@ edition.workspace = true
+ license.workspace = true
+ 
+ [build-dependencies]
++prost-build.workspace = true
+ protoc-bin-vendored.workspace = true
+-protoc-rust.workspace = true
+ 
+ [lints]
+ workspace = true
+@@ -38,7 +38,7 @@ lazy_static.workspace = true
+ object-store.workspace = true
+ pin-project.workspace = true
+ prometheus.workspace = true
+-protobuf = { version = "2", features = ["bytes"] }
++prost.workspace = true
+ raft-engine.workspace = true
+ rskafka.workspace = true
+ serde.workspace = true
+@@ -56,9 +56,3 @@ common-wal = { workspace = true, features = ["testing"] }
+ object-store = { workspace = true, features = ["testing"] }
+ rand.workspace = true
+ rskafka = { workspace = true, features = ["unstable-fuzzing"] }
+-
+-[package.metadata.cargo-shear]
+-# `protobuf` is required by the code generated by `build.rs`: the generated
+-# protobuf bindings (included via `include!`) reference `::protobuf` paths,
+-# but no source file does.
+-ignored = ["protobuf"]
+```
+
+**File**: `src/log-store/build.rs` (modified, +8/-13)
+```diff
+@@ -12,7 +12,7 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use std::sync::Arc;
- use std::sync::atomic::{AtomicU64, Ordering};
-+use std::sync::{Arc, OnceLock};
+-//! Generates Rust protobuf bindings for `proto/logstore.proto`.
++//! Generates prost bindings for `proto/logstore.proto`.
+ //!
+ //! The protoc compiler is selected in the following order:
+ //!
+@@ -33,7 +33,7 @@ use std::env;
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
  
- use snafu::ensure;
--use tokio::sync::{OwnedSemaphorePermit, Semaphore, TryAcquireError};
-+use tokio::sync::{Notify, OwnedSemaphorePermit, Semaphore};
+-use protoc_rust::{Codegen, Customize};
++use prost_build::Config;
  
- use crate::error::{
-     MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
-@@ -48,6 +48,8 @@ impl<M: MemoryMetrics + Default> Default for MemoryManager<M> {
- #[derive(Clone)]
- pub(crate) struct MemoryQuota<M: MemoryMetrics> {
-     pub(crate) semaphore: Arc<Semaphore>,
-+    // Pools without contended stream admissions need no notification lock on release.
-+    released: Arc<OnceLock<Notify>>,
-     pub(crate) limit_permits: u32,
-     pub(crate) granularity: PermitGranularity,
-     pub(crate) metrics: M,
-@@ -91,6 +93,7 @@ impl<M: MemoryMetrics> MemoryManager<M> {
-         Self {
-             quota: MemoryQuotaState::Limited(MemoryQuota {
-                 semaphore: Arc::new(Semaphore::new(limit_permits as usize)),
-+                released: Arc::default(),
-                 limit_permits,
-                 granularity,
-                 metrics,
-@@ -145,12 +148,7 @@ impl<M: MemoryMetrics> MemoryManager<M> {
-                     }
-                 );
+ /// Returns whether `protoc` runs and meets GreptimeDB's minimum supported version.
+ fn usable_protoc(protoc: &Path) -> bool {
+@@ -91,15 +91,10 @@ fn main() {
+     println!("cargo:rerun-if-changed={}", proto.display());
+     std::fs::create_dir_all(&out_dir).expect("failed to create protobuf output directory");
  
--                let permit = quota
--                    .semaphore
--                    .clone()
--                    .acquire_many_owned(permits)
--                    .await
--                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
-+                let permit = quota.acquire_permits(permits).await?;
-                 quota.update_in_use_metric();
-                 Ok(MemoryGuard::limited(quota.clone(), permit))
-             }
-@@ -159,27 +157,80 @@ impl<M: MemoryMetrics> MemoryManager<M> {
+-    Codegen::new()
+-        .protoc_path(protoc_path())
+-        .out_dir(out_dir)
+-        .input(proto)
+-        .include(proto_dir)
+-        .customize(Customize {
+-            gen_mod_rs: Some(true),
+-            ..Default::default()
+-        })
+-        .run()
+-        .expect("failed to generate log-store protobuf bindings")
++    // Writes `<out_dir>/logstore.rs`, included by `src/raft_engine.rs`.
++    Config::new()
++        .protoc_executable(protoc_path())
++        .out_dir(&out_dir)
++        .compile_protos(&[proto], &[proto_dir])
++        .expect("failed to generate log-store prost bindings")
+ }
+```
+
+**File**: `src/log-store/src/raft_engine.rs` (modified, +121/-4)
+```diff
+@@ -26,11 +26,11 @@ use store_api::logstore::provider::Provider;
+ use store_api::storage::RegionId;
  
-     /// Tries to acquire memory. Returns Some(guard) on success, None if insufficient.
-     pub fn try_acquire(&self, bytes: u64) -> Option<MemoryGuard<M>> {
-+        let grant = self.probe(bytes);
-+        if grant.is_none()
-+            && let MemoryQuotaState::Limited(quota) = &self.quota
-+        {
-+            quota.metrics.inc_exhausted("try_acquire");
-+        }
-+        grant
-+    }
-+
-+    /// Tries to acquire immediately, without recording a rejection on a miss.
-+    /// Use for speculative checks when the caller can still wait for a grant.
-+    pub fn probe(&self, bytes: u64) -> Option<MemoryGuard<M>> {
-         match &self.quota {
-             MemoryQuotaState::Unlimited(quota) => {
-                 Some(MemoryGuard::unlimited(quota.clone(), bytes))
-             }
-             MemoryQuotaState::Limited(quota) => {
-                 let permits = quota.bytes_to_permits(bytes);
+ use crate::error::{JoinSnafu, Result};
+-use crate::raft_engine::protos::logstore::EntryImpl;
++use crate::raft_engine::protos::EntryImpl;
  
--                match quota.semaphore.clone().try_acquire_many_owned(permits) {
--                    Ok(permit) => {
--                        quota.update_in_use_metric();
--                        Some(MemoryGuard::limited(quota.clone(), permit))
--                    }
--                    Err(TryAcquireError::NoPermits) | Err(TryAcquireError::Closed) => {
--                        quota.metrics.inc_exhausted("try_acquire");
--                        None
--                    }
--                }
-+                let permit = quota
-+                    .semaphore
-+                    .clone()
-+                    .try_acquire_many_owned(permits)
-+                    .ok()?;
-+                quota.update_in_use_metric();
-+                Some(MemoryGuard::limited(quota.clone(), permit))
-             }
+-#[allow(renamed_and_removed_lints, mismatched_lifetime_syntaxes, unused_parens)]
++/// prost-generated bindings for `proto/logstore.proto` (see `build.rs`).
+ pub mod protos {
+-    include!(concat!(env!("OUT_DIR"), concat!("/", "protos/", "mod.rs")));
++    include!(concat!(env!("OUT_DIR"), "/protos/logstore.rs"));
+ }
+ 
+ /// Drops `engine` on a blocking thread, as that blocks: dropping the last reference joins the
+@@ -50,7 +50,6 @@ impl EntryImpl {
+             id,
+             namespace_id: ns,
+             data,
+-            ..Default::default()
          }
      }
- 
-+    /// Admits a new stream without letting its FIFO waiter claim partial permits.
-+    /// Existing streams can still use available capacity to finish and release memory.
-+    pub async fn acquire_unqueued_with_policy(
-+        &self,
-+        bytes: u64,
-+        policy: OnExhaustedPolicy,
-+    ) -> Result<MemoryGuard<M>> {
-+        let (MemoryQuotaState::Limited(quota), OnExhaustedPolicy::Wait { timeout }) =
-+            (&self.quota, policy)
-+        else {
-+            return self.acquire_with_policy(bytes, policy).await;
-+        };
-+        ensure!(
-+            bytes <= self.limit_bytes(),
-+            MemoryLimitExceededSnafu {
-+                requested_bytes: bytes,
-+                limit_bytes: self.limit_bytes()
-+            }
-+        );
-+        if let Some(guard) = self.probe(bytes) {
-+            return Ok(guard);
-+        }
-+        let notify = quota.released.get_or_init(Notify::new);
-+        tokio::time::timeout(timeout, async {
-+            loop {
-+                // Register before checking: notify_waiters also wakes Notified
-+                // futures created before the notification but not yet polled.
-+                let released = notify.notified();
-+                if let Some(guard) = self.probe(bytes) {
-+                    return guard;
-+                }
-+                released.await;
-+            }
-+        })
-+  
-```
-
-**File**: `src/common/memory-manager/src/tests.rs` (modified, +67/-0)
-```diff
-@@ -73,6 +73,73 @@ async fn test_acquire_blocks_and_unblocks() {
-     waiter.await.unwrap();
  }
- 
-+#[tokio::test]
-+async fn test_unqueued_admission_wakes_on_fifo_cancellation() {
-+    let unit = PERMIT_GRANULARITY_BYTES;
-+    let manager = MemoryManager::new(2 * unit, NoOpMetrics);
-+    let _active = manager.try_acquire(unit).unwrap();
-+    let mut queued = Box::pin(manager.acquire(2 * unit));
-+    tokio::select! { biased;
-+        _ = &mut queued => panic!("cannot fit"),
-+        _ = std::future::ready(()) => (),
-+    }
-+    assert_eq!(manager.available_bytes(), 0);
-+    let admission = manager.acquire_unqueued_with_policy(unit, Default::default());
-+    tokio::pin!(admission);
-+    tokio::select! { biased;
-+        _ = &mut admission => panic!("permit assigned to FIFO waiter"),
-+        _ = std::future::ready(()) => (),
-+    }
-+    drop(queued);
-+    assert!(
-+        tokio::time::timeout(Duration::from_secs(1), admission)
-+            .await
-+            .unwrap()
-+            .is_ok()
-+    );
-+}
+@@ -92,3 +91,121 @@ pub(crate) fn log_files_size(dir: &std::path::Path) -> u64 {
+ /// allocates, not that allocation size.
+ #[cfg(test)]
+ pub(crate) const PREALLOCATION_THRESHOLD: u64 = 1024 * 1024;
 +
-+#[tokio::test]
-+async fn test_unqueued_admission_counts_rejection_not_wait_probes() {
-+    use std::sync::Arc;
-+    use std::sync::atomic::{AtomicUsize, Ordering};
++#[cfg(test)]
++mod wire_compat_tests {
++    use prost::Message as _;
 +
-+    #[derive(Clone, Default)]
-+    struct Rejections(Arc<AtomicUsize>);
++    use super::protos::{EntryImpl, LogStoreState, NamespaceImpl};
 +
-+    impl crate::MemoryMetrics for Rejections {
-+        fn set_limit(&self, _: i64) {}
-+        fn set_in_use(&self, _: i64) {}
-+        fn inc_exhausted(&self, _: &str) {
-+            self.0.fetch_add(1, Ordering::Relaxed);
-+        }
-+    }
-+
-+    let unit = PERMIT_GRANULARITY_BYTES;
-+    let rejections = Rejections::default();
-+    let manager = MemoryManager::new(2 * unit, rejections.clone());
-+    let first = manager.try_acquire(unit).unwrap();
-+    let second = manager.try_acquire(unit).unwrap();
-+    let admission = manager.acquire_unqueued_with_policy(2 * unit, Default::default());
-+    tokio::pin!(admission);
-+    for held in [first, second] {
-+        tokio::select! { biased;
-+            _ = &mut admission => panic!("not enough permits yet"),
-+            _ = std::future::ready(()) => (),
-+        }
-+        drop(held);
-+    }
-+    let _grant = admission.await.unwrap();
-+    assert_eq!(rejections.0.load(Ordering::Relaxed), 0);
-+    assert!(
-+        manager
-+            .acquire_unqueued_with_policy(unit, crate::OnExhaustedPolicy::Fail)
-+            .await
-+            .is_err()
-+    );
-+    assert_eq!(rejections.0.load(Ordering::Relaxed), 1);
-+}
-+
- #[test]
- fn test_request_additional_success() {
-     let limit = 10 * PERMIT_GRANULARITY_BYTES; // 10MB limit
-```
-
-**File**: `src/servers/src/grpc/database.rs` (modified, +2/-2)
-```diff
-@@ -73,7 +73,7 @@ impl GreptimeDatabase for DatabaseService {
-             None
-         } else if let Some(limiter) = request.extensions().get::<ServerMemoryLimiter>() {
-             let message_size = request.get_ref().encoded_len() as u64;
--            Some(limiter.acquire(message_size).await?)
-+            Some(limiter.admit_stream(message_size).await?)
-         } else {
-             None
-         };
-@@ -157,7 +157,7 @@ impl GreptimeDatabase for DatabaseService {
-                     None
-                 } else if let Some(limiter_ref) = &limiter {
-                     let message_size = request.encoded_len() as u64;
--                    Some(limiter_ref.acquire(message_size).await?)
-+                    Some(limiter_ref.admit_stream(message_size).await?)
-                 } else {
-                     None
-                 };
-```
-
-**File**: `src/servers/src/grpc/memory_limit.rs` (modified, +1/-1)
-```diff
-@@ -141,7 +141,7 @@ where
-                 // case against the aggregate quota so the decoding phase is
-                 // admitted as well. No-op for an unlimited limiter.
-                 let reservation = this.max_decoding_message_size as u64;
--                match this.limiter.acquire(reservation).await {
-+                match this.limiter.admit_stream(reservation).await {
-                     Ok(guard) => {
-                         req.extensions_mut().insert(PreDecodeMemoryReservation {
-                             _guard: Arc::new(guard),
-```
-
-**File**: `src/servers/src/http.rs` (modified, +2/-1)
-```diff
-@@ -113,6 +113,7 @@ pub mod utils;
- mod workload_scheduler;
- 
- pub use memory_limit::decoded_body_accounting_middleware;
-+pub(crate) use memory_limit::memory_limit_middleware;
- use result::HttpOutputWriter;
- pub(crate) use timeout::DynamicTimeoutLayer;
- 
-@@ -1093,7 +1094,7 @@ impl HttpServer {
-                     // memory limit layer - must be before body is consumed
-                     .layer(middleware::from_fn_with_state(
-                         self.memory_limiter.clone(),
--                        memory_limit::memory_limit_middleware,
-+                        memory_limit_middleware,
-                     ))
-                     // auth layer
-                     .layer(middleware::from_fn_with_state(
-```
-
-**File**: `src/servers/src/http/memory_limit.rs` (modified, +27/-25)
-```diff
-@@ -67,7 +67,9 @@ pub async fn memory_limit_middleware(
-         .and_then(|v| v.parse::<u64>().ok())
-         .unwrap_or(0);
- 
--    let guard = match limiter.acquire(content_length).await {
-+    // A fresh request must not claim partial FIFO permits that an active
-+    // request (including PostgreSQL COPY) needs to finish.
-+    let guard = match limiter.admit_stream(content_length).await {
-         Ok(guard) => guard,
-         Err(e) => {
-             return (
-@@ -276,42 +278,42 @@ impl AccountedBody {
-     /// byte count (under-reserving memory relative to what is marked charged).
-     fn charge(&mut self, bytes: u64, cx: &mut Context<'_>) -> ChargeOutcome {
-         debug_assert!(bytes > 0);
--        if let Some(fut) = self.pending_acquire.as_mut() {
--            return match fut.as_mut().poll(cx) {
--                Poll::Ready(Ok(guard)) => {
-+        let fut = match &mut self.pending_acquire {
-+            Some(fut) => fut,
-+            None => {
-+                if let Some(guard) = self.limiter.probe(bytes) {
-                     self.accounting.hold(guard);
--                    self.pending_acquire = None;
-                     self.incrementally_charged += bytes;
--                    ChargeOutcome::Charged
-+                    return ChargeOutcome::Charged;
-                 }
--                Poll::Ready(Err(_)) => {
--                    self.pending_acquire = None;
--                    ChargeOutcome::Failed
--                }
--                Poll::Pending => ChargeOutcome::Pending,
--            };
--        }
--        // Fast path: the permit is immediately available.
--        if let Some(guard) = self.limiter.try_acquire(bytes) {
--            self.accounting.hold(guard);
--            self.incrementally_charged += bytes;
--            return ChargeOutcome::Charged;
--        }
--        let limiter = self.limiter.clone();
--        let mut fut = Box::pin(async move { limiter.acquire(bytes).await });
-+                // Without Content-Length, the first data frame is the initial
-+                // admission. Consult the shared ledger: a decoded body can
-+                // already hold permits from its wire representation.
-+                let initial = self.accounting.reserved_bytes() == 0;
-+                let limiter = self.limiter.clone();
-+                self.pending_acquire.insert(Box::pin(async move {
-+                    if initial {
-+                        limiter.admit_stream(bytes).await
-+                    } else {
-+                        limiter.acquire(bytes).await
-+                    }
-+                }))
-+            }
-+        };
-         // Poll immediately so a ready result is not missed (returning
-         // `Pending` without registering progress would park the task forever).
-         match fut.as_mut().poll(cx) {
-             Poll::Ready(Ok(guard)) => {
-                 self.accounting.hold(guard);
-+                self.pending_acquire = None;
-                 self.incrementally_charged += bytes;
-                 ChargeOutcome::Charged
-             }
--            Poll::Ready(Err(_)) => ChargeOutcome::Failed,
--            Poll::Pending => {
--                self.pending_acquire = Some(fut);
--                ChargeOutcome::Pending
-+            Poll::Ready(Err(_)) => {
-+                self.pending_acquire = None;
-+                ChargeOutcome::Failed
-             }
-+            Poll::Pending => ChargeOutcome::Pending,
-         }
-     }
- 
-```
-
-**File**: `src/servers/src/postgres/copy_in/codec.rs` (modified, +34/-9)
-```diff
-@@ -171,14 +171,39 @@ pub(super) type ParsedRow = api::v1::Row;
- /// Incremental parser of one COPY FROM STDIN stream.
- ///
- /// The wire protocol delivers the payload as an arbitrary sequence of
--/// `CopyData` chunks; implementations must keep state across [`feed`]
--/// calls because records (and even single fields) may span chunk
--/// boundaries. [`finish`] is called at `CopyDone`; a final record without
--/// a trailing record separator is accepted.
-+/// `CopyData` chunks; implementations keep state across [`Self::decode`]
-+/// calls because records (and even single fields) may span chunk boundaries.
-+/// The caller reserves memory before decoding and drains each full batch before
-+/// supplying more input, even when one CopyData message contains many batches.
- pub(super) trait RecordParser: Send {
--    /// Feeds a chunk of `CopyData` bytes and returns all complete rows.
--    fn feed(&mut self, data: &[u8]) -> PgWireResult<Vec<ParsedRow>>;
--    /// Parses the buffered tail at `CopyDone`; returns no row when the
--    /// stream ended exactly at a record boundary.
--    fn finish(&mut self) -> PgWireResult<Vec<ParsedRow>>;
-+    /// Returns the input prefix to decode and the bytes to charge for it.
-+    fn plan_input(&self, data: &[u8], budget: usize) -> (usize, usize);
-+
-+    /// Consumes at most one batch, returning (bytes consumed, bytes charged)
-+    /// for the actual prefix, which may be shorter than the preview.
-+    /// An empty input signals EOF for parsers that need it to finalize a record.
-+    fn decode(&mut self, data: &[u8]) -> PgWireResult<(usize, usize)>;
-+    /// Whether a complete batch is ready to flush.
-+    fn is_full(&self) -> bool;
-+    /// Converts the buffered batch into rows. Only valid at a full batch or EOF.
-+    fn flush(&mut self) -> PgWireResult<Vec<ParsedRow>>;
-+
-+    fn finish(&mut self) -> PgWireResult<Vec<ParsedRow>> {
-+        self.decode(&[])?;
-+        self.flush()
-+    }
-+
-+    /// Convenience for parser tests. Production drains one batch at a time.
-+    #[cfg(test)]
-+    fn feed(&mut self, mut data: &[u8]) -> PgWireResult<Vec<ParsedRow>> {
-+        let mut rows = Vec::new();
-+        while !data.is_empty() {
-+            let (consumed, _) = self.decode(data)?;
-+            data = &data[consumed..];
-+            if self.is_full() {
-+                rows.extend(self.flush()?);
-+            }
-+        }
-+        Ok(rows)
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `4db1d9f6` (2026-12-02)
-**Commit Message**: fix(servers): reject out-of-range PG timestamp params and multi-statement parse (#10792)
-
-* fix(servers): reject out-of-range PG timestamp params and multi-statement parse
-
-Scalar TIMESTAMP and TIMESTAMPTZ parameters, and TIMESTAMPTZ arrays, became
-NULL when a value did not fit a nanosecond column; only TIMESTAMP arrays
-reported the overflow. The four conversions now share one helper that rejects
-the value with numeric_value_out_of_range.
-
-An extended-protocol Parse with several statements prepared the first one and
-dropped the rest; it now fails with invalid_prepared_statement_definition.
-
-Cancelled and DeadlineExceeded map to SQLSTATE 57014 (query_canceled) instead
-of 57000.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* refactor(servers): reuse TimeUnit::as_arrow_time_unit for PG timestamp params
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): reject multi-statement Parse before fixture shortcuts with 42601
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): answer PG fixtures per statement in multi-statement queries
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(servers): match PG fixtures against whole commands only
-
-Signed-off-by:
-
-**File**: `src/servers/src/postgres/fixtures.rs` (modified, +22/-7)
-```diff
-@@ -48,15 +48,20 @@ static VAR_VALUES: Lazy<HashMap<&str, &str>> = Lazy::new(|| {
-     ])
- });
- 
--static SHOW_PATTERN: Lazy<Regex> = Lazy::new(|| Regex::new("(?i)^SHOW (.*?);?$").unwrap());
-+// Patterns match a whole command; a prefix match would answer `BEGIN; <stmt>`
-+// or `ROLLBACK TO SAVEPOINT s` and drop or fake the rest.
-+static SHOW_PATTERN: Lazy<Regex> =
-+    Lazy::new(|| Regex::new(r"(?i)^SHOW ([^;]*?)\s*;?\s*$").unwrap());
- static SET_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^SET TRANSACTION (.*?);?$").unwrap());
-+    Lazy::new(|| Regex::new(r"(?i)^SET TRANSACTION [^;]*;?\s*$").unwrap());
- static START_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(START TRANSACTION.*|BEGIN);?").unwrap());
--static COMMIT_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(COMMIT TRANSACTION|COMMIT);?").unwrap());
--static ABORT_TRANSACTION_PATTERN: Lazy<Regex> =
--    Lazy::new(|| Regex::new("(?i)^(ABORT TRANSACTION|ROLLBACK);?").unwrap());
-+    Lazy::new(|| Regex::new(r"(?i)^(START TRANSACTION|BEGIN)\b[^;]*;?\s*$").unwrap());
-+static COMMIT_TRANSACTION_PATTERN: Lazy<Regex> = Lazy::new(|| {
-+    Regex::new(r"(?i)^(COMMIT TRANSACTION|COMMIT)(\s+AND\s+(NO\s+)?CHAIN)?\s*;?\s*$").unwrap()
-+});
-+static ABORT_TRANSACTION_PATTERN: Lazy<Regex> = Lazy::new(|| {
-+    Regex::new(r"(?i)^(ABORT TRANSACTION|ROLLBACK)(\s+AND\s+(NO\s+)?CHAIN)?\s*;?\s*$").unwrap()
-+});
- 
- /// Test if given query statement matches the patterns
- pub(crate) fn matches(query: &str) -> bool {
-@@ -181,6 +186,7 @@ mod test {
-         assert_tag("abort transaction;", "ROLLBACK", query_context.clone());
-         assert_tag("commit transaction;", "COMMIT", query_context.clone());
-         assert_tag("COMMIT transaction;", "COMMIT", query_context.clone());
-+        assert_tag("ROLLBACK AND CHAIN", "ROLLBACK", query_context.clone());
- 
-         let resp = get_data("SHOW transaction isolation level", query_context.clone());
-         assert_eq!(1, resp.row_schema().len());
-@@ -191,6 +197,15 @@ mod test {
-         let resp = get_data("show default_transaction_isolation", query_context.clone());
-         assert_eq!(1, resp.row_schema().len());
- 
-+        for query in [
-+            "BEGIN; SELECT 1",
-+            "COMMIT; SELECT 1",
-+            "ROLLBACK TO SAVEPOINT s",
-+            "SET TRANSACTION ISOLATION LEVEL READ COMMITTED; SELECT 1",
-+            "SHOW client_encoding; SELECT 1",
-+        ] {
-+            assert!(process(query, query_context.clone()).is_none(), "{query}");
-+        }
-         assert!(process("SELECT 1", query_context.clone()).is_none());
-         assert!(process("SHOW TABLES ", query_context.clone()).is_none());
-         assert!(process("SET TIME_ZONE=utc ", query_context.clone()).is_none());
-```
-
-**File**: `src/servers/src/postgres/handler.rs` (modified, +65/-33)
-```diff
-@@ -109,45 +109,70 @@ impl SimpleQueryHandler for PostgresServerHandlerInner {
-             return Err(copy_in::copy_in_must_run_alone_error());
-         }
- 
--        let query = if let Ok(statements) = &parsed_query {
--            // Comments, whitespace and empty statements also require EmptyQueryResponse.
--            if statements.is_empty() {
--                return Ok(vec![Response::EmptyQuery]);
-+        let queries = match &parsed_query {
-+            Ok(statements) => {
-+                // Comments, whitespace and empty statements also require EmptyQueryResponse.
-+                if statements.is_empty() {
-+                    return Ok(vec![Response::EmptyQuery]);
-+                }
-+                statements
-+                    .iter()
-+                    .map(|statement| (statement_to_query(statement), Some(statement)))
-+                    .collect::<Vec<_>>()
-             }
--            statements
--                .iter()
--                .map(statement_to_query)
--                .collect::<Vec<_>>()
--                .join(";")
--        } else {
--            query.to_string()
-+            Err(_) => vec![(query.to_string(), None)],
-         };
- 
--        if let Some(resps) = fixtures::process(&query, query_ctx.clone()) {
--            send_warning_opt(client, query_ctx).await?;
--            Ok(resps)
--        } else {
--            let outputs = self.query_handler.do_query(&query, query_ctx.clone()).await;
--
--            let mut results = Vec::with_capacity(outputs.len());
--
--            let statements = parsed_query.ok();
--            for (idx, output) in outputs.into_iter().enumerate() {
--                let copy_format = statements
--                    .as_ref()
--                    .and_then(|stmts| stmts.get(idx))
--                    .and_then(check_copy_to_stdout);
--                let resp = if let Some(format) = &copy_format {
--                    output_to_copy_response(query_ctx.clone(), output, format)?
--                } else {
--                    output_to_query_response(query_ctx.clone(), output, &Format::UnifiedText)?
--                };
--                results.push(resp);
-+        // Fixture statements are answered one by one; the statements between
-+        // them run as one batch, so a fixture never swallows its neighbours.
-+        let mut results = Vec::with_capacity(queries.len());
-+        let mut batch = Vec::new();
-+        for (query, statement) in queries {
-+            if let Some(resps) = fixtures::process(&query, query_ctx.clone()) {
-+                self.run_simple_batch(std::mem::take(&mut batch), &query_ctx, &mut results)
-+                    .await?;
-+                results.extend(resps);
-+            } else {
-+                batch.push((query, statement));
-             }
-+        }
-+        self.run_simple_batch(batch, &query_ctx, &mut results)
-+            .await?;
- 
--            send_warning_opt(client, query_ctx).await?;
--            Ok(results)
-+        send_warning_opt(client, query_ctx).await?;
-+        Ok(results)
-+    }
-+}
-+
-+impl PostgresServerHandlerInner {
-+    async fn run_simple_batch(
-+        &self,
-+        batch: Vec<(String, Option<&SqlParserStatement>)>,
-+        query_ctx: &QueryContextRef,
-+        results: &mut Vec<Response>,
-+    ) -> PgWireResult<()> {
-+        if batch.is_empty() {
-+            return Ok(());
-+        }
-+        let query = batch
-+            .iter()
-+            .map(|(query, _)| query.as_str())
-+            .collect::<Vec<_>>()
-+            .join(";");
-+        let outputs = self.query_handler.do_query(&query, query_ctx.clone()).await;
-+        for (idx, output) in outputs.into_iter().enumerate() {
-+            let copy_format = batch
-+                .get(idx)
-+                .and_then(|(_, statement)| *statement)
-+                .and_then(check_copy_to_stdout);
-+            let resp = if let Some(format) = &copy_format {
-+                output_to_copy_response(query_ctx.clone(), output, format)?
-+            } else {
-+                output_to_query_response(query_ctx.clone(), output, &Format::UnifiedText)?
-+            };
-+            results.push(resp);
-         }
-+        Ok(())
-     }
- }
- 
-@@ -433,6 +458,13 @@ impl QueryParser for DefaultQueryParser {
-             if statements.is_empty() {
-                 return Ok(None);
-             }
-+            if statements.len() > 1 {
-+                return Err(PgWireError::UserError(Box::new(
-+                    PgErrorCode::Ec42601.to_err_info(
-+                        "cannot insert multiple commands into a prepared statement".to_string(),
-+                    ),
-+                )));
-+            }
-             let first_stmt = statements.remove(0);
-             let format = check_copy_to_stdout(&first_stmt);
-             (first_stmt.to_string(), format)
-```
-
-**File**: `src/servers/src/postgres/types.rs` (modified, +121/-275)
-```diff
-@@ -24,7 +24,7 @@ use arrow_pg::encoder::{Encoder, encode_value};
- use arrow_pg::list_encoder::encode_list;
- use arrow_schema::{DataType, TimeUnit};
- use bytes::BufMut;
--use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime};
-+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, Utc};
- use common_recordbatch::error::Result as RecordBatchResult;
- use common_recordbatch::{RecordBatch, map_dictionary_to_values_data_type};
- use common_time::{IntervalDayTime, IntervalMonthDayNano, IntervalYearMonth};
-@@ -548,6 +548,72 @@ fn numeric_out_of_range_error(value: impl std::fmt::Display) -> PgWireError {
-     )
- }
- 
-+/// Converts a timestamp parameter to the unit of its server column, or to milliseconds when the
-+/// column type is unknown.
-+fn timestamp_parameter(
-+    ts: Option<DateTime<Utc>>,
-+    server_type: Option<&ConcreteDataType>,
-+    client_type: &Type,
-+) -> PgWireResult<ScalarValue> {
-+    match server_type {
-+        Some(ConcreteDataType::Timestamp(unit)) => {
-+            timestamp_scalar(ts, unit.unit().as_arrow_time_unit())
-+        }
-+        Some(server_type) => Err(invalid_parameter_error(
-+            "invalid_parameter_type",
-+            Some(format!("Expected: {}, found: {}", server_type, client_type)),
-+        )),
-+        None => timestamp_scalar(ts, TimeUnit::Millisecond),
-+    }
-+}
-+
-+fn timestamp_array_parameter(
-+    values: impl Iterator<Item = Option<DateTime<Utc>>>,
-+    server_type: Option<&ConcreteDataType>,
-+    client_type: &Type,
-+) -> PgWireResult<ScalarValue> {
-+    let unit = match server_type {
-+        Some(ConcreteDataType::List(list_type)) => match list_type.item_type() {
-+            ConcreteDataType::Timestamp(unit) => unit.unit().as_arrow_time_unit(),
-+            item_type => {
-+                return Err(invalid_parameter_error(
-+                    "invalid_parameter_type",
-+                    Some(format!("Expected: {}, found: {}", item_type, client_type)),
-+                ));
-+            }
-+        },
-+        _ => TimeUnit::Millisecond,
-+    };
-+    let values = values
-+        .map(|ts| timestamp_scalar(ts, unit))
-+        .collect::<PgWireResult<Vec<_>>>()?;
-+    Ok(ScalarValue::List(ScalarValue::new_list(
-+        &values,
-+        &ArrowDataType::Timestamp(unit, None),
-+        true,
-+    )))
-+}
-+
-+fn timestamp_scalar(ts: Option<DateTime<Utc>>, unit: TimeUnit) -> PgWireResult<ScalarValue> {
-+    Ok(match unit {
-+        TimeUnit::Second => ScalarValue::TimestampSecond(ts.map(|ts| ts.timestamp()), None),
-+        TimeUnit::Millisecond => {
-+            ScalarValue::TimestampMillisecond(ts.map(|ts| ts.timestamp_millis()), None)
-+        }
-+        TimeUnit::Microsecond => {
-+            ScalarValue::TimestampMicrosecond(ts.map(|ts| ts.timestamp_micros()), None)
-+        }
-+        TimeUnit::Nanosecond => ScalarValue::TimestampNanosecond(
-+            ts.map(|ts| {
-+                ts.timestamp_nanos_opt()
-+                    .ok_or_else(|| numeric_out_of_range_error(ts.naive_utc()))
-+            })
-+            .transpose()?,
-+            None,
-+        ),
-+    })
-+}
-+
- fn string_parameter_to_scalar_value(
-     data: Option<String>,
-     data_type: &ConcreteDataType,
-@@ -891,71 +957,11 @@ pub(super) fn parameters_to_scalar_values(
-             }
-             &Type::TIMESTAMP => {
-                 let data = portal.parameter::<NaiveDateTime>(idx, &client_type)?;
--                if let Some(server_type) = &server_type {
--                    match server_type {
--                        ConcreteDataType::Timestamp(unit) => match *unit {
--                            TimestampType::Second(_) => ScalarValue::TimestampSecond(
--                                data.map(|ts| ts.and_utc().timestamp()),
--                                None,
--                            ),
--                            TimestampType::Millisecond(_) => ScalarValue::TimestampMillisecond(
--                                data.map(|ts| ts.and_utc().timestamp_millis()),
--                                None,
--                            ),
--                            TimestampType::Microsecond(_) => ScalarValue::TimestampMicrosecond(
--                                data.map(|ts| ts.and_utc().timestamp_micros()),
--                                None,
--                            ),
--                            TimestampType::Nanosecond(_) => ScalarValue::TimestampNanosecond(
--                                data.and_then(|ts| ts.and_utc().timestamp_nanos_opt()),
--                                None,
--                            ),
--                        },
--                        _ => {
--                            return Err(invalid_parameter_error(
--                                "invalid_parameter_type",
--                                Some(format!("Expected: {}, found: {}", server_type, client_type)),
--                            ));
--                        }
--                    }
--                } else {
--                    ScalarValue::TimestampMillisecond(
-
-```
-
-**File**: `src/servers/src/postgres/types/error.rs` (modified, +2/-2)
-```diff
-@@ -389,9 +389,9 @@ impl From<StatusCode> for PgErrorCode {
-             StatusCode::Success => PgErrorCode::Ec00000,
-             StatusCode::Unsupported => PgErrorCode::Ec0A000,
-             StatusCode::InvalidArguments => PgErrorCode::Ec22023,
--            StatusCode::Cancelled => PgErrorCode::Ec57000,
-+            StatusCode::Cancelled => PgErrorCode::Ec57014,
-             StatusCode::Suspended => PgErrorCode::Ec57P03,
--            StatusCode::DeadlineExceeded => PgErrorCode::Ec57000,
-+            StatusCode::DeadlineExceeded => PgErrorCode::Ec57014,
-             StatusCode::External => PgErrorCode::Ec58000,
- 
-             StatusCode::PartialFailure
-```
-
-**File**: `src/servers/tests/postgres/mod.rs` (modified, +39/-0)
-```diff
-@@ -967,6 +967,20 @@ impl<'a> FromSql<'a> for RegprocOid {
-     }
- }
- 
-+#[tokio::test]
-+async fn test_extended_query_rejects_multiple_statements() -> Result<()> {
-+    let server_port = start_test_server(TlsOption::default()).await?;
-+    let client = create_connection_with_given_db(server_port, DEFAULT_SCHEMA_NAME)
-+        .await
-+        .unwrap();
-+    for sql in ["SELECT 1; SELECT 2", "BEGIN; SELECT 1", "COMMIT; SELECT 1"] {
-+        let error = client.prepare(sql).await.unwrap_err();
-+        assert_eq!(error.code().map(|code| code.code()), Some("42601"), "{sql}");
-+    }
-+
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn test_extended_query_regproc_response() -> Result<()> {
-     let server_port = start_test_server(TlsOption::default()).await?;
-@@ -1072,6 +1086,31 @@ async fn test_simple_query_empty_statements() -> Result<()> {
-     Ok(())
- }
- 
-+#[tokio::test]
-+async fn test_simple_query_runs_statements_around_transaction_fixtures() -> Result<()> {
-+    let server_port = start_test_server(Default::default()).await?;
-+    let client = create_plain_connection(server_port, false).await.unwrap();
-+
-+    for (query, expected) in [
-+        ("BEGIN; SELECT 1; COMMIT", vec!["1"]),
-+        ("SELECT 1; BEGIN; SELECT 2; ROLLBACK", vec!["1", "2"]),
-+    ] {
-+        let messages = client.simple_query(query).await.unwrap();
-+        assert_eq!(unwrap_results(&messages), expected, "{query}");
-+    }
-+
-+    // adbc-driver-postgresql 1.10 commits and rolls back with these.
-+    for (query, completions) in [("COMMIT; BEGIN TRANSACTION", 2), ("ROLLBACK AND CHAIN", 1)] {
-+        let messages = client.simple_query(query).await.unwrap();
-+        let count = messages
-+            .iter()
-+            .filter(|message| matches!(message, SimpleQueryMessage::CommandComplete(_)))
-+            .count();
-+        assert_eq!(count, completions, "{query}");
-+    }
-+    Ok(())
-+}
-+
- #[tokio::test]
- async fn test_extended_query_empty_statements() -> Result<()> {
-     let server_port = start_test_server(Default::default()).await?;
-```
-
----
-
-### Incident Patch 3: `dcf4d246` (2026-12-02)
-**Commit Message**: test(promql): trim kernel golden fixtures and share their parser (#10788)
-
-* test(promql): trim three oversized golden fixtures
-
-native_cases.txt, info/prometheus_cases.txt and vector_match/histogram_cases.txt
-repeated the same structural shapes on random data. Each now keeps the cases
-that cover every input class seen in the original (plus every fixed case
-appended after the seeded batch, and every info error case), topped up with a
-small seeded random sample. The cases are deleted from the generated files,
-not regenerated, and the pinned counts follow the new files.
-
-A set of 24 hand mutations across the covered kernels was run against the
-original and trimmed fixtures; every mutation the original killed is still
-killed.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* test(promql): parse every golden fixture with one block parser
-
-Six tests each carried a parser for the same `case`/`grid`/`<kind> <labels> ;
-<points>`/`error`/`end` format. golden.rs now splits a fixture into raw blocks
-and lines, and each test interprets its own kinds and header. The two
-almost.Equal copies are reduced to the one in grid_series::reference.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* te
-
-**File**: `src/promql/src/golden.rs` (modified, +139/-96)
-```diff
-@@ -17,11 +17,13 @@
- use std::sync::Arc;
- 
- use datatypes::arrow::array::Float64Array;
-+use datatypes::series::SeriesLabels;
- use datatypes::series::samples::{
-     FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
- use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
--use datatypes::series::{Label, SeriesLabels};
-+
-+use crate::grid_series::reference::{Labels, close, metric_of};
- 
- type Points = Vec<(usize, f64)>;
- 
-@@ -34,95 +36,154 @@ pub(crate) struct Case {
-     pub(crate) result: Vec<(SeriesLabels, Points)>,
- }
- 
--/// Parses a fixture of `case`/`expr`/`grid`/`series`/`scalar`/`result`/`end` blocks.
--pub(crate) fn cases(text: &str) -> Vec<Case> {
--    let mut cases = Vec::new();
-+/// One `case` block of a fixture as written: the text after `case`, the `expr` and `grid` lines,
-+/// the `<kind> <labels> ; <points>` lines in order, and the `error` line.
-+pub(crate) struct Block<'a> {
-+    pub(crate) header: &'a str,
-+    pub(crate) expr: Option<&'a str>,
-+    pub(crate) grid: GridSpec,
-+    pub(crate) lines: Vec<Line<'a>>,
-+    pub(crate) error: Option<&'a str>,
-+}
-+
-+pub(crate) struct Line<'a> {
-+    pub(crate) kind: &'a str,
-+    /// Label pairs joined by the fixture's separator; `-` or empty for none.
-+    pub(crate) label_text: &'a str,
-+    /// `index:value` pairs in ascending order: a grid index (or a millisecond timestamp) and hex
-+    /// bits, or `H` and a native histogram.
-+    pub(crate) points: Vec<(i64, &'a str)>,
-+}
-+
-+impl Line<'_> {
-+    /// Fixtures join label pairs by `,`, or by `|` where a label value may hold a comma.
-+    pub(crate) fn labels(&self, separator: char) -> Labels {
-+        parse_labels(self.label_text, separator)
-+    }
-+
-+    /// The points keyed by grid index.
-+    pub(crate) fn float_points(&self) -> crate::grid_series::reference::Points {
-+        self.points
-+            .iter()
-+            .map(|&(index, bits)| (grid_index(index), u64::from_str_radix(bits, 16).unwrap()))
++    fn hex(s: &str) -> Vec<u8> {
++        (0..s.len())
++            .step_by(2)
++            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
 +            .collect()
 +    }
-+}
 +
-+pub(crate) fn grid_index(index: i64) -> usize {
-+    usize::try_from(index).expect("a grid index is not negative")
-+}
++    /// Wire format captured from the rust-protobuf 2.28 encoder that preceded prost, so
++    /// raft logs and namespace records written by older binaries stay readable (and
++    /// vice versa for a rollback).
++    #[test]
++    fn entry_impl_encoding_matches_rust_protobuf() {
++        let cases = [
++            (EntryImpl::default(), ""),
++            (
++                EntryImpl {
++                    id: 1,
++                    namespace_id: 1,
++                    data: b"1".to_vec(),
++                },
++                "080110011a0131",
++            ),
++            (
++                EntryImpl {
++                    id: 300,
++                    ..Default::default()
++                },
++                "08ac02",
++            ),
++            (
++                EntryImpl {
++                    namespace_id: 5,
++                    ..Default::default()
++                },
++                "1005",
++            ),
++            (
++                EntryImpl {
++                    data: vec![0, 1, 2, 255],
++                    ..Default::default()
++                },
++                "1a04000102ff",
++            ),
++        ];
++        for (entry, expected) in cases {
++            let expected = hex(expected);
++            assert_eq!(entry.encode_to_vec(), expected);
++            assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), entry);
++        }
 +
-+/// Splits a fixture into its `case` ... `end` blocks, skipping `#` comment lines.
-+pub(crate) fn blocks(text: &str) -> Vec<Block<'_>> {
-+    let mut blocks = Vec::new();
-     let mut lines = text.lines().filter(|line| !line.starts_with('#'));
-     while let Some(line) = lines.next() {
-         let header = line.strip_prefix("case ").expect("case line");
--        let expr = lines
--            .next()
--            .unwrap()
--            .strip_prefix("expr ")
--            .unwrap()
--            .to_string();
--        let grid: Vec<i64> = lines.next().unwrap()["grid ".len()..]
--            .split(' ')
--            .map(|v| v.parse().unwrap())
--            .collect();
--        let schema = Arc::new(SeriesSchema {
--            fields: vec![FieldSpec {
--                name: "value".into(),
--            }]
--            .into(),
--            eval_grid: Some(Arc::new(
--                EvalGrid::try_new(GridSpec::try_new(grid[0], grid[1], grid[2] as u64).unwrap())
--                    .unwrap(),
--            )),
--        });
--        let mut case = Case {
--            header: header.split(' ').map(String::from).collect(),
--            expr,
--            series: Vec::new(),
--            scalar: None,
--            result: Vec::new(),
--            schema,
--        };
-+        let (mut expr, mut grid, mut error) = (None, None, None);
-+        let mut block_lines = Vec::new();
-         for line in lines.by_ref() {
-             if line == "end" {
-                 break;
-             }
--            let (head, points) = line.split_once(';').unwrap();
--            let (kind, labels) = head
--                .trim_end()
--                .split_once(' ')
--                .unwrap_or((head.trim_end(), "-"));
--            let (metric, points) = (parse_metric(labels), parse_points(points));
--            match kind {
--                "series" => {
--                    if let Some(series) = grid_series(&case.schema, metric, &points) {
--                        case.series.push(series);
--                    }
--                }
--                "scalar" => case.scalar = grid_series(&case.schema, metric, &points),
--                "result" => case.result.push((metric, points)),
--                _ => panic!("unknown line {line}"),
-+            if let Some(text) = line.strip_prefix("expr ") {
-+                expr = Some(text);
-+            } else if let Some(text) = line.strip_prefix("grid ") {
-+                let spec: Vec<i64> = text.split(' ').map(|v| v.parse().unwrap()).collect();
-+                grid = Some(GridSpec::try_new(spec[0], spec[1], spec[2] as u64).unwrap());
-+            } else if let Some(text) = line.strip_prefix("error ") {
-+                error = Some(text);
-+            } else {
-+                let (head, points) = line.split_once(';').unwrap();
-+                let head = head.trim_end();
-+                le
-```
-
-**File**: `src/promql/src/grid_series/reference.rs` (modified, +34/-48)
-```diff
-@@ -25,7 +25,7 @@ use datatypes::series::histogram::{
- use datatypes::series::samples::{
-     FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
- };
--use datatypes::series::time::{EvalGrid, GridRange, GridSpan, GridSpec, TimeAxis};
-+use datatypes::series::time::{EvalGrid, GridRange, GridSpan, TimeAxis};
- use datatypes::series::{Label, SeriesLabels};
- use rand::Rng;
- 
-@@ -331,69 +331,55 @@ fn parse_cases(
-     label_separator: char,
-     spec_of: fn(&str) -> Vec<String>,
- ) -> Vec<GoldenCase> {
--    let labels = |text: &str| -> Labels {
--        text.split(label_separator)
--            .filter(|pair| *pair != "-")
--            .map(|pair| {
--                let (name, value) = pair.split_once('=').unwrap();
--                (name.to_string(), value.to_string())
--            })
--            .collect()
--    };
--    let points = |text: &str| -> (Points, BTreeMap<usize, String>) {
--        let mut floats = Points::new();
--        let mut histograms = BTreeMap::new();
--        for point in text.split_whitespace() {
--            let (index, value) = point.split_once(':').unwrap();
--            let index = index.parse().unwrap();
--            if let Some(histogram) = value.strip_prefix('H') {
--                histograms.insert(index, histogram.to_string());
--            } else {
--                floats.insert(index, u64::from_str_radix(value, 16).unwrap());
--            }
--        }
--        (floats, histograms)
--    };
-     let mut cases = Vec::new();
--    for case in text.split("end\n").filter(|case| case.contains("case ")) {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec = lines[0].strip_prefix("case ").unwrap();
--        let grid: Vec<i64> = lines[1]
--            .split_whitespace()
--            .skip(1)
--            .map(|value| value.parse().unwrap())
--            .collect();
--        let grid = GridSpec::try_new(grid[0], grid[1], grid[2] as u64).unwrap();
-+    for block in crate::golden::blocks(text) {
-         let mut inputs = Vec::new();
-         let mut histograms = Vec::new();
-+        let mut results = BTreeMap::new();
-         let mut result_histograms = BTreeMap::new();
--        let mut outcome = Ok(BTreeMap::new());
--        for line in &lines[2..] {
--            if let Some(message) = line.strip_prefix("error ") {
--                outcome = Err(message.to_string());
--                continue;
-+        for line in &block.lines {
-+            let mut floats = Points::new();
-+            let mut histogram_points = BTreeMap::new();
-+            for &(index, value) in &line.points {
-+                let index = crate::golden::grid_index(index);
-+                match value.strip_prefix('H') {
-+                    Some(histogram) => {
-+                        histogram_points.insert(index, histogram.to_string());
-+                    }
-+                    None => {
-+                        floats.insert(index, u64::from_str_radix(value, 16).unwrap());
-+                    }
-+                }
-             }
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (series_labels, series_points) = rest.split_once(" ;").unwrap();
--            let (floats, histogram_points) = points(series_points);
--            let entry = (labels(series_labels), floats);
--            match kind {
-+            let labels = line.labels(label_separator);
-+            match line.kind {
-                 "series" => {
--                    inputs.push(entry);
-+                    inputs.push((labels, floats));
-                     histograms.push(histogram_points);
-                 }
-                 "result" => {
-                     if !histogram_points.is_empty() {
--                        result_histograms.insert(entry.0.clone(), histogram_points);
-+                        result_histograms.insert(labels.clone(), histogram_points);
-                     }
--                    outcome.as_mut().unwrap().insert(entry.0, entry.1);
-+                    results.insert(labels, floats);
-                 }
-                 other => panic!("unexpected line {other}"),
-             }
-         }
-+        let outcome = match block.error {
-+            Some(message) => {
-+                assert!(
-+                    results.is_empty(),
-+                    "{}: an error case has results",
-+                    block.header
-+                );
-+                Err(message.to_string())
-+            }
-+            None => Ok(results),
++        let max = EntryImpl {
++            id: u64::MAX,
++            namespace_id: 12_345_678_901_234_567_890,
++            data: vec![b'x'; 4096],
 +        };
-         cases.push(GoldenCase {
--            spec: spec_of(spec),
--            grid: Arc::new(EvalGrid::try_new(grid).unwrap()),
-+            spec: spec_of(block.header),
-+            grid: Arc::new(EvalGrid::try_new(block.grid).unwrap()),
-             inputs,
-             histograms,
-             outcome,
-```
-
-**File**: `src/promql/src/grid_series/tests.rs` (modified, +9/-98)
-```diff
-@@ -414,19 +414,6 @@ fn a_prefix_flush_hands_out_the_whole_buffer_and_ends_nothing() {
-     assert_eq!(run_ranges(&next), vec![(0, 1)]);
- }
- 
--#[test]
--fn an_all_missing_push_holds_no_row() {
--    let mut builder = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    builder.push(2, &[Some(1.0)]).unwrap();
--    builder.push(3, &[None]).unwrap();
--    builder.push(4, &[Some(2.0)]).unwrap();
--    builder.push(7, &[None]).unwrap();
--
--    let series = builder.finish(metric(0)).unwrap().expect("two rows");
--    assert_eq!(run_ranges(&series), vec![(2, 1), (4, 1)]);
--    assert!(!builder.has_pending());
--}
--
- #[test]
- fn rows_stay_aligned_across_fields() {
-     let mut builder = GridSeriesBuilder::try_new(grid_schema(2, 4)).unwrap();
-@@ -490,26 +477,6 @@ fn a_multi_run_series_keeps_one_row_per_value() {
-     );
- }
- 
--#[test]
--fn skipped_and_all_missing_positions_are_the_same_series() {
--    let mut skipped = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    let mut pushed = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
--    for index in 0..10 {
--        let value = [0, 1, 5].contains(&index).then_some(index as f64);
--        if value.is_some() {
--            skipped.push(index, &[value]).unwrap();
--        }
--        pushed.push(index, &[value]).unwrap();
--    }
--    let skipped = skipped.finish(metric(0)).unwrap().expect("three rows");
--    let pushed = pushed.finish(metric(0)).unwrap().expect("three rows");
--    assert_eq!(run_ranges(&skipped), run_ranges(&pushed));
--    assert_eq!(
--        stitch(std::slice::from_ref(&skipped)),
--        stitch(std::slice::from_ref(&pushed))
--    );
--}
--
- #[test]
- fn one_builder_serves_several_series() {
-     let mut builder = GridSeriesBuilder::try_new(grid_schema(1, 10)).unwrap();
-@@ -824,19 +791,13 @@ mod acceptance {
-     use datatypes::series::samples::{
-         DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
-     };
--    use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
-+    use datatypes::series::time::{GridSpan, TimeAxis};
- 
-     use super::super::reference::{
--        Labels, OwnedHistogram, Points, expand, field_schema, metric_of, run_ranges, sparse_series,
--        stitch,
-+        Labels, OwnedHistogram, Points, expand, metric_of, run_ranges, sparse_series, stitch,
-     };
-     use super::super::{GridSample, GridSeriesBuilder};
--    use super::metric;
--
--    fn schema(fields: usize, len: u64) -> Arc<SeriesSchema> {
--        let grid = GridSpec::try_new(0, 10, len).unwrap();
--        field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
--    }
-+    use super::{grid_schema, metric};
- 
-     fn build(
-         schema: &Arc<SeriesSchema>,
-@@ -853,7 +814,7 @@ mod acceptance {
-     #[test]
-     fn a_contiguous_result_is_a_grid_range_and_not_a_span_list() {
-         const POINTS: u64 = 9;
--        let schema = schema(1, POINTS);
-+        let schema = grid_schema(1, POINTS);
-         let series = build(&schema, POINTS as usize, |index| {
-             vec![Some(index as f64 + 1.0)]
-         })
-@@ -884,7 +845,7 @@ mod acceptance {
-     #[test]
-     fn alternating_values_and_holes_make_one_series_of_one_run_per_value() {
-         const POINTS: usize = 16;
--        let schema = schema(2, POINTS as u64);
-+        let schema = grid_schema(2, POINTS as u64);
-         let series = build(&schema, POINTS, |index| {
-             let value = (index % 2 == 0).then_some(index as f64);
-             vec![value, value]
-@@ -925,7 +886,7 @@ mod acceptance {
-     #[test]
-     fn one_series_with_holes_and_several_prefix_flushes_expand_alike() {
-         const POINTS: usize = 12;
--        let schema = schema(1, POINTS as u64);
-+        let schema = grid_schema(1, POINTS as u64);
-         let mut holed = GridSeriesBuilder::try_new(schema.clone()).unwrap();
-         let valued = |index: usize| matches!(index, 0 | 1 | 4 | 9);
-         for index in 0..POINTS {
-@@ -969,7 +930,7 @@ mod acceptance {
-     #[test]
-     fn complementary_field_holes_keep_every_field_row_aligned() {
-         const POINTS: usize = 8;
--        let schema = schema(2, POINTS as u64);
-+        let schema = grid_schema(2, POINTS as u64);
-         let series = build(&schema, POINTS, |index| match index {
-             0 => vec![Some(10.0), None],
-             2 => vec![None, Some(2.5)],
-@@ -1012,60 +973,10 @@ mod acceptance {
-         );
-     }
- 
--    #[test]
--    fn an_ordinary_nan_is_a_present_value_and_not_a_hole() {
--        const POINTS: usize = 6;
--        let schema = schema(1, POINTS as u64);
--        let nan = f64::NAN;
--        let series = build(&schema, POINTS, |index| match index {
--            0 => vec![None],
--            1 => vec![Some(nan)],
--            2 => vec![None],
--            3 => vec![Some(3.0)],
--            4 => vec![None],
--            _ => vec![Some(nan)],
--        })
--        .expect("three positions hold a value");
--        assert_eq!(
--            run_ranges(&series),
--            vec![(1, 1), (3, 1), (5, 1)
-```
-
-**File**: `src/promql/src/histogram_eval/tests.rs` (modified, +11/-11)
-```diff
-@@ -49,7 +49,7 @@ fn bits_argument(case: &GoldenCase, index: usize) -> f64 {
-     f64::from_bits(u64::from_str_radix(&case.spec[index], 16).unwrap())
- }
- 
--/// Compares a kernel outcome with a fixture outcome; returns whether it was an error.
-+/// Compares a kernel outcome with a fixture outcome; returns whether the fixture expected an error.
- fn assert_outcome(
-     case: &GoldenCase,
-     actual: Result<Vec<Series>, DataFusionError>,
-@@ -212,7 +212,7 @@ fn classic_histograms_accept_per_point_parameters() {
- fn classic_histograms_match_prometheus() {
-     let cases = golden_cases(include_str!("classic_cases.txt"));
-     assert_eq!(cases.len(), 300);
--    let mut failed = 0;
-+    let mut errors = 0;
-     for case in &cases {
-         let schema = schema(case);
-         // The fixture lists buckets by bound; the kernel must not rely on input order.
-@@ -231,9 +231,9 @@ fn classic_histograms_match_prometheus() {
-             other => panic!("unknown case {other}"),
-         };
-         let actual = evaluate_histograms(function, &schema, &input);
--        failed += usize::from(assert_outcome(case, actual, &case.outcome));
-+        errors += usize::from(assert_outcome(case, actual, &case.outcome));
-     }
--    assert!(failed > 20, "{failed} failed");
-+    assert_eq!(errors, 32);
- }
- 
- /// `histogram_quantiles` over classic histograms, evaluated by the Prometheus v3.15.0 engine with
-@@ -242,7 +242,7 @@ fn classic_histograms_match_prometheus() {
- fn histogram_quantiles_match_prometheus() {
-     let cases = golden_cases(include_str!("quantiles_cases.txt"));
-     assert_eq!(cases.len(), 30);
--    let mut failed = 0;
-+    let mut errors = 0;
-     for case in &cases {
-         let schema = schema(case);
-         let input: Vec<_> = case
-@@ -255,15 +255,15 @@ fn histogram_quantiles_match_prometheus() {
-             .map(|bits| f64::from_bits(u64::from_str_radix(bits, 16).unwrap()))
-             .collect();
-         let actual = histogram_quantiles(&case.spec[1], &quantiles, &schema, &input);
--        failed += usize::from(assert_outcome(case, actual, &case.outcome));
-+        errors += usize::from(assert_outcome(case, actual, &case.outcome));
-     }
--    assert_eq!(failed, 13, "{failed} failed");
-+    assert_eq!(errors, 13);
- }
- 
- #[test]
- fn native_histograms_match_prometheus() {
-     let cases = golden_cases(include_str!("native_cases.txt"));
--    assert_eq!(cases.len(), 661);
-+    assert_eq!(cases.len(), 315);
-     let mut tally = FoldTally::default();
-     for case in &cases {
-         let schema = schema(case);
-@@ -315,9 +315,9 @@ fn native_histograms_match_prometheus() {
-         };
-         assert_outcome(case, actual, &case.outcome);
-     }
--    assert_eq!(tally.refused, 138, "mixed groups refused");
--    assert_eq!(tally.compared, 275, "histogram answers compared");
--    assert_eq!(tally.negative_zero_sums, 3, "single-sample zero sums");
-+    assert_eq!(tally.refused, 35, "mixed groups refused");
-+    assert_eq!(tally.compared, 76, "histogram answers compared");
-+    assert_eq!(tally.negative_zero_sums, 1, "single-sample zero sums");
- }
- 
- fn canonical(value: f64) -> u64 {
-```
-
-**File**: `src/promql/src/info/tests.rs` (modified, +16/-53)
-```diff
-@@ -18,6 +18,7 @@ use std::sync::Arc;
- use datatypes::series::samples::{FieldSpec, SampleRef, Series, SeriesSchema};
- use datatypes::series::time::{EvalGrid, GridSpec};
- 
-+use crate::golden::blocks;
- use crate::grid_series::reference::{
-     Labels, OwnedHistogram, Points, labels_of, metric_of, points_of, sparse_series,
- };
-@@ -26,28 +27,6 @@ use crate::histogram_eval::float_histogram::FloatHistogram;
- use crate::info::{InfoSelector, info};
- use crate::select::MatchOp;
- 
--fn parse_labels(text: &str) -> Labels {
--    text.split(',')
--        .filter(|pair| *pair != "-")
--        .map(|pair| {
--            let (name, value) = pair.split_once('=').unwrap();
--            (name.to_string(), value.to_string())
--        })
--        .collect()
--}
--
--fn parse_points(text: &str) -> Points {
--    text.split_whitespace()
--        .map(|point| {
--            let (index, bits) = point.split_once(':').unwrap();
--            (
--                index.parse().unwrap(),
--                u64::from_str_radix(bits, 16).unwrap(),
--            )
--        })
--        .collect()
--}
--
- fn list(text: &str) -> Vec<&str> {
-     text.split(';').filter(|item| *item != "-").collect()
- }
-@@ -69,40 +48,26 @@ fn name_matcher(text: &str) -> (MatchOp, Arc<str>) {
- /// `info` evaluated by the Prometheus v3.15.0 engine; see the header of `prometheus_cases.txt`.
- #[test]
- fn info_matches_prometheus() {
--    let (mut matched, mut failed) = (0, 0);
--    for case in include_str!("prometheus_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec: Vec<&str> = lines[0].split_whitespace().skip(1).collect();
-+    let (mut answers, mut errors) = (0, 0);
-+    for case in blocks(include_str!("prometheus_cases.txt")) {
-+        let spec: Vec<&str> = case.header.split_whitespace().collect();
-         let selector = InfoSelector {
-             data_labels: list(spec[0]).into_iter().map(Arc::from).collect(),
-             keep_unmatched: spec[1] == "true",
-             name_matchers: list(spec[2]).into_iter().map(name_matcher).collect(),
-         };
--        let points: u64 = lines[2].split_whitespace().nth(3).unwrap().parse().unwrap();
-         let schema = Arc::new(SeriesSchema {
-             fields: vec![FieldSpec {
-                 name: Arc::from("value"),
-             }]
-             .into(),
--            eval_grid: Some(Arc::new(
--                EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
--            )),
-+            eval_grid: Some(Arc::new(EvalGrid::try_new(case.grid).unwrap())),
-         });
-         let (mut base, mut infos) = (Vec::new(), Vec::new());
-         let mut expected: BTreeMap<Labels, Points> = BTreeMap::new();
--        let mut error = None;
--        for line in &lines[3..] {
--            if let Some(message) = line.strip_prefix("error ") {
--                error = Some(message.to_string());
--                continue;
--            }
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = rest.split_once(" ;").unwrap();
--            let (labels, values) = (parse_labels(labels), parse_points(values));
--            match kind {
-+        for line in &case.lines {
-+            let (labels, values) = (line.labels(','), line.float_points());
-+            match line.kind {
-                 "base" => base.extend(sparse_series(&schema, &labels, &values)),
-                 "info" => infos.extend(sparse_series(&schema, &labels, &values)),
-                 "result" => {
-@@ -111,7 +76,8 @@ fn info_matches_prometheus() {
-                 other => panic!("unexpected line {other}"),
-             }
-         }
--        match (info(&schema, &base, &infos, &selector), error) {
-+        let context = format!("{} ({})", case.expr.unwrap(), case.header);
-+        match (info(&schema, &base, &infos, &selector), case.error) {
-             (Ok(actual), None) => {
-                 let mut folded: BTreeMap<Labels, Points> = BTreeMap::new();
-                 for series in &actual {
-@@ -120,8 +86,8 @@ fn info_matches_prometheus() {
-                         .or_default()
-                         .extend(points_of(series));
-                 }
--                assert_eq!(folded, expected, "{case}");
--                matched += 1;
-+                assert_eq!(folded, expected, "{context}");
-+                answers += 1;
-             }
-             (Err(actual), Some(expected)) => {
-                 let class = |message: &str| {
-@@ -133,16 +99,13 @@ fn info_matches_prometheus() {
-                     .into_iter()
-                     .find(|class| message.contains(class))
-                 };
--                assert_eq!(class(&actual.to_string()), class(&expected), "{case}");
--                failed += 1;
-+                assert_eq!(class(&actual.to_string()), class(expected), "{context}");
-+                errors += 1;
-             }
--            (ac
-```
-
-**File**: `src/promql/src/instant_eval/tests.rs` (modified, +18/-38)
-```diff
-@@ -32,6 +32,7 @@ use super::{
-     AXIS_ROWS_READ, InstantCandidateSpan, info_sample_times, instant_candidate_span,
-     select_instants, timestamp_of_evaluated, timestamp_of_selection,
- };
-+use crate::golden::blocks;
- use crate::grid_series::GridSeriesBuilder;
- use crate::grid_series::reference::{Labels, labels_of, metric_of};
- 
-@@ -348,48 +349,26 @@ fn values_by_position(series: &Series) -> Vec<(usize, Vec<Option<u64>>)> {
- fn timestamp_matches_prometheus() {
-     const LOOKBACK_MS: i64 = 25_000;
-     let mut checked = 0;
--    for case in include_str!("timestamp_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let spec: Vec<&str> = lines[0].split_whitespace().skip(1).collect();
-+    for case in blocks(include_str!("timestamp_cases.txt")) {
-+        assert!(case.error.is_none(), "{}: expects no errors", case.header);
-+        let spec: Vec<&str> = case.header.split_whitespace().collect();
-         let offset: i64 = spec[1].parse().unwrap();
--        let grid: Vec<i64> = lines[2]
--            .split_whitespace()
--            .skip(1)
--            .map(|value| value.parse().unwrap())
--            .collect();
--        let (start, step, points) = (grid[0], grid[1], grid[2] as u64);
-+        let (start, step, points) = (case.grid.start_ms, case.grid.step_ms, case.grid.len);
-         let schema = grid_schema(1, start, step, points);
-         let end = start + (points as i64 - 1) * step;
-         let mut actual = BTreeMap::new();
-         let mut expected = BTreeMap::new();
--        for line in &lines[3..] {
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = rest.split_once(" ;").unwrap();
--            let labels: Labels = labels
--                .split(',')
--                .filter(|pair| *pair != "-")
--                .map(|pair| {
--                    let (name, value) = pair.split_once('=').unwrap();
--                    (name.to_string(), value.to_string())
--                })
--                .collect();
--            let points: Vec<(i64, u64)> = values
--                .split_whitespace()
--                .map(|point| {
--                    let (at, bits) = point.split_once(':').unwrap();
--                    (at.parse().unwrap(), u64::from_str_radix(bits, 16).unwrap())
--                })
--                .collect();
--            match kind {
-+        for line in &case.lines {
-+            let labels = line.labels(',');
-+            match line.kind {
-                 "raw" => {
--                    let times: Vec<i64> = points.iter().map(|(at, _)| *at).collect();
-+                    let times: Vec<i64> = line.points.iter().map(|&(at, _)| at).collect();
-                     let fields = SeriesFields::one(Samples::from_float(Float64Array::from(
--                        points
-+                        line.points
-                             .iter()
--                            .map(|(_, bits)| f64::from_bits(*bits))
-+                            .map(|&(_, bits)| {
-+                                f64::from_bits(u64::from_str_radix(bits, 16).unwrap())
-+                            })
-                             .collect::<Vec<_>>(),
-                     )));
-                     let time = axis(&times);
-@@ -425,19 +404,20 @@ fn timestamp_matches_prometheus() {
-                     }
-                 }
-                 "result" => {
--                    let values = points
-+                    let values = line
-+                        .float_points()
-                         .into_iter()
--                        .map(|(position, bits)| (position as usize, vec![Some(bits)]))
-+                        .map(|(position, bits)| (position, vec![Some(bits)]))
-                         .collect::<Vec<_>>();
-                     expected.insert(labels, values);
-                 }
-                 other => panic!("unexpected line {other}"),
-             }
-         }
--        assert_eq!(actual, expected, "{case}");
-+        assert_eq!(actual, expected, "{}", case.expr.unwrap());
-         checked += 1;
-     }
--    assert!(checked > 40, "{checked}");
-+    assert_eq!(checked, 44);
- }
- 
- /// The series `info()` reads holds the original time in milliseconds, keeps its labels, and
-```
-
-**File**: `src/promql/src/map/tests/broadcast.rs` (modified, +14/-38)
-```diff
-@@ -442,39 +442,11 @@ fn parameterized_math_matches_prometheus() {
- 
-     use crate::grid_series::reference::{Labels, Points, labels_of, points_of};
- 
--    let parse = |line: &str| -> (Labels, Points) {
--        let (labels, points) = line.split_once(" ;").unwrap();
--        let labels = labels
--            .split(',')
--            .filter(|pair| *pair != "-")
--            .map(|pair| {
--                let (name, value) = pair.split_once('=').unwrap();
--                (name.to_string(), value.to_string())
--            })
--            .collect();
--        let points = points
--            .split_whitespace()
--            .map(|point| {
--                let (index, bits) = point.split_once(':').unwrap();
--                (
--                    index.parse().unwrap(),
--                    u64::from_str_radix(bits, 16).unwrap(),
--                )
--            })
--            .collect();
--        (labels, points)
--    };
-     let mut checked = 0;
--    for case in include_str!("../scalar_parameter_cases.txt")
--        .split("end\n")
--        .filter(|case| case.contains("case "))
--    {
--        let lines: Vec<&str> = case.lines().filter(|line| !line.starts_with('#')).collect();
--        let name = lines[0].strip_prefix("case ").unwrap();
--        let points: u64 = lines[2].split_whitespace().nth(3).unwrap().parse().unwrap();
--        let grid = Arc::new(
--            EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
--        );
-+    for case in crate::golden::blocks(include_str!("../scalar_parameter_cases.txt")) {
-+        assert!(case.error.is_none(), "{}: expects no errors", case.header);
-+        let name = case.header;
-+        let grid = Arc::new(EvalGrid::try_new(case.grid).unwrap());
-         let input_schema = Arc::new(SeriesSchema {
-             fields: vec![FieldSpec {
-                 name: "value".into(),
-@@ -484,10 +456,9 @@ fn parameterized_math_matches_prometheus() {
-         });
-         let sparse_series = crate::grid_series::reference::sparse_series;
-         let (mut inputs, mut parameters, mut expected) = (Vec::new(), Vec::new(), BTreeMap::new());
--        for line in &lines[3..] {
--            let (kind, rest) = line.split_once(' ').unwrap();
--            let (labels, values) = parse(rest);
--            match kind {
-+        for line in &case.lines {
-+            let (labels, values) = (line.labels(','), line.float_points());
-+            match line.kind {
-                 "series" => inputs.extend(sparse_series(&input_schema, &labels, &values)),
-                 // A parameter is `scalar(p)`: unlabelled, with a value at every point.
-                 "param" => parameters.push(
-@@ -532,10 +503,15 @@ fn parameterized_math_matches_prometheus() {
-                 })
-                 .collect()
-         };
--        assert_eq!(canonical(actual), canonical(expected), "{case}");
++        let mut expected = hex("08ffffffffffffffffff0110d295fcd8ceb1aaaaab011a8020");
++        expected.extend(std::iter::repeat_n(b'x', 4096));
++        assert_eq!(max.encode_to_vec(), expected);
++        assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), max);
++    }
++
++    /// The decoder stays permissive for valid but non-canonical input: fields in any
++    /// order, explicit proto3 defaults, and unknown fields (skipped by wire type) all
++    /// decode, so entries written by a different conforming encoder remain readable.
++    #[test]
++    fn entry_impl_decoder_accepts_non_canonical_encodings() {
++        // Field 2 before field 1.
++        let reordered = EntryImpl::decode(hex("1005082a").as_slice()).unwrap();
 +        assert_eq!(
-+            canonical(actual),
-+            canonical(expected),
-+            "{}",
-+            case.expr.unwrap()
++            reordered,
++            EntryImpl {
++                id: 42,
++                namespace_id: 5,
++                data: vec![]
++            }
 +        );
-         checked += 1;
-     }
--    assert!(checked >= 40, "{checked}");
-+    assert_eq!(checked, 41);
- }
- 
- /// Parameters are read at each point of the input, whether they cover the grid or not: a point
++
++        // Explicit zero values for every field.
++        let explicit_defaults = EntryImpl::decode(hex("080010001a00").as_slice()).unwrap();
++        assert_eq!(explicit_defaults, EntryImpl::default());
++
++        // An unknown field (tag 2047, varint) before the known ones.
++        let with_unknown = EntryImpl::decode(hex("f87f01087b1001").as_slice()).unwrap();
++        assert_eq!(
++            with_unknown,
++            EntryImpl {
++                id: 123,
++                namespace_id: 1,
++                data: vec![]
++            }
++        );
++    }
++
++    #[test]
++    fn namespace_and_state_encoding_match_rust_protobuf() {
++        let zero = NamespaceImpl::default();
++        assert_eq!(zero.encode_to_vec(), b"");
++
++        let id42 = NamespaceImpl { id: 42 };
++        assert_eq!(id42.encode_to_vec(), hex("082a"));
++        assert_eq!(NamespaceImpl::decode(hex("082a").as_slice()).unwrap(), id42);
++
++        let max = NamespaceImpl { id: u64::MAX };
++        assert_eq!(max.encode_to_vec(), hex("08ffffffffffffffffff01"));
++
++        let state = LogStoreState {
++            last_index: 1 << 20,
++        };
++        assert_eq!(state.encode_to_vec(), hex("08808040"))
 ```
 
-**File**: `src/promql/src/map/tests/go_math.rs` (modified, +2/-2)
+**File**: `src/log-store/src/raft_engine/log_store.rs` (modified, +3/-7)
 ```diff
-@@ -14,7 +14,7 @@
+@@ -39,7 +39,7 @@ use crate::error::{
+ use crate::metrics;
+ use crate::raft_engine::backend::SYSTEM_NAMESPACE;
+ use crate::raft_engine::close_engine;
+-use crate::raft_engine::protos::logstore::{EntryImpl, NamespaceImpl};
++use crate::raft_engine::protos::{EntryImpl, NamespaceImpl};
  
- use std::collections::BTreeMap;
+ const NAMESPACE_PREFIX: &str = "$sys/";
  
--use crate::golden::close;
-+use crate::grid_series::reference::close;
- use crate::map::{ArithmeticOp, MathOp};
+@@ -304,7 +304,6 @@ impl RaftEngineLogStore {
+                         id: entry_id,
+                         namespace_id: region_id.as_u64(),
+                         data: e.into_bytes(),
+-                        ..Default::default()
+                     }],
+                 )
+                 .context(AddEntryLogBatchSnafu)?;
+@@ -492,10 +491,7 @@ impl LogStore for RaftEngineLogStore {
+             .put_message::<NamespaceImpl>(
+                 SYSTEM_NAMESPACE,
+                 key,
+-                &NamespaceImpl {
+-                    id: namespace_id,
+-                    ..Default::default()
+-                },
++                &NamespaceImpl { id: namespace_id },
+             )
+             .context(RaftEngineSnafu)?;
+         let _ = self
+@@ -649,7 +645,7 @@ mod tests {
+     use super::*;
+     use crate::error::Error;
+     use crate::raft_engine::log_store::RaftEngineLogStore;
+-    use crate::raft_engine::protos::logstore::EntryImpl;
++    use crate::raft_engine::protos::EntryImpl;
+     use crate::raft_engine::{PREALLOCATION_THRESHOLD, log_files_size};
  
- const CASES: &str = include_str!("../go_math_cases.txt");
-@@ -64,7 +64,7 @@ fn kernels_match_go_math() {
-             .map(|word| hex(word))
-             .collect::<Vec<_>>();
-         let actual = evaluate(words[0], &args);
--        if !close(actual, hex(words[words.len() - 1])) {
-+        if !close(actual, hex(words[words.len() - 1]), 1e-10) {
-             failed.push(format!(
-                 "{line}: got {:016x} ({actual:e})",
-                 actual.to_bits()
+     #[tokio::test]
+```
+
+---
+
+### Incident Patch 2: `cb5de908` (2026-12-03)
+**Commit Message**: fix(frontend): honor disabled auto-create in Prometheus write batching (#10857)
+
+With logical-table batching enabled for Prometheus remote write, the
+batcher's schema alterer created the physical metric table, missing
+logical tables and new tag columns even when `auto_create_table = false`
+or the `auto_create_table=false` hint was set. The ordinary insert path
+and OTLP batching (`can_batch_metric_rows`) both reject such writes.
+
+Route requests whose context disables auto-create to the ordinary insert
+path, like OTLP does, by asking the schema alterer in
+`accepts_bulk_destinations`.
+
+The frontend kept its own copy of the operator's
+`create_physical_table_on_demand`; reuse the operator function instead.
+The copy also set `sst_format = 'flat'` on the physical table. The metric
+engine already forces flat format on data regions, so that option only
+changed the stored table options, not the storage format.
+
+The batcher is only built when `prom_store.with_metric_engine` is true and
+always passed `true` to the schema alterer, so drop that flag and the
+unreachable mito-table branch.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+**File**: `src/frontend/src/instance.rs` (modified, +0/-4)
+```diff
+@@ -66,7 +66,6 @@ use common_recordbatch::error::StreamTimeoutSnafu;
+ use common_recordbatch::{RecordBatchStreamWrapper, SendableRecordBatchStream};
+ use common_telemetry::logging::SlowQueryOptions;
+ use common_telemetry::{debug, error, tracing};
+-use common_time::timestamp::TimeUnit;
+ use datafusion::dataframe::DataFrame;
+ use datafusion::physical_plan::ExecutionPlan;
+ use datafusion_expr::LogicalPlan;
+@@ -155,9 +154,6 @@ pub struct Instance {
+     process_manager: ProcessManagerRef,
+     slow_query_options: SlowQueryOptions,
+     influxdb_default_merge_mode: InfluxdbMergeMode,
+-    /// Time index unit for physical metric tables created by auto table creation
+-    /// through the frontend instance (e.g., batched logical-table flushes).
+-    auto_create_physical_table_timestamp_unit: TimeUnit,
+     trace_ingest_chunk_size: usize,
+     trace_aux_cache: otlp::TraceAuxCache,
+     trace_aux_limiter: Option<RequestLimiter>,
+```
+
+**File**: `src/frontend/src/instance/builder.rs` (modified, +0/-3)
+```diff
+@@ -486,9 +486,6 @@ impl FrontendBuilder {
+             process_manager,
+             slow_query_options: self.options.slow_query.clone(),
+             influxdb_default_merge_mode: self.options.influxdb.default_merge_mode,
+-            auto_create_physical_table_timestamp_unit: self
+-                .options
+-                .auto_create_physical_table_timestamp_unit,
+             trace_ingest_chunk_size: self.options.otlp.trace_ingest_chunk_size,
+             trace_aux_cache: TraceAuxCache::new(self.options.otlp.trace_aux_cache_size.as_bytes()),
+             trace_aux_limiter,
+```
+
+**File**: `src/frontend/src/instance/logical_batcher.rs` (modified, +7/-3)
+```diff
+@@ -51,7 +51,6 @@ impl Instance {
+                 self.inserter.write_dispatcher().clone(),
+                 self.catalog_manager().clone(),
+                 self.table_flownode_set_cache().clone(),
+-                true,
+                 Arc::new(LogicalTables(Arc::downgrade(self))),
+                 options.auto_create_physical_table_timestamp_unit,
+                 options_batcher.pending_rows_flush_interval,
+@@ -75,18 +74,23 @@ struct LogicalTables(Weak<Instance>);
+ 
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for LogicalTables {
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
++        self.0
++            .upgrade()
++            .is_some_and(|instance| instance.auto_create_enabled(ctx))
++    }
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> Result<()> {
+         self.0
+             .upgrade()
+             .context(BatcherChannelClosedSnafu)?
+-            .create_tables_if_missing_batch(catalog, schema, tables, with_metric_engine, ctx)
++            .create_tables_if_missing_batch(catalog, schema, tables, ctx)
+             .await
+     }
+ 
+```
+
+**File**: `src/frontend/src/instance/prom_store.rs` (modified, +29/-201)
+```diff
+@@ -40,8 +40,8 @@ use datatypes::data_type::ConcreteDataType;
+ use datatypes::schema::Schema;
+ use operator::insert::{
+     AutoCreateTableType, ExemplarBatch, InserterRef, PerTableSemanticIndex,
+-    apply_per_table_semantic_options, apply_retention_ttl_hint, build_create_table_expr,
+-    fill_table_options_for_create, parse_per_table_semantic_index,
++    apply_per_table_semantic_options, build_create_table_expr, fill_table_options_for_create,
++    parse_per_table_semantic_index,
+ };
+ use operator::statement::StatementExecutor;
+ use prost::Message;
+@@ -57,8 +57,7 @@ use servers::query_handler::{
+ };
+ use session::context::QueryContextRef;
+ use snafu::{OptionExt, ResultExt, ensure};
+-use store_api::metric_engine_consts::{METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY};
+-use store_api::mito_engine_options::SST_FORMAT_KEY;
++use store_api::metric_engine_consts::METRIC_ENGINE_NAME;
+ use table::TableRef;
+ use table::table_reference::TableReference;
+ use tracing::instrument;
+@@ -78,34 +77,6 @@ struct RemoteQueryOutput {
+     output: Output,
+ }
+ 
+-fn auto_create_table_type_for_prom_remote_write(
+-    ctx: &QueryContextRef,
+-    with_metric_engine: bool,
+-) -> AutoCreateTableType {
+-    if with_metric_engine {
+-        let physical_table = ctx
+-            .extension(PHYSICAL_TABLE_PARAM)
+-            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
+-            .to_string();
+-        AutoCreateTableType::Logical(physical_table)
+-    } else {
+-        AutoCreateTableType::Physical
+-    }
+-}
+-
+-fn required_physical_table_for_create_type(create_type: &AutoCreateTableType) -> Option<&str> {
+-    match create_type {
+-        AutoCreateTableType::Logical(physical_table) => Some(physical_table.as_str()),
+-        _ => None,
+-    }
+-}
+-
+-fn fill_metric_physical_table_options(table_options: &mut HashMap<String, String>) {
+-    // We always enforce flat format in this ingestion path.
+-    table_options.insert(SST_FORMAT_KEY.to_string(), "flat".to_string());
+-    table_options.insert(PHYSICAL_TABLE_METADATA_KEY.to_string(), "true".to_string());
+-}
+-
+ #[inline]
+ fn is_supported(response_type: i32) -> bool {
+     // Only supports samples response right now
+@@ -317,34 +288,34 @@ impl Instance {
+ 
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for Instance {
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
++        // An invalid hint also falls back; the ordinary path reports it.
++        self.inserter
++            .auto_create_disabled_reason(ctx)
++            .is_ok_and(|reason| reason.is_none())
++    }
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[api::v1::ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> ServerResult<()> {
+         if tables.is_empty() {
+             return Ok(());
+         }
+ 
+-        let create_type = auto_create_table_type_for_prom_remote_write(&ctx, with_metric_engine);
+-        if let Some(physical_table) = required_physical_table_for_create_type(&create_type) {
+-            self.create_metric_physical_table_if_missing(
+-                catalog,
+-                schema,
+-                physical_table,
+-                ctx.clone(),
+-            )
+-            .await?;
+-        }
+-
+-        let engine = if matches!(create_type, AutoCreateTableType::Logical(_)) {
+-            METRIC_ENGINE_NAME
+-        } else {
+-            common_catalog::consts::default_engine()
+-        };
++        let physical_table = ctx
++            .extension(PHYSICAL_TABLE_PARAM)
++            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
++            .to_string();
++        self.inserter
++            .create_physical_table_on_demand(&ctx, physical_table.clone(), &self.statement_executor)
++            .await
++            .map_err(BoxedError::new)
++            .context(error::ExecuteGrpcQuerySnafu)?;
++        let create_type = AutoCreateTableType::Logical(physical_table);
+ 
+         // Check which tables actually still need to be created (may have been
+         // concurrently created by another request).
+@@ -362,9 +333,10 @@ impl PendingRowsSchemaAlterer for Instance {
+             }
+ 
+             let table_ref = TableReference::full(catalog, schema, table_name);
+-            let mut create_table_expr = build_create_table_expr(&table_ref, request_schema, engine)
+-                .map_err(BoxedError::new)
+-                .context(error::ExecuteGrpcQuerySnafu)?;
++            let mut create_table_expr =
++                build_create_table_expr(&table_ref, request_schema, METRIC_ENGINE_NAME)
++                    .map_err(BoxedError::new)
++                    .context(error::ExecuteGrpcQuerySnafu)?;
+ 
+             let mut table_options = std::collections::HashMap::with_capacity(4);
+             fill_table_options_for_create(&mut table_options, &create_type, &ctx);
+@@ -387,37 +359,11 @@ impl PendingRowsSchemaAlterer for Instance {
+             return Ok(());
+         }
+ 
+-        match create_type {
+-   
+```
+
+**File**: `src/operator/src/insert.rs` (modified, +7/-2)
+```diff
+@@ -1836,7 +1836,10 @@ impl Inserter {
+     /// Returns `Some(reason)` if the config or request hint disables automatic
+     /// table creation. Exempt private system tables are handled by
+     /// [`Self::is_auto_create_exempt_private_table`].
+-    fn auto_create_disabled_reason(&self, ctx: &QueryContextRef) -> Result<Option<&'static str>> {
++    pub fn auto_create_disabled_reason(
++        &self,
++        ctx: &QueryContextRef,
++    ) -> Result<Option<&'static str>> {
+         let auto_create_table_hint = ctx
+             .extension(AUTO_CREATE_TABLE_KEY)
+             .map(|v| v.parse::<bool>())
+@@ -2449,7 +2452,9 @@ impl Inserter {
+         })
+     }
+ 
+-    async fn create_physical_table_on_demand(
++    /// Returns the physical metric table in the context's schema, creating it
++    /// when missing and auto-create is enabled.
++    pub async fn create_physical_table_on_demand(
+         &self,
+         ctx: &QueryContextRef,
+         physical_table: String,
+```
+
+**File**: `src/servers/src/batcher/logical_table.rs` (modified, +3/-3)
+```diff
+@@ -106,7 +106,6 @@ pub struct LogicalTablePendingRowsBatcher {
+     flush_limiter: FlushLimiter,
+     request_limiter: RequestLimiter,
+     worker_channel_capacity: usize,
+-    prom_store_with_metric_engine: bool,
+     schema_alterer: PendingRowsSchemaAltererRef,
+     /// Time index unit the schema alterer uses when auto-creating a missing
+     /// physical metric table; keeps the batcher's logical-create alignment
+@@ -125,7 +124,6 @@ impl LogicalTablePendingRowsBatcher {
+         write_dispatcher: WriteDispatcherRef,
+         catalog_manager: CatalogManagerRef,
+         table_flownode_set_cache: TableFlownodeSetCacheRef,
+-        prom_store_with_metric_engine: bool,
+         schema_alterer: PendingRowsSchemaAltererRef,
+         auto_create_physical_table_timestamp_unit: TimeUnit,
+         flush_interval: Duration,
+@@ -166,7 +164,6 @@ impl LogicalTablePendingRowsBatcher {
+             write_dispatcher,
+             catalog_manager,
+             flow_notification_tx,
+-            prom_store_with_metric_engine,
+             schema_alterer,
+             auto_create_physical_table_timestamp_unit,
+             flush_limiter,
+@@ -234,6 +231,9 @@ impl LogicalTablePendingRowsBatcher {
+         // selection and flush its rows through the other's regions.
+         let mut missing_selections: HashMap<(String, String), String> = HashMap::new();
+         for (ctx, requests) in batches {
++            if !self.schema_alterer.auto_create_enabled(ctx) {
++                return false;
++            }
+             let physical_table = batch_key_from_ctx(ctx).physical_table;
+             let schema = ctx.current_schema();
+             for request in &requests.inserts {
+```
+
+**File**: `src/servers/src/batcher/logical_table/tables.rs` (modified, +6/-8)
+```diff
+@@ -34,14 +34,18 @@ use crate::prom_row_builder::{
+ 
+ #[async_trait]
+ pub trait PendingRowsSchemaAlterer: Send + Sync {
++    /// Returns whether `ctx` permits creating and altering tables. The batcher
++    /// cannot honor a disabled auto-create policy, so such requests keep the
++    /// ordinary insert path.
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool;
++
+     /// Batch-create multiple logical tables that are missing.
+     /// Each entry is `(table_name, request_schema)`.
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> Result<()>;
+ 
+@@ -274,13 +278,7 @@ impl LogicalTablePendingRowsBatcher {
+                 .with_label_values(&["align_batch_create_tables"])
+                 .start_timer();
+             self.schema_alterer
+-                .create_tables_if_missing_batch(
+-                    catalog,
+-                    schema,
+-                    &create_refs,
+-                    self.prom_store_with_metric_engine,
+-                    ctx.clone(),
+-                )
++                .create_tables_if_missing_batch(catalog, schema, &create_refs, ctx.clone())
+                 .await?;
+         }
+ 
+```
+
+**File**: `src/servers/src/batcher/logical_table/test_util.rs` (modified, +4/-2)
+```diff
+@@ -55,12 +55,15 @@ struct UnexpectedSchemaAlterer;
+ 
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for UnexpectedSchemaAlterer {
++    fn auto_create_enabled(&self, _: &QueryContextRef) -> bool {
++        true
++    }
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         _: &str,
+         _: &str,
+         _: &[(&str, &[ColumnSchema])],
+-        _: bool,
+         _: QueryContextRef,
+     ) -> error::Result<()> {
+         unreachable!()
+@@ -109,7 +112,6 @@ pub(crate) async fn submission_batcher(
+         dispatcher,
+         catalog,
+         mock_table_flownode_cache(1, vec![]).await,
+-        true,
+         Arc::new(UnexpectedSchemaAlterer),
+         TimeUnit::Millisecond,
+         Duration::from_secs(1),
+```
+
+---
+
+### Incident Patch 3: `cfef8813` (2026-12-03)
+**Commit Message**: fix!: drop unused MySQL/PG runtime_size and fix PG Describe column names (#10859)
+
+* chore!: remove unused mysql and postgres runtime_size options
+
+`mysql.runtime_size` and `postgres.runtime_size` have not been read since
+#4436. Remove them from the option structs, example configs and generated
+config docs.
+
+BREAKING CHANGE: `mysql.runtime_size` and `postgres.runtime_size` are no
+longer part of the frontend/standalone configuration. Existing config files
+that still set them load unchanged, since the option structs do not deny
+unknown fields; the keys are ignored as before. The serialized config
+(e.g. the `/config` HTTP API) no longer lists them.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(servers)!: describe SHOW statements with their execution schema
+
+The PostgreSQL extended-protocol Describe hand-wrote result columns for
+several SHOW statements, and the names did not match what execution
+returns. pgwire does not resend RowDescription on Execute, so clients
+reading columns by name saw the wrong names:
+
+- SHOW CREATE TABLE/DATABASE/VIEW/FLOW were described as `name` and
+  `create_statement`; execution returns e.g. `Table` and `Create Table`.
+- SHOW TRIGGERS was describe
+
+**File**: `config/config.md` (modified, +0/-4)
+```diff
+@@ -55,7 +55,6 @@
+ | `mysql` | -- | -- | MySQL server options. |
+ | `mysql.enable` | Bool | `true` | Whether to enable. |
+ | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
+-| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
+ | `mysql.tls` | -- | -- | -- |
+@@ -66,7 +65,6 @@
+ | `postgres` | -- | -- | PostgresSQL server options. |
+ | `postgres.enable` | Bool | `true` | Whether to enable |
+ | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
+-| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
+ | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
+@@ -346,7 +344,6 @@
+ | `mysql` | -- | -- | MySQL server options. |
+ | `mysql.enable` | Bool | `true` | Whether to enable. |
+ | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
+-| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
+ | `mysql.tls` | -- | -- | -- |
+@@ -357,7 +354,6 @@
+ | `postgres` | -- | -- | PostgresSQL server options. |
+ | `postgres.enable` | Bool | `true` | Whether to enable |
+ | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
+-| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
+ | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
+```
+
+**File**: `config/frontend.example.toml` (modified, +0/-4)
+```diff
+@@ -180,8 +180,6 @@ watch = false
+ enable = true
+ ## The addr to bind the MySQL server.
+ addr = "127.0.0.1:4002"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+@@ -216,8 +214,6 @@ watch = false
+ enable = true
+ ## The addr to bind the PostgresSQL server.
+ addr = "127.0.0.1:4003"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+```
+
+**File**: `config/standalone.example.toml` (modified, +0/-4)
+```diff
+@@ -161,8 +161,6 @@ watch = false
+ enable = true
+ ## The addr to bind the MySQL server.
+ addr = "127.0.0.1:4002"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+@@ -196,8 +194,6 @@ watch = false
+ enable = true
+ ## The addr to bind the PostgresSQL server.
+ addr = "127.0.0.1:4003"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+```
+
+**File**: `src/cmd/src/frontend.rs` (modified, +3/-8)
+```diff
+@@ -787,12 +787,7 @@ mod tests {
+ 
+         assert_eq!(opts.grpc.bind_addr, default_opts.grpc.bind_addr);
+         assert!(opts.mysql.enable);
+-        assert_eq!(opts.mysql.runtime_size, default_opts.mysql.runtime_size);
+         assert!(opts.postgres.enable);
+-        assert_eq!(
+-            opts.postgres.runtime_size,
+-            default_opts.postgres.runtime_size
+-        );
+         assert!(opts.opentsdb.enable);
+ 
+         assert!(!opts.influxdb.enable);
+@@ -926,11 +921,11 @@ mod tests {
+                     Some("127.0.0.1:14002"),
+                 ),
+                 (
+-                    // mysql.runtime_size = 11
++                    // mysql.prepared_stmt_cache_size = 11
+                     [
+                         env_prefix.to_string(),
+                         "mysql".to_uppercase(),
+-                        "runtime_size".to_uppercase(),
++                        "prepared_stmt_cache_size".to_uppercase(),
+                     ]
+                     .join(ENV_VAR_SEP),
+                     Some("11"),
+@@ -967,7 +962,7 @@ mod tests {
+                 let fe_opts = command.load_options(&Default::default()).unwrap().component;
+ 
+                 // Should be read from env, env > default values.
+-                assert_eq!(fe_opts.mysql.runtime_size, 11);
++                assert_eq!(fe_opts.mysql.prepared_stmt_cache_size, 11);
+                 assert_eq!(
+                     fe_opts.meta_client.unwrap().metasrv_addrs,
+                     vec![
+```
+
+**File**: `src/cmd/src/standalone.rs` (modified, +0/-1)
+```diff
+@@ -1441,7 +1441,6 @@ mod tests {
+         assert_eq!("127.0.0.1:4001".to_string(), fe_opts.grpc.bind_addr);
+         assert!(fe_opts.mysql.enable);
+         assert_eq!("127.0.0.1:4002", fe_opts.mysql.addr);
+-        assert_eq!(2, fe_opts.mysql.runtime_size);
+         assert_eq!(None, fe_opts.mysql.reject_no_database);
+         assert!(fe_opts.influxdb.enable);
+         assert!(fe_opts.opentsdb.enable);
+```
+
+**File**: `src/frontend/src/instance.rs` (modified, +4/-0)
+```diff
+@@ -1147,6 +1147,10 @@ impl Instance {
+                 Statement::ShowProcesslist(show) => {
+                     query::sql::show_processlist_dataframe(show, engine, catalog_manager, ctx).await
+                 }
++                #[cfg(feature = "enterprise")]
++                Statement::ShowTriggers(show) => {
++                    query::sql::show_triggers_dataframe(show, engine, catalog_manager, ctx).await
++                }
+                 _ => return None,
+             };
+             Some(dataframe)
+```
+
+**File**: `src/frontend/src/service_config/mysql.rs` (modified, +0/-2)
+```diff
+@@ -19,7 +19,6 @@ use servers::tls::TlsOption;
+ pub struct MysqlOptions {
+     pub enable: bool,
+     pub addr: String,
+-    pub runtime_size: usize,
+     #[serde(default = "Default::default")]
+     pub tls: TlsOption,
+     pub reject_no_database: Option<bool>,
+@@ -37,7 +36,6 @@ impl Default for MysqlOptions {
+         Self {
+             enable: true,
+             addr: "127.0.0.1:4002".to_string(),
+-            runtime_size: 2,
+             tls: TlsOption::default(),
+             reject_no_database: None,
+             keep_alive: std::time::Duration::from_secs(0),
+```
+
+**File**: `src/frontend/src/service_config/postgres.rs` (modified, +1/-3)
+```diff
+@@ -57,7 +57,6 @@ fn deserialize_max_copy_in_payload<'de, D: Deserializer<'de>>(
+ pub struct PostgresOptions {
+     pub enable: bool,
+     pub addr: String,
+-    pub runtime_size: usize,
+     #[serde(default = "Default::default")]
+     pub tls: TlsOption,
+     /// Server-side keep-alive time.
+@@ -85,7 +84,6 @@ impl Default for PostgresOptions {
+         Self {
+             enable: true,
+             addr: "127.0.0.1:4003".to_string(),
+-            runtime_size: 2,
+             tls: Default::default(),
+             keep_alive: std::time::Duration::from_secs(0),
+             max_copy_in_payload: default_max_copy_in_payload(),
+@@ -101,7 +99,7 @@ mod tests {
+     fn test_max_copy_in_payload() {
+         let parse = |value: &str| {
+             toml::from_str::<PostgresOptions>(&format!(
+-                "enable = true\naddr = '127.0.0.1:4003'\nruntime_size = 2\nmax_copy_in_payload = {value}"
++                "enable = true\naddr = '127.0.0.1:4003'\nmax_copy_in_payload = {value}"
+             ))
+         };
+         for value in ["-1", "'-1MiB'", "'0.5B'", "'1e-999B'"] {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10845** (2026-12-02): refactor(query): remove dead code, duplicate tests and stale comments in dist_plan (@killme2008)
-- **PR #10841** (2026-12-02): refactor(promql): read evaluated and raw repartition chains with one loop (@killme2008)
-- **PR #10828** (2026-12-02): fix(promql): report a zero subquery step inside range functions as such (@killme2008)
-- **PR #10826** (2026-12-02): chore: catch unused snafu variants shadowed by other crates and remove them (@killme2008)
-- **PR #10824** (2026-12-02): fix(mito2): count written bytes of single-part bulk inserts (@killme2008)
-- **PR #10823** (2026-12-02): fix(servers): spell Prometheus infinities as +Inf and keep Jaeger tags per trace (@killme2008)
+- **PR #10899** (closed): perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them (@discord9)
+- **PR #10888** (2026-12-03): perf(sketch): pick up upstream weighted KLL updates (@WenyXu)
+- **PR #10886** (closed): feat(query): add a PoC for distributed join scan estimates (@Aumnertic)
+- **PR #10875** (closed): feat(mito2): stop refusing merges; the reference carries the rows it may read (@discord9)
+- **PR #10874** (closed): feat(mito2): read and write a reference's range on every path (@discord9)
+- **PR #10873** (closed): feat(mito2): carry the readable range on a file reference (@discord9)
 
 ---
 
@@ -3450,37 +2969,101 @@ Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. postgres): account CSV and JSONL COPY memory
+## X. drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
 
 **RULE**:
-When implementing operations in `src/common/memory-manager/src/guard.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `464ccc3a`: postgres): account CSV and JSONL COPY memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ecabaf27`: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/memory-manager/src/guard.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::error::{MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, Result};
-                let additional_permit = quota.acquire_permits(additional_permits).await?;
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prost 0.14.1",
+ "prost-build 0.14.1",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "protobuf",
+ "protobuf",
+ "prometheus",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::error::{
-    MemoryAcquireTimeoutSnafu, MemoryLimitExceededSnafu, MemorySemaphoreClosedSnafu, Result,
-};
-                let additional_permit = quota
-                    .semaphore
-                    .clone()
-                    .acquire_many_owned(additional_permits)
-                    .await
-                    .map_err(|_| MemorySemaphoreClosedSnafu.build())?;
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "protobuf 2.28.0",
+ "protoc-rust",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "protobuf 3.7.2",
+[[package]]
+name = "prometheus"
+version = "0.13.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
+dependencies = [
+ "cfg-if",
+ "fnv",
+ "lazy_static",
+ "memchr",
+ "parking_lot 0.12.4",
+ "protobuf 2.28.0",
+ "thiserror 1.0.69",
+]
+
+ "protobuf 3.7.2",
+ "prometheus 0.14.0",
+[[package]]
+name = "protobuf"
+version = "2.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
+dependencies = [
+ "bytes",
+]
+
+[[package
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `464ccc3a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ecabaf27` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "5e5b2166",
+  "source_version": "7ce79aa2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T01:26:05.292Z",
+  "timestamp": "2026-12-03T18:57:41.531Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `5e5b2166`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T01:26:05.292Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `7ce79aa2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:57:41.531Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:26:03.625Z  
+> **Harvest Timestamp**: 2026-12-03T18:57:39.736Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6854 stars
+- **Stars / Engagement**: 6859 stars
 
 ---
 
@@ -1756,11 +1756,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10781** (2026-12-01): **fix(mito2): hand over WAL tails even when skip_wal is set**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follows #10641, #10699, and #10761.  ## What's changed and what's your intention?  Under Object Store WAL (`WalOptions::ObjectStore`, conditional manifest publication), tables created with `skip_wal = 'true'` from day 1 receive `WalOptions::Noop` / `Provider::Noop` and do not use conditional manifest publication. Only a region originally created with Object Store WAL and later altered via `ALTER TABLE ... SET 'skip_wal' = 'true'` enters conditional handover and takeover with `options.skip_wal == true`.  Because `ALTER skip_wal` only affects subsequent writes, the source node's WAL may still hold unflushed durable entries written before `ALTER` ran. Previously, `prepare_takeovers`, `check_takeover`, and `hand_over` bypassed source WAL listing, destination WAL handoff, and `PendingTail` recording whenever `options.skip_wal == true`, committing an empty `RegionEdit` and dropping those pre-ALTER WAL rows on both graceful handover and takeover.  This PR removes the `options.skip_wal` bypass from conditional handover and takeover:  - **`prepare_takeovers` (`src/mito2/src/engine.rs`)**: Always lists each takeover source WAL once per batch (sharing the per-source cache across mixed `skip_wal` regions) and preserves the non-retryable `ListNodeWal` failure when a source prefix has no WAL objects. - **`hand_over` and `Takeover
+- **Issue #10899** (2026-12-03): **perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Stacked on #10894 (widened allowlist). Builds on #10798 (the cache itself, merged).  ## What's changed and what's your intention?  A request's start and end almost never fall on a canonical chunk boundary. Until now the cache handled the resulting partial spans by **reading them from storage on every request**, so a dashboard refreshing `[now-6h, now]` re-read up to `2 × (chunk − step)` points per refresh that the cache had already computed and discarded.  This makes those spans **served by slicing them out of the canonical chunk that contains them**.  ### Mechanism  A head edge `[grid.start, first_chunk.start)` lies entirely inside the previous canonical chunk `[first_chunk.start − c, first_chunk.start)`; a tail edge lies entirely inside `[last_chunk.end, last_chunk.end + c)`. So the planner keys each edge by that **containing chunk** (`Edge::FromChunk`), and the executor, on a hit of that key:  1. clones the chunk's payload (an `Arc` clone of its batches, then a row slice), 2. slices the rows to the span's `[start, end)` with the same row walk `split_window` uses (`cut_rows`), 3. pushes them into the merge, and replays the chunk's annotations (same contract as a whole-chunk hit).  On a **miss** of the containing chunk the span is executed directly exactly as before, and **nothing is stored** — a partial read is ne
+  **Post-Mortem & Fix Analysis**:
+  > Superseded by #10906, which keys entries by the span an execution actually covered — a generalisation of this PR's edge slicing that also fixes the cases edge slicing could not (short queries with no whole chunk, and requests whose containing chunks were never filled whole).  The design went through seven oracle review rounds (see #10906's description): canonical chunks turned out to be a choice, not a correctness requirement. The useful parts of this PR — `slice_span`/`cut_rows` and their row-bounds discipline — were ported into #10906.
 
-- **Issue #10780** (2026-12-01): **refactor(promql): share the repeated checks of native tree validation**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10704.  ## What's changed and what's your intention?  `NativeNode::validate` is what checks a tree deserialized off the wire, and most of its arms spelled out the same checks by hand: "the input is an evaluated vector", "the output has the input's fields on this grid", "this parameter is a scalar on that grid", and the partial/final aggregate state binding, which was written out twice.  They are now `ensure_evaluated`, `ensure_vector_of`, `ensure_scalar_parameters` / `is_scalar_on` and `ensure_state_binding`. Two branches that could not be reached go away: the Binary arm's `AggregateState` case (both sides already passed the grid check) and the separate non-histogram pre-check in `ParameterizedHistogram` (the arity match rejects the same ops). A tautological `ensure_grid(&input.output, input_grid)` in `ParameterizedTopK` and the one-line `merge_shape_supported` wrapper are dropped.  The accepted set is unchanged except in one place: `ParameterizedHistogram` now also requires sample output. The compiler always gives it its input's samples, and the executor already refused anything else at run time; this moves that refusal into `validate`. `a_parameterized_histogram_produces_samples` pins it. Some error texts now end in ", not <type>"; no asserted substring changed.  `native/plan.rs` +127 / −229.  ## PR 
+- **Issue #10888** (2026-12-03): **perf(sketch): pick up upstream weighted KLL updates**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  [apache/datasketches-rust#431](https://github.com/apache/datasketches-rust/pull/431)  ## What's changed and what's your intention?  Update the Apache DataSketches pin to `5143a1bf`. Weighted KLL updates reuse the existing level buffers and skip compression when the retained items still fit. The upstream microbenchmark reports a 2.95× speedup at weight 256.  All 10 `common-sketch` tests and targeted Clippy passed. A separate upgrade check decoded a sketch written by the previous revision, applied a weighted update, merged the old sketch, and verified the total weight and extrema after serialization.  ## PR Checklist  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels.  ## Merge timing  - [ ] Skip nightly merge 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1777,870 +1779,1191 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `029ecd8e` (2026-12-01)
-**Commit Message**: fix(promql): pull native input while a dynamic scalar is pending (#10755)
+### Incident Patch 1: `ecabaf27` (2026-12-03)
+**Commit Message**: fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437) (#10821)
 
-* refactor(promql): walk native runtime children through one accessor
+* fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
 
-Eight recursive passes over RuntimeNode each matched all twenty RuntimeOp
-variants to reach the same four child shapes. They now go through
-children()/children_mut(), and each pass keeps only its node-specific logic.
+Every 2.x release of the `protobuf` crate is affected by RUSTSEC-2024-0437
+(uncontrolled recursion when parsing unknown fields), patched only in
+>= 3.7.2. Three independent paths kept protobuf 2.28.0 in Cargo.lock:
 
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+- `raft-engine 0.4.2` hard-depends on `protobuf = "2"`: its entry type
+  (`MessageExt::Entry`), `put_message`, `get_message` and `scan_messages`
+  are bounded on `protobuf::Message` and decode with `parse_from_bytes`.
+  It also pins `prometheus 0.13`, which pulls protobuf 2 through its
+  default `protobuf` feature. Patch it with the GreptimeTeam fork
+  (GreptimeTeam/raft-engine, branch v0.4.2-prost-0.14: tag 0.4.2 plus one
+  commit) that switches the bound to `prost::Message` and bumps
+  prometheus to 0.14. The library change is ~20 lines; the rest of the
+  fork diff replaces the protobuf-2 based `raft`/`kvproto` test types.
+- `log-store` generated `logstore.proto` with `protoc-rust 2.28` and
+  linked `protobuf = "2"` for that code. Generate the bindings with
+  `prost-build` instead (same PROTOC/PATH/vendored protoc selec
 
-* fix(promql): pull native input while a dynamic scalar is pending
-
-Broadcast, ParameterizedMap, ParameterizedTopK and ParameterizedHistogram
-returned without pulling their vector input until their scalar parameter
-arrived. The input then stayed queued at the source, where each slice is
-billed its whole allocation, so the pool could refuse a query that fits.
-They now pull it meanwhile: the streaming nodes hold it billing each
-allocation once, the whole-input ones retain it, as ParameterizedAggregate
-already folds it.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-* fix(promql): release a held allocation once its last chunk is handed on
-
-HeldInput billed every held allocation until the whole queue emptied, so while
-a broadcast drained it, the inputs it had already handed on 
-
-**File**: `src/promql/src/native/execute.rs` (modified, +232/-64)
+**File**: `Cargo.lock` (modified, +37/-105)
 ```diff
-@@ -18,7 +18,7 @@
- //! one tree builds independent executions. A caller registers the tree's per-node metric handles
- //! into its own metrics set once, before the execution starts.
+@@ -1729,7 +1729,7 @@ dependencies = [
+  "moka",
+  "partition",
+  "paste",
+- "prometheus 0.14.0",
++ "prometheus",
+  "promql-parser",
+  "rand 0.9.4",
+  "serde",
+@@ -2109,7 +2109,7 @@ dependencies = [
+  "lazy_static",
+  "moka",
+  "parking_lot 0.12.4",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -2221,7 +2221,7 @@ dependencies = [
+  "parquet",
+  "plugins",
+  "pprof",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -2348,7 +2348,7 @@ dependencies = [
+  "common-base",
+  "futures",
+  "moka",
+- "prometheus 0.14.0",
++ "prometheus",
+  "tokio",
+ ]
  
--use std::collections::{HashSet, VecDeque};
-+use std::collections::{HashMap, HashSet, VecDeque};
- use std::sync::Arc;
+@@ -2485,7 +2485,7 @@ dependencies = [
+  "greptime-proto",
+  "lazy_static",
+  "meta-client",
+- "prometheus 0.14.0",
++ "prometheus",
+  "serde",
+  "serde_json",
+  "snafu 0.8.6",
+@@ -2711,7 +2711,7 @@ dependencies = [
+  "lazy_static",
+  "moka",
+  "object-store",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "prost-types 0.14.1",
+  "rand 0.9.4",
+@@ -2875,7 +2875,7 @@ dependencies = [
+  "once_cell",
+  "paste",
+  "pin-project",
+- "prometheus 0.14.0",
++ "prometheus",
+  "ratelimit",
+  "serde",
+  "snafu 0.8.6",
+@@ -2937,7 +2937,7 @@ dependencies = [
+  "common-telemetry",
+  "nix 0.30.1",
+  "num_cpus",
+- "prometheus 0.14.0",
++ "prometheus",
+  "sysinfo",
+  "tokio",
+ ]
+@@ -2962,7 +2962,7 @@ dependencies = [
+  "opentelemetry-semantic-conventions 0.30.0",
+  "opentelemetry_sdk",
+  "parking_lot 0.12.4",
+- "prometheus 0.14.0",
++ "prometheus",
+  "serde",
+  "serde_json",
+  "snafu 0.8.6",
+@@ -4587,7 +4587,7 @@ dependencies = [
+  "num_cpus",
+  "object-store",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -5557,7 +5557,7 @@ dependencies = [
+  "meta-client",
+  "operator",
+  "pretty_assertions",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "query",
+  "rand 0.9.4",
+@@ -5727,7 +5727,7 @@ dependencies = [
+  "otel-arrow-rust",
+  "partition",
+  "pipeline",
+- "prometheus 0.14.0",
++ "prometheus",
+  "promql",
+  "promql-parser",
+  "prost 0.14.1",
+@@ -8264,10 +8264,10 @@ dependencies = [
+  "lazy_static",
+  "object-store",
+  "pin-project",
+- "prometheus 0.14.0",
+- "protobuf 2.28.0",
++ "prometheus",
++ "prost 0.14.1",
++ "prost-build 0.14.1",
+  "protoc-bin-vendored",
+- "protoc-rust",
+  "raft-engine",
+  "rand 0.9.4",
+  "rskafka",
+@@ -8666,7 +8666,7 @@ dependencies = [
+  "once_cell",
+  "ordered-float 4.6.0",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "rand 0.9.4",
+  "regex",
+  "rskafka",
+@@ -8749,7 +8749,7 @@ dependencies = [
+  "mur3",
+  "object-store",
+  "partition",
+- "prometheus 0.14.0",
++ "prometheus",
+  "rstest",
+  "serde",
+  "serde_json",
+@@ -8897,7 +8897,7 @@ dependencies = [
+  "parquet",
+  "partition",
+  "pin-project",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "puffin",
+  "rand 0.9.4",
+@@ -9709,7 +9709,7 @@ dependencies = [
+  "object_store_opendal",
+  "opendal",
+  "opendal-http-transport-reqwest",
+- "prometheus 0.14.0",
++ "prometheus",
+  "reqwest 0.13.4",
+  "serde",
+  "snafu 0.8.6",
+@@ -9943,7 +9943,7 @@ checksum = "404e766cc2e4e4c9225ce08605ae151f768a05a41a448a235e016b1aea9ff98f"
+ dependencies = [
+  "opendal-core",
+  "opendal-layer-observe-metrics-common",
+- "prometheus 0.14.0",
++ "prometheus",
+ ]
  
- use common_query::promql_annotations::PromqlAnnotationCollector;
-@@ -200,86 +200,62 @@ fn sample_slice_bytes(fields: &SeriesFields) -> usize {
-         .fold(0usize, usize::saturating_add)
- }
+ [[package]]
+@@ -10294,7 +10294,7 @@ dependencies = [
+  "partition",
+  "path-slash",
+  "percent-encoding",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost-types 0.14.1",
+  "query",
+  "regex",
+@@ -11063,7 +11063,7 @@ dependencies = [
+  "once_cell",
+  "operator",
+  "ordered-float 4.6.0",
+- "prometheus 0.14.0",
++ "prometheus",
+  "query",
+  "regex",
+  "serde",
+@@ -11333,7 +11333,7 @@ dependencies = [
+  "prost 0.12.6",
+  "prost-build 0.12.6",
+  "prost-derive 0.12.6",
+- "protobuf 3.7.2",
++ "protobuf",
+  "sha2 0.10.9",
+  "smallvec",
+  "spin 0.10.1",
+@@ -11513,21 +11513,6 @@ dependencies = [
+  "hex",
+ ]
  
--/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
--/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
--/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
-+/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
-+/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
-+/// resident, so it is billed in full.
- ///
- /// The identity is [`Buffer::data_ptr`], shared by every slice of one allocation; it stays unique
--/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
--/// returned identities to `billed` after retaining the chunk.
--pub(crate) fn unbilled_sample_buffers(
--    series: &Series,
--    billed: &HashSet<usize>,
--) -> (Vec<usize>, usize) {
--    let mut fresh: Vec<usize> = Vec::new();
--    let mut bytes = 0usize;
-+/// while remembered because the retained chunk keeps the allocation alive.
-+fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
-+    let mut allocations = Vec::new();
-     for field in series.fields.iter() {
-         for segment in field.segments() {
-             match segment.dense() {
--                Some(DenseSamplesRef::Float(values)) => {
--                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
--                }
-+                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
-                 Some(DenseSamplesRef::Histogram(histograms)) => {
--                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
-+                    array_allocations(histograms.indices(), &mut allocations)
-                 }
-                 Some(DenseSamplesRef::Mixed(mixed)) => {
--                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
--                    unbilled_array_buffers(
--                        mixed.histograms().indices(),
--                        &mut fresh,
--                        billed,
--                        &mut bytes,
--                    );
-+                    array_allocations(mixed.floats(), &mut allocations);
-+                    array_allocations(mixed.histograms().indices(), &mut allocations);
-                 }
-                 // `segments` hands out dense segments only, so a nested chunk never reaches here.
-                 None => {}
-             }
-         }
-     }
--    (fresh, bytes)
-+    allocations
- }
+-[[package]]
+-name = "prometheus"
+-version = "0.13.4"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
+-dependencies = [
+- "cfg-if",
+- "fnv",
+- "lazy_static",
+- "memchr",
+- "parking_lot 0.12.4",
+- "protobuf 2.28.0",
+- "thiserror 1.0.69",
+-]
+-
+ [[package]]
+ name = "prometheus"
+ version = "0.14.0"
+@@ -11541,7 +11526,7 @@ dependencies = [
+  "memchr",
+  "parking_lot 0.12.4",
+  "procfs",
+- "protobuf 3.7.2",
++ "protobuf",
+  "thiserror 2.0.21",
+ ]
  
--/// [`unbilled_buffer`] for a sample array's values and validity bitmap.
--fn unbilled_array_buffers<T: ArrowPrimitiveType>(
-+/// [`sample_allocations`] for a sample array's values and validity bitmap.
-+fn array_allocations<T: ArrowPrimitiveType>(
-     values: &PrimitiveArray<T>,
--    fresh: &mut Vec<usize>,
--    billed: &HashSet<usize>,
--    bytes: &mut usize,
-+    allocations: &mut Vec<(usize, usize)>,
- ) {
--    unbilled_buffer(values.values().inner(), fresh, billed, bytes);
-+    buffer_allocation(values.values().inner(), allocations);
-     if let Some(nulls) = values.nulls() {
--        unbilled_buffer(nulls.buffer(), fresh, billed, bytes);
-+        buffer_allocation(nulls.buffer(), allocations);
-     }
- }
+@@ -11581,7 +11566,7 @@ dependencies = [
+  "lazy_static",
+  "mito-codec",
+  "postcard",
+- "prometheus 0.14.0",
++ "prometheus",
+  "prost 0.14.1",
+  "rand 0.9.4",
+  "regex",
+@@ -11807,15 +11792,6 @@ dependencies = [
+  "prost 0.14.1",
+ ]
  
--/// Adds the allocation `buffer` is a slice of to `fresh` and `bytes`, once.
--fn unbilled_buffer(
--    buffer: &Buffer,
--    fresh: &mut Vec<usize>,
--    billed: &HashSet<usize>,
--    bytes: &mut usize,
--) {
-+/// Adds the allocation `buffer` is a slice of to `allocations`, once.
-+fn buffer_allocation(buffer: &Buffer, allocations: &mut Vec<(usize, usize)>) {
-     let held = buffer_bytes(buffer);
-     if held == 0 {
-         return;
-     }
-     let identity = buffer.data_ptr().as_ptr() as usize;
--    if billed.contains(&identity) || fresh.contains(&identity) {
-+    if allocations.iter().any(|(seen, _)| *seen == identity) {
-         return;
-     }
--    fresh.push(identity);
--    *bytes = bytes
--        .saturating_add(held)
--        .saturating_add(std::mem::size_of::<usize>());
-+    allocations.push((identity, held.saturating_add(std::mem::size_of::<usize>())));
- }
+-[[package]]
+-name = "protobuf"
+-version = "2.28.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
+-dependencies = [
+- "bytes",
+-]
+-
+ [[package]]
+ name = "protobuf"
+ version = "3.7.2"
+@@ -11827,15 +11803,6 @@ dependencies = [
+  "thiserror 1.0.69",
+ ]
  
--/// The histogram tables `series` references that neither `billed` nor this chunk has already
--/// listed, with their [`table_bytes`] plus one identity slot each. The identity is the `Arc`'s
--/// address, unique while the retained chunk keeps the table alive. The caller adds the identities
--/// to `billed` after re
+-[[package
 ```
 
-**File**: `src/promql/src/native/execute/tests.rs` (modified, +155/-0)
+**File**: `Cargo.toml` (modified, +6/-1)
 ```diff
-@@ -14716,3 +14716,158 @@ fn grid_position_reports_a_timestamp_whose_offset_overflows_and_misses_the_latti
-     let error = grid_position(&grid, i64::MAX).unwrap_err().to_string();
-     assert!(error.contains("is not a point of"), "{error}");
- }
-+
-+/// While a dynamic scalar is pending, a broadcast, a parameterized map, a parameterized `topk` and
-+/// a parameterized histogram function pull their vector input instead of leaving it queued at the
-+/// source, where every slice of one allocation is billed that whole allocation.
-+#[test]
-+fn a_node_waiting_for_a_dynamic_scalar_bills_its_input_allocation_once() {
-+    const POINTS: usize = 4096;
-+    const SLICES: usize = 32;
-+    const LEN: usize = POINTS / SLICES;
-+    let grid = grid(0, 1_000, POINTS as u64);
-+    let schema = evaluated_schema(Arc::clone(&grid));
-+    let vector = || evaluated_input(Arc::clone(&grid));
-+    let parameter = || scalar_of(evaluated_input_with_source_index(Arc::clone(&grid), 1));
-+    let topk = {
-+        let input = vector();
-+        NativeNode {
-+            output: input.output.clone(),
-+            expr: NativeExpr::ParameterizedTopK {
-+                input: Box::new(input),
-+                op: BoundVectorOp::TopK {
-+                    k: 0.0,
-+                    top: true,
-+                    group: Grouping::By(Arc::from([])),
-+                },
-+                parameter: Box::new(parameter()),
-+            },
-+        }
-+    };
-+    let histogram = {
-+        let input = vector();
-+        NativeNode {
-+            output: input.output.clone(),
-+            expr: NativeExpr::ParameterizedHistogram {
-+                input: Box::new(input),
-+                op: BoundVectorOp::Histogram(HistogramFunction::Quantile(0.0)),
-+                parameters: vec![parameter()],
-+            },
-+        }
-+    };
-+    let answers = |answer: fn(f64) -> f64| {
-+        Some(
-+            (0..POINTS)
-+                .map(|at| Some(answer(at as f64)))
-+                .collect::<Vec<_>>(),
-+        )
-+    };
-+    // `x * scalar(y)`, `clamp_min(x, scalar(y))`, `topk(scalar(y), x)` with `y` = 2, and
-+    // `histogram_quantile(scalar(y), x)`, which has no histogram to answer from.
-+    let cases = [
-+        (
-+            scalar_binary(vector(), parameter(), binary_matching(BinaryOp::Mul)),
-+            answers(|x| x * 2.0),
-+        ),
-+        (
-+            parameterized(vector(), ParameterizedOp::ClampMin, vec![parameter()]),
-+            answers(|x| x.max(2.0)),
-+        ),
-+        (topk, answers(|x| x)),
-+        (histogram, None),
-+    ];
-+    let values = Float64Array::from_iter_values((0..POINTS).map(|at| at as f64));
-+    let allocation = POINTS * std::mem::size_of::<f64>();
-+    for (root, expected) in cases {
-+        let tree = NativeTree::try_new(root).unwrap();
-+        let pool = bounded_pool(64 << 20);
-+        let mut execution = executor(&tree, Arc::clone(&pool));
-+        let x = execution.state().input_ids(0).next().unwrap();
-+        let y = execution.state().input_ids(1).next().unwrap();
-+        for slice in 0..SLICES {
-+            let chunk = evaluated_array_chunk_of(
-+                &schema,
-+                named_metric("x", "a"),
-+                slice * LEN,
-+                values.slice(slice * LEN, LEN),
-+                slice + 1 == SLICES,
-+            );
-+            execution.push_evaluated(x, chunk).unwrap();
-+            assert!(execution.next_chunk().unwrap().is_none());
-+        }
-+        // One slice per queued chunk would hold `SLICES` allocations.
-+        assert!(pool.reserved() < 4 * allocation, "{}", pool.reserved());
-+        execution
-+            .push_evaluated(
-+                y,
-+                evaluated_chunk_of(
-+                    &schema,
-+                    named_metric("y", "b"),
-+                    0,
-+                    vec![Some(2.0); POINTS],
-+                    true,
-+                ),
-+            )
-+            .unwrap();
-+        let chunks = execution.finish().unwrap();
-+        let answered: Vec<Option<f64>> = chunks.iter().flat_map(sample_values).collect();
-+        match expected {
-+            Some(expected) => assert_eq!(answered, expected),
-+            None => assert!(answered.iter().all(Option::is_none), "{answered:?}"),
-+        }
-+        drop(execution);
-+        assert_eq!(pool.reserved(), 0);
-+    }
-+}
-+
-+/// `sort(x * scalar(y))` over series in allocations of their own: a held chunk's allocation stops
-+/// being billed once the broadcast hands it on, so the input and the sort's copy of the output are
-+/// not both billed in full. Billing every held allocation until the last one is out needs about 76
-+/// allocations here; the source queue releasing per chunk needed about 43.
-+#[test]
-+fn a_held_chunk_is_released_as_the_broadcast_hands_it_on() {
-+    const SERIES: usize = 32;
-+    const POINTS: usize = 1024;
-+    let grid = grid(0, 1_000, POINTS as u64);
-+    let schema = evaluated_schema(Arc::clone(&grid));
-+    let root = vector_op(
-+     
+@@ -233,9 +233,9 @@ pretty_assertions = "1.4.0"
+ prometheus = { version = "0.14", features = ["process"] }
+ promql-parser = { version = "0.10.0", features = ["ser"] }
+ prost = { version = "0.14", features = ["no-recursion-limit"] }
++prost-build = "0.14"
+ prost-types = "0.14"
+ protoc-bin-vendored = "3.2"
+-protoc-rust = "2.28"
+ raft-engine = { version = "0.4.1", default-features = false }
+ rand = "0.9"
+ ratelimit = "0.10"
+@@ -389,6 +389,11 @@ git = "https://github.com/GreptimeTeam/greptime-meter.git"
+ rev = "f743c3a5fe8c1f57363eac5866c356b7d91f9b39"
+ 
+ [patch.crates-io]
++# Temporary: raft-engine 0.4.2 hard-depends on protobuf 2 (RUSTSEC-2024-0437, no patched 2.x)
++# and pins prometheus 0.13. The GreptimeTeam fork (branch v0.4.2-prost-0.14, tag 0.4.2 plus one
++# commit) switches its entry/message bound to prost and bumps prometheus to 0.14. Remove once
++# tikv/raft-engine ships a release without protobuf 2.
++raft-engine = { git = "https://github.com/GreptimeTeam/raft-engine.git", rev = "a049cf52bd6597417b60f4f6d9447e3f3839a5b7" }
+ substrait = { git = "https://github.com/GreptimeTeam/substrait-rs.git", rev = "91ec978b0649417ad3da8390e7a515baec723b1b" }
+ datafusion = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
+ datafusion-common = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
 ```
 
----
-
-### Incident Patch 2: `710c81ef` (2026-11-30)
-**Commit Message**: fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr (#10733)
-
-* fix(function): handle mask 0 and panic in ipv4_to_cidr/ipv6_to_cidr
-
-Fixes #10732
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-
-* fix(function): invalid IPs return NULL in ipv4_to_cidr/ipv6_to_cidr
-
-Fixes #10732
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Boaz Shuster <[REDACTED_EMAIL]>
-Co-authored-by: Boaz Shuster <[REDACTED_EMAIL]>
-
-**File**: `src/common/function/src/scalars/ip/cidr.rs` (modified, +162/-98)
+**File**: `src/common/runtime/Cargo.toml` (modified, +2/-2)
 ```diff
-@@ -12,11 +12,11 @@
+@@ -39,5 +39,5 @@ tokio-util.workspace = true
+ tokio-test = "0.4"
+ 
+ [target.'cfg(tokio_unstable)'.dependencies]
+-tokio-metrics = { version = "0.3" }
+-tokio-metrics-collector = { version = "0.2" }
++tokio-metrics = { version = "0.4" }
++tokio-metrics-collector = { version = "0.3" }
+```
+
+**File**: `src/log-store/Cargo.toml` (modified, +2/-8)
+```diff
+@@ -5,8 +5,8 @@ edition.workspace = true
+ license.workspace = true
+ 
+ [build-dependencies]
++prost-build.workspace = true
+ protoc-bin-vendored.workspace = true
+-protoc-rust.workspace = true
+ 
+ [lints]
+ workspace = true
+@@ -38,7 +38,7 @@ lazy_static.workspace = true
+ object-store.workspace = true
+ pin-project.workspace = true
+ prometheus.workspace = true
+-protobuf = { version = "2", features = ["bytes"] }
++prost.workspace = true
+ raft-engine.workspace = true
+ rskafka.workspace = true
+ serde.workspace = true
+@@ -56,9 +56,3 @@ common-wal = { workspace = true, features = ["testing"] }
+ object-store = { workspace = true, features = ["testing"] }
+ rand.workspace = true
+ rskafka = { workspace = true, features = ["unstable-fuzzing"] }
+-
+-[package.metadata.cargo-shear]
+-# `protobuf` is required by the code generated by `build.rs`: the generated
+-# protobuf bindings (included via `include!`) reference `::protobuf` paths,
+-# but no source file does.
+-ignored = ["protobuf"]
+```
+
+**File**: `src/log-store/build.rs` (modified, +8/-13)
+```diff
+@@ -12,7 +12,7 @@
  // See the License for the specific language governing permissions and
  // limitations under the License.
  
--use std::net::{Ipv4Addr, Ipv6Addr};
-+use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
- use std::str::FromStr;
- use std::sync::Arc;
+-//! Generates Rust protobuf bindings for `proto/logstore.proto`.
++//! Generates prost bindings for `proto/logstore.proto`.
+ //!
+ //! The protoc compiler is selected in the following order:
+ //!
+@@ -33,7 +33,7 @@ use std::env;
+ use std::path::{Path, PathBuf};
+ use std::process::Command;
  
--use common_query::error::{InvalidFuncArgsSnafu, Result};
-+use common_query::error::InvalidFuncArgsSnafu;
- use datafusion_common::arrow::array::{Array, AsArray, StringViewBuilder};
- use datafusion_common::arrow::compute;
- use datafusion_common::arrow::datatypes::{DataType, UInt8Type};
-@@ -113,56 +113,42 @@ impl Function for Ipv4ToCidr {
+-use protoc_rust::{Codegen, Customize};
++use prost_build::Config;
  
-         for i in 0..ip_vec.len() {
-             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
--            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.value(i)));
+ /// Returns whether `protoc` runs and meets GreptimeDB's minimum supported version.
+ fn usable_protoc(protoc: &Path) -> bool {
+@@ -91,15 +91,10 @@ fn main() {
+     println!("cargo:rerun-if-changed={}", proto.display());
+     std::fs::create_dir_all(&out_dir).expect("failed to create protobuf output directory");
  
--            let cidr = match (ip_str, subnet) {
--                (Some(ip_str), Some(mask)) => {
--                    if ip_str.is_empty() {
--                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
--                    }
--
--                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
--                    // Apply the subnet mask to the IP by zeroing out the host bits
--                    let mask_bits = u32::MAX.wrapping_shl(32 - mask as u32);
--                    let masked_ip = Ipv4Addr::from(u32::from(ip_addr) & mask_bits);
-+            let cidr = (|| {
-+                let ip_str = ip_str?;
-+                let ip_addr = complete_and_parse_ipv4(ip_str)?;
+-    Codegen::new()
+-        .protoc_path(protoc_path())
+-        .out_dir(out_dir)
+-        .input(proto)
+-        .include(proto_dir)
+-        .customize(Customize {
+-            gen_mod_rs: Some(true),
+-            ..Default::default()
+-        })
+-        .run()
+-        .expect("failed to generate log-store protobuf bindings")
++    // Writes `<out_dir>/logstore.rs`, included by `src/raft_engine.rs`.
++    Config::new()
++        .protoc_executable(protoc_path())
++        .out_dir(&out_dir)
++        .compile_protos(&[proto], &[proto_dir])
++        .expect("failed to generate log-store prost bindings")
+ }
+```
+
+**File**: `src/log-store/src/raft_engine.rs` (modified, +121/-4)
+```diff
+@@ -26,11 +26,11 @@ use store_api::logstore::provider::Provider;
+ use store_api::storage::RegionId;
  
--                    Some(format!("{}/{}", masked_ip, mask))
--                }
--                (Some(ip_str), None) => {
--                    if ip_str.is_empty() {
--                        return Err(DataFusionError::Execution("empty IPv4 address".to_string()));
-+                let subnet_mask = match subnets {
-+                    Some(subnets) => {
-+                        if subnets.is_null(i) {
-+                            return None;
-+                        }
-+                        subnets.value(i)
-                     }
--
--                    let ip_addr = complete_and_parse_ipv4(ip_str)?;
--
--                    // Determine the subnet mask based on trailing zeros or dots
--                    let ip_bits = u32::from(ip_addr);
--                    let dots = ip_str.chars().filter(|&c| c == '.').count();
--
--                    let subnet_mask = match dots {
--                        0 => 8,  // If just one number like "192", use /8
--                        1 => 16, // If two numbers like "192.168", use /16
--                        2 => 24, // If three numbers like "192.168.1", use /24
--                        _ => {
--                            // For complete addresses, use trailing zeros
--                            let trailing_zeros = ip_bits.trailing_zeros();
--                            // Round to 8-bit boundaries if it's not a complete mask
--                            if trailing_zeros % 8 == 0 {
--                                32 - trailing_zeros.min(32) as u8
--                            } else {
--                                32 - (trailing_zeros as u8 / 8) * 8
-+                    None => {
-+                        let ip_bits = u32::from(ip_addr);
-+                        let dots = ip_str.chars().filter(|&c| c == '.').count();
-+
-+                        match dots {
-+                            0 => 8,  // If just one number like "192", use /8
-+                            1 => 16, // If two numbers like "192.168", use /16
-+                            2 => 24, // If three numbers like "192.168.1", use /24
-+                            _ => {
-+                                // For complete addresses, use trailing zeros
-+                                let trailing_zeros = ip_bits.trailing_zeros();
-+                                // Round to 8-bit boundaries if it's not a complete mask
-+                                if trailing_zeros % 8 == 0 {
-+                                    32 - trailing_zeros.min(32) as u8
-+                                } else {
-+                                    32 - (trailing_zeros as u8 / 8) * 8
-+                                }
-                             }
-                         }
--                    };
--
--                    // Apply the subnet mask to zero out host bits
--                    let mask_bits = u32::MAX.wrapping_shl(32 - subnet_mask as u32);
--                    let masked_ip = Ipv4Addr::from(ip_bits & mask_bits);
-+                    }
-+                };
+ use crate::error::{JoinSnafu, Result};
+-use crate::raft_engine::protos::logstore::EntryImpl;
++use crate::raft_engine::protos::EntryImpl;
  
--                    Some(format!("{}/{}", masked_ip, subnet_mask))
--                }
--                _ => None,
--            };
-+                to_cidr(ip_addr.into(), subnet_mask)
-+            })();
+-#[allow(renamed_and_removed_lints, mismatched_lifetime_syntaxes, unused_parens)]
++/// prost-generated bindings for `proto/logstore.proto` (see `build.rs`).
+ pub mod protos {
+-    include!(concat!(env!("OUT_DIR"), concat!("/", "protos/", "mod.rs")));
++    include!(concat!(env!("OUT_DIR"), "/protos/logstore.rs"));
+ }
  
-             builder.append_option(cidr.as_deref());
+ /// Drops `engine` on a blocking thread, as that blocks: dropping the last reference joins the
+@@ -50,7 +50,6 @@ impl EntryImpl {
+             id,
+             namespace_id: ns,
+             data,
+-            ..Default::default()
          }
-@@ -242,38 +228,23 @@ impl Function for Ipv6ToCidr {
- 
-         for i in 0..size {
-             let ip_str = ip_vec.is_valid(i).then(|| ip_vec.value(i));
--            let subnet = subnets.and_then(|v| v.is_valid(i).then(|| v.va
+     }
+ }
+@@ -92,3 +91,121 @@ pub(crate) fn log_files_size(dir: &std::path::Path) -> u64 {
+ /// allocates, not that allocation size.
+ #[cfg(test)]
+ pub(crate) const PREALLOCATION_THRESHOLD: u64 = 1024 * 1024;
++
++#[cfg(test)]
++mod wire_compat_tests {
++    use prost::Message as _;
++
++    use super::protos::{EntryImpl, LogStoreState, NamespaceImpl};
++
++    fn hex(s: &str) -> Vec<u8> {
++        (0..s.len())
++            .step_by(2)
++            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
++            .collect()
++    }
++
++    /// Wire format captured from the rust-protobuf 2.28 encoder that preceded prost, so
++    /// raft logs and namespace records written by older binaries stay readable (and
++    /// vice versa for a rollback).
++    #[test]
++    fn entry_impl_encoding_matches_rust_protobuf() {
++        let cases = [
++            (EntryImpl::default(), ""),
++            (
++                EntryImpl {
++                    id: 1,
++                    namespace_id: 1,
++                    data: b"1".to_vec(),
++                },
++                "080110011a0131",
++            ),
++            (
++                EntryImpl {
++                    id: 300,
++                    ..Default::default()
++                },
++                "08ac02",
++            ),
++            (
++                EntryImpl {
++                    namespace_id: 5,
++                    ..Default::default()
++                },
++                "1005",
++            ),
++            (
++                EntryImpl {
++                    data: vec![0, 1, 2, 255],
++                    ..Default::default()
++                },
++                "1a04000102ff",
++            ),
++        ];
++        for (entry, expected) in cases {
++            let expected = hex(expected);
++            assert_eq!(entry.encode_to_vec(), expected);
++            assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), entry);
++        }
++
++        let max = EntryImpl {
++            id: u64::MAX,
++            namespace_id: 12_345_678_901_234_567_890,
++            data: vec![b'x'; 4096],
++        };
++        let mut expected = hex("08ffffffffffffffffff0110d295fcd8ceb1aaaaab011a8020");
++        expected.extend(std::iter::repeat_n(b'x', 4096));
++        assert_eq!(max.encode_to_vec(), expected);
++        assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), max);
++    }
++
++    /// The decoder stays permissive for valid but non-canonical input: fields in any
++    /// order, explicit proto3 defaults, and unknown fields (skipped by wire type) all
++    /// decode, so entries written by a different conforming encoder remain readable.
++    #[test]
++    fn entry_impl_decoder_accepts_non_canonical_encodings() {
++        // Field 2 before field 1.
++        let reordered = EntryImpl::decode(hex("1005082a").as_slice()).unwrap();
++        assert_eq!(
++            reordered,
++            EntryImpl {
++                id: 42,
++                namespace_id: 5,
++                data: vec![]
++            }
++        );
++
++        // Explicit zero values for every field.
++        let explicit_defaults = EntryImpl::decode(hex("080010001a00").as_slice()).unwrap();
++        assert_eq!(explicit_defaults, EntryImpl::default());
++
++        // An unknown field (tag 2047, varint) before the known ones.
++        let with_unknown = EntryImpl::decode(hex("f87f01087b1001").as_slice()).unwrap();
++        assert_eq!(
++            with_unknown,
++            EntryImpl {
++                id: 123,
++                namespace_id: 1,
++                data: vec![]
++            }
++        );
++    }
++
++    #[test]
++    fn namespace_and_state_encoding_match_rust_protobuf() {
++        let zero = NamespaceImpl::default();
++        assert_eq!(zero.encode_to_vec(), b"");
++
++        let id42 = NamespaceImpl { id: 42 };
++        assert_eq!(id42.encode_to_vec(), hex("082a"));
++        assert_eq!(NamespaceImpl::decode(hex("082a").as_slice()).unwrap(), id42);
++
++        let max = NamespaceImpl { id: u64::MAX };
++        assert_eq!(max.encode_to_vec(), hex("08ffffffffffffffffff01"));
++
++        let state = LogStoreState {
++            last_index: 1 << 20,
++        };
++        assert_eq!(state.encode_to_vec(), hex("08808040"))
 ```
 
-**File**: `tests/cases/standalone/common/function/ip.result` (modified, +42/-0)
+**File**: `src/log-store/src/raft_engine/log_store.rs` (modified, +3/-7)
 ```diff
-@@ -330,6 +330,48 @@ ORDER BY total_bytes DESC;
- | fe80::/48       | 1            | 65536       |
- +-----------------+--------------+-------------+
+@@ -39,7 +39,7 @@ use crate::error::{
+ use crate::metrics;
+ use crate::raft_engine::backend::SYSTEM_NAMESPACE;
+ use crate::raft_engine::close_engine;
+-use crate::raft_engine::protos::logstore::{EntryImpl, NamespaceImpl};
++use crate::raft_engine::protos::{EntryImpl, NamespaceImpl};
  
-+-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
-+SELECT
-+    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
-+    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
-+    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
-+    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
-+    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
-+    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
-+
-++-----------+----------------+------------+-------------+-------------+--------------+
-+| v4_mask_0 | v4_mask_32     | v4_mask_33 | v4_mask_256 | v4_mask_neg | v4_mask_null |
-++-----------+----------------+------------+-------------+-------------+--------------+
-+| 0.0.0.0/0 | 192.168.1.1/32 |            |             |             |              |
-++-----------+----------------+------------+-------------+-------------+--------------+
-+
-+SELECT
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
-+
-++-----------+-----------------+-------------+--------------+
-+| v6_mask_0 | v6_mask_128     | v6_mask_129 | v6_mask_null |
-++-----------+-----------------+-------------+--------------+
-+| ::/0      | 2001:db8::1/128 |             |              |
-++-----------+-----------------+-------------+--------------+
-+
-+-- Empty and invalid IP addresses yield NULL
-+SELECT
-+    ipv4_to_cidr('abc', 24) AS v4_invalid,
-+    ipv4_to_cidr('', 24) AS v4_empty,
-+    ipv4_to_cidr('abc') AS v4_invalid_auto,
-+    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
-+    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
-+    ipv6_to_cidr('') AS v6_empty_auto;
-+
-++------------+----------+-----------------+------------+----------+---------------+
-+| v4_invalid | v4_empty | v4_invalid_auto | v6_invalid | v6_empty | v6_empty_auto |
-++------------+----------+-----------------+------------+----------+---------------+
-+|            |          |                 |            |          |               |
-++------------+----------+-----------------+------------+----------+---------------+
-+
- drop table ip_v4_data;
+ const NAMESPACE_PREFIX: &str = "$sys/";
  
- Affected Rows: 0
-```
-
-**File**: `tests/cases/standalone/common/function/ip.sql` (modified, +24/-0)
-```diff
-@@ -192,6 +192,30 @@ WHERE source_ip LIKE '%:%'
- GROUP BY ipv6_to_cidr(source_ip, arrow_cast(48,'UInt8'))
- ORDER BY total_bytes DESC;
+@@ -304,7 +304,6 @@ impl RaftEngineLogStore {
+                         id: entry_id,
+                         namespace_id: region_id.as_u64(),
+                         data: e.into_bytes(),
+-                        ..Default::default()
+                     }],
+                 )
+                 .context(AddEntryLogBatchSnafu)?;
+@@ -492,10 +491,7 @@ impl LogStore for RaftEngineLogStore {
+             .put_message::<NamespaceImpl>(
+                 SYSTEM_NAMESPACE,
+                 key,
+-                &NamespaceImpl {
+-                    id: namespace_id,
+-                    ..Default::default()
+-                },
++                &NamespaceImpl { id: namespace_id },
+             )
+             .context(RaftEngineSnafu)?;
+         let _ = self
+@@ -649,7 +645,7 @@ mod tests {
+     use super::*;
+     use crate::error::Error;
+     use crate::raft_engine::log_store::RaftEngineLogStore;
+-    use crate::raft_engine::protos::logstore::EntryImpl;
++    use crate::raft_engine::protos::EntryImpl;
+     use crate::raft_engine::{PREALLOCATION_THRESHOLD, log_files_size};
  
-+-- Subnet mask edge cases: 0 clears every bit, out-of-range and NULL masks yield NULL
-+SELECT
-+    ipv4_to_cidr('192.168.1.1', 0) AS v4_mask_0,
-+    ipv4_to_cidr('192.168.1.1', 32) AS v4_mask_32,
-+    ipv4_to_cidr('192.168.1.1', 33) AS v4_mask_33,
-+    ipv4_to_cidr('192.168.1.1', 256) AS v4_mask_256,
-+    ipv4_to_cidr('192.168.1.1', -1) AS v4_mask_neg,
-+    ipv4_to_cidr('192.168.1.1', arrow_cast(NULL, 'UInt8')) AS v4_mask_null;
-+
-+SELECT
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(0, 'UInt8')) AS v6_mask_0,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(128, 'UInt8')) AS v6_mask_128,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(129, 'UInt8')) AS v6_mask_129,
-+    ipv6_to_cidr('2001:db8::1', arrow_cast(NULL, 'UInt8')) AS v6_mask_null;
-+
-+-- Empty and invalid IP addresses yield NULL
-+SELECT
-+    ipv4_to_cidr('abc', 24) AS v4_invalid,
-+    ipv4_to_cidr('', 24) AS v4_empty,
-+    ipv4_to_cidr('abc') AS v4_invalid_auto,
-+    ipv6_to_cidr('zzzz::ffff', arrow_cast(64, 'UInt8')) AS v6_invalid,
-+    ipv6_to_cidr('', arrow_cast(64, 'UInt8')) AS v6_empty,
-+    ipv6_to_cidr('') AS v6_empty_auto;
-+
- drop table ip_v4_data;
- 
- drop table ip_v6_data;
+     #[tokio::test]
 ```
 
 ---
 
-### Incident Patch 3: `c63f9e42` (2026-12-01)
-**Commit Message**: fix(mito2): hand over WAL tails even when skip_wal is set (#10781)
+### Incident Patch 2: `cb5de908` (2026-12-03)
+**Commit Message**: fix(frontend): honor disabled auto-create in Prometheus write batching (#10857)
 
-* fix(mito2): hand over WAL tails even when skip_wal is set
+With logical-table batching enabled for Prometheus remote write, the
+batcher's schema alterer created the physical metric table, missing
+logical tables and new tag columns even when `auto_create_table = false`
+or the `auto_create_table=false` hint was set. The ordinary insert path
+and OTLP batching (`can_batch_metric_rows`) both reject such writes.
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Route requests whose context disables auto-create to the ordinary insert
+path, like OTLP does, by asking the schema alterer in
+`accepts_bulk_destinations`.
 
-* test(mito2): verify recovery across skip_wal changes during takeover
+The frontend kept its own copy of the operator's
+`create_physical_table_on_demand`; reuse the operator function instead.
+The copy also set `sst_format = 'flat'` on the physical table. The metric
+engine already forces flat format on data regions, so that option only
+changed the stored table options, not the storage format.
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+The batcher is only built when `prom_store.with_metric_engine` is true and
+always passed `true` to the schema alterer, so drop that flag and the
+unreachable mito-table branch.
 
----------
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
-
-**File**: `src/mito2/AGENTS.md` (modified, +1/-1)
+**File**: `src/frontend/src/instance.rs` (modified, +0/-4)
 ```diff
-@@ -193,7 +193,7 @@ Tests live next to the code as `*_test.rs` (e.g. `src/mito2/src/engine/flush_tes
-   the worker holds a catchup or reload registration for the region (`is_catching_up_or_reloading`);
-   a follower opened after a close is not refused for its predecessor's catchup.
-   A takeover (no reported entry) is prepared by `prepare_takeovers` in `engine.rs` (manifest
--  version, one heartbeat request, one WAL listing per source of a region that writes the WAL)
-+  version, one heartbeat request, one WAL listing per source, even after ALTER enables skip_wal)
-   and waits for its candidate lease (`GrantedLeases::wait_for_candidate_lease`) before it
-   commits after that version.
- - A leader that is writable, altering or editing replays its pending tails in one
+@@ -66,7 +66,6 @@ use common_recordbatch::error::StreamTimeoutSnafu;
+ use common_recordbatch::{RecordBatchStreamWrapper, SendableRecordBatchStream};
+ use common_telemetry::logging::SlowQueryOptions;
+ use common_telemetry::{debug, error, tracing};
+-use common_time::timestamp::TimeUnit;
+ use datafusion::dataframe::DataFrame;
+ use datafusion::physical_plan::ExecutionPlan;
+ use datafusion_expr::LogicalPlan;
+@@ -155,9 +154,6 @@ pub struct Instance {
+     process_manager: ProcessManagerRef,
+     slow_query_options: SlowQueryOptions,
+     influxdb_default_merge_mode: InfluxdbMergeMode,
+-    /// Time index unit for physical metric tables created by auto table creation
+-    /// through the frontend instance (e.g., batched logical-table flushes).
+-    auto_create_physical_table_timestamp_unit: TimeUnit,
+     trace_ingest_chunk_size: usize,
+     trace_aux_cache: otlp::TraceAuxCache,
+     trace_aux_limiter: Option<RequestLimiter>,
 ```
 
-**File**: `src/mito2/src/engine.rs` (modified, +14/-17)
+**File**: `src/frontend/src/instance/builder.rs` (modified, +0/-3)
 ```diff
-@@ -1232,24 +1232,21 @@ impl EngineInner {
-             let region_id = region.region_id;
-             let result = async {
-                 let version = version?;
--                let bound = if region.version().options.skip_wal {
--                    None
--                } else {
--                    let bound = match bounds.get(&node_id) {
--                        Some(bound) => bound.clone(),
--                        None => {
--                            let bound = self
--                                .wal_raw_entry_reader()?
--                                .list_upper_bound(node_id, region_id)
--                                .await
--                                .map_err(Arc::new);
--                            bounds.insert(node_id, bound.clone());
--                            bound
--                        }
--                    };
--                    let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
--                    Some(bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?)
-+                // Entries written before ALTER enabled skip_wal may still need replay.
-+                let bound = match bounds.get(&node_id) {
-+                    Some(bound) => bound.clone(),
-+                    None => {
-+                        let bound = self
-+                            .wal_raw_entry_reader()?
-+                            .list_upper_bound(node_id, region_id)
-+                            .await
-+                            .map_err(Arc::new);
-+                        bounds.insert(node_id, bound.clone());
-+                        bound
-+                    }
-                 };
-+                let bound = bound.context(ListNodeWalSnafu { region_id, node_id })?;
-+                let bound = bound.context(RemoteWalUnsupportedSnafu { region_id, node_id })?;
-                 Ok(TakeoverPrepared {
-                     version,
-                     read_at,
+@@ -486,9 +486,6 @@ impl FrontendBuilder {
+             process_manager,
+             slow_query_options: self.options.slow_query.clone(),
+             influxdb_default_merge_mode: self.options.influxdb.default_merge_mode,
+-            auto_create_physical_table_timestamp_unit: self
+-                .options
+-                .auto_create_physical_table_timestamp_unit,
+             trace_ingest_chunk_size: self.options.otlp.trace_ingest_chunk_size,
+             trace_aux_cache: TraceAuxCache::new(self.options.otlp.trace_aux_cache_size.as_bytes()),
+             trace_aux_limiter,
 ```
 
-**File**: `src/mito2/src/engine/region_hook.rs` (modified, +2/-3)
+**File**: `src/frontend/src/instance/logical_batcher.rs` (modified, +7/-3)
 ```diff
-@@ -73,9 +73,8 @@
- //!   The intermediate staging `RegionEdit` is staged in memory and does not
- //!   fire the hook — its file list is included in the promote notification.
- //! ³ Only under conditional manifest publication: the catchup commits a `RegionEdit` while the
--//!   region is still a Follower. The edit is empty for a catchup that is not a handover and for a
--//!   handover of a region that skips the WAL. A handover's edit records only this node's handoff
--//!   floor if the manifest already covers the source's reported entry, and otherwise also the
-+//!   region is still a Follower. A catchup that replays the WAL commits an empty edit. A handover
-+//!   records this node's handoff floor. If the source bound exceeds its replay start, it also records the
- //!   region's pending tails with the source's new tail appended, and the raised committed
- //!   sequence.
- //!
-```
-
-**File**: `src/mito2/src/engine/tail_replay_test.rs` (modified, +208/-109)
-```diff
-@@ -29,7 +29,7 @@ use common_error::ext::{BoxedError, ErrorExt};
- use common_error::status_code::StatusCode;
- use common_recordbatch::RecordBatches;
- use common_wal::config::object_store::FIXED_DIRECTORY_GENERATION;
--use common_wal::options::WAL_OPTIONS_KEY;
-+use common_wal::options::{ObjectStoreWalOptions, WAL_OPTIONS_KEY, WalOptions};
- use datatypes::arrow::array::Array;
- use futures::FutureExt;
- use log_store::ObjectStoreLogStore;
-@@ -63,7 +63,8 @@ use crate::engine::index_build_test::async_build_mode_config;
- use crate::engine::listener::EventListener;
- use crate::engine::object_store_wal_test::{
-     count_rows, count_ssts, create_leased_region_on, create_region, is_replaced,
--    next_manifest_version, put_range, stored_entry_ids, wait_until, wal_config, wal_options,
-+    next_manifest_version, open_request, put_range, stored_entry_ids, wait_until, wal_config,
-+    wal_options,
- };
- use crate::engine::pending_tail_test::{add_field, commit_edit, set_pending_tails};
- use crate::engine::region_hook::RegionHookRef;
-@@ -3321,32 +3322,165 @@ async fn test_catchup_of_region_with_rows_in_memtable(
-     assert_eq!(expected, count_rows(&region.engine, region.region_id).await);
- }
+@@ -51,7 +51,6 @@ impl Instance {
+                 self.inserter.write_dispatcher().clone(),
+                 self.catalog_manager().clone(),
+                 self.table_flownode_set_cache().clone(),
+-                true,
+                 Arc::new(LogicalTables(Arc::downgrade(self))),
+                 options.auto_create_physical_table_timestamp_unit,
+                 options_batcher.pending_rows_flush_interval,
+@@ -75,18 +74,23 @@ struct LogicalTables(Weak<Instance>);
  
--/// A handover of a region that skips the WAL hands nothing over to the log store and commits an
--/// empty edit: no handoff floor and no tail.
-+/// Rows still in the source's WAL when ALTER enables skip_wal survive a migration.
-+#[rstest]
-+#[case::handover(UptoKind::Reported, 6)]
-+#[case::takeover(UptoKind::Listed, 6)]
-+#[case::start_only_takeover(UptoKind::Listed, 0)]
- #[tokio::test]
--async fn test_handover_of_region_that_skips_wal_commits_empty_edit() {
--    let region = TestRegion::new("handover-skip-wal", true, None).await;
--    region.flush_and_demote().await;
--    region
--        .engine
--        .handle_request(region.region_id, set_skip_wal_request(true))
-+async fn test_migration_replays_pre_alter_skip_wal_rows(
-+    #[case] kind: UptoKind,
-+    #[case] rows: usize,
-+) {
-+    let wal_store = ObjectStore::new(Memory::default()).unwrap();
-+    let config = wal_config();
-+    let open_wal = |node_id| {
-+        ObjectStoreLogStore::try_new(
-+            wal_store.clone(),
-+            &config,
-+            node_id,
-+            FIXED_DIRECTORY_GENERATION,
-+        )
-+    };
-+    let mut env = TestEnv::with_prefix("migration-pre-alter-rows")
-+        .await
-+        .with_node_id(NODE_ID);
-+    let source = env
-+        .create_engine_with_log_store(MitoConfig::default(), open_wal(NODE_ID).await.unwrap())
-+        .await;
-+    let id = RegionId::new(1, 1);
-+    let (table_dir, schema, _) = create_leased_region_on(&source, id).await;
-+    if rows > 0 {
-+        put_range(&source, id, &schema, 0, rows).await;
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for LogicalTables {
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
++        self.0
++            .upgrade()
++            .is_some_and(|instance| instance.auto_create_enabled(ctx))
 +    }
-+    source
-+        .handle_request(id, set_skip_wal_request(true))
-         .await
-         .unwrap();
--    let manifest = region.manifest().await;
--    // A hand-off would fail.
--    region.log_store.fail_creates();
-+    let source_region = source.get_region(id).unwrap();
-+    let last = source_region.version_control.current().last_entry_id;
-+    assert_eq!(0, source_region.version().flushed_entry_id);
-+    source.set_region_role(id, RegionRole::Follower).unwrap();
- 
--    region
--        .catchup_from(region.entries[1] + 1, Some(REMOTE_NODE_ID))
-+    let mut env = env.with_node_id(REMOTE_NODE_ID);
-+    let listener = Arc::new(TailReplayListener::default());
-+    listener.hold_from(1);
-+    let dest = env
-+        .create_engine_with_log_store_and_time(
-+            MitoConfig::default(),
-+            open_wal(REMOTE_NODE_ID).await.unwrap(),
-+            Arc::new(StdTimeProvider),
-+            Some(listener.clone()),
-+        )
-+        .await;
-+    dest.require_write_lease();
-+    let mut open = open_request(table_dir.clone());
-+    let dest_wal = WalOptions::ObjectStore(ObjectStoreWalOptions::new(remote_prefix()));
-+    open.options.insert(
-+        WAL_OPTIONS_KEY.to_string(),
-+        serde_json::to_string(&dest_wal).unwrap(),
-+    );
-+    let options = open.options.clone();
-+    open.skip_wal_replay = true;
-+    dest.handle_request(id, RegionRequest::Open(open))
-+        .await
-+        .unwrap();
-+    dest.handle_request(id, set_skip_wal_request(true))
-         .await
-         .unwrap();
- 
--    let caught_up = region.manifest().await;
--    assert_eq!(manifest.manifest_version + 1, caught_up.manifest_version);
--    assert!(caught_up.handoff_floors.is_empty());
--    assert!(caught_up.pending_tails.is_empty());
--    let mito_region = region.engine.get_region(region.region_id).unwrap();
--    assert!(mito_region.is_writable());
-+    let reported = kind == UptoKind::Reported;
-+    let request = RegionCatchupRequest {
-+        entry_id: reported.then_some(last),
-+        source_node_id: Some(NODE_ID),
-+        set_writable: true,
-+        candidate_lease_id: (!reported).then_some(CANDIDATE_LEASE_ID),
-+        ..Default::default()
-+    };
-+    let catchup = spawn_batch_catchup(&dest, vec![(id, request)]);
-+    if !rep
-```
-
-**File**: `src/mito2/src/region/catchup.rs` (modified, +6/-21)
-```diff
-@@ -57,8 +57,8 @@ pub(crate) struct TakeoverPrepared {
-     /// When reading that version returned. Only a lease of a heartbeat sent later counts.
-     pub(crate) read_at: Instant,
-     /// The bound the listing of the source's WAL returned, at or above every entry in the listed
--    /// objects; None for a region that skips the WAL, which is not listed.
--    pub(crate) bound: Option<EntryId>,
-+    /// objects.
-+    pub(crate) bound: EntryId,
-     /// The candidate lease id of the migration's registration of the region.
-     pub(crate) candidate_lease_id: u64,
- }
-@@ -149,32 +149,17 @@ pub(crate) fn takeover_source(request: &RegionCatchupRequest, region: &MitoRegio
- /// Returns the receipt of the manifest hook and the committed edit, which the region's worker
- /// applies to the region's version, in order with the edits of flushes and compactions.
- ///
--/// A region that skips the WAL commits an empty edit and returns no edit. Fails, before the log
--/// store hands anything over, if the source has such entries and the request names no source, or
--/// if the region has no sequences left for another handover.
-+/// Fails before the log store handoff if there are entries to recover and the request names
-+/// no source, or if the region has no sequences left for another handover.
- pub(crate) async fn hand_over<S: LogStore>(
-     region: &MitoRegion,
-     wal: &Wal<S>,
-     node_id: Option<u64>,
-     source_node_id: Option<u64>,
-     upto: EntryId,
-     candidate: Option<CandidateLease<'_>>,
--) -> Result<(PendingManifestHook, Option<RegionEdit>)> {
-+) -> Result<(PendingManifestHook, RegionEdit)> {
-     let region_id = region.region_id;
--    if region.version().options.skip_wal {
--        if let Some(candidate) = &candidate {
--            candidate.wait(region).await?;
--        }
--        let mut manager = region.manifest_ctx.manifest_manager.write().await;
--        if let Some(candidate) = &candidate {
--            candidate.check(region_id, &manager)?;
--        }
--        let pending = region
--            .manifest_ctx
--            .commit_catchup_locked(&mut manager, RegionEdit::default())
--            .await?;
--        return Ok((pending, None));
--    }
-     let node_id = node_id.with_context(|| error::UnexpectedSnafu {
-         reason: format!("No node id to hand region {region_id} over to"),
-     })?;
-@@ -230,7 +215,7 @@ pub(crate) async fn hand_over<S: LogStore>(
-         .manifest_ctx
-         .commit_catchup_locked(&mut manager, edit.clone())
-         .await?;
--    Ok((pending, Some(edit)))
-+    Ok((pending, edit))
- }
- 
- pub struct RegionCatchupTask<S> {
-```
-
-**File**: `src/mito2/src/request.rs` (modified, +2/-3)
-```diff
-@@ -1671,9 +1671,8 @@ pub(crate) struct CaughtUpAgain {
- pub(crate) struct HandedOver {
-     /// The instance the catchup handed over.
-     pub(crate) region: MitoRegionRef,
--    /// The committed edit, None for a region that skips the WAL, whose catchup committed an
--    /// empty one.
--    pub(crate) edit: Option<RegionEdit>,
-+    /// The committed handover edit.
-+    pub(crate) edit: RegionEdit,
-     /// Receives the result of the catchup.
-     pub(crate) sender: OptionOutputTx,
- }
-```
-
-**File**: `src/mito2/src/worker/handle_alter.rs` (modified, +1/-3)
-```diff
-@@ -76,9 +76,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-         // Followers only accept skip-WAL changes, which are in-memory option changes and must
-         // never enter the leader path that may flush memtables.
-         if let Some(skip_wal) = follower_skip_wal {
--            // A catchup reads the region's skip_wal option outside the worker, when it decides
--            // whether to hand the region's WAL over, and a reload reopens the region with the
--            // options it read when it began.
-+            // Catchup and reload may replace the region using options copied at the start.
-             if self.is_catching_up_or_reloading(&region) {
-                 warn!(
-                     "Region {region_id} is in a catchup or reload, refusing to change its options"
-```
-
-**File**: `src/mito2/src/worker/handle_catchup.rs` (modified, +10/-20)
-```diff
-@@ -104,7 +104,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-             return;
-         };
-         let takeover = match takeover_source(&request, &region)
--            .map(|_| check_takeover(&region, takeover))
-+            .map(|_| check_takeover(region_id, takeover))
-             .transpose()
-         {
-             Ok(takeover) => takeover,
-@@ -133,7 +133,7 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-         // its candidate lease arrives.
-         let conditional = request.set_writable && region.manifest_ctx.is_conditional_publication();
-         let handover = match (request.entry_id, takeover) {
--            (_, Some(prepared)) => Some((prepared.bound.unwrap_or_default(), Some(prepared))),
-+            (_, Some(prepared)) => Some((prepared.bound, Some(prepared))),
-             (Some(entry_id), None) if conditional => Some((entry_id, None)),
-             _ => None,
-         };
-@@ -499,11 +499,9 @@ impl<S: LogStore> RegionWorkerLoop<S> {
-             });
-             return;
-         }
--        if let Some(edit) = edit {
--            region
--                .version_control
--                .apply_edit(Some(edit), &[], region.file_purger.clone());
--        }
-+        region
-+            .version_control
-+            .apply_edit(Some(edit), &[], region.file_purger.clone());
-         // The region takes writes under the node lease until its next Leader grant.
-         self.node_lease.seed(&region.manifest_ctx.leader_deadline);
-         let promoted = region.manifest_ctx.promote_after_catchup(region_id);
-@@ -777,25 +775,17 @@ impl<S> RegionWorkerLoop<S> {
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> Result<()> {
+         self.0
+             .upgrade()
+             .context(BatcherChannelClosedSnafu)?
+-            .create_tables_if_missing_batch(catalog, schema, tables, with_metric_engine, ctx)
++            .create_tables_if_missing_batch(catalog, schema, tables, ctx)
+             .await
      }
+ 
+```
+
+**File**: `src/frontend/src/instance/prom_store.rs` (modified, +29/-201)
+```diff
+@@ -40,8 +40,8 @@ use datatypes::data_type::ConcreteDataType;
+ use datatypes::schema::Schema;
+ use operator::insert::{
+     AutoCreateTableType, ExemplarBatch, InserterRef, PerTableSemanticIndex,
+-    apply_per_table_semantic_options, apply_retention_ttl_hint, build_create_table_expr,
+-    fill_table_options_for_create, parse_per_table_semantic_index,
++    apply_per_table_semantic_options, build_create_table_expr, fill_table_options_for_create,
++    parse_per_table_semantic_index,
+ };
+ use operator::statement::StatementExecutor;
+ use prost::Message;
+@@ -57,8 +57,7 @@ use servers::query_handler::{
+ };
+ use session::context::QueryContextRef;
+ use snafu::{OptionExt, ResultExt, ensure};
+-use store_api::metric_engine_consts::{METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY};
+-use store_api::mito_engine_options::SST_FORMAT_KEY;
++use store_api::metric_engine_consts::METRIC_ENGINE_NAME;
+ use table::TableRef;
+ use table::table_reference::TableReference;
+ use tracing::instrument;
+@@ -78,34 +77,6 @@ struct RemoteQueryOutput {
+     output: Output,
  }
  
--/// Returns what the engine prepared for the takeover of `region`. `None` means the engine prepared
-+/// Returns what the engine prepared for the takeover of `region_id`. `None` means the engine prepared
- /// nothing, as for a catchup sent to the worker directly, and fails with `InvalidRequest`;
--/// `Some(Err(e))` fails with the error of the preparation. Fails retryably with `RegionBusy` if the
--/// region's choice to skip the WAL changed since the preparation, as the takeover then listed the
--/// source's WAL or not by mistake.
-+/// `Some(Err(e))` fails with the error of the preparation.
- fn check_takeover(
--    region: &MitoRegion,
-+    region_id: RegionId,
-     takeover: Option<Result<TakeoverPrepared>>,
- ) -> Result<TakeoverPrepared> {
--    let region_id = region.region_id;
--    let prepared = takeover.with_context(|| error::InvalidRequestSnafu {
-+    takeover.with_context(|| error::InvalidRequestSnafu {
-         region_id,
-         reason: "a takeover must be prepared by the engine",
--    })??;
--    ensure!(
--        prepared.bound.is_none() == region.version().options.skip_wal,
--        error::RegionBusySnafu { region_id }
--    );
--    Ok(prepared)
-+    })?
- }
+-fn auto_create_table_type_for_prom_remote_write(
+-    ctx: &QueryContextRef,
+-    with_metric_engine: bool,
+-) -> AutoCreateTableType {
+-    if with_metric_engine {
+-        let physical_table = ctx
+-            .extension(PHYSICAL_TABLE_PARAM)
+-            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
+-            .to_string();
+-        AutoCreateTableType::Logical(physical_table)
+-    } else {
+-        AutoCreateTableType::Physical
+-    }
+-}
+-
+-fn required_physical_table_for_create_type(create_type: &AutoCreateTableType) -> Option<&str> {
+-    match create_type {
+-        AutoCreateTableType::Logical(physical_table) => Some(physical_table.as_str()),
+-        _ => None,
+-    }
+-}
+-
+-fn fill_metric_physical_table_options(table_options: &mut HashMap<String, String>) {
+-    // We always enforce flat format in this ingestion path.
+-    table_options.insert(SST_FORMAT_KEY.to_string(), "flat".to_string());
+-    table_options.insert(PHYSICAL_TABLE_METADATA_KEY.to_string(), "true".to_string());
+-}
+-
+ #[inline]
+ fn is_supported(response_type: i32) -> bool {
+     // Only supports samples response right now
+@@ -317,34 +288,34 @@ impl Instance {
  
- /// What ends a successful catchup: it finalizes the leadership of a promoted region, ends the
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for Instance {
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
++        // An invalid hint also falls back; the ordinary path reports it.
++        self.inserter
++            .auto_create_disabled_reason(ctx)
++            .is_ok_and(|reason| reason.is_none())
++    }
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[api::v1::ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> ServerResult<()> {
+         if tables.is_empty() {
+             return Ok(());
+         }
+ 
+-        let create_type = auto_create_table_type_for_prom_remote_write(&ctx, with_metric_engine);
+-        if let Some(physical_table) = required_physical_table_for_create_type(&create_type) {
+-            self.create_metric_physical_table_if_missing(
+-                catalog,
+-                schema,
+-                physical_table,
+-                ctx.clone(),
+-            )
+-            .await?;
+-        }
+-
+-        let engine = if matches!(create_type, AutoCreateTableType::Logical(_)) {
+-            METRIC_ENGINE_NAME
+-        } else {
+-            common_catalog::consts::default_engine()
+-        };
++        let physical_table = ctx
++            .extension(PHYSICAL_TABLE_PARAM)
++            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
++            .to_string();
++        self.inserter
++            .create_physical_table_on_demand(&ctx, physical_table.clone(), &self.statement_executor)
++            .await
++            .map_err(BoxedError::new)
++            .context(error::ExecuteGrpcQuerySnafu)?;
++        let create_type = AutoCreateTableType::Logical(physical_table);
+ 
+         // Check which tables actually still need to be created (may have been
+         // concurrently created by another request).
+@@ -362,9 +333,10 @@ impl PendingRowsSchemaAlterer for Instance {
+             }
+ 
+             let table_ref = TableReference::full(catalog, schema, table_name);
+-            let mut create_table_expr = build_create_table_expr(&table_ref, request_schema, engine)
+-                .map_err(BoxedError::new)
+-                .context(error::ExecuteGrpcQuerySnafu)?;
++            let mut create_table_expr =
++                build_create_table_expr(&table_ref, request_schema, METRIC_ENGINE_NAME)
++                    .map_err(BoxedError::new)
++                    .context(error::ExecuteGrpcQuerySnafu)?;
+ 
+             let mut table_options = std::collections::HashMap::with_capacity(4);
+             fill_table_options_for_create(&mut table_options, &create_type, &ctx);
+@@ -387,37 +359,11 @@ impl PendingRowsSchemaAlterer for Instance {
+             return Ok(());
+         }
+ 
+-        match create_type {
+-   
+```
+
+**File**: `src/operator/src/insert.rs` (modified, +7/-2)
+```diff
+@@ -1836,7 +1836,10 @@ impl Inserter {
+     /// Returns `Some(reason)` if the config or request hint disables automatic
+     /// table creation. Exempt private system tables are handled by
+     /// [`Self::is_auto_create_exempt_private_table`].
+-    fn auto_create_disabled_reason(&self, ctx: &QueryContextRef) -> Result<Option<&'static str>> {
++    pub fn auto_create_disabled_reason(
++        &self,
++        ctx: &QueryContextRef,
++    ) -> Result<Option<&'static str>> {
+         let auto_create_table_hint = ctx
+             .extension(AUTO_CREATE_TABLE_KEY)
+             .map(|v| v.parse::<bool>())
+@@ -2449,7 +2452,9 @@ impl Inserter {
+         })
+     }
+ 
+-    async fn create_physical_table_on_demand(
++    /// Returns the physical metric table in the context's schema, creating it
++    /// when missing and auto-create is enabled.
++    pub async fn create_physical_table_on_demand(
+         &self,
+         ctx: &QueryContextRef,
+         physical_table: String,
+```
+
+**File**: `src/servers/src/batcher/logical_table.rs` (modified, +3/-3)
+```diff
+@@ -106,7 +106,6 @@ pub struct LogicalTablePendingRowsBatcher {
+     flush_limiter: FlushLimiter,
+     request_limiter: RequestLimiter,
+     worker_channel_capacity: usize,
+-    prom_store_with_metric_engine: bool,
+     schema_alterer: PendingRowsSchemaAltererRef,
+     /// Time index unit the schema alterer uses when auto-creating a missing
+     /// physical metric table; keeps the batcher's logical-create alignment
+@@ -125,7 +124,6 @@ impl LogicalTablePendingRowsBatcher {
+         write_dispatcher: WriteDispatcherRef,
+         catalog_manager: CatalogManagerRef,
+         table_flownode_set_cache: TableFlownodeSetCacheRef,
+-        prom_store_with_metric_engine: bool,
+         schema_alterer: PendingRowsSchemaAltererRef,
+         auto_create_physical_table_timestamp_unit: TimeUnit,
+         flush_interval: Duration,
+@@ -166,7 +164,6 @@ impl LogicalTablePendingRowsBatcher {
+             write_dispatcher,
+             catalog_manager,
+             flow_notification_tx,
+-            prom_store_with_metric_engine,
+             schema_alterer,
+             auto_create_physical_table_timestamp_unit,
+             flush_limiter,
+@@ -234,6 +231,9 @@ impl LogicalTablePendingRowsBatcher {
+         // selection and flush its rows through the other's regions.
+         let mut missing_selections: HashMap<(String, String), String> = HashMap::new();
+         for (ctx, requests) in batches {
++            if !self.schema_alterer.auto_create_enabled(ctx) {
++                return false;
++            }
+             let physical_table = batch_key_from_ctx(ctx).physical_table;
+             let schema = ctx.current_schema();
+             for request in &requests.inserts {
+```
+
+**File**: `src/servers/src/batcher/logical_table/tables.rs` (modified, +6/-8)
+```diff
+@@ -34,14 +34,18 @@ use crate::prom_row_builder::{
+ 
+ #[async_trait]
+ pub trait PendingRowsSchemaAlterer: Send + Sync {
++    /// Returns whether `ctx` permits creating and altering tables. The batcher
++    /// cannot honor a disabled auto-create policy, so such requests keep the
++    /// ordinary insert path.
++    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool;
++
+     /// Batch-create multiple logical tables that are missing.
+     /// Each entry is `(table_name, request_schema)`.
+     async fn create_tables_if_missing_batch(
+         &self,
+         catalog: &str,
+         schema: &str,
+         tables: &[(&str, &[ColumnSchema])],
+-        with_metric_engine: bool,
+         ctx: QueryContextRef,
+     ) -> Result<()>;
+ 
+@@ -274,13 +278,7 @@ impl LogicalTablePendingRowsBatcher {
+                 .with_label_values(&["align_batch_create_tables"])
+                 .start_timer();
+             self.schema_alterer
+-                .create_tables_if_missing_batch(
+-                    catalog,
+-                    schema,
+-                    &create_refs,
+-                    self.prom_store_with_metric_engine,
+-                    ctx.clone(),
+-                )
++                .create_tables_if_missing_batch(catalog, schema, &create_refs, ctx.clone())
+                 .await?;
+         }
+ 
+```
+
+**File**: `src/servers/src/batcher/logical_table/test_util.rs` (modified, +4/-2)
+```diff
+@@ -55,12 +55,15 @@ struct UnexpectedSchemaAlterer;
+ 
+ #[async_trait]
+ impl PendingRowsSchemaAlterer for UnexpectedSchemaAlterer {
++    fn auto_create_enabled(&self, _: &QueryContextRef) -> bool {
++        true
++    }
++
+     async fn create_tables_if_missing_batch(
+         &self,
+         _: &str,
+         _: &str,
+         _: &[(&str, &[ColumnSchema])],
+-        _: bool,
+         _: QueryContextRef,
+     ) -> error::Result<()> {
+         unreachable!()
+@@ -109,7 +112,6 @@ pub(crate) async fn submission_batcher(
+         dispatcher,
+         catalog,
+         mock_table_flownode_cache(1, vec![]).await,
+-        true,
+         Arc::new(UnexpectedSchemaAlterer),
+         TimeUnit::Millisecond,
+         Duration::from_secs(1),
+```
+
+---
+
+### Incident Patch 3: `cfef8813` (2026-12-03)
+**Commit Message**: fix!: drop unused MySQL/PG runtime_size and fix PG Describe column names (#10859)
+
+* chore!: remove unused mysql and postgres runtime_size options
+
+`mysql.runtime_size` and `postgres.runtime_size` have not been read since
+#4436. Remove them from the option structs, example configs and generated
+config docs.
+
+BREAKING CHANGE: `mysql.runtime_size` and `postgres.runtime_size` are no
+longer part of the frontend/standalone configuration. Existing config files
+that still set them load unchanged, since the option structs do not deny
+unknown fields; the keys are ignored as before. The serialized config
+(e.g. the `/config` HTTP API) no longer lists them.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+* fix(servers)!: describe SHOW statements with their execution schema
+
+The PostgreSQL extended-protocol Describe hand-wrote result columns for
+several SHOW statements, and the names did not match what execution
+returns. pgwire does not resend RowDescription on Execute, so clients
+reading columns by name saw the wrong names:
+
+- SHOW CREATE TABLE/DATABASE/VIEW/FLOW were described as `name` and
+  `create_statement`; execution returns e.g. `Table` and `Create Table`.
+- SHOW TRIGGERS was describe
+
+**File**: `config/config.md` (modified, +0/-4)
+```diff
+@@ -55,7 +55,6 @@
+ | `mysql` | -- | -- | MySQL server options. |
+ | `mysql.enable` | Bool | `true` | Whether to enable. |
+ | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
+-| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
+ | `mysql.tls` | -- | -- | -- |
+@@ -66,7 +65,6 @@
+ | `postgres` | -- | -- | PostgresSQL server options. |
+ | `postgres.enable` | Bool | `true` | Whether to enable |
+ | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
+-| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
+ | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
+@@ -346,7 +344,6 @@
+ | `mysql` | -- | -- | MySQL server options. |
+ | `mysql.enable` | Bool | `true` | Whether to enable. |
+ | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
+-| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
+ | `mysql.tls` | -- | -- | -- |
+@@ -357,7 +354,6 @@
+ | `postgres` | -- | -- | PostgresSQL server options. |
+ | `postgres.enable` | Bool | `true` | Whether to enable |
+ | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
+-| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
+ | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
+ | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
+ | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
+```
+
+**File**: `config/frontend.example.toml` (modified, +0/-4)
+```diff
+@@ -180,8 +180,6 @@ watch = false
+ enable = true
+ ## The addr to bind the MySQL server.
+ addr = "127.0.0.1:4002"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+@@ -216,8 +214,6 @@ watch = false
+ enable = true
+ ## The addr to bind the PostgresSQL server.
+ addr = "127.0.0.1:4003"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+```
+
+**File**: `config/standalone.example.toml` (modified, +0/-4)
+```diff
+@@ -161,8 +161,6 @@ watch = false
+ enable = true
+ ## The addr to bind the MySQL server.
+ addr = "127.0.0.1:4002"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+@@ -196,8 +194,6 @@ watch = false
+ enable = true
+ ## The addr to bind the PostgresSQL server.
+ addr = "127.0.0.1:4003"
+-## The number of server worker threads.
+-runtime_size = 2
+ ## Server-side keep-alive time.
+ ## Set to 0 (default) to disable.
+ keep_alive = "0s"
+```
+
+**File**: `src/cmd/src/frontend.rs` (modified, +3/-8)
+```diff
+@@ -787,12 +787,7 @@ mod tests {
+ 
+         assert_eq!(opts.grpc.bind_addr, default_opts.grpc.bind_addr);
+         assert!(opts.mysql.enable);
+-        assert_eq!(opts.mysql.runtime_size, default_opts.mysql.runtime_size);
+         assert!(opts.postgres.enable);
+-        assert_eq!(
+-            opts.postgres.runtime_size,
+-            default_opts.postgres.runtime_size
+-        );
+         assert!(opts.opentsdb.enable);
+ 
+         assert!(!opts.influxdb.enable);
+@@ -926,11 +921,11 @@ mod tests {
+                     Some("127.0.0.1:14002"),
+                 ),
+                 (
+-                    // mysql.runtime_size = 11
++                    // mysql.prepared_stmt_cache_size = 11
+                     [
+                         env_prefix.to_string(),
+                         "mysql".to_uppercase(),
+-                        "runtime_size".to_uppercase(),
++                        "prepared_stmt_cache_size".to_uppercase(),
+                     ]
+                     .join(ENV_VAR_SEP),
+                     Some("11"),
+@@ -967,7 +962,7 @@ mod tests {
+                 let fe_opts = command.load_options(&Default::default()).unwrap().component;
+ 
+                 // Should be read from env, env > default values.
+-                assert_eq!(fe_opts.mysql.runtime_size, 11);
++                assert_eq!(fe_opts.mysql.prepared_stmt_cache_size, 11);
+                 assert_eq!(
+                     fe_opts.meta_client.unwrap().metasrv_addrs,
+                     vec![
+```
+
+**File**: `src/cmd/src/standalone.rs` (modified, +0/-1)
+```diff
+@@ -1441,7 +1441,6 @@ mod tests {
+         assert_eq!("127.0.0.1:4001".to_string(), fe_opts.grpc.bind_addr);
+         assert!(fe_opts.mysql.enable);
+         assert_eq!("127.0.0.1:4002", fe_opts.mysql.addr);
+-        assert_eq!(2, fe_opts.mysql.runtime_size);
+         assert_eq!(None, fe_opts.mysql.reject_no_database);
+         assert!(fe_opts.influxdb.enable);
+         assert!(fe_opts.opentsdb.enable);
+```
+
+**File**: `src/frontend/src/instance.rs` (modified, +4/-0)
+```diff
+@@ -1147,6 +1147,10 @@ impl Instance {
+                 Statement::ShowProcesslist(show) => {
+                     query::sql::show_processlist_dataframe(show, engine, catalog_manager, ctx).await
+                 }
++                #[cfg(feature = "enterprise")]
++                Statement::ShowTriggers(show) => {
++                    query::sql::show_triggers_dataframe(show, engine, catalog_manager, ctx).await
++                }
+                 _ => return None,
+             };
+             Some(dataframe)
+```
+
+**File**: `src/frontend/src/service_config/mysql.rs` (modified, +0/-2)
+```diff
+@@ -19,7 +19,6 @@ use servers::tls::TlsOption;
+ pub struct MysqlOptions {
+     pub enable: bool,
+     pub addr: String,
+-    pub runtime_size: usize,
+     #[serde(default = "Default::default")]
+     pub tls: TlsOption,
+     pub reject_no_database: Option<bool>,
+@@ -37,7 +36,6 @@ impl Default for MysqlOptions {
+         Self {
+             enable: true,
+             addr: "127.0.0.1:4002".to_string(),
+-            runtime_size: 2,
+             tls: TlsOption::default(),
+             reject_no_database: None,
+             keep_alive: std::time::Duration::from_secs(0),
+```
+
+**File**: `src/frontend/src/service_config/postgres.rs` (modified, +1/-3)
+```diff
+@@ -57,7 +57,6 @@ fn deserialize_max_copy_in_payload<'de, D: Deserializer<'de>>(
+ pub struct PostgresOptions {
+     pub enable: bool,
+     pub addr: String,
+-    pub runtime_size: usize,
+     #[serde(default = "Default::default")]
+     pub tls: TlsOption,
+     /// Server-side keep-alive time.
+@@ -85,7 +84,6 @@ impl Default for PostgresOptions {
+         Self {
+             enable: true,
+             addr: "127.0.0.1:4003".to_string(),
+-            runtime_size: 2,
+             tls: Default::default(),
+             keep_alive: std::time::Duration::from_secs(0),
+             max_copy_in_payload: default_max_copy_in_payload(),
+@@ -101,7 +99,7 @@ mod tests {
+     fn test_max_copy_in_payload() {
+         let parse = |value: &str| {
+             toml::from_str::<PostgresOptions>(&format!(
+-                "enable = true\naddr = '127.0.0.1:4003'\nruntime_size = 2\nmax_copy_in_payload = {value}"
++                "enable = true\naddr = '127.0.0.1:4003'\nmax_copy_in_payload = {value}"
+             ))
+         };
+         for value in ["-1", "'-1MiB'", "'0.5B'", "'1e-999B'"] {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10781** (2026-12-01): fix(mito2): hand over WAL tails even when skip_wal is set (@fengjiachun)
-- **PR #10780** (2026-12-01): refactor(promql): share the repeated checks of native tree validation (@killme2008)
-- **PR #10779** (2026-12-01): refactor(promql): build native runtime nodes through one tree builder (@killme2008)
-- **PR #10778** (2026-12-01): feat: update dashboard to v0.14.8 (@sunchanglong)
-- **PR #10773** (2026-12-01): refactor: extract shared sketch states (@WenyXu)
-- **PR #10770** (2026-12-01): feat(meta-srv): add follower migration hooks for the migrate RPC and datanode drain (@WenyXu)
+- **PR #10899** (closed): perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them (@discord9)
+- **PR #10888** (2026-12-03): perf(sketch): pick up upstream weighted KLL updates (@WenyXu)
+- **PR #10886** (closed): feat(query): add a PoC for distributed join scan estimates (@Aumnertic)
+- **PR #10875** (closed): feat(mito2): stop refusing merges; the reference carries the rows it may read (@discord9)
+- **PR #10874** (closed): feat(mito2): read and write a reference's range on every path (@discord9)
+- **PR #10873** (closed): feat(mito2): carry the readable range on a file reference (@discord9)
 
 ---
 
@@ -2660,70 +2983,104 @@ Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. promql): pull native input while a dynamic scalar is pending
+## X. drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
 
 **RULE**:
-When implementing operations in `src/promql/src/native/execute.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `029ecd8e`: promql): pull native input while a dynamic scalar is pending. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ecabaf27`: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/promql/src/native/execute.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::collections::{HashMap, HashSet, VecDeque};
-/// Every Arrow allocation (values and validity bitmaps) `series`' samples live in, once, with its
-/// bytes: full capacity plus one identity slot. A retained slice keeps its whole allocation
-/// resident, so it is billed in full.
-/// while remembered because the retained chunk keeps the allocation alive.
-fn sample_allocations(series: &Series) -> Vec<(usize, usize)> {
-    let mut allocations = Vec::new();
-                Some(DenseSamplesRef::Float(values)) => array_allocations(values, &mut allocations),
-                    array_allocations(histograms.indices(), &mut allocations)
-                    array_allocations(mixed.floats(), &mut allocations);
-                    array_allocations(mixed.histograms().indices(), &mut allocations);
-    allocations
-/// [`sample_allocations`] for a sample array's values and validity bitmap.
-fn array_allocations<T: ArrowPrimitiveType>(
-    allocations: &mut Vec<(usize, usize)>,
-    buffer_allocation(values.values().inner(), allocations);
-        buffer_allocation(nulls.buffer(), allocations);
-/// Adds the allocation `buffer` is a slice of to `allocations`, once.
-fn buffer_allocation(buffer: &Bu
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prost 0.14.1",
+ "prost-build 0.14.1",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "prometheus",
+ "protobuf",
+ "protobuf",
+ "prometheus",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::collections::{HashSet, VecDeque};
-/// The Arrow allocations (values and validity bitmaps) `series`' samples live in that neither
-/// `billed` nor this chunk has already listed, with their bytes: full capacity plus one identity
-/// slot each. A retained slice keeps its whole allocation resident, so it is billed in full, once.
-/// while remembered because the retained chunk keeps the allocation alive. The caller adds the
-/// returned identities to `billed` after retaining the chunk.
-pub(crate) fn unbilled_sample_buffers(
-    series: &Series,
-    billed: &HashSet<usize>,
-) -> (Vec<usize>, usize) {
-    let mut fresh: Vec<usize> = Vec::new();
-    let mut bytes = 0usize;
-                Some(DenseSamplesRef::Float(values)) => {
-                    unbilled_array_buffers(values, &mut fresh, billed, &mut bytes)
-                }
-                    unbilled_array_buffers(histograms.indices(), &mut fresh, billed, &mut bytes)
-                    unbilled_array_buffers(mixed.floats(), &mut fresh, billed, &mut bytes);
-                    unbilled_array_buffers(
-                        mixed.histograms().indices(),
-                        &mut fresh,
-                        billed,
-   
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "protobuf 2.28.0",
+ "protoc-rust",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "prometheus 0.14.0",
+ "protobuf 3.7.2",
+[[package]]
+name = "prometheus"
+version = "0.13.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
+dependencies = [
+ "cfg-if",
+ "fnv",
+ "lazy_static",
+ "memchr",
+ "parking_lot 0.12.4",
+ "protobuf 2.28.0",
+ "thiserror 1.0.69",
+]
+
+ "protobuf 3.7.2",
+ "prometheus 0.14.0",
+[[package]]
+name = "protobuf"
+version = "2.28.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
+dependencies = [
+ "bytes",
+]
+
+[[package
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `029ecd8e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ecabaf27` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

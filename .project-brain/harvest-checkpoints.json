@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T18:47:39.698Z",
+  "last_updated": "2026-12-03T18:57:41.239Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "ba9d565bd0d023839ad4a4ec34cf9a735c19dbcc2400e620fb558091233cc32d",
-      "verified_at": "2026-12-01T12:33:26.869Z",
+      "content_hash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
+      "verified_at": "2026-12-03T18:57:33.289Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:33:26.869Z"
+      "last_updated": "2026-12-03T18:57:33.289Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
-      "verified_at": "2026-12-01T13:50:43.431Z",
+      "content_hash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
+      "verified_at": "2026-12-03T18:57:25.959Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:50:43.431Z"
+      "last_updated": "2026-12-03T18:57:25.959Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
-      "verified_at": "2026-12-02T22:05:50.136Z",
+      "content_hash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
+      "verified_at": "2026-12-03T18:57:41.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T22:05:50.136Z"
+      "last_updated": "2026-12-03T18:57:41.238Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -15936,14 +15936,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf",
-      "content_hash": "838bfb4e0baf88cfa41563cc9826e8509514ab861efcb897b003469df6addaa6",
-      "verified_at": "2026-11-28T22:08:37.535Z",
+      "content_hash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
+      "verified_at": "2026-12-03T18:57:23.895Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T22:08:37.535Z"
+      "last_updated": "2026-12-03T18:57:23.895Z"
     },
     "Comfy-Org/Fibo-2.0": {
       "repository": "Comfy-Org/Fibo-2.0",

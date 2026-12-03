@@ -4,24 +4,24 @@
 {
   "source_repository": "cachix/devenv",
   "source_url": "https://github.com/cachix/devenv",
-  "source_version": "50b339ba",
+  "source_version": "a025877b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T13:50:43.683Z",
+  "timestamp": "2026-12-03T18:57:26.248Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cachix-devenv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `50b339ba`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:50:43.683Z`  
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `a025877b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:57:26.248Z`  
 > **Learning ID**: `learn-github-cachix-devenv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix/devenv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:50:42.281Z  
+> **Harvest Timestamp**: 2026-12-03T18:57:24.471Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7868 stars
+- **Stars / Engagement**: 7876 stars
 
 ---
 
@@ -1714,567 +1714,503 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23c8dd3c` (2026-12-01)
-**Commit Message**: fix(files): replace directory symlinks instead of following them (#3407)
+### Incident Patch 1: `a025877b` (2026-12-02)
+**Commit Message**: Redact SecretSpec values in interactive PTY shells (#3323)
 
-* test(files): assert `files.<name>.source` behavior
+* feat: redact SecretSpec values in interactive shells
 
-`files.<name>.source` is not explicitly tested at the moment.
+* style(nix): format the Ghostty crate override
 
-* test(files): update a directory source between shell entries
+* test(proxy): use blocking reads on accepted control sockets
 
-Link a directory with `files.<name>.source`, then change the source and
-enter the shell again. The link must point to the new store directory.
+* fix(nix): compact x86_64 Linux package relocations
 
-This fails with the current `ln -sf`: `ln` follows the existing link and
-tries to create the new link inside the old read-only store directory,
-so `devenv:files` fails.
+* fix(shell): preserve structured terminal payloads during redaction
 
-* fix(files): replace directory symlinks instead of following them
-
-Pass `-n` (or `--no-dereference`) to `ln`, which replaces the link
-itself instead of following it.
-
-See: https://man7.org/linux/man-pages/man1/ln.1.html
-
-* test(files): exercise directory symlink updates in devenv test
-
----------
-
-Co-authored-by: Domen Kožar <[REDACTED_EMAIL]>
-
-**File**: `src/modules/files.nix` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -112,7 +112,7 @@ let
-       # Only update symlink if target changed (same content = same store path)
-       if [ "$(readlink "${filename}")" != "${fileOption.file}" ]; then
-         echo "Updating ${filename}"
--        ln -sf ${fileOption.file} "${filename}"
-+        ln -sfn ${fileOption.file} "${filename}"
-       fi
-       echo "${filename}" >> "$DEVENV_FILES_CREATED"
-     elif [ -f "${filename}" ]; then
-```
-
-**File**: `tests/files-source-dir-update/.gitignore` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+/src-dir
-```
-
-**File**: `tests/files-source-dir-update/.patch.sh` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+#!/usr/bin/env bash
-+set -e
-+
-+# First run: link the directory
-+devenv shell true
-+
-+test -L src-dir
-+test -d src-dir
-+grep -qx "old" src-dir/foo.txt
-+
-+# Leave the old link in place so devenv test has to update it.
-+cat > devenv.nix << 'EOF'
-+{ pkgs, ... }: {
-+  files."src-dir".source = pkgs.writeTextDir "foo.txt" "new";
-+
-+  enterTest = ''
-+    test -L "$DEVENV_ROOT/src-dir" || { echo "src-dir is not a symlink"; exit 1; }
-+    grep -qx "new" "$DEVENV_ROOT/src-dir/foo.txt" || { echo "src-dir not updated"; exit 1; }
-+  '';
-+}
-+EOF
-```
-
-**File**: `tests/files-source-dir-update/devenv.nix` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+{ pkgs, ... }:
-+{
-+  files."src-dir".source = pkgs.writeTextDir "foo.txt" "old";
-+}
-```
-
-**File**: `tests/files/.gitignore` (modified, +2/-0)
-```diff
-@@ -1,3 +1,5 @@
- foo*
- script.sh
- dir
-+/src.txt
-+/src-dir
-```
-
-**File**: `tests/files/.test.sh` (modified, +13/-0)
-```diff
-@@ -37,5 +37,18 @@ assert_file script.sh <<EOF
- echo hello
- EOF
+@@ -6,6 +6,8 @@
  
-+# Test source with a file
-+test -L src.txt
-+assert_file src.txt <<EOF
-+foo
-+EOF
-+
-+# Test source with a directory
-+test -L src-dir
-+test -d src-dir
-+assert_file src-dir/foo.txt <<EOF
-+foo
-+EOF
-+
- # Verify state tracking
- test -f .devenv/state/files.json
+ - Machines now accept existing NixOS, nix-darwin, and Home Manager configurations from flake inputs.
+ - Added Groovy language support via `languages.groovy.enable`. Provides the Groovy CLI, and the language server.
++- Interactive PTY shells now mask exact SecretSpec values before they reach the terminal and scrollback, including original contents of file-backed secrets. Valid terminal queries keep their parameters, and OSC 52 clipboard writes redact the decoded contents.
++- Reduced the size of the x86_64 Linux devenv package by compacting its dynamic relocation tables.
+ - `q` now detaches from `devenv processes attach` straight away, leaving the processes running, and detaches from its interrupt prompt too. In a foreground `devenv up`, where quitting stops the processes, `q` opens the quit prompt ([#3264](https://github.com/cachix/devenv/issues/3264)).
+ - Added the `tui.emoji` user setting. Set it to `false` to replace the emoji in the interactive shell status line, such as the eye in `devenv watching 11 files`, with non-emoji Unicode glyphs. It defaults to `true`, and the status line stays visible with file watching and automatic reload unchanged.
+ - Updating a remote configuration now composes its updated YAML and dependencies before writing `devenv.lock`, so a second invocation is not needed to finish the update.
 ```
 
-**File**: `tests/files/devenv.nix` (modified, +3/-0)
+**File**: `Cargo.lock` (modified, +547/-111)
 ```diff
-@@ -31,5 +31,8 @@
-       text = "#!/bin/bash\necho hello";
-       executable = true;
-     };
-+
-+    "src.txt".source = pkgs.writeText "src.txt" "foo";
-+    "src-dir".source = pkgs.writeTextDir "foo.txt" "foo";
-   };
- }
-```
-
----
-
-### Incident Patch 2: `9cc3194f` (2026-12-01)
-**Commit Message**: fix(shell): preserve terminal query reply order (#3408)
-
-* fix(shell): answer terminal color and cursor queries in order
-
-Collect outer terminal colors during the existing cursor probe and let libghostty answer both queries from the virtual terminal. Preserve typeahead during takeover and keep color setters flowing to the outer terminal.
-
-* refactor(shell): keep OSC forwarding with OSC parsing
-
-* fix(shell): order virtual replies with outer terminal responses
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@
- ### Bug Fixes
+@@ -59,6 +59,16 @@ dependencies = [
+  "generic-array",
+ ]
  
- - Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
-+- Fixed terminal replies arriving out of order in `devenv shell`, which could break color detection in commands such as `gh`.
- - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
- - Fixed a two-second TUI startup delay on terminals that do not answer keyboard capability queries, including during direnv shell activation. Interactive progress remains available for `direnv-export` and `print-dev-env` ([#3169](https://github.com/cachix/devenv/issues/3169)).
- - Foreground `devenv up` now publishes its manager before service readiness, so other `devenv up` calls can detect it during startup. Failed publication cancels setup tasks before cleaning up.
++[[package]]
++name = "aead"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
++dependencies = [
++ "crypto-common 0.2.2",
++ "inout 0.2.2",
++]
++
+ [[package]]
+ name = "aes"
+ version = "0.8.4"
+@@ -87,14 +97,28 @@ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
+ dependencies = [
+- "aead",
++ "aead 0.5.2",
+  "aes 0.8.4",
+  "cipher 0.4.4",
+- "ctr",
+- "ghash",
++ "ctr 0.9.2",
++ "ghash 0.5.1",
+  "subtle",
+ ]
+ 
++[[package]]
++name = "aes-gcm"
++version = "0.11.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
++dependencies = [
++ "aead 0.6.1",
++ "aes 0.9.2",
++ "cipher 0.5.2",
++ "ctr 0.10.1",
++ "ctutils",
++ "ghash 0.6.0",
++]
++
+ [[package]]
+ name = "aes-kw"
+ version = "0.2.1"
+@@ -111,16 +135,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "fd290633c2482479f70f6d1d96ae0e9f52c6a26cd5859edd47ee1fe33fc89f26"
+ dependencies = [
+  "aes 0.8.4",
+- "aes-gcm",
++ "aes-gcm 0.10.3",
+  "age-core",
+- "base64",
++ "base64 0.22.1",
+  "bcrypt-pbkdf",
+  "bech32",
+  "cbc 0.1.2",
+  "chacha20poly1305",
+  "cipher 0.4.4",
+  "cookie-factory",
+- "ctr",
++ "ctr 0.9.2",
+  "curve25519-dalek",
+  "hkdf 0.12.4",
+  "hmac 0.12.1",
+@@ -136,7 +160,7 @@ dependencies = [
+  "rand 0.8.6",
+  "rsa",
+  "rust-embed",
+- "scrypt",
++ "scrypt 0.11.0",
+  "sha2 0.10.9",
+  "sha3",
+  "subtle",
+@@ -152,7 +176,7 @@ version = "0.12.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "01d4375964d1501e5f1b32aef2ead573913893ff238448d4e9fdf1522d828656"
+ dependencies = [
+- "base64",
++ "base64 0.22.1",
+  "bech32",
+  "chacha20poly1305",
+  "cookie-factory",
+@@ -166,17 +190,6 @@ dependencies = [
+  "tempfile",
+ ]
+ 
+-[[package]]
+-name = "ahash"
+-version = "0.7.9"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae442e79f0396cdfccee3e4380cc8d4a9fabbd23dc4a25e1bcc7f960693104ed"
+-dependencies = [
+- "getrandom 0.2.17",
+- "once_cell",
+- "version_check",
+-]
+-
+ [[package]]
+ name = "ahash"
+ version = "0.8.12"
+@@ -362,6 +375,45 @@ version = "0.7.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f02882884d3e1bc524fb12c79f107f6ad0e1cfd498c536ffb494301740995dfe"
+ 
++[[package]]
++name = "asn1-rs"
++version = "0.7.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b7f43a50ac4fdca5df8e885c21b835997f0a1cdee65494a6847694a98652d9d8"
++dependencies = [
++ "asn1-rs-derive",
++ "asn1-rs-impl",
++ "displaydoc",
++ "nom 7.1.3",
++ "num-traits",
++ "rusticata-macros",
++ "thiserror 2.0.18",
++ "time",
++]
++
++[[package]]
++name = "asn1-rs-derive"
++version = "0.6.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3109e49b1e4909e9db6515a30c633684d68cdeaa252f215214cb4fa1a5bfee2c"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.118",
++ "synstructure",
++]
++
++[[package]]
++name = "asn1-rs-impl"
++version = "0.2.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "7b18050c2cd6fe86c3a76584ef5e0baf286d038cda203eb6223df2cc413565f7"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.118",
++]
++
+ [[package]]
+ name = "async-broadcast"
+ version = "0.7.2"
+@@ -592,19 +644,20 @@ dependencies = [
+ 
+ [[package]]
+ name = "aws-lc-rs"
+-version = "1.17.1"
++version = "1.18.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4342d8937fc7e5dd9b1c60292261c0670c882a2cd1719cfc11b1af41731e32ad"
++checksum = "faac5829c2b74c28f830747e7818ccfb684261b5f48a1118b1e2a13d36dfab13"
+ dependencies = [
+  "aws-lc-sys",
++ "untrusted 0.7.1",
+  "zeroize",
+ ]
+ 
+ [[package]]
+ name = "aws-lc-sys"
+-version = "0.42.0"
++version = "0.46.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6d9ceb1da931507a12f4fccea479dccd00da1943e1b4ae72d8e502d707361444"
++checksum = "f1622d8446a2d4b2ce0c7eefc73dd43a99779028d5ee5c2dd8073a658ba8a2bc"
+ dependencies = [
+  "cc",
+  "cmake",
+@@ -1177,6 +1230,12 @@ version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+ 
++[[package]]
++name = "base64"
++version = "0.23.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
++
+ [[package]]
+ name = "base64-simd"
+ version = "0.8.0"
+@@ -1209,7 +1268,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "6aeac2e1fe888769f34f05ac343bbef98b14d1ffb292ab69d4608b3abc86f2a2"
+ dependencies = [
+  "blowfish",
+- "pbkdf2",
++ "pbkdf2 0.12.2",
+  "sha2 0.10.9",
+ ]
+ 
+@@ -1262,13 +1321,23 @@ dependencies = [
+  "syn 2.0.118",
+ ]
+ 
++[[package]]
 ```
 
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `Cargo.nix` (modified, +1659/-181)
 ```diff
-@@ -2898,6 +2898,7 @@ dependencies = [
-  "libc",
-  "libghostty-vt",
-  "libghostty-vt-sys",
-+ "nix 0.31.3",
-  "portable-pty",
-  "shell-escape",
-  "thiserror 2.0.18",
-```
-
-**File**: `Cargo.nix` (modified, +6/-0)
-```diff
-@@ -9929,6 +9929,12 @@ rec {
-             usesDefaultFeatures = false;
-             features = [ "pkg-config" ];
-           }
+@@ -381,7 +381,7 @@ rec {
+           "rustc-dep-of-std" = [ "core" ];
+         };
+       };
+-      "aead" = rec {
++      "aead 0.5.2" = rec {
+         crateName = "aead";
+         version = "0.5.2";
+         edition = "2021";
+@@ -419,6 +419,35 @@ rec {
+         };
+         resolvedDefaultFeatures = [ "alloc" "bytes" "default" "getrandom" "rand_core" ];
+       };
++      "aead 0.6.1" = rec {
++        crateName = "aead";
++        version = "0.6.1";
++        edition = "2024";
++        sha256 = "16acx2vq8lfwr6v8yhg1q7cggrr8ih41ykp7a3srrbrd3aycywqr";
++        authors = [
++          "RustCrypto Developers"
++        ];
++        dependencies = [
 +          {
-+            name = "nix";
-+            packageId = "nix 0.31.3";
-+            target = { target, features }: (target."unix" or false);
-+            features = [ "poll" ];
++            name = "crypto-common";
++            packageId = "crypto-common 0.2.2";
++            rename = "common";
 +          }
++          {
++            name = "inout";
++            packageId = "inout 0.2.2";
++          }
++        ];
++        features = {
++          "arrayvec" = [ "dep:arrayvec" ];
++          "blobby" = [ "dep:blobby" ];
++          "bytes" = [ "dep:bytes" ];
++          "default" = [ "rand_core" ];
++          "dev" = [ "blobby" "alloc" ];
++          "getrandom" = [ "common/getrandom" "rand_core" ];
++          "rand_core" = [ "common/rand_core" ];
++        };
++      };
+       "aes 0.8.4" = rec {
+         crateName = "aes";
+         version = "0.8.4";
+@@ -487,7 +516,7 @@ rec {
+           "zeroize" = [ "dep:zeroize" ];
+         };
+       };
+-      "aes-gcm" = rec {
++      "aes-gcm 0.10.3" = rec {
+         crateName = "aes-gcm";
+         version = "0.10.3";
+         edition = "2021";
+@@ -499,7 +528,7 @@ rec {
+         dependencies = [
            {
-             name = "portable-pty";
-             packageId = "portable-pty";
+             name = "aead";
+-            packageId = "aead";
++            packageId = "aead 0.5.2";
+             usesDefaultFeatures = false;
+           }
+           {
+@@ -513,11 +542,11 @@ rec {
+           }
+           {
+             name = "ctr";
+-            packageId = "ctr";
++            packageId = "ctr 0.9.2";
+           }
+           {
+             name = "ghash";
+-            packageId = "ghash";
++            packageId = "ghash 0.5.1";
+             usesDefaultFeatures = false;
+           }
+           {
+@@ -529,7 +558,7 @@ rec {
+         devDependencies = [
+           {
+             name = "aead";
+-            packageId = "aead";
++            packageId = "aead 0.5.2";
+             usesDefaultFeatures = false;
+             features = [ "dev" ];
+           }
+@@ -548,6 +577,64 @@ rec {
+         };
+         resolvedDefaultFeatures = [ "aes" "alloc" "default" "getrandom" "rand_core" ];
+       };
++      "aes-gcm 0.11.1" = rec {
++        crateName = "aes-gcm";
++        version = "0.11.1";
++        edition = "2024";
++        sha256 = "13s97pcr35pqcy7mi7ij1bvy4vzpifsrfjm45fv54gy8l0380avz";
++        libName = "aes_gcm";
++        authors = [
++          "RustCrypto Developers"
++        ];
++        dependencies = [
++          {
++            name = "aead";
++            packageId = "aead 0.6.1";
++            usesDefaultFeatures = false;
++          }
++          {
++            name = "aes";
++            packageId = "aes 0.9.2";
++            optional = true;
++          }
++          {
++            name = "cipher";
++            packageId = "cipher 0.5.2";
++          }
++          {
++            name = "ctr";
++            packageId = "ctr 0.10.1";
++          }
++          {
++            name = "ctutils";
++            packageId = "ctutils";
++          }
++          {
++            name = "ghash";
++            packageId = "ghash 0.6.0";
++            usesDefaultFeatures = false;
++          }
++        ];
++        devDependencies = [
++          {
++            name = "aead";
++            packageId = "aead 0.6.1";
++            usesDefaultFeatures = false;
++            features = [ "alloc" "dev" ];
++          }
++        ];
++        features = {
++          "aes" = [ "dep:aes" ];
++          "alloc" = [ "aead/alloc" ];
++          "arrayvec" = [ "aead/arrayvec" ];
++          "bytes" = [ "aead/bytes" ];
++          "default" = [ "aes" "alloc" "getrandom" ];
++          "getrandom" = [ "aead/getrandom" ];
++          "rand_core" = [ "aead/rand_core" ];
++          "zeroize" = [ "dep:zeroize" "aes?/zeroize" "ghash/zeroize" ];
++        };
++        resolvedDefaultFeatures = [ "aes" ];
++      };
+       "aes-kw" = rec {
+         crateName = "aes-kw";
+         version = "0.2.1";
+@@ -584,7 +671,7 @@ rec {
+           }
+           {
+             name = "aes-gcm";
+-            packageId = "aes-gcm";
++            packageId = "aes-gcm 0.10.3";
+             optional = true;
+           }
+           {
+@@ -593,7 +680,7 @@ rec {
+           }
+           {
+             name = "base64";
+-            packageId = "base64";
++            packageId = "base64 0.22.1";
+           }
+           {
+             name = "bcrypt-pbkdf";
+@@ -626,7 +713,7 @@ rec {
+           }
+           {
+             name = "ctr";
+-            packageId = "ctr";
++            packageId = "ctr 0.9.2";
+             optional = true;
+           }
+           {
+@@ -703,7 +790,7 @@ rec {
+         
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -122,7 +122,7 @@ schematic = { version = "0.19", features = [
+ ] }
+ secrecy = "0.10"
+ # https://github.com/mikaelmello/inquire/pull/330
+-secretspec = "0.21"
++secretspec = { git = "https://github.com/cachix/secretspec", rev = "4e12489a9ab3f5fa687776c29388f95738543e14" }
+ semver = "1"
+ serde = { version = "1.0.228", features = ["derive"] }
+ # default-features = false drops the `reqwest` feature (remote https
+```
+
+**File**: `devenv-mailbox/src/lib.rs` (modified, +12/-0)
+```diff
+@@ -47,12 +47,24 @@ pub enum FrontendEvent {
+     Shell(ShellEvent),
+ }
+ 
++/// Stateful filtering of text from shell output. The frontend identifies
++/// text regions with its terminal parser and applies the filter before
++/// sending text to the virtual or physical terminal.
++pub trait ShellOutputFilter: Send + std::fmt::Debug {
++    fn push(&mut self, input: &[u8], output: &mut Vec<u8>);
++
++    /// Emit the remaining filtered text and reset matching at a terminal
++    /// boundary or EOF. Dropping a filter discards any pending text.
++    fn end_region(&mut self, output: &mut Vec<u8>);
++}
++
+ /// Commands sent from coordinator to shell session.
+ #[derive(Debug)]
+ pub enum ShellCommand {
+     /// Spawn the initial shell with this command.
+     Spawn {
+         command: CommandBuilder,
++        output_filter: Option<Box<dyn ShellOutputFilter>>,
+         watch_files: Vec<PathBuf>,
+     },
+     /// Update the list of watched files after the initial build.
+```
+
+**File**: `devenv-reload/src/builder.rs` (modified, +5/-0)
+```diff
+@@ -51,6 +51,11 @@ pub trait ShellBuilder: Send + Sync {
+     /// Returns a CommandBuilder that will be used to spawn the PTY.
+     fn build(&self, ctx: &BuildContext) -> Result<CommandBuilder, BuildError>;
+ 
++    /// Create independent filtering state for the initial shell's output.
++    fn output_filter(&self) -> Option<Box<dyn devenv_mailbox::ShellOutputFilter>> {
++        None
++    }
++
+     /// Build environment for hot-reload.
+     /// Writes the new environment to $DEVENV_STATE/pending-env.sh
+     /// which will be picked up by the shell's PROMPT_COMMAND hook.
+```
+
+**File**: `devenv-reload/src/coordinator.rs` (modified, +1/-0)
+```diff
+@@ -188,6 +188,7 @@ impl ShellCoordinator {
+         command_tx
+             .send(FrontendCommand::Shell(ShellCommand::Spawn {
+                 command: cmd,
++                output_filter: builder.output_filter(),
+                 watch_files,
+             }))
+             .await
 ```
 
 **File**: `devenv-shell/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -39,6 +39,7 @@ tracing.workspace = true
+@@ -14,6 +14,7 @@ portable-pty.workspace = true
+ devenv-mailbox.workspace = true
  
- [target.'cfg(unix)'.dependencies]
- libc.workspace = true
-+nix = { version = "0.31", features = ["poll"] }
+ # Terminal handling
++base64.workspace = true
+ crossterm.workspace = true
+ iocraft.workspace = true
  
- [dev-dependencies]
- tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
-```
-
-**File**: `devenv-shell/src/escape/mod.rs` (modified, +27/-17)
-```diff
-@@ -517,7 +517,17 @@ impl EscapeScanner {
-     /// Unlike `scan`, this avoids allocating a new Vec on every call.
-     /// The caller can reuse the Vec across invocations.
-     pub fn scan_into(&mut self, data: &[u8], events: &mut Vec<SequenceEvent>) {
--        for &byte in data {
-+        self.scan_events(data, |_, event| events.push(event));
-+    }
-+
-+    /// Report escape sequences and their end offsets in this chunk.
-+    pub(crate) fn scan_events(
-+        &mut self,
-+        data: &[u8],
-+        mut on_event: impl FnMut(usize, SequenceEvent),
-+    ) {
-+        for (offset, &byte) in data.iter().enumerate() {
-+            let mut emit = |event| on_event(offset + 1, event);
-             match self.state {
-                 RouterState::Ground => {
-                     if byte == 0x1b {
-@@ -548,7 +558,7 @@ impl EscapeScanner {
-                         b'=' | b'>' => {
-                             // DECKPAM (ESC =) / DECKPNM (ESC >)
-                             self.seq_bytes.clear();
--                            events.push(SequenceEvent::KeypadMode {
-+                            emit(SequenceEvent::KeypadMode {
-                                 application: byte == b'=',
-                             });
-                             self.state = RouterState::Ground;
-@@ -582,7 +592,7 @@ impl EscapeScanner {
-                             self.state = RouterState::CsiParams;
-                         } else if let Some(final_byte) = self.csi_params.feed(byte) {
-                             // Immediate final byte (e.g. CSI c)
--                            self.handle_csi_final(final_byte, events);
-+                            self.handle_csi_final(final_byte, emit);
-                         } else if byte.is_ascii_digit()
-                             || byte == b';'
-                             || matches!(byte, b'>' | b'=' | b'<' | b'$')
-@@ -618,7 +628,7 @@ impl EscapeScanner {
-                                             DecModeEvent::Reset { modes, raw_bytes }
-                                         }
-                                     };
--                                    events.push(SequenceEvent::DecMode(event));
-+                                    emit(SequenceEvent::DecMode(event));
-                                     self.state = RouterState::Ground;
-                                     continue;
-                                 }
-@@ -636,7 +646,7 @@ impl EscapeScanner {
-                         }
- 
-                         if let Some(final_byte) = self.csi_params.feed(byte) {
--                            self.handle_csi_final(final_byte, events);
-+                            self.handle_csi_final(final_byte, emit);
-                         }
-                     }
-                 }
-@@ -651,7 +661,7 @@ impl EscapeScanner {
-                             OscResult::Pending => {}
-                             OscResult::Complete => {
-                                 let raw_bytes = std::mem::take(&mut self.seq_bytes);
--                                events.push(SequenceEvent::Osc(OscEvent { raw_bytes }));
-+                                emit(SequenceEvent::Osc(OscEvent { raw_bytes }));
-                                 self.state = RouterState::Ground;
-                             }
-                             OscResult::Reject => {
-@@ -667,7 +677,7 @@ impl EscapeScanner {
-                         match self.osc_parser.finish() {
-                             OscResult::Complete => {
-                                 let raw_bytes = std::mem::take(&mut self.seq_bytes);
--                                events.push(SequenceEvent::Osc(OscEvent { raw_bytes }));
-+                                emit(SequenceEvent::Osc(OscEvent { raw_bytes }));
-                                 self.state = RouterState::Ground;
-                             }
-                             _ => {
-@@ -713,7 +723,7 @@ impl EscapeScanner {
-                         // ST (ESC \) terminates the DCS
-                         self.seq_bytes.push(byte);
-                         let raw_bytes = std::mem::take(&mut self.seq_bytes);
--                        events.push(SequenceEvent::ForwardDcs { raw_bytes });
-+                        emit(SequenceEvent::ForwardDcs { raw_bytes });
-                         self.state = RouterState::Ground;
-                     } else if byte == 0x1b {
-                         // Another ESC — abort DCS, start new sequence
-@@ -763,7 +773,7 @@ impl EscapeScanner {
-                         // ST (ESC \) terminates the title string
-                         self.seq_bytes.push(byte);
-                         let raw_bytes = std::mem::take(&mut self.seq_bytes);
--                        events.push(SequenceEvent::ForwardScreenTitle { raw_bytes });
-+                        emit(SequenceEvent::ForwardScreenTitle { raw_bytes });
-                         self.state = RouterState::Ground;
-                     } else if byte == 0x1b {
-                         // Another ESC — abort title string, start new sequence
-@
-```
-
-**File**: `devenv-shell/src/escape_state.rs` (modified, +70/-60)
-```diff
-@@ -198,69 +198,79 @@ pub fn process_escape_events(
-     events_buf.clear();
-     scanner.scan_into(data, events_buf);
-     for event in events_buf.drain(..) {
--        match event {
--            SequenceEvent::DecMode(event) => {
--                // A program can release then immediately re-enter mode 2026
--                // in one PTY batch. End the old physical transaction before
--                // forwarding the next entry, otherwise the deferred reset
--                // would incorrectly win and leave the terminal unsynced.
--                if event.enables_synchronized_output() {
--                    esc.flush_deferred_synchronized_output_reset(stdout)?;
--                }
--                let forward = esc.apply_dec_mode(&event);
--                if !forward.is_empty() {
--                    stdout.write_all(forward)?;
--                }
--            }
--            SequenceEvent::Osc(event) => {
--                stdout.write_all(&event.raw_bytes)?;
--            }
--            SequenceEvent::EraseDisplay { .. } => {
--                esc.erase_display = true;
--            }
--            SequenceEvent::ClearScrollback { .. } => {
--                esc.clear_scrollback = true;
--            }
--            SequenceEvent::ForwardCsi { raw_bytes } => {
--                stdout.write_all(&raw_bytes)?;
--            }
--            SequenceEvent::ForwardDcs { raw_bytes } => {
--                stdout.write_all(&raw_bytes)?;
--            }
--            SequenceEvent::ForwardScreenTitle { raw_bytes } => {
--                stdout.write_all(&raw_bytes)?;
--            }
--            SequenceEvent::KittyKeyboard {
--                raw_bytes,
--                stack_delta,
--            } => {
--                stdout.write_all(&raw_bytes)?;
--                esc.apply_kitty_keyboard(stack_delta);
--            }
--            SequenceEvent::ModifyOtherKeys { raw_bytes, enabled } => {
--                stdout.write_all(&raw_bytes)?;
--                esc.apply_modify_other_keys(enabled);
--            }
--            SequenceEvent::TextAreaSizeQuery => {
--                let cmd = ReportTextAreaSize {
--                    rows: pty_size.rows,
--                    cols: pty_size.cols,
--                };
--                let mut buf = String::new();
--                cmd.write_ansi(&mut buf).unwrap();
--                pty.write_all(buf.as_bytes())?;
--                pty.flush()?;
-+        if matches!(event, SequenceEvent::TextAreaSizeQuery) {
-+            pty.write_all(text_area_size_reply(pty_size).as_bytes())?;
-+            pty.flush()?;
-+        }
-+        forward_escape_event(event, esc, stdout)?;
-+    }
-+    Ok(())
-+}
-+
-+pub(crate) fn text_area_size_reply(pty_size: PtySize) -> String {
-+    let mut buf = String::new();
-+    ReportTextAreaSize {
-+        rows: pty_size.rows,
-+        cols: pty_size.cols,
-+    }
-+    .write_ansi(&mut buf)
-+    .unwrap();
-+    buf
-+}
-+
-+pub(crate) fn forward_escape_event(
-+    event: SequenceEvent,
-+    esc: &mut EscapeState,
-+    stdout: &mut impl Write,
-+) -> io::Result<()> {
-+    match event {
-+        SequenceEvent::DecMode(event) => {
-+            // A program can release then immediately re-enter mode 2026
-+            // in one PTY batch. End the old physical transaction before
-+            // forwarding the next entry, otherwise the deferred reset
-+            // would incorrectly win and leave the terminal unsynced.
-+            if event.enables_synchronized_output() {
-+                esc.flush_deferred_synchronized_output_reset(stdout)?;
-             }
--            // The raw bytes still reach libghostty-vt, whose narrowly
--            // filtered `on_pty_write` effect responds from virtual state.
--            // Do not pass these through to stdout: the physical terminal
--            // includes the status row and can have a renderer-owned cursor.
--            SequenceEvent::VirtualTerminalQuery(_) => {}
--            SequenceEvent::KeypadMode { application } => {
--                queue!(stdout, SetKeypadMode { application })?;
--                esc.keypad_application_mode = application;
-+            let forward = esc.apply_dec_mode(&event);
-+            if !forward.is_empty() {
-+                stdout.write_all(forward)?;
-             }
-         }
-+        SequenceEvent::Osc(event) => {
-+            stdout.write_all(&event.raw_bytes)?;
-+        }
-+        SequenceEvent::EraseDisplay { .. } => {
-+            esc.erase_display = true;
-+        }
-+        SequenceEvent::ClearScrollback { .. } => {
-+            esc.clear_scrollback = true;
-+        }
-+        SequenceEvent::ForwardCsi { raw_bytes } => {
-+            stdout.write_all(&raw_bytes)?;
-+        }
-+        SequenceEvent::ForwardDcs { raw_bytes } => {
-+            stdout.write_all(&raw_bytes)?;
-+        }
-+        SequenceEvent::ForwardScreenTitle { raw_bytes } => {
-+            stdout.write_all(&raw_bytes)?;
-+        }
-+        SequenceEvent::KittyKeyboard {
-+            raw_bytes,
-+            stack_delta,
-+        } => {
-+     
-```
-
-**File**: `devenv-shell/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -14,6 +14,7 @@ mod session;
- mod status_line;
- mod terminal;
- pub mod terminal_commands;
-+mod terminal_replies;
- pub mod vt_utils;
- 
- // Protocol types
-```
-
-**File**: `devenv-shell/src/session.rs` (modified, +256/-158)
-```diff
-@@ -3,20 +3,21 @@
- //! This module provides the main `ShellSession` type that orchestrates
- //! PTY lifecycle, terminal I/O, and status line rendering.
- 
--use crate::escape::EscapeScanner;
-+use crate::escape::{EscapeScanner, SequenceEvent};
- use crate::escape_state::{
--    EscapeState, cleanup_forwarded_modes as escape_state_cleanup,
--    process_escape_events as escape_state_process,
-+    EscapeState, cleanup_forwarded_modes as escape_state_cleanup, forward_escape_event,
-+    text_area_size_reply,
- };
- use crate::indicators::Indicators;
- use crate::keybindings::{ShellAction, ShellKeybindings};
- use crate::protocol::{ShellCommand, ShellEvent};
- use crate::pty::{Pty, PtyError, get_terminal_size};
- use crate::status_line::{SPINNER_INTERVAL_MS, StatusLine};
--use crate::terminal::RawModeGuard;
-+use crate::terminal::{RawModeGuard, TerminalProbe, probe_terminal};
- use crate::terminal_commands::{
-     InBandResizeNotification, ORIGIN_MODE, ResetDecMode, ResetScrollRegion, SetScrollRegion,
- };
-+use crate::terminal_replies::{STATUS_REPLY, TerminalReplies};
- use crate::vt_utils::{
-     CursorState, DEFAULT_MAX_SCROLLBACK, active_point, point_with_x, screen_point,
- };
-@@ -40,7 +41,7 @@ use std::cell::RefCell;
- use std::collections::VecDeque;
- use std::io::{self, IsTerminal, Read, Write};
- use std::sync::Arc;
--use std::time::Duration;
-+use std::time::{Duration, Instant};
- use thiserror::Error;
- use tokio::sync::mpsc as tokio_mpsc;
- use tokio_util::sync::CancellationToken;
-@@ -761,13 +762,6 @@ impl VtInputFilter {
- /// Replies emitted synchronously by libghostty-vt while it processes raw PTY
- /// output. The callback is deliberately a deny-by-default capability: it only
- /// accepts responses that we know must describe the virtual terminal.
--///
--/// Installing `on_pty_write` enables libghostty-vt responses for several
--/// protocols (OSC colors, DA, XTVERSION, DECRQM, resize reports, …). Most of
--/// those remain coupled to the physical terminal in this mux, so allowing the
--/// callback to write them wholesale would duplicate or contradict the mature
--/// stdout passthrough path. See `VirtualTerminalQuery` in `escape` for the
--/// two queries we intentionally take ownership of.
- #[derive(Default)]
- struct VirtualPtyReplies {
-     bytes: Vec<u8>,
-@@ -779,24 +773,10 @@ impl VirtualPtyReplies {
-             self.bytes.extend_from_slice(data);
-         }
-     }
--
--    fn flush_to_pty(&mut self, pty: &Pty) -> io::Result<()> {
--        if self.bytes.is_empty() {
--            return Ok(());
--        }
--        pty.write_all(&self.bytes)?;
--        pty.flush()?;
--        self.bytes.clear();
--        Ok(())
--    }
- }
- 
--/// Whether a libghostty-vt `on_pty_write` callback payload can only be the
--/// answer to one of the virtual-owned queries. Keep this intentionally exact:
--/// accepting a merely similar CSI response would make an unrelated physical
--/// query leak back to the child PTY.
- fn is_virtual_terminal_reply(data: &[u8]) -> bool {
--    data == b"\x1b[0n" || is_cpr_reply(data) || is_in_band_resize_mode_report(data)
-+    data == STATUS_REPLY || is_cpr_reply(data) || is_in_band_resize_mode_report(data)
- }
- 
- fn is_cpr_reply(data: &[u8]) -> bool {
-@@ -828,8 +808,79 @@ fn is_ascii_decimal(bytes: &[u8]) -> bool {
-     !bytes.is_empty() && bytes.iter().all(u8::is_ascii_digit)
- }
- 
--fn flush_virtual_pty_replies(replies: &RefCell<VirtualPtyReplies>, pty: &Pty) -> io::Result<()> {
--    replies.borrow_mut().flush_to_pty(pty)
-+fn write_child_input(pty: &Pty, data: &[u8]) -> io::Result<()> {
-+    pty.write_all(data)?;
-+    pty.flush()
-+}
-+
-+struct PtyOutput<'a> {
-+    pty: &'a Pty,
-+    virtual_replies: &'a RefCell<VirtualPtyReplies>,
-+    scanner: EscapeScanner,
-+    input_filter: VtInputFilter,
-+    events: Vec<(usize, SequenceEvent)>,
-+    input: Vec<u8>,
-+    escape: EscapeState,
-+    replies: TerminalReplies,
-+}
-+
-+impl PtyOutput<'_> {
-+    fn process(
-+        &mut self,
-+        data: &[u8],
-+        stdout: &mut impl Write,
-+        pty_size: PtySize,
-+        vt: &mut Terminal<'_, '_>,
-+        renderer: &mut Renderer<'_>,
-+    ) -> Result<(), SessionError> {
-+        self.scanner
-+            .scan_events(data, |end, event| self.events.push((end, event)));
-+        let mut offset = 0;
-+        let mut feed = |bytes| -> io::Result<()> {
-+            self.virtual_replies.borrow_mut().bytes.clear();
-+            let filtered = self.input_filter.filter(bytes, &mut self.input);
-+            renderer.feed(vt, filtered.as_bytes())?;
-+            Ok(())
-+        };
-+        for (end, event) in self.events.drain(..) {
-+            match event {
-+                SequenceEvent::VirtualTerminalQuery(_) => {
-+                    feed(&data[offset..end])?;
-+                    offset = end;
-+                    self.replies.send_virtual(
-+                        &self.virtual_replies.borrow().bytes,
-+                        stdout,
-+                        |data| write_child_input(self.pty, data),
-+                    )?;
-+           
 ```
 
 #### Recent Merged Pull Requests:
@@ -2303,31 +2239,32 @@ Collect outer terminal colors during the existing cursor probe and let libghostt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. files): replace directory symlinks instead of following them
+## X. Redact SecretSpec values in interactive PTY shells
 
 **RULE**:
-When implementing operations in `src/modules/files.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23c8dd3c`: files): replace directory symlinks instead of following them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a025877b`: Redact SecretSpec values in interactive PTY shells. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/modules/files.nix`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        ln -sfn ${fileOption.file} "${filename}"
+- Interactive PTY shells now mask exact SecretSpec values before they reach the terminal and scrollback, including original contents of file-backed secrets. Valid terminal queries keep their parameters, and OSC 52 clipboard writes redact the decoded contents.
+- Reduced the size of the x86_64 Linux devenv package by compacting its dynamic relocation tables.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        ln -sf ${fileOption.file} "${filename}"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23c8dd3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a025877b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

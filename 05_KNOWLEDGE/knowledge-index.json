@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T18:47:47.430Z",
+  "last_updated": "2026-12-03T18:57:48.969Z",
   "total_verified_learnings": 9202,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29912,
+  "total_items": 29918,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212757,8 +212757,8 @@
       "slug": "mattermost-mattermost",
       "platform": "github",
       "source_url": "https://github.com/mattermost/mattermost",
-      "source_version": "3a6deaff",
-      "content_hash": "ba9d565bd0d023839ad4a4ec34cf9a735c19dbcc2400e620fb558091233cc32d",
+      "source_version": "bb260302",
+      "content_hash": "a2874391395146732b86147521018cbfe70dd4619f6217bed7ba7882024271b5",
       "dossier_path": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
       "promoted_rules": [
@@ -212801,6 +212801,11 @@
           "number": 11569,
           "title": "[MM-72360] Fix spacing, contrast and wording on the Site Health page",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12076,
+          "title": "MM-71694 - Refuse required channel attributes nobody can fill and deleting optio",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212808,7 +212813,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:33:26.556Z",
+      "verified_at": "2026-12-03T18:57:32.961Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212850,10 +212855,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mattermost-mattermost-content-information-intelligence-mattermost-mattermost-cor.md",
       "title": "Content & Information Intelligence: mattermost/mattermost Core Invariants",
       "repository": "mattermost/mattermost",
-      "source_version": "2c67adc2",
-      "content_hash": "da9ab3e2cf397f1eb3fda8cf842f13310418808c48bd7789aeacbf735824282f",
+      "source_version": "bb260302",
+      "content_hash": "830547a17ed1c52a6d2ffc77a3e6b934473e022770a8c7626ee6c067d330441d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-13T19:27:25.545Z"
+      "persisted_at": "2026-12-03T18:57:33.857Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mattermost-mattermost": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mattermost-mattermost",
@@ -212874,10 +212879,10 @@
       "relative_path": "08_VERIFICATION/mattermost-mattermost-verification-protocol-empirical-defect-shield-for-mattermo.md",
       "title": "Verification Protocol: Empirical Defect Shield for mattermost/mattermost",
       "repository": "mattermost/mattermost",
-      "source_version": "3a6deaff",
-      "content_hash": "95fd0c27abe9f88e3fb3ec35cb81cc635ab843b5bf5e05e238cf97218de9e709",
+      "source_version": "bb260302",
+      "content_hash": "ecd9f0ae6593206e35e2ec32a22c8f2bf7177784a3eac78cede4c1e833564d9b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:33:27.633Z"
+      "persisted_at": "2026-12-03T18:57:34.099Z"
     },
     "learn-github-juicedata-juicefs": {
       "learning_id": "learn-github-juicedata-juicefs",
@@ -213234,9 +213239,9 @@
       "title": "Content & Information Intelligence: mattermost-mattermost-learnings Core Invariants",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf39afa43e032c1265c8ca1b78301a5e44040603b4ccaf980f8124ad99f82595",
+      "content_hash": "67eec865485bddc866c98894ce6899f88ee0fa72ab7fab3b5ea4347536256d9b",
       "domain_letter": "I",
-      "persisted_at": "2026-11-13T19:27:35.837Z"
+      "persisted_at": "2026-12-03T18:57:48.729Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-mattermost-mattermost-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-mattermost-mattermost-learnings",
@@ -213258,9 +213263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mattermost-mattermost-learnings",
       "repository": "mattermost-mattermost-learnings",
       "source_version": "HEAD",
-      "content_hash": "0cc57ac070e5699b190a728245d49344ec7af9c88e0cbb994ed11242c38e3d81",
+      "content_hash": "9e07558c8c4448ede7eedded81c1599c709eb85645e610bf3095eaa69893c4a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:34:06.082Z"
+      "persisted_at": "2026-12-03T18:57:48.969Z"
     },
     "learn-github-embassy-rs-embassy": {
       "learning_id": "learn-github-embassy-rs-embassy",
@@ -240264,8 +240269,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "3a99741c",
-      "content_hash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
+      "source_version": "7ce79aa2",
+      "content_hash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -240343,6 +240348,11 @@
           "number": 11844,
           "title": "account CSV and JSONL COPY memory",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12077,
+          "title": "drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240350,7 +240360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T22:05:49.767Z",
+      "verified_at": "2026-12-03T18:57:40.914Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240392,10 +240402,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "5e5b2166",
-      "content_hash": "d44275c43db9adaf721a885457f631893853fd6898c86400d55a2e02c044ec5a",
+      "source_version": "7ce79aa2",
+      "content_hash": "42674b62a260fb09e1c7834d7b234b24956f7d740e6076cb53f1a6ed2424dff8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T01:26:05.556Z"
+      "persisted_at": "2026-12-03T18:57:41.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -240404,10 +240414,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "3a99741c",
-      "content_hash": "7274947ed35a3f737a454144419b8139f240e91b40f66f6185564819bd32de56",
+      "source_version": "7ce79aa2",
+      "content_hash": "c0bc95d8a5e6d0c8ab1f9ff639d030bbf9d1c5875b4c1265782f32a780f8eb5e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:05:51.162Z"
+      "persisted_at": "2026-12-03T18:57:42.041Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -246770,8 +246780,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "50b339ba",
-      "content_hash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
+      "source_version": "a025877b",
+      "content_hash": "bd78e180cf129acff96bbf6e21f3cea599152c3dd6c812d2565f480d58039be5",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -246819,6 +246829,11 @@
           "number": 11579,
           "title": "replace directory symlinks instead of following them",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12075,
+          "title": "Redact SecretSpec values in interactive PTY shells",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246826,7 +246841,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:50:43.192Z",
+      "verified_at": "2026-12-03T18:57:25.630Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246868,10 +246883,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "50b339ba",
-      "content_hash": "f19abb139755048a349240d99f9f0c38f412e2d50098886d131c11a31dbccda7",
+      "source_version": "a025877b",
+      "content_hash": "8c74039f646b01a217ba4f537706ea6127081ffddd9c968442357ea22c8e6add",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:50:43.881Z"
+      "persisted_at": "2026-12-03T18:57:26.532Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -246880,10 +246895,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "50b339ba",
-      "content_hash": "f845e8d8f2d9644ae75fda73af3b8f5a6d49c2af8ab44db6ae6add4185d6419a",
+      "source_version": "a025877b",
+      "content_hash": "4719d630f849fafabbb767a99d025a3023523d681c79ba427c8073713ce1cde9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:50:44.075Z"
+      "persisted_at": "2026-12-03T18:57:26.773Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -247149,9 +247164,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8dcda97cf60dca2a6f62e671d404c55007822a4db49c38f9cf4644ec45776999",
+      "content_hash": "398484e6afa4d2ddbfcacbb7882687afc36fb3f33fa0a467378129eae68b2b8a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:50:53.595Z"
+      "persisted_at": "2026-12-03T18:57:46.487Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -247161,9 +247176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "698c407d2afa209dc8d3c5da837db330065d79baf4501ee09376c9fa606d5723",
+      "content_hash": "7402d3b83c62bf2cfad154661c144398cb9b5359084987836bf8c181c11d38ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:50:53.801Z"
+      "persisted_at": "2026-12-03T18:57:46.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -287539,7 +287554,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "838bfb4e0baf88cfa41563cc9826e8509514ab861efcb897b003469df6addaa6",
+      "content_hash": "2bac520f5f934f20f22e8e73ace2c4447b11b9d3c33c9d16964366614a1f3818",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -287548,7 +287563,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T22:08:37.210Z",
+      "verified_at": "2026-12-03T18:57:23.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287565,9 +287580,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf",
-      "content_hash": "f25afc241b27087d583526599bf8dc0ca42fc2ef3b234667fcd5eb8fe17b1b92",
+      "content_hash": "86ef030df02ef5e407d223359d1487fdc167e99f758fd12fd0b51315e38435b6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:08:37.777Z"
+      "persisted_at": "2026-12-03T18:57:24.165Z"
     },
     "rule-9021": {
       "learning_id": "rule-9021",
@@ -287599,13 +287614,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "34c5c9415cff28f7c19c7ac97abe421b719a6c2d39d9522d3d3f66da057aa03a",
+      "content_hash": "4853f9a9e50aaaccc710c1bdb918f30662532901fc69ef8c51177408115ba3f2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:59:21.897Z"
+      "persisted_at": "2026-12-03T18:57:47.296Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -414001,6 +414016,84 @@
       "content_hash": "48919d31235f6c7bb629fae152ec3d148c4a0f036cbe6742e2c72363c98ef39d",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T18:47:44.764Z"
+    },
+    "rule-12075": {
+      "learning_id": "rule-12075",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12075,
+      "title": "Redact SecretSpec values in interactive PTY shells",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "a025877b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:57:25.630Z"
+    },
+    "candidate_directive-redact-secretspec-values-in-interactive-pty-shells": {
+      "item_id": "candidate_directive-redact-secretspec-values-in-interactive-pty-shells",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-36JL-redact-secretspec-values-in-interactive-pty-shells.md",
+      "title": "Redact SecretSpec values in interactive PTY shells",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "85004ac4a8468f7279e8a4f39da53973f9537eed04c9bf3c9e5d2f8579aa8b2a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:57:46.214Z"
+    },
+    "rule-12076": {
+      "learning_id": "rule-12076",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12076,
+      "title": "MM-71694 - Refuse required channel attributes nobody can fill and deleting optio",
+      "source_url": "https://github.com/mattermost/mattermost",
+      "source_version": "bb260302",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:57:32.961Z"
+    },
+    "candidate_directive-mm-71694-refuse-required-channel-attributes-nobody-can-fill-and-deleting-optio": {
+      "item_id": "candidate_directive-mm-71694-refuse-required-channel-attributes-nobody-can-fill-and-deleting-optio",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-38AD-mm-71694-refuse-required-channel-attributes-nobody-can-fill-and-deleting-optio.md",
+      "title": "MM-71694 - Refuse required channel attributes nobody can fill and deleting optio",
+      "repository": "mattermost-mattermost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd0c0f8caf0ae3f0114e424779f34c9b00572eb486970a1394e70b22e3827d31",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T18:57:48.473Z"
+    },
+    "rule-12077": {
+      "learning_id": "rule-12077",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12077,
+      "title": "drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "7ce79aa2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T18:57:40.914Z"
+    },
+    "candidate_directive-drop-protobuf-2-x-from-the-dependency-graph-rustsec-2024-0437": {
+      "item_id": "candidate_directive-drop-protobuf-2-x-from-the-dependency-graph-rustsec-2024-0437",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-32XN-drop-protobuf-2-x-from-the-dependency-graph-rustsec-2024-0437.md",
+      "title": "drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "7ce79aa2",
+      "content_hash": "087cd2d1e91c6bfc0719ae036a1ce7f107e9fe1b687b3876202a1f3dd94c1047",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T18:57:41.535Z"
     }
   },
   "ai-builder-brain": {

@@ -15808,3 +15808,7 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `403d1161` | Multi-dimensional audit evidence | 2026-12-03T18:47:31.281Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0bc1142b` | Multi-dimensional audit evidence | 2026-12-03T18:47:38.952Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f161acfb` | Multi-dimensional audit evidence | 2026-12-03T18:47:39.685Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-03T18:57:23.885Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `a025877b` | Multi-dimensional audit evidence | 2026-12-03T18:57:25.950Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `bb260302` | Multi-dimensional audit evidence | 2026-12-03T18:57:33.280Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `7ce79aa2` | Multi-dimensional audit evidence | 2026-12-03T18:57:41.229Z |
