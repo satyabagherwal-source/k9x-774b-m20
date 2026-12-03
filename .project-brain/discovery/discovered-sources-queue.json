@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T11:34:21.538Z",
+  "updated_at": "2026-12-03T11:49:17.653Z",
   "stats": {
-    "total_discovered": 13645,
-    "approved_pending_harvest": 12952,
+    "total_discovered": 13649,
+    "approved_pending_harvest": 12956,
     "harvested_count": 0,
     "rejected_count": 693,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12987,
+      "COMMUNITY_AND_EXPERT": 12991,
       "OFFICIAL_DOCUMENTATION": 369,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -295369,6 +295369,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
         "fileName": "software-mansion-react-native-screens-learnings.md"
+      }
+    },
+    "SRC-8C8275B9F627": {
+      "id": "SRC-8C8275B9F627",
+      "url": "https://github.com/user-attachments/assets/0a0fbb9c-3fe6-443d-9621-749ebd906115",
+      "title": "https://github.com/user-attachments/assets/0a0fbb9c-3fe6-443d-9621-749ebd906115",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:49:14.610Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-336CAEBDB4B3": {
+      "id": "SRC-336CAEBDB4B3",
+      "url": "https://github.com/user-attachments/assets/edfd4cd3-8000-477d-96ad-4ae8d52781ac",
+      "title": "https://github.com/user-attachments/assets/edfd4cd3-8000-477d-96ad-4ae8d52781ac",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:49:14.755Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-2310E67C3296": {
+      "id": "SRC-2310E67C3296",
+      "url": "https://github.com/user-attachments/assets/4e9ed3e9-2d63-4287-ab94-968840522cc3",
+      "title": "https://github.com/user-attachments/assets/4e9ed3e9-2d63-4287-ab94-968840522cc3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:49:14.923Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
+        "fileName": "zed-industries-zed-learnings.md"
+      }
+    },
+    "SRC-28D3AF7BD5C1": {
+      "id": "SRC-28D3AF7BD5C1",
+      "url": "https://github.com/tauri-apps/tauri/pull/16711",
+      "title": "https://github.com/tauri-apps/tauri/pull/16711",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T11:49:17.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
+        "fileName": "tauri-apps-tauri-learnings.md"
       }
     }
   }

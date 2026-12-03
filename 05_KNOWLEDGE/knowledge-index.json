@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T11:34:23.471Z",
+  "last_updated": "2026-12-03T11:49:20.700Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29668,
+  "total_items": 29675,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226685,8 +226685,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "692b9885",
-      "content_hash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
+      "source_version": "778b2739",
+      "content_hash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -226779,6 +226779,11 @@
           "number": 11798,
           "title": "move minimatch in the bridge test dependencies past two advisories",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11985,
+          "title": "hybrid hub stops pulling back its own forwarded edits and deletes (#1506,",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226786,7 +226791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T15:08:30.791Z",
+      "verified_at": "2026-12-03T11:49:09.533Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226828,10 +226833,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "692b9885",
-      "content_hash": "b20139214d24201edc4165ee7ea6909b5359af3edb03f7332129f06809a05a6f",
+      "source_version": "778b2739",
+      "content_hash": "a213488b18ae8bd5fb3c2ff99a8170a603dc3cad976bf87c8d83598b84f078c0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:08:31.641Z"
+      "persisted_at": "2026-12-03T11:49:10.633Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -226840,10 +226845,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "692b9885",
-      "content_hash": "b04cc98422fa05ce9d0820613eeb15a1561a1687093ea59658fa186ac64f0d77",
+      "source_version": "778b2739",
+      "content_hash": "d38accd619c6fc868a2d6bd797c810e0921ea722183910667a037a7cccc672b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:08:31.884Z"
+      "persisted_at": "2026-12-03T11:49:10.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -226852,10 +226857,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "692b9885",
-      "content_hash": "4eb992f60b300f0dd4e6a60c14b1bde954c76865d42f11edaaf4bb777a0b12d2",
+      "source_version": "778b2739",
+      "content_hash": "8aa4a1836fa6f6c1cf1a78d5edb7d416b7594a906cec5f2c9b93811b5ab13d79",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:08:32.096Z"
+      "persisted_at": "2026-12-03T11:49:11.198Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -237783,8 +237788,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "2a1fed50",
-      "content_hash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
+      "source_version": "95da8260",
+      "content_hash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -237862,6 +237867,11 @@
           "number": 11739,
           "title": "Close output stream after idle timeout",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11983,
+          "title": "retained workspaces after project removal",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237869,7 +237879,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:45:50.104Z",
+      "verified_at": "2026-12-03T11:48:57.436Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237911,10 +237921,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "2a1fed50",
-      "content_hash": "32b582ba59aaff9fafffdf492da4a02d670074909369dda35e231cfed8a9c7f2",
+      "source_version": "95da8260",
+      "content_hash": "01e35f052acb8b747d36274372ceb1cb3fb18c3034d4bbcb0bbeb9547ad50d45",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T08:45:50.894Z"
+      "persisted_at": "2026-12-03T11:48:58.534Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -237923,10 +237933,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "2a1fed50",
-      "content_hash": "8b2e3ef607bbd4bce2c5fb292eff3e2c234c1b87e462e896bd7b642a39ff2758",
+      "source_version": "95da8260",
+      "content_hash": "56d23a4bcf904e83d89d0c40e54e05ee4dacdff6e1a7737b0adcc7458c484367",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:45:51.121Z"
+      "persisted_at": "2026-12-03T11:48:58.859Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -237948,9 +237958,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "0fcb253459e18c851a3a900e7e0a9e8ba6a7d96c81b8d0969e3539a55ca22b5e",
+      "content_hash": "ce2756ad0d5dbdf0c0d3d240298c7ee322ac33c90a9fdb86eb31a8189033c716",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T08:46:06.772Z"
+      "persisted_at": "2026-12-03T11:49:15.687Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -237960,9 +237970,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "c68e754da0ecf03c8fac7b37f6ff2273d752c24674130e574fd7790b802c8b3a",
+      "content_hash": "6f568c72da66c49d338a0231f027bcebc60d37a63fb6f2f52d37a6476a42b05a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:46:06.993Z"
+      "persisted_at": "2026-12-03T11:49:16.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -256541,9 +256551,9 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b6219ef977aa5bbc1863529680524ae9f6f63834a00b79ea9ab2b1830fcbc52",
+      "content_hash": "d39d573a3b2a0fa7b09e4f1ebc1f5ab7cc60212873e8ffe17f1010d8c90004f4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:08:39.178Z"
+      "persisted_at": "2026-12-03T11:49:20.133Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service-learnin",
@@ -256553,9 +256563,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "f89df2c81b454888ccb45a4130609917365278e0332d758b5fa2bcbe8c8e7ac5",
+      "content_hash": "592af6c3ab89591241febf9b04ce207aa1140666643caf4c2c91af2983f48485",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:08:39.414Z"
+      "persisted_at": "2026-12-03T11:49:20.431Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service-le",
@@ -256565,9 +256575,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo-mcp-memory-service-learnings",
       "repository": "doobidoo-mcp-memory-service-learnings",
       "source_version": "HEAD",
-      "content_hash": "9850ac4f214e586937a4ad0cc88fde5f2e4aee63b6f2577d0a8e81f93361e271",
+      "content_hash": "6a079b9b63dee4a44b30e54f18d1167f099cf6370ba0d2d47ea1112571c82f6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:08:39.610Z"
+      "persisted_at": "2026-12-03T11:49:20.700Z"
     },
     "learn-github-lottie-react-native-lottie-react-native": {
       "learning_id": "learn-github-lottie-react-native-lottie-react-native",
@@ -276140,8 +276150,8 @@
       "slug": "tauri-apps-tauri",
       "platform": "github",
       "source_url": "https://github.com/tauri-apps/tauri",
-      "source_version": "9379ff12",
-      "content_hash": "8fd637b6d2c454e35888ba32878f20b3624a6c7db7cef36beb98a530ce021a7d",
+      "source_version": "0c3c984e",
+      "content_hash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
       "dossier_path": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md",
       "promoted_rules": [
@@ -276169,6 +276179,11 @@
           "number": 11129,
           "title": "Adding Gstreamer plugin to Linux bundler",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11984,
+          "title": "drop tray icon on main thread",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276176,7 +276191,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T17:34:13.952Z",
+      "verified_at": "2026-12-03T11:49:02.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276218,10 +276233,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tauri-apps-tauri-technical-construction-intelligence-tauri-apps-tauri-core-invar.md",
       "title": "Technical Construction Intelligence: tauri-apps/tauri Core Invariants",
       "repository": "tauri-apps/tauri",
-      "source_version": "ec000790",
-      "content_hash": "4d10c48de75038b7b11dbaa0532693764124d24a5b6b81b084fb2669c8bdeac7",
+      "source_version": "0c3c984e",
+      "content_hash": "3d5fd72dc2bd22f95a85c03877f49765b6716d6827600df2f362a93a39465503",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T01:07:20.990Z"
+      "persisted_at": "2026-12-03T11:49:03.585Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tauri-apps-tauri": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tauri-apps-tauri",
@@ -276230,10 +276245,10 @@
       "relative_path": "08_VERIFICATION/tauri-apps-tauri-verification-protocol-empirical-defect-shield-for-tauri-apps-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps/tauri",
       "repository": "tauri-apps/tauri",
-      "source_version": "9379ff12",
-      "content_hash": "efa5b1cf4f9356b9a5f6f059a114e232b46139398317862f5a5b1708dfa808bf",
+      "source_version": "0c3c984e",
+      "content_hash": "9c52d5e2cb50bc00861a1b564699a31b5a1613b16d0dc6d2b2fcf2e5b43aa504",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:34:14.846Z"
+      "persisted_at": "2026-12-03T11:49:03.898Z"
     },
     "rule-8866": {
       "learning_id": "rule-8866",
@@ -276329,9 +276344,9 @@
       "title": "Technical Construction Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "07813fa588ac39fce7d059789c31caabb8ed63edaba1abc8d740a47741f3bda7",
+      "content_hash": "7915984d8823442636ef99b04356a9731d0723f8dd674421e0dbba00ce2feadf",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T01:07:30.855Z"
+      "persisted_at": "2026-12-03T11:49:18.413Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tauri-apps-tauri-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tauri-apps-tauri-learnings",
@@ -276341,9 +276356,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tauri-apps-tauri-learnings",
       "repository": "tauri-apps-tauri-learnings",
       "source_version": "HEAD",
-      "content_hash": "d102a6a19b4a2487b197ab414b1a600ab96b87fe2a349114fd0c4401a01a906f",
+      "content_hash": "4b143b38c4616482a899fc545f90c989dd28589b3b715ee9360fb796c200280d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T17:34:21.744Z"
+      "persisted_at": "2026-12-03T11:49:18.711Z"
     },
     "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries": {
       "item_id": "candidate_directive-shacl-hide-provenance-from-scoped-prebound-union-queries",
@@ -410396,6 +410411,96 @@
       "content_hash": "6b1f1acd1841a64f08d772f94be35c7e10c233e8363d46c81ef3a9ab0d2404d6",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T11:34:22.951Z"
+    },
+    "rule-11983": {
+      "learning_id": "rule-11983",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11983,
+      "title": "retained workspaces after project removal",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "95da8260",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:48:57.436Z"
+    },
+    "candidate_directive-retained-workspaces-after-project-removal": {
+      "item_id": "candidate_directive-retained-workspaces-after-project-removal",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S3XG-retained-workspaces-after-project-removal.md",
+      "title": "retained workspaces after project removal",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e4754ce0ef3f666216e861276f6bb619cf27bbe5b5a646ab7b7ab271b4aaefd",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T11:49:15.371Z"
+    },
+    "rule-11984": {
+      "learning_id": "rule-11984",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11984,
+      "title": "drop tray icon on main thread",
+      "source_url": "https://github.com/tauri-apps/tauri",
+      "source_version": "0c3c984e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:49:02.532Z"
+    },
+    "candidate_directive-drop-tray-icon-on-main-thread": {
+      "item_id": "candidate_directive-drop-tray-icon-on-main-thread",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S60V-drop-tray-icon-on-main-thread.md",
+      "title": "drop tray icon on main thread",
+      "repository": "tauri-apps-tauri-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06ba851268ba0b0ce6c51f5f2d3f6d657878bfd440f544d84fe60a1fcfab7bd0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:49:18.086Z"
+    },
+    "rule-11985": {
+      "learning_id": "rule-11985",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11985,
+      "title": "hybrid hub stops pulling back its own forwarded edits and deletes (#1506,",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "778b2739",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:49:09.533Z"
+    },
+    "candidate_directive-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506": {
+      "item_id": "candidate_directive-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S006-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506.md",
+      "title": "hybrid hub stops pulling back its own forwarded edits and deletes (#1506,",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "778b2739",
+      "content_hash": "0afb24b0a4277948a25c62ff6abed5ec4b332fc0092bb2f8c1796d33cde380ab",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:49:10.286Z"
+    },
+    "candidate_directive-sync-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506": {
+      "item_id": "candidate_directive-sync-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7CK-sync-hybrid-hub-stops-pulling-back-its-own-forwarded-edits-and-deletes-1506.md",
+      "title": "sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506,",
+      "repository": "doobidoo-mcp-memory-service-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4236dbc1ba8bc385c4ece804937d11ee6447ef22701ef72c48fe95d4efc5c59d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:49:19.803Z"
     }
   },
   "ai-builder-brain": {

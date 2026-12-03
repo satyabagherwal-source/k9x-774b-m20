@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T15:08:38.801Z",
+  "timestamp": "2026-12-03T11:49:19.619Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-doobidoo-mcp-memory-service-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [doobidoo-mcp-memory-service-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T15:08:38.801Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:49:19.619Z`  
 > **Learning ID**: `LEARN-EVO-doobidoo-mcp-memory-service-learnings`
 
 
@@ -27,10 +27,10 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 ## Decision
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `692b9885`  
+> **Source Version**: `778b2739`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T15:08:29.703Z  
+> **Timestamp**: 2026-12-03T11:49:08.223Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -44,7 +44,7 @@ During deep inspection of doobidoo-mcp-memory-service-learnings, modular boundar
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T15:08:29.697Z  
+> **Harvest Timestamp**: 2026-12-03T11:49:08.214Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2949,596 +2949,884 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8c1177ad` (2026-12-01)
-**Commit Message**: fix(deps): move minimatch in the bridge test dependencies past two advisories (#2177)
+### Incident Patch 1: `97c1a2db` (2026-12-03)
+**Commit Message**: fix(sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2) (#2148)
 
-* fix(deps): move minimatch in the bridge test dependencies past two advisories
+* fix(sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2)
 
-Both JavaScript test projects pinned minimatch at 11.0.3 through an override of ^11.0.1. Raise the override to ^11.0.8 and relock, which resolves to 11.0.10 and clears GHSA-cf2h-pxjq-68xw (quadratic compile time for long wildcard patterns) and GHSA-c859-jr93-m5j4 (minimatch.escape() output mismatch). Dev-only dependency of mocha; nothing ships in the package.
+Cloudflare stamps a forwarded tag edit (updated_at) and a forwarded delete
+(deleted_at) with the time of the forward. When the forward runs later than
+the spoke's write, the next pull reads the hub's own echo as a newer remote
+change: the drift scan re-applies the edit, and the tombstone can delete a
+memory the spoke re-created before the hub forwarded the delete.
 
-* docs(changelog): add fragment for #2177
+The pull now skips a tombstone or a newer row when secondary_forwarded holds a
+matching forward of that hash with forwarded_at at or after the stamp. Both
+stamps come from the hub's clock, and forwarded_at is written after the
+secondary acknowledged, so a later change made on D1 by another machine still
+applies.
 
-**File**: `changelog.d/2177.internal.md` (added, +1/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* refactor(sync): check the forwarded-edit echo before counting drift (#1506)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* fix(sync): echo guard uses the forward's in-flight window, batched lookup, fails closed (#1506)
+
+Breaker panel findings: a p
+
+**File**: `changelog.d/1506.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
++- A hybrid hub no longer pulls back what it forwarded to its secondary (#1506, part 2). Cloudflare stamps a forwarded edit or delete with the time of the forward, so the next pull read it as a newer remote change: the drift scan re-applied the edit on the hub, and a forwarded delete could remove a memory a spoke had re-created in the meantime. The pull now skips a row or tombstone whose stamp is not later than the hub's own forward of that hash (`secondary_forwarded`, which now records the window each forward was in flight, migration 024); a later change made on Cloudflare by another machine still applies.
 ```
 
-**File**: `tests/bridge/package-lock.json` (modified, +8/-8)
+**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +36/-2)
 ```diff
-@@ -14,9 +14,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -621,17 +621,17 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.3",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
--      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
--        "node": "18 || 20 || >=22"
-+        "node": "20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
+@@ -359,6 +359,21 @@ async def _fetch_secondary_sync_state(secondary) -> Optional[Dict[str, Any]]:
+     return {"live_hashes": live_hashes, "tombstones": tombstones}
+ 
+ 
++def _without_forwarded_echoes(primary, secondary, tombstones: Dict[str, float]) -> Dict[str, float]:
++    """Drop the tombstones a hybrid hub wrote on its secondary by forwarding a delete (#1506).
++
++    D1 stamps a forwarded delete with the time of the forward, which can be later than a
++    re-create the hub applied since; applying that tombstone would delete the live row.
++    """
++    from .sync.forwarder import forwarded_echoes
++
++    echoes = forwarded_echoes(primary, secondary, tombstones, "delete")
++    if not echoes:
++        return tombstones
++    logger.debug("Skipping %s tombstones the hub forwarded itself", len(echoes))
++    return {h: t for h, t in tombstones.items() if h not in echoes}
++
++
+ async def _reconcile_remote_tombstones(
+     primary,
+     tombstones: Dict[str, float],
+@@ -718,7 +733,9 @@ async def _load_force_sync_state(
+             remote_tombstones = sync_state['tombstones']
+             conflicts: Set[str] = set()
+             tombstone_counts = await _reconcile_remote_tombstones(
+-                self.primary, remote_tombstones, conflicts
++                self.primary,
++                _without_forwarded_echoes(self.primary, self.secondary, remote_tombstones),
++                conflicts,
+             )
+             undelivered_restores = _select_undelivered_restores(
+                 primary_memories, remote_tombstones, conflicts
+@@ -1403,6 +1420,13 @@ async def _periodic_sync(self):
+         except Exception as e:
+             logger.error("Error during periodic sync: %s", _sanitize_log_value(e))
+ 
++    def _is_forwarded_edit_echo(self, content_hash: str, cf_updated_at: float) -> bool:
++        from .sync.forwarder import forwarded_echoes
++
++        return bool(forwarded_echoes(
++            self.primary, self.secondary, {content_hash: cf_updated_at}, "edit"
++        ))
++
+     async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
+         """
+         Detect and sync memories with divergent metadata between backends.
+@@ -1482,6 +1506,13 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
+                     local_updated_at = local_memory.updated_at or 0
+ 
+                     # Allow 1 second tolerance for timestamp precision
++                    if cf_updated_at - local_updated_at > 1.0 and self._is_forwarded_edit_echo(
++                        cf_memory.content_hash, cf_updated_at
++                    ):
++                        # D1 stamped the hub's own forwarded edit later than the hub's
++                        # row (#1506): not a remote change, nothing to pull.
++                        continue
++
+                     if abs(cf_updated_at - local_updated_at) > 1.0:
+                         stats['drift_detected'] += 1
+                         logger.debug("Drift detected for %s: Cloudflare=%.2f, Local=%.2f", _sanitize_log_value(cf_memory.content_hash[:8]), cf_updated_at, local_updated_at)
+@@ -1809,7 +1840,10 @@ async def _sync_memories_from_cloudflare(
+                     )
+                 else:
+                     tombstone_counts = await _reconcile_remote_tombstones(
+-                        self.primary, sync_state['tombstones']
++                        self.primary,
++                        _without_forwarded_echoes(
++                            self.primary, self.secondary, sync_state['tombstones']
++                        ),
+                     )
+ 
+             # Get memory count from both storages to compare
 ```
 
-**File**: `tests/bridge/package.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-   "overrides": {
-     "brace-expansion": "^5.0.12",
-     "glob": "^14.0.7",
--    "minimatch": "^11.0.1",
-+    "minimatch": "^11.0.8",
-     "serialize-javascript": "^7.0.3"
-   },
-   "keywords": ["mcp", "bridge", "testing"],
-```
-
-**File**: `tests/integration/package-lock.json` (modified, +8/-8)
-```diff
-@@ -14,9 +14,9 @@
-       }
-     },
-     "node_modules/@isaacs/nonrecursive-glob-match": {
--      "version": "1.0.3",
--      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
--      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
-+      "version": "1.1.0",
-+      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
-+      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0"
-     },
-@@ -621,17 +621,17 @@
-       }
-     },
-     "node_modules/minimatch": {
--      "version": "11.0.3",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
--      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
-+      "version": "11.0.10",
-+      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
-+      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
-       "dev": true,
-       "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "@isaacs/nonrecursive-glob-match": "^1.0.3",
-+        "@isaacs/nonrecursive-glob-match": "^1.1.0",
-         "brace-expansion": "^5.0.12"
-       },
-       "engines": {
--        "node": "18 || 20 || >=22"
-+        "node": "20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
-```
-
-**File**: `tests/integration/package.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-   "overrides": {
-     "brace-expansion": "^5.0.12",
-     "glob": "^14.0.7",
--    "minimatch": "^11.0.1",
-+    "minimatch": "^11.0.8",
-     "serialize-javascript": "^7.0.3"
-   },
-   "keywords": ["mcp", "bridge", "integration", "testing"],
-```
-
----
-
-### Incident Patch 2: `21c135a6` (2026-12-02)
-**Commit Message**: Merge pull request #2175 from henry201605/fix/milvus-conflict-tag-cleanup
-
-fix(storage): clear Milvus conflict:unresolved once no current partner is left (#2169)
-
-**File**: `changelog.d/2175.fixed.md` (added, +11/-0)
+**File**: `src/mcp_memory_service/storage/migrations/024_add_secondary_forwarded_window.sql` (added, +11/-0)
 ```diff
 @@ -0,0 +1,11 @@
-+- **On Milvus, `conflict:unresolved` stayed on a memory after its last conflict partner was deleted or replaced, and maintenance could not clear it (#2169, #2175).**
-+  Only `resolve_conflict` touched the tag, and it removed it from the winner even when
-+  the winner still contradicted another current memory. A delete, a versioned update, a
-+  semantic-dedup supersede or `mark_superseded_batch` now clears the tag from partners
-+  that have no current conflict left, and from a new version that inherited it.
-+  `resolve_conflict` keeps the winner's tag while another current conflict remains and
-+  clears it from the loser's other partners, as on sqlite-vec (#1840).
-+  `reconcile_conflict_tags`, run by the maintenance step, is implemented for Milvus
-+  instead of reporting `supported: false`; it clears tags left by bulk deletes, direct
-+  metadata supersedes and the cross-store detection fixed in #2168. Superseded and
-+  deleted memories keep their tags as history.
++-- #1506 part 2: the pull-side echo guard needs the window a forward was in flight.
++-- started_at: written BEFORE the secondary is called (earliest attempt kept), so a
++-- pull that runs mid-forward, or after a crash between the secondary's ack and the
++-- hub's record, still recognises the D1 stamp as the hub's own echo.
++-- acked: 0 while the forward is pending, 1 once the secondary acknowledged.
++-- While acked = 0, forwarded_at holds the time of the latest attempt.
++-- Rows written by part 1 (no window recorded) get a 5-minute window before their
++-- forwarded_at: a single forward takes seconds, so their echoes are still recognised.
++ALTER TABLE secondary_forwarded ADD COLUMN started_at REAL;
++ALTER TABLE secondary_forwarded ADD COLUMN acked INTEGER NOT NULL DEFAULT 1;
++UPDATE secondary_forwarded SET started_at = forwarded_at - 300 WHERE started_at IS NULL;
 ```
 
-**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +230/-4)
+**File**: `src/mcp_memory_service/storage/migrations/rollback/024_add_secondary_forwarded_window.down.sql` (added, +8/-0)
 ```diff
-@@ -1467,6 +1467,213 @@ async def _record_conflicts(
-             "Recorded %d of %d conflict(s) for %s", recorded, len(conflicts), new_hash[:8]
-         )
+@@ -0,0 +1,8 @@
++-- Rollback 024: drop the forward window columns (#1506 part 2). Needs SQLite 3.35+.
++-- The runner tracks applied migrations in migration_registry, so the deregistration
++-- below is REQUIRED: if 024 stays registered, the next upgrade skips it, the columns
++-- stay missing, and every forward fails in _begin. Run the whole file.
++DELETE FROM migration_registry WHERE version = 24;
++UPDATE metadata SET value = '23' WHERE key = 'schema_version';
++ALTER TABLE secondary_forwarded DROP COLUMN acked;
++ALTER TABLE secondary_forwarded DROP COLUMN started_at;
+```
+
+**File**: `src/mcp_memory_service/storage/sync/forwarder.py` (modified, +103/-5)
+```diff
+@@ -22,6 +22,7 @@
+ from __future__ import annotations
  
-+    # -- conflict:unresolved cleanup (#1840 on sqlite_vec, #2169 here) --------
-+    #
-+    # A current memory keeps conflict:unresolved only while one of its
-+    # contradicts partners is current too. The tag is cleared right after a
-+    # delete or supersede that removed the last current partner, and
-+    # reconcile_conflict_tags() catches what that does not reach (bulk
-+    # deletes, direct metadata supersedes, tags written before this fix).
-+    # Superseded and deleted rows keep their own tags as history. Milvus has
-+    # no transactions, so the inline clearing is best effort, after the write.
+ import logging
++import sqlite3
+ import time
+ from typing import Any
+ 
+@@ -48,6 +49,68 @@ def _row_store(conn, content_hash: str) -> str | None:
+     return row[0] if row else None
+ 
+ 
++_ECHO_OPS = {"delete": ("delete",), "edit": ("create", "update", "update_metadata")}
++_ECHO_CHUNK = 500  # hashes per lookup, under SQLite's bound-parameter limit
++# How long an unacknowledged forward can still own a D1 stamp, counted from its latest
++# attempt. It covers a hub that died between the secondary's ack and its own record and
++# retries on the next sync cycle; after that a pending row stops silencing changes to
++# its hash.
++PENDING_ECHO_WINDOW = 3600.0
 +
-+    async def _contradicts_partners(self, content_hash: str) -> List[str]:
-+        """Hashes linked to ``content_hash`` by a contradicts edge, either direction.
 +
-+        Raises on a failed scan, so a caller never mistakes an unreadable graph
-+        for "no partner left" and clears a tag that is still valid.
++def forwarded_echoes(primary: Any, secondary: Any, stamps: dict[str, float], kind: str) -> set[str]:
++    """Hashes whose secondary state is only the echo of the hub's own forward.
++
++    The pull sees a memory row or a tombstone, not an event, so it cannot tell a spoke
++    edit the hub forwarded from an edit an outside machine made on D1. D1 stamps the
++    forwarded write (``updated_at`` on a tag change, ``deleted_at`` on a delete) with
++    the hub's clock, inside the window ``SecondaryForwarder`` records around the call:
++    ``started_at`` before the secondary is called, ``forwarded_at`` after it
++    acknowledged. A stamp inside that window was written by the forward. A forward
++    still pending (``acked = 0``: in flight, or the hub died between the secondary's
++    ack and its own record) owns stamps from its first attempt up to
++    ``PENDING_ECHO_WINDOW`` after its LATEST attempt, so a retry that reaches D1 after
++    a long outage is covered as well.
++
++    ``kind`` is ``"delete"`` (tombstones) or ``"edit"`` (rows newer than the hub's).
++    Returns an empty set when the hub predates the forward table (no forwarder ran);
++    any other database error is raised, so a busy database cannot switch the guard off.
++    """
++    conn = getattr(primary, "conn", None)
++    if conn is None or not stamps:
++        return set()
++    ops = _ECHO_OPS[kind]
++    sid = secondary_id_for(secondary)
++    hashes = list(stamps)
++    echoes: set[str] = set()
++    try:
++        for i in range(0, len(hashes), _ECHO_CHUNK):
++            echoes |= _echoes_in_chunk(conn, sid, ops, hashes[i:i + _ECHO_CHUNK], stamps)
++    except sqlite3.OperationalError as exc:
++        if "no such table" in str(exc) or "no such column" in str(exc):
++            return set()  # migrations 023/024 not applied: no forwarder ever ran here
++        raise
++    return echoes
++
++
++def _echoes_in_chunk(conn, sid: str, ops: tuple[str, ...], chunk: list[str],
++                     stamps: dict[str, float]) -> set[str]:
++    """Hashes of one lookup chunk whose D1 stamp falls inside their forward window."""
++    rows = conn.execute(
++        "SELECT content_hash, started_at, forwarded_at, acked FROM secondary_forwarded "
++        f"WHERE secondary_id = ? AND op IN ({','.join('?' * len(ops))}) "
++        f"AND content_hash IN ({','.join('?' * len(chunk))}) AND started_at IS NOT NULL",
++        (sid, *ops, *chunk),
++    ).fetchall()
++    return {h for h, started_at, forwarded_at, acked in rows
++            if started_at <= stamps[h] <= _window_end(forwarded_at, acked)}
++
++
++def _window_end(forwarded_at: float, acked: int) -> float:
++    """Pending: ``forwarded_at`` is the latest attempt (see ``_begin``), padded by the window."""
++    return forwarded_at if acked else forwarded_at + PENDING_ECHO_WINDOW
++
++
+ class SecondaryForwarder:
+     """``PushPeerAdapter`` whose peer is the hybrid hub's own secondary backend."""
+ 
+@@ -62,6 +125,7 @@ async def push_events(self, events: list[dict[str, Any]]) -> dict[str, Any]:
+         failed = 0
+         for event in events:
+             try:
++                self._begin(event)
+                 status = await self._forward_one(event)
+             except Exception as exc:  # noqa: BLE001  the cursor must stop at the first failure
+                 logger.warning(
+@@ -150,18 +214,52 @@ async def _forward_create(self, memory: Any, duplicate_is_delivered: bool = True
+             await self._apply_update(memory)
+         return "applied"
+ 
++    def _begin(self, event: dict[str, Any]) -> None:
++        """Mark the forward as in flight BEFORE the secondary is called.
++
++        The pull's echo guard needs the window D1 may stamp in. Writing it first means a
++        pull that runs mid-forward, or after a crash between the secondary's ack and
++        ``_record``, still sees the forward. A retry keeps the earliest ``started_at``,
++        since a crashed attempt may already have stamped D1, and moves ``forwarded_at``
++        to this attempt: while the row is pending, ``forwarded_at`` is the time of the
++        latest attempt, and the guard covers ``PENDING_ECHO_WINDOW`` after it.
 +        """
-+        graph = await self._get_graph_storage()
-+        h = escape_expr_value(content_hash)
-+        rows = await graph._drain_edges(
-+            f'relationship_type == "contradicts" and '
-+            f'(source_hash == "{h}" or target_hash == "{h}")',
-+            ["source_hash", "target_hash"],
-+        )
-+        partners: Dict[str, None] = {}
-+        for row in rows:
-+            for key in ("source_hash", "target_hash"):
-+                other = row.get(key)
-+                if other and other != content_hash:
-+                    partners[other] = None
-+        return list(partners)
-+
-+    async def _fetch_memories(self, hashes: List[str]) -> Dict[str, Memory]:
-+        """Read rows by id, tombstoned ones included; callers decide liveness."""
-+        found: Dict[str, Memory] = {}
-+        ids = list(dict.fromkeys(h for h in hashes if h))
-+        for start in range(0, len(ids), 1000):
-+            rows = await self._call_client(
-+                "get",
-+                collection_name=self.collection_name,
-+                ids=ids[start:start + 1000],
-+                output_fields=list(self._OUTPUT_FIELDS),
-+            )
-+            for row in rows or []:
-+                memory = self._entity_to_memory(row)
-+                if memory:
-+                    found[memory.content_hash] = memory
-+        return found
-+
-+    async def _clear_stale_conflict_tags(self, hashes: List[str]) -> int:
-+        """Drop conflict:unresolved from current ``hashes`` with no current partner.
-+
-+        Clear-only: it never adds the tag. Leaves updated_at alone, as
-+        _record_conflicts does. Best effort: a failed read clears nothing and a
-+        failed write is logged; reconcile_conflict_tags() picks either up.
-+        """
-+        cleared = 0
-+        for content_hash in dict.fromkeys(h for h in hashes if h):
-+            try:
-+                if await self._drop_conflict_tag(content_hash):
-+                    cleared += 1
-+            except Exception as exc:  # noqa: BLE001
-+                logger.warning(
-+                    "Failed to clear conflict tag on %s: %s",
-+                    _sanitize_log_value(content_hash[:8]), _sanitize_log_value(exc),
-+                )
-+        return cleared
-+
-+    async def _drop_conflict_tag(self, content_hash: str) -> bool:
-+        """Remove conflict:unresolved from one memory if it is still stale.
-+
-+        Every check is made again here, right before the write, so a decision
-+        taken earlier (a reconcile scan, a partner list read before a delete)
-+        cannot clear a tag that became valid in between. The tag list written
-+        back is the row's latest one minus the conflict tag, read in the same
-+        step as the upsert, so a tag edit made while the caller was scanning is
-+        kept. What remains is the read-upsert gap every Milvus metadata write
-+        has; there is no transaction to close it.
-+        """
-+        if not await self._conflict_tag_is_stale(content_hash):
-+            return False
-+        return await self._upsert_without_conflict_tag(content_hash)
-+
-+    def _carries_live_conflict_tag(self, memory: Optional[Memory]) -> bool:
-+        """A current (not superseded, not deleted) memory tagged conflict:unresolved."""
-+        return (
-+            memory is not None
-+            and self._is_recallable_memory(memory)
-+            and "conflict:unresolved" in memory.tags
-+        )
-+
-+    async def _has_current_partner(self, content_hash: str) -> bool:
-+        """Whether any contradicts partner of ``content_hash`` is current. Raises on a failed read."""
-+        partners = await self._fetch_memories(await self._contradicts_partners(content_hash))
-+        return any(self._is_recallable_memory(p) for p in partners.values())
-+
-+    async def _conflict_tag_is_stale(self, content_hash: str) -> bool:
-+        """The memory is current, tagged, and has
++        s = _sqlite(self.hybrid)
++        now = time.time()
++        with _sync_lock(self.hybrid):
++            s.conn.execute(
++ 
 ```
 
-**File**: `tests/storage/test_milvus_conflict_tag_cleanup.py` (added, +374/-0)
+**File**: `tests/unit/test_rollback_024_1506.py` (added, +32/-0)
 ```diff
-@@ -0,0 +1,374 @@
-+"""Milvus clears conflict:unresolved once no current partner is left (#2169, part 2).
+@@ -0,0 +1,32 @@
++"""Rollback of migration 024 must deregister it (#1506 part 2, Greptile on #2148)."""
 +
-+sqlite_vec does this since #1840: a delete or supersede that removes the last
-+current contradicts partner of a memory clears its tag, and
-+reconcile_conflict_tags() catches the rest. Milvus left the tag in place for
-+good, and reconcile_conflict_tags() reported {"supported": False}.
++import sqlite3
++from pathlib import Path
 +
-+Runs against a real Milvus Lite file. Only the embedding is stubbed: texts that
-+share a ``topic|`` prefix get near-identical vectors (cosine > 0.95), and the
-+texts in ``_FIXED`` get exact vectors so which pairs conflict is known.
-+Semantic dedup is off unless a test turns it on.
++from mcp_memory_service.storage.migration_runner import MigrationRunner
 +
-+Run: pytest tests/storage/test_milvus_conflict_tag_cleanup.py -v
++MIGRATIONS = Path(__file__).parents[2] / "src" / "mcp_memory_service" / "storage" / "migrations"
++
++
++def test_rollback_024_deregisters_it_so_an_upgrade_restores_the_columns():
++    """Dropping the columns but leaving 024 in migration_registry made the next
++    upgrade skip it, and every forward then failed in _begin."""
++    db = sqlite3.connect(":memory:")
++    db.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
++    db.execute(
++        "CREATE TABLE migration_registry "
++        "(version INTEGER PRIMARY KEY, name TEXT, filename TEXT, applied_at TEXT, checksum TEXT)"
++    )
++    db.executescript((MIGRATIONS / "023_add_secondary_forwarded.sql").read_text(encoding="utf-8"))
++    db.executescript((MIGRATIONS / "024_add_secondary_forwarded_window.sql").read_text(encoding="utf-8"))
++    db.execute("INSERT INTO migration_registry (version) VALUES (24)")
++    db.execute("INSERT INTO metadata VALUES ('schema_version', '24')")
++    db.commit()
++
++    down = MIGRATIONS / "rollback" / "024_add_secondary_forwarded_window.down.sql"
++    db.executescript(down.read_text(encoding="utf-8"))
++
++    cols = {r[1] for r in db.execute("PRAGMA table_info(secondary_forwarded)")}
++    assert not {"acked", "started_at"} & cols
++    assert 24 not in MigrationRunner(MIGRATIONS)._get_applied_versions(db)
++    assert db.execute("SELECT value FROM metadata WHERE key='schema_version'").fetchone() == ("23",)
+```
+
+**File**: `tests/unit/test_secondary_echo_guard_1506.py` (added, +388/-0)
+```diff
+@@ -0,0 +1,388 @@
++"""A hub's pull from its secondary must not re-apply what the hub itself forwarded (#1506, part 2).
++
++Part 1 forwards spoke events to the secondary. D1 stamps the forwarded write with its
++own clock (``updated_at`` on an edit that changes tags, ``deleted_at`` on a delete), so
++the secondary's copy looks NEWER than the hub's row whenever the forward ran later than
++the spoke's write. The pull then reads the hub's own echo as a remote change:
++
++* edit:   the drift scan sees ``cf.updated_at > local.updated_at`` and writes it back
++* delete: the tombstone is newer than a re-create the spoke made before the hub
++          forwarded the delete, so the pull deletes the live re-created row
++* create: hash dedup already covers it, pinned so all three op types are covered
++
++The forward is delayed by moving the hub's clock (D1 stamps and ``forwarded_at``),
++not by sleeping.
 +"""
 +
-+import hashlib
-+import json
-+import uuid
++import shutil
++import tempfile
++import time as _time
 +
-+import numpy as np
 +import pytest
 +import pytest_asyncio
 +
-+pymilvus = pytest.importorskip("pymilvus")
-+milvus_lite = pytest.importorskip("milvus_lite")
++from mcp_memory_service.storage import cloudflare as cloudflare_module
++from mcp_memory_service.storage import hybrid as hybrid_module
++from mcp_memory_service.storage.sync import forwarder as forwarder_module
++from mcp_memory_service.storage.sync.forwarder import forward_to_secondary
++from tests.unit.test_cloudflare_store_scope import _FakeD1, cloudflare_storage, d1  # noqa: F401
++from tests.unit.test_secondary_forwarder_1506 import (  # noqa: F401
++    _build_hub,
++    _hub_applies_spoke_log,
++    _memory,
++    _spoke_writes_reach_hub,
++    spoke,
++)
 +
-+from mcp_memory_service.models.memory import Memory  # noqa: E402
-+from mcp_memory_service.storage.milvus import MilvusMemoryStorage  # noqa: E402
-+from mcp_memory_service.utils.hashing import generate_content_hash  # noqa: E402
-+
-+_DIM = 16
-+_TAG = "conflict:unresolved"
-+
-+
-+def _unit(i: int) -> np.ndarray:
-+    v = np.zeros(_DIM)
-+    v[i] = 1.0
-+    return v
-+
-+
-+# Hub and spokes: HUB conflicts with both spokes (cosine 0.98), the spokes do
-+# not conflict with each other (cosine 0.92).
-+_HUB = "spoke|The scheduler runs every job on Kubernetes CronJobs"
-+_SPOKE_1 = "spoke|Batch work is triggered from a Jenkins pipeline at night"
-+_SPOKE_2 = "spoke|Jobs are kicked off by systemd timers on two VMs"
-+# Semantic supersede: NEW is 0.90 from OLD (inside the 0.85-0.97 supersede band)
-+# and 0.88 from PARTNER (no conflict); OLD and PARTNER conflict (0.98).
-+_OLD = "dedup|The search cluster runs Elasticsearch 7 with three nodes"
-+_PARTNER = "dedup|Search traffic is served by a single Solr instance"
-+_NEW = "dedup|The search cluster now runs OpenSearch 2 on five nodes"
-+
-+_FIXED = {
-+    _HUB: _unit(0),
-+    _SPOKE_1: 0.98 * _unit(0) + 0.199 * _unit(1),
-+    _SPOKE_2: 0.98 * _unit(0) - 0.199 * _unit(1),
-+    _OLD: _unit(2),
-+    _PARTNER: 0.98 * _unit(2) + 0.199 * _unit(3),
-+    _NEW: 0.90 * _unit(2) + 0.436 * _unit(4),
-+}
++FORWARD_LAG = 30.0  # seconds between the spoke's write and the hub forwarding it
 +
 +
-+def _seed(text: str) -> int:
-+    return int(hashlib.md5(text.encode()).hexdigest()[:8], 16)
-+
-+
-+class _TopicEncoder:
-+    """``_FIXED`` texts get their vector; otherwise same ``topic|`` -> 1% noise."""
-+
-+    def encode(self, texts, convert_to_numpy=True, **kwargs):
-+        out = []
-+        for text in texts:
-+            if text in _FIXED:
-+                out.append(np.asarray(_FIXED[text], dtype=np.float32))
-+                continue
-+            topic = text.split("|", 1)[0]
-+            base = np.random.default_rng(_seed(topic)).random(_DIM)
-+            noise = np.random.default_rng(_seed(text)).random(_DIM) * 0.01
-+            out.append((base + noise).astype(np.float32))
-+        return np.array(out)
-+
-+
-+@pytest.fixture(scope="module")
-+def milvus_db_path(tmp_path_factory):
-+    return tmp_path_factory.mktemp("milvus_conflict_tag_cleanup") / "milvus.db"
++@pytest.fixture(autouse=True)
++def _eventlog_on(monkeypatch):
++    monkeypatch.setenv("MCP_SYNC_EVENTLOG", "on")
++    # Set only when the configured backend is hybrid; the test process is not.
++    monkeypatch.setattr(hybrid_module.app_config, "HYBRID_DRIFT_BATCH_SIZE", 100, raising=False)
 +
 +
 +@pytest_asyncio.fixture
-+async def storage(milvus_db_path, monkeypatch):
-+    async def _stub_init_embedding(self):
-+        self.embedding_model = _TopicEncoder()
-+        self.embedding_dimension = _DIM
++async def hub(cloudflare_storage, d1):  # noqa: F811
++    await cloudflare_storage._initialize_d1_schema()
++    tmp = tempfile.mkdtemp(prefix="mcp-test-echo-")
++    hub = _build_hub(tmp, cloudflare_storage)
++    await hub.primary.initialize()
++    hub.sync_service.drift_check_enabled = True
++    assert await forward_to_secondary(hub) is not None
++    yield hub
++    await hub.primary.close()
++    shutil.rmtree(tmp, ignore_errors=True)
 +
-+    monkeypatch.setattr(
-+        MilvusMemoryStorage, "_initialize_embedding_model", _stub_init_embedding
-+    )
-+    instance = MilvusMemoryStorage(
-+        uri=str(milvus_db_path),
-+        collection_name=f"mcp_conflict_tags_{uuid.uuid4().hex[:12]}",
-+        embedding_model="stub",
-+    )
-+    await instance.initialize()
-+    instance.semantic_dedup_enabled = False
++
++class _LaggedClock:
++    """Stands in for the ``time`` module inside cloudflare.py: D1 stamps a later time."""
++
++    def __getattr__(self, name):
++        return getattr(_time, name)
++
++    @staticmethod
++    def time():
++        return _time.time() + FORWARD_LAG
++
++
++async def _forward_late(hub, monkeypatch):
++    # One clock on the hub: D1 stamps and ``forwarded_at`` both run FORWARD_LAG ahead.
++    for module in (cloudflare_module, forwarder_module):
++        monkeypatch.setattr(module, "time", _LaggedClock())
 +    try:
-+        yield instance
++        result = await forward_to_secondary(hub)
 +    finally:
-+        await instance.close()
++        for module in (cloudflare_module, forwarder_module):
++            monkeypatch.setattr(module, "time", _time)
++    assert result.events_failed == 0
++    return result
 +
 +
-+async def _store(storage, content: str, tags=None):
-+    content_hash = generate_content_hash(content)
-+    ok, msg = await storage.store(
-+        Memory(content=content, content_hash=content_hash, tags=tags or ["t"], memory_type="note")
++def _hub_seq(hub):
++    return hub.primary.conn.execute("SELECT COALESCE(MAX(seq), 0) FROM sync_events").fetchone()[0]
++
++
++async def _pull(hub):
++    """Both pull paths a hybrid hub runs against its secondary."""
++    await hub._sync_memories_from_cloudflare(
++        sync_type="manual", broadcast_sse=False, enable_drift_check=False
 +    )
-+    assert ok, msg
-+    return content_hash
-+
-+
-+async def _is_tagged(storage, content_hash: str) -> bool:
-+    rows = await storage._call_client(
-+        "get",
-+        collection_name=storage.collection_name,
-+        ids=[content_hash],
-+        output_fields=["tags"],
-+    )
-+    assert rows, f"memory {content_hash[:8]} is missing"
-+    return _TAG in (rows[0].get("tags") or "")
-+
-+
-+# -- inline cleanup -------------------------------------------------------------
++    hub.sync_service.last_drift_check_time = _time.time() - 3600
++    return await hub.sync_service._detect_and_sync_drift()
 +
 +
 +@pytest.mark.asyncio
-+async def test_delete_clears_the_survivors_tag(storage):
-+    a = await _store(storage, "db|The main database cluster runs PostgreSQL 14 on bare metal")
-+    b = await _store(storage, "db|Production storage is MySQL 8 hosted in the cloud region")
-+    assert await _is_tagged(storage, a)
++async def test_forwarded_create_is_not_applied_again_on_pull(hub, spoke, d1, monkeypatch):  # noqa: F811
++    memory = _memory("A spoke created this; the hub forwarded it late.")
++    await _spoke_writes_reach_hub(spoke, hub, memory)
++    await _forward_late(hub, monkeypatch)
++    seq = _hub_seq(hub)
 +
-+    ok, msg = await storage.delete(b)
++    stats = await _pull(hub)
++
++    assert stats["checked"] >= 1, stats  # the drift scan really looked at the row
++    assert stats["synced"] == 0
++    assert _hub_seq(hub) == seq  # the pull wrote nothing on the hub
++
++
++@pytest.mark.asyncio
++async def test_forwarded_edit_is_not_applied_again_on_pull(hub, spoke, d1, monkeypatch):  # noqa: F811
++    memory = _memory("A spoke retagged this; the hub forwarded the edit late.")
++    await _spoke_writes_reach_hub(spoke, hub, memory)
++    await forward_to_secondary(hub)
++    ok, msg = await spoke.update_memory_metadata(memory.content_hash, {"tags": ["spoke", "edited"]})
 +    assert ok, msg
++    _hub_applies_spoke_log(spoke, hub)
++    local_before = await hub.primary.get_by_hash(memory.content_hash)
++    await _forward_late(hub, monkeypatch)
++    seq = _hub_seq(hub)
 +
-+    assert not await _is_tagged(storage, a)
++    stats = await _pull(hub)
 +
-+
-+@py
++    assert stats["checked"] >= 1, stats
++    assert stats["synced"] == 0
++    assert _hub_seq(hub) == seq  # no second update_metadata event fanned out t
 ```
 
 ---
 
-### Incident Patch 3: `23001c30` (2026-12-02)
-**Commit Message**: Merge branch 'main' into fix/milvus-conflict-tag-cleanup
+### Incident Patch 2: `07c1c2d8` (2026-12-03)
+**Commit Message**: fix(sync): prevent metadata echoes after hybrid drift reconciliation (#2189)
 
-**File**: `CHANGELOG.md` (modified, +134/-0)
+* fix(sync): preserve timestamps on metadata drift pushes
+
+* docs(changelog): name the drift fix fragment after its PR
+
+**File**: `changelog.d/2189.fixed.md` (added, +1/-0)
 ```diff
-@@ -17,6 +17,140 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+@@ -0,0 +1 @@
++- **Prevent duplicate metadata edits after hybrid drift reconciliation (#1506).** A hub records the exact arrival timestamp it sends to Cloudflare for each drift write. Other hubs can discover delayed edits, and a failed write cannot hide a subsequent peer edit.
+```
+
+**File**: `src/mcp_memory_service/storage/hybrid.py` (modified, +21/-4)
+```diff
+@@ -33,10 +33,11 @@
+ from typing import List, Dict, Any, Sequence, Set, Tuple, Optional
+ from collections import deque
+ from dataclasses import dataclass
+-from datetime import date, datetime
++from datetime import date, datetime, timezone
  
- ## [Unreleased]
+ from .base import MemoryStorage, recreate_kwargs
+ from .sqlite_vec import SqliteVecMemoryStorage
++from .sync.forwarder import record_drift_edit
+ from ..models.memory import Memory, MemoryQueryResult
+ from ..compat import _sanitize_log_value
  
-+## [13.2.0] - 2026-12-01
+@@ -147,6 +148,7 @@ class SyncOperation:
+     # secondary files it there too. None (an operation built without one) keeps the
+     # previous call, which lands in the secondary's default store.
+     store: Optional[str] = None
++    track_drift_edit: bool = False
+ 
+     def __post_init__(self):
+         if self.timestamp is None:
+@@ -1307,10 +1309,24 @@ async def _process_single_operation(self, operation: SyncOperation):
+                 else:
+                     normalized_updates = operation.updates
+ 
++                preserve_timestamps = operation.preserve_timestamps
++                if operation.track_drift_edit:
++                    # Give D1 a fresh arrival timestamp and record that exact value
++                    # before sending it, even if the acknowledgement is lost.
++                    stamp = time.time()
++                    record_drift_edit(
++                        self.primary, self.secondary, operation.content_hash, stamp
++                    )
++                    normalized_updates = {
++                        **normalized_updates,
++                        'updated_at': stamp,
++                        'updated_at_iso': datetime.fromtimestamp(stamp, timezone.utc).isoformat(),
++                    }
++                    preserve_timestamps = False
+                 success, message = await self.secondary.update_memory_metadata(
+                     operation.content_hash,
+                     normalized_updates,
+-                    preserve_timestamps=operation.preserve_timestamps
++                    preserve_timestamps=preserve_timestamps,
+                 )
+                 if not success:
+                     raise Exception(f"Update operation failed: {message}")
+@@ -1543,7 +1559,7 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
+                                 logger.info("[DRY RUN] Would sync metadata from Cloudflare → local: %s", _sanitize_log_value(cf_memory.content_hash[:8]))
+                                 stats['synced'] += 1
+                         else:
+-                            # Local is newer - update Cloudflare
++                            # Track the D1 write without hiding its arrival from peers.
+                             if not dry_run:
+                                 operation = SyncOperation(
+                                     operation='update',
+@@ -1552,7 +1568,8 @@ async def _detect_and_sync_drift(self, dry_run: bool = False) -> Dict[str, int]:
+                                         'tags': local_memory.tags,
+                                         'memory_type': local_memory.memory_type,
+                                         'metadata': local_memory.metadata,
+-                                    }
++                                    },
++                                    track_drift_edit=True,
+                                 )
+                                 await self.enqueue_operation(operation)
+                                 stats['synced'] += 1
+```
+
+**File**: `src/mcp_memory_service/storage/sync/forwarder.py` (modified, +64/-40)
+```diff
+@@ -25,6 +25,7 @@
+ import sqlite3
+ import time
+ from typing import Any
++from uuid import uuid4
+ 
+ from ..mixins.base import _sanitize_log_value
+ from .apply import _sqlite, _sync_lock
+@@ -49,7 +50,11 @@ def _row_store(conn, content_hash: str) -> str | None:
+     return row[0] if row else None
+ 
+ 
+-_ECHO_OPS = {"delete": ("delete",), "edit": ("create", "update", "update_metadata")}
++_DRIFT_EDIT = "drift_update"
++_ECHO_OPS = {
++    "delete": ("delete",),
++    "edit": ("create", "update", "update_metadata", _DRIFT_EDIT),
++}
+ _ECHO_CHUNK = 500  # hashes per lookup, under SQLite's bound-parameter limit
+ # How long an unacknowledged forward can still own a D1 stamp, counted from its latest
+ # attempt. It covers a hub that died between the secondary's ack and its own record and
+@@ -64,7 +69,7 @@ def forwarded_echoes(primary: Any, secondary: Any, stamps: dict[str, float], kin
+     The pull sees a memory row or a tombstone, not an event, so it cannot tell a spoke
+     edit the hub forwarded from an edit an outside machine made on D1. D1 stamps the
+     forwarded write (``updated_at`` on a tag change, ``deleted_at`` on a delete) with
+-    the hub's clock, inside the window ``SecondaryForwarder`` records around the call:
++    the hub's clock, inside the window recorded around the call:
+     ``started_at`` before the secondary is called, ``forwarded_at`` after it
+     acknowledged. A stamp inside that window was written by the forward. A forward
+     still pending (``acked = 0``: in flight, or the hub died between the secondary's
+@@ -97,20 +102,72 @@ def _echoes_in_chunk(conn, sid: str, ops: tuple[str, ...], chunk: list[str],
+                      stamps: dict[str, float]) -> set[str]:
+     """Hashes of one lookup chunk whose D1 stamp falls inside their forward window."""
+     rows = conn.execute(
+-        "SELECT content_hash, started_at, forwarded_at, acked FROM secondary_forwarded "
++        "SELECT content_hash, op, started_at, forwarded_at, acked FROM secondary_forwarded "
+         f"WHERE secondary_id = ? AND op IN ({','.join('?' * len(ops))}) "
+         f"AND content_hash IN ({','.join('?' * len(chunk))}) AND started_at IS NOT NULL",
+         (sid, *ops, *chunk),
+     ).fetchall()
+-    return {h for h, started_at, forwarded_at, acked in rows
+-            if started_at <= stamps[h] <= _window_end(forwarded_at, acked)}
++    # Drift writes match only the timestamp they sent, even without an ack.
++    return {
++        h for h, op, started_at, forwarded_at, acked in rows
++        if started_at <= stamps[h] <= (
++            started_at if op == _DRIFT_EDIT else _window_end(forwarded_at, acked)
++        )
++    }
+ 
+ 
+ def _window_end(forwarded_at: float, acked: int) -> float:
+     """Pending: ``forwarded_at`` is the latest attempt (see ``_begin``), padded by the window."""
+     return forwarded_at if acked else forwarded_at + PENDING_ECHO_WINDOW
+ 
+ 
++def _record_write_window(
++    primary: Any,
++    secondary_id: str,
++    event: dict[str, Any],
++    *,
++    acked: bool,
++    stamp: float | None = None,
++) -> None:
++    """Retain the first attempt and use the latest attempt or acknowledgement as the end."""
++    now = time.time() if stamp is None else stamp
++    with _sync_lock(primary):
++        primary.conn.execute(
++            """
++            INSERT INTO secondary_forwarded
++                (secondary_id, agent_id, event_id, content_hash, op, forwarded_at,
++                 started_at, acked)
++            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
++            ON CONFLICT (secondary_id, agent_id, event_id) DO UPDATE SET
++                started_at = CASE WHEN excluded.acked THEN started_at
++                    ELSE MIN(COALESCE(started_at, excluded.started_at), excluded.started_at)
++                END,
++                forwarded_at = excluded.forwarded_at,
++                acked = excluded.acked
++            """,
++            (
++                secondary_id, event.get("agent_id") or "unknown", event["event_id"],
++                event["content_hash"], event["op"], now, now, acked,
++            ),
++        )
++        primary.conn.commit()
 +
-+### Added
 +
-+- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
-+  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
-+  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
-+  so synonyms map to canonical entities across extraction, linking, search, and
-+  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
-+  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
-+  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
-+  filtering through `memory_graph`.
-+- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
-+  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
-+  certificate from a private or mkcert CA failed the capability probe with
-+  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
-+  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
-+  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
-+  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
-+  file that can't be loaded skips the peer and shows the variable name in the Delta sync
-+  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
-+  HTTP secondary is unchanged.
-+- **`memory_search` can return typed graph neighbours with each result (#2162).**
-+  The new optional `expand_hops` (0 by default, 1 or 2) adds a `Related` block to every
-+  hit: relationship type, direction, hop distance and a short excerpt. At most five per
-+  hit, typed edges before generic `related` ones, then the stronger edge first. Until now
-+  that took one `memory_graph` `connected` call per hit, and `connected` returns hashes
-+  without the relationship. Neighbours obey the same `store`, `agent_id`,
-+  `include_superseded` and `as_of` rules as the search, and the walk never continues
-+  through a memory the caller may not see. Works on the SQLite graph (`sqlite_vec`,
-+  `hybrid`); Milvus and Cloudflare return an error instead of an empty list.
++def record_drift_edit(
++    primary: Any, secondary: Any, content_hash: str, stamp: float
++) -> None:
++    """Record the exact D1 timestamp before sending a drift edit."""
++    event = {
++        "agent_id": "hybrid-drift",
++        "event_id": uuid4().hex,
++        "content_hash": content_hash,
++        "op": _DRIFT_EDIT,
++    }
++    _record_write_window(
++        primary, secondary_id_for(secondary), event, acked=False, stamp=stamp
++    )
 +
-+### Fixed
 +
-+- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
-+  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
-+  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
-+  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
-+  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
-+  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
-+  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
-+  writing its own. Rows written before this change carry no marker and are left alone: they
-+  are only reachable through their salted hash and there is no safe way to tell them from a
-+  chunk another memory shares.
-+- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
-+  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
-+  transcript entry as the prompt, skipping only tool results. Claude Code also writes
-+  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
-+  compaction summaries under that role, so they were captured as "User: ..." and fed to the
-+  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
-+  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
-+  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
-+  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
-+  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
-+- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
-+  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
-+  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
-+  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
-+  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
-+  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
-+  so the git repository or directory name is used; memories already tagged with a plac
+ class SecondaryForwarder:
+     """``PushPeerAdapter`` whose peer is the hybrid hub's own secondary backend."""
+ 
+@@ -224,44 +281,11 @@ def _begin(self, event: dict[str, Any]) -> None:
+         to this attempt: while the row is pending, ``forwarded_at`` is the time of the
+         latest attempt, and the guard covers ``PENDING_ECHO_WINDOW`` after it.
+         """
+-        s = _sqlite(self.hybrid)
+-        now = time.time()
+-        with _sync_lo
 ```
 
-**File**: `changelog.d/2024.added.md` (removed, +0/-8)
+**File**: `tests/unit/test_secondary_echo_guard_1506.py` (modified, +105/-9)
 ```diff
-@@ -1,8 +0,0 @@
--- **MCP ontology tool, entity alias resolution, and subtype inference fixes.**
--  Added the `memory_ontology` MCP tool (`get`, `resolve_alias`, and overlay
--  mutations) and an `entity_alias` overlay layer (`sqlite_vec` + REST + sync)
--  so synonyms map to canonical entities across extraction, linking, search, and
--  graph queries. Fixed subtype parent resolution in `RelationshipInferenceEngine`,
--  expanded built-in `TYPE_PATTERNS` across all 12 base types, implemented
--  `SemanticReasoner.abstract_to_concept()`, and wired `rel_type`/`direction`
--  filtering through `memory_graph`.
+@@ -14,7 +14,9 @@
+ not by sleeping.
+ """
+ 
++import pathlib
+ import shutil
++import sqlite3
+ import tempfile
+ import time as _time
+ 
+@@ -57,6 +59,15 @@ async def hub(cloudflare_storage, d1):  # noqa: F811
+     shutil.rmtree(tmp, ignore_errors=True)
+ 
+ 
++@pytest_asyncio.fixture
++async def other_hub(cloudflare_storage, tmp_path):  # noqa: F811
++    peer = _build_hub(tmp_path, cloudflare_storage)
++    await peer.primary.initialize()
++    peer.sync_service.drift_check_enabled = True
++    yield peer
++    await peer.primary.close()
++
++
+ class _LaggedClock:
+     """Stands in for the ``time`` module inside cloudflare.py: D1 stamps a later time."""
+ 
+@@ -156,6 +167,100 @@ def time():
+         return _time.time() + 2 * FORWARD_LAG
+ 
+ 
++@pytest.mark.asyncio
++async def test_drift_push_before_forward_does_not_echo_on_pull(
++    hub, other_hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
++):
++    memory = _memory("A spoke retagged this before the hub's periodic drift check.")
++    await _spoke_writes_reach_hub(spoke, hub, memory)
++    await forward_to_secondary(hub)
++    _hub_applies_spoke_log(spoke, other_hub)
++    edited_at = int(_time.time() + FORWARD_LAG / 2)
++    tags = ["spoke", "edited-before-forward"]
++    ok, msg = await spoke.update_memory_metadata(
++        memory.content_hash,
++        {
++            "tags": tags,
++            "updated_at": edited_at,
++            "updated_at_iso": _time.strftime(
++                "%Y-%m-%dT%H:%M:%SZ", _time.gmtime(edited_at)
++            ),
++        },
++        preserve_timestamps=False,
++    )
++    assert ok, msg
++    _hub_applies_spoke_log(spoke, hub)
++    seq = _hub_seq(hub)
++
++    # Drift writes the edit to D1 before the scheduled forward opens its window.
++    stats = await _pull(hub)
++    assert stats["synced"] == 1
++    operation = hub.sync_service.operation_queue.get_nowait()
++    with monkeypatch.context() as patch:
++        patch.setattr(cloudflare_module, "time", _LaggedClock())
++        patch.setattr(hybrid_module, "time", _LaggedClock())
++        await hub.sync_service._process_single_operation(operation)
++    remote = await cloudflare_storage.get_by_hash(memory.content_hash)
++    assert set(remote.tags) == set(tags)
++    await _forward_late(hub, monkeypatch)
++
++    # The other hub scanned after the edit was made but before D1 received it.
++    other_hub.sync_service.last_drift_check_time = edited_at + 1
++    peer_stats = await other_hub.sync_service._detect_and_sync_drift()
++    assert peer_stats["synced"] == 1
++    peer_memory = await other_hub.primary.get_by_hash(memory.content_hash)
++    assert set(peer_memory.tags) == set(tags)
++
++    stats = await _pull(hub)
++
++    assert stats["checked"] >= 1
++    assert _hub_seq(hub) == seq
++    assert remote.updated_at > edited_at + 1
++
++
++@pytest.mark.asyncio
++async def test_failed_drift_write_does_not_hide_a_later_peer_edit(
++    hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
++):
++    memory = _memory("The hub loses its connection before sending a metadata update.")
++    await _spoke_writes_reach_hub(spoke, hub, memory)
++    await forward_to_secondary(hub)
++    edited_at = int(_time.time() + FORWARD_LAG / 2)
++    ok, msg = await spoke.update_memory_metadata(
++        memory.content_hash,
++        {"tags": ["local-edit"], "updated_at": edited_at},
++        preserve_timestamps=False,
++    )
++    assert ok, msg
++    _hub_applies_spoke_log(spoke, hub)
++    stats = await _pull(hub)
++    assert stats["synced"] == 1
++
++    async def unavailable(*args, **kwargs):
++        raise OSError("D1 unreachable")
++
++    operation = hub.sync_service.operation_queue.get_nowait()
++    with monkeypatch.context() as patch:
++        patch.setattr(cloudflare_storage, "_retry_request", unavailable)
++        patch.setattr(forwarder_module, "time", _LaggedClock())
++        patch.setattr(hybrid_module, "time", _LaggedClock())
++        with pytest.raises(Exception, match="D1 unreachable"):
++            await hub.sync_service._process_single_operation(operation)
++
++    with monkeypatch.context() as patch:
++        patch.setattr(cloudflare_module, "time", _LaterClock())
++        ok, msg = await cloudflare_storage.update_memory_metadata(
++            memory.content_hash, {"tags": ["peer-edit"]}
++        )
++    assert ok, msg
++
++    stats = await _pull(hub)
++
++    assert stats["synced"] == 1
++    local = await hub.primary.get_by_hash(memory.content_hash)
++    assert local.tags == ["peer-edit"]
++
++
+ @pytest.mark.asyncio
+ async def test_outside_edit_on_the_secondary_after_a_forward_still_applies(
+     hub, spoke, d1, cloudflare_storage, monkeypatch  # noqa: F811
+@@ -226,8 +331,6 @@ def _crash(self, event):
+ 
+ 
+ def test_a_busy_database_does_not_switch_the_guard_off(cloudflare_storage):  # noqa: F811
+-    import sqlite3
+-
+     class _Busy:
+         def execute(self, *args):
+             raise sqlite3.OperationalError("database is locked")
+@@ -240,9 +343,6 @@ class _Primary:
+ 
+ 
+ def test_migration_024_gives_part_1_rows_a_window(
 ```
 
-**File**: `changelog.d/2120.removed.md` (removed, +0/-17)
+---
+
+### Incident Patch 3: `8753fbbd` (2026-12-02)
+**Commit Message**: fix(analytics): apply the period of /api/analytics/tag-usage (#2188)
+
+period=week|month was echoed back but every memory in the store was
+counted. Keep the memories created in the last 7 or 30 days, as
+/top-tags does. Also put #2185 in its changelog fragment.
+
+**File**: `changelog.d/2185.fixed.md` (modified, +1/-1)
 ```diff
-@@ -1,17 +0,0 @@
--- **The fail-closed store guards are gone, and a per-store credential reaches
--  `memory_explore` and `memory_detail` (#2120, closes #1683, massimiliano1991).** Every
--  backend now confines hash-addressed operations to `store` (sqlite_vec, hybrid,
--  cloudflare and milvus always; remote_http against a peer that advertises
--  `store_scoped_access`, refusing a named store otherwise), so the branches that refused
--  a store-scoped call by reading `get_by_hash_is_store_scoped` were removed from the
--  `content_hash` lookup in `memory_search`, `memory_update`, `memory_detail`, the REST
--  delete and update routes (including the content-edit helpers from #2129: the
--  replacement lookup, the split-chunk lookup and update, and the versioned path),
--  `evolve_memory` and the harvester's evolution path. The
--  handlers now pass `store` to the storage call and let the backend answer.
--  `memory_detail` also reads each chunk row with the claimed store. The flag is still
--  read in two places, on the live storage object: `store_grant_target` and
--  `require_store_scope` accept a `read:<store>`/`write:<store>` credential only where the
--  backend confines, so remote_http against an older peer still refuses one.
--  `memory_graph` stays on the global grant, because `connected`, `path` and `subgraph`
--  walk association edges that take no `store`.
+@@ -1,4 +1,4 @@
+-- **The activity heatmap shaded quiet days as if they were the busiest (#PR_NUMBER).**
++- **The activity heatmap shaded quiet days as if they were the busiest (#2185).**
+   `/api/analytics/activity-heatmap` graded each day against the highest count seen so
+   far while walking the window oldest first, so the first active day was always level
+   4, and any day before the peak was graded against a smaller maximum. A day with one
 ```
 
-**File**: `changelog.d/2143.fixed.md` (removed, +0/-10)
+**File**: `changelog.d/2188.fixed.md` (added, +6/-0)
 ```diff
-@@ -1,10 +0,0 @@
--- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
--  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
--  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
--  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
--  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
--  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
--  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
--  writing its own. Rows written before this change carry no marker and are left alone: they
--  are only reachable through their salted hash and there is no safe way to tell them from a
--  chunk another memory shares.
+@@ -0,0 +1,6 @@
++- **`/api/analytics/tag-usage` ignored its `period` parameter (#2188, fixes #2187).**
++  The endpoint documents `period=week|month|all` and echoed the value back, but always
++  counted the tags of every memory in the store, so `period=week` returned the
++  all-time numbers. `week` and `month` now keep only the memories created in the last
++  7 and 30 days, and `total_memories` (the percentage base) counts the same set. `all`,
++  the default the dashboard uses, is unchanged.
 ```
 
-**File**: `changelog.d/2149.fixed.md` (removed, +0/-10)
+**File**: `src/mcp_memory_service/web/api/analytics.py` (modified, +4/-0)
 ```diff
-@@ -1,10 +0,0 @@
--- **Auto-capture and session summaries stored Claude Code's own injected text as the user's prompt (#2149).**
--  `parseTranscript` in `auto-capture-hook.js` and `session-end.js` took the nearest `user`-role
--  transcript entry as the prompt, skipping only tool results. Claude Code also writes
--  `<system-reminder>` blocks, background-task notifications, messages from other sessions and
--  compaction summaries under that role, so they were captured as "User: ..." and fed to the
--  `#skip`/`#remember` check. A shared `utilities/transcript-filter.js` now strips
--  `<system-reminder>` spans, skips attachments (`isMeta`, reminder-only, local command output) while
--  scanning back, and stops at entries that start a turn of their own (non-`human` `origin.kind`,
--  notification prefixes, compaction summaries) so a reply to a notification is not paired with an older
--  prompt. Auto-capture skips a turn that has no typed prompt instead of storing "[no message]".
+@@ -580,6 +580,10 @@ async def get_tag_usage_analytics(
+     """
+     try:
+         memories = await storage.get_all_memories(store=resolve_store(store))
++        days = {"week": 7, "month": 30}.get(period)
++        if days is not None:
++            cutoff_ts = (datetime.now(timezone.utc) - timedelta(days=days)).timestamp()
++            memories = [memory for memory in memories if memory.created_at and memory.created_at >= cutoff_ts]
+         tag_counter = Counter(tag for memory in memories for tag in (memory.tags or []) if tag)
+         tag_data = [{"tag": tag, "count": count} for tag, count in tag_counter.items()]
+         total_memories = len(memories)
 ```
 
-**File**: `changelog.d/2150.fixed.md` (removed, +0/-7)
+**File**: `tests/web/api/test_analytics_tag_usage_period.py` (added, +59/-0)
 ```diff
-@@ -1,7 +0,0 @@
--- **Exiting and resuming one Claude Code session stored a new "Session Summary" every time, and Cargo workspace roots were named `rust-project` (#2150).**
--  The SessionEnd hook now records `session_id` (metadata and a `sys:claude-session:<id>` tag), skips the
--  write when the transcript has not grown since the stored summary, and otherwise updates that summary via
--  `PUT /api/memories/{hash}` (or replaces it when the backend split it into chunks); a summary the server
--  stored only in part is retried on the next end, up to three times, and a failed lookup stores as before.
--  Manifests without a name no longer yield placeholder project names (`rust-project`, `node-project`, ...),
--  so the git repository or directory name is used; memories already tagged with a placeholder keep it.
-```
-
-**File**: `changelog.d/2153.added.md` (removed, +0/-10)
-```diff
-@@ -1,10 +0,0 @@
--- **Delta-sync peers can be verified against a private CA, or, on a trusted network, not verified (#2153, massimiliano1991).**
--  `RemoteHTTPStorage` built its `httpx.AsyncClient` without `verify`, so a hub serving a
--  certificate from a private or mkcert CA failed the capability probe with
--  `CERTIFICATE_VERIFY_FAILED`, and the only way round it was the process-wide
--  `SSL_CERT_FILE`. Two client-side variables now reach the delta-sync client:
--  `MCP_SYNC_PEER_SSL_CA_FILE` (a PEM bundle, which wins when both are set) and
--  `MCP_SYNC_PEER_VERIFY_SSL` (default `true`; `false` logs a warning once per peer). A CA
--  file that can't be loaded skips the peer and shows the variable name in the Delta sync
--  panel. They are separate from `MCP_PEER_*`, which stays discovery-only, and the hybrid
--  HTTP secondary is unchanged.
-```
-
-**File**: `changelog.d/2155.fixed.md` (removed, +0/-14)
-```diff
-@@ -1,14 +0,0 @@
--- **The default local quality model scored memories evaluated without a query at or near 0.0 (#2155).**
--  `ms-marco-MiniLM-L-6-v2` is a query-relevance cross-encoder: on an empty query the ONNX
--  ranker returns 0.0, and its CPU batch path scores a " " query to near-zero relevance.
--  `POST /api/quality/memories/{hash}/evaluate` without a body (since #797) and store-time
--  async scoring both pass "", so with the `[ml]` extra installed every hook-evaluated
--  session summary was stored with quality at or near 0.0; without it the model failed to
--  load and the same memories got an implicit-signals score. The evaluator now skips a
--  cross-encoder when there is no query and falls through to the next configured tier (Groq
--  under `auto`), otherwise implicit signals. Scoring with a query, and with the
--  `nvidia-quality-classifier-deberta` classifier, is unchanged. Memories already stored
--  with 0.0 keep that score until they are re-evaluated. The Groq tier no longer blocks the
--  event loop: the synchronous Groq call runs on a worker thread, one at a time per
--  evaluator, where before every Groq-scored memory (also when the local model failed to
--  load) stalled all other requests while it waited.
+@@ -0,0 +1,59 @@
++"""/api/analytics/tag-usage counts only the memories of the requested period.
++
++The ``period`` query parameter (week, month, all) was echoed back in the
++response but never applied, so ``period=week`` returned the all-time counts.
++"""
++
++from datetime import datetime, timedelta, timezone
++
++import pytest
++
++from mcp_memory_service.models.memory import Memory
++from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++from mcp_memory_service.utils.hashing import generate_content_hash
++from mcp_memory_service.web.api.analytics import get_tag_usage_analytics
++
++
++async def _store(storage, days_ago, tag, index):
++    created_at = (datetime.now(timezone.utc) - timedelta(days=days_ago)).timestamp()
++    content = f"tag usage memory {tag} #{index}"
++    memory = Memory(
++        content=content,
++        content_hash=generate_content_hash(content),
++        tags=[tag],
++        created_at=created_at,
++    )
++    success, message = await storage.store(memory)
++    assert success, message
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize(
++    "period, expected_counts, expected_total",
++    [
++        ("week", {"recent": 2}, 2),
++        ("month", {"recent": 2, "this-month": 1}, 3),
++        ("all", {"recent": 2, "this-month": 1, "old": 3}, 6),
++    ],
++)
++async def test_tag_usage_counts_only_the_requested_period(
++    temp_db_path, period, expected_counts, expected_total
++):
++    storage = SqliteVecMemoryStorage(f"{temp_db_path}/test.db")
++    await storage.initialize()
++    try:
++        for index in range(2):
++            await _store(storage, 1, "recent", index)
++        await _store(storage, 20, "this-month", 0)
++        for index in range(3):
++            await _store(storage, 200, "old", index)
++
++        response = await get_tag_usage_analytics(
++            period=period, limit=20, store="default", storage=storage, user=None
++        )
++
++        assert {item.tag: item.count for item in response.tags} == expected_counts
++        assert response.total_memories == expected_total
++        assert response.period == period
++    finally:
++        await storage.close()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2191** (2026-12-03): fix(sync): prevent hybrid drift from reviving deleted memories (@doobidoo)
+- **PR #2190** (2026-12-03): chore(release): v13.2.1 (@doobidoo)
+- **PR #2189** (2026-12-03): fix(sync): prevent metadata echoes after hybrid drift reconciliation (@doobidoo)
+- **PR #2188** (2026-12-02): fix(analytics): apply the period of /api/analytics/tag-usage (@goul4rt)
+- **PR #2185** (2026-12-02): fix(analytics): grade activity heatmap days against the busiest day of the window (@goul4rt)
 - **PR #2184** (2026-12-02): fix(plugin): start the MCP server with uvx and stop pinning the hybrid backend (@doobidoo)
-- **PR #2183** (2026-12-02): fix(hooks): keep ensure-server alive when no server command is installed (@doobidoo)
-- **PR #2181** (2026-12-02): chore(deps): bump the uv group with 6 updates (@dependabot[bot])
-- **PR #2180** (2026-12-02): chore(deps): bump the actions group with 2 updates (@dependabot[bot])
-- **PR #2179** (2026-12-02): docs: add AssetFeed to external embeddings backends (@nikolai-vysotskyi)
-- **PR #2178** (2026-12-01): chore(release): v13.2.0 (@doobidoo)
 
 ---
 
@@ -3558,21 +3846,21 @@ fix(storage): clear Milvus conflict:unresolved once no current partner is left (
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): move minimatch in the bridge test dependencies past two advisories
+## X. sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506,
 
 **RULE**:
-When implementing operations in `changelog.d/2177.internal.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/1506.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8c1177ad`: deps): move minimatch in the bridge test dependencies past two advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97c1a2db`: sync): hybrid hub stops pulling back its own forwarded edits and deletes (#1506, part 2 of 2). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2177.internal.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/1506.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Move minimatch in the bridge test dependencies past two advisories (#2177).** Both JavaScript test projects now lock minimatch 11.0.10 to address GHSA-cf2h-pxjq-68xw and GHSA-c859-jr93-m5j4. Development-only dependency of Mocha; the published package is unaffected.
+- A hybrid hub no longer pulls back what it forwarded to its secondary (#1506, part 2). Cloudflare stamps a forwarded edit or delete with the time of the forward, so the next pull read it as a newer remote change: the drift scan re-applied the edit on the hub, and a forwarded delete could remove a memory a spoke had re-created in the meantime. The pull now skips a row or tombstone whose stamp is not later than the hub's own forward of that hash (`secondary_forwarded`, which now records the window each forward was in flight, migration 024); a later change made on Cloudflare by another machine still applies.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3582,7 +3870,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8c1177ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97c1a2db` are properly handled with clean fallback behavior.
 
 
 ## Consequences

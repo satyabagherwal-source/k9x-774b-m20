@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-G0SB",
-    "timestamp": "2026-12-01T21:24:22.907Z",
-    "repository": "deepseek-ai/DeepSeek-V4-Pro",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
-    "contentHash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-G67L",
-    "timestamp": "2026-12-01T21:24:29.937Z",
-    "repository": "software-mansion/react-native-gesture-handler",
-    "learningId": "learn-github-software-mansion-react-native-gesture-handler",
-    "contentHash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-GCAE",
-    "timestamp": "2026-12-01T21:24:37.814Z",
-    "repository": "typedb/typedb",
-    "learningId": "learn-github-typedb-typedb",
-    "contentHash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-SI9O",
     "timestamp": "2026-12-01T21:34:05.436Z",
     "repository": "Tongyi-MAI/Z-Image-Turbo",
@@ -7490,6 +7445,51 @@
     "repository": "clastix/kamaji",
     "learningId": "learn-github-clastix-kamaji",
     "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RQDC",
+    "timestamp": "2026-12-03T11:48:57.792Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RUAU",
+    "timestamp": "2026-12-03T11:49:02.886Z",
+    "repository": "tauri-apps/tauri",
+    "learningId": "learn-github-tauri-apps-tauri",
+    "contentHash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-RZP8",
+    "timestamp": "2026-12-03T11:49:09.884Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

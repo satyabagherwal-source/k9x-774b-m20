@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T11:34:14.894Z",
+  "last_updated": "2026-12-03T11:49:09.900Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
-      "verified_at": "2026-12-02T15:08:31.094Z",
+      "content_hash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
+      "verified_at": "2026-12-03T11:49:09.899Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T15:08:31.094Z"
+      "last_updated": "2026-12-03T11:49:09.899Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
-      "verified_at": "2026-12-02T08:45:50.388Z",
+      "content_hash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
+      "verified_at": "2026-12-03T11:48:57.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:45:50.388Z"
+      "last_updated": "2026-12-03T11:48:57.808Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -12771,14 +12771,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tauri-apps-tauri",
-      "content_hash": "8fd637b6d2c454e35888ba32878f20b3624a6c7db7cef36beb98a530ce021a7d",
-      "verified_at": "2026-11-28T17:34:14.180Z",
+      "content_hash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
+      "verified_at": "2026-12-03T11:49:02.902Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:34:14.180Z"
+      "last_updated": "2026-12-03T11:49:02.902Z"
     },
     "oliviertassinari/react-swipeable-views": {
       "repository": "oliviertassinari/react-swipeable-views",

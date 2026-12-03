@@ -15675,3 +15675,6 @@ Every entry in this ledger must capture:
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `b3802e53` | Multi-dimensional audit evidence | 2026-12-03T11:34:09.297Z |
 | `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `9d848775` | Multi-dimensional audit evidence | 2026-12-03T11:34:13.313Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `c6ea0339` | Multi-dimensional audit evidence | 2026-12-03T11:34:14.884Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `95da8260` | Multi-dimensional audit evidence | 2026-12-03T11:48:57.797Z |
+| `learn-github-tauri-apps-tauri` | `https://github.com/tauri-apps/tauri` | `0c3c984e` | Multi-dimensional audit evidence | 2026-12-03T11:49:02.891Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `778b2739` | Multi-dimensional audit evidence | 2026-12-03T11:49:09.889Z |

@@ -15642,3 +15642,6 @@
 | `CYCLE-20261203-8OSR` | `2026-12-03T11:34:09.291Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11980` | Yes (`a2868bf2...`) |
 | `CYCLE-20261203-8RWC` | `2026-12-03T11:34:13.308Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11981` | Yes (`f78d1bbb...`) |
 | `CYCLE-20261203-8T3Y` | `2026-12-03T11:34:14.878Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11982` | Yes (`acf06b0e...`) |
+| `CYCLE-20261203-RQDC` | `2026-12-03T11:48:57.792Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11983` | Yes (`6e88a13e...`) |
+| `CYCLE-20261203-RUAU` | `2026-12-03T11:49:02.886Z` | `tauri-apps/tauri` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11984` | Yes (`e17069b0...`) |
+| `CYCLE-20261203-RZP8` | `2026-12-03T11:49:09.884Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11985` | Yes (`d61a069b...`) |

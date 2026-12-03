@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "692b9885",
+    "sourceVersion": "778b2739",
     "license": "Apache-2.0",
-    "contentHash": "a314b3ef6a39e1ed39974ba422be7f8356bc897f3ad9d5d0efc4c18d15dcc7f7",
-    "lastHarvestedAt": "2026-12-02T15:08:31.086Z",
+    "contentHash": "d61a069bd1ee9054a58d3a3dd0ab64fdff296157c4a0c62eefd9e769f544a5cd",
+    "lastHarvestedAt": "2026-12-03T11:49:09.889Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "2a1fed50",
+    "sourceVersion": "95da8260",
     "license": "NOASSERTION",
-    "contentHash": "68489a218ed8017ad54050e4729353f0915874b133a8a804599d30297b598005",
-    "lastHarvestedAt": "2026-12-02T08:45:50.380Z",
+    "contentHash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
+    "lastHarvestedAt": "2026-12-03T11:48:57.797Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
@@ -8483,10 +8483,10 @@
     "repository": "tauri-apps/tauri",
     "platform": "github",
     "sourceUrl": "https://github.com/tauri-apps/tauri",
-    "sourceVersion": "9379ff12",
+    "sourceVersion": "0c3c984e",
     "license": "Apache-2.0",
-    "contentHash": "8fd637b6d2c454e35888ba32878f20b3624a6c7db7cef36beb98a530ce021a7d",
-    "lastHarvestedAt": "2026-11-28T17:34:14.173Z",
+    "contentHash": "e17069b0c7db1faa0ccd68871b5cc98ea218e8d2d04c7558bd232e9f9f7a6b96",
+    "lastHarvestedAt": "2026-12-03T11:49:02.891Z",
     "learningId": "learn-github-tauri-apps-tauri"
   },
   "oliviertassinari-react-swipeable-views": {

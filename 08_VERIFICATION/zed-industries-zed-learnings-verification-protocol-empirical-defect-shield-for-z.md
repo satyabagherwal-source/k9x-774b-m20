@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T08:46:06.385Z",
+  "timestamp": "2026-12-03T11:49:15.189Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zed-industries-zed-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zed-industries-zed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T08:46:06.385Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:49:15.189Z`  
 > **Learning ID**: `LEARN-EVO-zed-industries-zed-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `2a1fed50`  
+> **Source Version**: `95da8260`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T08:45:49.059Z  
+> **Timestamp**: 2026-12-03T11:48:56.077Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:45:48.970Z  
+> **Harvest Timestamp**: 2026-12-03T11:48:55.938Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96177 stars
+- **Stars / Engagement**: 96284 stars
 
 ---
 
@@ -2359,1064 +2359,1087 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7bb7fe2` (2026-12-01)
-**Commit Message**: audio: Close output stream after idle timeout (#67705)
+### Incident Patch 1: `c11a2c02` (2026-12-03)
+**Commit Message**: Fix retained workspaces after project removal (#67775)
 
 ## Summary
 
-Closes #59625
+AI-assisted translation of my report:
 
-Problem: `Audio::play_sound` opens the output stream when playing a
-sound the first time and never closes it afterward (and `hang_up` calls
-`Audio::end_call` before `room.leave()` plays `Sound::Leave`), leaving
-macOS `coreaudiod` holding a `BuiltInSpeakerDevice` sleep assertion (and
-PipeWire's sink active on Linux).
+> I work with several Rust projects at the same time. After a while, I
+see multiple rust-analyzer processes launched by the editor consuming a
+lot of memory. They remain running even after I remove their projects.
 
-Fix: Track a close deadline and cancellable GPUI timer
-(`schedule_output_close`) for `sound_duration + 2s` (falling back to 5s
-if duration is unavailable), extending only if a newer sound finishes
-later, and cancel/clear it in `Audio::end_call`.
+Мій сценарій: я працюю з групою Rust-проєктів одночасно, і через деякий
+час спостерігаю багато відкритих rust-analyzer, які споживають багато
+оперативної пам’яті, які заспавнилися редактором, і вони не зникають
+навіть коли я роблю Remove проєкту.
 
-Note: Voice calls use `livekit_client::AudioStack`'s separate stream, so
-this only affects one-shot sound effects.
+The sidebar's active entry can retain a removed workspace when the
+replacement workspace has no active agent panel. The cached New Thread
+menu builder can also retain workspaces after their project header
+disappears. These references can keep the project and its language
+servers alive. Clear an active entry when its workspace is removed,
+preserve the active entry for a different workspace, and keep weak
+references in the menu builder.
 
 ## Testing
 
-On macOS (Apple M5 Max, macOS 27.2.1):
-- Automated:
-- `cargo test -p audio` — 14 passed, 0 failed (including 3 new GPUI
-timer tests for idle close, overlapping/extended deadlines, and
-`end_call` cancellation)
-    - `./script/clippy -p audio` — passed with 0 warnings
+- `cargo test -p sidebar --lib --offline` on macOS Apple Silicon: 175
+passed.
+- Added regression tests for releasing the removed workspace and
+project, and for preserving the rep
 
-- Manual (local release build, commit `8332ad8d4e`):
-- Enabled `agent.play_sound_when_agent_done: "always"` and launched
-`target/release/zed /tmp`.
-    - R
-
-**File**: `crates/audio/src/audio_pipeline.rs` (modified, +123/-1)
+**File**: `crates/sidebar/src/sidebar.rs` (modified, +16/-4)
 ```diff
-@@ -11,7 +11,10 @@ pub(super) use cpal::Sample;
- 
- use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Source, mixer::Mixer, source::Buffered};
- use settings::Settings;
--use std::io::Cursor;
-+use std::{
-+    io::Cursor,
-+    time::{Duration, Instant},
-+};
- use util::ResultExt;
- 
- mod echo_canceller;
-@@ -45,10 +48,15 @@ pub fn ensure_devices_initialized(cx: &mut App) {
-     .detach();
- }
- 
-+const IDLE_OUTPUT_TIMEOUT: Duration = Duration::from_secs(2);
-+const FALLBACK_SOUND_DURATION: Duration = Duration::from_secs(5);
-+
- #[derive(Default)]
- pub struct Audio {
-     output: Option<(MixerDeviceSink, Mixer)>,
-     output_error_task: Option<Task<()>>,
-+    output_close_deadline: Option<Instant>,
-+    output_close_task: Option<Task<()>>,
-     pub echo_canceller: EchoCanceller,
-     source_cache: HashMap<Sound, Buffered<Decoder<Cursor<Vec<u8>>>>>,
- }
-@@ -88,18 +96,39 @@ impl Audio {
-         let output_audio_device = AudioSettings::get_global(cx).output_audio_device.clone();
-         cx.update_default_global(|this: &mut Self, cx| {
-             let source = this.sound_source(sound, cx).log_err()?;
-+            let duration = source.total_duration().unwrap_or(FALLBACK_SOUND_DURATION);
-             let output_mixer = this
-                 .ensure_output_exists(output_audio_device, cx)
-                 .context("Could not get output mixer")
-                 .log_err()?;
- 
-             output_mixer.add(source);
-+            this.schedule_output_close(duration, cx);
-             Some(())
-         });
-     }
- 
-+    fn schedule_output_close(&mut self, sound_duration: Duration, cx: &mut App) {
-+        let delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
-+        let deadline = cx.background_executor().now() + delay;
-+        if self
-+            .output_close_deadline
-+            .is_some_and(|existing| existing >= deadline)
-+        {
-+            return;
-+        }
-+
-+        self.output_close_deadline = Some(deadline);
-+        self.output_close_task = Some(cx.spawn(async move |cx| {
-+            cx.background_executor().timer(delay).await;
-+            cx.update(Audio::end_call);
-+        }));
-+    }
-+
-     pub fn end_call(cx: &mut App) {
-         cx.update_default_global(|audio: &mut Self, _cx| {
-+            audio.output_close_task.take();
-+            audio.output_close_deadline.take();
-             audio.output_error_task.take();
-             audio.output.take();
-         });
-@@ -346,6 +375,99 @@ mod tests {
-         cx.update(Audio::end_call);
-     }
- 
-+    #[gpui::test]
-+    fn test_schedule_output_close(cx: &mut TestAppContext) {
-+        let sound_duration = Duration::from_secs(1);
-+        cx.update(|cx| {
-+            cx.update_default_global(|audio: &mut Audio, cx| {
-+                audio.schedule_output_close(sound_duration, cx);
-+            });
-+        });
-+
-+        let total_delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
-+        cx.background_executor
-+            .advance_clock(total_delay - Duration::from_millis(100));
-+        cx.run_until_parked();
-+        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
-+
-+        cx.background_executor
-+            .advance_clock(Duration::from_millis(100));
-+        cx.run_until_parked();
-+        cx.update(|cx| {
-+            assert!(cx.global::<Audio>().output_close_task.is_none());
-+            assert!(cx.global::<Audio>().output_close_deadline.is_none());
-+        });
-+    }
-+
-+    #[gpui::test]
-+    fn test_schedule_output_close_preserves_later_deadline_and_extends_on_new_sound(
-+        cx: &mut TestAppContext,
-+    ) {
-+        let long_sound = Duration::from_secs(2);
-+        let short_sound = Duration::from_millis(300);
-+
-+        cx.update(|cx| {
-+            cx.update_default_global(|audio: &mut Audio, cx| {
-+                audio.schedule_output_close(long_sound, cx);
-+            });
-+        });
-+
-+        cx.background_executor
-+            .advance_clock(Duration::from_millis(200));
-+        cx.update(|cx| {
-+            cx.update_default_global(|audio: &mut Audio, cx| {
-+                audio.schedule_output_close(short_sound, cx);
-+            });
-+        });
-+
-+        // Shorter overlapping sound must not shorten the earlier deadline.
-+        cx.background_executor
-+            .advance_clock(short_sound + IDLE_OUTPUT_TIMEOUT);
-+        cx.run_until_parked();
-+        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
-+
-+        // A new sound before the deadline extends it and cancels the previous timer.
-+        cx.update(|cx| {
-+            cx.update_default_global(|audio: &mut Audio, cx| {
-+                audio.schedule_output_close(long_sound, cx);
-+            });
-+        });
-+
-+        cx.background_executor
-+            .advance_clock(long_sound + IDLE_OUTPUT_TIMEOUT - Duration::from_millis(100));
-+        cx.run_until_parked();
-+        cx.update(|cx| assert!(cx.global::<Audio>().output_close_task.is_some()));
-+
-+        cx.background_executor
-+            .advance_clock(Dura
-```
-
----
-
-### Incident Patch 2: `bedb37f6` (2026-12-01)
-**Commit Message**: Fix GPU sprite atlas memory leaks for images and animations (#67659)
-
-Closes #67563
-Closes #66595
-
-Follow-up to #46779 (which reverted #45969).
-
-(~half of the PR are tests)
-
-1. Animated images uploaded every frame into the sprite atlas without
-eviction, causing long high-resolution GIFs to grow GPU memory until OOM
-(#67563).
-2. `BucketedAtlasAllocator` and shared oversized pages let small glyphs,
-emojis, or keeper tiles pin multi-megabyte textures indefinitely, while
-tiles exceeding max texture dimensions pushed an empty max-size texture
-on every frame (#66595).
-3. `App::drop_image(..., None)` skipped windows currently borrowed on
-`window_update_stack`, and `image_viewer` either leaked closed views'
-assets or evicted shared sources still needed by another split.
-4. `WgpuAtlas` did not trigger idle non-blocking device polling after
-dropping textures, `MetalAtlas` lacked in-flight deferral for
-packed-tile deallocation and used pixel area instead of
-`MTLResource::allocatedSize()`, and DirectX left the last bound atlas
-SRV in slot 0 and used `WRAP` addressing.
-
-## Changes
-
-- GPU atlases:
-- Allocate tiles over `512 px` in either dimension into dedicated
-exact-size textures, segregate im
-
-**File**: `crates/gpui/src/app.rs` (modified, +25/-9)
-```diff
-@@ -1074,11 +1074,12 @@ pub struct App {
-     _ref_counts: Arc<RwLock<EntityRefCounts>>,
- }
- 
--#[derive(Clone, Copy)]
-+#[derive(Clone)]
- pub(crate) struct WindowUpdateEntry {
-     window_id: WindowId,
-     bounds: WindowBounds,
-     display_id: Option<DisplayId>,
-+    pending_image_drops: Vec<Arc<RenderImage>>,
- }
- 
- impl App {
-@@ -1783,9 +1784,14 @@ impl App {
-                         window_id: id,
-                         bounds: window.last_window_bounds(),
-                         display_id: window.display_id(),
-+                        pending_image_drops: Vec::new(),
-                     });
-                     let root_view = build_root_view(&mut window, cx);
--                    cx.window_update_stack.pop();
-+                    if let Some(entry) = cx.window_update_stack.pop() {
-+                        for image in entry.pending_image_drops {
-+                            window.drop_image(image).log_err();
-+                        }
-+                    }
-                     window.root.replace(root_view.into());
-                     window.defer(cx, |window: &mut Window, cx| window.appearance_changed(cx));
- 
-@@ -2432,7 +2438,8 @@ impl App {
+@@ -1026,8 +1026,17 @@ impl Sidebar {
+                     this.subscribe_to_workspace(workspace, window, cx);
+                     this.schedule_update_entries(false, cx);
                  }
- 
-                 if self.pending_effects.is_empty() {
--                    for window in self.windows.values().filter_map(|window| window.as_deref()) {
-+                    for window in self.windows.values_mut().flatten() {
-+                        window.reap_dropped_images();
-                         if window.invalidator.is_dirty()
-                             || window.needs_present.get()
-                             || !window.next_frame_callbacks.borrow().is_empty()
-@@ -3461,14 +3468,19 @@ impl App {
-     /// If the current window is being updated, it will be removed from `App.windows`, you can use `current_window` to specify the current window.
-     /// This is a no-op if the image is not in the sprite atlas.
-     pub fn drop_image(&mut self, image: Arc<RenderImage>, current_window: Option<&mut Window>) {
--        // remove the texture from all other windows
-         for window in self.windows.values_mut().flatten() {
--            _ = window.drop_image(image.clone());
-+            window.drop_image(image.clone()).log_err();
-+        }
-+
-+        let current_window_id = current_window.as_ref().map(|window| window.handle.id);
-+        for entry in &mut self.window_update_stack {
-+            if Some(entry.window_id) != current_window_id {
-+                entry.pending_image_drops.push(image.clone());
-+            }
-         }
- 
--        // remove the texture from the current window
-         if let Some(window) = current_window {
--            _ = window.drop_image(image);
-+            window.drop_image(image).log_err();
-         }
-     }
- 
-@@ -3514,11 +3526,15 @@ impl App {
-                 window_id: window.handle.id,
-                 bounds: window.last_window_bounds(),
-                 display_id: window.display_id(),
-+                pending_image_drops: Vec::new(),
-             });
-             update(Some((root_view, &mut window, cx)));
-+            if let Some(entry) = cx.window_update_stack.pop() {
-+                for image in entry.pending_image_drops {
-+                    window.drop_image(image).log_err();
+-                MultiWorkspaceEvent::WorkspaceRemoved(_)
+-                | MultiWorkspaceEvent::ProjectGroupsChanged => {
++                MultiWorkspaceEvent::WorkspaceRemoved(workspace_id) => {
++                    if this
++                        .active_entry
++                        .as_ref()
++                        .is_some_and(|entry| entry.workspace().entity_id() == *workspace_id)
++                    {
++                        this.active_entry = None;
++                    }
++                    this.schedule_update_entries(false, cx);
 +                }
-+            }
-             fn trail(window_id: WindowId, window: Box<Window>, cx: &mut App) -> Option<()> {
--                cx.window_update_stack.pop();
--
-                 if window.removed {
-                     cx.end_platform_drag(window_id);
-                     cx.window_handles.remove(&window_id);
-```
-
-**File**: `crates/gpui/src/assets.rs` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ impl AssetSource for () {
- #[derive(Copy, Clone, Debug, Eq, PartialEq, Ord, PartialOrd, Hash)]
- pub struct ImageId(pub usize);
- 
--#[derive(PartialEq, Eq, Hash, Clone)]
-+#[derive(PartialEq, Eq, Hash, Clone, Copy)]
- #[expect(missing_docs)]
- pub struct RenderImageParams {
-     pub image_id: ImageId,
-```
-
-**File**: `crates/gpui/src/platform.rs` (modified, +92/-9)
-```diff
-@@ -1893,6 +1893,10 @@ pub trait PlatformAtlas {
-     ) -> Result<Option<AtlasTile>>;
-     fn remove(&self, key: &AtlasKey);
- 
-+    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool);
-+
-+    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
-+
-     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
-     fn contains(&self, _key: &AtlasKey) -> bool {
-         false
-@@ -1904,11 +1908,14 @@ pub trait AtlasBackend {
-     fn insert(
-         &mut self,
-         kind: AtlasTextureKind,
-+        is_image: bool,
-         size: Size<DevicePixels>,
-         bytes: &[u8],
-     ) -> Result<AtlasTile>;
- 
-     fn remove(&mut self, tile: AtlasTile);
-+
-+    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize;
- }
- 
- #[doc(hidden)]
-@@ -1954,9 +1961,10 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
-                 let Some((size, bytes)) = build()? else {
-                     return Ok(None);
-                 };
--                let tile = self
--                    .backend
--                    .insert(entry.key().texture_kind(), size, &bytes)?;
-+                let is_image = matches!(entry.key(), AtlasKey::Image(_));
-+                let tile =
-+                    self.backend
-+                        .insert(entry.key().texture_kind(), is_image, size, &bytes)?;
-                 entry.insert(tile);
-                 Ok(Some(tile))
-             }
-@@ -1968,6 +1976,22 @@ impl<Backend: AtlasBackend> AtlasState<Backend> {
-             self.backend.remove(tile);
-         }
-     }
-+
-+    pub fn remove_where(&mut self, mut predicate: impl FnMut(&AtlasKey) -> bool) {
-+        let backend = &mut self.backend;
-+        self.tiles_by_key.retain(|key, tile| {
-+            if predicate(key) {
-+                backend.remove(*tile);
-+                false
-+            } else {
-+                true
-+            }
-+        });
-+    }
-+
-+    pub fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
-+        self.backend.texture_bytes(texture_id)
-+    }
- }
- 
- /// A sprite atlas for windows without a GPU. It hands out uniquely identified
-@@ -1980,24 +2004,34 @@ pub struct HeadlessAtlas(parking_lot::Mutex<AtlasState<HeadlessAtlasBackend>>);
- #[derive(Default)]
- pub struct HeadlessAtlasBackend {
-     next_id: u32,
-+    texture_bytes: FxHashMap<AtlasTextureId, usize>,
- }
- 
- impl AtlasBackend for HeadlessAtlasBackend {
-     fn insert(
-         &mut self,
-         kind: AtlasTextureKind,
-+        _is_image: bool,
-         size: Size<DevicePixels>,
-         _bytes: &[u8],
-     ) -> Result<AtlasTile> {
-         self.next_id += 1;
--        let texture_id = self.next_id;
-+        let texture_id = AtlasTextureId {
-+            index: self.next_id,
-+            kind,
-+        };
-         self.next_id += 1;
-         let tile_id = self.next_id;
-+        let bytes_per_pixel = match kind {
-+            AtlasTextureKind::Monochrome => 1,
-+            AtlasTextureKind::Polychrome | AtlasTextureKind::Subpixel => 4,
-+        };
-+        let bytes = (size.width.0.max(0) as usize)
-+            .saturating_mul(size.height.0.max(0) as usize)
-+            .saturating_mul(bytes_per_pixel);
-+        self.texture_bytes.insert(texture_id, bytes);
-         Ok(AtlasTile {
--            texture_id: AtlasTextureId {
--                index: texture_id,
--                kind,
--            },
-+            texture_id,
-             tile_id: TileId(tile_id),
-             padding: 0,
-             bounds: Bounds {
-@@ -2007,7 +2041,13 @@ impl AtlasBackend for HeadlessAtlasBackend {
-         })
-     }
- 
--    fn remove(&mut self, _tile: AtlasTile) {}
-+    fn remove(&mut self, tile: AtlasTile) {
-+        self.texture_bytes.remove(&tile.texture_id);
-+    }
-+
-+    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
-+        self.texture_bytes.get(&texture_id).copied().unwrap_or(0)
-+    }
- }
- 
- impl PlatformAtlas for HeadlessAtlas {
-@@ -2023,6 +2063,14 @@ impl PlatformAtlas for HeadlessAtlas {
-         self.0.lock().remove(key);
-     }
- 
-+    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
-+        self.0.lock().remove_where(predicate);
-+    }
-+
-+    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
-+        self.0.lock().texture_bytes(texture_id)
-+    }
-+
-     #[cfg(any(test, feature = "test-support", feature = "bench-support"))]
-     fn contains(&self, key: &AtlasKey) -> bool {
-         self.0.lock().contains(key)
-@@ -3775,6 +3823,7 @@ mod atlas_tests {
-         fn insert(
-             &mut self,
-             kind: AtlasTextureKind,
-+            _is_image: bool,
-             size: Size<DevicePixels>,
-             _bytes: &[u8],
-         ) -> Result<AtlasTile> {
-@@ -3796,6 +3845,10 @@ mod atlas_tests {
-         fn remove(&mut self, tile: AtlasTile) {
-             self.removed_tiles.push(tile);
-         }
-+
-+        fn texture_bytes(&self, _texture_id: AtlasTextureId) -> usize {
-+            0
-+        }
-     }
- 
-     fn image_key(image_id: usize) -> AtlasKey {
-@@ -3871,6
-```
-
-**File**: `crates/gpui/src/window.rs` (modified, +727/-36)
-```diff
-@@ -8,24 +8,24 @@ use crate::subscription::SingleSubscriberSet;
- use crate::taffy::TaffyLayoutEngine;
- use crate::{
-     Action, AnyDrag, AnyElement, AnyImageCache, AnyTooltip, AnyView, App, AppContext, Arena, Asset,
--    AsyncWindowContext, AtlasTile, AvailableSpace, Background, BorderStyle, Bounds, BoxShadow,
--    Capslock, Context, Corners, CursorHideMode, CursorStyle, Decorations, DevicePixels,
--    DispatchActionListener, DispatchNodeId, DispatchTree, DisplayId, Edges, Effect, Entity,
--    EntityId, EventEmitter, FileDropEvent, FontId, Global, GlobalElementId, GlyphId, GpuSpecs,
--    Hsla, InputHandler, InputPreference, IsZero, KeyBinding, KeyContext, KeyDownEvent, KeyEvent,
--    Keystroke, KeystrokeEvent, LayoutId, LineLayoutIndex, Modifiers, ModifiersChangedEvent,
--    MonochromeSprite, MouseButton, MouseEvent, MouseMoveEvent, MouseUpEvent, PaintedPath, Path,
--    PathHash, Pixels, PlatformAtlas, PlatformDisplay, PlatformInput, PlatformInputHandler,
--    PlatformWindow, Point, PolychromeSprite, Priority, PromptButton, PromptLevel, Quad, Render,
--    RenderGlyphParams, RenderImage, RenderImageParams, RenderSvgParams, Replay, ResizeEdge,
--    SMOOTH_SVG_SCALE_FACTOR, SUBPIXEL_VARIANTS_X, SUBPIXEL_VARIANTS_Y, ScaledPixels, Scene, Shadow,
--    SharedString, Size, SpriteAnimation, SpriteAnimationId, StrikethroughStyle, Style,
--    SubpixelSprite, Subscription, SystemWindowTab, SystemWindowTabController, TabStopMap, Task,
--    TextInputConfiguration, TextInputStateChange, TextRenderingMode, TextStyle,
--    TextStyleRefinement, ThermalState, TransformationMatrix, Underline, UnderlineStyle,
--    WindowAppearance, WindowBackgroundAppearance, WindowBounds, WindowControls, WindowDecorations,
--    WindowInsets, WindowOptions, WindowParams, WindowTextSystem, WindowVisibility, point,
--    prelude::*, px, rems, size, transparent_black,
-+    AsyncWindowContext, AtlasKey, AtlasTextureId, AtlasTile, AvailableSpace, Background,
-+    BorderStyle, Bounds, BoxShadow, Capslock, Context, Corners, CursorHideMode, CursorStyle,
-+    Decorations, DevicePixels, DispatchActionListener, DispatchNodeId, DispatchTree, DisplayId,
-+    Edges, Effect, Entity, EntityId, EventEmitter, FileDropEvent, FontId, Global, GlobalElementId,
-+    GlyphId, GpuSpecs, Hsla, ImageId, InputHandler, InputPreference, IsZero, KeyBinding,
-+    KeyContext, KeyDownEvent, KeyEvent, Keystroke, KeystrokeEvent, LayoutId, LineLayoutIndex,
-+    Modifiers, ModifiersChangedEvent, MonochromeSprite, MouseButton, MouseEvent, MouseMoveEvent,
-+    MouseUpEvent, PaintedPath, Path, PathHash, Pixels, PlatformAtlas, PlatformDisplay,
-+    PlatformInput, PlatformInputHandler, PlatformWindow, Point, PolychromeSprite, Priority,
-+    PromptButton, PromptLevel, Quad, Render, RenderGlyphParams, RenderImage, RenderImageParams,
-+    RenderSvgParams, Replay, ResizeEdge, SMOOTH_SVG_SCALE_FACTOR, SUBPIXEL_VARIANTS_X,
-+    SUBPIXEL_VARIANTS_Y, ScaledPixels, Scene, Shadow, SharedString, Size, SpriteAnimation,
-+    SpriteAnimationId, StrikethroughStyle, Style, SubpixelSprite, Subscription, SystemWindowTab,
-+    SystemWindowTabController, TabStopMap, Task, TextInputConfiguration, TextInputStateChange,
-+    TextRenderingMode, TextStyle, TextStyleRefinement, ThermalState, TransformationMatrix,
-+    Underline, UnderlineStyle, WindowAppearance, WindowBackgroundAppearance, WindowBounds,
-+    WindowControls, WindowDecorations, WindowInsets, WindowOptions, WindowParams, WindowTextSystem,
-+    WindowVisibility, point, prelude::*, px, rems, size, transparent_black,
- };
- 
- use crate::gestures::{GestureTuning, RecognizedTouchGesture, TouchGestureRecognizer};
-@@ -1064,6 +1064,7 @@ pub(crate) struct Frame {
-     pub(crate) input_handlers: Vec<Option<PlatformInputHandler>>,
-     pub(crate) tooltip_requests: Vec<Option<TooltipRequest>>,
-     pub(crate) cursor_styles: Vec<CursorStyleRequest>,
-+    pub(crate) painted_images: Vec<RenderImageParams>,
-     #[cfg(any(test, feature = "test-support"))]
-     pub(crate) debug_bounds: FxHashMap<String, Bounds<Pixels>>,
-     #[cfg(any(test, feature = "test-support"))]
-@@ -1096,6 +1097,7 @@ pub(crate) struct PaintIndex {
-     accessed_element_states_index: usize,
-     tab_handle_index: usize,
-     line_layout_index: LineLayoutIndex,
-+    painted_images_index: usize,
- }
- 
- impl Frame {
-@@ -1120,6 +1122,7 @@ impl Frame {
-             input_handlers: Vec::new(),
-             tooltip_requests: Vec::new(),
-             cursor_styles: Vec::new(),
-+            painted_images: Vec::new(),
- 
-             #[cfg(any(test, feature = "test-support"))]
-             debug_bounds: FxHashMap::default(),
-@@ -1144,6 +1147,7 @@ impl Frame {
-         self.input_handlers.clear();
-         self.tooltip_requests.clear();
-         self.cursor_styles.clear();
-+        self.painted_images.clear();
-         self.hitboxes.clear();
-         self.window_control_hitboxes.clear();
-         self.deferred_draws.clear();
-@@ -1221,6 +1225,218 @@ impl Frame {
-     }
- }
- 
-+const MAX_INACTIVE_IMAGE_ATLAS_BY
-```
-
-**File**: `crates/gpui_apple/src/metal_atlas.rs` (modified, +407/-38)
-```diff
-@@ -1,16 +1,44 @@
- use anyhow::{Context as _, Result, ensure};
--use etagere::BucketedAtlasAllocator;
-+use etagere::AtlasAllocator;
- use gpui::{
-     AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
--    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
-+    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
- };
- use objc2::{rc::Retained, runtime::ProtocolObject};
- use objc2_metal::{
--    MTLDevice, MTLOrigin, MTLPixelFormat, MTLRegion, MTLSize, MTLStorageMode, MTLTexture,
--    MTLTextureDescriptor, MTLTextureUsage,
-+    MTLDevice, MTLOrigin, MTLPixelFormat, MTLRegion, MTLResource, MTLSize, MTLStorageMode,
-+    MTLTexture, MTLTextureDescriptor, MTLTextureUsage,
- };
- use parking_lot::Mutex;
--use std::{borrow::Cow, ptr::NonNull};
-+use std::{borrow::Cow, ptr::NonNull, sync::Arc};
-+
-+const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
-+    width: DevicePixels(1024),
-+    height: DevicePixels(1024),
-+};
-+
-+const MAX_ATLAS_SIZE: Size<DevicePixels> = Size {
-+    width: DevicePixels(16384),
-+    height: DevicePixels(16384),
-+};
-+
-+const DEDICATED_TEXTURE_THRESHOLD: i32 = 512;
-+const MAX_PACKED_TILES_PER_TEXTURE: u32 = 16_384;
-+
-+fn is_dedicated_size(size: Size<DevicePixels>) -> bool {
-+    size.width.0 > DEDICATED_TEXTURE_THRESHOLD || size.height.0 > DEDICATED_TEXTURE_THRESHOLD
-+}
-+
-+pub(crate) struct MetalAtlasFrameGuard {
-+    atlas: Arc<MetalAtlas>,
-+    frame: u64,
-+}
-+
-+impl Drop for MetalAtlasFrameGuard {
-+    fn drop(&mut self) {
-+        self.atlas.finish_frame(self.frame);
-+    }
-+}
- 
- pub struct MetalAtlas(Mutex<AtlasState<MetalAtlasTextures>>);
- 
-@@ -24,9 +52,31 @@ impl MetalAtlas {
-             supports_shared_storage,
-             monochrome_textures: AtlasTextureList::default(),
-             polychrome_textures: AtlasTextureList::default(),
-+            next_texture_generation: 0,
-+            next_frame_id: 0,
-+            in_flight_frames: Vec::new(),
-+            pending_deallocations: Vec::new(),
-         })))
-     }
- 
-+    pub(crate) fn begin_frame(self: &Arc<Self>) -> MetalAtlasFrameGuard {
-+        let frame = {
-+            let mut lock = self.0.lock();
-+            lock.backend.next_frame_id = lock.backend.next_frame_id.saturating_add(1);
-+            let frame = lock.backend.next_frame_id;
-+            lock.backend.in_flight_frames.push(frame);
-+            frame
-+        };
-+        MetalAtlasFrameGuard {
-+            atlas: Arc::clone(self),
-+            frame,
-+        }
-+    }
-+
-+    pub(crate) fn finish_frame(&self, frame: u64) {
-+        self.0.lock().backend.finish_frame(frame);
-+    }
-+
-     /// Returns the GPU texture backing `id`, or `None` once every tile in it
-     /// has been removed. A scene can still reference such a texture when a
-     /// cached view replays a paint from before the image was dropped, so
-@@ -39,11 +89,22 @@ impl MetalAtlas {
-     }
- }
- 
-+struct PendingTileDeallocation {
-+    required_frame: u64,
-+    texture_id: AtlasTextureId,
-+    texture_generation: u64,
-+    tile_id: TileId,
-+}
-+
- struct MetalAtlasTextures {
-     device: Retained<ProtocolObject<dyn MTLDevice>>,
-     supports_shared_storage: bool,
-     monochrome_textures: AtlasTextureList<MetalAtlasTexture>,
-     polychrome_textures: AtlasTextureList<MetalAtlasTexture>,
-+    next_texture_generation: u64,
-+    next_frame_id: u64,
-+    in_flight_frames: Vec<u64>,
-+    pending_deallocations: Vec<PendingTileDeallocation>,
- }
- 
- impl PlatformAtlas for MetalAtlas {
-@@ -58,17 +119,26 @@ impl PlatformAtlas for MetalAtlas {
-     fn remove(&self, key: &AtlasKey) {
-         self.0.lock().remove(key);
-     }
-+
-+    fn remove_where(&self, predicate: &mut dyn FnMut(&AtlasKey) -> bool) {
-+        self.0.lock().remove_where(predicate);
-+    }
-+
-+    fn texture_bytes(&self, texture_id: AtlasTextureId) -> usize {
-+        self.0.lock().texture_bytes(texture_id)
-+    }
- }
- 
- impl AtlasBackend for MetalAtlasTextures {
-     fn insert(
-         &mut self,
-         kind: AtlasTextureKind,
-+        is_image: bool,
-         size: Size<DevicePixels>,
-         bytes: &[u8],
-     ) -> Result<AtlasTile> {
-         let upload = AtlasUpload::new(kind, size, bytes)?;
--        let tile = self.allocate(size, kind)?;
-+        let tile = self.allocate(size, kind, is_image)?;
-         let texture = self
-             .texture(tile.texture_id)
-             .context("looking up allocated atlas texture")?;
-@@ -78,40 +148,115 @@ impl AtlasBackend for MetalAtlasTextures {
- 
-     fn remove(&mut self, tile: AtlasTile) {
-         let id = tile.texture_id;
-+        let required_frame = self.in_flight_frames.last().copied();
- 
-         let textures = match id.kind {
-             AtlasTextureKind::Monochrome => &mut self.monochrome_textures,
-             AtlasTextureKind::Polychrome => &mut self.polychrome_textures,
-             AtlasTextureKind::Subpixel => unreachable!(),
-         };
- 
--        let Some(texture_slot) = textures
--            .textures
--            .iter_mut()
--      
-```
-
-**File**: `crates/gpui_apple/src/metal_renderer.rs` (modified, +6/-2)
-```diff
-@@ -537,10 +537,14 @@ impl MetalRenderer {
-         )?;
- 
-         let instance_buffer_pool = self.instance_buffer_pool.clone();
--        let frame_resources = Cell::new(Some((writer.finish(), surface_textures)));
-+        let atlas_frame = self.sprite_atlas.begin_frame();
-+        let frame_resources = Cell::new(Some((writer.finish(), surface_textures, atlas_frame)));
-         let block = RcBlock::new(
-             move |_: ptr::NonNull<ProtocolObject<dyn MTLCommandBuffer>>| {
--                if let Some((instance_buffer, _surface_textures)) = frame_resources.take() {
-+                if let Some((instance_buffer, _surface_textures, atlas_frame)) =
-+                    frame_resources.take()
-+                {
-+                    drop(atlas_frame);
-                     instance_buffer_pool.lock().release(instance_buffer);
++                MultiWorkspaceEvent::ProjectGroupsChanged => {
+                     this.schedule_update_entries(false, cx);
                  }
              },
+@@ -2759,7 +2768,7 @@ impl Sidebar {
+             .map(|mw| {
+                 mw.read(cx)
+                     .workspaces_for_project_group(key, cx)
+-                    .cloned()
++                    .map(Entity::downgrade)
+                     .collect::<Vec<_>>()
+             })
+             .unwrap_or_default();
+@@ -2807,7 +2816,10 @@ impl Sidebar {
+         .menu(move |window, cx| {
+             let this = this.clone();
+             let key = key.clone();
+-            let open_workspaces = open_workspaces.clone();
++            let open_workspaces = open_workspaces
++                .iter()
++                .filter_map(WeakEntity::upgrade)
++                .collect::<Vec<_>>();
+             let active_workspace = this
+                 .read_with(cx, |sidebar, cx| {
+                     sidebar
 ```
 
-**File**: `crates/gpui_wgpu/src/wgpu_atlas.rs` (modified, +540/-40)
+**File**: `crates/sidebar/src/sidebar_tests.rs` (modified, +170/-0)
 ```diff
-@@ -1,14 +1,32 @@
- use anyhow::{Context as _, Result};
--use etagere::{BucketedAtlasAllocator, size2};
-+use etagere::{AtlasAllocator, size2};
- use gpui::{
-     AtlasBackend, AtlasKey, AtlasState, AtlasTextureId, AtlasTextureKind, AtlasTextureList,
--    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size,
-+    AtlasTile, Bounds, DevicePixels, PlatformAtlas, Point, Size, TileId,
- };
-+use gpui_util::collections::FxHashMap;
- use parking_lot::Mutex;
- use std::{borrow::Cow, ops, sync::Arc};
-+#[cfg(not(target_family = "wasm"))]
-+use std::{
-+    sync::atomic::{AtomicBool, Ordering},
-+    time::Duration,
-+};
- 
- use crate::WgpuContext;
- 
-+const DEFAULT_ATLAS_SIZE: Size<DevicePixels> = Size {
-+    width: DevicePixels(1024),
-+    height: DevicePixels(1024),
-+};
-+
-+const DEDICATED_TEXTURE_THRESHOLD: i32 = 512;
-+const MAX_PACKED_TILES_PER_TEXTURE: u32 = 16_384;
-+
-+fn is_dedicated_size(size: Size<DevicePixels>) -> bool {
-+    size.width.0 > DEDICATED_TEXTURE_THRESHOLD || size.height.0 > DEDICATED_TEXTURE_THRESHOLD
-+}
-+
- fn device_size_to_etagere(size: Size<DevicePixels>) -> etagere::Size {
-     size2(size.width.0, size.height.0)
- }
-@@ -20,10 +38,24 @@ fn etagere_point_to_device(point: etagere::Point) -> Point<DevicePixels> {
-     }
+@@ -12502,6 +12502,176 @@ async fn test_unarchive_into_inactive_existing_workspace_does_not_leave_active_d
+     );
  }
  
-+#[cfg(not(target_family = "wasm"))]
-+#[derive(Default)]
-+struct ReclaimPollState {
-+    running: bool,
-+    pending: Option<Arc<AtomicBool>>,
-+    stopped: bool,
-+}
-+
- pub struct WgpuAtlas(Mutex<AtlasState<WgpuAtlasTextures>>);
- 
-+#[cfg(not(target_family = "wasm"))]
-+impl Drop for WgpuAtlas {
-+    fn drop(&mut self) {
-+        self.0.lock().backend.reclaim_poll.lock().stopped = true;
-+    }
-+}
-+
- struct PendingUpload {
--    id: AtlasTextureId,
-     bounds: Bounds<DevicePixels>,
-     data: Vec<u8>,
- }
-@@ -34,8 +66,12 @@ struct WgpuAtlasTextures {
-     max_texture_size: u32,
-     color_texture_format: wgpu::TextureFormat,
-     storage: WgpuAtlasStorage,
--    pending_uploads: Vec<PendingUpload>,
-+    pending_uploads: FxHashMap<(AtlasTextureId, u32), PendingUpload>,
-     next_texture_generation: u64,
-+    dropped_textures: bool,
-+    dropped_texture_count: u64,
-+    #[cfg(not(target_family = "wasm"))]
-+    reclaim_poll: Arc<Mutex<ReclaimPollState>>,
- }
- 
- pub struct WgpuTextureInfo {
-@@ -57,8 +93,12 @@ impl WgpuAtlas {
-             max_texture_size,
-             color_texture_format,
-             storage: WgpuAtlasStorage::default(),
--            pending_uploads: Vec::new(),
-+            pending_uploads: FxHashMap::default(),
-             next_texture_generation: 0,
-+            dropped_textures: false,
-+            dropped_texture_count: 0,
-+            #[cfg(not(target_family = "wasm"))]
-+            reclaim_poll: Arc::new(Mutex::new(ReclaimPollState::default())),
-         })))
-     }
- 
-@@ -71,8 +111,114 @@ impl WgpuAtlas {
-     }
- 
-     pub fn before_frame(&self) {
--        let mut lock = self.0.lock();
--        lock.backend.flush_uploads();
-+        self.0.lock().backend.flush_uploads();
-+    }
-+
-+    pub fn take_dropped_textures(&self) -> bool {
-+        std::mem::take(&mut self.0.lock().backend.dropped_textures)
-+    }
-+
-+    #[cfg(not(target_family = "wasm"))]
-+    pub fn schedule_reclaim_poll(&self) {
-+        let (device, queue, reclaim_poll) = {
-+            let lock = self.0.lock();
-+            (
-+                Arc::clone(&lock.backend.device),
-+                Arc::clone(&lock.backend.queue),
-+                Arc::clone(&lock.backend.reclaim_poll),
++#[gpui::test]
++async fn test_removing_last_project_with_open_file_releases_workspace(cx: &mut TestAppContext) {
++    init_test(cx);
++    let filesystem = FakeFs::new(cx.executor());
++    filesystem
++        .insert_tree(
++            "/project-a",
++            serde_json::json!({"src": {"main.rs": "fn main() {}"}}),
++        )
++        .await;
++    cx.update(|cx| <dyn fs::Fs>::set_global(filesystem.clone(), cx));
++    let project = project::Project::test(filesystem, ["/project-a".as_ref()], cx).await;
++    let weak_project = project.downgrade();
++    let key = project.read_with(cx, |project, cx| ProjectGroupKey::from_project(project, cx));
++    let (multi_workspace, cx) =
++        cx.add_window_view(|window, cx| MultiWorkspace::test_new(project, window, cx));
++    let _sidebar = setup_sidebar(&multi_workspace, cx);
++    let workspace =
++        multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
++    let weak_workspace = workspace.downgrade();
++    let worktree_id = workspace.read_with(cx, |workspace, cx| {
++        workspace
++            .project()
++            .read(cx)
++            .visible_worktrees(cx)
++            .next()
++            .expect("test worktree")
++            .read(cx)
++            .id()
++    });
++    workspace
++        .update_in(cx, |workspace, window, cx| {
++            workspace.open_path(
++                (worktree_id, rel_path("src/main.rs")),
++                None,
++                true,
++                window,
++                cx,
 +            )
-+        };
-+        Self::schedule_reclaim_poll_with(device, queue, reclaim_poll);
-+    }
++        })
++        .await
++        .expect("open test file");
++    drop(workspace);
++    cx.run_until_parked();
++    let removed = multi_workspace
++        .update_in(cx, |multi_workspace, window, cx| {
++            multi_workspace.remove_project_group(&key, window, cx)
++        })
++        .await
++        .expect("remove project");
++    assert!(removed);
++    cx.run_until_parked();
++    cx.update(|window, cx| window.draw(cx).clear(cx));
++    cx.run_until_parked();
++    assert!(
++        weak_workspace.upgrade().is_none(),
++        "workspace remains alive"
++    );
++    assert!(weak_project.upgrade().is_none(), "project remains alive");
++}
 +
-+    #[cfg(not(target_family = "wasm"))]
-+    fn schedule_reclaim_poll_with(
-+        device: Arc<wgpu::Device>,
-+        queue: Arc<wgpu::Queue>,
-+        reclaim_poll: Arc<Mutex<ReclaimPollState>>,
-+    ) {
-+        let done = Arc::new(AtomicBool::new(false));
-+        queue.on_submitted_work_done({
-+            let done = Arc::clone(&done);
-+            move || {
-+                done.store(true, Ordering::Release);
-+            }
-+        });
++#[gpui::test]
++async fn test_removing_project_preserves_replacement_active_thread(cx: &mut TestAppContext) {
++    use_unique_metadata_databases(cx);
++    agent_ui::test_support::init_test(cx);
++    cx.update(|cx| {
++        ThreadStore::init_global(cx);
++        ThreadMetadataStore::init_global(cx);
++        language_model::LanguageModelRegistry::test(cx);
++        prompt_store::init(cx);
++    });
++    let filesystem = FakeFs::new(cx.executor());
++    filesystem
++        .insert_tree("/project-a", serde_json::json!({}))
++        .await;
++    filesystem
++        .insert_tree("/project-b", serde_json::json!({}))
++        .await;
++    cx.update(|cx| <dyn fs::Fs>::set_global(filesystem.clone(), cx));
++    let project_a = project::Project::test(filesystem.clone(), ["/project-a".as_ref()], cx).await;
++    let project_b = project::Project::test(filesystem, ["/project-b".as_ref()], cx).await;
++    let key = project_b.read_with(cx, |project, cx| ProjectGroupKey::from_project(project, cx));
++    let (multi_workspace, cx) =
++        cx.add_window_view(|window, cx| MultiWorkspace::test_new(project_a, window, cx));
++    let sidebar = setup_sidebar(&multi_workspace, cx);
++    let workspace_a =
++        multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
++    let panel_a = add_agent_panel(&workspace_a, cx);
++    open_thread_with_connection(&panel_a, StubAgentConnection::new(), cx);
++    let thread_id = active_thread_id(&panel_a, cx);
++    let workspace_b = multi_workspace.update_in(cx, |multi_workspace, window, cx| {
++        multi_workspace.test_add_workspace(project_b, window, cx)
++    });
++    let panel_b = add_agent_panel(&workspace_b, cx);
++    open_thread_with_connection(&panel_b, StubAgentConnection::new(), cx);
++    cx.run_until_parked();
 +
-+        let mut state = reclaim_poll.lock();
-+        if state.stopped {
-+            return;
-+        }
-+        state.pending = Some(done);
-+        if state.running {
-+            return;
-+        }
-+        state.running = true;
-+        drop(state);
++    let removed = multi_workspace
++        .update_in(cx, |multi_workspace, window, cx| {
++            multi_workspace.remove_project_group(&key, window, cx)
++        })
++        .await
++        .expect("project removal should complete");
++    assert!(removed);
++    cx.run_until_parked();
++    sidebar.read_with(cx, |sidebar, _| {
++        assert!(matches!(
++            &sidebar.active_entry,
++            Some(ActiveEntry::Thread { thread_id: active_id, workspace, .. })
++                if *active_id == thread_id && workspace == &workspace_a
++        ));
++    });
++}
 +
-+        if let Err(error) = std::thread::Builder::new()
-+            .name("wgpu-atlas-reclaim".to_owned())
-+            .spawn({
-+                let reclaim_poll = Arc::clone(&reclaim_poll);
-+                move || {
-+                    loop {
-+                        let mut target_done = {
-+                            let mut state = reclaim_poll.lock();
-+                            if state.stopped {
-+                                state.running = false;
-+                                break;
-+                            }
-+                            let Some(done) = state.pending.take() else {
-+                                state.running = false;
-+                                break;
-+                       
-```
-
-**File**: `crates/gpui_wgpu/src/wgpu_renderer.rs` (modified, +4/-0)
-```diff
-@@ -1165,6 +1165,10 @@ impl WgpuRenderer {
-         }
- 
-         core.resources.queue.present(frame);
-+        #[cfg(not(target_family = "wasm"))]
-+        if core.atlas.take_dropped_textures() {
-+            core.atlas.schedule_reclaim_poll();
-+        }
-         true
-     }
- }
++#[gpui::test]
++async fn test_removing_project_releases_active_thread_workspace(cx: &mut TestAppContext) {
++    use_unique_metadata_databases(cx);
++    agent_ui::test_support::init_test(cx);
++    cx.update(|cx| {
++        ThreadStore::init_global(cx);
++        ThreadMetadataStore::init_global(cx);
++        languag
 ```
 
 ---
 
-### Incident Patch 3: `5a182ce1` (2026-12-02)
-**Commit Message**: sandbox: Skip PSEC-unsupported fixed drives on Windows (#67723)
+### Incident Patch 2: `1dc33875` (2026-12-02)
+**Commit Message**: git: Fix blame for files in non-UTF-8 encodings (#66953)
 
-`policy_paths` in `crates/sandbox/src/windows_psec.rs` unconditionally
-adds every `DRIVE_FIXED` root from `GetLogicalDrives()` to
-`FS_READ_ONLY` (and its top-level directories to `FS_READ_WRITE` when
-`allow_fs_write` is true).
-When any fixed drive on the machine does not support Process Security
-Environment (for example, a ReFS Dev Drive without the `bfs` minifilter
-attached, as rolled out on `windows-11-arm` runners in
-actions/runner-images#15315 and reported in openai/codex#54243), every
-`CreateProcessSecurityEnvironment` call fails with `ERROR_INVALID_DRIVE`
-(`0x8007000F`), even for workspaces on `C:`.
+## Summary
 
-Changes:
+Closes #66870.
 
-- Probe `DRIVE_FIXED` roots in `fixed_drive_roots` with a combined
-read-only `CreateProcessSecurityEnvironment` call when PSEC is
-available, falling back to per-drive probes only on
-`ERROR_INVALID_DRIVE` (`0x8007000F`) and logging a warning for skipped
-drives.
-- Keep all caller-requested grants, protections, and denials untouched
-in `policy_paths` so any explicit policy targeting an unsupported drive
-still fails closed.
-- Enrich `ERROR_INVALID_DRIVE` in `SecurityEnvironment::create` with
-context pointing a
+Fixes inline blame showing unchanged lines as uncommitted in files
+encoded as Shift_JIS or Windows-1252.
+Previously, Zed sent the editor buffer to Git as UTF-8, so the bytes
+didn’t match the committed file.
 
-**File**: `crates/sandbox/src/windows_psec.rs` (modified, +82/-11)
+For non-UTF-8 and BOM-prefixed buffers, this reads blame and decoded
+file contents from the same HEAD commit, then maps the attribution onto
+the buffer using the gutter’s line diff.
+Unchanged lines keep their commits; edited or inserted lines show as
+uncommitted.
+Using the same commit for both reads also keeps attribution correct
+immediately after a commit.
+Plain UTF-8 buffers without a BOM remain on the existing `git blame
+--contents -` path.
+
+This also fixes attribution for UTF-8 BOMs and CRLF/LF differences on
+mapped (non-UTF-8 or BOM) buffers, and works over SSH and collaboration.
+Unsupported cases and failed revision blames fall back to the existing
+blame path.
+
+During a merge that is not committed yet, rows on mapped (non-UTF-8 or
+BOM) buffers that come only from `MERGE_HEAD` show as uncommitted,
+because blame is read from HEAD.
+For example, after `git merge --no-commit other`, the row t
+
+**File**: `crates/buffer_diff/src/buffer_diff.rs` (modified, +23/-9)
 ```diff
-@@ -13,13 +13,14 @@ use base64::Engine as _;
- use base64::engine::general_purpose::URL_SAFE_NO_PAD;
- use flatbuffers::{FlatBufferBuilder, ForwardsUOffset, VOffsetT, Vector};
- use windows::Win32::Foundation::{
--    ERROR_ACCESS_DENIED, HANDLE, HANDLE_FLAG_INHERIT, SetHandleInformation, TRUE,
-+    ERROR_ACCESS_DENIED, ERROR_INVALID_DRIVE, HANDLE, HANDLE_FLAG_INHERIT, SetHandleInformation,
-+    TRUE,
- };
- use windows::Win32::Storage::FileSystem::{
-     CreateFileW, FILE_FLAG_BACKUP_SEMANTICS, FILE_LIST_DIRECTORY, FILE_NAME_NORMALIZED,
-     FILE_SHARE_READ, FILE_SHARE_WRITE, GetFinalPathNameByHandleW, OPEN_EXISTING,
- };
--use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives};
-+use windows::Win32::Storage::FileSystem::{GetDriveTypeW, GetLogicalDrives, GetVolumeInformationW};
- use windows::Win32::System::Console::{
-     GetConsoleWindow, GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE,
-     SetConsoleCtrlHandler,
-@@ -313,7 +314,7 @@ pub fn run_launcher_if_invoked() {
-     }
-     let exit_code = match unsafe { GetCommandLineW().to_string() }
-         .context("the command line is not valid UTF-16")
--        .and_then(|command_line| run_launcher(&command_line))
-+        .and_then(|command_line| run_launcher(&command_line, None))
-     {
-         Ok(exit_code) => exit_code as i32,
-         Err(error) => {
-@@ -324,8 +325,9 @@ pub fn run_launcher_if_invoked() {
-     std::process::exit(exit_code);
+@@ -1239,15 +1239,7 @@ fn compute_hunks(
+             return tree;
+         }
+ 
+-        let input = InternedInput::new(lines(diff_base.as_ref()), lines(buffer_text.as_str()));
+-        let mut diff = Diff::compute(Algorithm::Histogram, &input);
+-        // Canonicalize the placement of ambiguous hunks (git's slider/indent
+-        // heuristic). Without this, diffs of the same buffer against different
+-        // base texts (e.g. HEAD vs index) can anchor the same logical change at
+-        // different rows, and code that correlates hunks across those diffs
+-        // misbehaves: hunks render as staged when they aren't, and staging or
+-        // unstaging them corrupts the index.
+-        diff.postprocess_lines(&input);
++        let diff = diff_lines(diff_base.as_ref(), buffer_text.as_str());
+         let mut sink = HunkSink::new(&diff_base, &diff_base_rope, buffer, diff_options.as_ref());
+         for hunk in diff.hunks() {
+             sink.process_change(hunk.before, hunk.after);
+@@ -1270,6 +1262,28 @@ fn compute_hunks(
+ 
+     tree
+ }
++
++fn diff_lines(base_text: &str, buffer_text: &str) -> Diff {
++    let input = InternedInput::new(lines(base_text), lines(buffer_text));
++    let mut diff = Diff::compute(Algorithm::Histogram, &input);
++    // Canonicalize the placement of ambiguous hunks (git's slider/indent
++    // heuristic). Without this, diffs of the same buffer against different
++    // base texts (e.g. HEAD vs index) can anchor the same logical change at
++    // different rows, and code that correlates hunks across those diffs
++    // misbehaves: hunks render as staged when they aren't, and staging or
++    // unstaging them corrupts the index.
++    diff.postprocess_lines(&input);
++    diff
++}
++
++/// Returns the changed rows of `base_text` and `buffer_text`, with the same hunks as a [`BufferDiff`].
++pub fn changed_row_ranges(base_text: &str, buffer_text: &str) -> Vec<(Range<u32>, Range<u32>)> {
++    diff_lines(base_text, buffer_text)
++        .hunks()
++        .map(|hunk| (hunk.before, hunk.after))
++        .collect()
++}
++
+ struct HunkSink<'a> {
+     diff_base_rope: &'a Rope,
+     buffer: &'a text::BufferSnapshot,
+```
+
+**File**: `crates/collab/tests/integration/editor_tests.rs` (modified, +172/-0)
+```diff
+@@ -5291,6 +5291,178 @@ async fn test_git_blame_is_forwarded(cx_a: &mut TestAppContext, cx_b: &mut TestA
+     assert_eq!(forwarded_blame, blame_at_revision);
  }
  
--/// Run the command after `<launcher> <flag> <spec> ` under the encoded spec.
--fn run_launcher(command_line: &str) -> Result<u32> {
-+/// Run the command after `<launcher> <flag> <spec> ` under the encoded spec, in
-+/// `current_directory` or else the launcher's own.
-+fn run_launcher(command_line: &str, current_directory: Option<&Path>) -> Result<u32> {
-     let (_, rest) = command_line
-         .split_once(LAUNCHER_FLAG)
-         .context("missing launcher flag")?;
-@@ -437,6 +439,13 @@ fn run_launcher(command_line: &str) -> Result<u32> {
-     // drop everything Zed set for the command, such as the proxy variables. PSEC
-     // still replaces `TEMP`, `TMP` and `LOCALAPPDATA` with the sandbox's own.
-     let environment_block = unsafe { GetEnvironmentStringsW() };
-+    let current_directory = current_directory.map(|directory| {
-+        directory
-+            .as_os_str()
-+            .encode_wide()
-+            .chain(Some(0))
-+            .collect::<Vec<u16>>()
++#[gpui::test(iterations = 10)]
++async fn test_git_blame_for_requested_version(
++    cx_a: &mut TestAppContext,
++    cx_b: &mut TestAppContext,
++) {
++    let mut server = TestServer::start(cx_a.executor()).await;
++    let client_a = server.create_client(cx_a, "user_a").await;
++    let client_b = server.create_client(cx_b, "user_b").await;
++    server
++        .create_room(&mut [(&client_a, cx_a), (&client_b, cx_b)])
++        .await;
++    let active_call_a = cx_a.read(ActiveCall::global);
++    cx_a.update(editor::init);
++    cx_b.update(editor::init);
++
++    let shift_jis_text = "一行目の日本語\n二行目の日本語\n三行目の日本語\n";
++    let shift_jis_bytes = b"\x88\xea\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n\x93\xf1\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n\x8e\x4f\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n".to_vec();
++    let fs = client_a.fs();
++    fs.insert_tree(
++        path!("/my-repo"),
++        json!({ ".git": {}, "filtered.txt": "\u{feff}one\ntwo\n" }),
++    )
++    .await;
++    fs.insert_file(path!("/my-repo/shift_jis.txt"), shift_jis_bytes.clone())
++        .await;
++    let dot_git = Path::new(path!("/my-repo/.git"));
++    let head_sha = "a".repeat(40);
++    fs.with_git_state(dot_git, true, |state| {
++        state
++            .head_contents
++            .insert(repo_path("shift_jis.txt"), shift_jis_bytes);
++        state
++            .head_contents
++            .insert(repo_path("filtered.txt"), b"\xef\xbb\xbfone\n".to_vec());
++        state.index_contents = state.head_contents.clone();
++        state.refs.insert("HEAD".into(), head_sha.clone());
++        state.blames_at_revision.insert(
++            (repo_path("shift_jis.txt"), head_sha.parse().unwrap()),
++            git::blame::Blame {
++                entries: vec![blame_entry("1b1b1b", 0..2), blame_entry("0d0d0d", 2..3)],
++                ..Default::default()
++            },
++        );
++        state
++            .paths_with_filter_or_ident
++            .insert(repo_path("filtered.txt"));
++    })
++    .unwrap();
++    fs.set_blame_for_repo(
++        dot_git,
++        vec![(
++            repo_path("filtered.txt"),
++            git::blame::Blame {
++                entries: vec![blame_entry("3a3a3a", 0..2)],
++                ..Default::default()
++            },
++        )],
++    );
++
++    let (project_a, worktree_id) = client_a.build_local_project(path!("/my-repo"), cx_a).await;
++    let project_id = active_call_a
++        .update(cx_a, |call, cx| call.share_project(project_a.clone(), cx))
++        .await
++        .unwrap();
++    let buffer_a = project_a
++        .update(cx_a, |project, cx| {
++            project.open_buffer((worktree_id, rel_path("shift_jis.txt")), cx)
++        })
++        .await
++        .unwrap();
++    buffer_a.read_with(cx_a, |buffer, _| assert_eq!(buffer.text(), shift_jis_text));
++
++    let project_b = client_b.join_remote_project(project_id, cx_b).await;
++    let (workspace_b, cx_b) = client_b.build_workspace(&project_b, cx_b);
++    let editor_b = workspace_b
++        .update_in(cx_b, |workspace, window, cx| {
++            workspace.open_path(
++                (worktree_id, rel_path("shift_jis.txt")),
++                None,
++                true,
++                window,
++                cx,
++            )
++        })
++        .await
++        .unwrap()
++        .downcast::<Editor>()
++        .unwrap();
++    let buffer_b = editor_b.update(cx_b, |editor, cx| {
++        editor.buffer().read(cx).as_singleton().unwrap()
 +    });
-     let created = unsafe {
-         CreateProcessW(
-             PCWSTR::null(),
-@@ -446,7 +455,9 @@ fn run_launcher(command_line: &str) -> Result<u32> {
-             !inherited_handles.is_empty(),
-             creation_flags | CREATE_UNICODE_ENVIRONMENT,
-             Some(environment_block.0.cast_const().cast()),
--            PCWSTR::null(),
-+            current_directory
-+                .as_ref()
-+                .map_or(PCWSTR::null(), |directory| PCWSTR(directory.as_ptr())),
-             &startup_info.StartupInfo,
-             &mut process_information,
-         )
-@@ -571,9 +582,56 @@ fn fixed_drive_roots() -> Vec<PathBuf> {
-             unsafe { GetDriveTypeW(PCWSTR(root.as_ptr())) == DRIVE_FIXED }
-         })
-         .map(PathBuf::from)
-+        .filter(|root| psec_can_use_drive(root))
-         .collect()
++    let buffer_id_b = buffer_b.read_with(cx_b, |buffer, _| buffer.remote_id());
++
++    buffer_b.update(cx_b, |buffer, cx| {
++        let second_row = Point::new(1, 0)..Point::new(1, buffer.line_len(1));
++        buffer.edit([(second_row, "changed")], None, cx);
++    });
++    cx_a.executor().run_until_parked();
++
++    // The host moves past the version that the guest asks for.
++    buffer_a.update(cx_a, |buffer, cx| {
++        buffer.edit([(Point::zero()..Point::zero(), "later\n")], None, cx);
++    });
++    let blame = project_b.update(cx_b, |project, cx| {
++        project.blame_buffer(&buffer_b, None, cx)
++    });
++    editor_b.update_in(cx_b, |editor, window, cx| {
++        editor.toggle_git_blame(&git::Blame {}, window, cx);
++    });
++    cx_a.executor().run_until_parked();
++
++    let commit_rows = |blame: git::blame::Blame| {
++        blame
++            .entries
++            .into_iter()
++            .map(|entry| (entry.sha, entry.range))
++            .collect::<Vec<_>>()
++    };
++    assert_eq!(
++        commit_rows(blame.await.unwrap().unwrap()),
++        [
++            ("1b1b1b".parse().unwrap(), 0..1),
++            ("0d0d0d".parse().unwrap(), 2..3)
++        ]
++    );
++    buffer_b.read_with(cx_b, |buffer, _| {
++        assert_eq!(
++            buffer.text(),
++            "later\n一行目の日本語\nchanged\n三行目の日本語\n"
++        )
++    });
++  
+```
+
+**File**: `crates/fs/src/fake_git_repo.rs` (modified, +20/-0)
+```diff
+@@ -67,6 +67,7 @@ pub struct FakeGitRepositoryState {
+     pub oids: HashMap<Oid, Vec<u8>>,
+     pub blames: HashMap<RepoPath, Blame>,
+     pub blames_at_revision: HashMap<(RepoPath, Oid), Blame>,
++    pub paths_with_filter_or_ident: HashSet<RepoPath>,
+     pub current_branch_name: Option<String>,
+     pub default_branch_ref: Option<String>,
+     pub branches: HashSet<String>,
+@@ -100,6 +101,7 @@ impl FakeGitRepositoryState {
+             unmerged_paths: Default::default(),
+             blames: Default::default(),
+             blames_at_revision: Default::default(),
++            paths_with_filter_or_ident: Default::default(),
+             current_branch_name: Default::default(),
+             default_branch_ref: Some("refs/remotes/origin/main".into()),
+             branches: Default::default(),
+@@ -424,6 +426,24 @@ impl GitRepository for FakeGitRepository {
+         self.executor.spawn(fut).boxed()
+     }
+ 
++    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>> {
++        let contents = self.load_revisions(vec![revision]);
++        async move {
++            contents
++                .await?
++                .pop()
++                .flatten()
++                .context("revision not found")
++        }
++        .boxed()
++    }
++
++    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>> {
++        self.with_state_async(false, move |state| {
++            Ok(state.paths_with_filter_or_ident.contains(&path))
++        })
++    }
++
+     fn show(&self, commit: String) -> BoxFuture<'_, Result<CommitDetails>> {
+         self.with_state_async(false, move |state| {
+             let sha = match state.refs.get(&commit) {
+```
+
+**File**: `crates/git/src/repository.rs` (modified, +353/-0)
+```diff
+@@ -829,6 +829,10 @@ pub trait GitRepository: Send + Sync {
+     fn load_revisions(&self, revisions: Vec<String>)
+     -> BoxFuture<'_, Result<Vec<Option<Vec<u8>>>>>;
+ 
++    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>>;
++
++    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>>;
++
+     fn head_sha(&self) -> BoxFuture<'_, Option<String>> {
+         async move {
+             self.revparse_batch(vec!["HEAD".into()])
+@@ -1817,6 +1821,33 @@ impl GitRepository for RealGitRepository {
+             .boxed()
+     }
+ 
++    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>> {
++        let git = self.git_binary_in_worktree();
++        self.executor
++            .spawn(async move {
++                let output = git?
++                    .build_command(&["cat-file", "--textconv"])
++                    .arg(&revision)
++                    .kill_on_drop(true)
++                    .output()
++                    .await?;
++                anyhow::ensure!(
++                    output.status.success(),
++                    "git cat-file --textconv failed: {}",
++                    String::from_utf8_lossy(&output.stderr)
++                );
++                Ok(output.stdout)
++            })
++            .boxed()
++    }
++
++    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>> {
++        let git = self.git_binary_in_worktree();
++        self.executor
++            .spawn(async move { has_filter_or_ident_attribute_in_git(&git?, &path).await })
++            .boxed()
++    }
++
+     fn load_revisions(
+         &self,
+         revisions: Vec<String>,
+@@ -4285,6 +4316,103 @@ fn checkpoint_author_envs() -> HashMap<String, String> {
+     ])
  }
  
-+/// PSEC attaches its `bfs` filter to every non-NTFS volume a policy names, and fails the whole
-+/// policy if it can't, for example on a Dev Drive whose filter policy refuses it. Such a drive is
-+/// left out of the default grants instead of breaking every sandboxed command. A policy that
-+/// names a path on it still fails.
-+fn psec_can_use_drive(root: &Path) -> bool {
-+    let root_name = wide(&root.to_string_lossy());
-+    let mut filesystem = [0u16; 32];
-+    let volume_information = unsafe {
-+        GetVolumeInformationW(
-+            PCWSTR(root_name.as_ptr()),
-+            None,
-+            None,
-+            None,
-+            None,
-+            Some(&mut filesystem),
-+        )
++async fn has_filter_or_ident_attribute_in_git(git: &GitBinary, path: &RepoPath) -> Result<bool> {
++    let attributes = git
++        .build_command(&["check-attr", "-z", "-a", "--"])
++        .arg(path.as_unix_str())
++        .kill_on_drop(true)
++        .output()
++        .await?;
++    anyhow::ensure!(
++        attributes.status.success(),
++        "git check-attr failed: {}",
++        String::from_utf8_lossy(&attributes.stderr)
++    );
++    let fields = attributes
++        .stdout
++        .split(|byte| *byte == 0)
++        .collect::<Vec<_>>();
++    let mut filter_driver = None;
++    for field in fields.chunks_exact(3) {
++        match (field[1], field[2]) {
++            (b"ident", b"set") => return Ok(true),
++            (b"filter", driver) => filter_driver = Some(driver),
++            _ => {}
++        }
++    }
++    let Some(filter_driver) = filter_driver else {
++        return Ok(false);
 +    };
-+    if volume_information.is_err()
-+        || String::from_utf16_lossy(&filesystem).trim_end_matches('\0') == "NTFS"
++
++    let config = git
++        .build_command(&["config", "-z", "--get-regexp", r"^filter\."])
++        .env_remove("GIT_CONFIG")
++        .kill_on_drop(true)
++        .output()
++        .await?;
++    anyhow::ensure!(
++        config.status.success() || config.status.code() == Some(1),
++        "git config failed: {}",
++        String::from_utf8_lossy(&config.stderr)
++    );
++    Ok(has_configured_clean_filter(&config.stdout, filter_driver))
++}
++
++fn has_configured_clean_filter(config_stdout: &[u8], filter_driver: &[u8]) -> bool {
++    let prefix = [b"filter.", filter_driver, b"."].concat();
++    let mut has_clean = false;
++    let mut process = None;
++    let mut is_required = false;
++    for entry in config_stdout.split(|byte| *byte == 0) {
++        let Some(rest) = entry.strip_prefix(prefix.as_slice()) else {
++            continue;
++        };
++        let (variable, value) = match rest.iter().position(|byte| *byte == b'\n') {
++            Some(newline) => (&rest[..newline], Some(&rest[newline + 1..])),
++            None => (rest, None),
++        };
++        match variable {
++            b"clean" => has_clean = value.is_none_or(|value| !value.is_empty()),
++            b"process" => process = Some(value.is_none_or(|value| !value.is_empty())),
++            b"required" => is_required = value.is_none_or(|value| !git_bool_is_false(value)),
++            _ => {}
++        }
++    }
++    process.unwrap_or(has_clean) || is_required
++}
++
++fn git_bool_is_false(value: &[u8]) -> bool {
++    if value.is_empty()
++        || value.eq_ignore_ascii_case(b"false")
++        || value.eq_ignore_ascii_case(b"no")
++        || value.eq_ignore_ascii_case(b"off")
 +    {
 +        return true;
 +    }
-+    let paths = PolicyPaths {
-+        read_only: vec![root.to_path_buf()],
-+        ..PolicyPaths::default()
-+    };
-+    match encode_spec(&paths, NetworkAccess::None)
-+        .and_then(|spec| SecurityEnvironment::create(&spec))
-+    {
-+        Ok(_environment) => true,
-+        // PSEC reports any failure to attach `bfs` as `ERROR_INVALID_DRIVE`.
-+        Err(error)
-+            if error
-+                .downcast_ref::<windows::core::Error>()
-+                .is_some_and(|error| error.code() == ERROR_INVALID_DRIVE.to_hresult()) =>
-+        {
-+            log::warn!(
-+                "[sandbox] leaving {} out of the sandbox: {error:#}",
-+                root.display()
-+            );
-+            false
-+        }
-+        Err(_) => true,
++    let start = value
++        .iter()
++        .position(|byte| !matches!(byte, b' ' | b'\t' | b'\n' | b'\x0b' | b'\x0c' | b'\r'))
++        .unwrap_or(value.len());
++    let digits = &value[start..];
++    let digits = digits
++        .strip_prefix(b"+")
++        .or_else(|| digits.strip_prefix(b"-"))
++        .unwrap_or(digits);
++    let digits = digits
++        .strip_suffix(b"k")
++        .or_else(|| digits.strip_suffix(b"K"))
++        .or_else(|| digits.strip_suffix(b"m"))
++        .or_else(|| digits.strip_suffix(b"M"))
++        .or_else(|| digits.strip_suffix(b"g"))
++        .or_els
+```
+
+**File**: `crates/project/src/git_store.rs` (modified, +269/-0)
+```diff
+@@ -22,6 +22,7 @@ use buffer_diff::{
+ use client::ProjectId;
+ use collections::HashMap;
+ pub use conflict_set::{ConflictRegion, ConflictSet, ConflictSetSnapshot, ConflictSetUpdate};
++use encoding_rs::{ISO_2022_JP, UTF_8, UTF_16BE, UTF_16LE};
+ use file_content::{decode_text, encode_text};
+ use fs::{Fs, RemoveOptions};
+ use futures::{
+@@ -2344,9 +2345,19 @@ impl GitStore {
+         let line_ending = buffer.line_ending();
+         let version = version.unwrap_or(buffer.version());
+         let buffer_id = buffer.remote_id();
++        let head_blame = blame_at_head(
++            repo.read(cx),
++            repo_path.clone(),
++            buffer,
++            content.clone(),
++            cx,
++        );
+ 
+         let repo = repo.downgrade();
+         cx.spawn(async move |_, cx| {
++            if let Some(blame) = head_blame.await? {
++                return Ok(Some(blame));
++            }
+             let repository_state = repo
+                 .update(cx, |repo, _| repo.repository_state.clone())?
+                 .await
+@@ -2371,6 +2382,27 @@ impl GitStore {
+         })
+     }
+ 
++    #[cfg(any(test, feature = "test-support"))]
++    pub fn blame_buffer_at_head(
++        &self,
++        buffer: &Entity<Buffer>,
++        cx: &mut Context<Self>,
++    ) -> Task<Result<Option<Blame>>> {
++        let buffer = buffer.read(cx);
++        let Some((repo, repo_path)) =
++            self.repository_and_path_for_buffer_id(buffer.remote_id(), cx)
++        else {
++            return Task::ready(Err(anyhow!("failed to find a git repository for buffer")));
++        };
++        blame_at_head(
++            repo.read(cx),
++            repo_path,
++            buffer,
++            buffer.as_rope().clone(),
++            cx,
++        )
 +    }
++
+     pub fn get_permalink_to_line(
+         &self,
+         buffer: &Entity<Buffer>,
+@@ -11870,6 +11902,130 @@ impl Repository {
+     }
+ }
+ 
++fn blame_at_head(
++    repo: &Repository,
++    repo_path: RepoPath,
++    buffer: &Buffer,
++    content: Rope,
++    cx: &App,
++) -> Task<Result<Option<Blame>>> {
++    if buffer.encoding() == UTF_8 && !buffer.has_bom() {
++        return Task::ready(Ok(None));
++    }
++    let is_untracked = repo
++        .status_for_path(&repo_path)
++        .is_some_and(|entry| entry.status.is_untracked());
++    let Some(head_sha) = repo
++        .head_commit
++        .as_ref()
++        .map(|commit| commit.sha.clone())
++        .filter(|_| !is_untracked)
++    else {
++        return Task::ready(Ok(None));
++    };
++    let repository_state = repo.repository_state.clone();
++
++    cx.background_spawn(async move {
++        let revision: Oid = head_sha.parse()?;
++        let RepositoryState::Local(LocalRepositoryState { backend, .. }) =
++            repository_state.await.map_err(|err| anyhow!(err))?
++        else {
++            return Ok(None);
++        };
++        let Some(mut head) = backend
++            .load_textconv_revision(format!("{revision}:{}", repo_path.as_unix_str()))
++            .await
++            .ok()
++            .and_then(|content| decode_text(content).ok())
++        else {
++            return Ok(None);
++        };
++        if [ISO_2022_JP, UTF_16LE, UTF_16BE].contains(&head.encoding) {
++            return Ok(None);
++        }
++        if backend
++            .has_filter_or_ident_attribute(repo_path.clone())
++            .await
++            .log_err()
++            .unwrap_or(true)
++        {
++            return Ok(None);
++        }
++        if head.text.is_empty() {
++            return Ok(Some(Blame::default()));
++        }
++        text::LineEnding::normalize(&mut head.text);
++        let is_unchanged = content.chunks().equals_str(&head.text);
++
++        let Some(blame) = backend
++            .blame_at_revision(repo_path.clone(), revision)
++            .await
++            .with_context(|| format!("Failed to blame {:?}", repo_path.as_ref()))
++            .log_err()
++        else {
++            return Ok(None);
++        };
++        let buffer_text = (!is_unchanged).then(|| content.to_string());
++        let entries =
++            map_head_blame_through_diff(blame.entries, &head.text, buffer_text.as_deref());
++        Ok(entries.map(|entries| Blame { entries, ..blame }))
++    })
 +}
 +
- fn top_level_directories(root: &Path) -> Vec<PathBuf> {
-     let entries = match std::fs::read_dir(ro
++fn map_head_blame_through_diff(
++    head_entries: Vec<git::blame::BlameEntry>,
++    head_text: &str,
++    buffer_text: Option<&str>,
++) -> Option<Vec<git::blame::BlameEntry>> {
++    let head_row_count = head_text.split_inclusive('\n').count() as u32;
++    if head_entries.iter().map(|entry| entry.range.end).max() != Some(head_row_count) {
++        return None;
++    }
++    let Some(buffer_text) = buffer_text else {
++        return Some(head_entries);
++    };
++
++    let mut mapped = Vec::new();
++    let mut entry_ix = 0;
++    let mut head_row = 0;
++    let mut buffer_row = 0;
++    let mut keep_rows = |head_rows: Range<u32>, buffer_start: u32| {
++        while let Some(entry) = head_entries.get(entry_ix) {
++            let start = entry.range.start.max(head_rows.start);
++           
+```
+
+**File**: `crates/project/tests/integration/project_tests.rs` (modified, +719/-1)
+```diff
+@@ -17847,6 +17847,682 @@ async fn test_staging_non_utf8_hunk_preserves_index_encoding(cx: &mut gpui::Test
+     );
+ }
+ 
++#[gpui::test]
++async fn test_blame_buffer_at_head(cx: &mut gpui::TestAppContext) {
++    disable_git_global_config();
++    init_test(cx);
++    cx.executor().allow_parking();
++
++    struct Case {
++        file_name: &'static str,
++        renamed_from: Option<&'static str>,
++        first: Vec<u8>,
++        second: Vec<u8>,
++        working_copy: Option<Vec<u8>>,
++        edited_row: u32,
++        mapped_from_head: bool,
++        row_commits: &'static [u8],
++    }
++
++    let encode = |text: &str, encoding, has_bom| {
++        file_content::encode_text(text.to_owned(), encoding, has_bom)
++    };
++    let latin_first = "x = \"café\"\ny = \"crème brûlée\"\nz = \"déjà vu\"\n";
++    let latin_second = "x = \"café\"\ny = \"crème brûlée\"\nz = \"déjà vu!\"\n";
++    let utf_8 = |file_name, working_copy| Case {
++        file_name,
++        renamed_from: None,
++        first: latin_first.as_bytes().to_vec(),
++        second: latin_second.as_bytes().to_vec(),
++        working_copy,
++        edited_row: 1,
++        mapped_from_head: true,
++        row_commits: &[1, 0, 2],
++    };
++    let iso_2022_jp_first = b"head\n\\\n\x1b$BF|K\\8l\x1b(B\ntail\nanchor\n".to_vec();
++    let iso_2022_jp_second = [b"\x1b(J".as_slice(), &iso_2022_jp_first].concat();
++    let hungarian_first = "név = \"Béla\"\nár = \"drága\"\n";
++    let hungarian_second = format!(
++        "{hungarian_first}főnök = \"Győző\"\nszöveg = \"gyönyörű tűzőgép, őrült űrhajó\"\n"
++    );
++    let windows_1250_first = encode(hungarian_first, encoding_rs::WINDOWS_1250, false);
++    let windows_1250_second = encode(&hungarian_second, encoding_rs::WINDOWS_1250, false);
++    for (contents, encoding, second_row) in [
++        (&iso_2022_jp_first, encoding_rs::ISO_2022_JP, "\\"),
++        (&iso_2022_jp_second, encoding_rs::ISO_2022_JP, "¥"),
++        (
++            &windows_1250_first,
++            encoding_rs::WINDOWS_1250,
++            "ár = \"drága\"",
++        ),
++        (
++            &windows_1250_second,
++            encoding_rs::WINDOWS_1252,
++            "ár = \"drága\"",
++        ),
++    ] {
++        let decoded = file_content::decode_text(contents.clone()).unwrap();
++        assert_eq!(decoded.encoding, encoding);
++        assert_eq!(decoded.text.lines().nth(1), Some(second_row));
++    }
++    let cases = [
++        Case {
++            mapped_from_head: false,
++            ..utf_8("plain_utf8.py", None)
++        },
++        Case {
++            first: encode(latin_first, encoding_rs::WINDOWS_1252, false),
++            second: encode(latin_second, encoding_rs::WINDOWS_1252, false),
++            ..utf_8("latin.py", None)
++        },
++        utf_8(
++            "reencoded.py",
++            Some(encode(latin_second, encoding_rs::WINDOWS_1252, false)),
++        ),
++        utf_8(
++            "bom_added.py",
++            Some(encode(latin_second, encoding_rs::UTF_8, true)),
++        ),
++        Case {
++            first: encode("a\nb\nc\nd\n", encoding_rs::UTF_8, true),
++            second: encode("a\nb\nC\nd\n", encoding_rs::UTF_8, true),
++            row_commits: &[1, 0, 2, 1],
++            ..utf_8("bom_committed.py", None)
++        },
++        Case {
++            first: encode("a\r\nb\r\nc\nd\r\n", encoding_rs::UTF_8, true),
++            second: encode("a\r\nb\r\nc\nD\r\n", encoding_rs::UTF_8, true),
++            row_commits: &[1, 0, 1, 2],
++            ..utf_8("mixed_line_endings.txt", None)
++        },
++        Case {
++            first: encode("keep\nP上Q\nnext\n", encoding_rs::UTF_16LE, true),
++            second: encode("keep\nQ\nnext\n", encoding_rs::UTF_16LE, true),
++            edited_row: 2,
++            row_commits: &[1, 2],
++            ..utf_8("working_tree_encoding.txt", None)
++        },
++        Case {
++            first: encode("keep\nP上Q\nnext\n", encoding_rs::UTF_16BE, true),
++            second: encode("keep\nQ\nnext\n", encoding_rs::UTF_16BE, true),
++            edited_row: 2,
++            mapped_from_head: false,
++            row_commits: &[],
++            ..utf_8("utf_16be.txt", None)
++        },
++        Case {
++            first: encode("keep\nP上Q\nnext", encoding_rs::UTF_16LE, true),
++            second: encode("keep\nP\nnext", encoding_rs::UTF_16LE, true),
++            edited_row: 2,
++            mapped_from_head: false,
++            row_commits: &[],
++            ..utf_8("utf_16le.txt", None)
++        },
++        Case {
++            first: iso_2022_jp_first,
++            second: iso_2022_jp_second,
++            edited_row: 3,
++            mapped_from_head: false,
++            row_commits: &[0, 0, 0, 0, 1],
++            ..utf_8("iso_2022_jp.txt", None)
++        },
++        Case {
++            first: [
++                b"\xfe\xff\x00\n".as_slice(),
++                &encode("café?\ndéjà\n", encoding_rs::WINDOWS_1252, false),
++            ]
++            .concat(),
++            second: encode("café?\ndéjà\n", encoding_rs::
+```
+
+---
+
+### Incident Patch 3: `27c23f82` (2026-12-02)
+**Commit Message**: git_ui: Show additional Git graph references when space permits (#66932)
+
+## Summary
+
+Closes #66879.
+
+The Git graph currently shows one reference label and a `+N` badge even
+when the Refs column has room for more labels.
+
+This change measures the reference chips using GPUI and displays as many
+as fit in the current column width. It keeps the existing
+primary-reference preference and preserves the order of the remaining
+references. A long reference is not skipped to display shorter ones
+after it.
+
+The primary label can still truncate in narrow columns. The overflow
+badge, tooltip, and context menu use only the references that remain
+hidden. Labels update as the column is resized, and the badge disappears
+when all references fit.
+
+### Before / after
+Before:
+<img width="716" height="392" alt="image"
+src="https://github.com/user-attachments/assets/0a0fbb9c-3fe6-443d-9621-749ebd906115"
+/>
+
+After:
+
+<img width="1070" height="392" alt="image"
+src="https://github.com/user-attachments/assets/edfd4cd3-8000-477d-96ad-4ae8d52781ac"
+/>
+<img width="300" height="193" alt="image"
+src="https://github.com/user-attachments/assets/4e9ed3e9-2d63-4287-ab94-968840522cc3"
+/>
+<img width="457" height="193" a
+
+**File**: `crates/git_ui/src/git_graph.rs` (modified, +467/-71)
+```diff
+@@ -19,12 +19,12 @@ use git::{
+     status::{FileStatus, StatusCode, TrackedStatus},
+ };
+ use gpui::{
+-    Action, Anchor, AnyElement, App, Bounds, ClickEvent, ClipboardItem, DefiniteLength,
+-    DismissEvent, Div, DragMoveEvent, ElementId, Empty, Entity, EventEmitter, FocusHandle,
+-    Focusable, Hsla, MouseButton, MouseDownEvent, PathBuilder, Pixels, Point, ScrollEvent,
+-    ScrollHandle, ScrollStrategy, SharedString, Stateful, Subscription, Task, TextStyleRefinement,
+-    UniformListScrollHandle, WeakEntity, Window, actions, anchored, deferred, point, prelude::*,
+-    px, uniform_list,
++    Action, Anchor, AnyElement, App, AvailableSpace, Bounds, ClickEvent, ClipboardItem,
++    DefiniteLength, DevicePixels, DismissEvent, Div, DragMoveEvent, ElementId, Empty, Entity,
++    EventEmitter, FocusHandle, Focusable, Hsla, MouseButton, MouseDownEvent, PathBuilder, Pixels,
++    Point, ScrollEvent, ScrollHandle, ScrollStrategy, SharedString, Stateful, Subscription, Task,
++    TextStyleRefinement, UniformListScrollHandle, WeakEntity, Window, actions, anchored,
++    container_query, deferred, point, prelude::*, px, uniform_list,
+ };
+ use language::line_diff;
+ use markdown::{Markdown, MarkdownElement};
+@@ -85,6 +85,49 @@ const GRAPH_COLUMN_INDEX: usize = 1;
+ const GRAPH_LAYOUT_TABLE_OFFSET: usize = 2;
+ const ROW_VERTICAL_PADDING: Pixels = px(4.0);
+ 
++const REF_CHIP_GAP: Rems = rems(0.25);
++const REF_LABEL_PADDING: Rems = rems(0.375);
++
++enum RefChipMeasurement {
++    Reference(usize),
++    Overflow(usize),
++}
++
++fn fitting_ref_count(
++    ref_count: usize,
++    available_width: DevicePixels,
++    gap: DevicePixels,
++    mut measure: impl FnMut(RefChipMeasurement) -> DevicePixels,
++) -> usize {
++    // The primary reference is always shown, so a lone chip needs no measurement.
++    if ref_count <= 1 {
++        return ref_count;
++    }
++
++    let mut prefix_width = DevicePixels(0);
++    let mut visible_count = 1;
++    for index in 0..ref_count {
++        if index > 0 {
++            prefix_width += gap;
++        }
++        prefix_width += measure(RefChipMeasurement::Reference(index));
++        if prefix_width > available_width {
++            break;
++        }
++        let count = index + 1;
++        if count == ref_count {
++            // The final chip can fit even when the preceding prefix plus its badge could not.
++            return count;
++        }
++        if prefix_width + gap + measure(RefChipMeasurement::Overflow(ref_count - count))
++            <= available_width
++        {
++            visible_count = count;
++        }
++    }
++    visible_count
++}
++
+ struct CopiedState {
+     copied_at: Option<Instant>,
+ }
+@@ -1923,6 +1966,118 @@ impl GitGraph {
+         Some(SharedString::from(name.to_string()))
+     }
+ 
++    fn ref_chip(name: SharedString, accent_color: Hsla, is_head: bool, background: Hsla) -> Chip {
++        Chip::new(name)
++            .label_size(LabelSize::Small)
++            .truncate()
++            .map(|chip| {
++                if is_head {
++                    chip.icon(IconName::Check)
++                        .bg_color(background.blend(accent_color.opacity(0.25)))
++                        .border_color(accent_color.opacity(0.5))
++                } else {
++                    chip.icon(IconName::GitBranch)
++                        .icon_color(Color::Custom(accent_color))
++                        .bg_color(background.blend(accent_color.opacity(0.08)))
++                        .border_color(accent_color.opacity(0.25))
++                }
++            })
++    }
++
++    fn prioritize_head_ref(
++        ref_names: &mut [SharedString],
++        head_branch_name: &Option<SharedString>,
++    ) {
++        if let Some(index) = ref_names
++            .iter()
++            .position(|name| Self::is_head_ref(name, head_branch_name))
++        {
++            ref_names[..=index].rotate_right(1);
++        }
++    }
++
++    fn render_fitting_ref_chips(
++        &self,
++        ref_names: Vec<SharedString>,
++        head_branch_name: &Option<SharedString>,
++        accent_color: Hsla,
++        background: Hsla,
++        commit_idx: usize,
++        show_connector: bool,
++        width: Pixels,
++        window: &mut Window,
++        cx: &mut Context<Self>,
++    ) -> AnyElement {
++        let available_space = gpui::size(AvailableSpace::MaxContent, AvailableSpace::MaxContent);
++        // Sum snapped metrics in device pixels so fractional display scales cannot
++        // introduce floating-point errors at exact fitting boundaries.
++        let scale_factor = window.scale_factor();
++        let device_pixels = |width: Pixels| DevicePixels((width * scale_factor).round().to_i32());
++        let gap = device_pixels(window.pixel_snap(REF_CHIP_GAP.to_pixels(window.rem_size())));
++        let available_width = device_pixels(width)
++            - device_pixels(window.pixel_snap(REF_LABEL_PADDING.to_pixels(window.rem_size())))
++            - if show_connector { gap } else { DevicePixels(0) };
++        let visible_count = fitting_re
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67733** (2026-12-02): Optimize Windows time formatting (@reflectronic)
-- **PR #67731** (2026-12-02): sandbox: Skip PSEC-unsupported fixed drives on Windows (#67723) (cherry-pick to preview) (@zed-zippy[bot])
-- **PR #67730** (2026-12-02): collab: Use a project transaction for language server updates (#67718) (cherry-pick to preview) (@zed-zippy[bot])
-- **PR #67723** (2026-12-02): sandbox: Skip PSEC-unsupported fixed drives on Windows (@SomeoneToIgnore)
-- **PR #67718** (2026-12-02): collab: Use a project transaction for language server updates (@benbrandt)
-- **PR #67715** (2026-12-01): Fix the community PR board for popular PRs (100+) (@zelenenka)
+- **PR #67776** (2026-12-03): multi_buffer: Snapshot each buffer once per sync (@ptweezy)
+- **PR #67775** (2026-12-03): Fix retained workspaces after project removal (@vitaliytv)
+- **PR #67774** (2026-12-03): editor: Use the filtering query to rank snippet completions (@weirane)
+- **PR #67767** (2026-12-03): search: Fix the Focus Editor shortcut in buffer search (@IbrahimKhan12)
+- **PR #67763** (closed): Allow opening URLs in editor and terminal in browser or copy them to clipboard (@robert7k)
+- **PR #67752** (2026-12-03): editor: Keep hunk controls off the cursor line (@smitbarmase)
 
 ---
 
@@ -3436,63 +3459,49 @@ context pointing a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. audio: Close output stream after idle timeout
+## X. retained workspaces after project removal
 
 **RULE**:
-When implementing operations in `crates/audio/src/audio_pipeline.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/sidebar/src/sidebar.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7bb7fe2`: audio: Close output stream after idle timeout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c11a2c02`: retained workspaces after project removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/audio/src/audio_pipeline.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sidebar/src/sidebar.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::{
-    io::Cursor,
-    time::{Duration, Instant},
-};
-const IDLE_OUTPUT_TIMEOUT: Duration = Duration::from_secs(2);
-const FALLBACK_SOUND_DURATION: Duration = Duration::from_secs(5);
-
-    output_close_deadline: Option<Instant>,
-    output_close_task: Option<Task<()>>,
-            let duration = source.total_duration().unwrap_or(FALLBACK_SOUND_DURATION);
-            this.schedule_output_close(duration, cx);
-    fn schedule_output_close(&mut self, sound_duration: Duration, cx: &mut App) {
-        let delay = sound_duration + IDLE_OUTPUT_TIMEOUT;
-        let deadline = cx.background_executor().now() + delay;
-        if self
-            .output_close_deadline
-            .is_some_and(|existing| existing >= deadline)
-        {
-            return;
-        }
-
-        self.output_close_deadline = Some(deadline);
-        self.output_close_task = Some(cx.spawn(async move |cx| {
-            cx.background_executor().timer(delay).await;
-            cx.update(Audio::end_call);
-        }));
-    }
-
-            audio.output_close_task.take();
-            audio.output_close_deadline.take();
-    #[gpui::test]
-    fn test_schedule_output_close(cx: &mut TestAppContext) {
-        let sound_duratio
+                MultiWorkspaceEvent::WorkspaceRemoved(workspace_id) => {
+                    if this
+                        .active_entry
+                        .as_ref()
+                        .is_some_and(|entry| entry.workspace().entity_id() == *workspace_id)
+                    {
+                        this.active_entry = None;
+                    }
+                    this.schedule_update_entries(false, cx);
+                }
+                MultiWorkspaceEvent::ProjectGroupsChanged => {
+                    .map(Entity::downgrade)
+            let open_workspaces = open_workspaces
+                .iter()
+                .filter_map(WeakEntity::upgrade)
+                .collect::<Vec<_>>();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::io::Cursor;
+                MultiWorkspaceEvent::WorkspaceRemoved(_)
+                | MultiWorkspaceEvent::ProjectGroupsChanged => {
+                    .cloned()
+            let open_workspaces = open_workspaces.clone();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7bb7fe2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c11a2c02` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

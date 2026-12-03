@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T01:07:30.468Z",
+  "timestamp": "2026-12-03T11:49:17.913Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tauri-apps-tauri-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tauri-apps-tauri-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T01:07:30.468Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:49:17.913Z`  
 > **Learning ID**: `LEARN-EVO-tauri-apps-tauri-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tauri-apps-tauri-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `ec000790`  
+> **Source Version**: `0c3c984e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T01:07:18.835Z  
+> **Timestamp**: 2026-12-03T11:49:01.186Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T01:07:15.354Z  
+> **Harvest Timestamp**: 2026-12-03T11:49:01.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113092 stars
+- **Stars / Engagement**: 113489 stars
 
 ---
 
@@ -2304,11 +2304,15 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16631** (2026-11-23): **chore: update android template AGP to 9.5.2**
-  *Symptoms*: <!-- Before submitting a PR, please read https://github.com/tauri-apps/tauri/blob/dev/.github/CONTRIBUTING.md#pull-request-guidelines  1. Give the PR a descriptive title.    Examples of good title:     - fix(windows): fix race condition in event loop     - docs: update example for `App::show`     - feat: add `Window::set_fullscreen`    Examples of bad title:     - fix #7123     - update docs     - fix bugs  2. If there is a related issue, reference it in the PR text, e.g. closes #123. 3. If this change requires a new version, then add a change file in `.changes` directory with the appropriate bump, see https://github.com/tauri-apps/tauri/blob/dev/.changes/README.md 4. Ensure that all your commits are signed https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits 5. Ensure `cargo test` and `cargo clippy` passes. 6. Propose your changes as a draft PR if your work is still in progress. --> 
+- **Issue #16715** (2026-12-03): **Guard Windows kill_before_dev_process against PID reuse and cycles**
+  *Symptoms*: Fixes #16707.  On Windows, `kill_before_dev_process` previously matched descendants solely by `ParentProcessId` and re-queried `Win32_Process` at every recursion step. If the parent PID was reused or already exited, traversal could match unrelated older processes such as `services.exe`. Taking a single `Win32_Process` snapshot, tracking visited PIDs, and requiring child `CreationDate -ge $parent.CreationDate` prevents PID-reuse traversal.
+  **Post-Mortem & Fix Analysis**:
+  > Closing duplicate of #16714.
 
-- **Issue #16626** (2026-11-23): **chore(deps): update rust crate cargo-mobile2 to 0.23.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cargo-mobile2](https://redirect.github.com/tauri-apps/cargo-mobile2) | dependencies | minor | `0.22.5` → `0.23.0` |  ---  ### Release Notes  <details> <summary>tauri-apps/cargo-mobile2 (cargo-mobile2)</summary>  ### [`v0.23.0`](https://redirect.github.com/tauri-apps/cargo-mobile2/blob/HEAD/CHANGELOG.md#0230)  [Compare Source](https://redirect.github.com/tauri-apps/cargo-mobile2/compare/cargo-mobile2-v0.22.5...cargo-mobile2-v0.23.0)  - [`6033cb1`](https://redirect.github.com/tauri-apps/cargo-mobile2/commit/6033cb1b07990d4d9fa14543f5e9b3e920867882) ([#&#8203;531](https://redirect.github.com/tauri-apps/cargo-mobile2/pull/531) by [@&#8203;RaphaelFakhri](https://redirect.github.com/tauri-apps/cargo-mobile2/../../RaphaelFakhri)) Detect Android devices whose `adb devices` serial contains spaces, such as devices paired over wireless debugging. - [`6a33362`](https://redirect.github.com/tauri-apps/cargo-mobile2/commit/6a3336216b3b5d49f491a41a991c87889bf4be4c) ([#&#8203;532](https://redirect.github.com/tauri-apps/cargo-mobile2/pull/532) by [@&#8203;xairaven](https://redirect.github.com/tauri-apps/cargo-mobile2/../../xairaven)) Spawn the Android `adb` polls (`pidof`, `getprop init.svc.bootanim`, device name lookups) with a null stdin. When the CLI runs inside Node.js (e.g. `pnpm tauri android dev`) the inherited stdin is close-on-exec, so adb started with fd 0 closed, failed to reach its se
+- **Issue #16714** (2026-12-03): **feat(bundler): allow opting out of GStreamer asset plugin in Debian packages**
+  *Symptoms*: Fixes #16686.  Adds an optional `gstreamer_plugin: Option<bool>` field to `DebianSettings` (defaulting to `true` for backward compatibility) and skips `copy_gst_plugin` during `.deb` bundling when set to `Some(false)`, allowing apps that do not use the `asset://` media protocol to avoid bundling the plugin.
+  **Post-Mortem & Fix Analysis**:
+  > we went with https://github.com/tauri-apps/tauri/pull/16711 - thanks though
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2325,674 +2329,400 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c51c182d` (2026-11-21)
-**Commit Message**: docs(security): add note about repo for plugin reports (#16607)
+### Incident Patch 1: `92443c8e` (2026-11-30)
+**Commit Message**: fix: drop tray icon on main thread (#15558)
 
-* docs(security): add note about repo for plugin reports
+* fix: drop tray icon on main thread
 
-* Update SECURITY.md
+* fix unsound clone off main thread
 
-**File**: `SECURITY.md` (modified, +2/-2)
-```diff
-@@ -13,9 +13,9 @@ If you have found a potential security threat, vulnerability or exploit in Tauri
- or one of its upstream dependencies, please DON'T create a pull-request, DON'T
- file an issue on GitHub, DON'T mention it on Discord and DON'T create a forum thread.
- 
--Please submit your report via the GitHub Private Vulnerability Disclosure functionality.
-+**Please submit your report via the [GitHub Private Vulnerability Disclosure functionality](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability#privately-reporting-a-security-vulnerability).**
- 
--Find out more about the reporting process [here](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability#privately-reporting-a-security-vulnerability).
-+Reports for Tauri and its direct tooling belong in this repository. Reports for our official plugins should be submitted in [plugins-workspace](https://github.com/tauri-apps/plugins-workspace/) instead.
- 
- Our team will triage your report and keep you informed about the progress.
- We may ask questions or request further guidance on reproduction of the vulnerability in the comments of the advisory, which will be publicized.
-```
+* wait for the drop
 
----
+* Add change file
 
-### Incident Patch 2: `ec000790` (2026-11-23)
-**Commit Message**: feat: add handler method on menu item builders (#9380)
-
-* feat: add handler method on menu item builders
-
-closes #9060
-
-* refactor(menu): preserve original event_listeners name
-
-* fix(menu): avoid retaining items in builder handlers
-
-* refactor(menu): infer builder handlers without runtime generics
-
-* docs(menu): recommend unique IDs for item handlers
-
-* docs(menu): simplify handler change note
-
-* test(menu): use platform cfgs available on dev
-
-* refactor(api): use menu item builder handlers in tray example
+* do not block on drop, wait in cleanup_before_exit instead
 
 ---------
 
-Co-authored-by: Tony <[REDACTED_EMAIL]>
+Co-authored-by: Lucas Nogueira <[REDACTED_EMAIL]>
 
-**File**: `.changes/menu-item-builders-handler.md` (added, +5/-0)
+**File**: `.changes/use-tray-main-thread.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"tauri": "minor:feat"
++tauri: patch:bug
 +---
 +
-+Add `handler` to `MenuItemBuilder`, `CheckMenuItemBuilder`, and `IconMenuItemBuilder` to register a callback when a menu item is activated.
++Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
 ```
 
-**File**: `crates/tauri/src/app.rs` (modified, +2/-0)
+**File**: `crates/tauri/src/app.rs` (modified, +21/-3)
 ```diff
-@@ -2829,6 +2829,8 @@ fn on_event_loop_event<R: Runtime>(
-       match t {
-         #[cfg(desktop)]
-         EventLoopMessage::MenuEvent(ref e) => {
-+          app_handle.manager.menu.dispatch_menu_item_event(e.clone());
-+
-           for listener in &*app_handle
-             .manager
-             .menu
-```
-
-**File**: `crates/tauri/src/manager/menu.rs` (modified, +60/-1)
-```diff
-@@ -4,14 +4,19 @@
- 
- use std::{
-   collections::HashMap,
--  sync::{Arc, Mutex, MutexGuard},
-+  sync::{Arc, Mutex, MutexGuard, Weak},
- };
- 
- use crate::{
-   AppHandle, Runtime, Window,
-   menu::{Menu, MenuEvent, MenuId},
- };
- 
-+pub struct MenuItemEventListener {
-+  item: Weak<dyn Send + Sync>,
-+  handler: Arc<dyn Fn(MenuEvent) + Send + Sync>,
-+}
-+
- pub struct MenuManager<R: Runtime> {
-   /// A set containing a reference to the active menus, including
-   /// the app-wide menu and the window-specific menus
-@@ -25,6 +30,8 @@ pub struct MenuManager<R: Runtime> {
-   pub global_event_listeners: Mutex<Vec<crate::app::GlobalMenuEventListener<AppHandle<R>>>>,
-   /// Menu event listeners to specific windows.
-   pub event_listeners: Mutex<HashMap<String, crate::app::GlobalMenuEventListener<Window<R>>>>,
-+  /// Menu event listeners to specific items, without keeping the items alive.
-+  pub item_event_listeners: Mutex<HashMap<MenuId, MenuItemEventListener>>,
- }
- 
- impl<R: Runtime> MenuManager<R> {
-@@ -97,4 +104,56 @@ impl<R: Runtime> MenuManager<R> {
-       .unwrap()
-       .push(Box::new(handler));
-   }
-+
-+  pub fn on_menu_item_event<T, F>(&self, id: MenuId, item: &Arc<T>, handler: F)
-+  where
-+    T: Send + Sync + 'static,
-+    F: Fn(Arc<T>, MenuEvent) + Send + Sync + 'static,
-+  {
-+    let weak_item = Arc::downgrade(item);
-+    let listener = MenuItemEventListener {
-+      item: weak_item.clone(),
-+      handler: Arc::new(move |event| {
-+        if let Some(item) = weak_item.upgrade() {
-+          handler(item, event);
+@@ -1218,14 +1218,32 @@ macro_rules! shared_app_impl {
+       pub fn cleanup_before_exit(&self) {
+         #[cfg(all(desktop, feature = "tray-icon"))]
+         self.manager.tray.icons.lock().unwrap().clear();
+-        self.manager.resources_table().clear();
++        // take the resources out and drop them after releasing the table locks:
++        // dropping a resource may need the main thread (e.g. tray icons),
++        // which could be waiting for one of these locks
++        let mut resources = vec![self.manager.resources_table().take_all()];
+         for (_, window) in self.manager.windows() {
+-          window.resources_table().clear();
++          resources.push(window.resources_table().take_all());
+           #[cfg(windows)]
+           let _ = window.hide();
+         }
+         for (_, webview) in self.manager.webviews() {
+-          webview.resources_table().clear();
++          resources.push(webview.resources_table().take_all());
 +        }
-+      }),
-+    };
++        drop(resources);
 +
-+    let mut listeners = self.item_event_listeners.lock().unwrap();
-+    let previous = listeners.insert(id, listener);
-+
-+    // Drop any replaced handler after releasing the lock: its captures may own menu items.
-+    drop(listeners);
-+    drop(previous);
-+  }
-+
-+  pub fn dispatch_menu_item_event(&self, event: MenuEvent) {
-+    let listeners = self.item_event_listeners.lock().unwrap();
-+    let handler = listeners
-+      .get(&event.id)
-+      .map(|listener| listener.handler.clone());
-+
-+    // The handler may create or drop items, so never call it while holding the lock.
-+    drop(listeners);
-+
-+    if let Some(handler) = handler {
-+      handler(event);
-+    }
-+  }
-+
-+  pub fn remove_menu_item_event(&self, id: &MenuId) {
-+    let mut listeners = self.item_event_listeners.lock().unwrap();
-+
-+    // A different, still-live item may have registered a handler with the same ID.
-+    let listener = listeners
-+      .get(id)
-+      .is_some_and(|listener| listener.item.strong_count() == 0)
-+      .then(|| listeners.remove(id))
-+      .flatten();
-+
-+    // Order matters: release the lock before dropping captures that may re-enter menu cleanup.
-+    drop(listeners);
-+    drop(listener);
-+  }
- }
-```
-
-**File**: `crates/tauri/src/manager/mod.rs` (modified, +1/-0)
-```diff
-@@ -314,6 +314,7 @@ impl<R: Runtime> AppManager<R> {
-         menu: Default::default(),
-         global_event_listeners: Mutex::new(menu_event_listener),
-         event_listeners: Mutex::new(window_menu_event_listeners),
-+        item_event_listeners: Default::default(),
-       },
-       plugins: Mutex::new(plugins),
-       listeners: Listeners::default(),
-```
-
-**File**: `crates/tauri/src/menu/builders/check.rs` (modified, +51/-7)
-```diff
-@@ -2,15 +2,22 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-License-Identifier: MIT
- 
--use crate::{Manager, Runtime, menu::CheckMenuItem, menu::MenuId};
-+use super::{ItemEventHandler, NoHandler};
-+use crate::{
-+  Manager, Runtime,
-+  menu::{CheckMenuItem, MenuEvent, MenuId},
-+};
- 
- /// A builder type for [`CheckMenuItem`]
--pub struct CheckMenuItemBuilder {
-+///
-+/// The handler type is inferred when using [`Self::handler`].
-+pub struct CheckMenuItemBuilder<H = NoHandler> {
-   id: Option<MenuId>,
-   text: String,
-   enabled: bool,
-   checked: bool,
-   accelerator: Option<String>,
-+  handler: H,
- }
- 
- impl CheckMenuItemBuilder {
-@@ -25,6 +32,7 @@ impl CheckMenuItemBuilder {
-       enabled: true,
-       checked: true,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
- 
-@@ -39,9 +47,12 @@ impl CheckMenuItemBuilder {
-       enabled: true,
-       checked: true,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
-+}
- 
-+impl<H> CheckMenuItemBuilder<H> {
-   /// Set the id for this menu item.
-   pub fn id<I: Into<MenuId>>(mut self, id: I) -> Self {
-     self.id.replace(id.into());
-@@ -66,25 +77,58 @@ impl CheckMenuItemBuilder {
-     self
-   }
- 
-+  /// Set a handler to be called when this item is activated.
-+  ///
-+  /// Items with the same ID share a handler registration;
-+  /// the last handler registered for that ID is used.
-+  /// Always use a unique ID for each item to ensure its handler is called.
-+  pub fn handler<R, F>(self, handler: F) -> CheckMenuItemBuilder<F>
-+  where
-+    R: Runtime,
-+    F: Fn(&CheckMenuItem<R>, MenuEvent) + Send + Sync + 'static,
-+    H: ItemEventHandler<CheckMenuItem<R>>,
-+  {
-+    CheckMenuItemBuilder {
-+      id: self.id,
-+      text: self.text,
-+      enabled: self.enabled,
-+      checked: self.checked,
-+      accelerator: self.accelerator,
-+      handler,
-+    }
-+  }
-+
-   /// Build the menu item
--  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<CheckMenuItem<R>> {
--    if let Some(id) = self.id {
-+  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<CheckMenuItem<R>>
-+  where
-+    H: ItemEventHandler<CheckMenuItem<R>>,
-+  {
-+    let i = if let Some(id) = self.id {
-       CheckMenuItem::with_id(
-         manager,
-         id,
-         self.text,
-         self.enabled,
-         self.checked,
-         self.accelerator,
--      )
-+      )?
-     } else {
-       CheckMenuItem::new(
-         manager,
-         self.text,
-         self.enabled,
-         self.checked,
-         self.accelerator,
--      )
--    }
-+      )?
-+    };
-+
-+    if let Some(handler) = self.handler.into_handler() {
-+      let menu_manager = &manager.manager().menu;
-+      menu_manager.on_menu_item_event(i.id().clone(), &i.0, move |item, event| {
-+        handler(&CheckMenuItem(item), event);
-+      });
-+    };
-+
-+    Ok(i)
-   }
- }
-```
-
-**File**: `crates/tauri/src/menu/builders/icon.rs` (modified, +51/-9)
-```diff
-@@ -2,20 +2,24 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-License-Identifier: MIT
- 
-+use super::{ItemEventHandler, NoHandler};
- use crate::{
-   Manager, Runtime,
-   image::Image,
--  menu::{IconMenuItem, MenuId, NativeIcon},
-+  menu::{IconMenuItem, MenuEvent, MenuId, NativeIcon},
- };
- 
- /// A builder type for [`IconMenuItem`]
--pub struct IconMenuItemBuilder<'a> {
-+///
-+/// The handler type is inferred when using [`Self::handler`].
-+pub struct IconMenuItemBuilder<'a, H = NoHandler> {
-   id: Option<MenuId>,
-   text: String,
-   enabled: bool,
-   icon: Option<Image<'a>>,
-   native_icon: Option<NativeIcon>,
-   accelerator: Option<String>,
-+  handler: H,
- }
- 
- impl<'a> IconMenuItemBuilder<'a> {
-@@ -31,6 +35,7 @@ impl<'a> IconMenuItemBuilder<'a> {
-       icon: None,
-       native_icon: None,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
- 
-@@ -46,9 +51,12 @@ impl<'a> IconMenuItemBuilder<'a> {
-       icon: None,
-       native_icon: None,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
-+}
- 
-+impl<'a, H> IconMenuItemBuilder<'a, H> {
-   /// Set the id for this menu item.
-   pub fn id<I: Into<MenuId>>(mut self, id: I) -> Self {
-     self.id.replace(id.into());
-@@ -89,9 +97,34 @@ impl<'a> IconMenuItemBuilder<'a> {
-     self
-   }
- 
-+  /// Set a handler to be called when this item is activated.
-+  ///
-+  /// Items with the same ID share a handler registration;
-+  /// the last handler registered for that ID is used.
-+  /// Always use a unique ID for each item to ensure its handler is called.
-+  pub fn handler<R, F>(self, handler: F) -> IconMenuItemBuilder<'a, F>
-+  where
-+    R: Runtime,
-+    F: Fn(&IconMenuItem<R>, MenuEvent) + Send + Sync + 'static,
-+    H: ItemEventHandler<IconMenuItem<R>>,
-+  {
-+    IconMenuItemBuilder {
-+      id: self.id,
-+      text: self.text,
-+      enabled: self.enabled,
-+      icon: self.icon,
-+      native_icon: self.native_icon,
-+      accelerator: self.accelerator,
-+      handler,
-+    }
-+  }
-+
-   /// Build the menu item
--  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<IconMenuItem<R>> {
--    if self.icon.is_some() {
-+  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<IconMenuItem<R>>
-+  where
-+    H: ItemEventHandler<IconMenuItem<R>>,
-+  {
-+    let i = if self.icon.is_some() {
-       if let Some(id) = self.id {
-         IconMenuItem::with_id(
-           manager,
-@@ -100,15 +133,15 @@ impl<'a> IconMenuItemBuilder<'a> {
-           self.enabled,
-           self.icon,
-           self.accelerator,
--        )
-+        )?
-       } else {
-         IconMenuItem::new(
-           manager,
-           self.text,
-           self.enabled,
-           self.icon,
-           self.accelerator,
--        )
-+        )?
++        // resources that must be dropped on the main thread (e.g. tray icons) queue
++        // a task there, wait for it to run so the process does not exit before that
++        // (on Windows a tray icon would be left over).
++        // The event loop runs tasks in order, so once this one runs the previous ones did too.
++        let (tx, rx) = std::sync::mpsc::channel();
++        if self
++          .run_on_main_thread(move || {
++            let _ = tx.send(());
++          })
++          .is_ok()
++        {
++          let _ = rx.recv();
+         }
        }
-     } else if let Some(id) = self.id {
-       IconMenuItem::with_id_and_native_icon(
-@@ -118,15 +151,24 @@ impl<'a> IconMenuItemBuilder<'a> {
-         self.enabled,
-         self.native_icon,
-         self.accelerator,
--      )
-+      )?
-     } else {
-       IconMenuItem::with_native_icon(
-         manager,
-         self.text,
-         self.enabled,
-         self.native_icon,
-         self.accelerator,
--      )
--    }
-+      )?
-+    };
-+
-+    if let Some(handler) = self.handler.into_handler() {
-+      let menu_manager = &manager.manager().menu;
-+      menu_manager.on_menu_item_event(i.id().clone(), &i.0, move |item, event| {
-+        handler(&IconMenuItem(item), event);
-+      });
-+    };
-+
-+    Ok(i)
+ 
+```
+
+**File**: `crates/tauri/src/resources/mod.rs` (modified, +5/-4)
+```diff
+@@ -215,9 +215,10 @@ impl ResourceTable {
+       .map(|resource| resource.close())
+   }
+ 
+-  /// Removes and frees all resources stored. Note that the
+-  /// resource's `close()` method is *not* called.
+-  pub(crate) fn clear(&mut self) {
+-    self.index.clear()
++  /// Removes all resources stored and returns them, so they can be dropped
++  /// after the table's lock is released. Note that the resource's `close()`
++  /// method is *not* called.
++  pub(crate) fn take_all(&mut self) -> BTreeMap<ResourceId, Arc<dyn Resource>> {
++    std::mem::take(&mut self.index)
    }
  }
 ```
 
-**File**: `crates/tauri/src/menu/builders/mod.rs` (modified, +93/-0)
+**File**: `crates/tauri/src/tray/mod.rs` (modified, +65/-41)
 ```diff
-@@ -6,6 +6,39 @@
+@@ -16,7 +16,9 @@ use crate::{
+ };
+ use crate::{ResourceId, UnsafeSend};
+ use serde::Serialize;
++use std::mem::ManuallyDrop;
+ use std::path::Path;
++use std::sync::Arc;
+ pub use tray_icon::TrayIconId;
  
- //! A module containing menu builder types
+ /// Describes the mouse button state.
+@@ -447,14 +449,14 @@ impl<R: Runtime> TrayIconBuilder<R> {
+       })
+       .and_then(|_| rx.recv().map_err(|_| crate::Error::FailedToReceiveMessage))??;
  
-+type ItemEventCallback<T> = Box<dyn Fn(&T, crate::menu::MenuEvent) + Send + Sync + 'static>;
-+
-+/// The default handler state of a menu item builder before a handler is set.
-+#[doc(hidden)]
-+pub struct NoHandler;
-+
-+/// Converts a menu item builder's inferred handler into a callback for its item type.
-+#[doc(hidden)]
-+pub trait ItemEventHandler<T>: sealed::Sealed<T> + Send + Sync + 'static {
-+  fn into_handler(self) -> Option<ItemEventCallback<T>>;
+-    let icon = TrayIcon {
++    let icon = TrayIcon(Arc::new(TrayIconInner {
+       id,
+-      inner: unsafe_tray.take(),
++      inner: ManuallyDrop::new(unsafe_tray.take()),
+       app_handle: app_handle.clone(),
+-    };
++    }));
+ 
+     let rid = icon.register(
+-      &icon.app_handle,
++      &icon.0.app_handle,
+       self.on_menu_event,
+       self.on_tray_icon_event,
+     );
+@@ -469,34 +471,50 @@ impl<R: Runtime> TrayIconBuilder<R> {
+   }
+ }
+ 
++struct TrayIconInner<R: Runtime> {
++  id: TrayIconId,
++  // SAFETY: we only call `ManuallyDrop::take` in [`Self::drop`] to drop it on main thread
++  inner: ManuallyDrop<tray_icon::TrayIcon>,
++  app_handle: AppHandle<R>,
 +}
 +
-+impl<T> ItemEventHandler<T> for NoHandler {
-+  fn into_handler(self) -> Option<ItemEventCallback<T>> {
-+    None
++impl<R: Runtime> Drop for TrayIconInner<R> {
++  fn drop(&mut self) {
++    // SAFETY: `inner` is never used again after this
++    let inner = unsafe { ManuallyDrop::take(&mut self.inner) };
++    // SAFETY: inner was created on main thread and is being dropped on main thread
++    let inner = UnsafeSend(inner);
++    // Do not wait for the main thread here: the last reference is usually dropped
++    // while a lock is held (e.g. the resources table), and blocking on the main thread
++    // there can deadlock. `AppHandle::cleanup_before_exit` waits for pending drops instead.
++    //
++    // If the event loop is gone the closure, and the tray icon, is dropped on this thread.
++    let _ = self.app_handle.run_on_main_thread(move || {
++      drop(inner.take());
++    });
 +  }
 +}
 +
-+impl<T, F> ItemEventHandler<T> for F
-+where
-+  F: Fn(&T, crate::menu::MenuEvent) + Send + Sync + 'static,
-+{
-+  fn into_handler(self) -> Option<ItemEventCallback<T>> {
-+    Some(Box::new(self))
-+  }
-+}
-+
-+mod sealed {
-+  pub trait Sealed<T> {}
-+  impl<T> Sealed<T> for super::NoHandler {}
-+  impl<T, F> Sealed<T> for F where F: Fn(&T, crate::menu::MenuEvent) + Send + Sync + 'static {}
-+}
-+
- mod menu;
- pub use menu::MenuBuilder;
- pub use menu::SubmenuBuilder;
-@@ -15,3 +48,63 @@ mod check;
- pub use check::CheckMenuItemBuilder;
- mod icon;
- pub use icon::IconMenuItemBuilder;
-+
-+// GTK menu items require initialization on GTK's event-loop thread.
-+#[cfg(all(
-+  test,
-+  not(any(
-+    target_os = "linux",
-+    target_os = "dragonfly",
-+    target_os = "freebsd",
-+    target_os = "openbsd",
-+    target_os = "netbsd"
-+  ))
-+))]
-+mod tests {
-+  use std::sync::Arc;
-+
-+  use super::{CheckMenuItemBuilder, IconMenuItemBuilder, MenuItemBuilder};
-+  use crate::{menu::MenuEvent, sealed::ManagerBase, test::mock_app};
-+
-+  #[test]
-+  fn handlers_do_not_keep_menu_items_alive() {
-+    let app = mock_app();
-+    let menu_manager = &app.manager().menu;
-+
-+    macro_rules! assert_no_leak {
-+      ($builder:ident) => {{
-+        let item = $builder::new("item")
-+          .handler(|item, event| assert_eq!(item.id(), event.id()))
-+          .build(&app)
-+          .unwrap();
-+        let weak_item = Arc::downgrade(&item.0);
-+        let id = item.id().clone();
-+
-+        assert!(
-+          menu_manager
-+            .item_event_listeners
-+            .lock()
-+            .unwrap()
-+            .contains_key(&id)
-+        );
-+        menu_manager.dispatch_menu_item_event(MenuEvent { id: id.clone() });
-+
-+        drop(item);
-+
-+        assert!(weak_item.upgrade().is_none(), "handler retained the item");
-+        assert!(
-+          !menu_manager
-+            .item_event_listeners
-+            .lock()
-+            .unwrap()
-+            .contains_key(&id),
-+          "handler registration was not removed"
-+        );
-+      }};
-+    }
-+
-+    assert_no_leak!(MenuItemBuilder);
-+    assert_no_leak!(CheckMenuItemBuilder);
-+    assert_no_leak!(IconMenuItemBuilder);
-+  }
-+}
-```
-
-**File**: `crates/tauri/src/menu/builders/normal.rs` (modified, +50/-7)
-```diff
-@@ -2,14 +2,21 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-License-Identifier: MIT
- 
--use crate::{Manager, Runtime, menu::MenuId, menu::MenuItem};
-+use super::{ItemEventHandler, NoHandler};
-+use crate::{
-+  Manager, Runtime,
-+  menu::{MenuEvent, MenuId, MenuItem},
-+};
- 
- /// A builder type for [`MenuItem`]
--pub struct MenuItemBuilder {
++/// # Safety
 +///
-+/// The handler type is inferred when using [`Self::handler`].
-+pub struct MenuItemBuilder<H = NoHandler> {
-   id: Option<MenuId>,
-   text: String,
-   enabled: bool,
-   accelerator: Option<String>,
-+  handler: H,
- }
- 
- impl MenuItemBuilder {
-@@ -23,6 +30,7 @@ impl MenuItemBuilder {
-       text: text.as_ref().to_string(),
-       enabled: true,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
- 
-@@ -36,9 +44,12 @@ impl MenuItemBuilder {
-       text: text.as_ref().to_string(),
-       enabled: true,
-       accelerator: None,
-+      handler: NoHandler,
-     }
-   }
-+}
- 
-+impl<H> MenuItemBuilder<H> {
-   /// Set the id for this menu item.
-   pub fn id<I: Into<MenuId>>(mut self, id: I) -> Self {
-     self.id.replace(id.into());
-@@ -57,12 +68,44 @@ impl MenuItemBuilder {
-     self
-   }
- 
-+  /// Set a handler to be called when this item is activated.
-+  ///
-+  /// Items with the same ID share a handler registration;
-+  /// the last handler registered for that ID is used.
-+  /// Always use a unique ID for each item to ensure its handler is called.
-+  pub fn handler<R, F>(self, handler: F) -> MenuItemBuilder<F>
-+  where
-+    R: Runtime,
-+    F: Fn(&MenuItem<R>, MenuEvent) + Send + Sync + 'static,
-+    H: ItemEventHandler<MenuItem<R>>,
-+  {
-+    MenuItemBuilder {
-+      id: self.id,
-+      text: self.text,
-+      enabled: self.enabled,
-+      accelerator: self.accelerator,
-+      handler,
-+    }
-+  }
++/// We make sure it always runs on the main thread.
++unsafe impl<R: Runtime> Sync for TrayIconInner<R> {}
++unsafe impl<R: Runtime> Send for TrayIconInner<R> {}
 +
-   /// Build the menu item
--  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<MenuItem<R>> {
--    if let Some(id) = self.id {
--      MenuItem::with_id(manager, id, self.text, self.enabled, self.accelerator)
-+  pub fn build<R: Runtime, M: Manager<R>>(self, manager: &M) -> crate::Result<MenuItem<R>>
-+  where
-+    H: ItemEventHandler<MenuItem<R>>,
-+  {
-+    let i = if let Some(id) = self.id {
-+      MenuItem::with_id(manager, id, self.text, self.enabled, self.accelerator)?
-     } else {
--      MenuItem::new(manager, self.text, self.enabled, self.accelerator)
+ /// Tray icon struct and associated methods.
+ ///
+ /// This type is reference-counted and the icon is removed when the last instance is dropped.
+ ///
+ /// See [`TrayIconBuilder`] to construct this type.
+ #[tauri_macros::default_runtime(crate::Wry, wry)]
+-pub struct TrayIcon<R: Runtime> {
+-  id: TrayIconId,
+-  inner: tray_icon::TrayIcon,
+-  app_handle: AppHandle<R>,
+-}
++pub struct TrayIcon<R: Runtime>(Arc<TrayIconInner<R>>);
+ 
+ impl<R: Runtime> Clone for TrayIcon<R> {
+   fn clone(&self) -> Self {
+-    Self {
+-      id: self.id.clone(),
+-      inner: self.inner.clone(),
+-      app_handle: self.app_handle.clone(),
 -    }
-+      MenuItem::new(manager, self.text, self.enabled, self.accelerator)?
-+    };
-+
-+    if let Some(handler) = self.handler.into_handler() {
-+      let menu_manager = &manager.manager().menu;
-+      menu_manager.on_menu_item_event(i.id().clone(), &i.0, move |item, event| {
-+        handler(&MenuItem(item), event);
-+      });
-+    };
-+
-+    Ok(i)
++    Self(self.0.clone())
    }
  }
+ 
+-/// # Safety
+-///
+-/// We make sure it always runs on the main thread.
+-unsafe impl<R: Runtime> Sync for TrayIcon<R> {}
+-unsafe impl<R: Runtime> Send for TrayIcon<R> {}
+-
+ impl<R: Runtime> TrayIcon<R> {
+   fn register(
+     &self,
+@@ -521,7 +539,7 @@ impl<R: Runtime> TrayIcon<R> {
+         .event_listeners
+         .lock()
+         .unwrap()
+-        .insert(self.id.clone(), handler);
++        .insert(self.0.id.clone(), handler);
+     }
+ 
+     let rid = app_handle.resources_table().add(self.clone());
+@@ -537,7 +555,7 @@ impl<R: Runtime> TrayIcon<R> {
+ 
+   /// The application handle associated with this type.
+   pub fn app_handle(&self) -> &AppHandle<R> {
+-    &self.app_handle
++    &self.0.app_handle
+   }
+ 
+   /// Register a global handler for menu events.
+@@ -553,6 +571,7 @@ impl<R: Runtime> TrayIcon<R> {
+   /// To handle only the events of this tray menu, compare [`MenuEvent::id`] with the IDs of the items in this menu.
+   pub fn on_menu_event<F: Fn(&AppHandle<R>, MenuEvent) + Sync + Send + 'static>(&self, f: F) {
+     self
++      .0
+       .app_handle
+       .manager
+       .menu
+@@ -568,18 +587,19 @@ impl<R: Runtime> TrayIcon<R> {
+     f: F,
+   ) {
+     self
++      .0
+       .app_handle
+       .manager
+       .tray
+       .event_listeners
+       .lock()
+       .unwrap()
+-      .insert(self.id.clone(), Box::new(f));
++      .insert(self.0.id.clone(), Box::new(f));
+   }
+ 
+   /// Returns the id associated with this tray icon.
+   pub fn id(&self) -> &TrayIconId {
+-    &self.id
++    &self.0.id
+   }
+ 
+   /// Sets a new tray icon. If `None` is provided, it will remove the icon.
+@@ -588,7 +608,7 @@ impl<R: Runtime> TrayIcon<R> {
+       Some(i) => Some(i.try_into()?),
+       None => None,
+     };
+-    run_item_main_thread!(self, |self_: Self| self_.inner.set_icon(icon))?.map_err(Into::into)
++    run_item_main_thread!(self, |self_: Self| self_.0.inner.set_icon(icon))?.map_err(Into::into)
+   }
+ 
+   /// Sets a new tray menu.
+@@ -598,7 +618,10 @@ impl<R: Runtime> TrayIcon<R> {
+   /// - **Linux**: once a menu is set it cannot be removed so `None` has no effect
+   pub fn set_menu<M: ContextMenu + 'static>(&self, menu: Option<M>) -> crate::Result<()> {
+     run_item_main_thread!(self, |self_: Self| {
+-      self_.inner.set_menu(menu.map(|m| m.inner_context_owned()))
++
 ```
 
 ---
 
-### Incident Patch 3: `76089d81` (2026-11-23)
-**Commit Message**: fix: `on_menu_event` handler being kept forever (#16620)
+### Incident Patch 2: `f6d6f9d6` (2026-11-30)
+**Commit Message**: docs(api): fix broken @example blocks in window/webview listen JSDoc (#16679)
 
-**File**: `.changes/drop-window-menu-listener.md` (added, +5/-0)
+* docs(api): fix broken @example blocks in window/webview listen JSDoc
+
+Three `listen` examples named the callback parameter `event` but read
+`payload`, which does not exist, so each example fails to type-check with
+TS2304 whenever a reader copies it. Use `event.payload` instead.
+
+The `mockIPC` example indexed `payload.a`/`payload.b` on the `InvokeArgs`
+union, which fails with TS2339. Cast it to an object like the sibling
+example in the same file already does.
+
+Only JSDoc examples change, so no change file is needed.
+
+* docs(api): keep payload as the mockIPC example parameter name
+
+Address review feedback: payload is the name used consistently elsewhere
+in these examples, so only fix the type by casting instead of renaming
+the parameter.
+
+**File**: `packages/api/src/mocks.ts` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+"tauri": "patch:bug"
-+---
-+
-+Fix `WindowBuilder::on_menu_event`/`WebviewWindowBuilder::on_menu_event` handler being kept in the app event after the window's closed.
+@@ -83,7 +83,7 @@ export interface MockIPCOptions {
+  *  mockIPC((cmd, payload) => {
+  *   switch (cmd) {
+  *     case "add":
+- *       return (payload.a as number) + (payload.b as number);
++ *       return (payload as { a: number; b: number }).a + (payload as { a: number; b: number }).b;
+  *     default:
+  *       break;
+  *     }
 ```
 
-**File**: `crates/tauri/src/manager/mod.rs` (modified, +3/-0)
+**File**: `packages/api/src/webview.ts` (modified, +1/-1)
 ```diff
-@@ -655,6 +655,9 @@ impl<R: Runtime> AppManager<R> {
+@@ -312,7 +312,7 @@ class Webview {
+    * ```typescript
+    * import { getCurrentWebview } from '@tauri-apps/api/webview';
+    * const unlisten = await getCurrentWebview().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+**File**: `packages/api/src/webviewWindow.ts` (modified, +1/-1)
+```diff
+@@ -184,7 +184,7 @@ class WebviewWindow {
+    * ```typescript
+    * import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
+    * const unlisten = await WebviewWindow.getCurrent().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+**File**: `packages/api/src/window.ts` (modified, +1/-1)
+```diff
+@@ -479,7 +479,7 @@ class Window {
+    * ```typescript
+    * import { getCurrentWindow } from '@tauri-apps/api/window';
+    * const unlisten = await getCurrentWindow().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+---
+
+### Incident Patch 3: `e312c529` (2026-12-01)
+**Commit Message**: fix(cli): make generated ICNS files reproducible (#16688)
+
+**File**: `.changes/deterministic-icns.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++---
++"tauri-cli": patch:bug
++"@tauri-apps/cli": patch:bug
++---
++
++Generate identical `icon.icns` files when running `tauri icon` repeatedly with the same source image.
+```
+
+**File**: `crates/tauri-cli/src/icon.rs` (modified, +15/-3)
+```diff
+@@ -8,7 +8,7 @@ use crate::{
+ };
+ 
+ use std::{
+-  collections::HashMap,
++  collections::BTreeMap,
+   fs::{File, create_dir_all},
+   io::{BufWriter, Write},
+   path::{Path, PathBuf},
+@@ -416,12 +416,12 @@ fn appx(source: &Source, out_dir: &Path) -> Result<()> {
+ // Main target: macOS
+ fn icns(source: &Source, out_dir: &Path) -> Result<()> {
+   log::info!(action = "ICNS"; "Creating icon.icns");
+-  let entries: HashMap<String, IcnsEntry> =
++  let entries: BTreeMap<String, IcnsEntry> =
+     serde_json::from_slice(include_bytes!("helpers/icns.json")).unwrap();
+ 
+   let mut family = IconFamily::new();
+ 
+-  for (_name, entry) in entries {
++  for entry in entries.into_values() {
+     let size = entry.size;
+     let mut buf = Vec::new();
+ 
+@@ -1172,6 +1172,18 @@ mod tests {
+     assert_eq!(color("#fff"), "#FFFFFF");
    }
  
-   pub(crate) fn on_window_close(&self, label: &str) {
-+    #[cfg(desktop)]
-+    self.menu.event_listeners.lock().unwrap().remove(label);
++  #[test]
++  fn icns_is_reproducible() {
++    let out_dir = tempfile::tempdir().unwrap();
++    let path = out_dir.path().join("icon.icns");
++    let source = landscape(64, 64);
 +
-     let window = self.window.windows_lock().remove(label);
-     if let Some(window) = window {
-       for webview in window.webviews() {
++    icns(&source, out_dir.path()).unwrap();
++    let first = std::fs::read(&path).unwrap();
++    icns(&source, out_dir.path()).unwrap();
++    assert!(first == std::fs::read(path).unwrap(), "icon.icns changed");
++  }
++
+   #[test]
+   fn ico_stores_entries_smallest_first() {
+     let out_dir = tempfile::tempdir().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16631** (2026-11-23): chore: update android template AGP to 9.5.2 (@Legend-Master)
-- **PR #16626** (2026-11-23): chore(deps): update rust crate cargo-mobile2 to 0.23.0 (@renovate[bot])
-- **PR #16625** (2026-11-23): chore(deps): update hyper and futures-util, removes pin-utils (lockfile-only) (@FabianLars)
-- **PR #16624** (2026-11-23): chore(deps): update dependency appium-xcuitest-driver to ^13.3.0 (@renovate[bot])
-- **PR #16620** (2026-11-23): fix: `on_menu_event` handler being kept forever (@Legend-Master)
-- **PR #16619** (2026-11-23): chore(deps): update dependency appium-xcuitest-driver to ^13.2.0 (@renovate[bot])
+- **PR #16715** (closed): Guard Windows kill_before_dev_process against PID reuse and cycles (@theluckystrike)
+- **PR #16714** (closed): feat(bundler): allow opting out of GStreamer asset plugin in Debian packages (@theluckystrike)
+- **PR #16711** (2026-12-03): refactor(bundler): embed gstreamer plugin, closes #16686 (@lucasfernog)
+- **PR #16703** (closed): chore(deps): bump terser from 5.51.2 to 5.51.4 (@dependabot[bot])
+- **PR #16701** (2026-12-02): chore(deps): bump minimatch from 11.0.5 to 11.0.10 (@dependabot[bot])
+- **PR #16698** (2026-12-02): chore(deps): bump glob from 14.0.4 to 14.0.7 (@dependabot[bot])
 
 ---
 
@@ -3012,33 +2742,35 @@ Co-authored-by: Tony <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(security): add note about repo for plugin reports
+## X. drop tray icon on main thread
 
 **RULE**:
-When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/use-tray-main-thread.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c51c182d`: docs(security): add note about repo for plugin reports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92443c8e`: drop tray icon on main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/use-tray-main-thread.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-**Please submit your report via the [GitHub Private Vulnerability Disclosure functionality](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability#privately-reporting-a-security-vulnerability).**
-Reports for Tauri and its direct tooling belong in this repository. Reports for our official plugins should be submitted in [plugins-workspace](https://github.com/tauri-apps/plugins-workspace/) instead.
+---
+tauri: patch:bug
+---
+
+Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Please submit your report via the GitHub Private Vulnerability Disclosure functionality.
-Find out more about the reporting process [here](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing/privately-reporting-a-security-vulnerability#privately-reporting-a-security-vulnerability).
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c51c182d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92443c8e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

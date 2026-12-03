@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source**: github ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
-> **Source Version**: `9379ff12`  
+> **Source Version**: `0c3c984e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:34:13.073Z  
+> **Timestamp**: 2026-12-03T11:49:01.186Z  
 > **Learning ID**: `learn-github-tauri-apps-tauri`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tauri-apps-tauri-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tauri-apps/tauri](https://github.com/tauri-apps/tauri))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:34:13.068Z  
+> **Harvest Timestamp**: 2026-12-03T11:49:01.180Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Build smaller, faster, and more secure desktop and mobile applications with a web frontend.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 113212 stars
+- **Stars / Engagement**: 113489 stars
 
 ---
 
@@ -2276,13 +2276,15 @@ mod build {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16672** (2026-11-28): **fix(bundler): pin quick-sharun sources for CEF AppImages**
-  *Symptoms*: Closes #16204.  The CEF AppImage bundler fetched quick-sharun and its helpers from a moving branch. Two helper files were since removed upstream, so Linux CEF AppImage bundling failed with HTTP 404. This fetches the script, hook and helper files from one pinned revision, while still respecting non-empty source overrides. Includes a `tauri-bundler` `patch:bug` change file.  **Testing:** `cargo test --locked -p tauri-bundler` (21 passed, including two new regression tests), `cargo clippy --locked -p tauri-bundler --all-targets` clean, and all pinned URLs return HTTP 200. A full CEF AppImage was not built.  **AI disclosure:** this patch and its tests were prepared with AI assistance (Devin). 
+- **Issue #16715** (2026-12-03): **Guard Windows kill_before_dev_process against PID reuse and cycles**
+  *Symptoms*: Fixes #16707.  On Windows, `kill_before_dev_process` previously matched descendants solely by `ParentProcessId` and re-queried `Win32_Process` at every recursion step. If the parent PID was reused or already exited, traversal could match unrelated older processes such as `services.exe`. Taking a single `Win32_Process` snapshot, tracking visited PIDs, and requiring child `CreationDate -ge $parent.CreationDate` prevents PID-reuse traversal.
   **Post-Mortem & Fix Analysis**:
-  > thanks for the pr but tbh this is super overengineered but anyway, my plan is to properly update sharun before the next release instead which would remove this again
+  > Closing duplicate of #16714.
 
-- **Issue #16665** (2026-11-27): **fix: keep dots in file names when adding extensions**
-  *Symptoms*: #16656 follow-up 
+- **Issue #16714** (2026-12-03): **feat(bundler): allow opting out of GStreamer asset plugin in Debian packages**
+  *Symptoms*: Fixes #16686.  Adds an optional `gstreamer_plugin: Option<bool>` field to `DebianSettings` (defaulting to `true` for backward compatibility) and skips `copy_gst_plugin` during `.deb` bundling when set to `Some(false)`, allowing apps that do not use the `asset://` media protocol to avoid bundling the plugin.
+  **Post-Mortem & Fix Analysis**:
+  > we went with https://github.com/tauri-apps/tauri/pull/16711 - thanks though
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2299,463 +2301,400 @@ mod build {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74ff201f` (2026-11-27)
-**Commit Message**: feat(bundler): Adding Gstreamer plugin to Linux bundler (#15965)
+### Incident Patch 1: `92443c8e` (2026-11-30)
+**Commit Message**: fix: drop tray icon on main thread (#15558)
 
-* feat(config): add bundle option for gstreamer plugin
+* fix: drop tray icon on main thread
 
-* feat(bundler): add asset gst plugin settings
+* fix unsound clone off main thread
 
-* feat(cli): pass assetGstPlugin config to the bundler
+* wait for the drop
 
-* feat(bundler): resolve the asset gst plugin binary
-gst_plugins.rs functions/vars are unused for the moment
+* Add change file
 
-* feat(bundler): install the asset gst plugin into linux bundles
+* do not block on drop, wait in cleanup_before_exit instead
 
-* feat(core): find the bundled asset gst plugin at startup for GST_PLUGIN_PATH env
+---------
 
-* feat(example): added asset-streaming for testing gstreamer plugin
+Co-authored-by: Lucas Nogueira <[REDACTED_EMAIL]>
 
-* chore: bump copyright year on new files
-
-* chore: replacing placeholder with real link
-and remove sha256 as windows only
-
-* chores: removed possibility to give local path for plugin
-
-* refactor(bundler): always bundle the asset gst plugin into deb and rpm
-
-* feat(bundler): bundle the asset gst plugin into AppImage with bundleMediaFramework
-
-* feat(cli): gstreamer plugin is in place for dev build
-
-* chore(example): remove asset-streaming test example
-
-* fix linux build (set_var is unsafe)
-
-* let webkit hand asset:// media to gstreamer
-
-* prepend to GST_PLUGIN_PATH instead of replacing it
-
-* only expose the gst plugin when the asset prot
-
-**File**: `.changes/asset-gstreamer-plugin.md` (added, +11/-0)
+**File**: `.changes/use-tray-main-thread.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,11 @@
+@@ -0,0 +1,5 @@
 +---
-+"tauri-bundler": minor:feat
-+"tauri-cli": minor:feat
-+"@tauri-apps/cli": minor:feat
-+"tauri": minor:feat
-+"tauri-utils": minor:feat
++tauri: patch:bug
 +---
 +
-+Audio and video elements can now play `asset://` URLs on Linux. The `deb`, `rpm` and `pacman` bundles ship a GStreamer plugin in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `bundle > linux > appimage > bundleMediaFramework` is enabled, and `tauri dev` downloads it to the tools directory, where development binaries load it from. The plugin is downloaded at bundle time.
++Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
+```
+
+**File**: `crates/tauri/src/app.rs` (modified, +21/-3)
+```diff
+@@ -1218,14 +1218,32 @@ macro_rules! shared_app_impl {
+       pub fn cleanup_before_exit(&self) {
+         #[cfg(all(desktop, feature = "tray-icon"))]
+         self.manager.tray.icons.lock().unwrap().clear();
+-        self.manager.resources_table().clear();
++        // take the resources out and drop them after releasing the table locks:
++        // dropping a resource may need the main thread (e.g. tray icons),
++        // which could be waiting for one of these locks
++        let mut resources = vec![self.manager.resources_table().take_all()];
+         for (_, window) in self.manager.windows() {
+-          window.resources_table().clear();
++          resources.push(window.resources_table().take_all());
+           #[cfg(windows)]
+           let _ = window.hide();
+         }
+         for (_, webview) in self.manager.webviews() {
+-          webview.resources_table().clear();
++          resources.push(webview.resources_table().take_all());
++        }
++        drop(resources);
 +
-+The plugin is only used when `app > security > assetProtocol > enable` is set. It reads the requested file directly, so media playback is not restricted by `assetProtocol > scope`.
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -270,6 +270,7 @@ dependencies = [
-  "tauri-plugin-automation",
-  "tauri-plugin-log",
-  "tauri-plugin-sample",
-+ "ureq",
- ]
- 
- [[package]]
-```
-
-**File**: `crates/tauri-bundler/src/bundle.rs` (modified, +2/-0)
-```diff
-@@ -34,6 +34,8 @@ pub use {
-   },
- };
- 
-+#[cfg(target_os = "linux")]
-+pub use linux::{gst_plugin, tools_directory};
- #[cfg(windows)]
- pub use windows::vswhere_path;
++        // resources that must be dropped on the main thread (e.g. tray icons) queue
++        // a task there, wait for it to run so the process does not exit before that
++        // (on Windows a tray icon would be left over).
++        // The event loop runs tasks in order, so once this one runs the previous ones did too.
++        let (tx, rx) = std::sync::mpsc::channel();
++        if self
++          .run_on_main_thread(move || {
++            let _ = tx.send(());
++          })
++          .is_ok()
++        {
++          let _ = rx.recv();
+         }
+       }
  
 ```
 
-**File**: `crates/tauri-bundler/src/bundle/linux/appimage/linuxdeploy.rs` (modified, +19/-7)
+**File**: `crates/tauri/src/resources/mod.rs` (modified, +5/-4)
 ```diff
-@@ -3,7 +3,10 @@
- // SPDX-License-Identifier: Apache-2.0
- // SPDX-License-Identifier: MIT
- 
--use super::{super::debian, write_and_make_executable};
-+use super::{
-+  super::{debian, gst_plugin, tools_directory},
-+  write_and_make_executable,
-+};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -45,12 +48,7 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-     fs::remove_dir_all(&output_path)?;
+@@ -215,9 +215,10 @@ impl ResourceTable {
+       .map(|resource| resource.close())
    }
  
--  let tools_cache_path = settings
--    .local_tools_directory()
--    .map(|d| d.join(".tauri"))
--    .unwrap_or_else(|| {
--      dirs::cache_dir().map_or_else(|| output_path.to_path_buf(), |p| p.join("tauri"))
--    });
-+  let tools_cache_path = tools_directory(settings.local_tools_directory(), &output_path);
-   let intermediate_tools_path = output_path.join("tools");
- 
-   fs::create_dir_all(&tools_cache_path)?;
-@@ -90,6 +88,20 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-   fs_utils::copy_custom_files(&settings.appimage().files, &data_dir)
-     .with_context(|| "Failed to copy custom files")?;
- 
-+  // The plugin links against GStreamer, which is only deployed into the
-+  // AppImage by the media framework.
-+  if settings.appimage().bundle_media_framework {
-+    if let Some(plugin) = gst_plugin::download(&settings)? {
-+      fs_utils::copy_file(
-+        &plugin,
-+        &data_dir
-+          .join(gst_plugin::APPIMAGE_PLUGIN_DIR)
-+          .join(gst_plugin::PLUGIN_FILE_NAME),
-+      )
-+      .with_context(|| "Failed to copy the asset GStreamer plugin")?;
-+    }
-+  }
-+
-   fs::create_dir_all(&output_path)?;
-   let app_dir_path = output_path.join(format!("{}.AppDir", settings.product_name()));
-   let appimage_filename = format!(
+-  /// Removes and frees all resources stored. Note that the
+-  /// resource's `close()` method is *not* called.
+-  pub(crate) fn clear(&mut self) {
+-    self.index.clear()
++  /// Removes all resources stored and returns them, so they can be dropped
++  /// after the table's lock is released. Note that the resource's `close()`
++  /// method is *not* called.
++  pub(crate) fn take_all(&mut self) -> BTreeMap<ResourceId, Arc<dyn Resource>> {
++    std::mem::take(&mut self.index)
+   }
+ }
 ```
 
-**File**: `crates/tauri-bundler/src/bundle/linux/debian.rs` (modified, +14/-1)
+**File**: `crates/tauri/src/tray/mod.rs` (modified, +65/-41)
 ```diff
-@@ -25,7 +25,7 @@
+@@ -16,7 +16,9 @@ use crate::{
+ };
+ use crate::{ResourceId, UnsafeSend};
+ use serde::Serialize;
++use std::mem::ManuallyDrop;
+ use std::path::Path;
++use std::sync::Arc;
+ pub use tray_icon::TrayIconId;
  
- use tauri_utils::config::DebCompression;
+ /// Describes the mouse button state.
+@@ -447,14 +449,14 @@ impl<R: Runtime> TrayIconBuilder<R> {
+       })
+       .and_then(|_| rx.recv().map_err(|_| crate::Error::FailedToReceiveMessage))??;
  
--use super::freedesktop;
-+use super::{freedesktop, gst_plugin};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -86,6 +86,8 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
-     .context("Failed to build data folders and files")?;
-   generate_changelog_file(settings, &data_dir)
-     .with_context(|| "Failed to create changelog.gz file")?;
-+  copy_gst_plugin(settings, &data_dir)
-+    .with_context(|| "Failed to copy the asset GStreamer plugin")?;
-   fs_utils::copy_custom_files(&settings.deb().files, &data_dir)
-     .context("Failed to copy custom files")?;
+-    let icon = TrayIcon {
++    let icon = TrayIcon(Arc::new(TrayIconInner {
+       id,
+-      inner: unsafe_tray.take(),
++      inner: ManuallyDrop::new(unsafe_tray.take()),
+       app_handle: app_handle.clone(),
+-    };
++    }));
  
-@@ -338,6 +340,17 @@ fn copy_resource_files(settings: &Settings, data_dir: &Path) -> crate::Result<()
-   settings.copy_resources(&resource_dir)
+     let rid = icon.register(
+-      &icon.app_handle,
++      &icon.0.app_handle,
+       self.on_menu_event,
+       self.on_tray_icon_event,
+     );
+@@ -469,34 +471,50 @@ impl<R: Runtime> TrayIconBuilder<R> {
+   }
  }
  
-+/// Copies the `asset://` GStreamer plugin into its per-app directory in `data_dir`.
-+pub fn copy_gst_plugin(settings: &Settings, data_dir: &Path) -> crate::Result<()> {
-+  if let Some(plugin) = gst_plugin::download(settings)? {
-+    let dest = data_dir
-+      .join(gst_plugin::plugin_dir(settings.product_name()))
-+      .join(gst_plugin::PLUGIN_FILE_NAME);
-+    fs_utils::copy_file(&plugin, &dest)?;
++struct TrayIconInner<R: Runtime> {
++  id: TrayIconId,
++  // SAFETY: we only call `ManuallyDrop::take` in [`Self::drop`] to drop it on main thread
++  inner: ManuallyDrop<tray_icon::TrayIcon>,
++  app_handle: AppHandle<R>,
++}
++
++impl<R: Runtime> Drop for TrayIconInner<R> {
++  fn drop(&mut self) {
++    // SAFETY: `inner` is never used again after this
++    let inner = unsafe { ManuallyDrop::take(&mut self.inner) };
++    // SAFETY: inner was created on main thread and is being dropped on main thread
++    let inner = UnsafeSend(inner);
++    // Do not wait for the main thread here: the last reference is usually dropped
++    // while a lock is held (e.g. the resources table), and blocking on the main thread
++    // there can deadlock. `AppHandle::cleanup_before_exit` waits for pending drops instead.
++    //
++    // If the event loop is gone the closure, and the tray icon, is dropped on this thread.
++    let _ = self.app_handle.run_on_main_thread(move || {
++      drop(inner.take());
++    });
 +  }
-+  Ok(())
 +}
 +
- /// Create an empty file at the given path, creating any parent directories as
- /// needed, then write `data` into the file.
- fn create_file_with_data<P: AsRef<Path>>(path: P, data: &str) -> crate::Result<()> {
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/gst_plugin.rs` (added, +110/-0)
-```diff
-@@ -0,0 +1,110 @@
-+// Copyright 2019-2024 Tauri Programme within The Commons Conservancy
-+// SPDX-License-Identifier: Apache-2.0
-+// SPDX-License-Identifier: MIT
-+
-+//! Resolves the GStreamer plugin for having `asset://` work for audio/video.
-+
-+use super::tools_directory;
-+use crate::{
-+  Settings,
-+  error::{Context, ErrorExt},
-+  utils::http_utils::{HashAlgorithm, download_and_verify, verify_file_hash},
-+};
-+use std::{
-+  fs,
-+  path::{Path, PathBuf},
-+};
-+
-+/// File name of the GStreamer plugin
-+pub const PLUGIN_FILE_NAME: &str = "libgsttauriasset.so";
-+
-+/// Release the prebuilt plugins are downloaded from.
-+const PLUGIN_RELEASE_URL: &str =
-+  "https://github.com/tauri-apps/tauri-gstreamer-plugin/releases/download/gst-plugin-tauri-v0.0.2";
-+const PLUGIN_SHA256_X86_64: &str =
-+  "7E94585BD146E20022DF4FEE574F10967840BAE9DED3B5099A13B182CDB0D2F8";
-+const PLUGIN_SHA256_AARCH64: &str =
-+  "7B80B57E5BCB8B806FD620CA879D52CCDD9A4D65A196918AD9B0EA8FEFFB8E5A";
-+
-+/// Directory the plugin is installed to, relative to the bundle root.
++/// # Safety
 +///
-+/// This is a private per-app directory rather than the system-wide
-+/// `gstreamer-1.0` one, so that bundles cannot collide with distribution
-+/// packages or with each other. GStreamer only scans directories listed in
-+/// `GST_PLUGIN_PATH`, which the Tauri runtime points here on startup.
-+pub fn plugin_dir(product_name: &str) -> PathBuf {
-+  Path::new("usr/lib")
-+    .join(product_name)
-+    .join("gstreamer-1.0")
-+}
++/// We make sure it always runs on the main thread.
++unsafe impl<R: Runtime> Sync for TrayIconInner<R> {}
++unsafe impl<R: Runtime> Send for TrayIconInner<R> {}
 +
-+/// Directory the plugin is installed to inside the AppImage's AppDir.
-+///
-+/// The media framework's AppRun hook points `GST_PLUGIN_PATH_1_0` here, which
-+/// GStreamer reads before `GST_PLUGIN_PATH`, so the per-app directory used by
-+/// deb/rpm would never be scanned inside an AppImage.
-+pub const APPIMAGE_PLUGIN_DIR: &str = "usr/lib/gstreamer-1.0";
-+
-+/// Directory the plugin for `arch` is cached in, inside the tools directory.
-+///
-+/// The plugin is stored under [`PLUGIN_FILE_NAME`] in a directory of its own,
-+/// so GStreamer can load it straight from here. The Tauri runtime does that
-+/// for development binaries, see the lookup in `crates/tauri/src/app.rs`.
-+pub fn cache_dir(tools_path: &Path, arch: &str) -> PathBuf {
-+  tools_path.join("gstreamer-1.0").join(arch)
-+}
-+
-+/// Downloads the prebuilt plugin for the target architecture, caching it in the
-+/// tools directory alongside the AppImage tooling.
-+///
-+/// Returns `None` when no prebuilt plugin exists for the target architecture.
-+/// The download and the cached copy are both checked against the pinned hash,
-+/// a mismatching cached copy is downloaded again.
-+pub fn download(settings: &Settings) -> crate::Result<Option<PathBuf>> {
-+  download_for_target(
-+    settings.target(),
-+    &tools_directory(
-+      settings.local_tools_directory(),
-+      settings.project_out_directory(),
-+    ),
-+  )
-+}
-+
-+/// Downloads the prebuilt plugin for the `target` triple, caching it in `tools_path`.
-+///
-+/// Same as [`download`] for callers that don't have bundler [`Settings`].
-+pub fn download_for_target(target: &str, tools_path: &Path) -> crate::Result<Option<PathBuf>> {
-+  let (arch, hash) = if target.starts_with("x86_64") {
-+    ("x86_64", PLUGIN_SHA256_X86_64)
-+  } else if target.starts_with("aarch64") {
-+    ("aarch64", PLUGIN_SHA256_AARCH64)
-+  } else {
-+    log::warn!(
-+      "no prebuilt asset GStreamer plugin for {target}, audio and video over `asset://` will not work"
-+    );
-+    return Ok(None);
-+  };
-+
-+  let cache_dir = cache_dir(tools_path, arch);
-+  fs::create_dir_all(&cache_dir)?;
-+
-+  let file_name = format!("libgsttauriasset-{arch}.so");
-+  let cached = cache_dir.join(PLUGIN_FILE_NAME);
-+  if cached.exists() {
-+    if verify_file_hash(&cached, hash, HashAlgorithm::Sha256).is_ok() {
-+      return Ok(Some(cached));
-+    }
-+    log::warn!("{file_name} in the tools directory is mis-hashed. Redownloading it.");
-+  }
-+
-+  let data = download_and_verify(
-+    &format!("{PLUGIN_RELEASE_URL}/{file_name}"),
-+    hash,
-+    HashAlgorithm::Sha256,
-+  )
-+  .with_context(|| format!("failed to download {file_name}"))?;
-+  fs::write(&cached, data)
-+    .fs_context("failed to save the asset GStreamer plugin", cached.clone())?;
-+
-+  Ok(Some(cached))
-+}
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/mod.rs` (modified, +15/-0)
-```diff
-@@ -6,5 +6,20 @@
- pub mod appimage;
- pub mod debian;
- pub mod freedesktop;
-+pub mod gst_plugin;
- pub mod pacman;
- pub mod rpm;
-+
-+use std::path::{Path, PathBuf};
-+
-+/// Directory downloaded bundling tools are cached in.
-+///
-+/// `fallback` is only used when the user has not configured a local tools
-+/// directory and the platform has no cache directory.
-+pub fn tools_directory(local_tools_dir: Option<&Path>, fallback: &Path) -> PathBuf {
-+  local_tools_dir
-+    .map(|d| d.join(".tauri"))
-+    .unwrap_or_else(|| {
-+      dirs::cache_dir().map_or_else(|| fallback.to_path_buf(), |p| p.join("tauri"))
-+    })
-+}
-```
-
-**File**: `crates/tauri-bundler/src/bundle/linux/pacman.rs` (modified, +2/-1)
-```diff
-@@ -4,7 +4,7 @@
+ /// Tray icon struct and associated methods.
+ ///
+ /// This type is reference-counted and the icon is removed when the last instance is dropped.
+ ///
+ /// See [`TrayIconBuilder`] to construct this type.
+ #[tauri_macros::default_runtime(crate::Wry, wry)]
+-pub struct TrayIcon<R: Runtime> {
+-  id: TrayIconId,
+-  inner: tray_icon::TrayIcon,
+-  app_handle: AppHandle<R>,
+-}
++pub struct TrayIcon<R: Runtime>(Arc<TrayIconInner<R>>);
  
- use tauri_utils::config::DebCompression;
+ impl<R: Runtime> Clone for TrayIcon<R> {
+   fn clone(&self) -> Self {
+-    Self {
+-      id: self.id.clone(),
+-      inner: self.inner.clone(),
+-      app_handle: self.app_handle.clone(),
+-    }
++    Self(self.0.clone())
+   }
+ }
  
--use super::debian::{generate_data, tar_and_compress_dir};
-+use super::debian::{copy_gst_plugin, generate_data, tar_and_compress_dir};
- use crate::{
-   Settings,
-   bundle::settings::Arch,
-@@ -68,6 +68,7 @@ pub fn bundle_project(settings: &Settings) -> crate::Result<Vec<PathBuf>> {
- 
-   let (data_dir, _) = generate_data(settings, &package_dir, &settings.pacman().desktop_template)
-     .context("Failed to build data folders and files")?;
-+  copy_gst_plugin(settings, &data_dir).context("Failed to copy the asset GStreamer plugin")?;
-   fs_utils::copy_custom_files(&settings.pacman().files, &data_dir)
-     .context("Failed to copy custom files")?;
- 
-```
-
----
-
-### Incident Patch 2: `9379ff12` (2026-11-28)
-**Commit Message**: fix: tauri-plugin optional dependencies
-
-fixes the following error:
-```
-Warning: [error] error: unused dependency `tauri-utils`
-  --> Cargo.toml:75:15
-   |
-75 | [dependencies.tauri-utils]
-   |               ^^^^^^^^^^^^
-   |
-   = note: `cargo::unused_dependencies` is set to `deny` in `[lints]`
-help: consider removing the dependency on `tauri-utils`
-error: could not finalize `tauri-plugin` (manifest) due to 1 previous error
-```
-
-**File**: `crates/tauri-plugin/Cargo.toml` (modified, +6/-2)
-```diff
-@@ -21,17 +21,21 @@ build = [
-   "dep:glob",
-   "dep:plist",
-   "dep:walkdir",
-+  "dep:tauri-utils",
-+  "dep:schemars",
- ]
- runtime = []
- 
- [dependencies]
- anyhow = { version = "1", optional = true }
- serde = { version = "1", optional = true }
--tauri-utils = { workspace = true, features = ["build-2"] }
-+tauri-utils = { workspace = true, features = ["build-2"], optional = true }
- serde_json = { version = "1", optional = true }
- glob = { version = "0.3", optional = true }
- # Our code requires at least 0.8.22 so don't simplify this to 0.8
--schemars = { version = "0.8.22", features = ["preserve_order"] }
-+schemars = { version = "0.8.22", features = [
-+  "preserve_order",
-+], optional = true }
- walkdir = { version = "2", optional = true }
- 
- [target."cfg(target_os = \"macos\")".dependencies]
-```
-
----
-
-### Incident Patch 3: `b86c2905` (2026-11-27)
-**Commit Message**: fix: keep dots in file names when adding extensions (#16665)
-
-#16656 follow-up
-
-**File**: `crates/tauri-cli/src/mobile/ios/build.rs` (modified, +3/-3)
-```diff
-@@ -518,7 +518,7 @@ fn run_build(
-           .join("Products")
-           .join("Applications")
-           .join(config.app().stylized_name())
--          .with_extension("app");
-+          .with_added_extension("app");
- 
-         let path = out_dir.join(app_path.file_name().unwrap());
-         // `rename` does not replace a non-empty directory, such as the previous build
-@@ -537,11 +537,11 @@ fn run_build(
-           .join("Products")
-           .join("Applications")
-           .join(config.app().stylized_name())
--          .with_extension("app");
-+          .with_added_extension("app");
- 
-         let ipa_path = out_dir
-           .join(config.app().stylized_name())
--          .with_extension("ipa");
-+          .with_added_extension("ipa");
-         create_ipa(&app_path, &ipa_path)?;
-         out_files.push(ipa_path);
-       } else {
-```
-
-**File**: `crates/tauri-driver/src/server.rs` (modified, +6/-4)
-```diff
-@@ -50,11 +50,13 @@ impl TauriOptions {
- 
-   #[cfg(target_os = "windows")]
-   fn into_native_object(self) -> Map<String, Value> {
-+    let mut application = self.application;
-+    if application.extension().is_none_or(|ext| ext != "exe") {
-+      application.add_extension("exe");
-+    }
-+
-     let mut ms_edge_options = Map::new();
--    ms_edge_options.insert(
--      "binary".into(),
--      json!(self.application.with_extension("exe")),
--    );
-+    ms_edge_options.insert("binary".into(), json!(application));
-     ms_edge_options.insert("args".into(), self.args.into());
- 
-     if let Some(webview_options) = self.webview_options {
-```
-
-**File**: `crates/tauri/src/path/mod.rs` (modified, +1/-2)
-```diff
-@@ -344,8 +344,7 @@ impl<R: Runtime> PathResolver<R> {
- 
-     #[cfg(windows)]
-     if path.extension().is_none_or(|ext| ext != "exe") {
--      // do not use with_extension to retain dots in the file name
--      path.as_mut_os_string().push(".exe");
-+      path.add_extension("exe");
+-/// # Safety
+-///
+-/// We make sure it always runs on the main thread.
+-unsafe impl<R: Runtime> Sync for TrayIcon<R> {}
+-unsafe impl<R: Runtime> Send for TrayIcon<R> {}
+-
+ impl<R: Runtime> TrayIcon<R> {
+   fn register(
+     &self,
+@@ -521,7 +539,7 @@ impl<R: Runtime> TrayIcon<R> {
+         .event_listeners
+         .lock()
+         .unwrap()
+-        .insert(self.id.clone(), handler);
++        .insert(self.0.id.clone(), handler);
      }
  
-     #[cfg(not(windows))]
+     let rid = app_handle.resources_table().add(self.clone());
+@@ -537,7 +555,7 @@ impl<R: Runtime> TrayIcon<R> {
+ 
+   /// The application handle associated with this type.
+   pub fn app_handle(&self) -> &AppHandle<R> {
+-    &self.app_handle
++    &self.0.app_handle
+   }
+ 
+   /// Register a global handler for menu events.
+@@ -553,6 +571,7 @@ impl<R: Runtime> TrayIcon<R> {
+   /// To handle only the events of this tray menu, compare [`MenuEvent::id`] with the IDs of the items in this menu.
+   pub fn on_menu_event<F: Fn(&AppHandle<R>, MenuEvent) + Sync + Send + 'static>(&self, f: F) {
+     self
++      .0
+       .app_handle
+       .manager
+       .menu
+@@ -568,18 +587,19 @@ impl<R: Runtime> TrayIcon<R> {
+     f: F,
+   ) {
+     self
++      .0
+       .app_handle
+       .manager
+       .tray
+       .event_listeners
+       .lock()
+       .unwrap()
+-      .insert(self.id.clone(), Box::new(f));
++      .insert(self.0.id.clone(), Box::new(f));
+   }
+ 
+   /// Returns the id associated with this tray icon.
+   pub fn id(&self) -> &TrayIconId {
+-    &self.id
++    &self.0.id
+   }
+ 
+   /// Sets a new tray icon. If `None` is provided, it will remove the icon.
+@@ -588,7 +608,7 @@ impl<R: Runtime> TrayIcon<R> {
+       Some(i) => Some(i.try_into()?),
+       None => None,
+     };
+-    run_item_main_thread!(self, |self_: Self| self_.inner.set_icon(icon))?.map_err(Into::into)
++    run_item_main_thread!(self, |self_: Self| self_.0.inner.set_icon(icon))?.map_err(Into::into)
+   }
+ 
+   /// Sets a new tray menu.
+@@ -598,7 +618,10 @@ impl<R: Runtime> TrayIcon<R> {
+   /// - **Linux**: once a menu is set it cannot be removed so `None` has no effect
+   pub fn set_menu<M: ContextMenu + 'static>(&self, menu: Option<M>) -> crate::Result<()> {
+     run_item_main_thread!(self, |self_: Self| {
+-      self_.inner.set_menu(menu.map(|m| m.inner_context_owned()))
++
+```
+
+---
+
+### Incident Patch 2: `f6d6f9d6` (2026-11-30)
+**Commit Message**: docs(api): fix broken @example blocks in window/webview listen JSDoc (#16679)
+
+* docs(api): fix broken @example blocks in window/webview listen JSDoc
+
+Three `listen` examples named the callback parameter `event` but read
+`payload`, which does not exist, so each example fails to type-check with
+TS2304 whenever a reader copies it. Use `event.payload` instead.
+
+The `mockIPC` example indexed `payload.a`/`payload.b` on the `InvokeArgs`
+union, which fails with TS2339. Cast it to an object like the sibling
+example in the same file already does.
+
+Only JSDoc examples change, so no change file is needed.
+
+* docs(api): keep payload as the mockIPC example parameter name
+
+Address review feedback: payload is the name used consistently elsewhere
+in these examples, so only fix the type by casting instead of renaming
+the parameter.
+
+**File**: `packages/api/src/mocks.ts` (modified, +1/-1)
+```diff
+@@ -83,7 +83,7 @@ export interface MockIPCOptions {
+  *  mockIPC((cmd, payload) => {
+  *   switch (cmd) {
+  *     case "add":
+- *       return (payload.a as number) + (payload.b as number);
++ *       return (payload as { a: number; b: number }).a + (payload as { a: number; b: number }).b;
+  *     default:
+  *       break;
+  *     }
+```
+
+**File**: `packages/api/src/webview.ts` (modified, +1/-1)
+```diff
+@@ -312,7 +312,7 @@ class Webview {
+    * ```typescript
+    * import { getCurrentWebview } from '@tauri-apps/api/webview';
+    * const unlisten = await getCurrentWebview().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+**File**: `packages/api/src/webviewWindow.ts` (modified, +1/-1)
+```diff
+@@ -184,7 +184,7 @@ class WebviewWindow {
+    * ```typescript
+    * import { WebviewWindow } from '@tauri-apps/api/webviewWindow';
+    * const unlisten = await WebviewWindow.getCurrent().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+**File**: `packages/api/src/window.ts` (modified, +1/-1)
+```diff
+@@ -479,7 +479,7 @@ class Window {
+    * ```typescript
+    * import { getCurrentWindow } from '@tauri-apps/api/window';
+    * const unlisten = await getCurrentWindow().listen<string>('state-changed', (event) => {
+-   *   console.log(`Got error: ${payload}`);
++   *   console.log(`Got payload: ${event.payload}`);
+    * });
+    *
+    * // call unlisten when your handler goes out of scope e.g. the component is unmounted
+```
+
+---
+
+### Incident Patch 3: `e312c529` (2026-12-01)
+**Commit Message**: fix(cli): make generated ICNS files reproducible (#16688)
+
+**File**: `.changes/deterministic-icns.md` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++---
++"tauri-cli": patch:bug
++"@tauri-apps/cli": patch:bug
++---
++
++Generate identical `icon.icns` files when running `tauri icon` repeatedly with the same source image.
+```
+
+**File**: `crates/tauri-cli/src/icon.rs` (modified, +15/-3)
+```diff
+@@ -8,7 +8,7 @@ use crate::{
+ };
+ 
+ use std::{
+-  collections::HashMap,
++  collections::BTreeMap,
+   fs::{File, create_dir_all},
+   io::{BufWriter, Write},
+   path::{Path, PathBuf},
+@@ -416,12 +416,12 @@ fn appx(source: &Source, out_dir: &Path) -> Result<()> {
+ // Main target: macOS
+ fn icns(source: &Source, out_dir: &Path) -> Result<()> {
+   log::info!(action = "ICNS"; "Creating icon.icns");
+-  let entries: HashMap<String, IcnsEntry> =
++  let entries: BTreeMap<String, IcnsEntry> =
+     serde_json::from_slice(include_bytes!("helpers/icns.json")).unwrap();
+ 
+   let mut family = IconFamily::new();
+ 
+-  for (_name, entry) in entries {
++  for entry in entries.into_values() {
+     let size = entry.size;
+     let mut buf = Vec::new();
+ 
+@@ -1172,6 +1172,18 @@ mod tests {
+     assert_eq!(color("#fff"), "#FFFFFF");
+   }
+ 
++  #[test]
++  fn icns_is_reproducible() {
++    let out_dir = tempfile::tempdir().unwrap();
++    let path = out_dir.path().join("icon.icns");
++    let source = landscape(64, 64);
++
++    icns(&source, out_dir.path()).unwrap();
++    let first = std::fs::read(&path).unwrap();
++    icns(&source, out_dir.path()).unwrap();
++    assert!(first == std::fs::read(path).unwrap(), "icon.icns changed");
++  }
++
+   #[test]
+   fn ico_stores_entries_smallest_first() {
+     let out_dir = tempfile::tempdir().unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16672** (closed): fix(bundler): pin quick-sharun sources for CEF AppImages (@itisrmk)
-- **PR #16665** (2026-11-27): fix: keep dots in file names when adding extensions (@lucasfernog)
-- **PR #16659** (2026-11-27): docs(cli): sync ENVIRONMENT_VARIABLES.md docs (@vasfvitor)
-- **PR #16656** (2026-11-26): refactor: use `with_added_extension` (@Legend-Master)
-- **PR #16655** (2026-11-26): ci: retry pushing benchmark results 3 times (@Legend-Master)
-- **PR #16654** (2026-11-26): chore(deps): bump oxc crates to v0.126 (@Legend-Master)
+- **PR #16715** (closed): Guard Windows kill_before_dev_process against PID reuse and cycles (@theluckystrike)
+- **PR #16714** (closed): feat(bundler): allow opting out of GStreamer asset plugin in Debian packages (@theluckystrike)
+- **PR #16711** (2026-12-03): refactor(bundler): embed gstreamer plugin, closes #16686 (@lucasfernog)
+- **PR #16703** (closed): chore(deps): bump terser from 5.51.2 to 5.51.4 (@dependabot[bot])
+- **PR #16701** (2026-12-02): chore(deps): bump minimatch from 11.0.5 to 11.0.10 (@dependabot[bot])
+- **PR #16698** (2026-12-02): chore(deps): bump glob from 14.0.4 to 14.0.7 (@dependabot[bot])
 
 ---
 
@@ -2775,31 +2714,25 @@ error: could not finalize `tauri-plugin` (manifest) due to 1 previous error
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bundler): Adding Gstreamer plugin to Linux bundler
+## X. drop tray icon on main thread
 
 **RULE**:
-When implementing operations in `.changes/asset-gstreamer-plugin.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changes/use-tray-main-thread.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tauri-apps/tauri. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74ff201f`: bundler): Adding Gstreamer plugin to Linux bundler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `92443c8e`: drop tray icon on main thread. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/asset-gstreamer-plugin.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changes/use-tray-main-thread.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
 ---
-"tauri-bundler": minor:feat
-"tauri-cli": minor:feat
-"@tauri-apps/cli": minor:feat
-"tauri": minor:feat
-"tauri-utils": minor:feat
+tauri: patch:bug
 ---
 
-Audio and video elements can now play `asset://` URLs on Linux. The `deb`, `rpm` and `pacman` bundles ship a GStreamer plugin in `/usr/lib/<productName>/gstreamer-1.0`, the `appimage` bundle includes it when `bundle > linux > appimage > bundleMediaFramework` is enabled, and `tauri dev` downloads it to the tools directory, where development binaries load it from. The plugin is downloaded at bundle time.
-
-The plugin is only used when `app > security > assetProtocol > enable` is set. It reads the requested file directly, so media playback is not restricted by `assetProtocol > scope`.
+Fix `TrayIcon` cleanup crash when dropped off main thread by sending the inner tray icon to main thread to drop, and fixed unsoundness when cloned from multiple threads at the same time.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2809,4 +2742,4 @@ The plugin is only used when `app > security > assetProtocol > enable` is set. I
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74ff201f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `92443c8e` are properly handled with clean fallback behavior.

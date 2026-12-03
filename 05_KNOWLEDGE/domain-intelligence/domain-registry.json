@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T11:34:23.211Z",
+  "last_updated": "2026-12-03T11:49:20.133Z",
   "total_records": 3227,
   "domains": {
     "A": {
@@ -14177,8 +14177,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "b20139214d24201edc4165ee7ea6909b5359af3edb03f7332129f06809a05a6f",
-      "created_at": "2026-12-02T15:08:31.641Z"
+      "content_hash": "a213488b18ae8bd5fb3c2ff99a8170a603dc3cad976bf87c8d83598b84f078c0",
+      "created_at": "2026-12-03T11:49:10.633Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -17572,8 +17572,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "32b582ba59aaff9fafffdf492da4a02d670074909369dda35e231cfed8a9c7f2",
-      "created_at": "2026-12-02T08:45:50.894Z"
+      "content_hash": "01e35f052acb8b747d36274372ceb1cb3fb18c3034d4bbcb0bbeb9547ad50d45",
+      "created_at": "2026-12-03T11:48:58.534Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -17581,8 +17581,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "0fcb253459e18c851a3a900e7e0a9e8ba6a7d96c81b8d0969e3539a55ca22b5e",
-      "created_at": "2026-12-02T08:46:06.772Z"
+      "content_hash": "ce2756ad0d5dbdf0c0d3d240298c7ee322ac33c90a9fdb86eb31a8189033c716",
+      "created_at": "2026-12-03T11:49:15.687Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -22893,8 +22893,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "6b6219ef977aa5bbc1863529680524ae9f6f63834a00b79ea9ab2b1830fcbc52",
-      "created_at": "2026-12-02T15:08:39.178Z"
+      "content_hash": "d39d573a3b2a0fa7b09e4f1ebc1f5ab7cc60212873e8ffe17f1010d8c90004f4",
+      "created_at": "2026-12-03T11:49:20.133Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -26906,8 +26906,8 @@
       "title": "Technical Construction Intelligence: tauri-apps/tauri Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tauri-apps-tauri-technical-construction-intelligence-tauri-apps-tauri-core-invar.md",
       "repository": "tauri-apps/tauri",
-      "content_hash": "4d10c48de75038b7b11dbaa0532693764124d24a5b6b81b084fb2669c8bdeac7",
-      "created_at": "2026-11-24T01:07:20.990Z"
+      "content_hash": "3d5fd72dc2bd22f95a85c03877f49765b6716d6827600df2f362a93a39465503",
+      "created_at": "2026-12-03T11:49:03.585Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fabio-rovai-open-ontologies-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fabio-rovai-open-ontologies-core-invariants",
@@ -26933,8 +26933,8 @@
       "title": "Technical Construction Intelligence: tauri-apps-tauri-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tauri-apps-tauri-learnings-technical-construction-intelligence-tauri-apps-tauri-.md",
       "repository": "tauri-apps-tauri-learnings",
-      "content_hash": "07813fa588ac39fce7d059789c31caabb8ed63edaba1abc8d740a47741f3bda7",
-      "created_at": "2026-11-24T01:07:30.855Z"
+      "content_hash": "7915984d8823442636ef99b04356a9731d0723f8dd674421e0dbba00ce2feadf",
+      "created_at": "2026-12-03T11:49:18.413Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fabio-rovai-open-ontologies-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fabio-rovai-open-ontologies-learnings-core-invar",
