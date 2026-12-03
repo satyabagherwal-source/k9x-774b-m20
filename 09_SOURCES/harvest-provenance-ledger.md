@@ -15647,3 +15647,5 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `d19b14ce` | Multi-dimensional audit evidence | 2026-12-03T09:17:51.517Z |
 | `learn-github-tanstack-router` | `https://github.com/TanStack/router` | `7d3d3cac` | Multi-dimensional audit evidence | 2026-12-03T09:17:52.829Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `44beb79e` | Multi-dimensional audit evidence | 2026-12-03T09:17:57.227Z |
+| `learn-github-tanstack-query` | `https://github.com/TanStack/query` | `72bd5125` | Multi-dimensional audit evidence | 2026-12-03T09:27:20.643Z |
+| `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `c5c06e20` | Multi-dimensional audit evidence | 2026-12-03T09:27:31.557Z |

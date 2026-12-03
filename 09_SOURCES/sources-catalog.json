@@ -2643,10 +2643,10 @@
     "repository": "pingcap/autoflow",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/autoflow",
-    "sourceVersion": "15382be4",
+    "sourceVersion": "c5c06e20",
     "license": "Apache-2.0",
-    "contentHash": "f0ad9a567d48d772033ad1fa2714e7a97f23b0cb9389f5b3720a9be20b26e335",
-    "lastHarvestedAt": "2026-11-30T06:48:05.440Z",
+    "contentHash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
+    "lastHarvestedAt": "2026-12-03T09:27:31.557Z",
     "learningId": "learn-github-pingcap-autoflow"
   },
   "saadeghi-daisyui": {
@@ -10053,10 +10053,10 @@
     "repository": "TanStack/query",
     "platform": "github",
     "sourceUrl": "https://github.com/TanStack/query",
-    "sourceVersion": "e7916a9e",
+    "sourceVersion": "72bd5125",
     "license": "MIT",
-    "contentHash": "998088d6bcfe074cb8b9449a375859c9a9d04319e02c3f2d18626dd4ab672d38",
-    "lastHarvestedAt": "2026-11-28T09:54:23.747Z",
+    "contentHash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
+    "lastHarvestedAt": "2026-12-03T09:27:20.643Z",
     "learningId": "learn-github-tanstack-query"
   },
   "apple-sample-food-truck": {

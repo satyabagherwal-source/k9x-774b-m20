@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T13:05:16.608Z",
+  "timestamp": "2026-12-03T09:27:37.556Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-autoflow-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-autoflow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T13:05:16.608Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T09:27:37.556Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-autoflow-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
-> **Source Version**: `eb5c9353`  
+> **Source Version**: `c5c06e20`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T13:04:33.952Z  
+> **Timestamp**: 2026-12-03T09:27:30.327Z  
 > **Learning ID**: `learn-github-pingcap-autoflow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T13:04:33.946Z  
+> **Harvest Timestamp**: 2026-12-03T09:27:30.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -50,9 +50,9 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pingcap/autoflow`
 - **Description**: pingcap/autoflow is a Graph RAG based and conversational knowledge base tool built with TiDB Serverless Vector Storage. Demo: https://tidb.ai
-- **Primary Language / Ecosystem**: TypeScript
+- **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2987 stars
+- **Stars / Engagement**: 2989 stars
 
 ---
 
@@ -222,15 +222,38 @@ def can_use_private_engines(user: User | None) -> bool:
 
 ```
 
+### Core Architecture Module: `backend/app/auth/hash_workers.py`
+```
+"""Bound concurrent credential work without blocking the API event loop."""
+
+import asyncio
+
+from fastapi import HTTPException
+
+
+async def run_bounded_hash(executor, slots, busy_detail, operation, *args):
+    if not slots.acquire(blocking=False):
+        raise HTTPException(503, busy_detail, headers={"Retry-After": "1"})
+    try:
+        future = executor.submit(operation, *args)
+    except RuntimeError:
+        slots.release()
+        raise
+    # A cancelled request can leave a running hash behind until its worker returns.
+    future.add_done_callback(lambda _: slots.release())
+    return await asyncio.wrap_future(future)
+
+```
+
 ### Core Architecture Module: `backend/app/core/config.py`
 ```
 import enum
-from typing import Annotated, Any
-from urllib.parse import quote
+import json
+import warnings
+from urllib.parse import quote, urlsplit
 
 from pydantic import (
     AnyUrl,
-    BeforeValidator,
     Field,
     HttpUrl,
     MySQLDsn,
@@ -245,14 +268,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing_extensions import Self
 
 
-def parse_cors(v: Any) -> list[str] | str:
-    if isinstance(v, str) and not v.startswith("["):
-        return [i.strip() for i in v.split(",")]
-    elif isinstance(v, list | str):
-        return v
-    raise ValueError(v)
-
-
 class Environment(str, enum.Enum):
     LOCAL = "local"
     STAGING = "staging"
@@ -265,8 +280,11 @@ class Settings(BaseSettings):
     )
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str
+    SIDECAR_AUTH_TOKEN: SecretStr | None = None
+    LOCAL_MODEL_SERVICE_ORIGIN: str = "http://local-embedding-reranker:5001"
     DOMAIN: str = "localhost"
-    ENVIRONMENT: Environment = Environment.LOCAL
+    ENVIRONMENT: Environment = Environment.PRODUCTION
+    ENABLE_API_DOCS: bool = False
     LOG_LEVEL: str = "INFO"
     SQLALCHEMY_LOG_LEVEL: str = "WARNING"
 
@@ -283,8 +301,40 @@ class Settings(BaseSettings):
             raise ValueError("Secure cookies are required outside local development.")
         return secure
 
+    CRAWLER_ALLOWED_PRIVATE_ORIGINS: list[str] = Field(
+        default_factory=list, max_length=100
+    )
+
+    LANGFUSE_ALLOWED_ORIGINS: list[str] = Field(default_factory=list, max_length=100)
+
+    @field_validator("CRAWLER_ALLOWED_PRIVATE_ORIGINS", "LANGFUSE_ALLOWED_ORIGINS")
+    @classmethod
+    def validate_exact_origins(cls, values):
+        for value in values:
+            parsed = urlsplit(value)
+            if (
+                parsed.scheme not in {"http", "https"}
+                or not parsed.hostname
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.path not in {"", "/"}
+                or parsed.query
+                or parsed.fragment
+                or "*" in value
+                or "\\" in value
+                or any(ord(c) < 33 for c in value)
+            ):
+                raise ValueError("Expected an exact HTTP(S) origin")
+            # Parsing the port also rejects malformed or out-of-range values.
+            _ = parsed.port
+        return values
+
     BROWSER_ID_COOKIE_NAME: str = "bid"
     BROWSER_ID_COOKIE_MAX_AGE: int = 3600 * 24 * 365 * 2
+
+    @property
+    def openapi_url(self) -> str | None:
+        return f"{self.API_V1_STR}/openapi.json" if self.ENABLE_API_DOCS else None
 
     @computed_field  # type: ignore[misc]
     @property
@@ -294,10 +344,32 @@ class Settings(BaseSettings):
             return f"http://{self.DOMAIN}"
         return f"https://{self.DOMAIN}"
 
-    BACKEND_CORS_ORIGINS: Annotated[
-        list[AnyUrl] | str, BeforeValidator(parse_cors)
-    ] = []
+    BACKEND_CORS_ORIGINS: list[AnyUrl] | str = []
     BACKEND_CORS_ORIGIN_REGEXP: str | None = None
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod
+    def _validate_cors_origins(cls, value):
+        if isinstance(value, str):
+            if value.lstrip().startswith("["):
+                value = json.loads(value)
+            else:
+                value = [origin.strip() for origin in value.split(",")]
+        if not isinstance(value, list):
+            raise ValueError("Expected a list of HTTP(S) origins")
+        return cls.validate_exact_origins([str(origin) for origin in value])
+
+    @field_validator("BACKEND_CORS_ORIGIN_REGEXP")
+    @classmethod
+    def _ignore_cors_regex(cls, value: str | None) -> None:
+        if value:
+            warnings.warn(
+                "BACKEND_CORS_ORIGIN_REGEXP is ignored. Register exact browser "
+                "origins in BACKEND_CORS_ORIGINS.",
+                UserWarning,
+                stacklevel=2,
+            )
+        return None
 
     PROJECT_NAME: str = "TiDB.AI"
     SENTRY_DSN: HttpUrl | None = None
@@ -325,6 +397,7 @@ class Settings(BaseSettings):
 
     ENABLE_QUESTION_CACHE: bool = False
 
+    LOGIN_REDIS_URL: SecretStr | None = None
     CELERY_BROKER_URL: str = "redis://redis:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
 
@@ -354,9 +427,6 @@ class Settings(BaseSettings):
             host=self.TIDB_HOST,
             port=self.TIDB_PORT,
             path=self.TIDB_DATABASE,
-            query="ssl_verify_cert=true&ssl_verify_identity=true"
-            if self.TIDB_SSL
-            else None,
         )
 
     @computed_field  # type: ignore[misc]
@@ -395,7 +465,6 @@ settings = Settings()  # type: ignore
 
 ### Core Architecture Module: `backend/app/core/db.py`
 ```
-import ssl
 import contextlib
 from typing import AsyncGenerator, Generator
 
@@ -406,6 +475,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
+from app.core.db_tls import get_ssl_context, require_sync_tls
 
 
 # TiDB Serverless clusters have a limitation: if there are no active connections for 5 minutes,
@@ -418,15 +488,11 @@ engine = create_engine(
     pool_pre_ping=True,
 )
 
+if settings.TIDB_SSL:
+    require_sync_tls(engine)
+
 # create a scoped session, ensure in multi-threading environment, each thread has its own session
 Scoped_Session = scoped_session(sessionmaker(bind=engine, class_=Session))
-
-
-def get_ssl_context():
-    ssl_context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
-    ssl_context.minimum_version = ssl.TLSVersion.TLSv1_2
-    ssl_context.check_hostname = True
-    return ssl_context
 
 
 async_engine = create_async_engine(
@@ -465,6 +531,40 @@ async def get_db_async_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 get_db_async_session_context = contextlib.asynccontextmanager(get_db_async_session)
+
+```
+
+### Core Architecture Module: `backend/app/core/db_tls.py`
+```
+import ssl
+
+from pymysql import OperationalError
+from pymysql.connections import Connection
+from pymysql.constants import CLIENT
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+
+def get_ssl_context() -> ssl.SSLContext:
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
+class _TLSConnection(Connection):
+    def _request_authentication(self):
+        # PyMySQL otherwise proceeds to authentication on a plaintext connection.
+        if not self.server_capabilities & CLIENT.SSL:
+            raise OperationalError(2026, "TiDB server does not offer the required TLS")
+        return super()._request_authentication()
+
+
+def require_sync_tls(engine: Engine) -> None:
+    context = get_ssl_context()
+
+    @event.listens_for(engine, "do_connect")
+    def connect(dialect, connection_record, args, params):
+        return _TLSConnection(*args, **params, ssl=context)
 
 ```
 
@@ -630,181 +730,6 @@ def parse_goal_response_format(goal: str) -> Tuple[str, Dict[str, str]]:
 
 ```
 
-### Core Architecture Module: `backend/app/repositories/chat_engine.py`
-```
-from typing import Optional
-from datetime import datetime, UTC
-
-from sqlalchemy import func
-from sqlmodel import select, Session, update
-from app.exceptions import ChatEngineNotFound
-from fastapi_pagination import Params, Page
-from fastapi_pagination.ext.sqlmodel import paginate
-from sqlalchemy.orm.attributes import flag_modified
-
-from fastapi import HTTPException
-from pydantic import ValidationError
-from app.models.chat_engine import ChatEngine, ChatEngineUpdate, KnowledgeBaseOption
-from app.repositories.knowledge_base import knowledge_base_repo
-from app.repositories.base_repo import BaseRepo
-
-
-class ChatEngineRepo(BaseRepo):
-    model_cls = ChatEngine
-
-    def get(
-        self, session: Session, id: int, need_public: bool = False
-    ) -> Optional[ChatEngine]:
-        query = select(ChatEngine).where(
-            ChatEngine.id == id, ChatEngine.deleted_at == None
-        )
-        if need_public:
-            query = query.where(ChatEngine.is_public == True)
-        return session.exec(query).first()
-
-    def must_get(
-        self, session: Session, id: int, need_public: bool = False
-    ) -> ChatEngine:
-        chat_engine = self.get(session, id, need_public)
-        if chat_engine is None:
-            raise ChatEngineNotFound(id)
-        return chat_engine
-
-    def paginate(
-        self,
-        session: Session,
-        params: Params | None = Params(),
-        need_public: bool = False,
-    ) -> Page[ChatEngine]:
-        query = select(ChatEngine).where(ChatEngine.deleted_at == None)
-        if need_public:
-            query = query.where(ChatEngine.is_public == True)
-        # Make sure the default engine is always on top
-        query = query.order_by(ChatEngine.is_default.desc(), ChatEngine.name)
-        return paginate(session, query, params)
-
-    def get_default_engine(self, session: Session) -> Optional[ChatEngine]:
-        return session.exec(
-            select(ChatEngine).where(
-                ChatEngine.is_default == True, ChatEngine.deleted_at == None
-            )
-        ).first()
-
-    def has_default(self, session: Session) -> bool:
-        return (
-            session.scalar(
-                select(func.count(ChatEngine.id)).where(
-                    ChatEngine.is_default == True, ChatEngine.deleted_at == None
-                )
-            )
-            > 0
-        )
-
-    def get_engine_by_name(self, session: Session, name: str) -> Optional[ChatEngine]:
-        return session.exec(
-            select(ChatEngine).where(
-                ChatEngine.name == name, ChatEngine.deleted_at == None
-            )
-        ).first()
-
-    def lock_linked_knowledge_bases(self, session: Session, options: dict | None):
-        if not options or options.get("knowledge_base") is None:
-            return
-        try:
-            links = KnowledgeBaseOption.model_validate(options["knowledge_base"])
-        except ValidationError as exc:
-            raise HTTPException(
-                status_code=422, detail="Invalid knowledge base links"
-            ) from exc
-        knowledge_base_repo.lock_active_ids(session, links.ids())
-
-    def create(self, session: Session, obj: ChatEngine):
-        self.lock_linked_knowledge_bases(session, obj.engine_options)
-        if obj.is_default:
-            session.exec(
-                update(ChatEngine)
-                .where(ChatEngine.id != obj.id)
-                .values(is_default=False)
-            )
-        session.add(obj)
-        session.commit()
-        session.refresh(obj)
-        return obj
-
-    def update(
-        self,
-        session: Session,
-        chat_engine: ChatEngine,
-        chat_engine_update: ChatEngineUpdate,
-    ) -> ChatEngine:
-        self.lock_linked_knowledge_bases(session, chat_engine_update.engine_options)
-        set_default = chat_engine_update.is_default
-        for field, value in chat_engine_update.model_dump(exclude_unset=True).items():
-            setattr(chat_engine, field, value)
-            flag_modified(chat_engine, field)
-
-        if set_default:
-            session.exec(
-                update(ChatEngine)
-                .where(ChatEngine.id != chat_engine.id)
-                .values(is_default=False)
-            )
-        session.commit()
-        session.refresh(chat_engine)
-        return chat_engine
-
-    def delete(self, session: Session, chat_engine: ChatEngine) -> ChatEngine:
-        chat_engine.deleted_at = datetime.now(UTC)
-        session.commit()
-        session.refresh(chat_engine)
-        return chat_engine
-
-
-chat_engine_repo = ChatEngineRepo()
-
-```
-
-### Core Architecture Module: `backend/app/utils/aes.py`
-```
-import os
-from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
-from cryptography.hazmat.backends import default_backend
-from cryptography.hazmat.primitives import padding
-
-
-class AESCipher:
-    def __init__(self, key: bytes) -> None:
-        self.key = key
-        self.backend = default_backend()
-
-    def encrypt(self, plain_text: str) -> bytes:
-        # generate a random initialization vector
-        iv = os.urandom(16)
-        cipher = Cipher(algorithms.AES(self.key), modes.CFB(iv), backend=self.backend)
-        encryptor = cipher.encryptor()
-
-        # fill the last block with padding
-        padder = padding.PKCS7(algorithms.AES.block_size).padder()
-        padded_data = padder.update(plain_text.encode()) + padder.finalize()
-        encrypted = encryptor.update(padded_data) + encryptor.finalize()
-        return iv + encrypted
-
-    def decrypt(self, encrypted_text: bytes) -> str:
-        # get the initialization vector and the encrypted data
-        iv = encrypted_text[:16]
-        encrypted_data = encrypted_text[16:]
-
-        cipher = Cipher(algorithms.AES(self.key), modes.CFB(iv), backend=self.backend)
-        decryptor = cipher.decryptor()
-
-        # remove the padding
-        decrypted_padded = decryptor.update(encrypted_data) + decryptor.finalize()
-        unpadder = padding.PKCS7(algorithms.AES.block_size).unpadder()
-        decrypted = unpadder.update(decrypted_padded) + unpadder.finalize()
-        return decrypted
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -834,642 +759,658 @@ class AESCipher:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1686457` (2026-11-29)
-**Commit Message**: Pass regression dispatch values as individual CLI arguments (#733)
+### Incident Patch 1: `d816d2ad` (2026-12-02)
+**Commit Message**: Require patched dnspython and align the backend Python minimum (#771)
 
-Pass the dataset, engine and provider from manual dispatch through step
-environment variables. The shell passes each value to the evaluation CLI
-as a single argument. The job uses read-only repository permissions,
-immutable action revisions and the committed backend dependency lock.
-The evaluation step now runs the prepared interpreter directly.
+The backend Docker image and regression workflow use Python 3.11. The
+backend also imports datetime.UTC, which was added in 3.11. Its package
+metadata still allowed 3.10, so uv kept dnspython 2.8.0 for that
+interpreter.
 
-The locked environment provides the Google GenAI adapter already used by
-the backend. Use that adapter for Gemini evaluation and unwrap the
-optional chat credential at the HTTP request boundary. Configurations
-without a chat credential omit that header.
+Set the backend minimum to Python 3.11 and require dnspython 2.9.2 or
+later in the 2.x series. Upstream requires Python 3.11 for this release.
+The updated backend lock removes the 3.10 resolution and its wheels. The
+standalone core SDK keeps its existing Python support.
 
-Four backend tests cover provider selection and authenticated and
-anonymous chat requests using isolated fixtures. The actual workflow
-shell passed ShellCheck and three argument checks with synthetic dataset
-and engine names. Local checks also covered the CLI help, evaluation
-import, frozen dependency resolution and Ruff. Live provider execution
-uses the repository's configured services.
+Verified the lock with uv 0.13.6. Compared the exported dependency
+selections under six Python versions (3.11 through 3.14) on Linux,
+macOS, and Windows. All 18 selected the same package versions as before.
+All retained artifacts match the previous lock hashes.
 
-**File**: `.github/workflows/regression.yml` (modified, +19/-5)
+On Python 3.11.15 and 3.12.3, checked DNS message serialization and
+parsing, the backend resolver import, email address normalization, and
+two existing web source tests using mocked document retrieval.
+
+**File**: `backend/README.md` (modified, +2/-0)
 ```diff
-@@ -19,24 +19,36 @@ on:
-           - openai
-           - gemini
+@@ -5,6 +5,8 @@
  
-+permissions:
-+  contents: read
+ ### Install dependencies
+ 
++The backend requires Python 3.11 or later.
 +
- jobs:
-   build:
-     name: Build
-     runs-on: ubuntu-latest
-     steps:
-     - name: Checkout
--      uses: actions/checkout@v2
-+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-+      with:
-+        persist-credentials: false
-     - name: Setup Python
--      uses: actions/setup-python@v4
-+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-       with:
-         python-version: "3.11"
-+    - name: Setup uv
-+      uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-+      with:
-+        version: '0.13.6'
-     - name: Install dependencies
-       run: |
--        python -m pip install --upgrade pip
--        pip install -r backend/requirements.lock
-+        uv sync --project backend --frozen --python 3.11
-     - name: Run tests
-+      working-directory: backend
-       env:
-         ENVIRONMENT: "production"
-+        REGRESSION_DATASET: ${{ inputs.dataset }}
-+        REGRESSION_CHAT_ENGINE: ${{ inputs.tidbAIChatEngine }}
-+        REGRESSION_LLM_PROVIDER: ${{ inputs.llmProvider }}
-         LANGFUSE_HOST: ${{ secrets.LANGFUSE_HOST }}
-         LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
-         LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
-@@ -49,4 +61,6 @@ jobs:
-         TIDB_PASSWORD: "fake"
-         TIDB_DATABASE: "test"
-       run: |
--        cd backend && python main.py runeval --llm-provider ${{ inputs.llmProvider }} --dataset ${{ inputs.dataset }} --tidb-ai-chat-engine ${{ inputs.tidbAIChatEngine }}
-+        SECRET_KEY="$(openssl rand -hex 32)"
-+        export SECRET_KEY
-+        .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
+ 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+ 2. Use `uv` to install dependencies
+ 
 ```
 
-**File**: `backend/app/evaluation/evals.py` (modified, +14/-11)
+**File**: `backend/pyproject.toml` (modified, +2/-2)
 ```diff
-@@ -11,7 +11,7 @@
- from langfuse.client import DatasetItemClient
- from langfuse.model import DatasetStatus
- from tenacity import retry, stop_after_attempt, wait_fixed
--from llama_index.llms.gemini import Gemini
-+from llama_index.llms.google_genai import GoogleGenAI
- from llama_index.llms.openai import OpenAI
- 
- from app.core.config import settings
-@@ -79,7 +79,9 @@ def __init__(
-         if llm_provider == "openai":
-             self._llama_llm = OpenAI(model="gpt-4o")
-         elif llm_provider == "gemini":
--            self._llama_llm = Gemini(model="models/gemini-2.0-flash")
-+            self._llama_llm = GoogleGenAI(
-+                model="gemini-2.0-flash", api_key=os.getenv("GOOGLE_API_KEY")
-+            )
-         else:
-             raise ValueError(f"Invalid LLM provider: {llm_provider}")
- 
-@@ -260,15 +262,19 @@ def parse_sample(self, item: DatasetItemClient):
- 
-         return sample_data
- 
-+    def _chat_request_headers(self) -> dict[str, str]:
-+        headers = {"Content-Type": "application/json"}
-+        if settings.TIDB_AI_API_KEY:
-+            headers["Authorization"] = (
-+                f"Bearer {settings.TIDB_AI_API_KEY.get_secret_value()}"
-+            )
-+        return headers
-+
-     @retry(stop=stop_after_attempt(2), wait=wait_fixed(5))
-     def _generate_answer_by_tidb_ai(self, messages: list) -> (str, str):
-         response = requests.post(
-             settings.TIDB_AI_CHAT_ENDPOINT,
--            headers={
--                "Content-Type": "application/json",
--                "Authorization": f"Bearer {settings.TIDB_AI_API_KEY}",
--                "Origin": "evaluation",
--            },
-+            headers={**self._chat_request_headers(), "Origin": "evaluation"},
-             json={
-                 "messages": messages,
-                 "index": "default",
-@@ -290,10 +296,7 @@ def _generate_answer_by_tidb_ai(self, messages: list) -> (str, str):
-     def generate_answer_by_tidb_ai(self, messages: list) -> str:
-         response = requests.post(
-             settings.TIDB_AI_CHAT_ENDPOINT,
--            headers={
--                "Content-Type": "application/json",
--                "Authorization": f"Bearer {settings.TIDB_AI_API_KEY}",
--            },
-+            headers=self._chat_request_headers(),
-             json={
-                 "messages": messages,
-                 "index": "default",
-```
-
-**File**: `backend/tests/test_regression_evaluation.py` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+from types import SimpleNamespace
-+from unittest.mock import Mock
-+
-+import pytest
-+from pydantic import SecretStr
-+
-+from app.evaluation import evals
-+
-+
-+@pytest.mark.parametrize("provider", ["openai", "gemini"])
-+def test_regression_runner_uses_the_requested_provider_and_dataset(
-+    provider, monkeypatch
-+):
-+    tracking = Mock()
-+    tracking.get_dataset.return_value = SimpleNamespace(items=[])
-+    monkeypatch.setattr(evals, "Langfuse", lambda: tracking)
-+    openai, gemini = Mock(), Mock()
-+    monkeypatch.setattr(evals, "OpenAI", openai)
-+    monkeypatch.setattr(evals, "GoogleGenAI", gemini)
-+    for name in ("LanguageEvaluator", "ToxicityEvaluator", "E2ERagEvaluator"):
-+        monkeypatch.setattr(evals, name, Mock())
-+    engine = "Release Candidate"
-+    dataset = "Release '26"
-+    run = evals.Evaluation(
-+        dataset_name=dataset, llm_provider=provider, tidb_ai_chat_engine=engine
-+    )
-+    run.run()
-+    tracking.get_dataset.assert_called_once_with(dataset)
-+    assert run.tidb_ai_chat_engine == engine
-+    assert (openai.call_count, gemini.call_count) == (
-+        (1, 0) if provider == "openai" else (0, 1)
-+    )
-+
-+
-+@pytest.mark.parametrize("credential", [None, "test-only-evaluation-credential"])
-+def test_chat_requests_use_the_configured_credential(credential, monkeypatch):
-+    monkeypatch.setattr(
-+        evals.settings, "TIDB_AI_API_KEY", SecretStr(credential) if credential else None
-+    )
-+    monkeypatch.setattr(
-+        evals.settings, "TIDB_AI_CHAT_ENDPOINT", "https://example.test/chat"
-+    )
-+    post = Mock()
-+    post.return_value.json.return_value = {"content": "Example", "trace": None}
-+    post.return_value.text = "Example"
-+    monkeypatch.setattr(evals.requests, "post", post)
-+    runner = evals.Evaluation.__new__(evals.Evaluation)
-+    runner.tidb_ai_chat_engine = "example"
-+    assert runner._generate_answer_by_tidb_ai([]) == ("Example", None)
-+    assert runner.generate_answer_by_tidb_ai([]) == "Example"
-+    for request in post.call_args_list:
-+        headers = request.kwargs["headers"]
-+        if credential:
-+            assert headers["Authorization"] == f"Bearer {credential}"
-+        else:
-+            assert "Authorization" not in headers
+@@ -7,7 +7,7 @@ authors = [
+     { name = "mini256", email = "minianter@gmail.com" }
+ ]
+ readme = "README.md"
+-requires-python = ">= 3.10"
++requires-python = ">=3.11"
+ dependencies = [
+     "fastapi>=0.115.6",
+     "fastapi-cli>=0.0.5",
+@@ -42,7 +42,7 @@ dependencies = [
+     "jinja2>=3.1.4",
+     "pyyaml>=6.0.1",
+     "playwright>=1.64.1,<2",
+-    "dnspython>=2.8,<3",
++    "dnspython>=2.9.2,<3",
+     "psutil>=7.2.2,<8",
+     "httpcore>=1.0.9,<2",
+     "markdownify>=0.13.1",
 ```
 
 ---
 
-### Incident Patch 2: `911ef89e` (2026-11-29)
-**Commit Message**: Require the superuser role for administration pages (#747)
+### Incident Patch 2: `a1f77a8a` (2026-12-02)
+**Commit Message**: Fix reranker default selection and preserve legacy embedding bindings (#772)
 
-Check the current user's superuser role before rendering the
-administration layout. Signed-out visitors follow the existing login
-redirect. Signed-in members receive the not-found page for
-administration routes and retain access to their own pages. Requests for
-the current user's identity opt out of persistent fetch caching.
+The reranker editor now uses the reranker default endpoint and disables
+the switch on the current default. The embedding model API checks legacy
+knowledge bases before replacing their implicit binding. Both
+set-default and create-as-default return HTTP 409 if the requested
+change would displace a model that a legacy knowledge base still uses.
+The check also covers soft-deleted knowledge bases pending purge.
 
-All 21 frontend tests passed, including three cases for the two route
-groups. The production Next.js build and sitemap generation succeeded.
-Against a local identity fixture, the built app returned 200 with the
-management controls for a superuser, 404 for a member, and a 307 login
-redirect for a signed-out visitor. The same member's API key page
-returned 200. The registered backend administration routes already
-depend on the superuser check.
+Re-selecting the current model, creating an ordinary model, and
+initializing the first default still work. An explicit knowledge base
+binding stays attached to its original model after a default switch.
 
-**File**: `frontend/app/src/api/users.ts` (modified, +1/-0)
+Verification included 47 frontend tests, TypeScript checking, Ruff, and
+19 backend tests covering model lifecycle, knowledge base links, and
+related models. On an isolated TiDB 8.5.1 instance, two simultaneous
+switches both returned 409 while a legacy binding existed. After
+assigning the original model explicitly, both switches completed and
+exactly one default remained.
+
+**File**: `backend/app/exceptions.py` (modified, +9/-0)
 ```diff
-@@ -19,6 +19,7 @@ const userSchema = z.object({
- 
- export async function getMe (): Promise<MeInfo> {
-   return await fetch(requestUrl('/api/v1/users/me'), {
-+    cache: 'no-store',
-     headers: await authenticationHeaders(),
-   })
-     .then(handleResponse(userSchema));
-```
-
-**File**: `frontend/app/src/app/(main)/(admin)/layout.tsx` (modified, +3/-3)
-```diff
-@@ -1,12 +1,12 @@
- import { AdminPageLayout } from '@/components/admin-page-layout';
--import { requireAuth } from '@/lib/auth';
-+import { requireSuperuser } from '@/lib/auth';
- import { type ReactNode } from 'react';
- 
- export default async function Layout ({ children }: { children: ReactNode }) {
--  await requireAuth();
-+  await requireSuperuser();
-   return (
-     <AdminPageLayout>
-       {children}
-     </AdminPageLayout>
-   );
--}
-\ No newline at end of file
-+}
-```
-
-**File**: `frontend/app/src/lib/admin-layout.test.ts` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+import { jest } from '@jest/globals';
-+import type { MeInfo } from '../api/users';
-+
-+const getMe = jest.fn<() => Promise<MeInfo>>();
-+jest.unstable_mockModule('../api/users', () => ({ getMe }));
-+jest.unstable_mockModule('../components/admin-page-layout', () => ({ AdminPageLayout: () => null }));
-+
-+const { default: AdminLayout } = await import('../app/(main)/(admin)/layout');
-+const { default: UserLayout } = await import('../app/(main)/(user)/layout');
-+
-+const member: MeInfo = {
-+  id: 'user-id', email: 'member@example.org', is_active: true, is_verified: true, is_superuser: false,
-+};
-+
-+test('signed-out visitors are directed to login', async () => {
-+  getMe.mockRejectedValue(new Error('Unauthenticated'));
-+  await expect(AdminLayout({ children: 'Settings' })).rejects.toMatchObject({ digest: expect.stringContaining('/auth/login') });
-+});
-+
-+test('ordinary members can open their own pages and cannot render the administration layout', async () => {
-+  getMe.mockResolvedValue(member);
-+  await expect(UserLayout({ children: 'My chats' })).resolves.toHaveProperty('props.children', 'My chats');
-+  await expect(AdminLayout({ children: 'Settings' })).rejects.toMatchObject({ digest: 'NEXT_HTTP_ERROR_FALLBACK;404' });
-+});
-+
-+test('the administration layout renders for a superuser', async () => {
-+  getMe.mockResolvedValue({ ...member, is_superuser: true });
-+  await expect(AdminLayout({ children: 'Settings' })).resolves.toHaveProperty('props.children', 'Settings');
-+});
-```
-
-**File**: `frontend/app/src/lib/auth.ts` (modified, +9/-1)
-```diff
-@@ -1,5 +1,5 @@
- import { getMe, type MeInfo } from '@/api/users';
--import { redirect } from 'next/navigation';
-+import { notFound, redirect } from 'next/navigation';
- import { cache } from 'react';
- 
- export const auth = cache(() => getMe().catch(() => undefined));
-@@ -12,3 +12,11 @@ export async function requireAuth (): Promise<MeInfo> {
- 
-   return me;
- }
-+
-+export async function requireSuperuser (): Promise<MeInfo> {
-+  const me = await requireAuth();
-+  if (!me.is_superuser) {
-+    notFound();
-+  }
-+  return me;
-+}
-```
-
----
-
-### Incident Patch 3: `501f8c36` (2026-11-29)
-**Commit Message**: Require administrators and bound requests on knowledge graph routes (#724)
-
-Apply the existing FastAPI superuser dependency to the shared knowledge
-graph administration router. The graph and knowledge handlers inherit
-the same policy when registered.
-
-Validate query length, traversal depth, result counts and input ID list
-size on the administration search endpoints, including the nested
-retrieval configuration and the deprecated search route. The API accepts
-at most three traversal levels and at most 100 requested results or
-input IDs. Existing saved engine configurations retain their original
-schema.
-
-Eleven local tests pass, including registration checks, OpenAPI
-parameter bounds and request validation. The assembled router applies
-the administrator dependency to all 14 graph operations.
-
-
-The graph event stream delegates cross-origin response headers to the
-application middleware. The fixture verifies the configured console
-origin, an unlisted origin and a same-origin request while preserving
-the event stream.
-
-**File**: `backend/app/api/admin_routes/knowledge_base/graph/models.py` (modified, +26/-15)
-```diff
-@@ -1,5 +1,5 @@
--from typing import List, Optional
--from pydantic import BaseModel, model_validator
-+from typing import Annotated, List, Optional
-+from pydantic import BaseModel, Field, model_validator
- 
- from app.rag.retrievers.knowledge_graph.schema import (
-     KnowledgeGraphRetrieverConfig,
-@@ -32,23 +32,34 @@ class RelationshipUpdate(BaseModel):
-     weight: Optional[int] = None
- 
- 
-+GraphQuery = Annotated[str, Field(min_length=1, max_length=8192)]
-+GraphDepth = Annotated[int, Field(ge=0, le=3)]
-+GraphResultCount = Annotated[int, Field(ge=1, le=100)]
-+GraphIDs = Annotated[list[int], Field(max_length=100)]
-+SimilarityThreshold = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
-+
-+
- class GraphSearchRequest(BaseModel):
--    query: str
-+    query: GraphQuery
-     include_meta: bool = True
--    depth: int = 2
-+    depth: GraphDepth = 2
-     with_degree: bool = True
-     relationship_meta_filters: dict = {}
- 
- 
- # Knowledge Graph Retrieval
- 
- 
-+class GraphSearchRetrieverConfig(KnowledgeGraphRetrieverConfig):
-+    depth: GraphDepth = 2
-+
-+
- class KBKnowledgeGraphRetrievalConfig(BaseModel):
--    knowledge_graph: KnowledgeGraphRetrieverConfig
-+    knowledge_graph: GraphSearchRetrieverConfig
- 
- 
- class KBRetrieveKnowledgeGraphRequest(BaseModel):
--    query: str
-+    query: GraphQuery
-     llm_id: int
-     retrieval_config: KBKnowledgeGraphRetrievalConfig
- 
-@@ -57,18 +68,18 @@ class KBRetrieveKnowledgeGraphRequest(BaseModel):
- 
- 
- class KnowledgeRequest(BaseModel):
--    query: str
--    similarity_threshold: float = 0.55
--    top_k: int = 10
-+    query: GraphQuery
-+    similarity_threshold: SimilarityThreshold = 0.55
-+    top_k: GraphResultCount = 10
- 
- 
- class KnowledgeNeighborRequest(BaseModel):
--    entities_ids: List[int]
--    query: str
--    max_depth: int = 1
--    max_neighbors: int = 20
--    similarity_threshold: float = 0.55
-+    entities_ids: GraphIDs
-+    query: GraphQuery
-+    max_depth: GraphDepth = 1
-+    max_neighbors: GraphResultCount = 20
-+    similarity_threshold: SimilarityThreshold = 0.55
- 
- 
- class KnowledgeChunkRequest(BaseModel):
--    relationships_ids: List[int]
-+    relationships_ids: GraphIDs
-```
-
-**File**: `backend/app/api/admin_routes/knowledge_base/graph/routes.py` (modified, +12/-8)
-```diff
-@@ -2,7 +2,7 @@
- from typing import List
- import json
- 
--from fastapi import APIRouter, HTTPException, status
-+from fastapi import APIRouter, Depends, HTTPException, status
- from fastapi.responses import StreamingResponse
- from fastapi.encoders import jsonable_encoder
- 
-@@ -12,8 +12,11 @@
-     RelationshipUpdate,
-     KBRetrieveKnowledgeGraphRequest,
-     GraphSearchRequest,
-+    GraphQuery,
-+    GraphResultCount,
- )
- from app.api.deps import SessionDep
-+from app.auth.users import current_superuser
- from app.exceptions import KBNotFound, InternalServerError
- from app.models import (
-     EntityPublic,
-@@ -31,7 +34,7 @@
- )
- from app.repositories import knowledge_base_repo
- 
--router = APIRouter()
-+router = APIRouter(dependencies=[Depends(current_superuser)])
- logger = logging.getLogger(__name__)
- 
- 
-@@ -40,7 +43,7 @@
-     response_model=List[EntityPublic],
- )
- def search_similar_entities(
--    session: SessionDep, kb_id: int, query: str, top_k: int = 10
-+    session: SessionDep, kb_id: int, query: GraphQuery, top_k: GraphResultCount = 10
- ):
-     try:
-         kb = knowledge_base_repo.must_get(session, kb_id)
-@@ -247,6 +250,7 @@ def legacy_search_graph(session: SessionDep, kb_id: int, request: GraphSearchReq
-         # TODO: throw InternalServerError
-         raise e
- 
-+
- @router.post("/admin/knowledge_bases/{kb_id}/graph/entire_graph")
- def get_entire_knowledge_graph(session: SessionDep, kb_id: int):
-     try:
-@@ -264,29 +268,29 @@ def get_entire_knowledge_graph(session: SessionDep, kb_id: int):
-         # TODO: throw InternalServerError
-         raise e
- 
-+
- @router.get("/admin/knowledge_bases/{kb_id}/graph/entire_graph/stream")
- def stream_entire_knowledge_graph(session: SessionDep, kb_id: int):
-     try:
-         kb = knowledge_base_repo.must_get(session, kb_id)
-         graph_store = get_kb_tidb_graph_store(session, kb)
--        
-+
-         def generate():
-             for chunk in graph_store.stream_entire_knowledge_graph(chunk_size=5000):
-                 yield f"data: {json.dumps(jsonable_encoder(chunk))}\n\n"
-             yield f"data: {json.dumps({'type': 'complete'})}\n\n"
--        
-+
-         return StreamingResponse(
-             generate(),
-             media_type="text/event-stream",
-             headers={
-                 "Cache-Control": "no-cache",
-                 "Connection": "keep-alive",
--                "Access-Control-Allow-Origin": "*",
--            }
-+            },
+@@ -75,6 +75,15 @@ def __init__(self, model_id: int):
          )
  
-     except KBNotFound as e:
-         raise e
-     except Exception as e:
-         logger.exception(e)
--        raise InternalServerError()
-\ No newline at end of file
-+        raise InternalServerError()
+ 
++class DefaultEmbeddingModelInUse(EmbeddingModelException):
++    def __init__(self):
++        super().__init__(
++            status_code=409,
++            detail="Assign an explicit embedding model to legacy knowledge bases "
++            "before changing the default embedding model.",
++        )
++
++
+ class DefaultEmbeddingModelNotFound(EmbeddingModelException):
+     status_code = 404
+ 
 ```
 
-**File**: `backend/tests/test_graph_query_limits.py` (added, +60/-0)
+**File**: `backend/app/repositories/embedding_model.py` (modified, +43/-14)
 ```diff
-@@ -0,0 +1,60 @@
-+import pytest
-+from fastapi import FastAPI
-+from pydantic import ValidationError
-+
-+
-+@pytest.fixture
-+def models(monkeypatch):
-+    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
-+    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
-+    from app.api.admin_routes.knowledge_base.graph import models
-+
-+    return models
-+
-+
-+def test_default_and_boundary_query_parameters(models):
-+    assert models.GraphSearchRequest(query="example").depth == 2
-+    cfg = models.KBRetrieveKnowledgeGraphRequest(
-+        query="example", llm_id=1, retrieval_config={"knowledge_graph": {"depth": 3}}
-+    )
-+    assert cfg.retrieval_config.knowledge_graph.depth == 3
-+    assert (
-+        models.KnowledgeNeighborRequest(entities_ids=[], query="example").max_depth == 1
-+    )
-+    assert models.KnowledgeRequest(query="example", top_k=100).top_k == 100
-+    assert models.KnowledgeChunkRequest(relationships_ids=[]).relationships_ids == []
-+
-+
-+@pytest.mark.parametrize(
-+    "model_name,values",
-+    [
-+        ("GraphSearchRequest", {"depth": 4}),
-+        (
-+            "KBRetrieveKnowledgeGraphRequest",
-+            {"llm_id": 1, "retrieval_config": {"knowledge_graph": {"depth": 4}}},
-+        ),
-+        ("KnowledgeNeighborRequest", {"entities_ids": [1], "max_depth": 4}),
-+        ("KnowledgeNeighborRequest", {"entities_ids": [1], "max_neighbors": 101}),
-+        ("KnowledgeRequest", {"top_k": 101}),
-+        ("KnowledgeRequest", {"similarity_threshold": 1.01}),
-+        ("KnowledgeRequest", {"query": "x" * 8193}),
-+        ("KnowledgeChunkRequest", {"relationships_ids": list(range(101))}),
-+    ],
+@@ -11,6 +11,7 @@
+     EmbeddingModelCreate,
+ )
+ from app.exceptions import (
++    DefaultEmbeddingModelInUse,
+     DefaultEmbeddingModelNotFound,
+     EmbeddingModelInUse,
+     EmbeddingModelNotFound,
+@@ -42,18 +43,22 @@ def must_get(self, session: Session, model_id: int) -> Type[EmbeddingModel]:
+             raise EmbeddingModelNotFound(model_id)
+         return db_embed_model
+ 
+-    def exists_any_model(self, session: Session) -> bool:
+-        stmt = select(EmbeddingModel).with_for_update().limit(1)
+-        return session.exec(stmt).one_or_none() is not None
++    def _lock_model_defaults(self, session: Session) -> dict[int, bool]:
++        # Both default writers acquire the catalog rows in primary key order.
++        stmt = (
++            select(EmbeddingModel.id, EmbeddingModel.is_default)
++            .order_by(EmbeddingModel.id)
++            .with_for_update()
++        )
++        return dict(session.exec(stmt).all())
+ 
+     def create(self, session: Session, create: EmbeddingModelCreate):
+         # If there is currently no model, the first model will be
+         # set as the default model.
+-        if not self.exists_any_model(session):
+-            create.is_default = True
+-
+-        if create.is_default:
+-            self._unset_default(session)
++        defaults = self._lock_model_defaults(session)
++        is_default = not defaults or bool(create.is_default)
++        if is_default:
++            self._unset_other_defaults(session, defaults)
+ 
+         embed_model = EmbeddingModel(
+             name=create.name,
+@@ -62,7 +67,7 @@ def create(self, session: Session, create: EmbeddingModelCreate):
+             vector_dimension=create.vector_dimension,
+             config=create.config,
+             credentials=create.credentials,
+-            is_default=create.is_default,
++            is_default=is_default,
+         )
+         session.add(embed_model)
+         session.commit()
+@@ -139,17 +144,41 @@ def must_get_default(self, session: Session) -> Type[EmbeddingModel]:
+             raise DefaultEmbeddingModelNotFound()
+         return embed_model
+ 
+-    def _unset_default(self, session: Session):
++    def _unset_other_defaults(
++        self, session: Session, defaults: dict[int, bool], keep_id: int | None = None
++    ):
++        displaced = [
++            model_id
++            for model_id, is_default in defaults.items()
++            if is_default and model_id != keep_id
++        ]
++        if not displaced:
++            return
++        legacy_kb = (
++            select(KnowledgeBase.id)
++            .where(KnowledgeBase.embedding_model_id.is_(None))
++            .limit(1)
++            .with_for_update()
++        )
++        if session.exec(legacy_kb).first() is not None:
++            session.rollback()
++            raise DefaultEmbeddingModelInUse()
+         session.exec(
+             update(EmbeddingModel)
+             .values(is_default=False)
+-            .where(EmbeddingModel.is_default == True)
++            .where(EmbeddingModel.id.in_(displaced))
+         )
+ 
+     def set_default(self, session: Session, model: EmbeddingModel):
+-        self._unset_default(session)
+-        model.is_default = True
+-        flag_modified(model, "is_default")
++        model_id = model.id
++        defaults = self._lock_model_defaults(session)
++        if model_id not in defaults:
++            session.rollback()
++            raise EmbeddingModelNotFound(model_id)
++        self._unset_other_defaults(session, defaults, keep_id=model_id)
++        if not defaults[model_id]:
++            model.is_default = True
++            flag_modified(model, "is_default")
+         session.commit()
+         session.refresh(model)
+         return model
+```
+
+**File**: `backend/tests/test_embedding_model_lifecycle.py` (renamed, +65/-1)
+```diff
+@@ -2,7 +2,12 @@
+ from fastapi import HTTPException
+ from sqlmodel import Session, create_engine, select, text
+ 
+-from app.api.admin_routes.embedding_model.routes import delete_embedding_model
++from app.api.admin_routes.embedding_model.models import EmbeddingModelCreate
++from app.api.admin_routes.embedding_model.routes import (
++    create_embedding_model,
++    delete_embedding_model,
++    set_default_embedding_model,
 +)
-+def test_work_limits_are_validated_in_request_models(models, model_name, values):
-+    with pytest.raises(ValidationError):
-+        getattr(models, model_name).model_validate({"query": "example", **values})
+ from app.models import EmbeddingModel
+ from app.rag.embeddings.provider import EmbeddingProvider
+ 
+@@ -75,3 +80,62 @@ def test_unused_default_can_be_removed_and_repeated_delete_returns_not_found(db)
+     with pytest.raises(HTTPException) as error:
+         delete_embedding_model(db, None, 1)
+     assert error.value.status_code == 404
 +
 +
-+def test_entity_lookup_bounds_are_in_the_registered_api(models):
-+    from app.api.admin_routes.knowledge_base.graph.knowledge.routes import router
++def model_settings(is_default=False):
++    return EmbeddingModelCreate(
++        name="new",
++        provider=EmbeddingProvider.OPENAI,
++        model="fixture",
++        vector_dimension=32,
++        config={},
++        credentials=None,
++        is_default=is_default,
++    )
 +
-+    app = FastAPI()
-+    app.include_router(router)
-+    operation = app.openapi()["paths"][
-+        "/admin/knowledge_bases/{kb_id}/graph/entities/search"
-+    ]["get"]
-+    fields = {param["name"]: param for param in operation["parameters"]}
-+    assert fields["query"]["in"] == "query"
-+    assert fields["query"]["schema"]["maxLength"] == 8192
-+    assert fields["top_k"]["schema"]["maximum"] == 100
++
++def default_ids(db):
++    return db.exec(select(EmbeddingModel.id).where(EmbeddingModel.is_default)).all()
++
++
++@pytest.mark.parametrize("deleted_at", [None, "2026-01-01"])
++def test_legacy_reference_prevents_replacing_default_via_either_route(db, deleted_at):
++    db.execute(
++        text("INSERT INTO knowledge_bases VALUES (10, NULL, :deleted)"),
++        {"deleted": deleted_at},
++    )
++    db.commit()
++    assert set_default_embedding_model(db, None, 1).id == 1
++    with pytest.raises(HTTPException) as change:
++        set_default_embedding_model(db, None, 2)
++    with pytest.raises(HTTPException) as create:
++        create_embedding_model(db, None, model_settings(is_default=True))
++    assert change.value.status_code == create.value.status_code == 409
++    assert default_ids(db) == [1]
++    assert db.exec(select(EmbeddingModel.id).order_by(EmbeddingModel.id)).all() == [
++        1,
++        2,
++        3,
++    ]
++    assert not create_embedding_model(db, None, model_settings()).is_default
++
++
++def test_explicit_reference_allows_setting_and_creating_a_new_default(db):
++    db.execute(text("INSERT INTO knowledge_bases VALUES (10, 1, NULL)"))
++    db.commit()
++    assert set_default_embedding_model(db, None, 2).is_default
++    assert default_ids(db) == [2]
++    created = create_embedding_model(db, None, model_settings(is_default=True))
++    assert default_ids(db) == [created.id]
++    assert (
++        db.execute(text("SELECT embedding_model_id FROM knowledge_bases")).scalar_one()
++        == 1
++    )
++
++
++def test_first_model_can_restore_a_missing_default_for_a_legacy_knowledge_base(db):
++    db.execute(text("DELETE FROM embedding_models"))
++    db.execute(text("INSERT INTO knowledge_bases VALUES (10, NULL, NULL)"))
++    db.commit()
++    first = create_embedding_model(db, None, model_settings())
++    assert default_ids(db) == [first.id]
 ```
 
-**File**: `backend/tests/test_graph_router_policy.py` (added, +62/-0)
+**File**: `frontend/app/src/components/reranker/UpdateRerankerForm.tsx` (modified, +5/-3)
 ```diff
-@@ -0,0 +1,62 @@
-+from fastapi.routing import APIRoute
+@@ -26,13 +26,15 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
+ 
+   return (
+     <div className="max-w-screen-sm space-y-4">
+-      <GeneralSettingsForm<UpdateReranker>
++      <GeneralSettingsForm<UpdateReranker & Pick<Reranker, 'is_default'>>
+         data={reranker}
+         readonly={false}
+         loading={transitioning}
+         onUpdate={async (data, path) => {
+           if (path[0] === 'is_default') {
+-            await setDefault('embedding-models', reranker.id);
++            if (data.is_default) {
++              await setDefault('reranker-models', reranker.id);
++            }
+           } else {
+             const key = path[0] as keyof UpdateReranker;
+             await updateReranker(reranker.id, {
+@@ -90,7 +92,7 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
+             <FormInput type="number" min={1} step={1} />
+           </field.Basic>
+         </GeneralSettingsField>
+-        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema}>
++        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema} readonly={reranker.is_default}>
+           <field.Contained label="Is Default" name="value">
+             <FormSwitch />
+           </field.Contained>
+```
+
+**File**: `frontend/app/src/components/settings-form/model-settings.test.tsx` (renamed, +17/-0)
+```diff
+@@ -24,6 +24,23 @@ const model = {
+ const originalFetch = globalThis.fetch;
+ afterEach(() => { cleanup(); globalThis.fetch = originalFetch; });
+ 
++test('saving the reranker default targets the reranker with the selected ID', async () => {
++  const request = jest.fn<typeof fetch>().mockResolvedValue(Response.json(model));
++  globalThis.fetch = request;
++  render(<UpdateRerankerForm reranker={model} />);
++  fireEvent.click(screen.getByRole('switch', { name: 'Is Default' }));
++  fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
++  await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
++  const [url, options] = request.mock.calls[0];
++  expect(String(url)).toMatch(/\/api\/v1\/admin\/reranker-models\/7\/set_default$/);
++  expect(options?.method).toBe('PUT');
++});
 +
++test('the current default reranker cannot be unset in isolation', () => {
++  render(<UpdateRerankerForm reranker={{ ...model, is_default: true }} />);
++  expect(screen.getByRole<HTMLButtonElement>('switch', { name: 'Is Default' }).disabled).toBe(true);
++});
 +
-+def test_graph_routes_require_the_existing_superuser_policy(monkeypatch):
-+    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
-+    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
+ test.each([
+   ['llms', () => <UpdateLlmForm llm={model} />],
+   ['embedding-models', () => <UpdateEmbeddingModelForm embeddingModel={model} />],
+```
+
+---
+
+### Incident Patch 3: `833611dc` (2026-12-03)
+**Commit Message**: Build namespaced graph queries from mapped TiDB columns (#790)
+
+Use the mapped entity and relationship columns to calculate degrees in a
+single grouped query. This preserves UUID keys, counts a self-loop once
+in the total degree, and returns zero for isolated entities.
+Relationship mappings use column references. Document and graph stores
+validate names before creating tables; standalone document stores retain
+their larger identifier allowance.
+
+The new core storage check runs against isolated TiDB. It covers
+supported and invalid namespaces, identifier lengths, early failure,
+empty and duplicate inputs, missing entities, and consistency with
+individual degree queries. All 18 cases passed locally on TiDB 8.5.1.
+The test supplies fixed vectors and omits optional nearest-neighbor
+index creation.
+
+**File**: `.github/workflows/core-storage.yml` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++name: Core storage
++on:
++  pull_request:
++    paths:
++      - 'core/**'
++      - '.github/workflows/core-storage.yml'
++  push:
++    branches: [main]
++    paths:
++      - 'core/**'
++      - '.github/workflows/core-storage.yml'
++permissions:
++  contents: read
++jobs:
++  graph-storage:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    defaults:
++      run:
++        working-directory: core
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          persist-credentials: false
++      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
++        with:
++          version: '0.13.6'
++      - run: uv sync --frozen --python 3.12
++      - name: Start isolated TiDB
++        run: |
++          docker run --detach --rm -p 127.0.0.1:4000:4000 -p 127.0.0.1:10080:10080 \
++            pingcap/tidb@sha256:a40b5b4fe4c08ed9dae0ccf7c7d15f50aae9aa5613189e8991ec55e22b55717c \
++            --store=unistore --path=/tmp/graph-test --host=0.0.0.0
++          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:10080/status > /dev/null
++      - name: Check namespaces and graph degrees
++        env:
++          TIDB_HOST: '127.0.0.1'
++          TIDB_PORT: '4000'
++          TIDB_USERNAME: root
++          TIDB_DATABASE: test
++          LITELLM_LOCAL_MODEL_COST_MAP: 'True'
++        run: uv run --no-sync python -m pytest -q tests/storage/test_store_namespace.py
+```
+
+**File**: `core/README.md` (modified, +5/-1)
+```diff
+@@ -1,3 +1,7 @@
+ # Autoflow
+ 
+-A unified storage layer for AI agents and RAG applications.
+\ No newline at end of file
++A unified storage layer for AI agents and RAG applications.
 +
-+    from app.api.admin_routes.knowledge_base.graph.knowledge.routes import router
-+    from app.auth.users import current_superuser
-+
-+    graph_routes = [route for route in router.routes if isinstance(route, APIRoute)]
-+    assert graph_routes
-+    for route in graph_routes:
-+        assert any(
-+            dep.call is current_superuser for dep in route.dependant.dependencies
-+        ), route.name
-+
-+
-+def test_graph_stream_uses_application_origin_policy(monkeypatch):
-+    from fastapi import FastAPI
-+    from fastapi.middleware.cors import CORSMiddleware
-+    from fastapi.testclient import TestClient
-+
-+    monkeypatch.setenv("SECRET_KEY", "local-configuration-for-router-policy-tests")
-+    monkeypatch.setenv("TIDB_DATABASE", "router_policy_fixture")
-+
-+    from app.api.admin_routes.knowledge_base.graph import routes
-+    from app.api.deps import get_db_session
-+    from app.auth.users import current_superuser
-+
-+    class EmptyGraph:
-+        def stream_entire_knowledge_graph(self, chunk_size):
-+            return iter(())
-+
-+    monkeypatch.setattr(
-+        routes.knowledge_base_repo, "must_get", lambda session, kb_id: object()
-+    )
-+    monkeypatch.setattr(
-+        routes, "get_kb_tidb_graph_store", lambda session, kb: EmptyGraph()
-+    )
-+
-+    app = FastAPI()
-+    app.include_router(routes.router)
-+    app.dependency_overrides[current_superuser] = lambda: object()
-+    app.dependency_overrides[get_db_session] = lambda: object()
-+    allowed = "https://console.example.test"
-+    app.add_middleware(CORSMiddleware, allow_origins=[allowed], allow_credentials=True)
-+
-+    with TestClient(app) as client:
-+        for origin, expected in [
-+            (allowed, allowed),
-+            ("https://other.example.test", None),
-+            (None, None),
-+        ]:
-+            headers = {"Origin": origin} if origin else {}
-+            response = client.get(
-+                "/admin/knowledge_bases/1/graph/entire_graph/stream", headers=headers
++Store namespaces may contain letters, digits, underscores and hyphens. An empty
++namespace uses the original table names. A knowledge base or graph store accepts
++up to 50 characters. A standalone document store accepts up to 54 characters.
+```
+
+**File**: `core/autoflow/knowledge_base/base.py` (modified, +3/-0)
+```diff
+@@ -23,6 +23,7 @@
+ from autoflow.models.rerank_models import RerankModel
+ from autoflow.types import BaseComponent, SearchMode
+ from autoflow.storage.doc_store import DocumentSearchResult, Document
++from autoflow.storage.namespace import namespace_suffix
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -65,6 +66,8 @@ def _init_stores(self):
+         from autoflow.storage.graph_store.tidb_graph_store import TiDBGraphStore
+         from pytidb import TiDBClient
+ 
++        # The graph tables have the longest names. Validate before either store creates tables.
++        namespace_suffix(self.namespace, "relationships")
+         self._tidb_client = TiDBClient(self._db_engine)
+         self._doc_store = TiDBDocumentStore(
+             client=self._tidb_client,
+```
+
+**File**: `core/autoflow/storage/doc_store/tidb_doc_store.py` (modified, +2/-1)
+```diff
+@@ -13,6 +13,7 @@
+ 
+ from autoflow.data_types import DataType
+ from autoflow.models.embedding_models import EmbeddingModel
++from autoflow.storage.namespace import namespace_suffix
+ from autoflow.orms.base import UUIDBaseModel
+ from autoflow.storage.doc_store.types import (
+     Document,
+@@ -37,7 +38,7 @@ def dynamic_create_models(
+         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
+ 
+     # Determine the table names.
+-    suffix = f"_{namespace}" if namespace else ""
++    suffix = namespace_suffix(namespace, "documents")
+     document_table_name = f"documents{suffix}"
+     document_model_name = f"DBDocument{suffix}"
+     chunk_table_name = f"chunks{suffix}"
+```
+
+**File**: `core/autoflow/storage/graph_store/tidb_graph_store.py` (modified, +25/-22)
+```diff
+@@ -14,9 +14,10 @@
+ )
+ from pytidb.sql import func, select, or_
+ from pytidb.embeddings import EmbeddingFunction
+-from sqlalchemy import Index
++from sqlalchemy import Index, case
+ 
+ from autoflow.models.embedding_models import EmbeddingModel
++from autoflow.storage.namespace import namespace_suffix
+ from autoflow.orms.base import UUIDBaseModel
+ from autoflow.storage.graph_store.base import GraphStore
+ from autoflow.storage.graph_store.types import (
+@@ -46,7 +47,7 @@ def dynamic_create_models(
+         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
+ 
+     # Determine the table names.
+-    suffix = f"_{namespace}" if namespace else ""
++    suffix = namespace_suffix(namespace, "relationships")
+     entity_table_name = f"entities{suffix}"
+     relationship_table_name = f"relationships{suffix}"
+     entity_model_name = f"DBEntity{suffix}"
+@@ -132,13 +133,13 @@ def __eq__(self, other):
+             },
+             "source_entity": SQLRelationship(
+                 sa_relationship_kwargs={
+-                    "primaryjoin": f"{relationship_model_name}.source_entity_id == {entity_model_name}.id",
++                    "foreign_keys": lambda: [relationship_model.source_entity_id],
+                     "lazy": "joined",
+                 },
+             ),
+             "target_entity": SQLRelationship(
+                 sa_relationship_kwargs={
+-                    "primaryjoin": f"{relationship_model_name}.target_entity_id == {entity_model_name}.id",
++                    "foreign_keys": lambda: [relationship_model.target_entity_id],
+                     "lazy": "joined",
+                 },
+             ),
+@@ -338,29 +339,31 @@ def calc_entity_degree(self, entity_id: UUID) -> int:
+     def calc_entities_degrees(
+         self, entity_ids: Collection[UUID]
+     ) -> Dict[UUID, EntityDegree]:
+-        entity_table_name = self._entity_table.table_name
+-        relationship_table_name = self._relationship_table.table_name
+-        stmt = f"""
+-            SELECT
+-                e.id as id,
+-                COALESCE(SUM(CASE WHEN r.target_entity_id = e.id THEN 1 ELSE 0 END), 0) AS in_degree,
+-                COALESCE(SUM(CASE WHEN r.source_entity_id = e.id THEN 1 ELSE 0 END), 0) AS out_degree,
+-                COALESCE(COUNT(e.id), 0) AS degree
+-            FROM {entity_table_name} e
+-            LEFT JOIN {relationship_table_name} r ON e.id = r.source_entity_id OR e.id = r.target_entity_id
+-            WHERE e.id IN :entity_ids
+-            GROUP BY e.id
+-        """
+-        results = self._db.query(
+-            stmt, {"entity_ids": [entity_id.hex for entity_id in entity_ids]}
+-        ).to_list()
++        if not entity_ids:
++            return {}
++        entity = self._entity_db_model
++        relationship = self._relationship_db_model
++        incoming = relationship.target_entity_id == entity.id
++        outgoing = relationship.source_entity_id == entity.id
++        stmt = (
++            select(
++                entity.id,
++                func.sum(case((incoming, 1), else_=0)).label("in_degree"),
++                func.sum(case((outgoing, 1), else_=0)).label("out_degree"),
++                func.count(relationship.id).label("degree"),
 +            )
-+            assert response.status_code == 200
-+            assert response.headers.get("access-control-allow-origin") == expected
-+            assert response.headers["content-type"].startswith("text/event-stream")
-+            assert '"type": "complete"' in response.text
++            .select_from(entity)
++            .outerjoin(relationship, or_(incoming, outgoing))
++            .where(entity.id.in_(list(entity_ids)))
++            .group_by(entity.id)
++        )
+         return {
+-            UUID(item["id"]): EntityDegree(
++            item["id"]: EntityDegree(
+                 in_degree=item["in_degree"],
+                 out_degree=item["out_degree"],
+                 degrees=item["degree"],
+             )
+-            for item in results
++            for item in self._db.query(stmt).to_list()
+         }
+ 
+     # Relationship Basic Operations
+```
+
+**File**: `core/autoflow/storage/namespace.py` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++from typing import Optional
++
++
++def namespace_suffix(namespace: Optional[str], longest_table: str) -> str:
++    """Keep generated TiDB table identifiers within the 64-character limit."""
++    if namespace is None or namespace == "":
++        return ""
++    max_length = 64 - len(longest_table) - 1
++    if not isinstance(namespace, str) or len(namespace) > max_length or not all(
++        char.isalnum() or char in "_-" for char in namespace
++    ):
++        raise ValueError(f"Store namespace must be 1 to {max_length} letters, digits, underscores or hyphens")
++    return f"_{namespace}"
+```
+
+**File**: `core/tests/storage/test_store_namespace.py` (added, +70/-0)
+```diff
+@@ -0,0 +1,70 @@
++from uuid import uuid4
++
++import pytest
++from tidb_vector.sqlalchemy import VectorAdaptor
++
++from autoflow.knowledge_base.base import KnowledgeBase
++from autoflow.storage.doc_store.tidb_doc_store import dynamic_create_models as document_models
++from autoflow.storage.graph_store.tidb_graph_store import (
++    TiDBGraphStore,
++    dynamic_create_models as graph_models,
++)
++from autoflow.storage.graph_store.types import EntityDegree
++from autoflow.storage.namespace import namespace_suffix
++
++
++@pytest.mark.parametrize("namespace", [None, "", "sandbox_03", "team-03", "文档", "n" * 50])
++def test_namespace_preserves_supported_names(namespace):
++    assert namespace_suffix(namespace, "relationships") == (f"_{namespace}" if namespace else "")
++
++
++@pytest.mark.parametrize("namespace", ["n" * 55, "two words", "db.schema", "line\nbreak"])
++@pytest.mark.parametrize("models", [document_models, graph_models])
++def test_both_stores_validate_before_creating_models(namespace, models):
++    with pytest.raises(ValueError, match="namespace"):
++        models(namespace=namespace, vector_dims=3)
++
++
++@pytest.mark.parametrize(("models", "prefix", "maximum"), [
++    (document_models, "documents", 54),
++    (graph_models, "relationships", 50),
++])
++def test_names_fit_tidb_identifier_limit(models, prefix, maximum):
++    names = {model.__tablename__ for model in models(namespace="z" * maximum, vector_dims=3)}
++    assert prefix + "_" + "z" * maximum in names
++    assert max(map(len, names)) == 64
++    with pytest.raises(ValueError, match="namespace"):
++        models(namespace="z" * (maximum + 1), vector_dims=3)
++
++
++def test_knowledge_base_rejects_oversize_namespace_before_opening_a_store():
++    with pytest.raises(ValueError, match="namespace"):
++        KnowledgeBase(namespace="z" * 51, index_methods=[])
++
++
++def test_namespaced_graph_degrees_match_individual_counts(tidb_client, monkeypatch):
++    namespace = "test-degrees-" + uuid4().hex
++    # Relational degree queries need no approximate-nearest-neighbor index or TiFlash replica.
++    with monkeypatch.context() as setup:
++        setup.setattr(VectorAdaptor, "create_vector_index", lambda *args: None)
++        store = TiDBGraphStore(client=tidb_client, namespace=namespace, vector_dims=3)
++    try:
++        first, second, isolated = [
++            store.create_entity(name=name, description=name, embedding=[1, 0, 0])
++            for name in ["first", "second", "isolated"]
++        ]
++        for target in [second, first]:
++            store.create_relationship(first, target, description="edge", embedding=[1, 0, 0])
++        entities = [first.id, second.id, isolated.id]
++        degrees = store.calc_entities_degrees([*entities, first.id, uuid4()])
++        assert set(degrees) == set(entities)
++        for entity in entities:
++            assert degrees[entity] == EntityDegree(
++                in_degree=store.calc_entity_in_degree(entity),
++                out_degree=store.calc_entity_out_degree(entity),
++                degrees=store.calc_entity_degree(entity),
++            )
++        assert degrees[isolated.id].degrees == 0
++        assert store.calc_entities_degrees([]) == {}
++    finally:
++        store.drop()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #755** (2026-11-29): Bound API key verification work while preserving existing credentials (@shizn)
-- **PR #754** (2026-11-29): Keep post-login navigation on the current origin (@shizn)
-- **PR #753** (2026-11-29): Restrict chat graph diagnostics to stored, visible sources (@shizn)
-- **PR #752** (2026-11-29): Let account owners persist chat sharing changes (@shizn)
-- **PR #751** (2026-11-29): Pin and bundle the optional service's embedding and reranking models (@shizn)
-- **PR #750** (2026-11-29): Keep new guest chats private to the originating browser session (@shizn)
+- **PR #795** (2026-12-03): Resolve explicit chat engine names without falling back (@shizn)
+- **PR #794** (2026-12-03): Gate backend image publication on backend policy tests (@shizn)
+- **PR #793** (2026-12-03): Bound external chat streams and encode answers locally (@shizn)
+- **PR #792** (2026-12-03): Page document chunks and load embeddings on demand (@shizn)
+- **PR #791** (2026-12-03): Restrict chat verification diagnostics to authorized readers (@shizn)
+- **PR #790** (2026-12-03): Build namespaced graph queries from mapped TiDB columns (@shizn)
 
 ---
 
@@ -1489,53 +1430,32 @@ the event stream.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pass regression dispatch values as individual CLI arguments
+## X. Require patched dnspython and align the backend Python minimum
 
 **RULE**:
-When implementing operations in `.github/workflows/regression.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1686457`: Pass regression dispatch values as individual CLI arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d816d2ad`: Require patched dnspython and align the backend Python minimum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/regression.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
+```python
 // Verified production-grade fix pattern:
-permissions:
-  contents: read
+The backend requires Python 3.11 or later.
 
-      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      with:
-        persist-credentials: false
-      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-    - name: Setup uv
-      uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
-      with:
-        version: '0.13.6'
-        uv sync --project backend --frozen --python 3.11
-      working-directory: backend
-        REGRESSION_DATASET: ${{ inputs.dataset }}
-        REGRESSION_CHAT_ENGINE: ${{ inputs.tidbAIChatEngine }}
-        REGRESSION_LLM_PROVIDER: ${{ inputs.llmProvider }}
-        SECRET_KEY="$(openssl rand -hex 32)"
-        export SECRET_KEY
-        .venv/bin/python main.py runeval --llm-provider "$REGRESSION_LLM_PROVIDER" --dataset "$REGRESSION_DATASET" --tidb-ai-chat-engine "$REGRESSION_CHAT_ENGINE"
 ```
 
 **NEGATIVE CONSTRAINT**:
-```typescript
+```python
 // Induced defect failure mode:
-      uses: actions/checkout@v2
-      uses: actions/setup-python@v4
-        python -m pip install --upgrade pip
-        pip install -r backend/requirements.lock
-        cd backend && python main.py runeval --llm-provider ${{ inputs.llmProvider }} --dataset ${{ inputs.dataset }} --tidb-ai-chat-engine ${{ inputs.tidbAIChatEngine }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1686457` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d816d2ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T09:18:06.734Z",
-  "total_records": 3215,
+  "last_updated": "2026-12-03T09:27:39.007Z",
+  "total_records": 3217,
   "domains": {
     "A": {
       "total": 31,
@@ -1414,7 +1414,7 @@
       ]
     },
     "G": {
-      "total": 531,
+      "total": 533,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1946,7 +1946,9 @@
         "domain_intelligence-architecture-intelligence-rdflib-rdflib-core-invariants",
         "domain_intelligence-architecture-intelligence-rdflib-rdflib-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-sozercan-kaset-core-invariants",
-        "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-sozercan-kaset-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants",
+        "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12606,8 +12608,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "85d290fc3d80b8b8a6ae3a71b20d35ec462b9c70a9cde8b27df0025cc3228c24",
-      "created_at": "2026-12-03T06:24:43.139Z"
+      "content_hash": "1c34782791bd5c8e8cf3b119d0e4d13d25b4684e67d2ea6b439b32e9c3a8d1a5",
+      "created_at": "2026-12-03T09:27:39.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -27053,8 +27055,8 @@
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "repository": "TanStack/query",
-      "content_hash": "d1ea0ea7a12b9be83665c497b00852498d5989a9037216e0b400073edfa76fdb",
-      "created_at": "2026-11-28T09:54:24.384Z"
+      "content_hash": "a0aa90351e1a66f1bef33c45db543ad5664d9f769578ab47770acded77631a68",
+      "created_at": "2026-12-03T09:27:21.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-learnings-core-invariants",
@@ -27062,8 +27064,8 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-learnings-technical-construction-intelligence-tanstack-query-lear.md",
       "repository": "tanstack-query-learnings",
-      "content_hash": "7e25b1a671abc5ece22f93901014a3aa1ecf8a1cf6fc0184a94d52fdff309a35",
-      "created_at": "2026-11-28T09:54:40.226Z"
+      "content_hash": "12a521406643ef4565db0f14864904af51eee586bee828637fbc10c055b6a859",
+      "created_at": "2026-12-03T09:27:36.409Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-core-invariants",
@@ -55333,6 +55335,24 @@
       "repository": "dosco-graphjin-learnings",
       "content_hash": "7bdda4af9ee2042a4ad40bf4c3c997f0bf759213f30c8d81b0f82b63efba6e44",
       "created_at": "2026-12-03T08:41:52.350Z"
+    },
+    "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pingcap/autoflow Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-autoflow-architecture-intelligence-pingcap-autoflow-core-invariants.md",
+      "repository": "pingcap/autoflow",
+      "content_hash": "e3afcdb6e6b611cef3b61773d5b99f5940865ba79494ceebaedd6712104d0089",
+      "created_at": "2026-12-03T09:27:32.058Z"
+    },
+    "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pingcap-autoflow-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-autoflow-learnings-architecture-intelligence-pingcap-autoflow-learnings-.md",
+      "repository": "pingcap-autoflow-learnings",
+      "content_hash": "42d977ebdf60408472a18b1abdb988ec08ba90df126602832563206745d6c485",
+      "created_at": "2026-12-03T09:27:37.879Z"
     }
   }
 }

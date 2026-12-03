@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T09:17:57.234Z",
-  "total_cycles_completed": 14798,
-  "total_learnings_persisted": 14798,
-  "total_rules_promoted": 12963,
+  "last_updated": "2026-12-03T09:27:31.562Z",
+  "total_cycles_completed": 14800,
+  "total_learnings_persisted": 14800,
+  "total_rules_promoted": 12965,
   "history": [
-    {
-      "timestamp": "2026-12-02T16:04:55.229Z",
-      "repository": "ajeetdsouza/zoxide",
-      "learningId": "learn-github-ajeetdsouza-zoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T16:05:02.790Z",
-      "repository": "zarf-dev/zarf",
-      "learningId": "learn-github-zarf-dev-zarf",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T16:25:40.380Z",
       "repository": "nolabs-ai/nono",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T09:17:57.234Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:27:20.648Z",
+      "repository": "TanStack/query",
+      "learningId": "learn-github-tanstack-query",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T09:27:31.562Z",
+      "repository": "pingcap/autoflow",
+      "learningId": "learn-github-pingcap-autoflow",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T09:18:07.092Z",
+  "last_updated": "2026-12-03T09:27:39.210Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29588,
+  "total_items": 29595,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220497,9 +220497,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "85d290fc3d80b8b8a6ae3a71b20d35ec462b9c70a9cde8b27df0025cc3228c24",
+      "content_hash": "1c34782791bd5c8e8cf3b119d0e4d13d25b4684e67d2ea6b439b32e9c3a8d1a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T06:24:43.139Z"
+      "persisted_at": "2026-12-03T09:27:39.007Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220509,9 +220509,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a1e530d8650d6840ea067ae299d66fb09a86d757394e2e127857e8d57f7fb2c",
+      "content_hash": "1fc20bc6e5fa94e9a6b4f97d1db30cf7a7680500a46f1f5f4a14aac07946433c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T06:24:43.388Z"
+      "persisted_at": "2026-12-03T09:27:39.210Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -276986,8 +276986,8 @@
       "slug": "tanstack-query",
       "platform": "github",
       "source_url": "https://github.com/TanStack/query",
-      "source_version": "e7916a9e",
-      "content_hash": "998088d6bcfe074cb8b9449a375859c9a9d04319e02c3f2d18626dd4ab672d38",
+      "source_version": "72bd5125",
+      "content_hash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
       "dossier_path": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tanstack-query-learnings.md",
       "promoted_rules": [
@@ -277010,6 +277010,11 @@
           "number": 11085,
           "title": "query-core/queriesObserver): notify listeners when a query with 'throwOnError' f",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11959,
+          "title": "coalesce query and mutation cache events per microtask so 'clea",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277017,7 +277022,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T09:54:23.385Z",
+      "verified_at": "2026-12-03T09:27:20.379Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277059,10 +277064,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tanstack-query-technical-construction-intelligence-tanstack-query-core-invariant.md",
       "title": "Technical Construction Intelligence: TanStack/query Core Invariants",
       "repository": "TanStack/query",
-      "source_version": "e7916a9e",
-      "content_hash": "d1ea0ea7a12b9be83665c497b00852498d5989a9037216e0b400073edfa76fdb",
+      "source_version": "72bd5125",
+      "content_hash": "a0aa90351e1a66f1bef33c45db543ad5664d9f769578ab47770acded77631a68",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:54:24.384Z"
+      "persisted_at": "2026-12-03T09:27:21.152Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query",
@@ -277071,10 +277076,10 @@
       "relative_path": "08_VERIFICATION/tanstack-query-verification-protocol-empirical-defect-shield-for-tanstack-query.md",
       "title": "Verification Protocol: Empirical Defect Shield for TanStack/query",
       "repository": "TanStack/query",
-      "source_version": "e7916a9e",
-      "content_hash": "e18aa8d713fded8baf02cc2b299bace02da4d222f88ac08d7b8e7bd4528b42f7",
+      "source_version": "72bd5125",
+      "content_hash": "f4782c4feaa12be00a3625808979644842cfdb1830bc4630ba7e9cb67d43601f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:54:24.663Z"
+      "persisted_at": "2026-12-03T09:27:21.381Z"
     },
     "learn-github-gauthierpiarrette-highball": {
       "learning_id": "learn-github-gauthierpiarrette-highball",
@@ -277189,9 +277194,9 @@
       "title": "Technical Construction Intelligence: tanstack-query-learnings Core Invariants",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e25b1a671abc5ece22f93901014a3aa1ecf8a1cf6fc0184a94d52fdff309a35",
+      "content_hash": "12a521406643ef4565db0f14864904af51eee586bee828637fbc10c055b6a859",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:54:40.226Z"
+      "persisted_at": "2026-12-03T09:27:36.409Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tanstack-query-learnings",
@@ -277201,9 +277206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tanstack-query-learnings",
       "repository": "tanstack-query-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb35199e34f01672a75a7ceae4e394b0455e466e0d94dfe5602ba63abb3757ab",
+      "content_hash": "64989dbe06b1e270d71d3887f78ec6efb6daeabae179c7bafd7d9a7acf273903",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T09:54:40.509Z"
+      "persisted_at": "2026-12-03T09:27:36.666Z"
     },
     "learn-github-preactjs-preact": {
       "learning_id": "learn-github-preactjs-preact",
@@ -355380,13 +355385,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JWL4-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZX4-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "628c4bf41e7abf3e9640ea7c288ba3d757e3afc9f92b30a80144eaa84ea7c946",
+      "content_hash": "79be706d4da519701aba4007b2b8d846d74a023fda36afd45eaf91638f11e84b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:54.905Z"
+      "persisted_at": "2026-12-03T09:27:38.777Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -382159,8 +382164,8 @@
       "slug": "pingcap-autoflow",
       "platform": "github",
       "source_url": "https://github.com/pingcap/autoflow",
-      "source_version": "15382be4",
-      "content_hash": "f0ad9a567d48d772033ad1fa2714e7a97f23b0cb9389f5b3720a9be20b26e335",
+      "source_version": "c5c06e20",
+      "content_hash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
       "promoted_rules": [
@@ -382173,6 +382178,11 @@
           "number": 11339,
           "title": "Require an explicit opt-in to publish API documentation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11960,
+          "title": "Require patched dnspython and align the backend Python minimum",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -382180,7 +382190,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:48:05.077Z",
+      "verified_at": "2026-12-03T09:27:31.260Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -382234,10 +382244,10 @@
       "relative_path": "08_VERIFICATION/pingcap-autoflow-verification-protocol-empirical-defect-shield-for-pingcap-autof.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/autoflow",
       "repository": "pingcap/autoflow",
-      "source_version": "15382be4",
-      "content_hash": "d20f0b4a5cb7bad4bcff56d176d635bada5f659ff925378b7eccf9ad7127d6d8",
+      "source_version": "c5c06e20",
+      "content_hash": "06f9dc509653a495ba0f7b575047abced6d9ff3f26419ea8a7e4b3210f767844",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:48:06.421Z"
+      "persisted_at": "2026-12-03T09:27:32.273Z"
     },
     "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
@@ -382259,9 +382269,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pingcap-autoflow-learnings",
       "repository": "pingcap-autoflow-learnings",
       "source_version": "HEAD",
-      "content_hash": "af9061f71bc3a90458512a1f117c96e97a3cca7fab21fef4296ef0ba749812b0",
+      "content_hash": "91ddc1e3abb54eacaece4a802dd2ee1d0e0ea12953c45913e0eff94979f6d373",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T13:05:17.403Z"
+      "persisted_at": "2026-12-03T09:27:38.123Z"
     },
     "rule-11237": {
       "learning_id": "rule-11237",
@@ -409243,6 +409253,94 @@
       "content_hash": "b6a4f57ac19aa733cfef1ded2fa74ee6a91ecf693e647bd117315e28d5cc318f",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T09:18:06.386Z"
+    },
+    "rule-11959": {
+      "learning_id": "rule-11959",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11959,
+      "title": "coalesce query and mutation cache events per microtask so 'clea",
+      "source_url": "https://github.com/TanStack/query",
+      "source_version": "72bd5125",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:27:20.379Z"
+    },
+    "candidate_directive-coalesce-query-and-mutation-cache-events-per-microtask-so-clea": {
+      "item_id": "candidate_directive-coalesce-query-and-mutation-cache-events-per-microtask-so-clea",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PM4L-coalesce-query-and-mutation-cache-events-per-microtask-so-clea.md",
+      "title": "coalesce query and mutation cache events per microtask so 'clea",
+      "repository": "TanStack/query",
+      "source_version": "72bd5125",
+      "content_hash": "2611225e6995a496f5b0cb55eab4de11d8d1ce8f92ad0278f9b695e41f8059a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:27:20.907Z"
+    },
+    "rule-11960": {
+      "learning_id": "rule-11960",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11960,
+      "title": "Require patched dnspython and align the backend Python minimum",
+      "source_url": "https://github.com/pingcap/autoflow",
+      "source_version": "c5c06e20",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T09:27:31.260Z"
+    },
+    "candidate_directive-require-patched-dnspython-and-align-the-backend-python-minimum": {
+      "item_id": "candidate_directive-require-patched-dnspython-and-align-the-backend-python-minimum",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PZ2F-require-patched-dnspython-and-align-the-backend-python-minimum.md",
+      "title": "Require patched dnspython and align the backend Python minimum",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03836193b3ab5bae678f7ee983e7df7b2acaec6108f1c0df9aab8bc32a22efd8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T09:27:37.672Z"
+    },
+    "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-pingcap-autoflow-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-autoflow-architecture-intelligence-pingcap-autoflow-core-invariants.md",
+      "title": "Architecture Intelligence: pingcap/autoflow Core Invariants",
+      "repository": "pingcap/autoflow",
+      "source_version": "c5c06e20",
+      "content_hash": "e3afcdb6e6b611cef3b61773d5b99f5940865ba79494ceebaedd6712104d0089",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T09:27:32.058Z"
+    },
+    "candidate_directive-query-devtools-coalesce-query-and-mutation-cache-events-per-microtask-so-clea": {
+      "item_id": "candidate_directive-query-devtools-coalesce-query-and-mutation-cache-events-per-microtask-so-clea",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PXV0-query-devtools-coalesce-query-and-mutation-cache-events-per-microtask-so-clea.md",
+      "title": "query-devtools): coalesce query and mutation cache events per microtask so 'clea",
+      "repository": "tanstack-query-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da4a351dacd6d72360b1703f3e5322930a2a75e50861a5920b4861d004aaa92b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T09:27:36.114Z"
+    },
+    "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-pingcap-autoflow-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pingcap-autoflow-learnings-architecture-intelligence-pingcap-autoflow-learnings-.md",
+      "title": "Architecture Intelligence: pingcap-autoflow-learnings Core Invariants",
+      "repository": "pingcap-autoflow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "42d977ebdf60408472a18b1abdb988ec08ba90df126602832563206745d6c485",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T09:27:37.879Z"
     }
   },
   "ai-builder-brain": {

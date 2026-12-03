@@ -15614,3 +15614,5 @@
 | `CYCLE-20261203-DES7` | `2026-12-03T09:17:51.511Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md` | Yes (`466a27a0...`) |
 | `CYCLE-20261203-DFSN` | `2026-12-03T09:17:52.823Z` | `TanStack/router` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11957` | Yes (`015b4cdb...`) |
 | `CYCLE-20261203-DJ6T` | `2026-12-03T09:17:57.221Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11958` | Yes (`881d85ef...`) |
+| `CYCLE-20261203-PLXC` | `2026-12-03T09:27:20.640Z` | `TanStack/query` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11959` | Yes (`c7cc459f...`) |
+| `CYCLE-20261203-PUCH` | `2026-12-03T09:27:31.553Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11960` | Yes (`5d577169...`) |

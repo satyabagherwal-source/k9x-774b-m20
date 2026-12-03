@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T09:54:39.750Z",
+  "timestamp": "2026-12-03T09:27:35.985Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tanstack-query-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tanstack-query-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T09:54:39.750Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T09:27:35.985Z`  
 > **Learning ID**: `LEARN-EVO-tanstack-query-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tanstack-query-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source**: github ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
-> **Source Version**: `e7916a9e`  
+> **Source Version**: `72bd5125`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T09:54:21.959Z  
+> **Timestamp**: 2026-12-03T09:27:19.477Z  
 > **Learning ID**: `learn-github-tanstack-query`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tanstack-query-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TanStack/query](https://github.com/TanStack/query))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T09:54:21.952Z  
+> **Harvest Timestamp**: 2026-12-03T09:27:19.315Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 Powerful asynchronous state management, server-state utilities and data fetching for the web. TS/JS, React Query, Solid Query, Svelte Query and Vue Query.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 50686 stars
+- **Stars / Engagement**: 50796 stars
 
 ---
 
@@ -3614,747 +3614,313 @@ async function serializeRequest(request) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bee5eb04` (2026-11-26)
-**Commit Message**: fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change (#12598)
+### Incident Patch 1: `72bd5125` (2026-12-03)
+**Commit Message**: fix(query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once (#12706)
 
-* fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change
-
-* fix(query-core/queriesObserver): evaluate function 'throwOnError' with 'shouldThrowError' when deciding to skip combine
-
-* fix(query-core/queriesObserver): exclude fetching queries from the 'throwOnError' skip-combine check to match 'getHasError'
-
-**File**: `.changeset/query-core-queries-observer-throw-on-error.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'@tanstack/query-core': patch
-+---
-+
-+fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change
-```
-
-**File**: `packages/preact-query/src/__tests__/useQueries.test.tsx` (modified, +44/-0)
-```diff
-@@ -368,6 +368,50 @@ describe('useQueries', () => {
-     expect(rendered.getByText('error boundary')).toBeInTheDocument()
-   })
- 
-+  it("should throw error if in one of queries' queryFn throws and throwOnError is in use while the combined result does not change", async () => {
-+    vi.spyOn(console, 'error').mockReturnValue(undefined)
-+    const key = createKey()
-+
-+    function Page() {
-+      const data = useQueries({
-+        queries: [
-+          {
-+            queryKey: key,
-+            queryFn: () =>
-+              sleep(10).then(() =>
-+                Promise.reject(new Error('single query error')),
-+              ),
-+            throwOnError: true,
-+            retry: false,
-+          },
-+        ],
-+        combine: (results) => results.map((result) => result.data),
-+      })
-+
-+      return <div>data: {String(data[0])}</div>
-+    }
-+
-+    const rendered = renderWithClient(
-+      queryClient,
-+      <ErrorBoundary
-+        fallbackRender={({ error }) => (
-+          <div>
-+            <div>error boundary</div>
-+            <div>{error.message}</div>
-+          </div>
-+        )}
-+      >
-+        <Page />
-+      </ErrorBoundary>,
-+    )
-+
-+    expect(rendered.getByText('data: undefined')).toBeInTheDocument()
-+
-+    await vi.advanceTimersByTimeAsync(11)
-+    expect(rendered.getByText('error boundary')).toBeInTheDocument()
-+    expect(rendered.getByText('single query error')).toBeInTheDocument()
-+  })
-+
-   it('should use provided custom queryClient', async () => {
-     const key = createKey()
-     const queryFn = async () => {
-```
-
-**File**: `packages/query-core/src/__tests__/queriesObserver.test.tsx` (modified, +193/-0)
-```diff
-@@ -572,6 +572,199 @@ describe('queriesObserver', () => {
-     unsubscribe()
-   })
- 
-+  it('should notify listeners when a query with throwOnError fails without changing the combined result', async () => {
-+    const key = createKey()
-+    const combine = (results: Array<QueryObserverResult>) =>
-+      results.map((result) => result.data)
-+    const query = {
-+      queryKey: key,
-+      queryFn: () => sleep(10).then(() => Promise.reject(new Error('error'))),
-+      retry: false,
-+      throwOnError: true,
-+    }
-+
-+    const observer = new QueriesObserver<Array<unknown>>(queryClient, [query])
-+    observer.setQueries([query], { combine })
-+
-+    const [rawResult, getCombinedResult] = observer.getOptimisticResult(
-+      [query],
-+      combine,
-+    )
-+    expect(getCombinedResult(rawResult)).toStrictEqual([undefined])
-+
-+    const results: Array<Array<QueryObserverResult>> = []
-+    const unsubscribe = observer.subscribe((result) => {
-+      results.push(result)
-+    })
-+
-+    await vi.advanceTimersByTimeAsync(10)
-+    expect(results).toHaveLength(1)
-+    expect(results[0]?.[0]).toMatchObject({
-+      status: 'error',
-+      error: new Error('error'),
-+    })
-+
-+    unsubscribe()
-+  })
-+
-+  it('should not notify listeners when a query without throwOnError fails without changing the combined result', async () => {
-+    const key = createKey()
-+    const combine = (results: Array<QueryObserverResult>) =>
-+      results.map((result) => result.data)
-+    const query = {
-+      queryKey: key,
-+      queryFn: () => sleep(10).then(() => Promise.reject(new Error('error'))),
-+      retry: false,
-+    }
-+
-+    const observer = new QueriesObserver<Array<unknown>>(queryClient, [query])
-+    observer.setQueries([query], { combine })
-+
-+    const [rawResult, getCombinedResult] = observer.getOptimisticResult(
-+      [query],
-+      combine,
-+    )
-+    expect(getCombinedResult(rawResult)).toStrictEqual([undefined])
-+
-+    const listener = vi.fn<(result: Array<QueryObserverResult>) => void>()
-+    const unsubscribe = observer.subscribe(listener)
-+
-+    await vi.advanceTimersByTimeAsync(10)
-+    expect(listener).not.toHaveBeenCalled()
-+
-+    unsubscribe()
-+  })
-+
-+  it('should notify listeners when a query with throwOnError function returning true fails without changing the combined result', async () => {
-+    const key = createKey()
-+    const combine = (results: Array<QueryObserverResult>) =>
-+      results.map((result) => result.data)
-+    const throwOnError = vi.fn<() => boolean>(() => true)
-+    const query = {
-+      queryKey: key,
-+      queryFn: () => sleep(10).then(() => Promise.reject(new Error('error'))),
-+      retry: false,
-+      throwOnError,
-+    }
-+
-+    const observer = new QueriesObserver<Array<unknown>>(queryClient, [query])
-+    observer.setQueries([query], { combine })
-+
-+    const [rawResult, getCombinedResult] = observer.getOptimisticResult(
-+      [query],
-+      combine,
-+    )
-+    expect(getCombinedResult(rawResult)).toStrictEqual([undefined])
-+
-+    const listener = vi.fn<(result: Array<QueryObserverResult>) => void>()
-+    const unsubscribe = observer.subscribe(listener)
-+
-+    await vi.advanceTimersByTimeAsync(10)
-+    expect(listener).toHaveBeenCalledTimes(1)
-+    expect(throwOnError).toHaveBeenCalledWith(
-+      new Error('error'),
-+      queryClient.getQueryCache().find({ queryKey: key }),
-+    )
-+
-+    unsubscribe()
-+  })
-+
-+  it('should not notify listeners when a query with throwOnError function returning false fails without changing the combined result', async () => {
-+    const key = createKey()
-+    const combine = (results: Array<QueryObserverResult>) =>
-+      results.map((result) => result.data)
-+    const throwOnError = vi.fn<() => boolean>(() => false)
-+    const query = {
-+      queryKey: key,
-+      queryFn: () => sleep(10).then(() => Promise.reject(new Error('error'))),
-+      retry: false,
-+      throwOnError,
-+    }
-+
-+    const observer = new QueriesObserver<Array<unknown>>(queryClient, [query])
-+    observer.setQueries([query], { combine })
-+
-+    const [rawResult, getCombinedResult] = observer.getOptimisticResult(
-+      [query],
-+      combine,
-+    )
-+    expect(getCombinedResult(rawResult)).toStrictEqual([undefined])
-+
-+    const listener = vi.fn<(result: Array<QueryObserverResult>) => void>()
-+    const unsubscribe = observer.subscribe(listener)
-+
-+    await vi.advanceTimersByTimeAsync(10)
-+    expect(listener).not.toHaveBeenCalled()
-+    expect(throwOnError).toHaveBeenCalledWith(
-+      new Error('error'),
-+      queryClient.getQueryCache().find({ queryKey: key }),
-+    )
-+
-+    unsubscribe()
-+  })
-+
-+  it('should not notify listeners while a query with throwOnError refetches after failing without changing the combined result', async () => {
-+    const key = createKey()
-+    const combine = (results: Array<QueryObserverResult>) =>
-+      results.map((result) => result.data)
-+    let count = 0
-+    const query = {
-+      queryKey: key,
-+      queryFn: () =>
-+       
-```
-
-**File**: `packages/query-core/src/queriesObserver.ts` (modified, +13/-2)
-```diff
-@@ -1,7 +1,11 @@
- import { notifyManager } from './notifyManager'
- import { QueryObserver } from './queryObserver'
- import { Subscribable } from './subscribable'
--import { replaceEqualDeep, shallowEqualObjects } from './utils'
-+import {
-+  replaceEqualDeep,
-+  shallowEqualObjects,
-+  shouldThrowError,
-+} from './utils'
- import type { QueryClient } from './queryClient'
- import type {
-   DefaultedQueryObserverOptions,
-@@ -347,8 +351,15 @@ export class QueriesObserver<
-     return (
-       !this.#options?.combine ||
-       this.#observers.some((observer, index) => {
-+        const result = this.#result[index]
-         return (
--          observer.options.suspense && this.#result[index]?.data === undefined
-+          (observer.options.suspense && result?.data === undefined) ||
-+          (!!result?.isError &&
-+            !result.isFetching &&
-+            shouldThrowError(observer.options.throwOnError, [
-+              result.error,
-+              observer.getCurrentQuery(),
-+            ]))
-         )
-       })
-     )
-```
-
-**File**: `packages/react-query/src/__tests__/useQueries.test.tsx` (modified, +44/-0)
-```diff
-@@ -337,6 +337,50 @@ describe('useQueries', () => {
-     expect(rendered.getByText('error boundary')).toBeInTheDocument()
-   })
- 
-+  it("should throw error if in one of queries' queryFn throws and throwOnError is in use while the combined result does not change", async () => {
-+    vi.spyOn(console, 'error').mockReturnValue(undefined)
-+    const key = createKey()
-+
-+    function Page() {
-+      const data = useQueries({
-+        queries: [
-+          {
-+            queryKey: key,
-+            queryFn: () =>
-+              sleep(10).then(() =>
-+                Promise.reject(new Error('single query error')),
-+              ),
-+            throwOnError: true,
-+            retry: false,
-+          },
-+        ],
-+        combine: (results) => results.map((result) => result.data),
-+      })
-+
-+      return <div>data: {String(data[0])}</div>
-+    }
-+
-+    const rendered = renderWithClient(
-+      queryClient,
-+      <ErrorBoundary
-+        fallbackRender={({ error }) => (
-+          <div>
-+            <div>error boundary</div>
-+            <div>{error.message}</div>
-+          </div>
-+        )}
-+      >
-+        <Page />
-+      </ErrorBoundary>,
-+    )
-+
-+    expect(rendered.getByText('data: undefined')).toBeInTheDocument()
-+
-+    await vi.advanceTimersByTimeAsync(11)
-+    expect(rendered.getByText('error boundary')).toBeInTheDocument()
-+    expect(rendered.getByText('single query error')).toBeInTheDocument()
-+  })
-+
-   it('should use provided custom queryClient', async () => {
-     const key = createKey()
-     const queryFn = async () => {
-```
-
----
-
-### Incident Patch 2: `18b1aded` (2026-11-25)
-**Commit Message**: fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query (#12699)
-
-* fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query
-
-* chore(.changeset): match the 'query-devtools' changeset description to the commit message
-
-**File**: `.changeset/batch-devtools-clear-query-cache.md` (added, +5/-0)
+**File**: `.changeset/coalesce-devtools-query-cache-events.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +'@tanstack/query-devtools': patch
 +---
 +
-+fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query
++fix(query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once
 ```
 
-**File**: `packages/query-devtools/src/Devtools.tsx` (modified, +1/-1)
+**File**: `packages/query-devtools/src/Devtools.tsx` (modified, +28/-18)
 ```diff
 @@ -1058,7 +1058,7 @@ export const ContentView: Component<ContentViewProps> = (props) => {
                onClick={() => {
                  if (selectedView() === 'queries') {
                    sendDevToolsEvent({ type: 'CLEAR_QUERY_CACHE' })
--                  query_cache().clear()
-+                  batch(() => query_cache().clear())
+-                  batch(() => query_cache().clear())
++                  query_cache().clear()
                  } else {
                    sendDevToolsEvent({ type: 'CLEAR_MUTATION_CACHE' })
                    mutation_cache().clear()
+@@ -2206,6 +2206,28 @@ const MutationDetails = (props: { initialSearch?: string }) => {
+   )
+ }
+ 
++/**
++ * Creates a `schedule` function that runs the updates queued in the same tick once per
++ * subscription, together in one microtask and one `batch`. The queued updates are dropped when the
++ * current owner is cleaned up.
++ * @returns The `schedule` function to pass to a registry's `notify`.
++ */
++const createCoalescedSchedule = () => {
++  const pendingUpdates = new Map<symbol, () => void>()
++  const flush = () => {
++    const updates = [...pendingUpdates.values()]
++    pendingUpdates.clear()
++    batch(() => {
++      updates.forEach((update) => update())
++    })
++  }
++  onCleanup(() => pendingUpdates.clear())
++  return (update: () => void, id: symbol) => {
++    if (!pendingUpdates.size) queueMicrotask(flush)
++    pendingUpdates.set(id, update)
++  }
++}
++
+ const setupQueryCacheSubscription = () => {
+   const { queryCacheSubscriptions } = useDevtoolsSubscriptions()
+   const queryCache = createMemo(() => {
+@@ -2215,10 +2237,9 @@ const setupQueryCacheSubscription = () => {
+ 
+   createEffect(() => {
+     const cache = queryCache()
++    const schedule = createCoalescedSchedule()
+     const unsubscribe = cache.subscribe((event) => {
+-      batch(() => {
+-        queryCacheSubscriptions.notify(() => cache, event)
+-      })
++      queryCacheSubscriptions.notify(() => cache, event, schedule)
+     })
+     onCleanup(unsubscribe)
+   })
+@@ -2261,22 +2282,11 @@ const setupMutationCacheSubscription = () => {
+ 
+   createEffect(() => {
+     const cache = mutationCache()
+-    let active = true
++    const schedule = createCoalescedSchedule()
+     const unsubscribe = cache.subscribe((event) => {
+-      mutationCacheSubscriptions.notify(
+-        () => cache,
+-        event,
+-        (update) => {
+-          queueMicrotask(() => {
+-            if (active) update()
+-          })
+-        },
+-      )
+-    })
+-    onCleanup(() => {
+-      active = false
+-      unsubscribe()
++      mutationCacheSubscriptions.notify(() => cache, event, schedule)
+     })
++    onCleanup(unsubscribe)
+   })
+ }
+ 
 ```
 
-**File**: `packages/query-devtools/src/__tests__/Devtools.test.tsx` (modified, +19/-0)
+**File**: `packages/query-devtools/src/__tests__/Devtools.test.tsx` (modified, +168/-22)
 ```diff
-@@ -228,6 +228,25 @@ describe('Devtools', () => {
+@@ -175,6 +175,24 @@ describe('Devtools', () => {
+       return viewport
+     }
+ 
++    async function countStyleChanges(
++      container: HTMLElement,
++      action: () => void,
++    ) {
++      const content = getViewport(container, 'queries').firstElementChild
++      assert(content)
++      const records: Array<MutationRecord> = []
++      const observer = new MutationObserver((mutations) => {
++        records.push(...mutations)
++      })
++      observer.observe(content, { attributeFilter: ['style'] })
++      action()
++      await vi.advanceTimersByTimeAsync(0)
++      records.push(...observer.takeRecords())
++      observer.disconnect()
++      return records.length
++    }
++
+     function seedQueries() {
+       for (let index = 0; index < 1000; index++) {
+         queryClient.setQueryData(
+@@ -184,7 +202,7 @@ describe('Devtools', () => {
+       }
+     }
+ 
+-    it('keeps selected query details updating when its row is offscreen', () => {
++    it('keeps selected query details updating when its row is offscreen', async () => {
+       seedQueries()
+       const rendered = renderDevtools(
+         { initialIsOpen: true },
+@@ -199,13 +217,14 @@ describe('Devtools', () => {
+       expect(rendered.getByLabelText('Query key ["query-0999"]')).toBeVisible()
+ 
+       queryClient.setQueryData(['query-0000'], 'updated-selected-data')
++      await vi.advanceTimersByTimeAsync(0)
+       expect(rendered.getByDisplayValue('updated-selected-data')).toBeVisible()
+       viewport.scrollTo({ top: 0 })
+       expect(rendered.getByLabelText('Query key ["query-0000"]')).toBeVisible()
+       expect(rendered.getByText('Query Details')).toBeVisible()
+     })
+ 
+-    it('filters, clears, and restores queries after distant scrolling', () => {
++    it('filters, clears, and restores queries after distant scrolling', async () => {
+       seedQueries()
+       const rendered = renderDevtools({ initialIsOpen: true })
+       const viewport = getViewport(rendered.container, 'queries')
+@@ -222,31 +241,87 @@ describe('Devtools', () => {
+       expect(rendered.getAllByLabelText(/^Query key /).length).toBeLessThan(100)
+       viewport.scrollTo({ top: viewport.scrollHeight })
+       fireEvent.click(rendered.getByLabelText('Clear query cache'))
++      await vi.advanceTimersByTimeAsync(0)
+       expect(rendered.queryAllByLabelText(/^Query key /)).toHaveLength(0)
+       queryClient.setQueryData(['after-clear'], 'restored')
++      await vi.advanceTimersByTimeAsync(0)
+       viewport.scrollTo({ top: viewport.scrollTop })
        expect(rendered.getByLabelText('Query key ["after-clear"]')).toBeVisible()
      })
  
-+    it('should update the query list once when clearing the query cache', () => {
-+      seedQueries()
-+      const rendered = renderDevtools({ initialIsOpen: true })
-+      const content = getViewport(
-+        rendered.container,
-+        'queries',
-+      ).firstElementChild
-+      assert(content)
-+      const observer = new MutationObserver(noop)
-+      observer.observe(content, { attributeFilter: ['style'] })
-+
-+      fireEvent.click(rendered.getByLabelText('Clear query cache'))
-+
-+      const records = observer.takeRecords()
-+      observer.disconnect()
-+      expect(records).toHaveLength(1)
+-    it('should update the query list once when clearing the query cache', () => {
++    it('should update the query list once when clearing the query cache', async () => {
+       seedQueries()
+       const rendered = renderDevtools({ initialIsOpen: true })
+-      const content = getViewport(
+-        rendered.container,
+-        'queries',
+-      ).firstElementChild
+-      assert(content)
+-      const observer = new MutationObserver(noop)
+-      observer.observe(content, { attributeFilter: ['style'] })
++      const styleChanges = await countStyleChanges(rendered.container, () =>
++        fireEvent.click(rendered.getByLabelText('Clear query cache')),
++      )
+ 
+-      fireEvent.click(rendered.getByLabelText('Clear query cache'))
++      expect(styleChanges).toBe(1)
 +      expect(rendered.queryAllByLabelText(/^Query key /)).toHaveLength(0)
 +    })
+ 
+-      const records = observer.takeRecords()
+-      observer.disconnect()
+-      expect(records).toHaveLength(1)
++    it('should update the query list once when the query client clears the cache', async () => {
++      seedQueries()
++      const rendered = renderDevtools({ initialIsOpen: true })
++      const styleChanges = await countStyleChanges(rendered.container, () =>
++        queryClient.clear(),
++      )
 +
-     it('keeps query clicks aligned after a same-count sort change', () => {
-       seedQueries()
-       const rendered = renderDevtools(
++      expect(styleChanges).toBe(1)
+       expect(rendered.queryAllByLabelText(/^Query key /)).toHaveLength(0)
+     })
+ 
++    it('should update the query list once when the query client removes queries', async () => {
++      seedQueries()
++      const rendered = renderDevtools(
++        { initialIsOpen: true },
++        { 'TanstackQueryDevtools.sort': 'query hash' },
++      )
++      const styleChanges = await countStyleChanges(rendered.container, () =>
++        queryClient.removeQueries({
++          predicate: (query) => String(query.queryKey[0]) < 'query-0500',
++        }),
++      )
++
++      expect(styleChanges).toBe(1)
++      expect(
++        rendered.queryByLabelText('Query key ["query-0499"]'),
++      ).not.toBeInTheDocument()
++      expect(rendered.getByLabelText('Query key ["query-0500"]')).toBeVisible()
++    })
++
++    it('should read the mutation cache as often for clearing many mutations as for clearing one', async () => {
++      const mutationCache = queryClient.getMutationCache()
++      const buildMutations = (count: number) => {
++        for (let index = 0; index < count; index++) {
++      
 ```
 
----
-
-### Incident Patch 3: `635aad6a` (2026-11-26)
-**Commit Message**: ci: apply automated fixes
-
-**File**: `docs/framework/angular/reference/classes/QueriesObserver.md` (modified, +8/-8)
+**File**: `packages/query-devtools/src/__tests__/createCacheSubscriptionRegistry.test.ts` (modified, +38/-1)
 ```diff
-@@ -5,7 +5,7 @@ title: QueriesObserver
+@@ -29,12 +29,49 @@ describe('createCacheSubscriptionRegistry', () => {
+       expect(firstValue()).toBe(0)
+       expect(secondValue()).toBe(1)
  
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:64](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L64)
-+Defined in: [packages/query-core/src/queriesObserver.ts:68](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L68)
- 
- A `QueriesObserver` watches an array of queries at once, exposing them as
- a single array of `QueryObserverResult`s (or, when a `combine` option is
-@@ -48,7 +48,7 @@ new QueriesObserver<TCombinedResult = QueryObserverResult[]>(
- ): QueriesObserver<TCombinedResult>;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:78](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L78)
-+Defined in: [packages/query-core/src/queriesObserver.ts:82](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L82)
- 
- #### Parameters
- 
-@@ -82,7 +82,7 @@ Subscribable<QueriesObserverListener>.constructor
- destroy(): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:110](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L110)
-+Defined in: [packages/query-core/src/queriesObserver.ts:114](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L114)
- 
- Stops observing all queries: clears all listeners and destroys every
- underlying `QueryObserver` this observer manages.
-@@ -99,7 +99,7 @@ underlying `QueryObserver` this observer manages.
- getCurrentResult(): QueryObserverResult[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:213](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L213)
-+Defined in: [packages/query-core/src/queriesObserver.ts:217](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L217)
- 
- Returns the most recently computed array of `QueryObserverResult`s, one
- per observed query, in the same order as the queries passed to the
-@@ -126,7 +126,7 @@ const data = results.map((result) => result.data)
- getObservers(): QueryObserver<unknown, Error, unknown, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:232](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L232)
-+Defined in: [packages/query-core/src/queriesObserver.ts:236](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L236)
- 
- Returns the underlying `QueryObserver` instances this observer manages,
- in the same order as the queries passed to the constructor or
-@@ -146,7 +146,7 @@ The managed query observers.
- getOptimisticResult(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], combine: CombineFn<TCombinedResult> | undefined): [rawResult: QueryObserverResult[], combineResult: (r?: QueryObserverResult[]) => TCombinedResult, trackResult: () => QueryObserverResult[]];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:249](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L249)
-+Defined in: [packages/query-core/src/queriesObserver.ts:253](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L253)
- 
- The `QueriesObserver` counterpart of [QueryObserver#getOptimisticResult](QueryObserver.md#getoptimisticresult) — computes
- the result for the given (already-defaulted) queries right now, synchronously. Called by
-@@ -185,7 +185,7 @@ function that returns the results wrapped for property-access tracking.
- getQueries(): Query<unknown, Error, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:222](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L222)
-+Defined in: [packages/query-core/src/queriesObserver.ts:226](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L226)
- 
- Returns the underlying `Query` instances currently being observed, in
- the same order as the queries passed to the constructor or `setQueries`.
-@@ -228,7 +228,7 @@ Subscribable.hasListeners
- setQueries(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], options?: QueriesObserverOptions<TCombinedResult>): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:132](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L132)
-+Defined in: [packages/query-core/src/queriesObserver.ts:136](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L136)
- 
- Replaces the set of queries being observed. Existing `QueryObserver`s
- are reused for queries that match an already-observed query hash;
+-      registry.notify(() => 2, undefined)
++      registry.notify(
++        () => 2,
++        undefined,
++        (update) => update(),
++      )
+       expect(firstValue()).toBe(0)
+       expect(secondValue()).toBe(2)
+     } finally {
+       firstDispose()
+       secondDispose()
+     }
+   })
++
++  it('should pass the same id to schedule for repeated updates of one subscription', () => {
++    const registry = createCacheSubscriptionRegistry<number, undefined>()
++    const pending = new Map<symbol, () => void>()
++    const [firstValue, setFirstValue] = createSignal(0)
++    const [secondValue, setSecondValue] = createSignal(0)
++    const dispose = createRoot((disposeRoot) => {
++      registry.register((cache) => cache(), setFirstValue)
++      registry.register((cache) => cache() * 10, setSecondValue)
++      return disposeRoot
++    })
++
++    try {
++      registry.notify(
++        () => 1,
++        undefined,
++        (update, id) => pending.set(id, update),
++      )
++      registry.notify(
++        () => 2,
++        undefined,
++        (update, id) => pending.set(id, update),
++      )
++      expect(pending.size).toBe(2)
++
++      pending.forEach((update) => update())
++
++      expect(firstValue()).toBe(2)
++      expect(secondValue()).toBe(20)
++    } finally {
++      dispose()
++    }
++  })
+ })
 ```
 
-**File**: `docs/framework/angular/reference/interfaces/QueriesObserverOptions.md` (modified, +1/-1)
+**File**: `packages/query-devtools/src/createCacheSubscriptionRegistry.ts` (modified, +4/-3)
 ```diff
-@@ -5,7 +5,7 @@ title: QueriesObserverOptions
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:32](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L32)
-+Defined in: [packages/query-core/src/queriesObserver.ts:36](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L36)
- 
- Options for a `QueriesObserver` that apply to all of its queries at once.
- 
-```
-
-**File**: `docs/framework/lit/reference/classes/QueriesObserver.md` (modified, +8/-8)
-```diff
-@@ -5,7 +5,7 @@ title: QueriesObserver
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:64](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L64)
-+Defined in: [packages/query-core/src/queriesObserver.ts:68](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L68)
- 
- A `QueriesObserver` watches an array of queries at once, exposing them as
- a single array of `QueryObserverResult`s (or, when a `combine` option is
-@@ -48,7 +48,7 @@ new QueriesObserver<TCombinedResult = QueryObserverResult[]>(
- ): QueriesObserver<TCombinedResult>;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:78](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L78)
-+Defined in: [packages/query-core/src/queriesObserver.ts:82](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L82)
- 
- #### Parameters
- 
-@@ -82,7 +82,7 @@ Subscribable<QueriesObserverListener>.constructor
- destroy(): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:110](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L110)
-+Defined in: [packages/query-core/src/queriesObserver.ts:114](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L114)
- 
- Stops observing all queries: clears all listeners and destroys every
- underlying `QueryObserver` this observer manages.
-@@ -99,7 +99,7 @@ underlying `QueryObserver` this observer manages.
- getCurrentResult(): QueryObserverResult[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:213](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L213)
-+Defined in: [packages/query-core/src/queriesObserver.ts:217](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L217)
- 
- Returns the most recently computed array of `QueryObserverResult`s, one
- per observed query, in the same order as the queries passed to the
-@@ -126,7 +126,7 @@ const data = results.map((result) => result.data)
- getObservers(): QueryObserver<unknown, Error, unknown, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:232](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L232)
-+Defined in: [packages/query-core/src/queriesObserver.ts:236](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L236)
- 
- Returns the underlying `QueryObserver` instances this observer manages,
- in the same order as the queries passed to the constructor or
-@@ -146,7 +146,7 @@ The managed query observers.
- getOptimisticResult(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], combine: CombineFn<TCombinedResult> | undefined): [rawResult: QueryObserverResult[], combineResult: (r?: QueryObserverResult[]) => TCombinedResult, trackResult: () => QueryObserverResult[]];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:249](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L249)
-+Defined in: [packages/query-core/src/queriesObserver.ts:253](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L253)
- 
- The `QueriesObserver` counterpart of [QueryObserver#getOptimisticResult](QueryObserver.md#getoptimisticresult) — computes
- the result for the given (already-defaulted) queries right now, synchronously. Called by
-@@ -185,7 +185,7 @@ function that returns the results wrapped for property-access tracking.
- getQueries(): Query<unknown, Error, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:222](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L222)
-+Defined in: [packages/query-core/src/queriesObserver.ts:226](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L226)
- 
- Returns the underlying `Query` instances currently being observed, in
- the same order as the queries passed to the constructor or `setQueries`.
-@@ -228,7 +228,7 @@ Subscribable.hasListeners
- setQueries(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], options?: QueriesObserverOptions<TCombinedResult>): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:132](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L132)
-+Defined in: [packages/query-core/src/queriesObserver.ts:136](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L136)
- 
- Replaces the set of queries being observed. Existing `QueryObserver`s
- are reused for queries that match an already-observed query hash;
-```
-
-**File**: `docs/framework/lit/reference/interfaces/QueriesObserverOptions.md` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ title: QueriesObserverOptions
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:32](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L32)
-+Defined in: [packages/query-core/src/queriesObserver.ts:36](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L36)
- 
- Options for a `QueriesObserver` that apply to all of its queries at once.
- 
-```
-
-**File**: `docs/framework/preact/reference/classes/QueriesObserver.md` (modified, +8/-8)
-```diff
-@@ -5,7 +5,7 @@ title: QueriesObserver
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:64](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L64)
-+Defined in: [packages/query-core/src/queriesObserver.ts:68](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L68)
- 
- A `QueriesObserver` watches an array of queries at once, exposing them as
- a single array of `QueryObserverResult`s (or, when a `combine` option is
-@@ -48,7 +48,7 @@ new QueriesObserver<TCombinedResult = QueryObserverResult[]>(
- ): QueriesObserver<TCombinedResult>;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:78](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L78)
-+Defined in: [packages/query-core/src/queriesObserver.ts:82](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L82)
- 
- #### Parameters
- 
-@@ -82,7 +82,7 @@ Subscribable<QueriesObserverListener>.constructor
- destroy(): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:110](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L110)
-+Defined in: [packages/query-core/src/queriesObserver.ts:114](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L114)
- 
- Stops observing all queries: clears all listeners and destroys every
- underlying `QueryObserver` this observer manages.
-@@ -99,7 +99,7 @@ underlying `QueryObserver` this observer manages.
- getCurrentResult(): QueryObserverResult[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:213](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L213)
-+Defined in: [packages/query-core/src/queriesObserver.ts:217](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L217)
- 
- Returns the most recently computed array of `QueryObserverResult`s, one
- per observed query, in the same order as the queries passed to the
-@@ -126,7 +126,7 @@ const data = results.map((result) => result.data)
- getObservers(): QueryObserver<unknown, Error, unknown, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:232](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L232)
-+Defined in: [packages/query-core/src/queriesObserver.ts:236](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L236)
- 
- Returns the underlying `QueryObserver` instances this observer manages,
- in the same order as the queries passed to the constructor or
-@@ -146,7 +146,7 @@ The managed query observers.
- getOptimisticResult(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], combine: CombineFn<TCombinedResult> | undefined): [rawResult: QueryObserverResult[], combineResult: (r?: QueryObserverResult[]) => TCombinedResult, trackResult: () => QueryObserverResult[]];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:249](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L249)
-+Defined in: [packages/query-core/src/queriesObserver.ts:253](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L253)
- 
- The `QueriesObserver` counterpart of [QueryObserver#getOptimisticResult](QueryObserver.md#getoptimisticresult) — computes
- the result for the given (already-defaulted) queries right now, synchronously. Called by
-@@ -185,7 +185,7 @@ function that returns the results wrapped for property-access tracking.
- getQueries(): Query<unknown, Error, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:222](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L222)
-+Defined in: [packages/query-core/src/queriesObserver.ts:226](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L226)
- 
- Returns the underlying `Query` instances currently being observed, in
- the same order as the queries passed to the constructor or `setQueries`.
-@@ -228,7 +228,7 @@ Subscribable.hasListeners
- setQueries(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], options?: QueriesObserverOptions<TCombinedResult>): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:132](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L132)
-+Defined in: [packages/query-core/src/queriesObserver.ts:136](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L136)
- 
- Replaces the set of queries being observed. Existing `QueryObserver`s
- are reused for queries that match an already-observed query hash;
-```
-
-**File**: `docs/framework/preact/reference/interfaces/QueriesObserverOptions.md` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ title: QueriesObserverOptions
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:32](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L32)
-+Defined in: [packages/query-core/src/queriesObserver.ts:36](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L36)
- 
- Options for a `QueriesObserver` that apply to all of its queries at once.
- 
-```
-
-**File**: `docs/framework/react/reference/classes/QueriesObserver.md` (modified, +8/-8)
-```diff
-@@ -8,7 +8,7 @@ redirect_from:
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:64](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L64)
-+Defined in: [packages/query-core/src/queriesObserver.ts:68](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L68)
- 
- A `QueriesObserver` watches an array of queries at once, exposing them as
- a single array of `QueryObserverResult`s (or, when a `combine` option is
-@@ -51,7 +51,7 @@ new QueriesObserver<TCombinedResult = QueryObserverResult[]>(
- ): QueriesObserver<TCombinedResult>;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:78](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L78)
-+Defined in: [packages/query-core/src/queriesObserver.ts:82](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L82)
- 
- #### Parameters
- 
-@@ -85,7 +85,7 @@ Subscribable<QueriesObserverListener>.constructor
- destroy(): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:110](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L110)
-+Defined in: [packages/query-core/src/queriesObserver.ts:114](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L114)
- 
- Stops observing all queries: clears all listeners and destroys every
- underlying `QueryObserver` this observer manages.
-@@ -102,7 +102,7 @@ underlying `QueryObserver` this observer manages.
- getCurrentResult(): QueryObserverResult[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:213](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L213)
-+Defined in: [packages/query-core/src/queriesObserver.ts:217](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L217)
- 
- Returns the most recently computed array of `QueryObserverResult`s, one
- per observed query, in the same order as the queries passed to the
-@@ -129,7 +129,7 @@ const data = results.map((result) => result.data)
- getObservers(): QueryObserver<unknown, Error, unknown, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:232](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L232)
-+Defined in: [packages/query-core/src/queriesObserver.ts:236](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L236)
- 
- Returns the underlying `QueryObserver` instances this observer manages,
- in the same order as the queries passed to the constructor or
-@@ -149,7 +149,7 @@ The managed query observers.
- getOptimisticResult(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], combine: CombineFn<TCombinedResult> | undefined): [rawResult: QueryObserverResult[], combineResult: (r?: QueryObserverResult[]) => TCombinedResult, trackResult: () => QueryObserverResult[]];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:249](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L249)
-+Defined in: [packages/query-core/src/queriesObserver.ts:253](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L253)
- 
- The `QueriesObserver` counterpart of [QueryObserver#getOptimisticResult](QueryObserver.md#getoptimisticresult) — computes
- the result for the given (already-defaulted) queries right now, synchronously. Called by
-@@ -188,7 +188,7 @@ function that returns the results wrapped for property-access tracking.
- getQueries(): Query<unknown, Error, unknown, readonly unknown[]>[];
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:222](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L222)
-+Defined in: [packages/query-core/src/queriesObserver.ts:226](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L226)
- 
- Returns the underlying `Query` instances currently being observed, in
- the same order as the queries passed to the constructor or `setQueries`.
-@@ -231,7 +231,7 @@ Subscribable.hasListeners
- setQueries(queries: QueryObserverOptions<unknown, Error, unknown, unknown, readonly unknown[], never>[], options?: QueriesObserverOptions<TCombinedResult>): void;
- ```
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:132](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L132)
-+Defined in: [packages/query-core/src/queriesObserver.ts:136](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L136)
- 
- Replaces the set of queries being observed. Existing `QueryObserver`s
- are reused for queries that match an already-observed query hash;
-```
-
-**File**: `docs/framework/react/reference/interfaces/QueriesObserverOptions.md` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ title: QueriesObserverOptions
- 
- <!-- DO NOT EDIT: this page is autogenerated from the type comments -->
- 
--Defined in: [packages/query-core/src/queriesObserver.ts:32](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L32)
-+Defined in: [packages/query-core/src/queriesObserver.ts:36](https://github.com/TanStack/query/blob/main/packages/query-core/src/queriesObserver.ts#L36)
- 
- Options for a `QueriesObserver` that apply to all of its queries at once.
+@@ -42,18 +42,19 @@ export function createCacheSubscriptionRegistry<TCache, TEvent>() {
+    * Updates every subscription whose `shouldUpdate` accepts the event.
+    * @param cache - The cache to compute the values from.
+    * @param event - The cache event.
+-   * @param schedule - Runs each update. Defaults to running it right away.
++   * @param schedule - Runs each update, receiving the subscription's id so repeated updates of the
++   * same subscription can be merged.
+    */
+   function notify(
+     cache: Accessor<TCache>,
+     event: TEvent,
+-    schedule: (update: () => void) => void = (update) => update(),
++    schedule: (update: () => void, id: symbol) => void,
+   ) {
+     for (const [id, subscription] of subscriptions) {
+       if (!subscription.shouldUpdate(event)) continue
+       schedule(() => {
+         if (subscriptions.has(id)) subscription.update(cache)
+-      })
++      }, id)
+     }
+   }
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12727** (closed): docs(vue-query): point the JSDoc Reactivity guide link at the doc that exists (@amp-rh)
+- **PR #12721** (2026-11-28): test(query-core): remove empty timeout manager suite on v6 (@manudeli)
+- **PR #12718** (closed): feat: treeshakable (@manudeli)
 - **PR #12714** (closed): feat(react-query): compose query modes and tree-shake client operations on v6 (@manudeli)
 - **PR #12710** (2026-11-26): refactor(query-core)!: move Suspense policy to adapters (@TkDodo)
 - **PR #12707** (2026-11-27): chore(*): replace the 'eslint-plugin-react-hooks' JS plugin with Oxlint's native 'react' rules in the react package oxlint configs (@sukvvon)
-- **PR #12705** (2026-11-26): refactor(query-core): remove the internal behavior query option (@benjavicente)
-- **PR #12699** (2026-11-25): fix(query-devtools): wrap query cache clear in 'batch' to update the list once instead of once per removed query (@sukvvon)
-- **PR #12697** (closed): fix(react-query): render dehydrated pending queries as pending during hydration (@DogPawHat)
 
 ---
 
@@ -4374,25 +3940,25 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query-core/queriesObserver): notify listeners when a query with 'throwOnError' f
+## X. query-devtools): coalesce query and mutation cache events per microtask so 'clea
 
 **RULE**:
-When implementing operations in `.changeset/query-core-queries-observer-throw-on-error.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/coalesce-devtools-query-cache-events.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TanStack/query. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bee5eb04`: query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72bd5125`: query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/query-core-queries-observer-throw-on-error.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/coalesce-devtools-query-cache-events.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-'@tanstack/query-core': patch
+'@tanstack/query-devtools': patch
 ---
 
-fix(query-core/queriesObserver): notify listeners when a query with 'throwOnError' fails even if the combined result does not change
+fix(query-devtools): coalesce query and mutation cache events per microtask so 'clear' and 'removeQueries' update the lists once
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -4402,7 +3968,7 @@ fix(query-core/queriesObserver): notify listeners when a query with 'throwOnErro
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bee5eb04` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72bd5125` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T09:18:04.547Z",
+  "updated_at": "2026-12-03T09:27:37.382Z",
   "stats": {
-    "total_discovered": 13533,
-    "approved_pending_harvest": 12853,
+    "total_discovered": 13536,
+    "approved_pending_harvest": 12854,
     "harvested_count": 0,
-    "rejected_count": 680,
+    "rejected_count": 682,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12879,
-      "OFFICIAL_DOCUMENTATION": 367,
+      "COMMUNITY_AND_EXPERT": 12881,
+      "OFFICIAL_DOCUMENTATION": 368,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 83,
@@ -292996,6 +292996,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/keyboardkit-keyboardkit-learnings.md",
         "fileName": "keyboardkit-keyboardkit-learnings.md"
+      }
+    },
+    "SRC-48243883BB38": {
+      "id": "SRC-48243883BB38",
+      "url": "http://local-embedding-reranker:5001/",
+      "title": "http://local-embedding-reranker:5001/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T09:27:37.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-CD08750C925D": {
+      "id": "SRC-CD08750C925D",
+      "url": "https://docs.astral.sh/uv/getting-started/installation",
+      "title": "https://docs.astral.sh/uv/getting-started/installation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T09:27:37.307Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
+      }
+    },
+    "SRC-F3A26882D51A": {
+      "id": "SRC-F3A26882D51A",
+      "url": "http://127.0.0.1:10080/status",
+      "title": "http://127.0.0.1:10080/status",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T09:27:37.382Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pingcap-autoflow-learnings.md",
+        "fileName": "pingcap-autoflow-learnings.md"
       }
     }
   }

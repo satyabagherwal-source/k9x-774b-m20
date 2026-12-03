@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-0YUB",
-    "timestamp": "2026-12-01T19:20:42.083Z",
-    "repository": "Qwen/Qwen3-0.6B",
-    "learningId": "learn-huggingface-qwen-qwen3-0-6b",
-    "contentHash": "d49f08d1a16636fe3cdcfe5195fec1921588a3927a72c3648d32d60534dd7310",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-1510",
-    "timestamp": "2026-12-01T19:20:50.100Z",
-    "repository": "BuilderIO/builder",
-    "learningId": "learn-github-builderio-builder",
-    "contentHash": "11ec77ba24cb268f88c05a104fe5e2dc2cd3dbc8678dd6a8793d8a9a8399214d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-18XP",
     "timestamp": "2026-12-01T19:20:55.165Z",
     "repository": "projectdiscovery/nuclei",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "881d85ef54493e4890b15a553c09bb28edd10d35f4462f51f1dd76eb73d8b3f5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PLXC",
+    "timestamp": "2026-12-03T09:27:20.640Z",
+    "repository": "TanStack/query",
+    "learningId": "learn-github-tanstack-query",
+    "contentHash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-PUCH",
+    "timestamp": "2026-12-03T09:27:31.553Z",
+    "repository": "pingcap/autoflow",
+    "learningId": "learn-github-pingcap-autoflow",
+    "contentHash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

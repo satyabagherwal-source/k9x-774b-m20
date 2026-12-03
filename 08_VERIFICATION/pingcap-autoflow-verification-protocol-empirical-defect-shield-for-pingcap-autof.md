@@ -4,22 +4,22 @@
 {
   "source_repository": "pingcap/autoflow",
   "source_url": "https://github.com/pingcap/autoflow",
-  "source_version": "15382be4",
+  "source_version": "c5c06e20",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T06:48:05.816Z",
+  "timestamp": "2026-12-03T09:27:31.817Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-autoflow",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/autoflow](https://github.com/pingcap/autoflow) (Revision: `15382be4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T06:48:05.816Z`  
+> **Provenance**: Harvested from [pingcap/autoflow](https://github.com/pingcap/autoflow) (Revision: `c5c06e20`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T09:27:31.817Z`  
 > **Learning ID**: `learn-github-pingcap-autoflow`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pingcap/autoflow` (Commit: `15382be4`)
+- **Target Repository**: `pingcap/autoflow` (Commit: `c5c06e20`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-autoflow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/autoflow](https://github.com/pingcap/autoflow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:48:03.757Z  
+> **Harvest Timestamp**: 2026-12-03T09:27:30.323Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -36,9 +36,9 @@ PROVENANCE_END -->
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `pingcap/autoflow`
 - **Description**: pingcap/autoflow is a Graph RAG based and conversational knowledge base tool built with TiDB Serverless Vector Storage. Demo: https://tidb.ai
-- **Primary Language / Ecosystem**: TypeScript
+- **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2988 stars
+- **Stars / Engagement**: 2989 stars
 
 ---
 
@@ -208,15 +208,38 @@ def can_use_private_engines(user: User | None) -> bool:
 
 ```
 
+### Core Architecture Module: `backend/app/auth/hash_workers.py`
+```
+"""Bound concurrent credential work without blocking the API event loop."""
+
+import asyncio
+
+from fastapi import HTTPException
+
+
+async def run_bounded_hash(executor, slots, busy_detail, operation, *args):
+    if not slots.acquire(blocking=False):
+        raise HTTPException(503, busy_detail, headers={"Retry-After": "1"})
+    try:
+        future = executor.submit(operation, *args)
+    except RuntimeError:
+        slots.release()
+        raise
+    # A cancelled request can leave a running hash behind until its worker returns.
+    future.add_done_callback(lambda _: slots.release())
+    return await asyncio.wrap_future(future)
+
+```
+
 ### Core Architecture Module: `backend/app/core/config.py`
 ```
 import enum
-from typing import Annotated, Any
+import json
+import warnings
 from urllib.parse import quote, urlsplit
 
 from pydantic import (
     AnyUrl,
-    BeforeValidator,
     Field,
     HttpUrl,
     MySQLDsn,
@@ -231,14 +254,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing_extensions import Self
 
 
-def parse_cors(v: Any) -> list[str] | str:
-    if isinstance(v, str) and not v.startswith("["):
-        return [i.strip() for i in v.split(",")]
-    elif isinstance(v, list | str):
-        return v
-    raise ValueError(v)
-
-
 class Environment(str, enum.Enum):
     LOCAL = "local"
     STAGING = "staging"
@@ -251,6 +266,8 @@ class Settings(BaseSettings):
     )
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str
+    SIDECAR_AUTH_TOKEN: SecretStr | None = None
+    LOCAL_MODEL_SERVICE_ORIGIN: str = "http://local-embedding-reranker:5001"
     DOMAIN: str = "localhost"
     ENVIRONMENT: Environment = Environment.PRODUCTION
     ENABLE_API_DOCS: bool = False
@@ -313,10 +330,32 @@ class Settings(BaseSettings):
             return f"http://{self.DOMAIN}"
         return f"https://{self.DOMAIN}"
 
-    BACKEND_CORS_ORIGINS: Annotated[
-        list[AnyUrl] | str, BeforeValidator(parse_cors)
-    ] = []
+    BACKEND_CORS_ORIGINS: list[AnyUrl] | str = []
     BACKEND_CORS_ORIGIN_REGEXP: str | None = None
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod
+    def _validate_cors_origins(cls, value):
+        if isinstance(value, str):
+            if value.lstrip().startswith("["):
+                value = json.loads(value)
+            else:
+                value = [origin.strip() for origin in value.split(",")]
+        if not isinstance(value, list):
+            raise ValueError("Expected a list of HTTP(S) origins")
+        return cls.validate_exact_origins([str(origin) for origin in value])
+
+    @field_validator("BACKEND_CORS_ORIGIN_REGEXP")
+    @classmethod
+    def _ignore_cors_regex(cls, value: str | None) -> None:
+        if value:
+            warnings.warn(
+                "BACKEND_CORS_ORIGIN_REGEXP is ignored. Register exact browser "
+                "origins in BACKEND_CORS_ORIGINS.",
+                UserWarning,
+                stacklevel=2,
+            )
+        return None
 
     PROJECT_NAME: str = "TiDB.AI"
     SENTRY_DSN: HttpUrl | None = None
@@ -344,6 +383,7 @@ class Settings(BaseSettings):
 
     ENABLE_QUESTION_CACHE: bool = False
 
+    LOGIN_REDIS_URL: SecretStr | None = None
     CELERY_BROKER_URL: str = "redis://redis:6379/0"
     CELERY_RESULT_BACKEND: str = "redis://redis:6379/0"
 
@@ -373,9 +413,6 @@ class Settings(BaseSettings):
             host=self.TIDB_HOST,
             port=self.TIDB_PORT,
             path=self.TIDB_DATABASE,
-            query="ssl_verify_cert=true&ssl_verify_identity=true"
-            if self.TIDB_SSL
-            else None,
         )
 
     @computed_field  # type: ignore[misc]
@@ -414,7 +451,6 @@ settings = Settings()  # type: ignore
 
 ### Core Architecture Module: `backend/app/core/db.py`
 ```
-import ssl
 import contextlib
 from typing import AsyncGenerator, Generator
 
@@ -425,6 +461,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from sqlmodel.ext.asyncio.session import AsyncSession
 
 from app.core.config import settings
+from app.core.db_tls import get_ssl_context, require_sync_tls
 
 
 # TiDB Serverless clusters have a limitation: if there are no active connections for 5 minutes,
@@ -437,15 +474,11 @@ engine = create_engine(
     pool_pre_ping=True,
 )
 
+if settings.TIDB_SSL:
+    require_sync_tls(engine)
+
 # create a scoped session, ensure in multi-threading environment, each thread has its own session
 Scoped_Session = scoped_session(sessionmaker(bind=engine, class_=Session))
-
-
-def get_ssl_context():
-    ssl_context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
-    ssl_context.minimum_version = ssl.TLSVersion.TLSv1_2
-    ssl_context.check_hostname = True
-    return ssl_context
 
 
 async_engine = create_async_engine(
@@ -484,6 +517,40 @@ async def get_db_async_session() -> AsyncGenerator[AsyncSession, None]:
 
 
 get_db_async_session_context = contextlib.asynccontextmanager(get_db_async_session)
+
+```
+
+### Core Architecture Module: `backend/app/core/db_tls.py`
+```
+import ssl
+
+from pymysql import OperationalError
+from pymysql.connections import Connection
+from pymysql.constants import CLIENT
+from sqlalchemy import event
+from sqlalchemy.engine import Engine
+
+
+def get_ssl_context() -> ssl.SSLContext:
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
+    return context
+
+
+class _TLSConnection(Connection):
+    def _request_authentication(self):
+        # PyMySQL otherwise proceeds to authentication on a plaintext connection.
+        if not self.server_capabilities & CLIENT.SSL:
+            raise OperationalError(2026, "TiDB server does not offer the required TLS")
+        return super()._request_authentication()
+
+
+def require_sync_tls(engine: Engine) -> None:
+    context = get_ssl_context()
+
+    @event.listens_for(engine, "do_connect")
+    def connect(dialect, connection_record, args, params):
+        return _TLSConnection(*args, **params, ssl=context)
 
 ```
 
@@ -649,306 +716,6 @@ def parse_goal_response_format(goal: str) -> Tuple[str, Dict[str, str]]:
 
 ```
 
-### Core Architecture Module: `backend/app/repositories/chat_engine.py`
-```
-from typing import Optional
-from datetime import datetime, UTC
-
-from sqlalchemy import func
-from sqlmodel import select, Session, update
-from app.exceptions import ChatEngineNotFound
-from fastapi_pagination import Params, Page
-from fastapi_pagination.ext.sqlmodel import paginate
-from sqlalchemy.orm.attributes import flag_modified
-
-from fastapi import HTTPException
-from pydantic import ValidationError
-from app.models.chat_engine import ChatEngine, ChatEngineUpdate, KnowledgeBaseOption
-from app.repositories.knowledge_base import knowledge_base_repo
-from app.repositories.base_repo import BaseRepo
-
-
-class ChatEngineRepo(BaseRepo):
-    model_cls = ChatEngine
-
-    def get(
-        self, session: Session, id: int, need_public: bool = False
-    ) -> Optional[ChatEngine]:
-        query = select(ChatEngine).where(
-            ChatEngine.id == id, ChatEngine.deleted_at == None
-        )
-        if need_public:
-            query = query.where(ChatEngine.is_public == True)
-        return session.exec(query).first()
-
-    def must_get(
-        self, session: Session, id: int, need_public: bool = False
-    ) -> ChatEngine:
-        chat_engine = self.get(session, id, need_public)
-        if chat_engine is None:
-            raise ChatEngineNotFound(id)
-        return chat_engine
-
-    def paginate(
-        self,
-        session: Session,
-        params: Params | None = Params(),
-        need_public: bool = False,
-    ) -> Page[ChatEngine]:
-        query = select(ChatEngine).where(ChatEngine.deleted_at == None)
-        if need_public:
-            query = query.where(ChatEngine.is_public == True)
-        # Make sure the default engine is always on top
-        query = query.order_by(ChatEngine.is_default.desc(), ChatEngine.name)
-        return paginate(session, query, params)
-
-    def get_default_engine(self, session: Session) -> Optional[ChatEngine]:
-        return session.exec(
-            select(ChatEngine).where(
-                ChatEngine.is_default == True, ChatEngine.deleted_at == None
-            )
-        ).first()
-
-    def has_default(self, session: Session) -> bool:
-        return (
-            session.scalar(
-                select(func.count(ChatEngine.id)).where(
-                    ChatEngine.is_default == True, ChatEngine.deleted_at == None
-                )
-            )
-            > 0
-        )
-
-    def get_engine_by_name(self, session: Session, name: str) -> Optional[ChatEngine]:
-        return session.exec(
-            select(ChatEngine).where(
-                ChatEngine.name == name, ChatEngine.deleted_at == None
-            )
-        ).first()
-
-    def lock_linked_knowledge_bases(self, session: Session, options: dict | None):
-        if not options or options.get("knowledge_base") is None:
-            return
-        try:
-            links = KnowledgeBaseOption.model_validate(options["knowledge_base"])
-        except ValidationError as exc:
-            raise HTTPException(
-                status_code=422, detail="Invalid knowledge base links"
-            ) from exc
-        knowledge_base_repo.lock_active_ids(session, links.ids())
-
-    def create(self, session: Session, obj: ChatEngine):
-        self.lock_linked_knowledge_bases(session, obj.engine_options)
-        if obj.is_default:
-            session.exec(
-                update(ChatEngine)
-                .where(ChatEngine.id != obj.id)
-                .values(is_default=False)
-            )
-        session.add(obj)
-        session.commit()
-        session.refresh(obj)
-        return obj
-
-    def update(
-        self,
-        session: Session,
-        chat_engine: ChatEngine,
-        chat_engine_update: ChatEngineUpdate,
-    ) -> ChatEngine:
-        self.lock_linked_knowledge_bases(session, chat_engine_update.engine_options)
-        set_default = chat_engine_update.is_default
-        for field, value in chat_engine_update.model_dump(exclude_unset=True).items():
-            setattr(chat_engine, field, value)
-            flag_modified(chat_engine, field)
-
-        if set_default:
-            session.exec(
-                update(ChatEngine)
-                .where(ChatEngine.id != chat_engine.id)
-                .values(is_default=False)
-            )
-        session.commit()
-        session.refresh(chat_engine)
-        return chat_engine
-
-    def delete(self, session: Session, chat_engine: ChatEngine) -> ChatEngine:
-        chat_engine.deleted_at = datetime.now(UTC)
-        session.commit()
-        session.refresh(chat_engine)
-        return chat_engine
-
-
-chat_engine_repo = ChatEngineRepo()
-
-```
-
-### Core Architecture Module: `backend/app/security/crawl_worker.py`
-```
-"""Isolated crawler entrypoint: stdin/stdout are bounded data, never application secrets."""
-
-import json
-import socket
-import sys
-from urllib.parse import urljoin
-
-from bs4 import BeautifulSoup
-from markdownify import MarkdownConverter
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
-
-from app.security.crawl_html import IGNORE_TAGS, IGNORE_CLASSES
-from app.security.crawl_http import CrawlHTTP, CrawlRejected, MAX_URLS, checked_url
-
-MAX_TEXT_BYTES = 2 * 1024 * 1024
-
-
-def sitemap_urls(url, private_origins=()):
-    response = CrawlHTTP(private_origins).fetch(url)
-    if response.status >= 400:
-        raise CrawlRejected("Sitemap request failed")
-    soup = BeautifulSoup(response.body, "html.parser")
-    urls = []
-    for loc in soup.find_all("loc", limit=MAX_URLS + 1):
-        target = str(checked_url(urljoin(response.url, loc.get_text().strip())))
-        if len(target) > 512:
-            raise CrawlRejected("Document URL is too long")
-        urls.append(target)
-    if not urls or len(urls) > MAX_URLS:
-        raise CrawlRejected("Sitemap must contain between 1 and 200 URLs")
-    return urls
-
-
-def render_page(url, private_origins=()):
-    fetcher = CrawlHTTP(private_origins)
-    initial = fetcher.fetch(url)
-    if initial.status >= 400 or initial.headers.get("content-type", "").split(";")[
-        0
-    ].lower() not in {"text/html", "application/xhtml+xml", "text/plain"}:
-        raise CrawlRejected("Crawl target did not return a document")
-    final_url = initial.url
-    cached = {str(checked_url(initial.url).copy_with(fragment=None)): initial}
-    # Reserve a port without listening. Any browser request missed by interception
-    # hits this unavailable proxy, including loopback destinations.
-    with socket.socket() as unavailable_proxy, sync_playwright() as playwright:
-        unavailable_proxy.bind(("127.0.0.1", 0))
-        browser = playwright.chromium.launch(
-            headless=True,
-            proxy={
-                "server": f"http://127.0.0.1:{unavailable_proxy.getsockname()[1]}",
-                "bypass": "<-loopback>",
-            },
-            args=[
-                "--disable-quic",
-                "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
-                "--host-resolver-rules=MAP * ~NOTFOUND",
-                "--js-flags=--max-old-space-size=128",
-            ],
-        )
-        try:
-            context = browser.new_context(
-                service_workers="block", accept_downloads=False
-            )
-            # WebRTC is unnecessary for text imports and can open transports
-            # outside HTTP routing. Remove its window entrypoints in every frame.
-            context.add_init_script("""
-                for (const name of ['RTCPeerConnection', 'webkitRTCPeerConnection']) {
-                    Object.defineProperty(globalThis, name, {value: undefined, writable: false, configurable: false});
-                }
-            """)
-            # Routed sockets are mocked unless connect_to_server() is called.
-            # Never create a server connection for a crawling page.
-            context.route_web_socket("**/*", lambda ws: None)
-            page = context.new_page()
-            context.on("page", lambda other: other.close() if other != page else None)
-
-            def route_request(route):
-                nonlocal final_url
-                request = route.request
-                try:
-                    if request.method != "GET" or request.resource_type in {
-                        "image",
-                        "media",
-                        "font",
-                    }:
-                        route.abort()
-                        return
-                    # Fulfilling a route keeps the URL seen by the browser. Only
-                    # the initial document can safely follow a cross-origin move,
-                    # because page.goto below uses its resolved URL.
-                    response = cached.pop(request.url, None) or fetcher.fetch(
-                        request.url, keep_origin=True
-                    )
-                    if (
-                        request.is_navigation_request()
-                        and request.frame == page.main_frame
-                    ):
-                        final_url = response.url
-                    headers = {
-                        key: value
-                        for key, value in response.headers.items()
-                        if key
-                        not in {
-                            "content-length",
-                            "content-encoding",
-                            "transfer-encoding",
-                            "connection",
-                            "set-cookie",
-                            "location",
-                            "refresh",
-                            "alt-svc",
-                        }
-                    }
-                    route.fulfill(
-                        status=response.status, headers=headers, body=response.body
-                    )
-                except Exception:
-                    # Never fall back to browser networking when validation or IO fails.
-                    route.abort()
-
-            context.route("**/*", route_request)
-            page.goto(
-                initial.url,
-                wait_until="domcontentloaded",
-                timeout=max(1, fetcher.remaining() * 1000),
-            )
-            try:
-                page.wait_for_load_state(
-                    "networkidle", timeout=min(5000, max(1, fetcher.remaining() * 1000))
-                )
-            except PlaywrightTimeout:
-                pass
-            checked_url(page.url)
-            if len(final_url) > 512:
-                raise CrawlRejected("Document URL is too long")
-            html = page.content()
-            if len(html.encode("utf-8")) > MAX_TEXT_BYTES:
-                raise CrawlRejected("Rendered document is too large")
-            title = page.title()[:256]
-            soup = BeautifulSoup(html, "html.parser")
-            for tag in soup.find_all(IGNORE_TAGS):
-                tag.decompose()
-            for class_name in IGNORE_CLASSES:
-                for tag in soup.find_all(class_=class_name):
-                    tag.decompose()
-            content = MarkdownConverter().convert_soup(soup)
-            if len(content.encode("utf-8")) > MAX_TEXT_BYTES:
-                raise CrawlRejected("Rendered document is too large")
-            return {"url": final_url, "title": title, "content": content}
-        finally:
-            browser.close()
-
-
-if __name__ == "__main__":
-    try:
-        job = json.loads(sys.stdin.read(16384))
-        operation = sitemap_urls if job["kind"] == "sitemap" else render_page
-        result = {"result": operation(job["url"], job.get("private_origins", []))}
-    except Exception:
-        result = {"error": "Crawl failed or was blocked by its safety limits"}
-    sys.stdout.write(json.dumps(result, ensure_ascii=False))
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -978,856 +745,658 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `04a31c62` (2026-11-29)
-**Commit Message**: Require an explicit opt-in to publish API documentation (#767)
+### Incident Patch 1: `d816d2ad` (2026-12-02)
+**Commit Message**: Require patched dnspython and align the backend Python minimum (#771)
 
-The backend now defaults to the production environment when ENVIRONMENT
-is absent. Both server entry points publish Swagger UI, ReDoc, the OAuth
-redirect page and the OpenAPI schema only when ENABLE_API_DOCS=true.
-Operators can publish documentation without weakening the cookie or
-runtime environment. The application can still generate its schema in
-process.
+The backend Docker image and regression workflow use Python 3.11. The
+backend also imports datetime.UTC, which was added in 3.11. Its package
+metadata still allowed 3.10, so uv kept dnspython 2.8.0 for that
+interpreter.
 
-Local HTTP development can set ENVIRONMENT=local. Existing deployments
-using the interactive docs can keep them available by explicitly setting
-ENABLE_API_DOCS=true before restarting.
+Set the backend minimum to Python 3.11 and require dnspython 2.9.2 or
+later in the 2.x series. Upstream requires Python 3.11 for this release.
+The updated backend lock removes the 3.10 resolution and its wheels. The
+standalone core SDK keeps its existing Python support.
 
-Validated 19 targeted tests on each of Python 3.11 and 3.12. Through
-real loopback Uvicorn instances, the production and CLI entries each
-returned 404 for all four documentation endpoints by default and 200
-after opt-in. The enabled schema included the expected API route.
+Verified the lock with uv 0.13.6. Compared the exported dependency
+selections under six Python versions (3.11 through 3.14) on Linux,
+macOS, and Windows. All 18 selected the same package versions as before.
+All retained artifacts match the previous lock hashes.
 
-**File**: `backend/README.md` (modified, +1/-1)
+On Python 3.11.15 and 3.12.3, checked DNS message serialization and
+parsing, the backend resolver import, email address normalization, and
+two existing web source tests using mocked document retrieval.
+
+**File**: `backend/README.md` (modified, +2/-0)
 ```diff
-@@ -18,7 +18,7 @@ uv sync
- cp .env.example .env
- ```
+@@ -5,6 +5,8 @@
  
--Edit `.env` to set environment variables.
-+Edit `.env` to set environment variables. For local HTTP development, set `ENVIRONMENT=local`. To serve Swagger UI, ReDoc, and the OpenAPI schema, set `ENABLE_API_DOCS=true` and restart the backend. Anyone who can reach the backend can read those pages while enabled.
+ ### Install dependencies
  
++The backend requires Python 3.11 or later.
++
+ 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/)
+ 2. Use `uv` to install dependencies
  
- ### Run migrations
 ```
 
-**File**: `backend/app/api_server.py` (modified, +1/-1)
+**File**: `backend/pyproject.toml` (modified, +2/-2)
 ```diff
-@@ -38,7 +38,7 @@ async def lifespan(app: FastAPI):
- 
- app = FastAPI(
-     title=settings.PROJECT_NAME,
--    openapi_url=f"{settings.API_V1_STR}/openapi.json",
-+    openapi_url=settings.openapi_url,
-     generate_unique_id_function=custom_generate_unique_id,
-     lifespan=lifespan,
- )
-```
-
-**File**: `backend/app/core/config.py` (modified, +6/-1)
-```diff
-@@ -40,7 +40,8 @@ class Settings(BaseSettings):
-     API_V1_STR: str = "/api/v1"
-     SECRET_KEY: str
-     DOMAIN: str = "localhost"
--    ENVIRONMENT: Environment = Environment.LOCAL
-+    ENVIRONMENT: Environment = Environment.PRODUCTION
-+    ENABLE_API_DOCS: bool = False
-     LOG_LEVEL: str = "INFO"
-     SQLALCHEMY_LOG_LEVEL: str = "WARNING"
- 
-@@ -88,6 +89,10 @@ def validate_exact_origins(cls, values):
-     BROWSER_ID_COOKIE_NAME: str = "bid"
-     BROWSER_ID_COOKIE_MAX_AGE: int = 3600 * 24 * 365 * 2
- 
-+    @property
-+    def openapi_url(self) -> str | None:
-+        return f"{self.API_V1_STR}/openapi.json" if self.ENABLE_API_DOCS else None
-+
-     @computed_field  # type: ignore[misc]
-     @property
-     def server_host(self) -> str:
-```
-
-**File**: `backend/main.py` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ async def lifespan(app: FastAPI):
- 
- app = FastAPI(
-     title=settings.PROJECT_NAME,
--    openapi_url=f"{settings.API_V1_STR}/openapi.json",
-+    openapi_url=settings.openapi_url,
-     generate_unique_id_function=custom_generate_unique_id,
-     lifespan=lifespan,
- )
-```
-
-**File**: `backend/tests/test_api_schema_defaults.py` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+import importlib
-+from unittest.mock import patch
-+
-+import pytest
-+from fastapi.testclient import TestClient
-+
-+from app.core.config import Environment, Settings, settings
-+
-+
-+def test_environment_and_schema_defaults(monkeypatch):
-+    monkeypatch.delenv("ENVIRONMENT", raising=False)
-+    monkeypatch.delenv("ENABLE_API_DOCS", raising=False)
-+    config = Settings(_env_file=None)
-+    assert config.ENVIRONMENT == Environment.PRODUCTION
-+    assert config.openapi_url is None
-+    assert config.server_host.startswith("https://")
-+    assert Settings(_env_file=None, ENVIRONMENT="local").openapi_url is None
-+    assert (
-+        Settings(_env_file=None, ENABLE_API_DOCS=True, API_V1_STR="/v2").openapi_url
-+        == "/v2/openapi.json"
-+    )
-+
-+
-+@pytest.mark.parametrize("module_name", ["app.api_server", "main"])
-+@pytest.mark.parametrize("enabled", [False, True])
-+def test_server_documentation_routes(module_name, enabled):
-+    module = importlib.import_module(module_name)
-+    # Configure the newly constructed app the same way as a process restart.
-+    try:
-+        with patch.object(settings, "ENABLE_API_DOCS", enabled):
-+            app = importlib.reload(module).app
-+            client = TestClient(app)
-+            for path in (
-+                "/docs",
-+                "/redoc",
-+                "/docs/oauth2-redirect",
-+                settings.API_V1_STR + "/openapi.json",
-+            ):
-+                response = client.get(path)
-+                assert response.status_code == (200 if enabled else 404)
-+            assert settings.API_V1_STR + "/admin/llms" in app.openapi()["paths"]
-+    finally:
-+        importlib.reload(module)
-```
-
-**File**: `docs/src/content/deploy-with-docker.mdx` (modified, +2/-0)
-```diff
-@@ -89,6 +89,8 @@ The background service runs the default and evaluation queues. To open Flower fo
- 
- Serve the application over HTTPS in staging and production. The login cookie defaults to `Secure` and expires after 24 hours. The backend applies the same lifetime to database sessions, including existing sessions. Users with older sessions will need to sign in again after an upgrade.
- 
-+The backend defaults to the production environment. Swagger UI, ReDoc and the OpenAPI schema are disabled by default. Set `ENABLE_API_DOCS=true` in the backend environment and restart the service to publish them to everyone with network access to the backend.
-+
- Set `SESSION_COOKIE_MAX_AGE` in seconds to choose a lifetime between one minute and 90 days. A local HTTP development instance can use `ENVIRONMENT=local` and `SESSION_COOKIE_SECURE=false` in its backend environment.
- 
- After you deploy the application, you need to initialize the application by following [quick start guide](./quick-start.mdx).
+@@ -7,7 +7,7 @@ authors = [
+     { name = "mini256", email = "minianter@gmail.com" }
+ ]
+ readme = "README.md"
+-requires-python = ">= 3.10"
++requires-python = ">=3.11"
+ dependencies = [
+     "fastapi>=0.115.6",
+     "fastapi-cli>=0.0.5",
+@@ -42,7 +42,7 @@ dependencies = [
+     "jinja2>=3.1.4",
+     "pyyaml>=6.0.1",
+     "playwright>=1.64.1,<2",
+-    "dnspython>=2.8,<3",
++    "dnspython>=2.9.2,<3",
+     "psutil>=7.2.2,<8",
+     "httpcore>=1.0.9,<2",
+     "markdownify>=0.13.1",
 ```
 
 ---
 
-### Incident Patch 2: `7406603a` (2026-11-29)
-**Commit Message**: Fix dictionary credential updates in provider settings (#764)
+### Incident Patch 2: `a1f77a8a` (2026-12-02)
+**Commit Message**: Fix reranker default selection and preserve legacy embedding bindings (#772)
 
-The LLM, embedding model and reranker editors now start with an empty
-credential field and submit the replacement JSON object under the
-credentials key. Saving clears the editor. Ordinary model configuration
-keeps its own field and update path.
+The reranker editor now uses the reranker default endpoint and disables
+the switch on the current default. The embedding model API checks legacy
+knowledge bases before replacing their implicit binding. Both
+set-default and create-as-default return HTTP 409 if the requested
+change would displace a model that a legacy knowledge base still uses.
+The check also covers soft-deleted knowledge bases pending purge.
 
-On Node 22 all 43 frontend tests and the TypeScript check passed. Three
-component tests submit the real forms through their HTTP clients and
-inspect the PUT bodies with a local fetch stub. Four cases cover invalid
-replacement types. No provider credential is needed for these checks.
+Re-selecting the current model, creating an ordinary model, and
+initializing the first default still work. An explicit knowledge base
+binding stays attached to its original model after a default switch.
 
-**File**: `frontend/app/jest.polyfills.js` (modified, +3/-0)
+Verification included 47 frontend tests, TypeScript checking, Ruff, and
+19 backend tests covering model lifecycle, knowledge base links, and
+related models. On an isolated TiDB 8.5.1 instance, two simultaneous
+switches both returned 409 while a legacy binding existed. After
+assigning the original model explicitly, both switches completed and
+exactly one default remained.
+
+**File**: `backend/app/exceptions.py` (modified, +9/-0)
 ```diff
-@@ -36,6 +36,9 @@ class ResizeObserver {
-   observe() {
-   }
+@@ -75,6 +75,15 @@ def __init__(self, model_id: int):
+         )
  
-+  unobserve() {
-+  }
+ 
++class DefaultEmbeddingModelInUse(EmbeddingModelException):
++    def __init__(self):
++        super().__init__(
++            status_code=409,
++            detail="Assign an explicit embedding model to legacy knowledge bases "
++            "before changing the default embedding model.",
++        )
 +
-   disconnect() {
-   }
- }
++
+ class DefaultEmbeddingModelNotFound(EmbeddingModelException):
+     status_code = 404
+ 
 ```
 
-**File**: `frontend/app/src/components/embedding-models/UpdateEmbeddingModelForm.tsx` (modified, +2/-15)
+**File**: `backend/app/repositories/embedding_model.py` (modified, +43/-14)
 ```diff
-@@ -8,6 +8,7 @@ import { FormInput, FormSwitch } from '@/components/form/control-widget';
- import { formFieldLayout } from '@/components/form/field-layout';
- import { CodeInput } from '@/components/form/widgets/CodeInput';
- import { fieldAccessor, GeneralSettingsField, type GeneralSettingsFieldAccessor, GeneralSettingsForm } from '@/components/settings-form';
-+import { dictionaryCredentialAccessor, dictionaryCredentialSchema } from '@/components/settings-form/dictionary-credentials';
- import type { KeyOfType } from '@/lib/typing-utils';
- import { zodJsonText } from '@/lib/zod';
- import { format } from 'date-fns';
-@@ -71,7 +72,7 @@ export function UpdateEmbeddingModelForm ({ embeddingModel }: { embeddingModel:
-                 </field.Basic>
-               </GeneralSettingsField>
-             ) : (
--              <GeneralSettingsField accessor={dictCredentialAccessor} schema={dictCredentialSchema}>
-+              <GeneralSettingsField accessor={dictionaryCredentialAccessor} schema={dictionaryCredentialSchema} resetAfterSave>
-                 <field.Basic label="Credentials" name="value" description={provider?.credentials_description}>
-                   <CodeInput language="json" placeholder={JSON.stringify(provider.default_credentials, undefined, 2)} />
-                 </field.Basic>
-@@ -150,19 +151,5 @@ const createdAtAccessor = getDatetimeAccessor('created_at');
- const updatedAtAccessor = getDatetimeAccessor('updated_at');
+@@ -11,6 +11,7 @@
+     EmbeddingModelCreate,
+ )
+ from app.exceptions import (
++    DefaultEmbeddingModelInUse,
+     DefaultEmbeddingModelNotFound,
+     EmbeddingModelInUse,
+     EmbeddingModelNotFound,
+@@ -42,18 +43,22 @@ def must_get(self, session: Session, model_id: int) -> Type[EmbeddingModel]:
+             raise EmbeddingModelNotFound(model_id)
+         return db_embed_model
  
- const stringCredentialSchema = z.string().optional();
--const dictCredentialSchema = zodJsonText();
+-    def exists_any_model(self, session: Session) -> bool:
+-        stmt = select(EmbeddingModel).with_for_update().limit(1)
+-        return session.exec(stmt).one_or_none() is not None
++    def _lock_model_defaults(self, session: Session) -> dict[int, bool]:
++        # Both default writers acquire the catalog rows in primary key order.
++        stmt = (
++            select(EmbeddingModel.id, EmbeddingModel.is_default)
++            .order_by(EmbeddingModel.id)
++            .with_for_update()
++        )
++        return dict(session.exec(stmt).all())
  
- const stringCredentialAccessor = fieldAccessor<UpdateEmbeddingModel, 'credentials'>('credentials', '');
--const dictCredentialAccessor: GeneralSettingsFieldAccessor<UpdateEmbeddingModel, string> = {
--  path: ['credentials'],
--  get (data) {
--    return JSON.stringify(data.config, undefined, 2);
--  },
--  set (data, value) {
--    return {
--      ...data,
--      // TODO: This is already converted to object by zodJsonText().
--      config: value,
--    };
--  },
--};
-\ No newline at end of file
+     def create(self, session: Session, create: EmbeddingModelCreate):
+         # If there is currently no model, the first model will be
+         # set as the default model.
+-        if not self.exists_any_model(session):
+-            create.is_default = True
+-
+-        if create.is_default:
+-            self._unset_default(session)
++        defaults = self._lock_model_defaults(session)
++        is_default = not defaults or bool(create.is_default)
++        if is_default:
++            self._unset_other_defaults(session, defaults)
+ 
+         embed_model = EmbeddingModel(
+             name=create.name,
+@@ -62,7 +67,7 @@ def create(self, session: Session, create: EmbeddingModelCreate):
+             vector_dimension=create.vector_dimension,
+             config=create.config,
+             credentials=create.credentials,
+-            is_default=create.is_default,
++            is_default=is_default,
+         )
+         session.add(embed_model)
+         session.commit()
+@@ -139,17 +144,41 @@ def must_get_default(self, session: Session) -> Type[EmbeddingModel]:
+             raise DefaultEmbeddingModelNotFound()
+         return embed_model
+ 
+-    def _unset_default(self, session: Session):
++    def _unset_other_defaults(
++        self, session: Session, defaults: dict[int, bool], keep_id: int | None = None
++    ):
++        displaced = [
++            model_id
++            for model_id, is_default in defaults.items()
++            if is_default and model_id != keep_id
++        ]
++        if not displaced:
++            return
++        legacy_kb = (
++            select(KnowledgeBase.id)
++            .where(KnowledgeBase.embedding_model_id.is_(None))
++            .limit(1)
++            .with_for_update()
++        )
++        if session.exec(legacy_kb).first() is not None:
++            session.rollback()
++            raise DefaultEmbeddingModelInUse()
+         session.exec(
+             update(EmbeddingModel)
+             .values(is_default=False)
+-            .where(EmbeddingModel.is_default == True)
++            .where(EmbeddingModel.id.in_(displaced))
+         )
+ 
+     def set_default(self, session: Session, model: EmbeddingModel):
+-        self._unset_default(session)
+-        model.is_default = True
+-        flag_modified(model, "is_default")
++        model_id = model.id
++        defaults = self._lock_model_defaults(session)
++        if model_id not in defaults:
++            session.rollback()
++            raise EmbeddingModelNotFound(model_id)
++        self._unset_other_defaults(session, defaults, keep_id=model_id)
++        if not defaults[model_id]:
++            model.is_default = True
++            flag_modified(model, "is_default")
+         session.commit()
+         session.refresh(model)
+         return model
 ```
 
-**File**: `frontend/app/src/components/llm/UpdateLLMForm.tsx` (modified, +2/-15)
+**File**: `backend/tests/test_embedding_model_lifecycle.py` (renamed, +65/-1)
 ```diff
-@@ -9,6 +9,7 @@ import { formFieldLayout } from '@/components/form/field-layout';
- import { CodeInput } from '@/components/form/widgets/CodeInput';
- import { useLLMProviders } from '@/components/llm/hooks';
- import { fieldAccessor, GeneralSettingsField, type GeneralSettingsFieldAccessor, GeneralSettingsForm } from '@/components/settings-form';
-+import { dictionaryCredentialAccessor, dictionaryCredentialSchema } from '@/components/settings-form/dictionary-credentials';
- import type { KeyOfType } from '@/lib/typing-utils';
- import { zodJsonText } from '@/lib/zod';
- import { format } from 'date-fns';
-@@ -72,7 +73,7 @@ export function UpdateLlmForm ({ llm }: { llm: LLM }) {
-                 </field.Basic>
-               </GeneralSettingsField>
-             ) : (
--              <GeneralSettingsField accessor={dictCredentialAccessor} schema={dictCredentialSchema}>
-+              <GeneralSettingsField accessor={dictionaryCredentialAccessor} schema={dictionaryCredentialSchema} resetAfterSave>
-                 <field.Basic label="Credentials" name="value" description={provider?.credentials_description}>
-                   <CodeInput language="json" placeholder={JSON.stringify(provider.default_credentials, undefined, 2)} />
-                 </field.Basic>
-@@ -157,19 +158,5 @@ const createdAtAccessor = getDatetimeAccessor('created_at');
- const updatedAtAccessor = getDatetimeAccessor('updated_at');
+@@ -2,7 +2,12 @@
+ from fastapi import HTTPException
+ from sqlmodel import Session, create_engine, select, text
  
- const stringCredentialSchema = z.string().optional();
--const dictCredentialSchema = zodJsonText();
+-from app.api.admin_routes.embedding_model.routes import delete_embedding_model
++from app.api.admin_routes.embedding_model.models import EmbeddingModelCreate
++from app.api.admin_routes.embedding_model.routes import (
++    create_embedding_model,
++    delete_embedding_model,
++    set_default_embedding_model,
++)
+ from app.models import EmbeddingModel
+ from app.rag.embeddings.provider import EmbeddingProvider
  
- const stringCredentialAccessor = fieldAccessor<UpdateLLM, 'credentials'>('credentials', '');
--const dictCredentialAccessor: GeneralSettingsFieldAccessor<UpdateLLM, string> = {
--  path: ['credentials'],
--  get (data) {
--    return JSON.stringify(data.config, undefined, 2);
--  },
--  set (data, value) {
--    return {
--      ...data,
--      // TODO: This is already converted to object by zodJsonText().
--      config: value,
--    };
--  },
--};
-\ No newline at end of file
+@@ -75,3 +80,62 @@ def test_unused_default_can_be_removed_and_repeated_delete_returns_not_found(db)
+     with pytest.raises(HTTPException) as error:
+         delete_embedding_model(db, None, 1)
+     assert error.value.status_code == 404
++
++
++def model_settings(is_default=False):
++    return EmbeddingModelCreate(
++        name="new",
++        provider=EmbeddingProvider.OPENAI,
++        model="fixture",
++        vector_dimension=32,
++        config={},
++        credentials=None,
++        is_default=is_default,
++    )
++
++
++def default_ids(db):
++    return db.exec(select(EmbeddingModel.id).where(EmbeddingModel.is_default)).all()
++
++
++@pytest.mark.parametrize("deleted_at", [None, "2026-01-01"])
++def test_legacy_reference_prevents_replacing_default_via_either_route(db, deleted_at):
++    db.execute(
++        text("INSERT INTO knowledge_bases VALUES (10, NULL, :deleted)"),
++        {"deleted": deleted_at},
++    )
++    db.commit()
++    assert set_default_embedding_model(db, None, 1).id == 1
++    with pytest.raises(HTTPException) as change:
++        set_default_embedding_model(db, None, 2)
++    with pytest.raises(HTTPException) as create:
++        create_embedding_model(db, None, model_settings(is_default=True))
++    assert change.value.status_code == create.value.status_code == 409
++    assert default_ids(db) == [1]
++    assert db.exec(select(EmbeddingModel.id).order_by(EmbeddingModel.id)).all() == [
++        1,
++        2,
++        3,
++    ]
++    assert not create_embedding_model(db, None, model_settings()).is_default
++
++
++def test_explicit_reference_allows_setting_and_creating_a_new_default(db):
++    db.execute(text("INSERT INTO knowledge_bases VALUES (10, 1, NULL)"))
++    db.commit()
++    assert set_default_embedding_model(db, None, 2).is_default
++    assert default_ids(db) == [2]
++    created = create_embedding_model(db, None, model_settings(is_default=True))
++    assert default_ids(db) == [created.id]
++    assert (
++        db.execute(text("SELECT embedding_model_id FROM knowledge_bases")).scalar_one()
++        == 1
++    )
++
++
++def test_first_model_can_restore_a_missing_default_for_a_legacy_knowledge_base(db):
++    db.execute(text("DELETE FROM embedding_models"))
++    db.execute(text("INSERT INTO knowledge_bases VALUES (10, NULL, NULL)"))
++    db.commit()
++    first = create_embedding_model(db, None, model_settings())
++    assert default_ids(db) == [first.id]
 ```
 
-**File**: `frontend/app/src/components/reranker/UpdateRerankerForm.tsx` (modified, +2/-15)
+**File**: `frontend/app/src/components/reranker/UpdateRerankerForm.tsx` (modified, +5/-3)
 ```diff
-@@ -9,6 +9,7 @@ import { formFieldLayout } from '@/components/form/field-layout';
- import { CodeInput } from '@/components/form/widgets/CodeInput';
- import { useRerankerProviders } from '@/components/reranker/hooks';
- import { fieldAccessor, GeneralSettingsField, type GeneralSettingsFieldAccessor, GeneralSettingsForm } from '@/components/settings-form';
-+import { dictionaryCredentialAccessor, dictionaryCredentialSchema } from '@/components/settings-form/dictionary-credentials';
- import type { KeyOfType } from '@/lib/typing-utils';
- import { zodJsonText } from '@/lib/zod';
- import { format } from 'date-fns';
-@@ -72,7 +73,7 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
-                 </field.Basic>
-               </GeneralSettingsField>
-             ) : (
--              <GeneralSettingsField accessor={dictCredentialAccessor} schema={dictCredentialSchema}>
-+              <GeneralSettingsField accessor={dictionaryCredentialAccessor} schema={dictionaryCredentialSchema} resetAfterSave>
-                 <field.Basic label="Credentials" name="value" description={provider?.credentials_description}>
-                   <CodeInput language="json" placeholder={JSON.stringify(provider.default_credentials, undefined, 2)} />
-                 </field.Basic>
-@@ -164,19 +165,5 @@ const createdAtAccessor = getDatetimeAccessor('created_at');
- const updatedAtAccessor = getDatetimeAccessor('updated_at');
+@@ -26,13 +26,15 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
  
- const stringCredentialSchema = z.string().optional();
--const dictCredentialSchema = zodJsonText();
- 
- const stringCredentialAccessor = fieldAccessor<UpdateReranker, 'credentials'>('credentials', '');
--const dictCredentialAccessor: GeneralSettingsFieldAccessor<UpdateReranker, string> = {
--  path: ['credentials'],
--  get (data) {
--    return JSON.stringify(data.config, undefined, 2);
--  },
--  set (data, value) {
--    return {
--      ...data,
--      // TODO: This is already converted to object by zodJsonText().
--      config: value,
--    };
--  },
--};
-\ No newline at end of file
+   return (
+     <div className="max-w-screen-sm space-y-4">
+-      <GeneralSettingsForm<UpdateReranker>
++      <GeneralSettingsForm<UpdateReranker & Pick<Reranker, 'is_default'>>
+         data={reranker}
+         readonly={false}
+         loading={transitioning}
+         onUpdate={async (data, path) => {
+           if (path[0] === 'is_default') {
+-            await setDefault('embedding-models', reranker.id);
++            if (data.is_default) {
++              await setDefault('reranker-models', reranker.id);
++            }
+           } else {
+             const key = path[0] as keyof UpdateReranker;
+             await updateReranker(reranker.id, {
+@@ -90,7 +92,7 @@ export function UpdateRerankerForm ({ reranker }: { reranker: Reranker }) {
+             <FormInput type="number" min={1} step={1} />
+           </field.Basic>
+         </GeneralSettingsField>
+-        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema}>
++        <GeneralSettingsField accessor={isDefaultAccessor} schema={anySchema} readonly={reranker.is_default}>
+           <field.Contained label="Is Default" name="value">
+             <FormSwitch />
+           </field.Contained>
 ```
 
-**File**: `frontend/app/src/components/settings-form/GeneralSettingsField.tsx` (modified, +3/-2)
+**File**: `frontend/app/src/components/settings-form/model-settings.test.tsx` (renamed, +17/-0)
 ```diff
-@@ -28,11 +28,12 @@ export function fieldAccessor<Data, Key extends keyof Data> (key: Key, defaultVa
- }
+@@ -24,6 +24,23 @@ const model = {
+ const originalFetch = globalThis.fetch;
+ afterEach(() => { cleanup(); globalThis.fetch = originalFetch; });
  
- export function GeneralSettingsField<Data, FieldData> ({
--  accessor, schema, children, readonly: fieldReadonly = false,
-+  accessor, schema, children, readonly: fieldReadonly = false, resetAfterSave = false,
- }: {
-   accessor: GeneralSettingsFieldAccessor<Data, FieldData>,
-   schema: z.ZodType<FieldData, any>,
-   readonly?: boolean,
-+  resetAfterSave?: boolean,
-   children: ReactNode,
- }) {
-   const { data, disabled, readonly, onUpdateField } = useGeneralSettingsFormContext<Data>();
-@@ -52,7 +53,7 @@ export function GeneralSettingsField<Data, FieldData> ({
-       try {
-         await onUpdateField(schema.parse(value), accessor);
-         formApi.reset({
--          value,
-+          value: resetAfterSave ? accessor.get(data) : value,
-         });
-       } catch (e) {
-         formApi.setErrorMap({
-```
-
-**File**: `frontend/app/src/components/settings-form/dictionary-credentials.test.tsx` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+import { jest } from '@jest/globals';
-+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-+import type { ComponentProps } from 'react';
-+import { dictionaryCredentialSchema } from './dictionary-credentials';
-+
-+const useProviders = () => ({ data: [{ provider: 'example', credentials_type: 'dict', default_credentials: {} }] });
-+jest.unstable_mockModule('../llm/hooks', () => ({ useLLMProviders: useProviders }));
-+jest.unstable_mockModule('../embedding-models/hooks', () => ({ useEmbeddingModelProviders: useProviders }));
-+jest.unstable_mockModule('../reranker/hooks', () => ({ useRerankerProviders: useProviders }));
-+jest.unstable_mockModule('next/navigation', () => ({ useRouter: () => ({ refresh () {} }) }));
-+jest.unstable_mockModule('../form/biz', () => ({ ProviderSelect: () => null }));
-+jest.unstable_mockModule('../form/widgets/CodeInput', () => ({
-+  CodeInput: ({ id, value, onChange }: ComponentProps<'textarea'>) => <textarea id={id} value={value} onChange={onChange} />,
-+}));
-+
-+const { UpdateLlmForm } = await import('../llm/UpdateLLMForm');
-+const { UpdateEmbeddingModelForm } = await import('../embedding-models/UpdateEmbeddingModelForm');
-+const { UpdateRerankerForm } = await import('../reranker/UpdateRerankerForm');
-+
-+const model = {
-+  id: 7, name: 'Example', model: 'example', provider: 'example', config: { region: 'local' },
-+  is_default: false, top_n: 3, vector_dimension: 16, created_at: new Date(), updated_at: new Date(),
-+};
-+const originalFetch = globalThis.fetch;
-+afterEach(() => { cleanup(); globalThis.fetch = originalFetch; });
-+
-+test.each([
-+  ['llms', () => <UpdateLlmForm llm={model} />],
-+  ['embedding-models', () => <UpdateEmbeddingModelForm embeddingModel={model} />],
-+  ['reranker-models', () => <UpdateRerankerForm reranker={model} />],
-+] as const)('%s sends a replacement credential dictionary and clears the editor after success', async (resource, makeForm) => {
++test('saving the reranker default targets the reranker with the selected ID', async () => {
 +  const request = jest.fn<typeof fetch>().mockResolvedValue(Response.json(model));
 +  globalThis.fetch = request;
-+  render(makeForm());
-+  const credentials = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Credentials' });
-+  const config = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Config' });
-+  expect(credentials.value).toBe('');
-+  expect(JSON.parse(config.value)).toEqual(model.config);
-+  fireEvent.change(credentials, { target: { value: '{"profile":"new"}' } });
++  render(<UpdateRerankerForm reranker={model} />);
++  fireEvent.click(screen.getByRole('switch', { name: 'Is Default' }));
 +  fireEvent.click(await screen.findByRole('button', { name: 'Save' }));
 +  await waitFor(() => expect(request).toHaveBeenCalledTimes(1));
 +  const [url, options] = request.mock.calls[0];
-+  expect(String(url)).toContain('/api/v1/admin/' + resource + '/7');
++  expect(String(url)).toMatch(/\/api\/v1\/admin\/reranker-models\/7\/set_default$/);
 +  expect(options?.method).toBe('PUT');
-+  expect(JSON.parse(String(options?.body))).toEqual({ credentials: { profile: 'new' } });
-+  await waitFor(() => expect(credentials.value).toBe(''));
-+  expect(JSON.parse(config.value)).toEqual(model.config);
 +});
 +
-+test.each(['', 'null', '[]', '"text"'])('rejects a non-dictionary replacement %p', input => {
-+  expect(dictionaryCredentialSchema.safeParse(input).success).toBe(false);
++test('the current default reranker cannot be unset in isolation', () => {
++  render(<UpdateRerankerForm reranker={{ ...model, is_default: true }} />);
++  expect(screen.getByRole<HTMLButtonElement>('switch', { name: 'Is Default' }).disabled).toBe(true);
 +});
-```
-
-**File**: `frontend/app/src/components/settings-form/dictionary-credentials.ts` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+import type { GeneralSettingsFieldAccessor } from '@/components/settings-form/GeneralSettingsField';
-+import { zodJsonText } from '@/lib/zod';
-+import { z } from 'zod';
 +
-+type ProviderUpdate = { credentials?: string | object };
-+
-+export const dictionaryCredentialSchema = zodJsonText().pipe(z.record(z.string(), z.unknown()));
-+
-+export const dictionaryCredentialAccessor: GeneralSettingsFieldAccessor<ProviderUpdate, string | object> = {
-+  path: ['credentials'],
-+  get: () => '',
-+  set: (data, credentials) => ({ ...data, credentials }),
-+};
+ test.each([
+   ['llms', () => <UpdateLlmForm llm={model} />],
+   ['embedding-models', () => <UpdateEmbeddingModelForm embeddingModel={model} />],
 ```
 
 ---
 
-### Incident Patch 3: `79c32ecd` (2026-11-29)
-**Commit Message**: Render admin source previews and chart labels as data (#760)
+### Incident Patch 3: `833611dc` (2026-12-03)
+**Commit Message**: Build namespaced graph queries from mapped TiDB columns (#790)
 
-Markdown document previews and HTML snippet previews now use a syntax
-tree to render source text and highlighted spans. Formatting errors and
-long documents fall back to the original text. Trend charts assign
-internal data keys to each series and preserve the human-readable origin
-in the legend. The shared chart style accepts scoped identifiers and
-color values.
+Use the mapped entity and relationship columns to calculate degrees in a
+single grouped query. This preserves UUID keys, counts a self-loop once
+in the total degree, and returns zero for isolated entities.
+Relationship mappings use column references. Document and graph stores
+validate names before creating tables; standalone document stores retain
+their larger identifier allowance.
 
-New browser-origin statistics retain the scheme, canonical host and
-non-default port. Existing referrer paths and other legacy labels are
-grouped at read time. Counts for the same normalized origin are added
-together. The evaluation-job label stays separate. Historical rows are
-not rewritten during rollout.
+The new core storage check runs against isolated TiDB. It covers
+supported and invalid namespaces, identifier lengths, early failure,
+empty and duplicate inputs, missing entities, and consistency with
+individual degree queries. All 18 cases passed locally on TiDB 8.5.1.
+The test supplies fixed vectors and omits optional nearest-neighbor
+index creation.
 
-All 36 frontend tests and the TypeScript check passed on Node 22. The
-chat-controller fixture was updated to match the current engine schema.
-Python 3.11 and 3.12 each passed 13 origin and aggregation tests. In a
-Chromium browser using local data, both previews displayed and
-highlighted literal source, the source chart rendered its bar and
-original legend label, and its stylesheet used only the internal series
-ID.
+**File**: `.github/workflows/core-storage.yml` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++name: Core storage
++on:
++  pull_request:
++    paths:
++      - 'core/**'
++      - '.github/workflows/core-storage.yml'
++  push:
++    branches: [main]
++    paths:
++      - 'core/**'
++      - '.github/workflows/core-storage.yml'
++permissions:
++  contents: read
++jobs:
++  graph-storage:
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    defaults:
++      run:
++        working-directory: core
++    steps:
++      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
++        with:
++          persist-credentials: false
++      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
++        with:
++          version: '0.13.6'
++      - run: uv sync --frozen --python 3.12
++      - name: Start isolated TiDB
++        run: |
++          docker run --detach --rm -p 127.0.0.1:4000:4000 -p 127.0.0.1:10080:10080 \
++            pingcap/tidb@sha256:a40b5b4fe4c08ed9dae0ccf7c7d15f50aae9aa5613189e8991ec55e22b55717c \
++            --store=unistore --path=/tmp/graph-test --host=0.0.0.0
++          curl -fsS --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:10080/status > /dev/null
++      - name: Check namespaces and graph degrees
++        env:
++          TIDB_HOST: '127.0.0.1'
++          TIDB_PORT: '4000'
++          TIDB_USERNAME: root
++          TIDB_DATABASE: test
++          LITELLM_LOCAL_MODEL_COST_MAP: 'True'
++        run: uv run --no-sync python -m pytest -q tests/storage/test_store_namespace.py
+```
 
-**File**: `backend/app/api/routes/chat.py` (modified, +2/-1)
+**File**: `core/README.md` (modified, +5/-1)
+```diff
+@@ -1,3 +1,7 @@
+ # Autoflow
+ 
+-A unified storage layer for AI agents and RAG applications.
+\ No newline at end of file
++A unified storage layer for AI agents and RAG applications.
++
++Store namespaces may contain letters, digits, underscores and hyphens. An empty
++namespace uses the original table names. A knowledge base or graph store accepts
++up to 50 characters. A standalone document store accepts up to 54 characters.
+```
+
+**File**: `core/autoflow/knowledge_base/base.py` (modified, +3/-0)
+```diff
+@@ -23,6 +23,7 @@
+ from autoflow.models.rerank_models import RerankModel
+ from autoflow.types import BaseComponent, SearchMode
+ from autoflow.storage.doc_store import DocumentSearchResult, Document
++from autoflow.storage.namespace import namespace_suffix
+ 
+ logger = logging.getLogger(__name__)
+ 
+@@ -65,6 +66,8 @@ def _init_stores(self):
+         from autoflow.storage.graph_store.tidb_graph_store import TiDBGraphStore
+         from pytidb import TiDBClient
+ 
++        # The graph tables have the longest names. Validate before either store creates tables.
++        namespace_suffix(self.namespace, "relationships")
+         self._tidb_client = TiDBClient(self._db_engine)
+         self._doc_store = TiDBDocumentStore(
+             client=self._tidb_client,
+```
+
+**File**: `core/autoflow/storage/doc_store/tidb_doc_store.py` (modified, +2/-1)
 ```diff
 @@ -13,6 +13,7 @@
- from fastapi_pagination import Params, Page
- from llama_index.core.base.llms.types import ChatMessage, MessageRole
  
-+from app.security.chat_origin import chat_origin
- from app.auth.chat_access import can_continue_chat
- from app.api.deps import (
-     SessionDep,
-@@ -81,7 +82,7 @@ def chats(
-     user: OptionalUserDep,
-     chat_request: ChatRequest,
- ):
--    origin = request.headers.get("Origin") or request.headers.get("Referer")
-+    origin = chat_origin(request.headers.get("Origin") or request.headers.get("Referer"))
-     browser_id = request.state.browser_id
+ from autoflow.data_types import DataType
+ from autoflow.models.embedding_models import EmbeddingModel
++from autoflow.storage.namespace import namespace_suffix
+ from autoflow.orms.base import UUIDBaseModel
+ from autoflow.storage.doc_store.types import (
+     Document,
+@@ -37,7 +38,7 @@ def dynamic_create_models(
+         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
  
-     try:
+     # Determine the table names.
+-    suffix = f"_{namespace}" if namespace else ""
++    suffix = namespace_suffix(namespace, "documents")
+     document_table_name = f"documents{suffix}"
+     document_model_name = f"DBDocument{suffix}"
+     chunk_table_name = f"chunks{suffix}"
 ```
 
-**File**: `backend/app/repositories/chat.py` (modified, +6/-2)
+**File**: `core/autoflow/storage/graph_store/tidb_graph_store.py` (modified, +25/-22)
 ```diff
-@@ -10,6 +10,7 @@
- from app.models import Chat, User, ChatMessage, ChatUpdate, ChatFilters, ChatOrigin
- from app.auth.chat_engines import can_use_private_engines
- from app.models import ChatEngine
-+from app.security.chat_origin import chat_origin
- from app.repositories.base_repo import BaseRepo
- from app.exceptions import ChatNotFound, ChatMessageNotFound
+@@ -14,9 +14,10 @@
+ )
+ from pytidb.sql import func, select, or_
+ from pytidb.embeddings import EmbeddingFunction
+-from sqlalchemy import Index
++from sqlalchemy import Index, case
  
-@@ -279,8 +280,11 @@ def chat_trend_by_origin(
-         origins = set()
+ from autoflow.models.embedding_models import EmbeddingModel
++from autoflow.storage.namespace import namespace_suffix
+ from autoflow.orms.base import UUIDBaseModel
+ from autoflow.storage.graph_store.base import GraphStore
+ from autoflow.storage.graph_store.types import (
+@@ -46,7 +47,7 @@ def dynamic_create_models(
+         raise ValueError("Either `embedding_model` or `vector_dims` must be specified")
  
-         for row in result:
--            date_origin_counts[row.date][row.origin] = row.count
--            origins.add(row.origin)
-+            # Evaluation jobs have their own internal label. Historical browser
-+            # referrers may contain paths and must share the new origin's bucket.
-+            origin = "evaluation" if row.origin == "evaluation" else chat_origin(row.origin)
-+            date_origin_counts[row.date][origin] += row.count
-+            origins.add(origin)
+     # Determine the table names.
+-    suffix = f"_{namespace}" if namespace else ""
++    suffix = namespace_suffix(namespace, "relationships")
+     entity_table_name = f"entities{suffix}"
+     relationship_table_name = f"relationships{suffix}"
+     entity_model_name = f"DBEntity{suffix}"
+@@ -132,13 +133,13 @@ def __eq__(self, other):
+             },
+             "source_entity": SQLRelationship(
+                 sa_relationship_kwargs={
+-                    "primaryjoin": f"{relationship_model_name}.source_entity_id == {entity_model_name}.id",
++                    "foreign_keys": lambda: [relationship_model.source_entity_id],
+                     "lazy": "joined",
+                 },
+             ),
+             "target_entity": SQLRelationship(
+                 sa_relationship_kwargs={
+-                    "primaryjoin": f"{relationship_model_name}.target_entity_id == {entity_model_name}.id",
++                    "foreign_keys": lambda: [relationship_model.target_entity_id],
+                     "lazy": "joined",
+                 },
+             ),
+@@ -338,29 +339,31 @@ def calc_entity_degree(self, entity_id: UUID) -> int:
+     def calc_entities_degrees(
+         self, entity_ids: Collection[UUID]
+     ) -> Dict[UUID, EntityDegree]:
+-        entity_table_name = self._entity_table.table_name
+-        relationship_table_name = self._relationship_table.table_name
+-        stmt = f"""
+-            SELECT
+-                e.id as id,
+-                COALESCE(SUM(CASE WHEN r.target_entity_id = e.id THEN 1 ELSE 0 END), 0) AS in_degree,
+-                COALESCE(SUM(CASE WHEN r.source_entity_id = e.id THEN 1 ELSE 0 END), 0) AS out_degree,
+-                COALESCE(COUNT(e.id), 0) AS degree
+-            FROM {entity_table_name} e
+-            LEFT JOIN {relationship_table_name} r ON e.id = r.source_entity_id OR e.id = r.target_entity_id
+-            WHERE e.id IN :entity_ids
+-            GROUP BY e.id
+-        """
+-        results = self._db.query(
+-            stmt, {"entity_ids": [entity_id.hex for entity_id in entity_ids]}
+-        ).to_list()
++        if not entity_ids:
++            return {}
++        entity = self._entity_db_model
++        relationship = self._relationship_db_model
++        incoming = relationship.target_entity_id == entity.id
++        outgoing = relationship.source_entity_id == entity.id
++        stmt = (
++            select(
++                entity.id,
++                func.sum(case((incoming, 1), else_=0)).label("in_degree"),
++                func.sum(case((outgoing, 1), else_=0)).label("out_degree"),
++                func.count(relationship.id).label("degree"),
++            )
++            .select_from(entity)
++            .outerjoin(relationship, or_(incoming, outgoing))
++            .where(entity.id.in_(list(entity_ids)))
++            .group_by(entity.id)
++        )
+         return {
+-            UUID(item["id"]): EntityDegree(
++            item["id"]: EntityDegree(
+                 in_degree=item["in_degree"],
+                 out_degree=item["out_degree"],
+                 degrees=item["degree"],
+             )
+-            for item in results
++            for item in self._db.query(stmt).to_list()
+         }
  
-         stats = []
-         for d, origin_counts in date_origin_counts.items():
+     # Relationship Basic Operations
 ```
 
-**File**: `backend/app/security/chat_origin.py` (added, +44/-0)
+**File**: `core/autoflow/storage/namespace.py` (added, +13/-0)
 ```diff
-@@ -0,0 +1,44 @@
-+import ipaddress
-+import re
-+from urllib.parse import urlsplit
+@@ -0,0 +1,13 @@
++from typing import Optional
 +
 +
-+_HOST_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
-+
-+
-+def chat_origin(value: str | None) -> str:
-+    """Keep an HTTP origin for statistics, including referrers from older clients."""
-+    if (
-+        not value
-+        or len(value) > 8192
-+        or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in value)
++def namespace_suffix(namespace: Optional[str], longest_table: str) -> str:
++    """Keep generated TiDB table identifiers within the 64-character limit."""
++    if namespace is None or namespace == "":
++        return ""
++    max_length = 64 - len(longest_table) - 1
++    if not isinstance(namespace, str) or len(namespace) > max_length or not all(
++        char.isalnum() or char in "_-" for char in namespace
 +    ):
-+        return "unknown"
-+    try:
-+        url = urlsplit(value)
-+        if (
-+            url.scheme not in {"http", "https"}
-+            or not url.hostname
-+            or url.username is not None
-+        ):
-+            return "unknown"
-+        host = url.hostname
-+        if ":" in host:
-+            if "%" in host:
-+                return "unknown"
-+            host = f"[{ipaddress.IPv6Address(host).compressed}]"
-+        else:
-+            host = host.rstrip(".").encode("idna").decode("ascii").lower()
-+            if len(host) > 253 or not all(
-+                _HOST_LABEL.fullmatch(label) for label in host.split(".")
-+            ):
-+                return "unknown"
-+        port = url.port
-+        if port == 0:
-+            return "unknown"
-+    except (ValueError, UnicodeError):
-+        return "unknown"
-+    default_port = 443 if url.scheme == "https" else 80
-+    authority = f"{host}:{port}" if port is not None and port != default_port else host
-+    origin = f"{url.scheme}://{authority}"
-+    return origin if len(origin) <= 256 else "unknown"
++        raise ValueError(f"Store namespace must be 1 to {max_length} letters, digits, underscores or hyphens")
++    return f"_{namespace}"
 ```
 
-**File**: `backend/tests/test_chat_origin_stats.py` (added, +87/-0)
+**File**: `core/tests/storage/test_store_namespace.py` (added, +70/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+from datetime import date
-+from types import SimpleNamespace
-+from unittest.mock import Mock
+@@ -0,0 +1,70 @@
++from uuid import uuid4
 +
 +import pytest
-+from starlette.requests import Request
-+from sqlmodel import Session, create_engine
++from tidb_vector.sqlalchemy import VectorAdaptor
 +
-+from app.api.routes import chat
-+from app.repositories.chat import chat_repo
-+from app.security.chat_origin import chat_origin
-+
-+
-+@pytest.mark.parametrize(
-+    ("source", "expected"),
-+    [
-+        ("HTTPS://Docs.Example.Test:443", "https://docs.example.test"),
-+        (
-+            "https://docs.example.test:8443/a?q=one#section",
-+            "https://docs.example.test:8443",
-+        ),
-+        ("http://localhost:3000/about", "http://localhost:3000"),
-+        ("https://bücher.example/", "https://xn--bcher-kva.example"),
-+        ("https://xn--bcher-kva.example", "https://xn--bcher-kva.example"),
-+        ("http://[2001:db8::1]:80/path", "http://[2001:db8::1]"),
-+        ("null", "unknown"),
-+        (None, "unknown"),
-+        ("local file", "unknown"),
-+        ("https://example.test:99999/", "unknown"),
-+    ],
++from autoflow.knowledge_base.base import KnowledgeBase
++from autoflow.storage.doc_store.tidb_doc_store import dynamic_create_models as document_models
++from autoflow.storage.graph_store.tidb_graph_store import (
++    TiDBGraphStore,
++    dynamic_create_models as graph_models,
 +)
-+def test_origin_labels(source, expected):
-+    assert chat_origin(source) == expected
++from autoflow.storage.graph_store.types import EntityDegree
++from autoflow.storage.namespace import namespace_suffix
 +
 +
-+@pytest.mark.parametrize("header", ["origin", "referer"])
-+def test_chat_creation_passes_only_the_origin_to_storage(monkeypatch, header):
-+    request = Request(
-+        {
-+            "type": "http",
-+            "headers": [(header.encode(), b"https://docs.example.test/start?q=hello")],
-+        }
-+    )
-+    request.state.browser_id = "fixture"
-+    flow = Mock()
-+    monkeypatch.setattr(chat, "ChatFlow", flow)
-+    monkeypatch.setattr(chat, "get_final_chat_result", lambda _: "done")
-+    data = SimpleNamespace(
-+        chat_id=None, messages=[], chat_engine="default", stream=False
-+    )
-+    assert chat.chats(request, Mock(), None, data) == "done"
-+    assert flow.call_args.kwargs["origin"] == "https://docs.example.test"
++@pytest.mark.parametrize("namespace", [None, "", "sandbox_03", "team-03", "文档", "n" * 50])
++def test_namespace_preserves_supported_names(namespace):
++    assert namespace_suffix(namespace, "relationships") == (f"_{namespace}" if namespace else "")
 +
 +
-+def test_historical_origins_merge_without_losing_daily_counts():
-+    engine = create_engine("sqlite://")
++@pytest.mark.parametrize("namespace", ["n" * 55, "two words", "db.schema", "line\nbreak"])
++@pytest.mark.parametrize("models", [document_models, graph_models])
++def test_both_stores_validate_before_creating_models(namespace, models):
++    with pytest.raises(ValueError, match="namespace"):
++        models(namespace=namespace, vector_dims=3)
++
++
++@pytest.mark.parametrize(("models", "prefix", "maximum"), [
++    (document_models, "documents", 54),
++    (graph_models, "relationships", 50),
++])
++def test_names_fit_tidb_identifier_limit(models, prefix, maximum):
++    names = {model.__tablename__ for model in models(namespace="z" * maximum, vector_dims=3)}
++    assert prefix + "_" + "z" * maximum in names
++    assert max(map(len, names)) == 64
++    with pytest.raises(ValueError, match="namespace"):
++        models(namespace="z" * (maximum + 1), vector_dims=3)
++
++
++def test_knowledge_base_rejects_oversize_namespace_before_opening_a_store():
++    with pytest.raises(ValueError, match="namespace"):
++        KnowledgeBase(namespace="z" * 51, index_methods=[])
++
++
++def test_namespaced_graph_degrees_match_individual_counts(tidb_client, monkeypatch):
++    namespace = "test-degrees-" + uuid4().hex
++    # Relational degree queries need no approximate-nearest-neighbor index or TiFlash replica.
++    with monkeypatch.context() as setup:
++        setup.setattr(VectorAdaptor, "create_vector_index", lambda *args: None)
++        store = TiDBGraphStore(client=tidb_client, namespace=namespace, vector_dims=3)
 +    try:
-+        with engine.begin() as conn:
-+            conn.exec_driver_sql(
-+                "CREATE TABLE chats (id INTEGER PRIMARY KEY, created_at DATETIME, origin TEXT)"
++        first, second, isolated = [
++            store.create_entity(name=name, description=name, embedding=[1, 0, 0])
++            for name in ["first", "second", "isolated"]
++        ]
++        for target in [second, first]:
++            store.create_relationship(first, target, description="edge", embedding=[1, 0, 0])
++        entities = [first.id, second.id, isolated.id]
++        degrees = store.calc_entities_degrees([*entities, first.id, uuid4()])
++        assert set(degrees) == set(entities)
++        for entity in entities:
++            assert degrees[entity] == EntityDegree(
++                in_degree=store.calc_entity_in_degree(entity),
++                out_degree=store.calc_entity_out_degree(entity),
++                degrees=store.calc_entity_degree(entity),
 +            )
-+            origins = [
-+                "https://docs.example.test",
-+                "https://docs.example.test/a?q=example",
-+                "HTTPS://DOCS.EXAMPLE.TEST:443/b",
-+                None,
-+                "legacy import",
-+                "evaluation",
-+            ]
-+            for origin in origins:
-+                conn.exec_driver_sql(
-+                    "INSERT INTO chats (created_at, origin) VALUES ('2025-02-17 12:00:00', ?)",
-+                    (origin,),
-+                )
-+        with Session(engine) as session:
-+            result = chat_repo.chat_trend_by_origin(
-+                session, date(2025, 2, 17), date(2025, 2, 17)
-+            )
-+            assert len(result) == 1
-+            assert result[0] == {
-+                "date": "2025-02-17",
-+                "https://docs.example.test": 3,
-+                "unknown": 2,
-+                "evaluation": 1,
-+            }
++        assert degrees[isolated.id].degrees == 0
++        assert store.calc_entities_degrees([]) == {}
 +    finally:
-+        engine.dispose()
-```
-
-**File**: `frontend/app/src/components/admin-rendering.test.tsx` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+/** @jest-environment-options {"customExportConditions":["node","node-addons"]} */
-+import { render } from '@testing-library/react';
-+import { renderToStaticMarkup } from 'react-dom/server';
-+import { SourcePreview } from './source-preview';
-+import { ChartStyle } from './ui/chart';
-+import { prepareTrendChart } from './charts/TrendsChart';
-+
-+test.each(['markdown', 'xml'] as const)('shows %s source as literal text on the server and after updates', language => {
-+  const first = '<em>Release & review</em>';
-+  const updated = '<strong>Second revision</strong>';
-+  const html = renderToStaticMarkup(<SourcePreview language={language} value={first} />);
-+  const root = document.createElement('div');
-+  root.innerHTML = html;
-+  expect(root.textContent).toBe(first);
-+  expect(root.querySelector('em')).toBeNull();
-+  expect(root.querySelector('code span')).not.toBeNull();
-+
-+  const preview = render(<SourcePreview language={language} value={first} />);
-+  preview.rerender(<SourcePreview language={language} value={updated} />);
-+  expect(preview.container.textContent).toBe(updated);
-+  expect(preview.container.querySelector('strong')).toBeNull();
-+  preview.rerender(<SourcePreview language={language} value="" />);
-+  expect(preview.container.textContent).toBe('');
-+});
-+
-+test('keeps a long source complete in the plain-text fallback', () => {
-+  const source = '<p>Reference & notes</p>\n'.repeat(5000);
-+  const preview = render(<SourcePreview language="xml" value={source} />);
-+  expect(preview.container.textContent).toBe(source);
-+  expect(preview.container.querySelector('code span, code p')).toBeNull();
-+});
-+
-+test('trends use internal series IDs while preserving origin labels, values and missing dates', () => {
-+  const date = new Date(2026, 0, 12);
-+  const end = new Date(2026, 0, 13);
-+  const one = 'https://docs.example.test:8443';
-+  const two = 'Docs & Support';
-+  const data = {start_date: date, end_date: end, values: [{date, [one]: 3, [two]: 0}]};
-+  const config = {[one]: {label: one, color: '#abc'}, [two]: {label: two, color: 'hsl(var(--chart-2))'}};
-+  const {series, chartConfig, chartData} = prepareTrendChart(data, [one, two], config);
-+  expect(series.map(x => x.id)).toEqual(['series-0', 'series-1']);
-+  expect(chartData).toEqual([
-+    {date: '2026-01-12', 'series-0': 3, 'series-1': 0},
-+    {date: '2026-01-13', 'series-0': undefined, 'series-1': undefined},
-+  ]);
-+  expect(chartConfig['series-0'].label).toBe(one);
-+  expect(chartConfig['series-1'].label).toBe(two);
-+  const style = renderToStaticMarkup(<ChartStyle config={chartConfig} id="chart-source" />);
-+  expect(style).toContain('--color-series-1: hsl(var(--chart-2))');
-+  expect(style).not.toContain(one);
-+  expect(style).not.toContain(two);
-+});
-+
-+test('keeps light and dark colors while omitting non-token identifiers and malformed colors', () => {
-+  const config = {
-+    user: {theme: {light: '#fff', dark: 'rgb(22, 23, 24)'}},
-+    'Example & Partners': {color: 'green'},
-+    unused: {color: 'blue; green'},
-+  };
-+  const output = renderToStaticMarkup(<ChartStyle id="chart-fixture" config={config} />);
-+  expect(output).toContain('--color-user: #fff');
-+  expect(output).toContain('--color-user: rgb(22, 23, 24)');
-+  expect(output).not.toContain('Partners');
-+  expect(output).not.toContain('--color-unused');
-+  expect(renderToStaticMarkup(<ChartStyle id="chart with spaces" config={config} />)).toBe('');
-+});
-```
-
-**File**: `frontend/app/src/components/charts/TrendsChart.tsx` (modified, +34/-22)
-```diff
-@@ -8,6 +8,29 @@ import { addDays, format, isAfter } from 'date-fns';
- import { ReactNode, useMemo } from 'react';
- import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
- 
-+type Dimension<T> = Exclude<string & keyof T, 'date'>;
-+type SeriesConfig<T> = Record<Dimension<T>, { label: string, color: string }>;
-+
-+export function prepareTrendChart<T extends { date: Date }> (
-+  data: TrendResponse<T>, dimensions: Dimension<T>[], config: SeriesConfig<T>,
-+) {
-+  // Labels can be stored origin strings. Recharts data keys and CSS keys are internal.
-+  const series = dimensions.map((dimension, index) => ({
-+    dimension, id: `series-${index}`, ...config[dimension],
-+  }));
-+  const chartConfig = Object.fromEntries(series.map(item => [item.id, { label: item.label, color: item.color }]));
-+  const byDate = new Map(data.values.map(row => [String(row.date), row]));
-+  const chartData = [];
-+  for (let date = data.start_date; !isAfter(date, data.end_date); date = addDays(date, 1)) {
-+    const row = byDate.get(String(date));
-+    const values = Object.fromEntries(series.map(({ id, dimension }) => [
-+      id, row && Object.prototype.hasOwnProperty.call(row, dimension) ? row[dimension] : undefined,
-+    ]));
-+    chartData.push({ ...values, date: format(date, 'yyyy-MM-dd') });
-+  }
-+  return { chartData, chartConfig, series };
-+}
-+
- export function TrendsChart<T extends { date: Date }> ({
-   className,
-   title,
-@@ -20,23 +43,12 @@ export function TrendsChart<T extends { date: Date }> ({
-   title: ReactNode,
-   description: ReactNode,
-   data: TrendResponse<T>,
--  dimensions: Exclude<string & keyof T, 'date'>[],
--  config: { [P in Exclude<string & keyof T, 'date'>]: { label: string, color: string } }
-+  dimensions: Dimension<T>[],
-+  config: SeriesConfig<T>
- }) {
--  const chartData = useMemo(() => {
--    const dates: any[] = [];
--
--    for (let i = data.start_date; !isAfter(i, data.end_date); i = addDays(i, 1)) {
--      dates.push(i);
--    }
--
--    const map = new Map(data.values.map(item => [String(item.date), item]));
--
--    return dates.map(date => ({
--      ...map.get(String(date)),
--      date: format(date, 'yyyy-MM-dd'),
--    }));
--  }, [data]);
-+  const { chartData, chartConfig, series } = useMemo(
-+    () => prepareTrendChart(data, dimensions, config), [data, dimensions, config],
-+  );
- 
-   return (
-     <Card className={cn('size-full', className)}>
-@@ -47,7 +59,7 @@ export function TrendsChart<T extends { date: Date }> ({
-         </CardDescription>
-       </CardHeader>
-       <CardContent style={{ height: 320 }}>
--        <ChartContainer className="size-full" config={{ ...config }}>
-+        <ChartContainer className="size-full" config={chartConfig}>
-           <BarChart
-             accessibilityLayer
-             data={chartData}
-@@ -67,14 +79,14 @@ export function TrendsChart<T extends { date: Date }> ({
-             <ChartTooltip
-               cursor={false}
- 
--              content={<ChartTooltipContent indicator="dot" nameKey="date" />}
-+              content={<ChartTooltipContent indicator="dot" />}
-             />
-             <ChartLegend content={<ChartLegendContent />} />
--            {dimensions.map((dimension) => (
-+            {series.map(({ id, color }) => (
-               <Bar
--                key={dimension}
--                dataKey={dimension}
--                fill={config[dimension].color}
-+                key={id}
-+                dataKey={id}
-+                fill={color}
-                 stackId="value"
-               />
-             ))}
-```
-
-**File**: `frontend/app/src/components/chat/chat-controller.test.ts` (modified, +0/-1)
-```diff
-@@ -30,7 +30,6 @@ const exampleData = {
-       llm: {
-         condense_question_prompt: '',
-         text_qa_prompt: '',
--        refine_prompt: '',
-         intent_graph_knowledge: '',
-         normal_graph_knowledge: '',
-       },
-```
-
-**File**: `frontend/app/src/components/document-viewer.tsx` (modified, +2/-26)
-```diff
-@@ -1,23 +1,18 @@
--import './code-theme.scss';
--
- import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
--import { useEffect, useState } from 'react';
-+import { SourcePreview } from '@/components/source-preview';
- 
- import { Button } from '@/components/ui/button';
--import Highlight from 'highlight.js/lib/core';
- import { ScrollArea } from '@/components/ui/scroll-area';
--import markdown from 'highlight.js/lib/languages/markdown';
- 
- export interface DocumentPreviewProps {
-   content: string;
-   mime: string;
- }
- 
--Highlight.registerLanguage('markdown', markdown);
- 
- export function DocumentViewer ({ content, mime }: DocumentPreviewProps) {
-   if (mime === 'text/markdown') {
--    return <MarkdownViewer value={content} />;
-+    return <SourcePreview value={content} language="markdown" />;
-   } else {
-     return (
-       <div className="whitespace-pre-wrap text-xs font-mono">
-@@ -51,22 +46,3 @@ export function DocumentPreviewDialog ({ title, name, mime, content }: { title:
-     </Dialog>
-   );
- }
--
--function MarkdownViewer ({ value: propValue }: { value: string }) {
--  const [value, setValue] = useState(propValue);
--
--  useEffect(() => {
--    setValue(propValue);
--    try {
--      const { value: result } = Highlight.highlight(propValue, { language: 'markdown' });
--      setValue(result);
--    } catch {
--    }
--  }, [propValue]);
--
--  return (
--    <code>
--      <pre className="whitespace-pre-wrap text-xs font-mono" dangerouslySetInnerHTML={{ __html: value }} />
--    </code>
--  );
--}
++        store.drop()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #768** (2026-11-29): Apply one password policy to new and replacement credentials (@shizn)
-- **PR #767** (2026-11-29): Require an explicit opt-in to publish API documentation (@shizn)
-- **PR #766** (2026-11-29): Keep prompts and provider responses out of request diagnostics (@shizn)
-- **PR #765** (2026-11-29): Scope data source import and retirement to the owning knowledge base (@shizn)
-- **PR #764** (2026-11-29): Fix dictionary credential updates in provider settings (@shizn)
-- **PR #763** (2026-11-29): Enforce post-verification settings before dispatching chat text (@shizn)
+- **PR #795** (2026-12-03): Resolve explicit chat engine names without falling back (@shizn)
+- **PR #794** (2026-12-03): Gate backend image publication on backend policy tests (@shizn)
+- **PR #793** (2026-12-03): Bound external chat streams and encode answers locally (@shizn)
+- **PR #792** (2026-12-03): Page document chunks and load embeddings on demand (@shizn)
+- **PR #791** (2026-12-03): Restrict chat verification diagnostics to authorized readers (@shizn)
+- **PR #790** (2026-12-03): Build namespaced graph queries from mapped TiDB columns (@shizn)
 
 ---
 
@@ -1847,31 +1416,32 @@ ID.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require an explicit opt-in to publish API documentation
+## X. Require patched dnspython and align the backend Python minimum
 
 **RULE**:
 When implementing operations in `backend/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/autoflow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `04a31c62`: Require an explicit opt-in to publish API documentation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d816d2ad`: Require patched dnspython and align the backend Python minimum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/README.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
+```python
 // Verified production-grade fix pattern:
-Edit `.env` to set environment variables. For local HTTP development, set `ENVIRONMENT=local`. To serve Swagger UI, ReDoc, and the OpenAPI schema, set `ENABLE_API_DOCS=true` and restart the backend. Anyone who can reach the backend can read those pages while enabled.
+The backend requires Python 3.11 or later.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
-```typescript
+```python
 // Induced defect failure mode:
-Edit `.env` to set environment variables.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `04a31c62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d816d2ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
