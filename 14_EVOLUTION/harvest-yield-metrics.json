@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:18:38.035Z",
-  "total_cycles_completed": 14709,
-  "total_learnings_persisted": 14709,
-  "total_rules_promoted": 12887,
+  "last_updated": "2026-12-03T02:28:20.318Z",
+  "total_cycles_completed": 14710,
+  "total_learnings_persisted": 14710,
+  "total_rules_promoted": 12888,
   "history": [
-    {
-      "timestamp": "2026-12-02T08:57:12.375Z",
-      "repository": "astral-sh/ruff",
-      "learningId": "learn-github-astral-sh-ruff",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T08:57:16.491Z",
       "repository": "meshtastic/Meshtastic-Android",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T02:18:38.035Z",
       "repository": "lxml/lxml",
       "learningId": "learn-github-lxml-lxml",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T02:28:20.318Z",
+      "repository": "kividbio/kividb",
+      "learningId": "learn-github-kividbio-kividb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,24 +4,24 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "e9bfc2d6",
+  "source_version": "5e993c45",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-30T21:06:26.328Z",
+  "timestamp": "2026-12-03T02:28:20.582Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `e9bfc2d6`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-30T21:06:26.328Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `5e993c45`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T02:28:20.582Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kividbio/kividb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:06:24.804Z  
+> **Harvest Timestamp**: 2026-12-03T02:28:18.916Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1714 stars
+- **Stars / Engagement**: 1818 stars
 
 ---
 
@@ -1544,396 +1544,676 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13eb7fa8` (2026-11-30)
-**Commit Message**: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN (#1109)
+### Incident Patch 1: `eefac534` (2026-12-02)
+**Commit Message**: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (#1122)
 
-`timeout` closes a client that has been idle for that many seconds; blocked clients, subscribers, `MONITOR`, replicas and a client that has sent `REPLCONF` are left alone. `tcp-keepalive` (default 300) is set on accepted TCP sockets. A replica with `replica-serve-stale-data no` whose link to its master is down answers `MASTERDOWN`, with the commands Redis 8.10 still allows answered; `kividb --ping` counts that reply as up.
+`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count:
 
-Reported by @magic-peach.
+- Up to as many picks as the key has elements are made under the shard's read lock.
+- More picks than that are made from a copy of the elements, each encoded as it appears in the reply, after the lock is released. Writers to the shard wait only for the copy.
+- The reply is checked as it grows against the hard `client-output-buffer-limit` of normal clients, or 512 MB when that limit is 0. A reply that would pass it gets `ERR the reply would be larger than N bytes`. When the shortest element times the count already passes the ceiling, the command answers at once.
+- Inside a script or `MULTI` the same ceiling applies to each command's reply.
+- Replies within the ceiling match Redis 8.10: the same RESP2 and RESP3 encoding, and each pick uniform over the elements.
 
-Closes #1105
-Closes #1106
+The shared code is in `src/commands/random_picks.rs`.
 
-**File**: `CHANGELOG.md` (modified, +24/-0)
+Tests in `tests/random_sample.rs`:
+- a huge negative count on one-element keys while another client writes to them;
+- the configured limit through `CONFIG SET`;
+- repeated picks past t
+
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -187,6 +187,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -798,6 +798,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ### Added
+ ### Changed
  
-+- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
-+  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
-+  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
-+  closes it; replicas, a replica's link to its master, `MONITOR`, clients
-+  blocked in a command and subscribers are left alone, as in Redis 8.10.
-+  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
-+  kernel probe a silent client connection, so that one whose peer has gone
-+  is closed; a `CONFIG SET` applies to connections accepted after it. Both
-+  are set in the file, on the command line or with `CONFIG SET`. Thanks
-+  to @magic-peach for the report.
-+
-+- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
-+  whose link to its master is not up answers
-+  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
-+  to 'no'.` instead of its data, except to the commands Redis answers then
-+  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
-+  In `MULTI` the
-+  command is refused as it is queued, and an `EXEC` whose queue holds one
-+  is refused whole. `CONFIG SET` changes it at once. The default, `yes`,
-+  answers from the replica's data. `kividb --ping` takes a `-MASTERDOWN`
-+  for a server that is up: it exits 0, with a note on standard error, so a
-+  health check does not restart a replica while its master is away. Thanks
-+  to @magic-peach for the report.
-+
- - **`FT.CREATE … FILTER <expr>` index-time filter expressions (#1089).**
-   Restricts an index (`ON HASH` and `ON JSON`) to documents matching the
-   expression across initial backfill, live writes (`HSET`, `JSON.SET`),
++- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
++  outside the key lock and respect the output limit.** With a negative
++  count, up to as many picks as the key has elements are made under the
++  shard's read lock; more picks than that are made from a copy of the
++  elements once the lock is released, so writers to the shard wait for the
++  copy only. The reply is checked as it grows against the hard
++  `client-output-buffer-limit` of normal clients, or 512 MB when that
++  limit is 0, and a reply that would pass it is answered with an error.
++  Inside a script or `MULTI` the same ceiling applies to each command's
++  reply. Replies within it are the same as Redis's.
+ - **`ZREMRANGEBYLEX` on a sorted set whose members all have one score finds
+   its range through the set's index (#1111, reported by
+   @Parikalp-Bhardwaj).** The range's two ends are ranks, each found by a walk
 ```
 
-**File**: `docs/COMPATIBILITY.md` (modified, +26/-0)
+**File**: `src/commands/hash.rs` (modified, +116/-73)
 ```diff
-@@ -485,6 +485,32 @@ other files:
-   ([#1001](https://github.com/kividbio/kividb/issues/1001)).
+@@ -576,91 +576,134 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+             let now = expire_before(ctx, key);
+             let db_ref = &ctx.store[*ctx.selected_db];
+             let shard = store::get_shard(db_ref, key);
+-            let map = read_lock!(shard);
+-
+-            match map.get(key) {
+-                Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
+-                    // Get a borrow into the field map regardless of variant.
+-                    let plain_guard;
+-                    let ex_guard;
+-                    let ex_view;
+-                    let inner: &crate::types::HashFields = match v {
+-                        ValueRef::Hash(h) => {
+-                            plain_guard = h.read();
+-                            &plain_guard
+-                        }
+-                        ValueRef::HashEx(hx) => {
+-                            ex_guard = hx.read();
+-                            ex_view = visible(ctx, &ex_guard, now);
+-                            &ex_view
++            let ceiling = crate::commands::random_picks::ceiling(ctx);
++
++            // Everything is answered under the lock but more picks than the
++            // hash has fields: those are made from a copy of its fields,
++            // once the lock is let go (`random_picks`).
++            let (copy, picks, entries) = 'locked: {
++                let map = read_lock!(shard);
++
++                match map.get(key) {
++                    Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
++                        // Get a borrow into the field map regardless of variant.
++                        let plain_guard;
++                        let ex_guard;
++                        let ex_view;
++                        let inner: &crate::types::HashFields = match v {
++                            ValueRef::Hash(h) => {
++                                plain_guard = h.read();
++                                &plain_guard
++                            }
++                            ValueRef::HashEx(hx) => {
++                                ex_guard = hx.read();
++                                ex_view = visible(ctx, &ex_guard, now);
++                                &ex_view
++                            }
++                            _ => unreachable!(),
++                        };
++                        crate::stats::record_hit();
++                        if inner.is_empty() {
++                            return Some(none);
+                         }
+-                        _ => unreachable!(),
+-                    };
+-                    crate::stats::record_hit();
+-                    if inner.is_empty() {
+-                        return Some(none);
+-                    }
  
- **Server and introspection**
-+- `timeout` closes an idle client as Redis 8.10 does, and leaves the same
-+  clients alone: replicas and a replica's link to its master, `MONITOR`,
-+  clients blocked in a command, and subscribers. It is checked once a
-+  second for every client. A client in the middle of a long command is not
-+  idle; Redis, which runs one command at a time, does not look while one
-+  runs. `tcp-keepalive` sets the probe interval to a third of its value and
-+  three probes where the system lets them be set (Linux, macOS, FreeBSD;
-+  on Windows the interval only), as Redis does on Linux; a `CONFIG SET`
-+  applies to connections accepted after it, as in Redis.
-+- Where `timeout` differs from Redis 8.10: a client that ran a command for
-+  longer than `timeout` is given a full `timeout` from the end of that
-+  command (Redis closes it right after its reply); a client that does not
-+  read its replies counts as busy, and is bounded by
-+  `client-output-buffer-limit` rather than by `timeout`; and a client that
-+  has sent `REPLCONF` is taken for a replica in its handshake and left
-+  alone.
-+- `replica-serve-stale-data no` answers `-MASTERDOWN` as Redis 8.10 does, with
-+  the commands the Redis command table flags `stale` still answered.
-+  Differences: a script (`EVAL`, `EVALSHA`, `FCALL` and their `_RO` forms)
-+  is refused whatever its flags, where Redis runs one with
-+  `#!lua flags=allow-stale` (or a function registered with `allow-stale`);
-+  while a replica loads the dataset of a full sync it answers
-+  `-LOADING`, where Redis answers `-MASTERDOWN`; and inside `EXEC` each
-+  queued command is checked as it runs, so if the link goes down part way
-+  through, the later commands answer `-MASTERDOWN` (Redis runs the whole
-+  queue once `EXEC` has started).
- - `HELLO` and `INFO`'s `redis_version` report the Redis release KiviDB
-   follows (`server: redis`, `version: 8.10.0`), as Dragonfly does, so that
-   clients use what that release has: redis-py's and Jedis's client-side
+-                    // No count arg — return single random field name
+-                    let mut rng = rand::thread_rng();
+-                    let Some(count) = count else {
+-                        let (field, _) = inner.random(&mut rng).expect("not empty");
+-                        return Some(resp_bulk(field));
+-                    };
+-                    let push =
+-                        |result: &mut Vec<Vec<u8>>, f: &[u8], v: crate::hash_fields::Value<'_>| {
+-                            if pairs {
+-                                result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
+-                            } else {
+-                                result.push(resp_bulk(f));
++                        // No count arg — return single random field name
++                        let mut rng = rand::thread_rng();
++                        let Some(count) = count else {
++                            let (field, _) = inner.random(&mut rng).expect("not empty");
++                            return Some(resp_bulk(field));
++                        };
++                        let push =
++                            |result: &mut Vec<Vec<u8>>,
++                             f: &[u8],
++                             v: crate::hash_fields::Value<'_>| {
++                                if pairs {
++                                    result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
++                                } else {
++                                    result.push(resp_bulk(f));
++                                    if with_values {
++                                        result.push(resp_bulk(&v));
++                                    }
++                                }
++                            };
++                        // One pick of a negative count, as `push` writes it.
++                        let encode =
++                            |out: &mut Vec<u8>, f: &[u8], v: crate::hash_fields::Value<'_>| {
++                                if pairs {
++                                    out.extend_from_slice(b"*2\r\n");
++                                }
++                                crate::commands::random_picks::push_bulk(out, f);
+                                 if with_value
 ```
 
-**File**: `docs/CONFIGURATION.md` (modified, +41/-4)
+**File**: `src/commands/mod.rs` (modified, +1/-0)
 ```diff
-@@ -104,7 +104,7 @@ text from standard input (so `--dir -` as the last argument is an error, as in R
- not case-sensitive, and `--name=value` is taken too, with spaces in the value (`--dir=/my dir`);
- `redis-server` does not accept that form. `--bind a b` lists two addresses, as the config
- file's `bind a b` does (see [Listen addresses](#listen-addresses)). A directive that KiviDB accepts but
--does not act on (`--save 900 1`, `--tcp-keepalive`, `--io-threads`, ...) logs one warning.
-+does not act on (`--save 900 1`, `--hz`, `--io-threads`, ...) logs one warning.
- 
- The order of precedence, strongest first: a flag of the table below, a directive on the command
- line, the config file, the default. A flag wins over the directive for the same setting
-@@ -212,6 +212,40 @@ their own. `INFO memory` reports those slabs (the sets', sorted sets',
- hashes' and lists') as `value_slab_pool_bytes`, apart from `value_slab_bytes` (the keyspace's slabs, which defrag
- compacts).
- 
-+### Idle clients, keepalive and stale replicas
-+
-+These three are Redis's, and behave as in Redis 8.10, in the file, on the command line (`--timeout 300`) or with `CONFIG SET`,
-+reported by `CONFIG GET` and written by `CONFIG REWRITE`:
-+
-+- `timeout <seconds>` (default `0`, off): a client that has sent nothing for longer is closed,
-+  as `CLIENT KILL` closes it. Checked once a second, so a client is closed within about a second
-+  of going past it. Not a replica's link, nor a replica's link to its master, nor a `MONITOR`,
-+  nor a client blocked in a command (`BLPOP`, `XREAD BLOCK`, `WAIT`, ...) or subscribed to a
-+  channel or pattern (RESP2 or RESP3); nor one in the middle of a command, which has `timeout`
-+  from the end of it. A client in a transaction, or watching keys, is closed like any other, and
-+  its transaction does not run. A `CONFIG SET` applies to the clients already connected.
-+- `tcp-keepalive <seconds>` (default `300`; `0` turns it off): TCP keepalive on each client
-+  connection accepted, so that a client that has gone without closing its connection (a host
-+  that crashed, a NAT or load balancer that dropped the flow) is found by the kernel and its
-+  connection closed. The first probe follows that many seconds of silence; on Linux, macOS and
-+  FreeBSD the next ones a third of that apart, and the connection is given up after three
-+  unanswered. As in Redis, a `CONFIG SET` applies to the connections accepted after it; those
-+  already open keep what they were given.
-+- `replica-serve-stale-data <yes|no>` (default `yes`; `slave-serve-stale-data` is the same
-+  setting): with `no`, a replica whose link to its master is not up (`master_link_status:down`
-+  in `INFO replication`, also while it connects to its master) answers
-+  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set to 'no'.` instead of
-+  the data it holds. The commands Redis answers then are answered: `INFO`, `REPLICAOF`, `AUTH`,
-+  `HELLO`, `CONFIG`, `CLIENT`, `COMMAND`, `ACL`, `ECHO`, `TIME`, `ROLE`, `SELECT`, `SLOWLOG`,
-+  `LATENCY`, `SHUTDOWN`, `MULTI`, `WATCH`, the pub/sub commands, and the others the Redis
-+  command table flags `stale`. `PING`, `DBSIZE`, `WAIT` and the scripting commands are not. A
-+  write is answered `-READONLY` first, as in Redis. Inside `MULTI` a command is refused as it is
-+  queued, and `EXEC` answers `EXECABORT`; an `EXEC` whose queue holds a refused command once the
-+  link is down is refused whole, with `EXECABORT Transaction discarded because of: MASTERDOWN
-+  ...`. Once the link is up, or after `REPLICAOF NO ONE`, the replica answers as before; with
-+  `yes` it answers from what it holds. On a master, and on a replica with `yes`, it costs a
-+  command nothing.
-+
- ### ACL users in the config file
- 
- The config file takes `user <name> <rule>...` lines, as Redis's does: each
-@@ -683,9 +717,12 @@ healthcheck:
- ```
- 
- It connects to `127.0.0.1` on the server's port, sends `PING`, prints `PONG` and exits **0**
--if the server answers `PONG`. Anything else (no connection, a refused password, an error
--reply, no reply within about a second, or an argument it cannot read) exits **1**, with the
--reason on standard error. It starts no server, writes no log and does not touch the data
-+if the server answers `PONG`. A replica with `replica-serve-stale-data no` whose link to its
-+master is down answers `-MASTERDOWN`; that is a server that is up too: exit **0**, with a note
-+on standard error, so that a health or liveness check does not restart a replica while its
-+master is away (`-LOADING` still fails the check). Anything else (no connection, a refused
-+password, an error reply, no reply within about a second, or an argument it cannot read)
-+exits **1**, with the reason on standard error. It starts no server, writes no log and does not touch the data
- directory.
- 
- **It is a separate process.** It does not see the arguments the server was started with (the
+@@ -76,6 +76,7 @@ mod lua {
+ pub(crate) mod memory;
+ pub(crate) mod memory_layout;
+ mod pubsub;
++mod random_picks;
+ pub(crate) mod search;
+ pub(crate) mod search_tools;
+ pub mod server;
 ```
 
-**File**: `docs/INSTALL.md` (modified, +2/-1)
+**File**: `src/commands/random_picks.rs` (added, +178/-0)
 ```diff
-@@ -394,7 +394,8 @@ volumes:
- ```
- 
- **Health check.** From 1.3.0 the binary checks itself: `kividb --ping` sends `PING` to the
--server in the container and exits 0 on `PONG`, 1 otherwise, with no shell needed. The check
-+server in the container and exits 0 on `PONG` (and on a replica's `-MASTERDOWN`, with a note),
-+1 otherwise, with no shell needed. The check
- is a separate process: it does not see `command:`, so a `--port`, `--requirepass` or `--tls-*`
- there must be repeated in `test:` or moved into a config file. It reads the password from
- `KIVIDB_PASSWORD`, so pass that to the container's environment:
-```
-
-**File**: `docs/MIGRATING_FROM_REDIS.md` (modified, +5/-2)
-```diff
-@@ -57,8 +57,11 @@ you already use carry over, under the same names.
- directive KiviDB doesn't know stops the server, with an error naming it.
- Start from KiviDB's own file and carry over the settings you changed.
- Directives for machinery KiviDB doesn't have (`io-threads`, `hz`,
--`tcp-keepalive`, `lazyfree-lazy-eviction` and similar)
--are accepted with a warning and do nothing. `lazyfree-lazy-expire` and
-+`tcp-backlog`, `lazyfree-lazy-eviction` and similar)
-+are accepted with a warning and do nothing. `timeout`, `tcp-keepalive` and
-+`replica-serve-stale-data` are in effect, as in Redis (see
-+[CONFIGURATION.md](CONFIGURATION.md#idle-clients-keepalive-and-stale-replicas)).
-+`lazyfree-lazy-expire` and
- `lazyfree-lazy-user-del` are in effect: `lazyfree-lazy-user-del yes` makes
- `DEL` free a large value in the background, as `UNLINK` does.
- `rdbcompression` is in effect too: `yes` writes `dump.kdb` compressed
-```
-
-**File**: `src/acl.rs` (modified, +31/-9)
-```diff
-@@ -9,13 +9,37 @@ use std::time::{SystemTime, UNIX_EPOCH};
- pub static RESTRICTED_KEY_CLIENTS: std::sync::atomic::AtomicUsize =
-     std::sync::atomic::AtomicUsize::new(0);
- 
--/// Count of connected clients whose authenticated user's `commands` rule
--/// string is not the trivial "+@all" (i.e. some command may be denied), or
--/// who may not use every pub/sub channel.
--/// Same free-when-zero trick as `RESTRICTED_KEY_CLIENTS`.
-+/// The gate of the per-command check in `handler::run_command`: the
-+/// clients counted in [`ACL_CMD_CLIENTS`], plus one on a replica with
-+/// `replica-serve-stale-data no`, whose check runs where the ACL's does
-+/// (`replication::stale`). Same free-when-zero trick as
-+/// `RESTRICTED_KEY_CLIENTS`. Whether the ACL itself is asked is decided by
-+/// [`ACL_CMD_CLIENTS`], never by this.
- pub static RESTRICTED_CMD_CLIENTS: std::sync::atomic::AtomicUsize =
-     std::sync::atomic::AtomicUsize::new(0);
- 
-+/// Count of connected clients whose authenticated user's `commands` rule
-+/// string is not the trivial "+@all" (i.e. some command may be denied), or
-+/// who may not use every pub/sub channel. Changed only together with
-+/// [`RESTRICTED_CMD_CLIENTS`], by [`count_cmd_restricted`].
-+pub static ACL_CMD_CLIENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+@@ -0,0 +1,178 @@
++//! Replies of picks made with replacement: `SRANDMEMBER`, `HRANDFIELD` and
++//! `ZRANDMEMBER` with a negative count, where an element may come up more
++//! than once and the count is not bounded by the size of the key.
++//!
++//! - Up to as many picks as the key has elements are made where the key is
++//!   stored, under its shard's read lock: work bounded by the key's size, as
++//!   `SMEMBERS` is.
++//! - For more picks than that, each element's encoded reply is copied out
++//!   under the lock (again bounded by the key's size), and the picks are
++//!   made from the copy once the lock is let go: writers to the shard wait
++//!   for the copy only.
++//!
++//! Either way the reply is built up to a ceiling, checked after each pick:
++//! the `normal` class's hard `client-output-buffer-limit` when it is set,
++//! else [`DEFAULT_CEILING`]. A reply that would go past it is answered with
++//! an error instead, and nothing more of it is built.
 +
-+/// A connection's user starts (`true`) or stops being one whose commands
-+/// or channels the ACL may refuse: [`ACL_CMD_CLIENTS`] and the gate
-+/// [`RESTRICTED_CMD_CLIENTS`] move together. The ACL's own count goes up
-+/// first and down last, so that while the gate is open for it, it is
-+/// counted.
-+pub fn count_cmd_restricted(restricted: bool) {
-+    use std::sync::atomic::Ordering::SeqCst;
-+    if restricted {
-+        ACL_CMD_CLIENTS.fetch_add(1, SeqCst);
-+        RESTRICTED_CMD_CLIENTS.fetch_add(1, SeqCst);
++use crate::commands::ctx::Ctx;
++use crate::resp::write::{push_header, resp_error};
++use rand::Rng;
++
++/// The ceiling of a reply of repeated picks when the `normal` class has no
++/// hard `client-output-buffer-limit`: 512 MB.
++pub const DEFAULT_CEILING: usize = 512 << 20;
++
++/// The most bytes a reply of repeated picks is built to, for this client.
++pub fn ceiling(ctx: &Ctx) -> usize {
++    let hard = ctx
++        .pubsub
++        .limits()
++        .get(crate::output_limits::Class::Normal)
++        .hard;
++    if hard == 0 {
++        DEFAULT_CEILING
 +    } else {
-+        RESTRICTED_CMD_CLIENTS.fetch_sub(1, SeqCst);
-+        ACL_CMD_CLIENTS.fetch_sub(1, SeqCst);
++        usize::try_from(hard).unwrap_or(usize::MAX)
 +    }
 +}
 +
- /// Bumped on every change to the ACL. A connection compares it with the value
- /// it last saw before running a command, and re-reads its user's rules when
- /// they differ; see [`resync_connection`].
-@@ -1674,10 +1698,8 @@ pub fn track_restriction_counters(
-     *key_restricted = new_key_restricted;
- 
-     let new_cmd_restricted = user.commands != "+@all" || !user.all_channels() || !user.enabled;
--    if *cmd_restricted && !new_cmd_restricted {
--        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
--    } else if !*cmd_restricted && new_cmd_restricted {
--        RESTRICTED_CMD_CLIENTS.fetch_add(1, Relaxed);
-+    if *cmd_restricted != new_cmd_restricted {
-+        count_cmd_restricted(new_cmd_restricted);
-     }
-     *cmd_restricted = new_cmd_restricted;
- }
-@@ -1691,7 +1713,7 @@ pub fn clear_restriction_counters(key_restricted: &mut bool, cmd_restricted: &mu
-         RESTRICTED_KEY_CLIENTS.fetch_sub(1, Relaxed);
-     }
-     if std::mem::take(cmd_restricted) {
--        RESTRICTED_CMD_CLIENTS.fetch_sub(1, Relaxed);
-+        count_cmd_restricted(false);
-     }
- }
- 
-```
-
-**File**: `src/cli_directives.rs` (modified, +9/-2)
-```diff
-@@ -543,8 +543,15 @@ mod tests {
-         // `save 900 1` is warned about; `save ""` is not.
-         let ignored: Vec<_> = w.iter().filter(|m| m.contains("--save")).collect();
-         assert_eq!(ignored.len(), 2, "{w:?}");
--        for name in ["--tcp-keepalive", "--timeout", "--io-threads"] {
--            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 1, "{w:?}");
-+        // `io-threads` has no effect and says so; `tcp-keepalive` and `timeout`
-+        // are in effect and say nothing.
-+        assert_eq!(
-+            w.iter().filter(|m| m.contains("--io-threads")).count(),
-+            1,
-+            "{w:?}"
-+        );
-+        for name in ["--tcp-keepalive", "--timeout"] {
-+            assert_eq!(w.iter().filter(|m| m.contains(name)).count(), 0, "{w:?}");
-         }
-     }
- 
-```
-
-**File**: `src/client_registry.rs` (modified, +115/-0)
-```diff
-@@ -64,6 +64,12 @@ pub struct Activity {
-     /// Written only by the connection's own loop (or the script it is
-     /// waiting on), so each is a load and a store, no locked instruction.
-     io: [AtomicU64; 7],
-+    /// When the idle sweep ([`ClientRegistryInner::close_idle`]) last saw
-+    /// the connection in a command (blocked in one included), on the clock
-+    /// of `last_interaction`. Written only by the sweep: a command that runs
-+    /// longer than `timeout` is not idle, and its client is given the full
-+    /// `timeout` from the end of it.
-+    busy_seen: AtomicU64,
-     /// `CLIENT LIST`'s `multi` and `watch` (#158): the commands queued in the
-     /// transaction, plus one (0 outside one), in the high half; the keys
-     /// watched in the low. Written by the connection's loop as its replies go
-@@ -90,6 +96,11 @@ pub const REPLY_OUTPUT_SHOWN_FROM: usize = 64 * 1024;
- /// Clients blocked in a command with a timeout: `clients_in_timeout_table`.
- static IN_TIMEOUT_TABLE: AtomicU64 = AtomicU64::new(0);
- 
-+/// `timeout`: the seconds a normal client may stay idle before it is
-+/// closed; 0 (the default) never closes one. See
-+/// [`ClientRegistryInner::close_idle`].
-+pub static IDLE_TIMEOUT_SECS: AtomicU64 = AtomicU64::new(0);
++/// The answer to picks whose reply would be larger than `ceiling`.
++pub fn over(ceiling: usize) -> Vec<u8> {
++    resp_error(&format!(
++        "ERR the reply would be larger than {ceiling} bytes"
++    ))
++}
 +
- const IO_NET_IN: usize = 0;
- const IO_NET_OUT: usize = 1;
- const IO_CMDS: usize = 2;
-@@ -461,6 +472,22 @@ impl Activity {
-         now.saturating_sub(self.last_interaction.load(Ordering::Relaxed))
-     }
- 
-+    /// Whether `timeout` closes the connection at clock reading `now`: idle
-+    /// for more than `limit` seconds, counted from its last read or from the
-+    /// last time the sweep saw it in a command, whichever is later. A
-+    /// connection in a command now is not idle, and is noted as seen so.
-+    fn idle_past(&self, now: u64, limit: u64) -> bool {
-+        if self.io(IO_RUNNING) != 0 {
-+            self.busy_seen.store(now, Ordering::Relaxed);
-+            return false;
++/// Whether `count` picks from `len` elements are made from a copy, after the
++/// lock is let go: when there are more picks than elements.
++#[inline]
++pub fn from_copy(count: u64, len: usize) -> bool {
++    count > len as u64
++}
++
++/// An array header for `entries` elements, with room for the first picks.
++pub fn start(entries: u64) -> Vec<u8> {
++    let mut out = Vec::with_capacity(16 + entries.min(1 << 12) as usize * 16);
++    push_header(&mut out, b'*', entries as usize);
++    out
++}
++
++/// One bulk string, appended to `out`.
++#[inline]
++pub fn push_bulk(out: &mut Vec<u8>, bytes: &[u8]) {
++    push_header(out, b'$', bytes.len());
++    out.extend_from_slice(bytes);
++    out.extend_from_slice(b"\r\n");
++}
++
++/// `count` picks, each appended to `out` by `pick`: the reply, or the error
++/// of [`over`] once it would be larger than `ceiling`.
++pub fn build(
++    mut out: Vec<u8>,
++    count: u64,
++    ceiling: usize,
++    mut pick: impl FnMut(&mut Vec<u8>),
++) -> Vec<u8> {
++    for _ in 0..count {
++        pick(&mut out);
++        if out.len() > ceiling {
++            return over(ceiling);
 +        }
-+        let since = self
-+            .last_interaction
-+            .load(Ordering::Relaxed)
-+            .max(self.busy_seen.load(Ordering::Relaxed));
-+        now.saturating_sub(since) > limit
++    }
++    out
++}
++
++/// A key's elements as their replies, copied out under the lock: one buffer,
++/// where each element ends in it, and the shortest element's length.
++#[derive(Debug)]
++pub struct Elements {
++    bytes: Vec<u8>,
++    ends: Vec<usize>,
++    shortest: usize,
++}
++
++impl Elements {
++    pub fn with_capacity(len: usize) -> Self {
++        Elements {
++            bytes: Vec::new(),
++            ends: Vec::with_capacity(len),
++            shortest: usize::MAX,
++        }
 +    }
 +
-     /// The monotonic reading this activity last recorded, for tests and for
-     /// anyone reasoning about the clock directly.
-     #[cfg(test)]
-@@ -635,6 +662,10 @@ pub struct ClientInfo {
-     /// It sent `REPLCONF capa kdb-blocks`: it reads a compressed snapshot
-     /// (#879).
-     pub replica_kdb_blocks: bool,
-+    /// It has sent a `REPLCONF`: a replica in its handshake, which can be
-+    /// silent for a while before its `PSYNC` (working out its dataset's
-+    /// fingerprint after `+DIGEST`). `timeout` leaves it alone.
-+    pub replica_handshake: bool,
-     /// Channels, patterns and shard channels this client is subscribed to.
-     pub subscriptions: [usize; 3],
- }
-@@ -686,6 +717,7 @@ impl ClientInfo {
-             replica_vset_quant: None,
-             replica_slot_imports: false,
-             replica_kdb_blocks: false,
-+            replica_handshake: false,
-             subscriptions: [0; 3],
-         };
-         (info, kill_rx)
-@@ -1287,6 +1319,7 @@ impl ClientRegistryInner {
-                 replica_vset_quant: c.replica_vset_quant,
-                 replica_slot_imports: c.replica_slot_imports,
-                 replica_kdb_blocks: c.replica_kdb_blocks,
-+                replica_handshake: c.replica_handshake,
-                 subscriptions: c.subscriptions,
-             })
-             .collect()
-@@ -1333,6 +1366,7 @@ impl ClientRegistryInner {
-             replica_vset_quant: c.replica_vset_quant,
-             replica_slot_imports: c.replica_slot_imports,
-             replica_kdb_blocks: c.replica_kdb_blocks,
-+            replica_handshake: c.replica_handshake,
-             subscriptions: c.subscriptions,
-         })
-     }
-@@ -1412,6 +1446,61 @@ impl ClientRegistryInner {
-         }
-     }
++    /// One element, written by `encode` as it is to appear in the reply.
++    #[inline]
++    pub fn add(&mut self, encode: impl FnOnce(&mut Vec<u8>)) {
++        let from = self.bytes.len();
++        encode(&mut self.bytes);
++        self.shortest = self.shortest.min(self.bytes.len() - from);
++        self.ends.push(self.bytes.len());
++    }
++
++    /// `count` picks, each element as likely as another, appended to `out`
++    /// (its header written): the reply, or the error of [`over`]. A count
++    /// of the shortest element alone past the ceiling is answered at once,
++    /// with nothing picked.
++    pub fn picks(&self, out: Vec<u8>, count: u64, ceiling: usize) -> Vec<u8> {
++        if self.ends.is_empty() {
++            return out;
++        }
++        let least = (self.shortest as u128) * (count as u128) + out.len() as u128;
++        if least > ceiling as u128 {
++            return over(ceiling);
++        }
++        let mut rng = rand::thread_rng();
++        build(out, count, ceiling, |out| {
++            let at = rng.gen_range(0..self.ends.len());
++            let from = if at == 0 { 0 } else { self.ends[at - 1] };
++            out.extend_from_slice(&self.bytes[from..self.ends[at]]);
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn picks_are_whole_elements_and_stop_at_the_ceiling() {
++        let mut copy = Elements::with_capacity(2);
++        copy.add(|out| push_bulk(out, b"a"));
++        copy.add(|out| push_bulk(out, b"bc"));
++        let reply = copy.picks(start(1000), 1000, DEFAULT_CEI
+```
+
+**File**: `src/commands/sets.rs` (modified, +65/-43)
+```diff
+@@ -1,5 +1,6 @@
+ use crate::commands::ctx::Ctx;
+ use crate::commands::helpers::{applying_stream, integer_arg, lazy_expire_on_read};
++use crate::commands::random_picks;
+ use crate::commands::set_card::{collect_set, diff_each, inter_each, sets_at, union_of};
+ use crate::keyspace_events::{KS_SET, notify};
+ use crate::member_set::{MemberSet, after_write};
+@@ -454,57 +455,78 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
  
-+    /// `timeout`: close the clients idle for more than `limit` seconds, as
-+    /// `CLIENT KILL` closes them, and say how many. As in Redis, not a
-+    /// replica (one in its handshake included), a master's link or a
-+    /// `MONITOR`, nor a client blocked in a command, subscribed to anything,
-+    /// or in the middle of a command; a client in a transaction or watching
-+    /// keys is closed like any other. The clients are looked at a chunk at a
-+    /// time under the read lock, and those found again under the write
-+    /// lock, so that one that has woken meanwhile is left alone; neither
-+    /// lock is held across every client, nor while the log is written.
-+    pub fn close_idle(&self, limit: u64) -> usize {
-+        const CHUNK: usize = 256;
-+        fn closes(client: &ClientInfo, now: u64, limit: u64) -> bool {
-+            client.flags == "N"
-+                && !client.replica_handshake
-+                && !client.blocked
-+                && client.subscriptions.iter().all(|n| *n == 0)
-+                && client.kill_tx.is_some()
-+                && client
+             let db_ref = &ctx.store[*ctx.selected_db];
+             let shard = store::get_shard(db_ref, key);
+-            let map = read_lock!(shard);
+-
+-            match map.get(key) {
+-                None => match count {
++            let ceiling = random_picks::ceiling(ctx);
++
++            // Everything is answered under the lock but more picks than the
++            // set has members: those are made from a copy of its members,
++            // once the lock is let go (`random_picks`).
++            let (copy, picks) = {
++                let map = read_lock!(shard);
++                match map.get(key) {
+                     None => {
+                         crate::stats::record_miss();
+-                        Some(resp_null_bulk())
+-                    }
+-                    Some(_) => {
+-                        crate::stats::record_miss();
+-                        Some(resp_array(vec![]))
+-                    }
+-                },
+-                Some(ValueRef::Set(s)) => {
+-                    let inner = s.read(); // read-only — no removal
+-                    let mut rng = rand::thread_rng();
+-                    crate::stats::record_hit();
+-                    match count {
+-                        None => Some(match inner.random(&mut rng) {
+-                            Some(member) => resp_bulk(&member),
++                        return Some(match count {
+                             None => resp_null_bulk(),
+-                        }),
+-                        // A count: that many distinct members, or all of them.
+-                        Some(n) if n >= 0 => Some(resp_array(
+-                            inner
+-                                .random_distinct(n as usize, &mut rng)
+-                                .iter()
+-                                .map(|member| resp_bulk(member))
+-                                .collect(),
+-                        )),
+-                        // A negative count: that many picks, each from the
+-                        // whole set, so a member may come up more than once.
+-                        Some(n) => {
+-                            let mut items: Vec<Vec<u8>> = Vec::new();
+-                            for _ in 0..n.unsigned_abs() {
+-                                match inner.random(&mut rng) {
+-                                    Some(member) => items.push(resp_bulk(&member)),
+-                                    None => break,
++                            Some(_) => resp_array(vec![]),
++                        });
++                    }
++                    Some(ValueRef::Set(s)) => {
++                        let inner = s.read(); // read-only — no removal
++                        let mut rng = rand::thread_rng();
++                        crate::stats::record_hit();
++                        match count {
++                            None => {
++                                return Some(match inner.random(&mut rng) {
++                                    Some(member) => resp_bulk(&member),
++                                    None => resp_null_bulk(),
++                                });
++                            }
++                            // A count: that many distinct members, or all of them.
++                            Some(n) if n >= 0 => {
++                                return Some(resp_array(
++                                    inner
++                                        .random_distinct(n as usize, &mut rng)
++                                        .iter()
++                                        .map(|member| resp_bulk(member))
++                                        .collect(),
++                                ));
++                            }
++                            // A negative count: that many picks, each from the
++                            // whole set, so a member may come up more than once.
++                            Some(n) => {
++                                let picks = n.unsigned_abs();
++                                let len = inner.len();
++                                if len == 0 {
++                                    return Some(resp_array(vec![]));
++                                }
++                                if !random_picks::from_copy(picks, len) {
++                                    return Some(random_picks::build(
++                                        random_picks::start(picks),
++                                        picks,
++                                        ceiling,
++                                        |out| {
++                      
+```
+
+**File**: `src/commands/zset.rs` (modified, +96/-52)
+```diff
+@@ -2197,71 +2197,115 @@ fn zrandmember(ctx: &mut Ctx) -> Vec<u8> {
+     let resp = reply_resp(ctx);
+     let db_ref = &ctx.store[*ctx.selected_db];
+     let shard = store::get_shard(db_ref, key);
+-    let map = read_lock!(shard);
+-
+-    match map.get(key) {
+-        None => {
+-            crate::stats::record_miss();
+-            if cmd.len() > 2 {
+-                resp_array(vec![])
+-            } else {
+-                resp_null_bulk()
+-            }
+-        }
+-        Some(ValueRef::SortedSet(zs)) => {
+-            crate::stats::record_hit();
+-            let inner = zs.read();
+-            let len = inner.len();
++    let ceiling = crate::commands::random_picks::ceiling(ctx);
+ 
+-            if len == 0 {
++    // Everything is answered under the lock but more picks than the set has
++    // members: those are made from a copy of its members, once the lock is
++    // let go (`random_picks`).
++    let (copy, picks, out) = {
++        let map = read_lock!(shard);
++        match map.get(key) {
++            None => {
++                crate::stats::record_miss();
+                 return if cmd.len() > 2 {
+                     resp_array(vec![])
+                 } else {
+                     resp_null_bulk()
+                 };
+             }
++            Some(ValueRef::SortedSet(zs)) => {
++                crate::stats::record_hit();
++                let inner = zs.read();
++                match zrandmember_locked(&inner, count_arg, resp, with_scores, ceiling, cmd.len()) {
++                    Ok(reply) => return reply,
++                    Err(copied) => copied,
++                }
++            }
++            Some(_) => {
++                crate::stats::record_hit();
++                return resp_error(
++                    "WRONGTYPE Operation against a key holding the wrong kind of value",
++                );
++            }
++        }
++    };
++    copy.picks(out, picks, ceiling)
++}
+ 
+-            // Every member is picked by `random` / `random_distinct`: a
+-            // block's by its index, the large form's by a random bucket of
+-            // its table. The work is the count asked for, not the size of
+-            // the set.
+-            let mut rng = rand::thread_rng();
++/// `ZRANDMEMBER` on the set it is asked of, under the shard's lock: its
++/// reply, or, for more picks than the set has members, the members copied
++/// out to be picked from once the lock is let go (with the count and the
++/// reply's header).
++fn zrandmember_locked(
++    inner: &SortedSetInner,
++    count_arg: Option<i64>,
++    resp: u8,
++    with_scores: bool,
++    ceiling: usize,
++    args: usize,
++) -> Result<Vec<u8>, (crate::commands::random_picks::Elements, u64, Vec<u8>)> {
++    let len = inner.len();
+ 
+-            // No count argument → return single random member as bulk string
+-            let Some(count_arg) = count_arg else {
+-                return match inner.random(&mut rng) {
+-                    Some((member, _)) => resp_bulk(&member),
+-                    None => resp_null_bulk(),
+-                };
+-            };
++    if len == 0 {
++        return Ok(if args > 2 {
++            resp_array(vec![])
++        } else {
++            resp_null_bulk()
++        });
++    }
+ 
+-            if count_arg >= 0 && (count_arg as u64) >= len as u64 {
+-                // As many as there are, or more: all of them, as Redis
+-                // answers, from the highest score down.
+-                let all: Vec<(Member<'_>, f64)> = inner.iter().rev().collect();
+-                range_reply(&all, resp, with_scores)
+-            } else if count_arg >= 0 {
+-                // Distinct members, in a random order.
+-                let picks = inner.random_distinct(count_arg as usize, &mut rng);
+-                range_reply(&picks, resp, with_scores)
+-            } else {
+-                // Any members, each picked on its own: written as they are
+-                // picked (a sparse table: the rest by one walk).
+-                let count = count_arg.unsigned_abs() as usize;
+-                let paired = with_scores && resp >= 3;
+-                let mut out =
+-                    Vec::with_capacity(16 + count.min(1 << 16) * if with_scores { 48 } else { 24 });
+-                pairs_header(&mut out, count, with_scores, paired);
+-                inner.random_each(count, &mut rng, |member, score| {
+-                    push_pair(&mut out, &member, score, resp, with_scores, paired);
+-                });
+-                out
++    // Every member is picked by `random` / `random_distinct`: a
++    // block's by its index, the large form's by a random bucket of
++    // its table. The work is the count asked for, not the size of
++    // the set.
++    let mut rng = rand::thread_rng();
++
++    // No count argument → return single random member as bulk string
++    let Some(count_arg) = count_arg else {
++        return Ok(match inner.random(&mut rng) {
++            Some((member, _)) => resp_bulk(&member),
++            None => resp_null_bulk(),
++        })
+```
+
+**File**: `tests/random_sample.rs` (modified, +203/-0)
+```diff
+@@ -1,3 +1,4 @@
++#![allow(clippy::disallowed_methods)]
+ // tests/random_sample.rs
+ //
+ // `ZRANDMEMBER` and `HRANDFIELD` with a count (#839). They copied the whole
+@@ -799,3 +800,205 @@ fn draining_a_big_sorted_set_does_not_stall_a_pop() {
+     let x = chi_square(&counts);
+     assert!(x < bound(99, 7.0), "chi-square {x}");
+ }
++
++/// More picks than the key has elements, with repeats: every pick is one of
++/// them, each as likely as another, and carries its own score or value,
++/// flat under RESP2 and a pair each under RESP3. `SRANDMEMBER` too.
++#[test]
++fn repeated_picks_past_the_size_carry_their_own_scores_and_values() {
++    let server = Server::start();
++    let mut c = server.conn();
++    let n = 20;
++    fill_zset(&mut c, "z", n);
++    fill_hash(&mut c, "h", n);
++    for i in 1..=n {
++        assert_eq!(c.cmd(&["SADD", "s", &format!("m{i}")]), V::Int(1));
++    }
++    let limit = bound(n - 1, 7.0);
++
++    let picks = c.cmd(&["SRANDMEMBER", "s", "-40000"]);
++    let mut counts = vec![0u64; n];
++    for m in picks.arr() {
++        counts[index_of(&m.text())] += 1;
++    }
++    assert_eq!(counts.iter().sum::<u64>(), 40000);
++    let x = chi_square(&counts);
++    assert!(x < limit, "SRANDMEMBER -40000: chi-square {x}");
++
++    for resp in ["2", "3"] {
++        c.cmd(&["HELLO", resp]);
++        let z = c.cmd(&["ZRANDMEMBER", "z", "-30000", "WITHSCORES"]);
++        let h = c.cmd(&["HRANDFIELD", "h", "-30000", "WITHVALUES"]);
++        type Picks = Vec<(String, V)>;
++        let (z, h): (Picks, Picks) = if resp == "2" {
++            let flat = |r: &V| {
++                r.arr()
++                    .chunks(2)
++                    .map(|p| (p[0].text(), p[1].clone()))
++                    .collect::<Vec<_>>()
++            };
++            (flat(&z), flat(&h))
++        } else {
++            let paired = |r: &V| {
++                r.arr()
++                    .iter()
++                    .map(|p| (p.arr()[0].text(), p.arr()[1].clone()))
++                    .collect::<Vec<_>>()
++            };
++            (paired(&z), paired(&h))
++        };
++        assert_eq!((z.len(), h.len()), (30000, 30000), "RESP{resp}");
++        let mut zc = vec![0u64; n];
++        for (name, score) in &z {
++            assert_eq!(score.num() as usize, index_of(name) + 1, "RESP{resp}");
++            zc[index_of(name)] += 1;
++        }
++        let mut hc = vec![0u64; n];
++        for (name, value) in &h {
++            assert_eq!(value.text(), format!("v{}", &name[1..]), "RESP{resp}");
++            hc[index_of(name)] += 1;
++        }
++        let x = chi_square(&zc);
++        assert!(x < limit, "ZRANDMEMBER RESP{resp}: chi-square {x}");
++        let x = chi_square(&hc);
++        assert!(x < limit, "HRANDFIELD RESP{resp}: chi-square {x}");
++    }
++}
++
++/// `SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count far
++/// past the size of a one-element key: the shortest element times the
++/// count is past the ceiling (512 MB with no `client-output-buffer-limit`
++/// for normal clients), so the command is refused at once, and another
++/// client writing to the same key is answered meanwhile.
++#[test]
++fn a_huge_negative_count_is_refused_at_the_reply_ceiling_while_the_key_takes_writes() {
++    let server = Server::start();
++    let mut c = server.conn();
++    assert_eq!(c.cmd(&["SADD", "s", "a"]), V::Int(1));
++    assert_eq!(c.cmd(&["HSET", "h", "f", "v"]), V::Int(1));
++    assert_eq!(c.cmd(&["ZADD", "z", "1", "m"]), V::Int(1));
++    let huge = "-9223372036854775807";
++    // The most a reply of pairs can count.
++    let half = "-4611686018427387903";
++    type Case<'a> = (&'a [&'a str], &'a [&'a str], &'a [&'a str], V);
++    let cases: [Case; 5] = [
++        (
++            &["SRANDMEMBER", "s", huge],
++            &["SADD", "s", "w1"],
++            &["SISMEMBER", "s", "w1"],
++            V::Int(1),
++        ),
++        (
++            &["HRANDFIELD", "h", huge],
++            &["HSET", "h", "w1", "x"],
++            &["HGET", "h", "w1"],
++            V::Str(b"x".to_vec()),
++        ),
++        (
++            &["HRANDFIELD", "h", half, "WITHVALUES"],
++            &["HSET", "h", "w2", "y"],
++            &["HGET", "h", "w2"],
++            V::Str(b"y".to_vec()),
++        ),
++        (
++            &["ZRANDMEMBER", "z", huge],
++            &["ZADD", "z", "2", "w1"],
++            &["ZSCORE", "z", "w1"],
++            V::Str(b"2".to_vec()),
++        ),
++        (
++            &["ZRANDMEMBER", "z", half, "WITHSCORES"],
++            &["ZADD", "z", "3", "w2"],
++            &["ZSCORE", "z", "w2"],
++            V::Str(b"3".to_vec()),
++        ),
++    ];
++    for (picks, write, check, written) in cases {
++        // Back to one element, so that the picks are past its size.
++        c.cmd(&["DEL", "s", "h", "z"]);
++        c.cmd(&["SADD", "s", "a"]);
++        c.cmd(&["HSET", "h", "f", "v"]);
++        c.cmd(&["ZADD", "z", "1", "m"]);
++
++        let port = server.port;
++        let owned: Vec<String> = picks.iter().map(|s| s.to_string()).collect();
+
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1126** (2026-12-03): Eviction counts a collection's bytes as being freed before its key leaves the shard (@murtazayusuf)
+- **PR #1125** (2026-12-02): Collection tables free their entries read ahead when dropped (@murtazayusuf)
+- **PR #1124** (2026-12-02): A master resuming from its saved replication point takes a new replication ID (@murtazayusuf)
+- **PR #1122** (2026-12-02): SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (@murtazayusuf)
+- **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
 - **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
-- **PR #1114** (2026-11-30): Before the release candidate: test waits, compatibility target, MIGRATE assertion (@murtazayusuf)
-- **PR #1112** (2026-11-30): ZREMRANGEBYLEX finds its range through the index for a set of one score (@murtazayusuf)
-- **PR #1110** (2026-11-30): Cluster: a key being moved is held for scripts and transactions whatever its tag (@murtazayusuf)
-- **PR #1109** (2026-11-30): Clients: `timeout` closes idle clients, `tcp-keepalive` on accepted sockets; `replica-serve-stale-data no` answers MASTERDOWN (@murtazayusuf)
-- **PR #1104** (2026-11-30): Transparent huge pages off for the process (#1102) (@murtazayusuf)
 
 ---
 
@@ -1953,13 +2233,13 @@ Closes #1106
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica
+## X. SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13eb7fa8`: Clients: timeout closes idle clients, tcp-keepalive on accepted sockets; replica-serve-stale-data no answers MASTERDOWN. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eefac534`: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1967,25 +2247,16 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`timeout` closes idle clients, and `tcp-keepalive` turns on TCP
-  keepalive on accepted connections (#1105).** `timeout <seconds>` (default
-  0, off) closes a client that has sent nothing for longer, as `CLIENT KILL`
-  closes it; replicas, a replica's link to its master, `MONITOR`, clients
-  blocked in a command and subscribers are left alone, as in Redis 8.10.
-  `tcp-keepalive <seconds>` (default 300, as in Redis 8.10; 0 off) has the
-  kernel probe a silent client connection, so that one whose peer has gone
-  is closed; a `CONFIG SET` applies to connections accepted after it. Both
-  are set in the file, on the command line or with `CONFIG SET`. Thanks
-  to @magic-peach for the report.
-
-- **`replica-serve-stale-data no` answers `-MASTERDOWN` (#1106).** A replica
-  whose link to its master is not up answers
-  `-MASTERDOWN Link with MASTER is down and replica-serve-stale-data is set
-  to 'no'.` instead of its data, except to the commands Redis answers then
-  (`INFO`, `REPLICAOF`, `CONFIG`, `CLIENT`, pub/sub, ...), as in Redis 8.10.
-  In `MULTI` the
-  command is refused as it is queued, and an `EXEC` whose queue holds one
-  is refused whole. `CONFIG SET` changes it at once. The de
+- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
+  outside the key lock and respect the output limit.** With a negative
+  count, up to as many picks as the key has elements are made under the
+  shard's read lock; more picks than that are made from a copy of the
+  elements once the lock is released, so writers to the shard wait for the
+  copy only. The reply is checked as it grows against the hard
+  `client-output-buffer-limit` of normal clients, or 512 MB when that
+  limit is 0, and a reply that would pass it is answered with an error.
+  Inside a script or `MULTI` the same ceiling applies to each command's
+  reply. Replies within it are the same as Redis's.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1995,7 +2266,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13eb7fa8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eefac534` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

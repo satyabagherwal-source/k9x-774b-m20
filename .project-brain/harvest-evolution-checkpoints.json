@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:18:48.505Z",
+  "last_updated": "2026-12-03T02:28:27.082Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T01:05:50.482Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-03T02:18:46.312Z",
+      "processed_at": "2026-12-03T02:28:26.094Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-02T23:28:11.731Z",
+      "processed_at": "2026-12-03T02:28:24.982Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3963,8 +3963,8 @@
       "staged_for_review": 0
     },
     "kividbio-kividb-learnings.md": {
-      "processed_at": "2026-12-02T05:34:32.744Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-03T02:28:23.904Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "yetone-magpie-learnings.md": {
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7110,
+  "total_dossiers_evaluated": 7113,
   "total_canonical_promoted": 685,
-  "total_staged_for_review": 5350
+  "total_staged_for_review": 5353
 }

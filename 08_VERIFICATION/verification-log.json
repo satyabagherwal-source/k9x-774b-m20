@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-XP6P",
-    "timestamp": "2026-12-01T13:42:14.209Z",
-    "repository": "nats-io/nats-server",
-    "learningId": "learn-github-nats-io-nats-server",
-    "contentHash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-8L3T",
     "timestamp": "2026-12-01T13:50:42.137Z",
     "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -7490,6 +7475,21 @@
     "repository": "lxml/lxml",
     "learningId": "learn-github-lxml-lxml",
     "contentHash": "887d953976c4ac9300ab015390aaaa0bfcc8ba25c821ff533a7485ad280124ef",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-QRIR",
+    "timestamp": "2026-12-03T02:28:20.307Z",
+    "repository": "kividbio/kividb",
+    "learningId": "learn-github-kividbio-kividb",
+    "contentHash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

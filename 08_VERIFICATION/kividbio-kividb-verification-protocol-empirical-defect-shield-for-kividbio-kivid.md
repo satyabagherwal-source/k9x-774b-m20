@@ -4,22 +4,22 @@
 {
   "source_repository": "kividbio/kividb",
   "source_url": "https://github.com/kividbio/kividb",
-  "source_version": "32ab9295",
+  "source_version": "5e993c45",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T05:34:00.345Z",
+  "timestamp": "2026-12-03T02:28:20.585Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kividbio-kividb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `32ab9295`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T05:34:00.345Z`  
+> **Provenance**: Harvested from [kividbio/kividb](https://github.com/kividbio/kividb) (Revision: `5e993c45`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T02:28:20.585Z`  
 > **Learning ID**: `learn-github-kividbio-kividb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kividbio/kividb` (Commit: `32ab9295`)
+- **Target Repository**: `kividbio/kividb` (Commit: `5e993c45`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kividbio-kividb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kividbio/kividb](https://github.com/kividbio/kividb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:33:58.729Z  
+> **Harvest Timestamp**: 2026-12-03T02:28:18.916Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A fast, multi-threaded Redis® and Valkey alternative written in Rust: drop-in compatible, with full-text and vector search built in
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 1721 stars
+- **Stars / Engagement**: 1818 stars
 
 ---
 
@@ -1541,571 +1541,676 @@ for size in SIZES:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe5b92b7` (2026-11-30)
-**Commit Message**: Idle workers hand mimalloc's free pages back (lua,tls builds) (#1113)
+### Incident Patch 1: `eefac534` (2026-12-02)
+**Commit Message**: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (#1122)
 
-On the builds with mimalloc (lua,tls), worker threads hand their free
-mimalloc pages back to the system two seconds after a busy period
-(1,000 commands plus connections a second), each on its own heap with
-one mi_collect(true).
+`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count:
 
-The workers do it only when RSS is above what is allocated by 16 MiB and
-a sixteenth of it, and by no more than 256 MiB: a worker is held about
-0.1 ms per MiB it returns. MEMORY PURGE hands back whatever the gap.
-allocator-give-back no turns it off.
+- Up to as many picks as the key has elements are made under the shard's read lock.
+- More picks than that are made from a copy of the elements, each encoded as it appears in the reply, after the lock is released. Writers to the shard wait only for the copy.
+- The reply is checked as it grows against the hard `client-output-buffer-limit` of normal clients, or 512 MB when that limit is 0. A reply that would pass it gets `ERR the reply would be larger than N bytes`. When the shortest element times the count already passes the ceiling, the command answers at once.
+- Inside a script or `MULTI` the same ceiling applies to each command's reply.
+- Replies within the ceiling match Redis 8.10: the same RESP2 and RESP3 encoding, and each pick uniform over the elements.
 
-Suite 58 gates the *-conns RSS rows at 1.1x Redis's; recorded on
-Standard_D4s_v5. docs/CONFIGURATION.md "Resident memory" describes it.
+The shared code is in `src/commands/random_picks.rs`.
 
-Follow-up to #1104 (#1102).
+Tests in `tests/random_sample.rs`:
+- a huge negative count on one-element keys while another client writes to them;
+- the configured limit through `CONFIG SET`;
+- repeated picks past t
 
-**File**: `CHANGELOG.md` (modified, +11/-0)
+**File**: `CHANGELOG.md` (modified, +10/-0)
 ```diff
-@@ -826,6 +826,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-   disable-thp` shows it. `benchmarks/1.3.0/regressions` suite 58 checks RSS
-   against `used_memory` for #1102's datasets on both builds.
+@@ -798,6 +798,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
-+- **On the builds with Lua, worker threads hand mimalloc's free pages back
-+  to the system after a busy period (`allocator-give-back`).** Once the rate
-+  of commands and new connections has fallen and stayed low for a moment,
-+  each worker thread calls `mi_collect` on its own heap once, when RSS is
-+  far enough above what is allocated and within a cap on what a worker
-+  returns without being asked, so that RSS falls after a burst of
-+  connections without another command; `MEMORY PURGE` has every worker do
-+  so at once, whatever the gap. Nothing is added to the path of a command.
-+  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
-+  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
+ ### Changed
+ 
++- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
++  outside the key lock and respect the output limit.** With a negative
++  count, up to as many picks as the key has elements are made under the
++  shard's read lock; more picks than that are made from a copy of the
++  elements once the lock is released, so writers to the shard wait for the
++  copy only. The reply is checked as it grows against the hard
++  `client-output-buffer-limit` of normal clients, or 512 MB when that
++  limit is 0, and a reply that would pass it is answered with an error.
++  Inside a script or `MULTI` the same ceiling applies to each command's
++  reply. Replies within it are the same as Redis's.
+ - **`ZREMRANGEBYLEX` on a sorted set whose members all have one score finds
+   its range through the set's index (#1111, reported by
+   @Parikalp-Bhardwaj).** The range's two ends are ranks, each found by a walk
+```
+
+**File**: `src/commands/hash.rs` (modified, +116/-73)
+```diff
+@@ -576,91 +576,134 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+             let now = expire_before(ctx, key);
+             let db_ref = &ctx.store[*ctx.selected_db];
+             let shard = store::get_shard(db_ref, key);
+-            let map = read_lock!(shard);
+-
+-            match map.get(key) {
+-                Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
+-                    // Get a borrow into the field map regardless of variant.
+-                    let plain_guard;
+-                    let ex_guard;
+-                    let ex_view;
+-                    let inner: &crate::types::HashFields = match v {
+-                        ValueRef::Hash(h) => {
+-                            plain_guard = h.read();
+-                            &plain_guard
+-                        }
+-                        ValueRef::HashEx(hx) => {
+-                            ex_guard = hx.read();
+-                            ex_view = visible(ctx, &ex_guard, now);
+-                            &ex_view
++            let ceiling = crate::commands::random_picks::ceiling(ctx);
 +
- - **`XINFO STREAM` counts a stream's nodes with binary searches over the
-   recorded node starts, once a call; `XSETID … ENTRIESADDED` moves those
-   starts with the count, so `radix-tree-keys`, `radix-tree-nodes` and
++            // Everything is answered under the lock but more picks than the
++            // hash has fields: those are made from a copy of its fields,
++            // once the lock is let go (`random_picks`).
++            let (copy, picks, entries) = 'locked: {
++                let map = read_lock!(shard);
++
++                match map.get(key) {
++                    Some(v) if matches!(v, ValueRef::Hash(_) | ValueRef::HashEx(_)) => {
++                        // Get a borrow into the field map regardless of variant.
++                        let plain_guard;
++                        let ex_guard;
++                        let ex_view;
++                        let inner: &crate::types::HashFields = match v {
++                            ValueRef::Hash(h) => {
++                                plain_guard = h.read();
++                                &plain_guard
++                            }
++                            ValueRef::HashEx(hx) => {
++                                ex_guard = hx.read();
++                                ex_view = visible(ctx, &ex_guard, now);
++                                &ex_view
++                            }
++                            _ => unreachable!(),
++                        };
++                        crate::stats::record_hit();
++                        if inner.is_empty() {
++                            return Some(none);
+                         }
+-                        _ => unreachable!(),
+-                    };
+-                    crate::stats::record_hit();
+-                    if inner.is_empty() {
+-                        return Some(none);
+-                    }
+ 
+-                    // No count arg — return single random field name
+-                    let mut rng = rand::thread_rng();
+-                    let Some(count) = count else {
+-                        let (field, _) = inner.random(&mut rng).expect("not empty");
+-                        return Some(resp_bulk(field));
+-                    };
+-                    let push =
+-                        |result: &mut Vec<Vec<u8>>, f: &[u8], v: crate::hash_fields::Value<'_>| {
+-                            if pairs {
+-                                result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
+-                            } else {
+-                                result.push(resp_bulk(f));
++                        // No count arg — return single random field name
++                        let mut rng = rand::thread_rng();
++                        let Some(count) = count else {
++                            let (field, _) = inner.random(&mut rng).expect("not empty");
++                            return Some(resp_bulk(field));
++                        };
++                        let push =
++                            |result: &mut Vec<Vec<u8>>,
++                             f: &[u8],
++                             v: crate::hash_fields::Value<'_>| {
++                                if pairs {
++                                    result.push(resp_array(vec![resp_bulk(f), resp_bulk(&v)]));
++                                } else {
++                                    result.push(resp_bulk(f));
++                                    if with_values {
++                                        result.push(resp_bulk(&v));
++                                    }
++                                }
++                            };
++                        // One pick of a negative count, as `push` writes it.
++                        let encode =
++                            |out: &mut Vec<u8>, f: &[u8], v: crate::hash_fields::Value<'_>| {
++                                if pairs {
++                                    out.extend_from_slice(b"*2\r\n");
++                                }
++                                crate::commands::random_picks::push_bulk(out, f);
+                                 if with_value
 ```
 
-**File**: `benchmarks/1.3.0/regressions/README.md` (modified, +29/-57)
+**File**: `src/commands/mod.rs` (modified, +1/-0)
 ```diff
-@@ -74,7 +74,7 @@ and why.
- | `55-idle-connection-memory` | idle connections | 10,000 connections opened from one client and left idle, on Tokio and on io_uring, each a configuration: ones that send nothing (`*-idle`) and ones that send one `PING` (`*-ping`); `used_memory` and VmRSS growth a connection, 5 s after the last went idle, with Redis's figure beside it; `CONFIG SET maxclients 20000` first. Gates: `used_per_conn` within 5 % (or 256 B) of recorded and at least 60 % of the recorded gain over v1.2.2; `rss_per_conn` within 10 % (or 1 KiB); `clients` as recorded. Recorded through `run-all.sh --candidate <default build> --only 55 --record` on a `Standard_D4s_v5` (`results/idle-connections-55-d4s_v5`) |
- | `56-burst-between-commands` | idle connections, the read buffer kept | one connection, on io_uring and on Tokio, each a configuration (`--threads 2`): 2,000 cycles of a pipelined burst of 400 `SET`s of 100 B (about 50 KiB in one write) then 4 `GET`s one at a time; and 200 `SET`s of an 8 KiB value sent in 2 KiB pieces 2 ms apart. The server's reads a burst (INFO `total_reads_processed`, less the `GET`s'), and its CPU time a burst cycle and a slow request (every thread's schedstat, shown). Gates: `burst_reads` within 0.25 of recorded and at most 1.1x v1.2.2's in the same session (a read buffer given back between bursts makes each burst one read more). Recorded on a `Standard_D8s_v5` (`results/buffer-reuse-56-d8s_v5`) |
- | `57-xinfo-stream-nodes` | #1086 | `XINFO STREAM` on a long fresh stream (not reloaded: a reloaded stream has no recorded node starts), `--threads 4`, one connection, one call at a time (20 warm-up calls, then 200): the client's mean and p99 ms a call and the server's microseconds a call (`INFO commandstats`); `redis-benchmark -c 1 -n 2000 XADD s * f <value>` alone and while another connection sends `XINFO STREAM` back to back: the mean, p99 and longest `XADD`; `radix-tree-keys` after the load. `s1m`: 1,000,000 entries `f v` (10,000 nodes), all three engines. `per-node`: 100,000 entries of a 2 KiB value, one node each under the default `stream-node-max-bytes 4096`, the candidate only. Gates: `xinfo_srv_us` at most twice the recorded value or 20 us more (it varies by a factor of two between runs: 3 to 6 us at 10,000 nodes, 4 to 8 us at 100,000; a count over every node takes hundreds of microseconds) in both; for `s1m` also at most 0.05x v1.2.2's, `xinfo_avg_ms` at most 0.1x v1.2.2's and 3x Redis's, `xadd_beside_p99_ms` at most 0.2x v1.2.2's; `xinfo_beside_calls` at least 5 and `radix_tree_keys` exactly as recorded. Recorded through `run-all.sh --candidate <default build> --only 57 --record` on a `Standard_D4s_v5` (`results/xinfo-nodes-57-d4s_v5`: `s1m` 6.2 us a call against v1.2.2's 29,219 us and Redis's 2.7 us, the client's mean 0.107 ms against 29.6 ms, the `XADD` p99 beside the polling 0.063 ms against 29.9 ms; `per-node` 7.1 us) |
--| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session, and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; `*-conns` `rss_mb` within 10 % (or 4 MiB) of recorded instead; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
-+| `58-rss-per-key` | #1102 | #1102's datasets: values of 4 KB (and of 1.5 to 12 KB, seeded) under `k:<n>` beside as many 16-byte values under `e:<n>`, 10,000, 50,000 and 200,000 of each, and an idle server; `SET`s 500 a pipeline from one connection; `10k-mixed-conns` then opens 500 connections at once, 3 times, sends 20 `GET`s on each, reads every reply and closes them; each on the default build (glibc) and on the `lua,tls` builds (`full-*`, mimalloc; needs `--candidate-full`): VmRSS 3 s after the load, and VmRSS over `used_memory`. Gates: `rss_over_used` within 5 % of recorded, `rss_mb` at most 1.1x Redis's in the same session (`*-conns` too), and for `full-*` `rss_over_used` keeping 60 % of the recorded gain over v1.2.2; idle `rss_mb` within 10 % (or 2 MiB) of recorded. Recorded through `run-all.sh --candidate <default build> --candidate-full <lua,tls build> --only 58 --record` on a `Standard_D4s_v5` (see [the run](#recorded-run-suite-58)) |
- | `59-zremrangebylex` | #1111 | one sorted set of 10,000, 100,000 and 1,000,000 members (`membr:<8 digits>`, all at score 0, `--t
+@@ -76,6 +76,7 @@ mod lua {
+ pub(crate) mod memory;
+ pub(crate) mod memory_layout;
+ mod pubsub;
++mod random_picks;
+ pub(crate) mod search;
+ pub(crate) mod search_tools;
+ pub mod server;
 ```
 
-**File**: `benchmarks/1.3.0/regressions/baseline.json` (modified, +201/-203)
-```diff
-@@ -39173,14 +39173,14 @@
-       "unit": "MiB",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 53.418,
--        "candidate": 57.5156,
-+        "v1_2_2": 53.5039,
-+        "candidate": 56.5391,
-         "redis": 63.168,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-@@ -39199,14 +39199,14 @@
-       "unit": "x",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 1.2794,
--        "candidate": 1.3504,
-+        "v1_2_2": 1.2814,
-+        "candidate": 1.3274,
-         "redis": 1.245,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-@@ -39225,14 +39225,14 @@
-       "unit": "MiB",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 41.7537,
--        "candidate": 42.5902,
--        "redis": 50.7355,
-+        "v1_2_2": 41.7529,
-+        "candidate": 42.5943,
-+        "redis": 50.7366,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-@@ -39250,23 +39250,22 @@
-       "unit": "MiB",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 120.0312,
--        "candidate": 85.4219,
--        "redis": 123.2773,
-+        "v1_2_2": 120.7891,
-+        "candidate": 84.7734,
-+        "redis": 118.5664,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-       },
-       "gate": [
-         {
--          "kind": "rel",
--          "pct": 10,
--          "abs": 4
-+          "kind": "vs_redis",
-+          "max_x": 1.1
-         }
-       ]
-     },
-@@ -39277,14 +39276,14 @@
-       "unit": "x",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 1.7421,
--        "candidate": 1.2281,
--        "redis": 1.667,
-+        "v1_2_2": 1.7531,
-+        "candidate": 1.2187,
-+        "redis": 1.6033,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-@@ -39303,14 +39302,14 @@
-       "unit": "MiB",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 68.9006,
--        "candidate": 69.5548,
--        "redis": 73.9505,
-+        "v1_2_2": 68.9002,
-+        "candidate": 69.5622,
-+        "redis": 73.9515,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-         "nproc": 4
-@@ -39328,14 +39327,14 @@
-       "unit": "MiB",
-       "better": "lower",
-       "recorded": {
--        "v1_2_2": 80.2148,
--        "candidate": 84.2656,
--        "redis": 86.7812,
-+        "v1_2_2": 80.4336,
-+        "candidate": 83.2344,
-+        "redis": 86.7148,
-         "vm": "Standard_D4s_v5",
--        "cpu": "Intel(R) Xeon(R) Platinum 8473C",
-+        "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-         "date": "2026-11-30",
--        "commit": "2826461f",
--        "label": "rss-58-d4s_v5",
-+        "commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+        "label": "rss-58-d4s_v5-idle",
-         "rustc": "1.100.0",
-         "rustc_full": "1.100.0",
-
-```
-
-**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/env.json` (added, +178/-0)
+**File**: `src/commands/random_picks.rs` (added, +178/-0)
 ```diff
 @@ -0,0 +1,178 @@
-+{
-+ "label": "rss-58-d4s_v5-idle",
-+ "date": "2026-11-30",
-+ "vm": "Standard_D4s_v5",
-+ "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
-+ "nproc": 4,
-+ "cpu_count": 4,
-+ "calib_ms": 92.3,
-+ "kernel": "7.0.0-1017-azure",
-+ "glibc": "2.39",
-+ "python": "3.12.3",
-+ "redis_py": "5.2.1",
-+ "candidate_commit": "73bd867eb142c705b85ec95339123ae1fc750ef9",
-+ "candidate_allocator": "glibc",
-+ "suite_seconds": {
-+  "58-rss-per-key": 149
-+ },
-+ "scale": "1",
-+ "full": "0",
-+ "only": "58",
-+ "engines_selected": [
-+  "v1_2_2",
-+  "candidate",
-+  "redis"
-+ ],
-+ "failures": [],
-+ "expected": [
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "idle",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "10k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "10k-mixed",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "50k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "200k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "10k-mixed-conns",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-idle",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-10k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-10k-mixed",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-50k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-200k-4k",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  },
-+  {
-+   "suite": "58-rss-per-key",
-+   "config": "full-10k-mixed-conns",
-+   "engines": [
-+    "v1_2_2",
-+    "candidate",
-+    "redis"
-+   ]
-+  }
-+ ],
-+ "engines": {
-+  "v1_2_2": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb",
-+   "sha256": "38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate": {
-+   "path": "/home/azureuser/kividb-br-default",
-+   "sha256": "c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee",
-+   "version": "kividb 1.2.1 (default build: no Lua, no TLS)",
-+   "rustc": "1.100.0"
-+  },
-+  "redis": {
-+   "path": "/opt/redis-8.10.2/src/redis-server",
-+   "sha256": "b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c",
-+   "version": "Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00",
-+   "rustc": null
-+  },
-+  "v1_2_2_full": {
-+   "path": "/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb",
-+   "sha256": "ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5",
-+   "version": "kividb 1.2.2",
-+   "rustc": "1.100.0"
-+  },
-+  "candidate_full": {
-+   "path": "/home/azureuser/kividb-br-full",
-+   "sha256": "00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f",
-+   "version": "kividb 1.2.1 (full build: Lua, TLS)",
-+   "rustc": "1.100.0"
-+  }
-+ },
-+ "skipped_configs": [],
-+ "rustc_override": false,
-+ "allow_vm_change": false,
-+ "redis_source_sha256": null,
-+ "needs_more_cpus": {},
-+ "ran_below_min_cpus": {},
-+ "suite_min_cpus": {},
-+ "min_cpus_only": false,
-+ "run_failed": false
++//! Replies of picks made with replacement: `SRANDMEMBER`, `HRANDFIELD` and
++//! `ZRANDMEMBER` with a negative count, where an element may come up more
++//! than once and the count is not bounded by the size of the key.
++//!
++//! - Up to as many picks as the key has elements are made where the key is
++//!   stored, under its shard's read lock: work bounded by the key's size, as
++//!   `SMEMBERS` is.
++//! - For more picks than that, each element's encoded reply is copied out
++//!   under the lock (again bounded by the key's size), and the picks are
++//!   made from the copy once the lock is let go: writers to the shard wait
++//!   for the copy only.
++//!
++//! Either way the reply is built up to a ceiling, checked after each pick:
++//! the `normal` class's hard `client-output-buffer-limit` when it is set,
++//! else [`DEFAULT_CEILING`]. A reply that would go past it is answered with
++//! an error instead, and nothing more of it is built.
++
++use crate::commands::ctx::Ctx;
++use crate::resp::write::{push_header, resp_error};
++use rand::Rng;
++
++/// The ceiling of a reply of repeated picks when the `normal` class has no
++/// hard `client-output-buffer-limit`: 512 MB.
++pub const DEFAULT_CEILING: usize = 512 << 20;
++
++/// The most bytes a reply of repeated picks is built to, for this client.
++pub fn ceiling(ctx: &Ctx) -> usize {
++    let hard = ctx
++        .pubsub
++        .limits()
++        .get(crate::output_limits::Class::Normal)
++        .hard;
++    if hard == 0 {
++        DEFAULT_CEILING
++    } else {
++        usize::try_from(hard).unwrap_or(usize::MAX)
++    }
 +}
-\ No newline at end of file
++
++/// The answer to picks whose reply would be larger than `ceiling`.
++pub fn over(ceiling: usize) -> Vec<u8> {
++    resp_error(&format!(
++        "ERR the reply would be larger than {ceiling} bytes"
++    ))
++}
++
++/// Whether `count` picks from `len` elements are made from a copy, after the
++/// lock is let go: when there are more picks than elements.
++#[inline]
++pub fn from_copy(count: u64, len: usize) -> bool {
++    count > len as u64
++}
++
++/// An array header for `entries` elements, with room for the first picks.
++pub fn start(entries: u64) -> Vec<u8> {
++    let mut out = Vec::with_capacity(16 + entries.min(1 << 12) as usize * 16);
++    push_header(&mut out, b'*', entries as usize);
++    out
++}
++
++/// One bulk string, appended to `out`.
++#[inline]
++pub fn push_bulk(out: &mut Vec<u8>, bytes: &[u8]) {
++    push_header(out, b'$', bytes.len());
++    out.extend_from_slice(bytes);
++    out.extend_from_slice(b"\r\n");
++}
++
++/// `count` picks, each appended to `out` by `pick`: the reply, or the error
++/// of [`over`] once it would be larger than `ceiling`.
++pub fn build(
++    mut out: Vec<u8>,
++    count: u64,
++    ceiling: usize,
++    mut pick: impl FnMut(&mut Vec<u8>),
++) -> Vec<u8> {
++    for _ in 0..count {
++        pick(&mut out);
++        if out.len() > ceiling {
++            return over(ceiling);
++        }
++    }
++    out
++}
++
++/// A key's elements as their replies, copied out under the lock: one buffer,
++/// where each element ends in it, and the shortest element's length.
++#[derive(Debug)]
++pub struct Elements {
++    bytes: Vec<u8>,
++    ends: Vec<usize>,
++    shortest: usize,
++}
++
++impl Elements {
++    pub fn with_capacity(len: usize) -> Self {
++        Elements {
++            bytes: Vec::new(),
++            ends: Vec::with_capacity(len),
++            shortest: usize::MAX,
++        }
++    }
++
++    /// One element, written by `encode` as it is to appear in the reply.
++    #[inline]
++    pub fn add(&mut self, encode: impl FnOnce(&mut Vec<u8>)) {
++        let from = self.bytes.len();
++        encode(&mut self.bytes);
++        self.shortest = self.shortest.min(self.bytes.len() - from);
++        self.ends.push(self.bytes.len());
++    }
++
++    /// `count` picks, each element as likely as another, appended to `out`
++    /// (its header written): the reply, or the error of [`over`]. A count
++    /// of the shortest element alone past the ceiling is answered at once,
++    /// with nothing picked.
++    pub fn picks(&self, out: Vec<u8>, count: u64, ceiling: usize) -> Vec<u8> {
++        if self.ends.is_empty() {
++            return out;
++        }
++        let least = (self.shortest as u128) * (count as u128) + out.len() as u128;
++        if least > ceiling as u128 {
++            return over(ceiling);
++        }
++        let mut rng = rand::thread_rng();
++        build(out, count, ceiling, |out| {
++            let at = rng.gen_range(0..self.ends.len());
++            let from = if at == 0 { 0 } else { self.ends[at - 1] };
++            out.extend_from_slice(&self.bytes[from..self.ends[at]]);
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn picks_are_whole_elements_and_stop_at_the_ceiling() {
++        let mut copy = Elements::with_capacity(2);
++        copy.add(|out| push_bulk(out, b"a"));
++        copy.add(|out| push_bulk(out, b"bc"));
++        let reply = copy.picks(start(1000), 1000, DEFAULT_CEI
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.json` (added, +1/-0)
+**File**: `src/commands/sets.rs` (modified, +65/-43)
 ```diff
-@@ -0,0 +1 @@
-+{"label":"rss-58-d4s_v5-idle","env":{"label":"rss-58-d4s_v5-idle","date":"2026-11-30","vm":"Standard_D4s_v5","cpu":"Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz","nproc":4,"cpu_count":4,"calib_ms":92.3,"kernel":"7.0.0-1017-azure","glibc":"2.39","python":"3.12.3","redis_py":"5.2.1","candidate_commit":"73bd867eb142c705b85ec95339123ae1fc750ef9","candidate_allocator":"glibc","suite_seconds":{"58-rss-per-key":149},"scale":"1","full":"0","only":"58","engines_selected":["v1_2_2","candidate","redis"],"failures":[],"expected":[{"suite":"58-rss-per-key","config":"idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"10k-mixed-conns","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-idle","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-50k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-200k-4k","engines":["v1_2_2","candidate","redis"]},{"suite":"58-rss-per-key","config":"full-10k-mixed-conns","engines":["v1_2_2","candidate","redis"]}],"engines":{"v1_2_2":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/default/kividb","sha256":"38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate":{"path":"/home/azureuser/kividb-br-default","sha256":"c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee","version":"kividb 1.2.1 (default build: no Lua, no TLS)","rustc":"1.100.0"},"redis":{"path":"/opt/redis-8.10.2/src/redis-server","sha256":"b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c","version":"Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00","rustc":null},"v1_2_2_full":{"path":"/home/azureuser/.cache/kividb-regress/releases/v1.2.2/full/kividb","sha256":"ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5","version":"kividb 1.2.2","rustc":"1.100.0"},"candidate_full":{"path":"/home/azureuser/kividb-br-full","sha256":"00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f","version":"kividb 1.2.1 (full build: Lua, TLS)","rustc":"1.100.0"}},"skipped_configs":[],"rustc_override":false,"allow_vm_change":false,"redis_source_sha256":null,"needs_more_cpus":{},"ran_below_min_cpus":{},"suite_min_cpus":{},"min_cpus_only":false,"run_failed":false},"rows":[{"key":"58-rss-per-key/10k-4k/rss_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":53.5039,"candidate":56.5391,"redis":63.168},"samples":{},"recorded_candidate":57.332,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.90x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/rss_over_used","suite":"58-rss-per-key","config":"10k-4k","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.2814,"candidate":1.3274,"redis":1.245},"samples":{},"recorded_candidate":1.3461,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.41 (5% over 1.35)"}],"status":"pass"},{"key":"58-rss-per-key/10k-4k/used_mb","suite":"58-rss-per-key","config":"10k-4k","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":41.7529,"candidate":42.5943,"redis":50.7366},"samples":{},"recorded_candidate":42.5906,"host":null,"gates":[{"gate":{"kind":"info"},"status":"info","limit":""}],"status":"info"},{"key":"58-rss-per-key/10k-mixed-conns/rss_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_mb","unit":"MiB","better":"lower","values":{"v1_2_2":120.7891,"candidate":84.7734,"redis":118.5664},"samples":{},"recorded_candidate":85.6836,"host":null,"gates":[{"gate":{"kind":"vs_redis","max_x":1.1},"status":"pass","limit":"0.71x Redis <= 1.1x"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/rss_over_used","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"rss_over_used","unit":"x","better":"lower","values":{"v1_2_2":1.7531,"candidate":1.2187,"redis":1.6033},"samples":{},"recorded_candidate":1.2317,"host":null,"gates":[{"gate":{"kind":"rel","pct":5},"status":"pass","limit":"<= 1.29 (5% over 1.23)"}],"status":"pass"},{"key":"58-rss-per-key/10k-mixed-conns/used_mb","suite":"58-rss-per-key","config":"10k-mixed-conns","metric":"used_mb","unit":"MiB","better":"lower","values":{"v1_2_2":68.9002,"candidate":69.5622,"redis":73.9515},"samples":{},"recorded_candidate":69.5626,"host":null,"gat
+@@ -1,5 +1,6 @@
+ use crate::commands::ctx::Ctx;
+ use crate::commands::helpers::{applying_stream, integer_arg, lazy_expire_on_read};
++use crate::commands::random_picks;
+ use crate::commands::set_card::{collect_set, diff_each, inter_each, sets_at, union_of};
+ use crate::keyspace_events::{KS_SET, notify};
+ use crate::member_set::{MemberSet, after_write};
+@@ -454,57 +455,78 @@ pub fn handle(ctx: &mut Ctx, name: &str) -> Option<Vec<u8>> {
+ 
+             let db_ref = &ctx.store[*ctx.selected_db];
+             let shard = store::get_shard(db_ref, key);
+-            let map = read_lock!(shard);
+-
+-            match map.get(key) {
+-                None => match count {
++            let ceiling = random_picks::ceiling(ctx);
++
++            // Everything is answered under the lock but more picks than the
++            // set has members: those are made from a copy of its members,
++            // once the lock is let go (`random_picks`).
++            let (copy, picks) = {
++                let map = read_lock!(shard);
++                match map.get(key) {
+                     None => {
+                         crate::stats::record_miss();
+-                        Some(resp_null_bulk())
+-                    }
+-                    Some(_) => {
+-                        crate::stats::record_miss();
+-                        Some(resp_array(vec![]))
+-                    }
+-                },
+-                Some(ValueRef::Set(s)) => {
+-                    let inner = s.read(); // read-only — no removal
+-                    let mut rng = rand::thread_rng();
+-                    crate::stats::record_hit();
+-                    match count {
+-                        None => Some(match inner.random(&mut rng) {
+-                            Some(member) => resp_bulk(&member),
++                        return Some(match count {
+                             None => resp_null_bulk(),
+-                        }),
+-                        // A count: that many distinct members, or all of them.
+-                        Some(n) if n >= 0 => Some(resp_array(
+-                            inner
+-                                .random_distinct(n as usize, &mut rng)
+-                                .iter()
+-                                .map(|member| resp_bulk(member))
+-                                .collect(),
+-                        )),
+-                        // A negative count: that many picks, each from the
+-                        // whole set, so a member may come up more than once.
+-                        Some(n) => {
+-                            let mut items: Vec<Vec<u8>> = Vec::new();
+-                            for _ in 0..n.unsigned_abs() {
+-                                match inner.random(&mut rng) {
+-                                    Some(member) => items.push(resp_bulk(&member)),
+-                                    None => break,
++                            Some(_) => resp_array(vec![]),
++                        });
++                    }
++                    Some(ValueRef::Set(s)) => {
++                        let inner = s.read(); // read-only — no removal
++                        let mut rng = rand::thread_rng();
++                        crate::stats::record_hit();
++                        match count {
++                            None => {
++                                return Some(match inner.random(&mut rng) {
++                                    Some(member) => resp_bulk(&member),
++                                    None => resp_null_bulk(),
++                                });
++                            }
++                            // A count: that many distinct members, or all of them.
++                            Some(n) if n >= 0 => {
++                                return Some(resp_array(
++                                    inner
++                                        .random_distinct(n as usize, &mut rng)
++                                        .iter()
++                                        .map(|member| resp_bulk(member))
++                                        .collect(),
++                                ));
++                            }
++                            // A negative count: that many picks, each from the
++                            // whole set, so a member may come up more than once.
++                            Some(n) => {
++                                let picks = n.unsigned_abs();
++                                let len = inner.len();
++                                if len == 0 {
++                                    return Some(resp_array(vec![]));
++                                }
++                                if !random_picks::from_copy(picks, len) {
++                                    return Some(random_picks::build(
++                                        random_picks::start(picks),
++                                        picks,
++                                        ceiling,
++                                        |out| {
++                      
 ```
 
-**File**: `benchmarks/1.3.0/regressions/results/rss-58-d4s_v5-idle/summary.md` (added, +60/-0)
+**File**: `src/commands/zset.rs` (modified, +96/-52)
 ```diff
-@@ -0,0 +1,60 @@
-+# Regression suite: rss-58-d4s_v5-idle
+@@ -2197,71 +2197,115 @@ fn zrandmember(ctx: &mut Ctx) -> Vec<u8> {
+     let resp = reply_resp(ctx);
+     let db_ref = &ctx.store[*ctx.selected_db];
+     let shard = store::get_shard(db_ref, key);
+-    let map = read_lock!(shard);
+-
+-    match map.get(key) {
+-        None => {
+-            crate::stats::record_miss();
+-            if cmd.len() > 2 {
+-                resp_array(vec![])
+-            } else {
+-                resp_null_bulk()
+-            }
+-        }
+-        Some(ValueRef::SortedSet(zs)) => {
+-            crate::stats::record_hit();
+-            let inner = zs.read();
+-            let len = inner.len();
++    let ceiling = crate::commands::random_picks::ceiling(ctx);
+ 
+-            if len == 0 {
++    // Everything is answered under the lock but more picks than the set has
++    // members: those are made from a copy of its members, once the lock is
++    // let go (`random_picks`).
++    let (copy, picks, out) = {
++        let map = read_lock!(shard);
++        match map.get(key) {
++            None => {
++                crate::stats::record_miss();
+                 return if cmd.len() > 2 {
+                     resp_array(vec![])
+                 } else {
+                     resp_null_bulk()
+                 };
+             }
++            Some(ValueRef::SortedSet(zs)) => {
++                crate::stats::record_hit();
++                let inner = zs.read();
++                match zrandmember_locked(&inner, count_arg, resp, with_scores, ceiling, cmd.len()) {
++                    Ok(reply) => return reply,
++                    Err(copied) => copied,
++                }
++            }
++            Some(_) => {
++                crate::stats::record_hit();
++                return resp_error(
++                    "WRONGTYPE Operation against a key holding the wrong kind of value",
++                );
++            }
++        }
++    };
++    copy.picks(out, picks, ceiling)
++}
+ 
+-            // Every member is picked by `random` / `random_distinct`: a
+-            // block's by its index, the large form's by a random bucket of
+-            // its table. The work is the count asked for, not the size of
+-            // the set.
+-            let mut rng = rand::thread_rng();
++/// `ZRANDMEMBER` on the set it is asked of, under the shard's lock: its
++/// reply, or, for more picks than the set has members, the members copied
++/// out to be picked from once the lock is let go (with the count and the
++/// reply's header).
++fn zrandmember_locked(
++    inner: &SortedSetInner,
++    count_arg: Option<i64>,
++    resp: u8,
++    with_scores: bool,
++    ceiling: usize,
++    args: usize,
++) -> Result<Vec<u8>, (crate::commands::random_picks::Elements, u64, Vec<u8>)> {
++    let len = inner.len();
+ 
+-            // No count argument → return single random member as bulk string
+-            let Some(count_arg) = count_arg else {
+-                return match inner.random(&mut rng) {
+-                    Some((member, _)) => resp_bulk(&member),
+-                    None => resp_null_bulk(),
+-                };
+-            };
++    if len == 0 {
++        return Ok(if args > 2 {
++            resp_array(vec![])
++        } else {
++            resp_null_bulk()
++        });
++    }
+ 
+-            if count_arg >= 0 && (count_arg as u64) >= len as u64 {
+-                // As many as there are, or more: all of them, as Redis
+-                // answers, from the highest score down.
+-                let all: Vec<(Member<'_>, f64)> = inner.iter().rev().collect();
+-                range_reply(&all, resp, with_scores)
+-            } else if count_arg >= 0 {
+-                // Distinct members, in a random order.
+-                let picks = inner.random_distinct(count_arg as usize, &mut rng);
+-                range_reply(&picks, resp, with_scores)
+-            } else {
+-                // Any members, each picked on its own: written as they are
+-                // picked (a sparse table: the rest by one walk).
+-                let count = count_arg.unsigned_abs() as usize;
+-                let paired = with_scores && resp >= 3;
+-                let mut out =
+-                    Vec::with_capacity(16 + count.min(1 << 16) * if with_scores { 48 } else { 24 });
+-                pairs_header(&mut out, count, with_scores, paired);
+-                inner.random_each(count, &mut rng, |member, score| {
+-                    push_pair(&mut out, &member, score, resp, with_scores, paired);
+-                });
+-                out
++    // Every member is picked by `random` / `random_distinct`: a
++    // block's by its index, the large form's by a random bucket of
++    // its table. The work is the count asked for, not the size of
++    // the set.
++    let mut rng = rand::thread_rng();
 +
-+Verdict: **ok**
-+
-+- Machine: Standard_D4s_v5, 4 vCPU, Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, kernel 7.0.0-1017-azure, glibc 2.39
-+- CPU: recorded on INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz / Intel(R) Xeon(R) Platinum 8473C; now Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
-+- calibration (indicative only): 92.3 ms for a fixed sha256 loop, 4 cores
-+- Client: Python 3.12.3, redis-py 5.2.1
-+- v1_2_2: `kividb 1.2.2`, sha256 `38fc2cea40c131e041f4914527a98719e5d34dffdfe2abdc1f07ecb86aa6723e`, rustc 1.100.0
-+- candidate: `kividb 1.2.1 (default build: no Lua, no TLS)`, sha256 `c0c112a2b146411d90b3916f28c5f85509d4de541ecf41e67b0e84b9231df0ee`, rustc 1.100.0
-+- redis: `Redis server v=8.10.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=75a9b36b1f0aa00`, sha256 `b0cd304980112fa6cd8dced524fdd6b136fd8efb802f5cf9e81610051a11891c`
-+- v1_2_2_full: `kividb 1.2.2`, sha256 `ac5e05fe1274fd1167780e512bc03aa103340f42525a2cef4a2a762e47317ad5`, rustc 1.100.0
-+- candidate_full: `kividb 1.2.1 (full build: Lua, TLS)`, sha256 `00d64fda368cc028efe6065ed956e09767950ec4cebde7d2c303ef9c2f2de03f`, rustc 1.100.0
-+- candidate commit: `73bd867eb142c705b85ec95339123ae1fc750ef9`
-+- date: 2026-11-30; FULL=0, SCALE=1
-+- run time: 58-rss-per-key 149s
-+
-+## 58-rss-per-key
-+
-+| config | metric | unit | v1.2.2 | candidate | Redis | recorded | gate | result |
-+|---|---|---|---:|---:|---:|---:|---|---|
-+| 10k-4k | rss_mb | MiB | 53.50 | 56.54 | 63.17 | 57.33 | vs_redis: 0.90x Redis <= 1.1x | pass |
-+| 10k-4k | rss_over_used | x | 1.28 | 1.33 | 1.25 | 1.35 | rel: <= 1.41 (5% over 1.35) | pass |
-+| 10k-4k | used_mb | MiB | 41.75 | 42.59 | 50.74 | 42.59 | info | info |
-+| 10k-mixed-conns | rss_mb | MiB | 120.8 | 84.77 | 118.6 | 85.68 | vs_redis: 0.71x Redis <= 1.1x | pass |
-+| 10k-mixed-conns | rss_over_used | x | 1.75 | 1.22 | 1.6 | 1.23 | rel: <= 1.29 (5% over 1.23) | pass |
-+| 10k-mixed-conns | used_mb | MiB | 68.90 | 69.56 | 73.95 | 69.56 | info | info |
-+| 10k-mixed | rss_mb | MiB | 80.43 | 83.23 | 86.71 | 84.40 | vs_redis: 0.96x Redis <= 1.1x | pass |
-+| 10k-mixed | rss_over_used | x | 1.17 | 1.2 | 1.17 | 1.22 | rel: <= 1.28 (5% over 1.22) | pass |
-+| 10k-mixed | used_mb | MiB | 68.54 | 69.17 | 73.91 | 69.18 | info | info |
-+| 200k-4k | rss_mb | MiB | 820.4 | 838.5 | 1,023 | 839.3 | vs_redis: 0.82x Redis <= 1.1x | pass |
-+| 200k-4k | rss_over_used | x | 1.02 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02) | pass |
-+| 200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
-+| 50k-4k | rss_mb | MiB | 214.7 | 220.9 | 264.7 | 222.0 | vs_redis: 0.83x Redis <= 1.1x | pass |
-+| 50k-4k | rss_over_used | x | 1.06 | 1.07 | 1.06 | 1.07 | rel: <= 1.13 (5% over 1.07) | pass |
-+| 50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
-+| full-10k-4k | rss_mb | MiB | 89.34 | 60.17 | 63.21 | 60.42 | vs_redis: 0.95x Redis <= 1.1x | pass |
-+| full-10k-4k | rss_over_used | x | 2.14 | 1.41 | 1.25 | 1.42 | rel: <= 1.49 (5% over 1.42)<br>ratio: gain over v1.2.2 1.51x >= 0.92x (60% of recorded 1.54x) | pass<br>pass |
-+| full-10k-4k | used_mb | MiB | 41.78 | 42.62 | 50.74 | 42.62 | info | info |
-+| full-10k-mixed-conns | rss_mb | MiB | 332.1 | 89.14 | 117.3 | 89.31 | vs_redis: 0.76x Redis <= 1.1x | pass |
-+| full-10k-mixed-conns | rss_over_used | x | 4.82 | 1.28 | 1.59 | 1.28 | rel: <= 1.35 (5% over 1.28)<br>ratio: gain over v1.2.2 3.76x >= 2.47x (60% of recorded 4.12x) | pass<br>pass |
-+| full-10k-mixed-conns | used_mb | MiB | 68.92 | 69.59 | 73.95 | 69.59 | info | info |
-+| full-10k-mixed | rss_mb | MiB | 114.2 | 86.38 | 86.77 | 87.19 | vs_redis: 1.00x Redis <= 1.1x | pass |
-+| full-10k-mixed | rss_over_used | x | 1.67 | 1.25 | 1.17 | 1.26 | rel: <= 1.32 (5% over 1.26)<br>ratio: gain over v1.2.2 1.33x >= 0.78x (60% of recorded 1.30x) | pass<br>pass |
-+| full-10k-mixed | used_mb | MiB | 68.56 | 69.21 | 73.91 | 69.20 | info | info |
-+| full-200k-4k | rss_mb | MiB | 1,104 | 842.1 | 1,022 | 842.4 | vs_redis: 0.82x Redis <= 1.1x | pass |
-+| full-200k-4k | rss_over_used | x | 1.37 | 1.02 | 1.02 | 1.02 | rel: <= 1.07 (5% over 1.02)<br>ratio: gain over v1.2.2 1.34x >= 0.80x (60% of recorded 1.34x) | pass<br>pass |
-+| full-200k-4k | used_mb | MiB | 807.0 | 823.8 | 998.5 | 823.8 | info | info |
-+| full-50k-4k | rss_mb | MiB | 303.1 | 224.8 | 264.8 | 225.5 | vs_redis: 0.85x Redis <= 1.1x | pass |
-+| full-50k-4k | rss_over_used | x | 1.49 | 1.09 | 1.06 | 1.09 | rel: <= 1.14 (5% over 1.09)<br>ratio: gain over v1.2.2 1.38x >= 0.83x (60% of recorded 1.38x) | pass<br>pass |
-+| full-50k-4k | used_mb | MiB | 202.8 | 207.0 | 250.2 | 207.0 | info | info |
-+| full-idle | rss_mb | MiB | 36.33 | 18.50 | 12.45 | 18.91 | rel: <= 20.91 (10% over 18.91, +2) | pass |
-+| full-idle | used_mb | MiB | 1.45 | 1.41 | 0.775 | 1.41 | info | info |
-+| idle | rss_mb | MiB | 12.71 | 15.28 | 12.44 | 16.13 | rel: <= 18.13 (10% over 16.13, +2) | pass |
-+| idle | used
++    // No count argument → return single random member as bulk string
++    let Some(count_arg) = count_arg else {
++        return Ok(match inner.random(&mut rng) {
++            Some((member, _)) => resp_bulk(&member),
++            None => resp_null_bulk(),
++        })
 ```
 
-**File**: `benchmarks/1.3.0/regressions/suites/58-rss-per-key.py` (modified, +15/-19)
+**File**: `tests/random_sample.rs` (modified, +203/-0)
 ```diff
-@@ -38,20 +38,20 @@
-   used_mb        INFO used_memory, MiB
-   rss_over_used  VmRSS / used_memory (not for idle)
- 
--Gates (the candidate). The data configurations: `rss_over_used` within 5 %
--of recorded, and for the `full-*` ones keeping at least 60 % of the recorded
--gain over v1.2.2, measured in the same session; `rss_mb` at most 1.1x
--Redis's in the same session. The 10 % is the idle difference: KiviDB's
--binary keeps about 4 to 6 MiB more of its own pages resident than Redis's,
--which at 10,000 keys of 1.5 to 12 KB is all that separates them
--(`full-10k-mixed`: 87.1 against 86.9 MiB when recorded). `*-conns`: `rss_mb`
--within 10 % (or 4 MiB) of recorded instead, Redis's shown: the `lua,tls`
--build keeps the pages mimalloc has not purged yet (it purges a range a
--second after it is freed, when it is next called into). idle: `rss_mb`
--within 10 % (or 2 MiB) of recorded; it is mostly the binary's own pages,
--which `used_memory` does not count, and Redis's is shown. `used_mb` is
--shown. Recorded on a Standard_D4s_v5 (Ubuntu 24.04,
--`transparent_hugepage/enabled` = `madvise`).
-+Gates (the candidate). The data configurations, `*-conns` among them:
-+`rss_over_used` within 5 % of recorded, and for the `full-*` ones keeping at
-+least 60 % of the recorded gain over v1.2.2, measured in the same session;
-+`rss_mb` at most 1.1x Redis's in the same session. The 10 % is the idle
-+difference: KiviDB's binary keeps about 4 to 6 MiB more of its own pages
-+resident than Redis's, which at 10,000 keys of 1.5 to 12 KB is all that
-+separates them (`full-10k-mixed`: 87.1 against 86.9 MiB when recorded).
-+After the connections of `*-conns` the server is idle: the default build's
-+thread trims glibc's arenas about a second after the last reply, and on the
-+`lua,tls` builds every worker thread hands mimalloc's free pages back
-+(`allocator-give-back`) two seconds after it, both before the reading. idle: `rss_mb` within 10 % (or 2 MiB) of
-+recorded; it is mostly the binary's own pages, which `used_memory` does not
-+count, and Redis's is shown. `used_mb` is shown. Recorded on a
-+Standard_D4s_v5 (Ubuntu 24.04, `transparent_hugepage/enabled` = `madvise`).
- """
- import os
- import random
-@@ -154,11 +154,7 @@ def run(ctx):
-     if DATASETS[ds] is None:
-         ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=2))
-         return
--    conns = ds.endswith("-conns")
--    # After the connections, the full builds keep what mimalloc has not
--    # purged yet (it purges when next called into): shown against Redis,
--    # gated against the recording.
--    ctx.emit("rss_mb", rss, "MiB", "lower", gate=rel(10, abs=4) if conns else vs_redis(1.1))
-+    ctx.emit("rss_mb", rss, "MiB", "lower", gate=vs_redis(1.1))
-     gates = [rel(5)]
-     if full:
-         gates.append(KEEP_IMPROVEMENT)
-```
+@@ -1,3 +1,4 @@
++#![allow(clippy::disallowed_methods)]
+ // tests/random_sample.rs
+ //
+ // `ZRANDMEMBER` and `HRANDFIELD` with a count (#839). They copied the whole
+@@ -799,3 +800,205 @@ fn draining_a_big_sorted_set_does_not_stall_a_pop() {
+     let x = chi_square(&counts);
+     assert!(x < bound(99, 7.0), "chi-square {x}");
+ }
++
++/// More picks than the key has elements, with repeats: every pick is one of
++/// them, each as likely as another, and carries its own score or value,
++/// flat under RESP2 and a pair each under RESP3. `SRANDMEMBER` too.
++#[test]
++fn repeated_picks_past_the_size_carry_their_own_scores_and_values() {
++    let server = Server::start();
++    let mut c = server.conn();
++    let n = 20;
++    fill_zset(&mut c, "z", n);
++    fill_hash(&mut c, "h", n);
++    for i in 1..=n {
++        assert_eq!(c.cmd(&["SADD", "s", &format!("m{i}")]), V::Int(1));
++    }
++    let limit = bound(n - 1, 7.0);
++
++    let picks = c.cmd(&["SRANDMEMBER", "s", "-40000"]);
++    let mut counts = vec![0u64; n];
++    for m in picks.arr() {
++        counts[index_of(&m.text())] += 1;
++    }
++    assert_eq!(counts.iter().sum::<u64>(), 40000);
++    let x = chi_square(&counts);
++    assert!(x < limit, "SRANDMEMBER -40000: chi-square {x}");
++
++    for resp in ["2", "3"] {
++        c.cmd(&["HELLO", resp]);
++        let z = c.cmd(&["ZRANDMEMBER", "z", "-30000", "WITHSCORES"]);
++        let h = c.cmd(&["HRANDFIELD", "h", "-30000", "WITHVALUES"]);
++        type Picks = Vec<(String, V)>;
++        let (z, h): (Picks, Picks) = if resp == "2" {
++            let flat = |r: &V| {
++                r.arr()
++                    .chunks(2)
++                    .map(|p| (p[0].text(), p[1].clone()))
++                    .collect::<Vec<_>>()
++            };
++            (flat(&z), flat(&h))
++        } else {
++            let paired = |r: &V| {
++                r.arr()
++                    .iter()
++                    .map(|p| (p.arr()[0].text(), p.arr()[1].clone()))
++                    .collect::<Vec<_>>()
++            };
++            (paired(&z), paired(&h))
++        };
++        assert_eq!((z.len(), h.len()), (30000, 30000), "RESP{resp}");
++        let mut zc = vec![0u64; n];
++        for (name, score) in &z {
++            assert_eq!(score.num() as usize, index_of(name) + 1, "RESP{resp}");
++            zc[index_of(name)] += 1;
++        }
++        let mut hc = vec![0u64; n];
++        for (name, value) in &h {
++            assert_eq!(value.text(), format!("v{}", &name[1..]), "RESP{resp}");
++            hc[index_of(name)] += 1;
++        }
++        let x = chi_square(&zc);
++        assert!(x < limit, "ZRANDMEMBER RESP{resp}: chi-square {x}");
++        let x = chi_square(&hc);
++        assert!(x < limit, "HRANDFIELD RESP{resp}: chi-square {x}");
++    }
++}
++
++/// `SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` with a negative count far
++/// past the size of a one-element key: the shortest element times the
++/// count is past the ceiling (512 MB with no `client-output-buffer-limit`
++/// for normal clients), so the command is refused at once, and another
++/// client writing to the same key is answered meanwhile.
++#[test]
++fn a_huge_negative_count_is_refused_at_the_reply_ceiling_while_the_key_takes_writes() {
++    let server = Server::start();
++    let mut c = server.conn();
++    assert_eq!(c.cmd(&["SADD", "s", "a"]), V::Int(1));
++    assert_eq!(c.cmd(&["HSET", "h", "f", "v"]), V::Int(1));
++    assert_eq!(c.cmd(&["ZADD", "z", "1", "m"]), V::Int(1));
++    let huge = "-9223372036854775807";
++    // The most a reply of pairs can count.
++    let half = "-4611686018427387903";
++    type Case<'a> = (&'a [&'a str], &'a [&'a str], &'a [&'a str], V);
++    let cases: [Case; 5] = [
++        (
++            &["SRANDMEMBER", "s", huge],
++            &["SADD", "s", "w1"],
++            &["SISMEMBER", "s", "w1"],
++            V::Int(1),
++        ),
++        (
++            &["HRANDFIELD", "h", huge],
++            &["HSET", "h", "w1", "x"],
++            &["HGET", "h", "w1"],
++            V::Str(b"x".to_vec()),
++        ),
++        (
++            &["HRANDFIELD", "h", half, "WITHVALUES"],
++            &["HSET", "h", "w2", "y"],
++            &["HGET", "h", "w2"],
++            V::Str(b"y".to_vec()),
++        ),
++        (
++            &["ZRANDMEMBER", "z", huge],
++            &["ZADD", "z", "2", "w1"],
++            &["ZSCORE", "z", "w1"],
++            V::Str(b"2".to_vec()),
++        ),
++        (
++            &["ZRANDMEMBER", "z", half, "WITHSCORES"],
++            &["ZADD", "z", "3", "w2"],
++            &["ZSCORE", "z", "w2"],
++            V::Str(b"3".to_vec()),
++        ),
++    ];
++    for (picks, write, check, written) in cases {
++        // Back to one element, so that the picks are past its size.
++        c.cmd(&["DEL", "s", "h", "z"]);
++        c.cmd(&["SADD", "s", "a"]);
++        c.cmd(&["HSET", "h", "f", "v"]);
++        c.cmd(&["ZADD", "z", "1", "m"]);
++
++        let port = server.port;
++        let owned: Vec<String> = picks.iter().map(|s| s.to_string()).collect();
 
-**File**: `docs/CONFIGURATION.md` (modified, +19/-7)
-```diff
-@@ -129,7 +129,7 @@ is logged for the directive it overrides. A flag given twice counts once, the la
- | `--maxmemory-policy` | `noeviction` | What happens at the limit: `noeviction`, or the `allkeys-*` / `volatile-*` eviction policies (`kividb --help` lists them) |
- | `--key-access-tracking <yes\|no>` | `no` | `yes` keeps when each key was last used, and how often, under every `maxmemory-policy`, so that `OBJECT IDLETIME`, `OBJECT FREQ` and `RESTORE ... IDLETIME` work under `noeviction` as in Redis. It costs about 1.0 to 1.5% more instructions on a pipelined `GET` or `SET`, 0.5 to 1.5% unpipelined, and no memory. `no` records only under an LRU, LFU or LRM policy. Changeable with `CONFIG SET` |
- | `--disable-thp <yes\|no>` | `yes` | Transparent huge pages off for the process, as in Redis; startup only (see [Resident memory](#resident-memory)) |
--| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system, on the default build (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
-+| `--allocator-give-back <yes\|no>` | `yes` | Give free memory back to the system once the server is idle (see [Resident memory](#resident-memory)). Changeable with `CONFIG SET` |
- | `--loglevel` | `info` | `debug`, `verbose`, `notice` (or `info`), `warning`, `nothing` |
- | `--logfile <path>` | standard error | Write the log to a file |
- | `--log-format <text\|json>` | `text` | Log line format |
-@@ -369,13 +369,25 @@ is in huge pages). `disable-thp no` leaves the host's setting in effect. It is r
- only: `CONFIG GET disable-thp` shows it, and `CONFIG SET` to another value is refused as
- immutable.
- 
--**Free memory** goes back to the system with `allocator-give-back` (on by default) on the
--default build (glibc): a thread trims the allocator once the server is idle, after a large fall
-+**Free memory** goes back to the system with `allocator-give-back` (on by default). On the
-+default build (glibc) a thread trims the allocator once the server is idle, after a large fall
- in what is allocated or once RSS has drifted far above it; `MEMORY PURGE` trims at once. On the
--builds with Lua, mimalloc gives a range of free pages back on its own, a second after it was
--freed and when it is next called into; `allocator-give-back` does not change that. Pages freed
--just before a server goes idle (the buffers of many connections that have closed) stay resident
--until it is busy again.
-+builds with Lua, mimalloc keeps a heap for each thread and gives a heap's free pages back
-+shortly after they were freed, but only when that thread next calls into it, so a worker that
-+has gone quiet keeps what it freed last (on io_uring a connection stays on one worker, so a
-+worker can be quiet while others serve). So once the server has been busy (1,000 commands and
-+new connections a second or more) and the rate has then stayed under that for two seconds,
-+every worker thread hands its heap's free pages back once, on its own thread: the buffers of
-+many connections that have just closed, for example. It does so when RSS is then above what is
-+allocated by 16 MiB and a sixteenth of it, past what the last hand-back left (the same test as
-+for a trim after a drift), and by no more than 256 MiB. A worker returning pages is held about
-+0.1 ms for each MiB it returns, about 25 ms at the 256 MiB cap; a gap past the cap stays until
-+a `MEMORY PURGE`. That is once for each busy period,
-+whether the server then goes idle or goes on at a lower rate; a server that never reaches
-+1,000 a second does not hand back this way. Nothing is added to the path of a command.
-+`allocator-give-back no` turns it off.
-+`MEMORY PURGE` has every worker hand back at once, whatever the gap. `allocator_trims` in `INFO memory` counts
-+the trims, and on the builds with Lua the times the workers were told to hand back.
- 
- ### Worker threads
- 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1126** (2026-12-03): Eviction counts a collection's bytes as being freed before its key leaves the shard (@murtazayusuf)
+- **PR #1125** (2026-12-02): Collection tables free their entries read ahead when dropped (@murtazayusuf)
+- **PR #1124** (2026-12-02): A master resuming from its saved replication point takes a new replication ID (@murtazayusuf)
+- **PR #1122** (2026-12-02): SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit (@murtazayusuf)
 - **PR #1117** (2026-12-01): Command tables: CLUSTER DROPORPHANS and ORPHANSLOTS in arity_kividb.json (@lofoneh)
 - **PR #1115** (2026-11-30): RESTORE and MIGRATE take payloads written by Redis 8.12 (@murtazayusuf)
-- **PR #1114** (2026-11-30): Before the release candidate: test waits, compatibility target, MIGRATE assertion (@murtazayusuf)
-- **PR #1113** (2026-11-30): An idle worker hands mimalloc's free pages back (lua,tls builds) (@murtazayusuf)
-- **PR #1112** (2026-11-30): ZREMRANGEBYLEX finds its range through the index for a set of one score (@murtazayusuf)
-- **PR #1110** (2026-11-30): Cluster: a key being moved is held for scripts and transactions whatever its tag (@murtazayusuf)
 
 ---
 
@@ -2125,13 +2230,13 @@ Follow-up to #1104 (#1102).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Idle workers hand mimalloc's free pages back (lua,tls builds)
+## X. SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key loc
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kividbio/kividb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe5b92b7`: Idle workers hand mimalloc's free pages back (lua,tls builds). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eefac534`: SRANDMEMBER, HRANDFIELD and ZRANDMEMBER build repeated picks outside the key lock and respect the output limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2139,17 +2244,16 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **On the builds with Lua, worker threads hand mimalloc's free pages back
-  to the system after a busy period (`allocator-give-back`).** Once the rate
-  of commands and new connections has fallen and stayed low for a moment,
-  each worker thread calls `mi_collect` on its own heap once, when RSS is
-  far enough above what is allocated and within a cap on what a worker
-  returns without being asked, so that RSS falls after a burst of
-  connections without another command; `MEMORY PURGE` has every worker do
-  so at once, whatever the gap. Nothing is added to the path of a command.
-  See "Resident memory" in docs/CONFIGURATION.md. Suite 58's
-  `full-10k-mixed-conns` checks RSS after such a burst against Redis.
-
+- **`SRANDMEMBER`, `HRANDFIELD` and `ZRANDMEMBER` build repeated picks
+  outside the key lock and respect the output limit.** With a negative
+  count, up to as many picks as the key has elements are made under the
+  shard's read lock; more picks than that are made from a copy of the
+  elements once the lock is released, so writers to the shard wait for the
+  copy only. The reply is checked as it grows against the hard
+  `client-output-buffer-limit` of normal clients, or 512 MB when that
+  limit is 0, and a reply that would pass it is answered with an error.
+  Inside a script or `MULTI` the same ceiling applies to each command's
+  reply. Replies within it are the same as Redis's.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2159,7 +2263,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe5b92b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eefac534` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -15520,3 +15520,4 @@
 | `CYCLE-20261203-1OKW` | `2026-12-03T02:08:50.096Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11886` | Yes (`b233d551...`) |
 | `CYCLE-20261203-1TU0` | `2026-12-03T02:08:56.904Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11887` | Yes (`3fde5817...`) |
 | `CYCLE-20261203-EA88` | `2026-12-03T02:18:38.024Z` | `lxml/lxml` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11888` | Yes (`887d9539...`) |
+| `CYCLE-20261203-QRIR` | `2026-12-03T02:28:20.307Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11889` | Yes (`bf86fcc5...`) |

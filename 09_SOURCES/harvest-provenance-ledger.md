@@ -15553,3 +15553,4 @@ Every entry in this ledger must capture:
 | `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `3be0cdeb` | Multi-dimensional audit evidence | 2026-12-03T02:08:50.103Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `fbe170c3` | Multi-dimensional audit evidence | 2026-12-03T02:08:56.911Z |
 | `learn-github-lxml-lxml` | `https://github.com/lxml/lxml` | `b0e0b563` | Multi-dimensional audit evidence | 2026-12-03T02:18:38.029Z |
+| `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `5e993c45` | Multi-dimensional audit evidence | 2026-12-03T02:28:20.312Z |

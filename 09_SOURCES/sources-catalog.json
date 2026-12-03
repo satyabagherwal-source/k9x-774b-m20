@@ -13523,10 +13523,10 @@
     "repository": "kividbio/kividb",
     "platform": "github",
     "sourceUrl": "https://github.com/kividbio/kividb",
-    "sourceVersion": "32ab9295",
+    "sourceVersion": "5e993c45",
     "license": "AGPL-3.0",
-    "contentHash": "2237d88abc678a8634ba52aabe68c906d44d452be9151f50fe7a98bdcb033e7e",
-    "lastHarvestedAt": "2026-12-02T05:34:00.067Z",
+    "contentHash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
+    "lastHarvestedAt": "2026-12-03T02:28:20.312Z",
     "learningId": "learn-github-kividbio-kividb"
   },
   "yetone-magpie": {
