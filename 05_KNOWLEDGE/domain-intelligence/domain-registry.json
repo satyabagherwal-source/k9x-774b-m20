@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T17:12:18.205Z",
-  "total_records": 3249,
+  "last_updated": "2026-12-03T17:24:21.193Z",
+  "total_records": 3251,
   "domains": {
     "A": {
       "total": 31,
@@ -1425,7 +1425,7 @@
       ]
     },
     "G": {
-      "total": 539,
+      "total": 541,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1965,7 +1965,9 @@
         "domain_intelligence-architecture-intelligence-lingyired-status-trio-core-invariants",
         "domain_intelligence-architecture-intelligence-lingyired-status-trio-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants",
-        "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-automattic-harper-core-invariants",
+        "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11017,8 +11019,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "08759a8e6c15cc39eacf55561569fe72b6441704343039f717b5659a3d85115d",
-      "created_at": "2026-12-02T21:50:04.759Z"
+      "content_hash": "679be85f143aa1305b9a1d51b3c9a8970f2f8911e87a4191d8bb033b58e4180b",
+      "created_at": "2026-12-03T17:24:13.467Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -24984,8 +24986,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "0743d13bb3ed01ed73763e407fbc9468e01e56bf2867418e601eaefb9503fd37",
-      "created_at": "2026-12-02T21:50:15.405Z"
+      "content_hash": "8614d371423816b5625449a1256ad8b6ee1d822401d1060ce91cc327c4fd0421",
+      "created_at": "2026-12-03T17:24:21.193Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -29175,8 +29177,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-research-knowledge-intelligence-n.md",
       "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-      "content_hash": "00910cb9ac0e99c10bac8116821f033f3f984a404c9ea2c187ae1746a2b8774e",
-      "created_at": "2026-11-28T20:36:45.585Z"
+      "content_hash": "b1b32c26f4a399de7bc56e8bba6ed1f6fcb8185397bdfaaebd9c6644c9795667",
+      "created_at": "2026-12-03T17:24:04.486Z"
     },
     "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-synalinks-synalinks-skills-core-invariants",
@@ -29193,8 +29195,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-learnings-research-knowledge-inte.md",
       "repository": "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings",
-      "content_hash": "721fad0e94113a9edfeb560e8636d09dab81e1eabc42cdc62984fd29cceef09e",
-      "created_at": "2026-11-28T20:37:04.600Z"
+      "content_hash": "8cc3d5ed8d653836062a0bcaf51f43cb1ee69a5dee95889feef46cdf6db3321b",
+      "created_at": "2026-12-03T17:24:19.878Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcacyber-nano-1-0-core-invariants",
@@ -55896,6 +55898,24 @@
       "confidence": 0.97,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T17:12:16.716Z"
+    },
+    "domain_intelligence-architecture-intelligence-automattic-harper-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-automattic-harper-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: Automattic/harper Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-automattic-harper-architecture-intelligence-automattic-harper-core-invariants.md",
+      "repository": "Automattic/harper",
+      "content_hash": "29d06704c5725d4a67446a6747414ebe3308229889f9e0c2ed77fa7546de0d8a",
+      "created_at": "2026-12-03T17:24:05.876Z"
+    },
+    "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: automattic-harper-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-automattic-harper-learnings-architecture-intelligence-automattic-harper-learning.md",
+      "repository": "automattic-harper-learnings",
+      "content_hash": "fc6f4a32bef48194a4f5bfda91cbefa86ad7ee1678f5d221ac998a678af6cb71",
+      "created_at": "2026-12-03T17:24:18.760Z"
     }
   }
 }

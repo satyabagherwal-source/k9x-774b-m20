@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T17:11:38.817Z",
+  "last_updated": "2026-12-03T17:24:12.714Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
-      "verified_at": "2026-12-02T14:47:37.716Z",
+      "content_hash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
+      "verified_at": "2026-12-03T17:24:05.078Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T14:47:37.716Z"
+      "last_updated": "2026-12-03T17:24:05.078Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
-      "verified_at": "2026-12-02T21:50:04.232Z",
+      "content_hash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
+      "verified_at": "2026-12-03T17:24:12.713Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T21:50:04.232Z"
+      "last_updated": "2026-12-03T17:24:12.713Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -15651,14 +15651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "content_hash": "a204771420369d0029411fba974c7d4b5371c9d9088f399dbc29e6cebee8e816",
-      "verified_at": "2026-11-28T20:36:45.357Z",
+      "content_hash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
+      "verified_at": "2026-12-03T17:24:04.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:36:45.357Z"
+      "last_updated": "2026-12-03T17:24:04.079Z"
     },
     "mrjackwills/oxker": {
       "repository": "mrjackwills/oxker",

@@ -15737,3 +15737,6 @@
 | `CYCLE-20261203-AMR4` | `2026-12-03T17:11:35.344Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12051` | Yes (`a6142ea3...`) |
 | `CYCLE-20261203-APF6` | `2026-12-03T17:11:38.802Z` | `cockroachdb/cockroach` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12052` | Yes (`d2414b77...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T17:12:16.762Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-CE0C5703` [Domain H] | Yes (`6769dc4c...`) |
+| `CYCLE-20261203-QOGM` | `2026-12-03T17:24:04.054Z` | `nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md` | Yes (`a525cb48...`) |
+| `CYCLE-20261203-QP8I` | `2026-12-03T17:24:05.058Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12053` | Yes (`716dfd8e...`) |
+| `CYCLE-20261203-QV4N` | `2026-12-03T17:24:12.695Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12054` | Yes (`2cee2925...`) |

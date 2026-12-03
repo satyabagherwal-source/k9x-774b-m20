@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:11:38.813Z",
-  "total_cycles_completed": 14914,
-  "total_learnings_persisted": 14914,
-  "total_rules_promoted": 13063,
+  "last_updated": "2026-12-03T17:24:12.710Z",
+  "total_cycles_completed": 14917,
+  "total_learnings_persisted": 14917,
+  "total_rules_promoted": 13065,
   "history": [
-    {
-      "timestamp": "2026-12-03T02:51:25.001Z",
-      "repository": "Louis-CFM/coucou",
-      "learningId": "learn-github-louis-cfm-coucou",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T02:51:33.726Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T02:51:34.249Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T03:01:43.163Z",
       "repository": "fb55/css-select",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T17:11:38.813Z",
       "repository": "cockroachdb/cockroach",
       "learningId": "learn-github-cockroachdb-cockroach",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T17:24:04.073Z",
+      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T17:24:05.073Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T17:24:12.710Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

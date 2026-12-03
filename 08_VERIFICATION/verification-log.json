@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-NDDI",
-    "timestamp": "2026-12-02T03:06:01.206Z",
-    "repository": "kotest/kotest",
-    "learningId": "learn-github-kotest-kotest",
-    "contentHash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-NG1G",
-    "timestamp": "2026-12-02T03:06:04.660Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-NKMR",
-    "timestamp": "2026-12-02T03:06:10.611Z",
-    "repository": "vespa-engine/vespa",
-    "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-ZO8J",
     "timestamp": "2026-12-02T03:15:35.155Z",
     "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -7490,6 +7445,51 @@
     "repository": "cockroachdb/cockroach",
     "learningId": "learn-github-cockroachdb-cockroach",
     "contentHash": "d2414b77cdceff2c6bc34907263c8d074d9cd189ffe00dce519ea051d6ede380",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-QOGM",
+    "timestamp": "2026-12-03T17:24:04.054Z",
+    "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+    "contentHash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-QP8I",
+    "timestamp": "2026-12-03T17:24:05.058Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-QV4N",
+    "timestamp": "2026-12-03T17:24:12.695Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

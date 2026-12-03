@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T17:11:42.323Z",
-    "lastVerified": "2026-12-03T17:11:42.323Z",
+    "lastChecked": "2026-12-03T17:24:16.682Z",
+    "lastVerified": "2026-12-03T17:24:16.682Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,12 +108,12 @@
     "lastVerified": "2026-12-03T03:01:46.044Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T16:37:03.867Z",
-    "lastVerified": "2026-12-03T16:37:03.867Z",
+    "lastChecked": "2026-12-03T17:24:11.911Z",
+    "lastVerified": "2026-12-03T17:24:11.911Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -122,7 +122,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cd7ded4d"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -162,9 +163,9 @@
   "justjavac-free-programming-books-zh_cn": {
     "name": "free-programming-books-zh_CN",
     "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
-    "lastChecked": "2026-12-01T10:56:20.018Z",
+    "lastChecked": "2026-12-03T17:24:01.814Z",
     "revisionIdentifier": "cc1108ac",
-    "lastVerified": "2026-12-01T10:56:20.018Z"
+    "lastVerified": "2026-12-03T17:24:01.814Z"
   },
   "bitnami-sealed-secrets": {
     "name": "sealed-secrets",
@@ -708,9 +709,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-03T12:19:27.276Z",
+    "lastChecked": "2026-12-03T17:24:07.228Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-03T12:19:27.276Z"
+    "lastVerified": "2026-12-03T17:24:07.228Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -724,14 +725,14 @@
     "officialUrl": "https://github.com/Automattic/harper",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T14:47:36.377Z",
-    "lastVerified": "2026-12-02T14:47:36.377Z",
+    "lastChecked": "2026-12-03T17:24:03.044Z",
+    "lastVerified": "2026-12-03T17:24:03.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-automattic-harper",
-    "contentHash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
+    "contentHash": "716dfd8eeac64fcf6dd3c73f67fff4c06ea6537b23000d8c1c2b368243e4960b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5224,12 +5225,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rqlite-rqlite": {
-    "name": "rqlite/rqlite",
+    "name": "rqlite",
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T20:27:20.444Z",
-    "lastVerified": "2026-12-02T20:27:20.444Z",
+    "lastChecked": "2026-12-03T17:24:09.394Z",
+    "lastVerified": "2026-12-03T17:24:09.394Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
@@ -5238,7 +5239,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "48d70ff9"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -6185,12 +6187,12 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T21:50:02.675Z",
-    "lastVerified": "2026-12-02T21:50:02.675Z",
+    "lastChecked": "2026-12-03T17:24:10.824Z",
+    "lastVerified": "2026-12-03T17:24:10.824Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
+    "contentHash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -12240,6 +12242,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-lodestones-kromoss",
     "contentHash": "eff866d77de681ee4efcc2eb19b4b2d7df273e9ced97d2487f9eac8b7075f572",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16": {
+    "name": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T17:23:59.525Z",
+    "lastVerified": "2026-12-03T17:23:59.525Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
+    "contentHash": "a525cb48946999661f2b8629674fdb8625d51f4c49962bbd0d5cd59299c648f9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

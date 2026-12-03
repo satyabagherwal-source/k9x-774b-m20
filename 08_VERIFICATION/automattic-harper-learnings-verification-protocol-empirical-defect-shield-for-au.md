@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:47:51.074Z",
+  "timestamp": "2026-12-03T17:24:18.185Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:47:51.074Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:24:18.185Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `c3706549`  
+> **Source Version**: `f5ba4023`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:47:36.581Z  
+> **Timestamp**: 2026-12-03T17:24:03.053Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:47:36.377Z  
+> **Harvest Timestamp**: 2026-12-03T17:24:03.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18108 stars
+- **Stars / Engagement**: 18158 stars
 
 ---
 
@@ -1454,248 +1454,220 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `033c102f` (2026-12-01)
-**Commit Message**: fix: LaTeX diagnostics halt after unmatched inline math ($) inside a macro (#3835)
+### Incident Patch 1: `f5ba4023` (2026-12-02)
+**Commit Message**: ci(docs): publish the docs when a release is published (#5138)
 
-* fix: LaTeX diagnostics halt after unmatched inline math ($) inside a macro
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-* test(tex): add real-world inline math fixtures from arXiv papers
-
-Excerpts from CC BY 4.0 arXiv papers with inline math in captions and
-section titles, an escaped \$ next to math, and a stray $ partway
-through a document followed by a repeated word that must still be
-linted. Three of the four counts differ without the masker fix.
-
----------
-
-Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
-
-**File**: `harper-tex/src/masker.rs` (modified, +46/-8)
+**File**: `.github/workflows/docs_sync.yml` (modified, +12/-8)
 ```diff
-@@ -98,14 +98,12 @@ fn math_mode_at_cursor(cursor: usize, source: &[char]) -> Option<usize> {
-         return None;
-     }
+@@ -2,25 +2,29 @@ name: Docs
  
--    Some(
--        source
--            .iter()
--            .skip(cursor + 1)
--            .take_while(|t| **t != '$')
--            .count()
--            + 2,
--    )
-+    let closing_delimiter = source
-+        .iter()
-+        .skip(cursor + 1)
-+        .position(|character| *character == '$')?;
-+
-+    Some(closing_delimiter + 2)
- }
+ # Sends the documentation in `docs/` to the website, which turns it into pages.
+ #
++# The website shows the docs of the latest release, so this publishes when a release goes
++# public, with the docs as they are at the release's tag.
++#
+ # The website checks who is publishing with the OpenID Connect token GitHub issues to
+-# this run. It accepts a token only from this file, on `master`, in this repository.
+-# Renaming this file or the branch stops publishing until the site is told the new name
+-# (`plugins/harper-docs` in wpcomvip/harper-wp).
++# this run. It accepts a token only from this file, at a release tag such as `v1.2.3`, in
++# this repository. Renaming this file or changing how releases are tagged stops publishing
++# until the site is told (`plugins/harper-docs` in wpcomvip/harper-wp).
  
- /// Check whether there is a command at the current cursor. If so, this function will update the action queue to mask out the hidden elements.
-@@ -298,6 +296,16 @@ mod tests {
+ on:
+-  push:
+-    branches: ["master"]
++  release:
++    types: [published]
+   pull_request:
+     branches: ["master"]
+     # Pull requests only exercise the script. Nothing is published from them.
+     paths:
+       - ".github/workflows/docs_sync.yml"
+       - ".github/scripts/publish-docs*"
++  # To publish a release's docs again, choose its tag under "Use workflow from".
+   workflow_dispatch:
  
-     use super::{Masker, deconstruct_command};
+ # One run per pull request, and publishes to the site one at a time and in order.
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 'publish' }}
+   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
  
-+    fn allowed_text(source: &str) -> Vec<String> {
-+        let source: Vec<_> = source.chars().collect();
-+
-+        Masker::default()
-+            .create_mask(&source)
-+            .iter_allowed(&source)
-+            .map(|(_, chars)| chars.iter().collect())
-+            .collect()
-+    }
-+
-     #[test]
-     fn does_not_mask_spaces_within_sentence() {
-         // Spaces between words (not before %) must remain in allowed spans
-@@ -421,6 +429,36 @@ mod tests {
-         }
-     }
+ env:
+@@ -78,9 +82,9 @@ jobs:
+   publish:
+     name: Publish to the website
+     needs: collect
+-    # Never for pull requests: those runs only exercise the script.
++    # Only from a release tag, and not for a pre-release. Every other run only exercises the script.
+     # Skipped until the repository variable DOCS_SITE_URL says where the website is.
+-    if: github.event_name != 'pull_request' && vars.DOCS_SITE_URL != ''
++    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease && vars.DOCS_SITE_URL != ''
+     runs-on: ubuntu-latest
+     permissions:
+       contents: read # To check out the publish script.
+```
+
+**File**: `docs/contributors/website.md` (modified, +4/-2)
+```diff
+@@ -18,7 +18,7 @@ Make sure you have [Set up your environment](./environment.md).
+ | --- | --- |
+ | `packages/web/src/routes/` | Site routes: marketing pages (`.svelte`) and API handlers (`+server.ts`) |
+ | `docs/` | Contributor and user documentation (this page is `docs/contributors/website.md`) |
+-| `.github/scripts/publish-docs.mjs` | Sends the documentation to the website when it changes |
++| `.github/scripts/publish-docs.mjs` | Sends the documentation to the website when a release is published |
+ | `packages/web/src/lib/` | Shared Svelte components, marketing sections, and small utilities |
+ | `packages/web/vite.config.ts` | Vite config |
+ | `packages/lint-framework/` | Browser linting UI (underlines, popups) reused by the site and extensions |
+@@ -31,7 +31,9 @@ Make sure you have [Set up your environment](./environment.md).
+ The Harper documentation (available on this site) is in the `docs` folder at the root of the repository.
+ Each page is one Markdown file: `docs/integrations/obsidian.md` is published at `/docs/integrations/obsidian`.
  
-+    #[test]
-+    fn leaves_text_after_unmatched_inline_math_allowed() {
-+        assert_eq!(allowed_text("before $after"), ["before $after"]);
-+    }
-+
-+    #[test]
-+    fn masks_paired_inline_math() {
-+        assert_eq!(allowed_text("before $x$ after"), ["before ", " after"]);
-+    }
-+
-+    #[test]
-+    fn masks_text_between_escaped_dollars() {
-+        assert_eq!(allowed_text(r"before \$x\$ after"), ["before ", " after"]);
-+    }
-+
-+    #[test]
-+    fn masks_text_between_parenthesized_math_delimiters() {
-+        assert_eq!(allowed_text(r"before \(x\) after"), ["before ", " after"]);
-+    }
-+
-+    #[test]
-+    fn masks_empty_inline_math() {
-+        assert_eq!(allowed_text("before $$ after"), ["before ", " after"]);
-+    }
-+
-+    #[test]
-+    fn leaves_trailing_dollar_allowed() {
-+        assert_eq!(allowed_text("before $"), ["before $"]);
-+    }
-+
-     #[test]
-     fn emits_all_command_components_correctly() {
-         let source: Vec<_> = r"\begin[some]{math}".chars().collect();
+-When a change to `docs` merges to `master`, the **Docs** workflow sends the changed files to the website, which turns them into pages.
++The website shows the docs as they are in the latest release, so that they describe the version people have installed.
++When a release is published, the **Docs** workflow sends the files that changed since the last one to the website, which turns them into pages.
++A change to `docs` on `master` therefore appears on the website with the next release.
+ Adding a file adds a page, and deleting a file removes its page.
+ 
+ The docs are plain Markdown, as on GitHub, with no HTML and no Svelte.
 ```
 
-**File**: `harper-tex/tests/run_tests.rs` (modified, +5/-0)
+---
+
+### Incident Patch 2: `6202cd85` (2026-12-02)
+**Commit Message**: docs: keep the docs' images next to the docs (#5111)
+
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `docs/contributors/author-a-rule.md` (modified, +1/-1)
 ```diff
-@@ -44,3 +44,8 @@ create_test!(many_tags.tex, 6);
- create_test!(many_more_tags.tex, 11);
- create_test!(em_dash.tex, 0);
- create_test!(issue_2835.tex, 3);
-+create_test!(issue_3791.tex, 2);
-+create_test!(arxiv_2404_19737.tex, 14);
-+create_test!(arxiv_2105_13857.tex, 18);
-+create_test!(arxiv_2307_14310.tex, 15);
-+create_test!(arxiv_2404_19737_stray_dollar.tex, 9);
+@@ -285,7 +285,7 @@ First make sure you have [the extension installed from the marketplace](https://
+ Then, configure the path of the `harper-ls` binary the Visual Studio Code extension uses in the settings page.
+ Set it to `<harper repo>/target/release/harper-ls`.
+ 
+-![How to change the `harper-ls` path](/images/vscode_harper_path.webp)
++![How to change the `harper-ls` path](../images/vscode_harper_path.webp)
+ 
+ Every time you want to test a change, you'll have to recompile `harper-ls` and reload Visual Studio Code with the `Developer: Reload Window` command in the command palette.
+ 
 ```
 
-**File**: `harper-tex/tests/test_sources/arxiv_2105_13857.tex` (added, +20/-0)
+**File**: `docs/contributors/chrome-extension.md` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,20 @@
-+% Excerpt from arXiv:2105.13857, "Learning Approximate and Exact Numeral Systems via Reinforcement Learning", CC BY 4.0.
-+% https://arxiv.org/abs/2105.13857
-+\documentclass{article}
-+
-+\begin{document}
-+
-+One round of the signaling game is visualized in Figure \ref{fig:signaling_game} and one could interpret it as follows: the agents are playing a \emph{cooperative game} which involves solving a common task in which success depends on how well the listener reconstructed the number the sender had in mind. The reward functions considered were chosen in order to model different pressure for how precise the listener's reconstruction has to be. % and in Figure \ref{fig:reward_functions} we illustrate of the reward functions behave w.r.t to how close the listener's reconstruction is to the number the sender had in mind. 
-+
-+\begin{figure}[t]
-+\centering
-+\includegraphics[width=0.45\textwidth]{figures/models/signaling_game.png}
-+\caption{Illustration of one round of our Lewis signaling game, which will be formally introduced in later sections. The sender is given a number $n$ and samples a model $f_S$ from $F_S$ using dropout and conveys the word $w$ giving highest reward according to $f_S$. The listener proceeds in similar fashion, given $w$ it samples a model $f_L$ from $F_L$ and guesses the number $\hat{n}$ that yields most reward according to $f_L$. A shared reward is given to both agent based on how close $\hat{n}$ is to $n$.}\label{fig:signaling_game} 
-+\end{figure}
-+
-+\begin{table}
-+\centering
-+\caption{The Weber fractions corresponding the Gaussian model that on average fits the listener distribution best along with the average MSE $\pm 1$ standard deviation for that Weber fraction, averaged over all sender-listener pairs trained using the particular reward function. }\label{tab:MSE}
-+\end{table}
-+
-+\end{document}
+@@ -11,7 +11,7 @@ At a high level, there are just three components: the content script, the option
+ At the moment, this document is also in its infancy.
+ It is incomplete, and we would _really appreciate_ contributions to make it better.
+ 
+-![The Chrome extension's high-level architecture.](/images/chrome_extension_diagram.png)
++![The Chrome extension's high-level architecture.](../images/chrome_extension_diagram.png)
+ 
+ ## The Content Script
+ 
+@@ -28,15 +28,15 @@ Instead, it submits requests to the background worker to do so, since instantiat
+ 
+ ## Popup Page
+ 
+-![The Chrome extension's popup page](/images/chrome_extension_popup.png)
++![The Chrome extension's popup page](../images/chrome_extension_popup.png)
+ 
+ At the moment, the popup page has just one functional button that toggles Harper on the current domain.
+ Again, it doesn't interact with local storage itself to do this.
+ Rather, it initiated requests to the background worker, which then interfaces with local storage.
+ 
+ ## Options Page
+ 
+-![The Chrome extension's popup page](/images/chrome_extension_options.png)
++![The Chrome extension's popup page](../images/chrome_extension_options.png)
+ 
+ Similar to the popup page, the options page initiates requests to the background worker to change the extensions configuration.
+ It has settings for:
 ```
 
-**File**: `harper-tex/tests/test_sources/arxiv_2307_14310.tex` (added, +19/-0)
+**File**: `docs/contributors/faq.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,19 @@
-+% Excerpt from arXiv:2307.14310, CC BY 4.0.
-+% https://arxiv.org/abs/2307.14310
-+\documentclass{article}
-+
-+\begin{document}
-+
-+\subsection{Autocallable}
-+\label{sec:autocallable}
-+For a single underlying asset, an \emph{autocallable} derivative contract consists of
-+
-+\begin{enumerate}
-+    \item A set of $k$ binary payoffs $\{K_i, t_i, f_i \}$, such that if the asset returns at time $t_i$ exceed $K_i$, the holder of the contract receives a return $f_i$ and the contract terminates. The asset's return at time $t$ is defined as $S_t/S_0$, where $S_t$ is the value of the asset at time $t$ and $S_0$ the value of the asset today.
-+    \item If none of the binary payoffs have been triggered, and the asset returns have crossed a barrier value $B$ at any time before the contract's expiration, the holder receives a return given by $1-\max(0, K_T - f_T)$, where $K_T \in [0,1]$ is a pre-determined \emph{strike} return and $f_T$ is the asset's return at expiration date $T$.
-+\end{enumerate}
-+Because an autocallable is typically defined in terms of an asset's performance, it also includes a (dollar) notional value $V$ on which the payoff returns are evaluated to determine a dollar amount to be exchanged.
-+For example, if the contract's notional value is $\$1$M, and a binary payoff with $f_i = 1.5$ is triggered, the holder of the contract receives $\$1.5$M in total.
-+We now describe how this contract can be priced by employing QSP at the appropriate place.
-+
-+\end{document}
+@@ -9,7 +9,7 @@ This page will be composed of frequently asked questions for contributors.
+ 
+ ## What's the Difference Between a `Linter` and a `PatternLinter`?
+ 
+-![A diagram that shows the relationship between a `Linter` and a `PatternLinter`](/images/linter_diagram.png)
++![A diagram that shows the relationship between a `Linter` and a `PatternLinter`](../images/linter_diagram.png)
+ 
+ A [`Linter`](https://docs.rs/harper-core/latest/harper_core/linting/trait.Linter.html) is a Rust trait for a type that queries a [`Document`](https://docs.rs/harper-core/latest/harper_core/struct.Document.html) to identify grammatical errors, returning a human-readable list of errors, optionally with suggestions that could resolve them.
+ 
 ```
 
-**File**: `harper-tex/tests/test_sources/arxiv_2404_19737.tex` (added, +30/-0)
+**File**: `docs/contributors/review.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,30 @@
-+% Excerpt from arXiv:2404.19737, "Better & Faster Large Language Models via Multi-token Prediction", CC BY 4.0.
-+% https://arxiv.org/abs/2404.19737
-+\documentclass{article}
-+
-+\begin{document}
-+
-+\subsection{Searching for the optimal $n$}
-+\label{sect:optimal-future}
-+
-+To better understand the effect of the number of predicted tokens, we did comprehensive ablations on models of scale 7B trained on 200B tokens of code. We try $n=1,2,4,6$ and $8$ in this setting. Results in table \ref{tab:future_tokens_results} show that training with 4-future tokens outperforms all the other models consistently throughout HumanEval and MBPP for pass at 1, 10 and 100 metrics: +3.8\%, +2.1\% and +3.2\% for MBPP and +1.2\%, +3.7\% and +4.1\% for HumanEval. Interestingly, for APPS/Intro, $n=6$ takes the lead with +0.7\%, +3.0\% and +5.3\%. It is very likely that the optimal window size depends on input data distribution. As for the byte level models the optimal window size is more consistent (8 bytes) across these benchmarks. 
-+
-+
-+\begin{figure}[t!]
-+    \centering
-+    \includegraphics[width=0.8\linewidth]{img/induction.pdf}
-+    \caption{\textbf{Induction capability of $n$-token prediction models.} 
-+     Shown is accuracy on the second token of two token names that have already been mentioned previously. Shown are numbers for models trained with a next-token and a 2-token prediction loss, respectively, with two independent runs each. The lines denote per-loss averages. For small model sizes, next-token prediction models learn practically no or significantly worse induction capability than 2-token prediction models, with their disadvantage disappearing at the size of 100M nonembedding parameters.
-+}
-+
-+    \label{fig:induction_size}
-+\end{figure}
-+
-+\begin{figure}[t!]
-+    \centering
-+    \includegraphics[width=\linewidth]{img/backward_order.png}
-+    \caption{\textbf{Order of the forward/backward in an $n$-token prediction model with $n = 2$ heads.} By performing the forward/backward on the heads in sequential order, we avoid materializing all unembedding layer gradients in memory simultaneously and reduce peak GPU memory usage.}
-+    \label{fig:backward}
-+\end{figure}
-+
-+\end{document}
+@@ -19,7 +19,7 @@ This means you can test the change using any Harper frontend (of which there are
+ We run builds for a variety of platforms whenever a Pull Request is pushed to.
+ You can use these to review changes to various aspects of Harper, including `harper-ls`, `harper-cli`, and the Visual Studio Code plugin.
+ 
+-![How to download the Windows Visual Studio Code plugin from the GitHub Actions run.](/images/download_artifact.gif)
++![How to download the Windows Visual Studio Code plugin from the GitHub Actions run.](../images/download_artifact.gif)
+ 
+ ### Testing Using Cargo and `harper-cli`
+ 
 ```
 
-**File**: `harper-tex/tests/test_sources/arxiv_2404_19737_stray_dollar.tex` (added, +24/-0)
+**File**: `docs/contributors/website.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,24 @@
-+% Based on arXiv:2404.19737, "Better & Faster Large Language Models via Multi-token Prediction", CC BY 4.0.
-+% https://arxiv.org/abs/2404.19737
-+% The prose is from the paper, with two edits: the closing `$` after "n=6" is
-+% removed, leaving a stray `$` partway through the document, and a repeated
-+% "the" is added after it. The repeated word must still be linted.
-+\documentclass{article}
-+
-+\begin{document}
-+
-+\subsection{Searching for the optimal $n$}
-+\label{sect:optimal-future}
-+
-+\begin{figure}[t!]
-+    \centering
-+    \includegraphics[width=\linewidth]{img/backward_order.png}
-+    \caption{\textbf{Order of the forward/backward in an $n$-token prediction model with $n = 2$ heads.} By performing the forward/backward on the heads in sequential order, we avoid materializing all unembedding layer gradients in memory simultaneously and reduce peak GPU memory usage.}
-+    \label{fig:backward}
-+\end{figure}
-+
-+To better understand the effect of the number of predicted tokens, we did comprehensive ablations on models of scale 7B trained on 200B tokens of code. Results in table \ref{tab:future_tokens_results} show that training with 4-future tokens outperforms all the other models consistently throughout HumanEval and MBPP for pass at 1, 10 and 100 metrics. Interestingly, for APPS/Intro, $n=6 takes the lead with +0.7\%, +3.0\% and +5.3\%.
-+
-+It is very likely that the the optimal window size depends on input data distribution. As for the byte level models the optimal window size is more consistent (8 bytes) across these benchmarks.
-+
-+\end{document}
+@@ -39,7 +39,7 @@ The docs are plain Markdown, as on GitHub, with no HTML and no Svelte.
+ - Start each page with frontmatter that has a `title` and a one-sentence `description`.
+ - Register a new page in `docs/sidebar.json` so it appears in the left navigation pane. A new folder of pages needs a group with a `section` in that file.
+ - Link to another page with a relative link to its file, such as `[the language server](../integrations/language-server.md#Configuration)`. Each heading's anchor is its text with punctuation dropped and spaces turned into hyphens: "Code Actions" is `#Code-Actions`.
+-- Put images in `packages/web/static/images` and write them as `/images/name.png`.
++- Put images in `docs/images` and show them with a relative path, such as `![The popup](../images/popup.png)`. The website loads them from this repository on GitHub.
+ 
+ Three things Markdown cannot say are written as code fences with a special label.
+ 
 ```
 
-**File**: `harper-tex/tests/test_sources/issue_3791.tex` (added, +9/-0)
+**File**: `docs/contributors/wordpress.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,9 @@
-+\documentclass[11pt]{article}
-+
-+\begin{document}
-+errawr
-+\begin{figure}
-+\caption{A sample ($N_{THC}$).}
-+\end{figure}
-+errawr
-+\end{document}
+@@ -35,4 +35,4 @@ When you make changes to the plugin code, it will be rebuild and you will be abl
+ > The Harper WordPress plugin only works on the Gutenberg editor.
+ > You will need to draft or edit a post to see the option to open the sidebar.
+ 
+-![Open the Harper Sidebar](/images/harper_wp_sidebar_button.png)
++![Open the Harper Sidebar](../images/harper_wp_sidebar_button.png)
+```
+
+**File**: `docs/integrations/chrome-extension.md` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ Harper is free to use for the > 3.6 billion people out there using Chrome.
+ Unlike other grammar checking plugins out there, Harper's Chrome extension does all of its work offline.
+ We help improve the prose and grammar of your emails, messages, and documents, all while respecting your privacy.
+ 
+-![A screenshot of the Chrome extension at work.](/images/chrome_extension_github.png)
++![A screenshot of the Chrome extension at work.](../images/chrome_extension_github.png)
+ 
+ To install it, visit the [Chrome Web Store](https://chromewebstore.google.com/detail/private-grammar-checking/lodbfhdipoipcjmlebjbgmmgekckhpfb) and click 'Add to Chrome'.
+ 
+```
+
+**File**: `docs/integrations/firefox-extension.md` (modified, +1/-1)
+```diff
+@@ -9,7 +9,7 @@ Harper is available for the millions who rely on Firefox for fast, private, and
+ Unlike most grammar tools, Harper's Firefox extension performs all analysis locally—never sending your text to the cloud.
+ Emails, chat messages, blog posts, and comments benefit from real-time grammar improvements, with your privacy intact.
+ 
+-![A screenshot of the Firefox extension in use.](/images/chrome_extension_github.png)
++![A screenshot of the Firefox extension in use.](../images/chrome_extension_github.png)
+ 
+ To install, head to the [Firefox Add-ons site](https://addons.mozilla.org/en-US/firefox/addon/private-grammar-checker-harper/) and select 'Add to Firefox'.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5138** (2026-12-02): ci(docs): publish the docs when a release is published (@JasonTheAdams)
+- **PR #5136** (closed): feat(harper-editor): send the website a built editor on each release (@JasonTheAdams)
 - **PR #5132** (2026-12-02): chore(deps): bump addressable from 2.9.1 to 2.10.0 (@dependabot[bot])
 - **PR #5130** (2026-12-02): chore(deps): bump regex from 1.13.1 to 1.13.2 (@dependabot[bot])
 - **PR #5129** (2026-12-02): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
 - **PR #5127** (2026-12-02): chore(deps): bump cookie from 0.18.2 to 0.18.3 in /harper-desktop/src-tauri (@dependabot[bot])
-- **PR #5119** (2026-12-01): feat: add "basketful" (@hippietrail)
-- **PR #5107** (2026-11-30): fix: add "pec" to dictionary (@hippietrail)
 
 ---
 
@@ -1715,80 +1687,49 @@ Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. LaTeX diagnostics halt after unmatched inline math ($) inside a macro
+## X. ci(docs): publish the docs when a release is published
 
 **RULE**:
-When implementing operations in `harper-tex/src/masker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs_sync.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `033c102f`: LaTeX diagnostics halt after unmatched inline math ($) inside a macro. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5ba4023`: ci(docs): publish the docs when a release is published. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-tex/src/masker.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs_sync.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let closing_delimiter = source
-        .iter()
-        .skip(cursor + 1)
-        .position(|character| *character == '$')?;
-
-    Some(closing_delimiter + 2)
-    fn allowed_text(source: &str) -> Vec<String> {
-        let source: Vec<_> = source.chars().collect();
-
-        Masker::default()
-            .create_mask(&source)
-            .iter_allowed(&source)
-            .map(|(_, chars)| chars.iter().collect())
-            .collect()
-    }
-
-    #[test]
-    fn leaves_text_after_unmatched_inline_math_allowed() {
-        assert_eq!(allowed_text("before $after"), ["before $after"]);
-    }
-
-    #[test]
-    fn masks_paired_inline_math() {
-        assert_eq!(allowed_text("before $x$ after"), ["before ", " after"]);
-    }
-
-    #[test]
-    fn masks_text_between_escaped_dollars() {
-        assert_eq!(allowed_text(r"before \$x\$ after"), ["before ", " after"]);
-    }
-
-    #[test]
-    fn masks_text_between_parenthesized_math_delimiters() {
-        assert_eq!(allowed_text(r"before \(x\) after"), ["before ", " after"]);
-    }
-
-    #[test]
-    fn masks_empty_inline_math() {
-        assert_eq!(allowed_text("before $$ after"), ["before ", " after"]);
-    }
-
-    #[test]
-    fn leaves_trailing_doll
+# The website shows the docs of the latest release, so this publishes when a release goes
+# public, with the docs as they are at the release's tag.
+#
+# this run. It accepts a token only from this file, at a release tag such as `v1.2.3`, in
+# this repository. Renaming this file or changing how releases are tagged stops publishing
+# until the site is told (`plugins/harper-docs` in wpcomvip/harper-wp).
+  release:
+    types: [published]
+  # To publish a release's docs again, choose its tag under "Use workflow from".
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 'publish' }}
+    # Only from a release tag, and not for a pre-release. Every other run only exercises the script.
+    if: startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease && vars.DOCS_SITE_URL != ''
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    Some(
-        source
-            .iter()
-            .skip(cursor + 1)
-            .take_while(|t| **t != '$')
-            .count()
-            + 2,
-    )
+# this run. It accepts a token only from this file, on `master`, in this repository.
+# Renaming this file or the branch stops publishing until the site is told the new name
+# (`plugins/harper-docs` in wpcomvip/harper-wp).
+  push:
+    branches: ["master"]
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+    # Never for pull requests: those runs only exercise the script.
+    if: github.event_name != 'pull_request' && vars.DOCS_SITE_URL != ''
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `033c102f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5ba4023` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

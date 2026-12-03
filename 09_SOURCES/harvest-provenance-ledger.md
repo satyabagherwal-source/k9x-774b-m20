@@ -15770,3 +15770,6 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `0e046d90` | Multi-dimensional audit evidence | 2026-12-03T17:11:35.350Z |
 | `learn-github-cockroachdb-cockroach` | `https://github.com/cockroachdb/cockroach` | `11147ab5` | Multi-dimensional audit evidence | 2026-12-03T17:11:38.807Z |
 | `learn-dom-h-ce0c5703` | `project://react-react-native` | `31ad1f3f` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-03T17:12:16.762Z |
+| `learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16` | `https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-03T17:24:04.062Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `f5ba4023` | Multi-dimensional audit evidence | 2026-12-03T17:24:05.065Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `b23e2af7` | Multi-dimensional audit evidence | 2026-12-03T17:24:12.702Z |
