@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:28:24.051Z",
-  "total_cycles_completed": 14697,
-  "total_learnings_persisted": 14697,
-  "total_rules_promoted": 12876,
+  "last_updated": "2026-12-03T01:38:08.681Z",
+  "total_cycles_completed": 14701,
+  "total_learnings_persisted": 14701,
+  "total_rules_promoted": 12880,
   "history": [
-    {
-      "timestamp": "2026-12-02T07:55:07.808Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T08:10:53.222Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-35B",
-      "learningId": "learn-huggingface-autotrust-jev-35b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T08:12:07.209Z",
-      "repository": "biomejs/biome",
-      "learningId": "learn-github-biomejs-biome",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T08:17:07.099Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T08:33:34.480Z",
       "repository": "oxc-project/oxc",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-03T01:28:24.051Z",
       "repository": "Open-Source-Legal/OpenContracts",
       "learningId": "learn-github-open-source-legal-opencontracts",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:37:54.574Z",
+      "repository": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "learningId": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:38:05.193Z",
+      "repository": "webrecorder/pywb",
+      "learningId": "learn-github-webrecorder-pywb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:38:06.533Z",
+      "repository": "duongductrong/Snapzy",
+      "learningId": "learn-github-duongductrong-snapzy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T01:38:08.681Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

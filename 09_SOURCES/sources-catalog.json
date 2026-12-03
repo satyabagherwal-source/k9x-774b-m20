@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "e4fac1b5",
+    "sourceVersion": "60280882",
     "license": "Apache-2.0",
-    "contentHash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
-    "lastHarvestedAt": "2026-12-01T12:03:57.048Z",
+    "contentHash": "f9f41ebcf796c263c526718d86a85820935cc720cb17344bc222335228aec2e1",
+    "lastHarvestedAt": "2026-12-03T01:38:08.675Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -9153,10 +9153,10 @@
     "repository": "duongductrong/Snapzy",
     "platform": "github",
     "sourceUrl": "https://github.com/duongductrong/Snapzy",
-    "sourceVersion": "9b58d05a",
+    "sourceVersion": "4f00fd20",
     "license": "BSD-3-Clause",
-    "contentHash": "98a422add2143b25d63c9b0091d44f47762018b48f861b315c1fca09746493d6",
-    "lastHarvestedAt": "2026-11-28T04:03:35.852Z",
+    "contentHash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
+    "lastHarvestedAt": "2026-12-03T01:38:06.527Z",
     "learningId": "learn-github-duongductrong-snapzy"
   },
   "scrapy-plugins-scrapy-deltafetch": {
@@ -9233,10 +9233,10 @@
     "repository": "webrecorder/pywb",
     "platform": "github",
     "sourceUrl": "https://github.com/webrecorder/pywb",
-    "sourceVersion": "aff76541",
+    "sourceVersion": "d9fc1f62",
     "license": "GPL-3.0",
-    "contentHash": "e3846bca04ac0b5e4b1dc66ac635100ff56de16697c7a8909ade0a29b86c862a",
-    "lastHarvestedAt": "2026-11-28T00:19:20.756Z",
+    "contentHash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
+    "lastHarvestedAt": "2026-12-03T01:38:05.187Z",
     "learningId": "learn-github-webrecorder-pywb"
   },
   "kruszoneq-macusb": {
@@ -13978,5 +13978,15 @@
     "contentHash": "279e52c21f51e2087474399406e008eac51c1c9317bf9002055c9b20ce4efba7",
     "lastHarvestedAt": "2026-12-03T00:30:15.344Z",
     "learningId": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills"
+  },
+  "ryze-ai-adgent-open-seo-mcp-claude-skills": {
+    "repository": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+    "sourceVersion": "8a417253",
+    "license": "MIT",
+    "contentHash": "f4fcb65a82a3f42b21e6dcab3e8373c2920610e83588344f4f4ded3f27980e9b",
+    "lastHarvestedAt": "2026-12-03T01:37:54.568Z",
+    "learningId": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills"
   }
 }

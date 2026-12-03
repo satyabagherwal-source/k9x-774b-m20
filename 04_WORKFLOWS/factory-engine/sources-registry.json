@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T00:54:36.234Z",
+    "lastChecked": "2026-12-03T01:38:10.801Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T00:54:36.234Z"
+    "lastVerified": "2026-12-03T01:38:10.801Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T01:28:27.778Z",
-    "lastVerified": "2026-12-03T01:28:27.778Z",
+    "lastChecked": "2026-12-03T01:38:12.151Z",
+    "lastVerified": "2026-12-03T01:38:12.151Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -347,9 +347,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-02T20:48:13.366Z",
+    "lastChecked": "2026-12-03T01:38:05.965Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-02T20:48:13.366Z"
+    "lastVerified": "2026-12-03T01:38:05.965Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -680,22 +680,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kube-rs-kube": {
-    "name": "kube",
+    "name": "kube-rs/kube",
     "officialUrl": "https://github.com/kube-rs/kube",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T06:04:30.808Z",
-    "lastVerified": "2026-12-02T06:04:30.808Z",
+    "lastChecked": "2026-12-03T01:38:07.289Z",
+    "lastVerified": "2026-12-03T01:38:07.289Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kube-rs-kube",
-    "contentHash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
+    "contentHash": "f9f41ebcf796c263c526718d86a85820935cc720cb17344bc222335228aec2e1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e4fac1b5"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -6901,9 +6900,9 @@
   "tickernelz-opencode-mem": {
     "name": "opencode-mem",
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
-    "lastChecked": "2026-12-02T04:43:34.195Z",
+    "lastChecked": "2026-12-03T01:38:08.296Z",
     "revisionIdentifier": "d37f14f7",
-    "lastVerified": "2026-12-02T04:43:34.195Z"
+    "lastVerified": "2026-12-03T01:38:08.296Z"
   },
   "restatedev-restate": {
     "name": "restatedev/restate",
@@ -9944,5 +9943,56 @@
     "lastChecked": "2026-12-03T01:28:10.875Z",
     "revisionIdentifier": "83b3e6e0",
     "lastVerified": "2026-12-03T01:28:10.875Z"
+  },
+  "ryze-ai-adgent-open-seo-mcp-claude-skills": {
+    "name": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+    "officialUrl": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+    "sourceType": "github",
+    "technology": "Shell",
+    "lastChecked": "2026-12-03T01:37:53.463Z",
+    "lastVerified": "2026-12-03T01:37:53.463Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills",
+    "contentHash": "f4fcb65a82a3f42b21e6dcab3e8373c2920610e83588344f4f4ded3f27980e9b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "webrecorder-pywb": {
+    "name": "webrecorder/pywb",
+    "officialUrl": "https://github.com/webrecorder/pywb",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-03T01:38:03.837Z",
+    "lastVerified": "2026-12-03T01:38:03.837Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-webrecorder-pywb",
+    "contentHash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "duongductrong-snapzy": {
+    "name": "duongductrong/Snapzy",
+    "officialUrl": "https://github.com/duongductrong/Snapzy",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-03T01:38:05.064Z",
+    "lastVerified": "2026-12-03T01:38:05.064Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-duongductrong-snapzy",
+    "contentHash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

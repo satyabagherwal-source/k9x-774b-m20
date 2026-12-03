@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:28:24.055Z",
+  "last_updated": "2026-12-03T01:38:08.684Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
-      "verified_at": "2026-12-01T12:03:57.056Z",
+      "content_hash": "f9f41ebcf796c263c526718d86a85820935cc720cb17344bc222335228aec2e1",
+      "verified_at": "2026-12-03T01:38:08.684Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:03:57.056Z"
+      "last_updated": "2026-12-03T01:38:08.684Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
@@ -13776,14 +13776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duongductrong-snapzy",
-      "content_hash": "98a422add2143b25d63c9b0091d44f47762018b48f861b315c1fca09746493d6",
-      "verified_at": "2026-11-28T04:03:35.863Z",
+      "content_hash": "ef3605bf1316df93005678c2e930ca0e82e7e97ac6ef8e3cbd5afc1b2265d6d1",
+      "verified_at": "2026-12-03T01:38:06.535Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:03:35.863Z"
+      "last_updated": "2026-12-03T01:38:06.535Z"
     },
     "scrapy-plugins/scrapy-deltafetch": {
       "repository": "scrapy-plugins/scrapy-deltafetch",
@@ -13896,14 +13896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webrecorder-pywb",
-      "content_hash": "e3846bca04ac0b5e4b1dc66ac635100ff56de16697c7a8909ade0a29b86c862a",
-      "verified_at": "2026-11-28T00:19:20.767Z",
+      "content_hash": "c8f8bd57d94fbf2f2c98140f3d0b297313115871e553f1922a5bba025cfd8d2a",
+      "verified_at": "2026-12-03T01:38:05.196Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:19:20.767Z"
+      "last_updated": "2026-12-03T01:38:05.196Z"
     },
     "Kruszoneq/macUSB": {
       "repository": "Kruszoneq/macUSB",
@@ -21134,6 +21134,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-03T00:30:15.353Z"
+    },
+    "Ryze-AI-Adgent/open-seo-mcp-claude-skills": {
+      "repository": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills",
+      "content_hash": "f4fcb65a82a3f42b21e6dcab3e8373c2920610e83588344f4f4ded3f27980e9b",
+      "verified_at": "2026-12-03T01:37:54.577Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T01:37:54.577Z"
     }
   },
   "repos": {

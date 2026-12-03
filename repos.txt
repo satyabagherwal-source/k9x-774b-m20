@@ -5616,3 +5616,7 @@ https://huggingface.co/LumineResearch/Lumine2
 # --- Automatically Discovered by AI Scout Engine [2026-12-03T00:30:10.606Z] ---
 # [AI-AGENTS] Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills (5672 score) - Claude skills for SEO audits, keyword research, rank tracking, and AI referral a
 https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T01:37:50.013Z] ---
+# [AI-AGENTS] Ryze-AI-Adgent/open-seo-mcp-claude-skills (5678 score) - Claude skills for SEO audits, keyword research, rank tracking, and AI referral a
+https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills

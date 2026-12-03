@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T01:28:33.852Z",
-  "total_records": 3193,
+  "last_updated": "2026-12-03T01:38:18.902Z",
+  "total_records": 3195,
   "domains": {
     "A": {
       "total": 30,
@@ -2917,7 +2917,7 @@
       ]
     },
     "J": {
-      "total": 64,
+      "total": 66,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -2982,7 +2982,9 @@
         "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants",
         "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-learnings-core-",
         "DOM-J-068F8BD9",
-        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-"
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-",
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn"
       ]
     },
     "K": {
@@ -24973,8 +24975,8 @@
       "title": "Technical Construction Intelligence: duongductrong/Snapzy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-technical-construction-intelligence-duongductrong-snapzy-co.md",
       "repository": "duongductrong/Snapzy",
-      "content_hash": "b32afb025b56f91ae249954993c10f91ea0a559b576dba12fb705c2f18048a03",
-      "created_at": "2026-11-28T04:03:36.514Z"
+      "content_hash": "32e7329d2dda0d6f732bbc2616f8c7e9e80d4004f926f16f4421634d3392a415",
+      "created_at": "2026-12-03T01:38:07.045Z"
     },
     "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-duongductrong-snapzy-learnings-core-invarian",
@@ -24982,8 +24984,8 @@
       "title": "Technical Construction Intelligence: duongductrong-snapzy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-duongductrong-snapzy-learnings-technical-construction-intelligence-duongductrong.md",
       "repository": "duongductrong-snapzy-learnings",
-      "content_hash": "fb7eae065da0972a5d0fd47fc3c3ea2c1b36697efeceecb7fad74cf271b0ec1a",
-      "created_at": "2026-11-28T04:03:45.639Z"
+      "content_hash": "2ee5186562c267891a931ae980395c48090671aa89373300ada85c035fef491a",
+      "created_at": "2026-12-03T01:38:18.902Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ifm-pan2-core-invariants",
@@ -25150,8 +25152,8 @@
       "title": "Technical Construction Intelligence: webrecorder/pywb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-technical-construction-intelligence-webrecorder-pywb-core-invar.md",
       "repository": "webrecorder/pywb",
-      "content_hash": "8800933d8e66cfcd0cfcd7960ef2ff05641ed033443fbaf216e0633a991a6f8f",
-      "created_at": "2026-11-28T00:19:21.430Z"
+      "content_hash": "596d7df697c1350d6d31a1c2a5703fe6fc1634bc25c55e0b0a1b4a987e2104b7",
+      "created_at": "2026-12-03T01:38:05.804Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-core-invariants",
@@ -25202,8 +25204,8 @@
       "title": "Technical Construction Intelligence: webrecorder-pywb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-webrecorder-pywb-learnings-technical-construction-intelligence-webrecorder-pywb-.md",
       "repository": "webrecorder-pywb-learnings",
-      "content_hash": "bb1d34cb301787acfcac0bc2ed0c730c77b5989fcadd2602684b079bc6ac2e66",
-      "created_at": "2026-11-28T00:19:37.398Z"
+      "content_hash": "6fefaad4811379d53bfd8fd453ae16ab5f41c56a6fac408b01acb76f62806338",
+      "created_at": "2026-12-03T01:38:17.919Z"
     },
     "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-0xcub3-wblock-learnings-core-invariants",
@@ -43254,8 +43256,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "9235d507f835f13b5f4ce4fb34be3f2448ec3e712baee73035586e0177711105",
-      "created_at": "2026-12-01T12:03:57.547Z"
+      "content_hash": "1f6c0a85d6d6f25429d0534e9adea9c0443c2a22b10b784005fb1c187269aa66",
+      "created_at": "2026-12-03T01:38:09.187Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -54942,6 +54944,24 @@
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "content_hash": "26e01f1b9b368b5cf1040e813f9d31a29cbeb0755f09f51cfdf7fc0d657bd98d",
       "created_at": "2026-12-03T01:28:33.852Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-core-",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: Ryze-AI-Adgent/open-seo-mcp-claude-skills Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-open-seo-mcp-claude-skills-search-distribution-intelligence-ryze-.md",
+      "repository": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "content_hash": "62ef1b188c8054c14218b207c3b1fe64683ff8988cb7cf7b230fbc2e85753541",
+      "created_at": "2026-12-03T01:37:55.080Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-open-seo-mcp-claude-skills-learn",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: ryze-ai-adgent-open-seo-mcp-claude-skills-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-open-seo-mcp-claude-skills-learnings-search-distribution-intellig.md",
+      "repository": "ryze-ai-adgent-open-seo-mcp-claude-skills-learnings",
+      "content_hash": "9cadced1cb0f047b577b3e185080c609e0853a817b6a054bf26f045595b629d4",
+      "created_at": "2026-12-03T01:38:13.366Z"
     }
   }
 }

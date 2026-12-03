@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:03:45.193Z",
+  "timestamp": "2026-12-03T01:38:18.525Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duongductrong-snapzy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duongductrong-snapzy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:03:45.193Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T01:38:18.525Z`  
 > **Learning ID**: `LEARN-EVO-duongductrong-snapzy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source**: github ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
-> **Source Version**: `9b58d05a`  
+> **Source Version**: `4f00fd20`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:03:34.262Z  
+> **Timestamp**: 2026-12-03T01:38:05.069Z  
 > **Learning ID**: `learn-github-duongductrong-snapzy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duongductrong-snapzy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duongductrong/Snapzy](https://github.com/duongductrong/Snapzy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:03:34.252Z  
+> **Harvest Timestamp**: 2026-12-03T01:38:05.064Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source native macOS screenshot and screen recording app. A CleanShot X alternative.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3634 stars
+- **Stars / Engagement**: 3664 stars
 
 ---
 
@@ -1106,194 +1106,544 @@ struct MeasureCommand: AsyncParsableCommand {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b58d05a` (2026-11-26)
-**Commit Message**: chore: update appcast and docs for v2.3.0-beta.13
+### Incident Patch 1: `4a34bde2` (2026-12-01)
+**Commit Message**: fix: Preserved symlinks when writing config.toml (#828)
 
-**File**: `appcast.xml` (modified, +17/-0)
+* fix(config): preserve symlinks when writing config.toml
+
+* fix: mark TranslationPromptCompleter closure @MainActor to stop test host SIGBUS
+
+Translation tests crash the test host with SIGBUS in swift_retain inside the
+TranslationPromptCompleter.endpoint closure, which turns CI red on master.
+Same change as #826 so this PR can go green independently.
+
+---------
+
+Co-authored-by: duongductrong <[REDACTED_EMAIL]>
+
+**File**: `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift` (modified, +18/-1)
 ```diff
-@@ -5,6 +5,23 @@
-     <link>https://github.com/duongductrong/Snapzy/releases</link>
-     <description>Snapzy application updates</description>
-     <language>en</language>
-+    <item>
-+      <title>Version 2.3.0-beta.13</title>
-+      <sparkle:channel>beta</sparkle:channel>
-+      <sparkle:version>246</sparkle:version>
-+      <sparkle:shortVersionString>2.3.0-beta.13</sparkle:shortVersionString>
-+      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-+      <pubDate>Thu, 26 Nov 2026 15:54:55 +0000</pubDate>
-+      <description><![CDATA[
-+        <style>:root { color-scheme: light dark; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.5; padding: 8px 16px; } h3 { font-size: 14px; margin: 12px 0 6px; } ul { padding-left: 20px; margin: 4px 0; } li { margin: 3px 0; }</style>
-+        <h3>✨ Features</h3><ul><li>Added Universal Automations and custom HTTP uploader (1f8348af)</li></ul><h3>🐛 Bug Fixes</h3><ul><li>Improved Light Mode contrast and inline slider layout across UI components (193d9422)</li><li>normalize S3 endpoint trailing slashes across all cloud requests (8eff1e8a)</li><li>preserve custom S3 ports in SigV4, trim trailing URL slashes, and encode continuation tokens (1e43e64e)</li></ul>
-+      ]]></description>
-+      <enclosure
-+        url="https://github.com/duongductrong/Snapzy/releases/download/v2.3.0-beta.13/Snapzy-v2.3.0-beta.13.dmg"
-+        sparkle:edSignature="cssZEuTnISjPKB3Szcs3+HwqKChFFJRwfEl4keFlrzJrscDpoha3DUKAn4cAWHETa+w7xq5iz4i+TCHBG+fzBQ=="
-+        length="62540960"
-+        type="application/octet-stream"/>
-+    </item>
-     <item>
-       <title>Version 2.3.0-beta.12</title>
-       <sparkle:channel>beta</sparkle:channel>
-```
-
-**File**: `docs/APP_LIFECYCLE.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- How Snapzy launches, runs onboarding, lives in the menu bar, and shuts down. Covers `Snapzy/App/`, splash/onboarding, app identity, theme, data migrations, and the entitlements/Info.plist contract.
- 
--Current as of HEAD (`v2.3.0-beta.12`, build 245, macOS 13.0+ deployment target).
-+Current as of HEAD (`v2.3.0-beta.13`, build 246, macOS 13.0+ deployment target).
- 
- ## Platform shape
- 
-```
-
-**File**: `docs/CLI.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- `snapzy` lets AI agents, scripts, and terminals capture or record a display, a window, or an area through Snapzy — no overlay, no clicks — and get back a file path, JSON metadata, and an exit code. It can also run the user's [automations](#automations) (capture → copy / upload → link) and wait for the result. It ships inside the app at `Snapzy.app/Contents/Helpers/snapzy`.
- 
--Current as of HEAD (`v2.3.0-beta.12`, build 245, macOS 13.0+ deployment target).
-+Current as of HEAD (`v2.3.0-beta.13`, build 246, macOS 13.0+ deployment target).
- 
- ## How it works
- 
-```
-
-**File**: `docs/CLOUD.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- Bring-your-own-storage cloud uploads for captures: AWS S3, Cloudflare R2, Google Drive, the imgbb image host, and user-defined HTTP uploaders (ShareX `.sxcu` compatible). No Snapzy servers, no telemetry — files go straight from the Mac to the user's bucket, drive, imgbb account, or server.
- 
--Verified against `Snapzy/Services/Cloud/`, `Snapzy/Features/Preferences/Components/PreferencesCloud*.swift`, and upload call sites at HEAD (`v2.3.0-beta.12`).
-+Verified against `Snapzy/Services/Cloud/`, `Snapzy/Features/Preferences/Components/PreferencesCloud*.swift`, and upload call sites at HEAD (`v2.3.0-beta.13`).
- 
- ## Current state (as of `dd4ccd5`)
- 
-```
-
-**File**: `docs/PREFERENCES.md` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Preferences
- 
--Reference for the Settings window: tab structure, every section, and how preferences are stored. Verified against `Snapzy/Features/Preferences/` at HEAD (`v2.3.0-beta.12`).
-+Reference for the Settings window: tab structure, every section, and how preferences are stored. Verified against `Snapzy/Features/Preferences/` at HEAD (`v2.3.0-beta.13`).
- 
- ## Root
- 
-```
-
-**File**: `docs/SHORTCUTS.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- Global keyboard shortcuts, in-overlay capture shortcuts, Annotate editor shortcuts, conflict detection, the cheat-sheet overlay, and the `snapzy://` deep-link route table.
- 
--Verified against `Snapzy/Services/Shortcuts/`, `Snapzy/Features/Shortcuts/`, `Snapzy/Features/Annotate/Services/AnnotateShortcutManager.swift`, `Snapzy/App/SnapzyDeepLinkHandler.swift`, `Snapzy/Services/Capture/CaptureOverlayShortcutSettings.swift` at HEAD (`v2.3.0-beta.12`).
-+Verified against `Snapzy/Services/Shortcuts/`, `Snapzy/Features/Shortcuts/`, `Snapzy/Features/Annotate/Services/AnnotateShortcutManager.swift`, `Snapzy/App/SnapzyDeepLinkHandler.swift`, `Snapzy/Services/Capture/CaptureOverlayShortcutSettings.swift` at HEAD (`v2.3.0-beta.13`).
- 
- ## Global shortcut mechanism
- 
-```
-
-**File**: `docs/UPDATES.md` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- Sparkle-based app updates, local diagnostic logging, crash detection, and the manual problem-report bundle. No telemetry anywhere — logs stay on the user's Mac.
- 
--Verified against `Snapzy/Services/Updates/UpdaterManager.swift`, `Snapzy/Features/Updates/`, `Snapzy/Services/Diagnostics/`, `Snapzy/Features/CrashReport/`, `Snapzy/Resources/Info.plist`, and `appcast.xml` at HEAD (`v2.3.0-beta.12`).
-+Verified against `Snapzy/Services/Updates/UpdaterManager.swift`, `Snapzy/Features/Updates/`, `Snapzy/Services/Diagnostics/`, `Snapzy/Features/CrashReport/`, `Snapzy/Resources/Info.plist`, and `appcast.xml` at HEAD (`v2.3.0-beta.13`).
- 
- ## Sparkle updates
- 
-```
-
----
-
-### Incident Patch 2: `cbaa4779` (2026-11-26)
-**Commit Message**: chore: bump version to v2.3.0-beta.13 (#817)
-
-Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-
-**File**: `CHANGELOG.md` (modified, +15/-0)
-```diff
-@@ -4,6 +4,21 @@ All notable changes to Snapzy will be documented in this file.
- 
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
- 
-+## [2.3.0-beta.13] - 2026-11-26
+@@ -356,6 +356,18 @@ struct AdvancedSettingsView: View {
+       }
+     } catch {
+       DiagnosticLogger.shared.logError(.preferences, error, "Open config.toml sync failed")
++      let fallbackURL = service.resolvedConfigFileURL
++      let access = service.beginAccessingConfigFile(fallbackURL)
++      var isDirectory: ObjCBool = false
++      let canOpenFile = FileManager.default.fileExists(atPath: access.url.path, isDirectory: &isDirectory)
++        && !isDirectory.boolValue
++      access.stop()
 +
-+### Features
-+- Added Universal Automations and custom HTTP uploader (#813) (1f8348af)
-+
-+### Bug Fixes
-+- Improved Light Mode contrast and inline slider layout across UI components (#809) (193d9422)
-+- normalize S3 endpoint trailing slashes across all cloud requests (8eff1e8a)
-+- preserve custom S3 ports in SigV4, trim trailing URL slashes, and encode continuation tokens (#811) (1e43e64e)
-+
-+### Contributors
-+- @duongductrong
-+- @github-actions[bot]
-+- @williamcachamwri
-+
- ## [2.3.0-beta.12] - 2026-11-24
++      if canOpenFile {
++        openConfigFile(at: fallbackURL, syncError: error)
++      } else {
++        showNotice(error.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
++      }
+     }
+   }
  
- ### Bug Fixes
+@@ -379,7 +391,7 @@ struct AdvancedSettingsView: View {
+     }
+   }
+ 
+-  private func openConfigFile(at url: URL) {
++  private func openConfigFile(at url: URL, syncError: Error? = nil) {
+     let access = service.beginAccessingConfigFile(url)
+     let configuration = NSWorkspace.OpenConfiguration()
+     configuration.promptsUserIfNeeded = false
+@@ -392,6 +404,11 @@ struct AdvancedSettingsView: View {
+           return
+         }
+ 
++        if let syncError {
++          self.showNotice(syncError.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
++          return
++        }
++
+         self.showNotice(L10n.PreferencesAdvanced.openConfigSucceeded, style: .success)
+       }
+     }
 ```
 
-**File**: `Snapzy.xcodeproj/project.pbxproj` (modified, +4/-4)
+**File**: `Snapzy/Services/Configuration/SnapzyConfigurationFileWriter.swift` (added, +140/-0)
 ```diff
-@@ -483,7 +483,7 @@
- 				CODE_SIGN_ENTITLEMENTS = Snapzy/Snapzy.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 245;
-+				CURRENT_PROJECT_VERSION = 246;
- 				DEVELOPMENT_TEAM = XMHV5GH2Z7;
- 				ENABLE_APP_SANDBOX = NO;
- 				ENABLE_HARDENED_RUNTIME = YES;
-@@ -501,7 +501,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 13.0;
--				MARKETING_VERSION = 2.3.0-beta.12;
-+				MARKETING_VERSION = 2.3.0-beta.13;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.trongduong.snapzy.debug;
- 				PRODUCT_MODULE_NAME = Snapzy;
- 				PRODUCT_NAME = "Snapzy Debug";
-@@ -525,7 +525,7 @@
- 				CODE_SIGN_ENTITLEMENTS = Snapzy/Snapzy.entitlements;
- 				CODE_SIGN_STYLE = Automatic;
- 				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 245;
-+				CURRENT_PROJECT_VERSION = 246;
- 				DEVELOPMENT_TEAM = XMHV5GH2Z7;
- 				ENABLE_APP_SANDBOX = NO;
- 				ENABLE_HARDENED_RUNTIME = YES;
-@@ -542,7 +542,7 @@
- 					"@executable_path/../Frameworks",
- 				);
- 				MACOSX_DEPLOYMENT_TARGET = 13.0;
--				MARKETING_VERSION = 2.3.0-beta.12;
-+				MARKETING_VERSION = 2.3.0-beta.13;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.trongduong.snapzy;
- 				PRODUCT_NAME = "$(TARGET_NAME)";
- 				REGISTER_APP_GROUPS = YES;
+@@ -0,0 +1,140 @@
++//
++//  SnapzyConfigurationFileWriter.swift
++//  Snapzy
++//
++//  Atomic TOML configuration writes that preserve file symlinks.
++//
++
++import Darwin
++import Foundation
++
++nonisolated enum SnapzyConfigurationFileWriter {
++  private static let maxSymlinkHops = 32
++
++  /// Writes `content` atomically to `url`.
++  ///
++  /// If `url` is a symbolic link, resolves the link chain and writes atomically
++  /// to the final target path so the symlink entry itself is preserved.
++  static func write(_ content: String, to url: URL) throws {
++    let fileManager = FileManager.default
++    let (targetURL, wasSymlink) = try resolveTarget(for: url, fileManager: fileManager)
++    let parentDirectory = targetURL.deletingLastPathComponent()
++
++    if wasSymlink {
++      // Do not create missing directory trees outside the symlink's parent.
++      var isDirectory: ObjCBool = false
++      guard fileManager.fileExists(atPath: parentDirectory.path, isDirectory: &isDirectory),
++            isDirectory.boolValue
++      else {
++        throw fileError(ENOENT, url: targetURL)
++      }
++    } else {
++      try fileManager.createDirectory(at: parentDirectory, withIntermediateDirectories: true)
++    }
++
++    var targetIsDirectory: ObjCBool = false
++    if fileManager.fileExists(atPath: targetURL.path, isDirectory: &targetIsDirectory),
++       targetIsDirectory.boolValue
++    {
++      throw fileError(EISDIR, url: targetURL)
++    }
++
++    let existingPermissions = (try? fileManager.attributesOfItem(atPath: targetURL.path)[.posixPermissions]) as? NSNumber
++    try content.write(to: targetURL, atomically: true, encoding: .utf8)
++    if let existingPermissions {
++      try? fileManager.setAttributes([.posixPermissions: existingPermissions], ofItemAtPath: targetURL.path)
++    }
++  }
++
++  private static func resolveTarget(
++    for url: URL,
++    fileManager: FileManager
++  ) throws -> (url: URL, wasSymlink: Bool) {
++    var currentURL = url
++    var wasSymlink = false
++
++    for hop in 0...maxSymlinkHops {
++      var st = stat()
++      let statResult: Int32 = currentURL.withUnsafeFileSystemRepresentation { ptr in
++        guard let ptr else {
++          errno = EINVAL
++          return -1
++        }
++        return lstat(ptr, &st)
++      }
++
++      if statResult != 0 {
++        let code = errno
++        if code == ENOENT {
++          return (currentURL, wasSymlink)
++        }
++        throw fileError(code, url: currentURL)
++      }
++
++      guard (st.st_mode & S_IFMT) == S_IFLNK else {
++        return (currentURL, wasSymlink)
++      }
++
++      if hop == maxSymlinkHops {
++        throw fileError(ELOOP, url: url)
++      }
++
++      wasSymlink = true
++      let destination = try fileManager.destinationOfSymbolicLink(atPath: currentURL.path)
++      if destination.hasSuffix("/") {
++        throw fileError(ENOTDIR, url: currentURL)
++      }
++      currentURL = resolveDestination(destination, relativeTo: currentURL)
++    }
++
++    preconditionFailure("Unreachable: loop always returns or throws at maxSymlinkHops")
++  }
++
++  private static func resolveDestination(_ destination: String, relativeTo linkURL: URL) -> URL {
++    let rawPath: String
++    if destination.hasPrefix("/") {
++      rawPath = destination
++    } else {
++      rawPath = (linkURL.deletingLastPathComponent().path as NSString).appendingPathComponent(destination)
++    }
++
++    let rawNS = rawPath as NSString
++    let lastComponent = rawNS.lastPathComponent
++    if lastComponent == "." || lastComponent == ".." {
++      if let resolved = realPath(for: rawPath) {
++        return URL(fileURLWithPath: resolved)
++      }
++      return URL(fileURLWithPath: rawPath)
++    }
++
++    // Resolve symlinks in the parent directory via the kernel so `..` follows POSIX
++    // semantics instead of lexically cancelling intermediate symlink components.
++    let parentPath = rawNS.deletingLastPathComponent
++    if let resolvedParent = realPath(for: parentPath) {
++      return URL(fileURLWithPath: resolvedParent, isDirectory: true)
++        .appendingPathComponent(lastComponent)
++    }
++
++    return URL(fileURLWithPath: rawPath)
++  }
++
++  private static func realPath(for path: String) -> String? {
++    let url = URL(fileURLWithPath: path)
++    return url.withUnsafeFileSystemRepresentation { ptr in
++      guard let ptr, let resolved = realpath(ptr, nil) else { return nil }
++      defer { free(resolved) }
++      return String(cString: resolved)
++    }
++  }
++
++  private static func fileError(_ code: Int32, url: URL) -> NSError {
++    NSError(
++      domain: NSPOSIXErrorDomain,
++      code: Int(code),
++      userInfo: [
++        NSFilePathErrorKey: url.path,
++        NSLocalizedDescriptionKey: "\(String(cString: strerror(code))): \(url.path)",
++      ]
++    )
++  }
++}
+```
+
+**File**: `Snapzy/Services/Configuration/SnapzyConfigurationService.swift` (modified, +6/-15)
+```diff
+@@ -111,9 +111,7 @@ final class SnapzyConfigurationService {
+     let shouldMarkApplied = isSuggestedConfigFile(url)
+     let operationID = shouldMarkApplied ? beginManagedConfigOperation() : nil
+     try Self.managedConfigFileQueue.sync {
+-      let directory = url.deletingLastPathComponent()
+-      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+-      try toml.write(to: url, atomically: true, encoding: .utf8)
++      try SnapzyConfigurationFileWriter.write(toml, to: url)
+     }
+ 
+     if shouldMarkApplied, let operationID {
+@@ -247,7 +245,6 @@ final class SnapzyConfigurationService {
+ 
+     try Self.managedConfigFileQueue.sync {
+       let fileManager = FileManager.default
+-      try fileManager.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+ 
+       if let expectedFileSignature {
+         guard fileManager.fileExists(atPath: targetURL.path) else {
+@@ -260,7 +257,7 @@ final class SnapzyConfigurationService {
+         }
+       }
+ 
+-      try source.write(to: targetURL, atomically: true, encoding: .utf8)
++      try SnapzyConfigurationFileWriter.write(source, to: targetURL)
+     }
+ 
+     markCurrentFileAppliedIfLatest(source, operationID: operationID)
+@@ -274,9 +271,7 @@ final class SnapzyConfigurationService {
+     defer { access.stop() }
+ 
+     try Self.managedConfigFileQueue.sync {
+-      let directory = targetURL.deletingLastPathComponent()
+-      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+-      try source.write(to: targetURL, atomically: true, encoding: .utf8)
++      try SnapzyConfigurationFileWriter.write(source, to: targetURL)
+     }
+     return targetURL
+   }
+@@ -296,11 +291,9 @@ final class SnapzyConfigurationService {
+     var didCreateFile = false
+     try Self.managedConfigFileQueue.sync {
+       let fileManager = FileManager.default
+-      let directory = url.deletingLastPathComponent()
+-      try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+ 
+       if !fileManager.fileExists(atPath: url.path) {
+-        try toml.write(to: url, atomically: true, encoding: .utf8)
++        try SnapzyConfigurationFileWriter.write(toml, to: url)
+         didCreateFile = true
+       }
+     }
+@@ -419,12 +412,10 @@ final class SnapzyConfigurationService {
+     lastAppliedSignature: String?
+   ) throws -> ManagedConfigFileSyncOutcome {
+     let fileManager = FileManager.default
+-    let directory = fileURL.deletingLastPathComponent()
+-    try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)
+ 
+     let currentSignature = SnapzyConfigurationAutoImporter.contentSignature(for: currentSource)
+     guard fileManager.fileExists(atPath: fileURL.path) else {
+-      try currentSource.write(to: fileURL, atomically: true, encoding: .utf8)
++      try SnapzyConfigurationFileWriter.write(currentSource, to: fileURL)
+       return ManagedConfigFileSyncOutcome(
+         result: SnapzyConfigurationSyncResult(
+           status: .synced,
+@@ -451,7 +442,7 @@ final class SnapzyConfigurationService {
+     }
+ 
+     if lastAppliedSignature == fileSignature {
+-      try currentSource.write(to: fileURL, atomically: true, encoding: .utf8)
++      try SnapzyConfigurationFileWriter.write(currentSource, to: fileURL)
+       return ManagedConfigFileSyncOutcome(
+         result: SnapzyConfigurationSyncResult(
+           status: .synced,
+```
+
+**File**: `Snapzy/Services/Configuration/SnapzyConfigurationSyncCoordinator.swift` (modified, +13/-1)
+```diff
+@@ -144,7 +144,9 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
+     }
+ 
+     debounceTask?.cancel()
+-    status = .scheduled
++    if reason != .defaultsChanged || !isFailedStatus {
++      status = .scheduled
++    }
+     let delay = UInt64(debounceInterval * 1_000_000_000)
+     debounceTask = Task { @MainActor [weak self] in
+       try? await Task.sleep(nanoseconds: delay)
+@@ -275,6 +277,13 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
+     activeSyncCount > 0
+   }
+ 
++  private var isFailedStatus: Bool {
++    if case .failed = status {
++      return true
++    }
++    return false
++  }
++
+   private func beginSync() -> Int {
+     activeSyncCount += 1
+     nextSyncSequence += 1
+@@ -306,6 +315,9 @@ final class SnapzyConfigurationSyncCoordinator: ObservableObject {
+   private func updateFailureStatus(_ error: Error, sequence: Int) {
+     guard sequence >= latestStatusSequence else { return }
+     latestStatusSequence = sequence
++    if !needsFollowUpSync {
++      lastAttemptedSettingsSignature = currentSettingsSignature()
++    }
+     status = .failed(error.localizedDescription)
+   }
+ 
+```
+
+**File**: `Snapzy/Services/Media/Translation/RemoteTranslationProvider.swift` (modified, +2/-2)
+```diff
+@@ -10,9 +10,9 @@ import Foundation
+ 
+ /// Sends one prompt to a remote engine and returns its text reply.
+ struct TranslationPromptCompleter {
+-  let complete: (String) async throws -> String
++  let complete: @MainActor (String) async throws -> String
+ 
+-  init(_ complete: @escaping (String) async throws -> String) {
++  init(_ complete: @escaping @MainActor (String) async throws -> String) {
+     self.complete = complete
+   }
+ 
+```
+
+**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationServiceTests.swift` (modified, +116/-0)
+```diff
+@@ -474,6 +474,122 @@ final class SnapzyConfigurationServiceTests: XCTestCase {
+     XCTAssertEqual(document.value(at: "quick_access", "animation_style")?.stringValue, "scale")
+   }
+ 
++  func testConfigWritesPreserveRelativeSymlinkAndPermissions() throws {
++    try withRestoredLastAppliedSignature {
++      let root = temporaryHomeDirectory()
++      defer { try? FileManager.default.removeItem(at: root) }
++
++      let targetURL = root.appendingPathComponent("dotfiles/snapzy/.config/snapzy/config.toml")
++      let symlinkURL = root.appendingPathComponent("home/.config/snapzy/config.toml")
++      let relativeDest = "../../../dotfiles/snapzy/.config/snapzy/config.toml"
++      let staleSource = "schema_version = 1\n"
++
++      try FileManager.default.createDirectory(at: targetURL.deletingLastPathComponent(), withIntermediateDirectories: true)
++      try FileManager.default.createDirectory(at: symlinkURL.deletingLastPathComponent(), withIntermediateDirectories: true)
++      try staleSource.write(to: targetURL, atomically: true, encoding: .utf8)
++      try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: targetURL.path)
++      try FileManager.default.createSymbolicLink(atPath: symlinkURL.path, withDestinationPath: relativeDest)
++      SnapzyConfigurationAutoImporter.markCurrentFileApplied(staleSource)
++
++      let syncResult = try SnapzyConfigurationService.shared.syncManagedConfigIfSafe(at: symlinkURL)
++      XCTAssertEqual(syncResult.status, .synced)
++      XCTAssertEqual(syncResult.fileURL.path, symlinkURL.path)
++      XCTAssertTrue(isSymbolicLink(at: symlinkURL))
++      XCTAssertEqual(try FileManager.default.destinationOfSymbolicLink(atPath: symlinkURL.path), relativeDest)
++      XCTAssertNotEqual(try String(contentsOf: targetURL, encoding: .utf8), staleSource)
++      XCTAssertEqual(
++        try FileManager.default.attributesOfItem(atPath: targetURL.path)[.posixPermissions] as? Int,
++        0o600
++      )
++
++      let replacedURL = try SnapzyConfigurationService.shared.replaceManagedConfig(with: staleSource, at: symlinkURL)
++      XCTAssertEqual(replacedURL.path, symlinkURL.path)
++      XCTAssertTrue(isSymbolicLink(at: symlinkURL))
++      XCTAssertEqual(try String(contentsOf: targetURL, encoding: .utf8), staleSource)
++    }
++  }
++
++  func testFileWriterHandlesDanglingAndCyclicSymlinksWithoutClobbering() throws {
++    let root = temporaryHomeDirectory()
++    defer { try? FileManager.default.removeItem(at: root) }
++    try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
++
++    // Dangling symlink with existing parent materializes the target and keeps the link.
++    let existingDir = root.appendingPathComponent("dotfiles", isDirectory: true)
++    let materializedTarget = existingDir.appendingPathComponent("config.toml")
++    let danglingLink = root.appendingPathComponent("dangling-ok.toml")
++    try FileManager.default.createDirectory(at: existingDir, withIntermediateDirectories: true)
++    try FileManager.default.createSymbolicLink(at: danglingLink, withDestinationURL: materializedTarget)
++
++    let returnedURL = try SnapzyConfigurationService.shared.ensureConfigExists(at: danglingLink)
++    XCTAssertEqual(returnedURL.path, danglingLink.path)
++    XCTAssertTrue(isSymbolicLink(at: danglingLink))
++    XCTAssertTrue(FileManager.default.fileExists(atPath: materializedTarget.path))
++
++    // Dangling symlink with missing parent fails without clobbering link or creating dirs.
++    let missingDir = root.appendingPathComponent("missing/dotfiles", isDirectory: true)
++    let brokenLink = root.appendingPathComponent("dangling-broken.toml")
++    try FileManager.default.createSymbolicLink(at: brokenLink, withDestinationURL: missingDir.appendingPathComponent("config.toml"))
++    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: brokenLink)) { error in
++      XCTAssertEqual((error as? POSIXError)?.code, .ENOENT)
++    }
++    XCTAssertTrue(isSymbolicLink(at: brokenLink))
++    XCTAssertFalse(FileManager.default.fileExists(atPath: missingDir.path))
++
++    // Symlink loop throws ELOOP and directory symlink throws EISDIR without clobbering.
++    let loopA = root.appendingPathComponent("loop-a.toml")
++    let loopB = root.appendingPathComponent("loop-b.toml")
++    try FileManager.default.createSymbolicLink(at: loopA, withDestinationURL: loopB)
++    try FileManager.default.createSymbolicLink(at: loopB, withDestinationURL: loopA)
++    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: loopA)) { error in
++      XCTAssertEqual((error as? POSIXError)?.code, .ELOOP)
++    }
++    XCTAssertTrue(isSymbolicLink(at: loopA))
++
++    let dirLink = root.appendingPathComponent("dir-link.toml")
++    try FileManager.default.createSymbolicLink(at: dirLink, withDestinationURL: existingDir)
++    XCTAssertThrowsError(try SnapzyConfigurationFileWriter.write("schema_version = 1\n", to: dirLink)) { error in
++      XCTAssert
+```
+
+**File**: `SnapzyTests/Services/Configuration/SnapzyConfigurationSyncCoordinatorTests.swift` (modified, +84/-0)
+```diff
+@@ -289,6 +289,90 @@ final class SnapzyConfigurationSyncCoordinatorTests: XCTestCase {
+     _ = try await backgroundTask.value
+   }
+ 
++  func testFailedSyncSkipsUnrelatedDefaultsChangesUntilSettingsChange() async throws {
++    enum WriteError: Error { case readOnlyTarget }
++    final class SignatureBox { var value = "v1" }
++
++    let notificationCenter = NotificationCenter()
++    var syncCount = 0
++    let signature = SignatureBox()
++    let coordinator = makeCoordinator(
++      notificationCenter: notificationCenter,
++      debounceInterval: 0.01,
++      sync: {
++        syncCount += 1
++        throw WriteError.readOnlyTarget
++      },
++      currentSettingsSignature: { signature.value }
++    )
++    defer { coordinator.stop() }
++
++    coordinator.start()
++    XCTAssertThrowsError(try coordinator.syncNow(reason: .manual))
++    XCTAssertEqual(syncCount, 1)
++
++    notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
++    try await Task.sleep(nanoseconds: 80_000_000)
++    XCTAssertEqual(syncCount, 1)
++    guard case .failed = coordinator.status else {
++      XCTFail("Expected failed status to remain visible after unrelated defaults change, got \(coordinator.status)")
++      return
++    }
++
++    signature.value = "v2"
++    notificationCenter.post(name: UserDefaults.didChangeNotification, object: nil)
++    try await Task.sleep(nanoseconds: 80_000_000)
++    XCTAssertEqual(syncCount, 2)
++  }
++
++  func testFailedBackgroundSyncStillRunsFollowUpWhenSettingsChangeInFlight() async throws {
++    enum WriteError: Error { case transient }
++    final class SignatureBox { var value = "v1" }
++
++    let fileURL = temporaryConfigURL()
++    let started = expectation(description: "first sync started")
++    var resumeFirst: CheckedContinuation<Void, Never>?
++    var attempts = 0
++    let signature = SignatureBox()
++    let coordinator = makeCoordinator(
++      debounceInterval: 0.01,
++      backgroundSync: {
++        attempts += 1
++        if attempts == 1 {
++          started.fulfill()
++          await withCheckedContinuation { resumeFirst = $0 }
++          throw WriteError.transient
++        }
++        return SnapzyConfigurationSyncResult(
++          status: .synced,
++          fileURL: fileURL,
++          exportedSettingsSignature: signature.value
++        )
++      },
++      currentSettingsSignature: { signature.value }
++    )
++    defer { coordinator.stop() }
++
++    coordinator.start()
++    let firstTask = Task { @MainActor in
++      try? await coordinator.syncNowInBackground(reason: .defaultsChanged)
++    }
++    await fulfillment(of: [started], timeout: 1.0)
++
++    // Settings change while the first write is in flight and about to fail.
++    signature.value = "v2"
++    coordinator.scheduleSync(reason: .defaultsChanged)
++    resumeFirst?.resume()
++    _ = await firstTask.value
++
++    try await Task.sleep(nanoseconds: 80_000_000)
++    XCTAssertEqual(attempts, 2)
++    guard case .synced = coordinator.status else {
++      XCTFail("Expected follow-up sync for v2 to succeed, got \(coordinator.status)")
++      return
++    }
++  }
++
+   private func makeCoordinator(
+     notificationCenter: NotificationCenter = NotificationCenter(),
+     debounceInterval: TimeInterval = 0.01,
+```
+
+**File**: `docs/CONFIGURATION.md` (modified, +3/-0)
+```diff
+@@ -490,6 +490,9 @@ log section.
+   responsive. All managed `config.toml` reads/writes use a shared serial queue
+   so manual actions, Open config.toml, Import/Restore, and background sync do
+   not write the file concurrently.
++- All `config.toml` writes resolve file symlinks before atomic replacement so
++  symlinked dotfiles (for example GNU Stow or `ln -s`) stay intact and updates
++  land in the target file.
+ - While an area capture session is presenting, the debounced sync re-arms
+   instead of exporting, so the main-thread TOML export never lands mid-drag
+   during rapid repeated captures; the postponed sync runs once the flow settles
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #831** (2026-12-01): chore: release v2.3.0-beta.15 (@github-actions[bot])
+- **PR #828** (2026-12-01): fix(config): preserve symlinks when writing config.toml (@harshit97)
+- **PR #825** (2026-11-28): chore: release v2.3.0-beta.14 (@github-actions[bot])
+- **PR #824** (2026-11-28): feat: Added agent CLI translation engine and a dedicated Translate settings tab (@duongductrong)
 - **PR #817** (2026-11-26): chore: release v2.3.0-beta.13 (@github-actions[bot])
 - **PR #816** (2026-11-24): chore: release v2.3.0-beta.12 (@github-actions[bot])
-- **PR #815** (closed): fix: Use nonisolated deinit on MenuBarIconRenderer (@duongductrong)
-- **PR #813** (2026-11-26): feat: Universal Automations and custom HTTP uploader (@duongductrong)
-- **PR #811** (2026-11-24): fix: preserve custom S3 ports in SigV4, trim trailing URL slashes, and encode continuation tokens (@williamcachamwri)
-- **PR #810** (2026-11-24): fix: record undo snapshots for Video Editor background/transition edits and Annotate crop/mockup (@williamcachamwri)
 
 ---
 
@@ -1313,43 +1663,48 @@ Co-authored-by: github-actions[bot] <github-actions[bot]@users.noreply.github.co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update appcast and docs for v2.3.0-beta.13
+## X. Preserved symlinks when writing config.toml
 
 **RULE**:
-When implementing operations in `appcast.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duongductrong/Snapzy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b58d05a`: update appcast and docs for v2.3.0-beta.13. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a34bde2`: Preserved symlinks when writing config.toml. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `appcast.xml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Snapzy/Features/Preferences/Components/PreferencesAdvancedSettingsView.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    <item>
-      <title>Version 2.3.0-beta.13</title>
-      <sparkle:channel>beta</sparkle:channel>
-      <sparkle:version>246</sparkle:version>
-      <sparkle:shortVersionString>2.3.0-beta.13</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-      <pubDate>Thu, 26 Nov 2026 15:54:55 +0000</pubDate>
-      <description><![CDATA[
-        <style>:root { color-scheme: light dark; } body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.5; padding: 8px 16px; } h3 { font-size: 14px; margin: 12px 0 6px; } ul { padding-left: 20px; margin: 4px 0; } li { margin: 3px 0; }</style>
-        <h3>✨ Features</h3><ul><li>Added Universal Automations and custom HTTP uploader (1f8348af)</li></ul><h3>🐛 Bug Fixes</h3><ul><li>Improved Light Mode contrast and inline slider layout across UI components (193d9422)</li><li>normalize S3 endpoint trailing slashes across all cloud requests (8eff1e8a)</li><li>preserve custom S3 ports in SigV4, trim trailing URL slashes, and encode continuation tokens (1e43e64e)</li></ul>
-      ]]></description>
-      <enclosure
-        url="https://github.co
+      let fallbackURL = service.resolvedConfigFileURL
+      let access = service.beginAccessingConfigFile(fallbackURL)
+      var isDirectory: ObjCBool = false
+      let canOpenFile = FileManager.default.fileExists(atPath: access.url.path, isDirectory: &isDirectory)
+        && !isDirectory.boolValue
+      access.stop()
+
+      if canOpenFile {
+        openConfigFile(at: fallbackURL, syncError: error)
+      } else {
+        showNotice(error.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
+      }
+  private func openConfigFile(at url: URL, syncError: Error? = nil) {
+        if let syncError {
+          self.showNotice(syncError.localizedDescription, fallback: L10n.PreferencesAdvanced.openConfigUnavailable, style: .error)
+          return
+        }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  private func openConfigFile(at url: URL) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b58d05a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a34bde2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

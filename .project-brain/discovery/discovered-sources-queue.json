@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T01:28:31.895Z",
+  "updated_at": "2026-12-03T01:38:17.381Z",
   "stats": {
-    "total_discovered": 13241,
-    "approved_pending_harvest": 12578,
+    "total_discovered": 13271,
+    "approved_pending_harvest": 12608,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12607,
-      "OFFICIAL_DOCUMENTATION": 352,
+      "COMMUNITY_AND_EXPERT": 12634,
+      "OFFICIAL_DOCUMENTATION": 355,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 83,
@@ -286691,6 +286691,666 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/projectcontour-contour-learnings.md",
         "fileName": "projectcontour-contour-learnings.md"
+      }
+    },
+    "SRC-215B7F07B6A0": {
+      "id": "SRC-215B7F07B6A0",
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "title": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:12.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-8F7560FB0ECA": {
+      "id": "SRC-8F7560FB0ECA",
+      "url": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz",
+      "title": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:14.633Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-B506C5A0376E": {
+      "id": "SRC-B506C5A0376E",
+      "url": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "title": "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:14.728Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-1B7F02A611C6": {
+      "id": "SRC-1B7F02A611C6",
+      "url": "https://github.com/vuejs/core",
+      "title": "https://github.com/vuejs/core",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:14.835Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-E701814F56BC": {
+      "id": "SRC-E701814F56BC",
+      "url": "https://github.com/vitejs/vite-plugin-vue/tree/HEAD/packages/plugin-vue",
+      "title": "https://github.com/vitejs/vite-plugin-vue/tree/HEAD/packages/plugin-vue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:14.924Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-58DACCB362AC": {
+      "id": "SRC-58DACCB362AC",
+      "url": "https://github.com/vuejs/eslint-plugin-vue",
+      "title": "https://github.com/vuejs/eslint-plugin-vue",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.061Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-45BEFA01880D": {
+      "id": "SRC-45BEFA01880D",
+      "url": "https://github.com/vuejs/vue-eslint-parser",
+      "title": "https://github.com/vuejs/vue-eslint-parser",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.241Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-5FF6C929CCB2": {
+      "id": "SRC-5FF6C929CCB2",
+      "url": "https://github.com/vuejs/core/releases",
+      "title": "https://github.com/vuejs/core/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.346Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-8C920C761721": {
+      "id": "SRC-8C920C761721",
+      "url": "https://github.com/vuejs/core/blob/main/CHANGELOG.md",
+      "title": "https://github.com/vuejs/core/blob/main/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.435Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-C6D3387CA73D": {
+      "id": "SRC-C6D3387CA73D",
+      "url": "https://github.com/vuejs/core/compare/v3.5.44...v3.5.46",
+      "title": "https://github.com/vuejs/core/compare/v3.5.44...v3.5.46",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.525Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-F15648095606": {
+      "id": "SRC-F15648095606",
+      "url": "https://github.com/vitejs/vite-plugin-vue/releases",
+      "title": "https://github.com/vitejs/vite-plugin-vue/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-163C7F7A71E1": {
+      "id": "SRC-163C7F7A71E1",
+      "url": "https://github.com/vitejs/vite-plugin-vue/blob/main/package",
+      "title": "https://github.com/vitejs/vite-plugin-vue/blob/main/package",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-9B554D580DAF": {
+      "id": "SRC-9B554D580DAF",
+      "url": "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.15.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.15.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.832Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-A0AD6DC5AAC4": {
+      "id": "SRC-A0AD6DC5AAC4",
+      "url": "https://registry.yarnpkg.com/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.7.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:15.936Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-D9FA76F8FEDE": {
+      "id": "SRC-D9FA76F8FEDE",
+      "url": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.12.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.12.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-05A671DC8473": {
+      "id": "SRC-05A671DC8473",
+      "url": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.15.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.15.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.109Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-78B853CF573B": {
+      "id": "SRC-78B853CF573B",
+      "url": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.11.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.11.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.199Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-07AF6F3B622F": {
+      "id": "SRC-07AF6F3B622F",
+      "url": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.15.tgz",
+      "title": "https://registry.yarnpkg.com/@babel/types/-/types-7.29.15.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.287Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-B587C31DE5D6": {
+      "id": "SRC-B587C31DE5D6",
+      "url": "https://registry.yarnpkg.com/@eslint-community/regexpp/-/regexpp-4.12.2.tgz",
+      "title": "https://registry.yarnpkg.com/@eslint-community/regexpp/-/regexpp-4.12.2.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.375Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-A85F507F0BF5": {
+      "id": "SRC-A85F507F0BF5",
+      "url": "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.5.tgz",
+      "title": "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.5.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-74344FE850E2": {
+      "id": "SRC-74344FE850E2",
+      "url": "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.7.tgz",
+      "title": "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.7.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.566Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-D7659A2E5296": {
+      "id": "SRC-D7659A2E5296",
+      "url": "https://registry.yarnpkg.com/@humanfs/node/-/node-0.16.8.tgz",
+      "title": "https://registry.yarnpkg.com/@humanfs/node/-/node-0.16.8.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.651Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-5C718541C989": {
+      "id": "SRC-5C718541C989",
+      "url": "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz",
+      "title": "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.741Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-92F2409BD07A": {
+      "id": "SRC-92F2409BD07A",
+      "url": "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "title": "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.831Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-46008CE154D7": {
+      "id": "SRC-46008CE154D7",
+      "url": "https://registry.yarnpkg.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+      "title": "https://registry.yarnpkg.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:16.920Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-11A3C01FED61": {
+      "id": "SRC-11A3C01FED61",
+      "url": "https://registry.yarnpkg.com/@keyv/serialize/-/serialize-1.1.1.tgz",
+      "title": "https://registry.yarnpkg.com/@keyv/serialize/-/serialize-1.1.1.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:17.010Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-1597EE47F7FA": {
+      "id": "SRC-1597EE47F7FA",
+      "url": "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.156.0.tgz",
+      "title": "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.156.0.tgz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:17.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-A3E42AE6066F": {
+      "id": "SRC-A3E42AE6066F",
+      "url": "https://docs.readthedocs.io/en/stable/config-file/v2.html",
+      "title": "https://docs.readthedocs.io/en/stable/config-file/v2.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:17.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-5163F1C10ADF": {
+      "id": "SRC-5163F1C10ADF",
+      "url": "https://docs.python.org/",
+      "title": "https://docs.python.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:17.292Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
+      }
+    },
+    "SRC-B4365D45965B": {
+      "id": "SRC-B4365D45965B",
+      "url": "https://docs.python.org/3",
+      "title": "https://docs.python.org/3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T01:38:17.381Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/webrecorder-pywb-learnings.md",
+        "fileName": "webrecorder-pywb-learnings.md"
       }
     }
   }

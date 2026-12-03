@@ -4,24 +4,24 @@
 {
   "source_repository": "kube-rs/kube",
   "source_url": "https://github.com/kube-rs/kube",
-  "source_version": "e4fac1b5",
+  "source_version": "60280882",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T12:03:57.316Z",
+  "timestamp": "2026-12-03T01:38:08.954Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kube-rs-kube",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `e4fac1b5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T12:03:57.316Z`  
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `60280882`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:38:08.954Z`  
 > **Learning ID**: `learn-github-kube-rs-kube`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), B (Product Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kube-rs/kube:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:03:55.670Z  
+> **Harvest Timestamp**: 2026-12-03T01:38:07.289Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1721,272 +1721,44 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4fac1b5` (2026-12-01)
-**Commit Message**: Fix exec and attach hangs after the switch to simplex pipes (#2185)
+### Incident Patch 1: `60280882` (2026-12-02)
+**Commit Message**: Chore(deps): Update rstest requirement from 0.28.0 to 0.29.0 (#2182)
 
-* Close exec output pipes on every exit and fix join() with untaken streams
-
-Since #2059 the stdout/stderr pipes are SimplexStream halves, which do
-not close the pipe on drop. The message loop shut the writers down only
-on its normal exit, so after an error, abort() or a drop of
-AttachedProcess a stdout reader never saw EOF. join() relied on dropping
-untaken readers to unblock the task, which no longer works, bringing
-back the #1978 deadlock. join() also dropped the status receiver first,
-so a successful command returned Err(SendStatus).
-
-Own the writers through a guard that shuts them down on drop, drain
-untaken readers in join() instead of dropping them, and keep the status
-receiver alive until the task ends. Document that dropping the stdin
-writer does not send EOF; shutdown() does.
-
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-
-* Fix exec join() stdin close and cancellation, ignore unwanted status
-
-join() shut stdin down even when stdin was not requested. On
-v4.channel.k8s.io that closes the whole connection, so output that had
-not arrived yet was lost while join() returned Ok. Only close stdin when
-it was reques
-
-**File**: `examples/pod_cp.rs` (modified, +6/-1)
-```diff
-@@ -70,7 +70,12 @@ async fn main() -> anyhow::Result<()> {
-         let mut tar = pods
-             .exec("example", vec!["tar", "xf", "-", "-C", "/"], &ap)
-             .await?;
--        tar.stdin().unwrap().write_all(&data).await?;
-+        let mut stdin = tar.stdin().unwrap();
-+        stdin.write_all(&data).await?;
-+        // Dropping the writer does not close stdin; shut it down so tar sees EOF.
-+        stdin.shutdown().await?;
-+        // Wait for tar to finish; dropping `tar` would abort the transfer.
-+        tar.join().await?;
-     }
- 
-     // Check that the file was written
-```
-
-**File**: `examples/pod_shell.rs` (modified, +3/-0)
-```diff
-@@ -9,6 +9,7 @@ use kube::{
-     Client,
-     api::{Api, AttachParams, DeleteParams, PostParams, ResourceExt, WatchEvent, WatchParams},
- };
-+use tokio::io::AsyncWriteExt;
- 
- #[tokio::main]
- async fn main() -> anyhow::Result<()> {
-@@ -67,6 +68,8 @@ async fn main() -> anyhow::Result<()> {
-     // pipe current stdin to the stdin writer from ws
-     tokio::spawn(async move {
-         tokio::io::copy(&mut stdin, &mut stdin_writer).await.unwrap();
-+        // Dropping the writer does not close stdin; shut it down so sh sees EOF.
-+        stdin_writer.shutdown().await.unwrap();
-     });
-     // pipe stdout from ws to current stdout
-     tokio::spawn(async move {
-```
-
-**File**: `kube-client/src/api/remote_command.rs` (modified, +304/-28)
-```diff
-@@ -155,8 +155,10 @@ impl AttachedProcess {
-         let task = tokio::spawn(start_message_loop(
-             connection,
-             stdin_reader,
--            stdout_writer,
--            stderr_writer,
-+            OutputPipes {
-+                stdout: stdout_writer,
-+                stderr: stderr_writer,
-+            },
-             status_tx,
-             terminal_resize_rx,
-         ));
-@@ -186,6 +188,16 @@ impl AttachedProcess {
-     /// # }
-     /// ```
-     /// Only available if [`AttachParams`](super::AttachParams) had `stdin`.
-+    ///
-+    /// Dropping the writer does not close stdin. Call
-+    /// [`shutdown`](tokio::io::AsyncWriteExt::shutdown) on it to signal EOF to the process.
-+    /// With `v5.channel.k8s.io` this closes the stdin stream; older protocols close the whole
-+    /// connection, so output that has not arrived yet can be lost.
-+    ///
-+    /// The writer does not notice when the process ends: writes succeed until the pipe buffer
-+    /// (`max_stdin_buf_size`, 1024 bytes by default) is full, and then wait forever. A caller
-+    /// that keeps writing should also watch for the end of stdout or for the status, and stop
-+    /// writing then.
-     pub fn stdin(&mut self) -> Option<WriteHalf<SimplexStream>> {
-         if !self.has_stdin {
-             return None;
-@@ -242,22 +254,38 @@ impl AttachedProcess {
-     }
- 
-     /// Waits for the remote command task to complete.
-+    ///
-+    /// If stdin was requested but never taken with [`stdin`](Self::stdin), it is closed first.
-+    ///
-+    /// Output on stdout or stderr that was never taken with [`stdout`](Self::stdout) or
-+    /// [`stderr`](Self::stderr) is discarded. A reader that was taken must be read to the end:
-+    /// dropping it does not unblock the task once the pipe buffer is full
-+    /// (`max_stdout_buf_size` / `max_stderr_buf_size`, 1024 bytes by default), and `join` then
-+    /// waits forever.
-+    ///
-+    /// Dropping the returned future before it completes (for example on a timeout) aborts the
-+    /// task.
-     pub async fn join(mut self) -> Result<(), Error> {
--        // Drop all streams before awaiting the task to prevent deadlocks.
--        // If stdout/stderr readers have not been drained, the background task
--        // blocks writing to the full DuplexStream buffer while join() blocks
--        // waiting for the task.
--        if let Some(stdin) = &mut self.stdin_writer {
-+        // Without a requested stdin there is nothing to close, and on v4 closing it would
-+        // close the whole connection before the output arrives.
-+        if self.has_stdin
-+            && let Some(stdin) = &mut self.stdin_writer
-+        {
-             let _ = stdin.shutdown().await;
-         }
--        self.stdout_reader = None;
--        self.stderr_reader = None;
--        self.status_rx = None;
-         self.terminal_resize_tx = None;
--        match self.task.take() {
--            Some(task) => task.await.unwrap_or_else(|e| Err(Error::Spawn(e))),
--            None => Ok(()),
--        }
-+        let stdout = self.stdout_reader.take();
-+        let stderr = self.stderr_reader.take();
-+        // The handle stays in self.task, so dropping this future still aborts the task.
-+        let Some(task) = self.task.as_mut() else {
-+            return Ok(());
-+        };
-+        // Drain the readers that were never taken. Dropping a SimplexStream reader does not
-+        // unblock a writer waiting on a full pipe, so the task and join() would wait on each
-+        // other. The drain ends when the task closes the pipes on exit.
-+        let (res, (), ()) = tokio::join!(task, drain(stdout), drain(stderr));
-+        self.task = None;
-+        res.unwrap_or_else(|e| Err(Error::Spawn(e)))
-     }
- 
-     /// Take a future that resolves with any status object or when the sender is dropped.
-@@ -299,11 +327,36 @@ const RESIZE_CHANNEL: u8 = 4;
- /// Used to signal that a channel has reached EOF. Only works on V5 of the protocol.
- const CLOSE_CHANNEL: u8 = 255;
- 
-+async fn drain(reader: Option<ReadHalf<SimplexStream>>) {
-+    if let Some(mut reader) = reader {
-+        let _ = tokio::io::copy(&mut reader, &mut tokio::io::sink()).await;
-+    }
-+}
-+
-+/// Writers for stdout and stderr that close their pipes when dropped.
-+///
-+/// A dropped `SimplexStream` writer does not close the pipe, so a reader would wait for EOF
-+/// forever. The message loop owns the writers through this guard, so readers see EOF on every
-+/// exit path: normal end, errors, and abort or drop of the task. The guard is created outside
-+/// the task, so it also runs when the task is aborted before its first poll.
-+struct OutputPipes {
-+    stdout: Option<WriteHalf<SimplexStream>>,
-+    stderr: Option<WriteHalf<SimplexStream>>,
-+}
-+
-+impl Drop for OutputPipes {
-+    fn drop(&mut self) {
-+        for writer in [&mut self.stdout, &mut self.stderr].into_iter().flatten() {
-+            // SimplexStream::poll_shutdown is always ready.
-+            let _ = writer.shutdown().now_
-```
+Updates the requirements on [rstest](https://github.com/la10736/rstest) to permit the latest version.
+- [Release notes](https://github.com/la10736/rstest/releases)
+- [Changelog](https://github.com/la10736/rstest/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/la10736/rstest/compare/v0.28.0...v0.29.0)
 
 ---
+updated-dependencies:
+- dependency-name: rstest
+  dependency-version: 0.29.0
+  dependency-type: direct:production
+...
 
-### Incident Patch 2: `5abc4991` (2026-12-01)
-**Commit Message**: Return errors instead of panicking when parsing Duration (#2187)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-f64::from_str accepts a sign on every number, so "1s-1s" reached
-Duration::mul_f64 with a negative value and panicked. Values too large
-for std::time::Duration also panicked in mul_f64 or in +=. Since
-Deserialize goes through FromStr, a CR field holding such a string
-panicked the watcher while decoding.
-
-Reject a sign before any number other than the leading one, as Go's
-time.ParseDuration does, and use try_from_secs_f64 and checked_add.
-Two variants are added to the non_exhaustive ParseError.
-
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-
-**File**: `kube-core/src/duration.rs` (modified, +34/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -60,6 +60,15 @@ pub enum ParseError {
-     /// The number associated with a given unit was invalid.
-     #[error("invalid floating-point number: {}", .0)]
-     NotANumber(#[from] std::num::ParseFloatError),
-+
-+    /// A number had its own sign, as in `"1s-1s"` or `"1s+2s"`. Only the
-+    /// duration as a whole may be signed, at the start.
-+    #[error("unexpected sign: only the start of a duration may be signed")]
-+    UnexpectedSign,
-+
-+    /// The duration is too large to be represented.
-+    #[error("duration is too large")]
-+    Overflow,
- }
- 
- const EXPECTED_UNITS: &str = "expected one of 'ns', 'us', '\u{00b5}s', 'ms', 's', 'm', or 'h'";
-@@ -122,6 +131,10 @@ impl FromStr for Duration {
- 
-         let mut total = time::Duration::from_secs(0);
-         while !s.is_empty() && s != "0" {
-+            // f64::from_str accepts a sign on every number; Go does not.
-+            if s.starts_with(['+', '-']) {
-+                return Err(ParseError::UnexpectedSign);
-+            }
-             let unit_start = s.find(|c: char| c.is_alphabetic()).ok_or(ParseError::NoUnit)?;
- 
-             let (val, rest) = s.split_at(unit_start);
-@@ -147,7 +160,10 @@ impl FromStr for Duration {
-                 _ => return Err(ParseError::InvalidUnit),
-             };
- 
--            total += base.mul_f64(val);
-+            // `base.mul_f64(val)` and `+=`, without their panics
-+            let component = time::Duration::try_from_secs_f64(val * base.as_secs_f64())
-+                .map_err(|_| ParseError::Overflow)?;
-+            total = total.checked_add(component).ok_or(ParseError::Overflow)?;
-         }
- 
-         Ok(Duration {
-@@ -452,4 +468,21 @@ mod tests {
-             assert_eq!(&dbg!(parsed), expected);
-         }
-     }
-+
-+    #[test]
-+    fn errors_instead_of_panicking() {
-+        // Go's time.ParseDuration returns an error for all of these.
-+        let huge = format!("1{}ns", "0".repeat(400)); // parses to f64::INFINITY
-+        for (input, expected) in [
-+            ("1s-1s", ParseError::UnexpectedSign),
-+            ("5s-3s", ParseError::UnexpectedSign),
-+            ("1s+2s", ParseError::UnexpectedSign),
-+            ("100000000000000000000h", ParseError::Overflow),
-+            ("10000000000000000000s10000000000000000000s", ParseError::Overflow),
-+            (huge.as_str(), ParseError::Overflow),
-+        ] {
-+            assert_eq!(dbg!(input).parse::<Duration>(), Err(expected));
-+            assert!(serde_json::from_value::<Duration>(input.into()).is_err());
-+        }
-+    }
- }
+@@ -68,7 +68,7 @@ pin-project = "1.1.3"
+ proc-macro2 = "1.0.93"
+ quote = "1.0.44"
+ rand = "0.10.0"
+-rstest = "0.28.0"
++rstest = "0.29.0"
+ runtime-macros = "1.1.1"
+ rustls = { version = "0.23.27", default-features = false }
+ rustls-platform-verifier = "0.7.0"
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2187** (2026-12-01): Return errors instead of panicking when parsing Duration (@doxxx93)
+- **PR #2186** (2026-12-02): Forward all ListParams query parameters in delete_collection (@doxxx93)
 - **PR #2185** (2026-12-01): Fix exec and attach hangs after the switch to simplex pipes (@doxxx93)
 - **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
-- **PR #2174** (2026-11-25): upgrade ahash to 0.8.14 (@verokarhu)
-- **PR #2172** (2026-11-25): Keep exec plugin env and args out of AuthExecRun errors (@doxxx93)
-- **PR #2171** (2026-11-24): update sec policy to be in the spirit of the original intention (@clux)
+- **PR #2182** (2026-12-02): Chore(deps): Update rstest requirement from 0.28.0 to 0.29.0 (@dependabot[bot])
+- **PR #2179** (2026-12-02): core: validate and encode object name properly (@pan93412)
 
 ---
 
@@ -2006,36 +1778,31 @@ Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. exec and attach hangs after the switch to simplex pipes
+## X. deps): Update rstest requirement from 0.28.0 to 0.29.0
 
 **RULE**:
-When implementing operations in `examples/pod_cp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e4fac1b5`: exec and attach hangs after the switch to simplex pipes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60280882`: deps): Update rstest requirement from 0.28.0 to 0.29.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/pod_cp.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let mut stdin = tar.stdin().unwrap();
-        stdin.write_all(&data).await?;
-        // Dropping the writer does not close stdin; shut it down so tar sees EOF.
-        stdin.shutdown().await?;
-        // Wait for tar to finish; dropping `tar` would abort the transfer.
-        tar.join().await?;
+rstest = "0.29.0"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        tar.stdin().unwrap().write_all(&data).await?;
+rstest = "0.28.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e4fac1b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60280882` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

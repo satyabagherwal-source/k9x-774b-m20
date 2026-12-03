@@ -15541,3 +15541,7 @@ Every entry in this ledger must capture:
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `86bd3ae1` | Multi-dimensional audit evidence | 2026-12-03T01:28:19.909Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `3483c7f1` | Multi-dimensional audit evidence | 2026-12-03T01:28:21.749Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `d3c825a9` | Multi-dimensional audit evidence | 2026-12-03T01:28:24.044Z |
+| `learn-github-ryze-ai-adgent-open-seo-mcp-claude-skills` | `https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills` | `8a417253` | Multi-dimensional audit evidence | 2026-12-03T01:37:54.568Z |
+| `learn-github-webrecorder-pywb` | `https://github.com/webrecorder/pywb` | `d9fc1f62` | Multi-dimensional audit evidence | 2026-12-03T01:38:05.187Z |
+| `learn-github-duongductrong-snapzy` | `https://github.com/duongductrong/Snapzy` | `4f00fd20` | Multi-dimensional audit evidence | 2026-12-03T01:38:06.527Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `60280882` | Multi-dimensional audit evidence | 2026-12-03T01:38:08.675Z |

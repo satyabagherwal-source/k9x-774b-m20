@@ -4,22 +4,22 @@
 {
   "source_repository": "webrecorder/pywb",
   "source_url": "https://github.com/webrecorder/pywb",
-  "source_version": "aff76541",
+  "source_version": "d9fc1f62",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-28T00:19:21.134Z",
+  "timestamp": "2026-12-03T01:38:05.535Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-webrecorder-pywb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `aff76541`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-28T00:19:21.134Z`  
+> **Provenance**: Harvested from [webrecorder/pywb](https://github.com/webrecorder/pywb) (Revision: `d9fc1f62`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-03T01:38:05.535Z`  
 > **Learning ID**: `learn-github-webrecorder-pywb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `webrecorder/pywb` (Commit: `aff76541`)
+- **Target Repository**: `webrecorder/pywb` (Commit: `d9fc1f62`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/webrecorder-pywb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/webrecorder/pywb](https://github.com/webrecorder/pywb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:19:19.003Z  
+> **Harvest Timestamp**: 2026-12-03T01:38:03.837Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Core Python Web Archiving Toolkit for replay and recording of web archives
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: Dockerfile
-- **Stars / Engagement**: 1719 stars
+- **Stars / Engagement**: 1721 stars
 
 ---
 
@@ -1585,139 +1585,296 @@ class RequestURIWSGIHandler(WSGIHandler):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aff76541` (2026-11-27)
-**Commit Message**: Merge pull request #1086 from HeliosLHC/update-redis
+### Incident Patch 1: `dc2fc47a` (2026-12-01)
+**Commit Message**: Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui
 
-Add support for modern in-support Redis versions
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
-**File**: `pywb/recorder/redisindexer.py` (modified, +1/-1)
+---
+updated-dependencies:
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `pywb/vueui/yarn.lock` (modified, +3/-3)
 ```diff
-@@ -72,7 +72,7 @@ def add_urls_to_index(self, stream, params, filename, length):
+@@ -396,9 +396,9 @@ cacheable@^2.5.0:
+     qified "^0.10.1"
  
-         for cdx in cdx_list:
-             if cdx:
--                self.redis.zadd(z_key, 0, cdx)
-+                self.redis.zadd(z_key, {cdx: 0})
- 
-         return cdx_list
- 
-```
-
-**File**: `pywb/warcserver/index/test/test_indexsource.py` (modified, +1/-1)
-```diff
-@@ -105,7 +105,7 @@ def setup_class(cls):
- 
-         cls.all_sources = {
-             'file': FileIndexSource(TEST_CDX_PATH + 'iana.cdxj'),
--            'redis': RedisIndexSource('redis://localhost:6379/2/test:rediscdx'),
-+            'redis': RedisIndexSource('redis://localhost/2/test:rediscdx'),
-             'remote_cdx': RemoteIndexSource(rhizome_coll + 'cdx?url={url}',
-                               rhizome_coll + '{timestamp}id_/{url}'),
- 
-```
-
-**File**: `pywb/warcserver/test/testutils.py` (modified, +5/-5)
-```diff
-@@ -5,7 +5,7 @@
- import yaml
- import time
- 
--from fakeredis import FakeStrictRedis, DATABASES
-+from fakeredis import FakeStrictRedis, FakeServer
- from mock import patch
- 
- from pywb.warcserver.basewarcserver import BaseWarcServer
-@@ -62,22 +62,22 @@ def __init__(self, *args, **kwargs):
- # ============================================================================
- class FakeRedisTests(object):
-     @classmethod
--    def setup_class(cls, redis_url='redis://localhost:6379/2'):
-+    def setup_class(cls, redis_url='redis://localhost/2'):
-         super(FakeRedisTests, cls).setup_class()
- 
-         del PUBSUBS[:]
--        DATABASES.clear()
-+        FakeServer._servers_map.clear()
- 
-         cls.redismock = patch('redis.StrictRedis', FakeStrictRedisSharedPubSub)
-         cls.redismock.start()
- 
--        cls.redis = FakeStrictRedis.from_url(redis_url)
-+        cls.redis = FakeStrictRedisSharedPubSub.from_url(redis_url)
- 
-     @classmethod
-     def add_cdx_to_redis(cls, filename, key):
-         with open(filename, 'rb') as fh:
-             for line in fh:
--                cls.redis.zadd(key, 0, line.rstrip())
-+                cls.redis.zadd(key, {line.rstrip(): 0})
- 
-     @classmethod
-     def teardown_class(cls):
-```
-
-**File**: `requirements.txt` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- setuptools; python_version>="3.12"
- warcio>=1.8.2
- requests
--redis==2.10.6
-+redis>=7.0.0
- jinja2>=3.1.2
- surt>=0.3.1
- # earlier versions of brotli are affected by CVE-2026-111497.
-@@ -16,7 +16,7 @@ portalocker
- wsgiprox>=1.5.1
- # certauth uses X509.add_extensions(), which was removed in pyOpenSSL 26.2.
- pyOpenSSL<26.2
--fakeredis<1.0
-+fakeredis>=2.41.0
- tldextract
- python-dateutil
- markupsafe>=2.1.1
-```
-
-**File**: `tests/test_record_dedup.py` (modified, +1/-1)
-```diff
-@@ -18,7 +18,7 @@ class TestRecordDedup(HttpBinLiveTests, CollsDirMixin, BaseConfigTest, FakeRedis
-     @classmethod
-     def setup_class(cls):
-         super(TestRecordDedup, cls).setup_class('config_test_record_dedup.yaml', custom_config={'recorder': 'live'})
--        cls.redis = FakeStrictRedis.from_url("redis://localhost/0")
-+        cls.redis = FakeStrictRedis.from_url("redis://localhost:6379/0")
- 
-     def test_init_coll(self):
-         manager(['init', 'test-dedup'])
+ cross-spawn@^7.0.6:
+-  version "7.0.6"
+-  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+-  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
++  version "7.1.2"
++  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
++  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
+   dependencies:
+     path-key "^3.1.0"
+     shebang-command "^2.0.0"
 ```
 
 ---
 
-### Incident Patch 2: `f9ea40c2` (2026-11-27)
-**Commit Message**: Relax redis dep version from 8.0.0 to 7.0.0 to retain Python 3.9 support
+### Incident Patch 2: `4ef053e8` (2026-12-01)
+**Commit Message**: Bump the minor-and-patch group in /pywb/vueui with 7 updates
 
-Co-authored-by: Alex Osborne <[REDACTED_EMAIL]>
+Bumps the minor-and-patch group in /pywb/vueui with 7 updates:
 
-**File**: `requirements.txt` (modified, +1/-1)
+| Package | From | To |
+| --- | --- | --- |
+| [vue](https://github.com/vuejs/core) | `3.5.44` | `3.5.46` |
+| [@vitejs/plugin-vue](https://github.com/vitejs/vite-plugin-vue/tree/HEAD/packages/plugin-vue) | `6.0.10` | `6.0.11` |
+| [eslint](https://github.com/eslint/eslint) | `10.13.0` | `10.16.0` |
+| [eslint-plugin-vue](https://github.com/vuejs/eslint-plugin-vue) | `10.12.0` | `10.12.1` |
+| [globals](https://github.com/sindresorhus/globals) | `17.13.0` | `17.14.0` |
+| [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite) | `8.3.5` | `8.4.0` |
+| [vue-eslint-parser](https://github.com/vuejs/vue-eslint-parser) | `10.4.1` | `10.4.2` |
+
+
+Updates `vue` from 3.5.44 to 3.5.46
+- [Release notes](https://github.com/vuejs/core/releases)
+- [Changelog](https://github.com/vuejs/core/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/vuejs/core/compare/v3.5.44...v3.5.46)
+
+Updates `@vitejs/plugin-vue` from 6.0.10 to 6.0.11
+- [Release notes](https://github.com/vitejs/vite-plugin-vue/releases)
+- [Changelog](https://github.com/vitejs/vite-plugin-vue/blob/main/package
+
+**File**: `pywb/vueui/package.json` (modified, +7/-7)
 ```diff
-@@ -1,7 +1,7 @@
- setuptools; python_version>="3.12"
- warcio>=1.8.2
- requests
--redis>=8.0.0
-+redis>=7.0.0
- jinja2>=3.1.2
- surt>=0.3.1
- # earlier versions of brotli are affected by CVE-2026-111497.
+@@ -7,16 +7,16 @@
+     "lint": "eslint ./src/*.js ./src/*.vue ./src/components/*.vue"
+   },
+   "dependencies": {
+-    "vue": "^3.5.44"
++    "vue": "^3.5.46"
+   },
+   "devDependencies": {
+     "@eslint/js": "^10.0.1",
+-    "@vitejs/plugin-vue": "^6.0.1",
+-    "eslint": "^10.13.0",
+-    "eslint-plugin-vue": "^10.12.0",
+-    "globals": "^17.0.0",
+-    "vite": "^8.3.5",
++    "@vitejs/plugin-vue": "^6.0.11",
++    "eslint": "^10.16.0",
++    "eslint-plugin-vue": "^10.12.1",
++    "globals": "^17.14.0",
++    "vite": "^8.4.0",
+     "vite-plugin-css-injected-by-js": "^5.0.3",
+-    "vue-eslint-parser": "^10.3.0"
++    "vue-eslint-parser": "^10.4.2"
+   }
+ }
+```
+
+**File**: `pywb/vueui/yarn.lock` (modified, +268/-254)
+```diff
+@@ -2,29 +2,29 @@
+ # yarn lockfile v1
+ 
+ 
+-"@babel/helper-string-parser@^7.29.11":
+-  version "7.29.11"
+-  resolved "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.11.tgz#59d76b6193f61e0303b40991cabbedfadcbd5b63"
+-  integrity sha512-snZbO7MEDOof+hvNa97EjEY7qD7h2kwvQr5AJC3ZhQudKW5dnej6k3kP9NQV88hJwaS8vDqRLFo9rivLEhle2g==
++"@babel/helper-string-parser@^7.29.15":
++  version "7.29.15"
++  resolved "https://registry.yarnpkg.com/@babel/helper-string-parser/-/helper-string-parser-7.29.15.tgz#97d33964c3622accda81fc81ed7a34c7bb5f863b"
++  integrity sha512-C2FuapQ2Kh1OnVHAoLi5rD3GBJ8COb9Q609T6HEpLqaBAo560PDP5OxBE5dCI/h951MBO/+bCUYU5SZ+8ZlV+w==
+ 
+ "@babel/helper-validator-identifier@^7.29.7":
+   version "7.29.7"
+   resolved "https://registry.yarnpkg.com/@babel/helper-validator-identifier/-/helper-validator-identifier-7.29.7.tgz#bd87084ced0c796ec46bda492de6e83d29e89fc2"
+   integrity sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg==
+ 
+-"@babel/parser@^7.29.9":
+-  version "7.29.12"
+-  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.12.tgz#1932edf93ff6602b0665817067946c689b6fe423"
+-  integrity sha512-WJ7JBp/Q4+z/ImydtI7jS6NVco5++632ExBemSX+Ysb+G1lCwQ5BVo3SY+jGGOcZXI4ZccbZSUSJLNBW6eEpJg==
++"@babel/parser@^7.29.12":
++  version "7.29.15"
++  resolved "https://registry.yarnpkg.com/@babel/parser/-/parser-7.29.15.tgz#2e2bcf6e51bfc99e1a00417f0a122ba27a441dba"
++  integrity sha512-RpKWyisHoP81twtSCgmE02iU0RnPcq1DN5bBEbpUePrjA9Q3wXhufnCJrrayPpoZieqFh3zyZQqwtSK0gGccRA==
+   dependencies:
+-    "@babel/types" "^7.29.11"
++    "@babel/types" "^7.29.15"
+ 
+-"@babel/types@^7.29.11":
+-  version "7.29.11"
+-  resolved "https://registry.yarnpkg.com/@babel/types/-/types-7.29.11.tgz#774cffe8cac2ca494f1334e4052002c96bf628fc"
+-  integrity sha512-WCsemW40Cpc6gouC1SrY6PBaZ+oLRlEVY9XBvZBI7il/HyUrb2nJ505wE1MHEFyDZNnrWDEuy4jL50WVHfTTSQ==
++"@babel/types@^7.29.15":
++  version "7.29.15"
++  resolved "https://registry.yarnpkg.com/@babel/types/-/types-7.29.15.tgz#92f0fa3501405b132ac7a5acd064052e8a455f09"
++  integrity sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ==
+   dependencies:
+-    "@babel/helper-string-parser" "^7.29.11"
++    "@babel/helper-string-parser" "^7.29.15"
+     "@babel/helper-validator-identifier" "^7.29.7"
+ 
+ "@cacheable/memory@^2.2.0":
+@@ -57,14 +57,14 @@
+   resolved "https://registry.yarnpkg.com/@eslint-community/regexpp/-/regexpp-4.12.2.tgz#bccdf615bcf7b6e8db830ec0b8d21c9a25de597b"
+   integrity sha512-EriSTlt5OC9/7SXkRSCAhfSxxoSUgBm33OH+IkwbdpgoqsSsUg7y3uh+IICI/Qg4BBWr3U2i39RpmycbxMq4ew==
+ 
+-"@eslint/config-array@^0.23.5":
+-  version "0.23.5"
+-  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.5.tgz#56e86d243049195d8acc0c06a1b3dfdc3fa3de95"
+-  integrity sha512-Y3kKLvC1dvTOT+oGlqNQ1XLqK6D1HU2YXPc52NmAlJZbMMWDzGYXMiPRJ8TYD39muD/OTjlZmNJ4ib7dvSrMBA==
++"@eslint/config-array@^0.23.7":
++  version "0.23.7"
++  resolved "https://registry.yarnpkg.com/@eslint/config-array/-/config-array-0.23.7.tgz#f34166bf1132532938e7dec769878857a92baf67"
++  integrity sha512-Ix1tmZjA7/OmE7ROAfORe83hVnqlDzLpZVHFjHQt5mvLm1U03qMexpaxKqFIL362QV32SoPaZqmKQr3tdqFY2w==
+   dependencies:
+     "@eslint/object-schema" "^3.0.5"
+     debug "^4.3.1"
+-    minimatch "^10.2.4"
++    minimatch "^11.0.5"
+ 
+ "@eslint/config-helpers@^0.7.0":
+   version "0.7.0"
+@@ -105,7 +105,7 @@
+   dependencies:
+     "@humanfs/types" "^0.15.0"
+ 
+-"@humanfs/node@^0.16.6":
++"@humanfs/node@^0.16.8":
+   version "0.16.8"
+   resolved "https://registry.yarnpkg.com/@humanfs/node/-/node-0.16.8.tgz#8f800cccc13f4f8cd3116e2d9c0a94939da3e3ed"
+   integrity sha512-gE1eQNZ3R++kTzFUpdGlpmy8kDZD/MLyHqDwqjkVQI0JMdI1D51sy1H958PNXYkM2rAac7e5/CnIKZrHtPh3BQ==
+@@ -129,6 +129,11 @@
+   resolved "https://registry.yarnpkg.com/@humanwhocodes/retry/-/retry-0.4.3.tgz#c2b9d2e374ee62c586d3adbea87199b1d7a7a6ba"
+   integrity sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==
+ 
++"@isaacs/nonrecursive-glob-match@^1.1.0":
++  version "1.1.0"
++  resolved "https://registry.yarnpkg.com/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz#b1d69b8938aab4c292f7fde628c47dc1dbd737ef"
++  integrity sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==
++
+ "@jridgewell/sourcemap-codec@^1.5.5":
+   version "1.6.0"
+   resolved "https://registry.yarnpkg.com/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.6.0.tgz#f4c663e862f06dc98ca4d453862c46902789a18d"
+@@ -147,85 +152,92 @@
+   resolved "https://registry.yarnpkg.com/@keyv/serialize/-/serialize-1.1.1.tgz#0c01dd3a3483882af7cf3878d4e71d505c81fc4a"
+   integrity sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==
+ 
+-"@oxc-project/types@=0.156.0":
+-  version "0.156.0"
+-  resolved "https://registry.yarnpkg.com/@oxc-project/types/-/types-0.156.0.tgz#00e35b1ead490d81b4c7fe1dbfe35fc55e89c5e6"
+-  inte
+```
+
+---
+
+### Incident Patch 3: `30f0c524` (2026-12-01)
+**Commit Message**: Fix ReadTheDocs build
+
+Read the Docs now requires a .readthedocs.yaml config file, so builds
+have been failing without one. Add a config that builds with Python
+3.12 and installs pywb so autodoc can import its modules.
+
+Also update docs/conf.py for current Sphinx:
+
+- Use the named intersphinx_mapping format; the old URL-keyed form is
+  rejected by Sphinx 8 and aborts the build.
+- Take version and release from pywb/version.py instead of a stale
+  hardcoded 2.7.
+- Set language to 'en' and drop the nonexistent _static path to
+  silence config warnings.
+
+Refs #1092
+
+**File**: `.readthedocs.yaml` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++# Read the Docs configuration file
++# See https://docs.readthedocs.io/en/stable/config-file/v2.html for details
++
++version: 2
++
++build:
++  os: ubuntu-24.04
++  tools:
++    python: "3.12"
++
++sphinx:
++  configuration: docs/conf.py
++
++# Install pywb itself so autodoc can import its modules
++python:
++  install:
++    - method: pip
++      path: .
+```
+
+**File**: `docs/conf.py` (modified, +10/-8)
+```diff
+@@ -17,9 +17,11 @@
+ # add these directories to sys.path here. If the directory is relative to the
+ # documentation root, use os.path.abspath to make it absolute, like shown here.
+ #
+-# import os
+-# import sys
+-# sys.path.insert(0, os.path.abspath('.'))
++import os
++import sys
++sys.path.insert(0, os.path.abspath('..'))
++
++from pywb.version import __version__
+ 
+ 
+ # -- General configuration ------------------------------------------------
+@@ -61,16 +63,16 @@
+ # built documents.
+ #
+ # The short X.Y version.
+-version = '2.7'
++version = '.'.join(__version__.split('.')[:2])
+ # The full version, including alpha/beta/rc tags.
+-release = '2.7'
++release = __version__
+ 
+ # The language for content autogenerated by Sphinx. Refer to documentation
+ # for a list of supported languages.
+ #
+ # This is also used if you do content translation via gettext catalogs.
+ # Usually you set "language" from the command line for these cases.
+-language = None
++language = 'en'
+ 
+ # List of patterns, relative to source directory, that match files and
+ # directories to ignore when looking for source files.
+@@ -100,7 +102,7 @@
+ # Add any paths that contain custom static files (such as style sheets) here,
+ # relative to this directory. They are copied after the builtin static files,
+ # so a file named "default.css" will overwrite the builtin "default.css".
+-html_static_path = ['_static']
++html_static_path = []
+ 
+ # Custom sidebar templates, must be a dictionary that maps document names
+ # to template names.
+@@ -178,4 +180,4 @@
+ 
+ 
+ # Example configuration for intersphinx: refer to the Python standard library.
+-intersphinx_mapping = {'https://docs.python.org/': None}
++intersphinx_mapping = {'python': ('https://docs.python.org/3', None)}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1086** (2026-11-27): Add support for modern in-support Redis versions (@HeliosLHC)
-- **PR #1085** (2026-11-19): Update to wombat 3.11.2 and wabac 2.28.0 (@ato)
-- **PR #1084** (2026-11-17): Scope the server-side cookie tracker to each visitor (@ato)
-- **PR #1083** (2026-11-17): Support ES modules in replay: rewrite to jm_ modifier, serve unwrapped (@Jaydenha09)
-- **PR #1082** (2026-11-14): Replace py3AMF with a data-only AMF decoder (@ato)
-- **PR #1081** (closed): [SECURITY] Disable shared live cookie tracking by default (@ANJALI-SAVANT)
+- **PR #1099** (2026-12-01): Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui (@dependabot[bot])
+- **PR #1098** (2026-12-01): Bump the minor-and-patch group in /pywb/vueui with 7 updates (@dependabot[bot])
+- **PR #1097** (2026-12-02): Fix esm_ module replay escape (@Jaydenha09)
+- **PR #1095** (2026-12-02): add top-frame csp policy for 'frame-src' to block replay frame from e… (@ikreymer)
+- **PR #1093** (2026-12-01): Fix ReadTheDocs build (@ato)
+- **PR #1088** (2026-12-01): improve esm_ rewriting (@Jaydenha09)
 
 ---
 
@@ -1737,31 +1894,35 @@ Co-authored-by: Alex Osborne <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in redisindexer.py
+## X. Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui
 
 **RULE**:
-When implementing operations in `pywb/recorder/redisindexer.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/pywb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pywb/vueui/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in webrecorder/pywb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aff76541`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc2fc47a`: Bump cross-spawn from 7.0.6 to 7.1.2 in /pywb/vueui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pywb/recorder/redisindexer.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pywb/vueui/yarn.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                self.redis.zadd(z_key, {cdx: 0})
+  version "7.1.2"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.1.2.tgz#3e2739b30512a074fd9d40681f087ec1dc961f43"
+  integrity sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-                self.redis.zadd(z_key, 0, cdx)
+  version "7.0.6"
+  resolved "https://registry.yarnpkg.com/cross-spawn/-/cross-spawn-7.0.6.tgz#8a58fe78f00dcd70c370451759dfbfaf03e8ee9f"
+  integrity sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aff76541` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc2fc47a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
