@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-RIN2",
-    "timestamp": "2026-12-01T15:01:24.638Z",
-    "repository": "chaos-mesh/chaos-mesh",
-    "learningId": "learn-github-chaos-mesh-chaos-mesh",
-    "contentHash": "fa946c9c3fc6fbc381f2137a7037549f643e3ac64400c2a2f1d6ef0b57c24998",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-RJM3",
-    "timestamp": "2026-12-01T15:01:25.899Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "27ee71b7c4ffcc2644ef182baa5114092404bff1732fb1c02d88ef6807a826e0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-3NPX",
-    "timestamp": "2026-12-01T15:10:51.093Z",
-    "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-    "contentHash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-3PIR",
-    "timestamp": "2026-12-01T15:10:53.427Z",
-    "repository": "orcarouter/OrcaSAQ-2-27B",
-    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
-    "contentHash": "02db314d7aa8d41725fdbfeeeac30d022af4e5864661633e88b0ece04e3e0a36",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-41W3",
-    "timestamp": "2026-12-01T15:11:09.459Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-I63I",
     "timestamp": "2026-12-01T15:22:08.094Z",
     "repository": "TaichuAI/ZDTaichu5.0-9B",
@@ -7490,6 +7415,81 @@
     "repository": "sigstore/cosign",
     "learningId": "learn-github-sigstore-cosign",
     "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LJM1",
+    "timestamp": "2026-12-03T04:44:14.857Z",
+    "repository": "yvgude/lean-ctx",
+    "learningId": "learn-github-yvgude-lean-ctx",
+    "contentHash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LMJ5",
+    "timestamp": "2026-12-03T04:44:18.641Z",
+    "repository": "axios/axios",
+    "learningId": "learn-github-axios-axios",
+    "contentHash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LOBW",
+    "timestamp": "2026-12-03T04:44:20.972Z",
+    "repository": "superhighfives/pika",
+    "learningId": "learn-github-superhighfives-pika",
+    "contentHash": "fbce8d9401c6fc9b81b7f99cc388ece3e5d45b91f1110101f45f50052ff6f62d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LU3R",
+    "timestamp": "2026-12-03T04:44:28.455Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "9eb2e762a386d9e65fe53de88dd289f99df464261f1edf0ad40c8e9a34ad65bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-LUOO",
+    "timestamp": "2026-12-03T04:44:29.208Z",
+    "repository": "weaviate/weaviate",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "175c17e6d358097bfbc4c73bdfa08f26ed4a9d19e29bb5512fbd73e736138eb4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

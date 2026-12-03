@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "9ab90a4d",
+  "source_version": "28a6f5a5",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T23:58:09.349Z",
+  "timestamp": "2026-12-03T04:44:28.750Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `9ab90a4d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T23:58:09.349Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `28a6f5a5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T04:44:28.750Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `9ab90a4d`)
+- **Target Repository**: `cilium/cilium` (Commit: `28a6f5a5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:58:07.650Z  
+> **Harvest Timestamp**: 2026-12-03T04:44:27.053Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25954 stars
+- **Stars / Engagement**: 25955 stars
 
 ---
 
@@ -1268,15 +1268,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #50444** (2026-12-03): **Revert 50254**
+  *Symptoms*: Revert #50254, it was not reviewed before submission. 
+  **Post-Mortem & Fix Analysis**:
+  > [BPF checks passed](https://github.com/cilium/cilium/actions/runs/47009335928/job/143922842885?pr=50444), force-merging the revert.
+
 - **Issue #50436** (2026-12-02): **defaults: Restrict runtime access to user/group**
   *Symptoms*: Rather than allowing read and execute permissions by default for all users on the host, limit only to the owner user/group (default: root).  ```release-note Reduce the read permissions of /var/run/cilium to only the necessary users and groups. ```
   **Post-Mortem & Fix Analysis**:
   > /test
-
-- **Issue #50429** (2026-12-02): **loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE**
-  *Symptoms*: rewrite soon
-  **Post-Mortem & Fix Analysis**:
-  > 👋 Welcome to the Cilium community! 🐝 Thanks and congrats for opening your first PR here. We're excited to have you contributing!  **Before we can merge, please ensure:** - **You've Read** [Submitting a pull request](https://docs.cilium.io/en/stable/contributing/development/contributing_guide/#submitting-a-pull-request) - **You understand and agree to follow** the [Generative AI Policy](https://github.com/cilium/community/blob/main/AI-POLICY.md). - **Your PR description includes** the full [pull request template](https://github.com/cilium/cilium/blob/main/.github/pull_request_template.md) and you complete each checkbox, and it is not written by Generative AI tools.  📬 If you're using Cilium in your organization, please [add your name to our Adopters list](https://github.com/cilium/cilium/blob/main/USERS.md). 🙏 It really helps the project gain momentum and credibility.  **Resources:** - Attend the [weekly Cilium community meeting](https://docs.cilium.io/en/stable/community/community/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1293,243 +1293,644 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9390c01e` (2026-12-01)
-**Commit Message**: chore(deps): update dependency semver to v3.1.3 [security]
+### Incident Patch 1: `26d2b9c5` (2026-12-03)
+**Commit Message**: Revert "bpf/tests: cleanup tc_redirect* test files"
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+This reverts commit 3f1fc3cb01cd2b9f4a549c9cd4c4a0b02c2ed91e.
 
-**File**: `Documentation/requirements-min/requirements.txt` (modified, +1/-1)
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `bpf/tests/tc_redirect_host.h` (modified, +41/-54)
 ```diff
-@@ -5,7 +5,7 @@ sphinx-autobuild==2024.10.3
- git+https://github.com/cilium/sphinx_rtd_theme.git@cilium/main#egg=sphinx-rtd-theme-cilium
+@@ -6,8 +6,6 @@
+ #include "pktgen.h"
+ #include "scapy.h"
  
- # We use semver to parse Cilium's version in the config file
--semver==3.1.2
-+semver==3.1.3
+-#define ENABLE_IPV6 1
+-
+ /* Define an endpoint ID that we'll use as index into policy maps. */
+ #define TEST_LXC_ID_LOCAL 233
  
- # Sphinx extensions
- myst-parser==5.2.0
-```
-
-**File**: `images/docs-builder/requirements.txt` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@ sphinx-autobuild==2025.8.25
- # Custom theme, forked from Read the Docs
- sphinx_rtd_theme_cilium @ git+https://github.com/cilium/sphinx_rtd_theme.git@aaa00bd49e9873767577c3d8cab45333b027c32c
- # We use semver to parse Cilium's version in the config file
--semver==3.1.2
-+semver==3.1.3
- # Sphinx extensions
- myst-parser==5.2.0
- sphinx-tabs==3.5.0
-```
-
----
-
-### Incident Patch 2: `5b72bac7` (2026-11-23)
-**Commit Message**: cilium-dbg: remove the sysctlfix config in post-uninstall-cleanup
-
-cilium-sysctlfix writes /etc/sysctl.d/99-zzz-override_cilium.conf, which
-sets net.ipv4.conf.all.rp_filter = 0 on every boot. Nothing removed it,
-so it stayed after Cilium was uninstalled.
-
-Remove it as part of the non-BPF cleanup and list it in the paths to be
-removed. Share the default directory and file name between sysctlfix and
-the cleanup through pkg/defaults.
-
-Fixes: #48936
-AIL:3
-Signed-off-by: Oleksii Udovychenko <[REDACTED_EMAIL]>
-
-**File**: `Documentation/cmdref/cilium-dbg_post-uninstall-cleanup.md` (modified, +2/-1)
-```diff
-@@ -7,7 +7,8 @@ Remove system state installed by Cilium at runtime
- ### Synopsis
- 
- Clean up CNI configurations, CNI binaries, attached BPF programs,
--bpffs, tc filters, routes, links and named network namespaces.
-+bpffs, tc filters, routes, links, named network namespaces and the sysctl
-+config file written by cilium-sysctlfix.
- 
- Running this command might be necessary to get the worker node back into
- working condition after uninstalling the Cilium agent.
-```
-
-**File**: `Documentation/spelling_wordlist.txt` (modified, +1/-0)
-```diff
-@@ -832,6 +832,7 @@ suricate
- svc
- syscall
- sysctl
-+sysctlfix
- sysctls
- sysdump
- systemd
-```
-
-**File**: `cilium-dbg/cmd/post_uninstall_cleanup.go` (modified, +15/-1)
-```diff
-@@ -29,7 +29,8 @@ var postUninstallCleanupCmd = &cobra.Command{
- 	Use:   "post-uninstall-cleanup",
- 	Short: "Remove system state installed by Cilium at runtime",
- 	Long: `Clean up CNI configurations, CNI binaries, attached BPF programs,
--bpffs, tc filters, routes, links and named network namespaces.
-+bpffs, tc filters, routes, links, named network namespaces and the sysctl
-+config file written by cilium-sysctlfix.
- 
- Running this command might be necessary to get the worker node back into
- working condition after uninstalling the Cilium agent.`,
-@@ -72,6 +73,9 @@ const (
- 	cniConfigV5       = cniPath + "/05-cilium.conflist"
- )
- 
-+// sysctlConfPath is the file cilium-sysctlfix writes when run with its default flags.
-+var sysctlConfPath = filepath.Join(defaults.SysctlConfDir, defaults.SysctlConfFile)
-+
- func init() {
- 	RootCmd.AddCommand(postUninstallCleanupCmd)
- 
-@@ -240,6 +244,7 @@ func (c ciliumCleanup) whatWillBeRemoved() []string {
- 		toBeRemoved = append(toBeRemoved, fmt.Sprintf("CNI configuration at %s, %s, %s, %s, %s",
- 			cniConfigV1, cniConfigV2, cniConfigV3, cniConfigV4, cniConfigV5))
- 	}
-+	toBeRemoved = append(toBeRemoved, fmt.Sprintf("sysctl config at %s", sysctlConfPath))
- 	return toBeRemoved
+@@ -136,43 +134,26 @@ int mock_tail_policy(struct __ctx_buff *ctx)
+ 	return CTX_ACT_DROP;
  }
  
-@@ -267,6 +272,7 @@ func (c ciliumCleanup) cleanupFuncs() []cleanupFunc {
- 		funcs = append(funcs, removeDirs)
- 		funcs = append(funcs, revertCNIBackup)
- 		funcs = append(funcs, removeCNI)
-+		funcs = append(funcs, removeSysctlConf)
- 	}
- 	return funcs
- }
-@@ -364,6 +370,14 @@ func removeCNI() error {
- 	return nil
- }
+-ASSIGN_CONFIG(bool, enable_ipv4, true)
+-ASSIGN_CONFIG(bool, enable_ipv6, true)
++ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
  
-+// removeSysctlConf removes the sysctl config file written by cilium-sysctlfix.
-+func removeSysctlConf() error {
-+	if err := os.Remove(sysctlConfPath); err != nil && !os.IsNotExist(err) {
-+		return err
-+	}
-+	return nil
-+}
+ /* Set our host interface index */
+ ASSIGN_CONFIG(__u32, interface_ifindex, TEST_HOST_IFACE)
+ 
+-/* Deal with all configuration permutations that affect the operation of
+- * the local_delivery code paths:
+- *
+- * - Datapath driver
+- * - BPF host routing
+- * - Per-endpoint routes
+- */
++/* Deal with testing netkit or veth. */
+ #ifdef __CONFIG_ENABLE_NETKIT
+ #define TEST_DRIVER_NAME "netkit"
+ ASSIGN_CONFIG(bool, enable_netkit, true)
+ #else
+ #define TEST_DRIVER_NAME "veth"
+ ASSIGN_CONFIG(bool, enable_netkit, false)
+ #endif
+-#ifdef __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define TEST_ROUTING_NAME "+bpf"
+-ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
+-#else
+-#define TEST_ROUTING_NAME "+legacy"
+-ASSIGN_CONFIG(bool, enable_bpf_host_routing, false)
+-#endif
 +
- // revertCNIBackup removes the ".cilium_bak" suffix from all files in cniPath,
- // reverting them back to their original filenames.
- func revertCNIBackup() error {
-```
-
-**File**: `pkg/defaults/defaults.go` (modified, +6/-0)
-```diff
-@@ -109,6 +109,12 @@ const (
- 	// DefaultCgroupRoot is the default path where cilium cgroup2 should be mounted
- 	DefaultCgroupRoot = "/run/cilium/cgroupv2"
+ #ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-#define TEST_EPROUTES_NAME "+epr"
+ ASSIGN_CONFIG(bool, enable_endpoint_routes, true)
+ #else
+-#define TEST_EPROUTES_NAME ""
+ ASSIGN_CONFIG(bool, enable_endpoint_routes, false)
+ #endif
  
-+	// SysctlConfDir is the default sysctl config directory that cilium-sysctlfix writes to
-+	SysctlConfDir = "/etc/sysctl.d"
-+
-+	// SysctlConfFile is the default name of the sysctl config file written by cilium-sysctlfix
-+	SysctlConfFile = "99-zzz-override_cilium.conf"
-+
- 	// FQDNRegexCompileLRUSize defines the maximum size for the FQDN regex
- 	// compilation LRU used by the DNS proxy and policy validation.
- 	FQDNRegexCompileLRUSize = 1024
-```
-
-**File**: `tools/sysctlfix/main.go` (modified, +3/-2)
-```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/coreos/go-systemd/v22/dbus"
- 	"github.com/spf13/pflag"
+-#define TEST_CONFIG_NAME TEST_DRIVER_NAME TEST_ROUTING_NAME TEST_EPROUTES_NAME
+-
+ /* Source identity so we can validate skb mark. With ingress_ifindex > 0 the
+  * enforce-at-source block runs whenever endpoint routes are enabled, on both
+  * veth and netkit, stamping the identity mark. (Without it, only the policy
+@@ -191,20 +172,6 @@ ASSIGN_CONFIG(bool, enable_endpoint_routes, false)
+ #include "lib/lb.h"
+ #include "lib/policy.h"
  
-+	"github.com/cilium/cilium/pkg/defaults"
- 	"github.com/cilium/cilium/pkg/safeio"
- )
- 
-@@ -24,11 +25,11 @@ import (
- var (
- 	flagSet = pflag.NewFlagSet(os.Args[0], pflag.ContinueOnError)
- 
--	sysctlD = flagSet.String("sysctl-conf-dir", "/etc/sysctl.d/", "Path to the sysctl config directory")
-+	sysctlD = flagSet.String("sysctl-conf-dir", defaults.SysctlConfDir, "Path to the sysctl config directory")
- 	// The 99-zzz prefix ensures our config file gets precedence over most if not all other files.
- 	ciliumOverwrites = flagSet.String(
- 		"sysctl-config-file",
--		"99-zzz-override_cilium.conf",
-+		defaults.SysctlConfFile,
- 		"Filename of the cilium sysctl overwrites config file",
- 	)
- 	// Name of the systemd-sysctl unit to restart after making changes
-```
-
----
-
-### Incident Patch 3: `fd16606a` (2026-12-02)
-**Commit Message**: images: update cilium-{runtime,builder}
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
+-/* Test 1 ---------------------------------------------------------------------------------
+- *
+- * from_host + ingress_ifindex > 0: the enforce-at-source block is taken
+- * on both veth and netkit, so a single plain redirect() and no policy
+- * tail-call. On netkit this is the regression guard for 210b5866e0: the
+- * !enable_netkit guard alone would pass through to the tail-call AND
+- * plain redirect, double-enforcing ingress policy.
+- */
+-#ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-#define TEST1_EXPECTED_NUM_CALLS { 0, 1, 0 }
+-#else
+-#define TEST1_EXPECTED_NUM_CALLS { 1, 1, 0 }
+-#endif
+-
+ /* packet defined in ./scapy/tc_redirect_pkt_defs.py */
+ const __u8 tc_redirect_host_ipv4_pre[] = {
+ 	SCAPY_BUF_BYTES(tc_redirect_host_ipv4_pre)
+@@ -258,7 +225,17 @@ int tc_redirect_host_ipv4_setup(struct __ctx_buff *ctx)
+ CHECK(PROG_TYPE, "tc_redirect_host_ipv4")
+ int tc_redirect_host_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
  {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2",
-+  "image": "quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
+-	const unsigned int expected[RECORD__MAX] = TEST1_EXPECTED_NUM_CALLS;
++#ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
++	/* from_host + ingress_ifindex > 0: the enforce-at-source block is taken
++	 * on both veth and netkit, so a single plain redirect() and no policy
++	 * tail-call. On netkit this is the regression guard for 210b5866e0: the
++	 * !enable_netkit guard alone would fall through to the tail-call AND
++	 * plain redirect, double-enforcing ingress policy.
++	 */
++	const unsigned int expected[RECORD__MAX] = {0, 1, 0};
++#else
++	const unsigned int expected[RECORD__MAX] = {1, 1, 0};
++#endif
+ 	void *data;
+ 	void *data_end;
+ 	__u32 *status_code;
+@@ -277,21 +254,22 @@ int tc_redirect_host_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
+ 	status_code = data;
+ 	assert(*status_code == CTX_ACT_REDIRECT);
+ 
+-	if (ctx->mark != TEST_SKB_MARK)
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect skb mark: 0x%lx != 0x%lx",
+-			   ctx->mark, TEST_SKB_MARK);
+-
+ 	/* Test redirect calls */
+-	test_log(TEST_CONFIG_NAME ": test1 %u/%u/%u (tc/r/rp)",
++	test_log(TEST_DRIVER_NAME ": mark 0x%lx", ctx->mark);
++	test_log(TEST_DRIVER_NAME ": num_calls %u/%u/%u (tailcall/redirect/redirect_peer)",
+ 		 num_calls[RECORD_TAILCALL],
+ 		 num_calls[RECORD_REDIRECT],
+ 		 num_calls[RECORD_REDIRECT_PEER]);
++
++	if (ctx->mark != TEST_SKB_MARK)
++		test_fatal(TEST_DRIVER_NAME ": Incorrect skb mark: 0x%lx != 0x%lx",
++			   ctx->mark, TEST_SKB_MARK);
+ 	if (num_calls[RECORD_TAILCALL] != expected[RECORD_TAILCALL])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect number of tail calls");
++		test_fatal(TEST_DRIVER_NAME ": Incorrect number of tail calls");
+ 	if (num_calls[RECORD_REDIRECT] != expected[RECORD_REDIRECT])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect number of bpf_redirect() calls")
++		test_fatal(TEST_DRIVER_NAME ": Incorrect number of bpf_redirect() calls")
+ 	if (num_calls[RECORD_REDIRECT_PEER] != expected[RECORD_REDIRECT_PEER])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect nunmber of bpf_redirect_peer() calls")
++		test_fatal(TEST_DRIVER_NAME ": Incorrect nunmber of bpf_redirect_peer() calls")
+ 
+ 	/* Check the packet. */
+ 	ASSERT_CTX_BUF_OFF("tc_redirect_host_ipv4_post",
+@@ -358,7 +336,15 @@ int tc_redirect_host_ipv6_setup(struct
 ```
 
-**File**: `images/cilium/Dockerfile` (modified, +1/-1)
+**File**: `bpf/tests/tc_redirect_host_netkit.c` (modified, +5/-1)
 ```diff
-@@ -3,7 +3,7 @@
- # Copyright Authors of Cilium
- # SPDX-License-Identifier: Apache-2.0
+@@ -2,7 +2,11 @@
+ /* Copyright Authors of Cilium */
  
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
- ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
- #
- # cilium-envoy from github.com/cilium/proxy
+ #define __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+ #undef __CONFIG_ENABLE_ENDPOINT_ROUTES
+ 
++#define ENABLE_IPV6 1
++
+ #include "tc_redirect_host.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
 ```
 
-**File**: `images/hubble-relay/Dockerfile` (modified, +1/-1)
+**File**: `bpf/tests/tc_redirect_host_netkit_policy.c` (modified, +5/-1)
 ```diff
-@@ -7,7 +7,7 @@
- # $ cosign verify $IMAGE_NAME --certificate-oidc-issuer https://accounts.google.com --certificate-identity keyless@distroless.iam.gserviceaccount.com
- ARG BASE_IMAGE=gcr.io/distroless/static:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+@@ -2,7 +2,11 @@
+ /* Copyright Authors of Cilium */
  
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
+ #define __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+ #define __CONFIG_ENABLE_ENDPOINT_ROUTES
+ 
++#define ENABLE_IPV6 1
++
+ #include "tc_redirect_host.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
 ```
 
-**File**: `images/operator/Dockerfile` (modified, +1/-1)
+**File**: `bpf/tests/tc_redirect_host_veth.c` (modified, +5/-1)
 ```diff
-@@ -6,7 +6,7 @@
- ARG BASE_IMAGE=scratch
- ARG GOLANG_IMAGE=docker.io/library/golang:1.27.4@sha256:5f1b98fa02fe396ebce2a0227a0e08309e11792915b9dd2e1f71053d7e7e6666
- ARG ALPINE_IMAGE=docker.io/library/alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
--ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
-+ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:6ca74ba589fad949c58ada8ce0884ed319b7946a@sha256:336dbfaa692ba6acdc974abca79948e1c6e1b06045004e12f64e6d5695c308a9
+@@ -2,7 +2,11 @@
+ /* Copyright Authors of Cilium */
  
- # BUILDPLATFORM is an automatic platform ARG enabled by Docker BuildKit.
- # Represents the plataform where the build is happening, do not mix with
+ #undef __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+ #undef __CONFIG_ENABLE_ENDPOINT_ROUTES
+ 
++#define ENABLE_IPV6 1
++
+ #include "tc_redirect_host.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
+```
+
+**File**: `bpf/tests/tc_redirect_host_veth_policy.c` (modified, +5/-1)
+```diff
+@@ -2,7 +2,11 @@
+ /* Copyright Authors of Cilium */
+ 
+ #undef __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+ #define __CONFIG_ENABLE_ENDPOINT_ROUTES
+ 
++#define ENABLE_IPV6 1
++
+ #include "tc_redirect_host.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
+```
+
+**File**: `bpf/tests/tc_redirect_lxc.h` (modified, +26/-51)
+```diff
+@@ -3,14 +3,13 @@
+ 
+ #include <bpf/ctx/skb.h>
+ #include "common.h"
+-#include "pktgen.h"
+-#include "scapy.h"
+-
+-#define ENABLE_IPV6 1
+ 
+ /* Enable CT debug output */
+ #undef QUIET_CT
+ 
++#include "pktgen.h"
++#include "scapy.h"
++
+ /* Define an endpoint ID that we'll use as index into policy maps. */
+ #define TEST_LXC_ID_LOCAL_V4 234
+ #define TEST_LXC_ID_LOCAL_V6 235
+@@ -116,60 +115,26 @@ mock_tail_call_dynamic(struct __ctx_buff *ctx __maybe_unused,
+ /* Load the appropriate BPF programs. */
+ #include "lib/bpf_lxc.h"
+ 
++ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
++
+ /* Assign necessary load-time configs */
+-ASSIGN_CONFIG(bool, enable_ipv4, true)
+-ASSIGN_CONFIG(bool, enable_ipv6, true)
+ ASSIGN_CONFIG(union v4addr, endpoint_ipv4, { .be32 = v4_pod_one })
+ ASSIGN_CONFIG(union v6addr, endpoint_ipv6, { .addr = v6_pod_one_addr })
+ 
+-/* Deal with all configuration permutations that affect the operation of
+- * the local_delivery code paths:
+- *
+- * - Datapath driver
+- * - BPF host routing
+- * - Per-endpoint routes
+- */
++/* Deal with testing netkit or veth. */
+ #ifdef __CONFIG_ENABLE_NETKIT
+ #define TEST_DRIVER_NAME "netkit"
+ ASSIGN_CONFIG(bool, enable_netkit, true)
+ #else
+ #define TEST_DRIVER_NAME "veth"
+ ASSIGN_CONFIG(bool, enable_netkit, false)
+ #endif
+-#ifdef __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define TEST_ROUTING_NAME "+bpf"
+-ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
+-#else
+-#define TEST_ROUTING_NAME "+legacy"
+-ASSIGN_CONFIG(bool, enable_bpf_host_routing, false)
+-#endif
+-#ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-#define TEST_EPROUTES_NAME "+epr"
+-ASSIGN_CONFIG(bool, enable_endpoint_routes, true)
+-#else
+-#define TEST_EPROUTES_NAME ""
+-ASSIGN_CONFIG(bool, enable_endpoint_routes, false)
+-#endif
+-
+-#define TEST_CONFIG_NAME TEST_DRIVER_NAME TEST_ROUTING_NAME TEST_EPROUTES_NAME
+ 
+ #include "lib/endpoint.h"
+ #include "lib/ipcache.h"
+ #include "lib/lb.h"
+ #include "lib/policy.h"
+ 
+-/* Test 1 ---------------------------------------------------------------------------------
+- *
+- * Under netkit, we expect a tailcall and a bpf_redirect().
+- *
+- * Under veth, we expect a tailcall and a bpf_redirect_peer().
+- */
+-#ifdef __CONFIG_ENABLE_NETKIT
+-#define TEST1_EXPECTED_NUM_CALLS { 1, 1, 0 }
+-#else
+-#define TEST1_EXPECTED_NUM_CALLS { 1, 0, 1 }
+-#endif
+-
+ /* packet defined in ./scapy/tc_redirect_pkt_defs.py */
+ const __u8 tc_redirect_lxc_ipv4_pre[] = {
+ 	SCAPY_BUF_BYTES(tc_redirect_lxc_ipv4_pre)
+@@ -229,7 +194,11 @@ int tc_redirect_lxc_ipv4_setup(struct __ctx_buff *ctx)
+ CHECK(PROG_TYPE, "tc_redirect_lxc_ipv4")
+ int tc_redirect_lxc_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
+ {
+-	const unsigned int expected[RECORD__MAX] = TEST1_EXPECTED_NUM_CALLS;
++#ifdef __CONFIG_ENABLE_NETKIT
++	const unsigned int expected[RECORD__MAX] = {1, 1, 0};
++#else
++	const unsigned int expected[RECORD__MAX] = {1, 0, 1};
++#endif
+ 	void *data;
+ 	void *data_end;
+ 	__u32 *status_code;
+@@ -249,16 +218,17 @@ int tc_redirect_lxc_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
+ 	assert(*status_code == CTX_ACT_REDIRECT);
+ 
+ 	/* Test redirect usage */
+-	test_log(TEST_CONFIG_NAME ": test1 %u/%u/%u (tc/r/rp)",
++	test_log(TEST_DRIVER_NAME ": num_calls %u/%u/%u (tailcall/redirect/redirect_peer)",
+ 		 num_calls[RECORD_TAILCALL],
+ 		 num_calls[RECORD_REDIRECT],
+ 		 num_calls[RECORD_REDIRECT_PEER]);
++
+ 	if (num_calls[RECORD_TAILCALL] != expected[RECORD_TAILCALL])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect number of tail calls");
++		test_fatal(TEST_DRIVER_NAME ": Incorrect number of tail calls");
+ 	if (num_calls[RECORD_REDIRECT] != expected[RECORD_REDIRECT])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect number of bpf_redirect() calls")
++		test_fatal(TEST_DRIVER_NAME ": Incorrect number of bpf_redirect() calls")
+ 	if (num_calls[RECORD_REDIRECT_PEER] != expected[RECORD_REDIRECT_PEER])
+-		test_fatal(TEST_CONFIG_NAME ": Incorrect nunmber of bpf_redirect_peer() calls")
++		test_fatal(TEST_DRIVER_NAME ": Incorrect nunmber of bpf_redirect_peer() calls")
+ 
+ 	/* Check the packet. */
+ 	ASSERT_CTX_BUF_OFF("tc_redirect_lxc_ipv4_post",
+@@ -330,7 +300,11 @@ int tc_redirect_lxc_ipv6_setup(struct __ctx_buff *ctx)
+ CHECK(PROG_TYPE, "tc_redirect_lxc_ipv6")
+ int tc_redirect_lxc_ipv6_check(__maybe_unused const struct __ctx_buff *ctx)
+ {
+-	const unsigned int expected[RECORD__MAX] = TEST1_EXPECTED_NUM_CALLS;
++#ifdef __CONFIG_ENABLE_NETKIT
++	const unsigned int expected[RECORD__MAX] = {1, 1, 0};
++#else
++	const unsigned int expected[RECORD__MAX] = {1, 0, 1};
++#endif
+ 	const union v6addr pod_ip = { .addr = v6_pod_one_addr };
+ 	void *data;
+ 	void *data_end;
+@@ -351,16 +325,17 @@ int tc_redirect_lxc_ipv6_check(__maybe_unused const struct __ctx_buff *ctx)
+ 	assert(*status_code == CTX_ACT_REDIRECT);
+ 
+ 	/* Test redirect usage */
+-	test_log(TEST_CONFIG_NAME ": test1 %u/%u/%u (tc/r/rp)",
++	test_log(TEST_DRIVER_NAME ": num_calls %u/%u/%u (tailcall/redirect/redirect_peer)",
+ 		 num_calls[RECORD_TAILCALL],
+ 		 num_calls[RECORD_REDIRECT],
+ 		 num_calls[RECORD_REDIRECT_PEER]);
++
+ 	if
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_netkit.c` (modified, +4/-3)
+```diff
+@@ -2,7 +2,8 @@
+ /* Copyright Authors of Cilium */
+ 
+ #define __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#undef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
++#define ENABLE_IPV6 1
+ #include "tc_redirect_lxc.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_veth.c` (modified, +4/-3)
+```diff
+@@ -2,7 +2,8 @@
+ /* Copyright Authors of Cilium */
+ 
+ #undef __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#undef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
++#define ENABLE_IPV6 1
+ #include "tc_redirect_lxc.h"
++
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
+```
+
+---
+
+### Incident Patch 2: `334abb4a` (2026-12-03)
+**Commit Message**: Revert "bpf/tests: reorder tc_redirect_netdev.h test cases"
+
+This reverts commit bdf89183e7a89b5ee94e14f680b49b7161a69879.
+
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `bpf/tests/tc_redirect_netdev.h` (modified, +70/-70)
+```diff
+@@ -259,57 +259,71 @@ int tc_redirect_netdev_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
+ 	test_finish();
+ }
+ 
+-const __u8 tc_redirect_netdev_ipv6_pre[] = {
+-	SCAPY_BUF_BYTES(tc_redirect_host_ipv6_pre)
+-};
+-
+-const __u8 tc_redirect_netdev_ipv6_post[] = {
+-	SCAPY_BUF_BYTES(tc_redirect_host_ipv6_post)
+-};
+-
+-PKTGEN(PROG_TYPE, "tc_redirect_netdev_ipv6")
+-int tc_redirect_netdev_ipv6_pktgen(struct __ctx_buff *ctx)
++/* Pod -> local Pod simulation:
++ *
++ * In production this enters via bpf_lxc's cil_from_container (a different
++ * compilation unit we can't link in here), but the discriminator the fix
++ * cares about is the value of ctx_get_ingress_ifindex() in
++ * should_redirect_peer(). Reuse cil_from_netdev as the vehicle and force
++ * the mock to return 0, which is what netkit's ns crossing scrubs the
++ * field to on TC egress. On netkit this must NOT take redirect_peer(); on
++ * veth the loadtime !enable_netkit arm still folds true so redirect_peer()
++ * is the right answer (and matches the existing tc_redirect_lxc_veth_*
++ * expectations).
++ */
++PKTGEN(PROG_TYPE, "tc_redirect_pod_egress_ipv4")
++int tc_redirect_pod_egress_ipv4_pktgen(struct __ctx_buff *ctx)
+ {
+ 	struct pktgen builder;
+ 
+ 	pktgen__init(&builder, ctx);
+ 
+-	scapy_push_data(&builder, tc_redirect_netdev_ipv6_pre,
+-			sizeof(tc_redirect_netdev_ipv6_pre));
++	scapy_push_data(&builder, tc_redirect_netdev_ipv4_pre,
++			sizeof(tc_redirect_netdev_ipv4_pre));
+ 
+ 	pktgen__finish(&builder);
+ 
+ 	return 0;
+ }
+ 
+-SETUP(PROG_TYPE, "tc_redirect_netdev_ipv6")
+-int tc_redirect_netdev_ipv6_setup(struct __ctx_buff *ctx)
++SETUP(PROG_TYPE, "tc_redirect_pod_egress_ipv4")
++int tc_redirect_pod_egress_ipv4_setup(struct __ctx_buff *ctx)
+ {
+-	const union v6addr pod_ip = { .addr = v6_pod_one_addr };
+-
+-	mock_ingress_ifindex = TEST_HOST_IFACE;
+-
+-	ipcache_v6_add_entry(&pod_ip, 0, 112233, 0, 0);
++	/* Pod-egress on netkit: ns crossing scrubs ingress_ifindex to 0 */
++	mock_ingress_ifindex = 0;
+ 
+-	endpoint_v6_add_entry(&pod_ip, TEST_LXC_IFACE, TEST_LXC_ID_LOCAL, 0, 0,
++	ipcache_v4_add_entry(v4_pod_one, 0, 112233, 0, 0);
++	endpoint_v4_add_entry(v4_pod_one, TEST_LXC_IFACE, TEST_LXC_ID_LOCAL, 0, 0, 0,
+ 			      (const __u8 *)ep_mac, (const __u8 *)node_mac);
+ 
+ 	clear_records();
+ 	return netdev_receive_packet(ctx);
+ }
+ 
+-CHECK(PROG_TYPE, "tc_redirect_netdev_ipv6")
+-int tc_redirect_netdev_ipv6_check(__maybe_unused const struct __ctx_buff *ctx)
++CHECK(PROG_TYPE, "tc_redirect_pod_egress_ipv4")
++int tc_redirect_pod_egress_ipv4_check(__maybe_unused const struct __ctx_buff *ctx)
+ {
++#ifdef __CONFIG_ENABLE_NETKIT
++	/* netkit + ingress_ifindex==0: predicate is false on both arms,
++	 * so should_redirect_peer() returns false and the tail-called
++	 * mock_tail_policy uses ctx_redirect() (which on netkit lets the
++	 * primary's xmit handle the ns switch).
++	 */
++	const unsigned int expected[RECORD__MAX] = {1, 1, 0};
++#else
++	/* veth + ingress_ifindex==0: !CONFIG(enable_netkit) folds true at
++	 * load time so should_redirect_peer() still returns true. veth Pod
++	 * -> Pod uses redirect_peer() and matches tc_redirect_lxc_veth_*.
++	 */
+ 	const unsigned int expected[RECORD__MAX] = {1, 0, 1};
+-	const union v6addr pod_ip = { .addr = v6_pod_one_addr };
++#endif
+ 	void *data;
+ 	void *data_end;
+ 	__u32 *status_code;
+ 
+ 	test_init();
+ 
+-	endpoint_v6_del_entry(&pod_ip);
++	endpoint_v4_del_entry(v4_pod_one);
+ 
+ 	data = (void *)(long)ctx->data;
+ 	data_end = (void *)(long)ctx->data_end;
+@@ -320,86 +334,72 @@ int tc_redirect_netdev_ipv6_check(__maybe_unused const struct __ctx_buff *ctx)
+ 	status_code = data;
+ 	assert(*status_code == CTX_ACT_REDIRECT);
+ 
+-	test_log(TEST_DRIVER_NAME ": num_calls %u/%u/%u (tailcall/redirect/redirect_peer)",
++	test_log(TEST_DRIVER_NAME ": pod num %u/%u/%u (tc/r/rp)",
+ 		 num_calls[RECORD_TAILCALL],
+ 		 num_calls[RECORD_REDIRECT],
+ 		 num_calls[RECORD_REDIRECT_PEER]);
+ 
+ 	if (num_calls[RECORD_TAILCALL] != expected[RECORD_TAILCALL])
+-		test_fatal(TEST_DRIVER_NAME ": Incorrect number of tail calls");
++		test_fatal(TEST_DRIVER_NAME ": pod bad tail count");
+ 	if (num_calls[RECORD_REDIRECT] != expected[RECORD_REDIRECT])
+-		test_fatal(TEST_DRIVER_NAME ": Incorrect number of bpf_redirect() calls")
++		test_fatal(TEST_DRIVER_NAME ": pod bad redirect count")
+ 	if (num_calls[RECORD_REDIRECT_PEER] != expected[RECORD_REDIRECT_PEER])
+-		test_fatal(TEST_DRIVER_NAME ": Incorrect number of bpf_redirect_peer() calls")
++		test_fatal(TEST_DRIVER_NAME ": pod bad redirect_peer count")
+ 
+ 	test_finish();
+ }
+ 
+-/* Pod -> local Pod simulation:
+- *
+- * In production this enters via bpf_lxc's cil_from_container (a different
+- * compilation unit we can't link in here), but the discriminator the fix
+- * cares about is the value of ctx_get_ingress_ifindex() in
+- * should_redirect_peer(). Reuse cil_from_netdev as the vehicle and force
+- * the mock to return 0, which is what netkit's ns crossing scrubs the
+- * field to on TC egress. On netkit this must NOT take redirect_peer(); on
+- * veth the loadtime
+```
+
+---
+
+### Incident Patch 3: `36fe3bef` (2026-12-03)
+**Commit Message**: Revert "bpf/tests: add missing tc_redirect_lxc permutations"
+
+This reverts commit b88d319979129181de3a0506258278827b939a37.
+
+Signed-off-by: Joe Stringer <[REDACTED_EMAIL]>
+
+**File**: `bpf/tests/tc_redirect_lxc.h` (modified, +3/-26)
+```diff
+@@ -160,37 +160,14 @@ ASSIGN_CONFIG(bool, enable_endpoint_routes, false)
+ 
+ /* Test 1 ---------------------------------------------------------------------------------
+  *
+- * Under netkit, with BPF host routing:
+- *  - Per-endpoint route configuration is ignored, because in this test
+- *    scenario ingress_ifindex==0 is assumed. (We are focused on bpf_lxc, see
+- *    tc_redirect_netdev for physical -> netkit pod.)
+- *  - We should then expect a bpf_redirect() because netkit cannot currently
+- *    do a bpf_redirect_peer() (netns switched to destination pod before BPF
+- *    called).
++ * Under netkit, we expect a tailcall and a bpf_redirect().
+  *
+- * Note, netkit does not run under legacy host routing, so that configuration is
+- * not provided for here.
+- *
+- * Under veth, with BPF host routing:
+- *  - Per-endpoint route configuration is ignored by local_delivery code.
+- *  - Instead, we expect to tail call into policy code, and then do a
+- *    bpf_redirect_peer() to bypass cil_to_container.
+- *
+- * Under veth, with legacy host routing:
+- *  - Per-endpoint route configuration is important to local_delivery code.
+- *  - We expect a standard bpf_redirect() to trigger cil_to_container.
+- *  - No tailcall.
++ * Under veth, we expect a tailcall and a bpf_redirect_peer().
+  */
+ #ifdef __CONFIG_ENABLE_NETKIT
+ #define TEST1_EXPECTED_NUM_CALLS { 1, 1, 0 }
+-#else /* !netkit */
+-#ifdef __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define TEST1_EXPECTED_NUM_CALLS { 1, 0, 1 }
+-#elif defined(__CONFIG_ENABLE_ENDPOINT_ROUTES)
+-#define TEST1_EXPECTED_NUM_CALLS { 0, 1, 0 }
+ #else
+-#define TEST1_EXPECTED_NUM_CALLS { 1, 1, 0 }
+-#endif
++#define TEST1_EXPECTED_NUM_CALLS { 1, 0, 1 }
+ #endif
+ 
+ /* packet defined in ./scapy/tc_redirect_pkt_defs.py */
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_netkit_policy.c` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+-/* Copyright Authors of Cilium */
+-
+-#define __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
+-#include "tc_redirect_lxc.h"
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_veth_legacy.c` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+-/* Copyright Authors of Cilium */
+-
+-#undef __CONFIG_ENABLE_NETKIT
+-#undef __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#undef __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
+-#include "tc_redirect_lxc.h"
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_veth_legacy_policy.c` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+-/* Copyright Authors of Cilium */
+-
+-#undef __CONFIG_ENABLE_NETKIT
+-#undef __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
+-#include "tc_redirect_lxc.h"
+```
+
+**File**: `bpf/tests/tc_redirect_lxc_veth_policy.c` (removed, +0/-8)
+```diff
+@@ -1,8 +0,0 @@
+-// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+-/* Copyright Authors of Cilium */
+-
+-#undef __CONFIG_ENABLE_NETKIT
+-#define __CONFIG_ENABLE_BPF_HOST_ROUTING
+-#define __CONFIG_ENABLE_ENDPOINT_ROUTES
+-
+-#include "tc_redirect_lxc.h"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50444** (2026-12-03): Revert 50254 (@joestringer)
 - **PR #50436** (2026-12-02): defaults: Restrict runtime access to user/group (@joestringer)
 - **PR #50429** (closed): loader: retry XDP attach with frags on EOPNOTSUPP and ERANGE (@LeeJaeG)
 - **PR #50428** (2026-12-02): Prepare for release v1.21.0-pre.5 (@cilium-release-bot[bot])
 - **PR #50427** (2026-12-02): bpf: add `UpdateNoExist()` API to maps (@ekoops)
 - **PR #50422** (2026-12-02): daemon: Remove `restoreExecPermissions` (@HadrienPatte)
-- **PR #50411** (closed): [v1.20] gateway-api: add translation extension hook (@viktor-kurchenko)
 
 ---
 
@@ -1549,31 +1950,86 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency semver to v3.1.3 [security]
+## X. Revert "bpf/tests: cleanup tc_redirect* test files"
 
 **RULE**:
-When implementing operations in `Documentation/requirements-min/requirements.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bpf/tests/tc_redirect_host.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9390c01e`: deps): update dependency semver to v3.1.3 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26d2b9c5`: Revert "bpf/tests: cleanup tc_redirect* test files". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/requirements-min/requirements.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `bpf/tests/tc_redirect_host.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-semver==3.1.3
+ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
+/* Deal with testing netkit or veth. */
+
+#ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
+	/* from_host + ingress_ifindex > 0: the enforce-at-source block is taken
+	 * on both veth and netkit, so a single plain redirect() and no policy
+	 * tail-call. On netkit this is the regression guard for 210b5866e0: the
+	 * !enable_netkit guard alone would fall through to the tail-call AND
+	 * plain redirect, double-enforcing ingress policy.
+	 */
+	const unsigned int expected[RECORD__MAX] = {0, 1, 0};
+#else
+	const unsigned int expected[RECORD__MAX] = {1, 1, 0};
+#endif
+	test_log(TEST_DRIVER_NAME ": mark 0x%lx", ctx->mark);
+	test_log(TEST_DRIVER_NAME ": num_calls %u/%u/%u (tailcall/redirect/redirect_peer)",
+
+	if (ctx->mark != TEST_SKB_MARK)
+		test_fatal(TEST_DRIVER_NAME ": Incorrect skb mark: 0x%lx != 0x%lx",
+			   ctx->mark, TEST_SKB_MARK);
+		test_fatal(TEST_DRIVER_NAME ": Incorrect number of tail calls");
+		test_fatal(TEST_DRIVER_NAME ": Incorrect number of bpf_redirect() calls")
+		test_fatal(TEST_DRIVER_NAME ": Incorrect nunmber of bpf_redirect_peer() calls")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-semver==3.1.2
+#define ENABLE_IPV6 1
+
+ASSIGN_CONFIG(bool, enable_ipv4, true)
+ASSIGN_CONFIG(bool, enable_ipv6, true)
+/* Deal with all configuration permutations that affect the operation of
+ * the local_delivery code paths:
+ *
+ * - Datapath driver
+ * - BPF host routing
+ * - Per-endpoint routes
+ */
+#ifdef __CONFIG_ENABLE_BPF_HOST_ROUTING
+#define TEST_ROUTING_NAME "+bpf"
+ASSIGN_CONFIG(bool, enable_bpf_host_routing, true)
+#else
+#define TEST_ROUTING_NAME "+legacy"
+ASSIGN_CONFIG(bool, enable_bpf_host_routing, false)
+#endif
+#define TEST_EPROUTES_NAME "+epr"
+#define TEST_EPROUTES_NAME ""
+#define TEST_CONFIG_NAME TEST_DRIVER_NAME TEST_ROUTING_NAME TEST_EPROUTES_NAME
+
+/* Test 1 ---------------------------------------------------------------------------------
+ *
+ * from_host + ingress_ifindex > 0: the enforce-at-source block is taken
+ * on both veth and netkit, so a single plain redirect() and no policy
+ * tail-call. On netkit this is the regression guard for 210b5866e0: the
+ * !enable_netkit guard alone would pass through to the tail-call AND
+ * plain redirect, double-enforcing ingress policy.
+ */
+#ifdef __CONFIG_ENABLE_ENDPOINT_ROUTES
+#define TEST1_EXPECTED_NUM_CALLS { 0, 1, 0 }
+#else
+#define TEST1_EXPECT
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9390c01e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26d2b9c5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

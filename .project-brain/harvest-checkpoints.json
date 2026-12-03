@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T04:34:47.061Z",
+  "last_updated": "2026-12-03T04:44:29.222Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
-      "verified_at": "2026-12-02T23:58:09.085Z",
+      "content_hash": "9eb2e762a386d9e65fe53de88dd289f99df464261f1edf0ad40c8e9a34ad65bf",
+      "verified_at": "2026-12-03T04:44:28.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T23:58:09.085Z"
+      "last_updated": "2026-12-03T04:44:28.469Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
-      "verified_at": "2026-12-02T02:28:36.233Z",
+      "content_hash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
+      "verified_at": "2026-12-03T04:44:14.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:28:36.233Z"
+      "last_updated": "2026-12-03T04:44:14.924Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
-      "verified_at": "2026-12-02T07:45:26.269Z",
+      "content_hash": "175c17e6d358097bfbc4c73bdfa08f26ed4a9d19e29bb5512fbd73e736138eb4",
+      "verified_at": "2026-12-03T04:44:29.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:45:26.269Z"
+      "last_updated": "2026-12-03T04:44:29.221Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",
@@ -14346,14 +14346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-superhighfives-pika",
-      "content_hash": "ca7f760915ce1aeda21a377f3e51e2877b3646d2f97af6ac31252575f56d08c3",
-      "verified_at": "2026-11-16T20:11:10.590Z",
+      "content_hash": "fbce8d9401c6fc9b81b7f99cc388ece3e5d45b91f1110101f45f50052ff6f62d",
+      "verified_at": "2026-12-03T04:44:20.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-16T20:11:10.590Z"
+      "last_updated": "2026-12-03T04:44:20.985Z"
     },
     "wooorm/parse-entities": {
       "repository": "wooorm/parse-entities",
@@ -14436,14 +14436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-axios-axios",
-      "content_hash": "ef13f5fc3db472ef9bcd879897ecd91f9370c42cba02377a601373b60ddf9650",
-      "verified_at": "2026-11-28T04:03:33.075Z",
+      "content_hash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
+      "verified_at": "2026-12-03T04:44:18.655Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:03:33.075Z"
+      "last_updated": "2026-12-03T04:44:18.655Z"
     },
     "jasonjmcghee/rem": {
       "repository": "jasonjmcghee/rem",

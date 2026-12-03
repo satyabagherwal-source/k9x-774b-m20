@@ -15580,3 +15580,8 @@ Every entry in this ledger must capture:
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `e6ae3053` | Multi-dimensional audit evidence | 2026-12-03T04:25:04.208Z |
 | `learn-github-nodejs-undici` | `https://github.com/nodejs/undici` | `dd54d98c` | Multi-dimensional audit evidence | 2026-12-03T04:34:40.238Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `df528e75` | Multi-dimensional audit evidence | 2026-12-03T04:34:47.052Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `6be14ea4` | Multi-dimensional audit evidence | 2026-12-03T04:44:14.862Z |
+| `learn-github-axios-axios` | `https://github.com/axios/axios` | `c3ce6ee3` | Multi-dimensional audit evidence | 2026-12-03T04:44:18.646Z |
+| `learn-github-superhighfives-pika` | `https://github.com/superhighfives/pika` | `5fd0f680` | Multi-dimensional audit evidence | 2026-12-03T04:44:20.977Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `28a6f5a5` | Multi-dimensional audit evidence | 2026-12-03T04:44:28.461Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `ba9d7ff9` | Multi-dimensional audit evidence | 2026-12-03T04:44:29.213Z |

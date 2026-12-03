@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:34:54.794Z",
+  "last_updated": "2026-12-03T04:44:38.926Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:25:17.411Z",
@@ -833,7 +833,7 @@
       "staged_for_review": 0
     },
     "axios-axios-learnings.md": {
-      "processed_at": "2026-11-28T04:03:41.183Z",
+      "processed_at": "2026-12-03T04:44:34.003Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1128,7 +1128,7 @@
       "staged_for_review": 0
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-02T02:28:47.360Z",
+      "processed_at": "2026-12-03T04:44:32.879Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3213,7 +3213,7 @@
       "staged_for_review": 1
     },
     "superhighfives-pika-learnings.md": {
-      "processed_at": "2026-11-16T20:11:47.617Z",
+      "processed_at": "2026-12-03T04:44:37.190Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7149,
+  "total_dossiers_evaluated": 7152,
   "total_canonical_promoted": 686,
-  "total_staged_for_review": 5388
+  "total_staged_for_review": 5391
 }

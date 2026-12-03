@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "9ab90a4d",
+    "sourceVersion": "28a6f5a5",
     "license": "Apache-2.0",
-    "contentHash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
-    "lastHarvestedAt": "2026-12-02T23:58:09.076Z",
+    "contentHash": "9eb2e762a386d9e65fe53de88dd289f99df464261f1edf0ad40c8e9a34ad65bf",
+    "lastHarvestedAt": "2026-12-03T04:44:28.461Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "6bc61600",
+    "sourceVersion": "6be14ea4",
     "license": "Apache-2.0",
-    "contentHash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
-    "lastHarvestedAt": "2026-12-02T02:28:36.224Z",
+    "contentHash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
+    "lastHarvestedAt": "2026-12-03T04:44:14.862Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "8220b05c",
+    "sourceVersion": "ba9d7ff9",
     "license": "NOASSERTION",
-    "contentHash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
-    "lastHarvestedAt": "2026-12-02T07:45:26.261Z",
+    "contentHash": "175c17e6d358097bfbc4c73bdfa08f26ed4a9d19e29bb5512fbd73e736138eb4",
+    "lastHarvestedAt": "2026-12-03T04:44:29.213Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {
@@ -9533,10 +9533,10 @@
     "repository": "superhighfives/pika",
     "platform": "github",
     "sourceUrl": "https://github.com/superhighfives/pika",
-    "sourceVersion": "07698fa2",
+    "sourceVersion": "5fd0f680",
     "license": "MIT",
-    "contentHash": "ca7f760915ce1aeda21a377f3e51e2877b3646d2f97af6ac31252575f56d08c3",
-    "lastHarvestedAt": "2026-11-16T20:11:10.582Z",
+    "contentHash": "fbce8d9401c6fc9b81b7f99cc388ece3e5d45b91f1110101f45f50052ff6f62d",
+    "lastHarvestedAt": "2026-12-03T04:44:20.977Z",
     "learningId": "learn-github-superhighfives-pika"
   },
   "wooorm-parse-entities": {
@@ -9593,10 +9593,10 @@
     "repository": "axios/axios",
     "platform": "github",
     "sourceUrl": "https://github.com/axios/axios",
-    "sourceVersion": "71c87d50",
+    "sourceVersion": "c3ce6ee3",
     "license": "MIT",
-    "contentHash": "ef13f5fc3db472ef9bcd879897ecd91f9370c42cba02377a601373b60ddf9650",
-    "lastHarvestedAt": "2026-11-28T04:03:33.063Z",
+    "contentHash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
+    "lastHarvestedAt": "2026-12-03T04:44:18.646Z",
     "learningId": "learn-github-axios-axios"
   },
   "jasonjmcghee-rem": {

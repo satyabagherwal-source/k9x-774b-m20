@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T04:34:54.597Z",
+  "last_updated": "2026-12-03T04:44:38.730Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29458,
+  "total_items": 29466,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "9ab90a4d",
-      "content_hash": "53fa82ac542f4a4d5465c3fa13f3e1dc8cc6d835ed36f3a09684b7cca11a583d",
+      "source_version": "28a6f5a5",
+      "content_hash": "432261cd6864e2f4bb0cb06accbea8f670432a0b779372426be053ee3d3eabaf",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T23:58:09.575Z"
+      "persisted_at": "2026-12-03T04:44:29.012Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "9ab90a4d",
-      "content_hash": "e26c6fa9911bca7afb326faacddc7fc1525de1d2502ef1b30d8cbf74e7902ee3",
+      "source_version": "28a6f5a5",
+      "content_hash": "cb8e1a79b6aaef62ee277e62710a02226d28b6d76649fa9fccbf57f5d01a0ba6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:58:09.787Z"
+      "persisted_at": "2026-12-03T04:44:29.243Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -115017,10 +115017,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "repository": "weaviate/weaviate",
-      "source_version": "8220b05c",
-      "content_hash": "e52504dd01fd72e5099e270c84828a0c26b50f07c3a3042b128846cb1bdcdbfb",
+      "source_version": "ba9d7ff9",
+      "content_hash": "c63070589b7b46d200a1d1e3dcf322c18f98ee03f194cccfa5ad8f757a4b76ea",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:45:26.768Z"
+      "persisted_at": "2026-12-03T04:44:29.729Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-weaviate-weaviate",
@@ -115029,10 +115029,10 @@
       "relative_path": "08_VERIFICATION/weaviate-weaviate-verification-protocol-empirical-defect-shield-for-weaviate-wea.md",
       "title": "Verification Protocol: Empirical Defect Shield for weaviate/weaviate",
       "repository": "weaviate/weaviate",
-      "source_version": "8220b05c",
-      "content_hash": "08793edf3877d64fa77d8ba2c66c636d9b21c407caef9e92c91eedeb18764e2d",
+      "source_version": "ba9d7ff9",
+      "content_hash": "f99893fb964e4b95d841223eeb091013212f001e4d9f91fb4946f66982f4432a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:45:26.984Z"
+      "persisted_at": "2026-12-03T04:44:29.949Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-learnings-core-invariants",
@@ -214682,8 +214682,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "9ab90a4d",
-      "content_hash": "2992014068c297ea69233584d4d737c7499e1386e5a6725c6dc982e29b569b2b",
+      "source_version": "28a6f5a5",
+      "content_hash": "9eb2e762a386d9e65fe53de88dd289f99df464261f1edf0ad40c8e9a34ad65bf",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214891,6 +214891,11 @@
           "number": 11859,
           "title": "update dependency semver to v3.1.3 [security]",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11912,
+          "title": "Revert \"bpf/tests: cleanup tc_redirect* test files\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214898,7 +214903,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T23:58:08.799Z",
+      "verified_at": "2026-12-03T04:44:28.160Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222067,8 +222072,8 @@
       "slug": "yvgude-lean-ctx",
       "platform": "github",
       "source_url": "https://github.com/yvgude/lean-ctx",
-      "source_version": "6bc61600",
-      "content_hash": "a8b65d72e31212ef6dd6583adbc5b83a4fe37812a5068f2d94197b76005f46af",
+      "source_version": "6be14ea4",
+      "content_hash": "53a09b881d9437f11b7c52669c2418a12491205822984965ff9d9e3d1648eee4",
       "dossier_path": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
       "promoted_rules": [
@@ -222108,7 +222113,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:28:35.883Z",
+      "verified_at": "2026-12-03T04:44:14.569Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222121,13 +222126,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UN2O-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LXVB-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "rqlite-rqlite-learnings",
+      "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7380db706a6445199b75e0a15cb062ef3a6f061d2e0d32439767b2c0f2b6043",
+      "content_hash": "c1f2fcc656da6ff09b69feab5ebccb5dcf3b0ec8ed995c1805ba1bee32687ee2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T20:27:26.163Z"
+      "persisted_at": "2026-12-03T04:44:33.339Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -222160,10 +222165,10 @@
       "relative_path": "08_VERIFICATION/yvgude-lean-ctx-verification-protocol-empirical-defect-shield-for-yvgude-lean-ct.md",
       "title": "Verification Protocol: Empirical Defect Shield for yvgude/lean-ctx",
       "repository": "yvgude/lean-ctx",
-      "source_version": "6bc61600",
-      "content_hash": "ce2e236cae2eb52cafb86243878944a3b5dd6c3ad621069b56660d20ad2f6eea",
+      "source_version": "6be14ea4",
+      "content_hash": "a64539a7ead6c5125645717218556043da195bd8724578fcb9a70b0515c989d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:28:37.002Z"
+      "persisted_at": "2026-12-03T04:44:15.743Z"
     },
     "learn-github-invertase-react-native-firebase": {
       "learning_id": "learn-github-invertase-react-native-firebase",
@@ -222664,9 +222669,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yvgude-lean-ctx-learnings",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c47aaba5ed9373c5b7394f2c86327f16f8d61bc1b6c27952643a825bf753a9c",
+      "content_hash": "697ba6d3b1a65a2ad5f8cff66b413f942dd95feb95c85a4d8c3c8018a0ffae82",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:28:48.226Z"
+      "persisted_at": "2026-12-03T04:44:33.785Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ricursiveai-ripple-65b-preview-learnings-core",
@@ -269557,14 +269562,19 @@
       "slug": "superhighfives-pika",
       "platform": "github",
       "source_url": "https://github.com/superhighfives/pika",
-      "source_version": "07698fa2",
-      "content_hash": "ca7f760915ce1aeda21a377f3e51e2877b3646d2f97af6ac31252575f56d08c3",
+      "source_version": "5fd0f680",
+      "content_hash": "fbce8d9401c6fc9b81b7f99cc388ece3e5d45b91f1110101f45f50052ff6f62d",
       "dossier_path": "07_PROJECT_LEARNING/superhighfives-pika-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/superhighfives-pika-learnings.md",
       "promoted_rules": [
         {
           "number": 8785,
           "title": "Bump version to 2.0.3 (build 114/115)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11911,
+          "title": "Bump version to 2.1.1 (build 119/120)",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -269573,7 +269583,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-16T20:11:10.434Z",
+      "verified_at": "2026-12-03T04:44:20.692Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269615,10 +269625,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-superhighfives-pika-design-intelligence-superhighfives-pika-core-invariants.md",
       "title": "Design Intelligence: superhighfives/pika Core Invariants",
       "repository": "superhighfives/pika",
-      "source_version": "07698fa2",
-      "content_hash": "a54c088a17ee04a2cf0e3eec374daede6997d40a4c918b9ff5d14f9e80d0c083",
+      "source_version": "5fd0f680",
+      "content_hash": "868d56316d266bda724b07faf884aadd8e883ef8d07985968795273a94ec4075",
       "domain_letter": "F",
-      "persisted_at": "2026-11-16T20:11:10.853Z"
+      "persisted_at": "2026-12-03T04:44:21.491Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-superhighfives-pika": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-superhighfives-pika",
@@ -269627,10 +269637,10 @@
       "relative_path": "08_VERIFICATION/superhighfives-pika-verification-protocol-empirical-defect-shield-for-superhighf.md",
       "title": "Verification Protocol: Empirical Defect Shield for superhighfives/pika",
       "repository": "superhighfives/pika",
-      "source_version": "07698fa2",
-      "content_hash": "4d66be74c11ac10026224cf9cc3dd3e430ea96cc2311d240a6afc88fe9ab040c",
+      "source_version": "5fd0f680",
+      "content_hash": "2ffa16eb7639d324acc09682b006157809a752c702de22d3a4a510d3ff3ca83f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T20:11:10.964Z"
+      "persisted_at": "2026-12-03T04:44:21.723Z"
     },
     "rule-8786": {
       "learning_id": "rule-8786",
@@ -269690,9 +269700,9 @@
       "title": "Design Intelligence: superhighfives-pika-learnings Core Invariants",
       "repository": "superhighfives-pika-learnings",
       "source_version": "HEAD",
-      "content_hash": "fd401bba2261c113dde7fcf9002da1bb84f00cf7ecf57c533c901f893dc41304",
+      "content_hash": "762096b68323490a19f104d05642a687595498bbcc2345886b367bfcec273a8f",
       "domain_letter": "F",
-      "persisted_at": "2026-11-16T20:11:48.296Z"
+      "persisted_at": "2026-12-03T04:44:38.493Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-superhighfives-pika-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-superhighfives-pika-learnings",
@@ -269702,9 +269712,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for superhighfives-pika-learnings",
       "repository": "superhighfives-pika-learnings",
       "source_version": "HEAD",
-      "content_hash": "da5542b04a629f01668048629851eb833afde631e543f4a3a5e6b0c63f00febf",
+      "content_hash": "9974396575f12be23efdf891f1fa7ce45ff881ba2abf593fcb65666520a7f57b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T20:11:48.420Z"
+      "persisted_at": "2026-12-03T04:44:38.730Z"
     },
     "candidate_directive-python-show-function-registration-progress-and-image-details": {
       "item_id": "candidate_directive-python-show-function-registration-progress-and-image-details",
@@ -270844,8 +270854,8 @@
       "slug": "axios-axios",
       "platform": "github",
       "source_url": "https://github.com/axios/axios",
-      "source_version": "71c87d50",
-      "content_hash": "ef13f5fc3db472ef9bcd879897ecd91f9370c42cba02377a601373b60ddf9650",
+      "source_version": "c3ce6ee3",
+      "content_hash": "98d3804e876d4f2878ab65578b3bc01690469a84036cf78ae2ea8b4904a3b841",
       "dossier_path": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/axios-axios-learnings.md",
       "promoted_rules": [
@@ -270868,6 +270878,11 @@
           "number": 11029,
           "title": "remove SAP from README sponsors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11910,
+          "title": "clarify timeout error codes by adapter",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270875,7 +270890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T04:03:32.707Z",
+      "verified_at": "2026-12-03T04:44:18.351Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270917,10 +270932,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "repository": "axios/axios",
-      "source_version": "71c87d50",
-      "content_hash": "026e3664ec2a721f11f3c335f708e50e86226a4b82cd6c4a01b617e2b8612613",
+      "source_version": "c3ce6ee3",
+      "content_hash": "6493aef173667bb4c003be72912a05717c76135ef10ae2cfc8a9a0f19aec9cf7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T04:03:33.743Z"
+      "persisted_at": "2026-12-03T04:44:19.201Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios",
@@ -270929,10 +270944,10 @@
       "relative_path": "08_VERIFICATION/axios-axios-verification-protocol-empirical-defect-shield-for-axios-axios.md",
       "title": "Verification Protocol: Empirical Defect Shield for axios/axios",
       "repository": "axios/axios",
-      "source_version": "71c87d50",
-      "content_hash": "805cd6fa74603abdaf3448c169baa5ef637cee218caed16582af1116a12dd5c2",
+      "source_version": "c3ce6ee3",
+      "content_hash": "53ac2abc40caad397b07ee43588cb9b9439c10f9527c80187d92f3650597b392",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T04:03:34.030Z"
+      "persisted_at": "2026-12-03T04:44:19.430Z"
     },
     "rule-8805": {
       "learning_id": "rule-8805",
@@ -270980,9 +270995,9 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3331e203e29c4a45205f29808f0857fb95dad2717f4ce58fa8981bdc9245808",
+      "content_hash": "78e89f73470067a0f87586cc5c3e2463ea95a82cae9d4f660f6cf8ba75ba2c79",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T04:03:44.132Z"
+      "persisted_at": "2026-12-03T04:44:36.732Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-axios-axios-learnings",
@@ -270992,9 +271007,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for axios-axios-learnings",
       "repository": "axios-axios-learnings",
       "source_version": "HEAD",
-      "content_hash": "aaddc22315a88608ad4e0bca751cf18b754fd65966d40d31f5f8550245eed95e",
+      "content_hash": "dc66279a15a5caa65d2b00e37655f92ff0c708eb088fc9b10018b10f6a9cb110",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T04:03:44.409Z"
+      "persisted_at": "2026-12-03T04:44:36.955Z"
     },
     "rule-8806": {
       "learning_id": "rule-8806",
@@ -336888,10 +336903,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "repository": "yvgude/lean-ctx",
-      "source_version": "6bc61600",
-      "content_hash": "0c78a9d68fdfb710362a0248e940beadad654de53229850290fd54af232c977a",
+      "source_version": "6be14ea4",
+      "content_hash": "5ebb8f500418701f12dbae2ad5ec9022731ca58483b19a262a32c2e69c959889",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:28:36.759Z"
+      "persisted_at": "2026-12-03T04:44:15.473Z"
     },
     "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0": {
       "item_id": "candidate_directive-release-prep-windows-and-linux-0-6-0-android-0-6-0",
@@ -336951,9 +336966,9 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "repository": "yvgude-lean-ctx-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf399949aa464686f49a52c690f8d21ee59f22a2feb86299e5a9e0a4fbd18cd4",
+      "content_hash": "e597e917558b734aca3116000d547071564004487f8b55a46ef6598802d27841",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:28:47.981Z"
+      "persisted_at": "2026-12-03T04:44:33.561Z"
     },
     "rule-10084": {
       "learning_id": "rule-10084",
@@ -407342,6 +407357,108 @@
       "content_hash": "76c6f649249e27645824e7a45a2fb32145420df57331c8ac9599cdf830d8f0f8",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T04:34:53.051Z"
+    },
+    "rule-11910": {
+      "learning_id": "rule-11910",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11910,
+      "title": "clarify timeout error codes by adapter",
+      "source_url": "https://github.com/axios/axios",
+      "source_version": "c3ce6ee3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T04:44:18.351Z"
+    },
+    "candidate_directive-clarify-timeout-error-codes-by-adapter": {
+      "item_id": "candidate_directive-clarify-timeout-error-codes-by-adapter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMR6-clarify-timeout-error-codes-by-adapter.md",
+      "title": "clarify timeout error codes by adapter",
+      "repository": "axios/axios",
+      "source_version": "c3ce6ee3",
+      "content_hash": "fae28093fb30b13ffcac82ede98bbf17b77e6a2df01bef063ca48d33713d4614",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T04:44:18.934Z"
+    },
+    "rule-11911": {
+      "learning_id": "rule-11911",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11911,
+      "title": "Bump version to 2.1.1 (build 119/120)",
+      "source_url": "https://github.com/superhighfives/pika",
+      "source_version": "5fd0f680",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T04:44:20.692Z"
+    },
+    "candidate_directive-bump-version-to-2-1-1-build-119-120": {
+      "item_id": "candidate_directive-bump-version-to-2-1-1-build-119-120",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1O7-bump-version-to-2-1-1-build-119-120.md",
+      "title": "Bump version to 2.1.1 (build 119/120)",
+      "repository": "superhighfives-pika-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b980e6f37fbcea3ae1260bd324a1167cbdffeedb2c3adcace9500b6278b90bfe",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-03T04:44:38.267Z"
+    },
+    "rule-11912": {
+      "learning_id": "rule-11912",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11912,
+      "title": "Revert \"bpf/tests: cleanup tc_redirect* test files\"",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "28a6f5a5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T04:44:28.160Z"
+    },
+    "candidate_directive-revert-bpf-tests-cleanup-tc_redirect-test-files": {
+      "item_id": "candidate_directive-revert-bpf-tests-cleanup-tc_redirect-test-files",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUBY-revert-bpf-tests-cleanup-tc_redirect-test-files.md",
+      "title": "Revert \"bpf/tests: cleanup tc_redirect* test files\"",
+      "repository": "cilium/cilium",
+      "source_version": "28a6f5a5",
+      "content_hash": "f915fca4b746059c8308e9588c794029055f559b7b91c93fa0d50e45a488246e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T04:44:28.751Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-queue-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-queue-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUWR-empirical-invariant-guard-in-queue-go.md",
+      "title": "Empirical Invariant Guard in queue.go",
+      "repository": "weaviate/weaviate",
+      "source_version": "ba9d7ff9",
+      "content_hash": "68f1a1d17ab1374504c7a52650a5b22e7be1cdbbb6952bee76ca6324c706238d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T04:44:29.503Z"
+    },
+    "candidate_directive-docs-clarify-timeout-error-codes-by-adapter": {
+      "item_id": "candidate_directive-docs-clarify-timeout-error-codes-by-adapter",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M0BD-docs-clarify-timeout-error-codes-by-adapter.md",
+      "title": "docs: clarify timeout error codes by adapter",
+      "repository": "axios-axios-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f237e1b101245bc8f2bc7629a7d1c97550ad961ae63523a1c2bc4b91e52fe50",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T04:44:36.509Z"
     }
   },
   "ai-builder-brain": {

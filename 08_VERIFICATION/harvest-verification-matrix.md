@@ -15547,3 +15547,8 @@
 | `CYCLE-20261203-WVRF` | `2026-12-03T04:25:04.203Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11908` | Yes (`6e18c7ea...`) |
 | `CYCLE-20261203-9889` | `2026-12-03T04:34:40.233Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11909` | Yes (`f4cb203e...`) |
 | `CYCLE-20261203-9DHJ` | `2026-12-03T04:34:47.047Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b0a7c05c...`) |
+| `CYCLE-20261203-LJM1` | `2026-12-03T04:44:14.857Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`53a09b88...`) |
+| `CYCLE-20261203-LMJ5` | `2026-12-03T04:44:18.641Z` | `axios/axios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11910` | Yes (`98d3804e...`) |
+| `CYCLE-20261203-LOBW` | `2026-12-03T04:44:20.972Z` | `superhighfives/pika` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11911` | Yes (`fbce8d94...`) |
+| `CYCLE-20261203-LU3R` | `2026-12-03T04:44:28.455Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11912` | Yes (`9eb2e762...`) |
+| `CYCLE-20261203-LUOO` | `2026-12-03T04:44:29.208Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11913` | Yes (`175c17e6...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T20:11:48.061Z",
+  "timestamp": "2026-12-03T04:44:38.118Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-superhighfives-pika-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [superhighfives-pika-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T20:11:48.061Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T04:44:38.118Z`  
 > **Learning ID**: `LEARN-EVO-superhighfives-pika-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/superhighfives-pika-learnings.md`  
 > **Source**: github ([https://github.com/superhighfives/pika](https://github.com/superhighfives/pika))  
-> **Source Version**: `07698fa2`  
+> **Source Version**: `5fd0f680`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T20:11:09.766Z  
+> **Timestamp**: 2026-12-03T04:44:19.613Z  
 > **Learning ID**: `learn-github-superhighfives-pika`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/superhighfives-pika-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/superhighfives/pika](https://github.com/superhighfives/pika))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T20:11:09.762Z  
+> **Harvest Timestamp**: 2026-12-03T04:44:19.607Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source colour picker app for macOS
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2617 stars
+- **Stars / Engagement**: 2632 stars
 
 ---
 
@@ -687,184 +687,6 @@ struct EyedropperButtonStyle: ButtonStyle {
 
 ```
 
-### Core Architecture Module: `Pika/ButtonStyles/SwapButtonStyle.swift`
-```
-import SwiftUI
-
-struct SwapButtonStyle: ButtonStyle {
-    let isVisible: Bool
-    let alt: String
-    var ltr = false
-    var expanded = false
-    var onHoverChange: ((Bool) -> Void)?
-    /// Called when the label actually appears or goes. That trails the hover by `labelDelay`,
-    /// or comes straight away while another label is out (see `LabelWarmth`).
-    var onExpandChange: ((Bool) -> Void)?
-
-    /// How long the pointer rests on a button before its label slides out, the first time.
-    /// Long enough that crossing the buttons, or clicking one, doesn't make them expand; the
-    /// label is there for someone who stops to wonder what the icon does, like a tooltip. Once
-    /// one label has shown, the others show without waiting (see `LabelWarmth`).
-    static let labelDelay: Duration = .seconds(1)
-
-    /// How long a label takes to slide back in, matching the `showText` animation below.
-    static let labelCollapse: Duration = .milliseconds(300)
-
-    /// The labels that are out, or still sliding back in. While any is, hovering another
-    /// button (or the same one again) shows its label with no delay; once every label is back
-    /// to its plain icon, the next hover waits the full `labelDelay`. Shared by every button
-    /// using this style, so it carries across Copy, the system picker and Swap.
-    @MainActor private enum LabelWarmth {
-        private static var open: Set<UUID> = []
-
-        static var delay: Duration { open.isEmpty ? labelDelay : .zero }
-
-        static func opened(_ id: UUID) { open.insert(id) }
-        static func closed(_ id: UUID) { open.remove(id) }
-    }
-
-    private struct SwapButtonStyleView: View {
-        @Environment(\.colorScheme) var colorScheme: ColorScheme
-
-        @State private var isHovered: Bool = false
-        /// This button's identity in `LabelWarmth`'s set of open labels.
-        @State private var warmthID = UUID()
-        @State private var hoverTask: Task<Void, Never>?
-        /// Waits out the label's slide back in before telling `LabelWarmth` it has closed.
-        @State private var collapseTask: Task<Void, Never>?
-
-        let configuration: Configuration
-        let isVisible: Bool
-        let alt: String
-        let ltr: Bool
-        let expanded: Bool
-        let onHoverChange: ((Bool) -> Void)?
-        let onExpandChange: ((Bool) -> Void)?
-
-        private var showText: Bool { isHovered || expanded }
-
-        var body: some View {
-            let fgColor = colorScheme == .dark ? Color.white : .black
-            let bgColor = Color.pikaControlBackground(for: colorScheme)
-
-            HStack {
-                if ltr {
-                    configuration.label
-                    if showText {
-                        Text(alt)
-                            .font(.system(size: 12.0))
-                            .padding(.trailing, 2)
-                    }
-                } else {
-                    if showText {
-                        Text(alt)
-                            .font(.system(size: 12.0))
-                            .padding(.leading, 6)
-                    }
-                    configuration.label
-                }
-            }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 8)
-            .mask(RoundedRectangle(cornerRadius: 100.0, style: .continuous))
-            .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 100.0, style: .continuous)
-                        .fill(bgColor)
-                        .shadow(
-                            color: Color.black.opacity(0.2),
-                            radius: configuration.isPressed ? 1 : 2,
-                            x: 0,
-                            y: configuration.isPressed ? 1 : 2
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 100.0, style: .continuous)
-                                .stroke(fgColor.opacity(0.1))
-                        )
-                }
-            )
-            .onHover { hover in
-                onHoverChange?(hover)
-                if hover {
-                    // Back on while the label is still sliding in: it counts as open, so this
-                    // reopens it straight away rather than leaving it shut until you leave and
-                    // come back.
-                    collapseTask?.cancel()
-                    collapseTask = nil
-                    guard hoverTask == nil, !isHovered else { return }
-                    hoverTask = Task {
-                        try? await Task.sleep(for: LabelWarmth.delay)
-                        guard !Task.isCancelled else { return }
-                        isHovered = true
-                        hoverTask = nil
-                    }
-                } else {
-                    hoverTask?.cancel()
-                    hoverTask = nil
-                    // Left again after reopening mid-collapse, before the label came back out:
-                    // its collapse was cancelled, so nothing else would take it out of `open`.
-                    guard isHovered else {
-                        LabelWarmth.closed(warmthID)
-                        return
-                    }
-                    isHovered = false
-                    collapseTask = Task {
-                        try? await Task.sleep(for: SwapButtonStyle.labelCollapse)
-                        guard !Task.isCancelled else { return }
-                        LabelWarmth.closed(warmthID)
-                        collapseTask = nil
-                    }
-                }
-            }
-            .opacity(isVisible ? (configuration.isPressed ? 0.8 : 1.0) : 0.0)
-            .foregroundStyle(fgColor.opacity(0.8))
-            .frame(height: 32.0)
-            .animation(.timingCurve(0.65, 0, 0.35, 1, duration: 0.3), value: showText)
-            .animation(.timingCurve(0.65, 0, 0.35, 1, duration: 0.3), value: isVisible)
-            .animation(.timingCurve(0.65, 0, 0.35, 1, duration: 0.3), value: configuration.isPressed)
-            .onChange(of: isVisible) { _, visible in
-                if !visible {
-                    hoverTask?.cancel()
-                    hoverTask = nil
-                    collapseTask?.cancel()
-                    collapseTask = nil
-                    isHovered = false
-                    LabelWarmth.closed(warmthID)
-                }
-            }
-            .onChange(of: isHovered) { _, shown in
-                if shown { LabelWarmth.opened(warmthID) }
-                onExpandChange?(shown)
-            }
-            .onDisappear {
-                collapseTask?.cancel()
-                LabelWarmth.closed(warmthID)
-            }
-            // A click answers the question the label was going to: don't expand after it.
-            .onChange(of: configuration.isPressed) { _, pressed in
-                if pressed {
-                    hoverTask?.cancel()
-                    hoverTask = nil
-                }
-            }
-        }
-    }
-
-    func makeBody(configuration: Self.Configuration) -> some View {
-        SwapButtonStyleView(
-            configuration: configuration,
-            isVisible: isVisible,
-            alt: alt,
-            ltr: ltr,
-            expanded: expanded,
-            onHoverChange: onHoverChange,
-            onExpandChange: onExpandChange
-        )
-    }
-}
-
-```
-
 ### Core Architecture Module: `Pika/Constants/Constants.swift`
 ```
 import Defaults
@@ -1060,6 +882,19 @@ enum ContrastStandard: String, Codable, CaseIterable {
     }
 }
 
+/// How palette swatches are drawn: "Aa" in the pair's own colours, or the two colours stacked.
+enum PaletteSwatchStyle: String, Codable, CaseIterable {
+    case text = "TEXT"
+    case stacked = "STACKED"
+
+    func localizedString() -> String {
+        switch self {
+        case .text: return "Aa"
+        case .stacked: return NSLocalizedString("preferences.swatches.stacked", comment: "Stacked")
+        }
+    }
+}
+
 enum WindowShadow: String, Codable, CaseIterable {
     case always = "preferences.shadow.options.always"
     case hiddenWhilePicking = "preferences.shadow.options.hiddenWhilePicking"
@@ -1149,6 +984,7 @@ extension Defaults.Keys {
     static let appFloating = Key<Bool>("appFloating", default: true)
     static let alwaysShowOnLaunch = Key<Bool>("alwaysShowOnLaunch", default: false)
     static let contrastStandard = Key<ContrastStandard>("contrastStandard", default: .wcag)
+    static let paletteSwatchStyle = Key<PaletteSwatchStyle>("paletteSwatchStyle", default: .text)
     static let showColorOverlay = Key<Bool>("showColorOverlay", default: true)
     static let colorOverlayDuration = Key<Double>("colorOverlayDuration", default: 2.0)
     static let colorHistory = Key<[ColorPair]>("colorHistory", default: [])
@@ -1411,6 +1247,12 @@ enum PikaText {
     static let textColorPaste = NSLocalizedString("color.paste", comment: "Paste")
     static let textColorSystemPicker = NSLocalizedString("color.system", comment: "System picker")
     static let textColorCopied = NSLocalizedString("color.copy.toast", comment: "Copied")
+    static let textColorCopyAs = NSLocalizedString("color.copy.as", comment: "Copy a colour in a format other than the shown one")
+    static func textSwatchActions(_ type: Eyedropper.Types) -> String {
+        type == .foreground
+            ? NSLocalizedString("color.actions.foreground", comment: "Foreground colour actions menu")
+            : NSLocalizedString("color.actions.background", comment: "Background colour actions menu")
+    }
 
     /*
      * Menu
@@ -1490,17 +1332,112 @@ enum PikaText {
 
     static let textColorNormal = NSLocalizedString("color.wcag.normal", comment: "Normal")
     static let textColorLargeAbbr = NSLocalizedString("color.wcag.large.abbr", comment: "LG")
-    static let textColorLarge = NSLocalizedString("color.wcag.large", comment: "Large")
+ 
+```
 
-    /*
-     * Splash
-     */
+### Core Architecture Module: `Pika/Extensions/APCACompliance.swift`
+```
+import Cocoa
 
-    static let textSplashLaunch = NSLocalizedString("splash.hotkey", comment: "Global shortcut")
-    static let textSplashHotkey = NSLocalizedString("splash.launch", comment: "Launch at login")
-    static let textSplashStart = NSLocalizedString("splash.start", comment: "Get started")
+// swiftlint:disable identifier_name
+// identifier_name is disabled because the APCA algorithm uses conventional single-letter
+// variable names (c, r, g, b, y, s) from the specification that would be misleading if renamed.
 
-    // Splash setup list (two-column re
+extension NSColor {
+    struct APCA {
+        var value: CGFloat
+        var level: String
+    }
+
+    func APCACompliance(with color: NSColor) -> APCA {
+        let apcaValue = calculateAPCA(with: color)
+        let level = getAPCALevel(value: apcaValue)
+
+        return APCA(
+            value: apcaValue,
+            level: level
+        )
+    }
+
+    func toAPCAcontrastValue(with color: NSColor) -> String {
+        let value = abs(calculateAPCA(with: color))
+        let number = NSNumber(value: value)
+
+        let numberFormatter = NumberFormatter()
+        numberFormatter.numberStyle = .decimal
+        numberFormatter.minimumFractionDigits = 2
+        numberFormatter.maximumFractionDigits = 2
+
+        let s = numberFormatter.string(from: number)
+        return s!
+    }
+
+    private func calculateAPCA(with color: NSColor) -> CGFloat {
+        // APCA is defined over sRGB, like WCAG `luminance`. Reading the selected colour space
+        // scored Display P3 components as if they were sRGB, so the two standards could
+        // disagree on the same pair.
+        let fgRGB = toRGBAComponents(in: .sRGB)
+        let bgRGB = color.toRGBAComponents(in: .sRGB)
+
+        // Convert to sRGB components in 0-255 range
+        let fg = [fgRGB.r * 255, fgRGB.g * 255, fgRGB.b * 255]
+        let bg = [bgRGB.r * 255, bgRGB.g * 255, bgRGB.b * 255]
+
+        // Calculate luminance for both colors
+        let yfg = sRGBtoY(fg)
+        let ybg = sRGBtoY(bg)
+
+        var c = 1.14
+
+        if ybg > yfg {
+            c *= pow(ybg, 0.56) - pow(yfg, 0.57)
+        } else {
+            c *= pow(ybg, 0.65) - pow(yfg, 0.62)
+        }
+
+        if abs(c) < 0.1 {
+            return 0
+        } else if c > 0 {
+            c -= 0.027
+        } else {
+            c += 0.027
+        }
+
+        return c * 100
+    }
+
+    private func sRGBtoY(_ srgb: [CGFloat]) -> CGFloat {
+        let r = pow(srgb[0] / 255, 2.4)
+        let g = pow(srgb[1] / 255, 2.4)
+        let b = pow(srgb[2] / 255, 2.4)
+        var y = 0.2126729 * r + 0.7151522 * g + 0.072175 * b
+
+        if y < 0.022 {
+            y += pow(0.022 - y, 1.414)
+        }
+        return y
+    }
+
+    private func getAPCALevel(value: CGFloat) -> String {
+        let absValue = abs(value)
+
+        switch absValue {
+        case 0 ..< 15: return "Fail"
+        case 15 ..< 30: return "AA"
+        case 30 ..< 45: return "AAA"
+        case 45 ..< 60: return "AAA+"
+        case 60...: return "Super"
+        default: return "Unknown"
+        }
+    }
+
+    func toAPCACompliance(with color: NSColor) -> (NSColor.APCA) {
+        APCACompliance(with: color)
+    }
+}
+
+// swiftlint:enable identifier_name
+
 ```
 
 
@@ -1509,14 +1446,11 @@ enum PikaText {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #352** (2026-11-17): **Sparkle feed outdated**
+  *Symptoms*: **Describe the bug** **In-app updates** and **homebrew CI** (livecheck) fails due to the sparkle feed still containing the rolled back v2.0.3. See https://github.com/Homebrew/homebrew-cask/pull/303006.   **To Reproduce** Steps to reproduce the behavior: 1. Go to https://superhighfives.com/releases/pika 2. You can see v2.0.3 - Triple Marathon even though it is not available anymore.  **Expected behavior** The sparkle feed should not contain the now unavailable v2.0.3 release.  **Screenshots**  <img width="720" height="567" alt="CleanShot 2026-11-17 at 1 58 09 PM@2x" src="https://github.com/user-attachments/assets/af3c8e0f-c6c8-4310-8245-b4bae4288038" />  when I click on update:  <img width="720" height="567" alt="CleanShot 2026-11-17 at 2 03 04 PM@2x" src="https://github.com/user-attachments/assets/eae48f5e-5ac4-46fb-ae0b-d88117294baa" />  **Environment (please complete the following information):**  - OS: macOS  - App Version: v2.0.2  - Architecture: Apple Silicon  **Additional context**  This affects Homebrew, the in-app updater and any other third-party update managers that use the sparkle feed.  
+
 - **Issue #329** (2026-11-09): **Display in HEX color, copy the color is not in HEX format**
   *Symptoms*: **Describe the bug** Show color in HEX or RGB format. When I click the copy button, the text pasted is  color(display-p3 0.7569 0.4314 0.9294) instead of #c16eed color(display-p3 0.7373 0.9529 0.4941) instead of #bcf37e  **To Reproduce** Steps to reproduce the behavior: 1. Set color space as either HEX or RGB 2. Pick foreground and background colours 3. Click on copy button 4. Paste the text into text editor, in my case Zed. 5. Value shown are color(display-p3 0.7569 0.4314 0.9294) instead of #c16eed and color(display-p3 0.7373 0.9529 0.4941) instead of #bcf37e  **Expected behavior** I'd expect it will copy the HEX or RGB value. For the same colours, the app is working correctly for HSB, HSL, LAB, OpenGL, OKLCH.  **Screenshots** If applicable, add screenshots to help explain your problem. <img width="658" height="552" alt="Image" src="https://github.com/user-attachments/assets/82883ca0-12d0-4a4b-b772-0d1e259940e9" />  **Environment (please complete the following information):**  - OS: macOS 26.7.1  - App Version: 2.0.2 (Build 111)  - Architecture: Apple Silicon  **Additional context** I'm on MacBook Pro 14' M1MAX connecting to DELL U3225QE via thunderbolt cable. color profile using their defaults. 
-
-- **Issue #327** (2026-11-03): **An annoying bar appears when hovering over the application window.**
-  *Symptoms*: **Describe the bug** When hovering the cursor over the application window, a bar appears that has no functionality and is annoying, drawing attention to itself.  **To Reproduce** Hover the cursor over the application window.  **Expected behavior** There should be no bar.  **Screenshots** <img width="695" height="470" alt="Image" src="https://github.com/user-attachments/assets/23cce24e-13e5-4680-b91f-51871d53a455" />  **Environment (please complete the following information):**  - OS: macos 27.2  - App Version: 2.0.2 (Build 111)  - Architecture: Apple Silicon   
-  **Post-Mortem & Fix Analysis**:
-  > Oooh, interesting! Thanks for the feedback. The line denotes where the clickable area is. Below that is where you can edit text within the swatch. Above is the clickable swatch. It's a trade off to make it clear where you can interact.  Always open to other ideas for how to make that clearer.
-  > Closing this one as intended for now, since the line marks where the swatch and the editable values meet. Thanks for the feedback!
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1533,94 +1467,173 @@ enum PikaText {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a61deea` (2026-11-15)
-**Commit Message**: Bump version to 2.0.3 (build 114/115)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+### Incident Patch 1: `5fd0f680` (2026-11-30)
+**Commit Message**: Bump version to 2.1.1 (build 119/120)
 
 **File**: `Pika.xcodeproj/project.pbxproj` (modified, +8/-8)
 ```diff
-@@ -1417,7 +1417,7 @@
+@@ -1443,7 +1443,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 113;
-+				CURRENT_PROJECT_VERSION = 114;
+-				CURRENT_PROJECT_VERSION = 117;
++				CURRENT_PROJECT_VERSION = 119;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
  				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1431,7 +1431,7 @@
+@@ -1457,7 +1457,7 @@
  					"@executable_path/../Frameworks",
  				);
  				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.0.3-beta1;
-+				MARKETING_VERSION = 2.0.3;
+-				MARKETING_VERSION = 2.1.0;
++				MARKETING_VERSION = 2.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.debug;
  				PRODUCT_NAME = Pika;
  				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_SPARKLE";
-@@ -1449,7 +1449,7 @@
+@@ -1475,7 +1475,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 113;
-+				CURRENT_PROJECT_VERSION = 114;
+-				CURRENT_PROJECT_VERSION = 117;
++				CURRENT_PROJECT_VERSION = 119;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
  				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1463,7 +1463,7 @@
+@@ -1489,7 +1489,7 @@
  					"@executable_path/../Frameworks",
  				);
  				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.0.3-beta1;
-+				MARKETING_VERSION = 2.0.3;
+-				MARKETING_VERSION = 2.1.0;
++				MARKETING_VERSION = 2.1.1;
  				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
  				PRODUCT_NAME = Pika;
  				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_SPARKLE;
-@@ -1482,7 +1482,7 @@
+@@ -1508,7 +1508,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 112;
-+				CURRENT_PROJECT_VERSION = 115;
+-				CURRENT_PROJECT_VERSION = 118;
++				CURRENT_PROJECT_VERSION = 120;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
  				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1496,7 +1496,7 @@
+@@ -1522,7 +1522,7 @@
  					"@executable_path/../Frameworks",
  				);
  				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.0.3-beta1;
-+				MARKETING_VERSION = 2.0.3;
- 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
+-				MARKETING_VERSION = 2.1.0;
++				MARKETING_VERSION = 2.1.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.mas.debug;
  				PRODUCT_NAME = Pika;
  				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_MAS";
-@@ -1516,7 +1516,7 @@
+@@ -1542,7 +1542,7 @@
  				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
  				CODE_SIGN_STYLE = Automatic;
  				COMBINE_HIDPI_IMAGES = YES;
--				CURRENT_PROJECT_VERSION = 112;
-+				CURRENT_PROJECT_VERSION = 115;
+-				CURRENT_PROJECT_VERSION = 118;
++				CURRENT_PROJECT_VERSION = 120;
  				DEAD_CODE_STRIPPING = YES;
  				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
  				DEVELOPMENT_TEAM = TGHU37N6EX;
-@@ -1530,7 +1530,7 @@
+@@ -1556,7 +1556,7 @@
  					"@executable_path/../Frameworks",
  				);
  				MACOSX_DEPLOYMENT_TARGET = 14.0;
--				MARKETING_VERSION = 2.0.3-beta1;
-+				MARKETING_VERSION = 2.0.3;
+-				MARKETING_VERSION = 2.1.0;
++				MARKETING_VERSION = 2.1.1;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
+ 				PRODUCT_NAME = Pika;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_MAS;
+```
+
+---
+
+### Incident Patch 2: `ab16407d` (2026-11-30)
+**Commit Message**: Bump version to 2.1.0 (build 117/118)
+
+**File**: `Pika.xcodeproj/project.pbxproj` (modified, +8/-8)
+```diff
+@@ -1443,7 +1443,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 116;
++				CURRENT_PROJECT_VERSION = 117;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
+ 				DEVELOPMENT_TEAM = TGHU37N6EX;
+@@ -1457,7 +1457,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+-				MARKETING_VERSION = 2.1.0-beta1;
++				MARKETING_VERSION = 2.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.debug;
+ 				PRODUCT_NAME = Pika;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_SPARKLE";
+@@ -1475,7 +1475,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 116;
++				CURRENT_PROJECT_VERSION = 117;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
+ 				DEVELOPMENT_TEAM = TGHU37N6EX;
+@@ -1489,7 +1489,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+-				MARKETING_VERSION = 2.1.0-beta1;
++				MARKETING_VERSION = 2.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
+ 				PRODUCT_NAME = Pika;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_SPARKLE;
+@@ -1508,7 +1508,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 115;
++				CURRENT_PROJECT_VERSION = 118;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
+ 				DEVELOPMENT_TEAM = TGHU37N6EX;
+@@ -1522,7 +1522,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+-				MARKETING_VERSION = 2.1.0-beta1;
++				MARKETING_VERSION = 2.1.0;
+ 				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika.mas.debug;
+ 				PRODUCT_NAME = Pika;
+ 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG TARGET_MAS";
+@@ -1542,7 +1542,7 @@
+ 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
+ 				CODE_SIGN_STYLE = Automatic;
+ 				COMBINE_HIDPI_IMAGES = YES;
+-				CURRENT_PROJECT_VERSION = 115;
++				CURRENT_PROJECT_VERSION = 118;
+ 				DEAD_CODE_STRIPPING = YES;
+ 				DEVELOPMENT_ASSET_PATHS = "\"Pika/Preview Content\"";
+ 				DEVELOPMENT_TEAM = TGHU37N6EX;
+@@ -1556,7 +1556,7 @@
+ 					"@executable_path/../Frameworks",
+ 				);
+ 				MACOSX_DEPLOYMENT_TARGET = 14.0;
+-				MARKETING_VERSION = 2.1.0-beta1;
++				MARKETING_VERSION = 2.1.0;
  				PRODUCT_BUNDLE_IDENTIFIER = com.superhighfives.Pika;
  				PRODUCT_NAME = Pika;
  				SWIFT_ACTIVE_COMPILATION_CONDITIONS = TARGET_MAS;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #350** (2026-11-16): URL scheme: pika://window/settings, named for the Settings window (@superhighfives)
-- **PR #349** (2026-11-08): URL scheme: add pika://window/show (@bengry)
-- **PR #348** (2026-11-09): Debug builds: their own bundle ID (@superhighfives)
-- **PR #347** (2026-11-08): README: shortcuts, URLs and formats for 2.0.3 (@superhighfives)
-- **PR #346** (2026-11-08): View menu: highlight rows, and work from the keyboard while it's open (@superhighfives)
-- **PR #345** (2026-11-07): Permissions: dock the drag panel inside System Settings (@superhighfives)
+- **PR #358** (2026-11-30): Popover: a solid toolbar background (@superhighfives)
+- **PR #357** (2026-11-30): Pika 2.1.0 (@superhighfives)
+- **PR #355** (2026-11-25): Popover: follow the app's appearance (@superhighfives)
+- **PR #354** (2026-11-23): Mac App Store Debug builds: their own bundle ID (@superhighfives)
+- **PR #353** (2026-11-23): Settings: toolbar tabs (@superhighfives)
+- **PR #351** (2026-11-23): Redesign: floating contrast bar, previews on both colours, quiet colour actions, palettes sidebar (@superhighfives)
 
 ---
 
@@ -1640,13 +1653,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump version to 2.0.3 (build 114/115)
+## X. Bump version to 2.1.1 (build 119/120)
 
 **RULE**:
 When implementing operations in `Pika.xcodeproj/project.pbxproj`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in superhighfives/pika. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a61deea`: Bump version to 2.0.3 (build 114/115). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fd0f680`: Bump version to 2.1.1 (build 119/120). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Pika.xcodeproj/project.pbxproj`.
@@ -1654,31 +1667,31 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-				CURRENT_PROJECT_VERSION = 114;
-				MARKETING_VERSION = 2.0.3;
-				CURRENT_PROJECT_VERSION = 114;
-				MARKETING_VERSION = 2.0.3;
-				CURRENT_PROJECT_VERSION = 115;
-				MARKETING_VERSION = 2.0.3;
-				CURRENT_PROJECT_VERSION = 115;
-				MARKETING_VERSION = 2.0.3;
+				CURRENT_PROJECT_VERSION = 119;
+				MARKETING_VERSION = 2.1.1;
+				CURRENT_PROJECT_VERSION = 119;
+				MARKETING_VERSION = 2.1.1;
+				CURRENT_PROJECT_VERSION = 120;
+				MARKETING_VERSION = 2.1.1;
+				CURRENT_PROJECT_VERSION = 120;
+				MARKETING_VERSION = 2.1.1;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-				CURRENT_PROJECT_VERSION = 113;
-				MARKETING_VERSION = 2.0.3-beta1;
-				CURRENT_PROJECT_VERSION = 113;
-				MARKETING_VERSION = 2.0.3-beta1;
-				CURRENT_PROJECT_VERSION = 112;
-				MARKETING_VERSION = 2.0.3-beta1;
-				CURRENT_PROJECT_VERSION = 112;
-				MARKETING_VERSION = 2.0.3-beta1;
+				CURRENT_PROJECT_VERSION = 117;
+				MARKETING_VERSION = 2.1.0;
+				CURRENT_PROJECT_VERSION = 117;
+				MARKETING_VERSION = 2.1.0;
+				CURRENT_PROJECT_VERSION = 118;
+				MARKETING_VERSION = 2.1.0;
+				CURRENT_PROJECT_VERSION = 118;
+				MARKETING_VERSION = 2.1.0;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a61deea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fd0f680` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

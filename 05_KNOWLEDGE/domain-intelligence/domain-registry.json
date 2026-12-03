@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T04:34:54.362Z",
+  "last_updated": "2026-12-03T04:44:38.493Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -8944,8 +8944,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "53fa82ac542f4a4d5465c3fa13f3e1dc8cc6d835ed36f3a09684b7cca11a583d",
-      "created_at": "2026-12-02T23:58:09.575Z"
+      "content_hash": "432261cd6864e2f4bb0cb06accbea8f670432a0b779372426be053ee3d3eabaf",
+      "created_at": "2026-12-03T04:44:29.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10735,8 +10735,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "e52504dd01fd72e5099e270c84828a0c26b50f07c3a3042b128846cb1bdcdbfb",
-      "created_at": "2026-12-02T07:45:26.768Z"
+      "content_hash": "c63070589b7b46d200a1d1e3dcf322c18f98ee03f194cccfa5ad8f757a4b76ea",
+      "created_at": "2026-12-03T04:44:29.729Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -25666,8 +25666,8 @@
       "title": "Design Intelligence: superhighfives/pika Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-superhighfives-pika-design-intelligence-superhighfives-pika-core-invariants.md",
       "repository": "superhighfives/pika",
-      "content_hash": "a54c088a17ee04a2cf0e3eec374daede6997d40a4c918b9ff5d14f9e80d0c083",
-      "created_at": "2026-11-16T20:11:10.853Z"
+      "content_hash": "868d56316d266bda724b07faf884aadd8e883ef8d07985968795273a94ec4075",
+      "created_at": "2026-12-03T04:44:21.491Z"
     },
     "DOM-H-2A843A13": {
       "record_id": "DOM-H-2A843A13",
@@ -25726,8 +25726,8 @@
       "title": "Design Intelligence: superhighfives-pika-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-superhighfives-pika-learnings-design-intelligence-superhighfives-pika-learnings-.md",
       "repository": "superhighfives-pika-learnings",
-      "content_hash": "fd401bba2261c113dde7fcf9002da1bb84f00cf7ecf57c533c901f893dc41304",
-      "created_at": "2026-11-16T20:11:48.296Z"
+      "content_hash": "762096b68323490a19f104d05642a687595498bbcc2345886b367bfcec273a8f",
+      "created_at": "2026-12-03T04:44:38.493Z"
     },
     "domain_intelligence-design-intelligence-sharkdp-bat-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-sharkdp-bat-core-invariants",
@@ -25915,8 +25915,8 @@
       "title": "Technical Construction Intelligence: axios/axios Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-technical-construction-intelligence-axios-axios-core-invariants.md",
       "repository": "axios/axios",
-      "content_hash": "026e3664ec2a721f11f3c335f708e50e86226a4b82cd6c4a01b617e2b8612613",
-      "created_at": "2026-11-28T04:03:33.743Z"
+      "content_hash": "6493aef173667bb4c003be72912a05717c76135ef10ae2cfc8a9a0f19aec9cf7",
+      "created_at": "2026-12-03T04:44:19.201Z"
     },
     "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-axios-axios-learnings-core-invariants",
@@ -25924,8 +25924,8 @@
       "title": "Technical Construction Intelligence: axios-axios-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-axios-axios-learnings-technical-construction-intelligence-axios-axios-learnings-.md",
       "repository": "axios-axios-learnings",
-      "content_hash": "e3331e203e29c4a45205f29808f0857fb95dad2717f4ce58fa8981bdc9245808",
-      "created_at": "2026-11-28T04:03:44.132Z"
+      "content_hash": "78e89f73470067a0f87586cc5c3e2463ea95a82cae9d4f660f6cf8ba75ba2c79",
+      "created_at": "2026-12-03T04:44:36.732Z"
     },
     "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-fallow-rs-fallow-core-invariants",
@@ -41631,8 +41631,8 @@
       "title": "Technical Construction Intelligence: yvgude/lean-ctx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-technical-construction-intelligence-yvgude-lean-ctx-core-invaria.md",
       "repository": "yvgude/lean-ctx",
-      "content_hash": "0c78a9d68fdfb710362a0248e940beadad654de53229850290fd54af232c977a",
-      "created_at": "2026-12-02T02:28:36.759Z"
+      "content_hash": "5ebb8f500418701f12dbae2ad5ec9022731ca58483b19a262a32c2e69c959889",
+      "created_at": "2026-12-03T04:44:15.473Z"
     },
     "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yvgude-lean-ctx-learnings-core-invariants",
@@ -41640,8 +41640,8 @@
       "title": "Technical Construction Intelligence: yvgude-lean-ctx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yvgude-lean-ctx-learnings-technical-construction-intelligence-yvgude-lean-ctx-le.md",
       "repository": "yvgude-lean-ctx-learnings",
-      "content_hash": "cf399949aa464686f49a52c690f8d21ee59f22a2feb86299e5a9e0a4fbd18cd4",
-      "created_at": "2026-12-02T02:28:47.981Z"
+      "content_hash": "e597e917558b734aca3116000d547071564004487f8b55a46ef6598802d27841",
+      "created_at": "2026-12-03T04:44:33.561Z"
     },
     "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prometheus-prometheus-core-invariants",

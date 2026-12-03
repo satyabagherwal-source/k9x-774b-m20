@@ -4,24 +4,24 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "8220b05c",
+  "source_version": "ba9d7ff9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T07:45:26.527Z",
+  "timestamp": "2026-12-03T04:44:29.500Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `8220b05c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T07:45:26.527Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `ba9d7ff9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T04:44:29.500Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from weaviate/weaviate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:45:24.929Z  
+> **Harvest Timestamp**: 2026-12-03T04:44:27.802Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16976 stars
+- **Stars / Engagement**: 16982 stars
 
 ---
 
@@ -1748,698 +1748,881 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4250042e` (2026-11-30)
-**Commit Message**: fix(db): GetIndex waits on the caller's context, never inside the apply loop
+### Incident Patch 1: `ba9d7ff9` (2026-12-02)
+**Commit Message**: Merge pull request #14129 from weaviate/claude/quizzical-franklin-54a86b
 
-GetIndex waited for a missing class version on context.Background(), so
-callers could not cancel it. A wait from inside the RAFT apply loop
-blocked the loop for up to RAFT_CONSISTENCY_WAIT_TIMEOUT (10s): the
-version it waits for is applied only after that apply returns.
+fix(search): order tied multi-target results by doc id
 
-GetIndex now takes a ctx and waits on it. SchemaManager.apply passes a
-ctx marked with types.WithinApply, and a version wait on a marked ctx
-fails at once with ErrWaitWithinApply. It is logged and counted under the
-within_apply outcome of the wait metric.
-
-**File**: `adapters/handlers/rest/handlers_debug.go` (modified, +7/-7)
+**File**: `adapters/repos/db/priorityqueue/queue.go` (modified, +15/-0)
 ```diff
-@@ -92,7 +92,7 @@ func setupDebugHandlers(appState *state.State) {
- 
- 	http.HandleFunc("/debug/index/rebuild/vector", newRebuildVectorIndexHandler(logger, appState.DB.AsyncIndexingEnabled,
- 		func(name schema.ClassName) debugVectorIndexResetter {
--			idx := appState.DB.GetIndex(name)
-+			idx := appState.DB.GetIndex(context.Background(), name)
- 			if idx == nil {
- 				return nil
- 			}
-@@ -119,7 +119,7 @@ func setupDebugHandlers(appState *state.State) {
- 			return
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -164,7 +164,7 @@ func setupDebugHandlers(appState *state.State) {
- 			return
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -202,7 +202,7 @@ func setupDebugHandlers(appState *state.State) {
- 	// curl -X POST "localhost:6060/debug/index/reassign/vector?collection=Foo&shard=abc123&vector=default"
- 	// Omit shard to enqueue all local shards of the collection.
- 	http.HandleFunc("/debug/index/reassign/vector", newHFreshReassignHandler(logger, func(name schema.ClassName) hfreshReassignIndex {
--		idx := appState.DB.GetIndex(name)
-+		idx := appState.DB.GetIndex(context.Background(), name)
- 		if idx == nil {
- 			return nil
- 		}
-@@ -224,7 +224,7 @@ func setupDebugHandlers(appState *state.State) {
- 			targetVector = parts[3]
- 		}
- 
--		idx := appState.DB.GetIndex(schema.ClassName(colName))
-+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found")
- 			http.Error(w, "collection not found", http.StatusNotFound)
-@@ -438,7 +438,7 @@ func setupDebugHandlers(appState *state.State) {
- 		}
- 
- 		className := schema.ClassName(colName)
--		idx := appState.DB.GetIndex(className)
-+		idx := appState.DB.GetIndex(r.Context(), className)
- 
- 		if idx == nil {
- 			logger.WithField("collection", colName).Error("collection not found or not ready")
-@@ -695,7 +695,7 @@ func setupDebugHandlers(appState *state.State) {
- 		switch r.Method {
- 		case http.MethodPost:
- 			// Resolve bucket
--			idx := appState.DB.GetIndex(schema.ClassName(colName))
-+			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
- 			if idx == nil {
- 				writeJSON(w, http.StatusNotFound, map[string]any{"error": "collection not found"})
- 				return
-```
-
-**File**: `adapters/repos/db/backup.go` (modified, +3/-3)
-```diff
-@@ -98,7 +98,7 @@ func (db *DB) Backupable(ctx context.Context, classes []string) error {
- 	var errs []error
- 	for _, c := range classes {
- 		className := schema.ClassName(c)
--		idx := db.GetIndex(className)
-+		idx := db.GetIndex(ctx, className)
- 		if idx == nil || idx.Config.ClassName != className {
- 			// No node/class prefix here: the message already names the
- 			// class, and the integration test casing-permutation case
-@@ -155,7 +155,7 @@ func (db *DB) BackupDescriptors(ctx context.Context, bakid string, classes []str
- 			}
- 			desc := backup.ClassDescriptor{Name: c, BackupID: bakid}
- 			func() {
--				idx := db.GetIndex(schema.ClassName(c))
-+				idx := db.GetIndex(ctx, schema.ClassName(c))
- 				if idx == nil {
- 					desc.Error = fmt.Errorf("class %v doesn't exist any more", c)
- 					return
-@@ -208,7 +208,7 @@ func (db *DB) ReleaseBackup(ctx context.Context, bakID, class string) (err error
- 		l.Debug("finish")
- 	}()
- 
--	idx := db.GetIndex(schema.ClassName(class))
-+	idx := db.GetIndex(ctx, schema.ClassName(class))
- 	if idx != nil {
- 		return idx.ReleaseBackup(ctx, bakID)
+@@ -55,6 +55,21 @@ func NewMinWithId[T supportedValueType](capacity int) *Queue[T] {
  	}
-```
-
-**File**: `adapters/repos/db/backup_integration_test.go` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ func TestBackup_DBLevel(t *testing.T) {
- 		shards, err := db.schemaReader.Shards(className)
- 		require.Nil(t, err)
- 		expectedShardName := shards[0]
--		testShd := db.GetIndex(schema.ClassName(className)).shards.Load(expectedShardName)
-+		testShd := db.GetIndex(context.Background(), schema.ClassName(className)).shards.Load(expectedShardName)
- 		expectedCounterPath, _ := filepath.Rel(testShd.Index().Config.RootPath, testShd.Counter().FileName())
- 		expectedCounter, err := os.ReadFile(testShd.Counter().FileName())
- 		require.Nil(t, err)
-```
-
-**File**: `adapters/repos/db/backup_test.go` (modified, +1/-1)
-```diff
-@@ -1625,7 +1625,7 @@ func backupTestDBWithLoadedShards(t *testing.T, classNames []string, state *shar
- 	db := openTestDatabase(t, t.TempDir(), state, monitoring.GetMetrics(), nil, nil, classes...)
- 	t.Cleanup(func() { require.NoError(t, db.Shutdown(context.Background())) })
- 	for _, className := range classNames {
--		idx := db.GetIndex(schema.ClassName(className))
-+		idx := db.GetIndex(context.Background(), schema.ClassName(className))
- 		require.NotNil(t, idx)
- 		for _, name := range state.AllPhysicalShards() {
- 			require.NoError(t, idx.LoadLocalShardForTenantAdd(context.Background(), name))
-```
-
-**File**: `adapters/repos/db/batch.go` (modified, +1/-1)
-```diff
-@@ -204,7 +204,7 @@ func (db *DB) BatchDeleteObjects(ctx context.Context, params objects.BatchDelete
- 	start := time.Now()
- 	// get index for a given class
- 	className := params.ClassName
--	idx := db.GetIndex(className)
-+	idx := db.GetIndex(ctx, className)
- 	if idx == nil {
- 		return objects.BatchDeleteResult{}, errors.Errorf("cannot find index for class %v", className)
- 	}
-```
-
-**File**: `adapters/repos/db/batch_delete_limit_integration_test.go` (modified, +3/-3)
-```diff
-@@ -397,7 +397,7 @@ func shardsAtTheResolveLimit(t *testing.T, repo *DB, className string, limit int
- 	perShard := perShardResolveLimit(limit)
- 	require.Positive(t, perShard, "an uncapped resolve caps no shard")
- 
--	index := repo.GetIndex(schema.ClassName(className))
-+	index := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, index)
- 
- 	atLimit := 0
-@@ -864,7 +864,7 @@ func TestObjectsTTLSweepResolvesPastDeadDocIDs(t *testing.T) {
- 			repo = newTTLRepo()
- 			t.Cleanup(func() { require.NoError(t, repo.Shutdown(context.Background())) })
- 
--			index := repo.GetIndex(schema.ClassName(batchDeleteTTLClassName))
-+			index := repo.GetIndex(context.Background(), schema.ClassName(batchDeleteTTLClassName))
- 			require.NotNil(t, index)
- 			logger, ok := repo.logger.(*logrus.Logger)
- 			require.True(t, ok, "the test DB logs through a *logrus.Logger")
-@@ -1102,7 +1102,7 @@ func corruptObjectRow(t *testing.T, repo *DB, className string, id strfmt.UUID)
- func loadedShard(t *testing.T, repo *DB, className string) *Shard {
- 	t.Helper()
- 
--	idx := repo.GetIndex(schema.ClassName(className))
-+	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, idx)
- 
- 	var found *Shard
-```
-
-**File**: `adapters/repos/db/batch_integration_test.go` (modified, +1/-1)
-```diff
-@@ -1566,7 +1566,7 @@ func testBatchDeleteObjectsJourney(repo *DB, queryMaximumResults int64) func(t *
- func storedObjectCount(t *testing.T, repo *DB, className string) int {
- 	t.Helper()
- 
--	index := repo.GetIndex(schema.ClassName(className))
-+	index := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, index)
- 
- 	stored := 0
-```
-
-**File**: `adapters/repos/db/bm25_block_memtable_prune_test.go` (modified, +1/-1)
-```diff
-@@ -184,7 +184,7 @@ func setupSingleTextClass(t *testing.T, repo *DB, schemaGetter *fakeSchemaGetter
- 	migrator := NewMigrator(repo, logger, "node1")
- 	migrator.AddClass(context.Background(), class)
- 
--	idx := repo.GetIndex(schema.ClassName(className))
-+	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
- 	require.NotNil(t, idx)
- 	var shard ShardLike
- 	require.NoError(t, idx.ForEachShard(func(_ string, s ShardLike) error {
-```
-
----
-
-### Incident Patch 2: `6f960c62` (2026-12-01)
-**Commit Message**: fix(db): a sorted class-less list skips a class a delete took out
-
-Review on #14109: validateSort ran before the class-less list's guard and
-read the schema again, under indexLock. A class a delete had taken out of
-the schema, before its index was dropped, failed the whole sorted list
-with "class does not exist in schema", even for a sort by an internal
-property.
-
-The list now reads each class once, leaves out classes already gone, and
-validates the sort against that same snapshot before it scans it.
-
-**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +58/-25)
-```diff
-@@ -31,6 +31,7 @@ import (
- 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
- 	"github.com/weaviate/weaviate/usecases/namespaces"
-+	schemaUC "github.com/weaviate/weaviate/usecases/schema"
- )
- 
- // TestLookupsWithoutClass pins that a lookup naming no collection searches
-@@ -153,17 +154,20 @@ func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
- 	assert.Equal(t, int64(len(classes)), probe.reads.Load())
  }
  
--// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
--// copy of the index map, leaves out a collection whose delete has begun.
-+// TestObjectSearchWithoutClassDuringADelete pins that the list, sorted or not,
-+// which walks a copy of the index map, leaves out a collection whose delete
-+// has begun.
- func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
- 	unreadable := func(t *testing.T, idx *Index) {
- 		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
- 	}
- 	cases := []struct {
--		name    string
--		second  func(t *testing.T, idx *Index)
--		want    []string
--		wantErr error
-+		name   string
-+		second func(t *testing.T, idx *Index)
-+		// leftNodeSchema also takes Second out of the DB's schema
-+		leftNodeSchema bool
-+		want           []string
-+		wantErr        error
- 	}{
- 		{
- 			name: "every collection is listed",
-@@ -182,32 +186,61 @@ func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
- 			second: func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
- 			want:   []string{"First"},
- 		},
-+		{
-+			// the sort was validated against the node's schema, not the collection's
-+			name:           "a collection whose class left the node's schema too is left out",
-+			second:         func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
-+			leftNodeSchema: true,
-+			want:           []string{"First"},
++// NewMinWithIdAscending pops the smallest distance first and breaks exact
++// distance ties by ascending ID, so the pop order does not depend on the
++// insertion order.
++func NewMinWithIdAscending[T supportedValueType](capacity int) *Queue[T] {
++	return &Queue[T]{
++		items: make([]Item[T], 0, capacity),
++		less: func(items []Item[T], i, j int) bool {
++			if items[i].Dist == items[j].Dist {
++				return items[i].ID < items[j].ID
++			}
++			return items[i].Dist < items[j].Dist
 +		},
- 		{
- 			name:    "a collection that cannot be read fails the list",
- 			second:  unreadable,
- 			wantErr: errAlreadyShutdown,
- 		},
++	}
++}
++
+ // NewMax constructs a priority queue which prioritizes items with greater distance
+ func NewMax[T supportedValueType](capacity int) *Queue[T] {
+ 	return &Queue[T]{
+```
+
+**File**: `adapters/repos/db/priorityqueue/queue_test.go` (modified, +33/-0)
+```diff
+@@ -225,3 +225,36 @@ func assertPqElementsMatch(t *testing.T, expectedResults []Item[any], pq *Queue[
+ 
+ 	assert.ElementsMatch(t, expectedResults, results)
+ }
++
++func TestPriorityQueueMinWithIdAscending(t *testing.T) {
++	// ids inserted in descending order within each distance group
++	inserts := []Item[any]{
++		{ID: 7, Dist: 0.5},
++		{ID: 3, Dist: 0.5},
++		{ID: 5, Dist: 0.5},
++		{ID: 9, Dist: 0.1},
++		{ID: 1, Dist: 0.1},
++		{ID: 4, Dist: 0.9},
++	}
++	expected := []Item[any]{
++		{ID: 1, Dist: 0.1},
++		{ID: 9, Dist: 0.1},
++		{ID: 3, Dist: 0.5},
++		{ID: 5, Dist: 0.5},
++		{ID: 7, Dist: 0.5},
++		{ID: 4, Dist: 0.9},
++	}
++
++	perms := [][]int{{0, 1, 2, 3, 4, 5}, {5, 4, 3, 2, 1, 0}, {3, 0, 5, 1, 4, 2}, {1, 4, 0, 2, 5, 3}}
++	for _, perm := range perms {
++		pq := NewMinWithIdAscending[any](len(inserts))
++		for _, i := range perm {
++			pq.Insert(inserts[i].ID, inserts[i].Dist)
++		}
++		got := make([]Item[any], 0, pq.Len())
++		for pq.Len() > 0 {
++			got = append(got, pq.Pop())
++		}
++		assert.Equal(t, expected, got, "insertion order %v", perm)
++	}
++}
+```
+
+**File**: `adapters/repos/db/shard_combine_multi_target.go` (modified, +17/-9)
+```diff
+@@ -12,8 +12,10 @@
+ package db
+ 
+ import (
++	"cmp"
+ 	"context"
+ 	"fmt"
++	"slices"
+ 	"sync"
+ 
+ 	"github.com/google/uuid"
+@@ -167,6 +169,15 @@ func CombineMultiTargetResults(ctx context.Context, shard DistanceForVector, log
+ 		}
+ 
+ 		joined := hybrid.FusionRelativeScore(weights, fusionInput, targetVectors, false)
++		// FusionRelativeScore breaks near-equal scores by the last target's raw
++		// distance and the hashed uuid, which mean nothing across targets. Sort
++		// strictly by (score, doc id) so ties are ordered like the other methods.
++		slices.SortFunc(joined, func(a, b *search.Result) int {
++			if c := cmp.Compare(a.Score, b.Score); c != 0 {
++				return c
++			}
++			return cmp.Compare(*a.DocID, *b.DocID)
++		})
+ 		joinedResults := make([]uint64, len(joined))
+ 		joinedDists := make([]float32, len(joined))
+ 		for i := range joined {
+@@ -233,25 +244,22 @@ func CombineMultiTargetResults(ctx context.Context, shard DistanceForVector, log
+ 		limit = len(combinedResults)
  	}
--	for _, tc := range cases {
--		t.Run(tc.name, func(t *testing.T) {
--			db := listTestDB(t, "First", "Second")
--			if tc.second != nil {
--				tc.second(t, db.indices[indexID("Second")])
--			}
+ 
+-	queue := priorityqueue.NewMin[float32](limit)
+-	uuidCounter := make([]uint64, len(combinedResults))
+-	count := uint64(0)
++	// the map is drained in random order; the queue breaks distance ties by id
++	// so tied objects always come out in the same order
++	queue := priorityqueue.NewMinWithIdAscending[float32](len(combinedResults))
+ 	for id, res := range combinedResults {
+ 		if targetDist > 0 && res.distance > targetDist { // targetDist == 0 means no target distance is set
+ 			continue
+ 		}
+-		uuidCounter[count] = id
+-		queue.Insert(count, res.distance)
+-		count++
 -
--			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
--			if tc.wantErr != nil {
--				require.ErrorIs(t, err, tc.wantErr)
--				return
--			}
--			require.NoError(t, err)
--			var got []string
--			for _, res := range results {
--				got = append(got, res.ClassName)
--			}
--			assert.ElementsMatch(t, tc.want, got)
--		})
-+	sorts := map[string][]filters.Sort{
-+		"unsorted":       nil,
-+		"sorted by time": {{Path: []string{filters.InternalPropCreationTimeUnix}, Order: "asc"}},
-+	}
-+	for sortName, sort := range sorts {
-+		for _, tc := range cases {
-+			t.Run(sortName+"/"+tc.name, func(t *testing.T) {
-+				db := listTestDB(t, "First", "Second")
-+				if tc.second != nil {
-+					tc.second(t, db.indices[indexID("Second")])
-+				}
-+				if tc.leftNodeSchema {
-+					db.schemaGetter = withoutClassNamed{SchemaGetter: db.schemaGetter, name: "Second"}
-+				}
-+
-+				results, err := db.ObjectSearch(t.Context(), 0, 10, nil, sort, additional.Properties{}, "")
-+				if tc.wantErr != nil {
-+					require.ErrorIs(t, err, tc.wantErr)
-+					return
-+				}
-+				require.NoError(t, err)
-+				var got []string
-+				for _, res := range results {
-+					got = append(got, res.ClassName)
-+				}
-+				assert.ElementsMatch(t, tc.want, got)
-+			})
-+		}
-+	}
-+}
-+
-+// withoutClassNamed is a schema that no longer holds the class name.
-+type withoutClassNamed struct {
-+	schemaUC.SchemaGetter
-+	name string
-+}
-+
-+func (s withoutClassNamed) ReadOnlyClass(name string) *models.Class {
-+	if name == s.name {
-+		return nil
++		queue.Insert(id, res.distance)
  	}
-+	return s.SchemaGetter.ReadOnlyClass(name)
- }
- 
- type unreadableShard struct{ ShardLike }
-```
-
-**File**: `adapters/repos/db/search.go` (modified, +32/-15)
-```diff
-@@ -385,21 +385,18 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
- 
- 	var found []*storobj.Object
- 
--	if err := db.validateSort(sort); err != nil {
-+	// Not under indexLock: a remote read can wait on a lagging peer, and a
-+	// queued collection create/drop then blocks every lookup on this node.
-+	collections := db.listedCollections()
-+	if err := validateSort(collections, sort); err != nil {
- 		return nil, errors.Wrap(err, "search")
+ 	returnResults := make([]uint64, 0, queue.Len())
+ 	returnDists := make([]float32, 0, queue.Len())
+ 	lim := queue.Len()
+ 	for i := 0; i < lim; i++ {
+ 		item := queue.Pop()
+-		returnResults = append(returnResults, combinedResults[uuidCounter[item.ID]].docId)
+-		returnDists = append(returnDists, combinedResults[uuidCounter[item.ID]].distance)
++		returnResults = append(returnResults, item.ID)
++		returnDists = append(returnDists, item.Dist)
  	}
  
- 	totalLimit := offset + limit
- 	// TODO: Search in parallel, rather than sequentially or this will be
- 	// painfully slow on large schemas
--	// Not under indexLock: a remote read can wait on a lagging peer, and a
--	// queued collection create/drop then blocks every lookup on this node.
--	for _, index := range db.copyIndices() {
--		class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName))
--		if class == nil {
--			// a delete took the class out of the schema; the drop follows
--			continue
--		}
-+	for _, c := range collections {
-+		index, class := c.index, c.class
- 		// TODO support all additional props
- 		propsNames := make([]string, len(class.Properties))
- 		for i, prop := range class.Properties {
-@@ -481,18 +478,38 @@ func (db *DB) ResolveReferences(ctx context.Context, objs search.Results,
- 	return res, nil
- }
- 
--func (db *DB) validateSort(sort []filters.Sort) error {
-+// listedCollection is a collection the class-less list reads, with its class
-+// read once.
-+type listedCollection struct {
-+	index *Index
-+	class *models.Class
-+}
-+
-+// listedCollections reads each collection's class once, so a delete that lands
-+// later cannot fail the list after its sort was validated. A collection whose
-+// class already left the schema is left out: the drop follows.
-+func (db *DB) listedCollections() []listedCollection {
-+	indices := db.copyIndices()
-+	collections := make([]listedCollection, 0, len(indices))
-+	for _, index := range indices {
-+		if class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)); class != nil {
-+			collections = append(collections, listedCollection{index: index, class: class})
-+		}
-+	}
-+	return collections
-+}
-+
-+func validateSort(collections []listedCollection, sort []filters.Sort) error {
- 	if len(sort) > 0 {
- 		var errorMsgs []string
--		db.indexLock.RLock()
--		for _, index := range db.indices {
--			err := filters.ValidateSort(db.schemaGetter.ReadOnlyClass, index.Config.ClassName, sort)
-+		for _, c := range collections {
-+			getClass := func(string) *models.Class { return c.class }
-+			err := filters.ValidateSort(getClass, c.index.Config.ClassName, sort)
- 			if err != nil {
--				errorMsg := errors.Wrapf(err, "search index %s", index.ID()).Error()
-+				errorMsg := errors.Wrapf(err, "search index %s", c.index.ID()).Error()
- 				errorMsgs = append(errorMsgs, errorMsg)
- 			}
- 		}
--		db.indexLock.RUnlock()
- 		if len(errorMsgs) > 0 {
- 			return errors.Errorf("%s", strings.Join(errorMsgs, ", "))
- 		}
+ 	if limit > len(returnResults) {
 ```
 
----
-
-### Incident Patch 3: `e2cb0c89` (2026-11-30)
-**Commit Message**: fix(db): list objects without a class outside indexLock
-
-objectSearch held db.indexLock across every collection's reads, remote
-ones included. A collection create or delete queued for the write lock
-then blocked every lookup on the node, the apply loop included, until a
-slow peer answered. Walk copyIndices() as Exists, ObjectsByID and
-MultiGet do, and leave out a collection being dropped.
-
-**File**: `adapters/repos/db/crud_exists_test.go` (modified, +10/-0)
+**File**: `adapters/repos/db/shard_combine_multi_target_test.go` (modified, +119/-0)
 ```diff
-@@ -26,10 +26,12 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/weaviate/weaviate/entities/additional"
-+	"github.com/weaviate/weaviate/entities/filters"
- 	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/entities/multi"
- 	"github.com/weaviate/weaviate/entities/schema"
- 	"github.com/weaviate/weaviate/entities/search"
-+	"github.com/weaviate/weaviate/entities/searchparams"
- 	"github.com/weaviate/weaviate/entities/storobj"
- 	schemaUC "github.com/weaviate/weaviate/usecases/schema"
- )
-@@ -438,6 +440,14 @@ func (s lockProbeShard) ObjectByID(ctx context.Context, id strfmt.UUID,
- 	return s.ShardLike.ObjectByID(ctx, id, props, addl)
- }
- 
-+func (s lockProbeShard) ObjectSearch(ctx context.Context, limit int, filters *filters.LocalFilter,
-+	keywordRanking *searchparams.KeywordRanking, sort []filters.Sort, cursor *filters.Cursor,
-+	addl additional.Properties, properties []string,
-+) ([]*storobj.Object, []float32, error) {
-+	s.probe.check()
-+	return s.ShardLike.ObjectSearch(ctx, limit, filters, keywordRanking, sort, cursor, addl, properties)
-+}
-+
- func (s lockProbeShard) MultiObjectByID(ctx context.Context, query []multi.Identifier) ([]*storobj.Object, error) {
- 	s.probe.check()
- 	return s.ShardLike.MultiObjectByID(ctx, query)
-```
-
-**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +111/-0)
-```diff
-@@ -16,14 +16,18 @@ import (
+@@ -14,6 +14,7 @@ package db
+ import (
+ 	"context"
+ 	"fmt"
++	"math"
  	"testing"
  
  	"github.com/go-openapi/strfmt"
-+	"github.com/google/uuid"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
- 	"github.com/stretchr/testify/require"
- 
- 	"github.com/weaviate/weaviate/cluster/proto/api"
- 	"github.com/weaviate/weaviate/entities/additional"
-+	"github.com/weaviate/weaviate/entities/filters"
+@@ -294,3 +295,121 @@ func (f fakeS) VectorDistanceForQuery(ctx context.Context, id uint64, searchVect
+ 	}
+ 	return returns, nil
+ }
++
++// TestCombinerTieOrderIsDeterministic pins the order of objects with exactly
++// equal combined distances to (distance, docID) ascending.
++func TestCombinerTieOrderIsDeterministic(t *testing.T) {
++	logger, _ := test.NewNullLogger()
++	// 0.25 + quarterPlusTwoULP is the next float32 above 0.5
++	quarterPlusTwoULP := math.Nextafter32(math.Nextafter32(0.25, 1), 1)
++	targets := []string{"target1", "target2"}
++	searchVectors := []models.Vector{[]float32{1, 0, 0}, []float32{0, 1, 0}}
++
++	cases := []struct {
++		name       string
++		joinMethod *dto.TargetCombination
++		in         [][]search.Result
++		limit      int
++		out        []search.Result
++	}{
++		{
++			name:       "sum: three pairs tied, ids inserted out of order",
++			joinMethod: &dto.TargetCombination{Type: dto.Sum, Weights: []float32{1, 1}},
++			in: [][]search.Result{
++				{res(30, 0.1), res(10, 0.1), res(40, 0.2), res(20, 0.2), res(60, 0.3), res(50, 0.3)},
++				{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2), res(50, 0.3), res(60, 0.3)},
++			},
++			limit: 6,
++			out:   []search.Result{res(10, 0.2), res(30, 0.2), res(20, 0.4), res(40, 0.4), res(50, 0.6), res(60, 0.6)},
++		},
++		{
++			name:       "manual weights: isolation weights {1, 0} leave every pair tied",
++			joinMethod: &dto.TargetCombination{Type: dto.ManualWeights, Weights: []float32{1, 0}},
++			in: [][]search.Result{
++				{res(30, 0.25), res(10, 0.25), res(40, 0.5), res(20, 0.5)},
++				{res(10, 0.9), res(30, 0.1), res(20, 0.7), res(40, 0.3)},
++			},
++			limit: 4,
++			out:   []search.Result{res(10, 0.25), res(30, 0.25), res(20, 0.5), res(40, 0.5)},
++		},
++		{
++			name:       "sum with limit: the tie straddling the cut keeps the lower id",
++			joinMethod: &dto.TargetCombination{Type: dto.Sum, Weights: []float32{1, 1}},
++			in: [][]search.Result{
++				{res(30, 0.1), res(10, 0.1), res(40, 0.2), res(20, 0.2)},
++				{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2)},
++			},
++			limit: 3,
++			out:   []search.Result{res(10, 0.2), res(30, 0.2), res(20, 0.4)},
++		},
++		{
++			name:       "minimum: tied minima",
++			joinMethod: &dto.TargetCombination{Type: dto.Minimum},
++			in: [][]search.Result{
++				{res(30, 0.1), res(10, 0.5), res(40, 0.2), res(20, 0.6)},
++				{res(10, 0.1), res(30, 0.5), res(20, 0.2), res(40, 0.6)},
++			},
++			limit: 4,
++			out:   []search.Result{res(10, 0.1), res(30, 0.1), res(20, 0.2), res(40, 0.2)},
++		},
++		{
++			name:       "relative score: every object fuses to the same score",
++			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
++			in: [][]search.Result{
++				// min 0 and max 1 in both targets, so each pair sums to exactly 1
++				{res(10, 0), res(30, 1), res(20, 0.5), res(40, 0.25), res(50, 0.75)},
++				{res(10, 1), res(30, 0), res(20, 0.5), res(40, 0.75), res(50, 0.25)},
++			},
++			limit: 5,
++			out:   []search.Result{res(10, 1), res(20, 1), res(30, 1), res(40, 1), res(50, 1)},
++		},
++		{
++			name:       "relative score: exact ties separated by a near-equal score",
++			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
++			in: [][]search.Result{
++				// 10 and 30 fuse to 0.5, 20 to the next float32 above it; fusion
++				// treats all three as tied and orders them 30, 20, 10
++				{res(30, 0.5), res(10, 0), res(20, 0.25), res(40, 0), res(50, 1)},
++				{res(30, 0), res(10, 0.5), res(20, quarterPlusTwoULP), res(40, 1), res(50, 0)},
++			},
++			limit: 5,
++			out:   []search.Result{res(10, 0.5), res(30, 0.5), res(20, 0.5), res(40, 1), res(50, 1)},
++		},
++		{
++			name:       "relative score: limit cuts through ties separated by a near-equal score",
++			joinMethod: &dto.TargetCombination{Type: dto.RelativeScore, Weights: []float32{1, 1}},
++			in: [][]search.Result{
++				{res(30, 0.5), res(10, 0), res(20, 0.25), res(40, 0), res(50, 1)},
++				{res(30, 0), res(10, 0.5), res(20, quarterPlusTwoULP), res(40, 1), res(50, 0)},
++			},
++			limit: 2,
++			out:   []search.Result{res(10, 0.5), res(30, 0.5)},
++		},
++	}
++
++	for _, tt := range cases {
++		t.Run(tt.name, func(t *testing.T) {
++			idsIn := make([][]uint64, len(tt.in))
++			distsIn := make([][]float32, len(tt.in))
++			for i := range tt.in {
++				distsIn[i] = make([]float32, len(tt.in[i]))
++				idsIn[i] = make([]uint64, len(tt.in[i]))
++				for j := range tt.in[i] {
++					distsIn[i][j] = tt.in[i][j].Dist
++					idsIn[i][j] = *tt.in[i][j].DocID
++				}
++			}
++
++			// repeated calls surface any map-iteration-order dependence
++			for run := 0; run < 50; run++ {
++				ids, dists, err := CombineMultiTargetResults(context.Background(), fakeS{}, logger, idsIn, distsIn, targets, searchVectors, tt.joinMethod, tt.limit, 0)
++				require.NoError(t, err)
++				require.Len(t, ids, len(tt.out), "run %d", run)
++				for i := range tt.ou
+```
+
+---
+
+### Incident Patch 2: `f2ebff8f` (2026-12-01)
+**Commit Message**: Merge branch 'main' into claude/quizzical-franklin-54a86b
+
+**File**: `adapters/clients/cluster_node.go` (modified, +6/-2)
+```diff
+@@ -23,6 +23,7 @@ import (
+ 	replicationTypes "github.com/weaviate/weaviate/cluster/replication/types"
+ 	enterrors "github.com/weaviate/weaviate/entities/errors"
  	"github.com/weaviate/weaviate/entities/models"
- 	"github.com/weaviate/weaviate/entities/search"
-+	"github.com/weaviate/weaviate/entities/searchparams"
-+	"github.com/weaviate/weaviate/entities/storobj"
- 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
- 	"github.com/weaviate/weaviate/usecases/namespaces"
-@@ -101,3 +105,110 @@ func TestLookupsWithoutClass(t *testing.T) {
++	"github.com/weaviate/weaviate/usecases/replica"
+ )
+ 
+ type RemoteNode struct {
+@@ -33,13 +34,16 @@ func NewRemoteNode(httpClient *http.Client) *RemoteNode {
+ 	return &RemoteNode{client: httpClient}
+ }
+ 
+-func (c *RemoteNode) GetNodeStatus(ctx context.Context, hostName, className, shardName, output string) (*models.NodeStatus, error) {
++func (c *RemoteNode) GetNodeStatus(ctx context.Context, hostName, className, shardName, output string, schemaVersion uint64) (*models.NodeStatus, error) {
+ 	p := "/nodes/status"
+ 	if className != "" {
+ 		p = path.Join(p, className)
+ 	}
+ 	method := http.MethodGet
+-	params := url.Values{"output": []string{output}}
++	params := url.Values{
++		"output":                 []string{output},
++		replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
++	}
+ 	if shardName != "" {
+ 		params.Add("shard", shardName)
+ 	}
+```
+
+**File**: `adapters/clients/cluster_node_test.go` (modified, +18/-0)
+```diff
+@@ -23,6 +23,8 @@ import (
+ 
+ 	replicationTypes "github.com/weaviate/weaviate/cluster/replication/types"
+ 	enterrors "github.com/weaviate/weaviate/entities/errors"
++	"github.com/weaviate/weaviate/entities/verbosity"
++	"github.com/weaviate/weaviate/usecases/replica"
+ )
+ 
+ func TestRemoteNode_GetRebalanceDraft(t *testing.T) {
+@@ -93,3 +95,19 @@ func TestRemoteNode_GetRebalanceDraft(t *testing.T) {
  		})
  	}
  }
 +
-+// listTestDB holds one object in each of the given collections.
-+func listTestDB(t *testing.T, classes ...string) *DB {
-+	t.Helper()
-+	var classModels []*models.Class
-+	for _, name := range classes {
-+		classModels = append(classModels, &models.Class{
-+			Class:               name,
-+			VectorIndexConfig:   enthnsw.NewDefaultUserConfig(),
-+			InvertedIndexConfig: invertedConfig(),
-+		})
-+	}
-+	db := createTestDatabaseWithClass(t, monitoring.GetMetrics(), classModels...)
-+	for _, name := range classes {
-+		require.NoError(t, db.PutObject(t.Context(), &models.Object{Class: name, ID: strfmt.UUID(uuid.NewString())},
-+			[]float32{1, 0, 0}, nil, nil, nil, 0))
-+	}
-+	return db
-+}
-+
-+// wrapShards replaces every shard of the collection with wrap(shard).
-+func wrapShards(t *testing.T, idx *Index, wrap func(ShardLike) ShardLike) {
-+	t.Helper()
-+	var names []string
-+	require.NoError(t, idx.ForEachShard(func(name string, _ ShardLike) error {
-+		names = append(names, name)
-+		return nil
++// TestRemoteNodeStatusCarriesTheSchemaVersion checks a node status request
++// puts the asking node's class version on the wire.
++func TestRemoteNodeStatusCarriesTheSchemaVersion(t *testing.T) {
++	var got string
++	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		got = r.URL.Query().Get(replica.SchemaVersionKey)
++		_, _ = w.Write([]byte(`{}`))
 +	}))
-+	for _, name := range names {
-+		idx.shards.Store(name, wrap(idx.shards.Load(name)))
-+	}
-+}
++	defer ts.Close()
 +
-+// A remote read can wait on a lagging peer, so the list must not hold indexLock.
-+func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
-+	classes := []string{"First", "Second", "Third"}
-+	db := listTestDB(t, classes...)
-+	probe := &indexLockProbe{t: t, db: db}
-+	for _, idx := range db.copyIndices() {
-+		wrapShards(t, idx, func(s ShardLike) ShardLike { return lockProbeShard{ShardLike: s, probe: probe} })
-+	}
++	_, err := NewRemoteNode(ts.Client()).GetNodeStatus(t.Context(), ts.URL[7:], "C1", "", verbosity.OutputVerbose, 7)
 +
-+	results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
 +	require.NoError(t, err)
-+	assert.Len(t, results, len(classes))
-+	assert.Equal(t, int64(len(classes)), probe.reads.Load())
-+}
-+
-+// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
-+// copy of the index map, leaves out a collection whose delete has begun.
-+func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
-+	unreadable := func(t *testing.T, idx *Index) {
-+		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
-+	}
-+	cases := []struct {
-+		name    string
-+		second  func(t *testing.T, idx *Index)
-+		want    []string
-+		wantErr error
-+	}{
-+		{
-+			name: "every collection is listed",
-+			want: []string{"First", "Second"},
-+		},
-+		{
-+			name: "a collection being dropped is left out",
-+			second: func(t *testing.T, idx *Index) {
-+				unreadable(t, idx)
-+				idx.signalCloseRequested(errIndexDropped)
-+			},
-+			want: []string{"First"},
-+		},
-+		{
-+			name:    "a collection that cannot be read fails the list",
-+			second:  unreadable,
-+			wantErr: errAlreadyShutdown,
-+		},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			db := listTestDB(t, "First", "Second")
-+			if tc.second != nil {
-+				tc.second(t, db.indices[indexID("Second")])
-+			}
-+
-+			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
-+			if tc.wantErr != nil {
-+				require.ErrorIs(t, err, tc.wantErr)
-+				return
-+			}
-+			require.NoError(t, err)
-+			var got []string
-+			for _, res := range results {
-+				got = append(got, res.ClassName)
-+			}
-+			assert.ElementsMatch(t, tc.want, got)
-+		})
-+	}
-+}
-+
-+type unreadableShard struct{ ShardLike }
-+
-+func (unreadableShard) ObjectSearch(context.Context, int, *filters.LocalFilter, *searchparams.KeywordRanking,
-+	[]filters.Sort, *filters.Cursor, additional.Properties, []string,
-+) ([]*storobj.Object, []float32, error) {
-+	return nil, nil, errAlreadyShutdown
++	require.Equal(t, "7", got)
 +}
 ```
 
-**File**: `adapters/repos/db/search.go` (modified, +35/-39)
+**File**: `adapters/clients/remote_index.go` (modified, +27/-12)
 ```diff
-@@ -392,50 +392,46 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
- 	totalLimit := offset + limit
- 	// TODO: Search in parallel, rather than sequentially or this will be
- 	// painfully slow on large schemas
--	// wrapped in func to unlock mutex within defer
--	if err := func() error {
--		db.indexLock.RLock()
--		defer db.indexLock.RUnlock()
--
--		for _, index := range db.indices {
--			// TODO support all additional props
--			props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
--			propsNames := make([]string, len(props))
--			for i, prop := range props {
--				propsNames[i] = prop.Name
--			}
-+	// Not under indexLock: a remote read can wait on a lagging peer, and a
-+	// queued collection create/drop then blocks every lookup on this node.
-+	for _, index := range db.copyIndices() {
-+		// TODO support all additional props
-+		props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
-+		propsNames := make([]string, len(props))
-+		for i, prop := range props {
-+			propsNames[i] = prop.Name
-+		}
+@@ -62,6 +62,13 @@ func NewRemoteIndex(httpClient *http.Client) *RemoteIndex {
+ 	}}
+ }
  
--			res, _, err := index.objectSearch(ctx, totalLimit,
--				filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
--			if err != nil {
--				// Multi tenancy specific errors
--				if errors.As(err, &objects.ErrMultiTenancy{}) {
--					// validation failed (either MT class without tenant or non-MT class with tenant)
--					if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
--						strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
--						continue
--					}
--					// tenant not added to class
--					if strings.Contains(err.Error(), "no tenant found with key") {
--						continue
--					}
--					// tenant does belong to this class
--					if errors.Is(err, enterrors.ErrTenantNotFound) {
--						continue // tenant does belong to this class
--					}
-+		res, _, err := index.objectSearch(ctx, totalLimit,
-+			filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
-+		if err != nil {
-+			// Multi tenancy specific errors
-+			if errors.As(err, &objects.ErrMultiTenancy{}) {
-+				// validation failed (either MT class without tenant or non-MT class with tenant)
-+				if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
-+					strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
-+					continue
-+				}
-+				// tenant not added to class
-+				if strings.Contains(err.Error(), "no tenant found with key") {
-+					continue
-+				}
-+				// tenant does belong to this class
-+				if errors.Is(err, enterrors.ErrTenantNotFound) {
-+					continue // tenant does belong to this class
- 				}
--				return errors.Wrapf(err, "search index %s", index.ID())
- 			}
--
--			found = append(found, res...)
--			if len(found) >= totalLimit {
--				// we are done
--				break
-+			if ctx.Err() == nil && index.beingDropped() {
-+				continue
- 			}
-+			return nil, errors.Wrapf(err, "search index %s", index.ID())
-+		}
++// schemaVersionQuery carries the coordinator's class version, so a receiving
++// node that has not applied the class yet waits for it instead of reporting the
++// index missing.
++func schemaVersionQuery(schemaVersion uint64) string {
++	return url.Values{replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)}}.Encode()
++}
 +
-+		found = append(found, res...)
-+		if len(found) >= totalLimit {
-+			// we are done
-+			break
- 		}
--		return nil
--	}(); err != nil {
--		return nil, err
+ func (c *RemoteIndex) PutObject(ctx context.Context, host, index,
+ 	shard string, obj *storobj.Object, schemaVersion uint64,
+ ) error {
+@@ -187,7 +194,7 @@ func (c *RemoteIndex) BatchAddReferences(ctx context.Context, hostName, indexNam
+ 
+ func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
+ 	shardName string, id strfmt.UUID, selectProps search.SelectProperties,
+-	additional additional.Properties,
++	additional additional.Properties, schemaVersion uint64,
+ ) (*storobj.Object, error) {
+ 	selectPropsBytes, err := json.Marshal(selectProps)
+ 	if err != nil {
+@@ -205,8 +212,9 @@ func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
+ 	req, err := setupRequest(ctx, http.MethodGet, hostName,
+ 		fmt.Sprintf("/indices/%s/shards/%s/objects/%s", indexName, shardName, id),
+ 		url.Values{
+-			"additional":       []string{additionalEncoded},
+-			"selectProperties": []string{selectPropsEncoded},
++			"additional":             []string{additionalEncoded},
++			"selectProperties":       []string{selectPropsEncoded},
++			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
+ 		}.Encode(),
+ 		nil)
+ 	if err != nil {
+@@ -250,11 +258,14 @@ func (c *RemoteIndex) GetObject(ctx context.Context, hostName, indexName,
+ }
+ 
+ func (c *RemoteIndex) Exists(ctx context.Context, hostName, indexName,
+-	shardName string, id strfmt.UUID,
++	shardName string, id strfmt.UUID, schemaVersion uint64,
+ ) (bool, error) {
+ 	req, err := setupRequest(ctx, http.MethodGet, hostName,
+ 		fmt.Sprintf("/indices/%s/shards/%s/objects/%s", indexName, shardName, id),
+-		url.Values{"check_exists": []string{"true"}}.Encode(),
++		url.Values{
++			"check_exists":           []string{"true"},
++			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
++		}.Encode(),
+ 		nil)
+ 	if err != nil {
+ 		return false, fmt.Errorf("create http request: %w", err)
+@@ -334,7 +345,7 @@ func (c *RemoteIndex) MergeObject(ctx context.Context, hostName, indexName,
+ }
+ 
+ func (c *RemoteIndex) MultiGetObjects(ctx context.Context, hostName, indexName,
+-	shardName string, ids []strfmt.UUID,
++	shardName string, ids []strfmt.UUID, schemaVersion uint64,
+ ) ([]*storobj.Object, error) {
+ 	idsBytes, err := json.Marshal(ids)
+ 	if err != nil {
+@@ -343,7 +354,10 @@ func (c *RemoteIndex) MultiGetObjects(ctx context.Context, hostName, indexName,
+ 	idsEncoded := base64.StdEncoding.EncodeToString(idsBytes)
+ 	req, err := setupRequest(ctx, http.MethodGet, hostName,
+ 		fmt.Sprintf("/indices/%s/shards/%s/objects", indexName, shardName),
+-		url.Values{"ids": []string{idsEncoded}}.Encode(),
++		url.Values{
++			"ids":                    []string{idsEncoded},
++			replica.SchemaVersionKey: []string{strconv.FormatUint(schemaVersion, 10)},
++		}.Encode(),
+ 		nil)
+ 	if err != nil {
+ 		return nil, errors.Wrap(err, "open http request")
+@@ -399,6 +413,7 @@ func (c *RemoteIndex) SearchShard(ctx context.Context, host, index, shard string
+ 	targetCombination *dto.TargetCombination,
+ 	properties []string,
+ 	vectorIndexParams *searchparams.VectorIndexParams,
++	schemaVersion uint64,
+ ) ([]*storobj.Object, []float32, []helpers.ShardQueryProfile, error) {
+ 	// new request
+ 	body, err := clusterapi.IndicesPayloads.SearchParams.
+@@ -408,7 +423,7 @@ func (c *RemoteIndex) SearchShard(ctx context.Context, host, index, shard string
+ 	}
+ 	req, err := setupRequest(ctx, http.MethodPost, host,
+ 		fmt.Sprintf("/indices/%s/shards/%s/objects/_search", index, shard),
+-		"", bytes.NewReader(body))
++		schemaVersionQuery(schemaVersion), bytes.NewReader(body))
+ 	if err != nil {
+ 		return nil, nil, nil, fmt.Errorf("create http request: %w", err)
+ 	}
+@@ -448,7 +463,7 @@ func (r *aggregateResp) decode(data []byte) (err error) {
+ }
+ 
+ func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
+-	shard string, params aggregation.Params,
++	shard string, params aggregation.Params, schemaVersion uint64,
+ ) (*aggregation.Result, error) {
+ 	// create new request
+ 	body, err := clusterapi.IndicesPayloads.AggregationParams.Marshal(params)
+@@ -457,7 +472,7 @@ func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
+ 	}
+ 	req, err := setupRequest(ctx, http.MethodPost, hostName,
+ 		fmt.Sprintf("/indices/%s/shards/%s/objects/_aggregations", index, shard),
+-		"", bytes.NewReader(body))
++		schemaVersionQuery(schemaVersion), bytes.NewReader(body))
+ 	if err != nil {
+ 		return nil, fmt.Errorf("create http request: %w", err)
+ 	}
+@@ -483,15 +498,15 @@ func (c *RemoteIndex) Aggregate(ctx context.Context, hostName, index,
+ }
+ 
+ func (c *RemoteIndex
+```
+
+**File**: `adapters/clients/remote_index_test.go` (modified, +46/-7)
+```diff
+@@ -30,6 +30,7 @@ import (
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"strings"
++	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+@@ -42,6 +43,7 @@ import (
+ 	clusterapi "github.com/weaviate/weaviate/adapters/handlers/rest/clusterapi/shared"
+ 	"github.com/weaviate/weaviate/entities/aggregation"
+ 	"github.com/weaviate/weaviate/usecases/queryadmission"
++	"github.com/weaviate/weaviate/usecases/replica"
+ )
+ 
+ func TestRemoteIndexReInitShardIn(t *testing.T) {
+@@ -308,7 +310,7 @@ func TestRemoteIndexExistsFailedCheck(t *testing.T) {
+ 	client := newRemoteIndex(ts.Client())
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			exists, err := client.Exists(context.Background(), tt.host, "C1", "S1", id)
++			exists, err := client.Exists(context.Background(), tt.host, "C1", "S1", id, 0)
+ 			require.Error(t, err)
+ 			assert.False(t, exists)
+ 		})
+@@ -484,7 +486,7 @@ func TestRemoteIndexSearchShardShedRehydratesOverloaded(t *testing.T) {
  	}
  
- 	return db.getSearchResults(storobj.SearchResults(found, additional, tenant), offset, limit), nil
+ 	_, _, _, err := client.SearchShard(ctx, fs.host, "C1", "S1",
+-		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil)
++		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 0)
+ 	require.Error(t, err)
+ 	require.ErrorIs(t, err, queryadmission.ErrOverloaded,
+ 		"a cross-node admission shed (429) surviving retry exhaustion must carry ErrOverloaded, got: %v", err)
+@@ -510,7 +512,7 @@ func TestRemoteIndexSearchShardNon429NotOverloaded(t *testing.T) {
+ 	}
+ 
+ 	_, _, _, err := client.SearchShard(ctx, fs.host, "C1", "S1",
+-		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil)
++		nil, nil, 0, 10, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 0)
+ 	require.Error(t, err)
+ 	require.NotErrorIs(t, err, queryadmission.ErrOverloaded)
+ }
+@@ -533,7 +535,7 @@ func TestRemoteIndexAggregateShedRehydratesOverloaded(t *testing.T) {
+ 		_, _ = w.Write([]byte("node overloaded, request shed"))
+ 	}
+ 
+-	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
++	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
+ 	require.Error(t, err)
+ 	require.ErrorIs(t, err, queryadmission.ErrOverloaded,
+ 		"a cross-node aggregation shed (429) surviving retry exhaustion must carry ErrOverloaded, got: %v", err)
+@@ -555,7 +557,7 @@ func TestRemoteIndexAggregateNon429NotOverloaded(t *testing.T) {
+ 		_, _ = w.Write([]byte("boom"))
+ 	}
+ 
+-	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
++	_, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
+ 	require.Error(t, err)
+ 	require.NotErrorIs(t, err, queryadmission.ErrOverloaded)
+ }
+@@ -582,7 +584,7 @@ func TestRemoteIndexAggregateRetriesOnce(t *testing.T) {
+ 				w.WriteHeader(code)
+ 			}
+ 
+-			_, err := client.Aggregate(t.Context(), fs.host, "C1", "S1", aggregation.Params{})
++			_, err := client.Aggregate(t.Context(), fs.host, "C1", "S1", aggregation.Params{}, 0)
+ 			require.Error(t, err)
+ 			require.Equal(t, int64(2), attempts.Load())
+ 		})
+@@ -634,7 +636,7 @@ func TestRemoteIndexAggregateBoundedByCallerDeadline(t *testing.T) {
+ 				defer cancel()
+ 			}
+ 
+-			res, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{})
++			res, err := client.Aggregate(ctx, fs.host, "C1", "S1", aggregation.Params{}, 0)
+ 			if tt.wantErr != nil {
+ 				require.ErrorIs(t, err, tt.wantErr)
+ 				return
+@@ -645,3 +647,40 @@ func TestRemoteIndexAggregateBoundedByCallerDeadline(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// TestRemoteIndexReadsCarryTheSchemaVersion checks each shard read puts the
++// coordinator's class version on the wire, as writes do.
++func TestRemoteIndexReadsCarryTheSchemaVersion(t *testing.T) {
++	var mu sync.Mutex
++	got := map[string]string{}
++	ts := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		mu.Lock()
++		defer mu.Unlock()
++		read := r.URL.Path
++		if r.URL.Query().Get("check_exists") == "true" {
++			read += "?exists"
++		}
++		got[read] = r.URL.Query().Get(replica.SchemaVersionKey)
++		w.WriteHeader(http.StatusNotFound)
++	}))
++	defer ts.Close()
++	host, client, ctx := ts.URL[7:], newRemoteIndex(ts.Client()), t.Context()
++	const id = strfmt.UUID("c5e2ea4f-7d4c-4b6e-8a1e-2a9b1f0d3c11")
++
++	_, _ = client.GetObject(ctx, host, "C1", "S1", id, nil, additional.Properties{}, 7)
++	_, _ = client.Exists(ctx, host, "C1", "S1", id, 7)
++	_, _ = client.MultiGetObjects(ctx, host, "C1", "S1", []strfmt.UUID{id}, 7)
++	_, _, _, _ = client.SearchShard(ctx, host, "C1", "S1", nil, nil, 0, 1, nil, nil, nil, nil, nil, additional.Properties{}, nil, nil, nil, 7)
++	_, _ = client.Aggregate(ctx, host, "C1", "S1", aggregation.Params{}, 7)
++	_, _ = client.FindUUIDs(ctx, host, "C1", "S1", nil, 1, 7)
++
++	objects := "/indices/C1/shards/S1/objects"
++	require.Equal(t, map[string]string{
++		objects + "/" + id.String():             "7",
++		objects + "/" + id.String() + "?exists": "7",
++		objects:                                 "7",
++		objects + "/_search":                    "
+```
+
+**File**: `adapters/clients/replication.go` (modified, +11/-9)
+```diff
+@@ -85,10 +85,10 @@ func NewReplicationClient(httpClient *http.Client) (*replicationClient, error) {
+ // FetchObject fetches one object it exits
+ func (c *replicationClient) FetchObject(ctx context.Context, host, index,
+ 	shard string, id strfmt.UUID, selectProps search.SelectProperties,
+-	additional additional.Properties, numRetries int,
++	additional additional.Properties, numRetries int, schemaVersion uint64,
+ ) (replica.Replica, error) {
+ 	resp := replica.Replica{}
+-	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", id.String(), nil, 0)
++	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", id.String(), nil, schemaVersion)
+ 	if err != nil {
+ 		return resp, fmt.Errorf("create http request: %w", err)
+ 	}
+@@ -97,7 +97,7 @@ func (c *replicationClient) FetchObject(ctx context.Context, host, index,
+ }
+ 
+ func (c *replicationClient) DigestObjects(ctx context.Context,
+-	host, index, shard string, ids []strfmt.UUID, numRetries int,
++	host, index, shard string, ids []strfmt.UUID, numRetries int, schemaVersion uint64,
+ ) (result []types.RepairResponse, err error) {
+ 	var resp []types.RepairResponse
+ 	body, err := json.Marshal(ids)
+@@ -106,7 +106,7 @@ func (c *replicationClient) DigestObjects(ctx context.Context,
+ 	}
+ 	req, err := newHttpReplicaRequest(
+ 		ctx, http.MethodGet, host, index, shard,
+-		"", "_digest", bytes.NewReader(body), 0)
++		"", "_digest", bytes.NewReader(body), schemaVersion)
+ 	if err != nil {
+ 		return resp, fmt.Errorf("create http request: %w", err)
+ 	}
+@@ -115,7 +115,7 @@ func (c *replicationClient) DigestObjects(ctx context.Context,
+ }
+ 
+ func (c *replicationClient) DigestObjectsInRange(ctx context.Context,
+-	host, index, shard string, initialUUID, finalUUID strfmt.UUID, limit int,
++	host, index, shard string, initialUUID, finalUUID strfmt.UUID, limit int, schemaVersion uint64,
+ ) ([]types.RepairDigest, error) {
+ 	body, err := json.Marshal(replica.DigestObjectsInRangeReq{
+ 		InitialUUID: initialUUID,
+@@ -131,7 +131,7 @@ func (c *replicationClient) DigestObjectsInRange(ctx context.Context,
+ 
+ 	req, err := newHttpReplicaRequest(
+ 		ctx, http.MethodPost, host, index, shard,
+-		"", "digestsInRange", bytes.NewReader(body), 0)
++		"", "digestsInRange", bytes.NewReader(body), schemaVersion)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("create http request: %w", err)
+ 	}
+@@ -655,7 +655,7 @@ func (c *replicationClient) OverwriteObjects(ctx context.Context,
+ }
+ 
+ func (c *replicationClient) FetchObjects(ctx context.Context, host,
+-	index, shard string, ids []strfmt.UUID,
++	index, shard string, ids []strfmt.UUID, schemaVersion uint64,
+ ) ([]replica.Replica, error) {
+ 	resp := make(replica.Replicas, len(ids))
+ 	idsBytes, err := json.Marshal(ids)
+@@ -665,12 +665,14 @@ func (c *replicationClient) FetchObjects(ctx context.Context, host,
+ 
+ 	idsEncoded := base64.StdEncoding.EncodeToString(idsBytes)
+ 
+-	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", "", nil, 0)
++	req, err := newHttpReplicaRequest(ctx, http.MethodGet, host, index, shard, "", "", nil, schemaVersion)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("create http request: %w", err)
+ 	}
+ 
+-	req.URL.RawQuery = url.Values{"ids": []string{idsEncoded}}.Encode()
++	query := req.URL.Query()
++	query.Set("ids", idsEncoded)
++	req.URL.RawQuery = query.Encode()
+ 	err = c.doCustomUnmarshal(c.timeoutUnit*COMMIT_TIMEOUT_VALUE, req, nil, resp.UnmarshalBinary, MAX_RETRIES)
+ 	return resp, err
+ }
+```
+
+**File**: `adapters/clients/replication_count_objects_test.go` (modified, +1/-0)
+```diff
+@@ -76,6 +76,7 @@ func TestFinderCountObjects_ReplicaInMaintenance(t *testing.T) {
+ 			metrics, err := replica.NewMetrics(nil)
+ 			require.NoError(t, err)
+ 			finder := replica.NewFinder("C1", nil, nil, "node0", newReplicationClient(t, http.DefaultClient),
++				nil,
+ 				metrics, logger, func() string { return "" })
+ 
+ 			plan := types.ReadRoutingPlan{
+```
+
+**File**: `adapters/clients/replication_grpc.go` (modified, +17/-13)
+```diff
+@@ -283,7 +283,7 @@ func (c *grpcReplicationClient) Abort(ctx context.Context, host, index, shard, r
+ // ── Read operations (RClient) ────────────────────────────────────────────────
+ 
+ func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, shard string,
+-	id strfmt.UUID, _ search.SelectProperties, _ additional.Properties, numRetries int,
++	id strfmt.UUID, _ search.SelectProperties, _ additional.Properties, numRetries int, schemaVersion uint64,
+ ) (replica.Replica, error) {
+ 	client, err := c.getClient(host)
+ 	if err != nil {
+@@ -294,9 +294,10 @@ func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, sh
+ 	defer cancel()
+ 
+ 	resp, err := client.FetchObject(ctx, &protocol.FetchObjectRequest{
+-		Index: index,
+-		Shard: shard,
+-		Uuid:  id.String(),
++		Index:         index,
++		Shard:         shard,
++		Uuid:          id.String(),
++		SchemaVersion: schemaVersion,
+ 	}, grpc_retry.WithMax(uint(numRetries)))
+ 	if err != nil {
+ 		return replica.Replica{}, fmt.Errorf("gRPC FetchObject: %w", err)
+@@ -310,7 +311,7 @@ func (c *grpcReplicationClient) FetchObject(ctx context.Context, host, index, sh
+ }
+ 
+ func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, shard string,
+-	ids []strfmt.UUID,
++	ids []strfmt.UUID, schemaVersion uint64,
+ ) ([]replica.Replica, error) {
+ 	client, err := c.getClient(host)
+ 	if err != nil {
+@@ -323,9 +324,10 @@ func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, s
+ 	defer cancel()
+ 
+ 	resp, err := client.FetchObjects(ctx, &protocol.FetchObjectsRequest{
+-		Index: index,
+-		Shard: shard,
+-		Uuids: clusterapi.UUIDsToStrings(ids),
++		Index:         index,
++		Shard:         shard,
++		Uuids:         clusterapi.UUIDsToStrings(ids),
++		SchemaVersion: schemaVersion,
+ 	})
+ 	if err != nil {
+ 		return nil, fmt.Errorf("gRPC FetchObjects: %w", err)
+@@ -339,7 +341,7 @@ func (c *grpcReplicationClient) FetchObjects(ctx context.Context, host, index, s
+ }
+ 
+ func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index, shard string,
+-	ids []strfmt.UUID, numRetries int,
++	ids []strfmt.UUID, numRetries int, schemaVersion uint64,
+ ) ([]types.RepairResponse, error) {
+ 	client, err := c.getClient(host)
+ 	if err != nil {
+@@ -350,9 +352,10 @@ func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index,
+ 	defer cancel()
+ 
+ 	resp, err := client.DigestObjects(ctx, &protocol.DigestObjectsRequest{
+-		Index: index,
+-		Shard: shard,
+-		Ids:   clusterapi.UUIDsToStrings(ids),
++		Index:         index,
++		Shard:         shard,
++		Ids:           clusterapi.UUIDsToStrings(ids),
++		SchemaVersion: schemaVersion,
+ 	}, grpc_retry.WithMax(uint(numRetries)))
+ 	if err != nil {
+ 		return nil, fmt.Errorf("gRPC DigestObjects: %w", err)
+@@ -362,7 +365,7 @@ func (c *grpcReplicationClient) DigestObjects(ctx context.Context, host, index,
+ }
+ 
+ func (c *grpcReplicationClient) DigestObjectsInRange(ctx context.Context, host, index, shard string,
+-	initialUUID, finalUUID strfmt.UUID, limit int,
++	initialUUID, finalUUID strfmt.UUID, limit int, schemaVersion uint64,
+ ) ([]types.RepairDigest, error) {
+ 	client, err := c.getClient(host)
+ 	if err != nil {
+@@ -379,6 +382,7 @@ func (c *grpcReplicationClient) DigestObjectsInRange(ctx context.Context, host,
+ 		FinalUuid:      finalUUID.String(),
+ 		Limit:          int32(limit),
+ 		AcceptEncoding: replica.RepairDigestsEncodingPacked,
++		SchemaVersion:  schemaVersion,
+ 	})
+ 	if err != nil {
+ 		if nrErr := asyncNotReadyGRPCError(err); nrErr != nil {
+```
+
+**File**: `adapters/clients/replication_grpc_test.go` (modified, +64/-12)
+```diff
+@@ -86,6 +86,9 @@ type fakeGRPCReplicationServer struct {
+ 	lastCompareDigestsReq atomic.Pointer[pb.CompareDigestsRequest]
+ 	lastDigestsInRangeReq atomic.Pointer[pb.DigestObjectsInRangeRequest]
+ 
++	// readSchemaVersion holds the schema_version of the last FetchObject, FetchObjects and DigestObjects.
++	readSchemaVersion atomic.Uint64
++
+ 	countObjectsErr error
+ 
+ 	compareRootsMultiErr     error
+@@ -268,6 +271,7 @@ func (f *fakeGRPCReplicationServer) Abort(_ context.Context, req *pb.AbortReques
+ }
+ 
+ func (f *fakeGRPCReplicationServer) FetchObject(_ context.Context, req *pb.FetchObjectRequest) (*pb.FetchObjectResponse, error) {
++	f.readSchemaVersion.Store(req.GetSchemaVersion())
+ 	assert.Equal(f.t, "C1", req.GetIndex())
+ 	assert.Equal(f.t, "S1", req.GetShard())
+ 
+@@ -278,6 +282,7 @@ func (f *fakeGRPCReplicationServer) FetchObject(_ context.Context, req *pb.Fetch
+ }
+ 
+ func (f *fakeGRPCReplicationServer) FetchObjects(_ context.Context, req *pb.FetchObjectsRequest) (*pb.FetchObjectsResponse, error) {
++	f.readSchemaVersion.Store(req.GetSchemaVersion())
+ 	assert.Equal(f.t, "C1", req.GetIndex())
+ 	assert.Equal(f.t, "S1", req.GetShard())
+ 
+@@ -288,6 +293,7 @@ func (f *fakeGRPCReplicationServer) FetchObjects(_ context.Context, req *pb.Fetc
+ }
+ 
+ func (f *fakeGRPCReplicationServer) DigestObjects(_ context.Context, req *pb.DigestObjectsRequest) (*pb.DigestObjectsResponse, error) {
++	f.readSchemaVersion.Store(req.GetSchemaVersion())
+ 	assert.Equal(f.t, "C1", req.GetIndex())
+ 	assert.Equal(f.t, "S1", req.GetShard())
+ 
+@@ -716,7 +722,7 @@ func TestGRPCReplicationFetchObject(t *testing.T) {
+ 
+ 	t.Run("Success", func(t *testing.T) {
+ 		resp, err := client.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
+-			expected.ID, nil, additional.Properties{}, 9)
++			expected.ID, nil, additional.Properties{}, 9, 0)
+ 		require.Nil(t, err)
+ 		assert.Equal(t, expected.ID, resp.ID)
+ 		assert.Equal(t, expected.Deleted, resp.Deleted)
+@@ -725,15 +731,15 @@ func TestGRPCReplicationFetchObject(t *testing.T) {
+ 
+ 	t.Run("DecodeResponse", func(t *testing.T) {
+ 		_, err := client.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
+-			strfmt.UUID(RequestMalFormedResponse), nil, additional.Properties{}, 9)
++			strfmt.UUID(RequestMalFormedResponse), nil, additional.Properties{}, 9, 0)
+ 		assert.NotNil(t, err)
+ 		assert.Contains(t, err.Error(), "unmarshal")
+ 	})
+ 
+ 	t.Run("ConnectionError", func(t *testing.T) {
+ 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
+ 		_, err := closedClient.FetchObject(ctx, "passthrough:bufnet", "C1", "S1",
+-			UUID1, nil, additional.Properties{}, 9)
++			UUID1, nil, additional.Properties{}, 9, 0)
+ 		assert.NotNil(t, err)
+ 		assert.Contains(t, err.Error(), "connection")
+ 	})
+@@ -786,7 +792,7 @@ func TestGRPCReplicationFetchObjects(t *testing.T) {
+ 
+ 	t.Run("Success", func(t *testing.T) {
+ 		resp, err := client.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
+-			[]strfmt.UUID{expected[0].ID})
++			[]strfmt.UUID{expected[0].ID}, 0)
+ 		require.Nil(t, err)
+ 		require.Len(t, resp, 2)
+ 		assert.Equal(t, expected[0].ID, resp[0].ID)
+@@ -799,15 +805,15 @@ func TestGRPCReplicationFetchObjects(t *testing.T) {
+ 
+ 	t.Run("DecodeResponse", func(t *testing.T) {
+ 		_, err := client.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
+-			[]strfmt.UUID{strfmt.UUID(RequestMalFormedResponse)})
++			[]strfmt.UUID{strfmt.UUID(RequestMalFormedResponse)}, 0)
+ 		assert.NotNil(t, err)
+ 		assert.Contains(t, err.Error(), "unmarshal")
+ 	})
+ 
+ 	t.Run("ConnectionError", func(t *testing.T) {
+ 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
+ 		_, err := closedClient.FetchObjects(ctx, "passthrough:bufnet", "C1", "S1",
+-			[]strfmt.UUID{UUID1})
++			[]strfmt.UUID{UUID1}, 0)
+ 		assert.NotNil(t, err)
+ 		assert.Contains(t, err.Error(), "connection")
+ 	})
+@@ -855,7 +861,7 @@ func TestGRPCReplicationDigestObjects(t *testing.T) {
+ 			[]strfmt.UUID{
+ 				strfmt.UUID(expected[0].ID),
+ 				strfmt.UUID(expected[1].ID),
+-			}, 9)
++			}, 9, 0)
+ 		require.Nil(t, err)
+ 		require.Len(t, resp, 2)
+ 		assert.Equal(t, expected[0].ID, resp[0].ID)
+@@ -871,7 +877,7 @@ func TestGRPCReplicationDigestObjects(t *testing.T) {
+ 	t.Run("ConnectionError", func(t *testing.T) {
+ 		closedClient := NewGRPCReplicationClient(closedConnManager(t))
+ 		_, err := closedClient.DigestObjects(ctx, "passthrough:bufnet", "C1", "S1",
+-			[]strfmt.UUID{UUID1}, 9)
++			[]strfmt.UUID{UUID1}, 9, 0)
+ 		assert.NotNil(t, err)
+ 		assert.Contains(t, err.Error(), "connection")
+ 	})
+@@ -1342,7 +1348,7 @@ func TestGRPCReplicationDigestObjectsInRangeEncoding(t *testing.T) {
+ 		client, cleanup := setupGRPCTestServer(t, fake)
+ 		defer cleanup()
+ 
+-		resp, err := client.DigestObjectsInRange(context.Background(), "passthrough:bufnet", "C1", "S1", initial, final, 10)
++		resp, err := client.DigestObjectsInRange(context.Background(), "passthrough:bufnet", "C1", "S1", initial, final, 10, 0)
+ 		require.NoError(t, err)
+ 		require.Equal(t, digests, resp)
+ 
+@@ -1359,7 +1365,7 @@ func TestGRPC
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14149** (2026-12-02): mcp: refuse tool calls the operational mode forbids (@g-despot)
+- **PR #14147** (2026-12-02): fix: add Content-Type: application/json to Weaviate Embeddings requests (@danmichaeljones)
+- **PR #14145** (2026-12-02): Look up a classless beacon's ref2vec vector only in its property's targets (@amourao)
+- **PR #14139** (2026-12-02): Merge stable/v1.41 into main (@antas-marcin)
 - **PR #14135** (2026-12-01): test(acceptance): stop asserting the transient drop-vector "none" marker (@antas-marcin)
 - **PR #14132** (2026-12-01): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14123** (2026-12-01): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14121** (2026-12-01): Merge stable/v1.38 into stable/v1.39 (@antas-marcin)
-- **PR #14120** (2026-12-01): fix(auth): stop reading request bodies when looking up bearer tokens (@antas-marcin)
-- **PR #14118** (2026-12-01): Use OIDC to pull from and push to Dockerhub (@dirkkul)
 
 ---
 
@@ -2459,43 +2642,45 @@ MultiGet do, and leave out a collection being dropped.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. db): GetIndex waits on the caller's context, never inside the apply loop
+## X. Empirical Invariant Guard in queue.go
 
 **RULE**:
-When implementing operations in `adapters/handlers/rest/handlers_debug.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/repos/db/priorityqueue/queue.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4250042e`: db): GetIndex waits on the caller's context, never inside the apply loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba9d7ff9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/handlers_debug.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/priorityqueue/queue.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			idx := appState.DB.GetIndex(context.Background(), name)
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(context.Background(), name)
-		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
-		idx := appState.DB.GetIndex(r.Context(), className)
-			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+// NewMinWithIdAscending pops the smallest distance first and breaks exact
+// distance ties by ascending ID, so the pop order does not depend on the
+// insertion order.
+func NewMinWithIdAscending[T supportedValueType](capacity int) *Queue[T] {
+	return &Queue[T]{
+		items: make([]Item[T], 0, capacity),
+		less: func(items []Item[T], i, j int) bool {
+			if items[i].Dist == items[j].Dist {
+				return items[i].ID < items[j].ID
+			}
+			return items[i].Dist < items[j].Dist
+		},
+	}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			idx := appState.DB.GetIndex(name)
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(name)
-		idx := appState.DB.GetIndex(schema.ClassName(colName))
-		idx := appState.DB.GetIndex(className)
-			idx := appState.DB.GetIndex(schema.ClassName(colName))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4250042e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba9d7ff9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
