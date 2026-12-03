@@ -22966,5 +22966,20 @@
     "downloads": 39,
     "qualityScore": 1769,
     "discoveredAt": "2026-12-02T19:54:26.729Z"
+  },
+  {
+    "name": "ryze-open-seo-mcp-claude-skills",
+    "fullName": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+    "url": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
+    "stars": 10784,
+    "forks": 408,
+    "openIssues": 4,
+    "language": "Shell",
+    "qualityScore": 5672,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-03T00:26:54.326Z"
   }
 ]

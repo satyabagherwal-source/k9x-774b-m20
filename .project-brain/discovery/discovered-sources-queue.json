@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T00:18:25.835Z",
+  "updated_at": "2026-12-03T00:30:42.098Z",
   "stats": {
-    "total_discovered": 13185,
-    "approved_pending_harvest": 12522,
+    "total_discovered": 13201,
+    "approved_pending_harvest": 12538,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12556,
+      "COMMUNITY_AND_EXPERT": 12572,
       "OFFICIAL_DOCUMENTATION": 347,
       "STANDARDS_AND_SPECIFICATIONS": 177,
       "ENGINEERING_BLOGS": 7,
@@ -285459,6 +285459,358 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
         "fileName": "redisearch-redisearch-learnings.md"
+      }
+    },
+    "SRC-E0287BA7E148": {
+      "id": "SRC-E0287BA7E148",
+      "url": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "title": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-A5CD288F1E29": {
+      "id": "SRC-A5CD288F1E29",
+      "url": "https://github.com/user-attachments/assets/9dd35618-e2f5-4c1b-8b07-1644f4b624c3",
+      "title": "https://github.com/user-attachments/assets/9dd35618-e2f5-4c1b-8b07-1644f4b624c3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.403Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-4BA3DBCE0163": {
+      "id": "SRC-4BA3DBCE0163",
+      "url": "https://ryze-mcp-links.vercel.app/**",
+      "title": "https://ryze-mcp-links.vercel.app/**",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.504Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-EB2D36548EF1": {
+      "id": "SRC-EB2D36548EF1",
+      "url": "https://get-ryze.ai/",
+      "title": "https://get-ryze.ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.603Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-BE2E141B616B": {
+      "id": "SRC-BE2E141B616B",
+      "url": "https://connector.get-ryze.ai/mcp",
+      "title": "https://connector.get-ryze.ai/mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-77D3C6EF78BD": {
+      "id": "SRC-77D3C6EF78BD",
+      "url": "https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp",
+      "title": "https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.812Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-F9A663354C72": {
+      "id": "SRC-F9A663354C72",
+      "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills",
+      "title": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:38.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-FE41DE8AE184": {
+      "id": "SRC-FE41DE8AE184",
+      "url": "https://help.get-ryze.ai/claude/connect",
+      "title": "https://help.get-ryze.ai/claude/connect",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:39.015Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-2D1A10BF95F4": {
+      "id": "SRC-2D1A10BF95F4",
+      "url": "https://connector.get-ryze.ai/mcp%60",
+      "title": "https://connector.get-ryze.ai/mcp%60",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:39.114Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-C8035B2403D6": {
+      "id": "SRC-C8035B2403D6",
+      "url": "https://www.get-ryze.ai/developers",
+      "title": "https://www.get-ryze.ai/developers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:39.214Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-FA397FFF5674": {
+      "id": "SRC-FA397FFF5674",
+      "url": "https://raw.githubusercontent.com/Ryze-AI-Adgent/open-seo-mcp-skills/1b852d098cfd1366e8e78e7e4879b77e95e0974e/ghs-toplight.png",
+      "title": "https://raw.githubusercontent.com/Ryze-AI-Adgent/open-seo-mcp-skills/1b852d098cfd1366e8e78e7e4879b77e95e0974e/ghs-toplight.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:39.314Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+        "fileName": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md"
+      }
+    },
+    "SRC-6F7DD5171286": {
+      "id": "SRC-6F7DD5171286",
+      "url": "https://redis.io/docs/latest/commands/sort",
+      "title": "https://redis.io/docs/latest/commands/sort",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:41.721Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-8F0AA88C454D": {
+      "id": "SRC-8F0AA88C454D",
+      "url": "https://github.com/pypa/packaging",
+      "title": "https://github.com/pypa/packaging",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:41.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-5BEEB4B044D9": {
+      "id": "SRC-5BEEB4B044D9",
+      "url": "https://github.com/pypa/packaging/releases",
+      "title": "https://github.com/pypa/packaging/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:41.904Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-F213CBA6BDBE": {
+      "id": "SRC-F213CBA6BDBE",
+      "url": "https://github.com/pypa/packaging/blob/main/CHANGELOG.rst",
+      "title": "https://github.com/pypa/packaging/blob/main/CHANGELOG.rst",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:41.993Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
+      }
+    },
+    "SRC-9A78B59D380E": {
+      "id": "SRC-9A78B59D380E",
+      "url": "https://github.com/pypa/packaging/compare/26.3...26.4",
+      "title": "https://github.com/pypa/packaging/compare/26.3...26.4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T00:30:42.098Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
+        "fileName": "dragonflydb-dragonfly-learnings.md"
       }
     }
   }

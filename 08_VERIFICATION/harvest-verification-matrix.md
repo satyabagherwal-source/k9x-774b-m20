@@ -15492,3 +15492,6 @@
 | `CYCLE-20261203-2UCM` | `2026-12-03T00:17:45.766Z` | `scrapy/scrapy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | Yes (`e60f31f7...`) |
 | `CYCLE-20261203-32KR` | `2026-12-03T00:17:56.427Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11863` | Yes (`c3bfba99...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T00:18:24.497Z` | `scrapy-scrapy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8B3E3DE2` [Domain D] | Yes (`7cbf49f9...`) |
+| `CYCLE-20261203-IWQ3` | `2026-12-03T00:30:15.339Z` | `Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11864` | Yes (`279e52c2...`) |
+| `CYCLE-20261203-J95L` | `2026-12-03T00:30:31.449Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11865` | Yes (`db9440f2...`) |
+| `CYCLE-20261203-JBKJ` | `2026-12-03T00:30:34.579Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11866` | Yes (`78e85081...`) |

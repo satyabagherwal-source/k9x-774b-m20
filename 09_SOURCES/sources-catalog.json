@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "e3ddebe5",
+    "sourceVersion": "ebb46e10",
     "license": "BSD-3-Clause",
-    "contentHash": "4beb7da0656c6f22059d0a9b6f1b0ecbd5ceed6aebc39a0b86cdffd8871bee3f",
-    "lastHarvestedAt": "2026-12-02T19:46:09.164Z",
+    "contentHash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
+    "lastHarvestedAt": "2026-12-03T00:30:31.454Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -6123,10 +6123,10 @@
     "repository": "dragonflydb/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflydb/dragonfly",
-    "sourceVersion": "36209d8a",
+    "sourceVersion": "849912c9",
     "license": "NOASSERTION",
-    "contentHash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
-    "lastHarvestedAt": "2026-12-02T03:43:36.420Z",
+    "contentHash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
+    "lastHarvestedAt": "2026-12-03T00:30:34.584Z",
     "learningId": "learn-github-dragonflydb-dragonfly"
   },
   "danielpetho-fancy": {
@@ -13968,5 +13968,15 @@
     "contentHash": "31f77d5d4cbf7f4beb8ee03bfbcabe4eb151dbfe7ea926a26127f5baf6c70410",
     "lastHarvestedAt": "2026-12-02T19:56:42.396Z",
     "learningId": "learn-huggingface-lumineresearch-lumine2"
+  },
+  "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {
+    "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+    "platform": "github",
+    "sourceUrl": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+    "sourceVersion": "8a417253",
+    "license": "MIT",
+    "contentHash": "279e52c21f51e2087474399406e008eac51c1c9317bf9002055c9b20ce4efba7",
+    "lastHarvestedAt": "2026-12-03T00:30:15.344Z",
+    "learningId": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills"
   }
 }

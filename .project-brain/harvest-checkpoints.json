@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T00:17:56.439Z",
+  "last_updated": "2026-12-03T00:30:34.593Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "4beb7da0656c6f22059d0a9b6f1b0ecbd5ceed6aebc39a0b86cdffd8871bee3f",
-      "verified_at": "2026-12-02T19:46:09.176Z",
+      "content_hash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
+      "verified_at": "2026-12-03T00:30:31.462Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T19:46:09.176Z"
+      "last_updated": "2026-12-03T00:30:31.462Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -9306,14 +9306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflydb-dragonfly",
-      "content_hash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
-      "verified_at": "2026-12-02T03:43:36.427Z",
+      "content_hash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
+      "verified_at": "2026-12-03T00:30:34.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:43:36.427Z"
+      "last_updated": "2026-12-03T00:30:34.592Z"
     },
     "danielpetho/fancy": {
       "repository": "danielpetho/fancy",
@@ -21119,6 +21119,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-02T19:56:42.407Z"
+    },
+    "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills": {
+      "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
+      "content_hash": "279e52c21f51e2087474399406e008eac51c1c9317bf9002055c9b20ce4efba7",
+      "verified_at": "2026-12-03T00:30:15.353Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-03T00:30:15.353Z"
     }
   },
   "repos": {

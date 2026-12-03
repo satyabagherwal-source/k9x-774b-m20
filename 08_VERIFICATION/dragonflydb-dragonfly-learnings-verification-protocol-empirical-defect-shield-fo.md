@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:24:01.241Z",
+  "timestamp": "2026-12-03T00:30:42.261Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflydb-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflydb-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:24:01.241Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T00:30:42.261Z`  
 > **Learning ID**: `LEARN-EVO-dragonflydb-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
-> **Source Version**: `42e60aa7`  
+> **Source Version**: `849912c9`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:23:55.379Z  
+> **Timestamp**: 2026-12-03T00:30:33.205Z  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:23:55.373Z  
+> **Harvest Timestamp**: 2026-12-03T00:30:33.200Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31960 stars
+- **Stars / Engagement**: 31995 stars
 
 ---
 
@@ -2328,8 +2328,8 @@ class Segment {
 - **Issue #8889** (2026-11-28): **bugs found while fixing the HTTP API close crash**
   *Symptoms*: will be fixed by https://github.com/dragonflydb/dragonfly/pull/8886 None of these are fixed by the HTTP API close fix (`BUG_HTTP_API_CONNECTION_CLOSE.md`). Line numbers are at `d05b8842a`. HTTP entries need `--expose_http_api`. Entry 1 is likely security-relevant: report it privately, not in a public issue.  ## 1. HTTP: interrupting a connection's first request aborts the server  - **Impact:** process abort (SIGABRT), in Release builds too. On SIGTERM or SHUTDOWN the   save-on-shutdown snapshot is lost. Any `/api` caller allowed a blocking read can arm it. - **Repro:** send `["BLPOP","q","0"]` (or `["XREAD","BLOCK","0","STREAMS","s","$"]`) as the first   request of a new HTTP connection. While it blocks, run CLIENT KILL or SHUTDOWN, or send SIGTERM:   `http_handler.cc:297] Check failed: socket_->IsOpen()`. As the second request on a keep-alive   connection, it survived CLIENT KILL. - **Cause:** the HTTP branch passes the protocol-detection bytes to helio's   `HttpConnection::ParseFromBuffer()`, which runs complete requests inline and ignores their   errors. `HandleRequests()` then CHECKs the socket that was shut down meanwhile. On shutdown, the   abort comes before `ServerFamily::Shutdown()` saves. - **Fix:** call `http_conn.HandleRequests()` only if the socket is open and the connection isn't   closing. In helio, return on a closed socket instead of CHECK-failing.  ## 2. HTTP: blocking commands outlive a client disconnect and later consume data  - **Impact:** silent data los
 
-- **Issue #8786** (2026-11-15): **HSET aborts with a false listpack corruption error when shrinking a value larger than 4 MiB**
-  *Symptoms*: **Describe the bug** Replacing a listpack element larger than 4 MiB with a substantially smaller value aborts Dragonfly. We observed this abort four times in production and reproduced it with one hash field. The reported corruption is a false positive: the diagnostic compares the old logical listpack size with the new allocation size during an intentional shrink.  **To Reproduce** Run Dragonfly v2.0.2 or an image built from main commit 0219b0acb61418a1360dbe10a727bfcc07044e7f, store a 5 MiB hash value, and replace it with a small value:  ```sh #!/bin/sh set -eu  DRAGONFLY_IMAGE_NAME=${DRAGONFLY_IMAGE_NAME:-docker.dragonflydb.io/dragonflydb/dragonfly:v2.0.2} CONTAINER_NAME=lp-shrink-repro  docker rm -f "$CONTAINER_NAME" >/dev/null 2>&1 || true docker run -d --name "$CONTAINER_NAME" "$DRAGONFLY_IMAGE_NAME" --logtostderr --proactor_threads 1 >/dev/null until docker exec "$CONTAINER_NAME" redis-cli ping >/dev/null 2>&1; do sleep 0.2; done docker exec "$CONTAINER_NAME" sh -c '   head -c 5242880 /dev/zero | tr "\0" x > /tmp/big   redis-cli -x HSET k f < /tmp/big   redis-cli DEBUG OBJECT k   redis-cli HSET k f small ' sleep 1 docker inspect -f 'running={{.State.Running}} exit={{.State.ExitCode}}' "$CONTAINER_NAME" docker logs "$CONTAINER_NAME" 2>&1 | grep -E 'listpack size|SIGABRT' | head -2 ```  After the first `HSET`, Dragonfly stores the hash as a listpack containing the 5 MiB value. During the second `HSET`, Dragonfly compacts that listpack and shrinks its backing allocation for
+- **Issue #8818** (2026-12-01): **SORT/SORT_RO: BY and GET pattern keys bypass cluster slot checks**
+  *Symptoms*: ### Describe the bug  In cluster mode, keys built from `SORT`/`SORT_RO` `BY` and `GET` patterns are never checked against slots. Only the sorted key and the `STORE` destination go through the CROSSSLOT/MOVED checks. Pattern keys are derived from the data and are read on all shards outside the transaction (`FetchGetPatternValues`, `PopulateSortEntriesFromByPattern` in `generic_family.cc`). As a result, pattern keys can be:  - in a different slot than the sorted key: no CROSSSLOT error; - in a slot owned by another node: no MOVED, and SORT silently uses local missing or stale data; - in a migrating slot: not covered by the migration finalization pause (#8817).  ### To reproduce  `--cluster_mode=yes`, one node owns all slots (`{x}` is slot 16287, `{y}` is slot 12222):  ``` > RPUSH {x}list 1 2 > MSET {y}obj_1 one {y}obj_2 two {y}w_1 2 {y}w_2 1 > MGET {x}list {y}obj_1 (error) CROSSSLOT Keys in request don't hash to the same slot > SORT {x}list BY nosort GET {y}obj_* 1) "one" 2) "two" > SORT {x}list BY {y}w_* GET # 1) "2" 2) "1" ```  Then assign slot 12222 to another node:  ``` > GET {y}obj_1 (error) MOVED 12222 127.0.0.1:1 > SORT {x}list BY nosort GET {y}obj_* 1) "" 2) "" > SORT {x}list BY {y}w_* GET #     # weights silently read as 0 1) "1" 2) "2" ```  ### Expected behavior  Same as Redis 7.4+ ([docs](https://redis.io/docs/latest/commands/sort/#restrictions-for-using-external-keys)): in cluster mode, a `BY` pattern containing `*` or a `GET` pattern other than `#` is allowed only 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2346,227 +2346,295 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `42e60aa7` (2026-11-28)
-**Commit Message**: reject push, blocking and DFLY commands over the HTTP API (#8886)
+### Incident Patch 1: `6ae66f49` (2026-12-02)
+**Commit Message**: fix(server): open DFS shard files before the save's global hop (#8908)
 
-fix: crash for http connection close
+SaveDfs opened every shard file inside the global transaction hop. For S3 that is a
+CreateMultipartUpload round trip per shard, so every shard's transaction queue stalled
+until S3 replied. Open the files on their shard threads before the hop, and keep only
+the header, the AOF cut and the snapshot start inside it.
 
-**File**: `src/facade/dragonfly_connection.cc` (modified, +8/-1)
+**File**: `src/server/detail/save_stages_controller.cc` (modified, +33/-14)
 ```diff
-@@ -1212,13 +1212,20 @@ void Connection::HandleRequests() {
-       cc_->authenticated = true;
-       auto ec = http_conn.ParseFromBuffer(io_buf_.InputBuffer());
-       io_buf_.ConsumeInput(io_buf_.InputLen());
--      if (!ec) {
-+
-+      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
-+      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
-+      if (!ec && socket_->IsOpen()) {
-         http_conn.HandleRequests();
-       }
- 
-       // Release the ownership of the socket from http_conn so it would stay with
-       // this connection.
-       http_conn.ReleaseSocket();
-+
-+      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
-+      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
-+      service_->OnConnectionClose(cc_.get());
-     } else {  // non-http
-       ioloop_v2_ = (protocol_ == Protocol::MEMCACHE && GetFlag(FLAGS_enable_memcache_io_loop_v2)) ||
-                    (protocol_ == Protocol::REDIS && GetFlag(FLAGS_enable_resp_io_loop_v2));
-```
-
-**File**: `src/server/http_api.cc` (modified, +36/-4)
-```diff
-@@ -4,6 +4,9 @@
- 
- #include "server/http_api.h"
- 
-+#include <absl/strings/ascii.h>
-+#include <absl/strings/match.h>
-+
- #include "base/logging.h"
- #include "common/borrowed_string.h"
- #include "core/flatbuffers.h"
-@@ -118,7 +121,7 @@ struct CaptureVisitor {
-   }
- 
-   void operator()(const payload::SimpleString& ss) {
--    absl::StrAppend(&str, "\"", ss, "\"");
-+    absl::StrAppend(&str, JsonEscape(ss));
-   }
- 
-   void operator()(const payload::BulkString& bs) {
-@@ -150,7 +153,13 @@ struct CaptureVisitor {
-   }
- 
-   void operator()(const payload::Error& err) {
--    str = absl::StrCat(R"({"error": ")", err->first, "\"");
-+    string error = absl::StrCat(R"({"error": )", JsonEscape(err->first));
-+
-+    // A top-level error replaces the result. A nested one (e.g. in an EXEC reply) is an element.
-+    if (depth == 0)
-+      str = std::move(error);
-+    else
-+      absl::StrAppend(&str, error, "}");
-   }
- 
-   void operator()(facade::OpStatus status) {
-@@ -167,6 +176,7 @@ struct CaptureVisitor {
-       return;
-     }
-     absl::StrAppend(&str, "[");
-+    ++depth;
-     bool append_delimiter = false;
-     for (auto& pl : cp->arr) {
-       if (append_delimiter) {
-@@ -175,11 +185,23 @@ struct CaptureVisitor {
-       append_delimiter = true;
-       visit(*this, std::move(pl));
-     }
-+    --depth;
-     absl::StrAppend(&str, "]");
-   }
-   string str;
-+  unsigned depth = 0;  // nesting level of the collection being visited
- };
- 
-+// An HTTP connection gets one reply per request. It can't receive messages pushed to it later
-+// (MONITOR, (P|S)SUBSCRIBE, CLIENT TRACKING), and its hangup isn't noticed while a command blocks.
-+// DFLY commands set up replication connections or move a connection to another thread.
-+bool IsSupportedOverHttp(const CommandId& cid, const facade::ParsedArgs& args) {
-+  string_view name = cid.name();
-+  if (cid.IsBlocking() || cid.IsSubscribeFamily() || name == "MONITOR" || name == "DFLY")
-+    return false;
-+  return name != "CLIENT" || args.size() < 2 || !absl::EqualsIgnoreCase(args[1], "TRACKING");
+@@ -117,6 +117,13 @@ GenericError ValidateFilename(const fs::path& filename, bool new_version) {
+ GenericError RdbSnapshot::Start(SaveMode save_mode, const std::string& path,
+                                 const RdbSaver::GlobalData& glob_data,
+                                 const std::string& snapshot_id) {
++  if (auto err = Open(save_mode, path, snapshot_id); err)
++    return err;
++  return WriteHeader(glob_data);
 +}
 +
- }  // namespace
++GenericError RdbSnapshot::Open(SaveMode save_mode, const std::string& path,
++                               const std::string& snapshot_id) {
+   VLOG(1) << "Saving RDB " << path;
  
- void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
-@@ -223,8 +245,18 @@ void HttpAPI(const http::QueryArgs& args, HttpRequest&& req, Service* service,
-   for (size_t i = 0; i < vec.size(); ++i) {
-     cmd_cntx.PushArg(vec[i].AsString().c_str());
-   }
--  service->DispatchCommand(facade::ParsedArgs{cmd_cntx}, &cmd_cntx,
--                           facade::AsyncPreference::ONLY_SYNC, nullptr);
+   CHECK_NOTNULL(snapshot_storage_);
+@@ -130,8 +137,11 @@ GenericError RdbSnapshot::Start(SaveMode save_mode, const std::string& path,
+   bool align_writes = !snapshot_storage_->IsCloud();
+   saver_.reset(
+       new RdbSaver(io_sink_.get(), save_mode, align_writes, snapshot_id, DflyVersion::CURRENT_VER));
++  return {};
++}
+ 
+-  auto ec = saver_->SaveHeader(std::move(glob_data));
++GenericError RdbSnapshot::WriteHeader(const RdbSaver::GlobalData& glob_data) {
++  auto ec = saver_->SaveHeader(glob_data);
+   if (ec) {
+     cntx_->ReportError(ec);
+     Close();  // Aborts the cloud upload because the save has failed.
+@@ -305,38 +315,47 @@ void SaveStagesController::SaveDfs() {
+   absl::InsecureBitGen gen;
+   std::string snapshot_id = GetRandomHex(gen, 32);
+ 
++  // Open shard files before the hop: opening a cloud file is a network round trip and the hop
++  // blocks every shard's queue. A cloud file must be opened on the thread that writes to it.
++  shard_set->RunBlockingInParallel([&](EngineShard* shard) {
++    auto& [snapshot, filename] = snapshots_[shard->shard_id()];
++    if (auto err = snapshot->Open(SaveMode::SINGLE_SHARD, filename, snapshot_id); err) {
++      cntx_.ReportError(err);
++      snapshot.reset();
++    }
++  });
 +
-+  facade::ParsedArgs cmd_args{cmd_cntx};
-+  const CommandId* cid = service->FindCmd(absl::AsciiStrToUpper(cmd_args.Front()));
-+  if (cid && !IsSupportedOverHttp(*cid, cmd_args)) {
-+    // Fail a pending MULTI, as other errors while queuing do.
-+    auto& exec_info = cmd_cntx.server_conn_cntx()->conn_state.exec_info;
-+    if (exec_info.IsCollecting())
-+      exec_info.error = true;
-+    cmd_cntx.SendError("This command is not supported over the HTTP API");
-+  } else {
-+    service->DispatchCommand(cmd_args, &cmd_cntx, facade::AsyncPreference::ONLY_SYNC, nullptr);
-+  }
-   facade::CapturingReplyBuilder::Payload payload = reply_builder.Take();
+   // Save shard files. The summary's global data (search aliases, synonyms) is collected in the same
+   // hop, so a global command like FT.ALIASADD lands either before every shard's cut or after it.
+   optional<RdbSaver::GlobalData> summary_data;
+   auto cb = [&](Transaction* t, EngineShard* shard) {
+     if (shard->shard_id() == 0)
+       summary_data.emplace(RdbSaver::GetGlobalData(service_, true));
+-    SaveDfsSingle(shard, snapshot_id, RdbSaver::GetGlobalData(service_, false));
++    StartDfsShard(shard, RdbSaver::GetGlobalData(service_, false));
+     return OpStatus::OK;
+   };
+   trans_->ScheduleSingleHop(std::move(cb));
  
-   auto response = http::MakeStringResponse();
+   // Save summary file.
+-  SaveDfsSingle(nullptr, snapshot_id, *summary_data);
++  auto& [summary, summary_filename] = snapshots_[shard_set->size()];
++  if (auto err = summary->Start(SaveMode::SUMMARY, summary_filename, *summary_data, snapshot_id);
++      err) {
++    cntx_.ReportError(err);
++    summary.reset();
++  }
+ }
+ 
+-// Start saving a dfs file on shard
+-void SaveStagesController::SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
++void SaveStagesController::StartDfsShard(EngineShard* shard,
+                                          const RdbSaver::GlobalData& glob_data) {
+-  // for summary file, shard=null and index=shard_set->size(), see SaveDfs() above
+-  auto& [snapshot, filename] = snapshots_[shard ? shard->shard_id() : shard_set->size()];
+-
+-  SaveMode mode = shard == nullptr ? SaveMode::SUMMARY : SaveMode::SINGLE_SHARD;
++  auto& snapshot = snapshots_[shard->shard_id()].first;
++  if (!snapshot)  // Failed to open.
++    return;
+ 
+-  if (auto err = snapshot->Start(mode, filename, glob_data, snapshot_id); err) {
+-    cntx_.ReportError(err);
++  if (auto err = snapshot->WriteHeader(glob_data); err) {
+     snapshot.reset();
+     return;
+   }
+ 
+-  if (mode != SaveMode::SINGLE_SHARD)
+-    return;
+-
+   // No yield from the AOF cut to the snapshot's change listener, so every record below the cut lsn
+   // is in the snapshot and every later one in the new segment.
+   util::FiberAtomicGuard guard;
 ```
 
-**File**: `tests/dragonfly/http_conf_test.py` (modified, +76/-1)
+**File**: `src/server/detail/save_stages_controller.h` (modified, +9/-3)
 ```diff
-@@ -4,7 +4,7 @@
+@@ -51,8 +51,15 @@ class RdbSnapshot {
+       : snapshot_storage_{snapshot_storage}, cntx_{cntx} {
+   }
  
- from . import dfly_args
- from .instance import DflyInstance
--from .utility import info_tick_timer
-+from .utility import info_tick_timer, tick_timer
++  // Open + WriteHeader.
+   GenericError Start(SaveMode save_mode, const string& path, const RdbSaver::GlobalData& glob_data,
+                      const std::string& snapshot_id);
++
++  // Opens the file. May block on network I/O for cloud storage.
++  GenericError Open(SaveMode save_mode, const string& path, const std::string& snapshot_id);
++
++  // Writes the header to an opened file. Closes the file on failure.
++  GenericError WriteHeader(const RdbSaver::GlobalData& glob_data);
+   void StartInShard(EngineShard* shard);
+ 
+   error_code SaveBody();
+@@ -122,9 +129,8 @@ struct SaveStagesController : public SaveStagesInputs {
+   // Summary file is always last in snapshots array.
+   void SaveDfs();
+ 
+-  // Start saving a dfs file on shard
+-  void SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
+-                     const RdbSaver::GlobalData& glob_data);
++  // Write the header and start serializing an opened dfs shard file.
++  void StartDfsShard(EngineShard* shard, const RdbSaver::GlobalData& glob_data);
+   void SaveSnashot(EngineShard* shard);
+   void WaitSnapshotInShard(EngineShard* shard);
+ 
+```
+
+**File**: `tests/dragonfly/snapshot_test.py` (modified, +91/-0)
+```diff
+@@ -1,12 +1,14 @@
+ import asyncio
+ import glob
++import http.server
+ import logging
+ import os
+ import random
+ import shutil
+ import signal
+ import socket
+ import subprocess
++import threading
+ import time
+ import uuid
+ from pathlib import Path
+@@ -536,6 +538,95 @@ async def test_s3_init_failure_at_runtime_does_not_exit(df_factory, tmp_path, mo
+     df_server.stop()
  
  
- def get_http_session(*args):
-@@ -225,3 +225,78 @@ async def test_http_api_json_response(df_server: DflyInstance):
-             json_object = get_json_object(text)
-             assert json_object != None
-             assert json_object["result"] == ["k1", "k2"]
++class _SlowUploadStartS3(http.server.ThreadingHTTPServer):
++    """Minimal S3 multipart upload endpoint whose CreateMultipartUpload is slow."""
 +
-+        # Quotes in replies and errors nested in an EXEC reply must keep the JSON valid.
-+        for cmd, expected in (
-+            (["multi"], {"result": "OK"}),
-+            (["incr", "foo"], {"result": "QUEUED"}),
-+            (["get", "foo"], {"result": "QUEUED"}),
-+            (["exec"], {"result": [{"error": "value is not an integer or out of range"}, "bar"]}),
-+            (['foo"'], {"error": 'unknown command `FOO"`'}),
-+            (["eval", "return {ok='a\"b'}", "0"], {"result": 'a"b'}),
-+        ):
-+            async with session.post(f"http://localhost:{df_server.port}/api", json=cmd) as resp:
-+                assert json.loads(await resp.text()) == expected
++    daemon_threads = True
++
++    def __init__(self, create_delay):
++        self.create_delay = create_delay
++        self.create_started = threading.Event()
++        super().__init__(("127.0.0.1", 0), _SlowUploadStartS3Handler)
 +
 +
-+@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
-+async def test_http_api_client_killed_mid_request(df_server: DflyInstance):
-+    """Killing an HTTP client while its first request runs used to fail a CHECK."""
++class _SlowUploadStartS3Handler(http.server.BaseHTTPRequestHandler):
++    protocol_version = "HTTP/1.1"
++
++    def log_message(self, *args):
++        pass
++
++    def _reply(self, code, body=b"", headers={}):
++        self.send_response(code)
++        for k, v in headers.items():
++            self.send_header(k, v)
++        self.send_header("Content-Length", str(len(body)))
++        self.end_headers()
++        self.wfile.write(body)
++
++    def _read_body(self):
++        self.rfile.read(int(self.headers.get("Content-Length") or 0))
++
++    def do_POST(self):
++        self._read_body()
++        if self.path.endswith("?uploads"):
++            self.server.create_started.set()
++            time.sleep(self.server.create_delay)
++            body = "<InitiateMultipartUploadResult><UploadId>{}</UploadId></InitiateMultipartUploadResult>"
++            self._reply(200, body.format(uuid.uuid4().hex).encode())
++        else:
++            self._reply(200, b"<CompleteMultipartUploadResult></CompleteMultipartUploadResult>")
++
++    def do_PUT(self):
++        self._read_body()
++        self._reply(200, headers={"ETag": '"etag"'})
++
++    def do_DELETE(self):
++        self._reply(204)
++
++
++async def test_s3_save_does_not_block_commands_on_upload_start(df_factory, tmp_path, monkeypatch):
++    """Starting an S3 upload takes a network round trip. A DF save must not wait for it inside its
++    global transaction, where it would block commands on every shard until S3 replies."""
++    create_delay = 2.0
++    s3 = _SlowUploadStartS3(create_delay)
++    threading.Thread(target=s3.serve_forever, daemon=True).start()
++
++    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
++    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
++    monkeypatch.setenv("AWS_REGION", "us-east-1")
++    monkeypatch.setenv("HOME", str(tmp_path))
++    monkeypatch.delenv("MINIO_S3_ENDPOINT", raising=False)
++
++    df_server = df_factory.create(
++        proactor_threads=4,
++        dir=str(tmp_path),
++        s3_endpoint=f"127.0.0.1:{s3.server_address[1]}",
++        s3_use_https="false",
++    )
++    df_server.start()
 +    client = df_server.client()
-+    await client.execute_command("CLIENT", "PAUSE", "10000", "WRITE")
++    save_client = df_server.client()
++    await client.execute_command("DEBUG", "POPULATE", 1000)
 +
-+    # Requests in the first read run before the HTTP loop starts. After PING, SET waits on the pause.
-+    reader, writer = await asyncio.open_connection("localhost", df_server.port)
-+    bodies = ('["ping"]', '["set", "k", "v"]')
-+    requests = "".join(f"POST /api HTTP/1.1\r\nContent-Length: {len(b)}\r\n\r\n{b}" for b in bodies)
-+    writer.write(requests.encode())
-+    await reader.readuntil(b"PONG")
++    save = asyncio.create_task(save_client.execute_command("SAVE", "DF", "s3://bucket/dir", "snap"))
++    async with timeout(5):
++        while not s3.create_started.is_set():
++            await asyncio.sleep(0.01)
 +
-+    http_ids = [c["id"] for c in await client.client_list() if c.get("http") == "true"]
-+    await client.execute_command("CLIENT", "KILL", "ID", http_ids[0])
-+    await client.execute_command("CLIENT", "UNPAUSE")
++    # MGET over many keys touches every shard.
++    start = time.monotonic()
++    values = await client.mget([f"key:{i}" for i in range(100)])
++    elapsed = time.monotonic() - start
++    assert all(values)
++    assert elapsed < create_delay / 2, f"MGET blocked for {elapsed:.2f}s by upload start"
 +
-+    # The killed connection closes once SET returns.
-+    async for clients, breaker in tick_timer(client.client_list):
-+        with breaker:
-+            assert not any(c.get("http") == "true" for c in clients)
-+    writer.close()
++    assert await save
++    await client.aclose()
++    await save_client.aclose()
++    df_server.stop()
++    s3.shutdown()
 +
 +
-+@dfly_args({"proactor_threads": "1", "expose_http_api": "true"})
-+async def test_http_api_unsupported_commands(df_server: DflyInstance):
-+    """An HTTP connection gets one reply per request, so commands that push messages to it later or
-+    block are rejected, as are DFLY commands. MONITOR used to crash the server."""
-+    client = df_server.client()
-+    url = f"http://localhost:{df_server.port}/api"
-+    unsupported = {"error": "This command is not supported over the HTTP API"}
-+
-+    async with get_http_session() as session:
-+
-+        async def post(cmd):
-+            async with session.post(url, json=cmd) as resp:
-+                return await resp.json()
-+
-+        for cmd in (
-+            ["monitor"],
-+            ["subscribe", "ch"],
-+            ["blpop", "q", "1"],
-+            ["client", "tracking", "on"],
-+            ["dfly", "thread", "0"],
-+        ):
-+            assert await post(cmd) == unsupported
-+
-+        # Like other errors while queuing, a rejected command fails the transaction.
-+        assert await post(["multi"]) == {"result": "OK"}
-+        assert await post(["monitor"]) == unsupported
-+        assert "EXECABORT" in (await post(["exec"]))["error"]
-+
-+        assert await post(["watch", "k1", "k2"]) == {"result": "OK"}
-+
-+    # Closing the connection unwatches its keys.
-+    async for clients, breaker in tick_timer(client.client_list):
-+        with breaker:
-+            assert not any(c.get("http") == "true" for c in clients)
-+
-+    # A leftover watch on k1 is written through by SET, one on k2 fails a debug check at shutdown.
-+    assert await client.set("k1", "v")
+ # If DRAGONFLY_S3_BUCKET is configured, AWS credentials must also be
+ # configured.
+ @pytest.mark.skipif(
+```
+
+---
+
+### Incident Patch 2: `c59a5349` (2026-12-02)
+**Commit Message**: chore(deps): update packaging requirement from >=26.3 to >=26.4 in /tests/dragonfly (#8903)
+
+chore(deps): update packaging requirement in /tests/dragonfly
+
+Updates the requirements on [packaging](https://github.com/pypa/packaging) to permit the latest version.
+- [Release notes](https://github.com/pypa/packaging/releases)
+- [Changelog](https://github.com/pypa/packaging/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pypa/packaging/compare/26.3...26.4)
+
+---
+updated-dependencies:
+- dependency-name: packaging
+  dependency-version: '26.4'
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `tests/dragonfly/requirements.txt` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ async-timeout>=4.0.3
+ attrs>=22.1.0
+ Deprecated>=1.2.13
+ iniconfig>=1.1.1
+-packaging>=26.3
++packaging>=26.4
+ pluggy>=1.0.0
+ py>=1.11.0
+ pyparsing>=3.0.9
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8890** (2026-11-27): feat: make OAHMap compatible with StringMap (@BorysTheDev)
-- **PR #8888** (2026-11-27): fix(search): reject a LOAD_FROM condition over a single index (@vyavdoshenko)
-- **PR #8887** (2026-11-27): fix(search): evaluate and destroy FILTER/APPLY expressions without recursion (@vyavdoshenko)
-- **PR #8886** (2026-11-28): reject push, blocking and DFLY commands over the HTTP API (@BorysTheDev)
-- **PR #8885** (2026-11-26): feat: store values inline for OAHMap (@BorysTheDev)
-- **PR #8884** (2026-11-27): feat: allow read commands during slot migration finalization (@BorysTheDev)
+- **PR #8908** (2026-12-02): fix(server): open DFS shard files before the save's global hop (@dranikpg)
+- **PR #8905** (2026-12-01): fix(lua): grow the Lua stack for nested redis.call replies (@vyavdoshenko)
+- **PR #8904** (2026-12-01): chore(cluster): simplify CmdSerializer (@kostasrim)
+- **PR #8903** (2026-12-02): chore(deps): update packaging requirement from >=26.3 to >=26.4 in /tests/dragonfly (@dependabot[bot])
+- **PR #8902** (2026-11-30): fix(cluster): aggregate migrated container commands up to the chunk size (@kostasrim)
+- **PR #8901** (2026-11-30): fix: 2 crashes (@BorysTheDev)
 
 ---
 
@@ -2586,38 +2654,72 @@ fix: crash for http connection close
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reject push, blocking and DFLY commands over the HTTP API
+## X. server): open DFS shard files before the save's global hop
 
 **RULE**:
-When implementing operations in `src/facade/dragonfly_connection.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/detail/save_stages_controller.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `42e60aa7`: reject push, blocking and DFLY commands over the HTTP API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ae66f49`: server): open DFS shard files before the save's global hop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/facade/dragonfly_connection.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/detail/save_stages_controller.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
+  if (auto err = Open(save_mode, path, snapshot_id); err)
+    return err;
+  return WriteHeader(glob_data);
+}
 
-      // ParseFromBuffer() runs the requests it parsed, and CLIENT KILL or a shutdown may close
-      // the socket meanwhile. HandleRequests() CHECK-fails on a closed socket.
-      if (!ec && socket_->IsOpen()) {
+GenericError RdbSnapshot::Open(SaveMode save_mode, const std::string& path,
+                               const std::string& snapshot_id) {
+  return {};
+}
+GenericError RdbSnapshot::WriteHeader(const RdbSaver::GlobalData& glob_data) {
+  auto ec = saver_->SaveHeader(glob_data);
+  // Open shard files before the hop: opening a cloud file is a network round trip and the hop
+  // blocks every shard's queue. A cloud file must be opened on the thread that writes to it.
+  shard_set->RunBlockingInParallel([&](EngineShard* shard) {
+    auto& [snapshot, filename] = snapshots_[shard->shard_id()];
+    if (auto err = snapshot->Open(SaveMode::SINGLE_SHARD, filename, snapshot_id); err) {
+      cntx_.ReportError(err);
+      snapshot.reset();
+    }
+  });
 
-      // Commands sent over the HTTP API can register the context with server state (e.g. WATCH).
-      // Unregister it like ConnectionFlow() does, so nothing points to it once it is destroyed.
-      service_->OnConnectionClose(cc_.get());
+    StartDfsShard(shard, RdbSaver::GetGlobalData(service_, false));
+  auto& [summary, summary_filename] = snapshots_[shard_set->size()];
+  if (auto err = summary->Start(SaveMode::SUMMARY, summary_filename, *summary_data, snapshot_id);
+      err) {
+    cntx_.ReportError(err);
+    summary.reset();
+  }
+void SaveStagesController::StartDfsShard(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      if (!ec) {
+  auto ec = saver_->SaveHeader(std::move(glob_data));
+    SaveDfsSingle(shard, snapshot_id, RdbSaver::GetGlobalData(service_, false));
+  SaveDfsSingle(nullptr, snapshot_id, *summary_data);
+// Start saving a dfs file on shard
+void SaveStagesController::SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
+  // for summary file, shard=null and index=shard_set->size(), see SaveDfs() above
+  auto& [snapshot, filename] = snapshots_[shard ? shard->shard_id() : shard_set->size()];
+
+  SaveMode mode = shard == nullptr ? SaveMode::SUMMARY : SaveMode::SINGLE_SHARD;
+  if (auto err = snapshot->Start(mode, filename, glob_data, snapshot_id); err) {
+    cntx_.ReportError(err);
+  if (mode != SaveMode::SINGLE_SHARD)
+    return;
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `42e60aa7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ae66f49` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T00:18:27.543Z",
-  "total_records": 3187,
+  "last_updated": "2026-12-03T00:30:42.653Z",
+  "total_records": 3188,
   "domains": {
     "A": {
       "total": 30,
@@ -2912,7 +2912,7 @@
       ]
     },
     "J": {
-      "total": 63,
+      "total": 64,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -2976,7 +2976,8 @@
         "domain_intelligence-search-distribution-intelligence-serpapi-google-search-results-python-learnings-",
         "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-core-invariants",
         "domain_intelligence-search-distribution-intelligence-gatenlp-ultimate-sitemap-parser-learnings-core-",
-        "DOM-J-068F8BD9"
+        "DOM-J-068F8BD9",
+        "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-"
       ]
     },
     "K": {
@@ -9020,8 +9021,8 @@
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "repository": "dragonflydb/dragonfly",
-      "content_hash": "964041babfc3dc429a852757d6291270005951dcd5f389b6082e84cb7c49d25d",
-      "created_at": "2026-11-30T19:06:06.068Z"
+      "content_hash": "fdf1263b6560fd5410e1dd8f11284c1afc9dac5ebb0bd2819a16c557b0ec6fb0",
+      "created_at": "2026-12-03T00:30:35.093Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -9038,8 +9039,8 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-learnings-technical-construction-intelligence-dragonflydb-.md",
       "repository": "dragonflydb-dragonfly-learnings",
-      "content_hash": "233f8a3fd8658cdd1da28e5b16377a3019b57c0316360ff668af5653617795c8",
-      "created_at": "2026-11-29T02:24:01.630Z"
+      "content_hash": "420c266b2dbddfe15d02967278f4f06522f6556d369d3bbbff33e658877e8791",
+      "created_at": "2026-12-03T00:30:42.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -9074,8 +9075,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "0ccd6cbb57a4d4457ee1d278be8bbd7ec502ca4eecb5434443fe7166d400d341",
-      "created_at": "2026-12-02T19:46:09.855Z"
+      "content_hash": "7ecccdf57a00d4f5ff5dd78db301cb03366cbe1c06adb4e5af0d14599aa53ca5",
+      "created_at": "2026-12-03T00:30:31.962Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14101,8 +14102,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "89b07b92209024ccc031ec22544f6259310e560e57c3d2f6fe785b27c1d9e02d",
-      "created_at": "2026-12-02T19:46:14.193Z"
+      "content_hash": "d9af6d6eecf058e869ffaf37c395171ed0c41358e5d908fdd8061e6d8cf2f43e",
+      "created_at": "2026-12-03T00:30:40.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -54882,6 +54883,15 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-03T00:18:24.455Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-": {
+      "record_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-",
+      "domain_letter": "J",
+      "title": "Search & Distribution Intelligence: ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings-search-distribution-int.md",
+      "repository": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
+      "content_hash": "c4de58d740e3200e3d514eb52d67bc8cc3ea452770c12c2cbe398602152c7d42",
+      "created_at": "2026-12-03T00:30:39.878Z"
     }
   }
 }

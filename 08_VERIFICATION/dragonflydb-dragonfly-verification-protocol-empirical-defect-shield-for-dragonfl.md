@@ -4,22 +4,22 @@
 {
   "source_repository": "dragonflydb/dragonfly",
   "source_url": "https://github.com/dragonflydb/dragonfly",
-  "source_version": "36209d8a",
+  "source_version": "849912c9",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T03:43:36.665Z",
+  "timestamp": "2026-12-03T00:30:34.857Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dragonflydb-dragonfly",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `36209d8a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T03:43:36.665Z`  
+> **Provenance**: Harvested from [dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly) (Revision: `849912c9`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-03T00:30:34.857Z`  
 > **Learning ID**: `learn-github-dragonflydb-dragonfly`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dragonflydb/dragonfly` (Commit: `36209d8a`)
+- **Target Repository**: `dragonflydb/dragonfly` (Commit: `849912c9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflydb/dragonfly](https://github.com/dragonflydb/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:43:35.300Z  
+> **Harvest Timestamp**: 2026-12-03T00:30:33.200Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern replacement for Redis and Memcached
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 31978 stars
+- **Stars / Engagement**: 31995 stars
 
 ---
 
@@ -2332,312 +2332,295 @@ class Segment {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `76691efa` (2026-12-01)
-**Commit Message**: fix(lua): grow the Lua stack for nested redis.call replies (#8905)
+### Incident Patch 1: `6ae66f49` (2026-12-02)
+**Commit Message**: fix(server): open DFS shard files before the save's global hop (#8908)
 
-redis.call built a table for every nesting level of a reply without checking the Lua stack, so a
-reply nested deeper than the slots Lua guarantees to C functions wrote past the end of the stack
-block (a JSON document 46 levels deep read with JSON.RESP from a script was enough). The
-translator now grows the stack for each nested table. When the stack cannot grow any more, the
-rest of the reply is dropped, and redis.call raises (redis.pcall returns) "ERR reached lua stack
-limit", the error script results already get for tables nested too deep.
+SaveDfs opened every shard file inside the global transaction hop. For S3 that is a
+CreateMultipartUpload round trip per shard, so every shard's transaction queue stalled
+until S3 replied. Open the files on their shard threads before the hop, and keep only
+the header, the AOF cut and the snapshot start inside it.
 
-Signed-off-by: Volodymyr Yavdoshenko <[REDACTED_EMAIL]>
-
-**File**: `src/core/interpreter.cc` (modified, +20/-0)
+**File**: `src/server/detail/save_stages_controller.cc` (modified, +33/-14)
 ```diff
-@@ -201,6 +201,11 @@ class RedisTranslator : public ObjectExplorer {
- 
-   bool HasError();
- 
-+  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
-+  bool TooDeep() const {
-+    return too_deep_;
-+  }
-+
-  private:
-   void ArrayPre() {
-   }
-@@ -213,6 +218,7 @@ class RedisTranslator : public ObjectExplorer {
- 
-   lua_State* lua_;
-   bool has_error_{false};
-+  bool too_deep_{false};
-   // Keep nesting indices inline to avoid a heap allocation for each shallow redis.call array reply.
-   absl::InlinedVector<unsigned, 4> array_index_;
- };
-@@ -273,12 +279,19 @@ void RedisTranslator::OnError(std::string_view str) {
- }
- 
- void RedisTranslator::OnArrayStart(unsigned len) {
-+  // The table and its next element take slots beyond those lua guarantees to C functions.
-+  if (too_deep_ || !lua_checkstack(lua_, 2)) {
-+    too_deep_ = true;
-+    return;
-+  }
-   ArrayPre();
-   lua_createtable(lua_, len, 0);
-   array_index_.push_back(1);
- }
- 
- void RedisTranslator::OnArrayEnd() {
-+  if (too_deep_)
-+    return;
-   CHECK(!array_index_.empty());
-   DCHECK(lua_istable(lua_, -1));
- 
-@@ -1419,6 +1432,7 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
-     explorer = &*translator;
-   }
- 
-+  int top = lua_gettop(lua_);
-   cmd_depth_++;
-   redis_func_(CallArgs{&backed_args_, explorer, call_type, &raise_error});
-   cmd_depth_--;
-@@ -1428,6 +1442,12 @@ bool Interpreter::CallRedisFunction(CallArgs::Type call_type, ObjectExplorer* ex
-   if (!translator)
-     return true;
- 
-+  // Replace the part of the reply that fit on the stack with the error.
-+  if (translator->TooDeep()) {
-+    lua_settop(lua_, top);
-+    translator->OnError(kReplyDepthError);
-+  }
-+
-   // Raise error for regular 'call' command if needed.
-   if (raise_error && translator->HasError()) {
-     // error is already on top of stack
-```
-
-**File**: `src/core/interpreter_test.cc` (modified, +21/-0)
-```diff
-@@ -486,6 +486,27 @@ TEST_F(InterpreterTest, CallArray) {
-   intptr_.SetRedisFunc(cb);
-   EXPECT_TRUE(Execute("local var = redis.call(''); return {type(var), var}"));
-   EXPECT_EQ("[str(table) [[[bool(0) str(s2)]] i(42)]]", ser_.res);
-+
-+  // Deep replies take more lua stack than lua guarantees to C functions.
-+  int depth = 5000;
-+  intptr_.SetRedisFunc([&depth](auto ca) {
-+    for (int i = 0; i < depth; ++i)
-+      ca.translator->OnArrayStart(1);
-+    ca.translator->OnInt(1);
-+    for (int i = 0; i < depth; ++i)
-+      ca.translator->OnArrayEnd();
-+  });
-+  EXPECT_TRUE(Execute(
-+      "local r, d = redis.call(''), 0; while type(r) == 'table' do d = d + 1; r = r[1] end; "
-+      "return d"));
-+  EXPECT_EQ("i(5000)", ser_.res);
-+
-+  // Past the most the stack can grow, the script gets an error instead.
-+  depth = 10000;
-+  EXPECT_TRUE(Execute("return redis.pcall('')"));
-+  EXPECT_EQ("err(ERR reached lua stack limit)", ser_.res);
-+  EXPECT_FALSE(Execute("return redis.call('')"));
-+  EXPECT_THAT(error_, testing::HasSubstr("reached lua stack limit"));
- }
- 
- TEST_F(InterpreterTest, ArgKeys) {
-```
-
----
-
-### Incident Patch 2: `36209d8a` (2026-12-01)
-**Commit Message**: fix(acl): read default user credentials last when creating a connection (#8853)
-
-Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
-
-**File**: `src/server/acl/acl_commands_def.h` (modified, +3/-0)
-```diff
-@@ -116,6 +116,9 @@ struct UserCredentials {
-   AclPubSub pub_sub;
-   std::string ns;
-   size_t db{0};
-+
-+  // The user is active and needs no password.
-+  bool nopass{false};
- };
- 
- }  // namespace dfly::acl
-```
-
-**File**: `src/server/acl/user_registry.cc` (modified, +4/-2)
-```diff
-@@ -95,8 +95,10 @@ UserCredentials UserRegistry::GetCredentials(std::string_view username) const {
-     return {};
-   }
-   auto& user = it->second;
--  return {user.AclCategory(), user.AclCommands(), user.Keys(),
--          user.PubSub(),      user.Namespace(),   user.Db()};
-+  UserCredentials cred{user.AclCategory(), user.AclCommands(), user.Keys(),
-+                       user.PubSub(),      user.Namespace(),   user.Db()};
-+  cred.nopass = user.IsActive() && user.HasPassword("");
-+  return cred;
- }
- 
- bool UserRegistry::IsUserActive(std::string_view username) const {
-```
-
-**File**: `src/server/main_service.cc` (modified, +13/-8)
-```diff
-@@ -1897,17 +1897,20 @@ bool RequirePrivilegedAuth() {
-   return !GetFlag(FLAGS_admin_nopass);
- }
- 
--// Whether a client connection that starts as the default user must authenticate first.
--static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
-+// Whether a client connection that starts as the default user, with `cred`, must authenticate.
-+static bool DefaultUserRequiresAuth(const acl::UserCredentials& cred) {
-   // External auth must gate connections even if the default user is nopass.
--  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
-+  return acl::AuthValidator::IsEnabled() || !cred.nopass;
- }
- 
- facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
--  auto cred = user_registry_.GetCredentials("default");
--  ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
-+  ConnectionContext* res = new ConnectionContext{owner, {}};
-   res->ns = &namespaces->GetOrInsert("");
- 
-+  // Read last, in one snapshot: no yield until the caller installs the context, so ACL updates
-+  // cannot miss it.
-+  auto cred = user_registry_.GetCredentials("default");
-+
-   if (owner->socket()->IsUDS()) {
-     res->req_auth = false;
-     res->skip_acl_validation = true;
-@@ -1920,9 +1923,10 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-       res->req_auth = false;
-       res->authenticated = true;  // Automatically authenticated for Memcached protocol
-     } else {
--      res->req_auth = DefaultUserRequiresAuth(user_registry_);
-+      res->req_auth = DefaultUserRequiresAuth(cred);
-     }
-   }
-+  res->SetAclCredentials(std::move(cred));
- 
-   return res;
- }
-@@ -2000,16 +2004,17 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
- 
-   // Restore the default-user ACL identity, matching a freshly created connection.
-   const auto* registry = ServerState::tlocal()->user_registry;
--  cntx->SetAclCredentials(registry->GetCredentials("default"));
-   cntx->authed_username = "default";
-   cntx->ns = &namespaces->GetOrInsert("");
-+  auto cred = registry->GetCredentials("default");
-   cntx->authenticated = false;
-   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
- 
-   // Like Valkey, the default user's current password decides if the connection must authenticate.
-   const facade::Connection* owner = cntx->conn();
-   if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
--    cntx->req_auth = DefaultUserRequiresAuth(*registry);
-+    cntx->req_auth = DefaultUserRequiresAuth(cred);
-+  cntx->SetAclCredentials(std::move(cred));
- 
-   rb->SendSimpleString("RESET");
- }
-```
-
----
-
-### Incident Patch 3: `40cb071b` (2026-12-01)
-**Commit Message**: fix(acl): recheck the default user password on RESET (#8852)
-
-Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
-
-**File**: `src/server/main_service.cc` (modified, +12/-2)
-```diff
-@@ -1897,6 +1897,12 @@ bool RequirePrivilegedAuth() {
-   return !GetFlag(FLAGS_admin_nopass);
- }
- 
-+// Whether a client connection that starts as the default user must authenticate first.
-+static bool DefaultUserRequiresAuth(const acl::UserRegistry& registry) {
-+  // External auth must gate connections even if the default user is nopass.
-+  return acl::AuthValidator::IsEnabled() || !registry.AuthUser("default", "");
+@@ -117,6 +117,13 @@ GenericError ValidateFilename(const fs::path& filename, bool new_version) {
+ GenericError RdbSnapshot::Start(SaveMode save_mode, const std::string& path,
+                                 const RdbSaver::GlobalData& glob_data,
+                                 const std::string& snapshot_id) {
++  if (auto err = Open(save_mode, path, snapshot_id); err)
++    return err;
++  return WriteHeader(glob_data);
 +}
 +
- facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-   auto cred = user_registry_.GetCredentials("default");
-   ConnectionContext* res = new ConnectionContext{owner, std::move(cred)};
-@@ -1914,8 +1920,7 @@ facade::ConnectionContext* Service::CreateContext(facade::Connection* owner) {
-       res->req_auth = false;
-       res->authenticated = true;  // Automatically authenticated for Memcached protocol
-     } else {
--      // External auth must gate connections even if the default user is nopass.
--      res->req_auth = acl::AuthValidator::IsEnabled() || !user_registry_.AuthUser("default", "");
-+      res->req_auth = DefaultUserRequiresAuth(user_registry_);
-     }
-   }
++GenericError RdbSnapshot::Open(SaveMode save_mode, const std::string& path,
++                               const std::string& snapshot_id) {
+   VLOG(1) << "Saving RDB " << path;
  
-@@ -2001,6 +2006,11 @@ void Service::Reset(CmdArgParser, CommandContext* cmd_cntx) {
-   cntx->authenticated = false;
-   cntx->auth_expires_at = std::chrono::steady_clock::time_point::max();
+   CHECK_NOTNULL(snapshot_storage_);
+@@ -130,8 +137,11 @@ GenericError RdbSnapshot::Start(SaveMode save_mode, const std::string& path,
+   bool align_writes = !snapshot_storage_->IsCloud();
+   saver_.reset(
+       new RdbSaver(io_sink_.get(), save_mode, align_writes, snapshot_id, DflyVersion::CURRENT_VER));
++  return {};
++}
  
-+  // Like Valkey, the default user's current password decides if the connection must authenticate.
-+  const facade::Connection* owner = cntx->conn();
-+  if (!owner->IsPrivileged() && !owner->socket()->IsUDS())
-+    cntx->req_auth = DefaultUserRequiresAuth(*registry);
+-  auto ec = saver_->SaveHeader(std::move(glob_data));
++GenericError RdbSnapshot::WriteHeader(const RdbSaver::GlobalData& glob_data) {
++  auto ec = saver_->SaveHeader(glob_data);
+   if (ec) {
+     cntx_->ReportError(ec);
+     Close();  // Aborts the cloud upload because the save has failed.
+@@ -305,38 +315,47 @@ void SaveStagesController::SaveDfs() {
+   absl::InsecureBitGen gen;
+   std::string snapshot_id = GetRandomHex(gen, 32);
+ 
++  // Open shard files before the hop: opening a cloud file is a network round trip and the hop
++  // blocks every shard's queue. A cloud file must be opened on the thread that writes to it.
++  shard_set->RunBlockingInParallel([&](EngineShard* shard) {
++    auto& [snapshot, filename] = snapshots_[shard->shard_id()];
++    if (auto err = snapshot->Open(SaveMode::SINGLE_SHARD, filename, snapshot_id); err) {
++      cntx_.ReportError(err);
++      snapshot.reset();
++    }
++  });
 +
-   rb->SendSimpleString("RESET");
+   // Save shard files. The summary's global data (search aliases, synonyms) is collected in the same
+   // hop, so a global command like FT.ALIASADD lands either before every shard's cut or after it.
+   optional<RdbSaver::GlobalData> summary_data;
+   auto cb = [&](Transaction* t, EngineShard* shard) {
+     if (shard->shard_id() == 0)
+       summary_data.emplace(RdbSaver::GetGlobalData(service_, true));
+-    SaveDfsSingle(shard, snapshot_id, RdbSaver::GetGlobalData(service_, false));
++    StartDfsShard(shard, RdbSaver::GetGlobalData(service_, false));
+     return OpStatus::OK;
+   };
+   trans_->ScheduleSingleHop(std::move(cb));
+ 
+   // Save summary file.
+-  SaveDfsSingle(nullptr, snapshot_id, *summary_data);
++  auto& [summary, summary_filename] = snapshots_[shard_set->size()];
++  if (auto err = summary->Start(SaveMode::SUMMARY, summary_filename, *summary_data, snapshot_id);
++      err) {
++    cntx_.ReportError(err);
++    summary.reset();
++  }
  }
  
-```
-
-**File**: `src/server/multi_test.cc` (modified, +7/-0)
-```diff
-@@ -59,6 +59,13 @@ class MultiTest : public BaseFamilyTest {
-   MultiTest() : BaseFamilyTest() {
-     num_threads_ = kPoolThreadCount;
+-// Start saving a dfs file on shard
+-void SaveStagesController::SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
++void SaveStagesController::StartDfsShard(EngineShard* shard,
+                                          const RdbSaver::GlobalData& glob_data) {
+-  // for summary file, shard=null and index=shard_set->size(), see SaveDfs() above
+-  auto& [snapshot, filename] = snapshots_[shard ? shard->shard_id() : shard_set->size()];
+-
+-  SaveMode mode = shard == nullptr ? SaveMode::SUMMARY : SaveMode::SINGLE_SHARD;
++  auto& snapshot = snapshots_[shard->shard_id()].first;
++  if (!snapshot)  // Failed to open.
++    return;
+ 
+-  if (auto err = snapshot->Start(mode, filename, glob_data, snapshot_id); err) {
+-    cntx_.ReportError(err);
++  if (auto err = snapshot->WriteHeader(glob_data); err) {
+     snapshot.reset();
+     return;
    }
-+
-+  void SetUp() override {
-+    BaseFamilyTest::SetUp();
-+
-+    // RESET checks the default user's password, so the registry needs the nopass default user.
-+    TestInitAclFam();
-+  }
- };
  
- class ScriptJournalTest : public MultiTest, public testing::WithParamInterface<string_view> {
+-  if (mode != SaveMode::SINGLE_SHARD)
+-    return;
+-
+   // No yield from the AOF cut to the snapshot's change listener, so every record below the cut lsn
+   // is in the snapshot and every later one in the new segment.
+   util::FiberAtomicGuard guard;
 ```
 
-**File**: `tests/dragonfly/acl_family_test.py` (modified, +15/-0)
+**File**: `src/server/detail/save_stages_controller.h` (modified, +9/-3)
 ```diff
-@@ -614,6 +614,21 @@ async def test_require_pass_with_acl_file_order(df_factory, tmp_dir):
-     assert await client.set("foo", "bar")
+@@ -51,8 +51,15 @@ class RdbSnapshot {
+       : snapshot_storage_{snapshot_storage}, cntx_{cntx} {
+   }
+ 
++  // Open + WriteHeader.
+   GenericError Start(SaveMode save_mode, const string& path, const RdbSaver::GlobalData& glob_data,
+                      const std::string& snapshot_id);
++
++  // Opens the file. May block on network I/O for cloud storage.
++  GenericError Open(SaveMode save_mode, const string& path, const std::string& snapshot_id);
++
++  // Writes the header to an opened file. Closes the file on failure.
++  GenericError WriteHeader(const RdbSaver::GlobalData& glob_data);
+   void StartInShard(EngineShard* shard);
+ 
+   error_code SaveBody();
+@@ -122,9 +129,8 @@ struct SaveStagesController : public SaveStagesInputs {
+   // Summary file is always last in snapshots array.
+   void SaveDfs();
+ 
+-  // Start saving a dfs file on shard
+-  void SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
+-                     const RdbSaver::GlobalData& glob_data);
++  // Write the header and start serializing an opened dfs shard file.
++  void StartDfsShard(EngineShard* shard, const RdbSaver::GlobalData& glob_data);
+   void SaveSnashot(EngineShard* shard);
+   void WaitSnapshotInShard(EngineShard* shard);
+ 
+```
+
+**File**: `tests/dragonfly/snapshot_test.py` (modified, +91/-0)
+```diff
+@@ -1,12 +1,14 @@
+ import asyncio
+ import glob
++import http.server
+ import logging
+ import os
+ import random
+ import shutil
+ import signal
+ import socket
+ import subprocess
++import threading
+ import time
+ import uuid
+ from pathlib import Path
+@@ -536,6 +538,95 @@ async def test_s3_init_failure_at_runtime_does_not_exit(df_factory, tmp_path, mo
+     df_server.stop()
  
  
-+async def test_acl_reset_requires_auth_after_default_password(df_factory):
-+    df = df_factory.create()
-+    df.start()
-+    client = aioredis.Redis(port=df.port, decode_responses=True, single_connection_client=True)
-+    assert await client.ping()
++class _SlowUploadStartS3(http.server.ThreadingHTTPServer):
++    """Minimal S3 multipart upload endpoint whose CreateMultipartUpload is slow."""
 +
-+    # Like Valkey, RESET checks the default user's current password.
-+    await client.execute_command("ACL SETUSER default resetpass >secret")
-+    assert await client.execute_command("RESET") == "RESET"
-+    with pytest.raises(redis.exceptions.AuthenticationError, match="Authentication required"):
-+        await client.get("foo")
++    daemon_threads = True
 +
++    def __init__(self, create_delay):
++        self.create_delay = create_delay
++        self.create_started = threading.Event()
++        super().__init__(("127.0.0.1", 0), _SlowUploadStartS3Handler)
++
++
++class _SlowUploadStartS3Handler(http.server.BaseHTTPRequestHandler):
++    protocol_version = "HTTP/1.1"
++
++    def log_message(self, *args):
++        pass
++
++    def _reply(self, code, body=b"", headers={}):
++        self.send_response(code)
++        for k, v in headers.items():
++            self.send_header(k, v)
++        self.send_header("Content-Length", str(len(body)))
++        self.end_headers()
++        self.wfile.write(body)
++
++    def _read_body(self):
++        self.rfile.read(int(self.headers.get("Content-Length") or 0))
++
++    def do_POST(self):
++        self._read_body()
++        if self.path.endswith("?uploads"):
++            self.server.create_started.set()
++            time.sleep(self.server.create_delay)
++            body = "<InitiateMultipartUploadResult><UploadId>{}</UploadId></InitiateMultipartUploadResult>"
++            self._reply(200, body.format(uuid.uuid4().hex).encode())
++        else:
++            self._reply(200, b"<CompleteMultipartUploadResult></CompleteMultipartUploadResult>")
++
++    def do_PUT(self):
++        self._read_body()
++        self._reply(200, headers={"ETag": '"etag"'})
++
++    def do_DELETE(self):
++        self._reply(204)
++
++
++async def test_s3_save_does_not_block_commands_on_upload_start(df_factory, tmp_path, monkeypatch):
++    """Starting an S3 upload takes a network round trip. A DF save must not wait for it inside its
++    global transaction, where it would block commands on every shard until S3 replies."""
++    create_delay = 2.0
++    s3 = _SlowUploadStartS3(create_delay)
++    threading.Thread(target=s3.serve_forever, daemon=True).start()
++
++    monkeypatch.setenv("AWS_ACCESS_KEY_ID", "test")
++    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test")
++    monkeypatch.setenv("AWS_REGION", "us-east-1")
++    monkeypatch.setenv("HOME", str(tmp_path))
++    monkeypatch.delenv("MINIO_S3_ENDPOINT", raising=False)
++
++    df_server = df_factory.create(
++        proactor_threads=4,
++        dir=str(tmp_path),
++        s3_endpoint=f"127.0.0.1:{s3.server_address[1]}",
++        s3_use_https="false",
++    )
++    df_server.start()
++    client = df_server.client()
++    save_client = df_server.client()
++    await client.execute_command("DEBUG", "POPULATE", 1000)
++
++    save = asyncio.create_task(save_client.execute_command("SAVE", "DF", "s3://bucket/dir", "snap"))
++    async with timeout(5):
++        while not s3.create_started.is_set():
++            await asyncio.sleep(0.01)
++
++    # MGET over many keys touches every shard.
++    start = time.monotonic()
++    values = await client.mget([f"key:{i}" for i in range(100)])
++    elapsed = time.monotonic() - start
++    assert all(values)
++    assert elapsed < create_delay / 2, f"MGET blocked for {elapsed:.2f}s by upload start"
++
++    assert await save
 +    await client.aclose()
++    await save_client.aclose()
++    df_server.stop()
++    s3.shutdown()
 +
 +
- async def test_set_acl_file(async_client: aioredis.Redis, tmp_dir):
-     # Note the extra space below, it's intented to also check that we properly parse extra spaces
-     acl_file_content = "USER    roy ON #ea71c25a7a602246b4c39824b855678894a96f43bb9b71319c39700a1e045222 +@string +@fast +hset\nUSER john on nopass +@string"
+ # If DRAGONFLY_S3_BUCKET is configured, AWS credentials must also be
+ # configured.
+ @pytest.mark.skipif(
+```
+
+---
+
+### Incident Patch 2: `c59a5349` (2026-12-02)
+**Commit Message**: chore(deps): update packaging requirement from >=26.3 to >=26.4 in /tests/dragonfly (#8903)
+
+chore(deps): update packaging requirement in /tests/dragonfly
+
+Updates the requirements on [packaging](https://github.com/pypa/packaging) to permit the latest version.
+- [Release notes](https://github.com/pypa/packaging/releases)
+- [Changelog](https://github.com/pypa/packaging/blob/main/CHANGELOG.rst)
+- [Commits](https://github.com/pypa/packaging/compare/26.3...26.4)
+
+---
+updated-dependencies:
+- dependency-name: packaging
+  dependency-version: '26.4'
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `tests/dragonfly/requirements.txt` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@ async-timeout>=4.0.3
+ attrs>=22.1.0
+ Deprecated>=1.2.13
+ iniconfig>=1.1.1
+-packaging>=26.3
++packaging>=26.4
+ pluggy>=1.0.0
+ py>=1.11.0
+ pyparsing>=3.0.9
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8908** (2026-12-02): fix(server): open DFS shard files before the save's global hop (@dranikpg)
 - **PR #8905** (2026-12-01): fix(lua): grow the Lua stack for nested redis.call replies (@vyavdoshenko)
 - **PR #8904** (2026-12-01): chore(cluster): simplify CmdSerializer (@kostasrim)
+- **PR #8903** (2026-12-02): chore(deps): update packaging requirement from >=26.3 to >=26.4 in /tests/dragonfly (@dependabot[bot])
 - **PR #8902** (2026-11-30): fix(cluster): aggregate migrated container commands up to the chunk size (@kostasrim)
 - **PR #8901** (2026-11-30): fix: 2 crashes (@BorysTheDev)
-- **PR #8900** (2026-12-01): fix: reject cross-slot SORT BY/GET patterns in cluster mode (@BorysTheDev)
-- **PR #8899** (2026-12-01): feat: oahmap integration (@BorysTheDev)
 
 ---
 
@@ -2657,50 +2640,72 @@ Signed-off-by: Kostas Kyrimis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lua): grow the Lua stack for nested redis.call replies
+## X. server): open DFS shard files before the save's global hop
 
 **RULE**:
-When implementing operations in `src/core/interpreter.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/server/detail/save_stages_controller.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflydb/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `76691efa`: lua): grow the Lua stack for nested redis.call replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ae66f49`: server): open DFS shard files before the save's global hop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/core/interpreter.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/server/detail/save_stages_controller.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  // Whether the reply nests deeper than the lua stack can grow, so it can't be translated.
-  bool TooDeep() const {
-    return too_deep_;
-  }
+  if (auto err = Open(save_mode, path, snapshot_id); err)
+    return err;
+  return WriteHeader(glob_data);
+}
 
-  bool too_deep_{false};
-  // The table and its next element take slots beyond those lua guarantees to C functions.
-  if (too_deep_ || !lua_checkstack(lua_, 2)) {
-    too_deep_ = true;
-    return;
-  }
-  if (too_deep_)
-    return;
-  int top = lua_gettop(lua_);
-  // Replace the part of the reply that fit on the stack with the error.
-  if (translator->TooDeep()) {
-    lua_settop(lua_, top);
-    translator->OnError(kReplyDepthError);
-  }
+GenericError RdbSnapshot::Open(SaveMode save_mode, const std::string& path,
+                               const std::string& snapshot_id) {
+  return {};
+}
+GenericError RdbSnapshot::WriteHeader(const RdbSaver::GlobalData& glob_data) {
+  auto ec = saver_->SaveHeader(glob_data);
+  // Open shard files before the hop: opening a cloud file is a network round trip and the hop
+  // blocks every shard's queue. A cloud file must be opened on the thread that writes to it.
+  shard_set->RunBlockingInParallel([&](EngineShard* shard) {
+    auto& [snapshot, filename] = snapshots_[shard->shard_id()];
+    if (auto err = snapshot->Open(SaveMode::SINGLE_SHARD, filename, snapshot_id); err) {
+      cntx_.ReportError(err);
+      snapshot.reset();
+    }
+  });
 
+    StartDfsShard(shard, RdbSaver::GetGlobalData(service_, false));
+  auto& [summary, summary_filename] = snapshots_[shard_set->size()];
+  if (auto err = summary->Start(SaveMode::SUMMARY, summary_filename, *summary_data, snapshot_id);
+      err) {
+    cntx_.ReportError(err);
+    summary.reset();
+  }
+void SaveStagesController::StartDfsShard(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  auto ec = saver_->SaveHeader(std::move(glob_data));
+    SaveDfsSingle(shard, snapshot_id, RdbSaver::GetGlobalData(service_, false));
+  SaveDfsSingle(nullptr, snapshot_id, *summary_data);
+// Start saving a dfs file on shard
+void SaveStagesController::SaveDfsSingle(EngineShard* shard, const std::string& snapshot_id,
+  // for summary file, shard=null and index=shard_set->size(), see SaveDfs() above
+  auto& [snapshot, filename] = snapshots_[shard ? shard->shard_id() : shard_set->size()];
+
+  SaveMode mode = shard == nullptr ? SaveMode::SUMMARY : SaveMode::SINGLE_SHARD;
+  if (auto err = snapshot->Start(mode, filename, glob_data, snapshot_id); err) {
+    cntx_.ReportError(err);
+  if (mode != SaveMode::SINGLE_SHARD)
+    return;
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `76691efa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ae66f49` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -15525,3 +15525,6 @@ Every entry in this ledger must capture:
 | `learn-github-scrapy-scrapy` | `https://github.com/scrapy/scrapy` | `7cfd3359` | Multi-dimensional audit evidence | 2026-12-03T00:17:45.770Z |
 | `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `c9080214` | Multi-dimensional audit evidence | 2026-12-03T00:17:56.431Z |
 | `learn-dom-d-8b3e3de2` | `project://scrapy-scrapy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/scrapy-scrapy-learnings.md` | 2026-12-03T00:18:24.497Z |
+| `learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills` | `https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills` | `8a417253` | Multi-dimensional audit evidence | 2026-12-03T00:30:15.344Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ebb46e10` | Multi-dimensional audit evidence | 2026-12-03T00:30:31.454Z |
+| `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `849912c9` | Multi-dimensional audit evidence | 2026-12-03T00:30:34.584Z |

@@ -5612,3 +5612,7 @@ https://github.com/microsoft/SkillOpt
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T19:56:35.272Z] ---
 # [HUGGINGFACE-AI-MODELS] LumineResearch/Lumine2 (1769 score) - Verified Hugging Face Model: LumineResearch/Lumine2 (173 likes, 39 downloads)
 https://huggingface.co/LumineResearch/Lumine2
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-03T00:30:10.606Z] ---
+# [AI-AGENTS] Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills (5672 score) - Claude skills for SEO audits, keyword research, rank tracking, and AI referral a
+https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills

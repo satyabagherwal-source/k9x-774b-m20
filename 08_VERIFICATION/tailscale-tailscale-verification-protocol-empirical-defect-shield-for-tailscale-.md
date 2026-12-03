@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "e3ddebe5",
+  "source_version": "ebb46e10",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-02T19:46:09.541Z",
+  "timestamp": "2026-12-03T00:30:31.728Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `e3ddebe5`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-02T19:46:09.541Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `ebb46e10`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T00:30:31.728Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `e3ddebe5`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `ebb46e10`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T19:46:07.342Z  
+> **Harvest Timestamp**: 2026-12-03T00:30:30.109Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40096 stars
+- **Stars / Engagement**: 40103 stars
 
 ---
 
@@ -835,129 +835,587 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3ddebe5` (2026-11-10)
-**Commit Message**: tstest/integration: fail tests when tailscaled logs an [unexpected] line
+### Incident Patch 1: `ebb46e10` (2026-12-02)
+**Commit Message**: net/memnet: accept tcp4 and tcp6 in Listener.Dial
 
-tailscaled uses the [unexpected] log prefix for conditions that should
-never happen. Record such lines as the log catcher receives them and
-report each one as a test error when the test environment shuts down.
-Run tailscaled with IN_TS_TEST=1 so logs are uploaded as they are
-written, rather than batched every two seconds and partly lost when the
-process is killed at the end of the test.
+Listener.Dial checked strings.HasSuffix(network, "tcp"), so it rejected
+"tcp4" and "tcp6", which Network.Dial accepts and passes through. A
+derphttp region client dials each DERP node with "tcp4" or "tcp6", so
+it couldn't reach a DERP server on a memnet Network.
 
-Updates #22307
+Accept exactly "tcp", "tcp4" and "tcp6".
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+Updates #22831
 
-**File**: `tstest/integration/integration.go` (modified, +17/-0)
+Change-Id: I699c40ed9c0b4a41fa3509514bd1f1bf828adb25
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `net/memnet/listener.go` (modified, +3/-2)
 ```diff
-@@ -410,6 +410,7 @@ type LogCatcher struct {
- 	raw    bool // indicates whether to store the raw JSON logs uploaded, instead of just the text
+@@ -6,7 +6,6 @@ package memnet
+ import (
+ 	"context"
+ 	"net"
+-	"strings"
+ 	"sync"
+ )
  
- 	nodeWriters map[string]io.Writer // by /node/<key> upload path, for nodes with no stderr to read
-+	unexpected  []string             // log lines containing "[unexpected]"
- }
- 
- // UseLogf makes the logcatcher implementation use a given logf function
-@@ -433,6 +434,15 @@ func (lc *LogCatcher) logsContains(sub mem.RO) bool {
- 	return mem.Contains(mem.B(lc.buf.Bytes()), sub)
- }
- 
-+// unexpectedLines returns the captured log lines that contain
-+// "[unexpected]", which tailscaled uses to flag conditions that
-+// should never happen.
-+func (lc *LogCatcher) unexpectedLines() []string {
-+	lc.mu.Lock()
-+	defer lc.mu.Unlock()
-+	return lc.unexpected
-+}
-+
- func (lc *LogCatcher) numRequests() int {
- 	lc.mu.Lock()
- 	defer lc.mu.Unlock()
-@@ -553,6 +563,9 @@ func (lc *LogCatcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 	} else {
- 		id := privID.Public().String()[:3] // good enough for integration tests
- 		for _, ent := range jreq {
-+			if strings.Contains(ent.Text, "[unexpected]") {
-+				lc.unexpected = append(lc.unexpected, strings.TrimSpace(ent.Text))
-+			}
- 			if lc.raw {
- 				lc.buf.Write(bodyBytes)
- 				continue
-@@ -641,6 +654,9 @@ func NewTestEnv(t testing.TB, opts ...TestEnvOpt) *TestEnv {
- 			e.t.Errorf("traffic trap: %v", err)
- 			e.t.Logf("logs: %s", e.LogCatcher.logsString())
- 		}
-+		for _, line := range e.LogCatcher.unexpectedLines() {
-+			e.t.Errorf("tailscaled logged: %s", line)
-+		}
- 		e.LogCatcherServer.Close()
- 		e.TrafficTrapServer.Close()
- 		e.ControlServer.Close()
-@@ -1027,6 +1043,7 @@ func (n *TestNode) daemonEnv(ipnGOOS string) []string {
- 		"TS_PANIC_IF_HIT_MAIN_CONTROL=1",
- 		"TS_DISABLE_PORTMAPPER=1", // shouldn't be needed; test is all localhost
- 		"TS_DEBUG_LOG_RATE=all",
-+		"IN_TS_TEST=1", // upload logs immediately, so the LogCatcher sees them before the test ends; skip external network probes
+@@ -71,7 +70,9 @@ func (ln *Listener) Accept() (net.Conn, error) {
+ // connection is complete, an error is returned. Once successfully connected
+ // any expiration of the context will not affect the connection.
+ func (ln *Listener) Dial(ctx context.Context, network, addr string) (_ net.Conn, err error) {
+-	if !strings.HasSuffix(network, "tcp") {
++	switch network {
++	case "tcp", "tcp4", "tcp6":
++	default:
+ 		return nil, net.UnknownNetworkError(network)
  	}
- 	if n.allowUpdates {
- 		env = append(env, "TS_TEST_ALLOW_AUTO_UPDATE=1")
+ 	if connAddr(addr) != ln.addr {
+```
+
+**File**: `net/memnet/listener_test.go` (modified, +16/-10)
+```diff
+@@ -12,22 +12,28 @@ func TestListener(t *testing.T) {
+ 	ln := Listen("srv.local")
+ 	defer ln.Close()
+ 	go func() {
+-		c, err := ln.Accept()
+-		if err != nil {
+-			t.Error(err)
+-			return
++		for {
++			c, err := ln.Accept()
++			if err != nil {
++				return // closed
++			}
++			c.Close()
+ 		}
+-		defer c.Close()
+ 	}()
+ 
+ 	if c, err := ln.Dial(context.Background(), "tcp", "invalid"); err == nil {
+ 		c.Close()
+ 		t.Fatalf("dial to invalid address succeeded")
+ 	}
+-	c, err := ln.Dial(context.Background(), "tcp", "srv.local")
+-	if err != nil {
+-		t.Fatalf("dial failed: %v", err)
+-		return
++	if c, err := ln.Dial(context.Background(), "udp", "srv.local"); err == nil {
++		c.Close()
++		t.Fatalf("dial with network udp succeeded")
++	}
++	for _, network := range []string{"tcp", "tcp4", "tcp6"} {
++		c, err := ln.Dial(context.Background(), network, "srv.local")
++		if err != nil {
++			t.Fatalf("dial with network %s failed: %v", network, err)
++		}
++		c.Close()
+ 	}
+-	c.Close()
+ }
 ```
 
 ---
 
-### Incident Patch 2: `d55ba721` (2026-11-10)
-**Commit Message**: tstest/integration/testcontrol: send a ControlTime after the peer expiry epoch
+### Incident Patch 2: `667f2ffc` (2026-12-02)
+**Commit Message**: feature/conn25: enforce the grant's proto/port ranges in the filter (#22605)
 
-The fixed ControlTime of 2020-08-03 is before the epoch that ipnlocal's
-peer expiry code uses to reject implausible control times, so every
-tailscaled in the integration suite logged an [unexpected] warning on
-each netmap update and skipped peer expiry handling. Move it to
-2024-01-01, keeping it fixed so TestControlTimeLogLine can still match
-it exactly.
+A conn25 app grant reaches the connector as a peer capability keyed
+tailscale.com/cap/conn25/<app>, and peercap.Conn25Prefix already documents
+that each value under such a key is a tailcfg.ProtoPortRange whose union is
+what the peer may reach. Nothing implemented that: both consumers only called
+PeerCapMap.HasCapability, so once a client had registered a transit IP, the
+connector accepted any protocol on any port to any address in the transit
+pool.
 
-Updates #22307
+Decode the values when the client registers a transit IP, store them with the
+mapping, and check every inbound packet against them in the connector's
+ingress filter hook. A packet from WireGuard addressed to a transit IP always
+falls through to IngressAllowHooks, since a transit IP is never in localNets,
+so the check sees every packet rather than just TCP SYNs, and a denial gets
+the usual RejectedDueToACLs TSMP reply.
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+Split packetFilterAllow in two along the way. linkLocalAllow keeps the old
+pool-membership behaviour, which exists only to lift the filter's blanket drop
+of link-local unicast destinations; ingressAllow makes the access decision. A
+transit IP wi
 
-**File**: `tstest/integration/integration_test.go` (modified, +1/-1)
+**File**: `feature/conn25/api.go` (modified, +5/-0)
 ```diff
-@@ -287,7 +287,7 @@ func TestControlTimeLogLine(t *testing.T) {
- 	n.AwaitRunning()
- 
- 	if err := tstest.WaitFor(20*time.Second, func() error {
--		const sub = `"controltime":"2020-08-03T00:00:00.000000001Z"`
-+		const sub = `"controltime":"2024-01-01T00:00:00.000000001Z"`
- 		if !n.env.LogCatcher.logsContains(mem.S(sub)) {
- 			return fmt.Errorf("log catcher didn't see %#q; got %s", sub, n.env.LogCatcher.logsString())
+@@ -170,9 +170,14 @@ func (c *connector) getActiveState() appctype.Conn25ConnectorState {
+ 		// Sort address mappings by transit IP.
+ 		for _, transitIP := range slices.SortedFunc(maps.Keys(transitToAddr), netip.Addr.Compare) {
+ 			addr := transitToAddr[transitIP]
++			var ports []string
++			for _, p := range addr.ports.All() {
++				ports = append(ports, p.String())
++			}
+ 			apiAddr := appctype.Conn25ConnectorAddressState{
+ 				DestinationIP: addr.addr.String(),
+ 				TransitIP:     transitIP.String(),
++				Ports:         ports,
+ 			}
+ 			mak.Set(&appToAddrs, addr.app, append(appToAddrs[addr.app], apiAddr))
  		}
 ```
 
-**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +5/-1)
+**File**: `feature/conn25/api_test.go` (modified, +14/-2)
 ```diff
-@@ -1734,7 +1734,11 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 		mak.Set(&node.CapMap, nodecap.SSH, nil)
- 	}
+@@ -10,8 +10,11 @@ import (
  
--	t := time.Date(2020, 8, 3, 0, 0, 0, 1, time.UTC)
-+	// The ControlTime is fixed so that tests can match it exactly in logs.
-+	// It must be after the hardcoded epoch that ipnlocal's peer expiry
-+	// code uses to reject implausible control times, or every netmap
-+	// update logs an [unexpected] warning.
-+	t := time.Date(2024, 1, 1, 0, 0, 0, 1, time.UTC)
- 	if dns != nil && magicDNSDomain != "" {
- 		dns.CertDomains = append(dns.CertDomains, node.Hostinfo.Hostname()+"."+magicDNSDomain)
+ 	"github.com/google/go-cmp/cmp"
+ 	"github.com/google/go-cmp/cmp/cmpopts"
++	"tailscale.com/tailcfg"
+ 	"tailscale.com/types/appctype"
++	"tailscale.com/types/ipproto"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/types/views"
+ 	"tailscale.com/util/dnsname"
+ 	"tailscale.com/util/must"
+ )
+@@ -62,7 +65,14 @@ func TestGetActiveState(t *testing.T) {
+ 				netip.MustParseAddr("169.254.0.11"):  {app: "app1", addr: netip.MustParseAddr("10.0.0.11")},
+ 			},
+ 			netip.MustParseAddr("11.0.0.1"): {
+-				netip.MustParseAddr("169.254.0.5"): {app: "zapp", addr: netip.MustParseAddr("10.0.0.5")},
++				netip.MustParseAddr("169.254.0.5"): {
++					app:  "zapp",
++					addr: netip.MustParseAddr("10.0.0.5"),
++					ports: views.SliceOf([]tailcfg.ProtoPortRange{
++						{Proto: int(ipproto.TCP), Ports: tailcfg.PortRange{First: 443, Last: 443}},
++						{Ports: tailcfg.PortRangeAny},
++					}),
++				},
+ 				netip.MustParseAddr("169.254.0.6"): {app: "app1", addr: netip.MustParseAddr("10.0.0.6")},
+ 			},
+ 		}
+@@ -134,7 +144,9 @@ func TestGetActiveState(t *testing.T) {
+ 						ClientIP: "11.0.0.1",
+ 						Apps: []appctype.Conn25ConnectorAppState{
+ 							{App: "app1", Addresses: []appctype.Conn25ConnectorAddressState{{DestinationIP: "10.0.0.6", TransitIP: "169.254.0.6"}}},
+-							{App: "zapp", Addresses: []appctype.Conn25ConnectorAddressState{{DestinationIP: "10.0.0.5", TransitIP: "169.254.0.5"}}},
++							{App: "zapp", Addresses: []appctype.Conn25ConnectorAddressState{
++								{DestinationIP: "10.0.0.5", TransitIP: "169.254.0.5", Ports: []string{"tcp:443", "*"}},
++							}},
+ 						},
+ 					},
+ 					{
+```
+
+**File**: `feature/conn25/client.go` (modified, +1/-1)
+```diff
+@@ -69,7 +69,7 @@ func (c *client) transitIPRoutableLocked(as *addrs) bool {
+ func (c *client) linkLocalAllow(p packet.Parsed) (bool, string) {
+ 	ok := c.isKnownTransitIP(p.Dst.Addr())
+ 	if ok {
+-		return true, transitIPAllowReason
++		return true, clientEgressReason
+ 	}
+ 	return false, ""
+ }
+```
+
+**File**: `feature/conn25/conn25.go` (modified, +34/-13)
+```diff
+@@ -257,7 +257,8 @@ func (e *extension) installHooks(dph *datapathHandler) error {
+ 
+ 	// Allow the connector to receive packets with Transit IP destinations
+ 	// that are not "local" to it, and that it does not advertise, as long as
+-	// the datapath can do something with them.
++	// the datapath can do something with them and the peer's grant for the
++	// app permits their protocol and port.
+ 	e.host.Hooks().Filter.IngressAllowHooks.Add(func(p packet.Parsed) (bool, string) {
+ 		if !e.conn25.isConfigured() {
+ 			return false, ""
+@@ -571,14 +572,15 @@ func (c *Conn25) reconfig(cfg *config) {
+ }
+ 
+ const (
+-	dupeTransitIPMessage          = "Duplicate transit address in ConnectorTransitIPRequest"
+-	noMatchingPeerIPFamilyMessage = "No peer IP found with matching IP family"
+-	addrFamilyMismatchMessage     = "Transit and Destination addresses must have matching IP family"
+-	unknownAppNameMessage         = "The App name in the request does not match a configured App"
+-	missingAppPermissionMessage   = "You do not have permission to use this App"
+-	transitIPNotInPoolMessage     = "The transit address is not in a configured transit IP pool"
+-	disallowedDestinationMessage  = "Destination address is in a disallowed address range"
+-	invalidTokenMessage           = "The destination IP token is missing or did not verify"
++	dupeTransitIPMessage            = "Duplicate transit address in ConnectorTransitIPRequest"
++	noMatchingPeerIPFamilyMessage   = "No peer IP found with matching IP family"
++	addrFamilyMismatchMessage       = "Transit and Destination addresses must have matching IP family"
++	unknownAppNameMessage           = "The App name in the request does not match a configured App"
++	missingAppPermissionMessage     = "You do not have permission to use this App"
++	unparseableAppPermissionMessage = "The permission granting access to this App could not be parsed"
++	transitIPNotInPoolMessage       = "The transit address is not in a configured transit IP pool"
++	disallowedDestinationMessage    = "Destination address is in a disallowed address range"
++	invalidTokenMessage             = "The destination IP token is missing or did not verify"
+ )
+ 
+ // handleConnectorTransitIPRequest creates a ConnectorTransitIPResponse in response
+@@ -641,13 +643,28 @@ func (c *Conn25) handleConnectorTransitIPRequest(n tailcfg.NodeView, peerCaps ta
+ 			continue
+ 		}
+ 
+-		if !peerCaps.HasCapability(peercap.Conn25Prefix.ToAttribute(each.App)) {
++		// The grant that gives the peer access to the app also carries the
++		// protocols and ports it may use, which get stored with the mapping
++		// and enforced on every packet by [connector.ingressAllow].
++		ports, hasCap, err := appProtoPortRanges(peerCaps, each.App)
++		if !hasCap {
+ 			resp.TransitIPs = append(resp.TransitIPs, TransitIPResponse{
+ 				Code:    MissingAppPermission,
+ 				Message: missingAppPermissionMessage,
+ 			})
+ 			continue
+ 		}
++		if err != nil {
++			// Fail closed on the whole grant rather than registering a
++			// mapping under the values we did manage to understand.
++			resp.TransitIPs = append(resp.TransitIPs, TransitIPResponse{
++				Code:    UnparseableAppPermission,
++				Message: unparseableAppPermissionMessage,
++			})
++			c.logf("[Unexpected] peer holds an unparseable conn25 grant: node: %s, app: %q, err: %v",
++				n.StableID(), each.App, err)
++			continue
++		}
+ 
+ 		if _, ok := cfg.appsByName[each.App]; !ok {
+ 			resp.TransitIPs = append(resp.TransitIPs, TransitIPResponse{
+@@ -658,7 +675,7 @@ func (c *Conn25) handleConnectorTransitIPRequest(n tailcfg.NodeView, peerCaps ta
+ 				n.StableID(), each.App)
+ 			continue
+ 		}
+-		tipresp := c.connector.handleTransitIPRequest(n, peerIPv4, peerIPv6, each)
++		tipresp := c.connector.handleTransitIPRequest(n, peerIPv4, peerIPv6, each, ports)
+ 		seen[each.TransitIP] = true
+ 		resp.TransitIPs = append(resp.TransitIPs, tipresp)
+ 	}
+@@ -740,6 +757,12 @@ const (
+ 	// InvalidDestinationIPToken indicates that the request's token did not
+ 	// authenticate, or there was no token provided.
+ 	InvalidDestinationIPToken = 9
++
++	// UnparseableAppPermission indicates that the client holds a permission for
++	// the App name in the request, but the connector could not parse the
++	// protocols and ports it grants. Unlike [MissingAppPermission] this is a
++	// misconfiguration of the grant itself, which the client cannot resolve.
++	UnparseableAppPermission = 10
+ )
+ 
+ // TransitIPResponse is the response to a TransitIPRequest
+@@ -1438,8 +1461,6 @@ func rewriteHTTPSResponse(hdr dnsmessage.Header, question dnsmessage.Question, p
+ 	return b.Finish()
+ }
+ 
+-const transitIPAllowReason = "app connector transit IP"
+-
+ func (e *extension) getRouteCheckReport() ipnlocal.RouteCheckReport {
+ 	b, ok := e.backend.(*ipnlocal.LocalBackend)
+ 	if !ok {
+```
+
+**File**: `feature/conn25/conn25_test.go` (modified, +6/-3)
+```diff
+@@ -658,7 +658,8 @@ func TestHandleConnectorTransitIPRequest(t *testing.T) {
+ 								i, j, len(wantLookup))
+ 						}
+ 						pip, tip, wantDip := wantLookup[0], wantLookup[1], wantLookup[2]
+-						gotDip, _ := c.connector.lookupAddrBySrcIPAndTransitIPLocked(pip, tip)
++						gotAA, _ := c.connector.lookupAppAddrBySrcIPAndTransitIPLocked(pip, tip)
++						gotDip := gotAA.addr
+ 						if gotDip != wantDip {
+ 							t.Errorf("wrong result on lookup[%d][%d] ([%v], [%v]): got [%v] expected [%v]",
+ 								i, j, pip, tip, gotDip, wantDip)
+@@ -3908,8 +3909,10 @@ func TestHandleHookReplyToDNSQueries(t *testing.T) {
+ 	exampleAppPeerCap := tailcfg.PeerCapMap{
+ 		peercap.Conn25Prefix.ToAttribute("example"): []tailcfg.RawMessage{`"*"`},
+ 	}
+-	// This is to verify that it's not picky about which ports are allowed for
+-	// the app.
++	// The presence of the capability is what grants DNS resolution for the
++	// app; its values restrict traffic, not queries. So even a grant that
++	// permits no traffic at all still resolves. See [connector.ingressAllow]
++	// for where the values are enforced.
+ 	exampleAppPeerCapRestrictive := tailcfg.PeerCapMap{
+ 		peercap.Conn25Prefix.ToAttribute("example"): []tailcfg.RawMessage{},
  	}
 ```
 
+**File**: `feature/conn25/connector.go` (modified, +42/-21)
+```diff
+@@ -15,15 +15,25 @@ import (
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/tstime"
+ 	"tailscale.com/types/logger"
++	"tailscale.com/types/views"
+ )
+ 
+ type appAddr struct {
+-	app         string
+-	addr        netip.Addr
++	app  string
++	addr netip.Addr
++	// ports are the protocol and port combinations the peer was permitted to
++	// reach through app at the moment it registered this mapping.
++	ports       views.Slice[tailcfg.ProtoPortRange]
+ 	expiryEntry *list.Element
+ }
+ 
+-func (c *connector) handleTransitIPRequest(n tailcfg.NodeView, peerV4 netip.Addr, peerV6 netip.Addr, tipr TransitIPRequest) TransitIPResponse {
++func (c *connector) handleTransitIPRequest(
++	n tailcfg.NodeView,
++	peerV4 netip.Addr,
++	peerV6 netip.Addr,
++	tipr TransitIPRequest,
++	ports views.Slice[tailcfg.ProtoPortRange],
++) TransitIPResponse {
+ 	if tipr.TransitIP.Is4() != tipr.DestinationIP.Is4() {
+ 		c.logf("[Unexpected] peer attempt to map a transit IP to dest IP did not have matching families: node: %s, tIPv4: %v dIPv4: %v",
+ 			n.StableID(), tipr.TransitIP.Is4(), tipr.DestinationIP.Is4())
+@@ -77,7 +87,7 @@ func (c *connector) handleTransitIPRequest(n tailcfg.NodeView, peerV4 netip.Addr
+ 		transitIP: tipr.TransitIP,
+ 		createdAt: c.clock.Now(),
+ 	})
+-	peerMap[tipr.TransitIP] = appAddr{addr: tipr.DestinationIP, app: tipr.App, expiryEntry: elem}
++	peerMap[tipr.TransitIP] = appAddr{addr: tipr.DestinationIP, app: tipr.App, ports: ports, expiryEntry: elem}
+ 	return TransitIPResponse{}
+ }
+ 
+@@ -116,7 +126,8 @@ type transitIPExpiryEntry struct {
+ func (c *connector) realIPForTransitIPConnection(srcIP netip.Addr, transitIP netip.Addr) (netip.Addr, bool) {
+ 	c.mu.Lock()
+ 	defer c.mu.Unlock()
+-	return c.lookupAddrBySrcIPAndTransitIPLocked(srcIP, transitIP)
++	aa, ok := c.lookupAppAddrBySrcIPAndTransitIPLocked(srcIP, transitIP)
++	return aa.addr, ok
+ }
+ 
+ // transitIPInPool reports whether tip is within the transit IP pool of its
+@@ -158,37 +169,47 @@ func (c *connector) destinationInPools(dst netip.Addr) bool {
+ // get through either way.
+ func (c *connector) linkLocalAllow(p packet.Parsed) (bool, string) {
+ 	if c.transitIPInPool(p.Dst.Addr()) {
+-		return true, transitIPAllowReason
++		return true, connectorTransitIPReason
+ 	}
+ 	return false, ""
+ }
+ 
+ // ingressAllow reports whether p, a packet arriving from a peer, may be
+-// accepted by this connector. It may if it is addressed to an address in a
+-// configured transit IP pool and carries a protocol the datapath can map.
+-//
+-// The protocol check matters because a transit IP is not an address this node
+-// holds. Admitting a protocol [isSupportedProtocol] excludes would have
+-// [datapathHandler.HandlePacketFromWireGuard] pass it through untouched, which
+-// hands the host stack a packet addressed to something it has no route for.
+-// Only the protocols the datapath can map have anywhere to go.
++// accepted by this connector. It may if p is addressed to an address in a
++// configured transit IP pool, carries a protocol the datapath can map, and
++// either the peer has no mapping registered for that address, or the grant it
++// registered the mapping under permits p's protocol and destination port.
+ func (c *connector) ingressAllow(p packet.Parsed) (bool, string) {
++	// Drop if:
++	// - Datapath does not support the protocol. Admitting a protocol [isSupportedProtocol]
++	//   excludes would have datapath pass it through untouched, which
++	//   hands the host stack a packet addressed to something it has no route for.
++	// - Packet destination is not in transit IP pool
+ 	if !c.transitIPInPool(p.Dst.Addr()) || !isSupportedProtocol(p.IPProto) {
+ 		return false, ""
+ 	}
+-	return true, transitIPAllowReason
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	aa, ok := c.lookupAppAddrBySrcIPAndTransitIPLocked(p.Src.Addr(), p.Dst.Addr())
++	if !ok {
++		// Packets for an unregistered mapping are accepted here so that the datapath
++		// can drop them itself and answer with the TSMP message that prompts the
++		// client to re-register (see [datapathHandler.HandlePacketFromWireGuard]).
++		return true, connectorUnmappedReason
++	}
++	return protoPortRangesAllow(aa.ports, p)
+ }
+ 
+-// lookupAddrBySrcIPAndTransitIPLocked returns the real destination IP that the
+-// peer at srcIP registered for transitIP, or (zero, false) if it registered
+-// none. c.mu must be held.
+-func (c *connector) lookupAddrBySrcIPAndTransitIPLocked(srcIP, transitIP netip.Addr) (netip.Addr, bool) {
++// lookupAppAddrBySrcIPAndTransitIPLocked returns the mapping the peer at srcIP
++// registered for transitIP, or (zero, false) if it registered none.
++// c.mu must be held.
++func (c *connector) lookupAppAddrBySrcIPAndTransitIPLocked(srcIP, transitIP netip.Addr) (appAddr, bool) {
+ 	m, ok := c.transitIPs[srcIP]
+ 	if !ok || m == nil {
+-		return netip.Addr{}, false
++		return appAddr{}, false
+ 	}
+ 	v, ok := m[transitIP]
+-	return v.addr, ok
++	return v, ok
+ }
+ 
+ // expireTransitIPs expires entries in the connector's transitIPs map that are
+```
+
+**File**: `feature/conn25/connector_test.go` (modified, +11/-6)
+```diff
+@@ -277,8 +277,8 @@ func TestConnectorDisallowedDestinations(t *testing.T) {
+ 			if tt.wantCode == OK {
+ 				wantDst = unmapped
+ 			}
+-			if got, _ := c.connector.lookupAddrBySrcIPAndTransitIPLocked(peerIP, transitIP); got != wantDst {
+-				t.Errorf("lookup(%v, %v) = %v, want %v", peerIP, transitIP, got, wantDst)
++			if got, _ := c.connector.lookupAppAddrBySrcIPAndTransitIPLocked(peerIP, transitIP); got.addr != wantDst {
++				t.Errorf("lookup(%v, %v) = %v, want %v", peerIP, transitIP, got.addr, wantDst)
+ 			}
+ 		})
+ 	}
+@@ -316,10 +316,15 @@ func TestConnectorLinkLocalAllow(t *testing.T) {
+ 	}
+ }
+ 
+-// TestConnectorIngressAllow checks that the connector's ingress filter hook
+-// admits a packet to a transit IP only when the datapath can map its
+-// protocol, and refuses addresses outside the transit pools outright.
+-func TestConnectorIngressAllow(t *testing.T) {
++// TestConnectorIngressAllowProtocols checks that the connector's ingress
++// filter hook admits a packet to a transit IP only when the datapath can map
++// its protocol, and refuses addresses outside the transit pools outright.
++//
++// No mapping is registered for the transit IP here, which isolates the
++// protocol check: an unmapped transit IP has no grant to be judged by and is
++// admitted for the datapath to answer, so whatever is refused below is refused
++// on protocol alone. The grant check is covered by [TestConnectorIngressAllow].
++func TestConnectorIngressAllowProtocols(t *testing.T) {
+ 	src := netip.MustParseAddr("100.64.0.1")
+ 	knownTip := netip.MustParseAddr("192.0.2.1")
+ 	unknownTip := netip.MustParseAddr("100.64.0.42")
+```
+
+**File**: `feature/conn25/filter.go` (added, +126/-0)
+```diff
+@@ -0,0 +1,126 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package conn25
++
++import (
++	"tailscale.com/net/packet"
++	"tailscale.com/tailcfg"
++	"tailscale.com/tailcfg/peercap"
++	"tailscale.com/types/ipproto"
++	"tailscale.com/types/views"
++)
++
++// Reasons accompanying an allow verdict from the conn25 packet filter hooks.
++const (
++	// clientEgressReason is returned for a packet the client is sending to a
++	// transit IP that has been assigned to it.
++	clientEgressReason = "app connector egress to transit IP"
++
++	// connectorTransitIPReason is returned for a packet addressed to a transit
++	// IP in one of this connector's pools, exempting it from the filter's
++	// blanket drop of link-local destinations.
++	connectorTransitIPReason = "app connector transit IP"
++
++	// connectorUnmappedReason is returned for a packet addressed to a transit
++	// IP the peer has no mapping registered for. See [connector.ingressAllow]
++	// for why those are admitted.
++	connectorUnmappedReason = "app connector unregistered transit IP"
++
++	// The remaining reasons are returned by [protoPortRangesAllow], and are
++	// named after the [tailscale.com/wgengine/filter.Filter.RunIn] verdicts
++	// they correspond to.
++	connectorICMPReason = "app connector icmp ok"
++	connectorTCPReason  = "app connector tcp ok"
++	connectorPortReason = "app connector ok"
++)
++
++// protoPortRangesAllow reports whether ranges, the protocol and port combinations a peer was granted
++// for an app, permit p, and if so the reason to log alongside the allow verdict.
++// It is modelled on [tailscale.com/wgengine/filter.Filter.RunIn].
++//
++// Only TCP, UDP and ICMP are answered for, because they are the only protocols
++// the datapath can map to a transit IP: the caller, [connector.ingressAllow],
++// gates on [isSupportedProtocol] and refuses the rest before any grant is consulted.
++func protoPortRangesAllow(ranges views.Slice[tailcfg.ProtoPortRange], p packet.Parsed) (bool, string) {
++	switch p.IPProto {
++	case ipproto.ICMPv4, ipproto.ICMPv6:
++		var want ipproto.Proto
++		switch p.IPVersion {
++		case 4:
++			want = ipproto.ICMPv4
++		case 6:
++			want = ipproto.ICMPv6
++		}
++		if p.IPProto != want {
++			// A diversion from RunIn, which has a separate switch per IP
++			// version and so lets an ICMP type that does not match the
++			// packet's IP version fall through to its default case. Refusing
++			// it outright seems unlikely to matter in practice.
++			return false, ""
++		}
++		if ranges.Len() > 0 {
++			// ICMP carries no port, so any grant at all permits it, however it
++			// is written: if any port is open to an app, ICMP to it is too.
++			return true, connectorICMPReason
++		}
++		// A further diversion from RunIn, which admits an echo response or an
++		// ICMP error whatever the rules say, so that return traffic for pings
++		// this node sent still arrives. There is no such return traffic on this
++		// path: a connector sends nothing towards its own transit pool, and
++		// what the app sends back reaches the peer through the datapath's SNAT
++		// for the flow rather than through this hook. Admitting responses here
++		// would only let a grant carrying no values, which is documented to
++		// permit no traffic, still deliver arbitrary ICMP errors to the app.
++	case ipproto.TCP:
++		// A diversion from RunIn, which admits any packet that is not a lone
++		// SYN so that return traffic for connections this node opened still
++		// arrives. A connector never opens a connection towards its own
++		// transit pool, so there is no return traffic to make room for here:
++		// every TCP packet this hook sees travels peer -> transit IP, and the
++		// datapath rewrites only addresses, never ports, so its destination
++		// port is the app's port for the whole session.
++		// Exempting non-SYNs, on the other hand, would let a peer reach a
++		// port the grant does not name, since what is admitted here is then
++		// DNATed on to the app: an ACK scan of it, with a flow installed.
++		for _, ppr := range ranges.All() {
++			if (ppr.Proto == 0 || ppr.Proto == int(ipproto.TCP)) &&
++				ppr.Ports.Contains(p.Dst.Port()) {
++				return true, connectorTCPReason
++			}
++		}
++	case ipproto.UDP:
++		for _, ppr := range ranges.All() {
++			if (ppr.Proto == 0 || ppr.Proto == int(ipproto.UDP)) &&
++				ppr.Ports.Contains(p.Dst.Port()) {
++				return true, connectorPortReason
++			}
++		}
++	}
++	return false, ""
++}
++
++// appProtoPortRanges returns the protocol and port combinations peerCaps
++// permits the peer to reach through app, as granted by the "ip" field of the
++// grant that produced the peer's [peercap.Conn25Prefix] capability for it.
++//
++// It reports hasCap false if the peer holds no capability for app at all. A
++// capability that is present but carries no values permits no traffic, and
++// comes back as an empty slice with hasCap true: the app stays resolvable and
++// registrable, which keeps the misconfiguration diagnosable, but
++// [connector.ingressA
+```
+
 #### Recent Merged Pull Requests:
+- **PR #22832** (2026-12-03): net/memnet: accept tcp4 and tcp6 in Listener.Dial (@bradfitz)
 - **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
 - **PR #22810** (2026-12-02): all: fix problems found by running vet and staticcheck everywhere (@bradfitz)
 - **PR #22803** (2026-12-02): ipn/auditlog: don't restore logs for a profile without an ID (@nickkhyl)
 - **PR #22795** (2026-12-01): VERSION.txt: this is v1.106.3 (@barnstar)
 - **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
-- **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
 
 ---
 
@@ -977,47 +1435,34 @@ Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tstest/integration: fail tests when tailscaled logs an [unexpected] line
+## X. net/memnet: accept tcp4 and tcp6 in Listener.Dial
 
 **RULE**:
-When implementing operations in `tstest/integration/integration.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/memnet/listener.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3ddebe5`: tstest/integration: fail tests when tailscaled logs an [unexpected] line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ebb46e10`: net/memnet: accept tcp4 and tcp6 in Listener.Dial. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tstest/integration/integration.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/memnet/listener.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	unexpected  []string             // log lines containing "[unexpected]"
-// unexpectedLines returns the captured log lines that contain
-// "[unexpected]", which tailscaled uses to flag conditions that
-// should never happen.
-func (lc *LogCatcher) unexpectedLines() []string {
-	lc.mu.Lock()
-	defer lc.mu.Unlock()
-	return lc.unexpected
-}
-
-			if strings.Contains(ent.Text, "[unexpected]") {
-				lc.unexpected = append(lc.unexpected, strings.TrimSpace(ent.Text))
-			}
-		for _, line := range e.LogCatcher.unexpectedLines() {
-			e.t.Errorf("tailscaled logged: %s", line)
-		}
-		"IN_TS_TEST=1", // upload logs immediately, so the LogCatcher sees them before the test ends; skip external network probes
+	switch network {
+	case "tcp", "tcp4", "tcp6":
+	default:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	"strings"
+	if !strings.HasSuffix(network, "tcp") {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3ddebe5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ebb46e10` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

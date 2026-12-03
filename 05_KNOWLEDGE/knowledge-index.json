@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T00:18:27.773Z",
-  "total_verified_learnings": 9193,
+  "last_updated": "2026-12-03T00:30:42.895Z",
+  "total_verified_learnings": 9194,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29321,
+  "total_items": 29331,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112245,10 +112245,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dragonflydb-dragonfly-technical-construction-intelligence-dragonflydb-dragonfly-.md",
       "title": "Technical Construction Intelligence: dragonflydb/dragonfly Core Invariants",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "c95c648b",
-      "content_hash": "964041babfc3dc429a852757d6291270005951dcd5f389b6082e84cb7c49d25d",
+      "source_version": "849912c9",
+      "content_hash": "fdf1263b6560fd5410e1dd8f11284c1afc9dac5ebb0bd2819a16c557b0ec6fb0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T19:06:06.068Z"
+      "persisted_at": "2026-12-03T00:30:35.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly",
@@ -112257,10 +112257,10 @@
       "relative_path": "08_VERIFICATION/dragonflydb-dragonfly-verification-protocol-empirical-defect-shield-for-dragonfl.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb/dragonfly",
       "repository": "dragonflydb/dragonfly",
-      "source_version": "36209d8a",
-      "content_hash": "2c22c53feb2fef31f9d392982fa55b6e6392bbb4585e3885c943a88354b7b965",
+      "source_version": "849912c9",
+      "content_hash": "69b36cc12898edd5c984718f1a90c10cad63e518430b5ab4cb935a9ac25d0a9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:43:37.052Z"
+      "persisted_at": "2026-12-03T00:30:35.319Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-supersoniclabs-julia-1-learnings-core-invaria",
@@ -112282,9 +112282,9 @@
       "title": "Technical Construction Intelligence: dragonflydb-dragonfly-learnings Core Invariants",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "233f8a3fd8658cdd1da28e5b16377a3019b57c0316360ff668af5653617795c8",
+      "content_hash": "420c266b2dbddfe15d02967278f4f06522f6556d369d3bbbff33e658877e8791",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T02:24:01.630Z"
+      "persisted_at": "2026-12-03T00:30:42.653Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflydb-dragonfly-learning",
@@ -112294,9 +112294,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflydb-dragonfly-learnings",
       "repository": "dragonflydb-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "df771e1da4ddba42c9efb93c8f371b5242c94717ef9c679dd7bf1ec155569923",
+      "content_hash": "fa86f842eaec357378d86e5fee09f3763221d259ebc2ff3e124a7eb3c578c057",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:24:01.853Z"
+      "persisted_at": "2026-12-03T00:30:42.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-wan-2-2-core-invariants",
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "e3ddebe5",
-      "content_hash": "0ccd6cbb57a4d4457ee1d278be8bbd7ec502ca4eecb5434443fe7166d400d341",
+      "source_version": "ebb46e10",
+      "content_hash": "7ecccdf57a00d4f5ff5dd78db301cb03366cbe1c06adb4e5af0d14599aa53ca5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:46:09.855Z"
+      "persisted_at": "2026-12-03T00:30:31.962Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "e3ddebe5",
-      "content_hash": "2e1520f1e106c15b8ef1f98d2b0e28cd3e66ba39c549932fc3e21df70e1dc3a6",
+      "source_version": "ebb46e10",
+      "content_hash": "9c71f0a2ca1ee599cc9e44dd8a13647d80b21db3c847569b39911de7cb0021e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:46:10.183Z"
+      "persisted_at": "2026-12-03T00:30:32.186Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -225810,8 +225810,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "e3ddebe5",
-      "content_hash": "4beb7da0656c6f22059d0a9b6f1b0ecbd5ceed6aebc39a0b86cdffd8871bee3f",
+      "source_version": "ebb46e10",
+      "content_hash": "db9440f22f1cf18793e6dba01c155798860db7c5cc0c25d4c626c39b88ea9e15",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226044,6 +226044,11 @@
           "number": 11830,
           "title": "tstest/integration: fail tests when tailscaled logs an [unexpected] line",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11865,
+          "title": "net/memnet: accept tcp4 and tcp6 in Listener.Dial",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226051,7 +226056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T19:46:08.797Z",
+      "verified_at": "2026-12-03T00:30:31.176Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226142,9 +226147,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "89b07b92209024ccc031ec22544f6259310e560e57c3d2f6fe785b27c1d9e02d",
+      "content_hash": "d9af6d6eecf058e869ffaf37c395171ed0c41358e5d908fdd8061e6d8cf2f43e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T19:46:14.193Z"
+      "persisted_at": "2026-12-03T00:30:40.968Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226154,9 +226159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bb51efb51a835a4fff7e3d0bc9493b78dfda79ae10301cbe3d1bce2a0ff3cb4",
+      "content_hash": "d09b225da049611e81a7580355b4ee7a10514b4ed9ad74385aae3160d580f5c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:46:14.519Z"
+      "persisted_at": "2026-12-03T00:30:41.214Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -244239,8 +244244,8 @@
       "slug": "dragonflydb-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflydb/dragonfly",
-      "source_version": "36209d8a",
-      "content_hash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
+      "source_version": "849912c9",
+      "content_hash": "78e8508117729a675ade7c929d7a6c07dc3c24831bcc1b2ae5822085adc9dbd1",
       "dossier_path": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflydb-dragonfly-learnings.md",
       "promoted_rules": [
@@ -244313,6 +244318,11 @@
           "number": 11691,
           "title": "grow the Lua stack for nested redis.call replies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11866,
+          "title": "open DFS shard files before the save's global hop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244320,7 +244330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:43:36.165Z",
+      "verified_at": "2026-12-03T00:30:34.302Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -405304,6 +405314,153 @@
       "content_hash": "242f7039203ebd01d0a1fcf8dc87f67e3fcc329ff829a74431b2e91376330ac9",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T00:18:26.171Z"
+    },
+    "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills": {
+      "learning_id": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "slug": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
+      "platform": "github",
+      "source_url": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "source_version": "8a417253",
+      "content_hash": "279e52c21f51e2087474399406e008eac51c1c9317bf9002055c9b20ce4efba7",
+      "dossier_path": "07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11864,
+          "title": "Bundle Ryze MCP in plugin; Requires block in every skill; quick-start command at",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-03T00:30:15.055Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11864": {
+      "learning_id": "rule-11864",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11864,
+      "title": "Bundle Ryze MCP in plugin; Requires block in every skill; quick-start command at",
+      "source_url": "https://github.com/Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "source_version": "8a417253",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:30:15.055Z"
+    },
+    "candidate_directive-bundle-ryze-mcp-in-plugin-requires-block-in-every-skill-quick-start-command-at": {
+      "item_id": "candidate_directive-bundle-ryze-mcp-in-plugin-requires-block-in-every-skill-quick-start-command-at",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JFGV-bundle-ryze-mcp-in-plugin-requires-block-in-every-skill-quick-start-command-at.md",
+      "title": "Bundle Ryze MCP in plugin; Requires block in every skill; quick-start command at",
+      "repository": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13f415aad27cf57b8ff54e5aee93e9c4a7ba195df8fbac89a99de37bf174f0ac",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-03T00:30:39.632Z"
+    },
+    "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-": {
+      "item_id": "domain_intelligence-search-distribution-intelligence-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings-search-distribution-int.md",
+      "title": "Search & Distribution Intelligence: ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings Core Invariants",
+      "repository": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c4de58d740e3200e3d514eb52d67bc8cc3ea452770c12c2cbe398602152c7d42",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-03T00:30:39.878Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ryze-ai-adgent-ryze-open-seo-m": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ryze-ai-adgent-ryze-open-seo-m",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings-verification-protocol-e.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
+      "repository": "ryze-ai-adgent-ryze-open-seo-mcp-claude-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7cc409d23c8cbc552e376f68023a802a3bc939a7116bab8ceab531e512e6d1b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T00:30:40.105Z"
+    },
+    "rule-11865": {
+      "learning_id": "rule-11865",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11865,
+      "title": "net/memnet: accept tcp4 and tcp6 in Listener.Dial",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "ebb46e10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:30:31.176Z"
+    },
+    "candidate_directive-net-memnet-accept-tcp4-and-tcp6-in-listener-dial": {
+      "item_id": "candidate_directive-net-memnet-accept-tcp4-and-tcp6-in-listener-dial",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JGBH-net-memnet-accept-tcp4-and-tcp6-in-listener-dial.md",
+      "title": "net/memnet: accept tcp4 and tcp6 in Listener.Dial",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fa030de0178d4b3f6abac9e187602fd458181b5b7dd0497151e0de086906f8c1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T00:30:40.733Z"
+    },
+    "rule-11866": {
+      "learning_id": "rule-11866",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11866,
+      "title": "open DFS shard files before the save's global hop",
+      "source_url": "https://github.com/dragonflydb/dragonfly",
+      "source_version": "849912c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T00:30:34.302Z"
+    },
+    "candidate_directive-open-dfs-shard-files-before-the-save-s-global-hop": {
+      "item_id": "candidate_directive-open-dfs-shard-files-before-the-save-s-global-hop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JBS5-open-dfs-shard-files-before-the-save-s-global-hop.md",
+      "title": "open DFS shard files before the save's global hop",
+      "repository": "dragonflydb/dragonfly",
+      "source_version": "849912c9",
+      "content_hash": "34ab1713fee0cf5b463dd17fde4a529521ff4fa11e0066040815698426e751e7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T00:30:34.857Z"
+    },
+    "candidate_directive-server-open-dfs-shard-files-before-the-save-s-global-hop": {
+      "item_id": "candidate_directive-server-open-dfs-shard-files-before-the-save-s-global-hop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JHM7-server-open-dfs-shard-files-before-the-save-s-global-hop.md",
+      "title": "server): open DFS shard files before the save's global hop",
+      "repository": "dragonflydb-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5817be3a7edf3951fb04d08f5c48f733bb2c680f7a114f67b6ac60168089eec8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T00:30:42.419Z"
     }
   },
   "ai-builder-brain": {

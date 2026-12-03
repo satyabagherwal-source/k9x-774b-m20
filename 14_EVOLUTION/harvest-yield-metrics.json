@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T00:17:56.436Z",
-  "total_cycles_completed": 14681,
-  "total_learnings_persisted": 14681,
-  "total_rules_promoted": 12860,
+  "last_updated": "2026-12-03T00:30:34.590Z",
+  "total_cycles_completed": 14684,
+  "total_learnings_persisted": 14684,
+  "total_rules_promoted": 12863,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:54:14.364Z",
-      "repository": "microsoft/FrogNano-4B-2609",
-      "learningId": "learn-huggingface-microsoft-frognano-4b-2609",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:54:15.905Z",
-      "repository": "erkamyaman/unslop-anything",
-      "learningId": "learn-github-erkamyaman-unslop-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:54:26.382Z",
-      "repository": "rustls/rustls",
-      "learningId": "learn-github-rustls-rustls",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T07:03:28.413Z",
       "repository": "FrancisRing/Prism",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T00:17:56.436Z",
       "repository": "RediSearch/RediSearch",
       "learningId": "learn-github-redisearch-redisearch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:30:15.351Z",
+      "repository": "Ryze-AI-Adgent/ryze-open-seo-mcp-claude-skills",
+      "learningId": "learn-github-ryze-ai-adgent-ryze-open-seo-mcp-claude-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:30:31.459Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T00:30:34.590Z",
+      "repository": "dragonflydb/dragonfly",
+      "learningId": "learn-github-dragonflydb-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
