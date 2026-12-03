@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T02:52:11.187Z",
+  "timestamp": "2026-12-03T23:49:28.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-shardingsphere-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-shardingsphere-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T02:52:11.187Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:49:28.769Z`  
 > **Learning ID**: `LEARN-EVO-apache-shardingsphere-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-shardingsphere-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source**: github ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
-> **Source Version**: `d601720d`  
+> **Source Version**: `e407bdd6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T02:51:32.378Z  
+> **Timestamp**: 2026-12-03T23:48:53.796Z  
 > **Learning ID**: `learn-github-apache-shardingsphere`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-shardingsphere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/shardingsphere](https://github.com/apache/shardingsphere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T02:51:32.373Z  
+> **Harvest Timestamp**: 2026-12-03T23:48:53.791Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Empowering Data Intelligence with Distributed SQL for Sharding, Scalability, and Security Across All Databases.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 20847 stars
+- **Stars / Engagement**: 20848 stars
 
 ---
 
@@ -1462,15 +1462,15 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #40582** (2026-12-03): **Log final JVM options during Proxy startup**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > ### Summary The published update fixes the previously reported JSSE password-logging issue. The PR displays the assembled JVM options while preserving actual Java arguments and startup behavior.  ### Result Review Result: Mergeable No blocking issues or recommended changes remain within the code correctness scope.  ### Evidence - [start.sh:215–226](https://github.com/apache/shardingsphere/blob/8619eeee13b7a08ca4077462cd2f60f665fae6e3/distribution/proxy/src/main/resources/bin/start.sh#L215-L226) masks nonempty values of both JSSE password properties in the diagnostic output without modifying the launch variables. - Revalidated retained evidence from 20 scenarios and 40 synthetic executions against the exact published source. Arguments, raw variables, defaults, overrides, help/version exits and output routing remain preserved.  ### Coverage Reviewed the complete PR at `8619eeee13b7`, from merge-base `a79cd966a60c`: one file, +10/-0, no local delta. Checkstyle and Spotless are Not Applica
+
 - **Issue #40578** (2026-12-02): **Refactor PostgreSQL and openGauss conditional column DDL and CTE binding**
   *Symptoms*: No linked Apache issue.  Changes proposed in this pull request:  - Keep `IF NOT EXISTS` and `IF EXISTS` on PostgreSQL and openGauss column definitions through parsing and binding. Unconditional ADD and DROP retain their existing metadata errors. - Scope CTE names to their owning `WITH` clause in PostgreSQL and openGauss. An ordinary nested clause can shadow an enclosing name. Same-clause duplicates and recursive reuse of an enclosing alias retain their existing rejection. - Bind the anchor of a recursive set operation with the set's local `WITH` in an isolated context. - Add parser, binder and metadata regressions for both dialects.  Local verification passed `./mvnw clean install -B -T1C -Pcheck`, targeted tests, Spotless, Checkstyle and Apache RAT. The parser-to-binder check covered PostgreSQL and openGauss with MySQL as a control.  OpenAI Codex assisted with adapting the parser and binder changes, adding regression coverage and verifying the candidate.  ---  Before submitting this PR, I confirm that: - [x] My code follows the [code of conduct](https://shardingsphere.apache.org/community/en/involved/conduct/code/) of this project. - [x] I have reviewed my changes. - [x] I have (or in comment I request) added corresponding labels for the pull request. - [x] I have passed the required local checks: `./mvnw clean install -B -T1C -Pcheck`. - [x] I have updated the relevant documentation, if applicable. - [x] I have added or updated unit tests for my changes, if applicable. - [ 
   **Post-Mortem & Fix Analysis**:
   > ### Summary  The PostgreSQL and openGauss grammars already recognize conditional column DDL. The visitors now carry each modifier into the AST, where metadata validation uses it to permit the corresponding no-op. The binder also gives ordinary nested WITH clauses their own CTE names and resolves a recursive set operation's anchor in a child context.  ### Result  Review Result: Mergeable  No blocking issues or recommended changes remain.  ### Evidence  - Reviewed both ALTER TABLE visitors through the shared column segments and metadata checks. PostgreSQL and openGauss passed guarded ADD on an existing column and guarded DROP on an absent column. Unguarded forms still raised the expected duplicate-column and column-not-found exceptions. [PostgreSQL ALTER TABLE](https://www.postgresql.org/docs/17/sql-altertable.html) · [openGauss ALTER TABLE](https://docs.opengauss.org/en/docs/latest/sql_reference/alter_table.html) - Reviewed SELECT and data-modifying CTE registration, duplicate-name chec
-
-- **Issue #40576** (2026-12-02): **Fix MySQL Proxy TIMESTAMP result time zone conversion**
-  *Symptoms*: 
-  **Post-Mortem & Fix Analysis**:
-  > ### Summary  PR #40576 fixes the JVM time zone offset in TIMESTAMP results at the MySQL Proxy output boundary, preserving the original Timestamp used for merging and sorting. The fix applies to UTC／SERVER configurations with preserveInstants where the backend has already produced the correct Instant. If any held connection is ineligible, the entire query retains the previous encoding behavior.  ### Result  Review Result: Mergeable  Within the agreed scope and accepted exceptions, no required code changes were identified.  ### Evidence  - Conversion follows the existing frontend time zone declaration and preserves DATETIME handling, original merged values, and type/precision behavior. - After verifying input identity, results were reused from 1,002 unit tests and real MySQL 8.0.23／Connector/J 8.4 verification: 36 main-path and 12 in-memory TIMESTAMP comparisons, covering regular queries, genuine server-side prepared statements, and microsecond precision. - Spotless／Checkstyle evidence c
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1487,532 +1487,43 @@ def compare_github_files(local_paths: Iterable[str], github_files_path: str | No
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d601720d` (2026-12-02)
-**Commit Message**: Fix Firebird parser treating unsigned scientific literals as column names (#40540)
+### Incident Patch 1: `e407bdd6` (2026-12-03)
+**Commit Message**: Log final JVM options during Proxy startup (#40582)
 
-* Fix Firebird parser treating unsigned scientific literals as column names
+* Log final JVM options during Proxy startup
 
-Declare NUMBER_ before IDENTIFIER_ so an equal-length literal such as 1e0 or 1E20 is a number.
+* Mask JSSE password values in Proxy startup logs
 
-* Fix Firebird scientific-literal fixtures to use valid SQL
-
-Add the FROM clause Firebird requires to the new select fixtures and replace
-the unquoted 1e identifier case with a quoted "1e" identifier.
-
----------
-
-Co-authored-by: arimu1 <[REDACTED_EMAIL]>
-
-**File**: `parser/sql/engine/dialect/firebird/src/main/antlr4/imports/firebird/Literals.g4` (modified, +4/-4)
+**File**: `distribution/proxy/src/main/resources/bin/start.sh` (modified, +10/-0)
 ```diff
-@@ -23,6 +23,10 @@ UNDERSCORE_CHARSET
-     : '_' [A-Za-z0-9_]+
-     ;
+@@ -212,8 +212,18 @@ fi
+ CLASS_PATH=${CONF_PATH}:${CLASS_PATH}
+ MAIN_CLASS="${MAIN_CLASS} ${PORT} ${CONF_PATH} ${ADDRESSES}"
  
-+NUMBER_
-+    : INT_? DOT_? INT_ (E (PLUS_ | MINUS_)? INT_)?
-+    ;
-+
- IDENTIFIER_
-     : [A-Za-z_$0-9\u0080-\uFFFF]*?[A-Za-z_$\u0080-\uFFFF]+?[A-Za-z_$0-9\u0080-\uFFFF]*
-     |  DQ_ ~'"'+ DQ_
-@@ -71,10 +75,6 @@ fragment ALTERNATIVE_QUOTED_TEXT_
-     | Q SQ_ '~' .*? '~' SQ_
-     ;
- 
--NUMBER_
--    : INT_? DOT_? INT_ (E (PLUS_ | MINUS_)? INT_)?
--    ;
--
- HEX_DIGIT_
-     : '0x' HEX_+ | 'X' SQ_ HEX_+ SQ_
-     ;
-```
-
-**File**: `test/it/parser/src/main/resources/case/dml/select.xml` (modified, +44/-0)
-```diff
-@@ -18084,4 +18084,48 @@
-             </expression-projection>
-         </projections>
-     </select>
-+
-+    <select sql-case-id="select_scientific_literal_1e0_firebird">
-+        <projections start-index="7" stop-index="9">
-+            <expression-projection text="1" start-index="7" stop-index="9">
-+                <expr>
-+                    <literal-expression value="1" start-index="7" stop-index="9" />
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="RDB$DATABASE" start-index="16" stop-index="27" />
-+        </from>
-+    </select>
-+
-+    <select sql-case-id="select_scientific_literal_1E20_firebird">
-+        <projections start-index="7" stop-index="10">
-+            <expression-projection text="1E+20" start-index="7" stop-index="10">
-+                <expr>
-+                    <literal-expression value="1E+20" start-index="7" stop-index="10" />
-+                </expr>
-+            </expression-projection>
-+        </projections>
-+        <from>
-+            <simple-table name="RDB$DATABASE" start-index="17" stop-index="28" />
-+        </from>
-+    </select>
-+
-+    <select sql-case-id="select_identifier_e10_firebird">
-+        <projections start-index="7" stop-index="9">
-+            <column-projection name="e10" start-index="7" stop-index="9" />
-+        </projections>
-+        <from>
-+            <simple-table name="t_order" start-index="16" stop-index="22" />
-+        </from>
-+    </select>
-+
-+    <select sql-case-id="select_quoted_identifier_1e_firebird">
-+        <projections start-index="7" stop-index="10">
-+            <column-projection name="1e" start-delimiter="&quot;" end-delimiter="&quot;" start-index="7" stop-index="10" />
-+        </projections>
-+        <from>
-+            <simple-table name="t_order" start-index="17" stop-index="23" />
-+        </from>
-+    </select>
- </sql-parser-test-cases>
-```
-
-**File**: `test/it/parser/src/main/resources/sql/supported/dml/select.xml` (modified, +4/-0)
-```diff
-@@ -716,4 +716,8 @@
-     <sql-case id="select_postgresql_normalize_identifier" value="SELECT normalize FROM normalize;" db-types="PostgreSQL" />
-     <sql-case id="select_postgresql_normalize_default" value="SELECT NORMALIZE('foo')" db-types="PostgreSQL" />
-     <sql-case id="select_postgresql_normalize_nfc" value="SELECT NORMALIZE('foo', NFC)" db-types="PostgreSQL" />
-+    <sql-case id="select_scientific_literal_1e0_firebird" value="SELECT 1e0 FROM RDB$DATABASE" db-types="Firebird" />
-+    <sql-case id="select_scientific_literal_1E20_firebird" value="SELECT 1E20 FROM RDB$DATABASE" db-types="Firebird" />
-+    <sql-case id="select_identifier_e10_firebird" value="SELECT e10 FROM t_order" db-types="Firebird" />
-+    <sql-case id="select_quoted_identifier_1e_firebird" value="SELECT &quot;1e&quot; FROM t_order" db-types="Firebird" />
- </sql-cases>
-```
-
----
-
-### Incident Patch 2: `a79cd966` (2026-12-02)
-**Commit Message**: Fix native MySQL YEAR handling in Proxy (#40572)
-
-* Fix native MySQL YEAR handling in Proxy
-
-* Simplify native MySQL YEAR result selection in Proxy
-
-* Simplify additional query header attribute handling
-
-* Simplify Proxy YEAR eligibility and metadata checks
-
-* Move Proxy dialect result selection into SQL executor
-
-* Localize federation state lookup in MySQL prepare metadata
-
-* Remove redundant YEAR result test stub
-
-* Normalize Jdbc naming for Proxy YEAR factories
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/ProxySQLExecutor.java` (modified, +12/-1)
-```diff
-@@ -26,6 +26,7 @@
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseTypeRegistry;
- import org.apache.shardingsphere.database.exception.core.exception.transaction.TableModifyInTransactionException;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.binder.context.segment.insert.keygen.GeneratedKeyContext;
- import org.apache.shardingsphere.infra.binder.context.segment.insert.values.InsertValueContext;
- import org.apache.shardingsphere.infra.binder.context.segment.table.TablesContext;
-@@ -53,9 +54,11 @@
- import org.apache.shardingsphere.infra.rule.attribute.raw.RawExecutionRuleAttribute;
- import org.apache.shardingsphere.infra.session.connection.ConnectionContext;
- import org.apache.shardingsphere.infra.session.connection.transaction.TransactionConnectionContext;
-+import org.apache.shardingsphere.infra.spi.ShardingSphereServiceLoader;
- import org.apache.shardingsphere.infra.spi.type.ordered.OrderedSPILoader;
- import org.apache.shardingsphere.mode.metadata.MetaDataContexts;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJDBCResultMetadataChecker;
-+import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJdbcQueryResultFactory;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.ProxyJDBCExecutor;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.statement.JDBCBackendStatement;
- import org.apache.shardingsphere.proxy.backend.connector.sane.DialectSaneQueryResultEngine;
-@@ -223,6 +226,7 @@ private List<ExecuteResult> rawExecute(final ExecutionContext executionContext,
-         return rawExecutor.execute(executionGroupContext, executionContext.getQueryContext(), new RawSQLExecutorCallback());
-     }
-     
-+    @HighFrequencyInvocation
-     private List<ExecuteResult> useDriverToExecute(final ExecutionContext executionContext, final Collection<ShardingSphereRule> rules,
-                                                    final int maxConnectionsSizePerQuery, final boolean isReturnGeneratedKeys, final boolean isExceptionThrown) throws SQLException {
-         JDBCBackendStatement statementManager = (JDBCBackendStatement) databaseConnectionManager.getConnectionSession().getStatementManager();
-@@ -247,7 +251,7 @@ type, maxConnectionsSizePerQuery, databaseConnectionManager, statementManager, n
-             }
-         }
-         executeTransactionHooksBeforeExecuteSQL(databaseConnectionManager.getConnectionSession());
--        return regularExecutor.execute(executionContext.getQueryContext(), executionGroupContext, isReturnGeneratedKeys, isExceptionThrown);
-+        return regularExecutor.execute(executionContext.getQueryContext(), executionGroupContext, isReturnGeneratedKeys, isExceptionThrown, this::findDialectQueryResultFactory);
-     }
-     
-     @SuppressWarnings({"unchecked", "rawtypes"})
-@@ -266,6 +270,13 @@ private TransactionConnectionContext getTransactionContext(final ConnectionSessi
-         return connectionSession.getDatabaseConnectionManager().getConnectionSession().getConnectionContext().getTransactionContext();
-     }
-     
-+    @HighFrequencyInvocation
-+    private Optional<DialectJdbcQueryResultFactory> findDialectQueryResultFactory(final DatabaseType protocolType) {
-+        return !sqlFederationEngine.isSQLFederationEnabled() && ShardingSphereServiceLoader.getServiceInstances(AdvancedProxySQLExecutor.class).isEmpty()
-+                ? DatabaseTypedSPILoader.findService(DialectJdbcQueryResultFactory.class, protocolType)
-+                : Optional.empty();
-+    }
-+    
-     private List<ExecuteResult> getSaneExecuteResults(final ExecutionContext executionContext, final SQLException originalException) throws SQLException {
-         DatabaseType databaseType = ProxyContext.getInstance().getContextManager().getDatabase(databaseConnectionManager.getConnectionSession().getUsedDatabaseName()).getProtocolType();
-         Optional<ExecuteResult> executeResult = DatabaseTypedSPILoader.findService(DialectSaneQueryResultEngine.class, databaseType)
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/StandardDatabaseProxyConnector.java` (modified, +16/-5)
-```diff
-@@ -25,6 +25,7 @@
- import org.apache.shardingsphere.database.exception.core.SQLExceptionTransformEngine;
- import org.apache.shardingsphere.driver.jdbc.core.resultset.ShardingSphereResultSetMetaData;
- import org.apache.shardingsphere.driver.jdbc.core.resultset.ShardingSphereResultSetUtils;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.binder.context.segment.insert.keygen.GeneratedKeyContext;
- import org.apache.shardingsphere.infra.binder.context.statement.SQLStatementContext;
- import org.apache.shardingsphere.infra.binder.context.statement.type.ddl.CursorHeldSQLStatementContext;
-@@ -98,7 +99,6 @@
- import java.util.List;
- import java.util.Optional;
- import java.util.concurrent.ConcurrentHashMap;
--import java.util.stream.Collectors;
- 
- /**
-  * Standard database proxy connector.
-@@ -231,6 +231,7 @@ private <T> T doExecuteWithImplicitCommitTransaction(final ImplicitTransactionCa
-         return result;
-     }
-     
-+    @HighFrequencyInvocation
-     private ResponseHeader doExecute(final ExecutionContext executionContext) throws SQLException {
-         if (executionContext.getExecutionUnits().isEmpty()) {
-             return new UpdateResponseHeader(queryContext.getSqlStatementContext().getSqlStatement());
-@@ -251,9 +252,18 @@ private ResponseHeader doExecute(final ExecutionContext executionContext) throws
-                     database, contextManager.getMetaDataContexts().getMetaData().getProps(), executionContext.getRouteContext().getRouteUnits());
-         }
-         Object executeResultSample = executeResults.iterator().next();
--        return executeResultSample instanceof QueryResult
--                ? processExecuteQuery(queryContext.getSqlStatementContext(), executeResults.stream().map(QueryResult.class::cast).collect(Collectors.toList()), (QueryResult) executeResultSample)
--                : processExecuteUpdate(executeResults.stream().map(UpdateResult.class::cast).collect(Collectors.toList()));
-+        if (executeResultSample instanceof QueryResult) {
-+            List<QueryResult> queryResults = new ArrayList<>(executeResults.size());
-+            for (ExecuteResult each : executeResults) {
-+                queryResults.add((QueryResult) each);
-+            }
-+            return processExecuteQuery(queryContext.getSqlStatementContext(), queryResults, (QueryResult) executeResultSample);
-+        }
-+        Collection<UpdateResult> updateResults = new ArrayList<>(executeResults.size());
-+        for (ExecuteResult each : executeResults) {
-+            updateResults.add((UpdateResult) each);
-+        }
-+        return processExecuteUpdate(updateResults);
-     }
-     
-     private boolean isCurrentTransactionCommitRequired(final SQLStatement sqlStatement) {
-@@ -268,7 +278,7 @@ private ResponseHeader doExecuteFederation() throws SQLException {
-         boolean isReturnGeneratedKeys = ProxySQLExecutor.isReturnGeneratedKeys(queryContext.getSqlStatementContext(), dialectDatabaseMetaData, queryContext.getParameters());
-         DatabaseType protocolType = database.getProtocolType();
-         ProxyJDBCExecutorCallback callback = ProxyJDBCExecutorCallbackFactory.newInstance(driverType, protocolType, database.getResourceMetaData(),
--                sqlStatement, this, isReturnGeneratedKeys, SQLExecutorExceptionHandler.isExceptionThrown(), true);
-+                sqlStatement, this, isReturnGeneratedKeys, SQLExecutorExceptionHandler.isExceptionThrown(), true, ignored -> Optional.empty());
-         DriverExecutionPrepareEngine<JDBCExecutionUnit, Connection> prepareEngine = createDriverExecutionPrepareEngine(isReturnGeneratedKeys, contextManager.getMetaDataContexts());
-         SQLFederationContext context = new SQLFederationContext(false, queryContext, contextManager.getMetaDataContexts().getMetaData(),
-                 databaseConnectionManager.getConnectionSession().getProcessId());
-@@ -312,6 +322,7 @@ private List<QueryHeader> createQueryHeaders(final SQLStatementContext sqlStatem
-         if (jdbcResultSet.isPresent()) {
-             queryHeaderBuilderEngine.appendProtocolAttributes(result, jdbcResultSet.get());
-         }
-+        queryHeaderBuilderEngine.appendQueryResultProtocolAttributes(result, queryResultSample);
-         return result;
-     }
-     
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/DialectJdbcQueryResultFactory.java` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one or more
-+ * contributor license agreements.  See the NOTICE file distributed with
-+ * this work for additional information regarding copyright ownership.
-+ * The ASF licenses this file to You under the Apache License, Version 2.0
-+ * (the "License"); you may not use this file except in compliance with
-+ * the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package org.apache.shardingsphere.proxy.backend.connector.jdbc.executor;
-+
-+import org.apache.shardingsphere.database.connector.core.spi.DatabaseTypedSPI;
-+import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
-+import org.apache.shardingsphere.infra.executor.sql.execute.result.query.QueryResult;
-+import org.apache.shardingsphere.infra.spi.annotation.SingletonSPI;
-+
-+import java.sql.ResultSet;
-+import java.sql.SQLException;
-+import java.util.Optional;
-+
-+/**
-+ * Protocol-specific JDBC query result factory for ordinary Proxy execution.
-+ */
-+@SingletonSPI
-+public interface DialectJdbcQueryResultFactory extends DatabaseTypedSPI {
-+    
-+    /**
-+     * Create a query result before the JDBC result set is consumed.
-+     * Returning empty must leave the cursor and resources unchanged so the native JDBC reader can be used.
-+     * A failure after consumption must propagate instead of falling back to another reader.
-+     *
-+     * @param resultSet JDBC result set registered with the backend connector
-+     * @param connectionMode connection mode
-+     * @param storageType actual storage database type
-+     * @return adapted query result, or empty to retain the native JDBC reader
-+     * @throws SQLException SQL exception
-+     */
-+    Optional<QueryResult> create(ResultSet resultSet, ConnectionMode connectionMode, DatabaseType storageType) throws SQLException;
++mask_jsse_passwords() {
++    LC_ALL=C sed \
++        -e 's/^\(-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
++        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
++        -e 's/^\(-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
++        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g'
 +}
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/ProxyJDBCExecutor.java` (modified, +7/-5)
-```diff
-@@ -35,6 +35,8 @@
- 
- import java.sql.SQLException;
- import java.util.List;
-+import java.util.Optional;
-+import java.util.function.Function;
- 
- /**
-  * Proxy JDBC executor.
-@@ -59,23 +61,23 @@ public final class ProxyJDBCExecutor {
-      * @param executionGroupContext execution group context
-      * @param isReturnGeneratedKeys is return generated keys
-      * @param isExceptionThrown is exception thrown
-+     * @param queryResultFactorySelector query result factory selector
-      * @return execute results
-      * @throws SQLException SQL exception
-      */
-     public List<ExecuteResult> execute(final QueryContext queryContext, final ExecutionGroupContext<JDBCExecutionUnit> executionGroupContext,
--                                       final boolean isReturnGeneratedKeys, final boolean isExceptionThrown) throws SQLException {
-+                                       final boolean isReturnGeneratedKeys, final boolean isExceptionThrown,
-+                                       final Function<DatabaseType, Optional<DialectJdbcQueryResultFactory>> queryResultFactorySelector) throws SQLException {
-         try {
-             ShardingSphereDatabase database = ProxyContext.getInstance().getContextManager().getDatabase(connectionSession.getUsedDatabaseName());
-             DatabaseType protocolType = database.getProtocolType();
-             processEngine.executeSQL(executionGroupContext, queryContext);
-             SQLStatementContext context = queryContext.getSqlStatementContext();
-             return jdbcExecutor.execute(executionGroupContext,
-                     ProxyJDBCExecutorCallbackFactory.newInstance(type, protocolType, database.getResourceMetaData(), context.getSqlStatement(), databaseProxyConnector, isReturnGeneratedKeys,
--                            isExceptionThrown,
--                            true),
-+                            isExceptionThrown, true, queryResultFactorySelector),
-                     ProxyJDBCExecutorCallbackFactory.newInstance(type, protocolType, database.getResourceMetaData(), context.getSqlStatement(), databaseProxyConnector, isReturnGeneratedKeys,
--                            isExceptionThrown,
--                            false));
-+                            isExceptionThrown, false, queryResultFactorySelector));
-         } finally {
-             processEngine.completeSQLExecution(executionGroupContext.getReportContext().getProcessId());
-         }
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallback.java` (modified, +17/-3)
-```diff
-@@ -19,6 +19,7 @@
- 
- import org.apache.shardingsphere.database.connector.core.spi.DatabaseTypedSPILoader;
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
-+import org.apache.shardingsphere.infra.annotation.HighFrequencyInvocation;
- import org.apache.shardingsphere.infra.config.props.ConfigurationPropertyKey;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.ConnectionMode;
- import org.apache.shardingsphere.infra.executor.sql.execute.engine.driver.jdbc.JDBCExecutorCallback;
-@@ -30,6 +31,7 @@
- import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
- import org.apache.shardingsphere.infra.spi.type.typed.TypedSPILoader;
- import org.apache.shardingsphere.proxy.backend.connector.DatabaseProxyConnector;
-+import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJdbcQueryResultFactory;
- import org.apache.shardingsphere.proxy.backend.connector.sane.DialectSaneQueryResultEngine;
- import org.apache.shardingsphere.proxy.backend.context.ProxyContext;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
-@@ -40,6 +42,7 @@
- import java.sql.Statement;
- import java.sql.Types;
- import java.util.Optional;
-+import java.util.function.Function;
- 
- /**
-  * JDBC executor callback for proxy.
-@@ -52,15 +55,19 @@ public abstract class ProxyJDBCExecutorCallback extends JDBCExecutorCallback<Exe
-     
-     private final boolean fetchMetaData;
-     
-+    private final Optional<DialectJdbcQueryResultFactory> queryResultFactory;
-+    
-     private boolean hasMetaData;
-     
--    protected ProxyJDBCExecutorCallback(final DatabaseType protocolType, final ResourceMetaData resourceMetaData, final SQLStatement sqlStatement,
--                                        final DatabaseProxyConnector databaseProxyConnector,
--                                        final boolean isReturnGeneratedKeys, final boolean isExceptionThrown, final boolean fetchMetaData) {
-+    @HighFrequencyInvocation
-+    protected ProxyJDBCExecutorCallback(final DatabaseType protocolType, final ResourceMetaData resourceMetaData, final SQLStatement sqlStatement, final DatabaseProxyConnector databaseProxyConnector,
-+                                        final boolean isReturnGeneratedKeys, final boolean isExceptionThrown, final boolean fetchMetaData,
-+                                        final Function<DatabaseType, Optional<DialectJdbcQueryResultFactory>> queryResultFactorySelector) {
-         super(protocolType, resourceMetaData, sqlStatement, isExceptionThrown);
-         this.databaseProxyConnector = databaseProxyConnector;
-         this.isReturnGeneratedKeys = isReturnGeneratedKeys;
-         this.fetchMetaData = fetchMetaData;
-+        queryResultFactory = queryResultFactorySelector.apply(protocolType);
-     }
-     
-     @Override
-@@ -77,7 +84,14 @@ public ExecuteResult executeSQL(final String sql, final Statement statement, fin
-     
-     protected abstract boolean execute(String sql, Statement statement, boolean isReturnGeneratedKeys) throws SQLException;
-     
-+    @HighFrequencyInvocation
-     private QueryResult createQueryResult(final ResultSet resultSet, final ConnectionMode connectionMode, final DatabaseType storageType) throws SQLException {
-+        if (queryResultFactory.isPresent()) {
-+            Optional<QueryResult> result = queryResultFactory.get().create(resultSet, connectionMode, storageType);
-+            if (result.isPresent()) {
-+                return result.get();
-+            }
-+        }
-         return ConnectionMode.MEMORY_STRICTLY == connectionMode ? new JDBCStreamQueryResult(resultSet, storageType, true) : new JDBCMemoryQueryResult(resultSet, storageType, true);
-     }
-     
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/ProxyJDBCExecutorCallbackFactory.java` (modified, +10/-3)
-```diff
-@@ -24,10 +24,14 @@
- import org.apache.shardingsphere.infra.executor.sql.prepare.driver.jdbc.JDBCDriverType;
- import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
- import org.apache.shardingsphere.proxy.backend.connector.DatabaseProxyConnector;
-+import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJdbcQueryResultFactory;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.callback.impl.ProxyPreparedStatementExecutorCallback;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.callback.impl.ProxyStatementExecutorCallback;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
- 
-+import java.util.Optional;
-+import java.util.function.Function;
 +
- /**
-  * Proxy JDBC executor callback factory.
-  */
-@@ -45,17 +49,20 @@ public final class ProxyJDBCExecutorCallbackFactory {
-      * @param isReturnGeneratedKeys is return generated keys or not
-      * @param isExceptionThrown is exception thrown or not
-      * @param isFetchMetaData is fetch meta data or not
-+     * @param queryResultFactorySelector query result factory selector
-      * @return created instance
-      * @throws UnsupportedSQLOperationException unsupported SQL operation exception
-      */
-     public static ProxyJDBCExecutorCallback newInstance(final JDBCDriverType type, final DatabaseType protocolType, final ResourceMetaData resourceMetaData, final SQLStatement sqlStatement,
-                                                         final DatabaseProxyConnector databaseProxyConnector, final boolean isReturnGeneratedKeys, final boolean isExceptionThrown,
--                                                        final boolean isFetchMetaData) {
-+                                                        final boolean isFetchMetaData, final Function<DatabaseType, Optional<DialectJdbcQueryResultFactory>> queryResultFactorySelector) {
-         if (JDBCDriverType.STATEMENT == type) {
--            return new ProxyStatementExecutorCallback(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, isFetchMetaData);
-+            return new ProxyStatementExecutorCallback(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, isFetchMetaData,
-+                    queryResultFactorySelector);
-         }
-         if (JDBCDriverType.PREPARED_STATEMENT == type) {
--            return new ProxyPreparedStatementExecutorCallback(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, isFetchMetaData);
-+            return new ProxyPreparedStatementExecutorCallback(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, isFetchMetaData,
-+                    queryResultFactorySelector);
-         }
-         throw new UnsupportedSQLOperationException(String.format("Unsupported driver type: `%s`", type));
-     }
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/impl/ProxyPreparedStatementExecutorCallback.java` (modified, +6/-2)
-```diff
-@@ -20,12 +20,15 @@
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
- import org.apache.shardingsphere.proxy.backend.connector.DatabaseProxyConnector;
-+import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJdbcQueryResultFactory;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.callback.ProxyJDBCExecutorCallback;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
+ echo "The classpath is ${CLASS_PATH}"
+ echo "main class ${MAIN_CLASS}"
++printf 'JAVA_OPTS: %s\n' "$JAVA_OPTS" | mask_jsse_passwords
++printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
  
- import java.sql.PreparedStatement;
- import java.sql.SQLException;
- import java.sql.Statement;
-+import java.util.Optional;
-+import java.util.function.Function;
- 
- /**
-  * Prepared statement executor callback for proxy.
-@@ -34,8 +37,9 @@ public final class ProxyPreparedStatementExecutorCallback extends ProxyJDBCExecu
-     
-     public ProxyPreparedStatementExecutorCallback(final DatabaseType protocolType, final ResourceMetaData resourceMetaData, final SQLStatement sqlStatement,
-                                                   final DatabaseProxyConnector databaseProxyConnector, final boolean isReturnGeneratedKeys,
--                                                  final boolean isExceptionThrown, final boolean fetchMetaData) {
--        super(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, fetchMetaData);
-+                                                  final boolean isExceptionThrown, final boolean fetchMetaData,
-+                                                  final Function<DatabaseType, Optional<DialectJdbcQueryResultFactory>> queryResultFactorySelector) {
-+        super(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, fetchMetaData, queryResultFactorySelector);
-     }
-     
-     @Override
-```
-
-**File**: `proxy/backend/core/src/main/java/org/apache/shardingsphere/proxy/backend/connector/jdbc/executor/callback/impl/ProxyStatementExecutorCallback.java` (modified, +6/-2)
-```diff
-@@ -20,12 +20,15 @@
- import org.apache.shardingsphere.database.connector.core.type.DatabaseType;
- import org.apache.shardingsphere.infra.metadata.database.resource.ResourceMetaData;
- import org.apache.shardingsphere.proxy.backend.connector.DatabaseProxyConnector;
-+import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.DialectJdbcQueryResultFactory;
- import org.apache.shardingsphere.proxy.backend.connector.jdbc.executor.callback.ProxyJDBCExecutorCallback;
- import org.apache.shardingsphere.sql.parser.statement.core.statement.SQLStatement;
- 
- import java.sql.SQLException;
- import java.sql.SQLFeatureNotSupportedException;
- import java.sql.Statement;
-+import java.util.Optional;
-+import java.util.function.Function;
- 
- /**
-  * Statement executor callback for proxy.
-@@ -34,8 +37,9 @@ public final class ProxyStatementExecutorCallback extends ProxyJDBCExecutorCallb
-     
-     public ProxyStatementExecutorCallback(final DatabaseType protocolType, final ResourceMetaData resourceMetaData, final SQLStatement sqlStatement,
-                                           final DatabaseProxyConnector databaseProxyConnector, final boolean isReturnGeneratedKeys,
--                                          final boolean isExceptionThrown, final boolean fetchMetaData) {
--        super(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, fetchMetaData);
-+                                          final boolean isExceptionThrown, final boolean fetchMetaData,
-+                                          final Function<DatabaseType, Optional<DialectJdbcQueryResultFactory>> queryResultFactorySelector) {
-+        super(protocolType, resourceMetaData, sqlStatement, databaseProxyConnector, isReturnGeneratedKeys, isExceptionThrown, fetchMetaData, queryResultFactorySelector);
-     }
-     
-     @Override
+ if [ -n "${IS_DOCKER}" ]; then
+   exec $JAVA ${JAVA_OPTS} ${JAVA_MEM_OPTS} -classpath ${CLASS_PATH} ${AGENT_PARAM} ${MAIN_CLASS}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40582** (2026-12-03): Log final JVM options during Proxy startup (@terrymanu)
 - **PR #40578** (2026-12-02): Refactor PostgreSQL and openGauss conditional column DDL and CTE binding (@strongduanmu)
 - **PR #40576** (2026-12-02): Fix MySQL Proxy TIMESTAMP result time zone conversion (@terrymanu)
 - **PR #40575** (2026-12-02): Refactor Oracle and SQL92 parsing and SQL statement binding (@strongduanmu)
 - **PR #40574** (2026-12-01): Clarify Javadoc defaults for overridden methods (@terrymanu)
 - **PR #40572** (2026-12-02): Fix native MySQL YEAR handling in Proxy (@terrymanu)
-- **PR #40571** (2026-12-01): Refactor ProxyConfigurationLoaderTest (@terrymanu)
 
 ---
 
@@ -2032,37 +1543,40 @@ Co-authored-by: arimu1 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Firebird parser treating unsigned scientific literals as column names
+## X. Log final JVM options during Proxy startup
 
 **RULE**:
-When implementing operations in `parser/sql/engine/dialect/firebird/src/main/antlr4/imports/firebird/Literals.g4`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `distribution/proxy/src/main/resources/bin/start.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/shardingsphere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d601720d`: Firebird parser treating unsigned scientific literals as column names. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e407bdd6`: Log final JVM options during Proxy startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `parser/sql/engine/dialect/firebird/src/main/antlr4/imports/firebird/Literals.g4`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `distribution/proxy/src/main/resources/bin/start.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-NUMBER_
-    : INT_? DOT_? INT_ (E (PLUS_ | MINUS_)? INT_)?
-    ;
+mask_jsse_passwords() {
+    LC_ALL=C sed \
+        -e 's/^\(-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
+        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.keyStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
+        -e 's/^\(-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g' \
+        -e 's/\([[:blank:]]-Djavax\.net\.ssl\.trustStorePassword=\)[^[:blank:]][^[:blank:]]*/\1******/g'
+}
 
+printf 'JAVA_OPTS: %s\n' "$JAVA_OPTS" | mask_jsse_passwords
+printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-NUMBER_
-    : INT_? DOT_? INT_ (E (PLUS_ | MINUS_)? INT_)?
-    ;
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d601720d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e407bdd6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,14 +4,14 @@
     "officialUrl": "https://github.com/apache/shardingsphere",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-03T02:51:32.373Z",
-    "lastVerified": "2026-12-03T02:51:32.373Z",
+    "lastChecked": "2026-12-03T23:48:53.791Z",
+    "lastVerified": "2026-12-03T23:48:53.791Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
+    "contentHash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T23:39:58.468Z",
-    "lastVerified": "2026-12-03T23:39:58.468Z",
+    "lastChecked": "2026-12-03T23:48:58.554Z",
+    "lastVerified": "2026-12-03T23:48:58.554Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -122,8 +122,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T23:08:10.472Z",
-    "lastVerified": "2026-12-03T23:08:10.472Z",
+    "lastChecked": "2026-12-03T23:48:50.530Z",
+    "lastVerified": "2026-12-03T23:48:50.530Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1443,9 +1443,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-03T18:57:30.275Z",
+    "lastChecked": "2026-12-03T23:48:45.516Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-03T18:57:30.275Z"
+    "lastVerified": "2026-12-03T23:48:45.516Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -1919,22 +1919,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "higress-group-higress": {
-    "name": "higress",
+    "name": "higress-group/higress",
     "officialUrl": "https://github.com/higress-group/higress",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T04:15:28.879Z",
-    "lastVerified": "2026-12-03T04:15:28.879Z",
+    "lastChecked": "2026-12-03T23:48:47.443Z",
+    "lastVerified": "2026-12-03T23:48:47.443Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-higress-group-higress",
-    "contentHash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
+    "contentHash": "061ae317b0e5a2aff6550a2e295633fbf9f3b1402f149ecee568fe983fb7c9a9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f5432d27"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectdiscovery-nuclei": {
     "name": "nuclei",
@@ -2961,9 +2960,9 @@
   "leecade-react-native-swiper": {
     "name": "react-native-swiper",
     "officialUrl": "https://github.com/leecade/react-native-swiper",
-    "lastChecked": "2026-12-01T17:22:09.731Z",
+    "lastChecked": "2026-12-03T23:48:40.481Z",
     "revisionIdentifier": "98cc9060",
-    "lastVerified": "2026-12-01T17:22:09.731Z"
+    "lastVerified": "2026-12-03T23:48:40.481Z"
   },
   "taubyte-tau": {
     "name": "tau",
@@ -3344,9 +3343,9 @@
   "ekzhang-bore": {
     "name": "bore",
     "officialUrl": "https://github.com/ekzhang/bore",
-    "lastChecked": "2026-12-02T20:57:12.989Z",
+    "lastChecked": "2026-12-03T23:48:35.348Z",
     "revisionIdentifier": "00a735a8",
-    "lastVerified": "2026-12-02T20:57:12.989Z"
+    "lastVerified": "2026-12-03T23:48:35.348Z"
   },
   "hf-cloudflare-clef-flash": {
     "name": "Cloudflare/clef-flash",
@@ -13008,6 +13007,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
     "contentHash": "06ed9eda3f7419778d47efac2df9e02bb9666b4ffbb1fc312b5746c0bd410a25",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm3-1.7b-gguf": {
+    "name": "LiquidAI/LFM3-1.7B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T23:48:37.993Z",
+    "lastVerified": "2026-12-03T23:48:37.993Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
+    "contentHash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

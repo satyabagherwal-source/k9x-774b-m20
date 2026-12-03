@@ -15871,3 +15871,7 @@
 | `CYCLE-20261203-T981` | `2026-12-03T23:29:59.281Z` | `kividbio/kividb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12131` | Yes (`da297503...`) |
 | `CYCLE-20261203-5SCU` | `2026-12-03T23:39:43.950Z` | `OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oliviarossi-minimax-h3_singularity-x-10eros-max_prism-learnings.md` | Yes (`06ed9eda...`) |
 | `CYCLE-20261203-60UN` | `2026-12-03T23:39:54.959Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12132` | Yes (`956c3488...`) |
+| `CYCLE-20261203-H8ZJ` | `2026-12-03T23:48:38.719Z` | `LiquidAI/LFM3-1.7B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md` | Yes (`dfd99c4b...`) |
+| `CYCLE-20261203-HGNA` | `2026-12-03T23:48:48.646Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12133` | Yes (`061ae317...`) |
+| `CYCLE-20261203-HLL5` | `2026-12-03T23:48:55.049Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12134` | Yes (`6949d1f8...`) |
+| `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T23:49:26.609Z` | `higress-group-higress` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-E2E7E848` [Domain I] | Yes (`bdd4770d...`) |

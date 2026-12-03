@@ -15904,3 +15904,7 @@ Every entry in this ledger must capture:
 | `learn-github-kividbio-kividb` | `https://github.com/kividbio/kividb` | `97584275` | Multi-dimensional audit evidence | 2026-12-03T23:29:59.286Z |
 | `learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism` | `https://huggingface.co/OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM` | `hf-oliviar` | Multi-dimensional audit evidence | 2026-12-03T23:39:43.955Z |
 | `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `fc4b6bb0` | Multi-dimensional audit evidence | 2026-12-03T23:39:54.964Z |
+| `learn-huggingface-liquidai-lfm3-1-7b-gguf` | `https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T23:48:38.723Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `fb29bf5e` | Multi-dimensional audit evidence | 2026-12-03T23:48:48.649Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `e407bdd6` | Multi-dimensional audit evidence | 2026-12-03T23:48:55.057Z |
+| `learn-dom-i-e2e7e848` | `project://higress-group-higress` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/higress-group-higress-learnings.md` | 2026-12-03T23:49:26.609Z |

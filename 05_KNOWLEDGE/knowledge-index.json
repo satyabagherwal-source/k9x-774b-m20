@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:40:01.707Z",
+  "last_updated": "2026-12-03T23:49:29.363Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30073,
+  "total_items": 30078,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226683,8 +226683,8 @@
       "slug": "higress-group-higress",
       "platform": "github",
       "source_url": "https://github.com/higress-group/higress",
-      "source_version": "f5432d27",
-      "content_hash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
+      "source_version": "fb29bf5e",
+      "content_hash": "061ae317b0e5a2aff6550a2e295633fbf9f3b1402f149ecee568fe983fb7c9a9",
       "dossier_path": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "promoted_rules": [
@@ -226742,6 +226742,11 @@
           "number": 11743,
           "title": "marshal log strings directly",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12133,
+          "title": "identify streaming cache hits as completion chunks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226749,7 +226754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:57:19.009Z",
+      "verified_at": "2026-12-03T23:48:48.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226791,10 +226796,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-content-information-intelligence-higress-group-higress-cor.md",
       "title": "Content & Information Intelligence: higress-group/higress Core Invariants",
       "repository": "higress-group/higress",
-      "source_version": "674d59a4",
-      "content_hash": "16c899897e2603a6a212235714419bf7cbb0282727364168ba9299e777fa034c",
+      "source_version": "fb29bf5e",
+      "content_hash": "769439e86d58cd7e066cc0b441a5c0196207600058540f5e569d236838e098be",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T04:36:22.169Z"
+      "persisted_at": "2026-12-03T23:48:49.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress",
@@ -226803,10 +226808,10 @@
       "relative_path": "08_VERIFICATION/higress-group-higress-verification-protocol-empirical-defect-shield-for-higress-.md",
       "title": "Verification Protocol: Empirical Defect Shield for higress-group/higress",
       "repository": "higress-group/higress",
-      "source_version": "f5432d27",
-      "content_hash": "c2112acfdca236aa39014e2250b1884ecf816bf6a5a05be62ca7f80ecaf7c8fa",
+      "source_version": "fb29bf5e",
+      "content_hash": "37a5c40baeb5859d1c1d93e102d9ad9515a9e750b92ebeaf9889a9a2ad6490d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:57:20.164Z"
+      "persisted_at": "2026-12-03T23:48:49.364Z"
     },
     "learn-github-mitmproxy-mitmproxy": {
       "learning_id": "learn-github-mitmproxy-mitmproxy",
@@ -227140,9 +227145,9 @@
       "title": "Content & Information Intelligence: higress-group-higress-learnings Core Invariants",
       "repository": "higress-group-higress-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6eda72ed447d72fe5fe6658ddbd09728ff43902825f68e8ed0268331d676b83",
+      "content_hash": "a308453781a916075e728ded77dd73a9c0c58ccffe55c96ccd1aedfb8673952c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-18T13:26:20.583Z"
+      "persisted_at": "2026-12-03T23:49:27.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-higress-group-higress-learning",
@@ -227152,9 +227157,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for higress-group-higress-learnings",
       "repository": "higress-group-higress-learnings",
       "source_version": "HEAD",
-      "content_hash": "380f8aa10c4cbe93c1e1bbc4c8be2f7066febfe22ca379ee7aef2421108b5f37",
+      "content_hash": "d83616c6f76dc8c2de6f7f668f865209249311e65cc4cdcd0650dd5d275f8310",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:05:51.440Z"
+      "persisted_at": "2026-12-03T23:49:28.027Z"
     },
     "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized": {
       "learning_id": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
@@ -260613,8 +260618,8 @@
       "slug": "apache-shardingsphere",
       "platform": "github",
       "source_url": "https://github.com/apache/shardingsphere",
-      "source_version": "d601720d",
-      "content_hash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
+      "source_version": "e407bdd6",
+      "content_hash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
       "dossier_path": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
       "promoted_rules": [
@@ -260702,6 +260707,11 @@
           "number": 11895,
           "title": "Firebird parser treating unsigned scientific literals as column names",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12134,
+          "title": "Log final JVM options during Proxy startup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260709,7 +260719,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T02:51:33.432Z",
+      "verified_at": "2026-12-03T23:48:54.743Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260751,10 +260761,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "repository": "apache/shardingsphere",
-      "source_version": "d601720d",
-      "content_hash": "8aa055f99459b24e7326c84f38dd2ba9cbaa3a6cfd6f09a61ad473b712a3779f",
+      "source_version": "e407bdd6",
+      "content_hash": "914cdadfc335b2019303e7de1d7f515387cc300138ef2b8dc7471a08effbc57c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T02:51:34.224Z"
+      "persisted_at": "2026-12-03T23:48:55.571Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere",
@@ -260763,10 +260773,10 @@
       "relative_path": "08_VERIFICATION/apache-shardingsphere-verification-protocol-empirical-defect-shield-for-apache-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/shardingsphere",
       "repository": "apache/shardingsphere",
-      "source_version": "d5eee9d2",
-      "content_hash": "41ce3a70c9a91d2c5e17c5a6bdc334c2d8fe62fe905aa3ecfc1a25871d02c6b5",
+      "source_version": "e407bdd6",
+      "content_hash": "1c2aa582b721314950ef0d9f8c8a852002d77f940767f5e6449056970278004b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:55:01.819Z"
+      "persisted_at": "2026-12-03T23:48:55.783Z"
     },
     "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection": {
       "item_id": "candidate_directive-desktop-register-java-rmi-marshalledobject-for-native-clipboard-reflection",
@@ -260836,9 +260846,9 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb6707ac679172818030ff72400cc9d871982e6a69ae15e099493f86dbcaded2",
+      "content_hash": "2b6bf4366a4e73f6bb9644ac34e19f8a9998835d3d2de491457e23899a25682d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T02:52:11.609Z"
+      "persisted_at": "2026-12-03T23:49:29.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-shardingsphere-learning",
@@ -260848,9 +260858,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-shardingsphere-learnings",
       "repository": "apache-shardingsphere-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b7865c429dc5b4fa598c48a719b492965d82ab649a9f45a97f6e0ee8703d41d",
+      "content_hash": "49be1a8460dde76da1247bd639f49c3eb95ce02aef457f5015aef9c8fbc46830",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:52:11.868Z"
+      "persisted_at": "2026-12-03T23:49:29.363Z"
     },
     "learn-huggingface-liconstudio-minimax-h3-vbvr": {
       "learning_id": "learn-huggingface-liconstudio-minimax-h3-vbvr",
@@ -277325,7 +277335,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
+      "content_hash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-gguf-learnings.md",
       "promoted_rules": [],
@@ -277334,7 +277344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:05:38.182Z",
+      "verified_at": "2026-12-03T23:48:38.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277351,9 +277361,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
       "source_version": "hf-liquidai-lfm3-1.7b-gguf",
-      "content_hash": "ee9b71d9c78b66e5b46c6271b4bc9e7efa20fb1f4afda6f50e0cf8afe71d3364",
+      "content_hash": "41e398f09166193389436e17c5f7865561abe6c45cbae6742d2a29c982a77cd4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:05:38.865Z"
+      "persisted_at": "2026-12-03T23:48:38.988Z"
     },
     "rule-8870": {
       "learning_id": "rule-8870",
@@ -277389,9 +277399,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1543b8391c456e890a764ccbe0820fbcdd029195731398ed918f8539e42f37e9",
+      "content_hash": "af3a4fd168e0d31519d0ecc9df553a26fc67525964e4be9e1ccb037fc80d8bdc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:05:59.537Z"
+      "persisted_at": "2026-12-03T23:48:59.010Z"
     },
     "learn-github-saffsanity-sill": {
       "learning_id": "learn-github-saffsanity-sill",
@@ -416415,6 +416425,70 @@
       "content_hash": "564c67c2cbcee6310b7f01a2d79d60987478459bf8325e1a1891ad10f61b0d1f",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T23:39:59.504Z"
+    },
+    "rule-12133": {
+      "learning_id": "rule-12133",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12133,
+      "title": "identify streaming cache hits as completion chunks",
+      "source_url": "https://github.com/higress-group/higress",
+      "source_version": "fb29bf5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:48:48.390Z"
+    },
+    "candidate_directive-identify-streaming-cache-hits-as-completion-chunks": {
+      "item_id": "candidate_directive-identify-streaming-cache-hits-as-completion-chunks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HGUP-identify-streaming-cache-hits-as-completion-chunks.md",
+      "title": "identify streaming cache hits as completion chunks",
+      "repository": "higress-group/higress",
+      "source_version": "fb29bf5e",
+      "content_hash": "522a886be3290f31fe146d80a5ba46479fc24ffbed252ec56c60b8dc8e580f32",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T23:48:48.914Z"
+    },
+    "rule-12134": {
+      "learning_id": "rule-12134",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12134,
+      "title": "Log final JVM options during Proxy startup",
+      "source_url": "https://github.com/apache/shardingsphere",
+      "source_version": "e407bdd6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T23:48:54.743Z"
+    },
+    "candidate_directive-log-final-jvm-options-during-proxy-startup": {
+      "item_id": "candidate_directive-log-final-jvm-options-during-proxy-startup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBOZ-log-final-jvm-options-during-proxy-startup.md",
+      "title": "Log final JVM options during Proxy startup",
+      "repository": "apache-shardingsphere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "034010cc231f717ebbedafd1c183b3eab0eb590e8d90674f3e75e606983e93dc",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T23:49:28.896Z"
+    },
+    "candidate_directive-ai-cache-identify-streaming-cache-hits-as-completion-chunks": {
+      "item_id": "candidate_directive-ai-cache-identify-streaming-cache-hits-as-completion-chunks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IAN1-ai-cache-identify-streaming-cache-hits-as-completion-chunks.md",
+      "title": "ai-cache): identify streaming cache hits as completion chunks",
+      "repository": "higress-group-higress-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6271b1b9fab683573ab130e0a34658ef663336fa40eb2469fa1351a0e094f6bc",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T23:49:27.530Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "f5432d27",
+  "source_version": "fb29bf5e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T08:57:19.652Z",
+  "timestamp": "2026-12-03T23:48:48.914Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `f5432d27`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T08:57:19.652Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `fb29bf5e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T23:48:48.914Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `higress-group/higress` (Commit: `f5432d27`)
+- **Target Repository**: `higress-group/higress` (Commit: `fb29bf5e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:57:17.872Z  
+> **Harvest Timestamp**: 2026-12-03T23:48:47.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9906 stars
+- **Stars / Engagement**: 9912 stars
 
 ---
 
@@ -1747,11 +1747,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5503** (2026-12-03): **fix(ai-cache): identify streaming cache hits as completion chunks**
+  *Symptoms*: ## I. Summary  When `stream: true` hits ai-cache, the default SSE event contains `choices[0].delta` but identifies itself as a full `chat.completion`. Return `chat.completion.chunk`, as required by the [Chat Completions streaming API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events/). Non-streaming responses, misses and explicit response templates keep their existing behavior. Align the documented defaults and add a regression test against the response returned by the plugin.  ## II. Related issue  N/A — reproduced directly on upstream main; no public issue is required to reproduce this fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance   ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] 
+
 - **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
   *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
-
-- **Issue #5473** (2026-12-02): **Design: log-request-response 字符串日志直接编码与兼容验证 || Design: log-request-response string log direct encoding and compatibility verification**
-  *Symptoms*: <!-- issue-spec:issue=design change=log-request-response-string-encoding version=1 -->  - Proposal Issue: 5418 - PR: #5434  这里把现有 PR 的改法和验证安排整理到一起，接着 [Proposal #5418](https://github.com/higress-group/higress/issues/5418) 和 [SPEC-5418001](https://github.com/higress-group/higress/issues/5418#issuecomment-7299216888) 继续复核。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5418#issuecomment-7281122594)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/log-request-response`。  - `main.go:setPropertyWithMarshal`：唯一生产修改位置。 - `property_encoding_test.go`：辅助函数字节回归，以及经过请求回调的 Go/Wasm 双模式回归。  原版基线为 `c4c537f37175befc375e65ba059e8df477dc52a4`，当前修复为 `eed7b42f7cc67986f10a1904669c8dc915fae7c1`。  ## Impact Scope  只简化字符串写入 filter state 前的编码过程。property 名称、日志开关、正文截取、采集时机、SSE 转发及访问日志格式保持原样。 这属于中间处理和分配的优化，不把已有日志声明为功能错误，也不引入新配置。  ## Candidate Plans  可以继续保留临时 map 与 gjson 查询，但这里只有一个字符串需要转义。直接使用 `json.Marshal(value)` 更简单；手写转义容易遗漏无效 UTF-8、HTML 或 Unicode 行分隔符，因此继续交给标准库编码。  ## Decisions  1. 对字符串直接调用 `json.Marshal`，检查错误与长度，再去掉标准 JSON 字符串的外层引号。 2. 将中间字节切片传给原有 `SetProperty`，保留写入失败日志。 3. 各测试 case 使用独立 key。顺序为 `plain` → `empty`：先成功写入普通字符串，再测试空字符串；两个用例使用不同的 key。 4. 空字符串沿用 SDK 对空 property 写入的处理；不人为写入新值，也不据此改变业务响应。 5. 回归期望使用固定转义字节。双模式测试经过真实请求头/正文回调，让编译后的 Wasm 执行插件处理，不能仅在测试闭包中调用原生辅助函数就声称覆盖 guest 代码。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联这些记录，若维护者要求重跑或相关源码/依赖变化，则重新执行并另存结果。  ### Go 与 Wasm  使用 Go 1.24.4，从上述插件模块运
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1768,303 +1768,132 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5432d27` (2026-12-02)
-**Commit Message**: perf(log-request-response): marshal log strings directly (#5434)
+### Incident Patch 1: `fb29bf5e` (2026-12-03)
+**Commit Message**: fix(ai-cache): identify streaming cache hits as completion chunks (#5503)
 
-Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
-Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
+Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
-**File**: `plugins/wasm-go/extensions/log-request-response/main.go` (modified, +5/-21)
+**File**: `plugins/wasm-go/extensions/ai-cache/README.md` (modified, +1/-1)
 ```diff
-@@ -223,28 +223,12 @@ func processStreamingBody(
- // and sets it as a property in the Envoy filter state with the specified key.
- // This ensures proper escaping of special characters when the value is included in JSON.
- func setPropertyWithMarshal(key string, value string) {
--	// Create a helper map to properly escape the string using JSON marshaling
--	helper := map[string]string{
--		"placeholder": value,
-+	marshalled, err := json.Marshal(value)
-+	if err != nil || len(marshalled) < 2 {
-+		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
-+		return
- 	}
--
--	// Marshal the helper map to JSON
--	marshalledHelper, _ := json.Marshal(helper)
--
--	// Extract the properly escaped value using gjson
--	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
--
--	var marshalledStr string
--	if len(marshalledRaw) >= 2 {
--		// Remove the surrounding quotes from the JSON string
--		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
--	} else {
--		log.Errorf("failed to marshal json string, raw string is: %s", value)
--		marshalledStr = ""
--	}
--
--	// Set the property with the marshaled string
--	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
-+	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
- 		log.Errorf("failed to set %s in filter state, err: %v, raw:\n%s", key, err, value)
- 	}
- }
+@@ -107,7 +107,7 @@ LLM 结果缓存插件，默认配置方式可以直接用于 openai 协议的
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content"                                                                                                                                                                                                                                   | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls"                                                                                                                                                                                                                        | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`                       | 返回 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+ 
+ ## 文本向量化提供商特有配置
+ 
 ```
 
-**File**: `plugins/wasm-go/extensions/log-request-response/property_encoding_test.go` (added, +75/-0)
+**File**: `plugins/wasm-go/extensions/ai-cache/README_EN.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,75 @@
-+// Copyright (c) 2023 Alibaba Group Holding Ltd.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"testing"
-+
-+	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
-+	"github.com/higress-group/wasm-go/pkg/test"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+var propertyStringCases = []struct{ name, value, want string }{
-+	{"plain", "plain", "plain"},
-+	{"empty", "", ""},
-+	{"unicode", "引号\"与\\反斜杠\n\r\t", `引号\"与\\反斜杠\n\r\t`},
-+	{"html", "<script>&", `\u003cscript\u003e\u0026`},
-+	{"control", string([]byte{0, 1, 31, 255}), `\u0000\u0001\u001f\ufffd`},
-+	{"line-separators", "\u2028\u2029", `\u2028\u2029`},
-+}
-+
-+func TestPropertyStringEncoding(t *testing.T) {
-+	test.RunGoTest(t, func(t *testing.T) {
-+		host, _ := test.NewTestHost(json.RawMessage(`{}`))
+@@ -102,7 +102,7 @@ If you do not configure a related component, you can ignore the `required` field
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` | Template for returning HTTP response, with %s marking the part to be replaced by cache value |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
+ 
+ ## Text Embedding Provider Specific Configurations
+ 
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/config/config.go` (modified, +1/-1)
+```diff
+@@ -81,7 +81,7 @@ func (c *PluginConfig) FromJson(json gjson.Result, log log.Log) {
+ 
+ 	c.StreamResponseTemplate = json.Get("streamResponseTemplate").String()
+ 	if c.StreamResponseTemplate == "" {
+-		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
++		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
+ 	}
+ 	c.ResponseTemplate = json.Get("responseTemplate").String()
+ 	if c.ResponseTemplate == "" {
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/main_test.go` (modified, +34/-2)
+```diff
+@@ -2,6 +2,7 @@ package main
+ 
+ import (
+ 	"encoding/json"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/alibaba/higress/plugins/wasm-go/extensions/ai-cache/cache"
+@@ -10,6 +11,7 @@ import (
+ 	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
+ 	"github.com/higress-group/wasm-go/pkg/test"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tidwall/gjson"
+ )
+ 
+ // 测试配置：基础Redis缓存配置
+@@ -28,7 +30,7 @@ var basicRedisConfig = func() json.RawMessage {
+ 		"cacheValueFrom":         "choices.0.message.content",
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -69,7 +71,7 @@ var completeConfig = func() json.RawMessage {
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"enableSemanticCache":    true,
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -1254,6 +1256,36 @@ data: [DONE]
+ }
+ 
+ // 测试外部服务调用的模拟
++func TestDefaultStreamingCacheHit(t *testing.T) {
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(minimalConfig)
 +		defer host.Reset()
-+		for i, tc := range propertyStringCases {
-+			key := fmt.Sprintf("encoding-test-%d", i)
-+			setPropertyWithMarshal(key, tc.value)
-+			got, err := host.GetProperty([]string{key})
-+			if tc.value == "" {
-+				// A failed empty write must not depend on a previous case's property.
-+				require.Error(t, err)
-+				continue
-+			}
-+			require.NoError(t, err)
-+			require.Equal(t, tc.want, string(got))
-+		}
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":path", "/v1/chat/completions"}, {":authority", "example.com"},
++			{"content-type", "application/json"}, {"x-mse-consumer", "test-consumer"},
++		})
++		host.CallOnHttpRequestBody([]byte(`{"messages":[{"role":"user","content":"hello"}],"stream":true}`))
++		host.CallOnRedisCall(0, test.CreateRedisRespString("cached answer"))
++
++		response := host.GetLocalResponse()
++		require.NotNil(t, response)
++		require.Equal(t, uint32(200), response.StatusCode)
++		events := strings.Split(strings.TrimSpace(string(response.Data)), "\n\n")
++		require.Len(t, events, 2)
++		payload, ok := strings.CutPrefix(events[0], "data:")
++		require.True(t, ok)
++		require.True(t, gjson.Valid(payload))
++		chunk := gjson.Parse(payload)
++		require.Equal(t, "chat.completion.chunk", chunk.Get("object").String())
++		require.Equal(t, "cached answer", chunk.Get("choices.0.delta.content").String())
++		done, ok := strings.CutPrefix(events[1], "data:")
++		require.True(t, ok)
++		require.Equal(t, "[DONE]", strings.TrimSpace(done))
++		host.CompleteHttp()
 +	})
 +}
 +
-+func TestRequestBodyStringEncoding(t *testing.T) {
-+	for _, tc := range propertyStringCases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			test.RunTest(t, func(t *testing.T) {
-+				host, status := test.NewTestHost(json.RawMessage(`{"request":{"body":{"enabled":true,"maxSize":1048576,"contentTypes":["text/plain"]}}}`))
-+				defer host.Reset()
-+				require.Equal(t, types.OnPluginStartStatusOK, status)
-+				host.CallOnHttpRequestHeaders([][2]string{{":authority", "test.com"}, {":path", "/"}, {":method", "POST"}, {"content-type", "text/plain"}})
-+				host.CallOnHttpRequestBody([]byte(tc.value))
-+				got, err := host.GetProperty([]string{logKeyRequestBody})
-+				if tc.value == "" {
-+					require.Error(t, err)
-+				} else {
-+					require.NoError(t, err)
-+					require.Equal(t, tc.want, string(got))
-+				}
-+				host.CompleteHttp()
-+			})
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `f2cd5169` (2026-12-02)
-**Commit Message**: perf(ai-statistics): sort existing tool call indexes (#5435)
-
-Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
-Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
-
-**File**: `plugins/wasm-go/extensions/ai-statistics/main.go` (modified, +28/-8)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"errors"
- 	"fmt"
- 	"regexp"
-+	"slices"
- 	"strconv"
- 	"strings"
- 	"time"
-@@ -423,20 +424,39 @@ func getToolCallsFromBuffer(buffer *StreamingToolCallsBuffer) []ToolCall {
- 		return nil
- 	}
- 
--	// Find max index to create properly sized slice
--	maxIndex := 0
--	for idx := range buffer.ToolCalls {
--		if idx > maxIndex {
--			maxIndex = idx
-+	if len(buffer.ToolCalls) == 1 {
-+		for index, tc := range buffer.ToolCalls {
-+			if index >= 0 {
-+				return []ToolCall{*tc}
-+			}
- 		}
-+		return []ToolCall{}
- 	}
- 
- 	result := make([]ToolCall, 0, len(buffer.ToolCalls))
--	for i := 0; i <= maxIndex; i++ {
--		if tc, exists := buffer.ToolCalls[i]; exists {
--			result = append(result, *tc)
-+	// Probe only the entry count, never the maximum index. Contiguous indexes
-+	// need no sorting or extra allocation.
-+	for index := 0; index < len(buffer.ToolCalls); index++ {
-+		tc, exists := buffer.ToolCalls[index]
-+		if !exists {
-+			break
-+		}
-+		result = append(result, *tc)
-+	}
-+	if len(result) == len(buffer.ToolCalls) {
-+		return result
-+	}
-+	result = result[:0]
-+	indexes := make([]int, 0, len(buffer.ToolCalls))
-+	for index := range buffer.ToolCalls {
-+		if index >= 0 {
-+			indexes = append(indexes, index)
- 		}
- 	}
-+	slices.Sort(indexes)
-+	for _, index := range indexes {
-+		result = append(result, *buffer.ToolCalls[index])
-+	}
- 	return result
- }
- 
-```
-
-**File**: `plugins/wasm-go/extensions/ai-statistics/tool_call_order_test.go` (added, +93/-0)
-```diff
-@@ -0,0 +1,93 @@
-+// Copyright (c) 2024 Alibaba Group Holding Ltd.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//      http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package main
-+
-+import (
-+	"fmt"
-+	"reflect"
-+	"testing"
-+)
-+
-+func TestToolCallOrder(t *testing.T) {
-+	cases := []struct {
-+		name          string
-+		indexes, want []int
-+	}{
-+		{"empty", nil, nil},
-+		{"contiguous", []int{0, 1, 2}, []int{0, 1, 2}},
-+		{"contiguous_shuffled", []int{2, 0, 1}, []int{0, 1, 2}},
-+		{"contiguous_reverse", []int{2, 1, 0}, []int{0, 1, 2}},
-+		{"sparse", []int{10000000, 2, 0}, []int{0, 2, 10000000}},
-+		{"mixed_negative", []int{2, -1, 0}, []int{0, 2}},
-+		{"single_negative", []int{-1}, []int{}},
-+		{"negative_only", []int{-1, -2}, []int{}},
-+	}
-+	if getToolCallsFromBuffer(nil) != nil {
-+		t.Fatal("nil buffer changed")
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
-+			for _, index := range tc.indexes {
-+				buffer.ToolCalls[index] = &ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}}
-+			}
-+			var want []ToolCall
-+			if tc.want != nil {
-+				want = make([]ToolCall, 0, len(tc.want))
-+			}
-+			for _, index := range tc.want {
-+				want = append(want, ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}})
-+			}
-+			for attempt := 0; attempt < 20; attempt++ {
-+				if got := getToolCallsFromBuffer(buffer); !reflect.DeepEqual(got, want) {
-+					t.Fatalf("want %#v, got %#v", want, got)
-+				}
-+			}
-+		})
-+	}
-+}
-+
-+var benchmarkToolCalls []ToolCall
-+
-+func BenchmarkToolCallOrder(b *testing.B) {
-+	for _, tc := range []struct {
-+		name    string
-+		indexes []int
-+	}{
-+		{"single/index-0", []int{0}}, {"single/index-1", []int{1}},
-+		{"single/index-10000000", []int{10000000}},
-+		{"multi/indexes-0-1-2", []int{0, 1, 2}},
-+		{"multi/indexes-0-2-10000000", []int{0, 2, 10000000}},
-+	} {
-+		buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
-+		for _, index := range tc.indexes {
-+			buffer.ToolCalls[index] = &ToolCall{Index: index}
-+		}
-+		b.Run(tc.name, func(b *testing.B) {
-+			b.ReportAllocs()
-+			for i := 0; i < b.N; i++ {
-+				benchmarkToolCalls = getToolCallsFromBuffer(buffer)
-+			}
-+		})
-+	}
-+}
-+
-+func TestToolCallMaxIndex(t *testing.T) {
-+	index := int(^uint(0) >> 1)
-+	got := getToolCallsFromBuffer(&StreamingToolCallsBuffer{ToolCalls: map[int]*ToolCall{index: {Index: index}}})
-+	if len(got) != 1 || got[0].Index != index {
-+		t.Fatal(got)
-+	}
-+}
+ func TestExternalServiceCalls(t *testing.T) {
+ 	test.RunTest(t, func(t *testing.T) {
+ 		// 测试完整的缓存命中流程
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
 - **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
 - **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
 - **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
 - **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
 - **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
-- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
 
 ---
 
@@ -2084,55 +1913,31 @@ Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. log-request-response): marshal log strings directly
+## X. ai-cache): identify streaming cache hits as completion chunks
 
 **RULE**:
-When implementing operations in `plugins/wasm-go/extensions/log-request-response/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/ai-cache/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5432d27`: log-request-response): marshal log strings directly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb29bf5e`: ai-cache): identify streaming cache hits as completion chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/log-request-response/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/ai-cache/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	marshalled, err := json.Marshal(value)
-	if err != nil || len(marshalled) < 2 {
-		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
-		return
-	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Create a helper map to properly escape the string using JSON marshaling
-	helper := map[string]string{
-		"placeholder": value,
-
-	// Marshal the helper map to JSON
-	marshalledHelper, _ := json.Marshal(helper)
-
-	// Extract the properly escaped value using gjson
-	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
-
-	var marshalledStr string
-	if len(marshalledRaw) >= 2 {
-		// Remove the surrounding quotes from the JSON string
-		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
-	} else {
-		log.Errorf("failed to marshal json string, raw string is: %s", value)
-		marshalledStr = ""
-	}
-
-	// Set the property with the marshaled string
-	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5432d27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb29bf5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

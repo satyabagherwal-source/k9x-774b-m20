@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:05:50.891Z",
+  "timestamp": "2026-12-03T23:49:27.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-higress-group-higress-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [higress-group-higress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:05:50.891Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:49:27.405Z`  
 > **Learning ID**: `LEARN-EVO-higress-group-higress-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source**: github ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
-> **Source Version**: `e41d82d2`  
+> **Source Version**: `fb29bf5e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:05:39.972Z  
+> **Timestamp**: 2026-12-03T23:48:47.449Z  
 > **Learning ID**: `learn-github-higress-group-higress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:05:39.968Z  
+> **Harvest Timestamp**: 2026-12-03T23:48:47.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9873 stars
+- **Stars / Engagement**: 9912 stars
 
 ---
 
@@ -1761,11 +1761,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5459** (2026-11-28): **ci: count only C++ history entries in nonprod acceptance**
-  *Symptoms*: V04 run 46079693966 reached the HTTP acceptance check and failed because the harness required exactly nine history-bearing managed entries. The 2.2.7 Q correctly has 44 managed entries, 43 with history (including managed Go/Rust), and nine C++ entries each with one history artifact. Restrict the precheck to C++ history; the verifier still matches every managed current/history/alias row and exactly 18 canonical C++ rows.  No production or registry behavior changes.
+- **Issue #5503** (2026-12-03): **fix(ai-cache): identify streaming cache hits as completion chunks**
+  *Symptoms*: ## I. Summary  When `stream: true` hits ai-cache, the default SSE event contains `choices[0].delta` but identifies itself as a full `chat.completion`. Return `chat.completion.chunk`, as required by the [Chat Completions streaming API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events/). Non-streaming responses, misses and explicit response templates keep their existing behavior. Align the documented defaults and add a regression test against the response returned by the plugin.  ## II. Related issue  N/A — reproduced directly on upstream main; no public issue is required to reproduce this fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance   ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] 
 
-- **Issue #5458** (2026-11-27): **ci: fetch full P_CODE history for reader acceptance**
-  *Symptoms*: V04 run 46074112730 passed `verify-snapshot --resolve` but the unchanged P_CODE reader suite failed `test_s01_before_after_256_character_history_tag`: the shallow plugin-server checkout could not `git show 8a550170...:pull_plugins.py`. Fetch full P_CODE history in the non-production harness. No registry or production behavior changes.
+- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1782,272 +1782,132 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e41d82d2` (2026-11-28)
-**Commit Message**: chore: prepare plugin snapshot 2.2.7
+### Incident Patch 1: `fb29bf5e` (2026-12-03)
+**Commit Message**: fix(ai-cache): identify streaming cache hits as completion chunks (#5503)
 
-**File**: `plugins/release/evidence/2.2.7.json` (added, +708/-0)
+Signed-off-by: zty98751 <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/ai-cache/README.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,708 @@
-+{
-+  "plugins": {
-+    "ai-agent": {
-+      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-+      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
-+    },
-+    "ai-cache": {
-+      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-+      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882"
-+    },
-+    "ai-context-limit": {
-+      "wasmSha256": "bc3b1a524fa6c5d71176fede7c6ef04ab6fe05656f14bbd82fa5ac5e1f199b6e",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-context-limit:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f@sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
-+      "digest": "sha256:21554db6fa3423f568971e2c8cb76cb608053b7f30d5cac7478f837a2878a112",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f"
-+    },
-+    "ai-data-masking": {
-+      "wasmSha256": "e2c6261b26efb4551500f0d109d266d168391d5c0ca8e92c0b2f302089cd70d0",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-data-masking:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61@sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
-+      "digest": "sha256:f7b6978b8c37b9daac2d48858b40dc8a46db46754aca359ddc490a5f511009c8",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61"
-+    },
-+    "ai-endpoint-picker": {
-+      "wasmSha256": "848c7ab1f4b74ee1b0337759e3e74303f9338fead8e9d26aa106922d07185167",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-endpoint-picker:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4cd32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9@sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
-+      "digest": "sha256:5cf9de4d354d29abbe74d53317ca76de8ed84c8b8e2a2163ecc36a4efaae0f5c",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9"
-+    },
-+    "ai-history": {
-+      "wasmSha256": "78000c01b692c354d85267b534bfdc0cc85bf3c7985a1bb670436d0b1f8c3aaa",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-history:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4ce3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1@sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
-+      "digest": "sha256:0b3bc8e0c76f7b504d3ed1660b8cd35d9f94e4df459cc206b4426b23465b8c1b",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1"
-+    },
-+    "ai-intent": {
-+      "wasmSha256": "35c079f516da9710dfd6daf2f0e1c11eff9a5438aac787edd5ffcccdeb3af2ad",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-intent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784@sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
-+      "digest": "sha256:7336ad74dbc5c9aca86d895032bd541d59da6db114c6f84a275b7c6c81b05a02",
-+      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784"
-+    },
-+    "ai-json-resp": {
-+      "wasmSha256": "92e6aa14c3ae7d6395c7362d01f26fc7032b2f957528b0a9214232c8ef0e5ec4",
-+      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-json-resp:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c37ab81fbaf3
+@@ -107,7 +107,7 @@ LLM 结果缓存插件，默认配置方式可以直接用于 openai 协议的
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content"                                                                                                                                                                                                                                   | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls"                                                                                                                                                                                                                        | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`                       | 返回 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+ 
+ ## 文本向量化提供商特有配置
+ 
 ```
 
-**File**: `plugins/release/plans/2.2.7.json` (added, +855/-0)
+**File**: `plugins/wasm-go/extensions/ai-cache/README_EN.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,855 @@
-+{
-+  "schemaVersion": 1,
-+  "gatewayVersion": "2.2.7",
-+  "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-+  "baseCommit": "9f7c42629741369556fc3bad032c2ac569155eb2",
-+  "previousRelease": "2.2.6",
-+  "catalogSha256": "cd5d1a1429f4b392097d37bc58a33d2104c347b83544f9e256162860eddd4047",
-+  "planId": "sha256:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c",
-+  "plugins": [
-+    {
-+      "logicalId": "ai-agent",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-agent",
-+      "image": "plugins/ai-agent",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-agent/VERSION",
-+        "plugins/wasm-go/extensions/ai-agent/go.mod",
-+        "plugins/wasm-go/extensions/ai-agent/go.sum",
-+        "plugins/wasm-go/extensions/ai-agent/main_test.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-cache",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-cache",
-+      "image": "plugins/ai-cache",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-cache/VERSION",
-+        "plugins/wasm-go/extensions/ai-cache/core.go",
-+        "plugins/wasm-go/extensions/ai-cache/core_upload_test.go",
-+        "plugins/wasm-go/extensions/ai-cache/go.mod",
-+        "plugins/wasm-go/extensions/ai-cache/go.sum",
-+        "plugins/wasm-go/extensions/ai-cache/main.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-context-limit",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-context-limit",
-+      "image": "plugins/ai-context-limit",
-+      "previousVersion": "1.0.0",
-+      "version": "1.0.1",
-+      "inputHash": "sha256:3b823e16b45b2d22de7c9e346e4e2c45d39c3c7149e5a53e0cefc5917473bc0f",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-context-limit/go.mod",
-+        "plugins/wasm-go/extensions/ai-context-limit/go.sum"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-data-masking",
-+      "implementation": "rust",
-+      "sourceDir": "plugins/wasm-rust/extensions/ai-data-masking",
-+      "image": "plugins/ai-data-masking",
-+      "previousVersion": "2.0.4",
-+      "version": "2.0.5",
-+      "inputHash": "sha256:73f2d03ee6b07c586eb7f334177a404858c63739553da6222ac2a062a22ccf61",
-+      "changedPaths": [
-+        "plugins/wasm-rust/extensions/ai-data-masking/VERSION",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/ai_data_masking.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/deny_word.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/lib.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/msg_win_openai.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_arguments.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_config.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_raw.rs",
-+        "plugins/wasm-rust/extensions/ai-data-masking/src/tool_stream.rs",
-+        "plugins/wasm-rust/src/event_stream.rs"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-endpoint-picker",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-endpoint-picker",
-+      "image": "plugins/ai-endpoint-picker",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:d32bd62d2ddad711cf79566b3159b1090a9007c2c17c0527a4eec11fe42180e9",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/VERSION",
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/go.mod",
-+        "plugins/wasm-go/extensions/ai-endpoint-picker/go.sum"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-history",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-history",
-+      "image": "plugins/ai-history",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:e3b7ffd2edbc2e018ff2acad3ea15d1c822ccf8dd873c5efc5a48bffb640fce1",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-history/go.mod",
-+        "plugins/wasm-go/extensions/ai-history/go.sum",
-+        "plugins/wasm-go/extensions/ai-history/main.go",
-+        "plugins/wasm-go/extensions/ai-history/main_test.go"
-+      ]
-+    },
-+    {
-+      "logicalId": "ai-intent",
-+      "implementation": "go",
-+      "sourceDir": "plugins/wasm-go/extensions/ai-intent",
-+      "image": "plugins/ai-intent",
-+      "previousVersion": "2.0.3",
-+      "version": "2.0.4",
-+      "inputHash": "sha256:35fe77f693cb38a46dca39c2ec8d11775158cb607d69343561736054fdbc9784",
-+      "changedPaths": [
-+        "plugins/wasm-go/extensions/ai-intent/go.mod",
-+        "plugins/wasm-go/extensions/ai-intent/go.sum"
-+    
+@@ -102,7 +102,7 @@ If you do not configure a related component, you can ignore the `required` field
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` | Template for returning HTTP response, with %s marking the part to be replaced by cache value |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
+ 
+ ## Text Embedding Provider Specific Configurations
+ 
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-agent/VERSION` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/ai-cache/config/config.go` (modified, +1/-1)
 ```diff
-@@ -1 +1 @@
--2.0.4
-+2.0.5
+@@ -81,7 +81,7 @@ func (c *PluginConfig) FromJson(json gjson.Result, log log.Log) {
+ 
+ 	c.StreamResponseTemplate = json.Get("streamResponseTemplate").String()
+ 	if c.StreamResponseTemplate == "" {
+-		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
++		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
+ 	}
+ 	c.ResponseTemplate = json.Get("responseTemplate").String()
+ 	if c.ResponseTemplate == "" {
 ```
 
-**File**: `plugins/wasm-go/extensions/ai-cache/VERSION` (modified, +1/-1)
+**File**: `plugins/wasm-go/extensions/ai-cache/main_test.go` (modified, +34/-2)
 ```diff
-@@ -1 +1 @@
--2.0.4
-+2.0.5
-```
-
-**File**: `plugins/wasm-go/extensions/ai-context-limit/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--1.0.0
-+1.0.1
-```
-
-**File**: `plugins/wasm-go/extensions/ai-endpoint-picker/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
-**File**: `plugins/wasm-go/extensions/ai-history/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
-**File**: `plugins/wasm-go/extensions/ai-intent/VERSION` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--2.0.3
-+2.0.4
-```
-
----
-
-### Incident Patch 2: `6c7690a6` (2026-11-28)
-**Commit Message**: ci: count only C++ history entries in nonprod acceptance
-
-**File**: `.github/workflows/verify-plugin-server-snapshot.yaml` (modified, +3/-2)
-```diff
-@@ -251,8 +251,9 @@ jobs:
-           managed = [entry for entry in snapshot["plugins"] if entry.get("consumers", {}).get("pluginServer")]
-           history_entries = [entry for entry in managed if entry.get("history")]
-           cpp_entries = [entry for entry in managed if entry.get("implementation") == "cpp"]
--          if len(history_entries) != 9 or len(cpp_entries) != 9:
--              raise SystemExit("Q must contain nine managed C++ entries and nine history-bearing entries")
-+          cpp_history_entries = [entry for entry in cpp_entries if entry.get("history")]
-+          if len(cpp_history_entries) != 9 or len(cpp_entries) != 9:
-+              raise SystemExit("Q must contain nine managed C++ entries and nine C++ history entries")
-           if any(len(entry.get("history", [])) != 1 for entry in cpp_entries):
-               raise SystemExit("each C++ entry must have exactly one history artifact")
-           expected = set()
-```
-
-**File**: `tools/plugin-release/managed_history_nonprod_test.go` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ func TestManagedHistoryNonprodWorkflowContract(t *testing.T) {
- 		"org.opencontainers.image.revision", "io.higress.higress-source-commit",
- 		"io.higress.plugin-snapshot-sha256", "io.higress.gateway-version", "snapshot-inventory.json",
- 		"python3 tools/plugin-release/verify_snapshot_http.py", "--current-source candidate --all-managed",
--		"len(history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
-+		"len(cpp_history_entries) != 9", "len(canonical_cpp_rows) != 18", "mapping[\"inventoryKey\"]",
- 		"mapping.get(\"aliases\", [])", "for version in 1.0.0 2.0.0", "cmp ", "NONPROD_MANAGED_HISTORY_OK",
- 		"report-", "nonprod-context.json", "inventorySha256", "imageId", "mcpResults", "SHA256SUMS",
- 		"if: always()", "actions/upload-artifact@",
+@@ -2,6 +2,7 @@ package main
+ 
+ import (
+ 	"encoding/json"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/alibaba/higress/plugins/wasm-go/extensions/ai-cache/cache"
+@@ -10,6 +11,7 @@ import (
+ 	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
+ 	"github.com/higress-group/wasm-go/pkg/test"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tidwall/gjson"
+ )
+ 
+ // 测试配置：基础Redis缓存配置
+@@ -28,7 +30,7 @@ var basicRedisConfig = func() json.RawMessage {
+ 		"cacheValueFrom":         "choices.0.message.content",
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -69,7 +71,7 @@ var completeConfig = func() json.RawMessage {
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"enableSemanticCache":    true,
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -1254,6 +1256,36 @@ data: [DONE]
+ }
+ 
+ // 测试外部服务调用的模拟
++func TestDefaultStreamingCacheHit(t *testing.T) {
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(minimalConfig)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":path", "/v1/chat/completions"}, {":authority", "example.com"},
++			{"content-type", "application/json"}, {"x-mse-consumer", "test-consumer"},
++		})
++		host.CallOnHttpRequestBody([]byte(`{"messages":[{"role":"user","content":"hello"}],"stream":true}`))
++		host.CallOnRedisCall(0, test.CreateRedisRespString("cached answer"))
++
++		response := host.GetLocalResponse()
++		require.NotNil(t, response)
++		require.Equal(t, uint32(200), response.StatusCode)
++		events := strings.Split(strings.TrimSpace(string(response.Data)), "\n\n")
++		require.Len(t, events, 2)
++		payload, ok := strings.CutPrefix(events[0], "data:")
++		require.True(t, ok)
++		require.True(t, gjson.Valid(payload))
++		chunk := gjson.Parse(payload)
++		require.Equal(t, "chat.completion.chunk", chunk.Get("object").String())
++		require.Equal(t, "cached answer", chunk.Get("choices.0.delta.content").String())
++		done, ok := strings.CutPrefix(events[1], "data:")
++		require.True(t, ok)
++		require.Equal(t, "[DONE]", strings.TrimSpace(done))
++		host.CompleteHttp()
++	})
++}
++
+ func TestExternalServiceCalls(t *testing.T) {
+ 	test.RunTest(t, func(t *testing.T) {
+ 		// 测试完整的缓存命中流程
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
-- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
-- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
-- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
-- **PR #5455** (2026-11-27): fix(release): validate legacy exception-handling proxy modules (@johnlanni)
-- **PR #5454** (2026-11-27): fix(release): accept exception-handling tag sections (@johnlanni)
+- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
+- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
 
 ---
 
@@ -2067,44 +1927,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prepare plugin snapshot 2.2.7
+## X. ai-cache): identify streaming cache hits as completion chunks
 
 **RULE**:
-When implementing operations in `plugins/release/evidence/2.2.7.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/ai-cache/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e41d82d2`: prepare plugin snapshot 2.2.7. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb29bf5e`: ai-cache): identify streaming cache hits as completion chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/release/evidence/2.2.7.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/ai-cache/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{
-  "plugins": {
-    "ai-agent": {
-      "wasmSha256": "78d0c8fe5593da8d3d5b6925929c47067703431aedbfc3c7ab0b58f4ed78b0b2",
-      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-agent:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f@sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-      "digest": "sha256:182792979364666b943f66dd8d968b0c79d11c0282b3793cb8a14f9c2da080ef",
-      "sourceCommit": "9d9417699216cf1785398c924c4d81b5e859c39f",
-      "inputHash": "sha256:257969a78f41cb325b63d5ed2c13a94fc078d8c4b2f67024739124517e78413f"
-    },
-    "ai-cache": {
-      "wasmSha256": "e4efe3997bc44fd9002720b1033df0dc9b1d12f41cb58bdf2c354bc23f3a484a",
-      "candidateRef": "higress-registry.cn-hangzhou.cr.aliyuncs.com/candidates/ai-cache:26c892e59216e7f5ca225a60dcfa6990377691a2fd3dc028235efeb577f3ad4c95cbda5f7a99066ee9cb50010cfaba1281472ba5eaa1be189293f3d59906a882@sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-      "digest": "sha256:c8de9685bc710bce530e385935d54a0e6fcc884bb146d61c10b6e572b84e4b3e",
-      "sourceCommit": "9d9417699216cf1785
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e41d82d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb29bf5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

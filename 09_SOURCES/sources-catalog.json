@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "f5432d27",
+    "sourceVersion": "fb29bf5e",
     "license": "Apache-2.0",
-    "contentHash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
-    "lastHarvestedAt": "2026-12-02T08:57:19.310Z",
+    "contentHash": "061ae317b0e5a2aff6550a2e295633fbf9f3b1402f149ecee568fe983fb7c9a9",
+    "lastHarvestedAt": "2026-12-03T23:48:48.649Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -4873,10 +4873,10 @@
     "repository": "apache/shardingsphere",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/shardingsphere",
-    "sourceVersion": "d601720d",
+    "sourceVersion": "e407bdd6",
     "license": "Apache-2.0",
-    "contentHash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
-    "lastHarvestedAt": "2026-12-03T02:51:33.720Z",
+    "contentHash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
+    "lastHarvestedAt": "2026-12-03T23:48:55.057Z",
     "learningId": "learn-github-apache-shardingsphere"
   },
   "sharkdp-pastel": {
@@ -11595,8 +11595,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF",
     "sourceVersion": "hf-liquidai-lfm3-1.7b-gguf",
     "license": "Open-Source",
-    "contentHash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
-    "lastHarvestedAt": "2026-11-29T03:05:38.531Z",
+    "contentHash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
+    "lastHarvestedAt": "2026-12-03T23:48:38.723Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf"
   },
   "hf-speridlabs-idol": {

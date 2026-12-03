@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T23:39:54.973Z",
+  "last_updated": "2026-12-03T23:48:55.065Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
-      "verified_at": "2026-12-02T08:57:19.319Z",
+      "content_hash": "061ae317b0e5a2aff6550a2e295633fbf9f3b1402f149ecee568fe983fb7c9a9",
+      "verified_at": "2026-12-03T23:48:48.657Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:57:19.319Z"
+      "last_updated": "2026-12-03T23:48:48.657Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
-      "verified_at": "2026-12-03T02:51:33.728Z",
+      "content_hash": "6949d1f8d5b7f5b47e5f7b32db354dbd9356d3d5301524d53d2ecbbc9b358d62",
+      "verified_at": "2026-12-03T23:48:55.064Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:51:33.728Z"
+      "last_updated": "2026-12-03T23:48:55.064Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -17436,14 +17436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "content_hash": "08320405305d100e83b88e3a392d6a58e74c3fb858f839f67f9ce9c838a6515e",
-      "verified_at": "2026-11-29T03:05:38.542Z",
+      "content_hash": "dfd99c4bf89440d66fd6305da2ffb68c43781ce21b42c28b6f45af048c8e53cf",
+      "verified_at": "2026-12-03T23:48:38.731Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T03:05:38.542Z"
+      "last_updated": "2026-12-03T23:48:38.731Z"
     },
     "speridlabs/idol": {
       "repository": "speridlabs/idol",

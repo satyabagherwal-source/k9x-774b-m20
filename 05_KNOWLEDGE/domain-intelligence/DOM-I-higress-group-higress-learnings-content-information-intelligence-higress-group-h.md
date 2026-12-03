@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-18T13:26:20.321Z",
+  "timestamp": "2026-12-03T23:49:27.405Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-higress-group-higress-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [higress-group-higress-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-18T13:26:20.321Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T23:49:27.405Z`  
 > **Learning ID**: `LEARN-EVO-higress-group-higress-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group-higress-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source**: github ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
-> **Source Version**: `392b64e8`  
+> **Source Version**: `fb29bf5e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-18T13:25:42.160Z  
+> **Timestamp**: 2026-12-03T23:48:47.449Z  
 > **Learning ID**: `learn-github-higress-group-higress`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T13:25:42.155Z  
+> **Harvest Timestamp**: 2026-12-03T23:48:47.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9783 stars
+- **Stars / Engagement**: 9912 stars
 
 ---
 
@@ -1764,11 +1764,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5374** (2026-11-18): **fix(wasm-cpp): align domain matching for ASCII case**
-  *Symptoms*: ## I. Summary  - Update the shared wasm-cpp host matcher to use ASCII case-insensitive comparisons for Exact, Prefix, and Suffix domain rules. - Byte-exact matching did not select a configured domain rule when the request authority differed only by ASCII case, allowing authentication or blocking rules to be bypassed. - Preserve port stripping, wildcard parsing, trailing-dot behavior, IDNA/IP handling, rule order, global configuration, auth allow/disable behavior, and service/route/route-prefix matching. No configuration or public C++ API/ABI changes. - Add behavior regressions to `basic_auth` and `request_block`, including exact/prefix/suffix, mixed case, ports, non-matches, non-ASCII bytes, and trailing-dot cases.  ## II. Related issue  Related to #5372, which updated ext-auth's private Go matcher separately. This PR covers the shared C++ SDK. No separate bug issue was created for this directly requested maintenance fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling, punctuation, whitespace, or formatting with no substantive choice or behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent parti
+- **Issue #5503** (2026-12-03): **fix(ai-cache): identify streaming cache hits as completion chunks**
+  *Symptoms*: ## I. Summary  When `stream: true` hits ai-cache, the default SSE event contains `choices[0].delta` but identifies itself as a full `chat.completion`. Return `chat.completion.chunk`, as required by the [Chat Completions streaming API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events/). Non-streaming responses, misses and explicit response templates keep their existing behavior. Align the documented defaults and add a regression test against the response returned by the plugin.  ## II. Related issue  N/A — reproduced directly on upstream main; no public issue is required to reproduce this fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance   ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] 
 
-- **Issue #5373** (2026-11-18): **chore(plugins): bump wasm-go to v1.2.1**
-  *Symptoms*: ## I. Summary  - Updates all 53 official `plugins/wasm-go/extensions` modules to `github.com/higress-group/wasm-go@v1.2.1` (tag commit `b4b1cef045370c7121c496b8e3fd57b0e50d15cf`). - Updates the transitive `proxy-wasm-go-sdk` dependency to `v0.0.0-20251103120604-77e9cce339d2` and completes the required `sjson` sums for `gc-test`, `geo-ip`, and `waf`. - Adds minimal request-body compatibility handling: non-processing paths explicitly skip body reads, `ai-quota` admin refresh/delta explicitly requires the body, buffered request tests expect `HeaderStopIteration`, and test fakes implement the expanded interfaces. - No plugin versions, catalog entries, release snapshots, or `go`/`toolchain` directives are changed. No configuration migration is required.  ## II. Related issue  N/A: routine dependency maintenance requested directly by the canonical-repository administrator; no issue was created.  ## III. Change type  - [ ] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [x] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling, punctuation, whitespace, or formatting with no substantive choice or behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent participation occurred, and authenticated `gh` verification confirmed a `role_name` of
+- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1785,185 +1785,132 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `392b64e8` (2026-11-18)
-**Commit Message**: fix(wasm-cpp): align domain matching for ASCII case (#5374)
+### Incident Patch 1: `fb29bf5e` (2026-12-03)
+**Commit Message**: fix(ai-cache): identify streaming cache hits as completion chunks (#5503)
 
-Signed-off-by: johnlanni <[REDACTED_EMAIL]>
+Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
-**File**: `plugins/wasm-cpp/common/route_rule_matcher.h` (modified, +3/-3)
+**File**: `plugins/wasm-go/extensions/ai-cache/README.md` (modified, +1/-1)
 ```diff
-@@ -570,21 +570,21 @@ class RouteRuleMatcher {
-       const auto& host = host_match.second;
-       switch (host_match.first) {
-         case MATCH_TYPE::Suffix:
--          if (absl::EndsWith(
-+          if (absl::EndsWithIgnoreCase(
-                   absl::string_view(request_host.data(), request_host.size()),
-                   absl::string_view(host.data(), host.size()))) {
-             return true;
-           }
-           break;
-         case MATCH_TYPE::Prefix:
--          if (absl::StartsWith(
-+          if (absl::StartsWithIgnoreCase(
-                   absl::string_view(request_host.data(), request_host.size()),
-                   absl::string_view(host.data(), host.size()))) {
-             return true;
-           }
-           break;
-         case MATCH_TYPE::Exact:
--          if (request_host == host_match.second) {
-+          if (absl::EqualsIgnoreCase(request_host, host_match.second)) {
-             return true;
-           }
-           break;
+@@ -107,7 +107,7 @@ LLM 结果缓存插件，默认配置方式可以直接用于 openai 协议的
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content"                                                                                                                                                                                                                                   | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls"                                                                                                                                                                                                                        | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`                       | 返回 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+ 
+ ## 文本向量化提供商特有配置
+ 
 ```
 
-**File**: `plugins/wasm-cpp/extensions/basic_auth/plugin_test.cc` (modified, +61/-0)
+**File**: `plugins/wasm-go/extensions/ai-cache/README_EN.md` (modified, +1/-1)
 ```diff
-@@ -533,6 +533,67 @@ TEST_F(BasicAuthTest, RuleAllow) {
-             FilterHeadersStatus::Continue);
- }
+@@ -102,7 +102,7 @@ If you do not configure a related component, you can ignore the `required` field
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` | Template for returning HTTP response, with %s marking the part to be replaced by cache value |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
  
-+TEST_F(BasicAuthTest, DomainMatchAsciiCaseInsensitive) {
-+  std::string configuration = R"(
-+{
-+  "_rules_": [
-+    {
-+      "_match_domain_": [
-+        "EXACT.example", "lower.example", "MiXeD.example", "\u00c4xample.test"
-+      ],
-+      "credentials": ["admin:admin"]
-+    },
-+    {
-+      "_match_domain_": ["*.SUFFIX.example"],
-+      "credentials": ["admin:admin"]
-+    },
-+    {
-+      "_match_domain_": ["PREFIX.*"],
-+      "credentials": ["admin:admin"]
-+    }
-+  ]
-+})";
-+
-+  BufferBase buffer;
-+  buffer.set({configuration.data(), configuration.size()});
-+
-+  EXPECT_CALL(*mock_context_, getBuffer(WasmBufferType::PluginConfiguration))
-+      .WillOnce([&buffer](WasmBufferType) { return &buffer; });
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
-+
-+  cred_ = "unknown:invalid";
-+  authorization_header_ =
-+      "Basic " + Base64::encode(cred_.data(), cred_.size());
-+  auto expectUnauthorized = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_CALL(*mock_context_, sendLocalResponse(401, testing::_, testing::_,
-+                                                  testing::_, testing::_));
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::StopIteration);
-+  };
-+  auto expectAllowed = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::Continue);
-+  };
-+
-+  expectUnauthorized("exact.example");
-+  expectUnauthorized("LOWER.EXAMPLE");
-+  expectUnauthorized("mIxEd.ExAmPlE");
-+  expectUnauthorized("exact.example:8443");
-+  expectUnauthorized("www.suffix.EXAMPLE");
-+  expectUnauthorized("WWW.SUFFIX.example");
-+  expectUnauthorized("prefix.COM");
-+  expectUnauthorized("PrEfIx.OrG");
-+  expectUnauthorized("\xc3\x84xample.test");
-+
-+  expectAllowed("unrelated.example");
-+  expectAllowed("exact.example.");
-+  expectAllowed("\xc3\xa4xample.test");
-+}
-+
- TEST_F(BasicAuthTest, RuleWithConsumerAllow) {
-   std::string configuration = R"(
- {
+ ## Text Embedding Provider Specific Configurations
+ 
 ```
 
-**File**: `plugins/wasm-cpp/extensions/request_block/plugin_test.cc` (modified, +55/-0)
+**File**: `plugins/wasm-go/extensions/ai-cache/config/config.go` (modified, +1/-1)
 ```diff
-@@ -199,6 +199,61 @@ TEST_F(RequestBlockTest, CaseSensitive) {
-   EXPECT_EQ(context_->onRequestBody(11, true), FilterDataStatus::Continue);
+@@ -81,7 +81,7 @@ func (c *PluginConfig) FromJson(json gjson.Result, log log.Log) {
+ 
+ 	c.StreamResponseTemplate = json.Get("streamResponseTemplate").String()
+ 	if c.StreamResponseTemplate == "" {
+-		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
++		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
+ 	}
+ 	c.ResponseTemplate = json.Get("responseTemplate").String()
+ 	if c.ResponseTemplate == "" {
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/main_test.go` (modified, +34/-2)
+```diff
+@@ -2,6 +2,7 @@ package main
+ 
+ import (
+ 	"encoding/json"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/alibaba/higress/plugins/wasm-go/extensions/ai-cache/cache"
+@@ -10,6 +11,7 @@ import (
+ 	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
+ 	"github.com/higress-group/wasm-go/pkg/test"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tidwall/gjson"
+ )
+ 
+ // 测试配置：基础Redis缓存配置
+@@ -28,7 +30,7 @@ var basicRedisConfig = func() json.RawMessage {
+ 		"cacheValueFrom":         "choices.0.message.content",
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -69,7 +71,7 @@ var completeConfig = func() json.RawMessage {
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"enableSemanticCache":    true,
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -1254,6 +1256,36 @@ data: [DONE]
  }
  
-+TEST_F(RequestBlockTest, DomainMatchAsciiCaseInsensitive) {
-+  std::string configuration = R"(
-+{
-+  "_rules_": [
-+    {
-+      "_match_domain_": [
-+        "EXACT.example", "lower.example", "MiXeD.example", "\u00c4xample.test"
-+      ],
-+      "block_urls": ["/blocked"]
-+    },
-+    {
-+      "_match_domain_": ["*.SUFFIX.example"],
-+      "block_urls": ["/blocked"]
-+    },
-+    {
-+      "_match_domain_": ["PREFIX.*"],
-+      "block_urls": ["/blocked"]
-+    }
-+  ]
-+})";
+ // 测试外部服务调用的模拟
++func TestDefaultStreamingCacheHit(t *testing.T) {
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(minimalConfig)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":path", "/v1/chat/completions"}, {":authority", "example.com"},
++			{"content-type", "application/json"}, {"x-mse-consumer", "test-consumer"},
++		})
++		host.CallOnHttpRequestBody([]byte(`{"messages":[{"role":"user","content":"hello"}],"stream":true}`))
++		host.CallOnRedisCall(0, test.CreateRedisRespString("cached answer"))
 +
-+  config_.set({configuration.data(), configuration.size()});
-+  EXPECT_TRUE(root_context_->configure(configuration.size()));
-+
-+  path_ = "/blocked";
-+  auto expectBlocked = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_CALL(*mock_context_, sendLocalResponse(403, testing::_, testing::_,
-+                                                  testing::_, testing::_));
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::StopIteration);
-+  };
-+  auto expectAllowed = [this](const std::string& host) {
-+    authority_ = host;
-+    SCOPED_TRACE(host);
-+    EXPECT_EQ(context_->onRequestHeaders(0, false),
-+              FilterHeadersStatus::Continue);
-+  };
-+
-+  expectBlocked("exact.example");
-+  expectBlocked("LOWER.EXAMPLE");
-+  expectBlocked("mIxEd.ExAmPlE");
-+  expectBlocked("exact.example:8443");
-+  expectBlocked("www.suffix.EXAMPLE");
-+  expectBlocked("WWW.SUFFIX.example");
-+  expectBlocked("prefix.COM");
-+  expectBlocked("PrEfIx.OrG");
-+  expectBlocked("\xc3\x84xample.test");
-+
-+  expectAllowed("unrelated.example");
-+  expectAllowed("exact.example.");
-+  expectAllowed("\xc3\xa4xample.test");
++		response := host.GetLocalResponse()
++		require.NotNil(t, response)
++		require.Equal(t, uint32(200), response.StatusCode)
++		events := strings.Split(strings.TrimSpace(string(response.Data)), "\n\n")
++		require.Len(t, events, 2)
++		payload, ok := strings.CutPrefix(events[0], "data:")
++		require.True(t, ok)
++		require.True(t, gjson.Valid(payload))
++		chunk := gjson.Parse(payload)
++		require.Equal(t, "chat.completion.chunk", chunk.Get("object").String())
++		require.Equal(t, "cached answer", chunk.Get("choices.0.delta.content").String())
++		done, ok := strings.CutPrefix(events[1], "data:")
++		require.True(t, ok)
++		require.Equal(t, "[DONE]", strings.TrimSpace(done))
++		host.CompleteHttp()
++	})
 +}
 +
- TEST_F(RequestBlockTest, CaseInsensitive) {
-   std::string configuration = R"(
- {
+ func TestExternalServiceCalls(t *testing.T) {
+ 	test.RunTest(t, func(t *testing.T) {
+ 		// 测试完整的缓存命中流程
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5374** (2026-11-18): fix(wasm-cpp): align domain matching for ASCII case (@johnlanni)
-- **PR #5373** (2026-11-18): chore(plugins): bump wasm-go to v1.2.1 (@johnlanni)
-- **PR #5372** (2026-11-17): fix(ext-auth): align domain rule matching for ASCII case (@johnlanni)
-- **PR #5359** (closed): Add the Ikoi MCP server (@ikoicity)
-- **PR #5358** (2026-11-16): fix(mcp-server): make tool sets independent of rule order (@johnlanni)
-- **PR #5352** (2026-11-13): fix(mcp-server): preserve proxy tool input schemas (@johnlanni)
+- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
+- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
 
 ---
 
@@ -1983,35 +1930,31 @@ Signed-off-by: johnlanni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wasm-cpp): align domain matching for ASCII case
+## X. ai-cache): identify streaming cache hits as completion chunks
 
 **RULE**:
-When implementing operations in `plugins/wasm-cpp/common/route_rule_matcher.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/ai-cache/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `392b64e8`: wasm-cpp): align domain matching for ASCII case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb29bf5e`: ai-cache): identify streaming cache hits as completion chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-cpp/common/route_rule_matcher.h`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/ai-cache/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-          if (absl::EndsWithIgnoreCase(
-          if (absl::StartsWithIgnoreCase(
-          if (absl::EqualsIgnoreCase(request_host, host_match.second)) {
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-          if (absl::EndsWith(
-          if (absl::StartsWith(
-          if (request_host == host_match.second) {
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `392b64e8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb29bf5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

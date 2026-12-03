@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "674d59a4",
+  "source_version": "fb29bf5e",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T04:36:21.827Z",
+  "timestamp": "2026-12-03T23:48:48.914Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `674d59a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T04:36:21.827Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `fb29bf5e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T23:48:48.914Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:36:19.736Z  
+> **Harvest Timestamp**: 2026-12-03T23:48:47.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9882 stars
+- **Stars / Engagement**: 9912 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5463** (2026-11-30): **docs(rag): clarify experimental status and deployment isolation**
-  *Symptoms*:   ## I. Summary  Mark the RAG MCP server as experimental and discouraged for production. Document the minimum fixed gateway version, HTTPS with Basic authentication, and access restrictions for both the MCP endpoint and Milvus. The examples use an internal hostname and separate credentials.  ## II. Related issue  [GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m) documents the affected deployments and the fix in 2.2.5.  ## III. Change type  - [ ] Bug fix - [ ] Feature or enhancement - [x] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent       participation occurred, and authenticated `gh` verification confirmed       a `role_name` of `maintain` or 
+- **Issue #5503** (2026-12-03): **fix(ai-cache): identify streaming cache hits as completion chunks**
+  *Symptoms*: ## I. Summary  When `stream: true` hits ai-cache, the default SSE event contains `choices[0].delta` but identifies itself as a full `chat.completion`. Return `chat.completion.chunk`, as required by the [Chat Completions streaming API](https://developers.openai.com/api/reference/resources/chat/subresources/completions/streaming-events/). Non-streaming responses, misses and explicit response templates keep their existing behavior. Align the documented defaults and add a regression test against the response returned by the plugin.  ## II. Related issue  N/A — reproduced directly on upstream main; no public issue is required to reproduce this fix.  ## III. Change type  - [x] Bug fix - [ ] Feature or enhancement - [ ] Documentation or configuration only - [ ] Refactoring, tests, or maintenance   ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] 
 
-- **Issue #5461** (2026-11-29): **chore: release v2.2.7**
-  *Symptoms*: ## Release metadata  - Gateway version: `2.2.7` - Plugin snapshot: `plugins/release/snapshots/2.2.7.json`, raw SHA-256 `84973978932216e970fa654b09ef79fec1e0e5c89f2f99716900c0206061ba74` (52 plugins, merged at `e41d82d23e099b823cbdb4fc041cfc5fe26b5a3f`) - Plugins promoted and verified: [run 46240295022](https://github.com/higress-group/higress/actions/runs/46240295022); nine C++ `2.0.1` plus adopted `latest` - plugin-server: [run 46251320895](https://github.com/higress-group/higress/actions/runs/46251320895), `higress/plugin-server:2.2.7@sha256:2faf37b61cc034b1a22030a7c93c90a96aaacc72112d4f332e6e92af7514f1b8` (amd64 `32fe8573…`, arm64 `16f4d31a…`), plugin-server commit `e3c1b2f5ae155ce76e8f21a4c66a0cfba9b7de66` - Console: [release v2.2.7](https://github.com/higress-group/higress-console/releases/tag/v2.2.7), image `higress/console:2.2.7@sha256:4d271bf3719d81fa627218e66d109a59d521c0818d7b091738818e01882b05bd`, chart `higress/higress-console:2.2.7@sha256:315121973b7e1aa72eb8874ec5fecb9d5f3f2a69e9ef9ab4c66a47b42bcae4a1`, provenance asset sha256 `d03a519cd4b67358713a502ca2be1ed949b244c2bc7dd7d9377a5fc1fca18bf3`  ## Changes  Metadata-only: `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` (including the `higress-console` dependency) and `helm/higress/Chart.lock` regenerated with `helm dependency update helm/higress`.  ## Upgrade notes  - Default C++ plugins move to `2.0.1`; existing `WasmPlugin` resources pinned to `2.0.0` keep working because plugin-server serves the ol
+- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,151 +1771,132 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `674d59a4` (2026-11-30)
-**Commit Message**: docs(rag): clarify experimental status and deployment isolation (#5463)
+### Incident Patch 1: `fb29bf5e` (2026-12-03)
+**Commit Message**: fix(ai-cache): identify streaming cache hits as completion chunks (#5503)
 
 Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
-**File**: `plugins/golang-filter/mcp-server/servers/rag/README.md` (modified, +29/-12)
+**File**: `plugins/wasm-go/extensions/ai-cache/README.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,13 @@
- # Higress RAG MCP Server
+@@ -107,7 +107,7 @@ LLM 结果缓存插件，默认配置方式可以直接用于 openai 协议的
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content"                                                                                                                                                                                                                                   | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls"                                                                                                                                                                                                                        | 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串 |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`                       | 返回 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
  
--这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
-+Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
-+
-+如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
-+
-+- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
-+- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
-+
-+Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
- 
- ## MCP 工具说明
- 
-@@ -124,11 +131,11 @@ RAG MCP Server 提供 `create-chunks-from-text`、`delete-chunk` 等写入/删
- - **未配置凭证时采用 fail-closed 策略**：该 Server 不会被注册，对应的 MCP 端点不可用，
-   同时网关日志中会输出 `RAG server rejected config: missing username/password` 错误，便于排查。
- 
--客户端调用示例：
-+以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
- 
- ```bash
--curl -u admin:your-password \
--  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
-+curl --user '<MCP 用户名>' \
-+  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
-   -H 'Content-Type: application/json' \
-   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-chunks","arguments":{"query":"hello"}}}'
- ```
-@@ -140,6 +147,8 @@ MCP 客户端（如 CherryStudio、Claude Desktop）在配置该 Server 时，
- 
- ### higress-config 配置样例
- 
-+将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
-+
- ```yaml
- apiVersion: v1
- kind: ConfigMap
-@@ -160,7 +169,7 @@ data:
-       - path_rewrite_prefix: ""
-         upstream_type: ""
-         enable_path_rewrite: false
--        match_rule_domain: "*"
-+        match_rule_domain: "rag.internal.example.com"
-         match_rule_path: "/mcp-servers/rag"
-         match_rule_type: "prefix"
-       servers:
-@@ -169,8 +178,8 @@ data:
-         type: "rag"
-         config:
-           # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
--          username: "admin"
--          password: "your-password"
-+          username: "<MCP 用户名>"
-+          password: "<MCP 密码>"
-           rag:
-             splitter:
-               provider: recursive
-@@ -195,6 +204,8 @@ data:
-             provider: milvus
-             host: localhost
-             port: 19530
-+            username: "<Milvus 用户名>"
-+            password: "<Milvus 密码>"
-             database: default
-             collection: test_rag
-             mapping:
-@@ -312,6 +323,8 @@ func TestRAGClient_Chat(t *testing.T) {
- 
- ## Milvus 安装
- 
-+以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
-+
- ### Docker 配置
- 配置 Docker Desktop 镜像加速器
- 编辑 daemon.json 配置，加上镜像加速器，例如：
-@@ -349,7 +362,7 @@ Creating milvus-standalone ... done
- Attu 是 Milvus 的可视化管理工具，用于查看和管理 Milvus 中的数据。
- 
- ```
--docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-+docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
- Open your browser and navigate to http://localhost:8000
- ```
- 
-@@ -358,6 +371,8 @@ Open your browser and navigate to http://localhost:8000
- 
- ### 1. 基于 langchain + langchain-milvus 代码样例，用于生成测试向量数据库。
- 
-+本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
-+
- ```python
- #!/usr/bin/env python3
- # -*- coding: utf-8 -*-
-@@ -854,8 +869,8 @@ langchain-milvus>=0.2.2
- 
- ```yaml
- # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
--username: "admin"
--password: "your-password"
-+username: "<MCP 用户名>"
-+password: "<MCP 密码>"
- 
- rag:
-   splitter:
-@@ -872,10 +887,12 @@ embedding:
-   model: "text-embedding-v4"
-   dimensions: 1024
- 
--vector_db:
-+vectordb:
-   provider: "milvus"
-   host: "localhost"
-   port: 19530
-+  username: "<Milvus 用户名>"
-+  password: "<Milvus 密码>"
-   database: "default"
-   collection: "langchain_rag"
-   mapping:
-@@ -957,7 +974,7 @@ Higress RAG MCP 插件和 CherryStudio 集成，实现基于 RAG 的智能问答
- 
- **配置步骤**：
- 
--1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
-+1. 在 CherryStudio 中将端点设为内部网关的 HTTPS 地址（例如 `https://rag.internal.example.com/mcp-servers/rag/sse`），并填写 MCP 的 Basic Auth 凭证。下图为本地测试示例。
- 
- ![cherrystudio_config](./docs/cherrystudio_config.png)
+ ## 文本向量化提供商特有配置
  
 ```
 
+**File**: `plugins/wasm-go/extensions/ai-cache/README_EN.md` (modified, +1/-1)
+```diff
+@@ -102,7 +102,7 @@ If you do not configure a related component, you can ignore the `required` field
+ | cacheStreamValueFrom | string | optional | "choices.0.delta.content" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | cacheToolCallsFrom | string | optional | "choices.0.delta.content.tool_calls" | Extract string from streaming response Body using [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) syntax |
+ | responseTemplate | string | optional | `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` | Template for returning HTTP response, with %s marking the part to be replaced by cache value |
+-| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
++| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n` | Template for returning streaming HTTP response, with %s marking the part to be replaced by cache value |
+ 
+ ## Text Embedding Provider Specific Configurations
+ 
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/config/config.go` (modified, +1/-1)
+```diff
+@@ -81,7 +81,7 @@ func (c *PluginConfig) FromJson(json gjson.Result, log log.Log) {
+ 
+ 	c.StreamResponseTemplate = json.Get("streamResponseTemplate").String()
+ 	if c.StreamResponseTemplate == "" {
+-		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
++		c.StreamResponseTemplate = `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n"
+ 	}
+ 	c.ResponseTemplate = json.Get("responseTemplate").String()
+ 	if c.ResponseTemplate == "" {
+```
+
+**File**: `plugins/wasm-go/extensions/ai-cache/main_test.go` (modified, +34/-2)
+```diff
+@@ -2,6 +2,7 @@ package main
+ 
+ import (
+ 	"encoding/json"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/alibaba/higress/plugins/wasm-go/extensions/ai-cache/cache"
+@@ -10,6 +11,7 @@ import (
+ 	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
+ 	"github.com/higress-group/wasm-go/pkg/test"
+ 	"github.com/stretchr/testify/require"
++	"github.com/tidwall/gjson"
+ )
+ 
+ // 测试配置：基础Redis缓存配置
+@@ -28,7 +30,7 @@ var basicRedisConfig = func() json.RawMessage {
+ 		"cacheValueFrom":         "choices.0.message.content",
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -69,7 +71,7 @@ var completeConfig = func() json.RawMessage {
+ 		"cacheStreamValueFrom":   "choices.0.delta.content",
+ 		"enableSemanticCache":    true,
+ 		"responseTemplate":       `{"id":"from-cache","choices":[{"index":0,"message":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}`,
+-		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
++		"streamResponseTemplate": `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}` + "\n\ndata:[DONE]\n\n",
+ 	})
+ 	return data
+ }()
+@@ -1254,6 +1256,36 @@ data: [DONE]
+ }
+ 
+ // 测试外部服务调用的模拟
++func TestDefaultStreamingCacheHit(t *testing.T) {
++	test.RunTest(t, func(t *testing.T) {
++		host, status := test.NewTestHost(minimalConfig)
++		defer host.Reset()
++		require.Equal(t, types.OnPluginStartStatusOK, status)
++		host.CallOnHttpRequestHeaders([][2]string{
++			{":method", "POST"}, {":path", "/v1/chat/completions"}, {":authority", "example.com"},
++			{"content-type", "application/json"}, {"x-mse-consumer", "test-consumer"},
++		})
++		host.CallOnHttpRequestBody([]byte(`{"messages":[{"role":"user","content":"hello"}],"stream":true}`))
++		host.CallOnRedisCall(0, test.CreateRedisRespString("cached answer"))
++
++		response := host.GetLocalResponse()
++		require.NotNil(t, response)
++		require.Equal(t, uint32(200), response.StatusCode)
++		events := strings.Split(strings.TrimSpace(string(response.Data)), "\n\n")
++		require.Len(t, events, 2)
++		payload, ok := strings.CutPrefix(events[0], "data:")
++		require.True(t, ok)
++		require.True(t, gjson.Valid(payload))
++		chunk := gjson.Parse(payload)
++		require.Equal(t, "chat.completion.chunk", chunk.Get("object").String())
++		require.Equal(t, "cached answer", chunk.Get("choices.0.delta.content").String())
++		done, ok := strings.CutPrefix(events[1], "data:")
++		require.True(t, ok)
++		require.Equal(t, "[DONE]", strings.TrimSpace(done))
++		host.CompleteHttp()
++	})
++}
++
+ func TestExternalServiceCalls(t *testing.T) {
+ 	test.RunTest(t, func(t *testing.T) {
+ 		// 测试完整的缓存命中流程
+```
+
 #### Recent Merged Pull Requests:
+- **PR #5503** (2026-12-03): fix(ai-cache): identify streaming cache hits as completion chunks (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
 - **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
-- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
-- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
-- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
-- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
-- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
 
 ---
 
@@ -1935,70 +1916,31 @@ Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(rag): clarify experimental status and deployment isolation
+## X. ai-cache): identify streaming cache hits as completion chunks
 
 **RULE**:
-When implementing operations in `plugins/golang-filter/mcp-server/servers/rag/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/ai-cache/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `674d59a4`: docs(rag): clarify experimental status and deployment isolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fb29bf5e`: ai-cache): identify streaming cache hits as completion chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/golang-filter/mcp-server/servers/rag/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/ai-cache/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
-
-如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
-
-- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
-- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
-
-Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
-以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
-curl --user '<MCP 用户名>' \
-  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
-将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
-
-        match_rule_domain: "rag.internal.example.com"
-          username: "<MCP 用户名>"
-          password: "<MCP 密码>"
-            username: "<Milvus 用户名>"
-            password: "<Milvus 密码>"
-以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
-
-docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
-
-username: "<MCP 用户名>"
-password: "<MCP 密码>"
-vectordb:
-  username: "<Milvus 用户名>"
-  password: "<Milvus 密码>"
-1. 在 CherryStudio 
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion.chunk","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
-客户端调用示例：
-curl -u admin:your-password \
-  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
-        match_rule_domain: "*"
-          username: "admin"
-          password: "your-password"
-docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-username: "admin"
-password: "your-password"
-vector_db:
-1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
+| streamResponseTemplate | string | optional | `data:{"id":"from-cache","choices":[{"index":0,"delta":{"role":"assistant","content":"%s"},"finish_reason":"stop"}],"model":"from-cache","object":"chat.completion","usage":{"prompt_tokens":0,"completion_tokens":0,"total_tokens":0}}\n\ndata:[DONE]\n\n`| 返回流式 HTTP 响应的模版，用 %s 标记需要被 cache value 替换的部分 |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `674d59a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fb29bf5e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

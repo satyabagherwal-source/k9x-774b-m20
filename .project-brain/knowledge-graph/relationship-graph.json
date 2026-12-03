@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-03T21:12:27.685Z",
+  "updated_at": "2026-12-03T23:49:26.606Z",
   "statistics": {
-    "total_nodes": 706,
+    "total_nodes": 707,
     "total_edges": 279,
     "domain_distribution": {
       "D": 411,
@@ -17,7 +17,7 @@
       "F": 38,
       "B": 5,
       "E": 2,
-      "I": 15,
+      "I": 16,
       "C": 1,
       "A": 1
     },
@@ -15757,6 +15757,28 @@
       ],
       "created_at": "2026-12-03T21:12:27.685Z",
       "updated_at": "2026-12-03T21:12:27.685Z"
+    },
+    "DOM-I-E2E7E848": {
+      "id": "DOM-I-E2E7E848",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "optional:  Body  GJSON PATHhttpsgithubcomtidwallgjsonblobmasterSYNTAX",
+      "summary": "\"choices.0.delta.content\" -> 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://higress-group-higress/higress-group-higress-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "cacheStreamValueFrom",
+        "author_or_entity": "AI-Builder-Brain Project Learning (higress-group-higress)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-03T23:49:26.606Z",
+      "updated_at": "2026-12-03T23:49:26.606Z"
     }
   },
   "edges": [

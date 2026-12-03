@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:40:01.478Z",
-  "total_records": 3272,
+  "last_updated": "2026-12-03T23:49:29.125Z",
+  "total_records": 3273,
   "domains": {
     "A": {
       "total": 31,
@@ -2780,7 +2780,7 @@
       ]
     },
     "I": {
-      "total": 195,
+      "total": 196,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2976,7 +2976,8 @@
         "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-learnings-core-in",
         "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
         "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
-        "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants"
+        "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",
+        "DOM-I-E2E7E848"
       ]
     },
     "J": {
@@ -14213,8 +14214,8 @@
       "title": "Content & Information Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-content-information-intelligence-higress-group-higress-cor.md",
       "repository": "higress-group/higress",
-      "content_hash": "16c899897e2603a6a212235714419bf7cbb0282727364168ba9299e777fa034c",
-      "created_at": "2026-11-30T04:36:22.169Z"
+      "content_hash": "769439e86d58cd7e066cc0b441a5c0196207600058540f5e569d236838e098be",
+      "created_at": "2026-12-03T23:48:49.162Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-core-invariants",
@@ -14291,8 +14292,8 @@
       "title": "Content & Information Intelligence: higress-group-higress-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-higress-group-higress-learnings-content-information-intelligence-higress-group-h.md",
       "repository": "higress-group-higress-learnings",
-      "content_hash": "f6eda72ed447d72fe5fe6658ddbd09728ff43902825f68e8ed0268331d676b83",
-      "created_at": "2026-11-18T13:26:20.583Z"
+      "content_hash": "a308453781a916075e728ded77dd73a9c0c58ccffe55c96ccd1aedfb8673952c",
+      "created_at": "2026-12-03T23:49:27.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-chatrlabs-qwen-image-2-1-uncensored-omni-quantiz": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-chatrlabs-qwen-image-2-1-uncensored-omni-quantiz",
@@ -24035,8 +24036,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "8aa055f99459b24e7326c84f38dd2ba9cbaa3a6cfd6f09a61ad473b712a3779f",
-      "created_at": "2026-12-03T02:51:34.224Z"
+      "content_hash": "914cdadfc335b2019303e7de1d7f515387cc300138ef2b8dc7471a08effbc57c",
+      "created_at": "2026-12-03T23:48:55.571Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -24062,8 +24063,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "cb6707ac679172818030ff72400cc9d871982e6a69ae15e099493f86dbcaded2",
-      "created_at": "2026-12-03T02:52:11.609Z"
+      "content_hash": "2b6bf4366a4e73f6bb9644ac34e19f8a9998835d3d2de491457e23899a25682d",
+      "created_at": "2026-12-03T23:49:29.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -27092,8 +27093,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-research-knowledge-intelligence-liquidai-lfm3-1-7b-gg.md",
       "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "content_hash": "ee9b71d9c78b66e5b46c6271b4bc9e7efa20fb1f4afda6f50e0cf8afe71d3364",
-      "created_at": "2026-11-29T03:05:38.865Z"
+      "content_hash": "41e398f09166193389436e17c5f7865561abe6c45cbae6742d2a29c982a77cd4",
+      "created_at": "2026-12-03T23:48:38.988Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-gguf-learnings-core-invari",
@@ -27101,8 +27102,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-gguf-learnings-research-knowledge-intelligence-hf-liquidai.md",
       "repository": "hf-liquidai-lfm3-1.7b-gguf-learnings",
-      "content_hash": "1543b8391c456e890a764ccbe0820fbcdd029195731398ed918f8539e42f37e9",
-      "created_at": "2026-11-29T03:05:59.537Z"
+      "content_hash": "af3a4fd168e0d31519d0ecc9df553a26fc67525964e4be9e1ccb037fc80d8bdc",
+      "created_at": "2026-12-03T23:48:59.010Z"
     },
     "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tanstack-query-core-invariants",
@@ -56297,6 +56298,40 @@
       "repository": "datalevin-datalevin-learnings",
       "content_hash": "de08d027008463262c4eca720f60d91f899c0c2dd58690f4ba449d662188f090",
       "created_at": "2026-12-03T23:19:58.025Z"
+    },
+    "DOM-I-E2E7E848": {
+      "record_id": "DOM-I-E2E7E848",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "optional:  Body  GJSON PATHhttpsgithubcomtidwallgjsonblobmasterSYNTAX",
+      "content": "从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串",
+      "content_hash": "bdd4770d7e84d2168e52945bdca60342d745298505689aeb94dcfb073f3086a0",
+      "summary": "\"choices.0.delta.content\" -> 从流式响应 Body 中基于 [GJSON PATH](https://github.com/tidwall/gjson/blob/master/SYNTAX.md) 语法提取字符串",
+      "provenance": {
+        "source_uri": "project://higress-group-higress/higress-group-higress-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "cacheStreamValueFrom",
+        "author_or_entity": "AI-Builder-Brain Project Learning (higress-group-higress)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of higress-group-higress"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-03T23:49:26.574Z"
     }
   }
 }
