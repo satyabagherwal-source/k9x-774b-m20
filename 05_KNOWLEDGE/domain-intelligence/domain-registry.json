@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T11:24:26.705Z",
+  "last_updated": "2026-12-03T11:34:23.211Z",
   "total_records": 3227,
   "domains": {
     "A": {
@@ -24149,8 +24149,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "9938e0d14fec55abb56c40f1c0074a991e781ce9f1e95b013971098e2f37473e",
-      "created_at": "2026-11-26T00:09:28.820Z"
+      "content_hash": "17cf212d2b3196e4e0caebe2288b365c3f16798be74380dd32ccf737b83879cf",
+      "created_at": "2026-12-03T11:34:15.435Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -24158,8 +24158,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "b07d625a05e83d230649b9765ab0cea7af1dd46466be6500b394d5b2788f8758",
-      "created_at": "2026-11-26T00:09:38.536Z"
+      "content_hash": "81b16c61ef57acf1b8147dcb2b66cd209f0f05e9b7bdd9ab2c55493e96145020",
+      "created_at": "2026-12-03T11:34:23.211Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -24908,8 +24908,8 @@
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "repository": "oxc-project/oxc",
-      "content_hash": "2fe442bf2f57ca4e8715def2d04681e5b5d3fe25d7d6037993ddb43397e94266",
-      "created_at": "2026-11-30T22:44:33.761Z"
+      "content_hash": "47beea38c43ae96e689e580574d32cd7c02758321e8cf970a6bab9f41261a83f",
+      "created_at": "2026-12-03T11:34:09.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -24917,8 +24917,8 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-learnings-technical-construction-intelligence-oxc-project-oxc-le.md",
       "repository": "oxc-project-oxc-learnings",
-      "content_hash": "d28458aeac2a656647cbb38cea2d20b76e4948490209820176639660d5f66d1f",
-      "created_at": "2026-11-30T22:44:46.979Z"
+      "content_hash": "ba7328a2d9e4ee7db93702b8bef8b3bdb316b2ce410ea5bd92becbf38085ddc8",
+      "created_at": "2026-12-03T11:34:20.503Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-core-invariants",
@@ -38166,8 +38166,8 @@
       "title": "Content & Information Intelligence: software-mansion/react-native-screens Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-software-mansion-react-native-screens-content-information-intelligence-software-.md",
       "repository": "software-mansion/react-native-screens",
-      "content_hash": "f551c51e80e39f057ad07cd768041dd3af56d4909627f281df9cbcd62bf66f15",
-      "created_at": "2026-11-21T01:51:36.480Z"
+      "content_hash": "d6b25089a714cfb669f31b8cd04763e213c9fca9153d4947853870932cd26d8e",
+      "created_at": "2026-12-03T11:34:13.918Z"
     },
     "domain_intelligence-research-knowledge-intelligence-biomejs-biome-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-biomejs-biome-learnings-core-invariants",
@@ -38184,8 +38184,8 @@
       "title": "Content & Information Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-software-mansion-react-native-screens-learnings-content-information-intelligence.md",
       "repository": "software-mansion-react-native-screens-learnings",
-      "content_hash": "498080c61ac3654cc7b52811d09f10f47e5be074ef3fd21d0d016ee059fdd5ec",
-      "created_at": "2026-11-21T01:51:41.229Z"
+      "content_hash": "25405a77ef412e02c62b9151dab9d8ec2f9b6b48b5f5acfe5ca882de7cae2d0d",
+      "created_at": "2026-12-03T11:34:22.115Z"
     },
     "domain_intelligence-technical-construction-intelligence-zed-industries-zed-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zed-industries-zed-core-invariants",

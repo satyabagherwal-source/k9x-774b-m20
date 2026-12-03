@@ -4,22 +4,22 @@
 {
   "source_repository": "software-mansion/react-native-screens",
   "source_url": "https://github.com/software-mansion/react-native-screens",
-  "source_version": "d9ffcbf8",
+  "source_version": "9d848775",
   "license": "MIT",
-  "timestamp": "2026-11-28T17:25:29.149Z",
+  "timestamp": "2026-12-03T11:34:13.649Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-screens",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `d9ffcbf8`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T17:25:29.149Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `9d848775`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T11:34:13.649Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `software-mansion/react-native-screens` (Commit: `d9ffcbf8`)
+- **Target Repository**: `software-mansion/react-native-screens` (Commit: `9d848775`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:25:27.237Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:11.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Native navigation primitives for your React Native app.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3758 stars
+- **Stars / Engagement**: 3761 stars
 
 ---
 
@@ -376,13 +376,15 @@ interface SafeAreaProvider {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5366** (2026-11-26): **[Android] Removed screen is drawn while detached since 4.30.1, crashing with "Software rendering doesn't support hardware bitmaps"**
-  *Symptoms*: ### Description  Since 4.30.1 (it doesn't happen on 4.25.2), Android crashes with  ``` java.lang.IllegalArgumentException: Software rendering doesn't support hardware bitmaps     at android.graphics.BaseCanvas.throwIfHwBitmapInSwMode     at android.graphics.BaseCanvas.drawRoundRect     at <our image view>.onDraw     ...     at org.reactnative.maskedview.RNCMaskedView.dispatchDraw(RNCMaskedView.java:31)     at android.view.View.buildDrawingCacheImpl     at android.view.View.buildDrawingCache     at android.view.View.draw     ...     at com.swmansion.rnscreens.ScreenStack.performDraw(ScreenStack.kt:404)     at com.swmansion.rnscreens.ScreenStack$DrawingOp.draw(ScreenStack.kt:417)     at com.swmansion.rnscreens.ScreenStack.drawAndRelease(ScreenStack.kt:373)     at com.swmansion.rnscreens.ScreenStack.dispatchDraw(ScreenStack.kt:383) ```  when a screen is pushed on top of a screen that contains a view with a hardware layer (here a `@react-native-masked-view/masked-view` `MaskedView`) holding a hardware `Bitmap`.  **What we found by instrumenting the app**  At the moment of the draw, the screen being *left* (whose fragment `isRemoving`) is still drawn by `ScreenStack.drawAndRelease` → `performDraw`, but its whole subtree is already detached: every view from the image up to its `ScreensCoordinatorLayout` reports `isAttachedToWindow == false`, and the `ScreensCoordinatorLayout` has no parent. A detached view has no `RenderNode`, so `View.draw(Canvas, ViewGroup, long)` draws any view 
-
-- **Issue #5365** (2026-11-27): **fix(Android, Sheet v5): update the shadow state synchronously instead of blocking the draw**
-  *Symptoms*: ## Description  On Android the sheet reports the size of its content to the ShadowTree, and the React children are laid out for that size. The report was asynchronous and was followed by a synchronous `onSyncFlush` event that flushed it.  The size is now reported with `StateWrapper.UpdateMode.unstable_Immediate` (available on Android since React Native 0.89). The ShadowTree is committed and mounted before the frame is drawn, so no draw has to be held back.  ## Changes  - `ShadowStateProxy.updateStateIfNeeded` takes an `immediate` flag. It defaults to `false`, so the other components that use the proxy still update asynchronously. #5344 adds the same flag, so whichever of the two lands second has a small conflict to resolve there. - `SheetHost` reports the size of the sheet's content with `immediate = true`. - Removed the `onSyncFlush` event: the codegen spec entry, `SheetSyncFlushEvent`, its emitter method and its registration. - Removed the draw blocking from `SheetContentView`: `isWaitingForFabricMount`, the pre-draw listener and the `UIManagerListener`.  ## Before & after - visual documentation  No visual changes.  ## Test plan  Go through FormSheet SFTs  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://
+- **Issue #5434** (2026-12-02): **docs: bump minimal supported RN version to 0.86 (#5433)**
+  *Symptoms*: ## Description  Backport of #5433 to `v4-main`.  Since 4.31.0 the minimal supported `react-native` version is 0.86.  Draft until #5433 is merged.  ## Changes  Same as #5433: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table of `README.md`. The cherry-pick applied without conflicts.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5365?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  Android sheet state updates can now use immediate mode, while
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Auto reviews are disabled on base/target branches other than the default branch. >  >  >  > Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No confi
+
+- **Issue #5433** (2026-12-02): **docs: bump minimal supported RN version to 0.86**
+  *Symptoms*: ## Description  Since 4.31.0 the minimal supported `react-native` version is 0.86.  The latest stable `react-native` is 0.88, so the declared range is 0.88, 0.87, 0.86. The library likely still works on lower versions, but we do not test outside the declared range.  Same kind of change as #4302. `peerDependencies` no longer pins a `react-native` range, so this time only the README changes.  ## Changes  - `README.md`: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5433?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -399,514 +401,587 @@ interface SafeAreaProvider {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `39a877a6` (2026-11-27)
-**Commit Message**: chore(test): skip the Android bottom tabs stack-state e2e until react-freeze#44 is fixed (#5359)
+### Incident Patch 1: `a98fa951` (2026-12-01)
+**Commit Message**: fix(iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content (#5370)
 
 ## Description
 
-On Android CI, `should keep stack state on tab change` in
-`bottomTabs.e2e.ts` times out. With two frozen screens (the one under
-the focused screen of a stack and a blurred tab), react-freeze on React
-19 re-renders and re-commits the frozen boundary in a loop. The JS
-thread never goes idle, so Detox never syncs. It only shows up on slow
-(CI) emulators.
+On iOS a `fitToContents` sheet opens at its maximum height when the
+height of its content does not change after the sheet is presented, and
+it stays there until the content height changes for the first time. The
+same happens when `detents` are switched to `fitToContents` while the
+sheet is presented: the sheet grows to its maximum height.
 
-The root cause is in react-freeze:
-[software-mansion/react-freeze#44](https://github.com/software-mansion/react-freeze/issues/44),
-with a proposed fix in
-[software-mansion/react-freeze#46](https://github.com/software-mansion/react-freeze/pull/46).
-This PR skips the test on Android until that fix lands. iOS keeps
-running it.
+The content height reaches the sheet through
+`RNSSheetContentWrapperComponentView`, which reports it to its delegate
+whenever it changes. Fabric lays a view out before it mounts it in its
+parent and `RNSSheetHostComponentView` becomes the wrapper's delegate
+only when the wrapper is mounted. The first height is therefore reported
+while the wrapper has no delegate, the host keeps a content height of 0,
+and the `fitToContents` detent falls back to the maximum detent height.
 
-Stacked on #5351.
+Same approach as for v4:
+https://github.com/software-mansion/react-native-screens/blob/main/ios/legacy/RNSScreen.mm#L499-L500
 
 ## Changes
 
-- `FabricExample/e2e/example-tests/bottomTabs.e2e.ts`: add an
-`itUnlessAndroid` helper (`it.skip` on Android, `it` elsewhere) and use
-it for `should keep stack state on tab change`, with a comment linking
-[react-freeze#44](https://github.com/software-mansion/react-freeze/issues/44).
+- `RNSSheetContentWrapperComponentView` gets `triggerDelegateUpdate`,
+which notifies the delegate with the current content heig
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `FabricExample/e2e/example-tests/bottomTabs.e2e.ts` (modified, +8/-1)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
 ```diff
-@@ -1,6 +1,13 @@
- import { device, expect, element, by } from 'detox';
- import { tapBarBackButton } from '@e2e/framework/back-button';
+@@ -9,6 +9,9 @@ function TestFormSheetFitToContents() {
+   const [isOpen, setIsOpen] = useState(false);
+   const [isExpanded, setIsExpanded] = useState(false);
+   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
++  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
++  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
++    useState(true);
  
-+// Skipped on Android until software-mansion/react-freeze#44 is fixed: with two
-+// frozen screens (the one under the focused screen of a stack and a blurred
-+// tab), react-freeze on React 19 makes React re-render and commit in a loop,
-+// so the JS thread never goes idle and Detox times out. It shows up on slow
-+// (CI) emulators only.
-+const itUnlessAndroid = device.getPlatform() === 'android' ? it.skip : it;
+   const handleDismiss = () => {
+     setIsOpen(false);
+@@ -22,6 +25,12 @@ function TestFormSheetFitToContents() {
+         color={Colors.primary}
+         onPress={() => setIsOpen(true)}
+       />
++      <View style={styles.spacing} />
++      <Button
++        title="Open FormSheet (fixed-height content)"
++        color={Colors.primary}
++        onPress={() => setIsFixedHeightSheetOpen(true)}
++      />
+       <FormSheet
+         isOpen={isOpen}
+         onNativeDismiss={handleDismiss}
+@@ -69,6 +78,34 @@ function TestFormSheetFitToContents() {
+           />
+         </View>
+       </FormSheet>
++      <FormSheet
++        isOpen={isFixedHeightSheetOpen}
++        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
++        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
++        <View style={styles.fixedHeightSheetContent}>
++          <Text style={styles.sheetTitle}>Fixed-height content</Text>
 +
- describe('Bottom tabs and native stack', () => {
-   beforeEach(async () => {
-     await device.reloadReactNative();
-@@ -69,7 +76,7 @@ describe('Bottom tabs and native stack', () => {
-     ).toHaveLabel('More details 0');
-   });
++          <Button
++            title={
++              isFixedHeightSheetFitToContents
++                ? 'Use 0.6 Detent'
++                : 'Use fitToContents'
++            }
++            color={Colors.primary}
++            onPress={() =>
++              setIsFixedHeightSheetFitToContents(
++                !isFixedHeightSheetFitToContents,
++              )
++            }
++          />
++
++          <Button
++            title="Dismiss from JS"
++            color={Colors.primary}
++            onPress={() => setIsFixedHeightSheetOpen(false)}
++          />
++        </View>
++      </FormSheet>
+     </View>
+   );
+ }
+@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
+     justifyContent: 'center',
+     alignItems: 'center',
+   },
++  fixedHeightSheetContent: {
++    height: 240,
++    backgroundColor: Colors.background,
++    padding: 24,
++    justifyContent: 'space-between',
++    alignItems: 'center',
++  },
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
+```diff
+@@ -35,7 +35,7 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
  
--  it('should keep stack state on tab change', async () => {
-+  itUnlessAndroid('should keep stack state on tab change', async () => {
-     await element(by.id('root-screen-example-BottomTabsAndStack')).tap();
+ 1. Launch the app and navigate to the **Fit To Contents** screen.
  
-     await element(by.id('bottom-tabs-A-more-details-button')).tap();
+-   - [ ] The host screen shows the "Open FormSheet" button.
++   - [ ] The host screen shows the "Open FormSheet" and "Open FormSheet (fixed-height content)" buttons.
+ 
+ ---
+ 
+@@ -89,3 +89,27 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
+ 1. Tap "Dismiss from JS" (or swipe the sheet down).
+ 
+    - [ ] The sheet dismisses and the host screen is undimmed; "Open FormSheet" is pressable again.
++
++---
++
++### Fixed-height content
++
++1. Tap "Open FormSheet (fixed-height content)".
++
++   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
++
++2. Tap "Use 0.6 Detent".
++
++   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
++
++3. Tap "Use fitToContents".
++
++   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
++
++4. Tap "Dismiss from JS", then tap "Open FormSheet (fixed-height content)" again.
++
++   - [ ] The sheet presents with a height matching its content again.
++
++5. Tap "Dismiss from JS".
++
++   - [ ] The sheet dismisses and the host screen is undimmed.
+```
+
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
+```diff
+@@ -9,6 +9,9 @@ function TestPageSheetFitToContents() {
+   const [isOpen, setIsOpen] = useState(false);
+   const [isExpanded, setIsExpanded] = useState(false);
+   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
++  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
++  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
++    useState(true);
+ 
+   const handleDismiss = () => {
+     setIsOpen(false);
+@@ -22,6 +25,12 @@ function TestPageSheetFitToContents() {
+         color={Colors.primary}
+         onPress={() => setIsOpen(true)}
+       />
++      <View style={styles.spacing} />
++      <Button
++        title="Open PageSheet (fixed-height content)"
++        color={Colors.primary}
++        onPress={() => setIsFixedHeightSheetOpen(true)}
++      />
+       <PageSheet
+         isOpen={isOpen}
+         onNativeDismiss={handleDismiss}
+@@ -69,6 +78,34 @@ function TestPageSheetFitToContents() {
+           />
+         </View>
+       </PageSheet>
++      <PageSheet
++        isOpen={isFixedHeightSheetOpen}
++        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
++        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
++        <View style={styles.fixedHeightSheetContent}>
++          <Text style={styles.sheetTitle}>Fixed-height content</Text>
++
++          <Button
++            title={
++              isFixedHeightSheetFitToContents
++                ? 'Use 0.6 Detent'
++                : 'Use fitToContents'
++            }
++            color={Colors.primary}
++            onPress={() =>
++              setIsFixedHeightSheetFitToContents(
++                !isFixedHeightSheetFitToContents,
++              )
++            }
++          />
++
++          <Button
++            title="Dismiss from JS"
++            color={Colors.primary}
++            onPress={() => setIsFixedHeightSheetOpen(false)}
++          />
++        </View>
++      </PageSheet>
+     </View>
+   );
+ }
+@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
+     justifyContent: 'center',
+     alignItems: 'center',
+   },
++  fixedHeightSheetContent: {
++    height: 240,
++    backgroundColor: Colors.background,
++    padding: 24,
++    justifyContent: 'space-between',
++    alignItems: 'center',
++  },
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
+```
+
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
+```diff
+@@ -33,7 +33,7 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
+ 
+ 1. Launch the app and navigate to the **Fit To Contents** screen.
+ 
+-   - [ ] The host screen shows the "Open PageSheet" button.
++   - [ ] The host screen shows the "Open PageSheet" and "Open PageSheet (fixed-height content)" buttons.
+ 
+ ---
+ 
+@@ -87,3 +87,27 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
+ 1. Tap "Dismiss from JS" (or swipe the sheet down).
+ 
+    - [ ] The sheet dismisses and the host screen is undimmed; "Open PageSheet" is pressable again.
++
++---
++
++### Fixed-height content
++
++1. Tap "Open PageSheet (fixed-height content)".
++
++   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
++
++2. Tap "Use 0.6 Detent".
++
++   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
++
++3. Tap "Use fitToContents".
++
++   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
++
++4. Tap "Dismiss from JS", then tap "Open PageSheet (fixed-height content)" again.
++
++   - [ ] The sheet presents with a height matching its content again.
++
++5. Tap "Dismiss from JS".
++
++   - [ ] The sheet dismisses and the host screen is undimmed.
+```
+
+**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.h` (modified, +5/-0)
+```diff
+@@ -9,6 +9,11 @@ NS_ASSUME_NONNULL_BEGIN
+ 
+ @property (nonatomic, weak, nullable) id<RNSSheetContentWrapperDelegate> delegate;
+ 
++/**
++ * Call this method to notify the delegate with the most recent contents height set by React.
++ */
++- (void)triggerDelegateUpdate;
++
+ @end
+ 
+ NS_ASSUME_NONNULL_END
+```
+
+**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.mm` (modified, +5/-0)
+```diff
+@@ -38,6 +38,11 @@ - (void)updateLayoutMetrics:(const react::LayoutMetrics &)layoutMetrics
+   }
+ }
+ 
++- (void)triggerDelegateUpdate
++{
++  [_delegate contentWrapper:self didChangeReactContentsHeight:self.frame.size.height];
++}
++
+ + (BOOL)shouldBeRecycled
+ {
+   return NO;
+```
+
+**File**: `ios/react/modals/sheet/RNSSheetHostComponentView.mm` (modified, +4/-1)
+```diff
+@@ -224,7 +224,10 @@ - (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childCompone
+   // Assuming that for `fitToContents` the RNSSheetContentWrapperComponentView will be a direct child of
+   // RNSSheetHostComponentView.
+   if ([childComponentView isKindOfClass:[RNSSheetContentWrapperComponentView class]]) {
+-    ((RNSSheetContentWrapperComponentView *)childComponentView).delegate = self;
++    RNSSheetContentWrapperComponentView *contentWrapper = (RNSSheetContentWrapperComponentView *)childComponentView;
++    contentWrapper.delegate = self;
++    // Fabric lays the wrapper out before mounting it here, so its first height was reported while it had no delegate.
++    [contentWrapper triggerDelegateUpdate];
+   }
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `341d550a` (2026-11-27)
-**Commit Message**: fix(Android, Sheet v5): update the shadow state synchronously instead of blocking the draw (#5365)
+### Incident Patch 2: `15813bd6` (2026-12-01)
+**Commit Message**: fix(Android, FormSheet): snap back on swipe down with preventNativeDismiss (#5259)
 
 ## Description
 
-On Android the sheet reports the size of its content to the ShadowTree,
-and the React children are laid out for that size. The report was
-asynchronous and was followed by a synchronous `onSyncFlush` event that
-flushed it.
+On Android, swiping down a `FormSheet` with `preventNativeDismiss` moved
+the sheet fully off screen and dropped the dimming, then slid it back up
+about 0.4 s later. The events were correct, but users saw a full close
+and reopen. iOS handles the same swipe by springing the sheet back.
 
-The size is now reported with
-`StateWrapper.UpdateMode.unstable_Immediate` (available on Android since
-React Native 0.89). The ShadowTree is committed and mounted before the
-frame is drawn, so no draw has to be held back.
+Cause: the sheet's `BottomSheetBehavior` is always hideable, so Material
+settled the released sheet in `STATE_HIDDEN` first. Only then did the
+dialog call `cancel()`, which we intercepted to emit
+`onNativeDismissPrevented` and restore the last stable detent.
+
+Closes #5244.
 
 ## Changes
 
-- `ShadowStateProxy.updateStateIfNeeded` takes an `immediate` flag. It
-defaults to `false`, so the other components that use the proxy still
-update asynchronously. #5344 adds the same flag, so whichever of the two
-lands second has a small conflict to resolve there.
-- `SheetHost` reports the size of the sheet's content with `immediate =
-true`.
-- Removed the `onSyncFlush` event: the codegen spec entry,
-`SheetSyncFlushEvent`, its emitter method and its registration.
-- Removed the draw blocking from `SheetContentView`:
-`isWaitingForFabricMount`, the pre-draw listener and the
-`UIManagerListener`.
+- `SheetBehaviorController` classifies each release of the sheet once.
+It records the sheet's position when the state goes from `DRAGGING` to
+`SETTLING` and checks the first slide frame after it. If the sheet moves
+down below its lowest detent, Material is hiding it and the new
+`onHideAttempt` hook runs. When dismissal is prevented, the sheet is
+sent back to its last stable detent and `onNativeDismissPrevented`
+fires. Material still makes its usual release decision, so a short drag
+that would not have dismissed the sheet 
 
-## Before & after - visual
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/common/ShadowStateProxy.kt` (modified, +7/-1)
+**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetBehaviorController.kt` (modified, +30/-1)
 ```diff
-@@ -1,10 +1,12 @@
- package com.swmansion.rnscreens.react.common
+@@ -14,13 +14,28 @@ internal class SheetBehaviorController(
+     private var currentDetentsCount: Int = 1
+     private var lastEmittedDetentIndex: Int = SHEET_UNKNOWN_DETENT_INDEX
+     private var lastStableState: Int = BottomSheetBehavior.STATE_COLLAPSED
++    private var lastState: Int = behavior.state
++
++    // Top of the sheet at the moment the user released it, kept until the first frame of the settle.
++    // Material doesn't expose the state it settles to, but that frame shows which way the sheet goes.
++    private var sheetTopOnRelease: Int? = null
++
++    /**
++     * Invoked once Material starts sliding a released sheet below its lowest detent to hide it, e.g. after a swipe down.
++     * Return `true` to cancel hiding - the sheet settles back at its last stable detent.
++     */
++    internal var onHideAttempt: (() -> Boolean)? = null
  
- import com.facebook.react.bridge.WritableNativeMap
-+import com.facebook.react.common.annotations.UnstableReactNativeAPI
- import com.facebook.react.uimanager.StateWrapper
- import com.swmansion.rnscreens.core.utils.pxToDp
- import kotlin.math.abs
+     private val bottomSheetCallback =
+         object : BottomSheetBehavior.BottomSheetCallback() {
+             override fun onStateChanged(
+                 bottomSheet: View,
+                 newState: Int,
+             ) {
++                val isRelease =
++                    lastState == BottomSheetBehavior.STATE_DRAGGING && newState == BottomSheetBehavior.STATE_SETTLING
++                sheetTopOnRelease = if (isRelease) bottomSheet.top else null
++                lastState = newState
+                 rememberStateIfStable(newState)
  
-+@OptIn(UnstableReactNativeAPI::class)
- internal class ShadowStateProxy(
-     private val includesFrameSize: Boolean = true,
- ) {
-@@ -23,6 +25,7 @@ internal class ShadowStateProxy(
-         frameHeight: Int? = null,
-         contentOffsetX: Int? = null,
-         contentOffsetY: Int? = null,
-+        immediate: Boolean = false,
-     ) {
-         val widthInDp = frameWidth?.let { pxToDp(it.toFloat(), density) } ?: lastFrameWidthInDp
-         val heightInDp = frameHeight?.let { pxToDp(it.toFloat(), density) } ?: lastFrameHeightInDp
-@@ -52,7 +55,10 @@ internal class ShadowStateProxy(
-                 putDouble("contentOffsetX", offsetXInDp.toDouble())
-                 putDouble("contentOffsetY", offsetYInDp.toDouble())
-             }
--        stateWrapper?.updateState(map)
-+        stateWrapper?.updateState(
-+            map,
-+            if (immediate) StateWrapper.UpdateMode.unstable_Immediate else StateWrapper.UpdateMode.Asynchronous,
-+        )
-     }
+                 val index = mapStateToDetentIndex(newState)
+@@ -33,7 +48,18 @@ internal class SheetBehaviorController(
+             override fun onSlide(
+                 bottomSheet: View,
+                 slideOffset: Float,
+-            ) = Unit
++            ) {
++                val topOnRelease = sheetTopOnRelease ?: return
++                sheetTopOnRelease = null
++
++                // Only hiding settles the sheet downwards below its lowest detent. Material reports
++                // STATE_HIDDEN only after the sheet left the screen.
++                val isHiding = bottomSheet.top > topOnRelease && (behavior.skipCollapsed || slideOffset < 0f)
++
++                if (isHiding && onHideAttempt?.invoke() == true) {
++                    behavior.state = lastStableState
++                }
++            }
+         }
  
-     companion object {
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/modals/sheet/event/SheetSyncFlushEvent.kt` (removed, +0/-39)
-```diff
-@@ -1,39 +0,0 @@
--// Implementation adapted from `expo`: https://github.com/expo/expo/pull/45775
--
--package com.swmansion.rnscreens.react.modals.sheet.event
--
--import com.facebook.react.bridge.Arguments
--import com.facebook.react.bridge.WritableMap
--import com.facebook.react.uimanager.events.Event
--import com.swmansion.rnscreens.react.common.event.NamingAwareEventType
--
--// Workaround helper that triggers a synchronous event to flush a pending
--// shadow-node state update in the current event beat. Mirrors iOS's
--// `EventQueue::UpdateMode::unstable_Immediate`, which Android does not expose
--// to Java/Kotlin as of now.
--// TODO: Remove when a synchronous state update API is exposed on Android.
--// https://github.com/facebook/react-native/pull/56311
--class SheetSyncFlushEvent(
--    surfaceId: Int,
--    viewId: Int,
--) : Event<SheetSyncFlushEvent>(surfaceId, viewId),
--    NamingAwareEventType {
--    override fun getEventName(): String = EVENT_NAME
--
--    override fun getEventRegistrationName() = EVENT_REGISTRATION_NAME
--
--    override fun getEventData(): WritableMap? = Arguments.createMap()
--
--    override fun canCoalesce(): Boolean = false
--
--    override fun experimental_isSynchronous(): Boolean = true
--
--    companion object : NamingAwareEventType {
--        const val EVENT_NAME = "topSyncFlush"
--        const val EVENT_REGISTRATION_NAME = "onSyncFlush"
--
--        override fun getEventName() = EVENT_NAME
--
--        override fun getEventRegistrationName() = EVENT_REGISTRATION_NAME
--    }
--}
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/modals/sheet/host/SheetContentView.kt` (modified, +1/-48)
-```diff
-@@ -4,9 +4,6 @@ import android.annotation.SuppressLint
- import android.content.Context
- import android.view.MotionEvent
- import android.view.View
--import android.view.ViewTreeObserver
--import com.facebook.react.bridge.UIManager
--import com.facebook.react.bridge.UIManagerListener
- import com.facebook.react.common.annotations.UnstableReactNativeAPI
- import com.facebook.react.config.ReactFeatureFlags
- import com.facebook.react.uimanager.JSPointerDispatcher
-@@ -19,17 +16,14 @@ import com.facebook.react.uimanager.events.EventDispatcher
- import com.facebook.react.views.view.ReactViewGroup
- import com.swmansion.rnscreens.core.modals.sheet.interfaces.SheetContentSizeChangeDelegate
- import com.swmansion.rnscreens.core.modals.sheet.interfaces.SheetContentSizeChangeProvider
--import com.swmansion.rnscreens.react.utils.getFabricUIManagerNotNull
- 
- @OptIn(UnstableReactNativeAPI::class)
- @SuppressLint("ViewConstructor")
- class SheetContentView(
-     context: Context,
-     private val onSizeChangedCallback: (width: Int, height: Int) -> Unit,
- ) : ReactViewGroup(context),
--    RootView,
--    UIManagerListener,
--    ViewTreeObserver.OnPreDrawListener {
-+    RootView {
-     internal var contentSizeChangeDelegate: SheetContentSizeChangeDelegate? = null
- 
-     private val themedReactContext: ThemedReactContext
-@@ -40,34 +34,12 @@ class SheetContentView(
-     private val eventDispatcher: EventDispatcher?
-         get() = UIManagerHelper.getEventDispatcher(themedReactContext, UIManagerType.FABRIC)
- 
--    private var isWaitingForFabricMount = false
--
      init {
-         if (ReactFeatureFlags.dispatchPointerEvents) {
-             jsPointerDispatcher = JSPointerDispatcher(this)
+@@ -138,6 +164,9 @@ internal class SheetBehaviorController(
+                 )
+             }
          }
++
++        // Material doesn't notify callbacks about a state set before the sheet is laid out.
++        rememberStateIfStable(behavior.state)
      }
  
--    override fun onAttachedToWindow() {
--        super.onAttachedToWindow()
--        viewTreeObserver.addOnPreDrawListener(this)
--        themedReactContext.let { themedContext ->
--            UIManagerHelper
--                .getFabricUIManagerNotNull(themedContext)
--                .addUIManagerEventListener(this)
--        }
--    }
--
--    override fun onDetachedFromWindow() {
--        super.onDetachedFromWindow()
--        viewTreeObserver.removeOnPreDrawListener(this)
--        themedReactContext.let { themedContext ->
--            UIManagerHelper
--                .getFabricUIManagerNotNull(themedContext)
--                .removeUIManagerEventListener(this)
--        }
--    }
--
-     override fun onViewAdded(child: View) {
-         super.onViewAdded(child)
-         (child as? SheetContentSizeChangeProvider)?.setContentSizeChangeDelegate(contentSizeChangeDelegate)
-@@ -86,29 +58,10 @@ class SheetContentView(
-     ) {
-         super.onSizeChanged(w, h, oldw, oldh)
-         if (w != oldw || h != oldh) {
--            isWaitingForFabricMount = true
-             onSizeChangedCallback(w, h)
-         }
-     }
- 
--    override fun onPreDraw(): Boolean {
--        // If we're waiting for Fabric to update the recalculated layout for views, we prevent drawing.
--        // This cancels the current drawing pass to prevent drawing the screen with stale React children frames.
--        return !isWaitingForFabricMount
--    }
--
--    override fun didDispatchMountItems(uiManager: UIManager) {
--        isWaitingForFabricMount = false
--    }
--
--    override fun willDispatchViewUpdates(uiManager: UIManager) = Unit
--
--    override fun willMountItems(uiManager: UIManager) = Unit
--
--    override fun didMountItems(uiManager: UIManager) = Unit
--
--    override fun didScheduleMountItems(uiManager: UIManager) = Unit
--
-     override fun onInterceptTouchEvent(event: MotionEvent): Boolean {
-         eventDispatcher?.let { eventDispatcher ->
-             jsTouchDispatcher.handleTouchEvent(event, eventDispatcher, themedReactContext)
+     private fun configureFitToContents(
 ```
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/modals/sheet/host/SheetHost.kt` (modified, +1/-11)
+**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetNativeDismissCoordinator.kt` (modified, +7/-0)
 ```diff
-@@ -114,18 +114,8 @@ class SheetHost(
-             density = resources.displayMetrics.density,
-             frameWidth = width,
-             frameHeight = height,
-+            immediate = true,
-         )
--        flushPendingStateUpdates()
--    }
--
--    // We trigger a synchronous flush event to force the layout recalculation.
--    // However, while the calculation is synchronous, the actual UI mounting in Android isn't.
--    // The synchronous flush makes a request to the EventBeat. Because EventBeat is controlled
--    // by a frame callback on the Choreographer, if we are currently inside the
--    // traversal phase, the actual mounting callback will be executed on the next frame.
--    // To prevent drawing a stale layout, we block drawing the frame in `SheetContentView`.
--    private fun flushPendingStateUpdates() {
--        eventEmitter.emitOnSyncFlushEvent()
+@@ -25,10 +25,17 @@ internal class SheetNativeDismissCoordinator(
+     internal fun setup() {
+         dialog.cancelRequestInterceptor = this
+         dialog.onBackPressedDispatcher.addCallback(preventNativeDismissBackPressCallback)
++        behaviorController?.onHideAttempt = {
++            if (shouldPreventDismiss) {
++                onDismissPrevented()
++            }
++            shouldPreventDismiss
++        }
      }
  
      internal fun destroy() {
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/modals/sheet/host/SheetHostEventEmitter.kt` (modified, +0/-7)
-```diff
-@@ -9,7 +9,6 @@ import com.swmansion.rnscreens.react.modals.sheet.event.SheetDidDisappearEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetDismissEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetNativeDismissEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetNativeDismissPreventedEvent
--import com.swmansion.rnscreens.react.modals.sheet.event.SheetSyncFlushEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetWillAppearEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetWillDisappearEvent
- 
-@@ -30,12 +29,6 @@ internal class SheetHostEventEmitter(
-         )
+         dialog.cancelRequestInterceptor = null
++        behaviorController?.onHideAttempt = null
+         preventNativeDismissBackPressCallback.remove()
      }
  
--    fun emitOnSyncFlushEvent() {
--        reactEventDispatcher.dispatchEvent(
--            SheetSyncFlushEvent(surfaceId, viewTag),
--        )
--    }
--
-     override fun emitOnWillAppear() {
-         reactEventDispatcher.dispatchEvent(
-             SheetWillAppearEvent(surfaceId, viewTag),
 ```
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/react/modals/sheet/host/SheetHostViewManager.kt` (modified, +0/-2)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/index.tsx` (modified, +37/-3)
 ```diff
-@@ -16,7 +16,6 @@ import com.swmansion.rnscreens.react.modals.sheet.event.SheetDidDisappearEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetDismissEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetNativeDismissEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetNativeDismissPreventedEvent
--import com.swmansion.rnscreens.react.modals.sheet.event.SheetSyncFlushEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetWillAppearEvent
- import com.swmansion.rnscreens.react.modals.sheet.event.SheetWillDisappearEvent
- import com.swmansion.rnscreens.react.utils.makeEventRegistrationInfo
-@@ -172,7 +171,6 @@ class SheetHostViewManager :
-         mutableMapOf(
-             makeEventRegistrationInfo(SheetDismissEvent),
-             makeEventRegistrationInfo(SheetNativeDismissEvent),
--            makeEventRegistrationInfo(SheetSyncFlushEvent),
-             makeEventRegistrationInfo(SheetWillAppearEvent),
-             makeEventRegistrationInfo(SheetDidAppearEvent),
-             makeEventRegistrationInfo(SheetWillDisappearEvent),
-```
-
-**File**: `src/fabric/modals/sheet/SheetHostNativeComponent.ts` (modified, +0/-8)
-```diff
-@@ -73,14 +73,6 @@ interface NativeProps extends ViewProps {
-     | CT.DirectEventHandler<GenericEmptyEvent>
-     | undefined;
-   onDetentChanged?: CT.DirectEventHandler<DetentChangedEvent> | undefined;
--
--  // Workaround helper that triggers a synchronous event to flush a pending
--  // shadow-node state update in the current event beat. Mirrors iOS's
--  // `EventQueue::UpdateMode::unstable_Immediate`, which Android does not expose
--  // to Java/Kotlin as of now.
--  // TODO: Remove when a synchronous state update API is exposed on Android.
--  // https://github.com/facebook/react-native/pull/56311
--  onSyncFlush?: CT.DirectEventHandler<GenericEmptyEvent> | undefined;
- }
- 
- export default codegenNativeComponent<NativeProps>('RNSSheetHost', {
-```
-
----
-
-### Incident Patch 3: `6f9f06f9` (2026-11-27)
-**Commit Message**: fix(CI): run e2e tests on main and fix the Android Argent snapshot crop (#5351)
-
-## Description
-
-Since #4756, the e2e workflows run no tests on `main`, and Android
-Argent fails everywhere. This PR fixes both.
-
-**1. No tests on pushes to `main` or manual runs.** The `changes` job
-(`dorny/paths-filter`) fails:
-
-```
-[command]/usr/bin/git branch --show-current
-fatal: not a git repository (or any of the parent directories): .git
-##[error]The process '/usr/bin/git' failed with exit code 128
-```
-
-`paths-filter` reads a pull request's changed files from the GitHub API,
-but on `push` and `workflow_dispatch` it diffs with local git, and the
-`changes` job has no checkout. `test` (Detox) and `argent` both `need`
-`changes`, so they are skipped and only `build` runs. Seen on `main` in
-runs 45700558124 (iOS) and 45700558233 (Android), and already on #4756's
-own push. The filter's outputs are only read on pull requests, so the
-filter only needs to run there.
-
-**2. Android Argent fails on the updated CI emulator.**
-`test-tabs-item-title` crops its Android snapshots on a band that ends
-above the system navigation bar, using the bottom inset read once at app
-start (`initialWindowMetrics`). The CI emu
-
-**File**: `.github/workflows/android-e2e-test-fabric.yml` (modified, +3/-0)
-```diff
-@@ -60,7 +60,10 @@ jobs:
-       detox: ${{ steps.filter.outputs.detox }}
-       argent: ${{ steps.filter.outputs.argent }}
-     steps:
-+      # paths-filter reads a PR's changed files from the API, but on other
-+      # events it diffs with local git, which this job has no checkout for.
-       - uses: dorny/paths-filter@v3
-+        if: github.event_name == 'pull_request'
-         id: filter
-         with:
-           filters: |
-```
-
-**File**: `.github/workflows/ios-e2e-test-fabric.yml` (modified, +3/-0)
-```diff
-@@ -59,7 +59,10 @@ jobs:
-       detox: ${{ steps.filter.outputs.detox }}
-       argent: ${{ steps.filter.outputs.argent }}
-     steps:
-+      # paths-filter reads a PR's changed files from the API, but on other
-+      # events it diffs with local git, which this job has no checkout for.
-       - uses: dorny/paths-filter@v3
-+        if: github.event_name == 'pull_request'
-         id: filter
-         with:
-           filters: |
-```
-
-**File**: `apps/src/tests/single-feature-tests/tabs/test-tabs-item-title/index.tsx` (modified, +27/-9)
-```diff
-@@ -8,21 +8,29 @@ import {
-   DEFAULT_TAB_ROUTE_OPTIONS,
- } from '@apps/shared/containers/tabs';
+@@ -11,13 +11,25 @@ import {
+ import { FormSheet } from 'react-native-screens';
+ import { createScenario } from '@apps/tests/shared/helpers';
  import { Colors } from '@apps/shared/styling';
--import { initialWindowMetrics } from 'react-native-safe-area-context';
-+import {
-+  SafeAreaProvider,
-+  useSafeAreaInsets,
-+} from 'react-native-safe-area-context';
++import { SettingsPicker } from '@apps/shared/SettingsPicker';
+ import { scenarioDescription } from './scenario-description';
  
- // Android only: the Argent flow (.argent/flows/test-tabs-item-title.yaml) crops
- // its snapshots on an invisible band covering the bottom third of the screen,
- // which holds the tab bar but not the tab content text. The band ends above
- // the system navigation bar, so emulator system UI changes (navigation mode,
- // rounded display corners) stay out of the crop. On iOS the flow crops on the
- // native UITabBar instead.
--const SYSTEM_NAVIGATION_BAR_HEIGHT = initialWindowMetrics?.insets.bottom ?? 0;
-+//
-+// The navigation bar height is the screen's live bottom inset. A value read
-+// once at app start (initialWindowMetrics) can be 0 on a freshly booted
-+// emulator, which stretched the band over the navigation bar and failed the
-+// snapshots on their size.
- const LONG_TITLE_TAB_BAR_BAND_TEST_ID =
-   'test-tabs-item-title-long-title-tab-bar-band';
- const COLOR_TAB_BAR_BAND_TEST_ID = 'test-tabs-item-title-color-tab-bar-band';
- const FONT_TAB_BAR_BAND_TEST_ID = 'test-tabs-item-title-font-tab-bar-band';
++type DetentsKey = '[0.5, 1.0]' | '[1.0]' | 'fitToContents';
++
++const DETENTS: Record<DetentsKey, number[] | 'fitToContents'> = {
++  '[0.5, 1.0]': [0.5, 1.0],
++  '[1.0]': [1.0],
++  fitToContents: 'fitToContents',
++};
++
+ function TestFormSheetPreventNativeDismiss() {
+   const [isOpen, setIsOpen] = useState(false);
+   const [preventDismiss, setPreventDismiss] = useState(true);
++  const [detentsKey, setDetentsKey] = useState<DetentsKey>('[0.5, 1.0]');
++  const [preventedCount, setPreventedCount] = useState(0);
  
- function TabBarBand({ testID }: { testID: string }) {
-+  const { bottom: systemNavigationBarHeight } = useSafeAreaInsets();
-   if (Platform.OS !== 'android') {
-     return null;
-   }
-@@ -31,7 +39,14 @@ function TabBarBand({ testID }: { testID: string }) {
-       testID={testID}
-       pointerEvents="none"
-       collapsable={false}
--      style={styles.tabBarBand}
-+      style={[
-+        styles.tabBarBand,
-+        {
-+          bottom: systemNavigationBarHeight,
-+          height:
-+            Dimensions.get('screen').height / 3 - systemNavigationBarHeight,
-+        },
-+      ]}
-     />
-   );
- }
-@@ -244,11 +259,16 @@ const ROUTE_CONFIGS: TabRouteConfig[] = [
- ];
+   const handleDismissPrevented = () => {
++    setPreventedCount(count => count + 1);
+     Alert.alert(
+       'Dismissal Prevented',
+       'Native dismissal is currently disabled. Please use the button to close the sheet.',
+@@ -42,20 +54,39 @@ function TestFormSheetPreventNativeDismiss() {
  
- function TestTabsItemTitle() {
-+  // The provider measures the insets of this screen's own view and updates
-+  // them whenever they change, so the band follows the navigation bar height
-+  // the system reports, not the one captured at app start.
-   return (
--    <TabsContainerWithHostConfigContext
--      routeConfigs={ROUTE_CONFIGS}
--      ios={{ tabBarTintColor: Colors.GreenDark100 }}
--    />
-+    <SafeAreaProvider>
-+      <TabsContainerWithHostConfigContext
-+        routeConfigs={ROUTE_CONFIGS}
-+        ios={{ tabBarTintColor: Colors.GreenDark100 }}
+       <View style={styles.spacing} />
+ 
++      <SettingsPicker<DetentsKey>
++        label="detents"
++        value={detentsKey}
++        onValueChange={setDetentsKey}
++        items={Object.keys(DETENTS) as DetentsKey[]}
 +      />
-+    </SafeAreaProvider>
-   );
- }
++
++      <View style={styles.spacing} />
++
+       <Button
+         title="Open FormSheet"
+         color={Colors.primary}
+-        onPress={() => setIsOpen(true)}
++        onPress={() => {
++          setPreventedCount(0);
++          setIsOpen(true);
++        }}
+       />
  
-@@ -264,8 +284,6 @@ const styles = StyleSheet.create({
-     position: 'absolute',
-     left: 0,
-     right: 0,
--    bottom: SYSTEM_NAVIGATION_BAR_HEIGHT,
--    height: Dimensions.get('screen').height / 3 - SYSTEM_NAVIGATION_BAR_HEIGHT,
+       <FormSheet
+         isOpen={isOpen}
+         onNativeDismiss={() => setIsOpen(false)}
+         onNativeDismissPrevented={handleDismissPrevented}
+-        detents={[0.5, 1.0]}
++        detents={DETENTS[detentsKey]}
+         preventNativeDismiss={preventDismiss}>
+-        <View style={styles.sheetContainer}>
++        <View
++          style={[
++            styles.sheetContainer,
++            detentsKey === 'fitToContents' && styles.fitToContents,
++          ]}>
+           <Text style={styles.sheetTitle}>FormSheet Content</Text>
++          <Text style={styles.statusText}>
++            Dismissals prevented: {preventedCount}
++          </Text>
+           <Text style={styles.instruction}>
+             {preventDismiss
+               ? 'Try swiping down or tapping the backdrop to dismiss. It should show an Alert.'
+@@ -109,6 +140,9 @@ const styles = StyleSheet.create({
+     padding: 24,
+     alignItems: 'center',
    },
-   label: {
-     fontSize: 17,
++  fitToContents: {
++    flex: 0,
++  },
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/scenario.md` (modified, +29/-3)
+```diff
+@@ -21,7 +21,7 @@
+ 
+ ## Description
+ 
+-Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
++Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`, `[1.0]` and `fitToContents`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert and counts in the sheet. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
+ 
+ ## Note
+ 
+@@ -34,7 +34,7 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 
+ 1. Launch the app and navigate to the **Prevent Native Dismiss** screen.
+ 
+-   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on) and the "Open FormSheet" button.
++   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on), "detents: [0.5, 1.0]" and the "Open FormSheet" button.
+ 
+ ---
+ 
+@@ -51,10 +51,11 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 3. Swipe the sheet down past the lower detent.
+ 
+    - [ ] The sheet does **not** dismiss – it bounces back to 0.5 and a "Dismissal Prevented" alert appears.
++   - [ ] Android: the sheet stays on screen while it returns to 0.5 – it does not disappear and slide in again.
+ 
+ 4. Tap "OK" on the alert.
+ 
+-   - [ ] The alert closes; the sheet is still presented.
++   - [ ] The alert closes; the sheet is still presented and shows "Dismissals prevented: 1".
+ 
+ 5. Tap the backdrop (the dimmed area outside the sheet).
+ 
+@@ -66,6 +67,31 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 
+ ---
+ 
++### Single detent and fitToContents
++
++1. Set "detents" to `[1.0]`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
++
++   - [ ] The sheet does **not** dismiss – it returns to full height and a "Dismissal Prevented" alert appears.
++   - [ ] Android: the sheet stays on screen while it returns – it does not disappear and slide in again.
++
++2. Tap "OK".
++
++   - [ ] The sheet is still presented at full height and shows "Dismissals prevented: 1".
++
++3. Tap "Dismiss from JS", set "detents" to `fitToContents`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
++
++   - [ ] The sheet does **not** dismiss – it returns to the height of its content and a "Dismissal Prevented" alert appears.
++
++4. Tap "OK".
++
++   - [ ] The sheet is still presented and shows "Dismissals prevented: 1".
++
++5. Tap "Dismiss from JS", then set "detents" to `[0.5, 1.0]`.
++
++   - [ ] The sheet dismisses; the host screen shows "detents: [0.5, 1.0]".
++
++---
++
+ ### Native dismissal allowed
+ 
+ 1. Flip the switch so the host screen reads "Prevent Native Dismiss: OFF", then tap "Open FormSheet".
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5365** (2026-11-27): fix(Android, Sheet v5): update the shadow state synchronously instead of blocking the draw (@t0maboro)
-- **PR #5359** (2026-11-27): chore(test): skip the Android bottom tabs stack-state e2e until react-freeze#44 is fixed (@LKuchno)
-- **PR #5351** (2026-11-27): fix(CI): run e2e tests on main and fix the Android Argent snapshot crop (@LKuchno)
-- **PR #5350** (2026-11-25): fix(test): remove duplicate expectTabBarItemByLabel e2e helper (@LKuchno)
-- **PR #5343** (2026-11-25): fix(Android): load native libraries with SoLoader (@kligarski)
-- **PR #5341** (2026-11-27): refactor(v5): move iOS-only props of FormSheet, PageSheet and ScrollViewMarker under the `ios` key (@Loloekk)
+- **PR #5434** (2026-12-02): docs: bump minimal supported RN version to 0.86 (#5433) (@t0maboro)
+- **PR #5433** (2026-12-02): docs: bump minimal supported RN version to 0.86 (@t0maboro)
+- **PR #5428** (2026-12-02): fix(iOS, SPM): let packages that depend on RNScreens import its headers (@t0maboro)
+- **PR #5419** (2026-12-02): chore(CI, iOS): build FabricExample with SPM in the iOS build job (@t0maboro)
+- **PR #5418** (2026-12-02): chore(example): replace react-native-restart with a private RNSAppRestart TurboModule (#5160) (@t0maboro)
+- **PR #5417** (2026-12-02): chore(example): restore the New Architecture probe Detox reads on iOS (#5260) (@t0maboro)
 
 ---
 
@@ -926,38 +1001,64 @@ start (`initialWindowMetrics`). The CI emu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): skip the Android bottom tabs stack-state e2e until react-freeze#44 is fix
+## X. iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co
 
 **RULE**:
-When implementing operations in `FabricExample/e2e/example-tests/bottomTabs.e2e.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `39a877a6`: test): skip the Android bottom tabs stack-state e2e until react-freeze#44 is fixed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a98fa951`: iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `FabricExample/e2e/example-tests/bottomTabs.e2e.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// Skipped on Android until software-mansion/react-freeze#44 is fixed: with two
-// frozen screens (the one under the focused screen of a stack and a blurred
-// tab), react-freeze on React 19 makes React re-render and commit in a loop,
-// so the JS thread never goes idle and Detox times out. It shows up on slow
-// (CI) emulators only.
-const itUnlessAndroid = device.getPlatform() === 'android' ? it.skip : it;
+  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
+  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
+    useState(true);
+      <View style={styles.spacing} />
+      <Button
+        title="Open FormSheet (fixed-height content)"
+        color={Colors.primary}
+        onPress={() => setIsFixedHeightSheetOpen(true)}
+      />
+      <FormSheet
+        isOpen={isFixedHeightSheetOpen}
+        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
+        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
+        <View style={styles.fixedHeightSheetContent}>
+          <Text style={styles.sheetTitle}>Fixed-height content</Text>
 
-  itUnlessAndroid('should keep stack state on tab change', async () => {
+          <Button
+            title={
+              isFixedHeightSheetFitToContents
+                ? 'Use 0.6 Detent'
+                : 'Use fitToContents'
+            }
+            color={Colors.primary}
+            onPress={() =>
+              setIsFixedHeightSheetFitToContents(
+                !isFixedHeightSheetFitToContents,
+              )
+            }
+          />
+
+          <Button
+            title="Dismiss from JS"
+            color={Colors.primary}
+            onPress={() => se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  it('should keep stack state on tab change', async () => {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `39a877a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a98fa951` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

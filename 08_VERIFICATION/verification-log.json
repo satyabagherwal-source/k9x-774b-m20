@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-D99P",
-    "timestamp": "2026-12-01T20:54:14.317Z",
-    "repository": "HelixDB/helix-db",
-    "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "7cd3820311ac65687ad9a3fcfcd22cad22caf305aaee516a1dbbffb1b3fcbf56",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-ROB1",
-    "timestamp": "2026-12-01T21:05:26.989Z",
-    "repository": "MiniMaxAI/MiniMax-H3",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3",
-    "contentHash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-3SER",
-    "timestamp": "2026-12-01T21:14:52.179Z",
-    "repository": "Qwen/Qwen3.8-Flash-Next",
-    "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
-    "contentHash": "611736c9244e638e1db67b98f7b16d97d52a455373558a7006a49995349e6bae",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-G0SB",
     "timestamp": "2026-12-01T21:24:22.907Z",
     "repository": "deepseek-ai/DeepSeek-V4-Pro",
@@ -7490,6 +7445,51 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "ff53c36fb66b1a4d8eb09aa475d13ffd3e6b3980d605308c10ff744822e9803d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-8OSR",
+    "timestamp": "2026-12-03T11:34:09.291Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-8RWC",
+    "timestamp": "2026-12-03T11:34:13.308Z",
+    "repository": "software-mansion/react-native-screens",
+    "learningId": "learn-github-software-mansion-react-native-screens",
+    "contentHash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-8T3Y",
+    "timestamp": "2026-12-03T11:34:14.878Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

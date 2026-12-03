@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "c0e5c9b8",
+    "sourceVersion": "c6ea0339",
     "license": "Apache-2.0",
-    "contentHash": "1915ccf786f257c97b752df35ff20ca48f97d75e7b259da8c935842f05f8900d",
-    "lastHarvestedAt": "2026-11-30T12:22:33.710Z",
+    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+    "lastHarvestedAt": "2026-12-03T11:34:14.884Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "d966992a",
+    "sourceVersion": "b3802e53",
     "license": "MIT",
-    "contentHash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
-    "lastHarvestedAt": "2026-12-02T08:33:34.474Z",
+    "contentHash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
+    "lastHarvestedAt": "2026-12-03T11:34:09.297Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -8463,10 +8463,10 @@
     "repository": "software-mansion/react-native-screens",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-screens",
-    "sourceVersion": "d9ffcbf8",
+    "sourceVersion": "9d848775",
     "license": "MIT",
-    "contentHash": "d6b661a163d6151b6045e0382e71c94db500f0f694cee7f8a592689cc7347e5a",
-    "lastHarvestedAt": "2026-11-28T17:25:28.801Z",
+    "contentHash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
+    "lastHarvestedAt": "2026-12-03T11:34:13.313Z",
     "learningId": "learn-github-software-mansion-react-native-screens"
   },
   "speedyapply-jobspy": {

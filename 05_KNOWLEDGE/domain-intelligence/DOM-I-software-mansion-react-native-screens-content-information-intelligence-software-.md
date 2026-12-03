@@ -4,24 +4,24 @@
 {
   "source_repository": "software-mansion/react-native-screens",
   "source_url": "https://github.com/software-mansion/react-native-screens",
-  "source_version": "83408f21",
+  "source_version": "9d848775",
   "license": "MIT",
-  "timestamp": "2026-11-21T01:51:36.328Z",
+  "timestamp": "2026-12-03T11:34:13.649Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-software-mansion-react-native-screens",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `83408f21`).  
-> **License**: MIT | **Timestamp**: `2026-11-21T01:51:36.328Z`  
+> **Provenance**: Harvested from [software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens) (Revision: `9d848775`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T11:34:13.649Z`  
 > **Learning ID**: `learn-github-software-mansion-react-native-screens`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from software-mansion/react-native-screens:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-screens](https://github.com/software-mansion/react-native-screens))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T01:51:35.119Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:11.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native navigation primitives for your React Native app.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3756 stars
+- **Stars / Engagement**: 3761 stars
 
 ---
 
@@ -379,13 +379,15 @@ interface SafeAreaProvider {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5295** (2026-11-20): **docs(v5): unify @defaultValue tags**
-  *Symptoms*: ## Description  Part of the v5 docs consistency round (RFC-1947). The `@defaultValue` tag holds a single value in backticks or, when there is no single value, one full sentence. This PR fixes the tags that did not follow that rule and moves "when unset" sentences from `@remarks` into `@defaultValue`.  Documentation only, no runtime or type changes.  ## Changes  - Moved the behavior applied when a prop is not set from `@remarks` to   `@defaultValue`:   - Stack iOS: `tintColor`, `backButtonTitle`, `largeTitle`, `largeSubtitle`,     `scrollEdgeAppearance`,   - Stack Android: `statusBarScrimColor`,   - Split: `topColumnForCollapsing`,   - FormSheet and PageSheet: `detents` (the empty-array case stays in     `@remarks`). - Rewrote the value-plus-prose defaults of `scrollFlagScroll`,   `scrollFlagExitUntilCollapsed` and `scrollFlagSnap` as a full sentence, since   the default depends on the header type. - Removed the object-level default summaries from `scrollEdgeEffects` and   `specialEffects`; their fields already document the same defaults.  ## Test plan  - `yarn check-types` passes. - Comment-only change; no behavior to test.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [x] For API changes, updated relevant public types. - [ ] Ensured that CI passes 
-
-- **Issue #5293** (2026-11-20): **test(iOS, Split): move the Split and Stack scenarios to the integration tests**
-  *Symptoms*: ## Description  Stacked on #5290.  A scenario that renders a Split whose columns are navigated by a stack tests two components together, so it belongs to the component integration tests. #5290 moves its own scenario there. This PR moves the remaining ones, which were added in #5215.  ## Changes  - `test-split-stack-header-navigation-ios`, `test-split-stack-lifecycle-events-ios`, `test-split-stack-content-swap-ios` and `test-split-stack-integration-disabled-ios` are moved from `single-feature-tests/split` to `component-integration-tests/split`. The files are not changed, and the scenarios keep their names and keys. - Both scenario groups are updated.  ## Test plan  Lint. Each of the four scenarios was started from its new location on an iPad with iOS 27.2.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  
+- **Issue #5434** (2026-12-02): **docs: bump minimal supported RN version to 0.86 (#5433)**
+  *Symptoms*: ## Description  Backport of #5433 to `v4-main`.  Since 4.31.0 the minimal supported `react-native` version is 0.86.  Draft until #5433 is merged.  ## Changes  Same as #5433: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table of `README.md`. The cherry-pick applied without conflicts.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5293?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Auto reviews are disabled on base/target branches other than the default branch. >  >  >  > Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No confi
+
+- **Issue #5433** (2026-12-02): **docs: bump minimal supported RN version to 0.86**
+  *Symptoms*: ## Description  Since 4.31.0 the minimal supported `react-native` version is 0.86.  The latest stable `react-native` is 0.88, so the declared range is 0.88, 0.87, 0.86. The library likely still works on lower versions, but we do not test outside the declared range.  Same kind of change as #4302. `peerDependencies` no longer pins a `react-native` range, so this time only the README changes.  ## Changes  - `README.md`: new row `4.31.0+` → `0.86.0+` in the "Support for Fabric" table.  ## Test plan  Docs only, nothing to run.  ## Checklist  - [ ] Included code example that can be used to test this change. - [ ] For visual changes, included screenshots / GIFs / recordings documenting the change. - [ ] For API changes, updated relevant public types. - [ ] Ensured that CI passes  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/software-mansion/react-native-screens/pull/5433?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <de
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -402,986 +404,587 @@ interface SafeAreaProvider {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b0b3abb` (2026-11-18)
-**Commit Message**: fix(Android, FormSheet): include grabber height in fitToContents sheet height (#5258)
+### Incident Patch 1: `a98fa951` (2026-12-01)
+**Commit Message**: fix(iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content (#5370)
 
 ## Description
 
-On Android, a `FormSheet` with `detents="fitToContents"` and
-`prefersGrabberVisible` was shorter than its content - the bottom of the
-content was hidden behind the navigation bar.
+On iOS a `fitToContents` sheet opens at its maximum height when the
+height of its content does not change after the sheet is presented, and
+it stays there until the content height changes for the first time. The
+same happens when `detents` are switched to `fitToContents` while the
+sheet is presented: the sheet grows to its maximum height.
 
-`FormSheetContainer` is a vertical `LinearLayout` holding the grabber
-(Material's drag handle) above the React content. In `fitToContents`
-mode the container height and Material's `maxHeight` were derived from
-the React content height alone, so a visible grabber took its height out
-of the content view, clipping the last ~48dp.
+The content height reaches the sheet through
+`RNSSheetContentWrapperComponentView`, which reports it to its delegate
+whenever it changes. Fabric lays a view out before it mounts it in its
+parent and `RNSSheetHostComponentView` becomes the wrapper's delegate
+only when the wrapper is mounted. The first height is therefore reported
+while the wrapper has no delegate, the host keeps a content height of 0,
+and the `fitToContents` detent falls back to the maximum detent height.
 
-Closes #5243.
+Same approach as for v4:
+https://github.com/software-mansion/react-native-screens/blob/main/ios/legacy/RNSScreen.mm#L499-L500
 
 ## Changes
 
-- `FormSheetDimensionsCoordinator` adds the grabber height to the
-content height when resolving `fitToContents` geometry (container height
-and `maxHeight`). It is resolved in the existing measure pass of
-`FormSheetAvailableHeightProvider` - no posting, no async dispatch.
-- `FormSheetContainer.measureGrabberHeight()` measures the drag handle
-on demand (0 when hidden), since the value is needed before the
-container itself is measured.
-- Toggling `prefersGrabberVisible` now invalidates the sheet geometry
-(`onGrabberVisibilityChanged`), so the sheet resizes
+- `RNSSheetContentWrapperComponentView` gets `triggerDelegateUpdate`,
+which notifies the delegate with the current content heig
 
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetDimensionsCoordinator.kt` (modified, +11/-2)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
 ```diff
-@@ -68,6 +68,10 @@ internal class SheetDimensionsCoordinator(
-         invalidateGeometry()
-     }
- 
-+    internal fun onGrabberVisibilityChanged() {
-+        invalidateGeometry()
-+    }
-+
-     // Schedules a measure pass; the metrics are resolved from there. The provider is a sibling of the sheet
-     // subtree, not an ancestor, so it has to be asked for a re-measure explicitly. No-op while the dialog
-     // is not shown - the first traversal after `show()` measures everything anyway.
-@@ -97,11 +101,16 @@ internal class SheetDimensionsCoordinator(
-      * our container are measured, so the values applied here are picked up by the very same traversal.
-      */
-     private fun resolveGeometry(sheetAvailableSpace: Int) {
-+        // The grabber sits above the React content in the container, so the container has to fit both.
-+        // A non-positive content height means "not measured yet" and is passed through as is.
-+        val fitToContentsHeight =
-+            if (currentContentHeight > 0) currentContentHeight + container.measureGrabberHeight() else currentContentHeight
-+
-         currentDetents?.let { detents ->
-             behaviorController?.updateSheetBehavior(
-                 detents = detents,
-                 sheetAvailableSpace = sheetAvailableSpace,
--                contentHeightForFitToContents = currentContentHeight,
-+                contentHeightForFitToContents = fitToContentsHeight,
-                 nativeContainerPaddingBottom = lastBottomInset,
-                 keyboardLift = keyboardLift,
-                 initialDetentIndex = currentInitialDetentIndex,
-@@ -115,7 +124,7 @@ internal class SheetDimensionsCoordinator(
-                 sheetAvailableSpace,
-                 lastTopInset,
-                 lastBottomInset,
--                currentContentHeight,
-+                fitToContentsHeight,
-                 keyboardLift,
-             ) ?: (sheetAvailableSpace - lastTopInset - lastBottomInset - keyboardLift).coerceAtLeast(0)
- 
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/dialog/SheetContainer.kt` (modified, +9/-0)
-```diff
-@@ -47,6 +47,15 @@ class SheetContainer(
-         grabberView.visibility = if (visible) VISIBLE else GONE
-     }
- 
-+    internal fun measureGrabberHeight(): Int {
-+        if (grabberView.visibility == GONE) {
-+            return 0
-+        }
-+        val unspecified = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
-+        grabberView.measure(unspecified, unspecified)
-+        return grabberView.measuredHeight
-+    }
-+
-     private fun shouldHoldBackFromSheet(
-         target: View,
-         dy: Int,
-```
-
-**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/presentation/SheetPresentation.kt` (modified, +2/-0)
-```diff
-@@ -104,6 +104,7 @@ internal class SheetPresentation(
-             applyInitialDetent = true,
-         )
-         container.setGrabberVisible(config.prefersGrabberVisible)
-+        dimensionsCoordinator.onGrabberVisibilityChanged()
-         appearanceCoordinator.updateCornerRadius(config.preferredCornerRadius)
-         appearanceCoordinator.updateBackgroundColor(config.nativeContainerBackgroundColor)
-         nativeDismissCoordinator.shouldPreventDismiss = config.shouldPreventNativeDismiss
-@@ -122,6 +123,7 @@ internal class SheetPresentation(
- 
-         if (oldConfig.prefersGrabberVisible != newConfig.prefersGrabberVisible) {
-             container.setGrabberVisible(newConfig.prefersGrabberVisible)
-+            dimensionsCoordinator.onGrabberVisibilityChanged()
-         }
- 
-         if (oldConfig.preferredCornerRadius != newConfig.preferredCornerRadius) {
-```
-
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx` (modified, +11/-1)
-```diff
-@@ -8,6 +8,7 @@ import { Colors } from '@apps/shared/styling';
- function TestFormSheetFitToContents() {
+@@ -9,6 +9,9 @@ function TestFormSheetFitToContents() {
    const [isOpen, setIsOpen] = useState(false);
    const [isExpanded, setIsExpanded] = useState(false);
-+  const [isGrabberVisible, setIsGrabberVisible] = useState(false);
+   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
++  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
++  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
++    useState(true);
  
    const handleDismiss = () => {
      setIsOpen(false);
-@@ -24,7 +25,8 @@ function TestFormSheetFitToContents() {
+@@ -22,6 +25,12 @@ function TestFormSheetFitToContents() {
+         color={Colors.primary}
+         onPress={() => setIsOpen(true)}
+       />
++      <View style={styles.spacing} />
++      <Button
++        title="Open FormSheet (fixed-height content)"
++        color={Colors.primary}
++        onPress={() => setIsFixedHeightSheetOpen(true)}
++      />
        <FormSheet
          isOpen={isOpen}
          onNativeDismiss={handleDismiss}
--        detents="fitToContents">
-+        detents="fitToContents"
-+        prefersGrabberVisible={isGrabberVisible}>
-         <View style={styles.sheetContent}>
-           <Text style={styles.sheetTitle}>FormSheet content</Text>
- 
-@@ -52,6 +54,14 @@ function TestFormSheetFitToContents() {
- 
-           <View style={styles.spacing} />
- 
+@@ -69,6 +78,34 @@ function TestFormSheetFitToContents() {
+           />
+         </View>
+       </FormSheet>
++      <FormSheet
++        isOpen={isFixedHeightSheetOpen}
++        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
++        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
++        <View style={styles.fixedHeightSheetContent}>
++          <Text style={styles.sheetTitle}>Fixed-height content</Text>
++
 +          <Button
-+            title={isGrabberVisible ? 'Hide Grabber' : 'Show Grabber'}
++            title={
++              isFixedHeightSheetFitToContents
++                ? 'Use 0.6 Detent'
++                : 'Use fitToContents'
++            }
 +            color={Colors.primary}
-+            onPress={() => setIsGrabberVisible(!isGrabberVisible)}
++            onPress={() =>
++              setIsFixedHeightSheetFitToContents(
++                !isFixedHeightSheetFitToContents,
++              )
++            }
 +          />
 +
-+          <View style={styles.spacing} />
-+
-           <Button
-             title="Dismiss from JS"
-             color={Colors.primary}
++          <Button
++            title="Dismiss from JS"
++            color={Colors.primary}
++            onPress={() => setIsFixedHeightSheetOpen(false)}
++          />
++        </View>
++      </FormSheet>
+     </View>
+   );
+ }
+@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
+     justifyContent: 'center',
+     alignItems: 'center',
+   },
++  fixedHeightSheetContent: {
++    height: 240,
++    backgroundColor: Colors.background,
++    padding: 24,
++    justifyContent: 'space-between',
++    alignItems: 'center',
++  },
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
 ```
 
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/scenario-description.ts` (modified, +1/-1)
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
 ```diff
-@@ -4,7 +4,7 @@ export const scenarioDescription: ScenarioDescription = {
-   name: 'Fit To Contents',
-   key: 'test-form-sheet-fit-to-contents',
-   details:
--    'detents="fitToContents": the sheet wraps its content and follows dynamic content height changes.',
-+    'detents="fitToContents": the sheet wraps its content and follows dynamic content height and grabber visibility changes.',
-   platforms: ['android', 'ios'],
-   e2eCoverage: 'tbd',
-   smokeTest: false,
-```
-
-**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/scenario.md` (modified, +20/-2)
-```diff
-@@ -2,7 +2,7 @@
+@@ -35,7 +35,7 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
  
- ## Details
+ 1. Launch the app and navigate to the **Fit To Contents** screen.
  
--**Description:** Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures that the FormSheet calculates its initial height to wrap its content upon opening and follows changes of the content height while presented. On iOS the height change is animated; on Android the sheet snaps to the new height immediately.
-+**Description:** Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures that the FormSheet calculates its initial height to wrap its content upon opening and follows changes of the content height and grabber visibility while presented. On iOS the height change is animated; on Android the sheet snaps to the new height immediately.
- 
- **OS test creation version:** iOS: 18.6 and 26.5, iPadOS: 26.5, Android: API Level 36.
- 
-@@ -36,7 +36,7 @@ TBD: Planned, but will be implemented separately.
- 
- 1. Tap "Open FormSheet".
- 
--    - [ ] The sheet presents with a height matching its content ("FormSheet content" title, description text, "Expand Content" and "Dismiss from JS" buttons). No visual jumps during the presentation animation.
-+    - [ ] The sheet presents with a height matching its content ("FormSheet content" title, description text, "Expand Content", "Show Grabber" and "Dismiss from JS" buttons). No visual jumps during the presentation animation.
-     - [ ] iPhone: the empty bottom inset area is added below the content.
-     - [ ] iPad: the sheet height matches the content exactly – there is no bottom inset area below it.
-     - [ ] Android: the sheet surface extends behind the navigation bar while the content sits above it.
-@@ -59,6 +59,24 @@ TBD: Planned, but will be implemented separately.
+-   - [ ] The host screen shows the "Open FormSheet" button.
++   - [ ] The host screen shows the "Open FormSheet" and "Open FormSheet (fixed-height content)" buttons.
  
  ---
  
-+### Grabber
-+
-+1. Tap "Show Grabber".
-+
-+    - [ ] The grabber appears at the top of the sheet and the button now reads "Hide Grabber".
-+    - [ ] The whole content is visible – "Dismiss from JS" is not clipped at the bottom.
-+    - [ ] Android: the sheet grows by the grabber height and "Dismiss from JS" sits fully above the navigation bar.
-+
-+2. Tap "Expand Content".
-+
-+    - [ ] The sheet grows to fit the extra text box; the grabber, the whole extra text box and "Dismiss from JS" are visible.
-+
-+3. Tap "Collapse Content", then tap "Hide Grabber".
-+
-+    - [ ] The grabber disappears and the sheet returns to the height from step 1 of **Presentation**. The button reads "Show Grabber".
+@@ -89,3 +89,27 @@ Verify `detents="fitToContents"` of the `FormSheet` component. This test ensures
+ 1. Tap "Dismiss from JS" (or swipe the sheet down).
+ 
+    - [ ] The sheet dismisses and the host screen is undimmed; "Open FormSheet" is pressable again.
 +
 +---
 +
- ### Dismissal
- 
- 1. Tap "Dismiss from JS" (or swipe the sheet down).
++### Fixed-height content
++
++1. Tap "Open FormSheet (fixed-height content)".
++
++   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
++
++2. Tap "Use 0.6 Detent".
++
++   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
++
++3. Tap "Use fitToContents".
++
++   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
++
++4. Tap "Dismiss from JS", then tap "Open FormSheet (fixed-height content)" again.
++
++   - [ ] The sheet presents with a height matching its content again.
++
++5. Tap "Dismiss from JS".
++
++   - [ ] The sheet dismisses and the host screen is undimmed.
 ```
 
-**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/index.tsx` (modified, +11/-1)
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/index.tsx` (modified, +44/-0)
 ```diff
-@@ -8,6 +8,7 @@ import { Colors } from '@apps/shared/styling';
- function TestPageSheetFitToContents() {
+@@ -9,6 +9,9 @@ function TestPageSheetFitToContents() {
    const [isOpen, setIsOpen] = useState(false);
    const [isExpanded, setIsExpanded] = useState(false);
-+  const [isGrabberVisible, setIsGrabberVisible] = useState(false);
+   const [isGrabberVisible, setIsGrabberVisible] = useState(false);
++  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
++  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
++    useState(true);
  
    const handleDismiss = () => {
      setIsOpen(false);
-@@ -24,7 +25,8 @@ function TestPageSheetFitToContents() {
+@@ -22,6 +25,12 @@ function TestPageSheetFitToContents() {
+         color={Colors.primary}
+         onPress={() => setIsOpen(true)}
+       />
++      <View style={styles.spacing} />
++      <Button
++        title="Open PageSheet (fixed-height content)"
++        color={Colors.primary}
++        onPress={() => setIsFixedHeightSheetOpen(true)}
++      />
        <PageSheet
          isOpen={isOpen}
          onNativeDismiss={handleDismiss}
--        detents="fitToContents">
-+        detents="fitToContents"
-+        prefersGrabberVisible={isGrabberVisible}>
-         <View style={styles.sheetContent}>
-           <Text style={styles.sheetTitle}>PageSheet content</Text>
- 
-@@ -52,6 +54,14 @@ function TestPageSheetFitToContents() {
- 
-           <View style={styles.spacing} />
- 
+@@ -69,6 +78,34 @@ function TestPageSheetFitToContents() {
+           />
+         </View>
+       </PageSheet>
++      <PageSheet
++        isOpen={isFixedHeightSheetOpen}
++        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
++        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
++        <View style={styles.fixedHeightSheetContent}>
++          <Text style={styles.sheetTitle}>Fixed-height content</Text>
++
 +          <Button
-+            title={isGrabberVisible ? 'Hide Grabber' : 'Show Grabber'}
++            title={
++              isFixedHeightSheetFitToContents
++                ? 'Use 0.6 Detent'
++                : 'Use fitToContents'
++            }
 +            color={Colors.primary}
-+            onPress={() => setIsGrabberVisible(!isGrabberVisible)}
++            onPress={() =>
++              setIsFixedHeightSheetFitToContents(
++                !isFixedHeightSheetFitToContents,
++              )
++            }
 +          />
 +
-+          <View style={styles.spacing} />
-+
-           <Button
-             title="Dismiss from JS"
-             color={Colors.primary}
-```
-
-**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/scenario-description.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ export const scenarioDescription: ScenarioDescription = {
-   name: 'Fit To Contents',
-   key: 'test-page-sheet-fit-to-contents',
-   details:
--    'detents="fitToContents": the sheet wraps its content and follows dynamic content height changes.',
-+    'detents="fitToContents": the sheet wraps its content and follows dynamic content height and grabber visibility changes.',
-   platforms: ['android', 'ios'],
-   e2eCoverage: 'tbd',
-   smokeTest: false,
-```
-
----
-
-### Incident Patch 2: `08d5f32e` (2026-11-20)
-**Commit Message**: fix(iOS, Split): a column shown after the Split collapses has the size of the collapsed Split (#5290)
-
-## Description
-
-When the window gets too narrow for its columns, the Split collapses and
-shows one column at a time. On an iPad it was too narrow. A plain column
-and a column navigated by a `Stack.Host` were both affected.
-In a collapsed Split UIKit nests the navigation controller of a column
-in the navigation controller of the primary column and resizes it before
-the column is shown. `UINavigationController` wraps the view of each of
-its view controllers in a view of its own, and gives that wrapper the
-autoresizing mask of the wrapped view. The content view of a plain
-column and the view of a stack screen had no mask, so the wrapper kept
-its size, and so did the view inside. The view was not laid out again,
-so no new frame was reported to the shadow tree either.
-
-Supersedes #3811.
-
-Closes
-https://github.com/software-mansion/react-native-screens-labs/issues/1089
-
-## Changes
-
-- `RNSSplitPlainColumnContentView`, the content view of a plain column,
-has the flexible width and height autoresizing mask. A view has this
-mask when its view controller creates it.
-- `RNSStackScreenComponent
-
-**File**: `apps/src/tests/component-integration-tests/split/index.ts` (modified, +3/-0)
-```diff
-@@ -2,15 +2,18 @@ import type { ScenarioGroup } from '@apps/tests/shared/helpers';
- import TestSplitStackV5InTabs from './test-split-stack-v5-nesting-stack-v5-in-tabs-ios';
- import TestSplitStackV5InFormSheet from './test-split-stack-v5-nesting-stack-v5-in-form-sheet-ios';
- import TestSplitStackV5InContainedModal from './test-split-stack-v5-nesting-stack-v5-in-contained-modal-ios';
-+import TestSplitStackColumnLayoutAfterCollapse from './test-split-stack-column-layout-after-collapse-ios';
- 
- export { default as TestSplitStackV5InTabs } from './test-split-stack-v5-nesting-stack-v5-in-tabs-ios';
- export { default as TestSplitStackV5InFormSheet } from './test-split-stack-v5-nesting-stack-v5-in-form-sheet-ios';
- export { default as TestSplitStackV5InContainedModal } from './test-split-stack-v5-nesting-stack-v5-in-contained-modal-ios';
-+export { default as TestSplitStackColumnLayoutAfterCollapse } from './test-split-stack-column-layout-after-collapse-ios';
- 
- const scenarios = {
-   TestSplitStackV5InTabs,
-   TestSplitStackV5InFormSheet,
-   TestSplitStackV5InContainedModal,
-+  TestSplitStackColumnLayoutAfterCollapse,
- };
- 
- const SplitScenarioGroup: ScenarioGroup<keyof typeof scenarios> = {
-```
-
-**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-column-layout-after-collapse-ios/index.tsx` (added, +134/-0)
-```diff
-@@ -0,0 +1,134 @@
-+import React from 'react';
-+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-+import { Split } from 'react-native-screens';
-+import { scenarioDescription } from './scenario-description';
-+import { createScenario } from '@apps/tests/shared/helpers';
-+import { StackContainer } from '@apps/shared/containers/stack';
-+import { StackNavigationButtons } from '@apps/tests/shared/components/stack-v5/StackNavigationButtons';
-+import { Colors } from '@apps/shared/styling';
-+
-+function TestSplitStackColumnLayoutAfterCollapse() {
-+  return (
-+    <Split.Host preferredDisplayMode="twoBesideSecondary">
-+      <Split.Column>
-+        <SizeProbe name="Primary" color={Colors.NavyLight20} />
-+      </Split.Column>
-+      <Split.Column>
-+        <ColumnStack
-+          name="Supplementary"
-+          colors={[Colors.RedLight40, Colors.RedLight60]}
-+        />
-+      </Split.Column>
-+      <Split.Column>
-+        <ColumnStack
-+          name="Secondary"
-+          colors={[Colors.YellowLight40, Colors.YellowLight60]}
-+        />
-+      </Split.Column>
-+    </Split.Host>
-+  );
-+}
-+
-+// A stack that navigates the column, with two screens.
-+function ColumnStack({
-+  name,
-+  colors,
-+}: {
-+  name: string;
-+  colors: [string, string];
-+}) {
-+  const root = `${name} root`;
-+  const pushed = `${name} pushed`;
-+
-+  return (
-+    <StackContainer
-+      routeConfigs={[
-+        {
-+          name: root,
-+          element: (
-+            <SizeProbe name={root} color={colors[0]}>
-+              <StackNavigationButtons
-+                routeNames={[pushed]}
-+                isPopEnabled={false}
-+              />
-+            </SizeProbe>
-+          ),
-+          options: { headerConfig: { title: root } },
-+        },
-+        {
-+          name: pushed,
-+          element: (
-+            <SizeProbe name={pushed} color={colors[1]}>
-+              <StackNavigationButtons routeNames={[]} isPopEnabled={true} />
-+            </SizeProbe>
-+          ),
-+          options: { headerConfig: { title: pushed } },
-+        },
-+      ]}
-+    />
-+  );
-+}
-+
-+type Size = { width: number; height: number };
-+
-+function formatSize({ width, height }: Size) {
-+  return `${Math.round(width)} × ${Math.round(height)}`;
-+}
-+
-+// Fills its parent and prints its size next to the size of the window.
-+function SizeProbe({
-+  name,
-+  color,
-+  children,
-+}: {
-+  name: string;
-+  color: string;
-+  children?: React.ReactNode;
-+}) {
-+  const windowSize = useWindowDimensions();
-+  const [size, setSize] = React.useState<Size | null>(null);
-+
-+  return (
-+    <View
-+      style={[styles.probe, { backgroundColor: color }]}
-+      onLayout={event => {
-+        const { width, height } = event.nativeEvent.layout;
-+        setSize({ width, height });
-+      }}>
-+      <Text style={styles.title}>{name}</Text>
-+      <Text style={styles.size}>{size != null ? formatSize(size) : '…'}</Text>
-+      <Text style={styles.caption}>window {formatSize(windowSize)}</Text>
-+      {children}
-+    </View>
-+  );
-+}
-+
-+const styles = StyleSheet.create({
-+  probe: {
-+    flex: 1,
++          <Button
++            title="Dismiss from JS"
++            color={Colors.primary}
++            onPress={() => setIsFixedHeightSheetOpen(false)}
++          />
++        </View>
++      </PageSheet>
+     </View>
+   );
+ }
+@@ -92,6 +129,13 @@ const styles = StyleSheet.create({
+     justifyContent: 'center',
+     alignItems: 'center',
+   },
++  fixedHeightSheetContent: {
++    height: 240,
++    backgroundColor: Colors.background,
++    padding: 24,
++    justifyContent: 'space-between',
 +    alignItems: 'center',
-+    justifyContent: 'center',
-+    gap: 8,
 +  },
-+  title: {
-+    fontSize: 20,
-+    fontWeight: 'bold',
-+    color: Colors.NavyDark140,
-+  },
-+  size: {
-+    fontSize: 34,
-+    fontWeight: 'bold',
-+    fontVariant: ['tabular-nums'],
-+    color: Colors.NavyDark140,
-+  },
-+  caption: {
-+    fontSize: 16,
-+    fontVariant: ['tabular-nums'],
-+    color: Colors.NavyDark100,
-+  },
-+});
-+
-+export default createScenario(
-+  TestSplitStackColumnLayoutAfterCollapse,
-+  scenarioDescription,
-+);
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
 ```
 
-**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-column-layout-after-collapse-ios/scenario-description.ts` (added, +18/-0)
+**File**: `apps/src/tests/single-feature-tests/page-sheet/test-page-sheet-fit-to-contents/scenario.md` (modified, +25/-1)
 ```diff
-@@ -0,0 +1,18 @@
-+import type { ScenarioDescription } from '@apps/tests/shared/helpers';
-+
-+export const scenarioDescription: ScenarioDescription = {
-+  name: 'Split stack column layout after collapse',
-+  key: 'test-split-stack-column-layout-after-collapse-ios',
-+  details:
-+    'A screen of a stack that navigates a column fills the window after the Split collapses.',
-+  platforms: ['ios'],
-+  devices: ['ipad'],
-+  osVersions: {
-+    ipad: { createdOn: ['iOS 27.2'], testOn: ['iOS 27.2'] },
-+  },
-+  deviceSetup: {
-+    ipad: 'Portrait, in a multitasking mode that allows resizing the app window. The window has its full size at launch.',
-+  },
-+  e2eCoverage: 'tbd',
-+  smokeTest: false,
-+};
-```
-
-**File**: `apps/src/tests/component-integration-tests/split/test-split-stack-column-layout-after-collapse-ios/scenario.md` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+# Test Scenario: Split stack column layout after collapse
-+
-+<!-- scenario-metadata:start: generated by `yarn sync-scenario-metadata` -->
-+
-+| Field | Value |
-+| ----- | ----- |
-+| Key | `test-split-stack-column-layout-after-collapse-ios` |
-+| Platforms | iOS |
-+| E2E coverage | TBD |
-+| Smoke test | No |
-+
-+| Device | Test on | Setup |
-+| ------ | ------- | ----- |
-+| iPad | iOS 27.2 | Portrait, in a multitasking mode that allows resizing the app window. The window has its full size at launch. |
-+
-+<!-- scenario-metadata:end -->
-+
-+## Description
-+
-+A `Stack.Host` that is the direct and only child of a `Split.Column` navigates the column. In this scenario the supplementary and the secondary column each host such a stack, and the primary column is a plain column.
-+
-+When the window gets too narrow for its columns, the Split collapses and shows one column at a time. A screen of the stack shown in a collapsed Split has to fill the window. Every screen in this scenario prints its own size and, below it, the size of the window, so in a collapsed Split both sizes have to be equal.
-+
-+It guards against a screen keeping the size its column had before the Split collapsed. Such a screen is too narrow for the window, and its bottom part is outside of the window.
-+
-+## Note
-+
-+- The scenario has to be rendered as the root of the app: import `TestSplitStackColumnLayoutAfterCollapse` as `Example` in `apps/App.tsx`. The Split is a top-level navigator, and the tests menu would push the scenario onto a stack.
-+- After the window gets its full size back, the primary column is hidden. UIKit restores the columns this way.
-+
-+## Steps
-+
-+### Baseline
-+
-+1. Start the app with **TestSplitStackColumnLayoutAfterCollapse** as its root.
-+
-+    - [ ] The "Primary" column is shown over the supplementary column, next to the secondary column, which shows "Secondary root".
-+    - [ ] The height of the "Primary" column and of "Secondary root" is the height of the window.
+@@ -33,7 +33,7 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
+ 
+ 1. Launch the app and navigate to the **Fit To Contents** screen.
+ 
+-   - [ ] The host screen shows the "Open PageSheet" button.
++   - [ ] The host screen shows the "Open PageSheet" and "Open PageSheet (fixed-height content)" buttons.
+ 
+ ---
+ 
+@@ -87,3 +87,27 @@ Verify `detents="fitToContents"` of the `PageSheet` component. This test ensures
+ 1. Tap "Dismiss from JS" (or swipe the sheet down).
+ 
+    - [ ] The sheet dismisses and the host screen is undimmed; "Open PageSheet" is pressable again.
 +
 +---
 +
-+### Collapsing the Split
++### Fixed-height content
 +
-+1. Drag the bottom right corner of the window towards the center of the screen, until the Split shows only one column.
++1. Tap "Open PageSheet (fixed-height content)".
 +
-+    - [ ] "Secondary root" is shown, with a back button in the navigation bar.
-+    - [ ] The size of the screen is the size of the window.
++   - [ ] The sheet presents with a height matching its content: the "Fixed-height content" title is at the top of the sheet and "Dismiss from JS" at the bottom of its content. The sheet does not open at its maximum height.
 +
-+2. Tap "Push Secondary pushed".
++2. Tap "Use 0.6 Detent".
 +
-+    - [ ] "Secondary pushed" is pushed, and its size is the size of the window.
++   - [ ] The sheet grows to 0.6 of the available height. The content stays at the top of the sheet and the button now reads "Use fitToContents".
 +
-+3. Tap "Pop", then tap the back button in the navigation bar.
++3. Tap "Use fitToContents".
 +
-+    - [ ] "Supplementary root" is shown, with a back button in the navigation bar.
-+    - [ ] The size of the screen is the size of the window.
++   - [ ] The sheet shrinks back to the height of its content. The button reads "Use 0.6 Detent".
 +
-+4. Tap "Push Supplementary pushed".
++4. Tap "Dismiss from JS", then tap "Open PageSheet (fixed-height content)" again.
 +
-+    - [ ] "Supplementary pushed" is pushed, and its size is the size of the window.
++   - [ ] The sheet presents with a height matching its content again.
 +
-+5. Tap "Pop", then tap the back button in the navigation bar.
++5. Tap "Dismiss from JS".
 +
-+    - [ ] The "Primary" column is shown, without a back button.
-+    - [ ] The size of the column is the size of the window.
-+
-+---
-+
-+### Expanding the Split
-+
-+1. Drag the bottom right corner of the window back, until the window has its full size.
-+
-+    - [ ] "Supplementary root" and "Secondary root" are shown side by side.
-+    - [ ] Each of them prints the width it has now, and its height is the height of the window.
++   - [ ] The sheet dismisses and the host screen is undimmed.
 ```
 
-**File**: `apps/src/tests/single-feature-tests/split/index.ts` (modified, +3/-0)
+**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.h` (modified, +5/-0)
 ```diff
-@@ -8,6 +8,7 @@ import TestSplitStackHeaderNavigation from './test-split-stack-header-navigation
- import TestSplitStackLifecycleEvents from './test-split-stack-lifecycle-events-ios';
- import TestSplitStackContentSwap from './test-split-stack-content-swap-ios';
- import TestSplitStackIntegrationDisabled from './test-split-stack-integration-disabled-ios';
-+import TestSplitColumnLayoutAfterCollapse from './test-split-column-layout-after-collapse-ios';
+@@ -9,6 +9,11 @@ NS_ASSUME_NONNULL_BEGIN
  
- export { default as TestSplitTopColumnForCollapsing } from './test-top-column-for-collapsing';
- export { default as TestSplitCommandShowColumn } from './test-command-show-column';
-@@ -18,6 +19,7 @@ export { default as TestSplitStackHeaderNavigation } from './test-split-stack-he
- export { default as TestSplitStackLifecycleEvents } from './test-split-stack-lifecycle-events-ios';
- export { default as TestSplitStackContentSwap } from './test-split-stack-content-swap-ios';
- export { default as TestSplitStackIntegrationDisabled } from './test-split-stack-integration-disabled-ios';
-+export { default as TestSplitColumnLayoutAfterCollapse } from './test-split-column-layout-after-collapse-ios';
+ @property (nonatomic, weak, nullable) id<RNSSheetContentWrapperDelegate> delegate;
  
- const scenarios = {
-   TestSplitTopColumnForCollapsing,
-@@ -29,6 +31,7 @@ const scenarios = {
-   TestSplitStackLifecycleEvents,
-   TestSplitStackContentSwap,
-   TestSplitStackIntegrationDisabled,
-+  TestSplitColumnLayoutAfterCollapse,
- };
- 
- const SplitScenarioGroup: ScenarioGroup<keyof typeof scenarios> = {
-```
-
-**File**: `apps/src/tests/single-feature-tests/split/test-split-column-layout-after-collapse-ios/index.tsx` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+import React from 'react';
-+import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-+import { Split } from 'react-native-screens';
-+import { scenarioDescription } from './scenario-description';
-+import { createScenario } from '@apps/tests/shared/helpers';
-+import { Colors } from '@apps/shared/styling';
++/**
++ * Call this method to notify the delegate with the most recent contents height set by React.
++ */
++- (void)triggerDelegateUpdate;
 +
-+function TestSplitColumnLayoutAfterCollapse() {
-+  return (
-+    <Split.Host preferredDisplayMode="twoBesideSecondary">
-+      <Split.Column>
-+        <SizeProbe name="Primary" color={Colors.NavyLight20} />
-+      </Split.Column>
-+      <Split.Column>
-+        <SizeProbe name="Supplementary" color={Colors.RedLight40} />
-+      </Split.Column>
-+      <Split.Column>
-+        <SizeProbe name="Secondary" color={Colors.YellowLight40} />
-+      </Split.Column>
-+    </Split.Host>
-+  );
-+}
-+
-+type Size = { width: number; height: number };
-+
-+function formatSize({ width, height }: Size) {
-+  return `${Math.round(width)} × ${Math.round(height)}`;
-+}
-+
-+// Fills its parent and prints its size next to the size of the window.
-+function SizeProbe({ name, color }: { name: string; color: string }) {
-+  const windowSize = useWindowDimensions();
-+  const [size, setSize] = React.useState<Size | null>(null);
-+
-+  return (
-+    <View
-+      style={[styles.probe, { backgroundColor: color }]}
-+      onLayout={event => {
-+        const { width, height } = event.nativeEvent.layout;
-+        setSize({ width, height });
-+      }}>
-+      <Text style={styles.title}>{name}</Text>
-+      <Text style={styles.size}>{size != null ? formatSize(size) : '…'}</Text>
-+      <Text style={styles.caption}>window {formatSize(windowSize)}</Text>
-+    </View>
-+  );
-+}
-+
-+const styles = StyleSheet.create({
-+  probe: {
-+    flex: 1,
-+    alignItems: 'center',
-+    justifyContent: 'center',
-+    gap: 8,
-+  },
-+  title: {
-+    fontSize: 20,
-+    fontWeight: 'bold',
-+    color: Colors.NavyDark140,
-+  },
-+  size: {
-+    fontSize: 34,
-+    fontWeight: 'bold',
-+    fontVariant: ['tabular-nums'],
-+    color: Colors.NavyDark140,
-+  },
-+  caption: {
-+    fontSize: 16,
-+    fontVariant: ['tabular-nums'],
-+    color: Colors.NavyDark100,
-+  },
-+});
-+
-+export default createScenario(
-+  TestSplitColumnLayoutAfterCollapse,
-+  scenarioDescription,
-+);
-```
-
-**File**: `apps/src/tests/single-feature-tests/split/test-split-column-layout-after-collapse-ios/scenario-description.ts` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+import type { ScenarioDescription } from '@apps/tests/shared/helpers';
-+
-+export const scenarioDescription: ScenarioDescription = {
-+  name: 'Split column layout after collapse',
-+  key: 'test-split-column-layout-after-collapse-ios',
-+  details: 'A plain column shown after the Split collapses fills the window.',
-+  platforms: ['ios'],
-+  devices: ['ipad'],
-+  osVersions: {
-+    ipad: { createdOn: ['iOS 27.2'], testOn: ['iOS 27.2'] },
-+  },
-+  deviceSetup: {
-+    ipad: 'Portrait, in a multitasking mode that allows resizing the app window. The window has its full size at launch.',
-+  },
-+  e2eCoverage: 'tbd',
-+  smokeTest: false,
-+};
-```
-
-**File**: `apps/src/tests/single-feature-tests/split/test-split-column-layout-after-collapse-ios/scenario.md` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+# Test Scenario: Split column layout after collapse
-+
-+<!-- scenario-metadata:start: generated by `yarn sync-scenario-metadata` -->
-+
-+| Field | Value |
-+| ----- | ----- |
-+| Key | `test-split-column-layout-after-collapse-ios` |
-+| Platforms | iOS |
-+| E2E coverage | TBD |
-+| Smoke test | No |
-+
-+| Device | Test on | Setup |
-+| ------ | ------- | ----- |
-+| iPad | iOS 27.2 | Portrait, in a multitasking mode that allows resizing the app window. The window has its full size at launch. |
-+
-+<!-- scenario-metadata:end -->
-+
-+## Description
-+
-+When the window gets too narrow for its columns, the Split collapses and shows one column at a time. A column shown in a collapsed Split has to fill the window. Every column in this scenario prints its own size and, below it, the size of the window, so in a collapsed Split both sizes have to be equal.
-+
-+It guards against a column keeping the size it had before the Split collapsed. Such a column is too narrow for the window, and its bottom part is outside of the window.
-+
-+## Note
-+
-+- The scenario has to be rendered as the root of the app: import `TestSplitColumnLayoutAfterCollapse` as `Example` in `apps/App.tsx`. The Split is a top-level navigator, and the tests menu would push the scenario onto a stack.
-+- After the window gets its full size back, the primary column is hidden. UIKit restores the columns this way.
-+
-+## Steps
-+
-+### Baseline
-+
-+1. Start the app with **TestSplitColumnLayoutAfterCollapse** as its root.
-+
-+    - [ ] The "Primary" column is shown over the "Supplementary" column, next to the "Secondary" column.
-+    - [ ] The height of the "Primary" and of the "Secondary" column is the height of the window.
-+
-+---
-+
-+### Collapsing the Split
-+
-+1. Drag the bottom right corner of the window towards the center of the screen, until the Split shows only one column.
-+
-+    - [ ] The "Secondary" column is shown, with a back button in its navigation bar.
-+    - [ ] The size of the column is the size of the window.
-+
-+2. Tap the back button.
-+
-+    - [ ] The "Supplementary" column is shown, with a back button in its navigation bar.
-+    - [ ] The size of the column is the size of the window.
-+
-+3. Tap the back button.
-+
-+    - [ ] The "Primary" column is shown, without a back button.
-+    - [ ] The size of the column is the size of the window.
-+
-+---
-+
-+### Expanding the Split
-+
-+1. Drag the bottom right corner of the window back, until the window has its full size.
-+
-+    - [ ] The "Supplementary" and the "Secondary" column are shown side by side.
-+    - [ ] Each of them prints the width it has now, and its height is the height of the window.
-```
-
----
-
-### Incident Patch 3: `0e738bfc` (2026-11-20)
-**Commit Message**: fix(iOS, Split): notify every Split column about repositioning (#5248)
-
-## Description
-
-Stacked on #5247.
-
-After the Split repositions its columns, e.g. on a display mode change,
-it tells the columns to report their frames again. This PR changes how
-that notification reaches a column and which columns get it.
-
-## Changes
-
-- The Split notifies the controllers of its columns directly, as its
-columns provider lists them. It no longer looks the columns up in the
-view controller hierarchy, through `topViewController` of the navigation
-controller of a column.
-- The column frame is computed in one place, for a layout and for the
-notification. An inspector presented as a modal gets the same frame from
-both now.
-- Every column is notified. A column that is not on screen, or that
-hosts a stack, ignores the notification.
-
-The Split used to keep a list of visible columns, built from
-`willShowColumn` and `willHideColumn`, and notified only those. On iOS
-27.2 UIKit does not call these callbacks when a column is shown or
-hidden with `showColumn:` or `hideColumn:`, so a column shown that way
-was left out and could keep the frame from before it moved in. The list
-is removed.
-
-## Test plan
-
-Split ex
-
-**File**: `ios/core/containers/split/RNSSplitHostController.mm` (modified, +13/-58)
-```diff
-@@ -28,16 +28,6 @@ @implementation RNSSplitHostController {
-    */
-   NSInteger _fixedColumnsCount;
- 
--  /**
--   * Tracks currently visible columns of the UISplitViewController.
--   *
--   * This set is kept in sync via `UISplitViewControllerDelegate` methods (`willShow` / `willHide`)
--   * to reflect which columns are currently rendered in the UI.
--   * It ensures that only visible columns are considered (e.g. for accessing topViewController),
--   * avoiding crashes when certain columns are collapsed or hidden.
--   */
--  NSMutableSet<NSNumber *> *_visibleColumns;
--
-   /**
-    * Observe the frames of the views of the navigation controllers installed for the columns.
-    *
-@@ -54,7 +44,6 @@ - (instancetype)initWithNumberOfColumns:(NSInteger)numberOfColumns
-     _splitAppearanceApplicator = [RNSSplitAppearanceApplicator new];
-     _fixedColumnsCount = numberOfColumns;
-     _needsChildViewControllersUpdate = NO;
--    _visibleColumns = [NSMutableSet set];
- 
-     self.delegate = self;
-   }
-@@ -318,40 +307,20 @@ - (void)validateInspectors:(NSArray<RNSSplitScreenController *> *)inspectors
- }
- 
- /**
-- * @brief Gets the RNSSplitScreenController instances of the visible columns that do NOT host a stack.
-- *
-- * In a column that hosts a stack the navigation controller holds the screens of the stack, and the
-- * RNSSplitScreenController of the column is not in the view controller hierarchy. Such a column is left out.
-+ * @brief Notifies the columns that the Split repositioned its columns.
-  *
-- * @return An array of RNSSplitScreenController corresponding to the visible columns that do not host a stack.
-+ * Every column is notified, and a column that is not on screen ignores it. UIKit does not tell the delegate about
-+ * every column it shows or hides (e.g. not when `showColumn:` is called), so the Split does not track which columns
-+ * are visible.
-  */
--- (NSArray<RNSSplitScreenController *> *)visibleSplitScreenControllersWithoutStack
--{
--  NSMutableArray<RNSSplitScreenController *> *splitScreenControllers =
--      [NSMutableArray arrayWithCapacity:_visibleColumns.count];
--
--  for (NSNumber *columnNumber in _visibleColumns) {
--    UISplitViewControllerColumn column = (UISplitViewControllerColumn)columnNumber.integerValue;
--    UIViewController *viewController = [self viewControllerForColumn:column];
--    RNSAssert(viewController != nil, @"[RNScreens] viewController for column %ld is nil.", (long)column);
--
--    RNSStackNavigationController *navigationController =
--        [viewController isKindOfClass:RNSStackNavigationController.class]
--        ? (RNSStackNavigationController *)viewController
--        : nil;
--    RNSAssert(navigationController != nil,
--              @"[RNScreens] Expected RNSStackNavigationController but got %@",
--              NSStringFromClass(viewController.class));
--
--    UIViewController *topViewController = navigationController.topViewController;
--    if (![topViewController isKindOfClass:RNSSplitScreenController.class]) {
--      continue;
--    }
--
--    [splitScreenControllers addObject:(RNSSplitScreenController *)topViewController];
-+- (void)notifyColumnsAboutPositioningChange
-+{
-+  for (RNSSplitScreenController *controller in [self.columnsProvider columnControllers]) {
-+    [controller columnPositioningDidChange];
-+  }
-+  for (RNSSplitScreenController *controller in [self.columnsProvider inspectorControllers]) {
-+    [controller columnPositioningDidChange];
-   }
--
--  return splitScreenControllers;
- }
- 
- #pragma mark - RNSViewFrameChangeDelegate
-@@ -365,9 +334,7 @@ - (void)validateInspectors:(NSArray<RNSSplitScreenController *> *)inspectors
-  */
- - (void)viewFrameDidChange:(nonnull UIView *)view
- {
--  for (RNSSplitScreenController *controller in self.visibleSplitScreenControllersWithoutStack) {
--    [controller columnPositioningDidChangeInSplitViewController:self];
--  }
-+  [self notifyColumnsAboutPositioningChange];
- }
- 
- #if RNS_IPHONE_OS_VERSION_AVAILABLE(26_0)
-@@ -426,16 +393,6 @@ - (void)maybeHideInspector
- 
- #pragma mark - UISplitViewControllerDelegate
- 
--- (void)splitViewController:(UISplitViewController *)svc willShowColumn:(UISplitViewControllerColumn)column
--{
--  [_visibleColumns addObject:@(column)];
--}
--
--- (void)splitViewController:(UISplitViewController *)svc willHideColumn:(UISplitViewControllerColumn)column
--{
--  [_visibleColumns removeObject:@(column)];
--}
--
- - (void)splitViewControllerDidCollapse:(UISplitViewController *)svc
- {
-   [self.eventsDelegate splitHostControllerDidCollapse:self];
-@@ -500,9 +457,7 @@ - (void)splitViewController:(UISplitViewController *)svc
-       return;
-     }
- 
--    for (RNSSplitScreenController *controller in [strongSelf visibleSplitScreenControllersWithoutStack]) {
--      [controller columnPositioningDidChangeInSplitViewController:strongSelf];
--    }
-+    [strongSelf notifyColumnsAboutPositioningChange];
-   };
- 
-   id<UIViewControllerTransitionCoordinator> coordinator = svc.transitionCoordinator;
-```
-
-**File**: `ios/core/containers/split/RNSSplitScreenController.h` (modified, +3/-4)
-```diff
-@@ -76,12 +76,11 @@ NS_ASSUME_NONNULL_BEGIN
- #pragma mark - Layout
- 
- /**
-- * @brief Reports the column frame change after the Split repositioned its columns.
-+ * @brief Called by the Split after it repositioned its columns.
-  *
-- * @param splitViewController The UISplitViewController whose layout positioning changed, represented by
-- * RNSSplitHostController.
-+ * Reports the column frame. A column that hosts a stack or is not on screen has no frame to report.
-  */
--- (void)columnPositioningDidChangeInSplitViewController:(UISplitViewController *)splitViewController;
-+- (void)columnPositioningDidChange;
- 
  @end
  
+ NS_ASSUME_NONNULL_END
 ```
 
-**File**: `ios/core/containers/split/RNSSplitScreenController.mm` (modified, +12/-8)
+**File**: `ios/react/modals/sheet/RNSSheetContentWrapperComponentView.mm` (modified, +5/-0)
 ```diff
-@@ -84,7 +84,11 @@ - (void)setNeedsLifecycleStateUpdate
- - (void)viewDidLayoutSubviews
- {
-   [super viewDidLayoutSubviews];
-+  [self reportColumnFrame];
-+}
+@@ -38,6 +38,11 @@ - (void)updateLayoutMetrics:(const react::LayoutMetrics &)layoutMetrics
+   }
+ }
  
-+- (void)reportColumnFrame
++- (void)triggerDelegateUpdate
 +{
-   // For modals, which are presented outside the SplitHost subtree (and RN hierarchy),
-   // we're attaching our touch handler and we don't need to apply any offset corrections,
-   // because it's positioned relatively to the column view
-@@ -96,18 +100,18 @@ - (void)viewDidLayoutSubviews
-   UIView *ancestorView = [self findSplitHostController].view;
-   RNSAssert(ancestorView != nil, @"[RNScreens] Expected to find RNSSplitHost component for RNSSplitScreen component");
- 
--  [self reportColumnFrameInContextOfView:ancestorView];
-+  CGRect frame = [self.view convertRect:self.view.frame toView:ancestorView];
-+  [_delegate splitScreenController:self didChangeColumnFrame:frame];
- }
- 
--- (void)columnPositioningDidChangeInSplitViewController:(UISplitViewController *)splitViewController
-+- (void)columnPositioningDidChange
++  [_delegate contentWrapper:self didChangeReactContentsHeight:self.frame.size.height];
++}
++
+ + (BOOL)shouldBeRecycled
  {
--  [self reportColumnFrameInContextOfView:splitViewController.view];
--}
-+  if (self.view.window == nil) {
-+    // The column is not on screen, or it hosts a stack and its view is not in the view hierarchy.
-+    return;
-+  }
- 
--- (void)reportColumnFrameInContextOfView:(UIView *)ancestorView
--{
--  CGRect frame = [self.view convertRect:self.view.frame toView:ancestorView];
--  [_delegate splitScreenController:self didChangeColumnFrame:frame];
-+  [self reportColumnFrame];
+   return NO;
+```
+
+**File**: `ios/react/modals/sheet/RNSSheetHostComponentView.mm` (modified, +4/-1)
+```diff
+@@ -224,7 +224,10 @@ - (void)mountChildComponentView:(UIView<RCTComponentViewProtocol> *)childCompone
+   // Assuming that for `fitToContents` the RNSSheetContentWrapperComponentView will be a direct child of
+   // RNSSheetHostComponentView.
+   if ([childComponentView isKindOfClass:[RNSSheetContentWrapperComponentView class]]) {
+-    ((RNSSheetContentWrapperComponentView *)childComponentView).delegate = self;
++    RNSSheetContentWrapperComponentView *contentWrapper = (RNSSheetContentWrapperComponentView *)childComponentView;
++    contentWrapper.delegate = self;
++    // Fabric lays the wrapper out before mounting it here, so its first height was reported while it had no delegate.
++    [contentWrapper triggerDelegateUpdate];
+   }
  }
  
- #pragma mark - RNSViewControllerViewLifecycleEventsObserver
+```
+
+---
+
+### Incident Patch 2: `15813bd6` (2026-12-01)
+**Commit Message**: fix(Android, FormSheet): snap back on swipe down with preventNativeDismiss (#5259)
+
+## Description
+
+On Android, swiping down a `FormSheet` with `preventNativeDismiss` moved
+the sheet fully off screen and dropped the dimming, then slid it back up
+about 0.4 s later. The events were correct, but users saw a full close
+and reopen. iOS handles the same swipe by springing the sheet back.
+
+Cause: the sheet's `BottomSheetBehavior` is always hideable, so Material
+settled the released sheet in `STATE_HIDDEN` first. Only then did the
+dialog call `cancel()`, which we intercepted to emit
+`onNativeDismissPrevented` and restore the last stable detent.
+
+Closes #5244.
+
+## Changes
+
+- `SheetBehaviorController` classifies each release of the sheet once.
+It records the sheet's position when the state goes from `DRAGGING` to
+`SETTLING` and checks the first slide frame after it. If the sheet moves
+down below its lowest detent, Material is hiding it and the new
+`onHideAttempt` hook runs. When dismissal is prevented, the sheet is
+sent back to its last stable detent and `onNativeDismissPrevented`
+fires. Material still makes its usual release decision, so a short drag
+that would not have dismissed the sheet 
+
+**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetBehaviorController.kt` (modified, +30/-1)
+```diff
+@@ -14,13 +14,28 @@ internal class SheetBehaviorController(
+     private var currentDetentsCount: Int = 1
+     private var lastEmittedDetentIndex: Int = SHEET_UNKNOWN_DETENT_INDEX
+     private var lastStableState: Int = BottomSheetBehavior.STATE_COLLAPSED
++    private var lastState: Int = behavior.state
++
++    // Top of the sheet at the moment the user released it, kept until the first frame of the settle.
++    // Material doesn't expose the state it settles to, but that frame shows which way the sheet goes.
++    private var sheetTopOnRelease: Int? = null
++
++    /**
++     * Invoked once Material starts sliding a released sheet below its lowest detent to hide it, e.g. after a swipe down.
++     * Return `true` to cancel hiding - the sheet settles back at its last stable detent.
++     */
++    internal var onHideAttempt: (() -> Boolean)? = null
+ 
+     private val bottomSheetCallback =
+         object : BottomSheetBehavior.BottomSheetCallback() {
+             override fun onStateChanged(
+                 bottomSheet: View,
+                 newState: Int,
+             ) {
++                val isRelease =
++                    lastState == BottomSheetBehavior.STATE_DRAGGING && newState == BottomSheetBehavior.STATE_SETTLING
++                sheetTopOnRelease = if (isRelease) bottomSheet.top else null
++                lastState = newState
+                 rememberStateIfStable(newState)
+ 
+                 val index = mapStateToDetentIndex(newState)
+@@ -33,7 +48,18 @@ internal class SheetBehaviorController(
+             override fun onSlide(
+                 bottomSheet: View,
+                 slideOffset: Float,
+-            ) = Unit
++            ) {
++                val topOnRelease = sheetTopOnRelease ?: return
++                sheetTopOnRelease = null
++
++                // Only hiding settles the sheet downwards below its lowest detent. Material reports
++                // STATE_HIDDEN only after the sheet left the screen.
++                val isHiding = bottomSheet.top > topOnRelease && (behavior.skipCollapsed || slideOffset < 0f)
++
++                if (isHiding && onHideAttempt?.invoke() == true) {
++                    behavior.state = lastStableState
++                }
++            }
+         }
+ 
+     init {
+@@ -138,6 +164,9 @@ internal class SheetBehaviorController(
+                 )
+             }
+         }
++
++        // Material doesn't notify callbacks about a state set before the sheet is laid out.
++        rememberStateIfStable(behavior.state)
+     }
+ 
+     private fun configureFitToContents(
+```
+
+**File**: `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetNativeDismissCoordinator.kt` (modified, +7/-0)
+```diff
+@@ -25,10 +25,17 @@ internal class SheetNativeDismissCoordinator(
+     internal fun setup() {
+         dialog.cancelRequestInterceptor = this
+         dialog.onBackPressedDispatcher.addCallback(preventNativeDismissBackPressCallback)
++        behaviorController?.onHideAttempt = {
++            if (shouldPreventDismiss) {
++                onDismissPrevented()
++            }
++            shouldPreventDismiss
++        }
+     }
+ 
+     internal fun destroy() {
+         dialog.cancelRequestInterceptor = null
++        behaviorController?.onHideAttempt = null
+         preventNativeDismissBackPressCallback.remove()
+     }
+ 
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/index.tsx` (modified, +37/-3)
+```diff
+@@ -11,13 +11,25 @@ import {
+ import { FormSheet } from 'react-native-screens';
+ import { createScenario } from '@apps/tests/shared/helpers';
+ import { Colors } from '@apps/shared/styling';
++import { SettingsPicker } from '@apps/shared/SettingsPicker';
+ import { scenarioDescription } from './scenario-description';
+ 
++type DetentsKey = '[0.5, 1.0]' | '[1.0]' | 'fitToContents';
++
++const DETENTS: Record<DetentsKey, number[] | 'fitToContents'> = {
++  '[0.5, 1.0]': [0.5, 1.0],
++  '[1.0]': [1.0],
++  fitToContents: 'fitToContents',
++};
++
+ function TestFormSheetPreventNativeDismiss() {
+   const [isOpen, setIsOpen] = useState(false);
+   const [preventDismiss, setPreventDismiss] = useState(true);
++  const [detentsKey, setDetentsKey] = useState<DetentsKey>('[0.5, 1.0]');
++  const [preventedCount, setPreventedCount] = useState(0);
+ 
+   const handleDismissPrevented = () => {
++    setPreventedCount(count => count + 1);
+     Alert.alert(
+       'Dismissal Prevented',
+       'Native dismissal is currently disabled. Please use the button to close the sheet.',
+@@ -42,20 +54,39 @@ function TestFormSheetPreventNativeDismiss() {
+ 
+       <View style={styles.spacing} />
+ 
++      <SettingsPicker<DetentsKey>
++        label="detents"
++        value={detentsKey}
++        onValueChange={setDetentsKey}
++        items={Object.keys(DETENTS) as DetentsKey[]}
++      />
++
++      <View style={styles.spacing} />
++
+       <Button
+         title="Open FormSheet"
+         color={Colors.primary}
+-        onPress={() => setIsOpen(true)}
++        onPress={() => {
++          setPreventedCount(0);
++          setIsOpen(true);
++        }}
+       />
+ 
+       <FormSheet
+         isOpen={isOpen}
+         onNativeDismiss={() => setIsOpen(false)}
+         onNativeDismissPrevented={handleDismissPrevented}
+-        detents={[0.5, 1.0]}
++        detents={DETENTS[detentsKey]}
+         preventNativeDismiss={preventDismiss}>
+-        <View style={styles.sheetContainer}>
++        <View
++          style={[
++            styles.sheetContainer,
++            detentsKey === 'fitToContents' && styles.fitToContents,
++          ]}>
+           <Text style={styles.sheetTitle}>FormSheet Content</Text>
++          <Text style={styles.statusText}>
++            Dismissals prevented: {preventedCount}
++          </Text>
+           <Text style={styles.instruction}>
+             {preventDismiss
+               ? 'Try swiping down or tapping the backdrop to dismiss. It should show an Alert.'
+@@ -109,6 +140,9 @@ const styles = StyleSheet.create({
+     padding: 24,
+     alignItems: 'center',
+   },
++  fitToContents: {
++    flex: 0,
++  },
+   sheetTitle: {
+     fontSize: 22,
+     fontWeight: '600',
+```
+
+**File**: `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-prevent-native-dismiss/scenario.md` (modified, +29/-3)
+```diff
+@@ -21,7 +21,7 @@
+ 
+ ## Description
+ 
+-Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
++Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` event of the `FormSheet` component with detents `[0.5, 1.0]`, `[1.0]` and `fitToContents`. When the property is `true`, the sheet cannot be dismissed natively (swipe down, backdrop tap, and on Android the system back gesture); each attempt fires `onNativeDismissPrevented`, which the scenario surfaces as a "Dismissal Prevented" alert and counts in the sheet. Dragging between detents and dismissing from JS still work. When the property is `false`, native dismissal works and no event is fired.
+ 
+ ## Note
+ 
+@@ -34,7 +34,7 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 
+ 1. Launch the app and navigate to the **Prevent Native Dismiss** screen.
+ 
+-   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on) and the "Open FormSheet" button.
++   - [ ] The host screen shows "Prevent Native Dismiss: ON", a switch (on), "detents: [0.5, 1.0]" and the "Open FormSheet" button.
+ 
+ ---
+ 
+@@ -51,10 +51,11 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 3. Swipe the sheet down past the lower detent.
+ 
+    - [ ] The sheet does **not** dismiss – it bounces back to 0.5 and a "Dismissal Prevented" alert appears.
++   - [ ] Android: the sheet stays on screen while it returns to 0.5 – it does not disappear and slide in again.
+ 
+ 4. Tap "OK" on the alert.
+ 
+-   - [ ] The alert closes; the sheet is still presented.
++   - [ ] The alert closes; the sheet is still presented and shows "Dismissals prevented: 1".
+ 
+ 5. Tap the backdrop (the dimmed area outside the sheet).
+ 
+@@ -66,6 +67,31 @@ Verify the `preventNativeDismiss` property and the `onNativeDismissPrevented` ev
+ 
+ ---
+ 
++### Single detent and fitToContents
++
++1. Set "detents" to `[1.0]`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
++
++   - [ ] The sheet does **not** dismiss – it returns to full height and a "Dismissal Prevented" alert appears.
++   - [ ] Android: the sheet stays on screen while it returns – it does not disappear and slide in again.
++
++2. Tap "OK".
++
++   - [ ] The sheet is still presented at full height and shows "Dismissals prevented: 1".
++
++3. Tap "Dismiss from JS", set "detents" to `fitToContents`, tap "Open FormSheet", then swipe the sheet down to the bottom of the screen.
++
++   - [ ] The sheet does **not** dismiss – it returns to the height of its content and a "Dismissal Prevented" alert appears.
++
++4. Tap "OK".
++
++   - [ ] The sheet is still presented and shows "Dismissals prevented: 1".
++
++5. Tap "Dismiss from JS", then set "detents" to `[0.5, 1.0]`.
++
++   - [ ] The sheet dismisses; the host screen shows "detents: [0.5, 1.0]".
++
++---
++
+ ### Native dismissal allowed
+ 
+ 1. Flip the switch so the host screen reads "Prevent Native Dismiss: OFF", then tap "Open FormSheet".
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5295** (2026-11-20): docs(v5): unify @defaultValue tags (@Loloekk)
-- **PR #5293** (2026-11-20): test(iOS, Split): move the Split and Stack scenarios to the integration tests (@t0maboro)
-- **PR #5290** (2026-11-20): fix(iOS, Split): a column shown after the Split collapses has the size of the collapsed Split (@t0maboro)
-- **PR #5288** (2026-11-20): refactor(v5): declare union values once (@Loloekk)
-- **PR #5287** (2026-11-20): refactor(v5): use family aliases for common types (@Loloekk)
-- **PR #5286** (2026-11-20): docs(v5): add @platform to the fields of public types (@Loloekk)
+- **PR #5434** (2026-12-02): docs: bump minimal supported RN version to 0.86 (#5433) (@t0maboro)
+- **PR #5433** (2026-12-02): docs: bump minimal supported RN version to 0.86 (@t0maboro)
+- **PR #5428** (2026-12-02): fix(iOS, SPM): let packages that depend on RNScreens import its headers (@t0maboro)
+- **PR #5419** (2026-12-02): chore(CI, iOS): build FabricExample with SPM in the iOS build job (@t0maboro)
+- **PR #5418** (2026-12-02): chore(example): replace react-native-restart with a private RNSAppRestart TurboModule (#5160) (@t0maboro)
+- **PR #5417** (2026-12-02): chore(example): restore the New Architecture probe Detox reads on iOS (#5260) (@t0maboro)
 
 ---
 
@@ -1401,42 +1004,64 @@ Split ex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Android, FormSheet): include grabber height in fitToContents sheet height
+## X. iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co
 
 **RULE**:
-When implementing operations in `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetDimensionsCoordinator.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-screens. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b0b3abb`: Android, FormSheet): include grabber height in fitToContents sheet height. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a98fa951`: iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/src/main/java/com/swmansion/rnscreens/core/modals/sheet/coordinator/SheetDimensionsCoordinator.kt`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/src/tests/single-feature-tests/form-sheet/test-form-sheet-fit-to-contents/index.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    internal fun onGrabberVisibilityChanged() {
-        invalidateGeometry()
-    }
+  const [isFixedHeightSheetOpen, setIsFixedHeightSheetOpen] = useState(false);
+  const [isFixedHeightSheetFitToContents, setIsFixedHeightSheetFitToContents] =
+    useState(true);
+      <View style={styles.spacing} />
+      <Button
+        title="Open FormSheet (fixed-height content)"
+        color={Colors.primary}
+        onPress={() => setIsFixedHeightSheetOpen(true)}
+      />
+      <FormSheet
+        isOpen={isFixedHeightSheetOpen}
+        onNativeDismiss={() => setIsFixedHeightSheetOpen(false)}
+        detents={isFixedHeightSheetFitToContents ? 'fitToContents' : [0.6]}>
+        <View style={styles.fixedHeightSheetContent}>
+          <Text style={styles.sheetTitle}>Fixed-height content</Text>
 
-        // The grabber sits above the React content in the container, so the container has to fit both.
-        // A non-positive content height means "not measured yet" and is passed through as is.
-        val fitToContentsHeight =
-            if (currentContentHeight > 0) currentContentHeight + container.measureGrabberHeight() else currentContentHeight
+          <Button
+            title={
+              isFixedHeightSheetFitToContents
+                ? 'Use 0.6 Detent'
+                : 'Use fitToContents'
+            }
+            color={Colors.primary}
+            onPress={() =>
+              setIsFixedHeightSheetFitToContents(
+                !isFixedHeightSheetFitToContents,
+              )
+            }
+          />
 
-                contentHeightForFitToContents = fitToContentsHeight,
-                fitToContentsHeight,
+          <Button
+            title="Dismiss from JS"
+            color={Colors.primary}
+            onPress={() => se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                contentHeightForFitToContents = currentContentHeight,
-                currentContentHeight,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b0b3abb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a98fa951` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

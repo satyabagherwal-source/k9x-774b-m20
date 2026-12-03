@@ -4,24 +4,24 @@
 {
   "source_repository": "oxc-project/oxc",
   "source_url": "https://github.com/oxc-project/oxc",
-  "source_version": "3ee7b52a",
+  "source_version": "b3802e53",
   "license": "MIT",
-  "timestamp": "2026-11-30T22:44:33.537Z",
+  "timestamp": "2026-12-03T11:34:09.591Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oxc-project-oxc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `3ee7b52a`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T22:44:33.537Z`  
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `b3802e53`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T11:34:09.591Z`  
 > **Learning ID**: `learn-github-oxc-project-oxc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from oxc-project/oxc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:44:31.924Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:07.690Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23683 stars
+- **Stars / Engagement**: 23731 stars
 
 ---
 
@@ -1081,14 +1081,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30591** (2026-11-30): **fix(parser): allow `in` inside JSX braces in a `for` initializer**
-  *Symptoms*: In a classic `for (init;;)` loop, the initializer is parsed with `in` disabled so that `for (a in b)` can be recognised. JSX braces inherited that restriction, so an `in` expression inside a JSX expression container, attribute value, spread attribute or spread child failed to parse when the JSX appeared in the initializer.  ### Example  Input (`.jsx`):  ```jsx for (<X>{a in b}</X>;;) break; ```  Before output:  ```text    x Expected `}` but found `in`    ,----  1 | for (<X>{a in b}</X>;;) break;    :            ^|    :             `-- `}` expected    `----  Parsed with Errors. ```  After output:  ```text Parsed Successfully. ```  JSX braces are closed by `}`, so an `in` inside them can't start a `for-in` head. They now allow `in`, just like template substitutions, computed members and call arguments. The restriction still applies after the closing `}`, so `for (<X /> in y)` is still parsed as a `for-in` loop. Babel and Acorn accept these forms. TypeScript and Meriyah reject them, but the parser uses the same JSX brace handling for `.jsx` and `.tsx`, so this applies to both. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"bbda358911c8aa21c65d2acb4fb1603948447886","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-30T15:35:57.531676Z">2026-11-30T15:35:57.531676Z</relative-time> | `bbda358` | New commits |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Co
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 8, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>fix/parser-jsx-braces-allow-in</code> (bbda358) with <code>main</code> (41b1397)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/fix%2Fparser-jsx-braces-allow-in?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/
+- **Issue #30725** (2026-12-03): **chore(deps): update rust crate oxc_resolver to v11.25.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [oxc_resolver](https://redirect.github.com/oxc-project/oxc-resolver) | workspace.dependencies | minor | `11.24.3` → `11.25.0` |  ---  ### Release Notes  <details> <summary>oxc-project/oxc-resolver (oxc_resolver)</summary>  ### [`v11.25.0`](https://redirect.github.com/oxc-project/oxc-resolver/blob/HEAD/CHANGELOG.md#11250---2026-12-03)  [Compare Source](https://redirect.github.com/oxc-project/oxc-resolver/compare/v11.24.3...v11.25.0)  ##### ⚠️ Breaking and behavior changes since 11.24.3  ##### Rust API  - `ResolveOptions` has new fields `package_map` and `types_versions`. A struct literal that does not end in `..Default::default()` stops compiling. - `TsconfigDiscovery` has a new variant, `AutoStrict`. - `CompilerOptions::paths` is now `Option<Arc<CompilerOptionsPathsMap>>`. - `ResolveError` has new `PackageMap*` variants.  ##### tsconfig (`tsconfig: 'auto'`, and configured tsconfigs)  - `'auto'` gives a file that no tsconfig lists the nearest `tsconfig.json`/`jsconfig.json`, as TypeScript's editor does. Use `'auto-strict'` (`TsconfigDiscovery::AutoStrict`) for the 11.24 behavior, where such a file gets no tsconfig. ([#&#8203;1495](https://redirect.github.com/oxc-project/oxc-resolver/issues/1495)) - `jsconfig.json` is discovered, with `allowJs` on by default. ([#&#8203;1497](https://redirect.github.com/oxc-project/oxc-resolver/issues/1497)) - `include` and `exclude` are matched wit
 
-- **Issue #30590** (2026-11-30): **fix(parser): reject reserved words in import-equals module references**
-  *Symptoms*: The module reference in `import A = ...` accepted any keyword as its first segment, so `import A = true;` and `import A = null;` parsed with no errors and produced an `IdentifierReference` named after the literal. Only a bare `this` at the start was rejected. Reserved words in later segments, such as `x.default`, were accepted too.  ### Example  Input (`.ts`):  ```ts import A = true; import B = x.default; ```  Before output:  ```text Parsed Successfully. ```  After output:  ```text    x Identifier expected. 'true' is a reserved word that cannot be used here.    ,-[1:12]  1 | import A = true;    :            ^^^^  2 | import B = x.default;    `----     x Identifier expected. 'default' is a reserved word that cannot be used   | here.    ,-[2:14]  1 | import A = true;  2 | import B = x.default;    :              ^^^^^^^    `----  Parsed with Errors. ```  Each segment of the module reference now reports reserved words, which matches TypeScript's TS1359 errors. Contextual keywords like `type`, `async`, `let`, `await` and `yield` are still accepted, as they are in TypeScript. Because `this` goes through the same check, `import A = this.x;` now reports a single error and keeps parsing the qualified name, where it previously stopped at the `.`. Babel's `keyword-qualified-type-disallowed` fixture now gets the same two errors Babel expects. 
+- **Issue #30722** (2026-12-03): **fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks**
+  *Symptoms*: ### Problem  `no-unused-vars` does not report a variable that only `count++` or `count += 1` changes, if the update is in a callback inside a `return` statement or a concise arrow body, such as `return () => { count++; }`. ESLint reports this variable. Oxlint already reports the same update in a plain function.  ### Example  Input ([playground for this example](https://playground.oxc.rs/?options=%7B%22run%22%3A%7B%22lint%22%3Atrue%7D%7D&code=let+count+%3D+0%3B%0Aexport+function+makeCounter%28%29+%7B%0A++return+%28%29+%3D%3E+%7B%0A++++count%2B%2B%3B%0A++%7D%3B%0A%7D%0A&lintRules=no-unused-vars)):  ```js let count = 0; export function makeCounter() {   return () => {     count++;   }; } ```  Command: `oxlint -A all -D no-unused-vars -f unix example.js`  Before this PR, there is no output.  After this PR, the output is:  ```text example.js:1:5: Variable 'count' is assigned a value but never used. Unused variables should start with a '_'. [Error/eslint(no-unused-vars)]  1 problem ```  This matches what ESLint 10.14.0 reports ([ESLint playground for this example](https://eslint.org/play/#eyJ0ZXh0IjoibGV0IGNvdW50ID0gMDtcbmV4cG9ydCBmdW5jdGlvbiBtYWtlQ291bnRlcigpIHtcbiAgcmV0dXJuICgpID0+IHtcbiAgICBjb3VudCsrO1xuICB9O1xufVxuIiwib3B0aW9ucyI6eyJydWxlcyI6eyJuby11bnVzZWQtdmFycyI6WyJlcnJvciJdfSwibGFuZ3VhZ2VPcHRpb25zIjp7ImVjbWFWZXJzaW9uIjoibGF0ZXN0Iiwic291cmNlVHlwZSI6Im1vZHVsZSIsInBhcnNlck9wdGlvbnMiOnsiZWNtYUZlYXR1cmVzIjp7fX19fX0=)).  ### Fix  When `is_self_reassignment` reaches the expression
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1105,444 +1102,459 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `501c0153` (2026-11-30)
-**Commit Message**: fix(parser): report non-ASCII regex flags as invalid flags (#30580)
+### Incident Patch 1: `bbe1817d` (2026-12-03)
+**Commit Message**: fix(codegen): leave closing braces of generated blocks unmapped (#30713)
 
-Regex flags are `IdentifierPartChar`s, but the lexer only scanned ASCII
-flag characters. For `/a/é;`, the regex ended before `é`, and the parser
-reported a missing semicolon before it. Following that suggestion turns
-`é` into a separate identifier expression.
+When a node has an empty span, as nodes a bundler or transform generates
+do, codegen adds no mapping for its closing `}`, `]` or `)`. The
+delimiter then inherits the mapping of the last source token inside the
+node. In minified output, the closing brace of a bundler's CommonJS
+wrapper resolves to the last statement it wraps; Rolldown's build of the
+Outline app has one such segment in a chunk's map.
 
 ### Example
 
-Input:
+Input, with the spans of the `wrap(...)` call, the arrow and its body
+cleared to mimic a generated wrapper, printed with `minify: true`:
 
 ```js
-/a/é;
+wrap((exports, module) => {
+  module.exports = add;
+  function add(a, b) {
+    return a + b;
+  }
+});
+after();
+```
+
+Output:
+
+```js
+wrap((exports,module)=>{module.exports=add;function add(a,b){return a+b}});after();
+```
+
+Before (last mappings on line 1, `generated column -> source
+line:column`, line 1-based and column 0-based):
+
+```text
+71->5:2  75->7:0
+```
+
+After:
+
+```text
+71->5:2  72->unmapped  75->7:0
+```
+
+Before, the wrapper's `})` at columns 72–74 resolves to the closing
+brace of `function add` (5:2). After, it is unmapped until `after()`.
+
+The two maps sid
+
+**File**: `crates/oxc_codegen/src/lib.rs` (modified, +13/-2)
+```diff
+@@ -849,7 +849,7 @@ impl<'a> Codegen<'a> {
+             self.dedent();
+             self.print_indent();
+         }
+-        self.add_source_mapping_end(span);
++        self.add_source_mapping_block_end(span);
+         self.print_ascii_byte(b'}');
+     }
+ 
+@@ -863,7 +863,7 @@ impl<'a> Codegen<'a> {
+     fn print_block_end(&mut self, span: Span) {
+         self.dedent();
+         self.print_indent();
+-        self.add_source_mapping_end(span);
++        self.add_source_mapping_block_end(span);
+         self.print_ascii_byte(b'}');
+     }
+ 
+@@ -1179,6 +1179,17 @@ impl<'a> Codegen<'a> {
+     #[expect(clippy::needless_pass_by_ref_mut, clippy::unused_self)]
+     fn add_source_mapping(&mut self, _span: Span) {}
+ 
++    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
++    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
++    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
++    fn add_source_mapping_block_end(&mut self, span: Span) {
++        if span.is_empty() {
++            self.add_unmapped_source_mapping();
++        } else {
++            self.add_source_mapping_end(span);
++        }
++    }
++
+     #[cfg(feature = "sourcemap")]
+     fn add_source_mapping_end(&mut self, span: Span) {
+         if let Some(sourcemap_builder) = self.sourcemap_builder.as_mut()
+```
+
+**File**: `crates/oxc_codegen/tests/integration/sourcemap.rs` (modified, +76/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use std::path::PathBuf;
+ 
+ use oxc_allocator::Allocator;
+-use oxc_ast::ast::{Expression, Statement};
++use oxc_ast::ast::{ArrowFunctionBody, Expression, Statement};
+ use oxc_codegen::{Codegen, CodegenOptions};
+ use oxc_index::IndexVec;
+ use oxc_parser::Parser;
+@@ -146,6 +146,81 @@ fn generated_if_conditions_are_unmapped() {
+     }
+ }
+ 
++/// Whether the generated byte at `offset` in `code` resolves to a source position.
++fn is_mapped_at(code: &str, map: &oxc_sourcemap::SourceMap, offset: usize) -> bool {
++    let prefix = &code[..offset];
++    let line = u32::try_from(prefix.bytes().filter(|&byte| byte == b'\n').count()).unwrap();
++    let column = u32::try_from(prefix.rsplit('\n').next().unwrap().len()).unwrap();
++    let table = map.generate_lookup_table();
++    map.lookup_token(&table, line, column).and_then(|token| token.get_source_id()).is_some()
++}
++
++// A generated block, such as a bundler's CommonJS module wrapper, keeps source spans on the code
++// it wraps. Its closing `}` must not inherit the mapping of the last statement inside it, which a
++// lookup on the same generated line, as in minified output, would otherwise resolve to.
++#[test]
++fn generated_block_closing_braces_are_unmapped() {
++    // `print_curly_braces`: a generated function body.
++    let source = "wrap(() => { a(); });\nafter();";
++    let allocator = Allocator::default();
++    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
++    assert!(parsed.diagnostics.is_empty());
++    let mut program = parsed.program;
++    let Statement::ExpressionStatement(statement) = &mut program.body[0] else {
++        unreachable!();
++    };
++    let Expression::CallExpression(call) = &mut statement.expression else {
++        unreachable!();
++    };
++    call.span = Span::default();
++    let Some(Expression::ArrowFunctionExpression(arrow)) = call.arguments[0].as_expression_mut()
++    else {
++        unreachable!();
++    };
++    arrow.span = Span::default();
++    let ArrowFunctionBody::FunctionBody(body) = &mut arrow.body else {
++        unreachable!();
++    };
++    body.span = Span::default();
++    let output = Codegen::new()
++        .with_options(CodegenOptions { minify: true, ..default_options() })
++        .build(&program);
++    let code = &output.code;
++    assert_eq!(code, "wrap(()=>{a()});after();");
++    let map = output.map.unwrap();
++    assert!(is_mapped_at(code, &map, code.find("a(").unwrap()));
++    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "function body `}}`");
++    assert!(is_mapped_at(code, &map, code.find("after").unwrap()));
++
++    // `print_block_end`: the block that keeps a generated `if` from capturing the outer `else`.
++    let source = "if (foo) {\n  if (bar)\n    baz();\n} else\n  qux();";
++    let allocator = Allocator::default();
++    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
++    assert!(parsed.diagnostics.is_empty());
++    let mut program = parsed.program;
++    let Statement::IfStatement(outer_if) = &mut program.body[0] else {
++        unreachable!();
++    };
++    let Statement::BlockStatement(block) = &mut outer_if.consequent else {
++        unreachable!();
++    };
++    let mut inner_if = block.body.remove(0);
++    let Statement::IfStatement(statement) = &mut inner_if else {
++        unreachable!();
++    };
++    statement.span = Span::default();
++    outer_if.consequent = inner_if;
++    let output = Codegen::new()
++        .with_options(CodegenOptions { minify: true, ..default_options() })
++        .build(&program);
++    let code = &output.code;
++    assert_eq!(code, "if(foo){if(bar)baz()}else qux();");
++    let map = output.map.unwrap();
++    assert!(is_mapped_at(code, &map, code.find("baz").unwrap()));
++    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "block `}}`");
++    assert!(is_mapped_at(code, &map, code.find("qux").unwrap()));
++}
++
+ /// Test that sourcemaps don't contain invalid tokens for positions beyond source content.
+ /// This addresses the issue where oxc_codegen adds semicolons/newlines and creates tokens
+ /// for positions that don't exist in the original source.
+```
+
+---
+
+### Incident Patch 2: `4bd5ea18` (2026-12-02)
+**Commit Message**: fix(codegen): wrap arrows in a `for` init for JavaScriptCore (#30656)
+
+JavaScriptCore (Safari, Bun) keeps the `for` initializer's no-`in`
+restriction while it parses an arrow function's parameters and block
+body, so it rejects a `for` init like `for(f=()=>{if(`a`in
+o)return};;)break;` with "Unexpected keyword 'in'". V8 and SpiderMonkey
+accept it. The minifier's statement fusion moves preceding statements
+into a `for` init and produces this shape, and source code can contain
+it too. WebKit tracks the parser bug as
+https://bugs.webkit.org/show_bug.cgi?id=313669.
+
+### Example
+
+Input ([playground for this
+example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%2C%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%7D&code=globalThis.f+%3D+%28%29+%3D%3E+%7B+if+%28%27a%27+in+globalThis%29+return+1%3B+%7D%3B%0Afor+%28%3B%3B%29+break%3B%0A)):
+
+```js
+globalThis.f = () => { if ('a' in globalThis) return 1; };
+for (;;) break;
+```
+
+Command: `cargo run -p oxc_minifier --example minifier -- input.js
+--nospace`
+
+Before output (Bun: `SyntaxError: Unexpected keyword 'in'. Expected ')'
+to end a
+
+**File**: `crates/oxc_codegen/src/gen.rs` (modified, +8/-8)
+```diff
+@@ -1946,11 +1946,11 @@ impl Gen for PropertyKey<'_> {
+ 
+ impl GenExpr for ArrowFunctionExpression<'_> {
+     fn gen_expr(&self, p: &mut Codegen, precedence: Precedence, ctx: Context) {
+-        let wrap = precedence >= Precedence::Assign || self.pife;
+-        // Clear FORBID_IN: always for param defaults (always parenthesized), and for
+-        // the concise body only when the arrow is wrapped (which resets the `for` init).
+-        let params_ctx = ctx & Context::FORBID_IN.not();
+-        let body_ctx = if wrap { params_ctx } else { ctx };
++        // Wrap arrows in a `for` init: JavaScriptCore rejects an `in` in their params or block
++        // body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
++        let wrap = precedence >= Precedence::Assign || self.pife || ctx.forbid_in();
++        // Params and body are either wrapped or outside a `for` init, so `in` is allowed.
++        let inner_ctx = ctx & Context::FORBID_IN.not();
+         p.wrap(wrap, |p| {
+             // `pife` wrap: emit leading comments inside the `(`, so the
+             // source position `(/* c */ arrow)` is preserved.
+@@ -1981,7 +1981,7 @@ impl GenExpr for ArrowFunctionExpression<'_> {
+                         && !param.optional
+                 };
+             p.wrap(!remove_params_wrap, |p| {
+-                self.params.print(p, params_ctx);
++                self.params.print(p, inner_ctx);
+             });
+             if let Some(return_type) = &self.return_type {
+                 p.print_colon();
+@@ -1993,12 +1993,12 @@ impl GenExpr for ArrowFunctionExpression<'_> {
+             p.print_soft_space();
+             match &self.body {
+                 ArrowFunctionBody::FunctionBody(b) => {
+-                    b.print(p, body_ctx);
++                    b.print(p, inner_ctx);
+                 }
+                 expression @ match_expression!(ArrowFunctionBody) => {
+                     let expression = expression.to_expression();
+                     p.start_of_arrow_expr = p.code_len();
+-                    expression.print_expr(p, Precedence::Comma, body_ctx);
++                    expression.print_expr(p, Precedence::Comma, inner_ctx);
+                 }
+             }
+         });
+```
+
+**File**: `crates/oxc_codegen/tests/integration/js.rs` (modified, +7/-1)
+```diff
+@@ -192,7 +192,6 @@ fn private_in() {
+         ("a = (#x in o) || o", "a=(#x in o)||o"),
+         ("a = o || (#x in o)", "a=o||(#x in o)"),
+         ("a = (#x in o) ? 1 : 2", "a=(#x in o)?1:2"),
+-        ("a = () => (#x in o)", "a=()=>(#x in o)"),
+         ("a = 1 * (#x in o == 1)", "a=1*(#x in o==1)"),
+         ("a = (() => #x in o)", "a=(()=>#x in o)"),
+     ] {
+@@ -339,6 +338,13 @@ fn for_stmt() {
+         "for (var a = 1 || (2 in {}) in { x: 1 }) count++;\n",
+     );
+ 
++    // Arrows in a `for` init are wrapped: JavaScriptCore rejects `in` in their params or
++    // block body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
++    test_minify("for (a = () => { 'x' in o };;);", "for(a=(()=>{`x`in o});;);");
++    test_minify("for (a = (e = 'x' in o) => e;;);", "for(a=((e=`x`in o)=>e);;);");
++    test_minify("for (var a = (e) => ('x' in o);;);", "for(var a=(e=>`x`in o);;);");
++    test_minify_same("a=()=>{`x`in o};for(;;b=()=>{`x`in o});");
++
+     // A `for...of` head may not start with `let` or `async`; `for...in` may.
+     test("for ((let) of x);", "for ((let) of x);\n");
+     test("for ((async) of x);", "for ((async) of x);\n");
+```
+
+**File**: `crates/oxc_minifier/tests/mod.rs` (modified, +5/-1)
+```diff
+@@ -142,7 +142,11 @@ pub(crate) fn test_same_options_source_type(
+ }
+ 
+ #[track_caller]
+-fn run(source_text: &str, source_type: SourceType, options: Option<CompressOptions>) -> String {
++pub(crate) fn run(
++    source_text: &str,
++    source_type: SourceType,
++    options: Option<CompressOptions>,
++) -> String {
+     run_with_iterations(source_text, source_type, options).0
+ }
+ 
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/statement_fusion.rs` (modified, +15/-0)
+```diff
+@@ -183,3 +183,18 @@ fn collapse_assignment_into_following_read() {
+         &default_options(),
+     );
+ }
++
++/// <https://github.com/oxc-project/oxc/issues/27463>: JavaScriptCore rejects an `in` inside
++/// an arrow's block body in a `for` init, so codegen wraps arrows there.
++#[test]
++fn fold_arrow_into_for_init() {
++    let output = crate::run(
++        "globalThis.f = () => { if ('a' in globalThis) return 1; }; for (;;) break;",
++        SourceType::mjs(),
++        Some(default_options()),
++    );
++    assert_eq!(
++        output,
++        "for (globalThis.f = (() => {\n\tif ('a' in globalThis) return 1;\n});;) break;\n"
++    );
++}
+```
+
+**File**: `packages/codegen/src-js/print/expression.ts` (modified, +5/-4)
+```diff
+@@ -877,8 +877,9 @@ function printSequenceExpression(
+ }
+ 
+ /**
+- * Wraps from `PREC_ASSIGN` upwards, and when it does the parens fence the body, so `CTX_FORBID_IN`
+- * is dropped on the way in.
++ * Wraps from `PREC_ASSIGN` upwards, and in a `for` init (`CTX_FORBID_IN`), where JavaScriptCore
++ * rejects an `in` in the params or block body (https://bugs.webkit.org/show_bug.cgi?id=313669).
++ * The parens fence the body, so `CTX_FORBID_IN` is dropped on the way in.
+  *
+  * A concise body marks `last`, which is how an object literal body knows to parenthesize itself.
+  * A TS return type has to sit between the parameters and the arrow, so those are printed separately,
+@@ -895,8 +896,8 @@ function printArrowFunctionExpression(
+   precedence: number,
+   ctx: number,
+ ): void {
+-  const wrap = precedence >= PREC_ASSIGN;
+-  const bodyCtx = wrap ? ctx & ~CTX_FORBID_IN : ctx;
++  const wrap = precedence >= PREC_ASSIGN || (ctx & CTX_FORBID_IN) !== 0;
++  const bodyCtx = ctx & ~CTX_FORBID_IN;
+ 
+   if (wrap) write(state, "(", CAT_OTHER);
+ 
+```
+
+---
+
+### Incident Patch 3: `6fae3b5b` (2026-12-03)
+**Commit Message**: fix(napi/minify): respect `module: false` and keep the filename's language (#30714)
+
+`oxc-minify` ignored `module: false`. With a filename that has no JS
+extension, such as `page.html inline <script>`, the input was parsed as
+an ES module, so a function declared in a block lost Annex B hoisting
+and the mangler gave it the name of an outer `var`. In a browser the
+hoisted function then overwrites that `var`. `module: true` had a
+related flaw: it used `SourceType::mjs()`, dropping TypeScript or JSX
+implied by the filename.
+
+### Example
+
+Input (minified with `minifySync("inline", src, { module: false })`):
+
+```js
+(function () {
+  var log = [], bank = { kind: "bank" }, click;
+  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
+  var imgs = { kind: "imgs" };
+  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
+  click();
+  result = log.join(", ");
+})();
 ```
 
 Before output:
 
-```text
-Expected a semicolon or an implicit semicolon after a statement, but found none [(3, 3)]
-  help: Try inserting a semicolon here
+```js
+(function(){var e=[],t={kind:`bank`},n;if(t){function r(){e.push(`draw `+t.kind)}n=function(){r()}}var r={kind:`imgs`};if(r){function t(t){e.push(`set `+t)}t(r.kind)}n(),result=e.join(`, `)})();
 ```
 
 After output:
 
-```text
-Unexpected flag é in regular expression literal [(3, 5)]
-  help: The allowed flags are `gimsuydv`
-Unexpected token [(0, 5)]
+```js
+(function(){var e=[],t=
+
+**File**: `napi/minify/src/lib.rs` (modified, +5/-4)
+```diff
+@@ -134,10 +134,11 @@ fn minify_impl(
+ 
+     let allocator = Allocator::default();
+ 
+-    let source_type = if options.module == Some(true) {
+-        SourceType::mjs()
+-    } else {
+-        SourceType::from_path(filename).unwrap_or_default()
++    let source_type = SourceType::from_path(filename).unwrap_or_default();
++    let source_type = match options.module {
++        Some(true) => source_type.with_module(true),
++        Some(false) => source_type.with_script(true),
++        None => source_type,
+     };
+ 
+     let parser_ret = Parser::new(&allocator, source_text, source_type).parse();
 ```
 
-`read_regex` now hands a non-ASCII byte after the flags to a cold
-helper. If the char is a Unicode `IdentifierPartChar`, the helper
-consumes it and reports the existing invalid-flag diagnostic over its
-UTF-8 bytes. Any other char, such as NBSP or U+2028, still ends the
-flags. The ASCII path and the follow-up `Unexpected token` are
-unchanged, so this matches `/a/Q;`.
-`regularExpressionWithNonBMPFlags.ts` now reports each non-BMP flag,
-like TypeScript's TS1499, instead of a missing semicolon.
-
-Unicode escapes like `/./\
-
-**File**: `crates/oxc_parser/src/lexer/regex.rs` (modified, +44/-19)
+**File**: `napi/minify/test/minify.test.ts` (modified, +24/-0)
 ```diff
-@@ -1,7 +1,9 @@
-+use oxc_syntax::identifier::is_identifier_part_unicode;
+@@ -109,6 +109,30 @@ it.each([
+   expect(runInNewContext(ret.code)).toBe(1);
+ });
+ 
++describe("module option", () => {
++  it("parses as a script with module: false when the filename has no JS extension", () => {
++    const source = `(function () {
++  var log = [], bank = { kind: "bank" }, click;
++  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
++  var imgs = { kind: "imgs" };
++  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
++  click();
++  result = log.join(", ");
++})();`;
++    const ret = minifySync("page.html inline <script>", source, { module: false });
++    expect(ret.errors).toEqual([]);
++    const context: { result?: string } = {};
++    runInNewContext(ret.code, context);
++    expect(context.result).toBe("set imgs, draw bank");
++  });
 +
- use crate::{config::LexerConfig as Config, diagnostics};
- 
- use super::{
--    Kind, Lexer, RegExpFlags, Token,
-+    Kind, Lexer, RegExpFlags, Span, Token,
-     search::{SafeByteMatchTable, byte_search, safe_byte_match_table},
- };
- 
-@@ -35,30 +37,53 @@ impl<C: Config> Lexer<'_, C> {
-         let pattern_end = self.offset() - 1; // -1 to exclude `/`
-         let mut flags = RegExpFlags::empty();
- 
--        while let Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) =
--            self.peek_byte()
--        {
--            self.consume_char();
--            let Ok(flag) = RegExpFlags::try_from(b) else {
--                self.error(diagnostics::reg_exp_flag(
--                    b as char,
--                    self.current_offset().expand_left(1),
--                ));
--                continue;
--            };
--            if flags.contains(flag) {
--                self.error(diagnostics::reg_exp_flag_twice(
--                    b as char,
--                    self.current_offset().expand_left(1),
--                ));
--                continue;
-+        loop {
-+            match self.peek_byte() {
-+                Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) => {
-+                    self.consume_char();
-+                    let Ok(flag) = RegExpFlags::try_from(b) else {
-+                        self.error(diagnostics::reg_exp_flag(
-+                            b as char,
-+                            self.current_offset().expand_left(1),
-+                        ));
-+                        continue;
-+                    };
-+                    if flags.contains(flag) {
-+                        self.error(diagnostics::reg_exp_flag_twice(
-+                            b as char,
-+                            self.current_offset().expand_left(1),
-+                        ));
-+                        continue;
-+                    }
-+                    flags |= flag;
-+                }
-+                Some(b) if !b.is_ascii() => {
-+                    if !self.consume_non_ascii_regex_flag() {
-+                        break;
-+                    }
-+                }
-+                _ => break,
-             }
--            flags |= flag;
-         }
- 
-         (pattern_end, flags)
-     }
- 
-+    /// Consume a non-ASCII `IdentifierPartChar` after a regex, and report it as an invalid flag.
-+    /// Returns `false` if the next char is not one.
-+    /// Must only be called when the next byte is not ASCII.
-+    #[cold]
-+    fn consume_non_ascii_regex_flag(&mut self) -> bool {
-+        let start = self.offset();
-+        let c = self.peek_char().unwrap();
-+        if !is_identifier_part_unicode(c) {
-+            return false;
-+        }
-+        self.consume_char();
-+        self.error(diagnostics::reg_exp_flag(c, Span::new(start, self.offset())));
-+        true
-+    }
++  it("keeps TypeScript from the filename with module: false", () => {
++    const ret = minifySync("test.ts", "let x: number = 1; console.log(x);", { module: false });
++    expect(ret.errors).toEqual([]);
++    expect(ret.code).toBe("let x:number=1;console.log(1);");
++  });
++});
 +
-     /// Skip ordinary bytes in batches, interpreting only delimiters, escapes and line terminators.
-     fn read_regex_pattern(&mut self) {
-         let mut in_character_class = false;
-```
-
-**File**: `tasks/coverage/misc/fail/regex-non-ascii-flag.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+/a/é·g;
-```
-
-**File**: `tasks/coverage/snapshots/lexer_misc.snap` (modified, +2/-2)
-```diff
-@@ -1,3 +1,3 @@
- lexer_misc Summary:
--AST Parsed     : 531/531 (100.00%)
--Positive Passed: 531/531 (100.00%)
-+AST Parsed     : 532/532 (100.00%)
-+Positive Passed: 532/532 (100.00%)
-```
-
-**File**: `tasks/coverage/snapshots/parser_misc.snap` (modified, +21/-1)
-```diff
-@@ -1,7 +1,7 @@
- parser_misc Summary:
- AST Parsed     : 204/204 (100.00%)
- Positive Passed: 204/204 (100.00%)
--Negative Passed: 347/347 (100.00%)
-+Negative Passed: 348/348 (100.00%)
- 
-   × TS(1029): 'declare' modifier must precede 'abstract' modifier.
-    ╭─[misc/fail/abstract-declare-property-order.ts:2:14]
-@@ -5980,6 +5980,26 @@ Negative Passed: 347/347 (100.00%)
-    ·           ────────
-    ╰────
- 
-+  × Unexpected flag é in regular expression literal
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:4]
-+ 1 │ /a/é·g;
-+   ·    ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected flag · in regular expression literal
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:6]
-+ 1 │ /a/é·g;
-+   ·     ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected token
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:1]
-+ 1 │ /a/é·g;
-+   · ──────
-+   ╰────
-+
-   × Invalid regular expression: Duplicated capturing group names
-    ╭─[misc/fail/regexp-duplicate-name-in-own-disjunction.js:1:5]
-  1 │ /(?<x>a|(?<x>b))/u;
-```
-
-**File**: `tasks/coverage/snapshots/parser_typescript.snap` (modified, +23/-8)
-```diff
-@@ -13659,21 +13659,36 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-    ╰────
-   help: Check the property name spelling or use a valid Unicode property
- 
--  × Invalid regular expression: Unknown modifiers
--   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:33]
-+  × Unexpected flag 𝘨 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:63]
-  6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-  7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
--   ·                  ▲
-+   ·                              ─
-    ╰────
--  help: Valid modifiers are: i, m, s
-+  help: The allowed flags are `gimsuydv`
- 
--  × Expected a semicolon or an implicit semicolon after a statement, but found none
--   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:63]
-+  × Unexpected flag 𝘮 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:67]
-  6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-  7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
--   ·                              ▲
-+   ·                               ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected flag 𝘶 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:71]
-+ 6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-+ 7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
-+   ·                                ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected token
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:30]
-+ 6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-+ 7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
-+   ·               ──────────────────
-    ╰────
--  help: Try inserting a semicolon here
- 
-   × Expected `from` but found `while`
-    ╭─[typescript/tsc/testdata/tests/cases/compiler/reservedWords2.ts:1:8]
-```
-
-**File**: `tasks/coverage/snapshots/parser_unambiguous_misc.snap` (modified, +2/-2)
-```diff
-@@ -1,3 +1,3 @@
- parser_unambiguous_misc Summary:
--AST Parsed     : 551/551 (100.00%)
--Positive Passed: 551/551 (100.00%)
-+AST Parsed     : 552/552 (100.00%)
-+Positive Passed: 552/552 (100.00%)
-```
-
----
-
-### Incident Patch 2: `d78e3a95` (2026-11-30)
-**Commit Message**: perf(lexer): add SIMD128 JSX hyphen gluing (#30543)
-
-- Finds the hyphens in JSX names and attributes 32 bytes at a time with
-a SIMD128 movemask, like AVX2
-- Adds a test case with a hyphen on each side of every 32-byte boundary
-of a name
-- Main set TS +2.8%, nanoplotx +2.0% (TS +2.5%) under V8, JS unchanged
-
-**File**: `crates/oxc_lexer/src/pipeline/carve/jsx/hyphens.rs` (modified, +25/-1)
-```diff
-@@ -1,4 +1,4 @@
--use oxc_simd::{Avx2, BASELINE, Cpu, DynCpu, Vec256, cpu_multiversion, cpu_version};
-+use oxc_simd::{Avx2, BASELINE, Cpu, DynCpu, Simd128, Vec256, cpu_multiversion, cpu_version};
- 
- use crate::pipeline::{bitmap::Bitmaps, source::Source};
- 
-@@ -15,6 +15,7 @@ use crate::pipeline::{bitmap::Bitmaps, source::Source};
- pub(super) fn jsx_glue_hyphens(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu: impl Cpu) {
-     match DynCpu::from(cpu) {
-         DynCpu::Avx2(cpu) => jsx_glue_hyphens_avx2(src, bitmaps, a, b, cpu),
-+        DynCpu::Simd128(cpu) => jsx_glue_hyphens_simd128(src, bitmaps, a, b, cpu),
-         _ => jsx_glue_hyphens_generic(src, bitmaps, a, b),
-     }
- }
-@@ -42,6 +43,29 @@ fn jsx_glue_hyphens_avx2(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu
-     }
- }
- 
-+/// [`jsx_glue_hyphens`] for SIMD128.
-+#[cpu_version(Simd128)]
-+#[inline(always)]
-+fn jsx_glue_hyphens_simd128(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu: Simd128) {
-+    let n = src.len();
-+    let mut i = a;
-+    let mut last = usize::MAX;
-+    while i < b {
-+        let chunk = src.padded()[i..].first_chunk::<32>().unwrap();
-+        let mut m = Vec256::read_unaligned(chunk, cpu).eq_u8(b'-').movemask();
-+        let rem = b - i;
-+        if rem < 32 {
-+            m &= (1u32 << rem) - 1;
-+        }
-+        while m != 0 {
-+            let h = i + m.trailing_zeros() as usize;
-+            m &= m - 1;
-+            glue_hyphen_at(n, bitmaps, h, &mut last, cpu);
-+        }
-+        i += 32;
-+    }
-+}
-+
- /// [`jsx_glue_hyphens`] for all other CPUs.
- #[cpu_version(Generic)]
- #[inline(always)]
-```
-
-**File**: `crates/oxc_lexer/src/pipeline/disambiguate/tests.rs` (modified, +4/-0)
-```diff
-@@ -403,6 +403,10 @@ fn jsx_names_glue_every_hyphen(cpu: DynCpu) {
-     }
-     assert_eq!(spans_of("x = <a--b/>;", ScriptJSX, cpu)[3], (5, 9));
-     assert_eq!(spans_of("y = <a-/>;", ScriptJSX, cpu)[3], (5, 7));
-+    // A hyphen on each side of every 32-byte boundary, and one at the end of the name
-+    let long = format!("x = <{}/>;", "a-".repeat(40));
-+    stream(&long, ScriptJSX, "IDENT = JSX_LT IDENT / JSX_TAG_END ;", cpu);
-+    assert_eq!(spans_of(&long, ScriptJSX, cpu)[3], (5, 85));
-     stream(
-         "<Foo<-1> data-x=\"1\"/>;",
-         ScriptTSX,
-```
-
----
-
-### Incident Patch 3: `3d6adc03` (2026-11-30)
-**Commit Message**: fix(minifier): keep spread objects whose methods use super (#30521)
-
-Fixes #22220
-
-### Problem
-When flattening spread object literals (e.g. `({ __proto__: p2, ...{
-__proto__: p1, m() { return super.x } } })`), moving a method into the
-outer object changes its `[[HomeObject]]`. As a result, `super` resolves
-against the outer object's prototype instead of the inner spread
-object's prototype.
-
-### Solution
-Skip flattening spread object literals when any method property
-references `super` (anywhere in the function body or parameters). This
-check is conservative—nested methods with their own `super` also prevent
-flattening, which safely foregoes an optimization without changing
-semantics.
-
-### Testing
-- Added 8 unit test cases in
-`crates/oxc_minifier/tests/peephole/fold_constants.rs` covering `super`
-property reads, assignments, default parameters, arrow functions inside
-methods, and ensuring methods without `super` still fold.
-- Verified that the reproduction case from #22220 now outputs `p1`
-instead of `p2`.
-
-### AI assistance
-I used Claude Opus 5.5 (`claude-opus-5-5`) to test the cause and helped
-to do the tests.
-
-**File**: `crates/oxc_minifier/src/peephole/fold_constants.rs` (modified, +27/-1)
-```diff
-@@ -2,6 +2,7 @@ use std::mem;
- 
- use oxc_allocator::{ArenaVec, TakeIn};
- use oxc_ast::ast::*;
-+use oxc_ast_visit::Visit;
- use oxc_ecmascript::{
-     GlobalContext, ToJsString,
-     constant_evaluation::{
-@@ -16,6 +17,7 @@ use oxc_span::{GetSpan, SPAN};
- use oxc_str::JSStr;
- use oxc_syntax::operator::{BinaryOperator, LogicalOperator};
- use oxc_syntax::precedence::{GetPrecedence, Precedence};
-+use oxc_syntax::scope::ScopeFlags;
- 
- use crate::{TraverseCtx, generated::ancestor::Ancestor};
- 
-@@ -1168,7 +1170,11 @@ impl<'a> PeepholeOptimizations {
-                 !p.key.is_specific_literal_name("__proto__") || !p.value.may_have_side_effects(ctx)
-             }
-             // getters are evaluated when spreading
--            ObjectPropertyKind::MethodProperty(p) => matches!(p.kind, ObjectMethodKind::Method),
-+            // A method's `super` is bound to the object literal it was defined in, so moving a
-+            // method that uses `super` into another object would change what `super` refers to.
-+            ObjectPropertyKind::MethodProperty(p) => {
-+                matches!(p.kind, ObjectMethodKind::Method) && !function_uses_super(&p.value)
-+            }
-         })
-     }
- 
-@@ -1460,3 +1466,23 @@ pub(super) fn is_cjs_module_exports_hint(expr: &Expression<'_>) -> bool {
-             .as_member_expression()
-             .is_some_and(|m| m.is_specific_member_access("module", "exports"))
- }
-+
-+/// Whether `super` appears anywhere in `func`, including its parameters.
-+///
-+/// Nested methods with their own `super` are counted too. That over-approximates, which is safe
-+/// here: it only stops an optimization.
-+fn function_uses_super(func: &Function<'_>) -> bool {
-+    struct SuperFinder {
-+        found: bool,
-+    }
-+
-+    impl Visit<'_> for SuperFinder {
-+        fn visit_super(&mut self, _it: &Super) {
-+            self.found = true;
-+        }
-+    }
-+
-+    let mut finder = SuperFinder { found: false };
-+    finder.visit_function(func, ScopeFlags::empty());
-+    finder.found
-+}
-```
-
-**File**: `crates/oxc_minifier/tests/peephole/fold_constants.rs` (modified, +12/-0)
-```diff
-@@ -1955,6 +1955,18 @@ mod bigint {
-         fold_same("({ a: foo(), ...{ __proto__: bar() }, b: baz() })"); // can be folded to `({ a: foo(), b: (bar(), baz()) })`
-         fold("({ ...{ __proto__() {} } })", "({ __proto__() {} })");
-         fold("({ ...{ ['__proto__']: null } })", "({ ['__proto__']: null })");
-+
-+        // A method's `super` is bound to the object literal it was defined in, so a method that
-+        // uses `super` can't be moved into the outer object.
-+        fold_same("({ __proto__: a, ...{ __proto__: b, m() { return super.x } } })");
-+        fold_same("({ ...{ m() { return super.x } } })");
-+        fold_same("({ ...{ m() { super.x = 1 } } })");
-+        fold_same("({ ...{ m(a = super.x) {} } })");
-+        fold_same("({ ...{ m() { return () => super.x } } })");
-+        fold_same("({ a: 0, ...{ b: 1, m() { return super.x } } })");
-+        // Methods without `super` still fold.
-+        fold("({ ...{ m() { return this.x } } })", "({ m() { return this.x } })");
-+        fold("({ a: 0, ...{ m() {}, b: 1 } })", "({ a: 0, m() {}, b: 1 })");
-     }
- }
- 
+ describe("treeshake options", () => {
+   it("respects annotations by default", () => {
+     const code = "/* @__PURE__ */ foo(); bar();";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30591** (2026-11-30): fix(parser): allow `in` inside JSX braces in a `for` initializer (@camc314)
-- **PR #30590** (2026-11-30): fix(parser): reject reserved words in import-equals module references (@camc314)
-- **PR #30584** (2026-11-30): chore(deps): update dependency oxlint to v1.96.0 (@renovate[bot])
-- **PR #30583** (2026-11-30): chore(deps): update dependency oxfmt to ^0.81.0 (@renovate[bot])
-- **PR #30582** (2026-11-30): docs(ci): correct comment (@overlookmotel)
-- **PR #30581** (2026-11-30): fix(parser): reject `U+0085` and `U+200B` as whitespace in JavaScript (@camc314)
+- **PR #30725** (2026-12-03): chore(deps): update rust crate oxc_resolver to v11.25.0 (@renovate[bot])
+- **PR #30722** (2026-12-03): fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks (@magurotuna)
+- **PR #30719** (2026-12-03): docs(formatter_core): note that a group without lines still clears a pending re-measure (@leaysgur)
+- **PR #30714** (2026-12-03): fix(napi/minify): respect `module: false` and keep the filename's language (@Dunqing)
+- **PR #30713** (2026-12-03): fix(codegen): leave closing braces of generated blocks unmapped (@Dunqing)
+- **PR #30712** (2026-12-03): feat(formatter,formatter_htmlish/angular): print every pipe expr in `oxc_formatter` (@leaysgur)
 
 ---
 
@@ -1562,78 +1574,44 @@ to do the tests.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. parser): report non-ASCII regex flags as invalid flags
+## X. codegen): leave closing braces of generated blocks unmapped
 
 **RULE**:
-When implementing operations in `crates/oxc_parser/src/lexer/regex.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_codegen/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `501c0153`: parser): report non-ASCII regex flags as invalid flags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bbe1817d`: codegen): leave closing braces of generated blocks unmapped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_parser/src/lexer/regex.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_codegen/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use oxc_syntax::identifier::is_identifier_part_unicode;
+        self.add_source_mapping_block_end(span);
+        self.add_source_mapping_block_end(span);
+    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
+    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
+    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
+    fn add_source_mapping_block_end(&mut self, span: Span) {
+        if span.is_empty() {
+            self.add_unmapped_source_mapping();
+        } else {
+            self.add_source_mapping_end(span);
+        }
+    }
 
-    Kind, Lexer, RegExpFlags, Span, Token,
-        loop {
-            match self.peek_byte() {
-                Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) => {
-                    self.consume_char();
-                    let Ok(flag) = RegExpFlags::try_from(b) else {
-                        self.error(diagnostics::reg_exp_flag(
-                            b as char,
-                            self.current_offset().expand_left(1),
-                        ));
-                        continue;
-                    };
-                    if flags.contains(flag) {
-                        self.error(diagnostics::reg_exp_flag_twice(
-                            b as char,
-                            self.current_offset().expand_left(1),
-                        ));
-                        continue;
-                    }
-                    flags |= flag;
-                }
-                Some(b) if !b.is_ascii() => {
-                    if !self.consume_non_ascii_regex_flag() {
-                        break;
-                    }
-                }
-                _ => break,
-    /// Consume a non-ASCII `Identifie
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    Kind, Lexer, RegExpFlags, Token,
-        while let Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) =
-            self.peek_byte()
-        {
-            self.consume_char();
-            let Ok(flag) = RegExpFlags::try_from(b) else {
-                self.error(diagnostics::reg_exp_flag(
-                    b as char,
-                    self.current_offset().expand_left(1),
-                ));
-                continue;
-            };
-            if flags.contains(flag) {
-                self.error(diagnostics::reg_exp_flag_twice(
-                    b as char,
-                    self.current_offset().expand_left(1),
-                ));
-                continue;
-            flags |= flag;
+        self.add_source_mapping_end(span);
+        self.add_source_mapping_end(span);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `501c0153` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bbe1817d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

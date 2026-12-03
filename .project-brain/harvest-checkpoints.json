@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T11:24:16.374Z",
+  "last_updated": "2026-12-03T11:34:14.894Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "1915ccf786f257c97b752df35ff20ca48f97d75e7b259da8c935842f05f8900d",
-      "verified_at": "2026-11-30T12:22:33.720Z",
+      "content_hash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+      "verified_at": "2026-12-03T11:34:14.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T12:22:33.720Z"
+      "last_updated": "2026-12-03T11:34:14.893Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
-      "verified_at": "2026-12-02T08:33:34.482Z",
+      "content_hash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
+      "verified_at": "2026-12-03T11:34:09.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:33:34.482Z"
+      "last_updated": "2026-12-03T11:34:09.306Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -12741,14 +12741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-screens",
-      "content_hash": "d6b661a163d6151b6045e0382e71c94db500f0f694cee7f8a592689cc7347e5a",
-      "verified_at": "2026-11-28T17:25:28.811Z",
+      "content_hash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
+      "verified_at": "2026-12-03T11:34:13.323Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:25:28.811Z"
+      "last_updated": "2026-12-03T11:34:13.323Z"
     },
     "speedyapply/JobSpy": {
       "repository": "speedyapply/JobSpy",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T00:09:38.117Z",
+  "timestamp": "2026-12-03T11:34:22.797Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clastix-kamaji-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clastix-kamaji-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T00:09:38.117Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:34:22.797Z`  
 > **Learning ID**: `LEARN-EVO-clastix-kamaji-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clastix-kamaji-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `7a53df4a`  
+> **Source Version**: `c6ea0339`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T00:09:26.597Z  
+> **Timestamp**: 2026-12-03T11:34:13.270Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T00:09:26.589Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:13.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2100 stars
+- **Stars / Engagement**: 2106 stars
 
 ---
 
@@ -774,150 +774,179 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a53df4a` (2026-11-25)
-**Commit Message**: fix(kubeadm): remove RBAC phase temp directory (#1437)
+### Incident Patch 1: `c6ea0339` (2026-12-02)
+**Commit Message**: fix(datastore): always write the etcd server cert (#1446)
 
-The cluster-admin RBAC phase writes the admin and super-admin
-kubeconfig files into a directory created with os.MkdirTemp, and
-cleans it up with os.Remove. os.Remove only deletes empty
-directories, so the call fails and the error is discarded: the
-directory and both files are left behind at every run.
+For etcd the certificate and key are always generated, but they were
+only written when the DataStore had a client certificate. A CEL rule
+requires one for etcd today, so this only bites if that rule changes:
+the pair would never be stored and every reconcile would regenerate it.
 
-The phase has no checksum, so it runs at every reconciliation of
-the TenantControlPlane. With the chart mounting /tmp as a
-memory-backed emptyDir, the leftovers are charged to the pod memory
-and survive container restarts, until the controller is OOM killed.
+Write the pair whenever one was produced.
 
-Use os.RemoveAll and cover it with a test.
+Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
-Signed-off-by: 박범균 <[REDACTED_EMAIL]>
-Co-authored-by: 박범균 <[REDACTED_EMAIL]>
-
-**File**: `internal/resources/kubeadm_phases.go` (modified, +1/-1)
+**File**: `internal/resources/datastore/datastore_certificate.go` (modified, +3/-1)
 ```diff
-@@ -180,7 +180,7 @@ func (r *KubeadmPhase) GetKubeadmFunction(ctx context.Context, tcp *kamajiv1alph
- 				return nil, err
+@@ -170,7 +170,9 @@ func (r *Certificate) mutate(ctx context.Context, tenantControlPlane *kamajiv1al
+ 				return fmt.Errorf("unrecognized driver for Certificate generation")
  			}
  
--			defer func() { _ = os.Remove(tmp) }()
-+			defer func() { _ = os.RemoveAll(tmp) }()
- 
- 			var caSecret corev1.Secret
- 			if err = r.Client.Get(ctx, types.NamespacedName{Name: tcp.Status.Certificates.CA.SecretName, Namespace: tcp.Namespace}, &caSecret); err != nil {
+-			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
++			// etcd always gets a generated pair, the SQL drivers only when a client
++			// certificate is configured.
++			if crt != nil && key != nil {
+ 				r.resource.Data["server.crt"] = crt.Bytes()
+ 				r.resource.Data["server.key"] = key.Bytes()
+ 			}
 ```
 
-**File**: `internal/resources/kubeadm_phases_test.go` (added, +100/-0)
+**File**: `internal/resources/datastore/datastore_certificate_internal_test.go` (added, +134/-0)
 ```diff
-@@ -0,0 +1,100 @@
+@@ -0,0 +1,134 @@
 +// Copyright 2022 Clastix Labs
 +// SPDX-License-Identifier: Apache-2.0
 +
-+package resources
++package datastore
 +
 +import (
-+	"os"
-+	"path/filepath"
++	"context"
++	"crypto/rand"
++	"crypto/rsa"
++	"crypto/x509"
++	"crypto/x509/pkix"
++	"encoding/pem"
++	"math/big"
 +	"testing"
++	"time"
 +
 +	corev1 "k8s.io/api/core/v1"
 +	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	k8sfake "k8s.io/client-go/kubernetes/fake"
-+	kubeadmconstants "k8s.io/kubernetes/cmd/kubeadm/app/constants"
++	"k8s.io/apimachinery/pkg/runtime"
 +	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 +
-+	"github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/kubeadm"
++	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
++	"github.com/clastix/kamaji/internal/crypto"
 +)
 +
-+// TestClusterAdminRBACPhaseRemovesTemporaryDirectory verifies that the
-+// cluster-admin RBAC phase leaves nothing behind in the temporary directory.
-+// The phase has no checksum, so it runs at every reconciliation, and it writes
-+// the admin and super-admin kubeconfig files there: anything left over piles
-+// up for the lifetime of the pod.
-+func TestClusterAdminRBACPhaseRemovesTemporaryDirectory(t *testing.T) {
-+	pkiDir := filepath.Join(t.TempDir(), "pki")
-+	workDir := t.TempDir()
-+	// os.MkdirTemp("", ...) resolves the base directory through TMPDIR.
-+	t.Setenv("TMPDIR", workDir)
++func testCA(t *testing.T) (certPEM, keyPEM []byte) {
++	t.Helper()
 +
-+	tcp := &v1alpha1.TenantControlPlane{}
-+	tcp.SetName("test-tcp")
-+	tcp.SetNamespace("default")
-+	tcp.SetUID("7c0f8a52-6a6c-4b55-9f0e-3f6f2d1c9b11")
-+	tcp.Spec.NetworkProfile.Port = 6443
-+	tcp.Status.Certificates.CA.SecretName = "test-tcp-ca"
-+
-+	config, err := kubeadm.CreateKubeadmInitConfiguration(kubeadm.Parameters{
-+		TenantControlPlaneName:          tcp.GetName(),
-+		TenantControlPlaneNamespace:     tcp.GetNamespace(),
-+		TenantControlPlaneEndpoint:      "1.2.3.4:6443",
-+		TenantControlPlaneAddress:       "1.2.3.4",
-+		TenantControlPlanePort:          6443,
-+		TenantControlPlaneClusterDomain: "cluster.local",
-+		TenantControlPlanePodCIDR:       []string{"10.244.0.0/16"},
-+		TenantControlPlaneServiceCIDR:   []string{"10.96.0.0/12"},
-+		TenantControlPlaneVersion:       "v1.34.0",
-+		ETCDs:                           []string{"https://etcd.example:2379"},
-+	})
++	key, err := rsa.GenerateKey(rand.Reader, 2048)
 +	if err != nil {
-+		t.Fatalf("creating kubeadm configuration: %v", err)
++		t.Fatal(err)
 +	}
 +
-+	config.InitConfiguration.CertificatesDir = pkiDir
++	template := &x509.Certificate{
++		SerialNumber:          big.NewInt(1),
++		Subject:               pkix.Name{CommonName: "test-ca"},
++		NotBefore:             time.Now().Add(-time.Hour),
++		NotAfter:              time.Now().Add(24 * time.Hour),
++		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageDigitalSignature,
++		BasicConstraintsValid: true,
++		IsCA:                  true,
++	}
 +
-+	ca, err := kubeadm.GenerateCACertificatePrivateKeyPair(kubeadmconstants.CACertAndKeyBaseName, config)
++	der, err := x509.CreateCertificate(rand.Reader, template, template, &key.PublicKey, key)
 +	if err != nil {
-+		t.Fatalf("generating CA: %v", err)
++		t.Fatal(err)
 +	}
 +
-+	caSecret := &corev1.Secret{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      tcp.Status.Certificates.CA.SecretName,
-+			Namespace: tcp.GetNamespace(),
-+		},
-+		Data: map[string][]byte{
-+			kubeadmconstants.CACertName: ca.Certificate,
-+			kubeadmconstants.CAKeyName:  ca.PrivateKey,
-+		},
++	certPEM = pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
++	keyPEM = pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})
++
++	return certPEM, keyPEM
++}
++
++func TestCertificateWritesEtcdServerPair(t *testing.T) {
++	caCert, caKey := testCA(t)
++
++	clientCert := &kamajiv1alpha1.ClientCertificate{
++		Certificate: kamajiv1alpha1.ContentRef{Content: []byte("client-crt")},
++		PrivateKey:  kamajiv1alpha1.ContentRef{Content: []byte("client-key")},
 +	}
 +
-+	phase := &KubeadmPhase{
-+		Client: fake.NewClientBuilder().WithScheme(kubeadmUtilsTestScheme(t)).WithObjects(caSecret).Build(),
-+		Phase:  PhaseClusterAdminRBAC,
++	tests := []struct {
++		name          string
++		driver        kamajiv1alpha1.Driver
++		clientCert    *kamajiv1alpha1.ClientCertificate
++		wantGenerated bool
++		wantCopied    bool
++	}{
++		{name: "etcd with a client certificate", driver: kamajiv1alpha1.EtcdDriver, clientCert: clientCert, wantGenerated: true},
++		{name: "etcd without a client certificate", driver: kamajiv1alpha1.EtcdDriver, wantGenerated: true},
++		{name: "SQL driver with a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver, clientCert: clientCert, wantCopied: true},
++		{name: "SQL driver without a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver},
 +	}
 +
-+	fn, err := phase.GetKubeadmFunction(t.Context(), tcp)
-+	if err != nil {
-+		t.Fatalf("retrieving kubeadm function: %v", err)
-+	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			scheme := runtime.NewScheme()
++			if err := kamajiv1alpha1.AddToScheme(scheme); err != nil {
++				t.Fatal(err)
++			}
++			if err := corev1.AddToScheme(scheme); err != nil {
++				t.Fatal(err)
++			}
 +
-+	if _, err = fn(k8sfake.NewClientset(), config); err != nil {
-+		t.Fatalf("running the cluster-admin RBAC phase: %v", err)
-+	}
++			tcp := &kamajiv1alpha1.TenantControlPlane{
++				ObjectMeta: metav1.ObjectMeta{Name: "tcp", Namespace: "default", UID: "uid"},
++			}
++			tcp.Status.Storage.Setup.User = "tcp-user"
 +
-+	entries, err := os.ReadDir(workDir)
-+	if err != nil {
-+		t.Fatalf("reading temporary directory: %v", err)
-+	}
++			r := &Certificate{
++				Client: fake.NewClientBuilder().WithScheme(scheme).Build(),
++				DataStore: kamajiv1alpha1.DataStore{
++					Spec: kamajiv1alpha1.DataStoreSpec{
++						Driver: tt.driver,
++						TLSConfig: &kamajiv1alpha1.TLSConfig{
++							CertificateAuthority: kamajiv1alpha1.CertKeyPair{
++								Certificate: kamajiv1alpha1.ContentRef{Content: caCert},
++								PrivateKey:  &kamajiv1alpha1.ContentRef{Content: caKey},
++							},
++							ClientCertificate: tt.clientCert,
++						},
++					},
++				},
++				CertExpirationThreshold: time.Hour,
++			}
 +
-+	if len(entries) != 0 {
-+		names := make([]string, 0, len(entries))
-+		for _, entry := range entries {
-+			names = append(names, entry.Name())
-+		}
++			ctx := context.Background()
++			if err := r.Define(ctx, tcp); err != nil {
++				t.Fatal(err)
++			}
++			if err := r.mutate(ctx, tcp)(); err != nil {
++				t.Fatal(err)
++			}
 +
-+		t.Fatalf("expected the phase to remove its temporary directory, found %v", names)
++			crt, key := r.resource.Data["server.crt"], r.resource.Data["server.key"]
++
++			switch {
++			case tt.wantGenerated:
++				if valid, err := crypto.IsValidCertificateKeyPairBytes(crt, key, time.Hour); err != nil || !valid {
++					t.Errorf("server.crt/server.key not a valid generated pair: valid=%v err=%v", valid, err)
++				}
++			case tt.wantCopied:
++				if string(crt) != "client-crt" || string(key) != "client-key" {
++					t.Errorf("client certificate not copied: crt=%q key=%q", crt, key)
++				}
++			default:
++				if crt != nil || key != nil {
++					t.Errorf("unexpected server.crt/server.key: crt=%q key=%q", crt, key)
++				}
++			}
++		})
 +	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1439** (closed): Add CODEOWNERS for the Voltage Park repo (@robTheBuildr)
-- **PR #1438** (2026-11-24): fix(kubeadm): write RBAC phase kubeconfigs as 0600 (@forq999)
-- **PR #1437** (2026-11-25): fix(kubeadm): remove RBAC phase temp directory (@forq999)
-- **PR #1434** (2026-11-24): feat(deps): bump the etcd group with 2 updates (@dependabot[bot])
-- **PR #1433** (2026-11-24): fix(api): default networkProfile so its port default applies (@lachgar-Azzeddine)
-- **PR #1432** (2026-11-24): docs(guides): run tenant control planes under the restricted pod security standard (@lachgar-Azzeddine)
+- **PR #1448** (2026-12-02): feat(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
+- **PR #1446** (2026-12-02): fix(datastore): always write the etcd server cert (@cvas22)
+- **PR #1445** (2026-11-29): fix: default DNS IP outside small service CIDRs and JSON patch escaping (@cvas22)
+- **PR #1443** (2026-11-29): chore(adopters): add Infomaniak as adopter (@yyewolf)
+- **PR #1442** (2026-11-29): fix(deployment): copy user-space containers and volumes (@prometherion)
+- **PR #1441** (2026-11-27): fix(webhook): reject reserved container names on creation (@prometherion)
 
 ---
 
@@ -937,31 +966,33 @@ Co-authored-by: 박범균 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. kubeadm): remove RBAC phase temp directory
+## X. datastore): always write the etcd server cert
 
 **RULE**:
-When implementing operations in `internal/resources/kubeadm_phases.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/resources/datastore/datastore_certificate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a53df4a`: kubeadm): remove RBAC phase temp directory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6ea0339`: datastore): always write the etcd server cert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/kubeadm_phases.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/datastore/datastore_certificate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			defer func() { _ = os.RemoveAll(tmp) }()
+			// etcd always gets a generated pair, the SQL drivers only when a client
+			// certificate is configured.
+			if crt != nil && key != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			defer func() { _ = os.Remove(tmp) }()
+			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a53df4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6ea0339` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:24:26.384Z",
+  "last_updated": "2026-12-03T11:34:22.951Z",
   "directives": [
     {
       "id": "CD-001",
@@ -100249,6 +100249,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3DC5FC-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-8P12",
+      "directive_title": "leave closing braces of generated blocks unmapped",
+      "source_repo": "oxc-project/oxc",
+      "source_commit": "b3802e53",
+      "staged_file": "11_INBOX/candidate-directives/CD-8P12-leave-closing-braces-of-generated-blocks-unmapped.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8YHV",
+      "directive_title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
+      "source_repo": "software-mansion-react-native-screens-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8YHV-ios-sheet-v5-fittocontents-sheet-does-not-ignore-the-initial-height-of-its-co.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-8TC5",
+      "directive_title": "always write the etcd server cert",
+      "source_repo": "clastix/kamaji",
+      "source_commit": "c6ea0339",
+      "staged_file": "11_INBOX/candidate-directives/CD-8TC5-always-write-the-etcd-server-cert.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8X8D",
+      "directive_title": "codegen): leave closing braces of generated blocks unmapped",
+      "source_repo": "oxc-project-oxc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8X8D-codegen-leave-closing-braces-of-generated-blocks-unmapped.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-04C162",
+      "directive_title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "software-mansion-react-native-screens",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-04C162-ios-sheet-v5-fittocontents-sheet-does-no.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-8ZC7",
+      "directive_title": "datastore): always write the etcd server cert",
+      "source_repo": "clastix-kamaji-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8ZC7-datastore-always-write-the-etcd-server-cert.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
     }
   ]
 }

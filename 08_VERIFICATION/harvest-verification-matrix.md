@@ -15639,3 +15639,6 @@
 | `CYCLE-20261203-GMZS` | `2026-12-03T11:12:20.584Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11633` | Yes (`e934d04f...`) |
 | `CYCLE-20261203-VNAK` | `2026-12-03T11:24:00.812Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11978` | Yes (`16cc0fd7...`) |
 | `CYCLE-20261203-VZAB` | `2026-12-03T11:24:16.355Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11979` | Yes (`ff53c36f...`) |
+| `CYCLE-20261203-8OSR` | `2026-12-03T11:34:09.291Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11980` | Yes (`a2868bf2...`) |
+| `CYCLE-20261203-8RWC` | `2026-12-03T11:34:13.308Z` | `software-mansion/react-native-screens` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11981` | Yes (`f78d1bbb...`) |
+| `CYCLE-20261203-8T3Y` | `2026-12-03T11:34:14.878Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11982` | Yes (`acf06b0e...`) |

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T11:24:20.290Z",
-    "lastVerified": "2026-12-03T11:24:20.290Z",
+    "lastChecked": "2026-12-03T11:34:18.452Z",
+    "lastVerified": "2026-12-03T11:34:18.452Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-03T10:46:18.222Z",
+    "lastChecked": "2026-12-03T11:34:16.307Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-03T10:46:18.222Z"
+    "lastVerified": "2026-12-03T11:34:16.307Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -358,9 +358,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-03T06:14:51.551Z",
+    "lastChecked": "2026-12-03T11:34:11.283Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-03T06:14:51.551Z"
+    "lastVerified": "2026-12-03T11:34:11.283Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -3376,9 +3376,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-02T14:58:31.415Z",
+    "lastChecked": "2026-12-03T11:34:13.938Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-02T14:58:31.415Z"
+    "lastVerified": "2026-12-03T11:34:13.938Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -4271,11 +4271,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "clastix-kamaji": {
-    "name": "kamaji",
+    "name": "clastix/kamaji",
     "officialUrl": "https://github.com/clastix/kamaji",
-    "lastChecked": "2026-12-02T16:25:30.804Z",
-    "revisionIdentifier": "c0e5c9b8",
-    "lastVerified": "2026-12-02T16:25:30.804Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T11:34:13.260Z",
+    "lastVerified": "2026-12-03T11:34:13.260Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "typedb-typedb": {
     "name": "typedb/typedb",
@@ -7872,14 +7882,14 @@
     "officialUrl": "https://github.com/oxc-project/oxc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T08:33:31.443Z",
-    "lastVerified": "2026-12-02T08:33:31.443Z",
+    "lastChecked": "2026-12-03T11:34:07.690Z",
+    "lastVerified": "2026-12-03T11:34:07.690Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
+    "contentHash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -11311,5 +11321,29 @@
     "lastChecked": "2026-12-03T11:23:56.491Z",
     "revisionIdentifier": "5961f36d",
     "lastVerified": "2026-12-03T11:23:56.491Z"
+  },
+  "testing-library-dom-testing-library": {
+    "name": "dom-testing-library",
+    "officialUrl": "https://github.com/testing-library/dom-testing-library",
+    "lastChecked": "2026-12-03T11:34:03.818Z",
+    "revisionIdentifier": "6049cc0b",
+    "lastVerified": "2026-12-03T11:34:03.818Z"
+  },
+  "software-mansion-react-native-screens": {
+    "name": "software-mansion/react-native-screens",
+    "officialUrl": "https://github.com/software-mansion/react-native-screens",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-03T11:34:11.821Z",
+    "lastVerified": "2026-12-03T11:34:11.821Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-software-mansion-react-native-screens",
+    "contentHash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

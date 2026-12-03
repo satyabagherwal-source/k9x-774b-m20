@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T11:24:16.369Z",
-  "total_cycles_completed": 14821,
-  "total_learnings_persisted": 14821,
-  "total_rules_promoted": 12985,
+  "last_updated": "2026-12-03T11:34:14.890Z",
+  "total_cycles_completed": 14824,
+  "total_learnings_persisted": 14824,
+  "total_rules_promoted": 12988,
   "history": [
-    {
-      "timestamp": "2026-12-02T18:27:57.139Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T18:42:45.615Z",
-      "repository": "bridgecrewio/checkov",
-      "learningId": "learn-github-bridgecrewio-checkov",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T18:52:14.265Z",
-      "repository": "microsoft/SkillOpt",
-      "learningId": "learn-github-microsoft-skillopt",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T18:52:27.134Z",
       "repository": "zama-ai/tfhe-rs",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T11:24:16.369Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:34:09.304Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:34:13.320Z",
+      "repository": "software-mansion/react-native-screens",
+      "learningId": "learn-github-software-mansion-react-native-screens",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T11:34:14.890Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

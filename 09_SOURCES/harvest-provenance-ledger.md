@@ -15672,3 +15672,6 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/wcandillon/react-native-skia` | `b3530ee6` | Multi-dimensional audit evidence | 2026-12-03T11:12:20.589Z |
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `2bd04a25` | Multi-dimensional audit evidence | 2026-12-03T11:24:00.817Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6f47e854` | Multi-dimensional audit evidence | 2026-12-03T11:24:16.361Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `b3802e53` | Multi-dimensional audit evidence | 2026-12-03T11:34:09.297Z |
+| `learn-github-software-mansion-react-native-screens` | `https://github.com/software-mansion/react-native-screens` | `9d848775` | Multi-dimensional audit evidence | 2026-12-03T11:34:13.313Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `c6ea0339` | Multi-dimensional audit evidence | 2026-12-03T11:34:14.884Z |

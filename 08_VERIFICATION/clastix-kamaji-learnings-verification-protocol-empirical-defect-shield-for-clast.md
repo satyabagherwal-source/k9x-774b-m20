@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T12:22:38.734Z",
+  "timestamp": "2026-12-03T11:34:22.797Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clastix-kamaji-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clastix-kamaji-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T12:22:38.734Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T11:34:22.797Z`  
 > **Learning ID**: `LEARN-EVO-clastix-kamaji-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `c0e5c9b8`  
+> **Source Version**: `c6ea0339`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T12:22:32.034Z  
+> **Timestamp**: 2026-12-03T11:34:13.270Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T12:22:32.027Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:13.260Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2105 stars
+- **Stars / Engagement**: 2106 stars
 
 ---
 
@@ -771,441 +771,179 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b65e9a1` (2026-11-29)
-**Commit Message**: fix: default DNS IP outside small service CIDRs and JSON patch escaping (#1445)
+### Incident Patch 1: `c6ea0339` (2026-12-02)
+**Commit Message**: fix(datastore): always write the etcd server cert (#1446)
 
-* fix(webhook): keep default DNS IP in service CIDR
+For etcd the certificate and key are always generated, but they were
+only written when the DataStore had a client certificate. A CEL rule
+requires one for etcd today, so this only bites if that rule changes:
+the pair would never be stored and every reconcile would regenerate it.
 
-The default DNS Service IP added 10 to the last byte of the address as
-written in the CIDR. A subnet with host bits set wrapped to a wrong
-address, and a subnet with fewer than 11 addresses produced an IP outside
-it, which the validating webhook then rejected with an unrelated error.
-
-Count from the network address with net/netip and fail with a clear
-message when the subnet is too small.
+Write the pair whenever one was produced.
 
 Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
-* fix(api): escape all JSON patch control chars
-
-appendEscapedString only escaped backslash, quote, newline, carriage
-return and tab, so other control characters went into the JSON string
-unescaped and the patch was invalid JSON. Write them as \u00XX.
-
-It also ranged over the string, which yields only the first byte index of
-each rune, so multi-byte UTF-8 characters lost their trailing bytes. Walk
-the bytes instead.
-
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
-
-**File**: `api/v1alpha1/tenantcontrolplane_jsonpatch.go` (modified, +14/-1)
+**File**: `internal/resources/datastore/datastore_certificate.go` (modified, +3/-1)
 ```diff
-@@ -63,8 +63,15 @@ func (p JSONPatches) ToJSON() ([]byte, error) {
- 	return buf, nil
- }
+@@ -170,7 +170,9 @@ func (r *Certificate) mutate(ctx context.Context, tenantControlPlane *kamajiv1al
+ 				return fmt.Errorf("unrecognized driver for Certificate generation")
+ 			}
  
-+// appendEscapedString appends s escaped for use inside a JSON string. Control
-+// characters must not appear unescaped in JSON strings, so the ones without a
-+// short escape are written as \u00XX.
- func appendEscapedString(dst []byte, s string) []byte {
--	for i := range s {
-+	const hex = "0123456789abcdef"
-+
-+	// Walk bytes, not runes: ranging over a string yields only the start index
-+	// of each rune, which would drop the rest of a multi-byte UTF-8 sequence.
-+	for i := range len(s) {
- 		switch s[i] {
- 		case '\\', '"':
- 			dst = append(dst, '\\', s[i])
-@@ -75,6 +82,12 @@ func appendEscapedString(dst []byte, s string) []byte {
- 		case '\t':
- 			dst = append(dst, '\\', 't')
- 		default:
-+			if s[i] < 0x20 {
-+				dst = append(dst, '\\', 'u', '0', '0', hex[s[i]>>4], hex[s[i]&0xf])
-+
-+				continue
-+			}
-+
- 			dst = append(dst, s[i])
- 		}
- 	}
+-			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
++			// etcd always gets a generated pair, the SQL drivers only when a client
++			// certificate is configured.
++			if crt != nil && key != nil {
+ 				r.resource.Data["server.crt"] = crt.Bytes()
+ 				r.resource.Data["server.key"] = key.Bytes()
+ 			}
 ```
 
-**File**: `api/v1alpha1/tenantcontrolplane_jsonpatch_test.go` (added, +48/-0)
+**File**: `internal/resources/datastore/datastore_certificate_internal_test.go` (added, +134/-0)
 ```diff
-@@ -0,0 +1,48 @@
+@@ -0,0 +1,134 @@
 +// Copyright 2022 Clastix Labs
 +// SPDX-License-Identifier: Apache-2.0
 +
-+package v1alpha1
++package datastore
 +
 +import (
-+	"encoding/json"
++	"context"
++	"crypto/rand"
++	"crypto/rsa"
++	"crypto/x509"
++	"crypto/x509/pkix"
++	"encoding/pem"
++	"math/big"
 +	"testing"
++	"time"
 +
-+	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime"
++	"sigs.k8s.io/controller-runtime/pkg/client/fake"
++
++	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
++	"github.com/clastix/kamaji/internal/crypto"
 +)
 +
-+func TestJSONPatchesToJSONEscapesStrings(t *testing.T) {
-+	paths := []string{
-+		"/spec/plain",
-+		`/spec/quote"and\backslash`,
-+		"/spec/new\nline\rand\ttab",
-+		"/spec/nul\x00bell\x07esc\x1bunit\x1f",
-+		"/spec/del\x7fand utf-8 ü",
-+	}
++func testCA(t *testing.T) (certPEM, keyPEM []byte) {
++	t.Helper()
 +
-+	for _, path := range paths {
-+		patches := JSONPatches{{
-+			Op:    "add",
-+			Path:  path,
-+			From:  path,
-+			Value: &apiextensionsv1.JSON{Raw: []byte(`"v"`)},
-+		}}
-+
-+		out, err := patches.ToJSON()
-+		if err != nil {
-+			t.Fatalf("ToJSON(%q): %v", path, err)
-+		}
-+
-+		var decoded []map[string]any
-+		if err := json.Unmarshal(out, &decoded); err != nil {
-+			t.Fatalf("ToJSON(%q) produced invalid JSON %q: %v", path, out, err)
-+		}
-+
-+		if got := decoded[0]["path"]; got != path {
-+			t.Errorf("path round trip: got %q, want %q", got, path)
-+		}
-+
-+		if got := decoded[0]["from"]; got != path {
-+			t.Errorf("from round trip: got %q, want %q", got, path)
-+		}
-+	}
-+}
-```
-
-**File**: `internal/webhook/handlers/tcp_defaults.go` (modified, +31/-9)
-```diff
-@@ -6,7 +6,7 @@ package handlers
- import (
- 	"context"
- 	"fmt"
--	"net"
-+	"net/netip"
- 
- 	"gomodules.xyz/jsonpatch/v2"
- 	"k8s.io/apimachinery/pkg/runtime"
-@@ -41,18 +41,12 @@ func (t TenantControlPlaneDefaults) OnCreate(object runtime.Object) AdmissionRes
- 			dnsIPs := make([]string, 0, len(cidrs))
- 
- 			for _, cidr := range cidrs {
--				ip, _, err := net.ParseCIDR(cidr)
-+				ip, err := defaultDNSServiceIP(cidr)
- 				if err != nil {
- 					return nil, fmt.Errorf("cannot define resulting DNS Service IP: %w", err)
- 				}
- 
--				// Match kubeadm's DNS IP convention (the 10th address of the service
--				// subnet) for both families: 10.96.0.0/16 -> 10.96.0.10 and
--				// fd00::/120 -> fd00::a. Using a different offset for IPv6 would make
--				// the kubelet's cluster DNS disagree with the CoreDNS Service ClusterIP.
--				ip[len(ip)-1] += 10
--
--				dnsIPs = append(dnsIPs, ip.String())
-+				dnsIPs = append(dnsIPs, ip)
- 			}
- 
- 			defaulted.Spec.NetworkProfile.DNSServiceIPs = dnsIPs
-@@ -102,3 +96,31 @@ func (t TenantControlPlaneDefaults) defaultUnsetFields(tcp *kamajiv1alpha1.Tenan
- 		tcp.Spec.NetworkProfile.PodCIDRs = []string{tcp.Spec.NetworkProfile.PodCIDR} //nolint:staticcheck // intentional read of deprecated field
- 	}
- }
-+
-+// defaultDNSServiceIP returns the 10th address of the service subnet, matching
-+// kubeadm's DNS IP convention for both families: 10.96.0.0/16 -> 10.96.0.10 and
-+// fd00::/120 -> fd00::a. Using a different offset for IPv6 would make the
-+// kubelet's cluster DNS disagree with the CoreDNS Service ClusterIP.
-+//
-+// The address is counted from the network address of the CIDR, not from the
-+// address as written, and a subnet too small to hold it is an error instead of
-+// a wrapped last byte.
-+func defaultDNSServiceIP(cidr string) (string, error) {
-+	prefix, err := netip.ParsePrefix(cidr)
++	key, err := rsa.GenerateKey(rand.Reader, 2048)
 +	if err != nil {
-+		return "", err
++		t.Fatal(err)
 +	}
 +
-+	prefix = prefix.Masked()
-+
-+	ip := prefix.Addr()
-+	for range 10 {
-+		ip = ip.Next()
++	template := &x509.Certificate{
++		SerialNumber:          big.NewInt(1),
++		Subject:               pkix.Name{CommonName: "test-ca"},
++		NotBefore:             time.Now().Add(-time.Hour),
++		NotAfter:              time.Now().Add(24 * time.Hour),
++		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageDigitalSignature,
++		BasicConstraintsValid: true,
++		IsCA:                  true,
 +	}
 +
-+	if !ip.IsValid() || !prefix.Contains(ip) {
-+		return "", fmt.Errorf("service CIDR %s is too small to hold the default DNS Service IP, set dnsServiceIPs explicitly", cidr)
++	der, err := x509.CreateCertificate(rand.Reader, template, template, &key.PublicKey, key)
++	if err != nil {
++		t.Fatal(err)
 +	}
 +
-+	return ip.String(), nil
-+}
-```
-
-**File**: `internal/webhook/handlers/tcp_defaults_test.go` (modified, +28/-0)
-```diff
-@@ -145,6 +145,34 @@ var _ = Describe("TCP Defaulting Webhook", func() {
- 		})
- 	})
- 
-+	DescribeTable("default DNS service IP",
-+		func(cidr string, want string) {
-+			tcp.Spec.NetworkProfile.ServiceCIDR = "" //nolint:staticcheck // intentional use of deprecated field
-+			tcp.Spec.NetworkProfile.ServiceCIDRs = []string{cidr}
-+			tcp.Spec.NetworkProfile.DNSServiceIPs = nil
++	certPEM = pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
++	keyPEM = pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: x509.MarshalPKCS1PrivateKey(key)})
 +
-+			ops, err := t.OnCreate(tcp)(ctx, admission.Request{})
-+
-+			if want == "" {
-+				Expect(err).To(MatchError(ContainSubstring("too small")))
-+
-+				return
-+			}
-+
-+			Expect(err).ToNot(HaveOccurred())
-+			Expect(ops).To(ContainElement(
-+				jsonpatch.Operation{Operation: "add", Path: "/spec/networkProfile/dnsServiceIPs", Value: []interface{}{want}},
-+			))
-+		},
-+		Entry("network address", "10.96.0.0/16", "10.96.0.10"),
-+		Entry("host bits set", "10.0.0.250/24", "10.0.0.10"),
-+		Entry("host bits set in a small subnet", "10.0.0.248/28", "10.0.0.250"),
-+		Entry("subnet too small", "10.0.0.0/29", ""),
-+		Entry("smallest IPv4 subnet that fits", "10.0.0.0/28", "10.0.0.10"),
-+		Entry("IPv6", "fd00::/120", "fd00::a"),
-+		Entry("IPv6 subnet too small", "fd00::/125", ""),
-+	)
-+
- 	Describe("dns service ips already defined", func() {
- 		BeforeEach(func() {
- 			tcp.Spec.NetworkProfile.ServiceCIDRs = []string{
-```
-
----
-
-### Incident Patch 2: `c0e5c9b8` (2026-11-29)
-**Commit Message**: fix(deployment): copy user-space containers and volumes (#1442)
-
-setAdditionalContainers, setInitContainers and setAdditionalVolumes start
-from the TenantControlPlane slices as they are. When nothing is appended
-to them, such as on creation or when a chmod override replaces the
-managed init container, the PodSpec shares its backing array with the
-TenantControlPlane spec: buildKine then rewrites the kine and chmod
-overrides in place, writing the built command, args, env and volume
-mounts into the spec itself.
-
-Clone the user-space slices before building on them. A shallow copy is
-enough, since the builders replace the fields of those entries rather
-than writing into their nested slices.
-
-Signed-off-by: Dario Tranchitella <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `internal/builders/controlplane/deployment.go` (modified, +25/-3)
-```diff
-@@ -187,10 +187,32 @@ func (d Deployment) setContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.Te
- 	d.buildKine(podSpec, tcp)
- }
- 
-+// deepCopyInto is satisfied by *T for any generated Kubernetes API type.
-+type deepCopyInto[T any] interface {
-+	*T
-+	DeepCopyInto(out *T)
++	return certPEM, keyPEM
 +}
 +
-+// deepCopySlice deep-copies the user-space items (containers, volumes) before they are placed in the PodSpec:
-+// the builders and the Deployment defaulting write into them, nested data included, which
-+// would otherwise land in the TenantControlPlane spec.
-+func deepCopySlice[T any, PT deepCopyInto[T]](items []T) []T {
-+	if items == nil {
-+		return nil
++func TestCertificateWritesEtcdServerPair(t *testing.T) {
++	caCert, caKey := testCA(t)
++
++	clientCert := &kamajiv1alpha1.ClientCertificate{
++		Certificate: kamajiv1alpha1.ContentRef{Content: []byte("client-crt")},
++		PrivateKey:  kamajiv1alpha1.ContentRef{Content: []byte("client-key")},
 +	}
 +
-+	copied := make([]T, len(items))
-+	for i := range items {
-+		PT(&items[i]).DeepCopyInto(&copied[i])
++	tests := []struct {
++		name          string
++		driver        kamajiv1alpha1.Driver
++		clientCert    *kamajiv1alpha1.ClientCertificate
++		wantGenerated bool
++		wantCopied    bool
++	}{
++		{name: "etcd with a client certificate", driver: kamajiv1alpha1.EtcdDriver, clientCert: clientCert, wantGenerated: true},
++		{name: "etcd without a client certificate", driver: kamajiv1alpha1.EtcdDriver, wantGenerated: true},
++		{name: "SQL driver with a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver, clientCert: clientCert, wantCopied: true},
++		{name: "SQL driver without a client certificate", driver: kamajiv1alpha1.KinePostgreSQLDriver},
 +	}
 +
-+	return copied
-+}
-+
- // setInitContainers allows adding extra init containers from the user-space:
- // this function must be called priorit the setContainers to ensure the idempotency of podSpec building.
- func (d Deployment) setInitContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
--	initContainers := tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers
-+	initContainers := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers)
- 
- 	if d.DataStore.Spec.Driver == kamajiv1alpha1.EtcdDriver {
- 		podSpec.InitContainers = initContainers
-@@ -215,7 +237,7 @@ func (d Deployment) setInitContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha
- // setAdditionalContainers must be called before setContainers: the user-space ones are going to be prepended
- // to simplify the management of the Kamaji ones during the create or update action.
- func (d Deployment) setAdditionalContainers(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
--	containers := tcp.Spec.ControlPlane.Deployment.AdditionalContainers
-+	containers := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalContainers)
- 
- 	found, index := utilities.HasNamedContainer(podSpec.Containers, apiServerContainerName)
- 	if found {
-@@ -437,7 +459,7 @@ func (d Deployment) buildControllerManagerVolume(podSpec *corev1.PodSpec, tcp ka
- // setAdditionalVolumes must be called before setVolumes: the user-space ones are going to be prepended
- // to simplify the management of the Kamaji ones during the create or update action.
- func (d Deployment) setAdditionalVolumes(podSpec *corev1.PodSpec, tcp kamajiv1alpha1.TenantControlPlane) {
--	volumes := tcp.Spec.ControlPlane.Deployment.AdditionalVolumes
-+	volumes := deepCopySlice(tcp.Spec.ControlPlane.Deployment.AdditionalVolumes)
- 
- 	found, index := utilities.HasNamedVolume(podSpec.Volumes, kubernetesPKIVolumeName)
- 	if found {
-```
-
-**File**: `internal/builders/controlplane/deployment_additional_containers_test.go` (modified, +120/-0)
-```diff
-@@ -4,11 +4,20 @@
- package controlplane
- 
- import (
-+	"context"
-+
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
-+	appsv1 "k8s.io/api/apps/v1"
- 	corev1 "k8s.io/api/core/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
-+	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
-+	appsv1defaults "k8s.io/kubernetes/pkg/apis/apps/v1"
-+	"sigs.k8s.io/controller-runtime/pkg/client/fake"
- 
- 	kamajiv1alpha1 "github.com/clastix/kamaji/api/v1alpha1"
-+	"github.com/clastix/kamaji/internal/utilities"
- )
- 
- var _ = Describe("Controlplane Deployment additional containers", func() {
-@@ -170,6 +179,117 @@ var _ = Describe("Controlplane Deployment additional containers", func() {
- 		})
- 	})
- 
-+	// The builders rewrite the containers they own in place, user-space overrides included:
-+	// the PodSpec must not share its backing arrays with the TenantControlPlane spec, or
-+	// those writes would land in the spec itself.
-+	Describe("user-space slices", func() {
-+		var tcp kamajiv1alpha1.TenantControlPlane
-+
-+		BeforeEach(func() {
-+			d.KineContainerImage = "rancher/kine:v0.11.0"
-+			d.DataStore = kamajiv1alpha1.DataStore{
-+				Spec: kamajiv1alpha1.DataStoreSpec{
-+					Driver:    kamajiv1alpha1.KinePostgreSQLDriver,
-+					TLSConfig: &kamajiv1alpha1.TLSConfig{},
-+				},
-+			}
-+			tcp = kamajiv1alpha1.TenantControlPlane{}
-+		})
-+
-+		It("does not write the built kine container into the TenantControlPlane spec", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{
-+				{Name: "kine", Image: "ghcr.io/k3s-io/kine:v0.17.6"},
-+			}
-+			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalContainers
-+
-+			podSpec := &corev1.PodSpec{}
-+			d.setAdditionalContainers(podSpec, tcp)
-+			d.buildKine(podSpec, tcp)
-+
-+			Expect(containerByName(podSpec, "kine").Args).ToNot(BeEmpty())
-+			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalContainers).To(Equal(expected))
-+		})
-+
-+		It("does not write the built chmod init container into the TenantControlPlane spec", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{
-+				{Name: "chmod", Image: "ghcr.io/k3s-io/kine:v0.17.6"},
-+			}
-+			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalInitContainers
-+
-+			podSpec := &corev1.PodSpec{
-+				InitContainers: []corev1.Container{{Name: "chmod", Image: "rancher/kine:v0.11.0"}},
-+			}
-+			d.setInitContainers(podSpec, tcp)
-+			d.buildKine(podSpec, tcp)
-+
-+			Expect(podSpec.InitContainers[0].Command).ToNot(BeEmpty())
-+			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers).To(Equal(expected))
-+		})
-+
-+		It("does not share the additional volumes with the TenantControlPlane spec", func() {
-+			tcp.Spec.ControlPlane.Deployment.AdditionalVolumes = []corev1.Volume{{Name: "extra"}}
-+
-+			podSpec := &corev1.PodSpec{}
-+			d.setAdditionalVolumes(podSpec, tcp)
-+			podSpec.Volumes[0].Name = "rewritten"
-+
-+			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalVolumes[0].Name).To(Equal("extra"))
-+		})
-+
-+		It("does not compact the args of an additional kube-apiserver container in the TenantControlPlane spec", func() {
-+			// Refused at admission by the reserved container names validation, but the
-+			// builder must not rely on it: the args are filtered in place.
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{
-+				Name: "kube-apiserver",
-+				Args: []string{"--etcd-servers-overrides=/events#https://custom-etcd", "--v=2"},
-+			}}
-+			expected := tcp.DeepCopy().Spec.ControlPlane.Deployment.AdditionalContainers
-+
-+			podSpec := &corev1.PodSpec{}
-+			d.setAdditionalContainers(podSpec, tcp)
-+			d.buildKubeAPIServer(podSpec, tcp, "192.0.2.1")
-+
-+			Expect(tcp.Spec.ControlPlane.Deployment.AdditionalContainers).To(Equal(expected))
-+		})
-+
-+		It("does not write the Deployment defaults into the TenantControlPlane spec", func() {
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
 +			scheme := runtime.NewScheme()
-+			utilruntime.Must(clientgoscheme.AddToScheme(scheme))
-+			utilruntime.Must(appsv1defaults.RegisterDefaults(scheme))
-+			d.Client = fake.NewClientBuilder().WithScheme(scheme).Build()
++			if err := kamajiv1alpha1.AddToScheme(scheme); err != nil {
++				t.Fatal(err)
++			}
++			if err := corev1.AddToScheme(scheme); err != nil {
++				t.Fatal(err)
++			}
 +
-+			tcp.Spec.ControlPlane.Deployment.AdditionalContainers = []corev1.Container{{
-+				Name:  "sidecar",
-+				Image: "busybox:1.36",
-+				Ports: []corev1.ContainerPort{{ContainerPort: 8080}},
-+				Env: []corev1.EnvVar{{
-+					Name:      "POD_NAME",
-+					ValueFrom: &corev1.EnvVarSource{FieldRef: &corev1.ObjectFieldSelector{FieldPath: "metadata.name"}},
-+				}},
-+			}}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalInitContainers = []corev1.Container{{
-+				Name:  "init-sidecar",
-+				Image: "busybox:1.36",
-+				Ports: []corev1.ContainerPort{{ContainerPort: 9090}},
-+			}}
-+			tcp.Spec.ControlPlane.Deployment.AdditionalVolumes = []corev1.Volume{{
-+				Name: "extra",
-+				VolumeSource: corev1.VolumeSource{
-+					ConfigMap: &corev1.ConfigMapVolumeSource{LocalObjectReference: corev1.LocalObjectReference{Name: "extra"}},
++			tcp := &kamajiv1alpha1.TenantControlPlane{
++				ObjectMeta: metav1.ObjectMeta{Name: "tcp", Namespace: "default", UID: "uid"},
++			}
++			tcp.Status.Storage.Setup.User = "tcp-user"
++
++			r := &Certificate{
++				Client: fake.NewClientBuilder().WithScheme(scheme).Build(),
++				DataStore: kamajiv1alpha1.DataStore{
++					Spec: kamajiv1alpha1.DataStoreSpec{
++						Driver: tt.driver,
++						TLSConfig: &kamajiv1alpha1.TLSConfig{
++							CertificateAuthority: kamajiv1alpha1.CertKeyPair{
++								Certificate: kamajiv1alpha1.ContentRef{Content: caCert},
++								PrivateKey:  &kamajiv1alpha1.ContentRef{Content: caKey},
++							},
++							ClientCertificate: tt.clientCert,
++						},
++					},
 +				},
-+			}}
-+			expected := t
++				CertExpirationThreshold: time.Hour,
++			}
++
++			ctx := context.Background()
++			if err := r.Define(ctx, tcp); err != nil {
++				t.Fatal(err)
++			}
++			if err := r.mutate(ctx, tcp)(); err != nil {
++				t.Fatal(err)
++			}
++
++			crt, key := r.resource.Data["server.crt"], r.resource.Data["server.key"]
++
++			switch {
++			case tt.wantGenerated:
++				if valid, err := crypto.IsValidCertificateKeyPairBytes(crt, key, time.Hour); err != nil || !valid {
++					t.Errorf("server.crt/server.key not a valid generated pair: valid=%v err=%v", valid, err)
++				}
++			case tt.wantCopied:
++				if string(crt) != "client-crt" || string(key) != "client-key" {
++					t.Errorf("client certificate not copied: crt=%q key=%q", crt, key)
++				}
++			default:
++				if crt != nil || key != nil {
++					t.Errorf("unexpected server.crt/server.key: crt=%q key=%q", crt, key)
++				}
++			}
++		})
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1448** (2026-12-02): feat(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
+- **PR #1446** (2026-12-02): fix(datastore): always write the etcd server cert (@cvas22)
 - **PR #1445** (2026-11-29): fix: default DNS IP outside small service CIDRs and JSON patch escaping (@cvas22)
 - **PR #1443** (2026-11-29): chore(adopters): add Infomaniak as adopter (@yyewolf)
 - **PR #1442** (2026-11-29): fix(deployment): copy user-space containers and volumes (@prometherion)
 - **PR #1441** (2026-11-27): fix(webhook): reject reserved container names on creation (@prometherion)
-- **PR #1440** (2026-11-27): fix(deployment): dedupe additional containers (@Zerka30)
-- **PR #1439** (closed): Add CODEOWNERS for the Voltage Park repo (@robTheBuildr)
 
 ---
 
@@ -1225,44 +963,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. default DNS IP outside small service CIDRs and JSON patch escaping
+## X. datastore): always write the etcd server cert
 
 **RULE**:
-When implementing operations in `api/v1alpha1/tenantcontrolplane_jsonpatch.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/resources/datastore/datastore_certificate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b65e9a1`: default DNS IP outside small service CIDRs and JSON patch escaping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c6ea0339`: datastore): always write the etcd server cert. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/v1alpha1/tenantcontrolplane_jsonpatch.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/datastore/datastore_certificate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// appendEscapedString appends s escaped for use inside a JSON string. Control
-// characters must not appear unescaped in JSON strings, so the ones without a
-// short escape are written as \u00XX.
-	const hex = "0123456789abcdef"
-
-	// Walk bytes, not runes: ranging over a string yields only the start index
-	// of each rune, which would drop the rest of a multi-byte UTF-8 sequence.
-	for i := range len(s) {
-			if s[i] < 0x20 {
-				dst = append(dst, '\\', 'u', '0', '0', hex[s[i]>>4], hex[s[i]&0xf])
-
-				continue
-			}
-
+			// etcd always gets a generated pair, the SQL drivers only when a client
+			// certificate is configured.
+			if crt != nil && key != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	for i := range s {
+			if r.DataStore.Spec.TLSConfig.ClientCertificate != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b65e9a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c6ea0339` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T11:24:27.321Z",
+  "last_updated": "2026-12-03T11:34:23.471Z",
   "total_verified_learnings": 9199,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29660,
+  "total_items": 29668,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223523,13 +223523,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-gesture-handler-learnings-verification-protocol-em.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-gesture-handler-learnings",
-      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-screens-learnings-verification-protocol-empirical-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-screens-learnings",
+      "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bb22a31a08418cc89393b35698d4ddaf934ee2836eee905a671e7b07d9677b1",
+      "content_hash": "3c69aedbea4340de1082dd82ae99a77dc75e1eaee7f864ffdf388918eb8d605a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T21:24:42.802Z"
+      "persisted_at": "2026-12-03T11:34:22.377Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -237201,8 +237201,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "d966992a",
-      "content_hash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
+      "source_version": "b3802e53",
+      "content_hash": "a2868bf2543d6c4f379afa3109f1246fd408f412b9b2fee5361e2f7955fd9f6d",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -237275,6 +237275,11 @@
           "number": 11736,
           "title": "formatter_htmlish/angular): break as-written block parameters by their lines' su",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11980,
+          "title": "leave closing braces of generated blocks unmapped",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237282,7 +237287,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:33:34.175Z",
+      "verified_at": "2026-12-03T11:34:08.965Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237336,10 +237341,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "d966992a",
-      "content_hash": "4d2a0688051a7006129902dd812594897c80aa942030d8ee2370b1ee30decdbb",
+      "source_version": "b3802e53",
+      "content_hash": "5d5fe2be26e10e6cde4062740db039ad0df888a2be14d35c4df8ad59f638f014",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:33:35.220Z"
+      "persisted_at": "2026-12-03T11:34:10.116Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -237679,9 +237684,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "e530ca03c124dc67b0ec896986cba1c8bd43efd79bde38f77c40d9ef7875aa8b",
+      "content_hash": "25420da4898bfb330e373abe59bf41f1b2ca6a7b76104a8fa09c2382437a017d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:35:48.355Z"
+      "persisted_at": "2026-12-03T11:34:20.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -260833,8 +260838,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "c0e5c9b8",
-      "content_hash": "1915ccf786f257c97b752df35ff20ca48f97d75e7b259da8c935842f05f8900d",
+      "source_version": "c6ea0339",
+      "content_hash": "acf06b0e43ec1e686b3db6702819a5dcb37edd000287a48a830f6742b2c46b85",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -260872,6 +260877,11 @@
           "number": 11363,
           "title": "default DNS IP outside small service CIDRs and JSON patch escaping",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11982,
+          "title": "always write the etcd server cert",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -260879,7 +260889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:22:33.341Z",
+      "verified_at": "2026-12-03T11:34:14.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260921,10 +260931,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "7a53df4a",
-      "content_hash": "9938e0d14fec55abb56c40f1c0074a991e781ce9f1e95b013971098e2f37473e",
+      "source_version": "c6ea0339",
+      "content_hash": "17cf212d2b3196e4e0caebe2288b365c3f16798be74380dd32ccf737b83879cf",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T00:09:28.820Z"
+      "persisted_at": "2026-12-03T11:34:15.435Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -260933,10 +260943,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "c0e5c9b8",
-      "content_hash": "9e9303e3740d9e52f2d1bde6c20dec995be050ddc13b8c61e947354be45db889",
+      "source_version": "c6ea0339",
+      "content_hash": "53363320e9084dee637f1296c3b0a31b530b2fa1d0c596ed552e5ea5bfbadacd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:22:34.698Z"
+      "persisted_at": "2026-12-03T11:34:15.679Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -260958,9 +260968,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "b07d625a05e83d230649b9765ab0cea7af1dd46466be6500b394d5b2788f8758",
+      "content_hash": "81b16c61ef57acf1b8147dcb2b66cd209f0f05e9b7bdd9ab2c55493e96145020",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T00:09:38.536Z"
+      "persisted_at": "2026-12-03T11:34:23.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -260970,9 +260980,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7ca8488c312086e32323d5c79fc693f32b427202e10fda7c83bfb08c71125e2",
+      "content_hash": "d7f013abf86ae1ab1acb40482193db8f027ec27ce8a2ace3415c57523b04fe11",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:22:39.592Z"
+      "persisted_at": "2026-12-03T11:34:23.471Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -264826,10 +264836,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "3ee7b52a",
-      "content_hash": "2fe442bf2f57ca4e8715def2d04681e5b5d3fe25d7d6037993ddb43397e94266",
+      "source_version": "b3802e53",
+      "content_hash": "47beea38c43ae96e689e580574d32cd7c02758321e8cf970a6bab9f41261a83f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:44:33.761Z"
+      "persisted_at": "2026-12-03T11:34:09.862Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -264839,9 +264849,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "d28458aeac2a656647cbb38cea2d20b76e4948490209820176639660d5f66d1f",
+      "content_hash": "ba7328a2d9e4ee7db93702b8bef8b3bdb316b2ce410ea5bd92becbf38085ddc8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:44:46.979Z"
+      "persisted_at": "2026-12-03T11:34:20.503Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -275826,8 +275836,8 @@
       "slug": "software-mansion-react-native-screens",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-screens",
-      "source_version": "d9ffcbf8",
-      "content_hash": "d6b661a163d6151b6045e0382e71c94db500f0f694cee7f8a592689cc7347e5a",
+      "source_version": "9d848775",
+      "content_hash": "f78d1bbbc916e6db41642ab5bf0bf3213e149c918a6fba15a1c01e29afecbec9",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-screens-learnings.md",
       "promoted_rules": [
@@ -275855,6 +275865,11 @@
           "number": 11126,
           "title": "skip the Android bottom tabs stack-state e2e until react-freeze#44 is fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11981,
+          "title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275862,7 +275877,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T17:25:28.469Z",
+      "verified_at": "2026-12-03T11:34:12.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -320751,10 +320766,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-software-mansion-react-native-screens-content-information-intelligence-software-.md",
       "title": "Content & Information Intelligence: software-mansion/react-native-screens Core Invariants",
       "repository": "software-mansion/react-native-screens",
-      "source_version": "83408f21",
-      "content_hash": "f551c51e80e39f057ad07cd768041dd3af56d4909627f281df9cbcd62bf66f15",
+      "source_version": "9d848775",
+      "content_hash": "d6b25089a714cfb669f31b8cd04763e213c9fca9153d4947853870932cd26d8e",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T01:51:36.480Z"
+      "persisted_at": "2026-12-03T11:34:13.918Z"
     },
     "domain_intelligence-research-knowledge-intelligence-biomejs-biome-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-biomejs-biome-learnings-core-invariants",
@@ -320776,9 +320791,9 @@
       "title": "Content & Information Intelligence: software-mansion-react-native-screens-learnings Core Invariants",
       "repository": "software-mansion-react-native-screens-learnings",
       "source_version": "HEAD",
-      "content_hash": "498080c61ac3654cc7b52811d09f10f47e5be074ef3fd21d0d016ee059fdd5ec",
+      "content_hash": "25405a77ef412e02c62b9151dab9d8ec2f9b6b48b5f5acfe5ca882de7cae2d0d",
       "domain_letter": "I",
-      "persisted_at": "2026-11-21T01:51:41.229Z"
+      "persisted_at": "2026-12-03T11:34:22.115Z"
     },
     "rule-9696": {
       "learning_id": "rule-9696",
@@ -410279,6 +410294,108 @@
       "content_hash": "7a43d34c5d2e124ee007f72beef921f10dc320362a1f0a85b1fa95e133707a94",
       "domain_letter": "K",
       "persisted_at": "2026-12-03T11:24:24.399Z"
+    },
+    "rule-11980": {
+      "learning_id": "rule-11980",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11980,
+      "title": "leave closing braces of generated blocks unmapped",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "b3802e53",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:34:08.965Z"
+    },
+    "candidate_directive-leave-closing-braces-of-generated-blocks-unmapped": {
+      "item_id": "candidate_directive-leave-closing-braces-of-generated-blocks-unmapped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8P12-leave-closing-braces-of-generated-blocks-unmapped.md",
+      "title": "leave closing braces of generated blocks unmapped",
+      "repository": "oxc-project/oxc",
+      "source_version": "b3802e53",
+      "content_hash": "20953ffbe4197e2c19a04c3166b1f55892a126d13c6bfb798789e733828a41bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:34:09.592Z"
+    },
+    "rule-11981": {
+      "learning_id": "rule-11981",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11981,
+      "title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
+      "source_url": "https://github.com/software-mansion/react-native-screens",
+      "source_version": "9d848775",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:34:12.969Z"
+    },
+    "candidate_directive-ios-sheet-v5-fittocontents-sheet-does-not-ignore-the-initial-height-of-its-co": {
+      "item_id": "candidate_directive-ios-sheet-v5-fittocontents-sheet-does-not-ignore-the-initial-height-of-its-co",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8YHV-ios-sheet-v5-fittocontents-sheet-does-not-ignore-the-initial-height-of-its-co.md",
+      "title": "iOS, Sheet v5): fitToContents sheet does not ignore the initial height of its co",
+      "repository": "software-mansion-react-native-screens-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5bad6a64bcccd8f27a37433ba05871973714bc4765434dba4e44d4661aa2397c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T11:34:21.860Z"
+    },
+    "rule-11982": {
+      "learning_id": "rule-11982",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11982,
+      "title": "always write the etcd server cert",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "c6ea0339",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T11:34:14.555Z"
+    },
+    "candidate_directive-always-write-the-etcd-server-cert": {
+      "item_id": "candidate_directive-always-write-the-etcd-server-cert",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8TC5-always-write-the-etcd-server-cert.md",
+      "title": "always write the etcd server cert",
+      "repository": "clastix/kamaji",
+      "source_version": "c6ea0339",
+      "content_hash": "7344e96febeb0e03695f997fe4932c63c8855b4df36e42069fab7f617e7f0173",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:34:15.174Z"
+    },
+    "candidate_directive-codegen-leave-closing-braces-of-generated-blocks-unmapped": {
+      "item_id": "candidate_directive-codegen-leave-closing-braces-of-generated-blocks-unmapped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8X8D-codegen-leave-closing-braces-of-generated-blocks-unmapped.md",
+      "title": "codegen): leave closing braces of generated blocks unmapped",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a669ed63270886a8a30e689944040c746aa231eb2b1ff5e59d986f02efef16f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T11:34:20.222Z"
+    },
+    "candidate_directive-datastore-always-write-the-etcd-server-cert": {
+      "item_id": "candidate_directive-datastore-always-write-the-etcd-server-cert",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8ZC7-datastore-always-write-the-etcd-server-cert.md",
+      "title": "datastore): always write the etcd server cert",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6b1f1acd1841a64f08d772f94be35c7e10c233e8363d46c81ef3a9ab0d2404d6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T11:34:22.951Z"
     }
   },
   "ai-builder-brain": {

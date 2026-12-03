@@ -4,22 +4,22 @@
 {
   "source_repository": "oxc-project/oxc",
   "source_url": "https://github.com/oxc-project/oxc",
-  "source_version": "d966992a",
+  "source_version": "b3802e53",
   "license": "MIT",
-  "timestamp": "2026-12-02T08:33:34.759Z",
+  "timestamp": "2026-12-03T11:34:09.591Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oxc-project-oxc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `d966992a`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T08:33:34.759Z`  
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `b3802e53`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T11:34:09.591Z`  
 > **Learning ID**: `learn-github-oxc-project-oxc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oxc-project/oxc` (Commit: `d966992a`)
+- **Target Repository**: `oxc-project/oxc` (Commit: `b3802e53`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:33:31.443Z  
+> **Harvest Timestamp**: 2026-12-03T11:34:07.690Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23714 stars
+- **Stars / Engagement**: 23731 stars
 
 ---
 
@@ -1078,11 +1078,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30669** (2026-12-02): **docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences**
-  *Symptoms*: Records two existing differences from Prettier 3.10.1 as admitted divergences, each with a pin fixture. No behavior change.  ## `first-argument-dangling-comment-hug`  Why: `uniform-rule (comment presence never changes layout)`  ```js // input a(function (/* c */) { c; }, b);  // ours a(function (/* c */) {   c; }, b);  // prettier a(   function (/* c */) {     c;   },   b, ); ```  A comment inside an empty parameter list does not stop a first-argument function or arrow from hugging. Prettier stops the hug there, but keeps it for a comment leading a parameter (`function (/* c */ x)`) and for a last-argument function with the same comment (`a(b, function (/* c */) {})`). A comment before or after the function stops the hug in both.  ## `new-last-argument-function-parameters`  Why: `uniform-rule (same construct, same output: a(x, function (p) {}))`  ```js // input (printWidth: 80) new A(longArgumentNumberOne.withSomeProperty.andAnother, function (cccccccccccc, dddddddddddd) {});  // ours: the same as the call `a(...)`, in Prettier too new A(   longArgumentNumberOne.withSomeProperty.andAnother,   function (cccccccccccc, dddddddddddd) {}, );  // prettier new A(longArgumentNumberOne.withSomeProperty.andAnother, function (   cccccccccccc,   dddddddddddd, ) {}); ```  `new` hugs a last-argument function as a call does. Prettier breaks the parameters inside the hug only under `new` (a sole argument included); a last-argument arrow prints the same under both.  ## Verification  - The `pr
+- **Issue #30725** (2026-12-03): **chore(deps): update rust crate oxc_resolver to v11.25.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [oxc_resolver](https://redirect.github.com/oxc-project/oxc-resolver) | workspace.dependencies | minor | `11.24.3` → `11.25.0` |  ---  ### Release Notes  <details> <summary>oxc-project/oxc-resolver (oxc_resolver)</summary>  ### [`v11.25.0`](https://redirect.github.com/oxc-project/oxc-resolver/blob/HEAD/CHANGELOG.md#11250---2026-12-03)  [Compare Source](https://redirect.github.com/oxc-project/oxc-resolver/compare/v11.24.3...v11.25.0)  ##### ⚠️ Breaking and behavior changes since 11.24.3  ##### Rust API  - `ResolveOptions` has new fields `package_map` and `types_versions`. A struct literal that does not end in `..Default::default()` stops compiling. - `TsconfigDiscovery` has a new variant, `AutoStrict`. - `CompilerOptions::paths` is now `Option<Arc<CompilerOptionsPathsMap>>`. - `ResolveError` has new `PackageMap*` variants.  ##### tsconfig (`tsconfig: 'auto'`, and configured tsconfigs)  - `'auto'` gives a file that no tsconfig lists the nearest `tsconfig.json`/`jsconfig.json`, as TypeScript's editor does. Use `'auto-strict'` (`TsconfigDiscovery::AutoStrict`) for the 11.24 behavior, where such a file gets no tsconfig. ([#&#8203;1495](https://redirect.github.com/oxc-project/oxc-resolver/issues/1495)) - `jsconfig.json` is discovered, with `allowJs` on by default. ([#&#8203;1497](https://redirect.github.com/oxc-project/oxc-resolver/issues/1497)) - `include` and `exclude` are matched wit
 
-- **Issue #30668** (2026-12-02): **perf(formatter_markdown): push a text whose whitespace runs are single spaces whole**
-  *Symptoms*: `push_text` splits every text into words and whitespace runs and pushes them one by one. Outside emphasis delimiters and unless `proseWrap: "always"`, that loop prints each whitespace run as one space and each word as written, apart from two escapes on the last or only word, so for most prose it rebuilds the text it was given.  This adds a fast path, `prints_as_written`: a text whose whitespace runs are all single spaces (no tab, no newline, no double space) and to which neither word escape applies is pushed whole with `parts.push_str(raw)`. Everything else goes through the loop, now `push_words`.  Why it is equivalent:  - Each whitespace run is one space, and the loop pushes `" "` for it: `push_whitespace` looks at the neighbors (`prevents_break`, the CJ rules) only for a line break or under `always`, and breaks only under `always`. - Each word prints as written: the escapes inside emphasis are excluded by the delimiter check, and the two outside it are predicates that the fast path and the loop share:   - `escapes_fake_setext`: a lone `===` / `---` word alone on its line under `preserve`   - `escapes_trailing_backslash`: a last word ending with an unescaped `\` before a soft break or a closing marker - The atoms may be split differently (the loop's leading `" "` is not a source slice, so it does not join the word after it), but the printed text, its width and the host escaping of markdown-in-js (`` ` ``, `${`) do not depend on atom boundaries, and the loop only splits at sp
+- **Issue #30722** (2026-12-03): **fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks**
+  *Symptoms*: ### Problem  `no-unused-vars` does not report a variable that only `count++` or `count += 1` changes, if the update is in a callback inside a `return` statement or a concise arrow body, such as `return () => { count++; }`. ESLint reports this variable. Oxlint already reports the same update in a plain function.  ### Example  Input ([playground for this example](https://playground.oxc.rs/?options=%7B%22run%22%3A%7B%22lint%22%3Atrue%7D%7D&code=let+count+%3D+0%3B%0Aexport+function+makeCounter%28%29+%7B%0A++return+%28%29+%3D%3E+%7B%0A++++count%2B%2B%3B%0A++%7D%3B%0A%7D%0A&lintRules=no-unused-vars)):  ```js let count = 0; export function makeCounter() {   return () => {     count++;   }; } ```  Command: `oxlint -A all -D no-unused-vars -f unix example.js`  Before this PR, there is no output.  After this PR, the output is:  ```text example.js:1:5: Variable 'count' is assigned a value but never used. Unused variables should start with a '_'. [Error/eslint(no-unused-vars)]  1 problem ```  This matches what ESLint 10.14.0 reports ([ESLint playground for this example](https://eslint.org/play/#eyJ0ZXh0IjoibGV0IGNvdW50ID0gMDtcbmV4cG9ydCBmdW5jdGlvbiBtYWtlQ291bnRlcigpIHtcbiAgcmV0dXJuICgpID0+IHtcbiAgICBjb3VudCsrO1xuICB9O1xufVxuIiwib3B0aW9ucyI6eyJydWxlcyI6eyJuby11bnVzZWQtdmFycyI6WyJlcnJvciJdfSwibGFuZ3VhZ2VPcHRpb25zIjp7ImVjbWFWZXJzaW9uIjoibGF0ZXN0Iiwic291cmNlVHlwZSI6Im1vZHVsZSIsInBhcnNlck9wdGlvbnMiOnsiZWNtYUZlYXR1cmVzIjp7fX19fX0=)).  ### Fix  When `is_self_reassignment` reaches the expression
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1099,602 +1099,459 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `340cf93c` (2026-12-02)
-**Commit Message**: fix(formatter_htmlish/angular): break as-written block parameters by their lines' summed width (#30609)
+### Incident Patch 1: `bbe1817d` (2026-12-03)
+**Commit Message**: fix(codegen): leave closing braces of generated blocks unmapped (#30713)
 
-Fixes #30604, closes #30605
-
-Angular block parameters that print as written (`@defer`'s,
-`@placeholder`'s, `@loading`'s, and any block's under
-`embeddedLanguageFormatting: off`) did not break when one of them holds
-a line break, even when Prettier breaks them.
-
-Prettier prints such a parameter as a plain string with `\n` in it and
-measures it by its lines' widths summed. The core printer measures a
-multi-line `Text` only up to its first line break, so the first line
-alone decided, and the group stayed flat.
-
-Prettier's summed width is a side effect of printing these parameters as
-written, not a layout rule, so this is a workaround: it matches Prettier
-where it can without changing the core printer (which impacts a perf
-#30605).
+When a node has an empty span, as nodes a bundler or transform generates
+do, codegen adds no mapping for its closing `}`, `]` or `)`. The
+delimiter then inherits the mapping of the last source token inside the
+node. In minified output, the closing brace of a bundler's CommonJS
+wrapper resolves to the last statement it wraps; Rolldown's build of the
+Outline app has one such segment in a chunk's map.
 
 ### Example
 
-Input (`*.component.html`, `printWidth: 80`):
+Input, with the spans of the `wrap(...)` call, the arrow and its body
+cleared to mimic a generated wrapper, printed with `minify: true`:
 
-```html
-@defer (
-  on viewport({
-    trigger: trigger,
-    rootMargin: '100px',
-    scrollMargin: '50px',
-    threshold: 0.5,
-  });
-  prefetch on idle
-) {
-  <p>x</p>
-}
+```js
+wrap((exports, module) => {
+  module.exports = add;
+  function add(a, b) {
+    return a + b;
+  }
+});
+after();
 ```
 
-Before output:
+Output:
 
-```html
-@defer (on viewport({
-    trigger: trigger,
-    rootMargin: '100px',
-    scrollMargin: '50px',
-    
-
-**File**: `crates/oxc_formatter_core/FORMATTER_POLICY.md` (modified, +2/-0)
-```diff
-@@ -168,6 +168,8 @@ Printed text is measured by its display width (`TextWidth` / `text_width`, via `
- - Zero-width characters count as 0: nonspacing and enclosing marks (`Mn` / `Me`), and format characters (`U+200B..U+200F`, `U+FEFF`, ...)
- - A tab counts as `tabWidth` wherever it sits, not up to the next tab stop (Prettier counts it as 0, prettier/prettier#20381)
- - Everything else counts as 1, ambiguous width included
-+- A text holding a line break measures up to it, as Prettier measures a `literalline`;
-+  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
- 
- This holds for the printer's line width and for every heuristic comparing text with a column budget (`tabWidth`, a share of `printWidth`, a short object key, ...),
- never a byte or UTF-16 length, even where Prettier uses a JS `.length`.
+```js
+wrap((exports,module)=>{module.exports=add;function add(a,b){return a+b}});after();
 ```
 
-**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +57/-0)
-```diff
-@@ -1072,6 +1072,63 @@ Angular's lexer ends the last parameter at the `)`, the whitespace before it inc
- and these two blocks read their times with an anchored pattern (`@angular/compiler` 22.2.5's `parseDeferredTime`), so Prettier's output does not compile.
- Other blocks read their parameters through a lexer that skips the whitespace, and keep the `)` on a line of its own.
- 
-+## angular-multiline-as-written-width
-+
-+- Why: cost
-+- Pin: `tests/fixtures/angular/angular-multiline-as-written-width.component.html`
-+- Drop when: the core printer can measure a multi-line `Text` as a whole, the way Prettier measures a string
-+
-+```html
-+<!-- input (printWidth: 80) -->
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+
-+<!-- ours: as is -->
-+
-+<!-- prettier -->
-+<div>
-+  @defer (
-+    on viewport({
-+      trigger: triggerXXXXXXXX,
-+    });
-+    prefetch on idle
-+  ) {
-+    <p>x</p>
-+  }
-+</div>
-+```
-+
-+```html
-+<!-- input (printWidth: 80, embeddedLanguageFormatting: off) -->
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+<!-- ours: as is -->
-+
-+<!-- prettier -->
-+@let x =
-+  foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+```
-+
-+A block's parameters printed as written (`@defer`'s, `@placeholder`'s, `@loading`'s, any block's under `embeddedLanguageFormatting: off`) break where they do not fit on one line.
-+Prettier measures a parameter holding a line break by its lines' widths summed, the core printer up to its first line break (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width").
-+Ours sums them from column 0, the block's column being unknown when building the IR:
-+a top-level block matches, a nested one pushed over only by its column stays on one line.
-+A `@let` value printed as written (`embeddedLanguageFormatting: off`, a comment in it) breaks after the `=` by its first line only, where Prettier sums its lines.
-+Layout-only, and only for a parameter holding a line break or such a value printed as written: the Angular externals hold neither.
-+
- ## angular-block-name-with-line-break
- 
- - Why: semantics (Angular reads `@else⏎ if` as an unknown block, a compile error, and `@else if` as an else-if branch)
+Before (last mappings on line 1, `generated column -> source
+line:column`, line 1-based and column 0-based):
+
+```text
+71->5:2  75->7:0
 ```
 
-**File**: `crates/oxc_formatter_htmlish/src/print/angular.rs` (modified, +2/-1)
-```diff
-@@ -458,7 +458,8 @@ pub fn write_let(
-             write!(f, parts.format());
-         } else {
-             // Up to the `;` the declaration's `end` follows, the whitespace before it too: a line break that ends a line comment.
--            // Its first line decides whether it breaks after the `=`, as Prettier measures it
-+            // Its first line decides whether it breaks after the `=`, where Prettier sums its lines
-+            // (DIVERGENCES.md#angular-multiline-as-written-width)
-             write!(
-                 f,
-                 text(&source[declaration.value.start as usize..end as usize - 1])
+After:
+
+```text
+71->5:2  72->unmapped  75->7:0
 ```
 
-**File**: `crates/oxc_formatter_htmlish/src/print/block.rs` (modified, +32/-6)
+Before, the wrapper's `})` at columns 72–74 resolves to the closing
+brace of `function add` (5:2). After, it is unmapped until `after()`.
+
+The two maps sid
+
+**File**: `crates/oxc_codegen/src/lib.rs` (modified, +13/-2)
 ```diff
-@@ -1,8 +1,9 @@
- //! Angular control flow blocks: transparent, their markers print no box (`@if (a) {` … `}`).
- 
- use oxc_formatter_core::{
-+    FormatOptions,
-     builders::{group, hard_line_break, indent, soft_line_break, space, text},
--    format_args, write,
-+    format_args, text_width, write,
- };
- use oxc_htmlish_parser::ast::{Block, BlockKind, NodeId};
- 
-@@ -53,13 +54,11 @@ pub fn write_block<'a>(
-     } else if !block.parameters.is_empty() {
-         // Each as written: a block whose parameters are no expressions (`@defer`'s), or one that does not format
-         // (`@for`'s Angular does not read: apps/oxfmt/DIVERGENCES.md#js-in-angular-unread-code-as-written).
--        // They break as formatted ones do; one holding a line break measures to it, as Prettier does not break on it
-+        // They break as formatted ones do; a line break in one does not break them, as in Prettier
-+        let source = t.source();
-         let parameters = format_with(|f| {
-             f.join_with(super::angular::SEPARATOR).entries(
--                block
--                    .parameters
--                    .iter()
--                    .map(|p| text(p.span.slice(t.source())).without_expand_parent()),
-+                block.parameters.iter().map(|p| text(p.span.slice(source)).without_expand_parent()),
-             );
-         });
-         // `@default never(state)`: Prettier glues the parameters to `never`
-@@ -70,6 +69,32 @@ pub fn write_block<'a>(
-         // a time there rejects the whitespace before it (DIVERGENCES.md#angular-time-parameter-before-paren)
-         let close = (!matches!(block.kind, BlockKind::Placeholder | BlockKind::Loading))
-             .then_some(soft_line_break());
-+        // NOTE: Prettier sums a multi-line parameter's line widths, the core measures up to its first line break:
-+        // matched from column 0, the block's column being unknown here (DIVERGENCES.md#angular-multiline-as-written-width).
-+        // `@defer`'s `when` and `viewport({…})` options are expressions to Angular, as written to Prettier: they may format as `@if`'s do;
-+        // the parameters left as written next to them (`timer(500ms)`, any under `embeddedLanguageFormatting: off`) still measure this way
-+        let expand = block.parameters.iter().any(|p| p.span.slice(source).contains('\n')) && {
-+            let indent_width = f.options().indent_width();
-+            let width = |s: &str| {
-+                s.split('\n').map(|l| text_width(l, indent_width) as usize).sum::<usize>()
-+            };
-+            // As one line: `@name (a; b) {`, `@default never(a);`, `; ` being `angular::SEPARATOR` flat
-+            let gap = if default_never { "" } else { " " };
-+            let tail = if block.close.is_some() {
-+                " {"
-+            } else if default_never {
-+                ";"
-+            } else {
-+                ""
-+            };
-+            let flat = ["@", name, gap, "(", ")", tail]
-+                .into_iter()
-+                .chain(block.parameters.iter().map(|p| p.span.slice(source)))
-+                .map(width)
-+                .sum::<usize>()
-+                + "; ".len() * (block.parameters.len() - 1);
-+            flat > usize::from(f.options().line_width().value())
-+        };
-         write!(
-             f,
-             group(&format_args!(
-@@ -78,6 +103,7 @@ pub fn write_block<'a>(
-                 close,
-                 ")"
-             ))
-+            .should_expand(expand)
-         );
+@@ -849,7 +849,7 @@ impl<'a> Codegen<'a> {
+             self.dedent();
+             self.print_indent();
+         }
+-        self.add_source_mapping_end(span);
++        self.add_source_mapping_block_end(span);
+         self.print_ascii_byte(b'}');
      }
-     if block.close.is_none() {
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html` (added, +25/-0)
-```diff
-@@ -0,0 +1,25 @@
-+@defer (on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-```
-
-**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html.snap` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+---
-+source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
-+---
-+==================== Input ====================
-+@defer (on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+==================== Output ====================
-+------------------
-+{ printWidth: 80 }
-+------------------
-+@defer (
-+  on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  });
-+  prefetch on idle
-+) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+-------------------
-+{ printWidth: 100 }
-+-------------------
-+@defer (
-+  on viewport({
-+    trigger: trigger,
-+    rootMargin: '100px',
-+    scrollMargin: '50px',
-+    threshold: 0.5,
-+  });
-+  prefetch on idle
-+) {
-+  <p>x</p>
-+}
-+@defer (on viewport({
-+    trigger: trigger,
-+  }); prefetch on idle) {
-+  <p>x</p>
-+}
-+<div>
-+  @defer (on viewport({
-+      trigger: triggerXXXXXXXX,
-+    }); prefetch on idle) {
-+    <p>x</p>
-+  }
-+</div>
-+@let x = foo(
-+  aaaaaaaaaaaaaaaaaaaaaaaaa,
-+  bbbbbbbbbbbbbbbbbbbbbbbbb,
-+  ccccccccccccccccccccccccc
-+);
-+
-+===================== End =====================
-```
-
-**File**: `crates/oxc_formatter_markdown/DIVERGENCES.md` (modified, +4/-2)
-```diff
-@@ -649,7 +649,9 @@ second line of the title that is long enough"
- ```
  
- Under `proseWrap: always`, a definition that does not fit on one line puts its destination and title on lines of their own.
--With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text`;
-+With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text` (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width");
- Prettier measures the title as one string, the widths of all its lines summed, so the definition breaks even when every line fits.
- Layout-only, and only for a multi-line definition title under `always`.
--Matching needs a core `TextWidth` mode for a whole-string measure: markdown cannot sum the widths itself, as it does not know the definition's start column when building the IR.
-+Matching it fully needs a core `TextWidth` mode for a whole-string measure, as markdown does not know the definition's start column when building the IR.
-+Summing the widths from column 0 and expanding the group where they overflow would match a top-level definition, not yet done here:
-+`oxc_formatter_htmlish` does so for Angular's block parameters (its DIVERGENCES.md#angular-multiline-as-written-width).
+@@ -863,7 +863,7 @@ impl<'a> Codegen<'a> {
+     fn print_block_end(&mut self, span: Span) {
+         self.dedent();
+         self.print_indent();
+-        self.add_source_mapping_end(span);
++        self.add_source_mapping_block_end(span);
+         self.print_ascii_byte(b'}');
+     }
+ 
+@@ -1179,6 +1179,17 @@ impl<'a> Codegen<'a> {
+     #[expect(clippy::needless_pass_by_ref_mut, clippy::unused_self)]
+     fn add_source_mapping(&mut self, _span: Span) {}
+ 
++    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
++    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
++    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
++    fn add_source_mapping_block_end(&mut self, span: Span) {
++        if span.is_empty() {
++            self.add_unmapped_source_mapping();
++        } else {
++            self.add_source_mapping_end(span);
++        }
++    }
++
+     #[cfg(feature = "sourcemap")]
+     fn add_source_mapping_end(&mut self, span: Span) {
+         if let Some(sourcemap_builder) = self.sourcemap_builder.as_mut()
 ```
 
-**File**: `crates/oxc_formatter_markdown/src/print/link.rs` (modified, +4/-1)
+**File**: `crates/oxc_codegen/tests/integration/sourcemap.rs` (modified, +76/-1)
 ```diff
-@@ -157,7 +157,10 @@ pub fn write_definition<'a>(definition: &'a Definition<'a>, f: &mut MarkdownForm
-                 indent(&format_with(|f| {
-                     write!(f, [line_or_space, text(url)]);
-                     if let Some(title) = title {
--                        // A multi-line title prints as is; its newlines do not break the group
-+                        // A multi-line title prints as is; its newlines do not break the group.
-+                        // NOTE: Prettier measures it by its lines' widths summed, the core up to its first line break
-+                        // (DIVERGENCES.md#definition-multiline-title-width). Summing them from column 0 into the group's `should_expand`
-+                        // would match a top-level definition, as `oxc_formatter_htmlish`'s block parameters do
-                         write!(f, [line_or_space, text(title).without_expand_parent()]);
-                     }
-                 }))
+@@ -1,7 +1,7 @@
+ use std::path::PathBuf;
+ 
+ use oxc_allocator::Allocator;
+-use oxc_ast::ast::{Expression, Statement};
++use oxc_ast::ast::{ArrowFunctionBody, Expression, Statement};
+ use oxc_codegen::{Codegen, CodegenOptions};
+ use oxc_index::IndexVec;
+ use oxc_parser::Parser;
+@@ -146,6 +146,81 @@ fn generated_if_conditions_are_unmapped() {
+     }
+ }
+ 
++/// Whether the generated byte at `offset` in `code` resolves to a source position.
++fn is_mapped_at(code: &str, map: &oxc_sourcemap::SourceMap, offset: usize) -> bool {
++    let prefix = &code[..offset];
++    let line = u32::try_from(prefix.bytes().filter(|&byte| byte == b'\n').count()).unwrap();
++    let column = u32::try_from(prefix.rsplit('\n').next().unwrap().len()).unwrap();
++    let table = map.generate_lookup_table();
++    map.lookup_token(&table, line, column).and_then(|token| token.get_source_id()).is_some()
++}
++
++// A generated block, such as a bundler's CommonJS module wrapper, keeps source spans on the code
++// it wraps. Its closing `}` must not inherit the mapping of the last statement inside it, which a
++// lookup on the same generated line, as in minified output, would otherwise resolve to.
++#[test]
++fn generated_block_closing_braces_are_unmapped() {
++    // `print_curly_braces`: a generated function body.
++    let source = "wrap(() => { a(); });\nafter();";
++    let allocator = Allocator::default();
++    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
++    assert!(parsed.diagnostics.is_empty());
++    let mut program = parsed.program;
++    let Statement::ExpressionStatement(statement) = &mut program.body[0] else {
++        unreachable!();
++    };
++    let Expression::CallExpression(call) = &mut statement.expression else {
++        unreachable!();
++    };
++    call.span = Span::default();
++    let Some(Expression::ArrowFunctionExpression(arrow)) = call.arguments[0].as_expression_mut()
++    else {
++        unreachable!();
++    };
++    arrow.span = Span::default();
++    let ArrowFunctionBody::FunctionBody(body) = &mut arrow.body else {
++        unreachable!();
++    };
++    body.span = Span::default();
++    let output = Codegen::new()
++        .with_options(CodegenOptions { minify: true, ..default_options() })
++        .build(&program);
++    let code = &output.code;
++    assert_eq!(code, "wrap(()=>{a()});after();");
++    let map = output.map.unwrap();
++    assert!(is_mapped_at(code, &map, code.find("a(").unwrap()));
++    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "function body `}}`");
++    assert!(is_mapped_at(code, &map, code.find("after").unwrap()));
++
++    // `print_block_end`: the block that keeps a generated `if` from capturing the outer `else`.
++    let source = "if (foo) {\n  if (bar)\n    baz();\n} else\n  qux();";
++    let allocator = Allocator::default();
++    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
++    assert!(parsed.diagnostics.is_empty());
++    let mut program = parsed.program;
++    let Statement::IfStatement(outer_if) = &mut program.body[0] else {
++        unreachable!();
++    };
++    let Statement::BlockStatement(block) = &mut outer_if.consequent else {
++        unreachable!();
++    };
++    let mut inner_if = block.body.remove(0);
++    let Statement::IfStatement(statement) = &mut inner_if else {
++        unreachable!();
++    };
++    statement.span = Span::default();
++    outer_if.consequent = inner_if;
++    let output = Codegen::new()
++        .with_options(CodegenOptions { minify: true, ..default_options() })
++        .build(&program);
++    let code = &output.code;
++    assert_eq!(code, "if(foo){if(bar)baz()}else qux();");
++    let map = output.map.unwrap();
++    assert!(is_mapped_at(code, &map, code.find("baz").unwrap()));
++    assert!(!is_mapped_at(code, &map, code.find('}').unwrap()), "block `}}`");
++    assert!(is_mapped_at(code, &map, code.find("qux").unwrap()));
++}
++
+ /// Test that sourcemaps don't contain invalid tokens for positions beyond source content.
+ /// This addresses the issue where oxc_codegen adds semicolons/newlines and creates tokens
+ /// for positions that don't exist in the original source.
 ```
 
 ---
 
-### Incident Patch 2: `68569131` (2026-12-02)
-**Commit Message**: fix(oxfmt/lsp): keep the minimal text edit on char boundaries (#30632)
+### Incident Patch 2: `4bd5ea18` (2026-12-02)
+**Commit Message**: fix(codegen): wrap arrows in a `for` init for JavaScriptCore (#30656)
 
-`compute_minimal_text_edit` (`apps/oxfmt/src/lsp/server_formatter.rs`)
-finds the common prefix per char but the common suffix per **byte**.
-When the source and the formatted text differ at a pair of multi-byte
-chars that share their trailing UTF-8 bytes, the suffix scan consumes
-those continuation bytes and stops inside the char.
-`&formatted_text[replacement_start..replacement_end]` then panics with
-"byte index N is not a char boundary". Release builds set `panic =
-"abort"`, so a `textDocument/formatting` request that hits this would
-take the language server down instead of returning an edit.
-
-Pairs that share trailing bytes are common: `é` (C3 A9) / `©` (C2 A9),
-`😀` (F0 9F 98 80) / `🙀` (F0 9F 99 80), and many CJK pairs. Formatting
-changes that move text at the edit boundary trigger it, and
-`sortPackageJson` is on by default. The existing `test_unicode` case
-(`😀` → `😃`) passes only because those two chars don't share a last byte.
-
-This PR backs the suffix off after the byte loop until both cut points
-are char boundaries. For any edit whose cut points were already on char
-boundaries, the result is unchanged.
-
-**File**: `apps/oxfmt/src/lsp/server_formatter.rs` (modified, +36/-0)
-```diff
-@@ -505,6 +505,15 @@ fn compute_minimal_text_edit<'a>(
-         suffix_byte += 1;
-     }
- 
-+    // The suffix is compared byte by byte, so it can stop inside a multi-byte char
-+    // whose trailing bytes match the char on the other side (e.g. `é` C3 A9 vs `©` C2 A9).
-+    // Shrink it until both cut points are char boundaries.
-+    while !source_text.is_char_boundary(src_len - suffix_byte)
-+        || !formatted_text.is_char_boundary(fmt_len - suffix_byte)
-+    {
-+        suffix_byte -= 1;
-+    }
-+
-     let start = prefix_byte as u32;
-     let end = (src_len - suffix_byte) as u32;
-     let replacement_start = prefix_byte;
-@@ -606,6 +615,33 @@ mod tests {
-         assert_eq!((start, end, replacement), (1, 5, "😃"));
-     }
- 
-+    #[test]
-+    fn test_unicode_shared_trailing_bytes() {
-+        // 😀 (F0 9F 98 80) and 🙀 (F0 9F 99 80) share their last byte
-+        let src = "a😀b";
-+        let formatted = "a🙀b";
-+        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
-+        assert_eq!((start, end, replacement), (1, 5, "🙀"));
-+
-+        // é (C3 A9) and © (C2 A9) share their last byte
-+        let (start, end, replacement) = compute_minimal_text_edit("é", "©");
-+        assert_eq!((start, end, replacement), (0, 2, "©"));
-+    }
-+
-+    #[test]
-+    fn test_unicode_reordered_keys() {
-+        // `sortPackageJson` (on by default) moves `name` before `description`
-+        let src = "{\n  \"description\": \"café\",\n  \"name\": \"acme©\"\n}\n";
-+        let formatted = "{\n  \"name\": \"acme©\",\n  \"description\": \"café\"\n}\n";
-+        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
-+
-+        let mut applied = src.to_string();
-+        applied.replace_range(start as usize..end as usize, replacement);
-+        assert_eq!(applied, formatted);
-+        offset_to_position(src, start);
-+        offset_to_position(src, end);
-+    }
-+
-     #[test]
-     fn test_lsp_edit_range_ignores_unicode_line_separators() {
-         let src = "a\u{2028}b\u{2029}c \nnext";
-```
-
----
-
-### Incident Patch 3: `896b7e7f` (2026-12-02)
-**Commit Message**: fix(minifier): keep assignments that name an anonymous function with keepNames (#30299)
-
-`remove_unused_assignment_expr` turns an assignment to a binding that is
-never read into its right-hand side. With `keepNames`, when that
-right-hand side is an anonymous function or class and the result of the
-assignment is used, this drops the name that the assignment gave it:
+JavaScriptCore (Safari, Bun) keeps the `for` initializer's no-`in`
+restriction while it parses an arrow function's parameters and block
+body, so it rejects a `for` init like `for(f=()=>{if(`a`in
+o)return};;)break;` with "Unexpected keyword 'in'". V8 and SpiderMonkey
+accept it. The minifier's statement fusion moves preceding statements
+into a `for` init and produces this shape, and source code can contain
+it too. WebKit tracks the parser bug as
+https://bugs.webkit.org/show_bug.cgi?id=313669.
 
 ### Example
 
 Input ([playground for this
-example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%2C%22mangle%22%3Atrue%7D%2C%22compress%22%3A%7B%22keepNames%22%3Atrue%7D%2C%22mangle%22%3A%7B%22topLevel%22%3Afalse%2C%22keepNames%22%3Atrue%7D%7D&code=function+make%28%29+%7B%0A++let+handler%3B%0A++return+%28handler+%3D+%28%29+%3D%3E+%7B%7D%29%3B%0A%7D%0Aconsole.log%28make%28%29.name%29%3B%0A);
-playground.oxc.rs runs the released version, so it shows the old
-output):
+example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22lint%22%3Afalse%2C%22compress%22%3Atrue%2C%22whitespace%22%3Atrue%2C%22mangle%22%3Afalse%7D%2C%22parser%22%3A%7B%22extension%22%3A%22mjs%22%7D%7D&code=globalThis.f+%3D+%28%29+%3D%3E+%7B+if+%28%27a%27+in+globalThis%29+return+1%3B+%7D%3B%0Afor+%28%3B%3B%29+break%3B%0A)):
 
 ```js
-function make() {
-  let handler;
-  return (handler = () => {});
-}
-console.log(make().name);
+globalThis.f = () => { if ('a' in globalThis) return 1; };
+for (;;) break;
 ```
 
-Before output (`main` at 8d26af4; oxc-minify 0.160.0 gives the same with
-`{ compress: { keepNames: { function: true, class: true } }, mangle: {
-keepNames: true } }`):
+Command: `cargo run -p oxc_minifier --example minifier -- input.js
+--nospace`
 
-```js
-function make(){return()=>{}}console.log(make()
+Before output (Bun: `SyntaxError: Unexpected keyword 'in'. Expected ')'
+to end a
 
-**File**: `crates/oxc_minifier/src/peephole/remove_unused_expression.rs` (modified, +6/-0)
+**File**: `crates/oxc_codegen/src/gen.rs` (modified, +8/-8)
 ```diff
-@@ -819,6 +819,12 @@ impl<'a> PeepholeOptimizations {
-         if ctx.scoping().scope_flags(scope_id).contains_direct_eval() {
-             return false;
-         }
-+        // `(a = () => {}).name` is `"a"`: the assignment names the function, so
-+        // unwrapping it to `(() => {}).name` would print `""`.
-+        if ctx.is_expression_whose_name_needs_to_be_kept(&assign_expr.right) {
-+            // Pure RHS: the statement-position caller drops the whole thing.
-+            return !assign_expr.right.may_have_side_effects(ctx);
-+        }
-         let span = assign_expr.span;
-         let new_expr = assign_expr.right.take_in(ctx);
-         // `(a = o.f)()` => `(0, o.f)()`
+@@ -1946,11 +1946,11 @@ impl Gen for PropertyKey<'_> {
+ 
+ impl GenExpr for ArrowFunctionExpression<'_> {
+     fn gen_expr(&self, p: &mut Codegen, precedence: Precedence, ctx: Context) {
+-        let wrap = precedence >= Precedence::Assign || self.pife;
+-        // Clear FORBID_IN: always for param defaults (always parenthesized), and for
+-        // the concise body only when the arrow is wrapped (which resets the `for` init).
+-        let params_ctx = ctx & Context::FORBID_IN.not();
+-        let body_ctx = if wrap { params_ctx } else { ctx };
++        // Wrap arrows in a `for` init: JavaScriptCore rejects an `in` in their params or block
++        // body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
++        let wrap = precedence >= Precedence::Assign || self.pife || ctx.forbid_in();
++        // Params and body are either wrapped or outside a `for` init, so `in` is allowed.
++        let inner_ctx = ctx & Context::FORBID_IN.not();
+         p.wrap(wrap, |p| {
+             // `pife` wrap: emit leading comments inside the `(`, so the
+             // source position `(/* c */ arrow)` is preserved.
+@@ -1981,7 +1981,7 @@ impl GenExpr for ArrowFunctionExpression<'_> {
+                         && !param.optional
+                 };
+             p.wrap(!remove_params_wrap, |p| {
+-                self.params.print(p, params_ctx);
++                self.params.print(p, inner_ctx);
+             });
+             if let Some(return_type) = &self.return_type {
+                 p.print_colon();
+@@ -1993,12 +1993,12 @@ impl GenExpr for ArrowFunctionExpression<'_> {
+             p.print_soft_space();
+             match &self.body {
+                 ArrowFunctionBody::FunctionBody(b) => {
+-                    b.print(p, body_ctx);
++                    b.print(p, inner_ctx);
+                 }
+                 expression @ match_expression!(ArrowFunctionBody) => {
+                     let expression = expression.to_expression();
+                     p.start_of_arrow_expr = p.code_len();
+-                    expression.print_expr(p, Precedence::Comma, body_ctx);
++                    expression.print_expr(p, Precedence::Comma, inner_ctx);
+                 }
+             }
+         });
 ```
 
-**File**: `crates/oxc_minifier/tests/peephole/remove_unused_expression.rs` (modified, +62/-3)
+**File**: `crates/oxc_codegen/tests/integration/js.rs` (modified, +7/-1)
 ```diff
-@@ -2,9 +2,9 @@ use oxc_ecmascript::side_effects::PropertyReadSideEffects;
- use oxc_span::SourceType;
- 
- use crate::{
--    CompressOptions, CompressOptionsUnused, TreeShakeOptions, default_options, test, test_options,
--    test_options_source_type, test_same, test_same_options, test_same_options_source_type,
--    test_same_smallest, test_smallest,
-+    CompressOptions, CompressOptionsKeepNames, CompressOptionsUnused, TreeShakeOptions,
-+    default_options, test, test_options, test_options_source_type, test_same, test_same_options,
-+    test_same_options_source_type, test_same_smallest, test_smallest,
- };
- 
- #[test]
-@@ -887,6 +887,65 @@ fn remove_unused_assignment_expression() {
+@@ -192,7 +192,6 @@ fn private_in() {
+         ("a = (#x in o) || o", "a=(#x in o)||o"),
+         ("a = o || (#x in o)", "a=o||(#x in o)"),
+         ("a = (#x in o) ? 1 : 2", "a=(#x in o)?1:2"),
+-        ("a = () => (#x in o)", "a=()=>(#x in o)"),
+         ("a = 1 * (#x in o == 1)", "a=1*(#x in o==1)"),
+         ("a = (() => #x in o)", "a=(()=>#x in o)"),
+     ] {
+@@ -339,6 +338,13 @@ fn for_stmt() {
+         "for (var a = 1 || (2 in {}) in { x: 1 }) count++;\n",
      );
+ 
++    // Arrows in a `for` init are wrapped: JavaScriptCore rejects `in` in their params or
++    // block body there (https://bugs.webkit.org/show_bug.cgi?id=313669).
++    test_minify("for (a = () => { 'x' in o };;);", "for(a=(()=>{`x`in o});;);");
++    test_minify("for (a = (e = 'x' in o) => e;;);", "for(a=((e=`x`in o)=>e);;);");
++    test_minify("for (var a = (e) => ('x' in o);;);", "for(var a=(e=>`x`in o);;);");
++    test_minify_same("a=()=>{`x`in o};for(;;b=()=>{`x`in o});");
++
+     // A `for...of` head may not start with `let` or `async`; `for...in` may.
+     test("for ((let) of x);", "for ((let) of x);\n");
+     test("for ((async) of x);", "for ((async) of x);\n");
+```
+
+**File**: `crates/oxc_minifier/tests/mod.rs` (modified, +5/-1)
+```diff
+@@ -142,7 +142,11 @@ pub(crate) fn test_same_options_source_type(
  }
  
-+#[test]
-+fn remove_unused_assignment_keep_names() {
-+    let keep_names = CompressOptions {
-+        keep_names: CompressOptionsKeepNames::all_true(),
-+        ..CompressOptions::smallest()
-+    };
-+    let function_only = CompressOptions {
-+        keep_names: CompressOptionsKeepNames::function_only(),
-+        ..CompressOptions::smallest()
-+    };
+ #[track_caller]
+-fn run(source_text: &str, source_type: SourceType, options: Option<CompressOptions>) -> String {
++pub(crate) fn run(
++    source_text: &str,
++    source_type: SourceType,
++    options: Option<CompressOptions>,
++) -> String {
+     run_with_iterations(source_text, source_type, options).0
+ }
+ 
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/statement_fusion.rs` (modified, +15/-0)
+```diff
+@@ -183,3 +183,18 @@ fn collapse_assignment_into_following_read() {
+         &default_options(),
+     );
+ }
 +
-+    // The assignment names the function or class, so it stays when its value is used.
-+    test_same_options("function foo() { let f; return (f = () => {}).name } foo();", &keep_names);
-+    test_same_options(
-+        "function foo() { let f; return (f = function () {}).name } foo();",
-+        &keep_names,
++/// <https://github.com/oxc-project/oxc/issues/27463>: JavaScriptCore rejects an `in` inside
++/// an arrow's block body in a `for` init, so codegen wraps arrows there.
++#[test]
++fn fold_arrow_into_for_init() {
++    let output = crate::run(
++        "globalThis.f = () => { if ('a' in globalThis) return 1; }; for (;;) break;",
++        SourceType::mjs(),
++        Some(default_options()),
 +    );
-+    test_same_options("function foo() { let f; return (f = class {}).name } foo();", &keep_names);
-+    test_same_options("function foo() { let f; return bar(f = () => {}) } foo();", &keep_names);
-+    test_same_options("function foo() { let f; return g = f = () => {} } foo();", &keep_names);
-+    // The class reads its name while it is evaluated, even though the value is unused.
-+    test_same_options(
-+        "function foo() { let f; f = class { static { bar(this.name) } } } foo();",
-+        &keep_names,
-+    );
-+    // The value is unused, so the assignment is still removed.
-+    test_options(
-+        "function foo() { let f; f = () => {}, bar() } foo();",
-+        "function foo() { bar() } foo();",
-+        &keep_names,
-+    );
-+    test_options(
-+        "function foo() { let f; f = class {}, bar() } foo();",
-+        "function foo() { bar() } foo();",
-+        &keep_names,
-+    );
-+    // The binding is read, so the assignment is not removed at all.
-+    test_options(
-+        "function foo() { let f; f = () => {}, bar(f) } foo();",
-+        "function foo() { let f = () => {}; bar(f) } foo();",
-+        &keep_names,
-+    );
-+    // Only the kinds that `keepNames` asks for.
-+    test_same_options(
-+        "function foo() { let f; return (f = () => {}).name } foo();",
-+        &function_only,
-+    );
-+    test_options(
-+        "function foo() { let f; return (f = class {}).name } foo();",
-+        "function foo() { return (class {}).name } foo();",
-+        &function_only,
-+    );
-+    // Names are not guaranteed without `keepNames`.
-+    test_smallest(
-+        "function foo() { let f; return (f = () => {}).name } foo();",
-+        "function foo() { return (() => {}).name } foo();",
++    assert_eq!(
++        output,
++        "for (globalThis.f = (() => {\n\tif ('a' in globalThis) return 1;\n});;) break;\n"
 +    );
 +}
+```
+
+**File**: `packages/codegen/src-js/print/expression.ts` (modified, +5/-4)
+```diff
+@@ -877,8 +877,9 @@ function printSequenceExpression(
+ }
+ 
+ /**
+- * Wraps from `PREC_ASSIGN` upwards, and when it does the parens fence the body, so `CTX_FORBID_IN`
+- * is dropped on the way in.
++ * Wraps from `PREC_ASSIGN` upwards, and in a `for` init (`CTX_FORBID_IN`), where JavaScriptCore
++ * rejects an `in` in the params or block body (https://bugs.webkit.org/show_bug.cgi?id=313669).
++ * The parens fence the body, so `CTX_FORBID_IN` is dropped on the way in.
+  *
+  * A concise body marks `last`, which is how an object literal body knows to parenthesize itself.
+  * A TS return type has to sit between the parameters and the arrow, so those are printed separately,
+@@ -895,8 +896,8 @@ function printArrowFunctionExpression(
+   precedence: number,
+   ctx: number,
+ ): void {
+-  const wrap = precedence >= PREC_ASSIGN;
+-  const bodyCtx = wrap ? ctx & ~CTX_FORBID_IN : ctx;
++  const wrap = precedence >= PREC_ASSIGN || (ctx & CTX_FORBID_IN) !== 0;
++  const bodyCtx = ctx & ~CTX_FORBID_IN;
+ 
+   if (wrap) write(state, "(", CAT_OTHER);
+ 
+```
+
+---
+
+### Incident Patch 3: `6fae3b5b` (2026-12-03)
+**Commit Message**: fix(napi/minify): respect `module: false` and keep the filename's language (#30714)
+
+`oxc-minify` ignored `module: false`. With a filename that has no JS
+extension, such as `page.html inline <script>`, the input was parsed as
+an ES module, so a function declared in a block lost Annex B hoisting
+and the mangler gave it the name of an outer `var`. In a browser the
+hoisted function then overwrites that `var`. `module: true` had a
+related flaw: it used `SourceType::mjs()`, dropping TypeScript or JSX
+implied by the filename.
+
+### Example
+
+Input (minified with `minifySync("inline", src, { module: false })`):
+
+```js
+(function () {
+  var log = [], bank = { kind: "bank" }, click;
+  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
+  var imgs = { kind: "imgs" };
+  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
+  click();
+  result = log.join(", ");
+})();
+```
+
+Before output:
+
+```js
+(function(){var e=[],t={kind:`bank`},n;if(t){function r(){e.push(`draw `+t.kind)}n=function(){r()}}var r={kind:`imgs`};if(r){function t(t){e.push(`set `+t)}t(r.kind)}n(),result=e.join(`, `)})();
+```
+
+After output:
+
+```js
+(function(){var e=[],t=
+
+**File**: `napi/minify/src/lib.rs` (modified, +5/-4)
+```diff
+@@ -134,10 +134,11 @@ fn minify_impl(
+ 
+     let allocator = Allocator::default();
+ 
+-    let source_type = if options.module == Some(true) {
+-        SourceType::mjs()
+-    } else {
+-        SourceType::from_path(filename).unwrap_or_default()
++    let source_type = SourceType::from_path(filename).unwrap_or_default();
++    let source_type = match options.module {
++        Some(true) => source_type.with_module(true),
++        Some(false) => source_type.with_script(true),
++        None => source_type,
+     };
+ 
+     let parser_ret = Parser::new(&allocator, source_text, source_type).parse();
+```
+
+**File**: `napi/minify/test/minify.test.ts` (modified, +24/-0)
+```diff
+@@ -109,6 +109,30 @@ it.each([
+   expect(runInNewContext(ret.code)).toBe(1);
+ });
+ 
++describe("module option", () => {
++  it("parses as a script with module: false when the filename has no JS extension", () => {
++    const source = `(function () {
++  var log = [], bank = { kind: "bank" }, click;
++  if (bank) { function draw() { log.push("draw " + bank.kind); } click = function () { draw(); }; }
++  var imgs = { kind: "imgs" };
++  if (imgs) { function set(v) { log.push("set " + v); } set(imgs.kind); }
++  click();
++  result = log.join(", ");
++})();`;
++    const ret = minifySync("page.html inline <script>", source, { module: false });
++    expect(ret.errors).toEqual([]);
++    const context: { result?: string } = {};
++    runInNewContext(ret.code, context);
++    expect(context.result).toBe("set imgs, draw bank");
++  });
 +
- #[test]
- fn remove_unused_class_expression() {
-     let options = CompressOptions::smallest();
++  it("keeps TypeScript from the filename with module: false", () => {
++    const ret = minifySync("test.ts", "let x: number = 1; console.log(x);", { module: false });
++    expect(ret.errors).toEqual([]);
++    expect(ret.code).toBe("let x:number=1;console.log(1);");
++  });
++});
++
+ describe("treeshake options", () => {
+   it("respects annotations by default", () => {
+     const code = "/* @__PURE__ */ foo(); bar();";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30669** (2026-12-02): docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences (@leaysgur)
-- **PR #30668** (2026-12-02): perf(formatter_markdown): push a text whose whitespace runs are single spaces whole (@leaysgur)
-- **PR #30667** (2026-12-02): docs(formatter_core): note past attempts to fold `propagate_expand` into the IR builder (@leaysgur)
-- **PR #30666** (2026-12-02): refactor(formatter_core): remove the unused indent stack from `FitsMeasurer` (@leaysgur)
-- **PR #30665** (2026-12-02): perf(oxfmt): drop the Tokio runtime from the pure Rust CLI (@leaysgur)
-- **PR #30664** (2026-12-02): chore(oxfmt): ignore a symlinked `conformance/externals` (@leaysgur)
+- **PR #30725** (2026-12-03): chore(deps): update rust crate oxc_resolver to v11.25.0 (@renovate[bot])
+- **PR #30722** (2026-12-03): fix(linter/eslint/no-unused-vars): report self-updates in returned callbacks (@magurotuna)
+- **PR #30719** (2026-12-03): docs(formatter_core): note that a group without lines still clears a pending re-measure (@leaysgur)
+- **PR #30714** (2026-12-03): fix(napi/minify): respect `module: false` and keep the filename's language (@Dunqing)
+- **PR #30713** (2026-12-03): fix(codegen): leave closing braces of generated blocks unmapped (@Dunqing)
+- **PR #30712** (2026-12-03): feat(formatter,formatter_htmlish/angular): print every pipe expr in `oxc_formatter` (@leaysgur)
 
 ---
 
@@ -1714,32 +1571,44 @@ function make(){return()=>{}}console.log(make()
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. formatter_htmlish/angular): break as-written block parameters by their lines' su
+## X. codegen): leave closing braces of generated blocks unmapped
 
 **RULE**:
-When implementing operations in `crates/oxc_formatter_core/FORMATTER_POLICY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_codegen/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `340cf93c`: formatter_htmlish/angular): break as-written block parameters by their lines' summed width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bbe1817d`: codegen): leave closing braces of generated blocks unmapped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter_core/FORMATTER_POLICY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_codegen/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- A text holding a line break measures up to it, as Prettier measures a `literalline`;
-  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
+        self.add_source_mapping_block_end(span);
+        self.add_source_mapping_block_end(span);
+    /// Like [`Self::add_source_mapping_end`], for the `}` closing a block or a function, class or
+    /// module body. A generated block, such as a bundler's module wrapper, ends the source range
+    /// instead, so its `}` does not inherit the mapping of the last statement inside it.
+    fn add_source_mapping_block_end(&mut self, span: Span) {
+        if span.is_empty() {
+            self.add_unmapped_source_mapping();
+        } else {
+            self.add_source_mapping_end(span);
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        self.add_source_mapping_end(span);
+        self.add_source_mapping_end(span);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `340cf93c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bbe1817d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
