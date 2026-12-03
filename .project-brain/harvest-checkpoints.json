@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T21:11:55.219Z",
+  "last_updated": "2026-12-03T21:22:38.116Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "23aef95cdc639f30e9586a0b01713e817a8136ab84f7af07e96d4ce73a67776a",
-      "verified_at": "2026-12-03T20:36:51.805Z",
+      "content_hash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
+      "verified_at": "2026-12-03T21:22:37.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:36:51.805Z"
+      "last_updated": "2026-12-03T21:22:37.440Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
-      "verified_at": "2026-12-02T18:18:01.118Z",
+      "content_hash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
+      "verified_at": "2026-12-03T21:22:24.074Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T18:18:01.118Z"
+      "last_updated": "2026-12-03T21:22:24.074Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
-      "verified_at": "2026-12-03T00:17:56.438Z",
+      "content_hash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
+      "verified_at": "2026-12-03T21:22:38.116Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:17:56.438Z"
+      "last_updated": "2026-12-03T21:22:38.116Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
-      "verified_at": "2026-12-03T01:47:53.191Z",
+      "content_hash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
+      "verified_at": "2026-12-03T21:22:31.800Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T01:47:53.191Z"
+      "last_updated": "2026-12-03T21:22:31.800Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -17076,14 +17076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-liquidai-lfm3-1-7b",
-      "content_hash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
-      "verified_at": "2026-11-29T00:38:05.475Z",
+      "content_hash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
+      "verified_at": "2026-12-03T21:22:20.627Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:38:05.475Z"
+      "last_updated": "2026-12-03T21:22:20.627Z"
     },
     "michael-denyer/pstack-claude": {
       "repository": "michael-denyer/pstack-claude",

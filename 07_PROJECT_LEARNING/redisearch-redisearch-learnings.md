@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `c9080214`  
+> **Source Version**: `ccb1c859`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:17:55.194Z  
+> **Timestamp**: 2026-12-03T21:22:36.638Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:17:55.189Z  
+> **Harvest Timestamp**: 2026-12-03T21:22:36.632Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A query and indexing engine for Redis, providing secondary indexing, full-text search, vector similarity search and aggregations.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6247 stars
+- **Stars / Engagement**: 6246 stars
 
 ---
 
@@ -100,27 +100,38 @@ export const readLog = async (path: string) =>
   stripVTControlCharacters(await readFile(path, 'utf8').catch(() => ''));
 
 /**
- * Runs checks one at a time, because builds share the cargo lock, and stops at the first failure,
- * which already rejects the candidate. Each result carries its `problem`, if it has one.
+ * Runs each group serially, because builds share the cargo lock. Reports the whole failing group
+ * before stopping, so cheap failures are fixed together before expensive checks run.
  */
-export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckResult[]> {
+export async function runChecks(run: CheckEnv, groups: Check[][]): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
   const { root, plan } = run;
-  for (const [index, check] of checks.entries()) {
-    const log = join(run.dir, `check-${index}-${check.kind}.log`);
-    const started = Date.now();
-    const exitCode = run.signal.aborted ? null : await execute(run, check.command, log);
-    const result: CheckResult = { ...check, exitCode, started, ms: Date.now() - started, log };
-    const verdict =
-      exitCode === null
-        ? { problem: 'timed out' }
-        : exitCode !== 0
-          ? { problem: `exited ${exitCode}` }
-          : await run.judges[check.kind]?.({ check: result, log: await readLog(log), root, plan });
-    Object.assign(result, verdict);
-    run.debug(`check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`);
-    results.push(result);
-    if (result.problem) break;
+  for (const group of groups) {
+    let failed = false;
+    for (const check of group) {
+      const log = join(run.dir, `check-${results.length}-${check.kind}.log`);
+      const started = Date.now();
+      const exitCode = run.signal.aborted ? null : await execute(run, check.command, log);
+      const result: CheckResult = { ...check, exitCode, started, ms: Date.now() - started, log };
+      const verdict =
+        exitCode === null
+          ? { problem: 'timed out' }
+          : exitCode !== 0
+            ? { problem: `exited ${exitCode}` }
+            : await run.judges[check.kind]?.({
+                check: result,
+                log: await readLog(log),
+                root,
+                plan,
+              });
+      Object.assign(result, verdict);
+      run.debug(
+        `check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`,
+      );
+      results.push(result);
+      failed ||= !!result.problem;
+    }
+    if (failed) break;
   }
   return results;
 }
@@ -241,7 +252,7 @@ const no = (outcome: string): Trial => ({ confirmed: false, outcome });
 export async function withPatch(
   run: CheckEnv,
   patch: string,
-  checks: Check[],
+  checks: Check[][],
 ): Promise<CheckResult[] | string> {
   const text = patch.endsWith('\n') ? patch : `${patch}\n`;
   if (!(await run.vcs.applyPatch(text))) return 'its patch does not apply';
@@ -261,8 +272,8 @@ export async function runReproduction(run: CheckEnv, repro: Repro, kind: string)
   const text = await readFile(join(run.root, repro.path), 'utf8').catch(() => undefined);
   const present = text !== undefined && added.length > 0 && added.every((l) => text.includes(l));
   return present
-    ? (await runChecks(run, check))[0]
-    : withPatch(run, repro.patch, check).then((r) => (typeof r === 'string' ? r : r[0]));
+    ? (await runChecks(run, [check]))[0]
+    : withPatch(run, repro.patch, [check]).then((r) => (typeof r === 'string' ? r : r[0]));
 }
 
 /**
@@ -281,7 +292,7 @@ async function confirmReproduction(
     return no(`its patch must add ${repro.path} and touch only test sources`);
   if (!rules.isTestCommand(repro.command))
     return no(`its command must be one of ${runnerList(rules)}`);
-  const [before] = await runChecks(run, [{ kind: `repro-${n}-before`, command: repro.command }]);
+  const [before] = await runChecks(run, [[{ kind: `repro-${n}-before`, command: repro.command }]]);
   if (before.exitCode !== 0) return no(`its command fails without the test (${before.log})`);
   const after = await runReproduction(run, repro, `repro-${n}`);
   if (typeof after === 'string') return no(after);
@@ -330,7 +341,7 @@ async function confirmDeletion(
   if (net <= 0 || (await deletesTests(rules, patch, read)))
     return no('its patch must remove more than it adds, outside tests');
   const checks = tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` }));
-  const results = await withPatch(run, patch, checks);
+  const results = await withPatch(run, patch, [checks]);
   if (typeof results === 'string') return no(results);
   const failed = results.find((r) => r.problem);
   if (failed) return no(`\`${failed.command}\` fails without it`);
@@ -416,8 +427,7 @@ export function performanceVerdict(
   kept: number[],
   removed: number[],
 ): 'faster' | 'slower' | 'inconclusive' {
-  if (Math.max(...kept) < Math.min(...removed)) return 'faster';
-  i
+  if (Math.max(...kept) < Math.min(...removed)) return 'fa
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -634,7 +644,7 @@ import {
 import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
-import { disputeBrief, parseVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
+import { disputeBrief, validateVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
 import { stateFile } from './state-file.ts';
 
 /** How long one assessment's checks and reviewers may take. */
@@ -804,7 +814,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           reason: {
             type: 'string',
             description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at most 
+              'Required for no-change and review threads, where it is the reply: one plain line of at mo
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -1526,7 +1536,7 @@ export type Plan<X = {}> = X & {
   interfaces: string;
   stages: Record<
     Stage,
-    { deliverable: string; paths: string[]; checks: Check[]; title: string; body: string }
+    { deliverable: string; paths: string[]; checks: Check[][]; title: string; body: string }
   >;
 };
 
@@ -1549,7 +1559,10 @@ const testErrors = (t: Test | undefined, what: string, stages: readonly Stage[])
     : [];
 
 /** What is malformed in the parts of a plan every project has. */
-export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'languages'>): string[] {
+export function validatePlan(
+  plan: Plan,
+  profile: Pick<Profile, 'stages' | 'languages' | 'checkGroups'>,
+): string[] {
   const stages = profile.stages.map((s) => s.name);
   const errors = (['remote', 'baseBranch', 'branchPrefix', 'structure', 'interfaces'] as const)
     .filter((field) => blank(plan?.[field]))
@@ -1574,12 +1587,35 @@ export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'lang
     if (!s?.paths?.length || s.paths.some(blank))
       errors.push(`${name} needs the paths it may change`);
     if (blank(s?.title) || blank(s?.body)) errors.push(`${name} needs a PR title and body`);
+    if (
+      !Array.isArray(s?.checks) ||
+      !s.checks.length ||
+      s.checks.some((g) => !Array.isArray(g) || !g.length)
+    ) {
+      errors.push(`${name} checks must be nonempty groups ordered by cost`);
+      continue;
+    }
+    let previous = -1;
+    for (const group of s.checks) {
+      const ranks = group.map((c) => profile.checkGroups.findIndex((g) => g.includes(c.kind)));
+      if (ranks.some((r) => r < 0 || r !== ranks[0] || r < previous))
+        errors.push(
+          `${name} checks must follow cost groups: ${profile.checkGroups.map((g) => g.join(', ')).join(' → ')}`,
+        );
+      previous = ranks[0];
+      if (group.some((c) => c.kind === 'bench') && group.length !== 1)
+        errors.push(`${name} bench checks must run alone, after every other check`);
+    }
     // A check passes only if every command in it does.
-    for (const c of s?.checks ?? [])
+    for (const c of s.checks.flat())
       if (/\|\||;|(^|[^&])&(?!&)/.test(c?.command ?? ''))
         errors.push(`${name} ${c.kind} check chains commands with something other than \`&&\``);
     for (const [kind, runs] of Object.entries(checks)) {
-      const command = s?.checks?.find((c) => c.kind === kind)?.command ?? '';
+      const command = s.checks
+        .flat()
+        .filter((c) => c.kind === kind)
+        .map((c) => c.command)
+        .join(' && ');
       if (blank(command) || runs.some((r) => !command.includes(r)))
         errors.push(
           `${name} needs a ${kind} check${runs.map((r) => ` running \`${r}\``).join(' and')}`,
@@ -1639,7 +1675,7 @@ export function describePlan<X extends object>(
 ): string {
   const stages = profile.stages.map(({ name }) => {
     const { paths, checks } = plan.stages[name];
-    return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((c) => `\`${c.command}\``).join(', ')}.`;
+    return `- \`${name}\` may change ${paths.map((p) => `\`${p}\``).join(', ')} and must pass ${checks.map((g) => `[${g.map((c) => `\`${c.command}\``).join(', ')}]`).join(' → ')}.`;
   });
   const contract = plan.contract.map(
     (c) => `- ${c.behavior} Tests: ${c.tests.map(testName).join(', ')}`,
@@ -1694,14 +1730,14 @@ export interface Host {
   startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
   sendMessage(thread: string, message: string): Promise<void>;
   /**
-   * Sends `message` and waits for the reply. When it fails, times out or `signal` aborts, the
+   * Sends `message` and waits for a validated tool submission. When it fails, times out or `signal` aborts, the
    * thread's turn is cancelled, so a retry never runs beside it.
    */
-  ask(
+  ask<T>(
     thread: string,
     message: string,
-    o: { signal: AbortSignal; timeoutMs: number },
-  ): Promise<string>;
+    o: { signal: AbortSignal; timeoutMs: number; validate: (input: unknown) => T },
+  ): Promise<T>;
 }
 
 export interface PR {
@@ -1783,6 +1819,10 @@ export interface Profile<X = {}> {
   name: string;
   /** In order; each kind of check a stage's plan must have, and what it must run. */
   stages: { name: Stage; checks: Record<string, string[]> }[];
+  /** Check kinds grouped from cheapest to most expensive. Bench checks run alone at the end. */
+  checkGroups: string[][];
+  /** Plugin-owned environment for checks and reviewer trials. */
+  checkEnv?: Record<string, string>;
   /** The language ported from and to; the divergence fields are their lowercase names. */
   languages: { from: string; to: string };
   classify(path: string): 'build' | 'rule' | 'generated' | 'test' | 'source';
@@ -1846,333 +1886,1228 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9080214` (2026-12-02)
-**Commit Message**: [MOD-16587] Add GEO fields to the MS MARCO dataset generator (#11793)
+### Incident Patch 1: `e5f5e44e` (2026-12-03)
+**Commit Message**: [MOD-20694][MOD-12881] Stop the coordinator on memory pressure (#12388)
 
-* [MOD-16587] Add GEO fields to the MS MARCO dataset generator
+* Add a debug hook that times out one process's queries
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-* [MOD-16587] Address review comments on the MS MARCO generator
-
-- Open tar streams with 'r|*' so compressed tars work again.
-- Run the Python 3.11 check after argument parsing, so --help works on
-  older Pythons.
-- Cite the RediSearchEnterprise load step as the source of
-  BENCHMARK_LOAD_DOCS.
-- Skip GEO value collection under --skip-queries; only the match-count
-  report uses it.
+FT.DEBUG FORCE_TIMEOUT AT_CALL <n> makes the n-th query that arms a clock
+deadline on this process start already timed out, so a test can time out one
+shard of a cluster and get the policy's genuine ON_TIMEOUT outcome. Only
+queries whose timeout is a clock deadline are forced; the blocked-client
+timeout is left to its own callback.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
----------
+* Stop the coordinator FT.SEARCH on memory pressure
 
-Co-authored-by: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+The coordinator reads memory before it keeps each shard reply in the fan-out,
+while it merges the replies, and before it replies. A stop in the fan-out
+discards the replies that land after it and the reducer merges the ones
+already kept. ON_OOM RETURN replies the rows merged so far with the
+coordinator OOM warning, ON_OOM FAIL replies the OOM error, and a timeout
+callback that owns the reply keeps its timeout outcome.
 
-**File**: `tests/benchmarks/scripts/README.md` (modified, +24/-3)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Stop coordinator FT.AGGREGATE shard streams on memory pressure
+
+The coordinator reads memory before it takes each shard reply from the stream
+and, on the
+
+**File**: `src/coord/dist_aggregate.c` (modified, +13/-2)
 ```diff
-@@ -41,13 +41,25 @@ Generate MS MARCO document datasets for RediSearch benchmarks with 64 tags.
- # 1. Extract shards (if not done)
- mkdir -p extracted && tar -xf msmarco_v2_doc.tar -C extracted
+@@ -324,6 +324,7 @@ static void rpnetCreateIterator(RPNet *nc) {
+     .cbPrivateData = iterCtx,
+     .cbPrivateDataDestructor = aggregateIteratorContext_Free,
+     .commandModifier = cmdModifier,
++    .memoryCheckpoint = true,
+   });
+   nc->cmd = replyShape;
  
--# 2. Generate dataset (50% sample → ~6M docs)
-+# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
-+#    the default of 5,000,000 stops short of the full sample.
- python3 generate_msmarco_dataset.py \
-   --shards-dir ./extracted/msmarco_v2_doc \
-   --sample-pct 50 \
-+  --doc-limit 6000000 \
-   --dataset-name 6M-msmarco-documents \
-   --output-dir ./output
+@@ -348,8 +349,9 @@ static int rpnetNext_Start(ResultProcessor *rp, SearchResult *r) {
+   SyncPoint_WaitUntil(SYNC_POINT_BEFORE_RPNET_START, areq_timed_out, nc->areq);
+ #endif
  
-+# Or skip the download and extraction: stream the tar (`--tar-path -`), so
-+# only the output needs disk space (~60 GB per format)
-+curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
-+  | python3 generate_msmarco_dataset.py \
-+      --tar-path - \
-+      --sample-pct 50 \
-+      --doc-limit 6000000 \
-+      --dataset-name 6M-msmarco-documents \
-+      --output-dir ./output
+-  // Check if the request timed out before starting the iterator
+-  if (QueryRequestLimits_IsBlockedClientTimedOut(&nc->areq->base.limits)) {
++  // Check if the request timed out or was stopped before starting the iterator
++  if (QueryRequestLimits_IsMemoryStopped(&nc->areq->base.limits) ||
++      QueryRequestLimits_IsBlockedClientTimedOut(&nc->areq->base.limits)) {
+     return RS_RESULT_STOPPED;
+   }
+ 
+@@ -409,6 +411,15 @@ static void executeAggregateDeferred(void *arg) {
+       qctx->totalResults = totalResults;
+     }
+ 
++    // The plan may never read the iterator (LIMIT 0 0), so publish its memory stop here.
++    RPNet_MemoryShouldStop(nc);
++    // Such a plan ends EOF, which ApplyOomStop leaves as is, so a requested OOM stop puts its
++    // warning on the reply here. Under ON_OOM FAIL the buffering pipeline sees the stop and fails.
++    if (QueryRequestLimits_IsMemoryStopped(&r->base.limits) &&
++        r->base.reqConfig.oomPolicy != OomPolicy_Fail) {
++      QueryError_SetQueryOOMWarning(qctx->err);
++    }
 +
- # 3. Upload to S3
- aws s3 cp ./output/ s3://benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/ --recursive
- ```
-@@ -88,6 +100,8 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
-   n_uniform_small NUMERIC
-   n_cat NUMERIC
-   doc_len NUMERIC
-+  g_uniform GEO
-+  g_cluster GEO
- ```
- 
- > **Note**: the NUMERIC fields exist only in datasets regenerated with the
-@@ -97,6 +111,11 @@ FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA
- > `QUERY_numeric.csv` workload (and the numeric queries inside
- > `QUERY_all.csv`) is only meaningful against a regenerated dataset.
- 
-+> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
-+> and the `QUERY_geo*.csv` workloads. Each run also writes
-+> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
-+> all docs and over one benchmark load, checked against its group's size band.
-+
- ### Missing fields (`--missing-fields`)
- 
- `--missing-fields` adds three TAG fields for `INDEXMISSING` benchmarks, and
-@@ -148,7 +167,8 @@ redis-server --loadmodule bin/linux-x64-release/search-community/redisearch.so -
- # 3. Create the index
- redis-cli FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
-   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
--  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-+  g_uniform GEO g_cluster GEO
- 
- # 4. Download and test with a small sample (first 1000 lines)
- curl -s "https://s3.amazonaws.com/benchmarks.redislabs/redisearch/datasets/6M-msmarco-documents/6M-msmarco-documents.redisearch.commands.SETUP.csv" | head -1000 > sample.csv
-@@ -169,7 +189,8 @@ docker run -d --name redis-search -p 6379:6379 redis/redis-stack-server:latest
- # Create index and test
- redis-cli -p 6379 FT.CREATE ms_marco_idx ON HASH PREFIX 1 doc: SCHEMA \
-   url TEXT title TEXT WEIGHT 2.0 headings TEXT WEIGHT 1.5 body TEXT tags TAG SEPARATOR "," \
--  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-+  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-+  g_uniform GEO g_cluster GEO
- ```
- 
- ---
+     if (AREQ_RequestFlags(r) & QEXEC_F_IS_CURSOR) {
+       // Cursor path: AREQ_StartCursor stashes the AREQ on the new Cursor and
+       // emits the first chunk via runCursor. Not routed through executePlan
 ```
 
-**File**: `tests/benchmarks/scripts/generate_msmarco_dataset.py` (modified, +397/-11)
+**File**: `src/coord/dist_utils.c` (modified, +59/-5)
 ```diff
-@@ -17,8 +17,10 @@
- - HASH (HSET) or JSON (JSON.SET) document format via --doc-format
- - Adds 64 tags with varying cardinality (HIGH/MEDIUM/LOW)
- - Adds 4 NUMERIC fields (n_uniform, n_uniform_small, n_cat, doc_len)
-+- Adds 2 GEO fields (g_uniform, g_cluster) and writes the GEO queries' match
-+  counts to <dataset-name>.query_match_counts.md
- - Optionally adds 3 TAG fields missing from ~1/50/99% of docs (--missing-fields)
--- Deterministic tag/numeric/missing-field assignment via CRC32 hash
-+- Deterministic tag/numeric/missing-field assignment via CRC32 hash, geo via BLAKE2b
- - Buffered I/O for fast disk writes
+@@ -21,8 +21,10 @@
+ #include "redismodule.h"
+ #include "rmr/rmr.h"
+ #include "rmutil/rm_assert.h"
++#include "query_memory.h"
++#include "debug_commands.h"
  
- Usage:
-@@ -44,13 +46,18 @@
- """
+-static bool getCursorCommand(long long cursorId, MRCommand *cmd, MRIteratorCtx *ctx, bool shardTimedOut);
++static bool getCursorCommand(long long cursorId, MRCommand *cmd, MRIteratorCtx *ctx, bool stopRead);
  
- import argparse
-+import bisect
- import csv
- import gzip
-+import hashlib
-+import math
- import os
- import re
- import sys
- import tarfile
- import zlib
-+from array import array
-+from dataclasses import dataclass
- from glob import glob
- from pathlib import Path
- from typing import Iterator, List, Tuple, Optional
-@@ -187,6 +194,101 @@ def generate_numeric_fields_for_doc(doc_id: str, body: str) -> Tuple[int, int, i
-     return n_uniform, n_uniform_small, n_cat, len(body)
+ // Helper function to extract total_results from a shard reply
+ // Returns true if total_results was found, false otherwise
+@@ -60,6 +62,34 @@ bool extractTotalResults(MRReply *rep, MRCommand *cmd, long long *out_total) {
+   return false;
+ }
  
++bool ShardReply_ReportsOom(const MRCommand *cmd, MRReply *rep) {
++  if (MRReply_Type(rep) == MR_REPLY_ERROR) {
++    return QueryError_GetCodeFromMessage(MRReply_String(rep, NULL)) ==
++           QUERY_ERROR_CODE_OUT_OF_MEMORY;
++  }
++  if (MRReply_Type(rep) == MR_REPLY_STRING || MRReply_Type(rep) == MR_REPLY_STATUS) {
++    const char *str = MRReply_String(rep, NULL);
++    return str && !strcmp(str, QUERY_WOOM_SHARD);
++  }
++  if (cmd->protocol != 3 || MRReply_Type(rep) != MR_REPLY_ARRAY) {
++    return false;
++  }
++  MRReply *meta = MRReply_ArrayElement(rep, 0);
++  if (meta && cmd->forProfiling && MRReply_Type(meta) == MR_REPLY_MAP) {
++    meta = MRReply_MapElement(meta, "results");  // profile has an extra level
++  }
++  MRReply *warnings =
++      meta && MRReply_Type(meta) == MR_REPLY_MAP ? MRReply_MapElement(meta, "warning") : NULL;
++  const size_t len = warnings ? MRReply_Length(warnings) : 0;
++  for (size_t i = 0; i < len; i++) {
++    const char *str = MRReply_String(MRReply_ArrayElement(warnings, i), NULL);
++    if (str && !strcmp(str, QUERY_WOOM_SHARD)) {
++      return true;
++    }
++  }
++  return false;
++}
++
+ // Cursor callback for network responses.
+ // Handles DEL commands, error replies, reply structure assertions,
+ // cursor continuation, and reply fan-in to the channel.
+@@ -80,6 +110,9 @@ void netCursorCallback(MRIteratorCallbackCtx *ctx, MRReply *rep) {
+     const char* error = MRReply_String(rep, NULL);
+     RedisModule_Log(RSDummyContext, "notice", "Coordinator got an error '%.*s' from a shard", GetRedisErrorCodeLength(error), error);
+     RedisModule_Log(RSDummyContext, "verbose", "Shard error: %s", error);
++    // Before the push, so a reader that pops this reply sees the count.
++    if (ShardReply_ReportsOom(cmd, rep))
++      MRIterator_CountShardOomReply(MRIteratorCallback_GetIterator(ctx));
+     MRIteratorCallback_AddReply(ctx, rep); // to be picked up by getNextReply
+     MRIteratorCallback_Done(ctx, 1);
+     return;
+@@ -171,12 +204,31 @@ void netCursorCallback(MRIteratorCallbackCtx *ctx, MRReply *rep) {
+     }
+   }
  
-+# =============================================================================
-+# GEO FIELD GENERATION (deterministic, like tags)
-+# =============================================================================
++  // Without a cursor every reply is resent at once, so replies pile up in the channel while the
++  // reader is slower than the shards: read memory once per reply, and on pressure stop resending.
++  // This reply is kept; the reader stops its request.
++  MRIteratorCtx *itCtx = MRIteratorCallback_GetCtx(ctx);
++  if (cursorId != CURSOR_EOF && !cmd->forCursor && !cmd->forProfiling &&
++      MRIteratorCallback_HasMemoryCheckpoint(ctx) && !MRIteratorCallback_GetTimedOut(itCtx) &&
++      !MRIterator_IsMemoryStopped(MRIteratorCallback_GetIterator(ctx))) {
++#ifdef ENABLE_ASSERT
++    SyncPoint_Wait(SYNC_POINT_BEFORE_CURSOR_RESEND_CHECKPOINT);
++#endif
++    if (QueryMemory_CheckpointExact(NULL)) {
++      MRIteratorCallback_SetMemoryStopped(ctx);
++    }
++  }
 +
-+# Both GEO fields live inside this lon/lat box. It is large enough to hold a
-+# circle matching 10% of g_uniform away from the edges.
-+GEO_BOX_LON_MIN, GEO_BOX_LON_MAX = -10.0, 30.0
-+GEO_BOX_LAT_MIN, GEO_BOX_LAT_MAX = 35.0, 60.0
-+_GEO_BOX_SIN_LAT_MIN = math.sin(math.radians(GEO_BOX_LAT_MIN))
-+_GEO_BOX_SIN_LAT_MAX = math.sin(math.radians(GEO_BOX_LAT_MAX))
-+
-+# g_cluster hotspots as (lon, lat), heaviest first. Hotspot k draws a share of
-+# the docs proportional to 1 / (k + 1) (Zipf, s = 1). The hotspots are far apart
-+# relative to GEO_CLUSTER_SIGMA_KM, so a query circle around one hotspot only
-+# matches that hotspot's docs.
-+GEO_HOTSPOTS = (
-+    (2.3522, 48.8566),    # Paris
-+    (-0.1276, 51.5072),   # London
-+    (-3.7038, 40.4168),   # Madrid
-+    (13.4050, 52.5200),   # Berlin
-+    (12.4964, 41.9028),   # Rome
-+    (2.1734, 41.3851),    # Barcelona
-+    (9.1900, 45.4642),    # Milan
-+    (11.5820, 48.1351),   # Munich
-+    (16.3738, 48.2082),   # Vienna
-+    (21.0122, 52.2297),   # Warsaw
-+    (4.9041, 52.3676),    # Amsterdam
-+    (14.4378, 50.0755),   # Prague
-+    (19.0402, 47.4979),   # Budapest
-+    (12.5683, 55.6761),   # Copenhagen
-+    (-9.1393, 38.7223),   # Lisbon
-+    (18.0686, 59.3293),   # Stockholm
-+)
-+_GEO_HOTSPOT_CDF = tuple(
-+    sum(1 / (j + 1) for j in range(k + 1)) / sum(1 / (j + 1) for j in range(len(GEO_HOTSPOTS)))
-+    for k in range(len(GEO_HOTSPOTS))
-+)
-+# Gaussian spread of each hotspot, per axis.
-+GEO_CLUSTER_SIGMA_KM = 20.0
-+# Matches the Earth radius Redis uses for GEO distances (see geo_distance_m).
-+_KM_PER_DEGREE = 6372.797560856 * math.pi / 180
-+
-+
-+def _hash_unit(doc_id_bytes: bytes, suffix: bytes) -> float:
-+    """
-+    Deterministic uniform float in [0, 1) for a doc, independent per suffix.
-+
-+    Uses BLAKE2b, not suffixed CRC32 like the tags and NUMERIC fields: CRC32
-+    is linear, so draws for equal-length suffixes differ by a constant XOR.
-+    That makes lon a function of lat and leaves most of the box empty.
-+    """
-+    digest = hashlib.blake2b(doc_id_bytes + suffix, digest_size=8).digest()
-+    return (int.from_bytes(digest, "big") >> 11) / (1 << 53)
-+
-+
-+def generate_geo_fields_for_doc(doc_id: str) -> Tuple[str, str]:
-+    """
-+    Deterministic GEO field values for a document, as "lon,lat" strings.
-+
-+    Returns (g_uniform, g_cluster):
-+    - g_uniform: uniform by area inside the GEO_BOX_* box, so a circle fully
-+      inside the box matches cap_area / box_area of the docs.
-+    - g_cluster: a Gaussian around one of GEO_HOTSPOTS (Zipf-weighted),
-+      clipped to the box. Produces the dense geohash cells uniform data lacks.
-+
-+    The strings are emitted verbatim in both HASH and JSON documents.
-+    """
-+    doc_id_bytes = doc_id.encode('utf-8')
-+
-+    # Sampling sin(lat) uniformly is what makes the density uniform by area;
-+    # uniform lat would oversample the north of the box.
-+    lon = GEO_BOX_LON_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lon") * (
-+        GEO_BOX_LON_MAX - GEO_BOX_LON_MIN)
-+    lat = math.degrees(math.asin(
-+        _GEO_BOX_SIN_LAT_MIN + _hash_unit(doc_id_bytes, b":g_uniform_lat") * (
-+            _GEO_BOX_SIN_LAT_MAX - _GEO_BOX_SIN_LAT_MIN)))
-+    g_uniform = f"{lon:.6f},{lat:.6f}"
-+
-+    hotspot = bisect.bisect_right(_GEO_HOTSPOT_CDF, _hash_unit(doc_id_bytes, b":g_cluster_hotspot"))
-+    hotspot = min(hotspot, len(GEO_HOTSPOTS) - 1)  # guards CDF rounding below 1.0
-+    center_lon, center_lat = GEO_HOTSPOTS[hotspot]
-+    # Box-Muller; 1 - u keeps the log argument in (0, 1].
-+    radius = math.sqrt(-2 * math.log(1 - _hash_unit(doc_id_bytes, b":g_cluster_r")))
-+    angle = 2 * math.pi * _hash_unit(doc_id_by
++  // Before the push, as for an error reply.
++  if (ShardReply_ReportsOom(cmd, rep)) MRIterator_CountShardOomReply(MRIteratorCallback_GetIterator(ctx));
+   // Push the reply down the chain, to be picked up by getNextReply
+   MRIteratorCallback_AddReply(ctx, rep); // take ownership of the reply
+ 
+   // rewrite and resend the cursor command if needed
+   // should only be determined based on the cursor and not on the set of results we get
+-  if (!getCursorCommand(cursorId, cmd, MRIteratorCallback_GetCtx(ctx), shardTimedOut)) {
++  if (!getCursorCommand(
++          cursorId, cmd, MRIteratorCallback_GetCtx(ctx),
++          shardTimedOut || MRIterator_IsMemoryStopped(MRIteratorCallback_GetIterator(ctx)))) {
+     MRIteratorCallback_Done(ctx, 0);
+   } else if (cmd->forCursor) {
+     MRIteratorCallback_ProcessDone(ctx);
+@@ -187,16 +239,18 @@ void netCursorCallback(MRIteratorCallbackCtx *ctx, MRReply *rep) {
+ 
+ // Get cursor command using a cursor id and an existing aggregate command
+ // Returns true if the cursor is not done (i.e., not depleted)
+-static bool getCursorCommand(long long cursorId, MRCommand *cmd, MRIteratorCtx *ctx, bool shardTimedOut) {
++static bool getCursorCommand(long long cursorId, MRCommand *cmd, MRIteratorCtx *ctx,
++                             bool stopRead) {
+   if (cursorId == CURSOR_EOF) {
+     // Cursor was set to 0, end of reply chain. cmd->depleted will be set in `MRIteratorCallback_Done`.
+     return false;
+   }
+ 
+   RS_LOG_ASSERT(cmd->num >= 2, "Invalid command?!");
+ 
+-  // Check if the coordinator experience
 ```
 
-**File**: `tests/benchmarks/search-msmarco-6M-documents-and-query.yml` (modified, +1/-1)
+**File**: `src/coord/dist_utils.h` (modified, +5/-0)
 ```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
-   - tool: ftsb_redisearch
-   - parameters:
-     - workers: 64
+@@ -37,6 +37,11 @@ static inline bool isRespSchemaReply(const MRReply *rows) {
+ // errors, and pushes replies onto the iterator channel.
+ void netCursorCallback(MRIteratorCallbackCtx *ctx, MRReply *rep);
+ 
++// A shard reply that reports an OOM: an OOM error, a hybrid mapping-stage shard OOM warning
++// string, or a RESP3 reply whose warnings hold the shard OOM warning. RESP2 replies carry no
++// warnings.
++bool ShardReply_ReportsOom(const MRCommand *cmd, MRReply *rep);
++
+ // Helper function to extract total_results from a shard reply.
+ // Returns true if total_results was found, false otherwise.
+ bool extractTotalResults(MRReply *rep, MRCommand *cmd, long long *out_total);
 ```
 
-**File**: `tests/benchmarks/search-msmarco-6M-documents-baseline-query.yml` (modified, +1/-1)
+**File**: `src/coord/hybrid/hybrid_cursor_mappings.c` (modified, +15/-0)
 ```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
-   - tool: ftsb_redisearch
-   - parameters:
-     - workers: 64
+@@ -38,6 +38,13 @@ static inline MRReply *clusterQueryErrorReply(void) {
+   return MRReply_CreateError(CLUSTER_QUERY_ERROR, strlen(CLUSTER_QUERY_ERROR));
+ }
+ 
++// Flags a shard's OOM on both read streams before it is pushed into them, as netCursorCallback
++// does for their row replies (see MRIterator_CountShardOomReply).
++static void flagShardOom(HybridArmingCtx *ctx) {
++  MRIterator_CountShardOomReply(ctx->searchIt);
++  MRIterator_CountShardOomReply(ctx->vsimIt);
++}
++
+ // Forward mapping-stage warnings into the read streams, where each subquery's
+ // RPNet folds them (see processHybridMappingWarning in rpnet.c). Pushed one
+ // bare string reply per warning — a top-level string is unambiguous in a read
+@@ -55,6 +62,10 @@ static void forwardWarnings(HybridArmingCtx *ctx, MRReply *warnings) {
+       MRIterator_PushReply(target, warning);
+       continue;
+     }
++    if (QueryWarningCode_GetCodeFromMessage(warning_str) ==
++        QUERY_WARNING_CODE_OUT_OF_MEMORY_SHARD) {
++      flagShardOom(ctx);
++    }
+     // Clone before pushing the original: a push hands ownership to the
+     // reader, which may free it concurrently.
+     MRReply *clone = MRReply_Clone(warning);
+@@ -90,6 +101,10 @@ static void armShardReads(HybridArmingCtx *ctx, uint16_t shardIdx, long long sea
+ // the resolving side's channel unblock cannot beat the error into the reader.
+ // Consumes the error reply.
+ static void failShardReads(HybridArmingCtx *ctx, uint16_t shardIdx, MRReply *error) {
++  if (QueryError_GetCodeFromMessage(MRReply_String(error, NULL)) ==
++      QUERY_ERROR_CODE_OUT_OF_MEMORY) {
++    flagShardOom(ctx);
++  }
+   MRIterator_PushReply(ctx->searchIt, MRReply_Clone(error));
+   MRIterator_PushReply(ctx->vsimIt, error);
+   MRIterator_ResolveShard(ctx->searchIt, shardIdx, 1);
 ```
 
-**File**: `tests/benchmarks/search-msmarco-6M-documents-load.yml` (modified, +1/-1)
+**File**: `src/coord/rmr/rmr.c` (modified, +42/-1)
 ```diff
-@@ -21,7 +21,7 @@ remote:
- dbconfig:
-   - dataset_name: "6M-msmarco-documents"
-   - init_commands:
--    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC"'
-+    - '"FT.CREATE" "ms_marco_idx" "ON" "HASH" "PREFIX" "1" "doc:" "SCHEMA" "url" "TEXT" "title" "TEXT" "WEIGHT" "2.0" "headings" "TEXT" "WEIGHT" "1.5" "body" "TEXT" "tags" "TAG" "SEPARATOR" "," "n_uniform" "NUMERIC" "n_uniform_small" "NUMERIC" "n_cat" "NUMERIC" "doc_len" "NUMERIC" "g_uniform" "GEO" "g_cluster" "GEO"'
- clientconfig:
-   - tool: ftsb_redisearch
-   - parameters:
+@@ -23,6 +23,7 @@
+ #include "reply_macros.h"
+ #include "redismodule.h"
+ #include "module.h"
++#include "query_memory.h"
+ #include "cluster.h"
+ #include "chan.h"
+ #include "rq.h"
+@@ -282,6 +283,14 @@ static void fanoutCallback(redisAsyncContext *c, void *r, void *privdata) {
+ static void searchFanoutCallback(redisAsyncContext *c, void *r, void *privdata) {
+   MRCtx *ctx = privdata;
+   if (!MRCtx_IsAborted(ctx)) {
++    // Failed sends and error replies hold no rows; they reach the reducer as before.
++    // Every shard reply is held until the last one lands, so memory is read once per reply.
++    if (r && MRReply_Type(r) != MR_REPLY_ERROR &&
++        QueryMemory_CheckpointExact(&((searchRequestCtx *)ctx->privdata)->base.limits)) {
++      // The reducer still owns the reply: count this one as errored and complete as usual.
++      MRReply_Free(r);
++      r = NULL;
++    }
+     fanoutCallback(c, r, privdata);
+     return;
+   }
+@@ -630,6 +639,9 @@ struct MRIteratorCtx {
+   short pending;    // Number of shards with more results (not depleted)
+   short inProcess;  // Number of currently running commands on shards
+   bool timedOut;    // whether the coordinator experienced a timeout
++  bool memoryCheckpoint;
++  bool memoryStopped;        // set by the IO thread or the reader, read by both
++  uint32_t shardOomReplies;  // counted on the IO thread, read by the reader
+   // reference counter of the iterator.
+   // When it reaches 0, both readers and the writer agree that the iterator can be released
+   int8_t itRefCount;
+@@ -707,6 +719,30 @@ bool MRIteratorCallback_GetTimedOut(MRIteratorCtx *ctx) {
+   return __atomic_load_n(&ctx->timedOut, __ATOMIC_ACQUIRE);
+ }
+ 
++bool MRIteratorCallback_HasMemoryCheckpoint(MRIteratorCallbackCtx *ctx) {
++  return ctx->it->ctx.memoryCheckpoint;
++}
++
++void MRIterator_SetMemoryStopped(MRIterator *it) {
++  __atomic_store_n(&it->ctx.memoryStopped, true, __ATOMIC_RELAXED);
++}
++
++void MRIteratorCallback_SetMemoryStopped(MRIteratorCallbackCtx *ctx) {
++  MRIterator_SetMemoryStopped(ctx->it);
++}
++
++bool MRIterator_IsMemoryStopped(MRIterator *it) {
++  return __atomic_load_n(&it->ctx.memoryStopped, __ATOMIC_RELAXED);
++}
++
++void MRIterator_CountShardOomReply(MRIterator *it) {
++  __atomic_add_fetch(&it->ctx.shardOomReplies, 1, __ATOMIC_RELAXED);
++}
++
++uint32_t MRIterator_ShardOomReplies(MRIterator *it) {
++  return __atomic_load_n(&it->ctx.shardOomReplies, __ATOMIC_RELAXED);
++}
++
+ void MRIteratorCallback_SetTimedOut(MRIteratorCtx *ctx) {
+   // Atomically set the timedOut field of the ctx
+   __atomic_store_n(&ctx->timedOut, true, __ATOMIC_RELAXED);
+@@ -753,6 +789,10 @@ MRIterator *MRIteratorCallback_GetIterator(MRIteratorCallbackCtx *ctx) {
+ 
+ void MRIteratorCallback_AddReply(MRIteratorCallbackCtx *ctx, MRReply *rep) {
+   MRChannel_Push(ctx->it->ctx.chan, rep);
++#ifdef ENABLE_ASSERT
++  // Hit-count only (armed with a short auto-release): tells a test every shard reply is queued.
++  SyncPoint_Wait(SYNC_POINT_SHARD_REPLY_QUEUED);
++#endif
+ }
+ 
+ void *MRIteratorCallback_GetPrivateData(MRIteratorCallbackCtx *ctx) {
+@@ -878,7 +918,7 @@ void MRIterator_ArmShardCursorRead(MRIterator *it, uint16_t shardIdx, long long
+   char buf[24];
+   int buf_len = snprintf(buf, sizeof(buf), "%lld", cursorId);
+   MRCommand_ReplaceArg(&cbx->cmd, 3, buf, buf_len);
+-  if (MRIteratorCallback_GetTimedOut(&it->ctx)) {
++  if (MRIteratorCallback_GetTimedOut(&it->ctx) || MRIterator_IsMemoryStopped(it)) {
+     MRCommand_ReplaceArg(&cbx->cmd, 1, "DEL", 3);
+     cbx->cmd.rootCommand = C_DEL;
+   }
+@@ -976,6 +1016,7 @@ static MRIterator *createIterator(MRCommand cmd, const MRIteratorConfig *config)
+       .ioRuntime = ioRuntime,
+       .privateDataDestructor = config->cbPrivateDataDestructor,
+       .commandModifier = config->commandModifier,
++      .memoryCheckpoint = config->memoryCheckpoint,
+     },
+     .cbxs = rm_new(MRIteratorCallbackCtx),
+     .len = 1,
+```
+
+**File**: `src/coord/rmr/rmr.h` (modified, +27/-1)
+```diff
+@@ -10,6 +10,7 @@
+ #pragma once
+ 
+ #include <stdbool.h>
++#include <stdint.h>
+ #include "util/rs_atomic.h"
+ 
+ #ifdef __cplusplus
+@@ -55,7 +56,8 @@ typedef void (*MRCtxFreePrivDataCB)(struct MRCtx *ctx);
+ int MR_Fanout(struct MRCtx *ctx, MRReduceFunc reducer, MRCommand cmd);
+ 
+ /* Search fanout uses the caller's blocked client and MRCtx_SetReduceFunction callback,
+- * discarding replies after the MRCtx_SetAbortFlag flag is set. */
++ * discarding replies after the MRCtx_SetAbortFlag flag is set, or once the query's memory limit
++ * stops it. The MRCtx private data must be the searchRequestCtx. */
+ int MR_FanoutSearch(struct MRCtx *ctx, MRCommand cmd);
+ 
+ /* Initialize the MapReduce engine with a given number of I/O threads and connections per each node in the Cluster */
+@@ -196,6 +198,8 @@ typedef void (*MRCommandModifier)(MRCommand *cmd, size_t numShards, void *privat
+  *                               other's state (see MRIterator_ArmShardCursorRead)
+  *                               must share a runtime so those touches stay on one
+  *                               IO thread.
++ * @param memoryCheckpoint       The per-reply callback reads memory before it resends a
++ *                               command (see MRIteratorCallback_HasMemoryCheckpoint).
+  */
+ typedef struct {
+   MRIteratorCallback successCB;
+@@ -204,6 +208,7 @@ typedef struct {
+   void (*cbPrivateDataDestructor)(void *);
+   MRCommandModifier commandModifier;
+   IORuntimeCtx *ioRuntime;
++  bool memoryCheckpoint;
+ } MRIteratorConfig;
+ 
+ // Trigger all the commands in the iterator to be sent.
+@@ -275,6 +280,27 @@ void MRIteratorCallback_SetTimedOut(MRIteratorCtx *ctx);
+ 
+ void MRIteratorCallback_ResetTimedOut(MRIteratorCtx *ctx);
+ 
++/* Whether the iterator was created with MRIteratorConfig.memoryCheckpoint. */
++bool MRIteratorCallback_HasMemoryCheckpoint(MRIteratorCallbackCtx *ctx);
++
++/* Memory ran short while shard replies were landing: called on the IO thread, which has no
++ * request to stop. No command is resent: shard cursors are deleted as on a timeout. The reader
++ * polls MRIterator_IsMemoryStopped and stops its request. Sticky. The reader's own memory stop
++ * sets the same flag (MRIterator_SetMemoryStopped). */
++void MRIteratorCallback_SetMemoryStopped(MRIteratorCallbackCtx *ctx);
++void MRIterator_SetMemoryStopped(MRIterator *it);
++bool MRIterator_IsMemoryStopped(MRIterator *it);
++
++/* A shard replied an OOM error, or a reply that carries the shard OOM warning (see
++ * ShardReply_ReportsOom). The IO thread counts it before pushing that reply, so a reader that pops
++ * the reply, or any reply pushed after it, also sees the count (the channel lock orders them).
++ * MRIterator_ShardOomReplies covers every such reply received, the ones the reader already consumed
++ * included; a reader that counts the ones it popped can tell those still queued. A count, not a
++ * flag: RETURN warns only for OOM replies a cursor read has not read yet, so queued and read OOM
++ * replies must be told apart. */
++void MRIterator_CountShardOomReply(MRIterator *it);
++uint32_t MRIterator_ShardOomReplies(MRIterator *it);
++
+ void MRIteratorCallback_Done(MRIteratorCallbackCtx *ctx, int error);
+ 
+ void MRIteratorCallback_ProcessDone(MRIteratorCallbackCtx *ctx);
+```
+
+**File**: `src/coord/rpnet.c` (modified, +98/-8)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ #include "value_ffi.h"
+ #include "rpnet.h"
++#include "query_memory.h"
+ #include "rmr/reply.h"
+ #include "rmr/rmr.h"
+ #include "coord/dist_utils.h"
+@@ -121,6 +122,8 @@ static const struct timespec *getAbsTimeout(const RPNet *nc) {
+   return QueryRequestLimits_GetClockDeadline(&nc->areq->base.limits);
+ }
+ 
++static int settleShardOom(RPNet *nc);
++
+ // Process warnings from nc->current.meta (RESP3 only), then free reply and reset state.
+ // Warning handling requires nc->current.meta to be set. Cleanup is done regardless of protocol.
+ //
+@@ -132,7 +135,8 @@ static const struct timespec *getAbsTimeout(const RPNet *nc) {
+ //     coord's own deadline (handled by the strict timeout callback) is the
+ //     authoritative stop signal.
+ //   - TimeoutPolicy_Return / TimeoutPolicy_Fail: a shard timeout
+-//     bails the coord pipeline early by returning RS_RESULT_STOPPED.
++//     bails the coord pipeline early by returning RS_RESULT_STOPPED, or
++//     RS_RESULT_ERROR when a shard's OOM outranks it (see settleShardOom).
+ static int processWarningsAndCleanup(RPNet *nc, bool is_resp3) {
+   bool shard_timed_out = false;
+   // Check for warnings (resp3 only)
+@@ -169,12 +173,39 @@ static int processWarningsAndCleanup(RPNet *nc, bool is_resp3) {
+   RPNet_resetCurrent(nc);
+ 
+   if (shard_timed_out && nc->areq->base.limits.timeout.config.timeoutPolicy != TimeoutPolicy_ReturnStrict) {
+-    return RS_RESULT_STOPPED;
++    return settleShardOom(nc);
+   }
+ 
+   return RS_RESULT_OK;
+ }
+ 
++// Whether a shard's OOM outranks a shard timeout read under ON_OOM FAIL: judged on every reply
++// received so far (MRIterator_ShardOomReplies), whether still queued or already consumed.
++static bool shardOomFails(const RPNet *nc) {
++  return nc->it && nc->areq->base.reqConfig.oomPolicy == OomPolicy_Fail &&
++         MRIterator_ShardOomReplies(nc->it) > 0;
++}
++
++// A shard's timeout warning ends the stream, but an OOM any shard replied outranks it: under
++// ON_OOM FAIL the request fails with the OOM error. Under RETURN the OOM warning is kept next to
++// the timeout one for an OOM reply still queued; one already popped warned in the chunk that read
++// it, and shard OOM warnings are per chunk. Returns RS_RESULT_ERROR when the request failed, else
++// RS_RESULT_STOPPED.
++static int settleShardOom(RPNet *nc) {
++  if (!nc->it || nc->areq->base.reqConfig.oomPolicy == OomPolicy_Ignore) {
++    return RS_RESULT_STOPPED;
++  }
++  QueryError *err = AREQ_QueryProcessingCtx(nc->areq)->err;
++  if (shardOomFails(nc)) {
++    QueryError_SetCode(err, QUERY_ERROR_CODE_OUT_OF_MEMORY);
++    return RS_RESULT_ERROR;
++  }
++  if (MRIterator_ShardOomReplies(nc->it) > nc->shardOomRepliesPopped) {
++    QueryError_SetQueryOOMWarning(err);
++  }
++  return RS_RESULT_STOPPED;
++}
++
+ // True when a popped reply is a mapping-stage warning injected into a hybrid
+ // stream by the arming fan-out callback (see forwardWarnings in
+ // hybrid_cursor_mappings.c): a bare warning string. The stream's other replies
+@@ -210,6 +241,10 @@ static int processHybridMappingWarning(RPNet *nc, const char *warning_str) {
+     case QUERY_WARNING_CODE_TIMED_OUT:
+       nc->areq->stateflags |= QEXEC_S_SHARD_TIMED_OUT_WARNING;
+       if (nc->areq->base.limits.timeout.config.timeoutPolicy == TimeoutPolicy_Fail) {
++        if (shardOomFails(nc)) {
++          QueryError_SetCode(err, QUERY_ERROR_CODE_OUT_OF_MEMORY);
++          return RS_RESULT_ERROR;
++        }
+         return RS_RESULT_STOPPED;
+       }
+       break;
+@@ -409,6 +444,7 @@ int getNextReply(RPNet *nc) {
+     accumulateSince(&nc->breakdown.waitTime, &waitStart);
+     if (root) nc->breakdown.replies++;
+   }
++  if (root && ShardReply_ReportsOom(&nc->cmd, root)) nc->shardOomRepliesPopped++;
+ 
+   if (root == NULL) {
+     RPNet_resetCurrent(nc);
+@@ -506,8 +542,8 @@ int getNextReply(RPNet *nc) {
+     RedisModule_Log(RSDummyContext, "verbose", "An empty reply was received from a shard");
+     int ret = processWarningsAndCleanup(nc, nc->cmd.protocol == 3);
+ 
+-    if (ret == RS_RESULT_STOPPED) {
+-      return RS_RESULT_STOPPED;
++    if (ret != RS_RESULT_OK) {
++      return ret;
+     }
+   }
+ 
+@@ -583,6 +619,25 @@ void RPNet_resetCurrent(RPNet *nc) {
+     nc->current.meta = NULL;
+ }
+ 
++// Memory, before each fetch of a shard reply: the IO thread's read (MRIterator_IsMemoryStopped)
++// or this one. Requests the memory stop and wakes its channel. A hybrid subquery stop is mapped
++// by HybridRequest_ApplyOomStop; FT.PROFILE's profile collection ends its drain on the stop.
++bool RPNet_MemoryShouldStop(RPNet *nc) {
++  QueryRequestLimits *limits = &nc->areq->base.limits;
++  if (!nc->it || QueryRequestLimits_IsMemoryStopped(limits) ||
++      QueryRequestLimits_IsBlockedClientTimedOut(limits)) {
++    return false;
++  }
++  if (MRIterator_IsMemoryStopped(nc->it)) {
++    QueryRequestLimits_RequestMemoryStop(limits);
++  } else if (!QueryMemory_CheckpointExact(limits)) {
++    return false;
++  }
++  // Every stop requester wakes the channel, whoever p
+```
+
+**File**: `src/coord/rpnet.h` (modified, +9/-0)
+```diff
+@@ -58,6 +58,10 @@ typedef struct {
+   // finishSendChunk.
+   bool withCount;
+ 
++  // The popped replies that reported a shard OOM (ShardReply_ReportsOom), counted against
++  // MRIterator_ShardOomReplies to tell whether one is still queued.
++  uint32_t shardOomRepliesPopped;
++
+   // Drain-only mode: rpnetNext pops already-queued replies without blocking
+   // and treats an empty channel as EOF. Set by RETURN-STRICT main-thread
+   // serialization after BG has exited the pipeline, so a plain bool is safe.
+@@ -103,6 +107,11 @@ void RPNet_resetCurrent(RPNet *nc);
+ int rpnetNext(ResultProcessor *self, SearchResult *r);
+ int rpnetNext_EOF(ResultProcessor *self, SearchResult *r);
+ 
++// Requests the memory stop when memory is under pressure and wakes the request's channel.
++// Returns true only when this call requested the stop; false if already memory-stopped or the
++// blocked client timed out. The WITHCOUNT worker calls it too (a LIMIT 0 0 pager never reads).
++bool RPNet_MemoryShouldStop(RPNet *nc);
++
+ #ifdef ENABLE_ASSERT
+ // Exercises the decoder's validation and mapping with synthetic shard chunks.
+ bool RPNet_DebugPrepareRespSchema(RPNet *nc, MRReply *chunk, uint16_t maxColumns);
 ```
 
 ---
 
-### Incident Patch 2: `22b6862f` (2026-12-02)
-**Commit Message**: [MOD-21524] Assert tokenizer normalization invariants before the Rust port (#12731)
+### Incident Patch 2: `01329343` (2026-12-03)
+**Commit Message**: Speed up Miri test fixtures (#12740)
 
-Assert tokenizer normalization invariants before the Rust port
+* Reduce Miri test harness and fixture overhead
 
-Assert NOMODIFY only in Next, after Start has overwritten constructor
-options. Remove its unused stack buffer and exclude unreachable cleanup
-for empty normalization, without changing reachable tokenization.
+Split iterator integration suites to avoid recompiling unrelated test modules
+for every Miri nextest case. Keep exhaustive resume matrices as independent
+cases and shrink interpreted fixtures around the same semantic boundaries.
 
-Amp-Thread-ID: T-01a236b9-5c12-770c-8fda-229193c151f4
+Use bulk byte checks and linear split-edge fixture discovery, and bound
+redundant numeric fixture repetition. Preserve native inputs, test limits,
+Miri checks, and existing exclusions.
 
-**File**: `src/tokenize.c` (modified, +3/-17)
+Co-authored-by: Amp <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23731-8252-714f-b986-59afeb4747c0
+
+* Share resume matrix and preserve Miri harness lint settings
+
+Reuse the same child position/outcome template without recompiling it in unrelated test binaries. Distinguish integration binary names from their modules and retain the previous Miri-only unused-helper expectations in the moved inverted-index suite.
+
+Co-authored-by: Amp <[REDACTED_EMAIL]>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23731-8252-714f-b986-59afeb4747c0
+
+* Consolidate iterator resume comparison fixtures
+
+Use one comparison of the transition outcome, published aggregate and unread tail for un
+
+**File**: `src/redisearch_rs/inverted_index/src/test_utils.rs` (modified, +44/-0)
 ```diff
-@@ -35,9 +35,6 @@ static void simpleTokenizer_Start(RSTokenizer *base, char *text, size_t len, uin
-   self->pos = ctx->text;
- }
+@@ -14,6 +14,50 @@ use rqe_core::FieldMask;
  
--// Normalization buffer
--#define MAX_NORMALIZE_SIZE 128
--
- /**
-  * Normalizes text.
-  * - s contains the raw token
-@@ -87,32 +84,21 @@ static char *DefaultNormalize(char *s, char *dst, size_t *len, int *allocated) {
- uint32_t simpleTokenizer_Next(RSTokenizer *base, Token *t) {
-   TokenizerCtx *ctx = &base->ctx;
-   simpleTokenizer *self = (simpleTokenizer *)base;
-+  RS_ASSERT(!(ctx->options & TOKENIZE_NOMODIFY));
-   while (self->pos != NULL) {
-     // get the next token
-     size_t origLen;
-     char *tok = toksep(&self->pos, &origLen);
-     // normalize the token
-     size_t normLen = origLen;
--    char normalized_s[MAX_NORMALIZE_SIZE];
--    char *normBuf;
--
--    if (ctx->options & TOKENIZE_NOMODIFY) { // This is a dead code
--      // The stack MAX_NORMALIZE_SIZE buffer is used only if we don't modify the token, for stack allocation safety
--      if (normLen > MAX_NORMALIZE_SIZE) {
--        normLen = MAX_NORMALIZE_SIZE;
--      }
--      normBuf = normalized_s;
--    } else {
--      normBuf = tok;
--    }
+ use index_result::{RSIndexResult, RSOffsetSlice};
  
-     int allocated = 0;
--    char *normalized = DefaultNormalize(tok, normBuf, &normLen, &allocated);
-+    char *normalized = DefaultNormalize(tok, tok, &normLen, &allocated);
++/// Use the real codec with smaller blocks so interpreted fixtures can cross the same
++/// block boundaries without filling production-sized blocks.
++#[cfg(miri)]
++pub struct SmallBlocks<E, const ENTRIES: u16>(std::marker::PhantomData<E>);
++
++#[cfg(miri)]
++impl<E: crate::Encoder, const ENTRIES: u16> SmallBlocks<E, ENTRIES> {
++    /// Keep the fixture's encoded blocks but use the original codec's index type,
++    /// so readers that require a concrete encoding can read it too.
++    /// Only for fixture construction: the returned index has a fresh identity.
++    pub fn into_inner(index: crate::InvertedIndex<Self>) -> crate::InvertedIndex<E> {
++        let mut inner = crate::InvertedIndex::new(index.flags);
++        inner.blocks = index.blocks;
++        inner.n_unique_docs = index.n_unique_docs;
++        inner.gc_marker = index.gc_marker;
++        inner.expiration = index.expiration;
++        inner
++    }
++}
++
++#[cfg(miri)]
++impl<E: crate::Encoder, const ENTRIES: u16> crate::Encoder for SmallBlocks<E, ENTRIES> {
++    type Delta = E::Delta;
++    const ALLOW_DUPLICATES: bool = E::ALLOW_DUPLICATES;
++    const RECOMMENDED_BLOCK_ENTRIES: u16 = ENTRIES;
++
++    fn encode<W: std::io::Write + std::io::Seek>(
++        writer: W,
++        delta: Self::Delta,
++        record: &RSIndexResult,
++    ) -> std::io::Result<usize> {
++        E::encode(writer, delta, record)
++    }
++
++    fn delta_base(block: &crate::IndexBlock) -> crate::DocId {
++        E::delta_base(block)
++    }
++}
++
++#[cfg(miri)]
++impl<E: crate::DecodedBy, const ENTRIES: u16> crate::DecodedBy for SmallBlocks<E, ENTRIES> {
++    type Decoder = E::Decoder;
++}
++
+ /// Wrapper around `index_result::RSIndexResult` ensuring the offsets
+ /// pointer used internally stays valid for the duration of the test or bench.
+ #[derive(Debug)]
+```
+
+**File**: `src/redisearch_rs/inverted_index/src/tests/expiration_bit.rs` (modified, +9/-5)
+```diff
+@@ -14,10 +14,14 @@
+ //! are agnostic to how producers derive it; they check that reads (sequential and
+ //! seek) and GC re-encoding recover the right bit per entry.
  
-     // ignore tokens that turn into nothing, unless the whole string is empty.
-     if ((normalized == NULL || normLen == 0) && !ctx->empty_input) {
-       if (allocated) {
--        rm_free(normalized);
-+        rm_free(normalized);  // LCOV_EXCL_LINE: empty normalization never allocates
-       }
-       continue;
++#[cfg(not(miri))]
++use crate::codec::numeric::Numeric;
+ use crate::codec::{
+-    doc_ids_only::DocIdsOnly, fields_only::FieldsOnly, numeric::Numeric,
+-    raw_doc_ids_only::RawDocIdsOnly,
++    doc_ids_only::DocIdsOnly, fields_only::FieldsOnly, raw_doc_ids_only::RawDocIdsOnly,
+ };
++// Cross byte boundaries in each bitset, and keep the block count unchanged.
++#[cfg(miri)]
++type Numeric = crate::test_utils::SmallBlocks<crate::codec::numeric::Numeric, 10>;
+ use crate::{IndexReader, InvertedIndex, RepairContext, index::ExpirationBits};
+ use ffi::{
+     IndexFlags_Index_DocIdsOnly, IndexFlags_Index_StoreFieldFlags, IndexFlags_Index_StoreNumeric,
+@@ -122,7 +126,7 @@ fn first_expiration_covers_earlier_blocks() {
+ 
+ /// Add records with the given (doc_id, has_expiration) and assert a sequential
+ /// read recovers both, for an encoder built from `build`.
+-fn assert_sequential_roundtrip<E: crate::Encoder + crate::Decoder>(
++fn assert_sequential_roundtrip<E: crate::Encoder + crate::DecodedBy>(
+     flags: ffi::IndexFlags,
+     entries: &[(DocId, bool)],
+     build: impl Fn(DocId, bool) -> RSIndexResult<'static>,
+@@ -459,8 +463,8 @@ fn numeric(doc_id: DocId, has_exp: bool) -> RSIndexResult<'static> {
+ #[test]
+ fn numeric_seek_reports_expiration_bit_across_blocks() {
+     let mut ii = InvertedIndex::<Numeric>::new(IndexFlags_Index_StoreNumeric);
+-    // Six blocks' worth of docs, small enough for miri. Every third doc in the upper half has a
+-    // TTL, so the lower three blocks have no bitset and the upper three do.
++    // Every third doc in the upper half has a TTL, so the lower three blocks have no
++    // bitset and the upper three do.
+     let per_block = DocId::from(<Numeric as crate::Encoder>::RECOMMENDED_BLOCK_ENTRIES);
+     let last = 6 * per_block;
+     let has_exp = |doc_id: DocId| doc_id > last / 2 && doc_id.is_multiple_of(3);
+```
+
+**File**: `src/redisearch_rs/inverted_index/tests/integration/codec/numeric.rs` (modified, +17/-9)
+```diff
+@@ -745,25 +745,33 @@ fn decimal_decodes_the_same_with_and_without_trailing_bytes() {
+             let (record, delta, value) = handmade_decimal(delta_bytes, mantissa_bytes);
+             // Every length from the record alone to enough for the widest load. The trailing
+             // bytes are all ones, so any of them leaking into a field changes the result.
+-            for trailing in 0..=16 {
++            // Under Miri keep every field width, but only the empty/full tail and both
++            // sides of the 16-byte load boundary (the header is read separately).
++            let first_full_window = 17 - record.len();
++            for trailing in (0..=16).filter(|&n| {
++                !cfg!(miri)
++                    || n == 0
++                    || n == 16
++                    || n == first_full_window
++                    || n + 1 == first_full_window
++            }) {
+                 let mut buf = record.clone();
+                 buf.resize(record.len() + trailing, 0xff);
+                 let mut cursor = Cursor::new(buf.as_slice());
+ 
+                 let decoded =
+                     Numeric::decode_new(&mut cursor, base).expect("to decode numeric record");
+ 
+-                let case = format!(
++                assert_eq!(
++                    (
++                        decoded.doc_id,
++                        decoded.as_numeric().unwrap().to_bits(),
++                        cursor.position(),
++                    ),
++                    (base + delta, value.to_bits(), record.len() as u64),
+                     "delta bytes: {delta_bytes}, mantissa bytes: {mantissa_bytes}, \
+                      trailing bytes: {trailing}"
+                 );
+-                assert_eq!(decoded.doc_id, base + delta, "{case}");
+-                assert_eq!(
+-                    decoded.as_numeric().unwrap().to_bits(),
+-                    value.to_bits(),
+-                    "{case}"
+-                );
+-                assert_eq!(cursor.position(), record.len() as u64, "{case}");
+             }
+         }
      }
 ```
 
+**File**: `src/redisearch_rs/rqe_iterators/tests/integration/contract_checker.rs` (modified, +16/-0)
+```diff
+@@ -28,6 +28,22 @@ use rqe_iterators_test_utils::{
+     ContractChecker, MockContext, assert_current_contract, assert_current_contract_via_skip_to,
+ };
+ 
++const CONTRACT_DOCS: [DocId; 5] = [10, 20, 30, 50, 80];
++
++#[test]
++fn mock_upholds_current_contract() {
++    let mut it = crate::utils::Mock::new(CONTRACT_DOCS);
++    assert_eq!(assert_current_contract(&mut it), CONTRACT_DOCS);
++    assert_current_contract_via_skip_to(&mut it, 81);
++}
++
++#[test]
++fn mock_vec_upholds_current_contract() {
++    let mut it = crate::utils::MockVec::new(CONTRACT_DOCS.to_vec());
++    assert_eq!(assert_current_contract(&mut it), CONTRACT_DOCS);
++    assert_current_contract_via_skip_to(&mut it, 81);
++}
++
+ #[test]
+ fn well_behaved_iterator_passes_transparently() {
+     let mut it = ContractChecker::new(IdListSorted::new(vec![10, 20, 30, 50, 80]));
+```
+
+**File**: `src/redisearch_rs/rqe_iterators/tests/integration/id_list.rs` (modified, +2/-0)
+```diff
+@@ -170,6 +170,8 @@ fn skip_to(#[case] case: &[u64]) {
+ /// Skip between any (ordered) pair of IDs in the list, testing all combinations
+ #[apply(id_cases)]
+ fn skip_between_any_pair(#[case] case: &[u64]) {
++    #[cfg(miri)]
++    let case = &case[..case.len().min(16)];
+     if case.len() < 2 {
+         return;
+     }
+```
+
+**File**: `src/redisearch_rs/rqe_iterators/tests/integration/intersection.rs` (modified, +25/-135)
+```diff
+@@ -1494,6 +1494,8 @@ fn revalidate_at_eof_ignores_a_substituted_result() {
+ 
+ mod via_resume {
+     use super::*;
++    use crate::resume::{Outcome, assert_paths_agree, children};
++    use crate::utils::drain_doc_ids as drain;
+     use rqe_iterators::{ResumeOutcome, TypeErasedRQEIterator};
+     use rqe_iterators_test_utils::{ResumeOutcomeExt, revalidate_via_resume};
+ 
+@@ -2592,47 +2594,6 @@ mod via_resume {
+         );
+     }
+ 
+-    /// The outcome shape the legacy and resume paths share, for the differential
+-    /// tests below.
+-    #[derive(Debug, PartialEq, Eq)]
+-    enum Outcome {
+-        Ok,
+-        Moved,
+-        Aborted,
+-        Failed,
+-    }
+-
+-    /// Read `it` to completion, collecting the doc ids it yields.
+-    fn drain<'index>(it: &mut impl RQEIterator<'index>) -> Vec<DocId> {
+-        let mut seen = Vec::new();
+-        while let Some(doc) = it.read().expect("read failed") {
+-            seen.push(doc.doc_id);
+-        }
+-        seen
+-    }
+-
+-    /// What an intersection publishes as its `current()` right after the
+-    /// transition — the result a parent emits on `Moved` or keeps on `Ok`
+-    /// without reading.
+-    #[derive(Debug, PartialEq, Eq)]
+-    struct Published {
+-        doc_id: DocId,
+-        freq: u32,
+-        field_mask: rqe_core::FieldMask,
+-        entries: usize,
+-        metrics: usize,
+-    }
+-
+-    fn published<'index>(it: &mut impl RQEIterator<'index>) -> Option<Published> {
+-        it.current().map(|r| Published {
+-            doc_id: r.doc_id,
+-            freq: r.freq,
+-            field_mask: r.field_mask,
+-            entries: r.as_aggregate().map_or(0, |aggregate| aggregate.len()),
+-            metrics: r.metrics.len(),
+-        })
+-    }
+-
+     /// The states a child error or an in-place move leaves behind, where
+     /// `revalidate` refreshes or re-seeks: `resume` must take the same
+     /// decision and publish the same result.
+@@ -2712,103 +2673,32 @@ mod via_resume {
+         );
+     }
+ 
+-    /// Drive `build()` through the legacy `revalidate` and through
+-    /// `suspend`/`resume`, and require both to agree on the outcome, on the
+-    /// result published at the new position, *and* on everything read
+-    /// afterwards. `what` names the scenario in the failure.
+-    #[track_caller]
+-    fn assert_paths_agree<'index>(
+-        what: &str,
+-        guard: &index_spec::IndexSpecReadGuard<'index>,
+-        build: impl Fn() -> Box<Intersection<'index, TypeErasedRQEIterator<'index>>>,
+-    ) {
+-        use rqe_iterators::{RQEIteratorBoxed, RQESuspendedIterator};
+-
+-        let mut legacy = build();
+-        let legacy_outcome = match legacy.revalidate(guard) {
+-            Ok(RQEValidateStatus::Ok) => Outcome::Ok,
+-            Ok(RQEValidateStatus::Moved { .. }) => Outcome::Moved,
+-            Ok(RQEValidateStatus::Aborted) => Outcome::Aborted,
+-            Err(_) => Outcome::Failed,
+-        };
+-        // An aborted or failed iterator is dropped rather than used, so there is
+-        // nothing left to read on either path.
+-        let (legacy_published, legacy_tail) = match legacy_outcome {
+-            Outcome::Ok | Outcome::Moved => (published(&mut *legacy), drain(&mut *legacy)),
+-            Outcome::Aborted | Outcome::Failed => (None, Vec::new()),
+-        };
+-
+-        let (resumed_outcome, resumed_published, resumed_tail) = match build()
+-            .suspend()
+-            .resume(guard)
+-        {
+-            Ok(ResumeOutcome::Ok(mut it)) => (Outcome::Ok, published(&mut *it), drain(&mut *it)),
+-            Ok(ResumeOutcome::Moved(mut it)) => {
+-                (Outcome::Moved, published(&mut *it), drain(&mut *it))
+-            }
+-            Ok(ResumeOutcome::Aborted) => (Outcome::Aborted, None, Vec::new()),
+-            Err(_) => (Outcome::Failed, None, Vec::new()),
+-        };
+-
+-        assert_eq!(
+-            legacy_outcome, resumed_outcome,
+-            "{what}: the two paths disagree on the outcome",
+-        );
+-        assert_eq!(
+-            legacy_published, resumed_published,
+-            "{what}: the two paths disagree on the published result",
+-        );
+-        assert_eq!(
+-            legacy_tail, resumed_tail,
+-            "{what}: the two paths disagree on what is read afterwards",
+-        );
+-    }
+-
+     /// `revalidate` and `resume` must agree on every child outcome at every
+     /// position; the position matters because the error teardown splits the
+     /// children at the failing index.
+-    #[test]
+-    fn revalidate_and_resume_agree_on_every_child_outcome() {
+-        let outcomes = [
+-            MockRevalidateResult::Ok,
+-            MockRevalidateResult::Move,
+-            MockRevalidateResult::Abort,
+-            MockRevalidateResult::TimedOut,
+-        ];
+-        for position in 0..3 {
+-            for outcome in outcomes {
+-                let mock_ctx = rqe_iterators_test_utils::MockContext::new(0, 0);
+-                let guard = mock_ctx.spec_read();
+-                let build = || {
+-             
+```
+
+**File**: `src/redisearch_rs/rqe_iterators/tests/integration/inverted_index/numeric.rs` (modified, +4/-2)
+```diff
+@@ -161,12 +161,14 @@ fn numeric_type() {
+ #[test]
+ /// test reading from Numeric iterator
+ fn numeric_read() {
+-    let test = NumericBaseTest::new(100);
++    let n_docs = if cfg!(miri) { 8 } else { 100 };
++    let test = NumericBaseTest::new(n_docs);
++    assert_eq!(test.test.ii.number_of_blocks(), 2);
+     let mut it = ContractChecker::new(test.create_iterator());
+     test.test.read(&mut it, test.test.docs_ids_iter());
+ 
+     // same but using a passthrough filter
+-    let test = NumericBaseTest::new(100);
++    let test = NumericBaseTest::new(n_docs);
+     let filter = NumericFilter::default();
+     let reader = test.test.ii.reader();
+     let reader = FilterNumericReader::new(filter, reader);
+```
+
+**File**: `src/redisearch_rs/rqe_iterators/tests/integration/inverted_index/tag.rs` (modified, +19/-3)
+```diff
+@@ -525,10 +525,18 @@ fn tag_parked_across_a_write<'index>(
+ }
+ 
+ fn new_tag_index(n_docs: DocId) -> *mut inverted_index::InvertedIndex<DocIdsOnly> {
++    #[cfg(not(miri))]
+     let mut ii = inverted_index::InvertedIndex::<DocIdsOnly>::new(IndexFlags_Index_DocIdsOnly);
++    #[cfg(miri)]
++    let mut ii = inverted_index::InvertedIndex::<
++        inverted_index::test_utils::SmallBlocks<DocIdsOnly, 8>,
++    >::new(IndexFlags_Index_DocIdsOnly);
+     for doc_id in 1..=n_docs {
+-        append(doc_id)(&mut ii);
++        ii.add_record(&TagBaseTest::expected_record(doc_id))
++            .expect("append failed");
+     }
++    #[cfg(miri)]
++    let ii = inverted_index::test_utils::SmallBlocks::into_inner(ii);
+     Box::into_raw(Box::new(ii))
+ }
+ 
+@@ -607,7 +615,11 @@ fn tag_revalidate_after_write_to_a_later_block_reads_on() {
+ 
+     // One past a full block, so the index spans two and the reader parks in the
+     // first while the append lands in the second.
+-    let n = DocId::from(DocIdsOnly::RECOMMENDED_BLOCK_ENTRIES) + 1;
++    let n = if cfg!(miri) {
++        8
++    } else {
++        DocId::from(DocIdsOnly::RECOMMENDED_BLOCK_ENTRIES)
++    } + 1;
+     let mock_ctx = MockContext::new(n, n as usize);
+     let ii = new_tag_index(n);
+ 
+@@ -684,7 +696,11 @@ fn tag_resume_after_write_reads_through_a_live_pointer() {
+ fn tag_resume_after_write_to_a_later_block_reads_on() {
+     use inverted_index::Encoder;
+ 
+-    let n = DocId::from(DocIdsOnly::RECOMMENDED_BLOCK_ENTRIES) + 1;
++    let n = if cfg!(miri) {
++        8
++    } else {
++        DocId::from(DocIdsOnly::RECOMMENDED_BLOCK_ENTRIES)
++    } + 1;
+     let mock_ctx = MockContext::new(n, n as usize);
+     let ii = new_tag_index(n);
+ 
+```
+
+---
+
+### Incident Patch 3: `0e151bde` (2026-12-03)
+**Commit Message**: rust-port: allow explicitly opted-in empty Miri suites (#12694)
+
+Allow explicitly opted-in empty Miri suites
+
+The phonetic-manager port retains the vendored Double Metaphone C backend.
+After removing redundant tests of safe input/prefix helpers, every remaining
+behavior test calls that backend and is excluded under Miri, which cannot
+execute foreign C. The reviewed check therefore uses --no-tests=pass and
+nextest reports a successful zero-test run. The plugin still rejected that
+summary, blocking the swap and pressuring the worker to add tests solely
+to satisfy the gate.
+
+Honor the reviewed command's explicit empty-suite opt-in while still
+requiring a nextest summary and rejecting slow tests. Since the opt-in is
+read from the whole command, an empty run must be its command's only
+nextest run. It must also not narrow what it builds or lists (filtersets,
+Cargo target options), and must skip nothing: nextest counts tests left out
+by a name filter or `ignore` as skipped. Only a package that compiles no
+tests under Miri then passes, not a command that selected nothing. Give the
+missing-opt-in case its own message. Cover both accepted option forms,
+missing output, filtered, narrowed and 
+
+**File**: `.amp/plugins/rust-port/c-to-rust/cargo.ts` (modified, +38/-6)
+```diff
+@@ -19,13 +19,45 @@ import type { Judge } from '../core/ports.ts';
+ 
+ const ESTIMATES = /^(.+)[\\/](?:c|rust)[\\/]new[\\/]estimates\.json$/;
+ 
++/** Cargo target selection and filtersets, which can leave tests out without nextest skipping any. */
++const NARROWING =
++  /(?:^|\s)(?:-E|--filterset|--filter-expr|--lib|--bins?|--tests?|--examples?|--bench(?:es)?|--all-targets)(?=[=\s'"]|$)/;
++
+ /**
+- * Fails a Miri run that ran nothing, such as `true # miri`, or had a test nextest marked slow:
+- * CI's runners are slower and time it out.
++ * Requires a nextest summary. An empty suite must be the command's only nextest run, and needs
++ * its explicit opt-in, no
++ * [`NARROWING`] option, and no skipped tests: nextest counts tests that a name filter or `ignore`
++ * left out as skipped. Together these leave a zero meaning the package compiles no tests under
++ * Miri. Slow tests still fail: CI's runners are slower and time them out.
+  */
+-export function judgeMiri(log: string): string | undefined {
+-  if (!Number(log.match(/Summary \[[^\]]*\] (\d+) tests? run/)?.[1]))
+-    return 'ran no tests under Miri: nextest reported no summary of tests run';
++export function judgeMiri(log: string, command = ''): string | undefined {
++  const summaries = [...log.matchAll(/Summary \[[^\]]*\] (\d+) tests? run:([^\n]*)/g)];
++  if (!summaries.length) return 'ran no tests under Miri: nextest reported no summary of tests run';
++  const summary = summaries.find((s) => Number(s[1]) === 0);
++  if (summary) {
++    // The opt-in and options below are read from the whole command, so they only describe the
++    // empty run when it is the only one.
++    if (summaries.length > 1)
++      return (
++        `ran 0 tests under Miri in one of ${summaries.length} nextest runs. Give an empty suite ` +
++        'its own check, with no other nextest run in its command.'
++      );
++    if (!/(?:^|\s)--no-tests(?:=|\s+)pass(?:\s|$)/.test(command))
++      return 'ran 0 tests under Miri without opting into an empty suite with `--no-tests=pass`';
++    const narrowing = command.match(NARROWING)?.[0].trim();
++    if (narrowing)
++      return (
++        `ran 0 tests under Miri with \`${narrowing}\`, which can leave tests out unseen. An empty ` +
++        'suite must run every target of its packages, with only `-p` selecting them.'
++      );
++    const skipped = Number(summary[2].match(/(\d+) skipped/)?.[1] ?? 0);
++    if (skipped)
++      return (
++        `ran 0 tests under Miri and skipped ${skipped}, so the command selected nothing rather ` +
++        'than the crate having no tests Miri can run. Drop the test filter, or exclude tests ' +
++        'that need foreign C with `cfg(not(miri))` instead of `ignore`.'
++      );
++  }
+   const slow = new Set(
+     [...log.matchAll(/ SLOW \[[^\]]*\] \([^)]*\) (.+)$/gm)].map((m) => m[1].trim()),
+   );
+@@ -139,7 +171,7 @@ ${rows.join('\n')}
+  * be at most `slowdownPercent` slower than C.
+  */
+ export const cargoJudges = (workspace: string, slowdownPercent: number): Record<string, Judge> => ({
+-  miri: ({ log }) => ({ problem: judgeMiri(log) }),
++  miri: ({ log, check }) => ({ problem: judgeMiri(log, check.command) }),
+   mutants: ({ log }) => ({ problem: judgeMutants(log) }),
+   bench: async ({ check, root }) =>
+     judgeBenchmarks(await criterionDirs(root, workspace), check.started, slowdownPercent),
+```
+
+**File**: `.amp/plugins/rust-port/c-to-rust/test/cargo.test.ts` (modified, +69/-1)
+```diff
+@@ -11,7 +11,15 @@ import { mkdir, mkdtemp, utimes, writeFile } from 'node:fs/promises';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import { test } from 'node:test';
+-import { benchFilter, judgeBenchmarks, judgeMiri, judgeMutants, isTestCommand } from '../cargo.ts';
++import type { Plan } from '../../core/plan.ts';
++import {
++  benchFilter,
++  cargoJudges,
++  judgeBenchmarks,
++  judgeMiri,
++  judgeMutants,
++  isTestCommand,
++} from '../cargo.ts';
+ 
+ const RUNNERS = ['cargo test', 'cargo nextest run', './build.sh RUN_*'];
+ 
+@@ -28,6 +36,66 @@ ${summary}`;
+   assert.match(judgeMiri('')!, /ran no tests/);
+ });
+ 
++test('an empty Miri suite needs explicit nextest opt-in and a real summary', async () => {
++  const summary = '     Summary [   0.000s] 0 tests run: 0 passed, 0 skipped';
++  const judge = (command: string, log = summary) =>
++    cargoJudges('', 5).miri({
++      check: { kind: 'miri', command, exitCode: 0, started: 0, ms: 0, log: '' },
++      log,
++      root: '',
++      plan: {} as Plan,
++    });
++  const command = 'cargo +nightly miri nextest run -p foreign_backend';
++  for (const option of ['--no-tests=pass', '--no-tests pass']) {
++    assert.equal((await judge(`${command} ${option}`)).problem, undefined, option);
++    assert.match((await judge(`${command} ${option}`, '')).problem!, /ran no tests/);
++    assert.match(
++      (await judge(`${command} ${option}`, ` SLOW [> 10.000s] (1/1) suite::test\n${summary}`))
++        .problem!,
++      /marked slow/,
++    );
++  }
++  for (const option of ['', '--no-tests=warn', '--no-tests=fail', '--no-tests=passing'])
++    assert.match((await judge(`${command} ${option}`)).problem!, /without opting into/, option);
++  // Filtered-out or ignored tests count as skipped: the command selected nothing.
++  const filtered = '     Summary [   0.000s] 0 tests run: 0 passed, 3 skipped';
++  assert.match((await judge(`${command} typo --no-tests=pass`, filtered)).problem!, /skipped 3/);
++  // Target selection and filtersets can leave tests out without counting them as skipped.
++  for (const option of [
++    "-E 'binary(typo)'",
++    '--filterset=package(other)',
++    '--lib',
++    '--test integration',
++    '--bins',
++    '--all-targets',
++  ])
++    assert.match(
++      (await judge(`${command} ${option} --no-tests=pass`)).problem!,
++      /can leave tests out/,
++      option,
++    );
++  // The opt-in and options are read from the whole command, so they cannot vouch for one of
++  // several runs.
++  const full = '     Summary [   1.000s] 2 tests run: 2 passed, 0 skipped';
++  for (const log of [`${full}\n${summary}`, `${summary}\n${full}`])
++    assert.match(
++      (await judge(`${command} && ${command}_b --no-tests=pass`, log)).problem!,
++      /one of 2 nextest runs/,
++    );
++  // Without a skipped count, nothing was skipped.
++  assert.equal(
++    (await judge(`${command} --no-tests=pass`, '     Summary [   0.000s] 0 tests run: 0 passed'))
++      .problem,
++    undefined,
++  );
++  // A non-empty run may skip tests and narrow its targets.
++  assert.equal(
++    (await judge(`${command} --lib`, '     Summary [   1.000s] 2 tests run: 2 passed, 3 skipped'))
++      .problem,
++    undefined,
++  );
++});
++
+ test('a mutation run that finds no mutants covers nothing, so it fails', () => {
+   assert.match(judgeMutants(' INFO No mutants to filter')!, /found no mutants/);
+   assert.match(judgeMutants('')!, /found no mutants/);
+```
+
+**File**: `.amp/plugins/rust-port/dist/plugin.js` (modified, +30/-5)
+```diff
+@@ -16673,13 +16673,38 @@ function engine(o) {
+  * checks of commands and paths a plan names.
+  */
+ const ESTIMATES = /^(.+)[\\/](?:c|rust)[\\/]new[\\/]estimates\.json$/;
++/** Cargo target selection and filtersets, which can leave tests out without nextest skipping any. */
++const NARROWING = /(?:^|\s)(?:-E|--filterset|--filter-expr|--lib|--bins?|--tests?|--examples?|--bench(?:es)?|--all-targets)(?=[=\s'"]|$)/;
+ /**
+- * Fails a Miri run that ran nothing, such as `true # miri`, or had a test nextest marked slow:
+- * CI's runners are slower and time it out.
++ * Requires a nextest summary. An empty suite must be the command's only nextest run, and needs
++ * its explicit opt-in, no
++ * [`NARROWING`] option, and no skipped tests: nextest counts tests that a name filter or `ignore`
++ * left out as skipped. Together these leave a zero meaning the package compiles no tests under
++ * Miri. Slow tests still fail: CI's runners are slower and time them out.
+  */
+-function judgeMiri(log) {
+-    if (!Number(log.match(/Summary \[[^\]]*\] (\d+) tests? run/)?.[1]))
++function judgeMiri(log, command = '') {
++    const summaries = [...log.matchAll(/Summary \[[^\]]*\] (\d+) tests? run:([^\n]*)/g)];
++    if (!summaries.length)
+         return 'ran no tests under Miri: nextest reported no summary of tests run';
++    const summary = summaries.find((s) => Number(s[1]) === 0);
++    if (summary) {
++        // The opt-in and options below are read from the whole command, so they only describe the
++        // empty run when it is the only one.
++        if (summaries.length > 1)
++            return (`ran 0 tests under Miri in one of ${summaries.length} nextest runs. Give an empty suite ` +
++                'its own check, with no other nextest run in its command.');
++        if (!/(?:^|\s)--no-tests(?:=|\s+)pass(?:\s|$)/.test(command))
++            return 'ran 0 tests under Miri without opting into an empty suite with `--no-tests=pass`';
++        const narrowing = command.match(NARROWING)?.[0].trim();
++        if (narrowing)
++            return (`ran 0 tests under Miri with \`${narrowing}\`, which can leave tests out unseen. An empty ` +
++                'suite must run every target of its packages, with only `-p` selecting them.');
++        const skipped = Number(summary[2].match(/(\d+) skipped/)?.[1] ?? 0);
++        if (skipped)
++            return (`ran 0 tests under Miri and skipped ${skipped}, so the command selected nothing rather ` +
++                'than the crate having no tests Miri can run. Drop the test filter, or exclude tests ' +
++                'that need foreign C with `cfg(not(miri))` instead of `ignore`.');
++    }
+     const slow = new Set([...log.matchAll(/ SLOW \[[^\]]*\] \([^)]*\) (.+)$/gm)].map((m) => m[1].trim()));
+     if (slow.size)
+         return (`has tests nextest marked slow, which CI's slower runners time out: ${[...slow].join(', ')}. ` +
+@@ -16778,7 +16803,7 @@ ${rows.join('\n')}
+  * be at most `slowdownPercent` slower than C.
+  */
+ const cargoJudges = (workspace, slowdownPercent) => ({
+-    miri: ({ log }) => ({ problem: judgeMiri(log) }),
++    miri: ({ log, check }) => ({ problem: judgeMiri(log, check.command) }),
+     mutants: ({ log }) => ({ problem: judgeMutants(log) }),
+     bench: async ({ check, root }) => judgeBenchmarks(await criterionDirs(root, workspace), check.started, slowdownPercent),
+ });
+```
+
+**File**: `.amp/plugins/rust-port/redisearch/policy.md` (modified, +7/-2)
+```diff
+@@ -156,8 +156,13 @@ Group checks in this order: `fmt`/`lint`/`clippy`, `test`/`mutants`, `miri`, the
+   measures coverage (`COV=1`).
+ - **`miri`** (`rust` and `swap`): the tests of every crate the stage adds or changes, on the
+   nightly toolchain `.rust-nightly` pins, as CI does. Use the invocation in the example with
+-  `-p <crate>` for each crate and no other options; the plugin sets parallelism. A test nextest
+-  reports as `SLOW` fails the check.
++  `-p <crate>` for each crate and no other options except the empty-suite opt-in below; the
++  plugin sets parallelism. A test nextest reports as `SLOW` fails the check. If every test needs
++  foreign C that Miri cannot execute, exclude them with `cfg(not(miri))`, explain that in the
++  plan, and opt into an empty suite with `--no-tests=pass` in a check of its own. That run must
++  still report a nextest summary, skip no tests, be the command's only nextest run, and select
++  packages only with `-p`: a test filter, a filterset, a Cargo target option such as `--lib`, or
++  `ignore` fails the check.
+ - **`mutants`** (`rust`, and `swap` if it adds Rust that is not an `unsafe extern` export). A
+   run that finds no mutants fails, because it covers nothing.
+ - **`lint`:** `make lint`, `make fmt CHECK=1` and both `cargo hakari` commands.
+```
+
 #### Recent Merged Pull Requests:
-- **PR #12731** (2026-12-02): [MOD-21524] Assert tokenizer normalization invariants before the Rust port (@gdesmott)
-- **PR #12723** (2026-12-02): [MOD-21839] Make SQ8 centered IP scores independent of when the mean is installed (@dor-forer)
-- **PR #12720** (2026-12-02): [MOD-21777] Cover GEO filter coordinate bounds and error order (@JonasKruckenberg)
-- **PR #12717** (2026-12-02): [MOD-20897] get-platform: drop the RHEL minor version in the osnick (@oshadmi)
-- **PR #12716** (closed): Allow approved recovery from an externally moved rust-port PR head (@gdesmott)
-- **PR #12713** (2026-12-02): CI: remove the pull-request Link Check job (@dor-forer)
+- **PR #12784** (2026-12-03): Answer the Redis Flex native backup capture events (@JoanFM)
+- **PR #12783** (2026-12-03): [MOD-21908] Fix removal of case-distinct aliases (@GuyAv46)
+- **PR #12780** (closed): [MOD-21902] review-tier: floor a change inside an RDB save or load function at T3 (@eyalrund)
+- **PR #12773** (2026-12-03): [MOD-21902] review-tier: stop asking for the before-merge checklist in the tier comment (@eyalrund)
+- **PR #12772** (closed): [MOD-17183] Reject disk FLAT vector searches in MULTI/EXEC and Lua (@dor-forer)
+- **PR #12770** (closed): [MOD-17183] Cap disk FLAT batch requests at 131072 (@dor-forer)
 
 ---
 
@@ -2192,53 +3127,41 @@ Amp-Thread-ID: T-01a236b9-5c12-770c-8fda-229193c151f4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-16587] Add GEO fields to the MS MARCO dataset generator
+## X. [MOD-20694][MOD-12881] Stop the coordinator on memory pressure
 
 **RULE**:
-When implementing operations in `tests/benchmarks/scripts/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/coord/dist_aggregate.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9080214`: [MOD-16587] Add GEO fields to the MS MARCO dataset generator. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e5f5e44e`: [MOD-20694][MOD-12881] Stop the coordinator on memory pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/benchmarks/scripts/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/coord/dist_aggregate.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# 2. Generate dataset (50% sample → 5,978,761 docs). --doc-limit is required:
-#    the default of 5,000,000 stops short of the full sample.
-  --doc-limit 6000000 \
-# Or skip the download and extraction: stream the tar (`--tar-path -`), so
-# only the output needs disk space (~60 GB per format)
-curl -s https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_doc.tar \
-  | python3 generate_msmarco_dataset.py \
-      --tar-path - \
-      --sample-pct 50 \
-      --doc-limit 6000000 \
-      --dataset-name 6M-msmarco-documents \
-      --output-dir ./output
+    .memoryCheckpoint = true,
+  // Check if the request timed out or was stopped before starting the iterator
+  if (QueryRequestLimits_IsMemoryStopped(&nc->areq->base.limits) ||
+      QueryRequestLimits_IsBlockedClientTimedOut(&nc->areq->base.limits)) {
+    // The plan may never read the iterator (LIMIT 0 0), so publish its memory stop here.
+    RPNet_MemoryShouldStop(nc);
+    // Such a plan ends EOF, which ApplyOomStop leaves as is, so a requested OOM stop puts its
+    // warning on the reply here. Under ON_OOM FAIL the buffering pipeline sees the stop and fails.
+    if (QueryRequestLimits_IsMemoryStopped(&r->base.limits) &&
+        r->base.reqConfig.oomPolicy != OomPolicy_Fail) {
+      QueryError_SetQueryOOMWarning(qctx->err);
+    }
 
-  g_uniform GEO
-  g_cluster GEO
-> **Note**: the same holds for the GEO fields (`generate_geo_fields_for_doc`)
-> and the `QUERY_geo*.csv` workloads. Each run also writes
-> `<dataset-name>.query_match_counts.md`: every GEO query's match count over
-> all docs and over one benchmark load, checked against its group's size band.
-
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-  g_uniform GEO g_cluster GEO
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC \
-  g_uniform GEO g_cluster GEO
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# 2. Generate dataset (50% sample → ~6M docs)
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
-  n_uniform NUMERIC n_uniform_small NUMERIC n_cat NUMERIC doc_len NUMERIC
+  // Check if the request timed out before starting the iterator
+  if (QueryRequestLimits_IsBlockedClientTimedOut(&nc->areq->base.limits)) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9080214` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e5f5e44e` are properly handled with clean fallback behavior.

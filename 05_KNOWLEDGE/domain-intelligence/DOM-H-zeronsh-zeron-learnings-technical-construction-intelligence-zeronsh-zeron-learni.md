@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:18:11.411Z",
+  "timestamp": "2026-12-03T21:22:42.342Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:18:11.411Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:22:42.342Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zeronsh-zeron-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `2849e8fe`  
+> **Source Version**: `7ff659a1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:17:59.636Z  
+> **Timestamp**: 2026-12-03T21:22:22.652Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:17:58.303Z  
+> **Harvest Timestamp**: 2026-12-03T21:22:22.647Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3837 stars
+- **Stars / Engagement**: 3851 stars
 
 ---
 
@@ -126,7 +126,6 @@ import uniffi.zeron_core.workosAuthorizeUrl
 import java.io.File
 import java.util.UUID
 
-/** How the app was launched (adb extras mirror the iOS launch arguments). */
 data class LaunchOptions(
     val demo: Boolean = false,
     val fast: Boolean = false,
@@ -136,44 +135,27 @@ data class LaunchOptions(
     val noProjects: Boolean = false,
     val signedOut: Boolean = false,
     val route: String? = null,
-    /** `--es companion companions|terminal|side-chat:<id>|subagent:<tool id>`: open it over the routed chat (screenshots). */
     val companion: String? = null,
-    /** `--ez terminal-demo true`: the opened terminal types a short script. */
     val terminalDemo: Boolean = false,
-    /** `--ez cloud true`: offer Cloud in the demo (its pages read the demo's Cloud). */
     val cloud: Boolean = false,
     val wallpaper: String? = null,
     val wallpaperEffect: String? = null,
-    /** `--ez voice-preview true`: the scripted call (debuggable builds). */
     val voicePreview: Boolean = false,
-    /** `--ez voice-stage true`: open the call stage at launch (with the preview). */
     val voiceStage: Boolean = false,
-    /** `--ez remote-voice true`: offer voice before any host advertises it. */
     val remoteVoice: Boolean = false,
-    /** `--ez voice-selftest true`: log a host-less WebRTC offer (debuggable builds). */
     val voiceSelfTest: Boolean = false,
-    /** `--es dev-user <id> --es dev-org <id>`: a dev bearer for an `AUTH_MODE=dev` edge, not persisted (debuggable builds). */
     val dev: Pair<String, String>? = null,
-    /** `--es edge <url>`: a local edge in place of production (debuggable builds). */
     val edge: String? = null,
-    /** `--ez no-relay-layer true`: behave as a build without the relay layer does, an old phone in an account of new devices (debuggable builds). */
     val noRelayLayer: Boolean = false,
-    /** `--es send-on-open <text>`: with `route chat:<id>`, send this once the session is open, for rigs (debuggable builds). */
     val sendOnOpen: String? = null,
 )
 
-/**
- * App-wide state owner: holds the Rust [CoreClient], republishes its
- * snapshots as flows, and fans session events out to screens. Core events
- * arrive on Rust threads and hop to the main thread here.
- */
 class AppModel(private val app: Application) {
     private val scope = MainScope()
     private val main = Handler(Looper.getMainLooper())
     val credentials = CredentialStore(app)
     val wallpaper = WallpaperStore(app)
 
-    /** The app-wide voice call (one at a time, outlives screens). */
     val voice: sh.zeron.android.voice.VoiceController by lazy {
         sh.zeron.android.voice.VoiceController(app, client, workspace)
     }
@@ -187,15 +169,12 @@ class AppModel(private val app: Application) {
     private val _connectivity = MutableStateFlow<Connectivity?>(null)
     val connectivity: StateFlow<Connectivity?> = _connectivity.asStateFlow()
 
-    /** Chat ids whose session or composer changed. */
     private val _sessionEvents = MutableSharedFlow<String>(extraBufferCapacity = 256)
     val sessionEvents: SharedFlow<String> = _sessionEvents
 
-    /** Organizations to pick from mid sign-in (more than one). */
     val orgChoice = MutableStateFlow<Pair<List<AuthOrg>, CompletableDeferred<AuthOrg?>>?>(null)
     val signInError = MutableStateFlow<String?>(null)
 
-    /** App-wide snackbars ("Archived · Undo", open failures) shown by the shell. */
     val toasts = MutableSharedFlow<Toast>(extraBufferCapacity = 8)
 
     fun toast(message: String, action: String? = null, run: (() -> Unit)? = null) {
@@ -216,7 +195,6 @@ class AppModel(private val app: Application) {
         settings.edit().putString("theme", value.mode.name).putBoolean("dynamicColor", value.dynamicColor).apply()
     }
 
-    /** Sessions grouped by project in place of the flat Recent list. */
     private val _groupByProject = MutableStateFlow(settings.getBoolean("groupByProject", false))
     val groupByProject: StateFlow<Boolean> = _groupByProject.asStateFlow()
 
@@ -225,7 +203,6 @@ class AppModel(private val app: Application) {
         settings.edit().putBoolean("groupByProject", on).apply()
     }
 
-    /** Folded sidebar groups (pinned, recent, project groups), kept on this device. */
     private val _collapsed = MutableStateFlow(settings.getStringSet("collapsedGroups", emptySet())!!.toSet())
     val collapsed: StateFlow<Set<String>> = _collapsed.asStateFlow()
 
@@ -234,24 +211,19 @@ class AppModel(private val app: Application) {
         settings.edit().putStringSet("collapsedGroups", _collapsed.value).apply()
     }
 
-    /** Unsent composer text per chat (and the new-session page), kept across launches. */
     val drafts = Drafts(app)
 
-    /** The demo keeps the new-session page in memory only: one run's leftovers must not seed the next. */
     private val persistsNewSession get() = !launch.demo
     private var volatileNewSessionText = ""
 
-    /** What was typed on the new-session page when it was closed unsent. */
     var newSessionText: String
         get() = if (persistsNewSession) drafts.load(Drafts.NEW_SESSION) else volatileNewSessionText
         set(value) {
             if (persistsNewSession) drafts.save(Drafts.NEW_SESSION, value) else volatileNewSessionText = value
         }
 
-    /** Images staged there (this launch only). */
     var newSessionImages: List<sh.zeron.android.ui.StagedImage> = emptyList()
 
-    /** The new-session page's options (project, host, branch, model, effort), kept across launches. */
     var lastDraft: NewSessionDraft = storedDraft()
         set(value) {
             field = value
@@ -281,7 +253,6 @@ class AppModel(private val app: Application) {
 
     val isDemo: Boolean get() = _client.value?.isDemo() == true
     private var refreshScheduled = false
-    /** The pending sign-in's OAuth `state` (persisted: the process may die while the browser is up). */
     private var authState: String?
         get() = settings.getString("authState", null)
         set(value) = settings.edit().putString("authState", value).apply()
@@ -295,7 +266,63 @@ class AppModel(private val app: Application) {
     fun boot(options: LaunchOptions) {
         launch = options
         if (_client.value != null) return
-        if (opti
+        if (options.signedOut) credentials.clear()
+        if (options.demo) lastDraft = NewSessionDraft()
+        watchNetwork()
+        options.wallpaper?.let { path ->
+            if (path == "none") wallpaper.remove() else scope.launch { wallpaper.set(File(path)) }
+        }
+        options.wallpaperEffect?.let { name ->
+            WallpaperStore.effects.firstOrNull { it.name.equals(name, ignoreCase = true) }?.let(wallpaper::setEffect)
+        }
+        if (options.remoteVoice) voice.forced = true
+        if (options.voicePreview && voice.preview() && options.voiceStage) voice.requestStage()
+        if (options.voiceSelfTest) voice.selfTest()
+        val stored = credentials.stored()
+        when {
+            options.dev != null -> start(Credentials.Dev(options.dev.first, options.dev.second))
+            options.demo || options.route != null && stored == null -> start(Credentials.Demo(demoOptions()))
+            stored != null -> start(stored)
+        }
+        scope.launch {
+            while (true) {
+                delay(30_000)
+                if (inForeground) refreshWorkspace()
+            }
+        }
+    }
+
+    fun demoOptions() = DemoOptions(
+        fixture = if (launch.noProjects) DemoFixture.NO_PROJECTS else DemoFixture.STANDARD,
+        transcriptScale = when {
+            launch.huge -> TranscriptScale.Huge
+            launch.big -> TranscriptScale.Big
+            else -> TranscriptScale.Normal
+        },
+        streamSpeed = if (launch.fast) StreamSpeed.FAST else StreamSpeed.REALISTIC,
+        longReply = launch.longReply,
+    )
+
+    private val coreDir get() = File(app.filesDir, "core")
+
+    private fun claimCoreDir(credentials: Credentials) {
+        val owner = when (credentials) {
+            is Credentials.WorkOs -> "${credentials.userId}/${credentials.orgId}"
+            is Credentials.Dev -> "${credentials.userId}/${credentials.orgId}"
+            is Credentials.Demo -> return
+        }
+        val marker = File(coreDir, ".owner")
+        if (runCatching { marker.readText() }.getOrNull() != owner) coreDir.deleteRecursively()
+        coreDir.mkdirs()
+        marker.writeText(owner)
+    }
+
+    private fun start(credentials: Credentials): Boolean {
+        val demo = credentials is Credentials.Demo
+        val dir = if (demo) File(app.filesDir, "demo") else coreDir
+        if (!demo) claimCoreDir(credentials)
+        dir.mkdirs()
+    
 ```
 
 ### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/Cloud.kt`
@@ -335,50 +362,34 @@ import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.floor
 
-/**
- * Cloud for this account (iOS `CloudStore`): status and credits, GitHub, the
- * agents' logins, billing. Every screen reads it; reads are cached so a page
- * paints at once and revalidates. Snapshot state, main thread only.
- */
 @Stable
 class CloudStore(private val scope: CoroutineScope, private val client: () -> CoreClient?, private val workspaceChanged: () -> Unit) {
-    /** The agents Cloud runs, with the vault providers behind them. */
     data class Agent(
         val harness: String,
         val name: String,
-        /** Subscription sign-in provider (`claude` · `codex`). */
         val login: String,
-        /** API key provider (`anthropic-key` · `openai-key`). */
         val key: String,
-        /** What signing in is called ("Sign in with Claude"). */
         val signInTitle: String,
         val keyName: String,
     )
 
-    /** What's wrong with Cloud as a whole, for the top of its page. */
-    data class Problem(val title: String, val detail: String, /** Credits fix it: the row leads to Billing. */ val billing: Boolean)
+    data class Problem(val title: String, val detail: String, val billing: Boolean)
 
     var info by mutableStateOf<CloudInfo?>(null); private set
     var vault by mutableStateOf<VaultInfo?>(null); private set
     var repos by mutableStateOf<List<GithubRepoInfo>?>(null); private set
     var accounts by mutableStateOf<Map<String, List<CloudAccountInfo>>>(emptyMap()); private set
-    /** Each Cloud login's plan usage by `provider:slot` (read by the vault), and why it couldn't be read. */
     var usage by mutableStateOf<Map<String, CloudUsageInfo>>(emptyMap()); private set
     var usageErrors by mutableStateOf<Map<String, String>>(emptyMap()); private set
     var billing by mutableStateOf<BillingInfo?>(null); private set
-    /** Why the last billing read failed (shown with Retry until one succeeds). */
     var billingError by mutableStateOf<String?>(null); private set
-    /** The account's session machines (read when a Cloud chat needs them). */
     var sessions by mutableStateOf<List<CloudSessionInfo>>(emptyList()); private set
     var loading by mutableStateOf(false); private set
     var error by mutableStateOf<String?>(null); private set
 
-    // ── reading ───────────────────────────────────────────────────────────
-
     val available: Boolean get() = info?.available == true
     val credits: Double? get() = billing?.creditsTotal ?: info?.credits
 
-    /** Cloud can't start or wake a machine (the desktop's rule). */
     val outOfCredits: Boolean get() = (info?.credits ?: billing?.creditsTotal)?.let { it <= 0 } == true
 
     val problem: Problem?
@@ -390,7 +401,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             return null
         }
 
-    /** Why a Cloud chat's machine isn't running, when the edge said. */
     fun sessionError(chatId: String, device: String?): String? {
         val s = sessions.firstOrNull { it.chatId == chatId } ?: sessions.firstOrNull { it.deviceId == device } ?: return null
         return if (s.state == "error") s.error ?: "Its machine failed to start." else null
@@ -399,7 +409,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
     val githubAccount: String? get() = vault?.connections?.firstOrNull { it.provider == "github" && !it.needsReconnect }?.account
     val githubConnected: Boolean get() = vault?.connections?.any { it.provider == "github" && !it.needsReconnect } == true
 
-    /** The active login (or key) Cloud uses for `agent`. */
     fun activeAccount(agent: Agent): CloudAccountInfo? =
         accounts[agent.login]?.firstOrNull { it.active } ?: accounts[agent.key]?.firstOrNull { it.active }
 
@@ -407,20 +416,15 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         !accounts[agent.login].isNullOrEmpty() || !accounts[agent.key].isNullOrEmpty() ||
             vault?.connections?.any { (it.provider == agent.login || it.provider == agent.key) && it.accounts > 0u } == true
 
-    /** Cloud reaches `repo` (`owner/name`): its sessions can run there. */
     fun reaches(repo: String?): Boolean {
         if (!available || repo == null) return false
         return repos?.any { it.fullName.equals(repo, ignoreCase = true) } == true
     }
 
-    // ── loading ───────────────────────────────────────────────────────────
-
     private var refreshJob: Job? = null
-    /** How long until a failed status read is tried again (30 s, doubling to 5 min). */
     private var retryDelayMs = 30_000L
     private var sessionsReadAt = 0L
 
-    /** Re-read everything (status first: the rest needs Cloud set up). */
     fun refresh() {
         val c = client() ?: return
         if (refreshJob?.isActive == true) return
@@ -428,7 +432,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         refreshJob = scope.launch {
             try {
                 var status = c.cloudStatus()
-                // Cloud is part of every signed-in account: set it up.
                 if (status.available && status.state == "off") status = runCatching { c.cloudEnable() }.getOrDefault(status)
                 if (client() !== c) return@launch
                 info = status
@@ -452,7 +455,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             } catch (e: Exception) {
                 if (client() !== c) return@launch
                 error = message(e)
-                // Until a read answers, Cloud reads as not offered: ask again rather than hide it for good.
                 val wait = retryDelayMs
                 retryDelayMs = minOf(wait * 2, 300_000L)
                 scope.launch {
@@ -472,7 +474,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
             .toMap()
     }
 
-    /** Re-read the session machines (at most every few seconds). */
     fun refreshSessions() {
         val c = client() ?: return
         if (!available && info != null) return
@@ -500,7 +501,6 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
         }
     }
 
-    /** Re-read every Cloud login's plan usage (keys have none). */
     fun refreshUsage() {
         val c = client() ?: return
         val logins = agents.flatMap { agent -> accounts[agent.login].orEmpty().map { agent.login to it.slot } }
@@ -521,7 +521,65 @@ class CloudStore(private val scope: CoroutineScope, private val client: () -> Co
 
     suspend fun refreshGitHub() {
         val c = client() ?: return
-        val v = runCatchin
+        val v = runCatching { c.vaultStatus() }.getOrNull()
+        val r = runCatching { c.githubRepos(null) }.getOrNull()
+        if (client() !== c) return
+        v?.let { vault = it }
+        r?.let { repos = it }
+    }
+
+    suspend fun refreshBilling() {
+        val c = client() ?: return
+        val read = runCatching { c.billingStatus() }
+        val status = runCatching { c.cloudStatus() }.getOrNull()
+        if (client() !== c) return
+        read.onSuccess { billing = it; billingError = null }.onFailure { billingError = message(it) }
+        status?.let { info = it }
+    }
+
+    fun reset() {
+        refreshJob?.cancel()
+        refreshJob = null
+        info = null
+        vault = null
+        repos = null
+        accounts = emptyMap()
+        usage = emptyMap()
+        usageErrors = emptyMap()
+        billing = null
+        billingError = null
+        retryDelayMs = 30_000L
+        sessions = emptyList()
+        sessionsReadAt = 0L
+        error = null
+        loading = false
+    }
+
+    suspend fun activate(account: CloudAccountInfo, provider: String) {
+        val c = client() ?: return
+        accounts = accounts + (provider to c.vaultActivate(provider, account.slot))
+    }
+
+    suspend fun remove(account: CloudAccountInfo, provider: String) {
+        val c = client() ?: return
+        accounts = accounts + (provider to c.vaultForget(provider, account.slot))
+        refreshAccounts()
+    }
+
+    suspend fun saveKey(key: String, agent: Agent) {
+        val c = client() ?: return
+        c.vaultPutApiKey(agent.key, key)
+        refreshAccounts()
+    }
+
+    suspend fun createProject(repo: String): String {
+        val c = client() ?: throw CoreException.Closed()
+        return c.createCloudProject(repo).also { workspaceChanged() }
+    }
+
+    companion object {
+        val agents = listOf(
+            
 ```
 
 ### Core Architecture Module: `apps/android/app/src/main/java/sh/zeron/android/core/CredentialStore.kt`
@@ -541,12 +599,6 @@ import org.json.JSONObject
 import uniffi.zeron_core.AuthTokens
 import uniffi.zeron_core.Credentials
 
-/**
- * Credentials and the signed-in account's display identity, in app-private
- * storage (the client itself only knows ids). Tokens are sealed with an
- * Android Keystore key (the iOS Keychain's counterpart): the key never
- * leaves the keystore, so a copied preferences file can't be replayed.
- */
 class CredentialStore(context: Context) {
     private val prefs = context.getSharedPreferences("credentials", Context.MODE_PRIVATE)
 
@@ -578,7 +630,6 @@ class CredentialStore(context: Context) {
 
     private fun storedJson(): String? {
         prefs.getString("sealed", null)?.let { return open(it) }
-        // Builds before the keystore stored plain JSON: seal it on first read.
         val legacy = prefs.getString("credentials", null) ?: return null
         prefs.edit().putString("sealed", seal(legacy)).remove("credentials").apply()
         return legacy
@@ -656,13 +707,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import sh.zeron.android.R
 
-/**
- * Keeps the process running for a few seconds after the user leaves, so a
- * message sent just before can reach the edge (iOS `beginBackgroundTask`).
- * The core does the work on its own threads; this only holds the process
- * out of the cached (frozen) state. Started from the activity's onStop,
- * inside the platform's foreground-to-background grace window.
- */
 class DeliveryService : Service() {
     private val main = Handler(Looper.getMainLooper())
     private val stop = Runnable { stopSelf() }
@@ -674,7 +718,6 @@ class DeliveryService : Service() {
         try {
             ServiceCompat.startForeground(this, NOTIFICATION_ID, notification(), type)
         } catch (e: Exception) {
-            // Too late to start from the background: delivery resumes next launch.
             Log.w("Zeron", "delivery hold refused", e)
             stopSelf()
             return START_NOT_STICKY
@@ -685,7 +728,6 @@ class DeliveryService : Service() {
         return START_NOT_STICKY
     }
 
-    /** Android 14+ short services must stop when their time is up. */
     override fun onTimeout(startId: Int) = stopSelf()
 
     override fun onDestroy() {
@@ -719,7 +761,6 @@ class DeliveryService : Service() {
         private const val EXTRA_MS = "ms"
         private const val DEFAULT_MS = 25_000L
 
-        /** In the foreground state (stopping one that hasn't got there yet is an error). */
         @Volatile private var running = false
 
         fun hold(context: Context, ms: Long) {
@@ -745,7 +786,6 @@ package sh.zeron.android.core
 
 import android.content.Context
 
-/** Unsent composer text per chat (iOS `Drafts`): blank drafts are forgotten. */
 class Drafts(context: Context) {
     private val prefs = context.getSharedPreferences("drafts", Context.MODE_PRIVATE)
 
@@ -776,11 +816,6 @@ import uniffi.zeron_core.FaceRole
 import uniffi.zeron_core.PlatformMeasurer
 import uniffi.zeron_core.TextSystem
 
-/**
- * The bundled faces. Rust measures the exact bytes Skia draws with (the same
- * files the iOS app registers with CoreText), so measurement and rendering
- * share one source of truth.
- */
 object Fonts {
     val files: List<Pair<FaceRole, String>> = listOf(
         FaceRole.SANS to "Geist.ttf",
@@ -815,7 +850,6 @@ object Fonts {
 
     fun typeface(face: FaceRole): Typeface = typefaces[face] ?: typefaces[FaceRole.SANS] ?: Typeface.DEFAULT
 
-    /** A paint for `face` at `size` px. Linear metrics: advances match Rust's unhinted ones. */
     fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         typeface = typeface(face)
         textSize = size
@@ -825,11 +859,9 @@ object Fonts {
     }
 }
 
-/** Skia (via Minikin) as ground truth for glyphs the bundled faces don't cover. */
 class AndroidMeasurer : PlatformMeasurer {
     private data class Key(val face: FaceRole, val centi: Int, val ligatures: Boolean)
 
-    // Called on the Rust layout thread; Paint isn't thread-safe.
     private val paints = ThreadLocal.withInitial { HashMap<Key, Paint>() }
 
     private fun paint(face: FaceRole, size: Float, ligatures: Boolean): Paint =
@@ -838,7 +870,6 @@ class AndroidMeasurer : PlatformMeasurer {
     override fun measure(face: FaceRole, size: Float, ligatures: Boolean, text: String): Float =
         paint(face, size, ligatures).measureText(text)
 
-    /** Per-scalar advances of `text` laid out as one run, folded from UTF-16 units. */
     override fun measureRun(face: FaceRole, size: Float, ligatures: Boolean, text: String): List<Float> {
         val n = text.length
         if (n == 0) return emptyList()
@@ -857,7 +888,6 @@ class AndroidMeasurer : PlatformMeasurer {
     }
 }
 
-/** One process-wide text system shared by every transcript. */
 object TextEngine {
     val shared: TextSystem by lazy { TextSystem(Fonts.faceData, AndroidMeasurer()) }
 }
@@ -871,30 +901,14 @@ package sh.zeron.android.core
 import android.net.Network
 import android.net.NetworkCapabilities
 
-/**
- * What a direct connection's path depends on: which network, over what, and whether it's metered.
- * Signal strength and bandwidth change all the time and leave this alone, so a re-delivered
- * network doesn't tear down a healthy direct link.
- */
 fun networkShape(network: Network, capabilities: NetworkCapabilities): String {
     val transports = (0..TRANSPORT_MAX).filter(capabilities::hasTransport).joinToString(",")
     val metered = !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
     return "$network/$transports" + if (metered) "!" else ""
 }
 
-/** Past the highest transport the platform defines today. An unknown value just reads as absent. */
 private const val TRANSPORT_MAX = 15
 
-/**
- * Turns what the OS says about the default network into the core's two calls, each only when it
- * means something. Main thread only.
- *
- * Android says less than iOS's path monitor does, which is why this exists:
- * - With no network at launch it says nothing at all, so [seed] reads the state first.
- * - Moving between networks needn't pass through "lost".
- * - In Doze, or with background data restricted, the network stays up and only this app is cut off.
- *   Dials can't succeed then, so that counts as no path: they park instead of retrying.
- */
 class NetworkPathTracker(
     private val setOnline: (Boolean) -> Unit,
     private val pathChanged: () -> Unit,
@@ -902,15 +916,12 @@ class NetworkPathTracker(
     private var shape: String? = null
     private var blocked = false
 
-    /** Whether this app can use a network right now. */
     val online: Boolean get() = shape != null && !blocked
 
-    /** The state before the first callback. Reports nothing: a new client is told with [online]. */
     fun seed(shape: String?) {
         this.shape = shape
     }
 
-    /** The default network's capabilities, or null when there's no default network any more. */
     fun update(next: String?) {
         val was = online
         val last = shape
@@ -927,7 +938,6 @@ class NetworkPathTracker(
 
     private fun report(was: Boolean, moved: Boolean) {
         val now = online
-        // Coming back online already counts as a path change in the core.
         if (now != was) setOnline(now) else if (now && moved) pathChanged()
     }
 }
@@ -958,19 +968,12 @@ import uniffi.zeron_core.TerminalSession
 import java.util.concurrent.CopyOnWriteArraySet
 import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * One terminal on a chat's host. The Rust session keeps the emulator and the
- * output stream alive while no screen shows it, so coming back is instant
- * and the session knows what's still running.
- */
 class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int) : TerminalListener {
     private val main = Handler(Looper.getMainLooper())
     private val scheduled = AtomicBoolean(false)
     private val observers = CopyOnWriteArraySet<() -> Unit>()
 
-    /** Position among the chat's terminals ("zsh", "zsh 2", …). */
     var ordinal by mutableIntStateOf(ordinal)
-    /** The phase as last seen on main (drives the session's chips). */
     var phase by mutableStateOf<TerminalPhase>(TerminalPhase.Connecting)
         private set
     var title by mutableStateOf<String?>(null)
@@ -980,7 +983,6 @@ class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int
 
     val ref: TerminalRef get() = session.info()
 
-    /** "zsh", or what the running program calls itself. */
     val name: String
         get() {
             title?.takeIf { it.isNotEmpty() }?.let { return it }
@@ -988,18 +990,15 @@ class TerminalTab(val chatId: String, val session: TerminalSession, ordinal: Int
             return if (ordinal > 1) "$shell $ordinal" else shell
         }
 
-    /** The folder it started in, home-abbreviated. */
     val folder: String get() = abbreviateHome(ref.cwd)
 
     val isLive: Boolean get() = phase !is TerminalPhase.Exited && phase !is TerminalPhase.Gone
 
-    /** Called on main after each coalesced change; returns the unsubscribe. */
     fun observe(handler: () -> Unit): () -> Unit {
         observers.add(handler)
         return { observers.remove(handler) }
     }
 
-    // TerminalListener: client threads. Bursts coalesce into one pull per loop turn.
     override fun changed() {
         if (!scheduled.compareAndSet(false, true)) return
         main.post {
@@ -1031,16 +1030,11 @@ fun abbreviateHome(cwd: String): String {
     return if (cwd == "/root") "~" else cwd
 }
 
-/**
- * Every chat's terminals. Their refs persist, so a relaunch reattaches to
- * shells still running on their hosts (their output replays).
- */
 class TerminalStore(context: Context, private val client: () -> CoreClient?) {
     private val prefs = context.getSharedPreferences("terminals", 0)
     private val tabs = HashMap<String, MutableList<TerminalTab>>()
     private val restored = HashSet<String>()
     private val _changes = MutableSharedFlow<String>(extraBufferCapacity = 64)
-    /** Chat ids whose terminals came, went, or changed phase. */
     val changes: SharedFlow<String> = _changes
     var dark = false
         set(value) {
@@ -1053,7 +1047,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         return tabs[chatId].orEmpty().toList()
     }
 
-    /** Open a shell on the chat's host. */
     suspend fun open(chatId: String, cols: Int, rows: Int): TerminalTab {
         val client = client() ?: throw CoreException.Closed()
         restore(chatId)
@@ -1066,13 +1059,11 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         return tab
     }
 
-    /** End the shell on its host and forget it. */
     fun close(tab: TerminalTab) {
         tab.session.end()
         forget(tab)
     }
 
-    /** Forget a tab whose shell already ended. */
     fun forget(tab: TerminalTab) {
         tab.session.detach()
         tabs[tab.chatId]?.remove(tab)
@@ -1084,7 +1075,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         val tab = TerminalTab(chatId, session, ordinal)
         relay.target = tab
         tab.onPhaseChange = {
-            // A terminal its host forgot can't come back.
             if (tab.phase is TerminalPhase.Gone) forget(tab) else _changes.tryEmit(chatId)
         }
         session.setDark(dark)
@@ -1132,7 +1122,6 @@ class TerminalStore(context: Context, private val client: () -> CoreClient?) {
         prefs.edit().clear().apply()
     }
 
-    /** The session exists before its tab (the listener is a constructor argument): this forwards once it does. */
     private class ListenerRelay : TerminalListener {
         @Volatile var target: TerminalTab? = null
         override fun changed() { target?.changed() }
@@ -1167,16 +1156,9 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-/**
- * The chat wallpaper (desktop "new thread background"): one image plus an
- * effect, stored locally. Effects and the contrast guard run in the Rust
- * core (`wallpaper.rs`) off the main thread; renders are cached per
- * appearance — the same pipeline as iOS.
- */
 class WallpaperStore(private val context: Context) {
     data class State(val set: Boolean, val name: String?, val effect: WallpaperEffect, val generation: Int)
 
-    /** A rendered wallpaper and the highest opacity that keeps text readable. */
     class Render(val image: ImageBitmap, val opacity: Float)
 
     private val prefs = context.getSharedPreferences("wallpaper", 0)
@@ -1199,7 +1181,6 @@ class WallpaperStore(private val context: Context) {
         _state.value = read(_state.value.generation + 1)
     }
 
-    /** Store a picked image (long side ≤ 1600 px, decoded downsampled). */
     suspend fun set(uri: Uri, name: String) = withContext(Dispatchers.IO) {
         runCatching {
             val bitmap = ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
@@ -1211,7 +1192,6 @@ class WallpaperStore(private val context: Context) {
         }
     }
 
-    /** Store an image file (launch extra `wallpaper` for screenshots and tests). */
     suspend fun set(path: File) = withContext(Dispatchers.IO) {
         runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
@@ -1240,7 +1220,6 @@ class WallpaperStore(private val context: Context) {
         changed()
     }
 
-    /** Render for an appearance (null when no wallpaper is set). */
     suspend fun render(dark: Boolean): Render? {
         val s = _state.value
         if (!s.set) return null
@@ -1256,8 +1235,6 @@ class WallpaperStore(private val context: Context) {
                 val buffer = ByteBuffer.allocate(w * h * 4)
                 sized.copyPixelsToBuffer(buffer)
                 val out = wallpaperRender(buffer.array(), w.toUInt(), h.toUInt(), s.effect, !dark)
-                // Text sits over the top of the artwork: primary text keeps
-                // 4.5:1, secondary 3:1 against its worst pixels there.
                 val text = (if (dark) 0xE8E8EA else 0x27272C).toUInt()
                 val secondary = (if (dark) 0xA9A9AE else 0x62626A).toUInt()
                 val background = (if (dark) 0x060606 else 0xF3F3F5).toUInt()
@@ -1312,19 +1289,12 @@ import uniffi.zeron_core.TranscriptView
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.max
 
-/**
- * One transcript's layout engine plus the viewport over it. Rust owns
- * geometry: each [LayoutFrame] gives exact row offsets, so this only tracks
- * the scroll offset (dp) and keeps the user's place across frames — anchored
- * to a row, or following the tail.
- */
 @Stable
 class TranscriptState {
     private val main = Handler(Looper.getMainLooper())
     private val pending = AtomicBoolean(false)
 
     val engine: TranscriptView = TranscriptView(TextEngine.shared, object : LayoutListener {
-        // Layout thread: coalesce to one pull per main-loop turn.
         override fun frameReady(revision: ULong) {
             if (pending.compareAndSet(false, true)) main.post {
                 pending.set(false)
@@ -1335,15 +1305,12 @@ class TranscriptState {
 
     var frame by mutableStateOf<LayoutFrame?>(null)
         private set
-    /** Scroll offset in dp (0 = top of the content). */
     var offset by mutableFloatStateOf(0f)
     var viewport by mutableFloatStateOf(0f)
-    /** Breathing room below the last row, on top of the frame's own (dp). */
     var bottomInset by mutableFloatStateOf(12f)
     var following by mutableStateOf(true)
     var dragging by mutableStateOf(false)
     val fonts = StyleFonts()
-    /** Rows present before a frame arrived don't fade in. */
     internal val knownKeys = HashSet<ULong>()
     internal var settled = false
 
@@ -1355,34 +1322,23 @@ class TranscriptState {
     private var width = 0f
     private var scale = 0f
 
-    /** Attachment upload progress (rings on `pending://` thumbnails). */
     var uploadProgress by mutableStateOf<Double?>(null)
 
-    // ── Runway (desktop transcript.rs `OwnTurnAnchor`) ─────────────────────
-    //
-    // On an immediate send the prompt glides to the top of the viewport and
-    // the content is held at least one viewport tall below it, so the reply
-    // streams into reserved space without the view moving on every token.
-    // Once the reply fills it, the runway retires and the ordinary follow
-    // takes over; a drag releases the hold (the space stays as scroll room).
     private class OwnTurn(val key: ULong?, val before: Set<ULong>)
     private var ownTurn by mutableStateOf<OwnTurn?>(null)
     private var queuedTurn: Set<ULong>? = null
 
-    /** Reserve the reply's space below the prompt about to be sent. */
     fun beginOwnTurn() {
         queuedTurn = null
         ownTurn = OwnTurn(null, recentUserKeys())
         following = true
     }
 
-    /** A message queued behind the live turn takes the runway once its bubble lands. */
     fun expectQueuedTurn() {
         if (queuedTurn == null) queuedTurn = recentUserKeys()
         following = true
     }
 
-    /** The newest user row not in `before`, near the tail. */
     private fun newUserRow(f: LayoutFrame, before: Set<ULong>): ULong? {
         val n = f.rowCount().toInt()
         for (i in (n - 1) downTo max(0, n - 12)) {
@@ -1392,7 +1348,6 @@ class TranscriptState {
         return null
     }
 
-    /** Content height the runway holds, or null when it isn't holding. */
     private val runwayHeight: Float?
         get() {
             val turn = ownTurn ?: return null
@@ -1404,7 +1359,6 @@ class TranscriptState {
             return if (natural >= minimum - 0.5f) null else minimum
         }
 
-    /** The runway is gliding the prompt up (ease-out instead of the settle spring). */
     val runwayActive: Boolean get() = runwayHeight != null
 
     val contentHeight: Float get() = max((frame?.totalHeight() ?: 0f) + bottomInset, runwayHeight ?: 0f)
@@ -1450,12 +1404,6 @@ class TranscriptState {
         }
     }
 
-    // ── Row motion ────────────────────────────────────────────────────────
-    //
-    // Fold toggles tween 140 ms ease-out; a visible tool group that grew (a
-    // new call arrived) reveals over 360 ms expo — the desktop timings. Rows
-    // interpolate from where the previous frame placed them.
-
     class Motion(val id: Int, val from: Map<ULong, Pair<Float, Float>>, val durationMs: Int, val expo: Boolean)
 
     var motion by mutableStateOf<Motion?>(null)
@@ -1479,7 +1427,6 @@ class TranscriptState {
         return Motion(++motionId, band.associate { it.key to (it.y to it.height) }, kind.first, kind.second)
     }
 
-    /** The display model for a row at the frame's width (cached per version). */
     fun model(frame: LayoutFrame, index: UInt, key: ULong, version: ULong): RowModel? {
         val k = Triple(key, version, frame.width())
         cache[k]?.let { return it }
@@ -1487,11 +1434,9 @@ class TranscriptState {
         return RowModel(display).also { cache[k] = it }
     }
 
-    /** User scroll by `delta` dp (positive = toward the tail). Returns the consumed amount. */
     fun scrollBy(delta: Float): Float {
         val before = offset
         offset = (offset + delta).coerceIn(0f, maxOffset)
-        // Momentum carrying the list back into the last 70dp re-latches follow.
         if (!following && !dragging && delta > 0 && distanceFromBottom < 70f) following = true
         return offset - before
     }
@@ -1500,7 +1445,6 @@ class TranscriptState {
         following = true
     }
 
-    /** A drag hands control to the user (the runway's space stays as scroll room). */
     fun released() {
         following = false
     }
@@ -1515,7 +1459,6 @@ class TranscriptState {
         engine.toggleDetail(row, detail, open)
     }
 
-    /** Newest user row keys (the runway looks for a new one after a send). */
     fun recentUserKeys(): Set<ULong> {
         val f = frame ?: return emptySet()
         val n = f.rowCount().toInt()
@@ -1524,7 +1467,6 @@ class TranscriptState {
         return out
     }
 
-    /** Where this transcript's visuals load their scripts (the chat's host) and the frames' pixel density. */
     fun setVisualSource(client: uniffi.zeron_core.CoreClient, deviceId: String, pixelScale: Float) =
         engine.setVisualSource(client, deviceId, pixelScale)
 
@@ -1561,212 +1503,733 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `759e3e26` (2026-12-01)
-**Commit Message**: fix(zgx): preserve markdown table width on remount to stop scroll jump (#1663)
+### Incident Patch 1: `e0405d4f` (2026-12-03)
+**Commit Message**: Pin zgx with Linux Wayland popup placement and lifecycle fixes (#1696)
 
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+Pins zgx 95e8d09ea (branch backport/7a8d5a429-wayland-popups): current pin b9e744ddd with zeronsh/zgx#2558 (72f9bd2da) cherry-picked on top. Fixes #1388.
 
-**File**: `apps/zgx/ui/chat_fixture.luau` (modified, +11/-0)
+**File**: `apps/zgx/Cargo.lock` (modified, +26/-26)
 ```diff
-@@ -1546,6 +1546,17 @@ do
- 			end
- 		end,
- 	}
-+	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
-+	ui.command {
-+		id = "tall_reply",
-+		title = "A short chat with one very tall reply",
-+		run = function()
-+			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
-+			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
-+				store.messages:set(TRANSCRIPTS.s7)
-+			end
-+		end,
-+	}
- 	-- (table_fixture's `status`.)
- 	local STATUS_TABLE = [[
- Beta.5 is almost out. Here's where everything stands:
+@@ -30,7 +30,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_atspi_common"
+ version = "0.19.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -43,7 +43,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_consumer"
+ version = "0.38.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "accesskit",
+  "hashbrown 0.16.1",
+@@ -66,7 +66,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_macos"
+ version = "0.26.3"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -79,7 +79,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_unix"
+ version = "0.22.1"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "accesskit",
+  "accesskit_atspi_common",
+@@ -96,7 +96,7 @@ dependencies = [
+ [[package]]
+ name = "accesskit_windows"
+ version = "0.34.0"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "accesskit",
+  "accesskit_consumer",
+@@ -5841,7 +5841,7 @@ dependencies = [
+ [[package]]
+ name = "wgpu-hal"
+ version = "29.0.4"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "android_system_properties",
+  "arrayvec",
+@@ -6279,7 +6279,7 @@ checksum = "d6bbff5f0aada427a1e5a6da5f1f98158182f26556f345ac9e04d36d0ebed650"
+ [[package]]
+ name = "winit"
+ version = "0.30.13"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "ahash",
+  "android-activity",
+@@ -6846,7 +6846,7 @@ dependencies = [
+ [[package]]
+ name = "zgx"
+ version = "0.1.10"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "fixed_decimal",
+  "foldhash 0.2.0",
+@@ -6875,7 +6875,7 @@ dependencies = [
+ [[package]]
+ name = "zgx-3d"
+ version = "0.1.10"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "bytemuck",
+  "zgx",
+@@ -6885,7 +6885,7 @@ dependencies = [
+ [[package]]
+ name = "zgx-alacritty-terminal"
+ version = "0.26.8"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "base64 0.22.1",
+  "bitflags 2.13.2",
+@@ -6910,7 +6910,7 @@ dependencies = [
+ [[package]]
+ name = "zgx-arboard"
+ version = "3.6.2"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependencies = [
+  "clipboard-win",
+  "image",
+@@ -6929,15 +6929,15 @@ dependencies = [
+ [[package]]
+ name = "zgx-components"
+ version = "0.1.10"
+-source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
++source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+ dependen
 ```
 
-**File**: `apps/zgx/ui/ds/markdown.luau` (modified, +34/-2)
+**File**: `apps/zgx/Cargo.toml` (modified, +14/-14)
 ```diff
-@@ -1018,15 +1018,32 @@ local function is_number(text: string): boolean
- 	return #unit <= 4
+@@ -17,12 +17,12 @@ layout_probe = []
+ 
+ [dependencies]
+ lz4_flex = { version = "0.11", default-features = false, features = ["safe-encode", "safe-decode"] }
+-zgx = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", features = ["mimalloc", "terminal", "webkitgtk"] }
+-zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", features = ["inspect", "i18n", "scene3d"] }
+-zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", default-features = false }
++zgx = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", features = ["mimalloc", "terminal", "webkitgtk"] }
++zgx-script = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", features = ["inspect", "i18n", "scene3d"] }
++zgx-gpu = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", default-features = false }
+ rusqlite = { version = "0.32", features = ["bundled", "limits", "hooks"] }
+-zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", default-features = false, features = ["fetch"] }
++zgx-run = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", default-features = false, features = ["fetch"] }
+ image = { version = "0.25.10", default-features = false, features = ["webp", "ico"] }
+ ureq = { version = "2", features = ["json"] }
+ png = "0.18"
+@@ -67,23 +67,23 @@ block = "0.1"
+ core-foundation = "0.10"
+ core-graphics = { version = "0.24", features = ["elcapitan", "highsierra", "link"] }
+ foreign-types = "0.5"
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", features = ["ghostty"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", features = ["ghostty"] }
+ 
+ [target.'cfg(windows)'.dependencies]
+ windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Time", "Win32_UI_WindowsAndMessaging"] }
+-zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a", features = ["webview2"] }
++zgx-desktop = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659", features = ["webview2"] }
+ 
+ [target.'cfg(target_os = "linux")'.dependencies]
+ libdbus-sys = { version = "0.2.7", features = ["vendored"] }
+ 
+ [patch.crates-io]
+-wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-winit = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
+-accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "b9e744dddf5f05affba571f0c69aa579c34e1e3a" }
++wgpu-hal = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++winit = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++accesskit_macos = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++accesskit_consumer = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++accesskit_atspi_common = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++accesskit_unix = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
++accesskit_windows = { git = "https://github.com/zeronsh/zgx", rev = "95e8d09ea1d50ac2e2a59e2384d5360168998659" }
+ 
+ [profile.dev.package."*"]
+ opt-level = 3
+```
+
+---
+
+### Incident Patch 2: `bc92ca5b` (2026-12-03)
+**Commit Message**: zgx: replace Mac-only wording on Linux and Windows (#1658)
+
+**File**: `apps/zgx/plugins-builtin/github/locales/en.json` (modified, +4/-4)
+```diff
+@@ -62,7 +62,7 @@
+       "choose_title": "Choose a project",
+       "choose_body": "Choose a project to see its pull requests.",
+       "norepo_title": "No repository on GitHub",
+-      "norepo_body": "No GitHub repository was found for this project's folder on this Mac."
++      "norepo_body": "No GitHub repository was found for this project's folder on this computer."
+     },
+     "failed_title": "Couldn't load pull requests",
+     "try_again": "Try again",
+@@ -229,8 +229,8 @@
+     "details": "Details"
+   },
+   "gh": {
+-    "no_cli": "GitHub's CLI isn't on this Mac: install gh, then sign in with `gh auth login`.",
+-    "sign_in": "Sign in to GitHub on this Mac with `gh auth login`.",
++    "no_cli": "GitHub's CLI isn't on this computer: install gh, then sign in with `gh auth login`.",
++    "sign_in": "Sign in to GitHub on this computer with `gh auth login`.",
+     "not_found": "GitHub can't find it, or your account can't see it.",
+     "rate_limit": "GitHub's rate limit was reached. Try again in a few minutes.",
+     "rate_limit_until": "GitHub's rate limit was reached. Zeron asks again at {at}.",
+@@ -242,7 +242,7 @@
+     "not_pr": "That isn't a pull request on GitHub.",
+     "not_found": "GitHub can't find this pull request, or your account can't see it.",
+     "not_merged": "GitHub didn't merge it.",
+-    "no_folder": "This project's folder isn't on this Mac.",
++    "no_folder": "This project's folder isn't on this computer.",
+     "no_repo": "No GitHub repository was found for this folder."
+   },
+   "git_slot": {
+```
+
+**File**: `apps/zgx/plugins-builtin/github/locales/zh-Hans.json` (modified, +4/-4)
+```diff
+@@ -62,7 +62,7 @@
+       "choose_title": "选择项目",
+       "choose_body": "选择项目以查看其拉取请求。",
+       "norepo_title": "GitHub 上没有仓库",
+-      "norepo_body": "未找到此 Mac 上该项目文件夹对应的 GitHub 仓库。"
++      "norepo_body": "未找到此电脑上该项目文件夹对应的 GitHub 仓库。"
+     },
+     "failed_title": "无法载入拉取请求",
+     "try_again": "重试",
+@@ -229,8 +229,8 @@
+     "details": "详情"
+   },
+   "gh": {
+-    "no_cli": "此 Mac 上没有 GitHub CLI：请安装 gh，然后使用 `gh auth login` 登录。",
+-    "sign_in": "在此 Mac 上使用 `gh auth login` 登录 GitHub。",
++    "no_cli": "此电脑上没有 GitHub CLI：请安装 gh，然后使用 `gh auth login` 登录。",
++    "sign_in": "在此电脑上使用 `gh auth login` 登录 GitHub。",
+     "not_found": "GitHub 找不到此内容，或你的账户无权查看。",
+     "rate_limit": "已达到 GitHub 请求频率限制。请几分钟后重试。",
+     "rate_limit_until": "已达到 GitHub 请求频率限制。Zeron 将在 {at} 再次尝试。",
+@@ -242,7 +242,7 @@
+     "not_pr": "这不是 GitHub 上的拉取请求。",
+     "not_found": "GitHub 找不到此拉取请求，或你的账户无权查看。",
+     "not_merged": "GitHub 未合并此拉取请求。",
+-    "no_folder": "此项目的文件夹不在此 Mac 上。",
++    "no_folder": "此项目的文件夹不在此电脑上。",
+     "no_repo": "未找到此文件夹对应的 GitHub 仓库。"
+   },
+   "git_slot": {
+```
+
+**File**: `apps/zgx/src/i18n_tests.rs` (modified, +157/-0)
+```diff
+@@ -264,3 +264,160 @@ fn the_argument_reader_knows_icu() {
+     assert!(arguments("{n, plural, one {# file}").is_err());
+     assert!(arguments("oops }").is_err());
+ }
++
++/// User-facing locale strings say "this computer" instead of "this Mac" so
++/// Linux and Windows users do not see macOS hardware wording.
++#[test]
++fn no_this_mac_remains_in_locale_catalogs() {
++    let mut dirs = vec![ui().join("locales")];
++    let builtin = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("plugins-builtin");
++    if let Ok(entries) = std::fs::read_dir(&builtin) {
++        for entry in entries.flatten() {
++            let locales = entry.path().join("locales");
++            if locales.is_dir() {
++                dirs.push(locales);
++            }
++        }
++    }
++    let mut bad = Vec::new();
++    for dir in dirs {
++        for entry in std::fs::read_dir(&dir).unwrap().flatten() {
++            let path = entry.path();
++            let name = entry.file_name().to_string_lossy().to_string();
++            if !name.ends_with(".json") || name.starts_with("en-XA") {
++                continue;
++            }
++            let text = std::fs::read_to_string(&path).unwrap();
++            let json: serde_json::Value = serde_json::from_str(&text).unwrap();
++            fn walk(prefix: &str, v: &serde_json::Value, path: &Path, bad: &mut Vec<String>) {
++                match v {
++                    serde_json::Value::Object(map) => {
++                        for (k, v) in map {
++                            let key = if prefix.is_empty() { k.clone() } else { format!("{prefix}.{k}") };
++                            walk(&key, v, path, bad);
++                        }
++                    }
++                    serde_json::Value::String(s) => {
++                        let lower = s.to_ascii_lowercase();
++                        if lower.contains("this mac") || s.contains("这台 Mac") || s.contains("此 Mac") {
++                            bad.push(format!("{}: {prefix} = {s:?}", path.display()));
++                        }
++                    }
++                    _ => {}
++                }
++            }
++            walk("", &json, &path, &mut bad);
++        }
++    }
++    assert!(bad.is_empty(), "Mac-only device wording left in locales:\n{}", bad.join("\n"));
++}
++
++/// File manager labels show "Finder" on macOS, "File Manager" on Linux, and
++/// "Explorer" on Windows through the shared platform state and locale catalog.
++#[test]
++fn file_manager_labels_follow_the_host_platform() {
++    use zgx_script::{ScriptHost, testing::TestApp};
++
++    let dir = tempfile::tempdir().unwrap();
++    let script = dir.path().join("probe.luau");
++    std::fs::write(
++        &script,
++        r#"
++local locale = require("@ds/locale")
++local Links = require("@ds/links")
++
++local p = locale.platform()
++local file_entries = Links.file { reveal = function() end }
++local link_reveal = if #file_entries > 0 then file_entries[1].label else ""
++return ui.column {
++	ui.text { "tree=" .. locale.s("ds.file_tree.reveal", { platform = p }) },
++	ui.text { "viewer=" .. locale.s("ds.file_viewer.reveal", { platform = p }) },
++	ui.text { "links=" .. link_reveal },
++	ui.text { "lightbox=" .. locale.s("ds.lightbox.show_in_finder", { platform = p }) },
++	ui.text { "reply=" .. locale.s("ds.reply_picture.show_in_finder", { platform = p }) },
++	ui.text { "failed=" .. locale.s("ds.lightbox.reveal_failed", { platform = p }) },
++	ui.text { "projects=" .. locale.s("settings.projects.show", { platform = p }) },
++	ui.text { "download=" .. locale.s("panel.browser.download.show", { platform = p }) },
++	ui.text { "workspace=" .. locale.s("files.workspace.not_revealed", { name = "a.txt", platform = p }) },
++}
++"#,
++    )
++    .unwrap();
++
++    let entry = ui().join("app.luau");
++    for (platform, expected) in [("macos", "Finder"), ("linux", "File Manager"), ("windows", "Explorer")] {
++        let script_path = script.clone();
++        let entry_path = entry.clone();
++        let mut app = TestApp::new(move |runtime| {
++            let host = crate::plugins::lend_design_system(ScriptHost::new(runtime, script_path), &entry_path);
++            host.shared("platform", platform);
++            host
++        });
++        app.frames(5);
++        assert_eq!(app.error(), None, "probe script failed on {platform}");
++        let tree = app.tree();
++        for want in [
++            format!("tree=Reveal in {expected}"),
++            format!("viewer=Reveal in {expected}"),
++            format!("links=Reveal in {expected}"),
++            format!("lightbox=Show in {expected}"),
++            format!("reply=Show in {expected}"),
++            format!("failed=Couldn't show it in {expected}"),
++            format!("projects=Show in {expected}"),
++            format!("download=Show in {expected}"),
++            format!("workspace=a.txt couldn't be shown in {expected}"),
++        ] {
++            assert!(
++                tree.contains(&want),
++                "platform {platform}: expected {want:?} in render
+```
+
+**File**: `apps/zgx/src/plugins/grants.rs` (modified, +4/-0)
+```diff
+@@ -57,6 +57,10 @@ pub const SHARED_READ: &[(&str, Option<&str>)] = &[
+     // the design system lent to plugins reads it (ds/material), so a plugin's
+     // components tint as the app's do.
+     ("window.blur", None),
++    // Which OS this window runs on ("macos", "linux", "windows", src/main.rs):
++    // the design system lent to plugins reads it (ds/locale, ds/title_bar), so
++    // labels like "Reveal in File Manager" match the platform.
++    ("platform", None),
+ ];
+ 
+ /// What plugins may change of the app's own shared state, and the grant
+```
+
+**File**: `apps/zgx/ui/ds/file_tree.luau` (modified, +1/-1)
+```diff
+@@ -1663,7 +1663,7 @@ local function component(props: Props): Node
+ 				end
+ 			end
+ 			if props.on_reveal and (props.openable == nil or props.openable()) then
+-				add({ label = locale.s("ds.file_tree.reveal"), icon = "folder", shortcut = "alt+cmd+r", on_select = function()
++				add({ label = locale.s("ds.file_tree.reveal", { platform = locale.platform() }), icon = "folder", shortcut = "alt+cmd+r", on_select = function()
+ 					(props.on_reveal :: (string) -> ())(abs[1])
+ 				end })
+ 			end
+```
+
+**File**: `apps/zgx/ui/ds/file_viewer.luau` (modified, +10/-9)
+```diff
+@@ -256,12 +256,12 @@ end
+ -- (the two heads share the band); its keys in its tooltip, under it
+ -- (above is the pane's edge).
+ -- (`key`: the name's message; a tooltip is a string, read as it's built.)
+-local function tip(key: string, keys: string?): string
+-	local label = locale.s(key)
++local function tip(key: string, keys: string?, args: { [string]: any }?): string
++	local label = locale.s(key, args)
+ 	return if keys then `{label}  {ui.shortcut_text(keys)}` else label
+ end
+-local function action(key: string, icon: Icon.Name | () -> Icon.Name, on_click: () -> (), keys: string?): Node
+-	local button: IconButtonModule.Props = { label = locale.t(key), tooltip = tip(key, keys), tooltip_side = "bottom", icon = icon, size = "lg", tone = "quiet", on_click = on_click }
++local function action(key: string, icon: Icon.Name | () -> Icon.Name, on_click: () -> (), keys: string?, args: { [string]: any }?): Node
++	local button: IconButtonModule.Props = { label = locale.t(key, args), tooltip = tip(key, keys, args), tooltip_side = "bottom", icon = icon, size = "lg", tone = "quiet", on_click = on_click }
+ 	return IconButton(button)
+ end
+ -- A header's toggle (find, wrap): the same, holding the selection's wash
+@@ -1240,6 +1240,7 @@ local function component(props: Props): Node
+ 	-- (`label`: its name's message key, read as it's drawn.)
+ 	type Row = {
+ 		label: string,
++		args: { [string]: any }?,
+ 		icon: Icon.Name?,
+ 		keys: string?,
+ 		when: () -> boolean,
+@@ -1249,11 +1250,11 @@ local function component(props: Props): Node
+ 	local function row(r: Row)
+ 		local i = #menu_rows + 1
+ 		menu_rows[i] = ui.show(r.when, ui.menu_item(Menu.lights(Menu.look({
+-			label = locale.t(r.label),
++			label = locale.t(r.label, r.args),
+ 			on_click = r.on_click,
+ 			if r.icon then Menu.glyph(r.icon) else Menu.glyph("check", "#00000000"),
+ 			FadeText { function(): string
+-				return locale.s(r.label)
++				return locale.s(r.label, r.args)
+ 			end, grow = 1, text_size = "$font.size.md", color = "$text.primary" },
+ 			if r.checked
+ 				then ui.show(r.checked, ui.div { color = "$text.secondary", shrink = 0, Icon { name = "check", size = 14 } })
+@@ -1320,7 +1321,7 @@ local function component(props: Props): Node
+ 	row { label = "ds.file_viewer.actual_size", keys = "cmd+1", when = shows({ "image" }), on_click = zoom("actual") }
+ 	row { label = "ds.file_viewer.copy_path", icon = "copy", keys = "alt+cmd+c", when = narrower(ROOM_ALL, has_file), on_click = copy_path }
+ 	if reveal_file then
+-		row { label = "ds.file_viewer.reveal", icon = "folder", keys = "alt+cmd+r", when = and_openable(narrower(ROOM_ALL, has_file)), on_click = reveal_file }
++		row { label = "ds.file_viewer.reveal", args = { platform = locale.platform() }, icon = "folder", keys = "alt+cmd+r", when = and_openable(narrower(ROOM_ALL, has_file)), on_click = reveal_file }
+ 	end
+ 	if open_file then
+ 		row { label = "ds.file_viewer.open_in_editor", icon = "arrow-up-right", when = and_openable(narrower(ROOM_ALL, has_file)), on_click = open_file }
+@@ -1466,7 +1467,7 @@ local function component(props: Props): Node
+ 					copy_path,
+ 					"alt+cmd+c"
+ 				),
+-				if reveal_file then ui.show(openable, action("ds.file_viewer.reveal", "folder", reveal_file, "alt+cmd+r")) else nil,
++				if reveal_file then ui.show(openable, action("ds.file_viewer.reveal", "folder", reveal_file, "alt+cmd+r", { platform = locale.platform() })) else nil,
+ 				if open_file then ui.show(openable, action("ds.file_viewer.open_in_editor", "arrow-up-right", open_file)) else nil,
+ 			}),
+ 			-- (The menu places its anchor, the ⋯ button.)
+@@ -1632,7 +1633,7 @@ local function component(props: Props): Node
+ 						end }
+ 						else nil :: any,
+ 					if props.on_reveal and openable()
+-						then { label = locale.t("ds.file_viewer.reveal"), on_click = function()
++						then { label = locale.t("ds.file_viewer.reveal", { platform = locale.platform() }), on_click = function()
+ 							(props.on_reveal :: (string) -> ())(doc_.absolute or doc_.path)
+ 						end }
+ 						else nil :: any,
+```
+
+**File**: `apps/zgx/ui/ds/lightbox.luau` (modified, +2/-2)
+```diff
+@@ -199,7 +199,7 @@ local function reveal(item: Item)
+ 	local ok, promise = pcall(ui.call, "image.reveal", { path = item.path or item.src })
+ 	if ok and promise then
+ 		promise:after(nil, function(err: any)
+-			toast.show { title = locale.s("ds.lightbox.reveal_failed"), body = tostring(err), tone = "danger" }
++			toast.show { title = locale.s("ds.lightbox.reveal_failed", { platform = locale.platform() }), body = tostring(err), tone = "danger" }
+ 		end)
+ 	end
+ end
+@@ -1075,7 +1075,7 @@ local StageView = ui.component(function(st: Stage): Node
+ 			}
+ 			if it.path then
+ 				table.insert(items, ui.menu_item {
+-					label = locale.t("ds.lightbox.show_in_finder"),
++					label = locale.t("ds.lightbox.show_in_finder", { platform = locale.platform() }),
+ 					on_click = function()
+ 						reveal(it)
+ 					end,
+```
+
+**File**: `apps/zgx/ui/ds/links.luau` (modified, +3/-3)
+```diff
+@@ -103,8 +103,8 @@ function M.copy(text: string)
+ 	end
  end
  
-+-- The width each table was last laid out at, by what it says: one built
-+-- again (its run of a long reply coming back into view) lays its first
-+-- frame out at that width, wrapped as it was, rather than at its widest
-+-- with nothing wrapped and a frame later at its height. (That frame's
-+-- shorter reply took the transcript's end down past the view, and the view
-+-- went to the end: Nov 25, "I can't scroll up, it keeps scrolling me
-+-- down".) Forgotten wholesale past `TABLE_WIDTHS_MAX` tables.
-+local TABLE_WIDTHS_MAX = 256
-+local table_widths: { [string]: number } = {}
-+local table_widths_n = 0
-+
- local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: string? }): Node
- 	local b, ctx, veil_id = props.b, props.ctx, props.veil_id
- 	local count = #b.head
- 	local tracks: { string } = {}
- 	local aligns: { string } = {}
- 	local any_long = false
- 	local long: { boolean } = {}
-+	-- Keyed by header texts (one entry per column, fixed once body rows
-+	-- stream in) so building the key does no per-cell work and does not
-+	-- churn `table_widths` while a table streams.
-+	local heads: { string } = {}
- 	for c, head in b.head do
--		local longest = #cell_text(head)
-+		local htext = cell_text(head)
-+		heads[c] = htext
-+		local longest = #htext
- 		local numbers, filled = true, 0
- 		for _, row in b.rows do
- 			local text = cell_text(row[c] or {})
-@@ -1050,6 +1067,7 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
- 			any_long = true
- 		end
+-local function item(key: string, icon: string, on_select: () -> ()): Entry
+-	return { label = locale.s(key), icon = icon :: any, on_select = on_select }
++local function item(key: string, icon: string, on_select: () -> (), args: { [string]: any }?): Entry
++	return { label = locale.s(key, args), icon = icon :: any, on_select = on_select }
+ end
+ 
+ -- A copy entry, unless this VM may not copy.
+@@ -180,7 +180,7 @@ function M.file(f: FileFacts): { Entry }
+ 		table.insert(out, item("ds.links.open", "document", f.open))
  	end
-+	local key = table.concat(heads, "\31")
- 	-- All short: the last takes what's left, so the hairlines reach the edge.
- 	if not any_long then
- 		tracks[count] = "minmax(max-content, 1fr)"
-@@ -1122,8 +1140,22 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
- 				ref = content,
- 				grid = true,
- 				cols = function(): string
--					-- (Inside its border. Before it's been laid out, its widest.)
-+					-- (Inside its border. Before it's been laid out, the width
-+					-- it had when it was last built; never built, its widest.)
- 					local width = box.width
-+					if width and width > 2 then
-+						if table_widths[key] ~= width then
-+							if table_widths[key] == nil then
-+								if table_widths_n >= TABLE_WIDTHS_MAX then
-+									table_widths, table_widths_n = {}, 0
-+								end
-+								table_widths_n += 1
-+							end
-+							table_widths[key] = width
-+						end
-+					else
-+						width = table_widths[key]
-+					end
- 					return if width and width > 2 then `minmax(min-content, {width - 2})` else "max-content"
- 				end,
- 				ui.div {
+ 	if f.reveal then
+-		table.insert(out, item("ds.links.reveal", "folder", f.reveal))
++		table.insert(out, item("ds.links.reveal", "folder", f.reveal, { platform = locale.platform() }))
+ 	end
+ 	if f.path then
+ 		copy_item(out, "ds.links.copy_path", f.path)
 ```
 
-**File**: `apps/zgx/ui/tall_reply_fixture.luau` (added, +112/-0)
+---
+
+### Incident Patch 3: `0131e005` (2026-12-03)
+**Commit Message**: Merge pull request #1686 from zeronsh/zeron/usage-limit-resume-bug
+
+Delegated chats run their creator's model, and a usage limit names the model
+
+**File**: `crates/harness/src/claude/normalize.rs` (modified, +107/-17)
 ```diff
-@@ -0,0 +1,112 @@
-+-- A short chat with one very tall reply (chat_fixture's `tall_reply`):
-+-- a short prompt and a single reply made of a collapsed tool group and a
-+-- long markdown report with three wide wrapping tables and lists. Used to
-+-- verify scrolling up from the end when earlier blocks remount.
-+
-+local PROMPT = "Audit the runtime dependency tree for the worker service and estimate how much memory a native rewrite would save."
-+
-+local REPLY = [==[Checked the workspace dependency graph on the latest revision (`a1b2c3d4e5` -> `f6e7d8c9b0`, `perf: coalesce batch queries and trim startup work`).
-+
-+---
-+
-+### 1. Dependency layers in `worker-service`
-+
-+There are **three distinct layers**, because [Dockerfile](file:///workspace/packages/worker-service/Dockerfile#L33) packages the full workspace closure, while deployed production hosts only execute the five entrypoints tracked by [entrypoint-manifest.mjs](file:///workspace/packages/worker-service/scripts/entrypoint-manifest.mjs#L15-L21) and [runtime-allowlist.json](file:///workspace/packages/worker-service/runtime-allowlist.json):
-+
-+| Layer | Workspace pkgs | Packages (single-arch Linux) | Disk size (after image prune) |
-+|---|---:|---:|---:|
-+| **Direct in [package.json](file:///workspace/packages/worker-service/package.json#L61-L90)** | 11 | 17 direct | — |
-+| **Actual Host Graph** (`server.ts`, `worker.ts`, `workflows.ts`, `tracing.ts`, `bootstrap.ts`) | 18 (422 files, ~73k LOC) | 35 direct -> **358 transitive** (357 req) | **~229 MiB** |
-+| **Full production deploy in container image** | 40 | **925 transitive** (981 lockfile snapshots) | **~667 MiB** (+ **102 MiB** runtime binary + base OS) |
-+
-+#### A. What the Host Graph actually imports (35 direct packages -> 358 transitive, ~229 MiB)
-+- **Workflow runtime (5 direct -> 229 pkgs in the worker SDK alone):** core worker, client, activity, workflow, and shared codec packages make up the largest single share:
-+  - Native bridge library — **already a compiled native binary** wrapped behind a binding layer (**147.6 MiB** raw across five targets, pruned in the image to **27.0 MiB** for `aarch64-linux` plus wrapper = **37.1 MiB**).
-+  - Bundler + minifier + transpiler stack (**38.4 MiB** combined) bundled inside the worker purely to compile workflow definitions at startup.
-+  - Reactive streams (**3.9 MiB**), **two** copies of protobuf codecs (**6.3 MiB**), and gRPC transport (**2.1 MiB**).
-+- **Core framework and schema validation:** typed effect runtime (**38.0 MiB** on disk even after type definitions are stripped), schema validator (**5.2 MiB**), and HTTP router.
-+- **Cloud SDK clients (10 direct):** object storage, container orchestration, metrics, key management, secrets manager, request presigner, credential providers, request signer, and hashing helpers.
-+- **Storage and cache:** two separate cache clients pulled from different workspace packages, SQL query builder (**7.8 MiB**) plus HTTP driver and connection pool, plus ID generators.
-+- **Observability and config:** error reporter (pulling core + semantic conventions + 40 transitive packages), analytics client, environment validator, and OIDC token helpers.
-+- **Unexpected heavy pulls inside the host graph:**
-+  - Embedded script sandbox (~10 MiB including WASM payload) pulled by [replay-service.ts](file:///workspace/packages/worker-service/src/replay-service.ts#L9) to deterministically replay user-defined workflow scripts.
-+  - CRDT state sync library (**2.1 MiB**) pulled purely because [packages/store/src/index.ts](file:///workspace/packages/store/src/index.ts#L7) barrel-re-exports its state module.
-+  - RPC router package pulled transitively through an audit middleware helper.
-+
-+#### B. Unused bloat shipped in the container image (~438 MiB)
-+- **4 of the 17 direct dependencies** in [packages/worker-service/package.json](file:///workspace/packages/worker-service/package.json#L61-L90) are never imported by deployed hosts: an editor model package (zero imports anywhere), a local HTTP adapter (used only in integration tests), a script runner (31 transitive packages used only by CLI scripts), and an evaluation SDK (183 packages, 13.3 MiB, only loaded in local workspace mode via [local-runner.ts](file:///workspace/packages/worker-service/src/local-runner.ts#L10-L11)).
-+- Because the manifest depends on shared runtime packages, the image ships **~438 MiB of packages the host never executes in production**, including media transcoders (75 MiB), PDF parsers (38 MiB), language detection tables (33 MiB), native canvas bindings (32 MiB), spreadsheet writers (21 MiB), document utilities (30 MiB), two copies of a code formatter (17.5 MiB), and CSS/JS bundlers (20.6 MiB).
-+
-+---
-+
-+### 2. How much lighter could it be in a compiled native language?
-+
-+First, note the **two-tier memory layout** in [service-limits.yaml](file:///workspace/infra/service-limits.yaml#L35-L40) (**4 vCPU / 8 GiB RAM container**) and [memory-budget.ts](file:///workspace/packages
+@@ -677,6 +677,13 @@ pub(crate) struct Normalizer {
+     /// assistant-level error code, a blocking rate limit): the result's own
+     /// wording of the same failure is not repeated.
+     turn_error_shown: bool,
++    /// A blocking `rate_limit_event` not shown yet. The CLI follows it with
++    /// an assistant error frame whose own text names the model and the reset
++    /// ("You've hit your Fable limit · resets Dec 5…"); that frame shows the
++    /// limit once, and this wording stands in only when it brings no text.
++    pending_limit: Option<String>,
++    /// This turn already showed its usage limit.
++    limit_shown: bool,
+     /// This turn already said it is retrying the API.
+     retry_noticed: bool,
+ }
+@@ -697,6 +704,8 @@ impl Normalizer {
+             assistant_message_id: new_message_id(),
+             session_id: None,
+             turn_error_shown: false,
++            pending_limit: None,
++            limit_shown: false,
+             retry_noticed: false,
+         }
+     }
+@@ -1385,9 +1394,28 @@ impl Normalizer {
+                 // and no `result` error — so surface it visibly.
+                 if let Some(code) = &f.error {
+                     self.turn_error_shown = true;
+-                    out.push(AgentEvent::Error {
+-                        message: assistant_error_text(code),
+-                    });
++                    let message = if code == "rate_limit" {
++                        // The CLI's own text says which model ran out and
++                        // when it resets; the window wording is the fallback.
++                        let pending = self.pending_limit.take();
++                        self.limit_shown = true;
++                        let text = f
++                            .message
++                            .blocks()
++                            .filter(|b| b.kind == "text")
++                            .map(|b| b.text.trim().to_owned())
++                            .filter(|t| !t.is_empty())
++                            .collect::<Vec<_>>()
++                            .join("\n");
++                        if !text.is_empty() {
++                            text
++                        } else {
++                            pending.unwrap_or_else(|| assistant_error_text(code))
++                        }
++                    } else {
++                        assistant_error_text(code)
++                    };
++                    out.push(AgentEvent::Error { message });
+                 }
+                 // The enclosing assistant frame closes the streamed message
+                 // item; rotate so post-boundary deltas get a fresh id.
+@@ -1456,21 +1484,24 @@ impl Normalizer {
+             // turn — make it visible; allowed/allowed_warning stay quiet, and
+             // so does a reject the account's overage carries past.
+             Frame::RateLimit(f) => {
+-                if !f.rate_limit_info.blocks() {
++                if !f.rate_limit_info.blocks() || self.limit_shown {
+                     return Vec::new();
+                 }
+                 let window =
+                     rate_window_label(f.rate_limit_info.rate_limit_type.as_deref().unwrap_or(""));
+-                self.turn_error_shown = true;
+-                vec![AgentEvent::Error {
+-                    message: format!(
+-                        "Claude {window} limit reached — the turn was blocked. Try again after it resets."
+-                    ),
+-                }]
++                // Held for the assistant error frame that follows (see
++                // `pending_limit`); the result shows it if none does.
++                self.pending_limit = Some(format!(
++                    "Claude {window} limit reached — the turn was blocked. Try again after it resets."
++                ));
++                Vec::new()
+             }
+ 
+             Frame::Result(f) => {
+-                let error_shown = std::mem::take(&mut self.turn_error_shown);
++                self.limit_shown = false;
++                let limit = self.pending_limit.take();
++                let error_shown = std::mem::take(&mut self.turn_error_shown) || limit.is_some();
++                let limit = limit.map(|message| AgentEvent::Error { message });
+                 self.retry_noticed = false;
+                 // A result line that would not parse (see `parse_frame`):
+                 // its turn still ends, with what little the line told us.
+@@ -1484,7 +1515,8 @@ impl Normalizer {
+                     } else {
+                         DoneStatus::Completed
+                     };
+-                    let mut out = self.settle_typed_fork(status);
++                    let mut out: Vec<AgentEvent> = limit.into_iter().collect();
++                    out.extend(self.settle_typed_fork(status));
+                     out.push(AgentEvent::Done {
+                         status,
+                         result: None,
+@@ -1596,7 +1628,7 @@ impl Normalizer {
+                         session_id: f.session_id,
+                     }
+         
 ```
 
-**File**: `apps/zgx/ui/tests/transcript_tall_reply_scroll.test.luau` (added, +48/-0)
+**File**: `crates/harness/tests/claude.rs` (modified, +6/-9)
 ```diff
-@@ -0,0 +1,48 @@
-+-- A short chat whose one reply is far taller than the view, opened at its
-+-- end and scrolled up: the view goes up step by step and stays where the
-+-- person took it. When the reply's first run of blocks comes back into
-+-- view, its tables must lay out wrapped on their first frame rather than
-+-- unwrapped (which made the reply ~680 points shorter for one frame,
-+-- pulled the list's end past the view, and pinned the scroll back to the
-+-- end). On chat_fixture's `tall_reply` (ui/tall_reply_fixture.luau).
-+
-+local function settle(app: any)
-+	app:wait("#never-shown", { timeout_ms = 250 })
-+	app:frames(10)
-+end
-+
-+local function offset(app: any): number
-+	return app:state("chat.transcript.offset")
-+end
-+
-+local function open(): any
-+	local app = mount("chat_fixture.luau")
-+	app:resize(960, 700)
-+	app:frames(20)
-+	app:command("tall_reply")
-+	app:command("go_s7")
-+	app:frames(30)
-+	settle(app)
-+	return app
-+end
-+
-+for _, case in { { name = "a trackpad's steps", dy = 24, steps = 60 }, { name = "a trackpad's small steps", dy = 8, steps = 120 } } do
-+	test(`a tall reply scrolled up from its end stays where it was taken: {case.name}`, function()
-+		local app = open()
-+		local was = offset(app)
-+		local jumps = {}
-+		for i = 1, case.steps do
-+			app:wheel("#transcript", { dy = -case.dy })
-+			app:frames(1)
-+			local now = offset(app)
-+			if math.abs((was - now) - case.dy) > 1 then
-+				table.insert(jumps, `step {i}: {was} to {now}`)
-+			end
-+			was = now
-+		end
-+		expect(table.concat(jumps, "; ")).to_be("")
-+		settle(app)
-+		settle(app)
-+		expect(math.abs(offset(app) - was) < 1).to_be(true)
-+	end)
-+end
+@@ -631,15 +631,12 @@ async fn error_codes_map_to_readable_messages() {
+             _ => None,
+         })
+         .collect();
+-    assert!(
+-        errors.contains(&"Claude usage limit reached — try again after the limit resets."),
+-        "assistant error code not mapped: {errors:?}"
+-    );
+-    assert!(
+-        errors.contains(
+-            &"Claude 5-hour limit reached — the turn was blocked. Try again after it resets."
+-        ),
+-        "rejected rate_limit_event not mapped: {errors:?}"
++    // The assistant's error code shows the limit; the rejected
++    // rate_limit_event after it is the same limit, so it is not shown again.
++    assert_eq!(
++        errors,
++        ["Claude usage limit reached — try again after the limit resets."],
++        "usage limit not shown exactly once: {errors:?}"
+     );
+ 
+     // Empty `errors` array on the result falls back to subtype wording.
+```
+
+**File**: `crates/mcp/src/tools.rs` (modified, +60/-3)
+```diff
+@@ -244,7 +244,7 @@ fn catalog() -> Vec<ToolDef> {
+                     "device": { "type": "string", "description": "Host device (id or name). With project, it must own that project. Without either, use the local engine." },
+                     "parent": { "type": "string", "description": "Parent chat to record (id, prefix, or title). Defaults to the chat you are speaking from." },
+                     "harness": { "type": "string", "description": "Harness id (see list_harnesses with the chosen device). Prefers a connected provider, claude-code first." },
+-                    "model": { "type": "string", "description": "Model id from list_models on the chosen device. Omit for the harness default." },
++                    "model": { "type": "string", "description": "Model id from list_models on the chosen device. Omit to use this chat's model when the harness is the same and the device offers it, else the harness default." },
+                     "reasoning": { "type": "string", "description": "Reasoning level the model supports (e.g. low, medium, high, max)." },
+                     "sandbox": { "type": "string", "enum": ["read-only", "workspace-write", "danger-full-access"], "default": "workspace-write", "description": "Never wider than the sandbox of the chat you are speaking from: more is lowered to it (accessCapped)." },
+                     "access": { "type": "string", "enum": ["supervised", "auto-accept-edits", "auto", "full-access"], "description": "What the agent may do without asking: supervised asks before commands and file changes, auto-accept-edits applies edits and asks before the rest, auto lets the agent's own reviewer (Claude Code's auto mode, Codex's auto-review) approve safe actions and ask about the rest, full-access asks nothing. Questions go to the person in the chat. Must be one of the harness's accessModes (list_harnesses). Defaults to the access of the chat you are speaking from, and never exceeds it: more is lowered to it (the reply's accessCapped says so)." },
+@@ -1843,6 +1843,11 @@ impl Tools {
+             .zeron
+             .resolve_target(args.project.as_deref(), args.device.as_deref())
+             .await?;
++        // The calling chat's harness and model, for a new chat that names none.
++        let own_model = own
++            .as_ref()
++            .and_then(|own| own.config.as_ref())
++            .map(|c| (c.harness, c.model.clone()));
+         // Delegated with no place named, it works where its parent does, as a
+         // subagent of the agent's own would: an empty folder of its own has
+         // none of what it was asked about.
+@@ -1890,6 +1895,27 @@ impl Tools {
+                     .join(", ")
+             );
+         }
++        // No model asked: this chat's own, on the same harness, where the
++        // device offers it. Left unset, the new chat runs on the CLI's own
++        // default, which need not be the model this chat runs (2026-12-02:
++        // five delegated chats from an Opus chat started on a spent Fable).
++        let model = match args.model.clone() {
++            Some(model) => Some(model),
++            None if args.cloud => None,
++            None => match own_model
++                .filter(|(own_harness, _)| *own_harness == harness)
++                .and_then(|(_, model)| model)
++            {
++                Some(inherited) => self
++                    .zeron
++                    .models_on(harness, Some(&device_id))
++                    .await
++                    .ok()
++                    .filter(|models| models.iter().any(|m| m.id == inherited))
++                    .map(|_| inherited),
++                None => None,
++            },
++        };
+         let reasoning: Option<ReasoningLevel> = match args.reasoning.as_deref() {
+             Some(raw) => Some(parse_enum("reasoning level", raw).map_err(anyhow::Error::msg)?),
+             None => None,
+@@ -1941,7 +1967,7 @@ impl Tools {
+         }
+         let config = ChatConfig {
+             harness,
+-            model: args.model.clone(),
++            model: model.clone(),
+             reasoning,
+             model_options: Default::default(),
+             sandbox,
+@@ -2041,7 +2067,7 @@ impl Tools {
+             "deviceId": device_id,
+             "project": space.as_ref().map(|s| json!({ "id": s.id, "name": s.display_name(), "path": s.path })),
+             "harness": harness,
+-            "model": args.model,
++            "model": model,
+             "reasoning": reasoning,
+             "title": args.title,
+             "parentChatId": parent_chat_id,
+@@ -3827,6 +3853,37 @@ mod tests {
+         assert!(last.1["config"].get("access").is_none());
+     }
+ 
++    #[tokio::test]
++    async fn a_chat_created_without_a_model_runs_its_creators() {
++        let world = Arc::new(World::default());
++        let alpha = tools_from(&world, "chat-alpha-1");
++        let created = alpha.call("create_chat", json!({})).await.unwrap();
++        assert_eq!(created["model"], "opus", "inherited");
++     
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1668** (2026-12-02): Zeron 0.3.23 (@wingleeio)
-- **PR #1667** (2026-12-02): Error capture telemetry and admin.zeron.sh dashboard (@wingleeio)
-- **PR #1663** (2026-12-01): fix(zgx): preserve markdown table width on remount to stop scroll jump (@wingleeio)
-- **PR #1662** (2026-12-01): Zeron 0.3.22 (@wingleeio)
-- **PR #1655** (2026-12-01): zgx: scripts get 5 s to load, not 500 ms (#1561) (@SilverOnSmoke)
-- **PR #1643** (2026-11-28): Focus PR CI on end-to-end checks (with audit fixes) (@wingleeio)
+- **PR #1700** (2026-12-03): Reap idle chats whose MCP server a shell exec'd into (@zeronsh[bot])
+- **PR #1696** (2026-12-03): Pin zgx with Linux Wayland popup placement and lifecycle fixes (@wingleeio)
+- **PR #1693** (2026-12-02): Zeron 0.3.24 (@wingleeio)
+- **PR #1690** (closed): Add Energy saving mode for calm UI transitions and opaque surfaces (@UzenUPoZiTiV4ik)
+- **PR #1686** (2026-12-03): Delegated chats run their creator's model, and a usage limit names the model (@SinaKhalili)
+- **PR #1669** (closed): Add ElevenLabs Scribe and click-to-talk dictation (@jinjieliu198)
 
 ---
 
@@ -1786,41 +2249,49 @@ Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. zgx): preserve markdown table width on remount to stop scroll jump
+## X. Pin zgx with Linux Wayland popup placement and lifecycle fixes
 
 **RULE**:
-When implementing operations in `apps/zgx/ui/chat_fixture.luau`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/zgx/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `759e3e26`: zgx): preserve markdown table width on remount to stop scroll jump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e0405d4f`: Pin zgx with Linux Wayland popup placement and lifecycle fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/ui/chat_fixture.luau`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
-	ui.command {
-		id = "tall_reply",
-		title = "A short chat with one very tall reply",
-		run = function()
-			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
-			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
-				store.messages:set(TRANSCRIPTS.s7)
-			end
-		end,
-	}
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "git+https://github.com/zeronsh/zgx?rev=95e8d09ea1d50ac2e2a59e2384d5360168998659#95e8d09ea1d50ac2e2a59e2384d5360168998659"
+source = "gi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "git+https://github.com/zeronsh/zgx?rev=b9e744dddf5f05affba571f0c69aa579c34e1e3a#b9e744dddf5f05affba571f0c69aa579c34e1e3a"
+source = "gi
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `759e3e26` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e0405d4f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

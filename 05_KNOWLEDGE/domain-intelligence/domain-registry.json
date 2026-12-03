@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T21:12:30.973Z",
-  "total_records": 3264,
+  "last_updated": "2026-12-03T21:22:46.181Z",
+  "total_records": 3265,
   "domains": {
     "A": {
       "total": 31,
@@ -3047,7 +3047,7 @@
       ]
     },
     "K": {
-      "total": 232,
+      "total": 233,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3280,7 +3280,8 @@
         "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
         "DOM-K-6331D64D",
         "DOM-K-A297E217",
-        "DOM-K-879496B6"
+        "DOM-K-879496B6",
+        "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants"
       ]
     },
     "L": {
@@ -12853,8 +12854,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "79beef3bee521db034576d225777934d6f0734c4b366be3cf89f71da80e55fdc",
-      "created_at": "2026-12-03T01:47:53.672Z"
+      "content_hash": "9d91acc3a331585185c5de1096ca4d7fa15b2998451cb7ac1fe48f975a67323c",
+      "created_at": "2026-12-03T21:22:32.376Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -12948,8 +12949,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "0b77afe26cde4ee4512c620d3bd1fab8531756e8e5ceb4a2f707e30de70213a6",
-      "created_at": "2026-12-03T01:47:59.252Z"
+      "content_hash": "8c2d5f7d164b46e3df63b1fe5ad3db569b4bef916e1a43693651af1c1c3853e9",
+      "created_at": "2026-12-03T21:22:46.181Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -16343,8 +16344,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "26e345ad47ebe22ab99ebd261b9340bee97c2ce823fb343d7ced471655fb9696",
-      "created_at": "2026-12-03T20:36:52.349Z"
+      "content_hash": "b26ca2dd7fc293d1c7512561970d0500313c2e10e1f989a585319f3d64663f82",
+      "created_at": "2026-12-03T21:22:37.711Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -26167,8 +26168,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "5e2529cc197df8cb5adbcfe7e52599bafe34dbc5082239393c8d249f9678ef77",
-      "created_at": "2026-12-02T18:18:01.724Z"
+      "content_hash": "3b1b9d0811819c2e04fe4b043581e45bd7e0893af91ce9db46a07d79d4129857",
+      "created_at": "2026-12-03T21:22:24.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26194,8 +26195,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "d23b5148a7b661c236f8ba26029ceb738adb6e91b0d222bfcb7d3f709aab8916",
-      "created_at": "2026-12-02T18:18:11.822Z"
+      "content_hash": "e682379cb48153e8470609e5e883e34ce102e164f32858f39918e86901443cd1",
+      "created_at": "2026-12-03T21:22:42.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -29869,8 +29870,8 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-research-knowledge-intelligence-liquidai-lfm3-1-7b-core-in.md",
       "repository": "LiquidAI/LFM3-1.7B",
-      "content_hash": "cc17562dc0dc8420083ce960b8fdc150da55caf504ac705d8f72290ba85ffe56",
-      "created_at": "2026-11-29T00:38:05.822Z"
+      "content_hash": "8ce290e02f3d5ad8f4690852d4aa206e82ad3b8f4c45e165f5e74667ba991e77",
+      "created_at": "2026-12-03T21:22:20.893Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-1-7b-learnings-core-invariants",
@@ -29878,8 +29879,8 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-liquidai-lfm3-1-7b-learnings-research-knowledge-intelligence-hf-liquidai-lfm3.md",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
-      "content_hash": "8f6fbb23f9136f053b94e4fa97be6f3188426e062776b0baae2990abbfc2ba4e",
-      "created_at": "2026-11-29T00:38:18.820Z"
+      "content_hash": "d5c4ea395ad5f6cd0dc0bf0cb4fa31791449b30e597398a8ce8e82dbfcb0a67c",
+      "created_at": "2026-12-03T21:22:43.543Z"
     },
     "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-thinkingmachines-inkling-2-small-core-invariants",
@@ -56217,6 +56218,15 @@
       "repository": "hf-recursivesi-flint-v1.1-learnings",
       "content_hash": "5f232a5aa24f3f0604f6906a95e70c1620e0ad277b077a02085b283faea999f0",
       "created_at": "2026-12-03T21:12:28.132Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: RediSearch/RediSearch Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-redisearch-redisearch-quality-verification-intelligence-redisearch-redisearch-co.md",
+      "repository": "RediSearch/RediSearch",
+      "content_hash": "5a10f0db4ee92c3c7b960b00fd8b3a6efc1761e7823517029b0955da990e6a5f",
+      "created_at": "2026-12-03T21:22:38.641Z"
     }
   }
 }

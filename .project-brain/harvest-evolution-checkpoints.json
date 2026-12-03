@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T21:12:31.496Z",
+  "last_updated": "2026-12-03T21:22:46.632Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-03T01:47:57.831Z",
+      "processed_at": "2026-12-03T21:22:43.832Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -503,7 +503,7 @@
       "staged_for_review": 1
     },
     "zeronsh-zeron-learnings.md": {
-      "processed_at": "2026-12-02T18:18:11.151Z",
+      "processed_at": "2026-12-03T21:22:41.814Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1683,7 +1683,7 @@
       "staged_for_review": 0
     },
     "hf-liquidai-lfm3-1.7b-learnings.md": {
-      "processed_at": "2026-11-29T00:38:18.475Z",
+      "processed_at": "2026-12-03T21:22:43.236Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4333,7 +4333,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7416,
+  "total_dossiers_evaluated": 7419,
   "total_canonical_promoted": 702,
-  "total_staged_for_review": 5610
+  "total_staged_for_review": 5612
 }

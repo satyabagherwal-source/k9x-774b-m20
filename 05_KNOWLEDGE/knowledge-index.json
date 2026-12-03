@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T21:12:31.250Z",
+  "last_updated": "2026-12-03T21:22:46.427Z",
   "total_verified_learnings": 9205,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29997,
+  "total_items": 30004,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221319,8 +221319,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "3140b43f",
-      "content_hash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
+      "source_version": "3107d373",
+      "content_hash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -221418,6 +221418,11 @@
           "number": 11883,
           "title": "CA injection in `tokenrequestor`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12107,
+          "title": "[renovate] Fix `istio` updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221425,7 +221430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T01:47:52.921Z",
+      "verified_at": "2026-12-03T21:22:31.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221467,10 +221472,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "3140b43f",
-      "content_hash": "79beef3bee521db034576d225777934d6f0734c4b366be3cf89f71da80e55fdc",
+      "source_version": "3107d373",
+      "content_hash": "9d91acc3a331585185c5de1096ca4d7fa15b2998451cb7ac1fe48f975a67323c",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T01:47:53.672Z"
+      "persisted_at": "2026-12-03T21:22:32.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -221479,10 +221484,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "3140b43f",
-      "content_hash": "162a7d7dc55f4111895594588f585e2145da44da6d8fdcb9dc53ff46fa0b2147",
+      "source_version": "3107d373",
+      "content_hash": "98accdf441c0436af581f51dfcb604eb48c347c1305fb2014e25150bc41e0762",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:47:53.879Z"
+      "persisted_at": "2026-12-03T21:22:32.616Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -221656,9 +221661,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b77afe26cde4ee4512c620d3bd1fab8531756e8e5ceb4a2f707e30de70213a6",
+      "content_hash": "8c2d5f7d164b46e3df63b1fe5ad3db569b4bef916e1a43693651af1c1c3853e9",
       "domain_letter": "L",
-      "persisted_at": "2026-12-03T01:47:59.252Z"
+      "persisted_at": "2026-12-03T21:22:46.181Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -221668,9 +221673,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd27dbcebe4827fff17c82d303c92a98774258a897bb797bd41739868df9a3c6",
+      "content_hash": "0e496f2f7e8bd18844748aa0fe36a227a1a3ce2cc94fea4e76f2d5a99843bd65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:47:59.464Z"
+      "persisted_at": "2026-12-03T21:22:46.427Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -233376,8 +233381,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "e3090a21",
-      "content_hash": "23aef95cdc639f30e9586a0b01713e817a8136ab84f7af07e96d4ce73a67776a",
+      "source_version": "205eefa9",
+      "content_hash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233877,7 +233882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:36:51.499Z",
+      "verified_at": "2026-12-03T21:22:37.126Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250081,8 +250086,8 @@
       "slug": "zeronsh-zeron",
       "platform": "github",
       "source_url": "https://github.com/zeronsh/zeron",
-      "source_version": "2849e8fe",
-      "content_hash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
+      "source_version": "7ff659a1",
+      "content_hash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
       "dossier_path": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeronsh-zeron-learnings.md",
       "promoted_rules": [
@@ -250150,6 +250155,11 @@
           "number": 11819,
           "title": "preserve markdown table width on remount to stop scroll jump",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12106,
+          "title": "Pin zgx with Linux Wayland popup placement and lifecycle fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250157,7 +250167,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T18:18:00.764Z",
+      "verified_at": "2026-12-03T21:22:23.764Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250211,10 +250221,10 @@
       "relative_path": "08_VERIFICATION/zeronsh-zeron-verification-protocol-empirical-defect-shield-for-zeronsh-zeron.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh/zeron",
       "repository": "zeronsh/zeron",
-      "source_version": "2849e8fe",
-      "content_hash": "380467ae5fdd57f676baaf67aebca9eeff476a7ed7176dbf52ca94a3d9144fb1",
+      "source_version": "7ff659a1",
+      "content_hash": "1d80a9628382d703cffb8b556b2880ac173958bc87d2e0eb5788f027b8af963d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:18:02.242Z"
+      "persisted_at": "2026-12-03T21:22:24.896Z"
     },
     "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -250372,9 +250382,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zeronsh-zeron-learnings",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "d70877ca7d83816fe431cf8f8861559c2423e894f736a452027b57cc95cf35a3",
+      "content_hash": "d8318531937099570de5befc9b47b1a862820d77e6130d668551ef74b3c337bf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:18:12.321Z"
+      "persisted_at": "2026-12-03T21:22:43.008Z"
     },
     "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning": {
       "item_id": "candidate_directive-chat-template-mutation-via-gguf-metadata-partitioning",
@@ -264580,8 +264590,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "c9080214",
-      "content_hash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
+      "source_version": "ccb1c859",
+      "content_hash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -264644,6 +264654,11 @@
           "number": 11863,
           "title": "[MOD-16587] Add GEO fields to the MS MARCO dataset generator",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12108,
+          "title": "[MOD-20694][MOD-12881] Stop the coordinator on memory pressure",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264651,7 +264666,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:17:56.123Z",
+      "verified_at": "2026-12-03T21:22:37.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273064,10 +273079,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "repository": "zeronsh/zeron",
-      "source_version": "2849e8fe",
-      "content_hash": "5e2529cc197df8cb5adbcfe7e52599bafe34dbc5082239393c8d249f9678ef77",
+      "source_version": "7ff659a1",
+      "content_hash": "3b1b9d0811819c2e04fe4b043581e45bd7e0893af91ce9db46a07d79d4129857",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:18:01.724Z"
+      "persisted_at": "2026-12-03T21:22:24.647Z"
     },
     "rule-8821": {
       "learning_id": "rule-8821",
@@ -273180,9 +273195,9 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "repository": "zeronsh-zeron-learnings",
       "source_version": "HEAD",
-      "content_hash": "d23b5148a7b661c236f8ba26029ceb738adb6e91b0d222bfcb7d3f709aab8916",
+      "content_hash": "e682379cb48153e8470609e5e883e34ce102e164f32858f39918e86901443cd1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:18:11.822Z"
+      "persisted_at": "2026-12-03T21:22:42.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
@@ -284473,10 +284488,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "c9080214",
-      "content_hash": "d81e393f15268b463e6ddc2672452bdc7395b63b631e8eb1e898d34616ea20ef",
+      "source_version": "ccb1c859",
+      "content_hash": "0cd9813f77c58d9c3d5738d93428861b099254eabde18c4803afaa223b70d660",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:17:57.191Z"
+      "persisted_at": "2026-12-03T21:22:38.867Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -289331,7 +289346,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
+      "content_hash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
       "dossier_path": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md",
       "promoted_rules": [],
@@ -289340,7 +289355,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:38:05.108Z",
+      "verified_at": "2026-12-03T21:22:20.284Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289357,9 +289372,9 @@
       "title": "Research & Knowledge Intelligence: LiquidAI/LFM3-1.7B Core Invariants",
       "repository": "LiquidAI/LFM3-1.7B",
       "source_version": "hf-liquidai-lfm3-1.7b",
-      "content_hash": "cc17562dc0dc8420083ce960b8fdc150da55caf504ac705d8f72290ba85ffe56",
+      "content_hash": "8ce290e02f3d5ad8f4690852d4aa206e82ad3b8f4c45e165f5e74667ba991e77",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:38:05.822Z"
+      "persisted_at": "2026-12-03T21:22:20.893Z"
     },
     "rule-9040": {
       "learning_id": "rule-9040",
@@ -289447,9 +289462,9 @@
       "title": "Research & Knowledge Intelligence: hf-liquidai-lfm3-1.7b-learnings Core Invariants",
       "repository": "hf-liquidai-lfm3-1.7b-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f6fbb23f9136f053b94e4fa97be6f3188426e062776b0baae2990abbfc2ba4e",
+      "content_hash": "d5c4ea395ad5f6cd0dc0bf0cb4fa31791449b30e597398a8ce8e82dbfcb0a67c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:38:18.820Z"
+      "persisted_at": "2026-12-03T21:22:43.543Z"
     },
     "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly": {
       "item_id": "candidate_directive-kubeletproxy-match-allowed-node-proxy-subpaths-exactly",
@@ -415282,6 +415297,96 @@
       "content_hash": "f40399505a129096aa136b1c55befa4f21cf422639ffd561a7879d7cbe3c9ed9",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T21:12:30.700Z"
+    },
+    "rule-12106": {
+      "learning_id": "rule-12106",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12106,
+      "title": "Pin zgx with Linux Wayland popup placement and lifecycle fixes",
+      "source_url": "https://github.com/zeronsh/zeron",
+      "source_version": "7ff659a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T21:22:23.764Z"
+    },
+    "candidate_directive-pin-zgx-with-linux-wayland-popup-placement-and-lifecycle-fixes": {
+      "item_id": "candidate_directive-pin-zgx-with-linux-wayland-popup-placement-and-lifecycle-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9KNG-pin-zgx-with-linux-wayland-popup-placement-and-lifecycle-fixes.md",
+      "title": "Pin zgx with Linux Wayland popup placement and lifecycle fixes",
+      "repository": "zeronsh-zeron-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ee4fdc60ec409e11181989fc58288b2003c727fc319b66451239c1901ff2bc7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T21:22:42.512Z"
+    },
+    "rule-12107": {
+      "learning_id": "rule-12107",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12107,
+      "title": "[renovate] Fix `istio` updates",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "3107d373",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T21:22:31.484Z"
+    },
+    "candidate_directive-renovate-fix-istio-updates": {
+      "item_id": "candidate_directive-renovate-fix-istio-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9NAS-renovate-fix-istio-updates.md",
+      "title": "[renovate] Fix `istio` updates",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b296faead684ef403bbdeb6ad71e1c12405a86ed9389039ae7e6231256200ce",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T21:22:45.940Z"
+    },
+    "rule-12108": {
+      "learning_id": "rule-12108",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12108,
+      "title": "[MOD-20694][MOD-12881] Stop the coordinator on memory pressure",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "ccb1c859",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T21:22:37.809Z"
+    },
+    "candidate_directive-mod-20694-mod-12881-stop-the-coordinator-on-memory-pressure": {
+      "item_id": "candidate_directive-mod-20694-mod-12881-stop-the-coordinator-on-memory-pressure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9HHC-mod-20694-mod-12881-stop-the-coordinator-on-memory-pressure.md",
+      "title": "[MOD-20694][MOD-12881] Stop the coordinator on memory pressure",
+      "repository": "RediSearch/RediSearch",
+      "source_version": "ccb1c859",
+      "content_hash": "498e95a40db2d938d8ba8201482b1d9d01535c5eeddf7e03b863642eb4ec5686",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T21:22:38.405Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-redisearch-redisearch-quality-verification-intelligence-redisearch-redisearch-co.md",
+      "title": "Quality & Verification Intelligence: RediSearch/RediSearch Core Invariants",
+      "repository": "RediSearch/RediSearch",
+      "source_version": "ccb1c859",
+      "content_hash": "5a10f0db4ee92c3c7b960b00fd8b3a6efc1761e7823517029b0955da990e6a5f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T21:22:38.641Z"
     }
   },
   "ai-builder-brain": {

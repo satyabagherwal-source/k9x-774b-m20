@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "e3090a21",
+    "sourceVersion": "205eefa9",
     "license": "Apache-2.0",
-    "contentHash": "23aef95cdc639f30e9586a0b01713e817a8136ab84f7af07e96d4ce73a67776a",
-    "lastHarvestedAt": "2026-12-03T20:36:51.795Z",
+    "contentHash": "d068b48e273167ceabcb4d2a87587a1547a7a65a97be0b4215b425c3178cc57b",
+    "lastHarvestedAt": "2026-12-03T21:22:37.432Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "2849e8fe",
+    "sourceVersion": "7ff659a1",
     "license": "MIT",
-    "contentHash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
-    "lastHarvestedAt": "2026-12-02T18:18:01.109Z",
+    "contentHash": "12e92bbf830cfb16ad43b72f57647b0782e03c0e3fbc7ef60b80eb80dd98294d",
+    "lastHarvestedAt": "2026-12-03T21:22:24.066Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "c9080214",
+    "sourceVersion": "ccb1c859",
     "license": "NOASSERTION",
-    "contentHash": "c3bfba99c2469b52f76b6958069f2a3040c1e4c3d0d6799503826f6988dac0b4",
-    "lastHarvestedAt": "2026-12-03T00:17:56.431Z",
+    "contentHash": "a3b1686f73f730894f8cc677d993ee9031df9bdb058d8e08658be8bd16ac66fa",
+    "lastHarvestedAt": "2026-12-03T21:22:38.107Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "3140b43f",
+    "sourceVersion": "3107d373",
     "license": "Apache-2.0",
-    "contentHash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
-    "lastHarvestedAt": "2026-12-03T01:47:53.183Z",
+    "contentHash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
+    "lastHarvestedAt": "2026-12-03T21:22:31.792Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -11365,8 +11365,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM3-1.7B",
     "sourceVersion": "hf-liquidai-lfm3-1.7b",
     "license": "Open-Source",
-    "contentHash": "3b54f65d62289fca42d9cacabcbc5ad42b08767a1ff5b97fa5f16c5b47041ee0",
-    "lastHarvestedAt": "2026-11-29T00:38:05.464Z",
+    "contentHash": "3bf90b34fc6599eb4a5269dd1c13018ee25537c426437b3a130ce86976b89708",
+    "lastHarvestedAt": "2026-12-03T21:22:20.618Z",
     "learningId": "learn-huggingface-liquidai-lfm3-1-7b"
   },
   "michael-denyer-pstack-claude": {

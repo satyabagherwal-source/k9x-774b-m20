@@ -15862,3 +15862,8 @@ Every entry in this ledger must capture:
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `d7ae199c` | Multi-dimensional audit evidence | 2026-12-03T21:11:48.833Z |
 | `learn-github-genkit-ai-genkit` | `https://github.com/genkit-ai/genkit` | `9f14d94d` | Multi-dimensional audit evidence | 2026-12-03T21:11:55.210Z |
 | `learn-dom-d-d2f9d25a` | `project://hf-recursivesi-flint-v1.1` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-recursivesi-flint-v1.1-learnings.md` | 2026-12-03T21:12:27.689Z |
+| `learn-huggingface-liquidai-lfm3-1-7b` | `https://huggingface.co/LiquidAI/LFM3-1.7B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-03T21:22:20.618Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `7ff659a1` | Multi-dimensional audit evidence | 2026-12-03T21:22:24.066Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3107d373` | Multi-dimensional audit evidence | 2026-12-03T21:22:31.792Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `205eefa9` | Multi-dimensional audit evidence | 2026-12-03T21:22:37.432Z |
+| `learn-github-redisearch-redisearch` | `https://github.com/RediSearch/RediSearch` | `ccb1c859` | Multi-dimensional audit evidence | 2026-12-03T21:22:38.107Z |

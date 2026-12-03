@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "e3090a21",
+  "source_version": "205eefa9",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T20:36:52.098Z",
+  "timestamp": "2026-12-03T21:22:37.710Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `e3090a21`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T20:36:52.098Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `205eefa9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T21:22:37.710Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:36:50.366Z  
+> **Harvest Timestamp**: 2026-12-03T21:22:36.691Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1722,84 +1722,19 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3090a21` (2026-12-03)
-**Commit Message**: Retry failed training pairs individually
+### Incident Patch 1: `205eefa9` (2026-12-03)
+**Commit Message**: Resume NUC 190 List Transposition
 
-Resume training from the failed pair instead of repeating all previously processed pairs, while retaining the shared retry limit.
+Renews the claim of the continuous /nuc-proposal cycle that allocated
+this NUC in 44beb79ec56e1fb4738cf55e6667b10122926cd7 at 03:48 on
+03-Dec-2026. The latest allocation or claim is more than 12 hours old
+while the proposal is still in preparation, so the cycle keeps it
+claimed. No file changes.
 
-**File**: `arc/src/flow.ts` (modified, +26/-28)
-```diff
-@@ -57,19 +57,19 @@ export async function start(puzzle_id: string = "9af7a82c") {
- 
-   const train_attempts = [];
- 
--  for (let success = false; !success; ) {
--    const attempt_number: number = train_attempts.length + 1;
--    const attempt = {
--      dataset: {
--        input_matrix: undefined,
--        instances: undefined,
--      },
--      status: undefined,
--      error: undefined,
--    };
--
--    try {
--      for (const [index, dataset] of train.dataset.entries()) {
-+  for (const [index, dataset] of train.dataset.entries()) {
-+    for (let success = false; !success; ) {
-+      const attempt_number: number = train_attempts.length + 1;
-+      const attempt = {
-+        dataset: {
-+          input_matrix: undefined,
-+          instances: undefined,
-+        },
-+        status: undefined,
-+        error: undefined,
-+      };
-+
-+      try {
-         milestone.segmenting_training_objects({
-           attempt_number,
-           pair_number: index + 1,
-@@ -128,23 +128,21 @@ export async function start(puzzle_id: string = "9af7a82c") {
-         object.attach({ objects, instances });
- 
-         dataset.instances = instances;
--      }
-+        success = true;
-+      } catch (error) {
-+        if (train_attempts.length === 2) {
-+          throw error;
-+        }
- 
--      success = true;
--    } catch (error) {
--      if (train_attempts.length === 2) {
--        throw error;
-+        attempt.status = "ERROR";
-+        attempt.error = error.message;
-+        train_attempts.push(attempt);
-+        milestone.attempt_failed({
-+          phase: "learning",
-+          attempt_number,
-+          error: attempt.error,
-+        });
-       }
--
--      attempt.status = "ERROR";
--      attempt.error = error.message;
--
--      train_attempts.push(attempt);
--      milestone.attempt_failed({
--        phase: "learning",
--        attempt_number,
--        error: attempt.error,
--      });
-     }
-   }
- 
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8gHzhKormX1ZWXWX3a
+
+
 
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
@@ -1821,89 +1756,6 @@ Resume training from the failed pair instead of repeating all previously process
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Retry failed training pairs individually
-
-**RULE**:
-When implementing operations in `arc/src/flow.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `e3090a21`: Retry failed training pairs individually. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/flow.ts`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-  for (const [index, dataset] of train.dataset.entries()) {
-    for (let success = false; !success; ) {
-      const attempt_number: number = train_attempts.length + 1;
-      const attempt = {
-        dataset: {
-          input_matrix: undefined,
-          instances: undefined,
-        },
-        status: undefined,
-        error: undefined,
-      };
-
-      try {
-        success = true;
-      } catch (error) {
-        if (train_attempts.length === 2) {
-          throw error;
-        }
-        attempt.status = "ERROR";
-        attempt.error = error.message;
-        train_attempts.push(attempt);
-        milestone.attempt_failed({
-          phase: "learning",
-          attempt_number,
-          error: attempt.error,
-        });
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-  for (let success = false; !success; ) {
-    const attempt_number: number = train_attempts.length + 1;
-    const attempt = {
-      dataset: {
-        input_matrix: undefined,
-        instances: undefined,
-      },
-      status: undefined,
-      error: undefined,
-    };
-
-    try {
-      for (const [index, dataset] of train.dataset.entries()) {
-      }
-      success = true;
-    } catch (error) {
-      if (train_attempts.length === 2) {
-        throw error;
-
-      attempt.status = "ERROR";
-      attempt.error = error.message;
-
-      train_attempts.push(attempt);
-      milestone.attempt_failed({
-        phase: "learning",
-        attempt_number,
-        error: attempt.error,
-      });
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3090a21` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15829,3 +15829,8 @@
 | `CYCLE-20261203-VK9O` | `2026-12-03T21:11:48.828Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12104` | Yes (`91911c98...`) |
 | `CYCLE-20261203-VP6T` | `2026-12-03T21:11:55.205Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12105` | Yes (`d912df4a...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T21:12:27.689Z` | `hf-recursivesi-flint-v1.1` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D2F9D25A` [Domain D] | Yes (`c7f92e20...`) |
+| `CYCLE-20261203-93R9` | `2026-12-03T21:22:20.613Z` | `LiquidAI/LFM3-1.7B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm3-1.7b-learnings.md` | Yes (`3bf90b34...`) |
+| `CYCLE-20261203-96F0` | `2026-12-03T21:22:24.060Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12106` | Yes (`12e92bbf...`) |
+| `CYCLE-20261203-9CDN` | `2026-12-03T21:22:31.787Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12107` | Yes (`62bc946f...`) |
+| `CYCLE-20261203-9GQA` | `2026-12-03T21:22:37.426Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`d068b48e...`) |
+| `CYCLE-20261203-9H92` | `2026-12-03T21:22:38.102Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12108` | Yes (`a3b1686f...`) |
