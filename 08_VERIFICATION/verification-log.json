@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-KY5M",
-    "timestamp": "2026-12-02T00:16:10.474Z",
-    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-    "contentHash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-KZRQ",
-    "timestamp": "2026-12-02T00:16:12.566Z",
-    "repository": "NVIDIA/cuda-rust",
-    "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-L79Y",
-    "timestamp": "2026-12-02T00:16:22.294Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-L9R2",
-    "timestamp": "2026-12-02T00:16:25.502Z",
-    "repository": "arangodb/arangodb",
-    "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-XB8W",
     "timestamp": "2026-12-02T00:25:47.312Z",
     "repository": "different-ai/openwork",
@@ -7490,6 +7430,66 @@
     "repository": "gocd/gocd",
     "learningId": "learn-github-gocd-gocd",
     "contentHash": "15995eacad7c8c415e413900e0290a42c329197d220a386511738d86872c239c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-I2S2",
+    "timestamp": "2026-12-03T14:29:25.010Z",
+    "repository": "nitrojs/nitro",
+    "learningId": "learn-github-nitrojs-nitro",
+    "contentHash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-I41J",
+    "timestamp": "2026-12-03T14:29:26.647Z",
+    "repository": "wquguru/cicada",
+    "learningId": "learn-github-wquguru-cicada",
+    "contentHash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-I7AR",
+    "timestamp": "2026-12-03T14:29:30.867Z",
+    "repository": "zama-ai/tfhe-rs",
+    "learningId": "learn-github-zama-ai-tfhe-rs",
+    "contentHash": "00d00b2d08ac70f7c4ece79ddac76627c33c4a8f79138c666961c3305b2ec7a1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-I94Z",
+    "timestamp": "2026-12-03T14:29:33.251Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

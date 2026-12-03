@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T14:19:33.003Z",
+  "last_updated": "2026-12-03T14:29:40.670Z",
   "directives": [
     {
       "id": "CD-001",
@@ -101135,6 +101135,83 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4FF5AB-build-deps-bump-com-autonomousapps-depen.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-I31R",
+      "directive_title": "report failed routes in prerender error",
+      "source_repo": "nitrojs/nitro",
+      "source_commit": "ccba20b7",
+      "staged_file": "11_INBOX/candidate-directives/CD-I31R-report-failed-routes-in-prerender-error.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I4BI",
+      "directive_title": "Simultaneous interpretation no longer goes silent with \"This PC doesn'",
+      "source_repo": "wquguru/cicada",
+      "source_commit": "c85cab90",
+      "staged_file": "11_INBOX/candidate-directives/CD-I4BI-simultaneous-interpretation-no-longer-goes-silent-with-this-pc-doesn.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-I7JZ",
+      "directive_title": "clean noisy inputs in neg and overflowing_neg",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "422b82ec",
+      "staged_file": "11_INBOX/candidate-directives/CD-I7JZ-clean-noisy-inputs-in-neg-and-overflowing_neg.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I9E9",
+      "directive_title": "execution interrupt crash on shutdown",
+      "source_repo": "typedb/typedb",
+      "source_commit": "b2d5ceea",
+      "staged_file": "11_INBOX/candidate-directives/CD-I9E9-execution-interrupt-crash-on-shutdown.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-ICNL",
+      "directive_title": "prerender): report failed routes in prerender error",
+      "source_repo": "unjs-nitro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ICNL-prerender-report-failed-routes-in-prerender-error.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-IDS5",
+      "directive_title": "windows): Simultaneous interpretation no longer goes silent with \"This PC doesn'",
+      "source_repo": "wquguru-cicada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IDS5-windows-simultaneous-interpretation-no-longer-goes-silent-with-this-pc-doesn.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-IEUW",
+      "directive_title": "gpu): clean noisy inputs in neg and overflowing_neg",
+      "source_repo": "zama-ai-tfhe-rs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IEUW-gpu-clean-noisy-inputs-in-neg-and-overflowing_neg.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     }
   ]
 }

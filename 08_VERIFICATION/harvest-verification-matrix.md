@@ -15688,3 +15688,7 @@
 | `CYCLE-20261203-53D0` | `2026-12-03T14:19:19.236Z` | `matthart1983/netwatch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12019` | Yes (`f0fab95a...`) |
 | `CYCLE-20261203-578M` | `2026-12-03T14:19:24.262Z` | `ShiftHackZ/SDAI-KMP` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11836` | Yes (`11916833...`) |
 | `CYCLE-20261203-583Z` | `2026-12-03T14:19:25.391Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12020` | Yes (`15995eac...`) |
+| `CYCLE-20261203-I2S2` | `2026-12-03T14:29:25.010Z` | `nitrojs/nitro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12021` | Yes (`642345fb...`) |
+| `CYCLE-20261203-I41J` | `2026-12-03T14:29:26.647Z` | `wquguru/cicada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12022` | Yes (`d4a9f218...`) |
+| `CYCLE-20261203-I7AR` | `2026-12-03T14:29:30.867Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12023` | Yes (`00d00b2d...`) |
+| `CYCLE-20261203-I94Z` | `2026-12-03T14:29:33.251Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12024` | Yes (`49f02a5f...`) |

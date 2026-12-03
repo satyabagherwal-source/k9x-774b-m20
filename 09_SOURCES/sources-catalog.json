@@ -2023,10 +2023,10 @@
     "repository": "nitrojs/nitro",
     "platform": "github",
     "sourceUrl": "https://github.com/unjs/nitro",
-    "sourceVersion": "925c1355",
+    "sourceVersion": "ccba20b7",
     "license": "NOASSERTION",
-    "contentHash": "a3b92817b8c0dec494a6f250c5e4c300aec9bf35b24bc9533338eedbaebd81db",
-    "lastHarvestedAt": "2026-11-25T03:59:13.977Z",
+    "contentHash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
+    "lastHarvestedAt": "2026-12-03T14:29:25.015Z",
     "learningId": "learn-github-nitrojs-nitro"
   },
   "unjs-h3": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "d19b14ce",
+    "sourceVersion": "422b82ec",
     "license": "NOASSERTION",
-    "contentHash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
-    "lastHarvestedAt": "2026-12-03T09:17:51.517Z",
+    "contentHash": "00d00b2d08ac70f7c4ece79ddac76627c33c4a8f79138c666961c3305b2ec7a1",
+    "lastHarvestedAt": "2026-12-03T14:29:30.872Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "1d64d182",
+    "sourceVersion": "b2d5ceea",
     "license": "MPL-2.0",
-    "contentHash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
-    "lastHarvestedAt": "2026-12-02T17:48:47.141Z",
+    "contentHash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
+    "lastHarvestedAt": "2026-12-03T14:29:33.256Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -12223,10 +12223,10 @@
     "repository": "wquguru/cicada",
     "platform": "github",
     "sourceUrl": "https://github.com/wquguru/cicada",
-    "sourceVersion": "7a1b9f93",
+    "sourceVersion": "c85cab90",
     "license": "Apache-2.0",
-    "contentHash": "42017ac2509ea44fdb4c17b0c9b76d86e88d1d5e715e259a3592ac63438930d1",
-    "lastHarvestedAt": "2026-11-28T20:28:08.105Z",
+    "contentHash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
+    "lastHarvestedAt": "2026-12-03T14:29:26.652Z",
     "learningId": "learn-github-wquguru-cicada"
   },
   "heymrun-heym": {

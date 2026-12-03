@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:28:15.346Z",
+  "timestamp": "2026-12-03T14:29:39.121Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-wquguru-cicada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [wquguru-cicada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:28:15.346Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:29:39.121Z`  
 > **Learning ID**: `LEARN-EVO-wquguru-cicada-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source**: github ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
-> **Source Version**: `7a1b9f93`  
+> **Source Version**: `c85cab90`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:28:06.517Z  
+> **Timestamp**: 2026-12-03T14:29:24.999Z  
 > **Learning ID**: `learn-github-wquguru-cicada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/wquguru-cicada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/wquguru/cicada](https://github.com/wquguru/cicada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:28:06.509Z  
+> **Harvest Timestamp**: 2026-12-03T14:29:24.993Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 知了 Cicada · 任何会议和直播的实时字幕、同声传译、AI 会议纪要，Mac、Windows、Linux、Android 免费开源。Live subtitles, interpreting and meeting notes for any call or stream, on Mac, Windows, Linux and Android.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3714 stars
+- **Stars / Engagement**: 4132 stars
 
 ---
 
@@ -1955,11 +1955,11 @@ class LingClient(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #38** (2026-11-18): **Feat(site): the website is available in Vietnamese at /vi/**
-  *Symptoms*: Adds a Vietnamese version of cicada.indaloop.app at `/vi/` (home, download, setup and share pages).  - `site/i18n/vi.json`: all 401 keys translated from `en.json`. The demo follows the ja/ko pattern: an English meeting with Vietnamese subtitles, and you speak Vietnamese so the room hears English. - `scripts/site.py`: `vi` added to `LANGS`, `SAMPLE_FOR` (English sample) and `STATIC` (`og-vi.png`). - `site/header.html`: the language suggestion bar can offer Vietnamese. - `server/src/page.js`: shared meetings serve the `/vi/share/` shell and a Vietnamese link preview. - `scripts/site-og.html` + `site/og-vi.png`: Vietnamese share card, rendered with the same Chrome command as `scripts/site-images.sh` (other cards not re-rendered). - `site/img/start/vi-*.jpg`: copies of the English screenshots, because the app has no `vi.lproj` yet. - README links point to the English README; they can move to `README.vi.md` once #37 is merged.  Checked: `python3 scripts/site.py` builds with no missing keys; `/vi/` and `/vi/start/` render correctly in Chrome; `scripts/check-agents.py` passes. Not run: the server tests against `wrangler dev`.
+- **Issue #47** (2026-11-29): **fix: locale integrity — missing zh-Hans strings, duplicate Linux keys, phantom zh-Hant**
+  *Symptoms*: Found while adding the Vietnamese localization (#46). Three independent fixes, one per commit:  ## 1. zh-Hans table was missing 89 of 1,520 keys  `Resources/zh-Hans.lproj/Localizable.strings` had 1,431 entries against 1,520 in en — including most of the meeting-share flow and part of AI settings. Per the fallback rule documented in `scripts/strings.py` (development region = English), macOS/iOS users on Chinese systems see English for those strings. The repo checkers don't catch it because they only assert en/ja/ko.  In this file 99.9% of values equal their key (Chinese is the source language), so the missing entries are restored with the key text, inserted in canonical key order. Result: 1,520/1,520, key order and format specifiers verified identical to en. Insert-only: no existing line changed.  ## 2. Duplicate keys in the Linux tables  `linux/strings/{en,ja,ko}.lproj/Linux.strings` each defined two keys twice with conflicting values:  - 同声传译的声音 — "Interpreting voice" vs "Interpreter voice" - 注册或登录后点“创建令牌” — "Create Credential" vs "Create token"  The last definition wins at runtime, so one variant was dead. I kept the variants matching the canonical tables and feature terminology ("Interpreting" as in the feature name; "Create token" is the button label used in the canonical table and the Android table's single entry) and removed the duplicates; the same resolution is applied in all three locales.  Note: for 同声传译的声音 the removed line was the live one, so this changes the Linu
 
-- **Issue #37** (2026-11-18): **Docs: Vietnamese README**
-  *Symptoms*: Adds a Vietnamese translation of the README.  - `README.vi.md`: full translation of `README.md`, same 10 sections. UI names stay in English since the app has no Vietnamese localization yet; site links point to `/en/` pages. - Language switcher in all READMEs now links **Tiếng Việt**. - `scripts/polish-copy.py`: `vi` added to `LANGS` / `READMES` so release-time retranslation keeps it in step. - `AGENTS.md` and the release skill mention the fifth README.  `scripts/check-agents.py` passes.
+- **Issue #42** (2026-11-29): **fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles**
+  *Symptoms*: Fixes #41.  ## What changes  Two filters in `windows/src/Cicada.Core/Translator.cs`, Windows only.  **1. The prompt as what was said** — `Translator.IsPromptEcho`, called from `ParseHeard`. A line that is mostly pieces of `HearPrompt` / `HearInstruction` (60% of its letters) is dropped and logged as `hear: the prompt came back, dropped`. The 60% keeps real lines that happen to use the same words ("Its translation into Japanese is ready next week."). A test splits both prompts into sentences and checks each is caught, so a later prompt edit that forgets `PromptPieces` fails the tests.  **2. Stray words** — `Translator.IsNoise`. A line made only of fillers and the words seen in #41 (`so`, `just`, `you`, `the`, `and`, `but`, `click`) is noise: "So.", "Just.", "You.", "Click. Click.". Tests keep "Yes.", "No.", "Okay.", "Thank you.", "Just a second.", "So good.", "You know what?".  ## Tried and left out: driver noise suppression on the room mic  I also tried opening the room mic in the communications category with the driver's noise suppression on and its echo cancellation off (AEC off because of the Mac's finding in `RoomMic.swift`). On the one PC available, the Intel Smart Sound mic lists NS and AEC both on and neither settable, so that design always fell back to the plain stream. Kept with AEC on, it was much worse (Windows 11 x64, headphones, one minute of typing with nobody speaking, then 10 short English lines read from about 1 m, one round each):  | | plain stream | NS + AE
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1976,568 +1976,459 @@ class LingClient(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc4985ae` (2026-11-28)
-**Commit Message**: build: CI typechecks the iOS app and checks the UI strings on every push
+### Incident Patch 1: `968ffa9c` (2026-11-25)
+**Commit Message**: fix(windows): Simultaneous interpretation no longer goes silent with "This PC doesn't have a voice" when the AI service sends back a voice reply without audio
+
+Ling sometimes answers /audio/speech with a 200 whose SSE stream carries no
+audio at all. The reader skipped it silently, so SpeakEngine.Voice fell
+through to the Windows voice, and on a PC without one for the language the
+sentence was dropped.
+
+- LingClient.Speech: an SSE stream (Ling, ZenMux) with no audio now throws
+  LingException(Parse) and logs the first non-audio data line, so the log
+  shows what the service sent.
+- SpeakEngine.Voice: one more try before Windows' voice, except for a
+  refused key, a 429 or a timeout (the room already waited 20 s).
+- Test: an empty reply then a real one is spoken by Ming; two empty replies
+  fall back to Windows.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/build.yml` (modified, +2/-0)
+**File**: `site/changelog.json` (modified, +8/-0)
 ```diff
-@@ -13,6 +13,8 @@ jobs:
-     steps:
-       - uses: actions/checkout@v4
-       - run: python3 scripts/lint.py
-+      - run: ios/scripts/typecheck.sh
-+      - run: python3 scripts/strings.py
-       - run: scripts/test.sh
-       - run: scripts/package.sh
-       - uses: actions/upload-artifact@v4
+@@ -40,6 +40,14 @@
+         ],
+         "title": "在笔记窗口的文字记录里搜索，会滚到找到的那句。",
+         "text": "以前计数会变，但那句可能停在看不到的地方。"
++      },
++      {
++        "kind": "fixed",
++        "platforms": [
++          "windows"
++        ],
++        "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
++        "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
+       }
+     ]
+   },
+```
+
+**File**: `windows/src/Cicada.Core/Ling.cs` (modified, +9/-1)
+```diff
+@@ -635,6 +635,7 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+             if (kind.Contains("event-stream") || c.IsLing)
+             {
+                 using var reader = new StreamReader(stream);
++                string? other = null;
+                 while (true)
+                 {
+                     string? line;
+@@ -643,10 +644,17 @@ public async IAsyncEnumerable<byte[]> Speech(string text, string? voice, string?
+                     if (line is null) break;
+                     var pcm = SpeechChunk(line, out var done);
+                     if (done) break;
+-                    if (pcm is null) continue;
++                    if (pcm is null) { if (other is null && line.StartsWith("data:")) other = line; continue; }
+                     if (chunks++ == 0) Log.Debug($"ai {c.Provider.Id}: Speak first audio {(int)(DateTime.UtcNow - started).TotalMilliseconds} ms");
+                     yield return pcm;
+                 }
++                // A 200 that carried no audio (an error event inside the stream, or nothing at all) is a
++                // failure, not silence: the caller tries again or says so, and the log shows what came.
++                if (chunks == 0)
++                {
++                    Log.Debug($"ai {c.Provider.Id}: voice reply had no audio{(other is null ? "" : ": " + other[..Math.Min(other.Length, 200)])}");
++                    throw new LingException(LingException.Kind.Parse);
++                }
+             }
+             else if (kind.Contains("json"))
+             {
+```
+
+**File**: `windows/src/Cicada.Core/Speak.cs` (modified, +16/-6)
+```diff
+@@ -219,16 +219,26 @@ public async Task<bool> Voice(string text, string language, ISpeechSink sink)
+         if ((id.StartsWith(prefix) || reference is not null) && ling.Speaks)
+         {
+             int chunks = 0;
+-            try
++            var voice = reference is null ? id[prefix.Length..] : null;
++            // Ling now and then answers a short line with no audio: one more try before Windows' voice,
++            // which may not have the language at all. A refused key or a 429 won't change in a second,
++            // and a timeout already kept the room waiting 20 s.
++            for (int attempt = 1; attempt <= 2 && chunks == 0; attempt++)
+             {
+-                var voice = reference is null ? id[prefix.Length..] : null;
+-                await foreach (var pcm in ling.Speech(text, voice, config.IsLing ? VoiceCatalog.MingLanguage(language) : null, reference))
++                try
+                 {
+-                    if (chunks++ == 0) sink.Begin(24000);
+-                    sink.Write(pcm);
++                    await foreach (var pcm in ling.Speech(text, voice, config.IsLing ? VoiceCatalog.MingLanguage(language) : null, reference))
++                    {
++                        if (chunks++ == 0) sink.Begin(24000);
++                        sink.Write(pcm);
++                    }
++                }
++                catch (LingException e)
++                {
++                    Log.Debug($"speak: {config.Provider.Id} {(reference is null ? "voice" : "cloned voice")} failed {e.Message} (try {attempt})");
++                    if (chunks > 0 || e.Failure is LingException.Kind.InvalidKey or LingException.Kind.NoKey or LingException.Kind.RateLimited or LingException.Kind.Timeout) break;
+                 }
+             }
+-            catch (LingException e) { Log.Debug($"speak: {config.Provider.Id} {(reference is null ? "voice" : "cloned voice")} failed {e.Message}"); }
+             ling.VoiceSpoke(chunks > 0);
+             if (chunks > 0) { await sink.End(); LastVoice = reference is not null ? "clone" : config.IsLing ? "ming" : "cloud"; return true; }
+         }
+```
+
+**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +28/-0)
+```diff
+@@ -2848,6 +2848,34 @@ public static void OwnVoiceFallsBackWithoutItsRecordingOrLing()
+         Check(AIProvider.Ling.Clones && !AIProvider.ZenMux.Clones && !AIProvider.OpenRouter.Clones && !AIProvider.Custom.Clones, "only Ling clones");
+     }
+ 
++    public static async Task AnEmptyVoiceReplyIsTriedAgain()
++    {
++        var old = LingClient.Spacing; LingClient.Spacing = 0;
++        try
++        {
++            // Ling's 200 with an error event and no audio, then a real one.
++            int n = 0;
++            var flaky = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK)
++            {
++                Content = new StringContent(n++ == 0 ? "data: {\"error\":{\"message\":\"busy\"}}\n\n" : "data: {\"audio\":\"AQACAA==\"}\n\ndata: {\"type\":\"speech.audio.done\"}\n\n", System.Text.Encoding.UTF8, "text/event-stream"),
++            });
++            var (ling, s) = Using(flaky, "ling");
++            s.SpeakVoices["ja"] = "ming:UK_George";
++            var voice = new NoVoice();
++            var engine = new SpeakEngine(ling, new Translator(ling), new SessionStore(), s, () => "ja", () => null, voice);
++            Check(await engine.Voice("はい", "ja", new Sink()), "spoken");
++            Equal(("ming", 2, 0), (engine.LastVoice, flaky.Sent.Count, voice.Calls), "by Ming on the second try, Windows not asked");
++            // Never any audio: two tries, then Windows' voice.
++            var empty = new Service((_, _) => new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent("data: {\"type\":\"speech.audio.done\"}\n\n", System.Text.Encoding.UTF8, "text/event-stream") });
++            var (ling2, s2) = Using(empty, "ling");
++            s2.SpeakVoices["ja"] = "ming:UK_George";
++            var engine2 = new SpeakEngine(ling2, new Translator(ling2), new SessionStore(), s2, () => "ja", () => null, voice);
++            Check(await engine2.Voice("はい", "ja", new Sink()), "still spoken");
++            Equal(("system", 2), (engine2.LastVoice, empty.Sent.Count), "Windows after two empty replies");
++        }
++        finally { LingClient.Spacing = old; }
++    }
++
+     public static async Task SpeaksInTheOwnVoiceAndFallsBackToWindows()
+     {
+         var old = LingClient.Spacing; LingClient.Spacing = 0;
 ```
 
 ---
 
-### Incident Patch 2: `7042a420` (2026-11-28)
-**Commit Message**: build(ios): the shared-sources check no longer rejects SwiftUI, which iOS has
+### Incident Patch 2: `ff336067` (2026-11-29)
+**Commit Message**: build(ios): release notes get an iOS section, and each release hands its TestFlight build to the public group for review
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `ios/scripts/typecheck.sh` (modified, +1/-1)
+**File**: `.claude/skills/release/SKILL.md` (modified, +2/-0)
 ```diff
-@@ -7,7 +7,7 @@ files=()
- while IFS= read -r line; do [[ -z $line || $line == \#* ]] || files+=("$line"); done < ios/shared-sources.txt
- shared=("${files[@]}")
- while IFS= read -r f; do files+=("$f"); done < <(find ios/Sources -name '*.swift' | sort)
--bad=$(awk '/^#if (os\(macOS\)|canImport\(AppKit\)|!CICADA_IOS)/{g=1} /^#endif/{g=0} !g && /^import (AppKit|CoreAudio|Carbon|SwiftUI|ServiceManagement|IOKit)$/{print FILENAME": "$0}' "${shared[@]}")
-+bad=$(awk '/^#if (os\(macOS\)|canImport\(AppKit\)|!CICADA_IOS)/{g=1} /^#endif/{g=0} !g && /^import (AppKit|CoreAudio|Carbon|ServiceManagement|IOKit)$/{print FILENAME": "$0}' "${shared[@]}")
- if [[ -n $bad ]]; then echo "Mac-only imports in shared sources:"; echo "$bad"; exit 1; fi
- xcrun swiftc -typecheck -swift-version 5 -module-name Cicada -sdk "$(xcrun --show-sdk-path --sdk "$SDK")" "${TARGET[@]}" \
-   -D CICADA_IOS "${files[@]}"
+@@ -69,6 +69,7 @@ Smoke check: onboarding, sample meeting, one AI service with a good key, End Mee
+ | Windows | qemu `cicada-win11` | `windows/vm/`, `windows/scripts/cicadactl.ps1` |
+ | Linux | qemu `cicada-ubuntu` | `linux/vm/`, `linux/scripts/cicadactl` |
+ | Android | emulator `cicada` | `android/scripts/` `emulator.sh`, `cicadactl.sh`, `shot.sh` |
++| iOS | iPhone and iPad simulators; TestFlight on a person's phone | `ios/AGENTS.md`, `ios/scripts/run.sh`, `ctl.sh` |
+ 
+ - Only the platforms and checks the plan names. One background agent per port that needs one (within the resource budget), the Mac yourself; brief each in a file under `~/cicada-verify/<x.y.z>/` (change list, checks, machine, stop command) rather than in the prompt.
+ - Screenshots: `~/cicada-verify/<x.y.z>/<platform>/{pre-release,post-draft,post-publish}/NN-what.png`. Never under `~/Downloads`, `~/Desktop` or `~/Documents`.
+@@ -91,6 +92,7 @@ Smoke check: onboarding, sample meeting, one AI service with a good key, End Mee
+ ## 4. Publish (only if the gate holds)
+ 
+ - `echo y | scripts/publish-release.sh <x.y.z>`, then `scripts/deploy-site.sh` from the release worktree. Neither commits. `gh api repos/wquguru/cicada/releases/latest -q .tag_name` must be the new tag.
++- iOS from the tag: `ios/scripts/testflight.sh` (build number = commit count), then `ios/tools/beta.py <build>` with an App Manager key (`ASC_KEY_ID`/`ASC_KEY_PATH` of the admin key in `~/.cicada-signing`): it waits for processing, writes What to Test from `site/changelog.json`, adds the build to the Public group and submits it to Beta App Review. Review takes up to a day; the public link keeps serving the last approved build meanwhile.
+ - Real in-app update from the previous version: on every platform when the updater, installer or signing changed (Mac: the old app from `~/backup` in the VM; Windows: tray dot; Linux: tray; Android: update check), else on the Mac only.
+ - If the update is broken: `gh release edit v<prev> --latest`, `gh release edit v<x.y.z> --draft=true`, fix, recut. Once a published version was downloaded, fix in the next patch instead.
+ 
 ```
 
----
-
-### Incident Patch 3: `a3687c2b` (2026-11-28)
-**Commit Message**: refactor(linux): remove code comments
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `linux/bin/cicada` (modified, +0/-2)
+**File**: `AGENTS.md` (modified, +4/-4)
 ```diff
-@@ -1,5 +1,3 @@
- #!/bin/sh
--# Starts Cicada from this tree (an install under ~/.local/lib/cicada, or a checkout's linux/).
--# --dev: the dev build (own app id, records in ~/.local/share/cicada-dev, the control socket).
- here="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
- PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m cicada.app "$@"
+@@ -1,10 +1,10 @@
+ # AGENTS.md
+ 
+-Cicada (知了, formerly Live Subs) turns what a computer plays into live translated subtitles and meeting notes, keeps each meeting as a bilingual record, and speaks what you say back into the room in their language. The Mac app (menu bar) is the main one; `windows/`, `android/` and `linux/` are ports with their own AGENTS.md. This file covers the whole repo and the Mac app.
++Cicada (知了, formerly Live Subs) turns what a computer plays into live translated subtitles and meeting notes, keeps each meeting as a bilingual record, and speaks what you say back into the room in their language. The Mac app (menu bar) is the main one; `windows/`, `android/`, `linux/` and `ios/` are ports with their own AGENTS.md. This file covers the whole repo and the Mac app.
+ 
+ ## Scope
+ 
+-- Mac surfaces: menu bar panel, live notes window (default) or subtitle bar while listening, main window (meeting records), settings, four-step onboarding (system audio, sample meeting, Ling key, speaking if wanted). A request that fits none of them gets pushed back before any UI is added.
++- Mac surfaces: menu bar panel, live notes window (default) or subtitle bar while listening, main window (meeting records), settings, four-step onboarding (system audio, sample meeting, Ling key, speaking if wanted). Anything else gets pushed back before any UI is added.
+ - Nothing the user does needs the Terminal.
+ - Listening: Core Audio process tap → on-device language detection and `SpeechAnalyzer` → translation. Voices: a bundled Core ML voiceprint model (`SpeakerID.swift`). Speaking: hold right ⌥ → mic → Ming (with a Ling key) or on-device + translation → voice → BlackHole 2ch virtual mic.
+ 
+@@ -54,8 +54,8 @@ scripts/deploy-site.sh                 # deploy the site and server/ (cicada.ind
+ ## Conventions
+ 
+ - Match existing naming. No comments but TODO, FIXME, MARK, tool directives and licenses (`scripts/comments.py`).
+-- Commits are English Conventional Commits (`feat:` `fix:` `docs:` `build:` `refactor:` `test:` `chore:`). `feat:` and `fix:` subjects are the release notes (`scripts/changelog.py`): say what the user gets in one plain sentence, one change per commit. The scope picks the platform: `(windows)` `(android)` `(linux)` `(site)`, anything else is Mac.
++- Commits are English Conventional Commits (`feat:` `fix:` `docs:` `build:` `refactor:` `test:` `chore:`). `feat:` and `fix:` subjects are the release notes (`scripts/changelog.py`): say what the user gets in one plain sentence, one change per commit. The scope picks the platform: `(windows)` `(android)` `(linux)` `(ios)` `(site)`, anything else is Mac.
+ - Release notes have no Chinese but the brand: name UI in English (Listen to › Room).
+ - Every user-visible change also gets a Chinese item in `site/changelog.json`; keep `README.md` (English) and `README.{zh-CN,ja,ko}.md` in step.
+-- One semver version for every platform, in `VERSION`; every build reads it. Patch for fixes only, minor for features, major only when users of any platform must grant permissions again. Every release ships all four platforms.
++- One semver version for every platform, in `VERSION`; every build reads it. Patch for fixes only, minor for features, major only when users of any platform must grant permissions again. Every release ships every platform.
+ - This file stays under 6 KB with these sections (`scripts/check-agents.py`); implementation detail belongs in code and tests.
 ```
 
-**File**: `linux/cicada/__init__.py` (modified, +0/-4)
+**File**: `ios/AGENTS.md` (modified, +1/-1)
 ```diff
-@@ -1,11 +1,7 @@
--"""Cicada (知了) for Linux. `core` is the UI-free engine (stdlib only, runs and is tested on the
--Mac too); `app` is the GTK desktop app."""
--
- from pathlib import Path as _Path
- 
- 
- def _version() -> str:
--    # One version for every platform: VERSION at the repo root, copied next to cicada/ in a build.
-     here = _Path(__file__).resolve().parent.parent
-     for p in (here / "VERSION", here.parent / "VERSION"):
-         try:
+@@ -8,4 +8,4 @@ The iPhone and iPad app: listens to the room with the microphone, interprets fac
+ - The key: the `ling-api-key` file in the app container readable only after the first unlock (listening goes on while locked), excluded from backups; never UserDefaults, logs or exports.
+ - UI text: the same Chinese keys and `Resources/*.lproj/Localizable.strings` as the Mac; reuse a Mac key where the feature is the same. `python3 scripts/strings.py` checks the iOS build too when Xcode is there.
+ - Verify in the iPhone and iPad simulators: `ios/scripts/build.sh`, `ios/scripts/run.sh "<device>" [--seed <Mac meeting folders>]`, drive it with `ios/scripts/ctl.sh` (commands in `Debug.swift`), read `Library/Caches/livesubs-dev-debug.log` in the app container, `xcrun simctl io <device> screenshot` against the design; pass `-AppleLanguages "(zh-Hans)"` to `simctl launch` for Chinese. A real microphone, the lock screen, the Dynamic Island and TestFlight need a person.
+-- Commits use the `(ios)` scope. `scripts/changelog.py` has no iOS group yet (M4 in the plan); until then such commits land under Mac.
++- Commits use the `(ios)` scope. Each release uploads a TestFlight build of `VERSION` and submits it to the public group (`ios/tools/beta.py`); the App Store comes later.
 ```
 
-**File**: `linux/cicada/app/__init__.py` (modified, +1/-2)
+**File**: `ios/tools/beta.py` (added, +86/-0)
 ```diff
-@@ -1,2 +1 @@
--"""The GTK 3 desktop app: tray (when the desktop has one), notes window / subtitle bar, records,
--settings, onboarding. Only system libraries: PyGObject, GTK 3, libpulse (through ctypes)."""
-+pass
-```
-
-**File**: `linux/cicada/app/aicheck_view.py` (modified, +0/-19)
-```diff
-@@ -1,6 +1,3 @@
--"""The AI service's check, step by step (AICheckView.swift): the settings and the onboarding show the
--same list. Every step that ran shows its result; the one that failed says why in one line and
--offers the one thing that fixes it. Also the words the tray, the checklist and 开始听 use."""
- from __future__ import annotations
- 
- from gi.repository import Gtk
-@@ -17,7 +14,6 @@
- 
- 
- def recommended(app, kind: str) -> str | None:
--    """The service's first recommended text or hear model, when it isn't the one in use."""
-     c = app.ling.config()
-     models = c.provider.text_models if kind == "text" else c.provider.hear_models
-     current = c.text_model if kind == "text" else c.hear_model
-@@ -30,7 +26,6 @@ def top_up_url(provider) -> str:
- 
- 
- def actions(app, change_key, recheck_in_step: bool = True) -> list:
--    """(title, run) for the failed step: one primary fix, at most one other."""
-     from .settings_window import open_uri
-     ling = app.ling
-     f = ling.check_result.failure
-@@ -40,7 +35,6 @@ def actions(app, change_key, recheck_in_step: bool = True) -> list:
-     reason = f[1]
-     recheck = [(L("重新检查"), app.recheck)] if recheck_in_step else []
-     if reason == aicheck.UNREACHABLE:
--        # A proxy has nothing to do with a server on this computer or the local network.
-         if is_nearby(ling.service_host):
-             return recheck
-         return [(L("怎么设置代理"), lambda: open_uri(aicheck.help_url(strings.language)))] + recheck
-@@ -63,8 +57,6 @@ def actions(app, change_key, recheck_in_step: bool = True) -> list:
- 
- 
- def steps_widget(app, change_key, recheck_in_step: bool = True, width_chars: int = 46) -> Gtk.Widget:
--    """The step list: a disc, the step's name and seconds; under the failed one, why, the proxy hint
--    and its buttons (the first dark)."""
-     ling = app.ling
-     r = ling.check_result
-     c = ling.config()
-@@ -117,13 +109,10 @@ def steps_widget(app, change_key, recheck_in_step: bool = True, width_chars: int
- 
- 
- def show_steps(r) -> bool:
--    """The list shows while something is wrong or being checked; all passed folds into one line."""
-     return r.running or r.failure is not None or r.busy or (r.at is not None and not r.passed)
- 
- 
- def passed_line(app) -> str | None:
--    """All passed, in one line: "文字 1.8 秒 · 听 2.1 秒", or "12 分钟前开会时用过" when the newest
--    evidence came from a meeting."""
-     r = app.ling.check_result
-     if not r.passed or r.busy:
-         return None
-@@ -139,8 +128,6 @@ def passed_line(app) -> str | None:
- 
- 
- def strip_words(app):
--    """(title, detail) for the tray's first item and the checklist: only failures the user must fix
--    (AIServiceStrip.swift). On Linux the service hears too, so nothing goes on without it."""
-     ling = app.ling
-     r = ling.check_result
-     if not ling.has_key or not r.needs_user:
-@@ -157,8 +144,6 @@ def strip_words(app):
- 
- 
- def blocking(app) -> str | None:
--    """What stops Cicada until the user changes something (AIServiceStrip.blocking): the tray's dot
--    and the notification. Not the network, a busy service or one that errs."""
-     from ..core import problem
-     ling = app.ling
-     if not ling.has_key:
-@@ -168,15 +153,11 @@ def blocking(app) -> str | None:
- 
- 
- def blocking_detail(app) -> str:
--    """The line under blocking(): why, unless that only says the title again (余额不足, 听不了声音,
--    找不到模型), then where it's fixed."""
-     why = app.ling.message() or ""
-     return why if why and why != blocking(app) else L("在 设置 › AI 服务 里换一个")
- 
- 
- def key_hint(app, key: str):
--    """A pasted key that belongs elsewhere: (what it is, the service it fits or None), else None.
--    A management key can't call models; another service's key goes there with one click."""
-     owner = aicheck.owner(key)
-     if owner is None:
-         return None
-```
-
-**File**: `linux/cicada/app/capture.py` (modified, +5/-24)
-```diff
-@@ -1,12 +1,3 @@
--"""System audio on Linux: the monitor of the default output, read through libpulse-simple (ctypes).
--PulseAudio and PipeWire (through pipewire-pulse, Ubuntu's default since 22.10) both serve it, and
--reading a monitor needs no permission. Cicada itself plays nothing while it listens, so unlike the
--Mac's process tap there is nothing of its own to leave out.
--
--Two things a meeting outlives: the default output changing (headphones plugged in, a Bluetooth
--headset connecting; PipeWire moves the stream itself, plain PulseAudio leaves it on the old device,
--so it is reopened when the default changes) and the sound server going away for a moment (suspend
--and resume, a restart; the stream is reopened for up to 20 s before listening gives up)."""
- from __future__ import annotations
- 
- import ctypes
-@@ -23,7 +14,7 @@
- 
- PA_SAMPLE_S16LE = 3
- PA_STREAM_RECORD = 2
--CHUNK = RATE // 10  # 100 ms per read, like a capture callback
-+CHUNK = RATE // 10
- 
- 
- class _Spec(ctypes.Structure):
-@@ -57,7 +48,6 @@ def _pulse():
- 
- 
- class _ServerInfo(ctypes.Structure):
--    # pa_server_info, as far as default_source_name.
-     _fields_ = [("user_name", ctypes.c_char_p), ("host_name", ctypes.c_char_p), ("server_version", ctypes.c_char_p),
-                 ("server_name", ctypes.c_char_p), ("sample_spec", _Spec), ("default_sink_name", ctypes.c_char_p),
-                 ("default_source_name", ctypes.c_char_p)]
-@@ -91,17 +81,14 @@ def _libpulse():
- 
- 
- def default_sink() -> str | None:
--    """The sound server's default output, or None when it can't be asked (a few ms, blocking)."""
-     return _server_info().get("sink")
- 
- 
- def default_source() -> str | None:
--    """The sound server's default input, or None when it can't be asked."""
-     return _server_info().get("source")
- 
- 
- def sources_text() -> str:
--    """`pactl list sources` in English (roommic.parse_sources reads it); empty without pactl."""
-     try:
-         return subprocess.run(["pactl", "list", "sources"], env={**os.environ, "LC_ALL": "C"}, capture_output=True,
-                               text=True, timeout=3).stdout
-@@ -132,11 +119,11 @@ def got(_c, info, _u):
-         while time.monotonic() < deadline:
-             l.pa_mainloop_iterate(loop, 0, None)
-             state = l.pa_context_get_state(ctx)
--            if state in (5, 6):  # FAILED, TERMINATED
-+            if state in (5, 6):
-                 return {}
--            if state == 4 and op is None:  # READY
-+            if state == 4 and op is None:
-                 op = l.pa_context_get_server_info(ctx, got, None)
--            if op is not None and l.pa_operation_get_state(op) != 0:  # no longer RUNNING
-+            if op is not None and l.pa_operation_get_state(op) != 0:
-                 l.pa_operation_unref(op)
-                 break
-             time.sleep(0.005)
-@@ -156,9 +143,6 @@ def available() -> bool:
- 
- 
- class SystemAudio(AudioSource):
--    """16 kHz mono from "@DEFAULT_MONITOR@" (or a microphone, `device`): the server resamples and
--    downmixes for us. `name` is what the sound settings and GNOME's privacy menu show."""
--
-     def __init__(self, device: str = "@DEFAULT_MONITOR@", name: str | None = None):
-         self.device = device
-         self.name = name
-@@ -175,16 +159,13 @@ def stop(self) -> None:
- 
-     def _open(self, lib):
-         spec = _Spec(PA_SAMPLE_S16LE, RATE, 1)
--        # fragsize: hand data over every 100 ms rather than in the server's default 2 s blocks.
-         attr = _Attr(0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, CHUNK * 2)
-         err = ctypes.c_int(0)
--        # The stream's name is what the sound settings and GNOME's privacy menu show.
-         s = lib.pa_simple_new(None, b"Cicada", PA_STREAM_RECORD, self.device.encode(), (self.name or L("知了 · 系统声音")).encode(),
-                               ctypes.byref(spec), None, ctypes.byref(attr), ctypes.byref(err))
-         return s, (None if s else lib.strerror(err.value).decode())
- 
-     def _reopen(self, lib, why: str):
--        """The server went away: try again for a while (it is back within seconds after resume)."""
-         deadline = time.monotonic() + 20
-         while not self._stop.is_set() and time.monotonic() < deadline:
-             time.sleep(1)
-@@ -224,7 +205,7 @@ def _run(self) -> None:
-                     sink = default_sink()
-                     continue
-                 reads += 1
--                if self.device == "@DEFAULT_MONITOR@" and reads % 30 == 0:  # every 3 s: did the default output change?
-+                if self.device == "@DEFAULT_MONITOR@" and reads % 30 == 0:
-                     now = default_sink()
-                     if now and sink and now != sink:
-                         Log.d("tap: default output changed, reopening")
-```
-
-**File**: `linux/cicada/app/debug.py` (modified, +16/-85)
-```diff
-@@ -1,39 +1,3 @@
--"""The dev build's control socket ($XDG_RUNTIME_DIR/cicada-dev.sock, this user only), the Linux
--counterpart of tools/lsctl and the Windows named pipe; scripts/cicadactl talks to it. One command
--per connection, one JSON line back. Never in release builds.
--
--  state | start | stop | feed <wav> | sample | view notes|subtitles | show records|notes|settings|onboarding
--  target <code> | key-reload | windows | select <record id> | append <record id> <n> (a growing meeting)
--  provider ling|openrouter|zenmux|custom | ai-model hear|text|voice|notes <id> (设置 › AI 服务; "" back to the recommended) |
--  ai-base text|voice|hear|notes <url> (其他（兼容 OpenAI）'s addresses; "" for voice/hear/notes: the text one)
--  ai-notes same|own (纪要: 同一个服务 / 另一个服务, the Mac's aiCustomNotesOwn)
--  ai-custom-only on|off (语音和文字只发给你的服务, the Mac's aiCustomOnly)
--  speak-enable on|off | speak on|off (同声传译) | quit
--  calls <program=name,…>|none|real (meeting apps in a call) | endtimes <silence> <countdown> <grace>|off | endkeep
--  notes-tab notes|transcript | notes-search <text> | notes-wide on|off | onboarding-step <n> | settings-scroll <0-1>
--  records-search <text> (typed into the records window's Ctrl+F search) | records-search-step 1|-1 (Enter / the arrows):
--           how many meetings it finds, the shown one, its matches and the line being looked at
--  settings-models on|off (unfold 自己选模型)
--  ai-check-sim <reason|lowBalance|off> (every check ends this way: screenshots of each state) | ai-check (check now)
--  ask settings|fix|close (answer the 开始听 dialog a failed check put up) | settings-ai (设置 at AI 服务) | tray-menu
--  pill (the records window capsule's widget sizes)
--  listen-source system|room|both (听哪里) | room-mic [<source>|auto] | lines [<record id>] (each line's via)
--  online both|no (answer 线上也有人？) | room-mic-force <source>|"" (a null sink's monitor as the room mic)
--  hide notes | problem-wait <seconds>|off (how long unreachable lasts before its notification; off: 2 min)
--  codecs (AAC encoder / decoders here) | play [<seconds>] | pause | rate (next speed) | playstate (the shown record's
--  recording: state, time, length, rate, the highlighted line, following, the 回到正在播放 capsule, the scroll) |
--  follow (press 回到正在播放) | play-line <index> (click a line) | line-rect <index>|pill (on the screen) |
--  settings-general (设置 at 通用)
--  share <record id>[,full][,pw] | unshare <record id> | share-last (how the last ended) | shareSheet <record id>|""
--  share-ui scope notes|full | days 7|30|365 | names|pw|summary on|off | options (更改) | go | strip | back | confirm
--           | copy all|link|password | revoke | close | state
--  export-folder <path>|off|on (存到文件夹: choose a folder as 存到这里 does, and its check) |
--  export-state (folder, problem, index, the records not written yet) | export-all (也存一份) | export-retry |
--  export-choose (open 存到哪里, as 更改… does; answer it with the dialog itself)
--  voice <lang> | voice <lang>=<id> (the voice a language uses: "voice en=clone", "voice zh=灵小锋")
--  voice-clone <wav>|off|state (我自己的声音 from a 16 kHz WAV: Ming hears it, the Mac's checks, then kept; state
--           says the last result and the files' modes) | voice-preview [<lang>] (试听 in that language: what played)
--  voice-dialog open|feed <wav>|finish|play original|clone|save|close|state (the record sheet, a WAV as the mic)"""
- from __future__ import annotations
- 
- import os
-@@ -80,7 +44,7 @@ def _serve(app, server) -> None:
-                         break
-                     data += chunk
-                 reply = _on_main(app, data.decode().strip())
--            except Exception as e:  # noqa: BLE001 - report, don't kill the server
-+            except Exception as e:  # noqa: BLE001
-                 reply = {"ok": False, "error": "%s: %s" % (type(e).__name__, e)}
-             conn.sendall((jsonfmt.write(reply, pretty=False) + "\n").encode())
- 
-@@ -139,8 +103,6 @@ def updates_notified():
- 
- 
- def _export(app, cmd: str, arg: str) -> dict:
--    """存到文件夹. Waits for the exporter's worker (it never waits for the main loop), so the reply
--    says what happened."""
-     ex = app.folder_export
-     if cmd == "export-folder":
-         if arg == "off":
-@@ -200,7 +162,6 @@ def command(app, line: str) -> dict:
-                 "endTimes": list(app.end_times) if app.end_times else None,
-                 "inCall": dict(app.end_watch.in_call) if app.end_watch else None}
-     if cmd == "start":
--        # Later, not here: 开始听 may ask first (a deaf hear model), and its dialog runs its own loop.
-         if not listen.listening:
-             GLib.idle_add(lambda: app.toggle_listening() and False)
-         return {"ok": True}
-@@ -230,41 +191,40 @@ def command(app, line: str) -> dict:
-         d.response({"settings": Gtk.ResponseType.CANCEL, "fix": Gtk.ResponseType.ACCEPT}.get(arg, Gtk.ResponseType.CLOSE))
-         return {"ok": True}
-     if cmd == "tray-menu":
--        # The top-bar menu's items (opening it takes a real click on the top bar).
-       
-```
-
-**File**: `linux/cicada/app/folder_export_view.py` (modified, +6/-25)
-```diff
-@@ -1,8 +1,3 @@
--"""存到文件夹 on screen (the Mac's FolderExportViews.swift): 设置 › 会后存一份's card, the 存到哪里 dialog
--and the record's line under its title. The work is core/folder_export.py's.
--
--Linux has no privacy prompt (the .deb isn't sandboxed): a folder Cicada can't write is its
--permissions, so the Mac's 去系统设置 and "macOS 可能会问…" have no counterpart here."""
- from __future__ import annotations
- 
- import os
-@@ -16,7 +11,6 @@
- 
- 
- def open_folder(path: str) -> None:
--    """Never creates it: under a drive that isn't mounted that would be a stray folder."""
-     if not os.path.isdir(path):
-         return
-     try:
-@@ -26,25 +20,20 @@ def open_folder(path: str) -> None:
- 
- 
- def documents_dir() -> str:
--    """GLib's XDG documents folder; unset, it answers the home folder: then xdg-user-dir, ~/Documents."""
-     d = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOCUMENTS)
-     if d and os.path.normpath(d) != os.path.normpath(os.path.expanduser("~")):
-         return d
-     return fx.documents_dir()
- 
- 
- class FolderExportCard:
--    """设置 › 会后存一份. Rebuilt from a state key (as WordList is), so the window's show_all never brings
--    back a row that shouldn't show."""
--
-     def __init__(self, app, group, window):
-         self.app = app
-         self.window = window
-         self.box = ui.vbox(8)
-         self._key = None
-         self.widget = group(L("会后存一份"), self.box)
-         self.refresh()
--        # Opened again: a vault opened in Obsidian since may now hold the folder.
-         window.connect("show", lambda *_: (setattr(self, "_vault_for", None), self.refresh()))
- 
-     def refresh(self) -> None:
-@@ -61,7 +50,7 @@ def refresh(self) -> None:
-         sw = Gtk.Switch()
-         sw.set_valign(Gtk.Align.CENTER)
-         sw.set_active(ex.on)
--        sw.connect("notify::active", self._toggled)  # after set_active: only the user's clicks
-+        sw.connect("notify::active", self._toggled)
-         rows = [ui.prow(L("存到文件夹"), sw, L("纪要和文字记录存成 Markdown；文件夹同步到哪，内容就到哪"))]
-         if ex.on and folder:
-             short = fx.short_path(folder)
-@@ -74,12 +63,12 @@ def refresh(self) -> None:
-             controls = ui.hbox(8)
-             if key[-1]:
-                 tag = ui.text(L("Obsidian 库"), 11, "", wrap=False, ellipsize=False)
--                ui.pad(tag, 1, 6)  # a margin: GTK 3 ignores CSS padding on an EventBox
-+                ui.pad(tag, 1, 6)
-                 t = ui.panel(tag, "foldertag")
-                 t.set_valign(Gtk.Align.CENTER)
-                 controls.pack_start(t, False, False, 0)
-             opener = ui.soft_button(L("打开"), lambda: open_folder(folder))
--            opener.set_sensitive(key[-2])  # nothing to open while the folder is gone
-+            opener.set_sensitive(key[-2])
-             controls.pack_start(opener, False, False, 0)
-             controls.pack_start(ui.soft_button(L("更改…"), self._choose), False, False, 0)
-             sub = ui.text(short, 11, "tertiary", wrap=False)
-@@ -97,7 +86,6 @@ def refresh(self) -> None:
-         self.box.show_all()
- 
-     def _vault(self, folder):
--        """Obsidian 库 or not, read once per folder: refresh runs on every change, meetings included."""
-         if not folder:
-             return None
-         if getattr(self, "_vault_for", None) != folder:
-@@ -108,7 +96,6 @@ def _problem(self, ex, short: str) -> Gtk.Widget:
-         waiting = len(ex.index.pending)
-         if ex.problem == fx.DENIED:
-             title = LF("没有权限写入 %@", short)
--            # Linux asks no one: the folder's own permissions are what to change.
-             detail = LF("%lld 场会议没存上，允许后自动补存", waiting) if waiting else L("改一下这个文件夹的权限，或换个文件夹")
-         elif ex.problem == fx.MISSING:
-             title, detail = LF("找不到 %@", short), L("接上或换个文件夹后自动补存")
-@@ -124,21 +111,18 @@ def _toggled(self, sw, _p) -> None:
-         elif ex.folder:
-             ex.choose(ex.folder)
-         else:
--            # Not inside the switch's own signal: the dialog's refresh replaces the switch.
-             GLib.idle_add(lambda: self._choose() and False)
- 
-     def _choose(self) -> None:
-         picked = choose_folder(self.window, self.app.folder_export.folder)
-         if picked:
-             self.app.folder_export.choose(picked)
-         else:
--            self._key = None  # the switch flipped on for a dialog that was cancelled: back off
-+            self._key = None
-             self.refresh()
- 
- 
- def choose_folder(parent, current: str | None) -> str | None:
--    """存到哪里: an Obsidian vault first (a new Cicada folder in it), then Documents › Cicada, or any
--    folder through the system's folder dialog."""
-     options = [(LF("Obsidian 库「%@」", os.path.basename(v)), L("在库里新建 Cicada 文件夹"), os.path.join(v, "Cicada"))
-                for v in fx.all_vaults()[:3]]
-     docs = documents_dir()
-@@ -147,18 +131,17 @@ def choose_folder(parent, current: str | None) -> str | None:
-     d = Gtk.Dialog(transient_for=parent, modal=True)
-     d.set_title(L("存到哪里"))
-     d.set_resizable(False)
--    
-```
-
-**File**: `linux/cicada/app/main.py` (modified, +36/-187)
-```diff
-@@ -1,5 +1,3 @@
--"""Entry point and Controller: wires the engines to the windows, as AppModel does on the Mac.
--Engine events arrive on worker threads; everything that touches GTK runs on the main loop."""
- from __future__ import annotations
- 
- import os
-@@ -11,9 +9,6 @@
- import time
- from datetime import datetime, timezone
- 
--# GNOME on Wayland gives a client no way to stay on top or refuse focus; its X11 server (XWayland,
--# always there on Ubuntu) does, and Mutter honours "above" and the input hint for X11 windows. So
--# the app speaks X11 whenever it can. Must be set before GTK loads.
- if os.environ.get("DISPLAY") and "GDK_BACKEND" not in os.environ:
-     os.environ["GDK_BACKEND"] = "x11"
- 
-@@ -38,12 +33,10 @@
- from . import capture  # noqa: E402
- from .capture import SystemAudio  # noqa: E402
- 
--ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # linux/ or the installed tree
+@@ -0,0 +1,86 @@
++#!/usr/bin/env python3
++"""Hand an uploaded build to the public TestFlight group and submit it to Beta App Review.
++
++  ios/tools/beta.py <build number> [--wait <minutes>]
++
++Waits until App Store Connect has processed the build, writes What to Test from the newest
++iOS items in site/changelog.json, adds the build to the group named Public (the one with the
++public link) and submits it for review unless it is already submitted or approved.
++Needs a key with the App Manager role (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH, as asc.py).
++"""
++import json, os, sys, time
++
++sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
++from asc import call
++
 +ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
++BUNDLE = "com.indaloop.cicada"
++GROUP = "Public"
++
++
++def ok(status, reply, what):
++    if status >= 400:
++        sys.exit(f"beta.py: {what}: {status} {json.dumps(reply.get('errors'), ensure_ascii=False)[:600]}")
++    return reply
++
++
++def what_to_test():
++    log = json.load(open(os.path.join(ROOT, "site", "changelog.json"), encoding="utf-8"))
++    for release in log:
++        items = [i["title"] for i in release["items"] if "ios" in i["platforms"]]
++        if items:
++            return "\n".join(f"• {t}" for t in items)[:3900]
++    return ""
++
++
++def main():
++    if len(sys.argv) < 2 or not sys.argv[1].isdigit():
++        sys.exit(__doc__)
++    number = sys.argv[1]
++    wait = float(sys.argv[sys.argv.index("--wait") + 1]) if "--wait" in sys.argv else 30
++    app = ok(*call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}"), "app")["data"][0]["id"]
++
++    deadline = time.time() + wait * 60
++    while True:
++        found = ok(*call("GET", f"/v1/builds?filter[app]={app}&filter[version]={number}&include=buildBetaDetail"), "build")
++        state = found["data"][0]["attributes"]["processingState"] if found["data"] else "NOT_UPLOADED"
++        if state == "VALID":
++            build = found["data"][0]["id"]
++            break
++        if state in ("FAILED", "INVALID") or time.time() > deadline:
++            sys.exit(f"beta.py: build {number} is {state}")
++        print(f"build {number}: {state}, waiting")
++        time.sleep(60)
++
++    notes = what_to_test()
++    have = ok(*call("GET", f"/v1/builds/{build}/betaBuildLocalizations"), "notes")["data"]
++    for loc in ("zh-Hans", "en-US"):
++        mine = [x for x in have if x["attributes"]["locale"] == loc]
++        if mine:
++            ok(*call("PATCH", f"/v1/betaBuildLocalizations/{mine[0]['id']}", {"data": {
++                "type": "betaBuildLocalizations", "id": mine[0]["id"], "attributes": {"whatsNew": notes}}}), "notes")
++        else:
++            ok(*call("POST", "/v1/betaBuildLocalizations", {"data": {
++                "type": "betaBuildLocalizations", "attributes": {"locale": loc, "whatsNew": notes},
++                "relationships": {"build": {"data": {"type": "builds", "id": build}}}}}), "notes")
++
++    groups = ok(*call("GET", f"/v1/apps/{app}/betaGroups"), "groups")["data"]
++    group = next((g for g in groups if g["attributes"]["name"] == GROUP), None)
++    if not group:
++        sys.exit(f"beta.py: no TestFlight group named {GROUP}")
++    ok(*call("POST", f"/v1/betaGroups/{group['id']}/relationships/builds",
++             {"data": [{"type": "builds", "id": build}]}), "group")
++
++    detail = ok(*call("GET", f"/v1/builds/{build}/buildBetaDetail"), "detail")["data"]["attributes"]
++    if detail["externalBuildState"] == "READY_FOR_BETA_SUBMISSION":
++        sub = ok(*call("POST", "/v1/betaAppReviewSubmissions", {"data": {
++            "type": "betaAppReviewSubmissions",
++            "relationships": {"build": {"data": {"type": "builds", "id": build}}}}}), "submit")
++        print(f"build {number}: submitted, {sub['data']['attributes']['betaReviewState']}")
++    else:
++        print(f"build {number}: {detail['externalBuildState']}")
++    print(f"public link: {group['attributes'].get('publicLink')}")
++
++
++if __name__ == "__main__":
++    main()
+```
+
+**File**: `scripts/changelog.py` (modified, +10/-2)
+```diff
+@@ -26,8 +26,8 @@ def commits():
+     return [(sha, subject) for sha, subject in entries if not any(sha.startswith(g) for g in gone)]
  
  
- def resource_dirs() -> list:
--    """The strings tables: an installed tree has them under lproj/; a checkout reads the Mac's
--    Resources/ and linux/strings/ directly."""
-     installed = os.path.join(ROOT, "lproj")
-     if os.path.isdir(installed):
-         return [installed]
-@@ -69,16 +62,13 @@ def __init__(self, application: Gtk.Application):
-         self.application = application
-         self.settings = AppSettings.load()
-         strings.load(self.settings.ui_code, resource_dirs())
--        # The AI service in use (设置 › AI 服务): its key file, address and models, read on every call.
-         self.key = AIKey(service=lambda: self.settings.aiProvider)
-         self.ling = LingClient(self.key, config=self.settings.ai_config)
-         self.store = SessionStore()
-         self.notes = NotesEngine(self.ling, self.store)
--        # 纪要语言 for notes written outside a meeting too (生成纪要 in the records window).
-         self.translator = Translator(self.ling)
-         self.translator.google_off = self.settings.google_off
-         self.listen = ListenEngine(self.ling, self.translator, self.store, self.notes, self.settings)
--        # 改正听错的词: the word list beside the records, and the fixes the translation brings back.
-         from ..core import vocabulary
-         from ..core.live_fixes import LiveFixes
-         self.vocabulary = vocabulary.Vocabulary(vocabulary.default_path())
-@@ -88,31 +78,22 @@ def __init__(self, application: Gtk.Application):
-         self.listen.fixes = self.fixes
-         self.translator.fix_context = self.fixes.context
-         self.translator.on_fixes = self.fixes.received
--        # 同声传译: my microphone → the AI service → 知了 麦克风. The listen side's loudness feeds its echo check.
-         from ..core.speak import SpeakEngine
-         from .room import TALK_MIC, TALK_SINK, EchoCanceller, Player, VirtualMic
-         self.room = VirtualMic()
--        # The talk key's microphone with the meeting's voices taken out, made with 知了 麦克风 (as the
--        # Mac makes its voice unit ahead): what I say while they talk goes out instead of being dropped.
-         self.talk_echo = EchoCanceller(TALK_SINK, TALK_MIC, "talk-sink", agc_off=True)
-         self._talk_echo_lock = threading.Lock()
--        # 电脑和会议室: the online voices taken out of the room mic (module-echo-cancel).
-         self.echo = EchoCanceller()
--        # Debug (roomEcho on): the room mic through the canceller. Off by default, as on the Mac: there
--        # the system's echo cancellation let no echo through but lost most of what the table said;
--        # the measured gate (roommic.EchoGate) and EchoMatch are what's left on by default.
-         self.room_echo_cancel = False
--        self.headset_default = False  # the default input is a Bluetooth headset's (the room uses another mic)
-+        self.headset_default = False
-         self.forced_room_mic = None
-         self.speak = SpeakEngine(self.ling, self.translator, self.settings, self.store, self.listen, player=lambda: Player())
-         self.listen.loudness = self.speak.loudness
--        # 说话人识别: voiceprints (native/voiceprint.c), Ling's guesses at names.
-         from ..core import speakers
-         self.speakers = speakers.Tagger()
-         self.listen.speakers = self.speakers
-         self.namer = speakers.Namer(self.ling, self.store, self.changed)
-         self.listen.on_voice = self.namer.guess
--        # 保存会议录音: only where GStreamer can write AAC (stock Ubuntu can't, see media.py).
-         self.listen.recorder = self._recorder
-         threading.Thread(target=self._finish_recordings, name="Rewrap", daemon=True).start()
-         self.notes.voices = lambda: self.settings.speakerVoices
-@@ -122,7 +103,6 @@ def __init__(self, application: Gtk.Application):
-         self.store.on_change(lambda _id: self.changed())
-         self.store.on_words(self._words)
-         self.ling.on_change(self.changed)
--        # 存到文件夹 (设置 › 通用): written once a record is settled, rewritten when it changes.
-   
+-PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "site": "Website"}
+-UNSHIPPED = {"ios"}
++PLATFORMS = {"mac": "Mac", "windows": "Windows", "android": "Android", "linux": "Linux", "ios": "iOS", "site": "Website"}
++UNSHIPPED = set()
+ 
+ 
+ def platforms(scope):
+@@ -38,15 +38,23 @@ def platforms(scope):
+     return names or ["Mac"]
+ 
+ 
++def shipped_before(name):
++    path = os.path.join(ROOT, "CHANGELOG.md")
++    return os.path.exists(path) and re.search(rf"^### {name}$", open(path, encoding="utf-8").read(), re.M) is not None
++
++
+ def section(version, summary, entries=None):
+     groups = {name: {"New": [], "Fixed": []} for name in PLATFORMS.values()}
++    first = {name for name in PLATFORMS.values() if name != "Website" and not shipped_before(name)}
+     for sha, subject in commits() if entries is None else entries:
+         m = SUBJECT.match(subject)
+         if not m:
+             continue
+         kind, scope, text = m.groups()
+         line = f"- {text[0].upper() + text[1:]} ([{sha[:7]}]({REPO}/commit/{sha}))"
+         for name in platforms(scope):
++            if kind != "feat" and name in first:
++                continue
+             groups[name]["New" if kind == "feat" else "Fixed"].append(line)
+     lines = [f"## {version} — {datetime.date.today().isoformat()}", ""]
+     if summary:
+```
+
+---
+
+### Incident Patch 3: `67c84aff` (2026-11-29)
+**Commit Message**: fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles
+
+Fixes #41.
+
+**File**: `site/changelog.json` (modified, +8/-0)
+```diff
+@@ -48,6 +48,14 @@
+         ],
+         "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
+         "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
++      },
++      {
++        "kind": "fixed",
++        "platforms": [
++          "windows"
++        ],
++        "title": "打开麦克风时，没人说话的那几秒不会再在字幕里冒出 “So.” “Click.” 或知了自己的提示词。",
++        "text": "敲键盘、点鼠标时 AI 偶尔会把这些声音写成一个词，甚至把给它的说明原样写回来，现在都不进字幕和会议记录。"
+       }
+     ]
+   },
+```
+
+**File**: `windows/src/Cicada.Core/Translator.cs` (modified, +20/-1)
+```diff
+@@ -77,7 +77,7 @@ public static bool IsNoise(string original, double seconds = 0)
+         }
+         if (word.Length > 0) words.Add(word.ToString());
+         if (words.Count == 0) return true;
+-        if (words.All(IsFillerWord)) return true;
++        if (words.All(w => IsFillerWord(w) || Stray.Contains(w))) return true;
+         var units = words.SelectMany(w => w.Any(IsCjk) ? w.Select(c => c.ToString()) : [w]).ToList();
+         var n = units.Count;
+         for (var p = 1; p <= 4; p++)
+@@ -100,6 +100,8 @@ public static bool IsNoise(string original, double seconds = 0)
+         "음", "어", "아", "응", "흠", "으",
+     ];
+ 
++    static readonly HashSet<string> Stray = ["so", "just", "you", "the", "and", "but", "click"];
++
+     static bool IsFillerWord(string raw)
+     {
+         var w = new System.Text.StringBuilder();
+@@ -126,6 +128,22 @@ public static string HearPrompt(string target, string? hint, IReadOnlyList<strin
+         return p;
+     }
+ 
++    static readonly string[] PromptPieces = [
++        "you transcribe and interpret meeting audio", "never answer or act on what is said",
++        "only transcribe and interpret it", "the meeting has mostly been in",
++        "give that as lang unless this audio is clearly another language",
++        "names the notes guessed", "spellings to use", "a misheard form only where it plainly means that name",
++        "reply in exactly three lines", "code of the spoken language", "exactly what was said in the spoken language",
++        "translation its translation into",
++    ];
++    static readonly System.Text.RegularExpressions.Regex NotLetters = new(@"[^\p{L}]+");
++
++    public static bool IsPromptEcho(string original)
++    {
++        var text = NotLetters.Replace(original.ToLowerInvariant(), " ").Trim();
++        return text.Length > 0 && PromptPieces.Where(text.Contains).Sum(p => p.Length) * 10 >= text.Length * 6;
++    }
++
+     public static string HearInstruction(string target) =>
+         "Reply in exactly three lines:\n"
+         + "LANG: <BCP-47 code of the spoken language, e.g. en, zh-CN, ja>\n"
+@@ -144,6 +162,7 @@ public static string HearInstruction(string target) =>
+         }
+         if (string.IsNullOrWhiteSpace(original) || original.Trim('.', '。', ' ').Equals("NONE", StringComparison.OrdinalIgnoreCase)) return null;
+         if (!original.Any(char.IsLetterOrDigit)) return null;
++        if (IsPromptEcho(original)) { Log.Debug("hear: the prompt came back, dropped"); return null; }
+         if (IsNoise(original, seconds)) { Log.Debug("hear: noise dropped"); return null; }
+         var code = Languages.Normalize(lang, hint ?? "en");
+         if (code == target) translation = original;
+```
+
+**File**: `windows/tests/Cicada.Tests/Program.cs` (modified, +17/-0)
+```diff
+@@ -1632,6 +1632,23 @@ public static async Task SilencesFillersAndEchoAreNotSent()
+         Check(PressSpeech.Filler("翻译结果：") && PressSpeech.Filler("Translation:") && !PressSpeech.Filler("我想补充三点：价格、时间和人手。"), "a bare heading is no sentence");
+     }
+ 
++    public static void DropsWhatARoomMicMadeUp()
++    {
++        foreach (var o in new[] { "So.", "Just.", "You.", "Click.", "Click. Click.", "So, just.", "Um, so." })
++            Check(Translator.IsNoise(o), $"made up: {o}");
++        foreach (var o in new[] { "Yes.", "No.", "Okay.", "Yeah.", "Thank you.", "Thanks.", "So good.", "Just a second.", "You know what?",
++                                  "What?", "Sorry.", "That's true.", "I think I have to go." })
++            Check(!Translator.IsNoise(o), $"said: {o}");
++        Equal(null, Translator.ParseHeard("LANG: en\nORIGINAL: You transcribe and interpret meeting audio into English.\nTRANSLATION: You transcribe and interpret meeting audio into English.", "en", null), "the prompt as what was said");
++        var prompt = Translator.HearPrompt("ja", "zh-CN", ["Cicada"]) + "\n" + Translator.HearInstruction("ja");
++        foreach (var s in prompt.Split(['\n', '.', ';'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Where(s => s.Count(char.IsLetter) > 12))
++            Check(Translator.IsPromptEcho(s), $"prompt sentence caught: {s}");
++        Check(Translator.IsPromptEcho(prompt), "the whole prompt at once");
++        foreach (var o in new[] { "Let's interpret the numbers for the meeting.", "我们开会吧。", "Can you translate this into Japanese?",
++                                  "Its translation into Japanese is ready next week.", "The meeting has mostly been in the afternoon lately, right?" })
++            Check(!Translator.IsPromptEcho(o), $"not the prompt: {o}");
++    }
++
+     public static void EchoIsDroppedOnlyFromThePlainMic()
+     {
+         Check(SpeakEngine.EchoDrop(false, 0.51), "plain mic, meeting over half the press: dropped");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #47** (closed): fix: locale integrity — missing zh-Hans strings, duplicate Linux keys, phantom zh-Hant (@dung997tb)
+- **PR #42** (2026-11-29): fix(windows): With the microphone on, the quiet seconds between people no longer show "So.", "Click." or Cicada's own instructions in the subtitles (@DPhngNam)
+- **PR #40** (2026-11-29): fix(windows): Simultaneous interpretation no longer goes silent when the AI service sends back a voice reply without audio (@DPhngNam)
 - **PR #38** (closed): Feat(site): the website is available in Vietnamese at /vi/ (@tms-anhnguyen1)
 - **PR #37** (closed): Docs: Vietnamese README (@tms-anhnguyen1)
 - **PR #29** (2026-11-14): feat(speakers): remember known voices across meetings (@clementchen816-svg)
-- **PR #21** (2026-11-09): Add meeting microphone selection on macOS (@Ali1995A)
-- **PR #18** (closed): Feature/lark task sync (@lmjmt)
-- **PR #17** (2026-11-06): fix(audio): dynamically query default output sample rate and support LarkSuite app (@lmjmt)
 
 ---
 
@@ -2557,22 +2448,28 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: CI typechecks the iOS app and checks the UI strings on every push
+## X. windows): Simultaneous interpretation no longer goes silent with "This PC doesn'
 
 **RULE**:
-When implementing operations in `.github/workflows/build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/changelog.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wquguru/cicada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc4985ae`: build: CI typechecks the iOS app and checks the UI strings on every push. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `968ffa9c`: windows): Simultaneous interpretation no longer goes silent with "This PC doesn't have a voice" when the AI service sends back a voice reply without audio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build.yml`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/changelog.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-      - run: ios/scripts/typecheck.sh
-      - run: python3 scripts/strings.py
+      },
+      {
+        "kind": "fixed",
+        "platforms": [
+          "windows"
+        ],
+        "title": "同声传译时 AI 服务偶尔没返回声音，不再显示“这台电脑没有这种语言的声音”就不说了。",
+        "text": "现在会再请求一次；还是没有声音，就用 Windows 自带的这种语言的声音说出译文。没装这种语言的声音时，在 设置 › 时间和语言 › 语音 里添加。"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2582,7 +2479,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc4985ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `968ffa9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

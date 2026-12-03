@@ -15721,3 +15721,7 @@ Every entry in this ledger must capture:
 | `learn-github-matthart1983-netwatch` | `https://github.com/matthart1983/netwatch` | `87740a86` | Multi-dimensional audit evidence | 2026-12-03T14:19:19.240Z |
 | `learn-github-shifthackz-sdai-kmp` | `https://github.com/ShiftHackZ/SDAI-KMP` | `2267ea3c` | Multi-dimensional audit evidence | 2026-12-03T14:19:24.265Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `e9065e59` | Multi-dimensional audit evidence | 2026-12-03T14:19:25.395Z |
+| `learn-github-nitrojs-nitro` | `https://github.com/unjs/nitro` | `ccba20b7` | Multi-dimensional audit evidence | 2026-12-03T14:29:25.015Z |
+| `learn-github-wquguru-cicada` | `https://github.com/wquguru/cicada` | `c85cab90` | Multi-dimensional audit evidence | 2026-12-03T14:29:26.652Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `422b82ec` | Multi-dimensional audit evidence | 2026-12-03T14:29:30.872Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `b2d5ceea` | Multi-dimensional audit evidence | 2026-12-03T14:29:33.256Z |

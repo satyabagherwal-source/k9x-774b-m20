@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:37:52.312Z",
+  "timestamp": "2026-12-03T14:29:40.518Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:37:52.312Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:29:40.518Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `5c16aa7c`  
+> **Source Version**: `422b82ec`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:37:45.817Z  
+> **Timestamp**: 2026-12-03T14:29:29.409Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:37:45.810Z  
+> **Harvest Timestamp**: 2026-12-03T14:29:29.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -308,7 +308,8 @@ template <typename Torus> struct int_compression {
   int_radix_params compression_params;
   // Compression
   int8_t *fp_ks_buffer;
-  Torus *tmp_lwe;
+  /// @brief Input LWEs multiplied by the message modulus, only for 64-bit.
+  Torus *tmp_lwe = nullptr;
   Torus *tmp_glwe_array_out;
   bool gpu_memory_allocated;
   uint32_t num_lwes_stored_per_glwe;
@@ -332,12 +333,14 @@ template <typename Torus> struct int_compression {
     // num_lwes_stored_per_glwe.
     max_num_glwes = CEIL_DIV(num_radix_blocks, num_lwes_stored_per_glwe);
 
-    tmp_lwe = static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
-        safe_mul_sizeof<Torus>(
-            (size_t)num_radix_blocks,
-            (size_t)(compression_params.small_lwe_dimension + 1)),
-        streams.stream(0), streams.gpu_index(0), size_tracker,
-        allocate_gpu_memory));
+    if constexpr (std::is_same_v<Torus, uint64_t>) {
+      tmp_lwe = static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
+          safe_mul_sizeof<Torus>(
+              (size_t)num_radix_blocks,
+              (size_t)(compression_params.small_lwe_dimension + 1)),
+          streams.stream(0), streams.gpu_index(0), size_tracker,
+          allocate_gpu_memory));
+    }
     tmp_glwe_array_out =
         static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
             safe_mul_sizeof<Torus>((size_t)max_num_glwes,
@@ -352,9 +355,12 @@ template <typename Torus> struct int_compression {
         num_radix_blocks, allocate_gpu_memory);
   }
   void release(CudaStreams streams) {
-    cuda_drop_with_size_tracking_async(
-        tmp_lwe, streams.stream(0), streams.gpu_index(0), gpu_memory_allocated);
-    tmp_lwe = nullptr;
+    if (tmp_lwe != nullptr) {
+      cuda_drop_with_size_tracking_async(tmp_lwe, streams.stream(0),
+                                         streams.gpu_index(0),
+                                         gpu_memory_allocated);
+      tmp_lwe = nullptr;
+    }
 
     cuda_drop_with_size_tracking_async(tmp_glwe_array_out, streams.stream(0),
                                        streams.gpu_index(0),
@@ -628,24 +634,6 @@ public:
   } while (0)
 #endif
 
-/// @brief Rotates the blocks of a radix ciphertext right by a given number of
-/// positions.
-///
-/// Each CUDA block copies one source radix block to the destination position
-/// shifted right by value modulo blocks_count, wrapping around the ends. The
-/// rotation is out of place, so dst and src must not alias.
-///
-/// @param dst           Destination buffer receiving the rotated radix blocks
-/// @param src           Source buffer holding the radix blocks to rotate
-/// @param value         Number of positions to rotate right (taken modulo
-///                      blocks_count)
-/// @param blocks_count  Number of radix blocks to rotate
-/// @param lwe_size      Number of Torus coefficients per block (lwe_dimension
-///                      + 1)
-template <typename Torus>
-__global__ void radix_blocks_rotate_right(Torus *dst, Torus *src,
-                                          uint32_t value, uint32_t blocks_count,
-                                          uint32_t lwe_size);
 /*
  *  generate bivariate accumulator (lut) for device pointer
  *    stream - cuda stream
@@ -674,7 +662,32 @@ void generate_device_accumulator_with_encoding(
     uint64_t *max_degree, uint32_t glwe_dimension, uint32_t polynomial_size,
     uint32_t input_message_modulus, uint32_t input_carry_modulus,
     uint32_t output_message_modulus, uint32_t output_carry_modulus,
-    std::
+    std::function<Torus(Torus)> f, bool gpu_memory_allocated);
+
+template <typename Torus>
+void generate_device_accumulator_no_encoding(
+    cudaStream_t stream, uint32_t gpu_index, Torus *acc, uint64_t *degree,
+    uint32_t message_modulus, uint32_t carry_modulus, uint32_t glwe_dimension,
+    uint32_t polynomial_size, std::function<Torus(Torus)> f,
+    bool gpu_memory_allocated);
+
+/*
+ *  generate univariate accumulator (lut) for device pointer
+ *    stream - cuda stream
+ *    acc - device pointer for univariate accumulator
+ *    ...
+ *    f - evaluating function with one Torus input
+ */
+template <typename Torus>
+void generate_device_accumulator(
+    cudaStream_t stream, uint32_t gpu_index, Torus *acc, uint64_t *degree,
+    uint64_t *max_degree, uint32_t glwe_dimension, uint32_t polynomial_size,
+    uint32_t message_modulus, uint32_t carry_modulus,
+    std::function<Torus(Torus)> f, bool gpu_memory_allocated);
+
+template <typename Torus>
+void generate_many_lut_device_accumulator(
+    
 ```
 
 ### Core Architecture Module: `backends/tfhe-cuda-backend/cuda/include/integer/kv_store/kv_store_utilities.h`
@@ -1963,207 +1976,320 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0eb83d34` (2026-12-02)
-**Commit Message**: fix(gpu): clean noisy inputs in default add and scalar add/sub ops (#4294)
+### Incident Patch 1: `54c9bc5c` (2026-12-03)
+**Commit Message**: fix(gpu): clean noisy inputs in neg and overflowing_neg (#4295)
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/add.rs` (modified, +4/-19)
+**File**: `tfhe/src/integer/gpu/server_key/radix/neg.rs` (modified, +5/-8)
 ```diff
-@@ -93,11 +93,7 @@ impl CudaServerKey {
-     ) {
-         let mut tmp_rhs;
+@@ -81,7 +81,7 @@ impl CudaServerKey {
+     pub fn neg<T: CudaIntegerRadixCiphertext>(&self, ctxt: &T, streams: &CudaStreams) -> T {
+         let mut tmp_ctxt;
  
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(streams);
-@@ -145,10 +141,7 @@ impl CudaServerKey {
-         );
-         // A dirty lhs is propagated in place; a dirty rhs is duplicated first and the copy stays
-         // alive during the addition
--        let (rhs_copy, actual_full_prop_mem) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (0, 0),
-             (_, false) => (self.get_ciphertext_size_on_gpu(ct_right), full_prop_mem),
-             (false, true) => (0, full_prop_mem),
-@@ -482,11 +475,7 @@ impl CudaServerKey {
-     ) -> (CudaUnsignedRadixCiphertext, CudaBooleanBlock) {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(stream);
-@@ -635,11 +624,7 @@ impl CudaServerKey {
-     ) -> (CudaSignedRadixCiphertext, CudaBooleanBlock) {
-         let mut tmp_lhs;
-         let mut tmp_rhs;
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
-+        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-             (true, true) => (ct_left, ct_right),
-             (true, false) => {
-                 tmp_rhs = ct_right.duplicate(stream);
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_add.rs` (modified, +2/-3)
-```diff
-@@ -175,8 +175,7 @@ impl CudaServerKey {
-         Scalar: DecomposableInto<u8> + CastInto<u64>,
+-        let ct = if ctxt.block_carries_are_empty() {
++        let ct = if ctxt.is_clean() {
+             ctxt
+         } else {
+             tmp_ctxt = ctxt.duplicate(streams);
+@@ -105,7 +105,7 @@ impl CudaServerKey {
+         let ct_size = self.get_ciphertext_size_on_gpu(ctxt);
+         let num_blocks = ctxt.as_ref().d_blocks.lwe_ciphertext_count().0;
+         // A dirty input is duplicated and propagated first; the copy stays alive while negating
+-        let (ct_copy, full_prop_mem) = if ctxt.block_carries_are_empty() {
++        let (ct_copy, full_prop_mem) = if ctxt.is_clean() {
+             (0, 0)
+         } else {
+             (
+@@ -139,13 +139,10 @@ impl CudaServerKey {
+     where
          T: CudaIntegerRadixCiphertext,
      {
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(ct, streams);
-         }
- 
-@@ -192,7 +191,7 @@ impl CudaServerKey {
-             panic!("Only the standard atomic pattern is supported on GPU")
-         };
- 
--        let full_prop_mem = if ct.block_carries_are_empty() {
-+        let full_prop_mem = if ct.is_clean() {
-             0
-         } else {
-             cuda_backend_get_full_propagate_assign_size_on_gpu(
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/scalar_sub.rs` (modified, +2/-3)
-```diff
-@@ -110,8 +110,7 @@ impl CudaServerKey {
-         Scalar: DecomposableInto<u8> + Numeric + TwosComplementNegation + CastInto<u64>,
-         T: CudaIntegerRadixCiphertext,
-     {
--        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
--        if !ct.block_carries_are_empty() {
-+        if !ct.is_clean() {
-             self.full_propagate_assign(ct, streams);
-         }
- 
-@@ -128,7 +127,7 @@ impl CudaServerKey {
-         };
- 
-         // A dirty ct is propagated in place
--        let full_prop_mem = if ct.block_carries_are_empty() {
-+        let full_prop_mem = if ct.is_clean() {
-             0
-         } else {
-             cuda_backend_get_full_propagate_assign_size_on_gpu(
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/mod.rs` (modified, +12/-10)
-```diff
-@@ -31,7 +31,8 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{GpuContext, GpuFunc
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
- use crate::integer::{
--    BooleanBlock, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext, U256,
-+    BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey, ServerKey, SignedRadixCiphertext,
-+    U256,
- };
- use crate::GpuIndex;
- use rand::seq::SliceRandom;
-@@ -735,6 +736,15 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
- 
- impl<F> GpuMultiDeviceFunctionExecutor<F> {
-     pub(crate) fn setup_from_keys(&mut self, cks: &RadixClientKey, _sks: &Arc<ServerKey>) {
-+        self.setup_with_client_key(cks.as_ref());
-+    }
-+
-+    /// Setup for the tests written with the radix test harness, from the context's client key
-+    /// (`TestContext::client_key`).
-+    ///
-+    /// The GPU server key is generated from the client key on a random subset of the GPUs, the
-+    /// CPU server key of the context is not used.
-+    pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
-         // Sample a random subset of 1-N gpus, where N is the number of available GPUs
-         // A GPU index should not appear twice in the subset
-         let num_gpus = get_number_of_gpus();
-@@ -750,15 +760,7 @@ impl<F> GpuMultiDeviceFunctionExecutor<F> {
-         println!("Setting up server key on GPUs: [{gpu_indexes_to_use:?}]");
- 
-         let streams = CudaStreams::new_multi_gpu_with_indexes(&gpu_indexes);
--
--        let sks = CudaServerKey::new(cks.as_ref(), &streams);
--        streams.synchronize();
--        let context = GpuContext {
--            streams,
--            sks,
--            oprf_key: None,
+-        let mut ct = if ctxt.block_carries_are_empty() {
+-            ctxt.duplicate(streams)
+-        } else {
+-            let mut ct = ctxt.duplicate(streams);
++        let mut ct = ctxt.duplicate(streams);
++        if !ctxt.is_clean() {
+             self.full_propagate_assign(&mut ct, streams);
+-            ct
 -        };
--        self.context = Some(context);
-+        self.context = Some(GpuContext::from_client_key(cks, streams));
++        }
+ 
+         self.bitnot_assign(&mut ct, streams);
+ 
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +3/-151)
+```diff
+@@ -2,7 +2,7 @@
+ //!
+ //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
+ //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
+-//! `test_shift`, `test_rotate`, `test_neg`, `test_comparison`, `test_bitwise_op` and
++//! `test_shift`, `test_rotate`, `test_comparison`, `test_bitwise_op` and
+ //! `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise level.
+ //!
+ //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
+@@ -18,11 +18,11 @@ use crate::integer::keycache::KEY_CACHE;
+ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
+ use crate::integer::server_key::radix_parallel::tests_signed::{
+     random_non_zero_value, rotate_left_helper, rotate_right_helper, signed_add_under_modulus,
+-    signed_left_shift_under_modulus, signed_neg_under_modulus, signed_right_shift_under_modulus,
++    signed_left_shift_under_modulus, signed_right_shift_under_modulus,
+ };
+ use crate::integer::server_key::radix_parallel::tests_unsigned::{
+     nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
+-    MAX_NB_CTXT, NB_CTXT,
++    NB_CTXT,
+ };
+ use crate::integer::{BooleanBlock, RadixCiphertext, RadixClientKey, SignedRadixCiphertext};
+ use crate::shortint::parameters::*;
+@@ -297,154 +297,6 @@ where
      }
  }
  
+-pub(crate) fn legacy_signed_default_neg_test<P, T>(param: P, mut executor: T)
+-where
+-    P: Into<TestParameters>,
+-    T: for<'a> FunctionExecutor<&'a SignedRadixCiphertext, SignedRadixCiphertext>,
+-{
+-    let param = param.into();
+-    let nb_tests_smaller = nb_tests_smaller_for_params(param);
+-    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
+-    sks.set_deterministic_pbs_execution(true);
+-    let cks = RadixClientKey::from((cks, NB_CTXT));
+-    let sks = Arc::new(sks);
+-
+-    let mut rng = rand::thread_rng();
+-
+-    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
+-
+-    executor.setup(&cks, sks);
+-
+-    // -modulus is a special case, its negation cannot be
+-    // represented. rust by default returns -modulus
+-    // (which is what two complement result in)
+-    {
+-        let clear = -modulus;
+-        let ctxt = cks.encrypt_signed(clear);
+-
+-        let ct_res = executor.execute(&ctxt);
+-        let tmp = executor.execute(&ctxt);
+-        assert!(ct_res.block_carries_are_empty());
+-        assert_eq!(ct_res, tmp);
+-
+-        let dec: i64 = cks.decrypt_signed(&ct_res);
+-        let clear_result = signed_neg_under_modulus(clear, modulus);
+-
+-        assert_eq!(clear_result, dec);
+-    }
+-
+-    for _ in 0..nb_tests_smaller {
+-        let clear = rng.gen::<i64>() % modulus;
+-
+-        let ctxt = cks.encrypt_signed(clear);
+-
+-        let ct_res = executor.execute(&ctxt);
+-        let tmp = executor.execute(&ctxt);
+-        assert!(ct_res.block_carries_are_empty());
+-        assert_eq!(ct_res, tmp);
+-
+-        let dec: i64 = cks.decrypt_signed(&ct_res);
+-        let clear_result = signed_neg_under_modulus(clear, modulus);
+-
+-        assert_eq!(clear_result, dec);
+-    }
+-}
+-
+-pub(crate) fn legacy_signed_default_overflowing_neg_test<P, T>(param: P, mut overflowing_neg: T)
+-where
+-    P: Into<TestParameters>,
+-    T: for<'a> FunctionExecutor<&'a SignedRadixCiphertext, (SignedRadixCiphertext, BooleanBlock)>,
+-{
+-    let param = param.into();
+-    let nb_tests_smaller = nb_tests_smaller_for_params(param);
+-    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
+-    let cks = RadixClientKey::from((
+-        cks,
+-        crate::integer::server_key::radix_parallel::tests_cases_unsigned::NB_CTXT,
+-    ));
+-
+-    sks.set_deterministic_pbs_execution(true);
+-    let sks = Arc::new(sks);
+-
+-    let mut rng = rand::thread_rng();
+-
+-    overflowing_neg.setup(&cks, sks);
+-
+-    let cks: crate::integer::ClientKey = cks.into();
+-
+-    for num_blocks in 1..MAX_NB_CTXT {
+-        let modulus = (cks.parameters().message_modulus().0.pow(num_blocks as u32) / 2) as i64;
+-
+-        if modulus <= 1 {
+-            continue;
+-        }
+-
+-        for _ in 0..nb_tests_smaller {
+-            let clear = rng.gen_range(-modulus + 1..modulus);
+-            let ctxt = cks.encrypt_signed_radix(clear, num_blocks);
+-
+-            let (ct_res, flag) = overflowing_neg.execute(&ctxt);
+-
+-            assert_eq!(flag.0.noise_level(), NoiseLevel::NOMINAL);
+-            assert_eq!(flag.0.degree.get(), 1);
+-
+-            let dec_flag = cks.decrypt_bool(&flag);
+-            assert!(
+-                !dec_flag,
+-                "Invalid flag result for overflowing_neg({clear}),\n\
+-                Expected false, got true\n\
+-                num_blocks: {num_blocks}, modulus: {:?}",
+-                -modulus..modulus
+-            );
+-
+-            let dec_ct: i64 = cks.decrypt_signed_radix(&ct_res);
+-            let expected = clear.wrapping_neg() % modulus;
+-            assert_eq!(
+-                dec_ct,
+
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +10/-254)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_neg.rs` (modified, +12/-8)
 ```diff
-@@ -1,29 +1,27 @@
+@@ -1,11 +1,11 @@
+-use super::legacy_default_tests::{
+-    legacy_signed_default_neg_test, legacy_signed_default_overflowing_neg_test,
+-};
+ use crate::integer::gpu::server_key::radix::tests_unsigned::{
+     create_gpu_parameterized_test, GpuFunctionExecutor,
+ };
+ use crate::integer::gpu::CudaServerKey;
+-use crate::integer::server_key::radix_parallel::tests_signed::test_neg::signed_unchecked_neg_test;
++use crate::integer::server_key::radix_parallel::test_harness::TestContext;
++use crate::integer::server_key::radix_parallel::tests_signed::test_neg::{
++    default_overflowing_neg_test, signed_default_neg_test, signed_unchecked_neg_test,
++};
+ use crate::shortint::parameters::test_params::*;
+ use crate::shortint::parameters::*;
+ 
+@@ -25,11 +25,15 @@ fn integer_neg<P>(param: P)
+ where
+     P: Into<TestParameters>,
+ {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::neg);
+-    legacy_signed_default_neg_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::neg);
++    executor.setup_with_client_key(ctx.client_key());
++    signed_default_neg_test(&ctx, executor);
+ }
+ 
+ fn integer_overflowing_neg(param: impl Into<TestParameters>) {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::overflowing_neg);
+-    legacy_signed_default_overflowing_neg_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::overflowing_neg);
++    executor.setup_with_client_key(ctx.client_key());
++    default_overflowing_neg_test(&ctx, executor);
+ }
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +2/-148)
+```diff
+@@ -1,10 +1,5 @@
  //! Pre-harness versions of the default operation tests still used by the GPU backend.
  //!
--//! FIXME(gpu): the CPU tests for these operations moved to
--//! `radix_parallel::test_harness` (see `radix_parallel::tests_unsigned::test_add`,
--//! `test_scalar_add`, `test_scalar_shift`, `test_scalar_rotate`, `test_shift`, `test_rotate`,
--//! `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`),
--//! which also exercises inputs at the maximum degree and noise level.
--//! The GPU full propagation cannot take blocks at the maximum degree yet.
-+//! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
-+//! (see `radix_parallel::tests_unsigned::test_scalar_shift`, `test_scalar_rotate`,
-+//! `test_shift`, `test_rotate`, `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op`
-+//! and `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise
-+//! level.
+-//! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
+-//! (see `radix_parallel::tests_unsigned::test_scalar_shift`, `test_scalar_rotate`,
+-//! `test_shift`, `test_rotate`, `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op`
+-//! and `test_scalar_bitwise_op`), which also exercises inputs at the maximum degree and noise
+-//! level.
  //!
  //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
  //! number of bits (see `unchecked_rotate_bits_assign` in `radix_parallel::rotate`), the GPU
- //! only reads its low ⌈log₂(num_bits)⌉ bits, i.e. reduces it modulo the next power of two,
- //! which the rotate tests of this file (unchecked ones included) still model.
- //!
--//! Once both are aligned with the CPU point the GPU wrappers at the harness tests and the CPU
--//! unchecked tests, and delete this file.
-+//! Once the rotations are aligned, point the GPU wrappers at the harness tests and the CPU
-+//! unchecked tests, fixing the GPU operations the harness catches, and delete this file.
- use crate::core_crypto::prelude::UnsignedNumeric;
- use crate::integer::block_decomposition::{DecomposableInto, RecomposableFrom};
- use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
+@@ -19,9 +14,8 @@ use crate::integer::ciphertext::{IntegerCiphertext, IntegerRadixCiphertext};
  use crate::integer::keycache::KEY_CACHE;
  use crate::integer::server_key::radix_parallel::tests_cases_unsigned::FunctionExecutor;
  use crate::integer::server_key::radix_parallel::tests_unsigned::{
--    nb_tests_for_params, nb_tests_smaller_for_params, overflowing_add_under_modulus,
--    panic_if_any_block_is_not_clean, panic_if_any_block_is_not_clean_or_trivial,
--    random_non_zero_value, rotate_left_helper, rotate_right_helper, unsigned_modulus, MAX_NB_CTXT,
--    NB_CTXT,
-+    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean,
-+    panic_if_any_block_is_not_clean_or_trivial, random_non_zero_value, rotate_left_helper,
-+    rotate_right_helper, unsigned_modulus, MAX_NB_CTXT, NB_CTXT,
+-    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean,
+-    panic_if_any_block_is_not_clean_or_trivial, random_non_zero_value, rotate_left_helper,
+-    rotate_right_helper, unsigned_modulus, MAX_NB_CTXT, NB_CTXT,
++    nb_tests_for_params, nb_tests_smaller_for_params, panic_if_any_block_is_not_clean_or_trivial,
++    rotate_left_helper, rotate_right_helper, MAX_NB_CTXT, NB_CTXT,
  };
  use crate::integer::{BooleanBlock, ClientKey, RadixCiphertext, RadixClientKey};
  use crate::shortint::parameters::*;
-@@ -32,248 +30,6 @@ use rand::prelude::*;
- use std::ops::AddAssign;
- use std::sync::Arc;
+@@ -372,146 +366,6 @@ where
+     }
+ }
  
--pub(crate) fn legacy_default_add_test<P, T>(param: P, mut executor: T)
+-pub(crate) fn legacy_default_neg_test<P, T>(param: P, mut neg: T)
 -where
 -    P: Into<TestParameters>,
--    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
+-    T: for<'a> FunctionExecutor<&'a RadixCiphertext, RadixCiphertext>,
+-{
+-    let param = param.into();
+-    let nb_tests_smaller = nb_tests_smaller_for_params(param);
+-    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
+-    let cks = RadixClientKey::from((cks, NB_CTXT));
+-
+-    sks.set_deterministic_pbs_execution(true);
+-    let sks = Arc::new(sks.clone());
+-
+-    let mut rng = rand::thread_rng();
+-
+-    neg.setup(&cks, sks.clone());
+-
+-    let cks: crate::integer::ClientKey = cks.into();
+-
+-    for num_blocks in 1..MAX_NB_CTXT {
+-        let modulus = unsigned_modulus(cks.parameters().message_modulus(), num_blocks as u32);
+-
+-        for _ in 0..nb_tests_smaller {
+-            let mut clear = rng.gen_range(0..modulus);
+-            let mut ctxt = cks.encrypt_radix(clear, num_blocks);
+-
+-            let ct_res = neg.execute(&ctxt);
+-            panic_if_any_block_is_not_clean(&ct_res, &cks);
+-
+-            let dec_ct: u64 = cks.decrypt_radix(&ct_res);
+-            let expected = clear.wrapping_neg() % modulus;
+-            assert_eq!(
+-                dec_ct, expected,
+-                "Invalid result for neg({clear}),\n\
+-                Expected {expected}, got {dec_ct}\n\
+-                num_blocks: {num_blocks}, modulus: {modulus}"
+-            );
+-
+-            let ct_res2 = neg.execute(&ctxt);
+-            assert_eq!(ct_res, ct_res2, "Failed determinism check");
+-
+-            // Test with non clean carries
+-            let random_non_zero = random_non_zero_value(&mut rng, modulus);
+-            sks.unchecked_scalar_add_assign(&mut ctxt, random_non_zero);
+-            clear = clear.wrapping_add(random_non_zero) % modulus;
+-
+-            let ct_res = neg.execute(&ctxt);
+-            panic_if_any_block_is_not_clean(&ct_res, &cks);
+-
+-            let dec_ct: u64 = cks.decrypt_radix(&ct_res);
+-            let expected = clear.wrapping_neg() % modulus;
+-            assert_eq!(
+-                dec_ct, expected,
+-                "Invalid result for neg({clear}),\n\
+-                Expected {expected}, got {dec_ct}\n\
+-                num_blocks: {num_blocks}, modulus: {modulus}"
+-            );
+-            let ct_res2 = neg.execute(&ctxt);
+-            assert_eq!(ct_res, ct_res2, "Failed determinism check");
+-        }
+-    }
+-}
+-
+-pub(crate) fn legacy_default_overflowing_neg_test<P, T>(param: P, mut overflowing_neg: T)
+-where
+-    P: Into<TestParameters>,
+-    T: for<'a> FunctionExecutor<&'a RadixCiphertext, (RadixCiphertext, BooleanBlock)>,
 -{
 -    let param = param.into();
 -    let nb_tests_smaller = nb_tests_smaller_for_params(param);
@@ -2175,222 +2301,757 @@ Observed empirical fixes and code patches:
 -
 -    let mut rng = rand::thread_rng();
 -
--    executor.setup(&cks, sks);
+-    overflowing_neg.setup(&cks, sks);
 -
--    let mut clear;
+-    let cks: crate::integer::ClientKey = cks.into();
 -
 -    for num_blocks in 1..MAX_NB_CTXT {
 -        let modulus = unsigned_modulus(cks.parameters().message_modulus(), num_blocks as u32);
 -
--        let clear_0 = rng.gen::<u64>() % modulus;
--        let clear_1 = rng.gen::<u64>() % modulus;
--
--        let ctxt_0 = cks.as_ref().encrypt_radix(clear_0, num_blocks);
--        let ctxt_1 = cks.as_ref().encrypt_radix(clear_1, num_blocks);
--
--        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
--        let tmp_ct = executor.execute((&ctxt_0, &ctxt_1));
--
--        panic_if_any_block_is_not_clean(&ct_res, &cks);
--        assert_eq!(ct_res, tmp_ct);
--
--        clear = clear_0.wrapping_add(clear_1) % modulus;
--        let dec_res: u64 = cks.decrypt(&ct_res);
--        assert_eq!(
--            clear, dec_res,
--            "Invalid result for {clear_0} + {clear_1}, expected: {clear}, got: {dec_res}\n\
--             num_blocks={num_blocks}, modulus={modulus}"
--        );
--
 -        for _ in 0..nb_tests_smaller {
--            ct_res = executor.execute((&ct_res, &ctxt_0));
--            panic_if_any_block_is_not_clean(&ct_res, &cks);
+-            let clear = rng.gen_range(1..modulus);
+-            let ctxt = cks.encrypt_radix(clear, num_blocks);
 -
--            let result = (clear + clear_0) % modulus;
+-            let (ct_res, flag) = overflowing_neg.execute(&ctxt);
 -
--            let dec_res: u64 = cks.decrypt(&ct_res);
--            assert_eq!(
--                result, dec_res,
--                "Invalid result for {clear} + {clear_0}, expected: {result}, got: {dec_res}\n\
--             num_blocks={num_blocks}, modulus={modulus}"
--            );
--            clear = result;
--        }
--    }
--}
--
--pub(crate) fn legacy_default_overflowing_add_test<P, T>(param: P, mut executor: T)
--where
--    P: I
+-            panic_if_any_block_is_not_clean(&ct_res
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/mod.rs` (modified, +19/-10)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/mod.rs` (modified, +17/-0)
 ```diff
-@@ -86,6 +86,21 @@ pub(crate) struct GpuContext {
-     pub(crate) sks: CudaServerKey,
-     pub(crate) oprf_key: Option<CudaOprfServerKey>,
+@@ -497,6 +497,23 @@ where
+     }
  }
+ 
++/// For unary operations as the radix test harness passes them: in a one element tuple.
++///
++/// Unwraps the tuple and forwards to the impl taking the bare input, so the harness and the
++/// older tests run a unary operation through the same impl.
++impl<F, I, O> FunctionExecutor<(I,), O> for GpuFunctionExecutor<F>
++where
++    Self: FunctionExecutor<I, O>,
++{
++    fn setup(&mut self, cks: &RadixClientKey, sks: Arc<ServerKey>) {
++        <Self as FunctionExecutor<I, O>>::setup(self, cks, sks);
++    }
 +
-+impl GpuContext {
-+    /// Context with the GPU server key generated from `cks` on `streams`, shared by the single-
-+    /// and multi-device executors so that they are set up the same way.
-+    pub(crate) fn from_client_key(cks: &ClientKey, streams: CudaStreams) -> Self {
-+        let sks = CudaServerKey::new(cks, &streams);
-+        streams.synchronize();
-+        Self {
-+            streams,
-+            sks,
-+            oprf_key: None,
-+        }
++    fn execute(&mut self, input: (I,)) -> O {
++        <Self as FunctionExecutor<I, O>>::execute(self, input.0)
 +    }
 +}
 +
- pub(crate) struct GpuFunctionExecutor<F> {
-     pub(crate) context: Option<GpuContext>,
-     pub(crate) func: F,
-@@ -111,16 +126,10 @@ impl<F> GpuFunctionExecutor<F> {
-     /// The GPU server key is generated from the client key, the CPU server key of the context
-     /// is not used.
-     pub(crate) fn setup_with_client_key(&mut self, cks: &ClientKey) {
--        let streams = CudaStreams::new_multi_gpu();
--
--        let sks = CudaServerKey::new(cks, &streams);
--        streams.synchronize();
--        let context = GpuContext {
--            streams,
--            sks,
--            oprf_key: None,
--        };
--        self.context = Some(context);
-+        self.context = Some(GpuContext::from_client_key(
-+            cks,
-+            CudaStreams::new_multi_gpu(),
-+        ));
-     }
- }
- 
+ // Unary Function
+ impl<'a, F> FunctionExecutor<&'a RadixCiphertext, RadixCiphertext> for GpuFunctionExecutor<F>
+ where
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_add.rs` (modified, +22/-12)
+**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_neg.rs` (modified, +12/-6)
 ```diff
-@@ -1,7 +1,4 @@
--use super::legacy_default_tests::{
--    legacy_default_add_test, legacy_default_overflowing_add_test,
--    legacy_default_sum_ciphertexts_vec_test,
--};
-+use super::legacy_default_tests::legacy_default_sum_ciphertexts_vec_test;
- use crate::core_crypto::gpu::{get_number_of_gpus, CudaStreams};
- use crate::integer::bigint::U4096;
- use crate::integer::gpu::ciphertext::CudaUnsignedRadixCiphertext;
-@@ -11,9 +8,13 @@ use crate::integer::gpu::server_key::radix::tests_unsigned::{
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::keycache::KEY_CACHE;
-+use crate::integer::server_key::radix_parallel::test_harness::TestContext;
- use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
-     unchecked_add_assign_test, unchecked_add_test,
- };
-+use crate::integer::server_key::radix_parallel::tests_unsigned::test_add::{
-+    default_add_test, default_overflowing_add_test,
-+};
- use crate::integer::RadixClientKey;
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -74,18 +75,22 @@ fn integer_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::add);
--    legacy_default_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_add_test(&ctx, executor);
- }
- 
- fn multi_device_integer_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
-     let num_gpus = get_number_of_gpus();
-     if num_gpus > 1 {
--        legacy_default_add_test(param, executor);
-+        let ctx = TestContext::from_env(param);
-+        let mut executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::add);
-+        executor.setup_with_client_key(ctx.client_key());
-+        default_add_test(&ctx, executor);
-     }
- }
- 
-@@ -141,17 +146,22 @@ fn integer_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
--    legacy_default_overflowing_add_test(param, executor);
-+    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-+    executor.setup_with_client_key(ctx.client_key());
-+    default_overflowing_add_test(&ctx, executor);
- }
- 
- fn multi_device_integer_default_overflowing_add<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
--    let executor = GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-     let num_gpus = get_number_of_gpus();
-     if num_gpus > 1 {
--        legacy_default_overflowing_add_test(param, executor);
-+        let ctx = TestContext::from_env(param);
-+        let mut executor =
-+            GpuMultiDeviceFunctionExecutor::new(&CudaServerKey::unsigned_overflowing_add);
-+        executor.setup_with_client_key(ctx.client_key());
-+        default_overflowing_add_test(&ctx, executor);
-     }
- }
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_add.rs` (modified, +6/-4)
-```diff
-@@ -1,4 +1,3 @@
--use super::legacy_default_tests::legacy_default_scalar_add_test;
+@@ -1,9 +1,11 @@
+-use super::legacy_default_tests::{legacy_default_neg_test, legacy_default_overflowing_neg_test};
  use crate::integer::gpu::server_key::radix::tests_unsigned::{
      create_gpu_parameterized_test, GpuFunctionExecutor,
  };
-@@ -8,7 +7,8 @@ use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
-     default_overflowing_scalar_add_test, unchecked_scalar_add_test,
- };
- use crate::integer::server_key::radix_parallel::tests_unsigned::test_scalar_add::{
--    default_overflowing_scalar_add_signed_scalar_test, narrow_scalar_overflowing_scalar_add_test,
-+    default_overflowing_scalar_add_signed_scalar_test, default_scalar_add_test,
-+    narrow_scalar_overflowing_scalar_add_test,
- };
+ use crate::integer::gpu::CudaServerKey;
+-use crate::integer::server_key::radix_parallel::tests_unsigned::test_neg::unchecked_neg_test;
++use crate::integer::server_key::radix_parallel::test_harness::TestContext;
++use crate::integer::server_key::radix_parallel::tests_unsigned::test_neg::{
++    default_neg_test, default_overflowing_neg_test, unchecked_neg_test,
++};
  use crate::shortint::parameters::test_params::*;
  use crate::shortint::parameters::*;
-@@ -30,8 +30,10 @@ fn integer_scalar_add<P>(param: P)
+ 
+@@ -23,11 +25,15 @@ fn integer_neg<P>(param: P)
  where
-     P: Into<TestParameters> + Copy,
+     P: Into<TestParameters>,
  {
--    let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
--    legacy_default_scalar_add_test(param, executor);
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::neg);
+-    legacy_default_neg_test(param, executor);
 +    let ctx = TestContext::from_env(param);
-+    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_add);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::neg);
 +    executor.setup_with_client_key(ctx.client_key());
-+    default_scalar_add_test(&ctx, executor);
++    default_neg_test(&ctx, executor);
  }
  
- fn integer_default_overflowing_scalar_add<P>(param: P)
+ fn integer_overflowing_neg(param: impl Into<TestParameters>) {
+-    let executor = GpuFunctionExecutor::new(&CudaServerKey::overflowing_neg);
+-    legacy_default_overflowing_neg_test(param, executor);
++    let ctx = TestContext::from_env(param);
++    let mut executor = GpuFunctionExecutor::new(&CudaServerKey::overflowing_neg);
++    executor.setup_with_client_key(ctx.client_key());
++    default_overflowing_neg_test(&ctx, executor);
+ }
+```
+
+---
+
+### Incident Patch 2: `486434c8` (2026-12-03)
+**Commit Message**: fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists (#4309)
+
+* fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists
+
+A compact LWE list has one mask for each group of up to lwe_dimension LWEs, then one body for each LWE. The backend now reads the list with this layout in the expansion and in the re-randomization.
+
+* chore(gpu): add tests of compact lists and re-randomization with several masks
+
+The tests expand compact lists with one, two and three masks, expand two lists in one call, and re-randomize a ciphertext with more blocks than lwe_dimension.
+
+* chore(gpu): add a test of proven lists with an empty inner list
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/zk/zk_utilities.h` (modified, +37/-8)
+```diff
+@@ -17,13 +17,29 @@ template <typename Torus> struct compact_lwe_body {
+   Torus *body;
+   uint64_t monomial_degree;
+ 
+-  /* Body id is the index of the body in the compact ciphertext list.
+-   *  It's used to compute the rotation.
++  /* The monomial degree is the index of the body in its group of
++   * lwe_dimension bodies. It's used to compute the rotation of the mask.
+    */
+-  compact_lwe_body(Torus *body, const uint64_t body_id)
+-      : body{body}, monomial_degree{body_id} {}
++  compact_lwe_body(Torus *body, const uint64_t monomial_degree)
++      : body{body}, monomial_degree{monomial_degree} {}
+ };
+ 
++// A compact LWE list has the same layout as on the CPU: one mask of
++// lwe_dimension values for each group of up to lwe_dimension LWEs, then one
++// body for each LWE. A list with no LWE has no mask.
++inline size_t compact_lwe_list_mask_count(uint32_t lwe_dimension,
++                                          uint32_t num_lwes) {
++  PANIC_IF_FALSE(lwe_dimension > 0, "Cuda error: lwe_dimension must not be 0");
++  return CEIL_DIV(static_cast<size_t>(num_lwes),
++                  static_cast<size_t>(lwe_dimension));
++}
++
++// Number of values of a compact LWE list
++inline size_t compact_lwe_list_size(uint32_t lwe_dimension, uint32_t num_lwes) {
++  return compact_lwe_list_mask_count(lwe_dimension, num_lwes) * lwe_dimension +
++         num_lwes;
++}
++
+ template <typename Torus> struct compact_lwe_list {
+   Torus *ptr;
+   uint32_t lwe_dimension;
+@@ -33,15 +49,27 @@ template <typename Torus> struct compact_lwe_list {
+       : ptr{ptr}, lwe_dimension{lwe_dimension}, total_num_lwes{total_num_lwes} {
+   }
+ 
+-  lwe_mask<Torus> get_mask() { return lwe_mask(ptr); }
++  // Returns the mask of the index-th LWE, which is the mask of its group
++  lwe_mask<Torus> get_mask(uint32_t index) {
++    if (index >= total_num_lwes) {
++      PANIC("index out of range in compact_lwe_list::get_mask");
++    }
++
++    return lwe_mask(
++        &ptr[static_cast<size_t>(index / lwe_dimension) * lwe_dimension]);
++  }
+ 
+-  // Returns the index-th body
++  // Returns the index-th body. The bodies come after all the masks.
+   compact_lwe_body<Torus> get_body(uint32_t index) {
+     if (index >= total_num_lwes) {
+       PANIC("index out of range in compact_lwe_list::get_body");
+     }
+ 
+-    return compact_lwe_body(&ptr[lwe_dimension + index], uint64_t(index));
++    auto first_body =
++        compact_lwe_list_mask_count(lwe_dimension, total_num_lwes) *
++        lwe_dimension;
++    return compact_lwe_body(&ptr[first_body + index],
++                            static_cast<uint64_t>(index % lwe_dimension));
+   }
+ };
+ 
+@@ -66,7 +94,8 @@ template <typename Torus> struct flattened_compact_lwe_lists {
+     for (auto i = 0; i < num_compact_lists; ++i) {
+       total_num_lwes += h_num_lwes_per_compact_list[i];
+       ptr_array_to_d_compact_list[i] = curr_list;
+-      curr_list += lwe_dimension + h_num_lwes_per_compact_list[i];
++      curr_list +=
++          compact_lwe_list_size(lwe_dimension, h_num_lwes_per_compact_list[i]);
+     }
+   }
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/rerand.cuh` (modified, +1/-1)
+```diff
+@@ -43,7 +43,7 @@ void host_rerand_inplace(
+     auto list = compact_lwe_lists.get_device_compact_list(list_index);
+     for (auto lwe_index = 0; lwe_index < list.total_num_lwes; ++lwe_index) {
+       h_expand_jobs[output_index] =
+-          expand_job<Torus>(list.get_mask(), list.get_body(lwe_index));
++          expand_job<Torus>(list.get_mask(lwe_index), list.get_body(lwe_index));
+       output_index++;
+     }
+   }
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/zk/expand.cuh` (modified, +2/-2)
+```diff
+@@ -24,8 +24,8 @@ static __global__ void lwe_expand(const expand_job<Torus> *jobs,
+   auto output_mask = &lwe_array_out[(lwe_dimension + 1) * lwe_output_id];
+   auto output_body = &output_mask[lwe_dimension];
+ 
+-  // We rotate the input mask by i to calculate the mask related to the i-th
+-  // output
++  // We rotate the input mask by the index of the output inside its group of
++  // lwe_dimension LWEs to calculate the mask related to this output
+   const auto monomial_degree = input_body.monomial_degree;
+   polynomial_accumulate_monic_monomial_mul<Torus>(
+       output_mask, input_mask.mask, monomial_degree, threadIdx.x, lwe_dimension,
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/zk/zk.cuh` (modified, +14/-11)
+```diff
+@@ -21,8 +21,8 @@
+  * =============================================================================
+  *
+  * The expand algorithm transforms compact ciphertexts into standard LWE
+- * ciphertexts. Compact ciphertexts save space by sharing a single mask across
+- * multiple encrypted messages.
++ * ciphertexts. Compact ciphertexts save space: each group of up to
++ * lwe_dimension messages shares one mask.
+  *
+  * -----------------------------------------------------------------------------
+  * INPUT STRUCTURE (lwe_flattened_compact_array_in)
+@@ -37,20 +37,23 @@
+  *  │      Compact List 0            │           Compact List 1 │...
+  *  └────────────────────────────────┴────────────────────────────────────────┘
+  *
+- *  Each compact list structure:
+- *  ┌─────────────────────────────────────────────┬────────┬────────┬─────────┐
+- *  │  Shared Mask (lwe_dimension coefficients)   │ Body 0 │ Body 1 │ Body 2
+- * │... │  [a_0, a_1, ..., a_{n-1}]                   │  b_0   │  b_1   │  b_2 │
+- *  └─────────────────────────────────────────────┴────────┴────────┴─────────┘
+- *  │<────────── lwe_dimension ──────────────────>│<── num_lwes_in_list ─────>│
++ *  Each compact list structure (n = lwe_dimension, m = ceil(num_lwes / n)):
++ *  ┌──────────┬──────────┬─────┬────────────┬────────┬────────┬─────────┐
++ *  │  Mask 0  │  Mask 1  │ ... │  Mask m-1  │ Body 0 │ Body 1 │   ...   │
++ *  └──────────┴──────────┴─────┴────────────┴────────┴────────┴─────────┘
++ *  │<──────────────── m * n ───────────────>│<──── num_lwes_in_list ──>│
++ *
++ *  Mask k is shared by the LWEs k * n to k * n + n - 1. A list with no LWE
++ *  has no mask.
+  *
+  * -----------------------------------------------------------------------------
+  * EXPAND PROCESS
+  * -----------------------------------------------------------------------------
+  *
+  * 1. LWE Expansion (lwe_expand kernel):
+- *    Each (mask, body_i) pair becomes a standard LWE by rotating the mask
+- *    by i positions: LWE_i = (rotate(mask, i), body_i)
++ *    Each (mask, body_i) pair becomes a standard LWE by rotating the mask of
++ *    its group by i % n positions: LWE_i = (rotate(mask_{i / n}, i % n),
++ *    body_i)
+  *
+  * 2. Message/Carry Extraction (PBS with LUTs):
+  *    Each expanded LWE contains packed data. PBS extracts both parts:
+@@ -109,7 +112,7 @@ __host__ void host_expand_without_verification(
+     auto list = compact_lwe_lists.get_device_compact_list(list_index);
+     for (auto lwe_index = 0; lwe_index < list.total_num_lwes; ++lwe_index) {
+       h_expand_jobs[output_index] =
+-          expand_job(list.get_mask(), list.get_body(lwe_index));
++          expand_job(list.get_mask(lwe_index), list.get_body(lwe_index));
+       output_index++;
+     }
+   }
+```
+
+**File**: `tfhe/src/high_level_api/compact_list.rs` (modified, +104/-0)
+```diff
+@@ -1529,6 +1529,110 @@ mod tests {
+         }
+     }
+ 
++    /// A compact list holds one mask for each group of `lwe_dimension` LWE ciphertexts, then the
++    /// bodies of all its LWE ciphertexts. A packed list puts two blocks in each LWE ciphertext.
++    /// This test expands packed lists that use one mask, two masks and three masks.
++    #[test]
++    #[cfg(feature = "gpu")]
++    fn test_gpu_compact_list_with_several_masks() {
++        // A FheUint64 has 32 blocks of 2 bits, packed into 16 LWE ciphertexts
++        const LWES_PER_U64: usize = 16;
++        // Blocks of one (FheUint64, FheBool, FheUint16) group of the mixed list
++        const BLOCKS_PER_MIXED_GROUP: usize = 32 + 1 + 8;
++
++        // The tests below are only meaningful if the lists have the expected number of masks
++        fn mask_count(list: &CompactCiphertextList) -> usize {
++            match &list.inner {
++                InnerCompactCiphertextList::Cpu(inner) => inner.ct_list.ct_list.lwe_mask_count().0,
++                InnerCompactCiphertextList::Cuda(_) => panic!("the list must be on the CPU"),
++            }
++        }
++
++        let with_dedicated_cpk_params = crate::ConfigBuilder::with_custom_parameters(
++            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        )
++        .use_dedicated_compact_public_key_parameters((
++            PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++            PARAM_KEYSWITCH_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        ))
++        .build();
++        let without_dedicated_cpk_params = crate::ConfigBuilder::with_custom_parameters(
++            PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
++        )
++        .build();
++
++        for config in [with_dedicated_cpk_params, without_dedicated_cpk_params] {
++            let ck = crate::ClientKey::generate(config);
++            let gpu_sk = CompressedServerKey::new(&ck).decompress_to_gpu();
++            let pk = crate::CompactPublicKey::new(&ck);
++
++            set_server_key(gpu_sk);
++
++            let lwe_dimension = pk.parameters().encryption_lwe_dimension.0;
++            let u64_count_in_one_mask = lwe_dimension / LWES_PER_U64;
++
++            // One full mask, then one full mask and a partial group
++            for (u64_count, expected_mask_count) in
++                [(u64_count_in_one_mask, 1), (u64_count_in_one_mask + 1, 2)]
++            {
++                println!("lwe_dimension: {lwe_dimension}, FheUint64 count: {u64_count}");
++                let clears: Vec<u64> = (0..u64_count as u64)
++                    .map(|i| i.wrapping_mul(0x9E37_79B9_7F4A_7C15))
++                    .collect();
++                let compact_list = CompactCiphertextList::builder(&pk)
++                    .extend(clears.iter().copied())
++                    .build_packed();
++                assert_eq!(mask_count(&compact_list), expected_mask_count);
++
++                let expander = compact_list.expand().unwrap();
++                assert_eq!(expander.len(), u64_count);
++                for (i, clear) in clears.iter().enumerate() {
++                    let encrypted: crate::FheUint64 = expander.get(i).unwrap().unwrap();
++                    let decrypted: u64 = encrypted.decrypt(&ck);
++                    assert_eq!(decrypted, *clear, "FheUint64 {i} of {u64_count}");
++                }
++            }
++
++            // More than 4 * lwe_dimension blocks, so more than two masks
++            let mixed_group_count = 4 * lwe_dimension / BLOCKS_PER_MIXED_GROUP + 1;
++            println!("lwe_dimension: {lwe_dimension}, mixed group count: {mixed_group_count}");
++            let clears: Vec<(u64, bool, u16)> = (0..mixed_group_count as u64)
++                .map(|i| {
++                    (
++                        i.wrapping_mul(0x9E37_79B9_7F4A_7C15),
++                        i % 3 == 0,
++                        (i as u16).wrapping_mul(7919),
++                    )
++                })
++                .collect();
++            let mut builder = CompactCiphertextList::builder(&pk);
++            for (a, b, c) in clears.iter().copied() {
++                builder.push(a).push(b).push(c);
++            }
++            let compact_list = builder.build_packed();
++            assert_eq!(mask_count(&compact_list), 3);
++
++            let mut moved = compact_list.clone();
++            moved.move_to_current_device().unwrap();
++            assert!(matches!(moved.current_device(), crate::Device::CudaGpu));
++
++            for list in [&compact_list, &moved] {
++                let expander = list.expand().unwrap();
++                assert_eq!(expander.len(), 3 * mixed_group_count);
++                for (i, (a, b, c)) in clears.iter().enumerate() {
++                    let enc_a: crate::FheUint64 = expander.get(3 * i).unwrap().unwrap();
++                    let enc_b: FheBool = expander.get(3 * i + 1).unwrap().unwrap();
++                    let enc_c: FheUint16 = expander.get(3 * i + 2).unwrap().unwrap();
++                    let dec_a: u64 = enc_a.decrypt(&ck);
++                    
+```
+
+**File**: `tfhe/src/integer/gpu/ciphertext/compressed_ciphertext_list.rs` (modified, +76/-0)
+```diff
+@@ -1180,4 +1180,80 @@ mod tests {
+             &streams,
+         );
+     }
++
++    /// Re-randomization adds one encryption of zero to each block. The encryptions of zero are a
++    /// compact list, which holds one mask for each group of `lwe_dimension` LWE ciphertexts. This
++    /// test re-randomizes radix ciphertexts that use one mask and two masks.
++    #[test]
++    fn test_gpu_ciphertext_re_randomize_with_several_masks() {
++        use crate::core_crypto::prelude::{
++            lwe_compact_ciphertext_list_mask_count, LweCiphertextCount, LweDimension,
++        };
++        use crate::integer::ciphertext::ReRandomizationContext;
++        use crate::integer::gpu::ciphertext::re_randomization::CudaReRandomizationKey;
++        use crate::integer::{CompactPrivateKey, CompactPublicKey};
++
++        let streams = CudaStreams::new_multi_gpu();
++        let params = PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
++        let cks = ClientKey::new(params);
++        let message_modulus = cks.parameters().message_modulus().0;
++
++        let derived_compact_private_key: CompactPrivateKey<&[u64]> = (&cks).try_into().unwrap();
++        let cpk = CompactPublicKey::new(&derived_compact_private_key);
++        let re_randomization_key = CudaReRandomizationKey::DerivedCPKWithoutKeySwitch { cpk: &cpk };
++        let lwe_dimension = cpk.parameters().encryption_lwe_dimension.0;
++
++        for (num_blocks, expected_mask_count) in [(lwe_dimension, 1), (lwe_dimension + 1, 2)] {
++            println!("lwe_dimension: {lwe_dimension}, num_blocks: {num_blocks}");
++            // One encryption of zero for each block
++            assert_eq!(
++                lwe_compact_ciphertext_list_mask_count(
++                    LweDimension(lwe_dimension),
++                    LweCiphertextCount(num_blocks)
++                )
++                .0,
++                expected_mask_count
++            );
++
++            let messages = (0..num_blocks as u64)
++                .map(|i| i % message_modulus)
++                .collect_vec();
++            let ct = RadixCiphertext::from(
++                messages
++                    .iter()
++                    .map(|message| cks.encrypt_one_block(*message))
++                    .collect_vec(),
++            );
++
++            let mut re_randomizer_context =
++                ReRandomizationContext::new(*b"TFHE_Rrd", [b"lol".as_slice()], *b"TFHE_Enc");
++            re_randomizer_context.add_ciphertext(&ct);
++            let mut seed_gen = re_randomizer_context.finalize();
++
++            let mut d_ct = CudaUnsignedRadixCiphertext::from_radix_ciphertext(&ct, &streams);
++            d_ct.re_randomize(
++                re_randomization_key,
++                seed_gen.next_seed().unwrap(),
++                &streams,
++            )
++            .unwrap();
++            let re_randomized = d_ct.to_radix_ciphertext(&streams);
++
++            assert_eq!(re_randomized.blocks.len(), num_blocks);
++            for (i, ((block, re_randomized_block), message)) in ct
++                .blocks
++                .iter()
++                .zip(re_randomized.blocks.iter())
++                .zip(messages.iter())
++                .enumerate()
++            {
++                assert_ne!(block, re_randomized_block, "block {i} of {num_blocks}");
++                assert_eq!(
++                    cks.decrypt_one_block(re_randomized_block),
++                    *message,
++                    "block {i} of {num_blocks}"
++                );
++            }
++        }
++    }
+ }
+```
+
+**File**: `tfhe/src/integer/gpu/zk/mod.rs` (modified, +257/-0)
+```diff
+@@ -455,6 +455,263 @@ mod tests {
+         }
+     }
+ 
++    /// The GPU receives several compact lists in one buffer. Each list holds one mask for each
++    /// group of `lwe_dimension` LWE ciphertexts, then its bodies, so the position of a list
++    /// depends on the mask count of the lists before it. This test expands a list with two masks
++    /// followed by a list with one mask.
++    #[test]
++    fn test_several_compact_lists_with_several_masks() {
++        use crate::integer::gpu::ciphertext::compact_list::CudaFlattenedVecCompactCiphertextList;
++        use crate::integer::gpu::ZKType;
++
++        // A 64-bit value has 32 blocks of 2 bits, packed into 16 LWE ciphertexts
++        const NUM_BLOCKS: usize = 32;
++        const LWES_PER_VALUE: usize = NUM_BLOCKS / 2;
++
++        let ksk_params = PARAM_KEYSWITCH_TO_SMALL_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
++        let pke_params = PARAM_PKE_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
++        let fhe_params = PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
++
++        let cks = ClientKey::new(fhe_params);
++        let compressed_server_key = CompressedServerKey::new_radix_compressed_server_key(&cks);
++        let sk = compressed_server_key.decompress();
++        let streams = CudaStreams::new_multi_gpu();
++        let gpu_sk = CudaServerKey::decompress_from_cpu(&compressed_server_key, &streams);
++
++        let compact_private_key = CompactPrivateKey::new(pke_params);
++        let ksk = KeySwitchingKey::new((&compact_private_key, None), (&cks, &sk), ksk_params);
++        let d_ksk_material = CudaKeySwitchingKeyMaterial::from_key_switching_key(&ksk, &streams);
++        let d_ksk =
++            CudaKeySwitchingKey::from_cuda_key_switching_key_material(&d_ksk_material, &gpu_sk);
++
++        let pk = CompactPublicKey::new(&compact_private_key);
++        let lwe_dimension = pke_params.encryption_lwe_dimension.0;
++
++        // The first list has one LWE ciphertext more than one mask holds, the second list is small
++        let value_counts = [lwe_dimension / LWES_PER_VALUE + 1, 3];
++        let expected_mask_counts = [2, 1];
++        println!("lwe_dimension: {lwe_dimension}, value counts: {value_counts:?}");
++
++        let msgs = value_counts
++            .iter()
++            .map(|count| (0..*count).map(|_| random::<u64>()).collect::<Vec<_>>())
++            .collect::<Vec<_>>();
++        let lists = msgs
++            .iter()
++            .map(|list_msgs| {
++                CompactCiphertextList::builder(&pk)
++                    .extend_with_num_blocks(list_msgs.iter().copied(), NUM_BLOCKS)
++                    .build_packed()
++                    .unwrap()
++            })
++            .collect::<Vec<_>>();
++        for (list, expected_mask_count) in lists.iter().zip(expected_mask_counts) {
++            assert_eq!(list.ct_list.ct_list.lwe_mask_count().0, expected_mask_count);
++        }
++
++        let shortint_lists = lists
++            .iter()
++            .map(|list| list.ct_list.clone())
++            .collect::<Vec<_>>();
++        let infos = lists
++            .iter()
++            .flat_map(|list| list.info.iter().copied())
++            .collect::<Vec<_>>();
++        let d_lists =
++            CudaFlattenedVecCompactCiphertextList::from_vec_shortint_compact_ciphertext_list(
++                &shortint_lists,
++                infos,
++                &streams,
++            )
++            .unwrap();
++
++        let expander = d_lists.expand(&d_ksk, ZKType::Casting, &streams).unwrap();
++
++        for (idx, msg) in msgs.iter().flatten().copied().enumerate() {
++            let gpu_expanded: CudaUnsignedRadixCiphertext =
++                expander.get(idx, &streams).unwrap().unwrap();
++            let expanded = gpu_expanded.to_radix_ciphertext(&streams);
++            let decrypted = cks.decrypt_radix::<u64>(&expanded);
++            assert_eq!(msg, decrypted, "value {idx}");
++        }
++    }
++
++    /// A proven list can hold an inner list with no LWE ciphertext between two other inner lists.
++    /// Such a list is not conformant, but it can be deserialized without the conformance check. An
++    /// inner list with no LWE ciphertext has no mask and no body. Thus the next inner list starts
++    /// at the position where the empty inner list starts. This test expands a list with inner
++    /// lists of 4, 0 and 4 LWE ciphertexts and compares the GPU result with the CPU result.
++    #[test]
++    fn test_proven_list_with_empty_inner_list() {
++        use crate::core_crypto::prelude::LweCompactCiphertextList;
++        use crate::integer::parameters::IntegerCompactCiphertextListExpansionMode;
++        use crate::integer::RadixCiphertext;
++
++        // A 16-bit value has 8 blocks of 2 bits, packed into 4 LWE ciphertexts
++        const NUM_BLOCKS: usize = 8;
++        const LWES_PER_VALUE: usize = NUM_BLOCKS / 2;
++        let msgs = [0x1234u64, 0xBEEFu64];
++
++        let ksk_params = PARAM_KEYSWITCH_TO_SMALL_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128;
++        let pke_params = PARA
+```
+
+---
+
+### Incident Patch 3: `422b82ec` (2026-12-03)
+**Commit Message**: fix(gpu): validate squashed list kinds and remove unused compression buffer (#4273)
+
+* fix(gpu): validate squashed list expansion kinds
+
+* fix(gpu): omit unused 128-bit compression buffer
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/compression/compression_utilities.h` (modified, +16/-10)
+```diff
+@@ -7,7 +7,8 @@ template <typename Torus> struct int_compression {
+   int_radix_params compression_params;
+   // Compression
+   int8_t *fp_ks_buffer;
+-  Torus *tmp_lwe;
++  /// @brief Input LWEs multiplied by the message modulus, only for 64-bit.
++  Torus *tmp_lwe = nullptr;
+   Torus *tmp_glwe_array_out;
+   bool gpu_memory_allocated;
+   uint32_t num_lwes_stored_per_glwe;
+@@ -31,12 +32,14 @@ template <typename Torus> struct int_compression {
+     // num_lwes_stored_per_glwe.
+     max_num_glwes = CEIL_DIV(num_radix_blocks, num_lwes_stored_per_glwe);
+ 
+-    tmp_lwe = static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
+-        safe_mul_sizeof<Torus>(
+-            (size_t)num_radix_blocks,
+-            (size_t)(compression_params.small_lwe_dimension + 1)),
+-        streams.stream(0), streams.gpu_index(0), size_tracker,
+-        allocate_gpu_memory));
++    if constexpr (std::is_same_v<Torus, uint64_t>) {
++      tmp_lwe = static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
++          safe_mul_sizeof<Torus>(
++              (size_t)num_radix_blocks,
++              (size_t)(compression_params.small_lwe_dimension + 1)),
++          streams.stream(0), streams.gpu_index(0), size_tracker,
++          allocate_gpu_memory));
++    }
+     tmp_glwe_array_out =
+         static_cast<Torus *>(cuda_malloc_with_size_tracking_async(
+             safe_mul_sizeof<Torus>((size_t)max_num_glwes,
+@@ -51,9 +54,12 @@ template <typename Torus> struct int_compression {
+         num_radix_blocks, allocate_gpu_memory);
+   }
+   void release(CudaStreams streams) {
+-    cuda_drop_with_size_tracking_async(
+-        tmp_lwe, streams.stream(0), streams.gpu_index(0), gpu_memory_allocated);
+-    tmp_lwe = nullptr;
++    if (tmp_lwe != nullptr) {
++      cuda_drop_with_size_tracking_async(tmp_lwe, streams.stream(0),
++                                         streams.gpu_index(0),
++                                         gpu_memory_allocated);
++      tmp_lwe = nullptr;
++    }
+ 
+     cuda_drop_with_size_tracking_async(tmp_glwe_array_out, streams.stream(0),
+                                        streams.gpu_index(0),
+```
+
+**File**: `tfhe/src/high_level_api/compressed_noise_squashed_ciphertext_list.rs` (modified, +58/-40)
+```diff
+@@ -424,6 +424,7 @@ impl HlSquashedNoiseExpandable for SquashedNoiseFheInt {}
+ 
+ #[cfg(feature = "gpu")]
+ mod gpu {
++    use super::create_error_message;
+     use crate::core_crypto::gpu::lwe_ciphertext_list::CudaLweCiphertextList;
+     use crate::high_level_api::booleans::InnerSquashedNoiseBoolean;
+     use crate::high_level_api::integers::signed::InnerSquashedNoiseSignedRadixCiphertext;
+@@ -437,26 +438,24 @@ mod gpu {
+     };
+     use crate::integer::gpu::ciphertext::CudaSquashedNoiseExpandable;
+     use crate::{SquashedNoiseFheBool, SquashedNoiseFheInt, SquashedNoiseFheUint, Tag};
++    use std::num::NonZero;
+ 
+     impl CudaSquashedNoiseExpandable for SquashedNoiseFheBool {
+         fn from_expanded_blocks(
+             blocks: CudaLweCiphertextList<u128>,
+             info: CudaRadixCiphertextInfo,
+-            _kind: DataKind,
++            kind: DataKind,
+         ) -> crate::Result<Self> {
+-            let cuda_ns_ct = CudaSquashedNoiseRadixCiphertext {
+-                packed_d_blocks: blocks,
+-                info,
+-                original_block_count: 1,
+-            };
+-            let cuda_ns_boolean_ct = CudaSquashedNoiseBooleanBlock {
+-                ciphertext: cuda_ns_ct,
+-            };
+-            Ok(Self::new(
+-                InnerSquashedNoiseBoolean::Cuda(cuda_ns_boolean_ct),
+-                SquashedNoiseCiphertextState::PostDecompression,
+-                Tag::default(),
+-            ))
++            if kind != DataKind::Boolean {
++                return Err(create_error_message(DataKind::Boolean, kind));
++            }
++            CudaSquashedNoiseBooleanBlock::from_expanded_blocks(blocks, info, kind).map(|v| {
++                Self::new(
++                    InnerSquashedNoiseBoolean::Cuda(v),
++                    SquashedNoiseCiphertextState::PostDecompression,
++                    Tag::default(),
++                )
++            })
+         }
+     }
+ 
+@@ -466,18 +465,19 @@ mod gpu {
+             info: CudaRadixCiphertextInfo,
+             kind: DataKind,
+         ) -> crate::Result<Self> {
+-            let message_modulus = info.blocks.first().unwrap().message_modulus;
+-
+-            let cuda_ns_ct = CudaSquashedNoiseRadixCiphertext {
+-                packed_d_blocks: blocks,
+-                info,
+-                original_block_count: kind.num_blocks(message_modulus)?,
+-            };
+-            Ok(Self::new(
+-                InnerSquashedNoiseRadixCiphertext::Cuda(cuda_ns_ct),
+-                SquashedNoiseCiphertextState::PostDecompression,
+-                Tag::default(),
+-            ))
++            if !matches!(kind, DataKind::Unsigned(_)) {
++                return Err(create_error_message(
++                    DataKind::Unsigned(NonZero::<usize>::MIN),
++                    kind,
++                ));
++            }
++            CudaSquashedNoiseRadixCiphertext::from_expanded_blocks(blocks, info, kind).map(|v| {
++                Self::new(
++                    InnerSquashedNoiseRadixCiphertext::Cuda(v),
++                    SquashedNoiseCiphertextState::PostDecompression,
++                    Tag::default(),
++                )
++            })
+         }
+     }
+     impl CudaSquashedNoiseExpandable for SquashedNoiseFheInt {
+@@ -486,20 +486,21 @@ mod gpu {
+             info: CudaRadixCiphertextInfo,
+             kind: DataKind,
+         ) -> crate::Result<Self> {
+-            let message_modulus = info.blocks.first().unwrap().message_modulus;
+-            let cuda_ns_ct = CudaSquashedNoiseRadixCiphertext {
+-                packed_d_blocks: blocks,
+-                info,
+-                original_block_count: kind.num_blocks(message_modulus)?,
+-            };
+-            let cuda_ns_signed_ct = CudaSquashedNoiseSignedRadixCiphertext {
+-                ciphertext: cuda_ns_ct,
+-            };
+-            Ok(Self::new(
+-                InnerSquashedNoiseSignedRadixCiphertext::Cuda(cuda_ns_signed_ct),
+-                SquashedNoiseCiphertextState::PostDecompression,
+-                Tag::default(),
+-            ))
++            if !matches!(kind, DataKind::Signed(_)) {
++                return Err(create_error_message(
++                    DataKind::Signed(NonZero::<usize>::MIN),
++                    kind,
++                ));
++            }
++            CudaSquashedNoiseSignedRadixCiphertext::from_expanded_blocks(blocks, info, kind).map(
++                |v| {
++                    Self::new(
++                        InnerSquashedNoiseSignedRadixCiphertext::Cuda(v),
++                        SquashedNoiseCiphertextState::PostDecompression,
++                        Tag::default(),
++                    )
++                },
++            )
+         }
+     }
+ }
+@@ -802,6 +803,14 @@ mod tests {
+ 
+         assert!(list.is_conformant(&conformance_params_from_key));
+ 
++        // Incorrect types.
++        assert!(list.get::<SquashedNoiseFheUint>(0).is_err());
++        assert!(list.get::<SquashedNoiseFheBool>(0).is_err());
++        assert!(list.get::<SquashedNoiseFheInt>(1).is_err());
++ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4294** (2026-12-02): fix(gpu): clean noisy inputs in default add and scalar add/sub ops (@bbarbakadze)
-- **PR #4291** (2026-12-02): chore: remove redundant round in packing keyswitch decomp (@IceTDrinker)
-- **PR #4290** (2026-12-02): fix(gpu): set the memory pool setup flag only after the setup is complete (@pdroalves)
-- **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
-- **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
-- **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
+- **PR #4311** (2026-12-03): chore: protect sync-on-push with dedicated environment (@IceTDrinker)
+- **PR #4310** (closed): fix(gpu)!: give each block its item info when moving an expander to the GPU (@agnesLeroy)
+- **PR #4309** (2026-12-03): fix(gpu): read one mask per group of lwe_dimension LWEs in compact lists (@pdroalves)
+- **PR #4301** (2026-12-03): chore: move release check script to rust (@IceTDrinker)
+- **PR #4297** (2026-12-03): fix(gpu): remove duplicate kernel registrations (@guillermo-oyarzun)
+- **PR #4295** (2026-12-03): fix(gpu): clean noisy inputs in neg and overflowing_neg (@bbarbakadze)
 
 ---
 
@@ -2410,52 +3071,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): clean noisy inputs in default add and scalar add/sub ops
+## X. gpu): clean noisy inputs in neg and overflowing_neg
 
 **RULE**:
-When implementing operations in `tfhe/src/integer/gpu/server_key/radix/add.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe/src/integer/gpu/server_key/radix/neg.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0eb83d34`: gpu): clean noisy inputs in default add and scalar add/sub ops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54c9bc5c`: gpu): clean noisy inputs in neg and overflowing_neg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/add.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/gpu/server_key/radix/neg.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (rhs_copy, actual_full_prop_mem) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
-        let (lhs, rhs) = match (ct_left.is_clean(), ct_right.is_clean()) {
+        let ct = if ctxt.is_clean() {
+        let (ct_copy, full_prop_mem) = if ctxt.is_clean() {
+        let mut ct = ctxt.duplicate(streams);
+        if !ctxt.is_clean() {
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        let (rhs_copy, actual_full_prop_mem) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
-        // FIXME(gpu): CPU default ops clean their inputs with `is_clean` (carries and noise level)
-        let (lhs, rhs) = match (
-            ct_left.block_carries_are_empty(),
-            ct_right.block_carries_are_empty(),
-        ) {
+        let ct = if ctxt.block_carries_are_empty() {
+        let (ct_copy, full_prop_mem) = if ctxt.block_carries_are_empty() {
+        let mut ct = if ctxt.block_carries_are_empty() {
+            ctxt.duplicate(streams)
+        } else {
+            let mut ct = ctxt.duplicate(streams);
+            ct
+        };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0eb83d34` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54c9bc5c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

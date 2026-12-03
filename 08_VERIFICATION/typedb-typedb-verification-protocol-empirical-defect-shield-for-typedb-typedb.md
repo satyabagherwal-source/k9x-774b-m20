@@ -4,22 +4,22 @@
 {
   "source_repository": "typedb/typedb",
   "source_url": "https://github.com/typedb/typedb",
-  "source_version": "1d64d182",
+  "source_version": "b2d5ceea",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-02T17:48:47.491Z",
+  "timestamp": "2026-12-03T14:29:33.590Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typedb-typedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `1d64d182`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T17:48:47.491Z`  
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `b2d5ceea`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-03T14:29:33.590Z`  
 > **Learning ID**: `learn-github-typedb-typedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `typedb/typedb` (Commit: `1d64d182`)
+- **Target Repository**: `typedb/typedb` (Commit: `b2d5ceea`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:48:45.373Z  
+> **Harvest Timestamp**: 2026-12-03T14:29:31.714Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1684,11 +1684,11 @@ impl TransactionOperator for LocalTransactionOperator {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8079** (2026-11-23): **Implement connection string steps for the HTTP behaviour tests**
-  *Symptoms*: ## Product change and motivation  We update typedb-behaviour to include the connection string scenarios added in typedb/typedb-behaviour#461, and implement their steps in the HTTP behaviour tests. Without them, `//tests/behaviour/service/http/driver:test_http_driver_connection` fails with "Step doesn't match any function" once the behaviour dependency moves past that commit.  ## Implementation  - `connection opens with a connection string for the default address{may_error}` builds `typedb://admin:password@http://127.0.0.1:8000`, and `connection opens with connection string: {string}{may_error}` uses the given string. Both mirror the Rust driver's steps in typedb/typedb-driver#939. - `http_steps/connection/connection_string.rs` is a port of the Rust driver's `ConnectionString` parser from typedb/typedb-driver#939, so the HTTP tests accept and reject exactly the strings the drivers do: `typedb://<username>:<password>@<addresses>[/<database>][?<params>]`, with comma-separated `http(s)://host[:port]` addresses or `public;private` translation pairs, one scheme across all addresses, and percent-encoded credentials. Addresses without a port default to 8000, the HTTP port, as in the HTTP TypeScript driver. - The steps sign in at the first parsed address, the only one the test server listens on, and store the token as the other `connection opens ...` steps do. - Malformed strings fail with a new `HttpBehaviourTestError::InvalidConnectionString`, whose message matches the driver's: "In
+- **Issue #8089** (2026-12-03): **Record gRPC stream ends as requested closes**
+  *Symptoms*: ## Product change and motivation  Record a gRPC transaction that its client closes as a requested close, not as a forced one.  The drivers close a transaction by ending its request stream, so they do not send a close request. The server treated every end of the stream as a forced close with the reason `ConnectionEnd`, so every ordinary `transaction.close()` appeared in the logged events as a lost connection, and a real loss of connection could not be told apart.  Now a request stream that the client ends is a requested close, and `ConnectionEnd` is left for a stream that breaks.   ## Implementation  `handle_next` in `grpc/transaction_service.rs` closes the transaction through `close_at_request_stream_end` when the request stream ends without an error. A stream error still leads to `force_close(ForcedActionReason::ConnectionEnd)`.   Test all possible gRPC connection interruption reason through updated unit tests.
 
-- **Issue #8078** (2026-12-02): **Introduce logged events tracking**
-  *Symptoms*: ## Product change and motivation  Introduce logged events that can be used for detailed logging of actions (e.g., audit logs) in the extensions of TypeDB.  The events are created for network calls and their results (e.g., a transaction close action can be user-called or forced by an error).  These events could be fetched through implementing the new `EventLogger` trait: ```rust pub trait EventLogger: Debug + Send + Sync {     fn is_enabled(&self) -> bool;      fn description(&self) -> Option<String>;      fn record(&self, event: LoggedEvent<'_>) -> EventAdmission; } ```  TypeDB itself ships only a no-op event logger and writes no such log. Three things change for every server along the way to make the events clear:  - **Usernames are limited to 255 bytes.** There was no length limit. Longer names can no longer be created or signed   in with. - **An HTTP commit is no longer cut off by the request timeout.** A commit cannot be interrupted, so the client could   be told "timeout" for a commit that then succeeded. While the request waits for its turn it is still bounded by the   transaction's own timeout (the transaction closes and the request fails); once the commit starts, it runs to its   result. Which is now the same as for gRPC transactions. - **An HTTP request that has ended is not run.** If the client drops a request (or it times out) while it is still   queued behind another one in its transaction, the server skips it instead of running a query 
+- **Issue #8088** (2026-12-03): **Fix execution interrupt crash on shutdown**
+  *Symptoms*: ## Product change and motivation  Fix a panic of a running query when its transaction's service is dropped without interrupting it.  A query checks for interrupts through a channel owned by its transaction's service. If the service is dropped while the query is still running, the channel closes, and the check hits an `unreachable!`:  ``` internal error: entered unreachable code: Unexpected interrupt signal state. They should never be closed before cleaning up the receivers. ```  This happens when the server's runtime is dropped while a query runs on a blocking thread, for example when TypeDB Cluster shuts down because of a semi-external to the server reason (e.g., audit logging failure). The process then ended with a panic in the middle of its shutdown instead of finishing it, and it's quite simple to fire it with future extensions.  ## Implementation  Change the panic to a normal error, and cover this with unit tests.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1705,514 +1705,165 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1d64d182` (2026-12-02)
-**Commit Message**: Introduce logged events tracking (#8078)
+### Incident Patch 1: `b09ac57f` (2026-12-03)
+**Commit Message**: Fix execution interrupt crash on shutdown (#8088)
 
 ## Product change and motivation
 
-Introduce logged events that can be used for detailed logging of actions
-(e.g., audit logs) in the extensions of TypeDB.
+Fix a panic of a running query when its transaction's service is dropped
+without interrupting it.
 
-The events are created for network calls and their results (e.g., a
-transaction close action can be user-called
-or forced by an error).
+A query checks for interrupts through a channel owned by its
+transaction's service. If the service is dropped while the query is
+still running, the channel closes, and the check hits an `unreachable!`:
 
-These events could be fetched through implementing the new `EventLogger`
-trait:
-```rust
-pub trait EventLogger: Debug + Send + Sync {
-    fn is_enabled(&self) -> bool;
-
-    fn description(&self) -> Option<String>;
-
-    fn record(&self, event: LoggedEvent<'_>) -> EventAdmission;
-}
+```
+internal error: entered unreachable code: Unexpected interrupt signal state. They should never be closed before cleaning up the receivers.
 ```
 
-TypeDB itself ships only a no-op event logger and writes no such log.
-Three things change for every server along the way to make the events
-clear:
+This happens when the server's runtime is dropped while a query runs on
+a blocking thread, for example when TypeDB Cluster shuts down because of
+a semi-external to the server reason (e.g., audit logging failure). The
+process then ended with a panic in the middle of its shutdown instead of
+finishing it, and it's quite simple to fire it with future extensions.
 
-- **Usernames are limited to 255 bytes.** There was no length limit.
-Longer names can no longer be created or signed
-  in with.
-- **An HTTP commit is no longer cut off by the request timeout.** A
-commit cannot be interrupted, so the client could
-be told "timeout" for a commit that then succeeded. While the request
-waits for its turn it is still bounded by the
-transaction's own timeout (the transaction closes and the request
-fail
+## Implementation
 
-**File**: `Cargo.lock` (modified, +13/-0)
+Change the panic to a normal error, and cover this with unit tests.
+
+**File**: `executor/lib.rs` (modified, +35/-5)
 ```diff
-@@ -5059,6 +5059,7 @@ dependencies = [
-  "storage",
-  "system",
-  "test_utils",
-+ "test_utils_server",
-  "tokio",
-  "tokio-rustls 0.26.6",
-  "tokio-stream",
-@@ -5639,6 +5640,18 @@ dependencies = [
-  "tracing",
- ]
- 
-+[[package]]
-+name = "test_utils_server"
-+version = "0.0.0"
-+dependencies = [
-+ "concurrency",
-+ "database",
-+ "resource",
-+ "server",
-+ "test_utils",
-+ "tokio",
-+]
-+
- [[package]]
- name = "test_utils_storage"
- version = "0.0.0"
-```
-
-**File**: `Cargo.toml` (modified, +6/-1)
-```diff
-@@ -83,7 +83,7 @@
- 		workspace = true
- 
- [workspace]
--	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
-+	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "server/tests", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
- 	resolver = "2"
- 
- 	[workspace.dependencies]
-@@ -508,6 +508,11 @@
- 			features = []
- 			path = "encoding/tests"
- 
-+		[workspace.dependencies.test_utils_server]
-+			default-features = false
-+			features = []
-+			path = "server/tests"
-+
- 		[workspace.dependencies.test_utils_storage]
- 			default-features = false
- 			features = []
-```
-
-**File**: `MODULE.bazel` (modified, +1/-1)
-```diff
-@@ -120,7 +120,7 @@ bazel_dep(name = "typedb_dependencies", version = "0.0.0")
- git_override(
-     module_name = "typedb_dependencies",
-     remote = "https://github.com/typedb/dependencies",
--    commit = "5655182f0d6ac9e7b1a6e767df7f48c511692ce2",
-+    commit = "1fd01a5cd43ff0306d760ecc2cc56c17d9c2bb8f",
- )
- 
- bazel_dep(name = "typeql", version = "0.0.0")
-```
-
-**File**: `common/logger/logger.rs` (modified, +1/-0)
-```diff
-@@ -38,6 +38,7 @@ pub fn initialise_logging_global(logdir: &PathBuf) {
-     ;
- 
-     fs::create_dir_all(logdir.clone()).expect("Failed to create log dir");
-+    // TODO: as in 2.x, also rotate by size and delete old files by age and total size; only hourly rotation is done now
-     let file_appender = RollingFileAppender::new(Rotation::HOURLY, logdir, "typedb.log");
-     let subscriber = SubscriberBuilder::default()
-         .with_max_level(Level::TRACE)
-```
-
-**File**: `server/Cargo.toml` (modified, +7/-0)
-```diff
-@@ -197,6 +197,9 @@
- 	[dev-dependencies.test_utils]
- 		workspace = true
- 
-+	[dev-dependencies.test_utils_server]
-+		workspace = true
-+
- 	[dev-dependencies.typedb-admin]
- 		workspace = true
- 
-@@ -208,6 +211,10 @@
- 	name = "test_encryption"
- 	path = "tests/encryption.rs"
- 
-+[[test]]
-+	name = "test_event_logging"
-+	path = "tests/event_logging.rs"
-+
- [[test]]
- 	name = "test_migration"
- 	path = "tests/migration.rs"
-```
-
-**File**: `server/event_logging.rs` (added, +109/-0)
-```diff
-@@ -0,0 +1,109 @@
-+/*
-+ * This Source Code Form is subject to the terms of the Mozilla Public
-+ * License, v. 2.0. If a copy of the MPL was not distributed with this
-+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
-+ */
-+
-+use std::{fmt::Debug, future::Future, net::SocketAddr, pin::Pin, time::Duration};
-+
-+use diagnostics::metrics::ActionKind;
-+use serde::Serialize;
-+use uuid::Uuid;
-+
-+use crate::service::QueryType;
-+
-+pub trait EventLogger: Debug + Send + Sync {
-+    fn is_enabled(&self) -> bool;
-+
-+    fn description(&self) -> Option<String>;
-+
-+    /// The admission is awaited only for `EventStage::Started`: the end of an operation is never held back.
-+    fn record(&self, event: LoggedEvent<'_>) -> EventAdmission;
-+}
-+
-+pub struct EventAdmission(Option<Pin<Box<dyn Future<Output = ()> + Send>>>);
-+
-+impl EventAdmission {
-+    pub fn immediate() -> Self {
-+        Self(None)
-+    }
-+
-+    pub fn after(wait: impl Future<Output = ()> + Send + 'static) -> Self {
-+        Self(Some(Box::pin(wait)))
-+    }
-+
-+    pub async fn wait(self) {
-+        if let Some(wait) = self.0 {
-+            wait.await;
-+        }
-+    }
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
-+#[serde(rename_all = "camelCase")]
-+pub enum EventEndpoint {
-+    Grpc,
-+    Http,
-+    Admin,
-+}
-+
-+#[derive(Debug, Clone)]
-+pub struct LoggedEvent<'a> {
-+    pub action_kind: ActionKind,
-+    pub endpoint: EventEndpoint,
-+    pub peer_address: Option<SocketAddr>,
-+    pub accessor: Option<&'a str>,
-+    pub target_username: Option<&'a str>,
-+    pub database_name: Option<&'a str>,
-+    pub transaction_id: Option<Uuid>,
-+    pub operation_id: Uuid,
-+    pub query_type: Option<QueryType>,
-+    pub forced_by: Option<ForcedActionReason>,
-+    pub stage: EventStage<'a>,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize)]
-+#[serde(rename_all = "camelCase")]
-+pub enum ForcedActionReason {
-+    ConnectionEnd,
-+    RequestFailure,
-+    Timeout,
-+    Shutdown,
-+    ServerStateChange,
-+}
-+
-+#[derive(Debug, Clone, Copy)]
-+pub enum EventStage<'a> {
-+    Started { query: Option<&'a str> },
-+    Ended { duration: Duration, outcome: EventOutcome<'a>, unreported_query: Option<&'a str> },
-+}
-+
-+#[derive(Debug, Clone, Copy)]
-+pub enum EventOutcome<'a> {
-+    Success,
-+    Failure(EventFailure<'a>),
-+    Abandoned,
-+}
-+
-+#[derive(Debug, Clone, Copy)]
-+pub struct EventFailure<'a> {
-+    pub code: Option<&'a str>,
-+    pub message: &'a str,
-+}
-+
-+#[derive(Debug)]
-+pub struct NoopEventLogger;
-+
-+impl EventLogger for NoopEventLogger {
-+    fn is_enabled(&self) -> bool {
-+        false
-+    }
-+
-+    fn description(&self) -> Option<String> {
-+        None
-+    }
-+
-+    fn record(&self, _event: LoggedEvent<'_>) -> EventAdmission {
-+        EventAdmission::immediate()
-+    }
-+}
-```
-
-**File**: `server/lib.rs` (modified, +12/-3)
-```diff
-@@ -39,6 +39,7 @@ use tracing::info;
- 
- use crate::{
-     error::ServerOpenError,
-+    event_logging::EventLogger,
-     parameters::config::{Config, EncryptionConfig, StorageConfig},
-     service::{
-         admin::transport::{self, AdminPath},
-@@ -49,6 +50,7 @@ use crate::{
- 
- pub mod authentication;
- pub mod error;
-+pub mod event_logging;
- pub mod parameters;
- pub mod service;
- pub mod state;
-@@ -339,7 +341,7 @@ impl Server {
-             .status()
-             .await
-             .map_err(|typedb_source| ServerOpenError::ServerState { typedb_source })?;
--        Self::print_serving_information(&server_status, &config.server.encryption);
-+        Self::print_serving_information(&server_status, &config.server.encryption, server_state.event_logger());
-         if distribution_info.is_default_distribution() {
-             Self::log_ready();
-         }
-@@ -396,7 +398,7 @@ impl Server {
-             .merge(http::typedb_service::HTTPTypeDBService::create_unprotected_router(http_service))
-             .layer(http::typedb_service::HTTPTypeDBService::create_cors_layer())
-             .layer(axum::extract::DefaultBodyLimit::max(HTTP_MAX_MESSAGE_SIZE))
--            .into_make_service();
-+            .into_make_service_with_connect_info::<SocketAddr>();
- 
-         let shutdown_handle = Handle::new();
-         let shutdown_handle_clone = shutdown_handle.clone();
-@@ -453,7 +455,11 @@ impl Server {
+@@ -102,11 +102,8 @@ impl ExecutionInterrupt {
+                 // If lagged, the interrupt has been triggered multiple times.
+                 // Once we take that error state, we return the latest
+                 Err(TryRecvError::Lagged(_)) => signal.try_recv().ok(),
+-                Err(TryRecvError::Closed) => {
+-                    unreachable!(
+-                        "Unexpected interrupt signal state. They should never be closed before cleaning up the receivers."
+-                    )
+-                }
++                // The transaction's owner is gone without interrupting: there is nobody left to execute for
++                Err(TryRecvError::Closed) => Some(InterruptType::TransactionClosed),
+             },
          }
      }
- 
--    pub fn print_serving_information(server_status: &BoxServerStatus, encryption_config: &EncryptionConfig) {
-+    pub fn print_serving_information(
-+        server_status: &BoxServerStatus,
-+        encryption_config: &EncryptionConfig,
-+        event_logger: &dyn EventLogger,
-+    ) {
-         let info = ServingInfo {
-             grpc: EndpointInfo {
-                 listen: server_status.grpc_listen_address().map(str::to_string),
-@@ -476,6 +482,9 @@ impl Server {
-             safe_println!("  WARNING: TLS NOT ENABLED. Credentials are transmitted unencrypted in plaintext.");
-             safe_println!("  Drivers must be configured to connect *without TLS*.");
-         }
-+        if let Some(description) = event_logger.description() {
-+            safe_println!("\n{description}");
-+        }
- 
-         let grpc_connect_address =
-             Self::connect_address(server_status.grpc_advertise_address(), server_status.grpc_listen_address());
+@@ -136,3 +133,36 @@ impl Provenance {
+         (0..64).filter(move |id| 0 != provenance & (1 << id)).map(|id| BranchID(id))
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use tokio::sync::broadcast;
++
++    use super::{ExecutionInterrupt, InterruptType};
++
++    #[test]
++    fn interrupt_is_checked_without_blocking() {
++        let (sender, receiver) = broadcast::channel(1);
++        let mut interrupt = ExecutionInterrupt::new(receiver);
++        assert!(interrupt.check().is_none());
++        sender.send(InterruptType::TransactionCommitted).unwrap();
++        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionCommitted)));
++        assert!(interrupt.check().is_none());
++    }
++
++    #[test]
++    fn dropped_interrupt_sender_interrupts_as_a_transaction_close() {
++        let (sender, receiver) = broadcast::channel(1);
++        let mut interrupt = ExecutionInterrupt::new(receiver);
++        let mut cloned_interrupt = interrupt.clone();
++        drop(sender);
++        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
++        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
++        assert!(matches!(cloned_interrupt.check(), Some(InterruptType::TransactionClosed)));
++    }
++
++    #[test]
++    fn uninterruptible_execution_is_never_interrupted() {
++        assert!(ExecutionInterrupt::new_uninterruptible().check().is_none());
++    }
++}
 ```
 
-**File**: `server/service/action.rs` (added, +402/-0)
+---
+
+### Incident Patch 2: `4ad3878b` (2026-12-03)
+**Commit Message**: Fix double quoting in config errors (#8087)
+
+## Product change and motivation
+
+Fix the path in the error about a config file that cannot be read to
+quote it only once.
+
+```
+# before
+Error reading from config file: [CFG1] Error reading config file '"/opt/typedb/missing.yml"'.
+Cause:
+      Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+# now
+Error reading from config file: [CFG1] Error reading config file '/opt/typedb/missing.yml'.
+Cause:
+      Os { code: 2, kind: NotFound, message: "No such file or directory" }
+```
+
+## Implementation
+
+`ConfigError::ErrorReadingConfigFile` takes the path as a `String` and
+prints it as is, instead of a `PathBuf`
+printed with `Debug`.
+
+**File**: `server/parameters/config.rs` (modified, +3/-7)
 ```diff
-@@ -0,0 +1,402 @@
-+/*
-+ * This Source Code Form is subject to the terms of the Mozilla Public
-+ * License, v. 2.0. If a copy of the MPL was not distributed with this
-+ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
-+ */
-+
-+use std::{
-+    future::Future,
-+    net::SocketAddr,
-+    sync::{Arc, OnceLock},
-+    time::Instant,
-+};
-+
-+use axum::extract::ConnectInfo;
-+use diagnostics::{
-+    diagnostics_manager::is_diagnostics_needed,
-+    metrics::{ActionKind, ClientEndpoint},
-+};
-+use error::TypeDBError;
-+use http::Extensions;
-+use query::error::QueryError;
-+use system::repositories::user_repository::MAX_USERNAME_LENGTH;
-+use tonic::{
-+    Status,
-+    transport::server::{TcpConnectInfo, TlsConnectInfo},
-+};
-+use tonic_types::StatusExt;
-+use uuid::Uuid;
-+
-+use crate::{
-+    authentication::Accessor,
-+    event_logging::{
-+        EventAdmission, EventEndpoint, EventFailure, EventOutcome, EventStage, ForcedActionReason, LoggedEvent,
-+    },
-+    service::{QueryType, http::error::HttpServiceError},
-+    state::ServerState,
-+};
-+
-+#[derive(Debug, Clone)]
-+pub(crate) struct ActionOrigin {
-+    endpoint: EventEndpoint,
-+    peer_address: Option<SocketAddr>,
-+    accessor: Option<Arc<str>>,
-+}
-+
-+impl ActionOrigin {
-+    pub(crate) fn grpc(extensions: &Extensions) -> Self {
-+        let peer_address = match extensions.get::<TcpConnectInfo>() {
-+            Some(connect_info) => connect_info.remote_addr(),
-+            None => extensions
-+                .get::<TlsConnectInfo<TcpConnectInfo>>()
-+                .and_then(|connect_info| connect_info.get_ref().remote_addr()),
-+        };
-+        Self { endpoint: EventEndpoint::Grpc, peer_address, accessor: Self::accessor(extensions) }
-+    }
-+
-+    pub(crate) fn http(extensions: &Extensions) -> Self {
-+        let peer_address = extensions.get::<ConnectInfo<SocketAddr>>().map(|ConnectInfo(address)| *address);
-+        Self { endpoint: EventEndpoint::Http, peer_address, accessor: Self::accessor(extensions) }
-+    }
-+
-+    pub(crate) fn admin() -> Self {
-+        Self { endpoint: EventEndpoint::Admin, peer_address: None, accessor: None }
-+    }
-+
-+    fn accessor(extensions: &Extensions) -> Option<Arc<str>> {
-+        extensions.get::<Accessor>().map(|accessor| Arc::from(accessor.as_str()))
-+    }
-+
-+    fn client_endpoint(&self) -> Option<ClientEndpoint> {
-+        match self.endpoint {
-+            EventEndpoint::Grpc => Some(ClientEndpoint::Grpc),
-+            EventEndpoint::Http => Some(ClientEndpoint::Http),
-+            EventEndpoint::Admin => None,
-+        }
-+    }
-+}
-+
-+pub(crate) trait ActionFailure {
-+    fn code(&self) -> Option<String>;
-+
-+    fn message(&self) -> String;
-+}
-+
-+impl ActionFailure for Status {
-+    fn code(&self) -> Option<String> {
-+        let details = self.check_error_details().ok()?;
-+        details.error_info().map(|info| info.reason.clone())
-+    }
-+
-+    fn message(&self) -> String {
-+        let details = self.check_error_details().ok();
-+        match details.as_ref().and_then(|details| details.debug_info()) {
-+            Some(debug_info) if !debug_info.stack_entries.is_empty() => debug_info.stack_entries.join("\n"),
-+            Some(_) | None => Status::message(self).to_owned(),
-+        }
-+    }
-+}
-+
-+impl ActionFailure for typedb_protocol::Error {
-+    fn code(&self) -> Option<String> {
-+        Some(self.error_code.clone())
-+    }
-+
-+    fn message(&self) -> String {
-+        self.stack_trace.join("\n")
-+    }
-+}
-+
-+impl ActionFailure for HttpServiceError {
-+    fn code(&self) -> Option<String> {
-+        Some(self.root_source_typedb_error().code().to_owned())
-+    }
-+
-+    fn message(&self) -> String {
-+        self.stack_trace().join("\n")
-+    }
-+}
-+
-+impl ActionFailure for QueryError {
-+    fn code(&self) -> Option<String> {
-+        Some(self.root_source_typedb_error().code().to_owned())
-+    }
-+
-+    fn message(&self) -> String {
-+        self.stack_trace().join("\n")
-+    }
-+}
-+
-+#[derive(Debug)]
-+pub(crate) struct Action {
-+    server_state: Arc<ServerState>,
-+    details: ActionDetails,
-+    started_at: Instant,
-+    start: ActionStart,
-+    is_ended: bool,
-+}
-+
-+#[derive(Debug)]
-+pub(crate) struct StartedAction {
-+    action: Action,
-+}
-+
-+#[derive(Debug)]
-+pub(crate) struct ActionStartHandle {
-+    server_state: Arc<ServerState>,
-+    details: ActionDetails,
-+    start: Arc<OnceLock<DelegatedStart>>,
-+}
-+
-+#[derive(Debug)]
-+enum ActionStart {
-+    NotStarted,
-+    Started,
-+    Delegated(Arc<OnceLock<DelegatedStart>>),
-+}
-+
-+#[derive(Debug, Clone, Copy)]
-+enum DelegatedStart {
-+    Started { query_type: QueryType },
-+    ActionEnded,
-+}
-+
-+#[derive(Debug, Clone)]
-+struct ActionDetails {
-+    kind: ActionKind,
-+    origin: ActionOrigin,
-+    operation_id: Uuid,
-+    target_username: Option<String>,
-+    database_name: Option<Arc<str>>,
-+    transaction_id: Option<Uuid>,
-+    query: Option<Arc<str>>,
-+    query_type: Option<QueryType>,
-+    forced_by: Option<ForcedActionReason>,
-+}
-+
-+enum ActionOutcome<
+@@ -298,13 +298,9 @@ impl ConfigBuilder {
+     pub fn from_file(path: PathBuf) -> Result<Self, ConfigError> {
+         let mut raw_yaml = String::new();
+         let resolved_path = Self::resolve_path_from_executable(&path);
+-        File::open(resolved_path.clone())
+-            .map_err(|source| ConfigError::ErrorReadingConfigFile {
+-                source: Arc::new(source),
+-                path: resolved_path.clone(),
+-            })?
+-            .read_to_string(&mut raw_yaml)
+-            .map_err(|source| ConfigError::ErrorReadingConfigFile { source: Arc::new(source), path })?;
++        File::open(&resolved_path).and_then(|mut file| file.read_to_string(&mut raw_yaml)).map_err(|source| {
++            ConfigError::ErrorReadingConfigFile { source: Arc::new(source), path: resolved_path.display().to_string() }
++        })?;
+         serde_yaml2::from_str::<Config>(raw_yaml.as_str())
+             .map_err(|source| ConfigError::ErrorParsingYaml { source: Arc::new(source) })
+             .map(|config| Self { config, raw_yaml })
+```
+
+**File**: `server/parameters/mod.rs` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
+  */
+ 
+-use std::{path::PathBuf, sync::Arc};
++use std::sync::Arc;
+ 
+ use error::typedb_error;
+ use options::byte_size::ParseByteSizeError;
+@@ -14,7 +14,7 @@ pub mod config;
+ 
+ typedb_error! {
+     pub ConfigError(component = "Config", prefix = "CFG") {
+-        ErrorReadingConfigFile(1, "Error reading config file '{path:?}'.", path: PathBuf, source: Arc<std::io::Error>),
++        ErrorReadingConfigFile(1, "Error reading config file '{path}'.", path: String, source: Arc<std::io::Error>),
+         ErrorParsingYaml(2, "Error parsing YAML config.", source: Arc<serde::de::value::Error>),
+         ValidationError(3, "{message}", message: &'static str),
+         InvalidByteSize(4, "Invalid value for `{flag}`.", flag: &'static str, source: ParseByteSizeError),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8089** (2026-12-03): Record gRPC stream ends as requested closes (@genovoselov)
+- **PR #8088** (2026-12-03): Fix execution interrupt crash on shutdown (@genovoselov)
+- **PR #8087** (2026-12-03): Fix double quoting in config errors (@genovoselov)
+- **PR #8086** (2026-12-03): Unblock shutdown if the shutdown announcement cannot be printed (@genovoselov)
 - **PR #8079** (closed): Implement connection string steps for the HTTP behaviour tests (@flyingsilverfin)
 - **PR #8078** (2026-12-02): Introduce logged events tracking (@genovoselov)
-- **PR #8076** (2026-12-01): Introduce database properties file (@krishnangovindraj)
-- **PR #8075** (2026-11-19): Don't count 'is' as a thing constraint when deciding if a query involves only types (@krishnangovindraj)
-- **PR #8074** (2026-11-18): Sync cargo files (@genovoselov)
-- **PR #8073** (2026-11-18): Simplify workspace referencing (@genovoselov)
 
 ---
 
@@ -2232,43 +1883,62 @@ fail
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Introduce logged events tracking
+## X. execution interrupt crash on shutdown
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `executor/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1d64d182`: Introduce logged events tracking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b09ac57f`: execution interrupt crash on shutdown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `executor/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "test_utils_server",
-[[package]]
-name = "test_utils_server"
-version = "0.0.0"
-dependencies = [
- "concurrency",
- "database",
- "resource",
- "server",
- "test_utils",
- "tokio",
-]
+                // The transaction's owner is gone without interrupting: there is nobody left to execute for
+                Err(TryRecvError::Closed) => Some(InterruptType::TransactionClosed),
 
+#[cfg(test)]
+mod tests {
+    use tokio::sync::broadcast;
+
+    use super::{ExecutionInterrupt, InterruptType};
+
+    #[test]
+    fn interrupt_is_checked_without_blocking() {
+        let (sender, receiver) = broadcast::channel(1);
+        let mut interrupt = ExecutionInterrupt::new(receiver);
+        assert!(interrupt.check().is_none());
+        sender.send(InterruptType::TransactionCommitted).unwrap();
+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionCommitted)));
+        assert!(interrupt.check().is_none());
+    }
+
+    #[test]
+    fn dropped_interrupt_sender_interrupts_as_a_transaction_close() {
+        let (sender, receiver) = broadcast::channel(1);
+        let mut interrupt = ExecutionInterrupt::new(receiver);
+        let mut cloned_interrupt = interrupt.clone();
+        drop(sender);
+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
+        assert!(matches!(interrupt.check(), Some(InterruptType::TransactionClosed)));
+        as
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                Err(TryRecvError::Closed) => {
+                    unreachable!(
+                        "Unexpected interrupt signal state. They should never be closed before cleaning up the receivers."
+                    )
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1d64d182` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b09ac57f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

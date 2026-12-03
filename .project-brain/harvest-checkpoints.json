@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T14:19:25.402Z",
+  "last_updated": "2026-12-03T14:29:33.266Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3171,14 +3171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nitrojs-nitro",
-      "content_hash": "a3b92817b8c0dec494a6f250c5e4c300aec9bf35b24bc9533338eedbaebd81db",
-      "verified_at": "2026-11-25T03:59:13.995Z",
+      "content_hash": "642345fbbbb032581df81a75c12c2dbd1fc6f99a7cd86f4463b59321afc58df5",
+      "verified_at": "2026-12-03T14:29:25.025Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T03:59:13.995Z"
+      "last_updated": "2026-12-03T14:29:25.025Z"
     },
     "h3js/h3": {
       "repository": "h3js/h3",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "466a27a09259a022d3226478234b4a1fe8d17dcf0fafeb3b21ff1e03122660a2",
-      "verified_at": "2026-12-03T09:17:51.528Z",
+      "content_hash": "00d00b2d08ac70f7c4ece79ddac76627c33c4a8f79138c666961c3305b2ec7a1",
+      "verified_at": "2026-12-03T14:29:30.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T09:17:51.528Z"
+      "last_updated": "2026-12-03T14:29:30.881Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "3f5626cf24608475826bc934c125add4b64770248f35ac04f7ac457294d32aaf",
-      "verified_at": "2026-12-02T17:48:47.151Z",
+      "content_hash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
+      "verified_at": "2026-12-03T14:29:33.265Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T17:48:47.151Z"
+      "last_updated": "2026-12-03T14:29:33.265Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -18396,14 +18396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wquguru-cicada",
-      "content_hash": "42017ac2509ea44fdb4c17b0c9b76d86e88d1d5e715e259a3592ac63438930d1",
-      "verified_at": "2026-11-28T20:28:08.116Z",
+      "content_hash": "d4a9f2180ca1ac0a611bd2a75a50fe89a2aefc40e3dbc7773b0fee5cf9a1a314",
+      "verified_at": "2026-12-03T14:29:26.662Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:28:08.116Z"
+      "last_updated": "2026-12-03T14:29:26.662Z"
     },
     "heymrun/heym": {
       "repository": "heymrun/heym",

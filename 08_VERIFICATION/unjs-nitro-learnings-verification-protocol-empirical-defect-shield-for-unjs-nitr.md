@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T03:59:19.602Z",
+  "timestamp": "2026-12-03T14:29:37.662Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unjs-nitro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unjs-nitro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T03:59:19.602Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T14:29:37.662Z`  
 > **Learning ID**: `LEARN-EVO-unjs-nitro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unjs-nitro-learnings.md`  
 > **Source**: github ([https://github.com/unjs/nitro](https://github.com/unjs/nitro))  
-> **Source Version**: `925c1355`  
+> **Source Version**: `ccba20b7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T03:59:12.806Z  
+> **Timestamp**: 2026-12-03T14:29:23.492Z  
 > **Learning ID**: `learn-github-nitrojs-nitro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unjs-nitro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unjs/nitro](https://github.com/unjs/nitro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T03:59:12.662Z  
+> **Harvest Timestamp**: 2026-12-03T14:29:23.254Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Next Generation Server Toolkit. Create web servers with everything you need and deploy them wherever you prefer.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 11421 stars
+- **Stars / Engagement**: 11503 stars
 
 ---
 
@@ -213,15 +213,19 @@ import { viteDepPaths } from "../build/vite/_import.ts";
 import { createNitro } from "../nitro.ts";
 import { compressPublicAssets } from "../utils/compress.ts";
 import { runParallel } from "../utils/parallel.ts";
-import { extractLinks, formatPrerenderRoute, matchesIgnorePattern } from "./utils.ts";
+import {
+  clearLinkParents,
+  extractLinks,
+  formatPrerenderRoute,
+  getLinkParents,
+  matchesIgnorePattern,
+} from "./utils.ts";
 import { getPrerenderMeta } from "./_meta.ts";
 import { scanUnprefixedPublicAssets } from "../build/assets.ts";
 import { toRequest } from "h3";
 import { EnvServer } from "env-runner";
 
 const JsonSigRx = /^\s*["[{]|^\s*-?\d{1,16}(\.\d{1,17})?([Ee][+-]?\d+)?\s*$/; // From unjs/destr
-
-// const linkParents = new Map<string, Set<string>>();
 
 export async function prerender(nitro: Nitro) {
   if (nitro.options.noPublicDir) {
@@ -467,7 +471,7 @@ export async function prerender(nitro: Nitro) {
       // @ts-expect-error (typed as readonly)
       _route.error!.status = res.status;
       // @ts-expect-error (typed as readonly)
-    
+      _route.er
 ```
 
 ### Core Architecture Module: `src/prerender/utils.ts`
@@ -534,8 +538,13 @@ export async function extractLinks(
     links.push(_link.pathname + _link.search);
   }
   for (const _link of links) {
-    // Keyed by route (relative to `baseURL`), as reported by `formatPrerenderRoute`
-    const link = withoutBase(_link, baseURL);
+    // Keyed by the decoded route relative to `baseURL`
+    let link: string;
+    try {
+      link = decodeURI(withoutBase(_link, baseURL));
+    } catch {
+      continue;
+    }
     const _parents = linkParents.get(link);
     if (_parents) {
       _parents.add(from);
@@ -553,17 +562,25 @@ function getExtension(link: string): string {
   return (pathname.match(EXT_REGEX) || [])[0] || "";
 }
 
+export function getLinkParents(route: string): string[] {
+  return [...(linkParents.get(route) ?? [])];
+}
+
+export function clearLinkParents() {
+  linkParents.clear();
+}
+
 export function formatPrerenderRoute(route: PrerenderRoute) {
   let str = `  ├─ ${route.route} (${route.generateTimeMS}ms)`;
 
   if (route.error) {
-    const parents = linkParents.get(route.route);
+    const parents = route.linkedFrom;
     const errorColor = colors[route.error.status === 404 ? "yellow" : "red"];
-    const errorLead = parents?.size ? "├──" : "└──";
+    const errorLead = parents?.length ? "├──" : "└──";
     str += `\n  │ ${errorLead} ${errorColor(route.error.message || "unknown error")}`;
 
-    if (parents?.size) {
-      str += `\n${[...parents.values()].map((link) => `  │ └── Linked from ${link}`).join("\n")}`;
+    if (parents?.length) {
+      str += `\n${parents.map((link) => `  │ └── Linked from ${link}`).join("\n")}`;
     }
   }
 
@@ -665,220 +682,278 @@ export default [baseWorker] as const;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `925c1355` (2026-11-25)
-**Commit Message**: fix(netlify): forward event.waitUntil to the Netlify context (#5144)
+### Incident Patch 1: `84202d7b` (2026-12-01)
+**Commit Message**: fix(prerender): report failed routes in prerender error (#5166)
 
-**File**: `src/presets/netlify/runtime/netlify-edge.ts` (modified, +1/-0)
+**File**: `src/prerender/prerender.ts` (modified, +14/-1)
 ```diff
-@@ -13,6 +13,7 @@ export default async function netlifyEdge(netlifyReq: Request, context: Context)
-   req.ip = context.ip;
-   req.runtime ??= { name: "netlify-edge" };
-   req.runtime.netlify ??= { context } as any;
-+  req.waitUntil ??= context.waitUntil?.bind(context);
+@@ -415,7 +415,9 @@ export async function prerender(nitro: Nitro) {
+   );
+   if (nitro.options.prerender.failOnError && fatalRoutes.size > 0) {
+     logPrerenderErrors(nitro, fatalRoutes);
+-    throw new Error("Exiting due to prerender errors.");
++    throw new Error("Exiting due to prerender errors.", {
++      cause: `${fatalRoutes.size} route(s) failed to prerender:\n${formatFailedRoutes(fatalRoutes)}\n\nFix the routes above, add them to \`prerender.ignore\`, add their status codes to \`prerender.ignoreStatusCodes\`, or set \`prerender.failOnError\` to \`false\` to continue the build.`,
++    });
+   }
  
-   const url = new URL(req.url);
- 
+   const prerenderTimeInMs = Date.now() - prerenderStartTime;
+@@ -504,3 +506,14 @@ function missingRendererHint(nitro: Nitro): string {
+ function hashContents(data: Buffer): string {
+   return createHash("sha256").update(data).digest("hex");
+ }
++
++function formatFailedRoutes(failedRoutes: Set<PrerenderRoute>) {
++  return [...failedRoutes]
++    .map((route) => {
++      const status = route.error
++        ? [route.error.status, route.error.statusText].filter(Boolean).join(" ")
++        : "";
++      return `  - ${route.route}${status ? ` (${status})` : ""}`;
++    })
++    .join("\n");
++}
 ```
 
-**File**: `src/presets/netlify/runtime/netlify.ts` (modified, +3/-1)
+**File**: `test/prerender/fail-on-error.test.ts` (modified, +13/-1)
 ```diff
-@@ -1,13 +1,15 @@
- import "#nitro/virtual/polyfills";
- import { useNitroApp } from "nitro/app";
-+import type { Context } from "@netlify/functions";
- import type { ServerRequest } from "srvx";
+@@ -10,8 +10,17 @@ const fixtureDir = fileURLToPath(new URL("./status-fixture", import.meta.url));
  
- const nitroApp = useNitroApp();
+ describe("prerender failOnError", () => {
+   it("fails the build when a route errors", async () => {
+-    const { error } = await prerenderRoutes(["/", "/status/404"], { failOnError: true });
++    const { error, failedRoutes } = await prerenderRoutes(["/", "/status/404"], {
++      failOnError: true,
++    });
+     expect(error).toMatchObject({ message: "Exiting due to prerender errors." });
++    const cause = (error as Error).cause as string;
++    expect(cause).toContain("/status/404 (404)");
++    expect(cause).toContain("prerender.ignore");
++    expect(cause).toContain("prerender.ignoreStatusCodes");
++    expect(cause).toContain("prerender.failOnError");
++    expect(failedRoutes.map((route) => route.route)).toEqual(["/status/404"]);
++    expect(failedRoutes.map((route) => route.error?.status)).toEqual([404]);
+   }, 120_000);
  
- const ONE_YEAR_IN_SECONDS = 365 * 24 * 60 * 60;
- 
--const handler = async (req: ServerRequest): Promise<Response> => {
-+const handler = async (req: ServerRequest, context?: Context): Promise<Response> => {
-   req.runtime ??= { name: "netlify" };
-+  req.waitUntil ??= context?.waitUntil?.bind(context);
-   req.ip ??= req.headers.get("x-nf-client-connection-ip") || undefined;
- 
-   const response = await nitroApp.fetch(req);
-```
-
-**File**: `test/presets/netlify.test.ts` (modified, +28/-1)
-```diff
-@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
- import type { Context as FunctionContext } from "@netlify/functions";
- import { execa, execaSync } from "execa";
- import { join, resolve } from "pathe";
--import { describe, expect, it } from "vitest";
-+import { describe, expect, it, vi } from "vitest";
- import type { Nitro } from "nitro/types";
- import {
-   generateNetlifyEdgeFunction,
-@@ -177,6 +177,18 @@ describe("nitro:preset:netlify", async () => {
-         );
-       });
- 
-+      it("forwards event.waitUntil to the Netlify context", async () => {
-+        const { default: handler } = (await import(resolve(ctx.outDir, "server/main.mjs"))) as {
-+          default: (req: Request, ctx: FunctionContext) => Promise<Response>;
-+        };
-+        const waitUntil = vi.fn();
-+        const res = await handler(new Request("https://example.com/wait-until"), {
-+          waitUntil,
-+        } as unknown as FunctionContext);
-+        expect(await res.text()).toBe("done");
-+        expect(waitUntil).toHaveBeenCalledWith(expect.any(Promise));
-+      });
-+
-       // https://github.com/nitrojs/nitro/issues/5035
-       // Missing public assets now reach the function, which opts them out of
-       // the immutable `cache-control` route rule of the asset dir.
-@@ -299,4 +311,19 @@ describe("nitro:preset:netlify-edge", async () => {
-     );
-     expect(stdout).toBe("ok");
-   });
-+
-+  it.runIf(hasDeno)("forwards event.waitUntil to the Netlify context", async () => {
-+    const { stdout } = await execa(
-+      "deno",
-+      [
-+        "eval",
-+        `const { default: handler } = await import("./server.mjs");
-+        let calls = 0;
-+        const res = await handler(new Request("http://localhost/wait-until"), { waitUntil: () => calls++ });
-+        console.log(await res.text(), calls);`,
-+      ],
-+      { cwd: ctx.nitro!.options.output.serverDir }
-+    );
-+    expect(stdout).toBe("done 1");
-+  });
- });
+   it("does not fail the build for errors with an ignored status code", async () => {
+@@ -31,6 +40,9 @@ describe("prerender failOnError", () => {
+       ignoreStatusCodes: [404],
+     });
+     expect(error).toMatchObject({ message: "Exiting due to prerender errors." });
++    const cause = (error as Error).cause as string;
++    expect(cause).toContain("/status/500 (500)");
++    expect(cause).not.toContain("/status/404");
+     // only the routes failing the build are listed
+     const summary = logs
+       .slice(logs.findIndex((l) => l.includes("Errors prerendering:")))
 ```
 
 ---
 
-### Incident Patch 2: `0bea4210` (2026-11-25)
-**Commit Message**: fix(cloudflare): accept trailing commas in the wrangler config (#5142)
+### Incident Patch 2: `693ec022` (2026-12-01)
+**Commit Message**: feat(prerender): expose linking pages on failed routes (#5167)
 
-**File**: `src/presets/cloudflare/utils.ts` (modified, +5/-2)
+**File**: `src/prerender/prerender.ts` (modified, +15/-3)
 ```diff
-@@ -234,9 +234,12 @@ export async function enableNodeCompat(nitro: Nitro) {
+@@ -13,16 +13,20 @@ import { viteDepPaths } from "../build/vite/_import.ts";
+ import { createNitro } from "../nitro.ts";
+ import { compressPublicAssets } from "../utils/compress.ts";
+ import { runParallel } from "../utils/parallel.ts";
+-import { extractLinks, formatPrerenderRoute, matchesIgnorePattern } from "./utils.ts";
++import {
++  clearLinkParents,
++  extractLinks,
++  formatPrerenderRoute,
++  getLinkParents,
++  matchesIgnorePattern,
++} from "./utils.ts";
+ import { getPrerenderMeta } from "./_meta.ts";
+ import { scanUnprefixedPublicAssets } from "../build/assets.ts";
+ import { toRequest } from "h3";
+ import { EnvServer } from "env-runner";
+ 
+ const JsonSigRx = /^\s*["[{]|^\s*-?\d{1,16}(\.\d{1,17})?([Ee][+-]?\d+)?\s*$/; // From unjs/destr
+ 
+-// const linkParents = new Map<string, Set<string>>();
+-
+ export async function prerender(nitro: Nitro) {
+   if (nitro.options.noPublicDir) {
+     nitro.logger.warn("Skipping prerender since `noPublicDir` option is enabled.");
+@@ -305,6 +309,7 @@ export async function prerender(nitro: Nitro) {
+ 
+     // After hook to allow ignoring in `prerender:generate` hook
+     if (_route.error) {
++      _route.linkedFrom = getLinkParents(_route.route);
+       failedRoutes.add(_route);
+     }
+ 
+@@ -376,13 +381,20 @@ export async function prerender(nitro: Nitro) {
+       : `Prerendering ${routes.size} routes`
+   );
+ 
++  clearLinkParents();
++
+   await runParallel(routes, generateRoute, {
+     concurrency: nitro.options.prerender.concurrency || 1,
+     interval: nitro.options.prerender.interval,
+   });
+ 
+   await prerenderer.close();
+ 
++  // A route can fail before the pages linking to it are crawled, so refresh afterwards.
++  for (const route of failedRoutes) {
++    route.linkedFrom = getLinkParents(route.route);
++  }
++
+   await nitro.hooks.callHook("prerender:done", {
+     prerenderedRoutes: nitro._prerenderedRoutes,
+     failedRoutes: [...failedRoutes],
+```
+
+**File**: `src/prerender/utils.ts` (modified, +19/-6)
+```diff
+@@ -60,8 +60,13 @@ export async function extractLinks(
+     links.push(_link.pathname + _link.search);
    }
+   for (const _link of links) {
+-    // Keyed by route (relative to `baseURL`), as reported by `formatPrerenderRoute`
+-    const link = withoutBase(_link, baseURL);
++    // Keyed by the decoded route relative to `baseURL`
++    let link: string;
++    try {
++      link = decodeURI(withoutBase(_link, baseURL));
++    } catch {
++      continue;
++    }
+     const _parents = linkParents.get(link);
+     if (_parents) {
+       _parents.add(from);
+@@ -79,17 +84,25 @@ function getExtension(link: string): string {
+   return (pathname.match(EXT_REGEX) || [])[0] || "";
  }
  
-+// Wrangler accepts comments and trailing commas in both JSON formats
-+const parseWranglerJSON = (text: string) => parseJSONC(text, { allowTrailingComma: true });
++export function getLinkParents(route: string): string[] {
++  return [...(linkParents.get(route) ?? [])];
++}
 +
- const extensionParsers = {
--  ".json": parseJSONC,
--  ".jsonc": parseJSONC,
-+  ".json": parseWranglerJSON,
-+  ".jsonc": parseWranglerJSON,
-   ".toml": parseTOML,
- } as const;
++export function clearLinkParents() {
++  linkParents.clear();
++}
++
+ export function formatPrerenderRoute(route: PrerenderRoute) {
+   let str = `  ├─ ${route.route} (${route.generateTimeMS}ms)`;
+ 
+   if (route.error) {
+-    const parents = linkParents.get(route.route);
++    const parents = route.linkedFrom;
+     const errorColor = colors[route.error.status === 404 ? "yellow" : "red"];
+-    const errorLead = parents?.size ? "├──" : "└──";
++    const errorLead = parents?.length ? "├──" : "└──";
+     str += `\n  │ ${errorLead} ${errorColor(route.error.message || "unknown error")}`;
+ 
+-    if (parents?.size) {
+-      str += `\n${[...parents.values()].map((link) => `  │ └── Linked from ${link}`).join("\n")}`;
++    if (parents?.length) {
++      str += `\n${parents.map((link) => `  │ └── Linked from ${link}`).join("\n")}`;
+     }
+   }
  
 ```
 
-**File**: `test/unit/cloudflare.utils.test.ts` (modified, +17/-0)
+**File**: `src/types/prerender.ts` (modified, +1/-0)
 ```diff
-@@ -75,6 +75,23 @@ describe("writeWranglerConfig (cloudflare-module)", () => {
-     expect(config.rules).toBeUndefined();
-   });
+@@ -6,6 +6,7 @@ export interface PrerenderRoute {
+   data?: ArrayBuffer;
+   fileName?: string;
+   error?: Partial<HTTPError>;
++  linkedFrom?: string[];
+   generateTimeMS?: number;
+   skip?: boolean;
+   contentType?: string;
+```
+
+**File**: `test/unit/prerender-utils.test.ts` (modified, +22/-2)
+```diff
+@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
+ import {
+   extractLinks,
+   formatPrerenderRoute,
++  getLinkParents,
+   matchesIgnorePattern,
+ } from "../../src/prerender/utils.ts";
+ import type { PrerenderRoute } from "nitro/types";
+@@ -18,8 +19,27 @@ describe("prerender utils", () => {
+     expect(links).toEqual(["/base/missing"]);
  
-+  it("reads a wrangler.jsonc with comments and trailing commas", async () => {
-+    const { root, nitro } = createNitroStub();
-+    cleanup.push(root);
-+    writeFileSync(
-+      join(root, "wrangler.jsonc"),
-+      `{
-+  // Worker name
-+  "name": "my-worker",
-+  "vars": { "A": "1", },
-+}`
+     const error = Object.assign(new Error("[404] Not Found"), { status: 404 });
+-    const output = formatPrerenderRoute({ route: "/missing", error } as PrerenderRoute);
+-    expect(output).toContain("Linked from /base/parent");
++    expect(getLinkParents("/missing")).toEqual(["/base/parent"]);
++    expect(formatPrerenderRoute({ route: "/missing", error } as PrerenderRoute)).not.toContain(
++      "Linked from"
 +    );
-+    await writeWranglerConfig(nitro, "module");
-+    const config = JSON.parse(readFileSync(join(root, ".output/server/wrangler.json"), "utf8"));
-+    expect(config.name).toBe("my-worker");
-+    expect(config.vars).toEqual({ A: "1" });
++    const route = {
++      route: "/missing",
++      error,
++      linkedFrom: getLinkParents("/missing"),
++    } as PrerenderRoute;
++    expect(formatPrerenderRoute(route)).toContain("Linked from /base/parent");
 +  });
 +
-   it.each([
-     ["2024-09-22", []],
-     ["2024-09-23", ["nodejs_compat"]],
++  it("stores parents by the decoded route", async () => {
++    await extractLinks(`<a href="/caf%C3%A9">café</a>`, "/", new Response(), true);
++    expect(getLinkParents("/café")).toEqual(["/"]);
++  });
++
++  it("does not throw when a header link cannot be decoded", async () => {
++    const res = new Response(null, { headers: { "x-nitro-prerender": "/ignored%25" } });
++    expect(await extractLinks("", "/", res, false)).toEqual(["/ignored%"]);
++    expect(getLinkParents("/ignored%")).toEqual([]);
+   });
+ 
+   describe("matchesIgnorePattern", () => {
 ```
 
 ---
 
-### Incident Patch 3: `80100839` (2026-11-25)
-**Commit Message**: fix(runtime): fall back to `PORT` when `NITRO_PORT` is empty (#5177)
+### Incident Patch 3: `ccba20b7` (2026-12-01)
+**Commit Message**: fix(openapi): omit dev server label in production (#5188)
 
-**File**: `src/runtime/internal/serve.ts` (modified, +1/-1)
+**File**: `src/runtime/internal/routes/openapi.ts` (modified, +3/-3)
 ```diff
-@@ -16,7 +16,7 @@ export function resolveServeOptions(opts: ServerOptions): ServerOptions {
-   const { port, hostname, tls, ...entryOptions } = serverEntryOptions;
+@@ -1,4 +1,4 @@
+-import { defineHandler, getRequestURL } from "h3";
++import { defineHandler } from "h3";
+ import type { EventHandler, HTTPMethod } from "h3";
+ import type {
+   Extensible,
+@@ -18,7 +18,7 @@ export default defineHandler((event) => {
+   const runtimeConfig = useRuntimeConfig();
  
-   const env: Record<string, string | undefined> = globalThis.process?.env || {};
--  const _parsedPort = Number.parseInt(env.NITRO_PORT ?? env.PORT ?? "");
-+  const _parsedPort = Number.parseInt(env.NITRO_PORT || env.PORT || "");
-   const cert = env.NITRO_SSL_CERT;
-   const key = env.NITRO_SSL_KEY;
-   const socketPath = env.NITRO_UNIX_SOCKET;
-```
-
-**File**: `test/unit/serve-options.test.ts` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+
-+vi.mock("#nitro/virtual/server-entry", () => ({ serverEntryOptions: {} }));
-+vi.mock("#nitro/virtual/tracing", () => ({ tracingSrvxPlugins: [] }));
-+
-+import { resolveServeOptions } from "../../src/runtime/internal/serve.ts";
-+
-+const fetch = () => new Response();
-+
-+describe("resolveServeOptions", () => {
-+  afterEach(() => {
-+    vi.unstubAllEnvs();
-+  });
-+
-+  it("prefers NITRO_PORT over PORT", () => {
-+    vi.stubEnv("NITRO_PORT", "4001");
-+    vi.stubEnv("PORT", "4002");
-+    expect(resolveServeOptions({ fetch }).port).toBe(4001);
-+  });
-+
-+  it("falls back to PORT when NITRO_PORT is empty", () => {
-+    vi.stubEnv("NITRO_PORT", "");
-+    vi.stubEnv("PORT", "4002");
-+    expect(resolveServeOptions({ fetch }).port).toBe(4002);
-+  });
-+
-+  it("keeps NITRO_PORT=0", () => {
-+    vi.stubEnv("NITRO_PORT", "0");
-+    vi.stubEnv("PORT", "4002");
-+    expect(resolveServeOptions({ fetch }).port).toBe(0);
-+  });
-+
-+  it("keeps PORT=0", () => {
-+    vi.stubEnv("NITRO_PORT", "");
-+    vi.stubEnv("PORT", "0");
-+    expect(resolveServeOptions({ fetch }).port).toBe(0);
-+  });
-+
-+  it("defaults to 3000", () => {
-+    vi.stubEnv("NITRO_PORT", "");
-+    vi.stubEnv("PORT", "");
-+    expect(resolveServeOptions({ fetch }).port).toBe(3000);
-+  });
-+});
+   const base = runtimeConfig.app?.baseURL;
+-  const url = joinURL(getRequestURL(event).origin, base);
++  const url = joinURL(new URL(event.req.url).origin, base);
+ 
+   const meta = {
+     title: "Nitro Server Routes",
+@@ -44,7 +44,7 @@ export default defineHandler((event) => {
+     servers: [
+       {
+         url,
+-        description: "Local Development Server",
++        ...(import.meta.dev ? { description: "Local Development Server" } : {}),
+         variables: {},
+       },
+     ],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5178** (2026-11-23): presets(vercel): keep `remoteAddress` redefinable on keep-alive sockets (@pranaygp)
-- **PR #5177** (2026-11-25): fix(runtime): fall back to `PORT` when `NITRO_PORT` is empty (@thejesh23)
-- **PR #5144** (2026-11-25): fix(netlify): forward event.waitUntil to the Netlify context (@onmax)
-- **PR #5142** (2026-11-25): fix(cloudflare): accept trailing commas in the wrangler config (@onmax)
-- **PR #5136** (2026-11-15): perf(rollup): skip inject plugin when there is nothing to inject (@danielroe)
-- **PR #5131** (closed): fix(routing): trace route-scoped middleware (@sakaintp)
+- **PR #5198** (2026-12-01): perf: precompress public assets at brotli quality 10 (@danielroe)
+- **PR #5194** (2026-12-01): fix(vite): stop the previous schedule runner on dev reload (@MilindChatrabhuji)
+- **PR #5189** (closed): fix(runtime): respect identity and wildcard Accept-Encoding preferences (@MilindChatrabhuji)
+- **PR #5188** (2026-12-01): fix(openapi): omit dev server label in production (@itisrmk)
+- **PR #5187** (2026-12-01): fix(build): do not cache pending promise in lazyService (@itisrmk)
+- **PR #5185** (2026-12-01): perf(runtime): skip env resolution on `nitro.routeRules` (@harlan-zw)
 
 ---
 
@@ -898,31 +973,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. netlify): forward event.waitUntil to the Netlify context
+## X. prerender): report failed routes in prerender error
 
 **RULE**:
-When implementing operations in `src/presets/netlify/runtime/netlify-edge.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/prerender/prerender.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nitrojs/nitro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `925c1355`: netlify): forward event.waitUntil to the Netlify context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `84202d7b`: prerender): report failed routes in prerender error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/presets/netlify/runtime/netlify-edge.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/prerender/prerender.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  req.waitUntil ??= context.waitUntil?.bind(context);
+    throw new Error("Exiting due to prerender errors.", {
+      cause: `${fatalRoutes.size} route(s) failed to prerender:\n${formatFailedRoutes(fatalRoutes)}\n\nFix the routes above, add them to \`prerender.ignore\`, add their status codes to \`prerender.ignoreStatusCodes\`, or set \`prerender.failOnError\` to \`false\` to continue the build.`,
+    });
+
+function formatFailedRoutes(failedRoutes: Set<PrerenderRoute>) {
+  return [...failedRoutes]
+    .map((route) => {
+      const status = route.error
+        ? [route.error.status, route.error.statusText].filter(Boolean).join(" ")
+        : "";
+      return `  - ${route.route}${status ? ` (${status})` : ""}`;
+    })
+    .join("\n");
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    throw new Error("Exiting due to prerender errors.");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `925c1355` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `84202d7b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

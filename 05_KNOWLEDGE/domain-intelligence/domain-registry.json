@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T14:19:33.256Z",
+  "last_updated": "2026-12-03T14:29:40.980Z",
   "total_records": 3235,
   "domains": {
     "A": {
@@ -11084,8 +11084,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "d9ee4ac03a0e88d7e492f33dcfe7e4a6c25d77e7dbc1c7d84a9d8efc8c912f00",
-      "created_at": "2026-12-03T09:17:51.893Z"
+      "content_hash": "e7dae9b8440a000cfa929ffd9c08272b95782d83b69b3584405cc41e52512c72",
+      "created_at": "2026-12-03T14:29:31.516Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -15697,8 +15697,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "4f806d67aeb97559f82d634b0eb75de6baa9ef2689e5f3e9f3e5959c7c6baa45",
-      "created_at": "2026-12-02T17:48:47.855Z"
+      "content_hash": "e10ef752d0281acc6dccde2d0cfdc983d22124002341d786bf3a8f9634f6f683",
+      "created_at": "2026-12-03T14:29:33.854Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -25646,8 +25646,8 @@
       "title": "Architecture Intelligence: wquguru/cicada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-architecture-intelligence-wquguru-cicada-core-invariants.md",
       "repository": "wquguru/cicada",
-      "content_hash": "082ebd2d7cd652e6871500e50fcb3c1ea8366f69f7ba751d749c33c0d7a04b35",
-      "created_at": "2026-11-28T20:28:08.768Z"
+      "content_hash": "7c554bfbb44b89921efbd7f910bdd07449e2f8484e3ee67eef65a9fe6f4509c5",
+      "created_at": "2026-12-03T14:29:27.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-inikulin-parse5-learnings-core-invariants",
@@ -25664,8 +25664,8 @@
       "title": "Architecture Intelligence: wquguru-cicada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-wquguru-cicada-learnings-architecture-intelligence-wquguru-cicada-learnings-core.md",
       "repository": "wquguru-cicada-learnings",
-      "content_hash": "858b2bab34df720a01f19ed44c7c9325c193d6878cd287818f219490a8365403",
-      "created_at": "2026-11-28T20:28:15.800Z"
+      "content_hash": "6af86cf85e10113de5a5e8e22cd34e96b2f06acb7c1d63bc1a92863dcf2fb1d6",
+      "created_at": "2026-12-03T14:29:39.610Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-css-select-core-invariants",
@@ -28231,8 +28231,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "ddc80675e211f14e95a2a322dd09126b0ee2022412778adf122948c52a6222a0",
-      "created_at": "2026-12-02T23:37:52.714Z"
+      "content_hash": "dc5e58b2da22b9c6ea4294d853f2fa93f1ed67416d75ab6988ce49b8a39287ff",
+      "created_at": "2026-12-03T14:29:40.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",
@@ -28672,8 +28672,8 @@
       "title": "Technical Construction Intelligence: nitrojs/nitro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-technical-construction-intelligence-nitrojs-nitro-core-invariants.md",
       "repository": "nitrojs/nitro",
-      "content_hash": "23ce9facf9e1e68e21e872eb50b0b5b1b444ff495457268a0d78184ce6beaa7a",
-      "created_at": "2026-11-25T03:59:14.441Z"
+      "content_hash": "0bd0463d40cc98d2027c44bec5add7b9d27e1c1c4c67dc791438073f8147814e",
+      "created_at": "2026-12-03T14:29:25.647Z"
     },
     "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unjs-nitro-learnings-core-invariants",
@@ -28681,8 +28681,8 @@
       "title": "Technical Construction Intelligence: unjs-nitro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-unjs-nitro-learnings-technical-construction-intelligence-unjs-nitro-learnings-co.md",
       "repository": "unjs-nitro-learnings",
-      "content_hash": "6c139e1b1e641e0fb969f9eb785efa70ecbfb815d8df65b7d6fd74b528031175",
-      "created_at": "2026-11-25T03:59:19.921Z"
+      "content_hash": "3497f3d457abd841759f363932966d9fad173099d5540575ced038671fee23f0",
+      "created_at": "2026-12-03T14:29:38.138Z"
     },
     "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-gravitl-netmaker-core-invariants",
