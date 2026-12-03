@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T16:13:33.536Z",
+  "last_updated": "2026-12-03T16:25:55.143Z",
   "total_verified_learnings": 9200,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29831,
+  "total_items": 29833,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220517,9 +220517,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d652bb49b172a3f592d449ca640aabc463e87d99c65416ce29bc5144a319c15",
+      "content_hash": "b419a05139edd87853749e4b399a84398c72a102c23b5f5c03264488968a97ad",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T12:09:39.274Z"
+      "persisted_at": "2026-12-03T16:25:54.820Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220529,9 +220529,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a6b834161cb47829541679c8ac9f1d20ce743f44cadd946b0c39cc378116fad",
+      "content_hash": "498c80aa5f2b9420af00594fbdc9ed587a81c04da7df94bac44b177922408487",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T12:09:39.517Z"
+      "persisted_at": "2026-12-03T16:25:55.143Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -284980,7 +284980,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "3b3e335205937c923463ce47fbb6fa52f739e572cc81e1788d4405f5692df0f3",
+      "content_hash": "1ed559ce584252880300ef51eca86c4dd0bb412dba6d5b90c80ee5107883c32b",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -284989,7 +284989,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T19:44:59.449Z",
+      "verified_at": "2026-12-03T16:25:34.434Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285006,9 +285006,9 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B-NVFP4 Core Invariants",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
       "source_version": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "7d6e952a796a5fb064eb1b102f142c57af3229d700d3b8a04755eb9fdb0bd2e4",
+      "content_hash": "3f03e01d6c8a8dc5dbf65ff4ced4bb5abb40475f2b4196d555232564d34b4d07",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T19:44:59.929Z"
+      "persisted_at": "2026-12-03T16:25:35.196Z"
     },
     "learn-github-tickernelz-opencode-mem": {
       "learning_id": "learn-github-tickernelz-opencode-mem",
@@ -285128,9 +285128,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings Core Invariants",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fbaf7054ebb06dc7686add4d152fb715205840ea3136dbdb25e6506adc30386",
+      "content_hash": "26910c0f3543432e63ed049cd1c2ff386e58ac9fe4981362e935d7b7f3aaffbd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T19:45:14.500Z"
+      "persisted_at": "2026-12-03T16:25:51.851Z"
     },
     "candidate_directive-deps-bump-the-minor-and-patch-group-across-2-directories-with-10-updates": {
       "item_id": "candidate_directive-deps-bump-the-minor-and-patch-group-across-2-directories-with-10-updates",
@@ -345250,8 +345250,8 @@
       "slug": "nihildigit-piko",
       "platform": "github",
       "source_url": "https://github.com/NihilDigit/piko",
-      "source_version": "84e41cde",
-      "content_hash": "8d2032628648103ab63a6958f1b23c2d1fe4d47dbcb1896788ba7f8fcc99b994",
+      "source_version": "70036709",
+      "content_hash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
       "dossier_path": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nihildigit-piko-learnings.md",
       "promoted_rules": [
@@ -345269,6 +345269,11 @@
           "number": 11204,
           "title": "android,security): fix app lock crash, lock on leave, mask recents, and remove i",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12045,
+          "title": "cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations u",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -345276,7 +345281,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T05:02:36.858Z",
+      "verified_at": "2026-12-03T16:25:47.006Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345318,10 +345323,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nihildigit-piko-architecture-intelligence-nihildigit-piko-core-invariants.md",
       "title": "Architecture Intelligence: NihilDigit/piko Core Invariants",
       "repository": "NihilDigit/piko",
-      "source_version": "84e41cde",
-      "content_hash": "9465db49ed7f10ef8b5325f448f1979433cc114af4ff2ab3cec3c0fefbcebaf2",
+      "source_version": "70036709",
+      "content_hash": "ec62de2a565c1c1be9e07c46941a13ea70976ed753ac396e447e216d16dea2b2",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:02:37.829Z"
+      "persisted_at": "2026-12-03T16:25:48.088Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko",
@@ -345330,10 +345335,10 @@
       "relative_path": "08_VERIFICATION/nihildigit-piko-verification-protocol-empirical-defect-shield-for-nihildigit-pik.md",
       "title": "Verification Protocol: Empirical Defect Shield for NihilDigit/piko",
       "repository": "NihilDigit/piko",
-      "source_version": "84e41cde",
-      "content_hash": "6ae051ed5b2a6fc00da3c53b1c8d9a472509fee0e06005c784ee270e4f9437d4",
+      "source_version": "70036709",
+      "content_hash": "6d8a7b3812352542143322d022f5916478de5d1b629ff8b73b58ba6c9cf24e89",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:02:38.112Z"
+      "persisted_at": "2026-12-03T16:25:48.381Z"
     },
     "rule-10280": {
       "learning_id": "rule-10280",
@@ -345407,9 +345412,9 @@
       "title": "Architecture Intelligence: nihildigit-piko-learnings Core Invariants",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "e975785dc59ce437266de35bb397bc00b6695aa2e671c35b4f09541c278db7f3",
+      "content_hash": "92361a6ca58c3b14332ce83d539a038b6ed40c0e3eea70443511475c057f58f5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T05:02:49.958Z"
+      "persisted_at": "2026-12-03T16:25:53.251Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nihildigit-piko-learnings",
@@ -345419,9 +345424,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nihildigit-piko-learnings",
       "repository": "nihildigit-piko-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ff4266e4a058799e3bb9c80e5b7a14c12c29e032cfc67ae574934347b3eacc9",
+      "content_hash": "84ebc2597bba780f65500fada25b09e2247fb6e15208982f1c9372ab520bba95",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T05:02:50.266Z"
+      "persisted_at": "2026-12-03T16:25:53.551Z"
     },
     "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro": {
       "item_id": "candidate_directive-deps-legend-list-3-9-reanimated-4-8-worklets-0-14-webview-17-rn-cli-21-dro",
@@ -355775,13 +355780,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MY77-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NVWO-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "244b1a9873cf2b8b180290732b0ebbf31f9eb5f10ca2772922477e44d9b4d1a4",
+      "content_hash": "2f9b5d4c48e400cf36a83e2952047367abed8af891f01fc2e005d6a0713c81a5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T15:57:11.204Z"
+      "persisted_at": "2026-12-03T16:25:54.504Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -412795,6 +412800,32 @@
       "content_hash": "f1ca4a70965a1d6704d06b040863138a446e7b77ed9337a5cf26617c506e0115",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T16:13:30.366Z"
+    },
+    "rule-12045": {
+      "learning_id": "rule-12045",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12045,
+      "title": "cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations u",
+      "source_url": "https://github.com/NihilDigit/piko",
+      "source_version": "70036709",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T16:25:47.006Z"
+    },
+    "candidate_directive-cloud-ci-blockers-ios-compile-errors-crashpad-pkill-self-kill-filemutations-u": {
+      "item_id": "candidate_directive-cloud-ci-blockers-ios-compile-errors-crashpad-pkill-self-kill-filemutations-u",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NUOK-cloud-ci-blockers-ios-compile-errors-crashpad-pkill-self-kill-filemutations-u.md",
+      "title": "cloud CI blockers: iOS compile errors, crashpad pkill self-kill, FileMutations u",
+      "repository": "nihildigit-piko-learnings",
+      "source_version": "HEAD",
+      "content_hash": "41ff22446109227e09a2e9c2454646297f5737f2e011f692c3fb7410d94be27d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T16:25:52.920Z"
     }
   },
   "ai-builder-brain": {

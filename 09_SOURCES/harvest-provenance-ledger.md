@@ -15753,3 +15753,5 @@ Every entry in this ledger must capture:
 | `learn-github-abue-ammar-tinycast` | `https://github.com/abue-ammar/tinycast` | `204a37e2` | Multi-dimensional audit evidence | 2026-12-03T15:57:03.542Z |
 | `learn-huggingface-mistralai-timestral-209m` | `https://huggingface.co/mistralai/Timestral-209M` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-03T16:13:18.559Z |
 | `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `7edd4cc2` | Multi-dimensional audit evidence | 2026-12-03T16:13:24.415Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B-NVFP4` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-03T16:25:34.830Z |
+| `learn-github-nihildigit-piko` | `https://github.com/NihilDigit/piko` | `70036709` | Multi-dimensional audit evidence | 2026-12-03T16:25:47.374Z |

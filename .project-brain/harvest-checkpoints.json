@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T16:13:24.426Z",
+  "last_updated": "2026-12-03T16:25:47.385Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -12891,14 +12891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
-      "content_hash": "3b3e335205937c923463ce47fbb6fa52f739e572cc81e1788d4405f5692df0f3",
-      "verified_at": "2026-11-28T19:44:59.709Z",
+      "content_hash": "1ed559ce584252880300ef51eca86c4dd0bb412dba6d5b90c80ee5107883c32b",
+      "verified_at": "2026-12-03T16:25:34.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:44:59.709Z"
+      "last_updated": "2026-12-03T16:25:34.841Z"
     },
     "rickclephas/KMP-NativeCoroutines": {
       "repository": "rickclephas/KMP-NativeCoroutines",
@@ -20136,14 +20136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nihildigit-piko",
-      "content_hash": "8d2032628648103ab63a6958f1b23c2d1fe4d47dbcb1896788ba7f8fcc99b994",
-      "verified_at": "2026-11-29T05:02:37.204Z",
+      "content_hash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
+      "verified_at": "2026-12-03T16:25:47.385Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:02:37.204Z"
+      "last_updated": "2026-12-03T16:25:47.385Z"
     },
     "indexable-inc/blaze": {
       "repository": "indexable-inc/blaze",

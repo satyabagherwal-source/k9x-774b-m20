@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T16:13:24.421Z",
-  "total_cycles_completed": 14899,
-  "total_learnings_persisted": 14899,
-  "total_rules_promoted": 13055,
+  "last_updated": "2026-12-03T16:25:47.381Z",
+  "total_cycles_completed": 14901,
+  "total_learnings_persisted": 14901,
+  "total_rules_promoted": 13056,
   "history": [
-    {
-      "timestamp": "2026-12-03T01:38:06.533Z",
-      "repository": "duongductrong/Snapzy",
-      "learningId": "learn-github-duongductrong-snapzy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T01:38:08.681Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T01:47:47.610Z",
       "repository": "webrecorder/browsertrix-crawler",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T16:13:24.421Z",
       "repository": "sxyazi/yazi",
       "learningId": "learn-github-sxyazi-yazi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:25:34.838Z",
+      "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T16:25:47.381Z",
+      "repository": "NihilDigit/piko",
+      "learningId": "learn-github-nihildigit-piko",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

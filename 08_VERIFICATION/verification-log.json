@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-YRJE",
-    "timestamp": "2026-12-02T02:18:53.546Z",
-    "repository": "intfloat/multilingual-e5-small",
-    "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-    "contentHash": "a05e6582985984dce719ab0e4338fe6cdd508f08b420cf0ca62729c7092b63cb",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-Z74Y",
-    "timestamp": "2026-12-02T02:19:13.762Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-B7IR",
     "timestamp": "2026-12-02T02:28:34.131Z",
     "repository": "argmaxinc/whisperkit-coreml",
@@ -7490,6 +7460,36 @@
     "repository": "sxyazi/yazi",
     "learningId": "learn-github-sxyazi-yazi",
     "contentHash": "dfa0ccb9a61d48f46235f95b93e6fefe5eedb44bdcc60bf398f17a282f1b182c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-NGQ1",
+    "timestamp": "2026-12-03T16:25:34.825Z",
+    "repository": "meta-models/Muse-Spark-Open-816B-A42B-NVFP4",
+    "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
+    "contentHash": "1ed559ce584252880300ef51eca86c4dd0bb412dba6d5b90c80ee5107883c32b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-NQEG",
+    "timestamp": "2026-12-03T16:25:47.368Z",
+    "repository": "NihilDigit/piko",
+    "learningId": "learn-github-nihildigit-piko",
+    "contentHash": "7a80e8d6a03534649226e0a692197f5838bad6587cb16e7e15f26d576d657f8e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
