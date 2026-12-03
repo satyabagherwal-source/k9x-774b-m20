@@ -15545,3 +15545,5 @@
 | `CYCLE-20261203-86BZ` | `2026-12-03T04:05:51.503Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11907` | Yes (`0dc8fc8d...`) |
 | `CYCLE-20261203-KHZL` | `2026-12-03T04:15:26.481Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md` | Yes (`14b91811...`) |
 | `CYCLE-20261203-WVRF` | `2026-12-03T04:25:04.203Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11908` | Yes (`6e18c7ea...`) |
+| `CYCLE-20261203-9889` | `2026-12-03T04:34:40.233Z` | `nodejs/undici` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11909` | Yes (`f4cb203e...`) |
+| `CYCLE-20261203-9DHJ` | `2026-12-03T04:34:47.047Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`b0a7c05c...`) |

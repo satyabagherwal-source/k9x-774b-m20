@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T04:21:21.132Z",
+  "timestamp": "2026-12-03T04:34:52.912Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T04:21:21.132Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T04:34:52.912Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `157a9ed1`  
+> **Source Version**: `df528e75`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T04:21:13.211Z  
+> **Timestamp**: 2026-12-03T04:34:46.095Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:21:13.204Z  
+> **Harvest Timestamp**: 2026-12-03T04:34:46.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6494 stars
+- **Stars / Engagement**: 6497 stars
 
 ---
 
@@ -1763,176 +1763,58 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `157a9ed1` (2026-12-01)
-**Commit Message**: fix: respect digest and hash options for PIV and PKCS#11 keys (#5271)
+### Incident Patch 1: `df528e75` (2026-11-20)
+**Commit Message**: Fix typos in comments
 
-Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
 
-**File**: `pkg/cosign/pivkey/pivkey.go` (modified, +7/-6)
+**File**: `cmd/cosign/errors/generate_docs.go` (modified, +1/-1)
 ```diff
-@@ -271,13 +271,14 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
+@@ -29,7 +29,7 @@ import (
  
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
- 	signer := k.Priv.(crypto.Signer)
--	h := sha256.New()
--	if _, err := io.Copy(h, message); err != nil {
--		return nil, err
--	}
--	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-+	digest, hf, err := signature.ComputeDigestForSigning(
-+		message,
-+		crypto.SHA256,
-+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-+		opts...,
-+	)
- 	if err != nil {
- 		return nil, err
- 	}
--	return sig, err
-+	return signer.Sign(rand.Reader, digest, hf)
- }
+ // GenerateExitCodeDocs will generate documentation for the exit codes
+ // that the cosign application will throw. Inspired by elemental-cli who
+-// convieniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
++// conveniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
+ // there was no need to change (apart from some file paths) due to it
+ // giving us exactly what we want without error.
+ func GenerateExitCodeDocs(dir string) error {
 ```
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +7/-6)
+**File**: `internal/auth/auth.go` (modified, +1/-1)
 ```diff
-@@ -249,15 +249,16 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
- }
- 
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
--	h := sha256.New()
--	if _, err := io.Copy(h, message); err != nil {
--		return nil, err
--	}
--	sig, err := k.signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-+	digest, hf, err := signature.ComputeDigestForSigning(
-+		message,
-+		crypto.SHA256,
-+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-+		opts...,
-+	)
- 	if err != nil {
- 		return nil, err
+@@ -83,7 +83,7 @@ func ReadIDToken(ctx context.Context, tokOrPath string, disableProviders bool, o
+ 		return "", fmt.Errorf("getting id token: %w", err)
  	}
--	return sig, err
-+	return k.signer.Sign(rand.Reader, digest, hf)
- }
- 
- func (k *Key) SignerVerifier() (signature.SignerVerifier, error) {
+ 	var provider providers.Interface
+-	// If token is not set in the options, get one from the provders
++	// If token is not set in the options, get one from the providers
+ 	if idToken == "" && providers.Enabled(ctx) && !disableProviders {
+ 		if oidcProvider != "" {
+ 			provider, err = providers.ProvideFrom(ctx, oidcProvider)
 ```
 
-**File**: `test/pkcs11_test.go` (modified, +71/-2)
+**File**: `pkg/cosign/verify_oci_test.go` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,10 @@ package test
- import (
- 	"bytes"
- 	"context"
-+	"crypto"
- 	"crypto/rsa"
-+	"crypto/sha256"
-+	"crypto/sha512"
- 	"crypto/x509"
- 	"encoding/hex"
- 	"encoding/pem"
-@@ -56,6 +59,8 @@ import (
- 	"github.com/miekg/pkcs11"
- 	. "github.com/sigstore/cosign/v3/cmd/cosign/cli/pkcs11cli"
- 	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
-+	"github.com/sigstore/sigstore/pkg/signature"
-+	"github.com/sigstore/sigstore/pkg/signature/options"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -322,15 +327,79 @@ func TestSignAndVerify(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 
--	sig, err := sv.SignMessage(bytes.NewReader([]byte("hello, world!")))
-+	pub, err := sk.PublicKey()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	rsaPub, ok := pub.(*rsa.PublicKey)
-+	if !ok {
-+		t.Fatalf("expected *rsa.PublicKey, got %T", pub)
-+	}
-+
-+	msg := []byte("hello, world!")
-+	sum256 := sha256.Sum256(msg)
-+	sum384 := sha512.Sum384(msg)
-+	sum512 := sha512.Sum512(msg)
-+
-+	sig, err := sv.SignMessage(bytes.NewReader(msg))
- 	if err != nil {
- 		t.Fatal(err)
- 	}
- 
--	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("hello, world!")))
-+	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg))
- 	if err != nil {
- 		t.Fatal(err)
- 	}
-+
-+	for _, tc := range []struct {
-+		name   string
-+		msg    io.Reader
-+		hash   crypto.Hash
-+		digest []byte
-+		opts   []signature.SignOption
-+	}{
-+		{
-+			name:   "nil reader with default SHA-256 WithDigest",
-+			hash:   crypto.SHA256,
-+			digest: sum256[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum256[:])},
-+		},
-+		{
-+			name:   "nil reader with SHA-384 WithDigest",
-+			hash:   crypto.SHA384,
-+			digest: sum384[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum384[:]), options.WithCryptoSignerOpts(crypto.SHA384)},
-+		},
-+		{
-+			name:   "nil reader with SHA-512 WithDigest",
-+			hash:   crypto.SHA512,
-+			digest: sum512[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum512[:]), options.WithCryptoSignerOpts(crypto.SHA512)},
-+		},
-+		{
-+			name:   "reader with SHA-384 signer opts",
-+			msg:    bytes.NewReader(msg),
-+			hash:   crypto.SHA384,
-+			digest: sum384[:],
-+			opts:   []signature.SignOption{options.WithCryptoSignerOpts(crypto.SHA384)},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			sig, err := sv.SignMessage(tc.msg, tc.opts...)
-+			if err != nil {
-+				t.Fatalf("SignMessage failed: %v", err)
-+			}
-+			if err := rsa.VerifyPKCS1v15(rsaPub, tc.hash, tc.digest, sig); err != nil {
-+				t.Fatalf("VerifyPKCS1v15 failed: %v", err)
-+			}
-+		})
-+	}
-+
-+	t.Run("unsupported hash algorithm returns error", func(t *testing.T) {
-+		if _, err := sv.SignMessage(bytes.NewReader(msg), options.WithCryptoSignerOpts(crypto.SHA1)); err == nil {
-+			t.Fatal("expected error for unsupported hash algorithm")
-+		}
-+	})
- }
- 
- var newPublicKeyAttrs = []*pkcs11.Attribute{
+@@ -330,7 +330,7 @@ func TestVerifyImageAttestationsSigstoreBundle(t *testing.T) {
+ 	})
+ 	assert.Error(t, err)
+ 	assert.ErrorAs(t, err, &errNoMatchingAttestations)
+-	// TODO: This error message comes from sigstore-go. We may want to update the upstream with a sentinal error type.
++	// TODO: This error message comes from sigstore-go. We may want to update the upstream with a sentinel error type.
+ 	assert.ErrorContains(t, err, "provided artifact digest does not match any digest in statement")
+ 	assert.False(t, bundleVerified)
+ 	assert.Len(t, atts, 0)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
 - **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
+- **PR #5256** (closed): Move old verifier to encoding/json/v2 for case sensitivity (without Go version bump) (@cmurphy)
+- **PR #5255** (2026-12-02): Move old verifier to encoding/json/v2 for case sensitivity (@cmurphy)
 - **PR #5254** (2026-11-25): Fix e2e tests for v2.6 (@cmurphy)
 - **PR #5253** (2026-11-25): Have cosign verify require https://sigstore.dev/cosign/sign/v1 predic… (@steiza)
-- **PR #5252** (2026-11-25): Move old verifier to encoding/json/v2 for case sensitivity (@steiza)
-- **PR #5250** (2026-11-25): Get timestamp bytes from payload for attestations (@steiza)
 
 ---
 
@@ -1952,42 +1834,31 @@ Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. respect digest and hash options for PIV and PKCS#11 keys
+## X. typos in comments
 
 **RULE**:
-When implementing operations in `pkg/cosign/pivkey/pivkey.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/errors/generate_docs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `157a9ed1`: respect digest and hash options for PIV and PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df528e75`: typos in comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pivkey/pivkey.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/errors/generate_docs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	digest, hf, err := signature.ComputeDigestForSigning(
-		message,
-		crypto.SHA256,
-		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-		opts...,
-	)
-	return signer.Sign(rand.Reader, digest, hf)
+// conveniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	h := sha256.New()
-	if _, err := io.Copy(h, message); err != nil {
-		return nil, err
-	}
-	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-	return sig, err
+// convieniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `157a9ed1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df528e75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

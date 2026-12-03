@@ -4,22 +4,22 @@
 {
   "source_repository": "nodejs/undici",
   "source_url": "https://github.com/nodejs/undici",
-  "source_version": "f7a6f8f8",
+  "source_version": "dd54d98c",
   "license": "MIT",
-  "timestamp": "2026-11-28T03:54:00.899Z",
+  "timestamp": "2026-12-03T04:34:40.511Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nodejs-undici",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `f7a6f8f8`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T03:54:00.899Z`  
+> **Provenance**: Harvested from [nodejs/undici](https://github.com/nodejs/undici) (Revision: `dd54d98c`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T04:34:40.511Z`  
 > **Learning ID**: `learn-github-nodejs-undici`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `nodejs/undici` (Commit: `f7a6f8f8`)
+- **Target Repository**: `nodejs/undici` (Commit: `dd54d98c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nodejs-undici-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nodejs/undici](https://github.com/nodejs/undici))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T03:53:59.514Z  
+> **Harvest Timestamp**: 2026-12-03T04:34:38.748Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An HTTP/1.1 client, written from scratch for Node.js
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7779 stars
+- **Stars / Engagement**: 7811 stars
 
 ---
 
@@ -714,300 +714,397 @@ await run()
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `416f9e32` (2026-11-19)
-**Commit Message**: fix(interceptors): enforce cache-after-redirect composition order (#6220)
+### Incident Patch 1: `aa441a09` (2026-12-01)
+**Commit Message**: fix(retry,redirect): don't re-send a consumed streaming body as empty (#6266)
 
-When `cache()` is composed before `redirect()`, the cache handler is
-wrapped above the redirect handler in the handler chain, so it never
-observes the redirect history threaded via `context.history`. Every
-history-based guard in the cache handler is then silently disabled:
+RetryHandler and RedirectHandler wrap async iterable, sync iterator and
+web ReadableStream request bodies so they can detect when the body was
+consumed. The retry interceptor, RetryAgent, the redirect interceptor and
+RedirectHandler.buildDispatch dispatched the first attempt with the
+caller's original body instead of that wrapper, so the wrapper never
+looked disturbed. A retry after a 503, or a redirect after a 307, then
+dispatched the wrapper over an already exhausted iterator and sent the
+request with an empty body, returning the response to that empty request.
 
-- cross-origin redirect responses are stored under the trusted origin's
-  key and replayed to unrelated callers (GHSA-75VM-9G8F-99J4,
-  GHSA-MQG3-3V4R-CM32, GHSA-4W7W-5XRC-9H26), and
-- credential-bearing same-origin redirects leak one principal's response
-  to another (GHSA-7XG3-FPHP-28HG).
+Dispatch the first attempt with the body the handler tracks. A consumed
+body is now detected the same way as for Node Readable bodies: retries
+fail with UND_ERR_REQ_RETRY and redirects stop and return the 3xx.
+wrapRequestBody no longer re-wraps an existing wrapper, so composed retry
+and redirect interceptors share one tracked body, and leaves arrays as is
+since they can be replayed. Buffer, string, Blob and FormData bodies are
+unchanged.
 
-The redirect interceptor must be composed before the cache interceptor so
-the cache handler runs below the redirect handler and sees the final
-response plus the full redirect history.
+The redirect tests for async iterable and ReadableStream request bodies
+in test/interceptors/redirect.js an
 
-Interceptors are opaque functions, so `compose()` cannot know which ones
-are order-sensitive without metadata. This tags the cache, redirect, and
-deduplicate interceptors with `kInterceptorKind` and makes
-`Dispatcher.compose()` throw an `InvalidArgumentError` when `cache` is
-composed before `redirect`. `deduplicate` participates in the same
-redirect-history contract but
-
-**File**: `docs/docs/api/Dispatcher.md` (modified, +20/-0)
+**File**: `lib/core/util.js` (modified, +4/-1)
 ```diff
-@@ -705,6 +705,26 @@ The order of the interceptors matters: the last interceptor in the chain is the
- first to be called. Forking the chain of interceptors can lead to unexpected
- results.
- 
-+Because interceptors wrap each other, ordering is the end-user's responsibility.
-+Certain built-in interceptors are order-sensitive and will throw an
-+`InvalidArgumentError` if composed in an unsafe order. In particular, the
-+`cache` interceptor must be composed **after** the `redirect` interceptor. When
-+`cache` is composed before `redirect`, the cache handler is wrapped *above* the
-+redirect handler, so it never observes the redirect history and its
-+cross-origin / credential-bearing redirect guards are silently disabled.
-+This allows an attacker-controlled or cross-principal redirect response to be
-+stored under the trusted origin's cache key and replayed to unrelated callers
-+(see GHSA-75VM-9G8F-99J4, GHSA-MQG3-3V4R-CM32, GHSA-4W7W-5XRC-9H26 and
-+GHSA-7XG3-FPHP-28HG).
-+
-+```js
-+// Correct: cache is composed after redirect.
-+new Agent().compose(interceptors.redirect({ maxRedirections: 5 }), interceptors.cache({}))
-+
-+// Throws an InvalidArgumentError: cache composed before redirect.
-+new Agent().compose(interceptors.cache({}), interceptors.redirect({ maxRedirections: 5 }))
-+```
-+
- ```text
- compose([interceptor1, interceptor2, interceptor3])
- 
+@@ -32,7 +32,10 @@ function noop () {}
+  * @returns {*}
+  */
+ function wrapRequestBody (body) {
+-  if (isStream(body)) {
++  if (body instanceof BodyAsyncIterable || Array.isArray(body)) {
++    // Already tracked by an outer handler, or replayable as is.
++    return body
++  } else if (isStream(body)) {
+     // TODO (fix): Provide some way for the user to cache the file to e.g. /tmp
+     // so that it can be dispatched again?
+     // TODO (fix): Do we need 100-expect support to provide a way to do this properly?
 ```
 
-**File**: `docs/docs/api/Interceptors.md` (modified, +13/-0)
+**File**: `lib/dispatcher/retry-agent.js` (modified, +4/-1)
 ```diff
-@@ -356,12 +356,25 @@ backing store.
+@@ -23,7 +23,10 @@ class RetryAgent extends Dispatcher {
+       dispatch: this.#agent.dispatch.bind(this.#agent),
+       handler
+     })
+-    return this.#agent.dispatch(opts, retry)
++    // Send the body the handler tracks, so it can tell when a body that
++    // cannot be replayed was consumed by this first attempt.
++    const { body } = retry.opts
++    return this.#agent.dispatch(body === opts.body ? opts : { ...opts, body }, retry)
+   }
  
- **Returns:** {Dispatcher.DispatcherComposeInterceptor}
- 
-+> **Ordering:** the `cache` interceptor must be composed **after** the
-+> `redirect` interceptor. When `cache` is composed before `redirect`, the cache
-+> handler is wrapped above the redirect handler, so it never observes the
-+> redirect history and its cross-origin / credential-bearing redirect guards are
-+> silently disabled, which lets an attacker-controlled or cross-principal
-+> redirect response be stored under the trusted origin's cache key and replayed
-+> to unrelated callers (GHSA-75VM-9G8F-99J4, GHSA-MQG3-3V4R-CM32,
-+> GHSA-4W7W-5XRC-9H26, GHSA-7XG3-FPHP-28HG). `compose()` throws an
-+> `InvalidArgumentError` for this unsafe order. The `deduplicate` interceptor
-+> participates in the same redirect-history contract and may be placed before or
-+> after `redirect`, as long as `cache` follows `redirect`.
-+
- **Example**
- 
- ```js
- import { Agent, interceptors, cacheStores } from 'undici'
- 
- const agent = new Agent().compose(
-+  interceptors.redirect({ maxRedirections: 5 }),
-   interceptors.cache({ store: new cacheStores.MemoryCacheStore() })
- )
- ```
+   // WebSocket and EventSource read their receive limits from the dispatcher
 ```
 
-**File**: `lib/core/symbols.js` (modified, +2/-1)
+**File**: `lib/handler/redirect-handler.js` (modified, +7/-1)
 ```diff
-@@ -78,5 +78,6 @@ module.exports = {
-   kNoProxyAgent: Symbol('no proxy agent'),
-   kHttpProxyAgent: Symbol('http proxy agent'),
-   kHttpsProxyAgent: Symbol('https proxy agent'),
--  kSocks5ProxyAgent: Symbol('socks5 proxy agent')
-+  kSocks5ProxyAgent: Symbol('socks5 proxy agent'),
-+  kInterceptorKind: Symbol('interceptor kind')
- }
-```
-
-**File**: `lib/dispatcher/dispatcher.js` (modified, +22/-1)
-```diff
-@@ -1,6 +1,7 @@
- 'use strict'
- const EventEmitter = require('node:events')
--const { kOriginless, kUrl } = require('../core/symbols')
-+const { InvalidArgumentError } = require('../core/errors')
-+const { kOriginless, kUrl, kInterceptorKind } = require('../core/symbols')
- 
- class Dispatcher extends EventEmitter {
-   dispatch () {
-@@ -24,6 +25,8 @@ class Dispatcher extends EventEmitter {
-       : this[kUrl]?.origin
-     let dispatch = this.dispatch.bind(this)
- 
-+    const orderSensitiveKinds = []
-+
-     for (const interceptor of interceptors) {
-       if (interceptor == null) {
-         continue
-@@ -33,13 +36,31 @@ class Dispatcher extends EventEmitter {
-         throw new TypeError(`invalid interceptor, expected function received ${typeof interceptor}`)
-       }
- 
-+      if (interceptor[kInterceptorKind] != null) {
-+        orderSensitiveKinds.push(interceptor[kInterceptorKind])
-+      }
-+
-       dispatch = interceptor(dispatch, interceptorOrigin)
- 
-       if (dispatch == null || typeof dispatch !== 'function' || dispatch.length !== 2) {
-         throw new TypeError('invalid interceptor')
-       }
+@@ -16,7 +16,13 @@ class RedirectHandler {
      }
  
-+    // Several shipped interceptors are order-sensitive: they cooperate through
-+    // the redirect history threaded on the request context, and the cache
-+    // handler only receives it when the redirect interceptor is composed before
-+    // the cache interceptor. Composing `cache` before `redirect` silently
-+    // disables the cache's redirect-origin guards (cross-origin cache
-+    // poisoning, credential-bearing redirect replay), so fail fast instead of
-+    // storing an attacker-controlled or cross-principal response under a key
-+    // the application trusts.
-+    const cacheIndex = orderSensitiveKinds.indexOf('cache')
-+    const redirectIndex = orderSensitiveKinds.indexOf('redirect')
-+    if (cacheIndex !== -1 && redirectIndex !== -1 && cacheIndex < redirectIndex) {
-+      throw new InvalidArgumentError('the cache interceptor must be composed after the redirect interceptor; composing the cache before the redirect disables the cache\'s cross-origin and credential redirect guards (GHSA-75VM-9G8F-99J4, GHSA-MQG3-3V4R-CM32, GHSA-4W7W-5XRC-9H26, GHSA-7XG3-FPHP-28HG)')
+     const dispatch = dispatcher.dispatch.bind(dispatcher)
+-    return (opts, originalHandler) => dispatch(opts, new RedirectHandler(dispatch, maxRedirections, opts, originalHandler))
++    return (opts, originalHandler) => {
++      const handler = new RedirectHandler(dispatch, maxRedirections, opts, originalHandler)
++      // Send the body the handler tracks, so it can tell when a body that
++      // cannot be replayed was consumed by this first hop.
++      const { body } = handler.opts
++      return dispatch(body === opts.body ? opts : { ...opts, body }, handler)
 +    }
-+
-     const originalDispatch = dispatch
-     const self = this
-     dispatch = function (opts, handler) {
-```
-
-**File**: `lib/interceptor/cache.js` (modified, +4/-1)
-```diff
-@@ -20,6 +20,7 @@ const {
- const { AbortError } = require('../core/errors.js')
- const { kQueuedAbort } = require('../core/symbols.js')
- const { parseHttpDate } = require('../util/date.js')
-+const { kInterceptorKind } = require('../core/symbols.js')
- 
- /**
-  * @param {(string | RegExp)[] | undefined} origins
-@@ -669,7 +670,7 @@ module.exports = (opts = {}) => {
-     }
    }
  
--  return (dispatch, interceptorOrigin) => {
-+  const interceptor = (dispatch, interceptorOrigin) => {
-     return (opts, handler) => {
-       const requestOrigin = getInterceptorOrigin(opts, interceptorOrigin)
-       if (!requestOrigin || arrayIncludes(safeMethodsToNotCache, opts.method)) {
-@@ -772,4 +773,6 @@ module.exports = (opts = {}) => {
-       }
-     }
-   }
-+  interceptor[kInterceptorKind] = 'cache'
-+  return interceptor
- }
+   constructor (dispatch, maxRedirections, opts, handler) {
 ```
 
-**File**: `lib/interceptor/deduplicate.js` (modified, +4/-1)
+**File**: `lib/interceptor/redirect.js` (modified, +3/-0)
 ```diff
-@@ -4,6 +4,7 @@ const diagnosticsChannel = require('node:diagnostics_channel')
- const util = require('../core/util')
- const DeduplicationHandler = require('../handler/deduplication-handler')
- const { getInterceptorOrigin, normalizeHeaders, makeCacheKey, makeDeduplicationKey } = require('../util/cache.js')
-+const { kInterceptorKind } = require('../core/symbols.js')
+@@ -14,6 +14,9 @@ function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, t
  
- const pendingRequestsChannel = diagnosticsChannel.channel('undici:request:pending-requests')
- 
-@@ -57,7 +58,7 @@ module.exports = (opts = {}) => {
-    */
-   const pendingRequests = new Map()
- 
--  return (dispatch, interceptorOrigin) => {
-+  const interceptor = (dispatch, interceptorOrigin) => {
-     return (opts, handler) => {
-       const requestOrigin = getInterceptorOrigin(opts, interceptorOrigin)
-       if (!requestOrigin || opts.upgrade || methods.includes(opts.method) === false) {
-@@ -115,4 +116,6 @@ module.exports = (opts = {}) => {
-       return dispatch(opts, deduplicationHandler)
-     }
-   }
-+  interceptor[kInterceptorKind] = 'deduplicate'
-+  return interceptor
- }
-```
-
-**File**: `lib/interceptor/redirect.js` (modified, +4/-1)
-```diff
-@@ -1,9 +1,10 @@
- 'use strict'
- 
- const RedirectHandler = require('../handler/redirect-handler')
-+const { kInterceptorKind } = require('../core/symbols.js')
- 
- function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, throwOnMaxRedirect: defaultThrowOnMaxRedirect, stripHeadersOnRedirect: defaultStripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect: defaultStripHeadersOnCrossOriginRedirect } = {}) {
--  return (dispatch) => {
-+  const interceptor = (dispatch) => {
-     return function Intercept (opts, handler) {
-       const { maxRedirections = defaultMaxRedirections, throwOnMaxRedirect = defaultThrowOnMaxRedirect, stripHeadersOnRedirect = defaultStripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect = defaultStripHeadersOnCrossOriginRedirect, ...rest } = opts
- 
-@@ -16,6 +17,8 @@ function createRedirectInterceptor ({ maxRedirections: defaultMaxRedirections, t
+       const dispatchOpts = { ...rest, throwOnMaxRedirect, stripHeadersOnRedirect, stripHeadersOnCrossOriginRedirect } // Stop sub dispatcher from also redirecting.
+       const redirectHandler = new RedirectHandler(dispatch, maxRedirections, dispatchOpts, handler)
++      // Send the body the handler tracks, so it can tell when a body that
++      // cannot be replayed was consumed by this first hop.
++      dispatchOpts.body = redirectHandler.opts.body
        return dispatch(dispatchOpts, redirectHandler)
      }
    }
-+  interceptor[kInterceptorKind] = 'redirect'
-+  return interceptor
- }
- 
- module.exports = createRedirectInterceptor
 ```
 
-**File**: `test/interceptors/cache-redirect-origin.js` (modified, +11/-18)
+**File**: `lib/interceptor/retry.js` (modified, +10/-9)
 ```diff
-@@ -154,29 +154,22 @@ test('cache does not store a cross-origin redirect response under the original o
+@@ -4,16 +4,17 @@ const RetryHandler = require('../handler/retry-handler')
+ module.exports = globalOpts => {
+   return dispatch => {
+     return function retryInterceptor (opts, handler) {
+-      return dispatch(
+-        opts,
+-        new RetryHandler(
+-          { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
+-          {
+-            handler,
+-            dispatch
+-          }
+-        )
++      const retryHandler = new RetryHandler(
++        { ...opts, retryOptions: { ...globalOpts, ...opts.retryOptions } },
++        {
++          handler,
++          dispatch
++        }
+       )
++      // Send the body the handler tracks, so it can tell when a body that
++      // cannot be replayed was consumed by this first attempt.
++      const { body } = retryHandler.opts
++      return dispatch(body === opts.body ? opts : { ...opts, body }, retryHandler)
+     }
+   }
+ }
+```
+
+**File**: `test/interceptors/redirect.js` (modified, +103/-3)
+```diff
+@@ -626,13 +626,13 @@ for (const factory of [
+     const body = await bodyStream.text()
+ 
+     t.strictEqual(statusCode, 301)
+-    t.strictEqual(headers.location, `http://${server}/301/2`)
++    t.strictEqual(headers.location, `http://${server}/301/1`)
+     t.strictEqual(body.length, 0)
+ 
+     await t.completed
+   })
+ 
+-  test('should stop following redirects once async iterable request bodies are disturbed', async t => {
++  test('should not follow redirects when using async iterable request bodies', async t => {
+     t = tspl(t, { plan: 3 })
+ 
+     const server = await startRedirectingServer()
+@@ -652,7 +652,7 @@ for (const factory of [
+     const body = await bodyStream.text()
+ 
+     t.strictEqual(statusCode, 301)
+-    t.strictEqual(headers.location, `http://${server}/301/2`)
++    t.strictEqual(headers.location, `http://${server}/301/1`)
+     t.strictEqual(body.length, 0)
+ 
+     await t.completed
+@@ -1136,3 +1136,103 @@ test('Cross-origin redirects strip credentials from array-of-tuples headers', as
+     strictEqual(text, 'redirected')
    }
  })
- 
--test('reverse interceptor order (cache outside redirect) still works', async () => {
--  await withOrigins(async ({ state, trustedOrigin }) => {
--    const agent = new Agent().compose(
-+// Composing the cache interceptor before the redirect interceptor is rejected:
-+// the cache handler sits above the redirect handler, so it never receives the
-+// redirect history and its cross-origin / credential guards are silently
-+// disabled, which allows an attacker-controlled or cross-principal redirect
-+// to be stored under the trusted key. See GHSA-75VM-9G8F-99J4.
-+test('reverse interceptor order (cache outside redirect) is rejected', () => {
-+  assert.throws(
-+    () => new Agent().compose(
-       interceptors.cache({
-         store: new cacheStores.MemoryCacheStore(),
-         type: 'shared'
-       }),
-       interceptors.redirect({ maxRedirections: 2 })
--    )
--
--    const mallory = await requestAgent(agent, trustedOrigin, 'mallory')
--    state.redirectEnabled = false
--    const alice = await requestAgent(agent, trustedOrigin, 'alice')
--
--    try {
--      assert.equal(mallory, 'attacker-controlled-content')
--      assert.equal(alice, 'legitimate-content')
--      assert.equal(state.trustedHits, 2)
--      assert.equal(state.attackerHits, 1)
--    } finally {
--      await agent.close()
--    }
--  })
-+    ),
-+    /must be composed after the redirect interceptor/
-+  )
++
++// Answers the first request with a 307 to /next and every later one with 200,
++// recording the exact request body bytes received on each hop.
++async function startRecording307Server (t) {
++  const received = []
++  const server = createServer({ joinDuplicateHeaders: true }, (req, res) => {
++    const chunks = []
++    req.on('data', chunk => chunks.push(chunk))
++    req.on('end', () => {
++      received.push(`${req.url} ${Buffer.concat(chunks)}`)
++      if (req.url === '/') {
++        res.writeHead(307, { location: '/next' }).end()
++      } else {
++        res.writeHead(200).end('ok')
++      }
++    })
++  }).listen(0)
++
++  t.after(() => {
++    server.closeAllConnections()
++    server.close()
++  })
++
++  await once(server, 'listening')
++  return { received, origin: `http://localhost:${server.address().port}` }
++}
++
++test('does not re-send a consumed async iterable request body as empty on a 307', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++  const { received, origin } = await startRecording307Server(t)
++
++  const dispatcher = new undici.Agent().compose(redirect({ maxRedirections: 2 }))
++  t.after(() => dispatcher.close())
++
++  const { statusCode, headers, body } = await undici.request(origin, {
++    method: 'PUT',
++    dispatcher,
++    body: (async function * () {
++      yield payload.slice(0, 500)
++      yield payload.slice(500)
++    })()
++  })
++  await body.dump()
++
++  t.assert.strictEqual(statusCode, 307)
++  t.assert.strictEqual(headers.location, '/next')
++  t.assert.deepStrictEqual(received, [`/ ${payload}`])
++})
++
++test('RedirectHandler.buildDispatch does not re-send a consumed async iterable request body as empty', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++  const { received, origin } = await startRecording307Server(t)
++
++  const client = new undici.Client(origin)
++  t.after(() => client.close())
++
++  const dispatch = undici.RedirectHandler.buildDispatch(client, 2)
++  const statusCode = await new Promise((resolve, reject) => {
++    let status
++    dispatch({
++      origin,
++      method: 'PUT',
++      path: '/',
++      body: (async function * () {
++        yield payload.slice(0, 500)
++        yield payload.slice(500)
++      })()
++    }, {
++      onRequestStart () {},
++      onResponseStart (controller, statusCode) { status = statusCode },
++      onResponseData () {},
++      onResponseEnd () { resolve(status) },
++      onResponseError (controller, err) { reject(err) }
++    })
++  })
++
++  t.assert.strictEqual(statusCode, 307)
++  t.assert.deepStrictEqual(received, [`/ ${payload}`])
++})
++
++test('replays Buffer and array request bodies intact on a 307', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++
++  for (const requestBody of [Buffer.from(payload), [payload.slice(0, 500), payload.slice(500)]]) {
++    const { received, origin } = await startRecording307Server(t)
++
++    const dispatcher = new undici.Agent().compose(redirect({ maxRedirections: 2 }))
++    t.after(() => dispatcher.close())
++
++    const { statusCode, body } = await undici.request(origin, {
++      method: 'PUT',
++      dispatcher,
++      body: requestBody
++    })
++
++    t.assert.strictEqual(statusCode, 200)
++    t.assert.strictEqual(await body.text(), 'ok')
++    t.assert.deepStrictEqual(received, [`/ ${payload}`, `/next ${payload}`])
++  }
++})
+```
+
+**File**: `test/interceptors/retry.js` (modified, +87/-0)
+```diff
+@@ -1095,3 +1095,90 @@ test('resume: false retries a failure before the headers but not after them', as
+   await t.rejects(response.body.text(), { code: 'UND_ERR_SOCKET' })
+   t.strictEqual(count, 2, 'no range request should be sent')
  })
++
++// Answers the first request with `firstStatus` and every later one with 200,
++// recording the exact request body bytes received on each attempt.
++async function startRecordingServer (t, firstStatus, firstHeaders = {}) {
++  const received = []
++  const server = createServer({ joinDuplicateHeaders: true }, (req, res) => {
++    const chunks = []
++    req.on('data', chunk => chunks.push(chunk))
++    req.on('end', () => {
++      received.push(Buffer.concat(chunks).toString())
++      if (received.length === 1) {
++        res.writeHead(firstStatus, firstHeaders).end()
++      } else {
++        res.writeHead(200).end('ok')
++      }
++    })
++  })
++
++  server.listen(0)
++  await once(server, 'listening')
++
++  t.after(async () => {
++    server.closeAllConnections()
++    server.close()
++    await once(server, 'close')
++  })
++
++  return { received, origin: `http://localhost:${server.address().port}` }
++}
++
++test('does not re-send a consumed async iterable request body as empty', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++  const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
++
++  const client = new Client(origin)
++    .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
++  t.after(() => client.close())
++
++  await assert.rejects(client.request({
++    method: 'PUT',
++    path: '/',
++    body: (async function * () {
++      yield payload.slice(0, 500)
++      yield payload.slice(500)
++    })()
++  }), { code: 'UND_ERR_REQ_RETRY', statusCode: 503 })
++
++  assert.deepStrictEqual(received, [payload])
++})
++
++test('does not re-send a consumed sync iterator request body as empty', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++  const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
++
++  const client = new Client(origin)
++    .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
++  t.after(() => client.close())
++
++  await assert.rejects(client.request({
++    method: 'PUT',
++    path: '/',
++    body: (function * () {
++      yield payload.slice(0, 500)
++      yield payload.slice(500)
++    })()
++  }), { code: 'UND_ERR_REQ_RETRY', statusCode: 503 })
++
++  assert.deepStrictEqual(received, [payload])
++})
++
++test('replays Buffer and array request bodies intact on retry', async t => {
++  const payload = 'hello-upload-payload-'.repeat(50)
++
++  for (const body of [Buffer.from(payload), [payload.slice(0, 500), payload.slice(500)]]) {
++    const { received, origin } = await startRecordingServer(t, 503, { 'retry-after': '0' })
++
++    const client = new Client(origin)
++      .compose(retry({ minTimeout: 1, maxTimeout: 1, maxRetries: 2 }))
++    t.after(() => client.close())
++
++    const response = await client.request({ method: 'PUT', path: '/', body })
++
++    assert.strictEqual(response.statusCode, 200)
++    assert.strictEqual(await response.body.text(), 'ok')
++    assert.deepStrictEqual(received, [payload, payload])
++  }
++})
+```
+
+**File**: `test/redirect-request.js` (modified, +3/-3)
+```diff
+@@ -517,13 +517,13 @@ for (const factory of [
+     const body = await bodyStream.text()
  
- test('same-origin redirect responses are still cached by the cache interceptor', async () => {
+     t.strictEqual(statusCode, 301)
+-    t.strictEqual(headers.location, `http://${server}/301/2`)
++    t.strictEqual(headers.location, `http://${server}/301/1`)
+     t.strictEqual(body.length, 0)
+ 
+     await t.completed
+   })
+ 
+-  test('should stop following redirects once async iterable request bodies are disturbed', async t => {
++  test('should not follow redirects when using async iterable request bodies', async t => {
+     t = tspl(t, { plan: 3 })
+ 
+     const server = await startRedirectingServer()
+@@ -539,7 +539,7 @@ for (const factory of [
+     const body = await bodyStream.text()
+ 
+     t.strictEqual(statusCode, 301)
+-    t.strictEqual(headers.location, `http://${server}/301/2`)
++    t.strictEqual(headers.location, `http://${server}/301/1`)
+     t.strictEqual(body.length, 0)
+ 
+     await t.completed
 ```
 
 ---
 
-### Incident Patch 2: `d7cd6f5a` (2026-11-23)
-**Commit Message**: build(deps-dev): bump fast-check from 4.10.2 to 4.10.3 (#6252)
+### Incident Patch 2: `dd54d98c` (2026-12-02)
+**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#6289)
 
-Bumps [fast-check](https://github.com/dubzzz/fast-check/tree/HEAD/packages/fast-check) from 4.10.2 to 4.10.3.
-- [Release notes](https://github.com/dubzzz/fast-check/releases)
-- [Changelog](https://github.com/dubzzz/fast-check/blob/main/packages/fast-check/CHANGELOG.md)
-- [Commits](https://github.com/dubzzz/fast-check/commits/v4.10.3/packages/fast-check)
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
 ---
 updated-dependencies:
-- dependency-name: fast-check
-  dependency-version: 4.10.3
-  dependency-type: direct:development
-  update-type: version-update:semver-patch
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
@@ -1015,191 +1112,175 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -5153,9 +5153,9 @@
+@@ -4268,9 +4268,9 @@
        }
      },
-     "node_modules/fast-check": {
--      "version": "4.10.2",
--      "resolved": "https://registry.npmjs.org/fast-check/-/fast-check-4.10.2.tgz",
--      "integrity": "sha512-iK2f+YrcmoeGqk6fA0ea2bptcu/itMIm4NfEozq6N25+aG6h7s5HZbB/k1aV7b5w5sFLMCbbtRUsTVR+BgC3xw==",
-+      "version": "4.10.3",
-+      "resolved": "https://registry.npmjs.org/fast-check/-/fast-check-4.10.3.tgz",
-+      "integrity": "sha512-SBaU6nhh+sXxb05r2IHAKfxnR/1Pu6MqtHYaewM1BY6V5xzOxOk+4yoWO7WfeeyZG1iArFE6/DO/7iLYMUuOJg==",
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
        "dev": true,
-       "funding": [
-         {
+       "license": "MIT",
+       "dependencies": {
 ```
 
 ---
 
-### Incident Patch 3: `3277b3ac` (2026-11-27)
-**Commit Message**: fix(h2): preserve request AsyncLocalStorage context for body chunks (#6209)
+### Incident Patch 3: `73670636` (2026-12-01)
+**Commit Message**: fix: keep HTTP/1 headers timeout across interim responses (#6280)
 
-When several streams multiplex over one shared HTTP/2 session, node fires
-a stream's transport 'data' callback from the session's context rather
-than the stream's. onResponseData pushed each chunk into the request's
-BodyReadable without re-entering that request's AsyncResource, so a body
-'data' listener could observe another concurrent request's
-AsyncLocalStorage store while still receiving its own response bytes.
-
-Wrap the push in runInAsyncScope, so body chunk consumption runs in the
-owning request's context, matching the request callback, which already
-preserves it.
-
-Adds an HTTP/2 regression test using a shared Client with concurrent
-requests in separate AsyncLocalStorage scopes, plus a per-request Client
-control.
-
-**File**: `lib/api/api-request.js` (modified, +1/-1)
+**File**: `lib/dispatcher/client-h1.js` (modified, +1/-4)
 ```diff
-@@ -164,7 +164,7 @@ class RequestHandler extends AsyncResource {
-       return
+@@ -680,13 +680,10 @@ class Parser {
+       this.contentLength = -1
      }
  
--    if (this.res.push(chunk) === false) {
-+    if (this.runInAsyncScope(() => this.res.push(chunk)) === false) {
-       controller.pause()
++    // Keep the headers timeout running until a final response arrives.
+     if (this.statusCode >= 200) {
+       const bodyTimeout = request.bodyTimeout != null ? request.bodyTimeout : client[kBodyTimeout]
+       this.setTimeout(bodyTimeout, TIMEOUT_BODY)
+-    } else if (this.timeout) {
+-      if (this.timeout.refresh) {
+-        this.timeout.refresh()
+-      }
      }
-   }
+ 
+     if (request.method === 'CONNECT') {
 ```
 
-**File**: `test/http2-body-als.js` (added, +125/-0)
+**File**: `test/interim-headers-timeout.js` (added, +118/-0)
 ```diff
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,118 @@
 +'use strict'
 +
-+const assert = require('node:assert')
-+const { AsyncLocalStorage } = require('node:async_hooks')
++const assert = require('node:assert/strict')
++const { test, beforeEach } = require('node:test')
 +const { once } = require('node:events')
-+const { readFileSync } = require('node:fs')
-+const { createSecureServer } = require('node:http2')
-+const { join } = require('node:path')
-+const { test } = require('node:test')
++const net = require('node:net')
++const { Client, Pool, errors } = require('..')
++const { tick, reset } = require('../lib/util/timers')
 +
-+const { Client } = require('..')
++beforeEach(reset)
 +
-+const key = readFileSync(join(__dirname, 'fixtures', 'key.pem'))
-+const cert = readFileSync(join(__dirname, 'fixtures', 'cert.pem'))
-+
-+const IDS = [1, 2, 3]
-+
-+// node http2 fires a stream's transport 'data' callback from the shared
-+// session context, not the stream's context, when several streams multiplex
-+// over one HTTP/2 session. onResponseData pushes each chunk into the request's
-+// BodyReadable without re-entering that request's AsyncResource, so a body
-+// 'data' listener can observe another concurrent request's AsyncLocalStorage
-+// store. The request callback already preserves context via runInAsyncScope;
-+// the body-chunk emission path must do the same.
-+// https://github.com/nodejs/undici/security/advisories/GHSA-7847-2mj8-cmxv
-+function buildServer () {
-+  const burstStreams = new Map()
-+
-+  const server = createSecureServer({ key, cert })
-+
-+  server.on('stream', (stream, headers) => {
-+    const [, mode, idText] = headers[':path'].split('/')
-+    const id = Number(idText)
-+    const payload = `remote-body-${id}`
-+    stream.respond({ ':status': 200, 'content-length': String(Buffer.byteLength(payload)) })
-+
-+    if (mode === 'burst') {
-+      burstStreams.set(id, { stream, payload })
-+      if (burstStreams.size === IDS.length) {
-+        setImmediate(() => {
-+          for (const requestId of IDS) {
-+            const item = burstStreams.get(requestId)
-+            item.stream.end(item.payload)
-+          }
-+        })
++async function createInterimServer (t, createDispatcher) {
++  let requests = 0
++  let firstSocket
++  const server = net.createServer(socket => {
++    firstSocket ??= socket
++    socket.once('data', () => {
++      if (++requests === 1) {
++        socket.write('HTTP/1.1 102 Processing\r\n\r\n')
++      } else {
++        socket.end('HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK')
 +      }
-+      return
-+    }
-+
-+    stream.end(payload)
++    })
 +  })
-+
-+  return server
-+}
-+
-+function makeClient (origin) {
-+  return new Client(origin, {
-+    allowH2: true,
-+    connect: { rejectUnauthorized: false }
-+  })
-+}
-+
-+async function run (t, perRequestClient) {
-+  const storage = new AsyncLocalStorage()
-+  const events = []
-+  const sinks = Object.fromEntries(IDS.map(id => [`tenant-${id}`, []]))
-+  const server = buildServer()
-+
 +  server.listen(0)
 +  await once(server, 'listening')
-+  t.after(() => server.close())
-+
-+  const origin = `https://localhost:${server.address().port}`
-+  const shared = perRequestClient ? null : makeClient(origin)
-+  const clients = new Set(shared ? [shared] : [])
-+
-+  try {
-+    await Promise.all(IDS.map((id) => {
-+      const client = shared ?? makeClient(origin)
-+      clients.add(client)
-+      return new Promise((resolve, reject) => {
-+        storage.run(`tenant-${id}`, () => {
-+          const mode = perRequestClient ? 'isolated' : 'burst'
-+          client.request({ method: 'GET', path: `/${mode}/${id}` }, (err, response) => {
-+            if (err) return reject(err)
-+            response.body.on('data', chunk => {
-+              const store = storage.getStore()
-+              const request = `tenant-${id}`
-+              const value = chunk.toString()
-+              events.push({ request, store: store ?? null, chunk: value })
-+              sinks[store]?.push(value)
-+            })
-+            response.body.on('error', reject)
-+            response.body.on('end', resolve)
-+          })
-+        })
-+      })
-+    }))
-+  } finally {
-+    await Promise.all([...clients].map((client) => client.close()))
-+  }
-+
-+  return { events, sinks }
++  const dispatcher = createDispatcher(`http://localhost:${server.address().port}`)
++  t.after(async () => {
++    await dispatcher.destroy()
++    await new Promise(resolve => server.close(resolve))
++  })
++  return { dispatcher, getFirstSocket: () => firstSocket, getRequests: () => requests }
 +}
 +
-+test('shared HTTP/2 Client: body data events observe the owning request store', async (t) => {
-+  const { events, sinks } = await run(t, false)
-+
-+  assert.strictEqual(events.length, IDS.length)
-+  for (const id of IDS) {
-+    assert.strictEqual(events[id - 1].request, `tenant-${id}`)
-+    assert.strictEqual(events[id - 1].store, `tenant-${id}`)
-+    assert.strictEqual(events[id - 1].chunk, `remote-body-${id}`)
-+    assert.deepStrictEqual(sinks[`tenant-${id}`], [`remote-body-${id}`])
++function sendInterimResponses (socket, onSecond) {
++  const infos = []
++  return {
++    infos,
++    onInfo ({ statusCode }) {
++      infos.push(statusCode)
++      if (statusCode === 102) {
++        tick(600)
++        setImmediate(() => socket.write('HTTP/1.1 103 Early Hints\r\n\r\n'))
++      } else {
++        tick(650)
++        setImmediate(onSecond)
++      }
++    }
 +  }
++}
++
++test('informational responses do not extend the headers timeout', async t => {
++  const { dispatcher: client, getFirstSocket } = await createInterimServer(t, origin => new Client(origin, { headersTimeout: 1200 }))
++
++  let observedSecond
++  const second = new Promise(resolve => { observedSecond = resolve })
++  const infos = sendInterimResponses({
++    write (chunk) { getFirstSocket().write(chunk) }
++  }, observedSecond)
++  const result = client.request({ path: '/', method: 'GET', onInfo: infos.onInfo }).then(
++    () => null,
++    err => err
++  )
++
++  await second
++  await new Promise(resolve => setImmediate(resolve))
++  const error = await Promise.race([result, Promise.resolve(null)])
++  assert.deepEqual(infos.infos, [102, 103])
++  assert.ok(error instanceof errors.HeadersTimeoutError)
 +})
 +
-+test('per-request HTTP/2 Client control: body data events observe the owning request store', async (t) => {
-+  const { events, sinks } = await run(t, true)
++test('a timed-out informational response frees a single-connection pool', async t => {
++  let observedSecond
++  const secondInfo = new Promise(resolve => { observedSecond = resolve })
++  const { dispatcher: pool, getFirstSocket, getRequests } = await createInterimServer(t, origin => new Pool(origin, { connections: 1, headersTimeout: 1200 }))
++  const infos = sendInterimResponses({
++    write (chunk) { getFirstSocket().write(chunk) }
++  }, observedSecond)
 +
-+  assert.strictEqual(events.length, IDS.length)
-+  for (const id of IDS) {
-+    assert.deepStrictEqual(sinks[`tenant-${id}`], [`remote-body-${id}`])
-+  }
++  const first = pool.request({ path: '/first', method: 'GET', onInfo: infos.onInfo }).then(
++    () => null,
++    err => err
++  )
++  const second = pool.request({ path: '/second', method: 'GET' }).then(async ({ body }) => body.text(), err => err)
++
++  await secondInfo
++  await new Promise(resolve => setImmediate(resolve))
++  const error = await Promise.race([first, Promise.resolve(null)])
++  assert.deepEqual(infos.infos, [102, 103])
++  assert.ok(error instanceof errors.HeadersTimeoutError)
++  assert.equal(await second, 'OK')
++  assert.equal(getRequests(), 2)
++})
++
++test('a final response after informational responses completes normally', async t => {
++  const server = net.createServer(socket => {
++    socket.once('data', () => {
++      socket.end('HTTP/1.1 102 Processing\r\n\r\nHTTP/1.1 103 Early Hints\r\n\r\nHTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\nOK')
++    })
++  })
++  server.listen(0)
++  await once(server, 'listening')
++  const client = new Client(`http://localhost:${server.address().port}`, { headersTimeout: 1200 })
++  t.after(async () => {
++    await client.destroy()
++    await new Promise(resolve => server.close(resolve))
++  })
++
++  const infos = []
++  const { statusCode, body } = await client.request({
++    path: '/',
++    method: 'GET',
++    onInfo ({ statusCode }) { infos.push(statusCode) }
++  })
++  assert.deepEqual(infos, [102, 103])
++  assert.equal(statusCode, 200)
++  assert.equal(await body.text(), 'OK')
 +})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6262** (2026-11-27): [Release] v8.14.0 (@github-actions[bot])
-- **PR #6255** (2026-11-25): fix: destroy HTTP/1 sockets on error (@ferhatelmas)
-- **PR #6252** (2026-11-23): build(deps-dev): bump fast-check from 4.10.2 to 4.10.3 (@dependabot[bot])
-- **PR #6251** (2026-11-23): build(deps-dev): bump borp from 1.0.0 to 1.0.1 (@dependabot[bot])
-- **PR #6250** (2026-11-23): build(deps-dev): bump @fastify/busboy from 3.2.5 to 3.2.6 (@dependabot[bot])
-- **PR #6245** (2026-11-23): fix(cache): restore backing list in place on failed batch operations (@hoanle0126)
+- **PR #6290** (2026-12-02): ci: add stale bot workflow (@mcollina)
+- **PR #6289** (2026-12-02): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
+- **PR #6288** (2026-12-01): docs(interceptors): fix the compose() order description (@mcollina)
+- **PR #6287** (2026-12-01): perf: stop counting every client to check for a connected one (@Nabeel-akk)
+- **PR #6286** (2026-11-30): build(deps): bump uWebSockets.js from v20.71.0 to v20.72.0 in /benchmarks (@dependabot[bot])
+- **PR #6285** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
 
 ---
 
@@ -1219,50 +1300,34 @@ control.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. interceptors): enforce cache-after-redirect composition order
+## X. retry,redirect): don't re-send a consumed streaming body as empty
 
 **RULE**:
-When implementing operations in `docs/docs/api/Dispatcher.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `lib/core/util.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nodejs/undici. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `416f9e32`: interceptors): enforce cache-after-redirect composition order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa441a09`: retry,redirect): don't re-send a consumed streaming body as empty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/api/Dispatcher.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `lib/core/util.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-Because interceptors wrap each other, ordering is the end-user's responsibility.
-Certain built-in interceptors are order-sensitive and will throw an
-`InvalidArgumentError` if composed in an unsafe order. In particular, the
-`cache` interceptor must be composed **after** the `redirect` interceptor. When
-`cache` is composed before `redirect`, the cache handler is wrapped *above* the
-redirect handler, so it never observes the redirect history and its
-cross-origin / credential-bearing redirect guards are silently disabled.
-This allows an attacker-controlled or cross-principal redirect response to be
-stored under the trusted origin's cache key and replayed to unrelated callers
-(see GHSA-75VM-9G8F-99J4, GHSA-MQG3-3V4R-CM32, GHSA-4W7W-5XRC-9H26 and
-GHSA-7XG3-FPHP-28HG).
-
-```js
-// Correct: cache is composed after redirect.
-new Agent().compose(interceptors.redirect({ maxRedirections: 5 }), interceptors.cache({}))
-
-// Throws an InvalidArgumentError: cache composed before redirect.
-new Agent().compose(interceptors.cache({}), interceptors.redirect({ maxRedirections: 5 }))
-```
-
+  if (body instanceof BodyAsyncIterable || Array.isArray(body)) {
+    // Already tracked by an outer handler, or replayable as is.
+    return body
+  } else if (isStream(body)) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  if (isStream(body)) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `416f9e32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa441a09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

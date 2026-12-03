@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-R9HV",
-    "timestamp": "2026-12-01T15:01:12.787Z",
-    "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-RBMN",
-    "timestamp": "2026-12-01T15:01:15.551Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "6667bc75e6a5607885d905ff32765dee7c330693b182aedaa72bb5b7d22dbe12",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-RIN2",
     "timestamp": "2026-12-01T15:01:24.638Z",
     "repository": "chaos-mesh/chaos-mesh",
@@ -7490,6 +7460,36 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
     "contentHash": "6e18c7ea799beae9ed94d2412e9b675811c761f386332d53bbcb936d63bc3713",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9889",
+    "timestamp": "2026-12-03T04:34:40.233Z",
+    "repository": "nodejs/undici",
+    "learningId": "learn-github-nodejs-undici",
+    "contentHash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-9DHJ",
+    "timestamp": "2026-12-03T04:34:47.047Z",
+    "repository": "sigstore/cosign",
+    "learningId": "learn-github-sigstore-cosign",
+    "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

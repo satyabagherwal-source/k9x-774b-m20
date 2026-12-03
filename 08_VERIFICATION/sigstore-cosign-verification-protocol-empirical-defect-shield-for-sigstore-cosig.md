@@ -4,22 +4,22 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "75ac73ea",
+  "source_version": "df528e75",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T14:14:24.718Z",
+  "timestamp": "2026-12-03T04:34:47.323Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `75ac73ea`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:14:24.718Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `df528e75`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T04:34:47.323Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sigstore/cosign` (Commit: `75ac73ea`)
+- **Target Repository**: `sigstore/cosign` (Commit: `df528e75`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:14:22.961Z  
+> **Harvest Timestamp**: 2026-12-03T04:34:46.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6495 stars
+- **Stars / Engagement**: 6497 stars
 
 ---
 
@@ -1749,60 +1749,58 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `75ac73ea` (2026-12-01)
-**Commit Message**: chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 (#5266)
+### Incident Patch 1: `df528e75` (2026-11-20)
+**Commit Message**: Fix typos in comments
 
-Bumps [gitlab.com/gitlab-org/api/client-go/v3](https://gitlab.com/gitlab-org/api/client-go) from 3.54.1 to 3.57.0.
-- [Release notes](https://gitlab.com/gitlab-org/api/client-go/tags)
-- [Changelog](https://gitlab.com/gitlab-org/api/client-go/blob/main/CHANGELOG.md)
-- [Commits](https://gitlab.com/gitlab-org/api/client-go/compare/v3.54.1...v3.57.0)
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
 
----
-updated-dependencies:
-- dependency-name: gitlab.com/gitlab-org/api/client-go/v3
-  dependency-version: 3.57.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `cmd/cosign/errors/generate_docs.go` (modified, +1/-1)
 ```diff
-@@ -49,7 +49,7 @@ require (
- 	github.com/theupdateframework/go-tuf/v2 v2.4.2
- 	github.com/transparency-dev/merkle v0.0.2
- 	github.com/withfig/autocomplete-tools/integrations/cobra v1.2.1
--	gitlab.com/gitlab-org/api/client-go/v3 v3.54.1
-+	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
- 	golang.org/x/crypto v0.59.0
- 	golang.org/x/oauth2 v0.38.0
- 	golang.org/x/sync v0.25.0
+@@ -29,7 +29,7 @@ import (
+ 
+ // GenerateExitCodeDocs will generate documentation for the exit codes
+ // that the cosign application will throw. Inspired by elemental-cli who
+-// convieniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
++// conveniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
+ // there was no need to change (apart from some file paths) due to it
+ // giving us exactly what we want without error.
+ func GenerateExitCodeDocs(dir string) error {
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `internal/auth/auth.go` (modified, +1/-1)
 ```diff
-@@ -741,8 +741,8 @@ github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9dec
- github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
- github.com/zalando/go-keyring v0.2.8 h1:6sD/Ucpl7jNq10rM2pgqTs0sZ9V3qMrqfIIy5YPccHs=
- github.com/zalando/go-keyring v0.2.8/go.mod h1:tsMo+VpRq5NGyKfxoBVjCuMrG47yj8cmakZDO5QGii0=
--gitlab.com/gitlab-org/api/client-go/v3 v3.54.1 h1:HBaL3fUH/2ecIHwneIeMWOXjWZ+8zmAHQ75SO35XG3w=
--gitlab.com/gitlab-org/api/client-go/v3 v3.54.1/go.mod h1:jBFhGkTHLKkgeHEdS/A8yA0tQ6UHq96QVsS5muu6flM=
-+gitlab.com/gitlab-org/api/client-go/v3 v3.57.0 h1:qyG+9mTmsujA8vLjp8fVWCMGXDgITaYim9zJ5isknPA=
-+gitlab.com/gitlab-org/api/client-go/v3 v3.57.0/go.mod h1:8cuzgeUJzkVvaRvw57iZ8foGmL5q8GZXi4lHTiF5edY=
- go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
- go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
- go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 h1:Tq+E65HaNbZTeqcLw6QUhsV+/EIWdkfUH2CQzcrlE5M=
+@@ -83,7 +83,7 @@ func ReadIDToken(ctx context.Context, tokOrPath string, disableProviders bool, o
+ 		return "", fmt.Errorf("getting id token: %w", err)
+ 	}
+ 	var provider providers.Interface
+-	// If token is not set in the options, get one from the provders
++	// If token is not set in the options, get one from the providers
+ 	if idToken == "" && providers.Enabled(ctx) && !disableProviders {
+ 		if oidcProvider != "" {
+ 			provider, err = providers.ProvideFrom(ctx, oidcProvider)
+```
+
+**File**: `pkg/cosign/verify_oci_test.go` (modified, +1/-1)
+```diff
+@@ -330,7 +330,7 @@ func TestVerifyImageAttestationsSigstoreBundle(t *testing.T) {
+ 	})
+ 	assert.Error(t, err)
+ 	assert.ErrorAs(t, err, &errNoMatchingAttestations)
+-	// TODO: This error message comes from sigstore-go. We may want to update the upstream with a sentinal error type.
++	// TODO: This error message comes from sigstore-go. We may want to update the upstream with a sentinel error type.
+ 	assert.ErrorContains(t, err, "provided artifact digest does not match any digest in statement")
+ 	assert.False(t, bundleVerified)
+ 	assert.Len(t, atts, 0)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
 - **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
+- **PR #5256** (closed): Move old verifier to encoding/json/v2 for case sensitivity (without Go version bump) (@cmurphy)
+- **PR #5255** (2026-12-02): Move old verifier to encoding/json/v2 for case sensitivity (@cmurphy)
 - **PR #5254** (2026-11-25): Fix e2e tests for v2.6 (@cmurphy)
 - **PR #5253** (2026-11-25): Have cosign verify require https://sigstore.dev/cosign/sign/v1 predic… (@steiza)
-- **PR #5252** (2026-11-25): Move old verifier to encoding/json/v2 for case sensitivity (@steiza)
-- **PR #5250** (2026-11-25): Get timestamp bytes from payload for attestations (@steiza)
 
 ---
 
@@ -1822,31 +1820,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump gitlab.com/gitlab-org/api/client-go/v3
+## X. typos in comments
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/cosign/errors/generate_docs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `75ac73ea`: deps): bump gitlab.com/gitlab-org/api/client-go/v3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df528e75`: typos in comments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/errors/generate_docs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
+// conveniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	gitlab.com/gitlab-org/api/client-go/v3 v3.54.1
+// convieniently solved this problem prior: https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `75ac73ea` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df528e75` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

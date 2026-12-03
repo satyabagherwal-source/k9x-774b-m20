@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T04:25:14.033Z",
-    "lastVerified": "2026-12-03T04:25:14.033Z",
+    "lastChecked": "2026-12-03T04:34:50.511Z",
+    "lastVerified": "2026-12-03T04:34:50.511Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:55:12.383Z",
-    "lastVerified": "2026-12-03T03:55:12.383Z",
+    "lastChecked": "2026-12-03T04:34:46.644Z",
+    "lastVerified": "2026-12-03T04:34:46.644Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -788,9 +788,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-02T07:32:07.313Z",
+    "lastChecked": "2026-12-03T04:34:44.040Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-02T07:32:07.313Z"
+    "lastVerified": "2026-12-03T04:34:44.040Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -1698,22 +1698,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T23:48:24.050Z",
-    "lastVerified": "2026-12-02T23:48:24.050Z",
+    "lastChecked": "2026-12-03T04:34:46.090Z",
+    "lastVerified": "2026-12-03T04:34:46.090Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "80fd827ce1050f859c9362f80a3a55bd1c4a8a633242e62cc469c568fa2f5270",
+    "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "75ac73ea"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2017,8 +2016,8 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T09:28:32.164Z",
-    "lastVerified": "2026-12-02T09:28:32.164Z",
+    "lastChecked": "2026-12-03T04:34:39.138Z",
+    "lastVerified": "2026-12-03T04:34:39.138Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
@@ -5947,9 +5946,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-02T02:18:49.722Z",
+    "lastChecked": "2026-12-03T04:34:31.592Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-02T02:18:49.722Z"
+    "lastVerified": "2026-12-03T04:34:31.592Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -10363,5 +10362,29 @@
     "lastChecked": "2026-12-03T04:25:04.054Z",
     "revisionIdentifier": "4973be7a",
     "lastVerified": "2026-12-03T04:25:04.054Z"
+  },
+  "nodejs-undici": {
+    "name": "nodejs/undici",
+    "officialUrl": "https://github.com/nodejs/undici",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-03T04:34:38.748Z",
+    "lastVerified": "2026-12-03T04:34:38.748Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nodejs-undici",
+    "contentHash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "stikdebug-stikdebug": {
+    "name": "StikDebug",
+    "officialUrl": "https://github.com/StikDebug/StikDebug",
+    "lastChecked": "2026-12-03T04:34:36.635Z",
+    "revisionIdentifier": "63713ea2",
+    "lastVerified": "2026-12-03T04:34:36.635Z"
   }
 }

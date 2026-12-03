@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T04:25:18.527Z",
+  "last_updated": "2026-12-03T04:34:54.597Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29455,
+  "total_items": 29458,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfc220b6e20d53fc3de6239c67e011254ca7a60ab8e041f863adf770a6985ddb",
+      "content_hash": "548ea5ca81ec40bcc52c17db53d279ca76fcafcb6aedbacd490bfc9f5bd7f2ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:25:16.923Z"
+      "persisted_at": "2026-12-03T04:34:54.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7ec8c9e94eab38b36f45bfd1d9042559ead6d751708e444b1430e6b76d8e6bd",
+      "content_hash": "26bade3ea4ebd47e15b48888b0d3d2a4f24b13b5902ba2ae2e6da890776b820c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:25:17.170Z"
+      "persisted_at": "2026-12-03T04:34:54.597Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -270684,8 +270684,8 @@
       "slug": "nodejs-undici",
       "platform": "github",
       "source_url": "https://github.com/nodejs/undici",
-      "source_version": "f7a6f8f8",
-      "content_hash": "53b3562e3a65a24784b73c99fc7b7514f3e6e5a325b934bd4f23a20c47969882",
+      "source_version": "dd54d98c",
+      "content_hash": "f4cb203e8b8b0b06db8c5d2fc691960dde4397ba5adad519de514f6536c623a6",
       "dossier_path": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nodejs-undici-learnings.md",
       "promoted_rules": [
@@ -270703,6 +270703,11 @@
           "number": 10337,
           "title": "build(deps-dev): bump fast-check from 4.10.2 to 4.10.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11909,
+          "title": "retry,redirect): don't re-send a consumed streaming body as empty",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270710,7 +270715,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T03:54:00.320Z",
+      "verified_at": "2026-12-03T04:34:39.948Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270752,10 +270757,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nodejs-undici-technical-construction-intelligence-nodejs-undici-core-invariants.md",
       "title": "Technical Construction Intelligence: nodejs/undici Core Invariants",
       "repository": "nodejs/undici",
-      "source_version": "f7a6f8f8",
-      "content_hash": "bd4d20e43b6979c7e9c4e9e2ee7eab674ff07b9d1af6136af9a8a468b10526b5",
+      "source_version": "dd54d98c",
+      "content_hash": "0464821bfc109e5fccb9424988004165b6a80f24ae4701c9ff1a47b304b20a43",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T03:54:01.169Z"
+      "persisted_at": "2026-12-03T04:34:40.753Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici",
@@ -270764,10 +270769,10 @@
       "relative_path": "08_VERIFICATION/nodejs-undici-verification-protocol-empirical-defect-shield-for-nodejs-undici.md",
       "title": "Verification Protocol: Empirical Defect Shield for nodejs/undici",
       "repository": "nodejs/undici",
-      "source_version": "f7a6f8f8",
-      "content_hash": "198147744c933e363e390ae3ee7978429e6b139bd6290550797926c0972174df",
+      "source_version": "dd54d98c",
+      "content_hash": "a4021a4eb50e6293cfbb5a739157e1112f433a0cd31ece0a96e2b1cf6a3e1f91",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:54:01.411Z"
+      "persisted_at": "2026-12-03T04:34:40.981Z"
     },
     "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired": {
       "item_id": "candidate_directive-h1-do-not-reuse-idle-sockets-whose-keep-alive-timeout-expired",
@@ -270789,9 +270794,9 @@
       "title": "Technical Construction Intelligence: nodejs-undici-learnings Core Invariants",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "b441f37735c751ed17fc598e74892f76432c1a22b64381ba1a56063124728199",
+      "content_hash": "d365175346387bfe57f01f2b9a7e042846e9a8fa5c1b6667cac56543fa1fefb4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T03:54:08.114Z"
+      "persisted_at": "2026-12-03T04:34:51.897Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nodejs-undici-learnings",
@@ -270801,9 +270806,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nodejs-undici-learnings",
       "repository": "nodejs-undici-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a2db8294973574bf511b9f9f48e18e68fb0f693b2fe1c68502a7c7beac36be2",
+      "content_hash": "665ac2c4c133096c2b9bd138915a97c680c8f5a56bc392c26134635669d1ef6e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T03:54:08.352Z"
+      "persisted_at": "2026-12-03T04:34:52.141Z"
     },
     "rule-8803": {
       "learning_id": "rule-8803",
@@ -271360,8 +271365,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "75ac73ea",
-      "content_hash": "80fd827ce1050f859c9362f80a3a55bd1c4a8a633242e62cc469c568fa2f5270",
+      "source_version": "df528e75",
+      "content_hash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -271439,6 +271444,11 @@
           "number": 11585,
           "title": "bump gitlab.com/gitlab-org/api/client-go/v3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "typos in comments",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271446,7 +271456,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:14:24.064Z",
+      "verified_at": "2026-12-03T04:34:46.775Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271488,10 +271498,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "75ac73ea",
-      "content_hash": "3d93739c659e7ff860208905c50c96092dcb795244416eb36eee3965221b35d2",
+      "source_version": "df528e75",
+      "content_hash": "608eeb3f5ebe45645a354c17a1eb1a2b5c3602ab38c09f28ad28203635db6cf5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T14:14:24.973Z"
+      "persisted_at": "2026-12-03T04:34:47.554Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -271500,10 +271510,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "75ac73ea",
-      "content_hash": "1c2f26d56c13f3e0543a8df111b8e5c99daec9036585563814dc32abe5859c4d",
+      "source_version": "df528e75",
+      "content_hash": "7ae068b32938ddb2ab140b1a0265e7f3a61a8d825411c5221349b6d6ed36750f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:14:25.217Z"
+      "persisted_at": "2026-12-03T04:34:47.778Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -271549,9 +271559,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "29fbe923c515731c4edbabc68bce9f3e1d4c4eec440726f6cc7d1ffaf50d7575",
+      "content_hash": "8130b9a72c2b4653275854124c305f64d9afa535c097e7e9db695374b908ac52",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T04:21:21.592Z"
+      "persisted_at": "2026-12-03T04:34:53.284Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -271561,9 +271571,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b3212b74cfbb2c177d4b1e417f29102ea6ee4765d9549dd58fae4c05b6a1896",
+      "content_hash": "37208d931b8cf5338e4d328cda817f6b39de6228fa395a62a89ea102e39346c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:21:21.896Z"
+      "persisted_at": "2026-12-03T04:34:53.506Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -366088,13 +366098,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-X5E2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9IYB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "63804b3548691ded7989ed6bcb62552ece8588c2ef0b3edc2382290b34ce0f3e",
+      "content_hash": "51a1551ec1cae9323beb0294043545db8dffbcb80e91343c3e7b6aad141ff308",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T04:25:16.685Z"
+      "persisted_at": "2026-12-03T04:34:54.134Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -407294,6 +407304,44 @@
       "content_hash": "6993d0a0ff560f1dda255d1a33ed5d062ba42288842b99c0810b195715a762ce",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T04:25:15.334Z"
+    },
+    "rule-11909": {
+      "learning_id": "rule-11909",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11909,
+      "title": "retry,redirect): don't re-send a consumed streaming body as empty",
+      "source_url": "https://github.com/nodejs/undici",
+      "source_version": "dd54d98c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T04:34:39.948Z"
+    },
+    "candidate_directive-retry-redirect-don-t-re-send-a-consumed-streaming-body-as-empty": {
+      "item_id": "candidate_directive-retry-redirect-don-t-re-send-a-consumed-streaming-body-as-empty",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9H1U-retry-redirect-don-t-re-send-a-consumed-streaming-body-as-empty.md",
+      "title": "retry,redirect): don't re-send a consumed streaming body as empty",
+      "repository": "nodejs-undici-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6e6b8661d3e3bb0a0d069aba6315f22710f7fbb0a1c5f5372df2e1a4db4bf09",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T04:34:51.667Z"
+    },
+    "candidate_directive-typos-in-comments": {
+      "item_id": "candidate_directive-typos-in-comments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9I4B-typos-in-comments.md",
+      "title": "typos in comments",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "76c6f649249e27645824e7a45a2fb32145420df57331c8ac9599cdf830d8f0f8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-03T04:34:53.051Z"
     }
   },
   "ai-builder-brain": {

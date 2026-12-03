@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:25:04.214Z",
-  "total_cycles_completed": 14733,
-  "total_learnings_persisted": 14733,
-  "total_rules_promoted": 12908,
+  "last_updated": "2026-12-03T04:34:47.058Z",
+  "total_cycles_completed": 14735,
+  "total_learnings_persisted": 14735,
+  "total_rules_promoted": 12910,
   "history": [
-    {
-      "timestamp": "2026-12-02T10:29:17.429Z",
-      "repository": "pyannote/speaker-diarization-community-1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T10:29:20.229Z",
-      "repository": "google/tcmalloc",
-      "learningId": "learn-github-google-tcmalloc",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:29:28.646Z",
       "repository": "goodrain/rainbond",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T04:25:04.214Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
       "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T04:34:40.244Z",
+      "repository": "nodejs/undici",
+      "learningId": "learn-github-nodejs-undici",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T04:34:47.058Z",
+      "repository": "sigstore/cosign",
+      "learningId": "learn-github-sigstore-cosign",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

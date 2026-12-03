@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T04:25:14.859Z",
+  "updated_at": "2026-12-03T04:34:52.673Z",
   "stats": {
-    "total_discovered": 13373,
-    "approved_pending_harvest": 12708,
+    "total_discovered": 13375,
+    "approved_pending_harvest": 12709,
     "harvested_count": 0,
-    "rejected_count": 665,
+    "rejected_count": 666,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12732,
-      "OFFICIAL_DOCUMENTATION": 357,
+      "COMMUNITY_AND_EXPERT": 12733,
+      "OFFICIAL_DOCUMENTATION": 358,
       "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 83,
@@ -289581,6 +289581,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
         "fileName": "dicklesworthstone-destructive_command_guard-learnings.md"
+      }
+    },
+    "SRC-288F995E61EC": {
+      "id": "SRC-288F995E61EC",
+      "url": "http://${server/",
+      "title": "http://${server/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-03T04:34:51.001Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nodejs-undici-learnings.md",
+        "fileName": "nodejs-undici-learnings.md"
+      }
+    },
+    "SRC-9164F9E48E6D": {
+      "id": "SRC-9164F9E48E6D",
+      "url": "https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go",
+      "title": "https://github.com/rancher/elemental-cli/blob/main/docs/generate_docs.go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T04:34:52.673Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
+        "fileName": "sigstore-cosign-learnings.md"
       }
     }
   }

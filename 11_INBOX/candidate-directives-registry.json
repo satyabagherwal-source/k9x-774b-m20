@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T04:25:18.038Z",
+  "last_updated": "2026-12-03T04:34:54.134Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-X5E2",
+      "id": "CD-9IYB",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-X5E2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-9IYB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -98360,6 +98360,55 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9FBB65-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-9H1U",
+      "directive_title": "retry,redirect): don't re-send a consumed streaming body as empty",
+      "source_repo": "nodejs-undici-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9H1U-retry-redirect-don-t-re-send-a-consumed-streaming-body-as-empty.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9I4B",
+      "directive_title": "typos in comments",
+      "source_repo": "sigstore-cosign-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9I4B-typos-in-comments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-1C45FF",
+      "directive_title": "retry,redirect): don't re-send a consumed streaming body as empty",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nodejs-undici",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C45FF-retry-redirect-don-t-re-send-a-consumed-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-3B594A",
+      "directive_title": "typos in comments",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "sigstore-cosign",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3B594A-typos-in-comments.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-CD3E7B",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CD3E7B-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-03"
     }
   ]
