@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T06:04:22.245Z",
-    "lastVerified": "2026-12-03T06:04:22.245Z",
+    "lastChecked": "2026-12-03T06:14:56.242Z",
+    "lastVerified": "2026-12-03T06:14:56.242Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T05:34:06.512Z",
-    "lastVerified": "2026-12-03T05:34:06.512Z",
+    "lastChecked": "2026-12-03T06:14:56.232Z",
+    "lastVerified": "2026-12-03T06:14:56.232Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -358,9 +358,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-03T01:38:05.965Z",
+    "lastChecked": "2026-12-03T06:14:51.551Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-03T01:38:05.965Z"
+    "lastVerified": "2026-12-03T06:14:51.551Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -1543,9 +1543,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-12-02T09:53:35.098Z",
+    "lastChecked": "2026-12-03T06:14:53.893Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-12-02T09:53:35.098Z"
+    "lastVerified": "2026-12-03T06:14:53.893Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec/watchexec",
@@ -2706,12 +2706,12 @@
     "lastVerified": "2026-12-01T16:49:44.068Z"
   },
   "litmuschaos-litmus": {
-    "name": "litmuschaos/litmus",
+    "name": "litmus",
     "officialUrl": "https://github.com/litmuschaos/litmus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T11:34:37.912Z",
-    "lastVerified": "2026-12-02T11:34:37.912Z",
+    "lastChecked": "2026-12-03T06:14:48.802Z",
+    "lastVerified": "2026-12-03T06:14:48.802Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-litmuschaos-litmus",
@@ -2720,7 +2720,8 @@
     "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7a7a4ebb"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -6589,9 +6590,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-02T03:52:51.798Z",
+    "lastChecked": "2026-12-03T06:14:41.182Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-02T03:52:51.798Z"
+    "lastVerified": "2026-12-03T06:14:41.182Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -10603,5 +10604,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jsonld-java-jsonld-java": {
+    "name": "jsonld-java",
+    "officialUrl": "https://github.com/jsonld-java/jsonld-java",
+    "lastChecked": "2026-12-03T06:14:44.006Z",
+    "revisionIdentifier": "4a7305f2",
+    "lastVerified": "2026-12-03T06:14:44.006Z"
+  },
+  "jtrivedi-wave": {
+    "name": "Wave",
+    "officialUrl": "https://github.com/jtrivedi/Wave",
+    "lastChecked": "2026-12-03T06:14:46.395Z",
+    "revisionIdentifier": "27b7e1d2",
+    "lastVerified": "2026-12-03T06:14:46.395Z"
   }
 }
