@@ -15539,3 +15539,5 @@
 | `CYCLE-20261203-1OYA` | `2026-12-03T03:32:49.426Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11902` | Yes (`196277d1...`) |
 | `CYCLE-20261203-1XU5` | `2026-12-03T03:33:00.941Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md` | Yes (`4a57b170...`) |
 | `CYCLE-20261203-203Z` | `2026-12-03T03:33:03.887Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11903` | Yes (`8e78c95d...`) |
+| `CYCLE-20261203-G8JI` | `2026-12-03T03:44:07.998Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11904` | Yes (`0b07541b...`) |
+| `CYCLE-20261203-GET2` | `2026-12-03T03:44:16.118Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11905` | Yes (`ec7340cb...`) |

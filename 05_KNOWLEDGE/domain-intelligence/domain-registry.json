@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T03:33:14.350Z",
+  "last_updated": "2026-12-03T03:44:24.975Z",
   "total_records": 3201,
   "domains": {
     "A": {
@@ -9016,8 +9016,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3d137e3ae52d91b76f04bc259e38a56e9f90369ad01710585a880a2cc61d1bd8",
-      "created_at": "2026-12-03T01:05:51.648Z"
+      "content_hash": "da6023e1004180f6bf50f48d67cd6e991ab2836e19adad4a2184daf1357fd13f",
+      "created_at": "2026-12-03T03:44:24.975Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10228,8 +10228,8 @@
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "repository": "milvus-io/milvus",
-      "content_hash": "f4531e6dbdec291c312bc732bd81257d3ebdf12d87348a82ffb36ef22fa09b03",
-      "created_at": "2026-12-01T11:32:24.984Z"
+      "content_hash": "d9626201cbb51e4387517034f876c019f80997afaedd1638d91f23394ddf2c08",
+      "created_at": "2026-12-03T03:44:16.845Z"
     },
     "DOM-D-E7346FF5": {
       "record_id": "DOM-D-E7346FF5",
@@ -10288,8 +10288,8 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-learnings-technical-construction-intelligence-milvus-io-milvus-.md",
       "repository": "milvus-io-milvus-learnings",
-      "content_hash": "9b01473cedf494e226b122c69cdd05d2a2f1f32925d74e0b6d0744a4f991570c",
-      "created_at": "2026-11-30T01:30:39.971Z"
+      "content_hash": "5c37bb7defe55955335759725e4fc805269ff45fed2b07d8817824cc7509a7ed",
+      "created_at": "2026-12-03T03:44:23.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -13810,8 +13810,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "3ca9bc285faa2816a1415cf63d4d1410537b17c46db35ef5abce328197e928a1",
-      "created_at": "2026-12-02T08:17:07.766Z"
+      "content_hash": "689ac18adb44d39abaee07af9a9ade0e9584289888471a2220c7d1c3019ba3e0",
+      "created_at": "2026-12-03T03:44:08.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -13879,8 +13879,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "0f4f105945b03ed5b85bdbf9e01ce09e305bb1a7499b8513c93901c8060fa9e1",
-      "created_at": "2026-12-02T08:17:50.393Z"
+      "content_hash": "fbca3e8fb00e38853b099c430cc674578ee59fca68db94d37916c69edb812408",
+      "created_at": "2026-12-03T03:44:21.406Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",

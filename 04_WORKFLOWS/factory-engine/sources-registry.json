@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-03T03:01:48.730Z",
+    "lastChecked": "2026-12-03T03:44:07.779Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-03T03:01:48.730Z"
+    "lastVerified": "2026-12-03T03:44:07.779Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T03:33:07.565Z",
-    "lastVerified": "2026-12-03T03:33:07.565Z",
+    "lastChecked": "2026-12-03T03:44:20.014Z",
+    "lastVerified": "2026-12-03T03:44:20.014Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -448,14 +448,14 @@
     "officialUrl": "https://github.com/milvus-io/milvus",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T06:44:52.636Z",
-    "lastVerified": "2026-12-02T06:44:52.636Z",
+    "lastChecked": "2026-12-03T03:44:14.365Z",
+    "lastVerified": "2026-12-03T03:44:14.365Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
+    "contentHash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1318,8 +1318,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T22:56:52.658Z",
-    "lastVerified": "2026-12-02T22:56:52.658Z",
+    "lastChecked": "2026-12-03T03:44:02.838Z",
+    "lastVerified": "2026-12-03T03:44:02.838Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1591,12 +1591,12 @@
     "officialUrl": "https://github.com/loft-sh/vcluster",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T08:10:32.765Z",
-    "lastVerified": "2026-12-02T08:10:32.765Z",
+    "lastChecked": "2026-12-03T03:44:06.106Z",
+    "lastVerified": "2026-12-03T03:44:06.106Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
+    "contentHash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
@@ -5658,9 +5658,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-02T01:25:45.504Z",
+    "lastChecked": "2026-12-03T03:43:52.820Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-02T01:25:45.504Z"
+    "lastVerified": "2026-12-03T03:43:52.820Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -10279,5 +10279,19 @@
     "lastChecked": "2026-12-03T03:32:47.718Z",
     "revisionIdentifier": "3e300721",
     "lastVerified": "2026-12-03T03:32:47.718Z"
+  },
+  "syntax-tree-hast-util-from-html": {
+    "name": "hast-util-from-html",
+    "officialUrl": "https://github.com/syntax-tree/hast-util-from-html",
+    "lastChecked": "2026-12-03T03:43:55.222Z",
+    "revisionIdentifier": "3bf56434",
+    "lastVerified": "2026-12-03T03:43:55.222Z"
+  },
+  "sindresorhus-keyboardshortcuts": {
+    "name": "KeyboardShortcuts",
+    "officialUrl": "https://github.com/sindresorhus/KeyboardShortcuts",
+    "lastChecked": "2026-12-03T03:43:57.762Z",
+    "revisionIdentifier": "772133d9",
+    "lastVerified": "2026-12-03T03:43:57.762Z"
   }
 }

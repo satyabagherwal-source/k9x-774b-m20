@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T06:44:59.294Z",
+  "timestamp": "2026-12-03T03:44:22.643Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T06:44:59.294Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:44:22.643Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `fa4b3a57`  
+> **Source Version**: `d936ee9f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T06:44:52.642Z  
+> **Timestamp**: 2026-12-03T03:44:14.372Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:44:52.636Z  
+> **Harvest Timestamp**: 2026-12-03T03:44:14.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46784 stars
+- **Stars / Engagement**: 46792 stars
 
 ---
 
@@ -1572,11 +1572,11 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56275** (2026-12-01): **fix: [3.0] reload segment version before retrying CAS in IncreaseVersion (#55253)**
-  *Symptoms*: Cherry-pick from master pr: #55253  issue: #54145  Every loaded segment on a QueryNode has a version number that only ever goes up. `IncreaseVersion` raises it with a compare-and-swap: it reads the current version, then asks the segment to replace that exact value with the new one. If the stored value is no longer the one it read, the swap is refused and the loop tries again.  The loop never re-reads the version, though. It keeps offering the same old value, so once another updater has pushed the version past the target, every attempt is refused and the loop runs forever. The caller waiting on that segment load never returns.  This change re-reads the version after each refused swap. If it is still below the target, the swap is retried as before. If it has already moved past the target, the loop stops and the action returns false, which is what it already does when the version was too high to begin with.  Added a case to `TestIncreaseVersion` where the version moves ahead between the first read and the swap. It fails on master and passes with the fix. The existing cases are unchanged.
+- **Issue #56338** (2026-12-03): **fix: [3.0] make the segment mutex writer-preferring so index attach is not starved**
+  *Symptoms*: ## What this fixes  On the 3.0 branch, `SegmentInternalInterface::mutex_` is a `std::shared_mutex`. On glibc that implementation prefers readers: `Search`/`Retrieve` hold `std::shared_lock` for their whole call, and a writer such as `ChunkedSegmentSealedImpl::LoadScalarIndex` (attaching a scalar index to a serving sealed segment) can wait minutes behind continuously arriving searches. The QueryCoord `Reopen` task then fails with `DeadlineExceeded`, and by the time the lock arrives the segcore future has been canceled, so the index is not attached and the segment keeps serving searches without it. issue: #56336  ## Change  - `SegmentInterface.h`: `mutable std::shared_mutex mutex_;` → `mutable folly::SharedMutex mutex_;` - folly is already a required dependency (`find_package(folly REQUIRED)`), and `folly::SharedMutex` (whose default alias is write-prioritizing, see `folly/SharedMutex.h`) is a drop-in here:   - every lock on `mutex_` in the segcore/search paths goes through `std::shared_lock`/`std::unique_lock` with class-template argument deduction (verified by grepping all lock sites on the segment mutex across `SegmentInterface.*` and `ChunkedSegmentSealedImpl.cpp`);   - nothing waits on this mutex via a condition variable, and `native_handle()` is not used;   - other classes that declare their own `mutex_` (`ConcurrentVector`, `DeletedRecord`, `InsertRecord`, ...) are untouched — their explicitly-typed locks target their own members. - With a waiting writer, new readers que
 
-- **Issue #56261** (2026-12-02): **enhance: remove duplicate validateLoadFieldsList**
-  *Symptoms*: When #54050 extracted Proxy DDL tasks into internal/proxy/ddl, the validateLoadFieldsList helper left in internal/proxy/util.go became dead code: the DDL path calls only the copy in internal/proxy/ddl/util_ddl.go, and nothing references the old one outside its own unit test.  Remove the duplicate helper and move its test cases to internal/proxy/ddl/util_ddl_test.go, where they now run against the live implementation. The "part_key_not_loaded" case is fixed to skip loading the partition key field so the partition-key rejection branch is actually exercised (it previously duplicated "pk_not_loaded"). The "no_vector_field_schema" case keeps scalar-only collections valid and "vector_not_loaded" keeps rejecting schemas where every vector field is configured to skip loading.  issue: #56240
+- **Issue #56331** (2026-12-03): **fix: [cp3.0] reject import commit after the collection is dropped**
+  *Symptoms*: issue: #56327 pr: #56328  The master fix (#56328) is not merged yet. This is a separate implementation for 3.0, not a cherry-pick: 3.0 has no commit fence (`CommitBroadcastStarted`), no `prepareImportPublication`, and DataCoord meta does not carry the collection state.  ### Problem  A 2PC import job waits in `Uncommitted`. If its collection is dropped and the job is then committed (by the `CommitImport` RPC, or by the import checker for `auto_commit` jobs), DataCoord broadcasts the commit and the job ends `Completed`, although no collection can expose the data. The import checker fails jobs of dropped collections only in its low-frequency pass (`CheckCollection`, `dataCoord.import.checkIntervalLow`, 120 s by default). On 3.0 the commit path looks the collection up with `DescribeCollectionInternal`, which also returns a collection that is being dropped.  ### Fix  After `broadcastCommitImportMessage` takes the collection lock, it calls `Broker.HasCollection`, the same check the import checker's `CheckCollection` uses (v2 and v3 checkers). A DropCollection issued on this cluster takes the same collection-name lock and releases it only after its ack callback has marked the collection Dropping in RootCoord meta (`MarkAckCallbackDone` releases the resource-key guards; recovered local broadcast tasks re-acquire them), so a drop that finished before the commit took the lock is visible here.  If the collection is gone, the commit goes on only if the job is already `Committing` or `Com
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1593,1477 +1593,851 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8193ba35` (2026-12-02)
-**Commit Message**: fix: retry etcd availability failures during component startup (#55988)
+### Incident Patch 1: `fbf00014` (2026-12-03)
+**Commit Message**: fix: reject import commit after the collection is dropped (#56328)
 
-issue: #55757
-
-### What changed
-
-A component restarted during an etcd outage can hit its first dial
-timeout and exit again. Kubelet then controls when it gets another
-chance to start. This patch keeps the process waiting for etcd during
-bootstrap, before it can advertise readiness.
-
-- Wait for a successful linearizable read of the remote configuration
-before MixCoord selects the WAL or persists immutable settings. On
-master, an unauthenticated client can be constructed while etcd is
-offline. If the earlier best-effort configuration load failed, index the
-recovered snapshot and invalidate cached local defaults.
-- Initialize the shared KV client before its first consumer. Apply the
-same retry policy to component-owned clients. Each attempt retains its
-own timeout. Availability errors back off with jitter up to three
-seconds between attempts. A bootstrap read can wake a gRPC connection in
-transient failure so its independent reconnect timer does not delay the
-next attempt. Permanent errors such as rejected credentials propagate
-immediately.
-- Cancel bootstrap reads, dials and backoff on shutdown. Once components
-
-
-**File**: `cmd/roles/roles.go` (modified, +73/-51)
-```diff
-@@ -150,7 +150,7 @@ func cleanLocalDir(path string) {
- 	}
- }
- 
--func runComponent[T component](ctx context.Context,
-+func runComponent[T component](ctx context.Context, shutdown <-chan struct{},
- 	localMsg bool,
- 	creator func(context.Context, dependency.Factory) (T, error),
- 	metricRegister func(*prometheus.Registry),
-@@ -186,7 +186,12 @@ func runComponent[T component](ctx context.Context,
- 		return role, nil
- 	})
- 
--	<-sign
-+	// A creator may still be waiting for etcd. Let the readiness wait cancel
-+	// incomplete startup even if the synchronous preparation has not returned.
-+	select {
-+	case <-sign:
-+	case <-shutdown:
-+	}
- 	return future
- }
- 
-@@ -229,11 +234,11 @@ func (mr *MilvusRoles) printLDPreLoad() {
- }
- 
- func (mr *MilvusRoles) runProxy(ctx context.Context, localMsg bool) *conc.Future[component] {
--	return runComponent(ctx, localMsg, components.NewProxy, metrics.RegisterProxy)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewProxy, metrics.RegisterProxy)
- }
- 
- func (mr *MilvusRoles) runMixCoord(ctx context.Context, localMsg bool) *conc.Future[component] {
--	return runComponent(ctx, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
- }
- 
- func (mr *MilvusRoles) runQueryNode(ctx context.Context, localMsg bool) *conc.Future[component] {
-@@ -244,19 +249,19 @@ func (mr *MilvusRoles) runQueryNode(ctx context.Context, localMsg bool) *conc.Fu
- 		// under posix mode, this clean task will be done by mixcoord
- 		cleanLocalDir(queryDataLocalPath)
- 	}
--	return runComponent(ctx, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
- }
- 
- func (mr *MilvusRoles) runStreamingNode(ctx context.Context, localMsg bool) *conc.Future[component] {
--	return runComponent(ctx, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
- }
- 
- func (mr *MilvusRoles) runDataNode(ctx context.Context, localMsg bool) *conc.Future[component] {
--	return runComponent(ctx, localMsg, components.NewDataNode, metrics.RegisterDataNode)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewDataNode, metrics.RegisterDataNode)
- }
- 
- func (mr *MilvusRoles) runCDC(ctx context.Context, localMsg bool) *conc.Future[component] {
--	return runComponent(ctx, localMsg, components.NewCDC, metrics.RegisterCDC)
-+	return runComponent(ctx, mr.closed, localMsg, components.NewCDC, metrics.RegisterCDC)
- }
- 
- func (mr *MilvusRoles) resolveFileResourceMode() fileresource.Mode {
-@@ -297,36 +302,34 @@ func (mr *MilvusRoles) waitForAllComponentsReady(cancel context.CancelFunc, comp
- 	}
- 	componentMap := make(map[string]component, len(componentFutureMap))
- 	mr.startupCanceledBySignal.Store(false)
--	readyCount := 0
- 	for {
- 		index, _, _ := reflect.Select(selectCases)
- 		if index == 0 {
-+			if len(futures) > 0 && lo.EveryBy(futures, (*conc.Future[component]).Done) {
-+				// All roles finished before we observed shutdown. Collect their
-+				// results with the component context intact for ordered Stop.
-+				selectCases[0].Chan = reflect.Value{}
-+				continue
-+			}
- 			mr.startupCanceledBySignal.Store(true)
- 			mlog.Warn(context.TODO(), "components are not ready before closing, wait for the start of components to be canceled...")
- 			cancel()
- 			return nil, context.Canceled
--		} else {
--			role := roles[index-1]
--			component, err := futures[index-1].Await()
--			readyCount++
--			if err != nil {
--				mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
--				cancel()
--				return nil, err
--			} else {
--				componentMap[role] = &stopOnceComponent{component: component}
--				mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
--			}
- 		}
--		selectCases[index] = reflect.SelectCase{
--			Dir:  reflect.SelectRecv,
--			Chan: reflect.ValueOf(nil),
-+		role := roles[index-1]
-+		component, err := futures[index-1].Await()
-+		if err != nil {
-+			mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
-+			cancel()
-+			return nil, err
- 		}
--		if readyCount == len(componentFutureMap) {
--			break
-+		componentMap[role] = &stopOnceComponent{component: component}
-+		mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
-+		if len(componentMap) == len(futures) {
-+			return componentMap, nil
- 		}
-+		selectCases[index].Chan = reflect.Value{}
- 	}
--	return componentMap, nil
- }
- 
- func (mr *MilvusRoles) setupLogger() {
-@@ -393,7 +396,7 @@ func setupPrometheusHTTPServer(r *internalmetrics.MilvusRegistry) {
- 	})
- }
- 
--func (mr *MilvusRoles) handleSignals() func() {
-+func (mr *MilvusRoles) handleSignals(cancelStartup context.CancelFunc) func() {
- 	sign := make(chan struct{})
- 	done := make(chan struct{})
-```
-
-**File**: `cmd/roles/stop_once_test.go` (modified, +34/-0)
-```diff
-@@ -91,3 +91,37 @@ func TestWaitForAllComponentsReadyStopsOnce(t *testing.T) {
- 	require.NoError(t, mixCoord.Stop()) // shutdown after SIGTERM
- 	assert.EqualValues(t, 1, inner.stops.Load())
- }
-+
-+func TestShutdownAtComponentReadiness(t *testing.T) {
-+	t.Run("all ready", func(t *testing.T) {
-+		ctx, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		mr := NewMilvusRoles()
-+		node := newCountingComponent(nil)
-+		f := conc.Go(func() (component, error) { return node, nil })
-+		<-f.Inner()
-+		close(mr.closed)
-+		for i := 0; i < 32; i++ {
-+			roles, err := mr.waitForAllComponentsReady(cancel, map[string]*conc.Future[component]{"node": f})
-+			require.NoError(t, err)
-+			require.NoError(t, ctx.Err())
-+			if i == 0 {
-+				require.NoError(t, roles["node"].Stop())
-+			}
-+		}
-+		require.EqualValues(t, 1, node.stops.Load())
-+	})
-+	t.Run("still starting", func(t *testing.T) {
-+		ctx, cancel := context.WithCancel(t.Context())
-+		defer cancel()
-+		mr := NewMilvusRoles()
-+		pending := conc.Go(func() (component, error) {
-+			<-ctx.Done()
-+			return nil, ctx.Err()
-+		})
-+		close(mr.closed)
-+		_, err := mr.waitForAllComponentsReady(cancel, map[string]*conc.Future[component]{"node": pending})
-+		require.ErrorIs(t, err, context.Canceled)
-+		require.ErrorIs(t, pending.Err(), context.Canceled)
-+	})
-+}
-```
-
-**File**: `internal/distributed/datanode/service.go` (modified, +1/-13)
-```diff
-@@ -40,7 +40,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/workerpb"
- 	"github.com/milvus-io/milvus/pkg/v3/tracer"
--	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
-@@ -216,18 +215,7 @@ func (s *Server) Stop() (err error) {
- func (s *Server) init() error {
- 	etcdConfig := &paramtable.Get().EtcdCfg
- 
--	etcdCli, err := etcd.CreateEtcdClient(
--		etcdConfig.UseEmbedEtcd.GetAsBool(),
--		etcdConfig.EtcdEnableAuth.GetAsBool(),
--		etcdConfig.EtcdAuthUserName.GetValue(),
--		etcdConfig.EtcdAuthPassword.GetValue(),
--		etcdConfig.EtcdUseSSL.GetAsBool(),
--		etcdConfig.Endpoints.GetAsStrings(),
--		etcdConfig.EtcdTLSCert.GetValue(),
--		etcdConfig.EtcdTLSKey.GetValue(),
--		etcdConfig.EtcdTLSCACert.GetValue(),
--		etcdConfig.EtcdTLSMinVersion.GetValue(),
--		etcdConfig.ClientOptions()...)
-+	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
- 	if err != nil {
- 		mlog.Error(s.ctx, "failed to connect to etcd", mlog.Err(err))
- 		return err
-```
-
-**File**: `internal/distributed/mixcoord/service.go` (modified, +1/-13)
-```diff
-@@ -47,7 +47,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
- 	"github.com/milvus-io/milvus/pkg/v3/tracer"
- 	"github.com/milvus-io/milvus/pkg/v3/util"
--	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
- 	"github.com/milvus-io/milvus/pkg/v3/util/netutil"
-@@ -152,18 +151,7 @@ func (s *Server) init() error {
- 
- 	mlog.Info(s.ctx, "init params done..")
- 
--	etcdCli, err := etcd.CreateEtcdClient(
--		etcdConfig.UseEmbedEtcd.GetAsBool(),
--		etcdConfig.EtcdEnableAuth.GetAsBool(),
--		etcdConfig.EtcdAuthUserName.GetValue(),
--		etcdConfig.EtcdAuthPassword.GetValue(),
--		etcdConfig.EtcdUseSSL.GetAsBool(),
--		etcdConfig.Endpoints.GetAsStrings(),
--		etcdConfig.EtcdTLSCert.GetValue(),
--		etcdConfig.EtcdTLSKey.GetValue(),
--		etcdConfig.EtcdTLSCACert.GetValue(),
--		etcdConfig.EtcdTLSMinVersion.GetValue(),
--		etcdConfig.ClientOptions()...)
-+	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
- 	if err != nil {
- 		mlog.Warn(s.ctx, "MixCoord connect to etcd failed", mlog.Err(err))
- 		return err
-```
-
-**File**: `internal/distributed/proxy/service.go` (modified, +1/-13)
-```diff
-@@ -70,7 +70,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/proxypb"
- 	"github.com/milvus-io/milvus/pkg/v3/tracer"
- 	"github.com/milvus-io/milvus/pkg/v3/util"
--	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
- 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
- 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/metricsinfo"
-@@ -587,18 +586,7 @@ func (s *Server) init() error {
- 	serviceName := fmt.Sprintf("Proxy ip: %s, port: %d", Params.IP, Params.Port.GetAsInt())
- 	mlog.Info(context.TODO(), "init Proxy's tracer done", mlog.String("service name", serviceName))
- 
--	etcdCli, err := etcd.CreateEtcdClient(
--		etcdConfig.UseEmbedEtcd.GetAsBool(),
--		etcdConfig.EtcdEnableAuth.GetAsBool(),
--		etcdConfig.EtcdAuthUserName.GetValue(),
--		etcdConfig.EtcdAuthPassword.GetValue(),
--		etcdConfig.EtcdUseSSL.GetAsBool(),
--		etcdConfig.Endpoints.GetAsStrings(),
--		etcdConfig.EtcdTLSCert.GetValue(),
--		etcdConfig.EtcdTLSKey.GetValue(),
--		etcdConfig.EtcdTLSCACert.GetValue(),
--		etcdConfig.EtcdTLSMinVersion.GetValue(),
--		etcdConfig.ClientOptions()...)
-+	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
- 	if err != nil {
- 		mlog.Debug(context.TODO(), "Proxy connect to etcd failed", mlog.Err(err))
- 		return err
-```
-
-**File**: `internal/distributed/querynode/service.go` (modified, +1/-13)
-```diff
-@@ -46,7 +46,6 @@ import (
- 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
- 	"github.com/milvus-io/milvus/pkg/v3/tracer"
--	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
- 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
- 	"github.com/milvus-io/milvus/pkg/v3/util/interceptor"
- 	"github.com/milvus-io/milvus/pkg/v3/util/netutil"
-@@ -144,18 +143,7 @@ func (s *Server) init() error {
- 
- 	mlog.Debug(s.ctx, "QueryNode", mlog.Int("port", s.listener.Port()))
- 
--	etcdCli, err := etcd.CreateEtcdClient(
--		etcdConfig.UseEmbedEtcd.GetAsBool(),
--		etcdConfig.EtcdEnableAuth.GetAsBool(),
--		etcdConfig.EtcdAuthUserName.GetValue(),
--		etcdConfig.EtcdAuthPassword.GetValue(),
--		etcdConfig.EtcdUseSSL.GetAsBool(),
--		etcdConfig.Endpoints.GetAsStrings(),
--		etcdConfig.EtcdTLSCert.GetValue(),
--		etcdConfig.EtcdTLSKey.GetValue(),
--		etcdConfig.EtcdTLSCACert.GetValue(),
--		etcdConfig.EtcdTLSMinVersion.GetValue(),
--		etcdConfig.ClientOptions()...)
-+	etcdCli, err := etcdConfig.NewClientAtStartup(s.ctx)
- 	if err != nil {
- 		mlog.Debug(s.ctx, "QueryNode connect to etcd failed", mlog.Err(err))
- 		return err
-```
-
-**File**: `internal/util/dependency/kv/kv_client_handler.go` (modified, +29/-28)
-```diff
-@@ -1,12 +1,13 @@
- package kvfactory
- 
- import (
--	"fmt"
-+	"context"
- 	"sync"
- 
-+	"github.com/cockroachdb/errors"
- 	clientv3 "go.etcd.io/etcd/client/v3"
- 
--	"github.com/milvus-io/milvus/pkg/v3/util/etcd"
-+	"github.com/milvus-io/milvus/pkg/v3/util/merr"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
-@@ -17,7 +18,7 @@ var getEtcdAndPathFunction = getEtcdAndPath
- type etcdClientCreator struct {
- 	mu       sync.Mutex
- 	client   *clientv3.Client
--	rootpath *string
-+	rootpath string
- }
- 
- // Returns an Etcd client and the metaRootPath, if an error is hit, will panic.
-@@ -34,45 +35,45 @@ func CloseEtcdClient() {
- 	defer clientCreator.mu.Unlock()
- 	if clientCreator.client != nil {
- 		err := clientCreator.client.Close()
--		if err != nil {
-+		if err != nil && !errors.Is(err, context.Canceled) {
- 			panic(err)
- 		}
- 	}
- 	clientCreator.client = nil
--	clientCreator.rootpath = nil
-+	clientCreator.rootpath = ""
- }
- 
- // Returns an Etcd client and the metaRootPath, if an error is hit, will panic
- func getEtcdAndPath() (*clientv3.Client, string) {
- 	clientCreator.mu.Lock()
- 	defer clientCreator.mu.Unlock()
--	// If client/path doesn’t exist, create a new one
- 	if clientCreator.client == nil {
--		var err error
--		clientCreator.client, err = createEtcdClient()
-+		client, err := paramtable.Get().EtcdCfg.NewClient(context.Background())
- 		if err != nil {
--			panic(fmt.Errorf("failed to create etcd client: %w", err))
-+			panic(merr.Wrap(err, "failed to create etcd client"))
- 		}
--		path := paramtable.Get().EtcdCfg.MetaRootPath.GetValue()
--		clientCreator.rootpath = &path
-+		clientCreator.setClient(client)
-+	}
-+	return clientCreator.client, clientCreator.rootpath
-+}
-+
-+// InitEtcdClient initializes the shared client before starting any component.
-+// Subsequent GetEtcdAndPath calls reuse it throughout the process lifetime.
-+func InitEtcdClient(ctx context.Context) error {
-+	clientCreator.mu.Lock()
-+	defer clientCreator.mu.Unlock()
-+	if clientCreator.client != nil {
-+		return nil
-+	}
-+	client, err := paramtable.Get().EtcdCfg.NewClientAtStartup(ctx)
-+	if err != nil {
-+		return err
- 	}
--	return clientCreator.client, *clientCreator.rootpath
-+	clientCreator.setClient(client)
-+	return nil
- }
- 
--// Function that calls the Etcd constructor
--func createEtcdClient() (*clientv3.Client, error) {
--	cfg := &paramtable.Get().ServiceParam
--	options := cfg.EtcdCfg.ClientOptions()
--	return etcd.CreateEtcdClient(
--		cfg.EtcdCfg.UseEmbedEtcd.GetAsBool(),
--		cfg.EtcdCfg.EtcdEnableAuth.GetAsBool(),
--		cfg.EtcdCfg.EtcdAuthUserName.GetValue(),
--		cfg.EtcdCfg.EtcdAuthPassword.GetValue(),
--		cfg.EtcdCfg.EtcdUseSSL.GetAsBool(),
--		cfg.EtcdCfg.Endpoints.GetAsStrings(),
--		cfg.EtcdCfg.EtcdTLSCert.GetValue(),
--		cfg.EtcdCfg.EtcdTLSKey.GetValue(),
--		cfg.EtcdCfg.EtcdTLSCACert.GetValue(),
--		cfg.EtcdCfg.EtcdTLSMinVersion.GetValue(),
--		options...)
-+func (creator *etcdClientCreator) setClient(client *clientv3.Client) {
-+	creator.rootpath = paramtable.Get().EtcdCfg.MetaRootPath.GetValue()
-+	creator.client = client
- }
-```
-
-**File**: `internal/util/dependency/kv/kv_client_handler_test.go` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+// Licensed to the LF AI & Data foundation under one
-+// or more contributor license agreements. See the NOTICE file
-+// distributed with this work for additional information
-+// regarding copyright ownership. The ASF licenses this file
-+// to you under the Apache License, Version 2.0 (the
-+// "License"); you may not use this file except in compliance
-+// with the License. You may obtain a copy of the License at
-+//
-+//	http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package kvfactory
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+	clientv3 "go.etcd.io/etcd/client/v3"
-+)
-+
-+func TestCloseEtcdClientDuringStartupShutdown(t *testing.T) {
-+	ctx, cancel := context.WithCancel(t.Context())
-+	client := clientv3.NewCtxClient(ctx)
-+	original := clientCreator
-+	clientCreator = &etcdClientCreator{client: client, rootpath: "test/meta"}
-+	t.Cleanup(func() { clientCreator = original })
-+
-+	cancel()
-+	CloseEtcdClient()
-+	require.Nil(t, clientCreator.client)
-+	require.Empty(t, clientCreator.rootpath)
-+}
-```
-
----
-
-### Incident Patch 2: `29c7cd73` (2026-12-01)
-**Commit Message**: fix: propagate subprocess exit status from supervisor after cleanup (#55656)
-
-issue: #55604
-
-### What problem does this PR solve?
-
-With `--run-with-subprocess`, the supervisor currently propagates
-positive exit codes only for `run` children. A signal-terminated child
-or a failing child of another command can still leave the supervisor
-reporting success.
-
-### What is changed and how does it work?
-
-- Extract subprocess supervision into `superviseSubprocess`, preserving
-every nonzero child exit status and mapping signal termination to `128 +
-signal`.
-- Complete session cleanup, deferred server-info file removal, signal
-unregistration, and deferred leak checks before `Main` exits. Keep
-normal return on exit status `0`.
-- Return `1` on child start failure and preserve the child's status when
-session cleanup fails.
-- Skip parameter initialization when no child session information is
-available.
-- Retain master's startup-error propagation and regression tests,
-including the embedded entry point's normal-return behavior. Update the
-argument-preservation test to assert the status returned by `runMain`.
-- Use `mlog` for supervisor logs.
-
-### Validation
-
-Rebased onto master `bf5f21976d9` to re
-
-**File**: `cmd/milvus/main_entry.go` (modified, +90/-57)
-```diff
-@@ -17,17 +17,19 @@
- package milvus
- 
- import (
-+	"context"
- 	"fmt"
--	"log"
- 	"os"
- 	"os/exec"
- 	"os/signal"
- 	"strings"
-+	"syscall"
- 
- 	"golang.org/x/exp/slices"
- 
- 	"github.com/milvus-io/milvus/cmd/asan"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/pkg/v3/mlog"
- 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- )
- 
-@@ -41,6 +43,12 @@ import (
- // which on os.Args was invisible and on an exported API would hand the caller
- // back a shortened vector with a cleared tail, so it deletes from a copy.
- //
-+// On a zero exit status, Main returns normally after session cleanup and
-+// deferred checks complete. On a nonzero status (including a failed or
-+// signal-terminated subprocess under --run-with-subprocess, a subprocess start
-+// failure, or invalid --native-profile arguments), Main finishes cleanup and
-+// deferred checks first and then calls os.Exit with the resulting status code.
-+//
- // A distribution installs its compiled-in hook and coordinator engine
- // (pkg/extension) before calling Main; nothing runs earlier than the first
- // line here except package initialization.
-@@ -60,73 +68,98 @@ func runMain(args []string) int {
- 
- 	// execute command as a subprocess if the command contains "--run-with-subprocess"
- 	if subArgs, runSubprocess := subprocessArgs(args); runSubprocess {
--		log.Println("run subprocess with cmd:", subArgs) //nolint:gosec // args are from os.Args, not user input
-+		return superviseSubprocess(subArgs, profileEnv, defaultCleanChildSession)
-+	}
-+
-+	if err := runMilvus(args); err != nil {
-+		return 1
-+	}
-+	return 0
-+}
- 
--		/* #nosec G204 */
--		cmd := exec.Command(subArgs[0], subArgs[1:]...) //nolint:gosec // args are from os.Args, not user input
--		cmd.Env = profileEnv
-+func superviseSubprocess(subArgs, profileEnv []string, cleanChild func(pid int) error) int {
-+	mlog.Info(context.TODO(), "run subprocess", mlog.Strings("args", subArgs))
- 
--		cmd.Stdout = os.Stdout
--		cmd.Stderr = os.Stderr
-+	sc := make(chan os.Signal, 8)
-+	signal.Notify(sc)
-+	defer signal.Stop(sc)
- 
--		if err := cmd.Start(); err != nil {
--			// Command not found on PATH, not executable, &c.
--			log.Fatal(err)
--		}
-+	/* #nosec G204 */
-+	cmd := exec.Command(subArgs[0], subArgs[1:]...) //nolint:gosec // args are from os.Args, not user input
-+	cmd.Env = profileEnv
- 
--		// wait for the command to finish
--		waitCh := make(chan error, 1)
--		go func() {
--			waitCh <- cmd.Wait()
--			close(waitCh)
--		}()
--
--		sc := make(chan os.Signal, 1)
--		signal.Notify(sc)
--
--		// Need a for loop to handle multiple signals
--		for {
--			select {
--			case sig := <-sc:
--				if err := cmd.Process.Signal(sig); err != nil {
--					log.Println("error sending signal", sig, err)
--				}
--			case err := <-waitCh:
--				// clean session
--				paramtable.Init()
--				params := paramtable.Get()
--				if len(subArgs) >= 3 {
--					metaPath := params.EtcdCfg.MetaRootPath.GetValue()
--					endpoints := params.EtcdCfg.Endpoints.GetValue()
--					etcdEndpoints := strings.Split(endpoints, ",")
--
--					sessionSuffix := sessionutil.GetSessions(cmd.Process.Pid)
--					defer sessionutil.RemoveServerInfoFile(cmd.Process.Pid)
--
--					if err := CleanSession(metaPath, etcdEndpoints, sessionSuffix); err != nil {
--						log.Println("clean session failed", err.Error())
--					}
--				}
-+	cmd.Stdout = os.Stdout
-+	cmd.Stderr = os.Stderr
-+
-+	if err := cmd.Start(); err != nil {
-+		// Command not found on PATH, not executable, &c.
-+		mlog.Error(context.TODO(), "start subprocess failed", mlog.Err(err))
-+		return 1
-+	}
- 
--				if err != nil {
--					log.Println("subprocess exit, ", err.Error())
--					// A run child can reject startup before creating any sessions,
--					// including when its FIPS checks fail. Report its status to the caller.
--					if code := cmd.ProcessState.ExitCode(); code > 0 && len(subArgs) > 1 && subArgs[1] == RunCmd {
--						return code
--					}
--				} else {
--					log.Println("exit code:", cmd.ProcessState.ExitCode())
-+	// wait for the command to finish
-+	waitCh := make(chan error, 1)
-+	go func() {
-+		waitCh <- cmd.Wait()
-+		close(waitCh)
-+	}()
-+
-+	// Need a for loop to handle multiple signals
-+	for {
-+		select {
-+		case sig := <-sc:
-+			if err := cmd.Process.Signal(sig); err != nil {
-+				mlog.Warn(context.TODO(), "error sending signal", mlog.Stringer("signal", sig), mlog.Err(err))
-+			}
-+		case waitErr := <-waitCh:
-+			// clean session
-+			if len(subArgs) >= 3 && cleanChild != nil {
-+				if cleanErr := cleanChild(cmd.Process.Pid); cleanErr != nil {
-+					mlog.Warn(context.TODO(), "clean session failed", mlog.Err(cleanErr))
- 				}
--				return 0
- 			}
-+
-+			if waitErr != nil {
-+				mlog.Warn(context.TODO(), "subprocess exit", mlog.Err(waitErr))
-+			} else {
-+				mlog.Info(context.TODO(), "subprocess exit", mlog.Int("exitCode", cmd.ProcessState.ExitCode()))
-+			}
-+			return subprocessExitCode(waitErr, cmd.ProcessState)
- 		}
- 	}
-+}
- 
--	if err := runMilvus(args); err != nil {
--		return 1
-+func defaultCleanChildSession(pid in
-```
-
-**File**: `cmd/milvus/main_entry_test.go` (modified, +404/-2)
-```diff
-@@ -17,19 +17,40 @@
- package milvus
- 
- import (
-+	"bytes"
- 	"context"
-+	"fmt"
- 	"os"
-+	"os/exec"
-+	"os/signal"
-+	"path"
- 	"path/filepath"
- 	"strconv"
-+	"strings"
-+	"syscall"
- 	"testing"
-+	"time"
- 
- 	"github.com/bytedance/mockey"
- 	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 
-+	"github.com/milvus-io/milvus/cmd/components"
- 	"github.com/milvus-io/milvus/cmd/roles"
-+	grpcproxy "github.com/milvus-io/milvus/internal/distributed/proxy"
- 	"github.com/milvus-io/milvus/internal/util/sessionutil"
-+	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
-+)
-+
-+const (
-+	supervisorHelperRoleEnv   = "MILVUS_TEST_SUPERVISOR_ROLE"
-+	supervisorHelperActionEnv = "MILVUS_TEST_SUPERVISOR_ACTION"
-+	supervisorHelperCodeEnv   = "MILVUS_TEST_SUPERVISOR_CODE"
-+	supervisorHelperSignalEnv = "MILVUS_TEST_SUPERVISOR_SIGNAL"
-+	supervisorHelperDirEnv    = "MILVUS_TEST_SUPERVISOR_DIR"
-+	supervisorHelperTargetEnv = "MILVUS_TEST_SUPERVISOR_TARGET_BIN"
-+	supervisorHelperServerEnv = "MILVUS_TEST_SUPERVISOR_SERVER_ID"
- )
- 
- // Main must return normally on too few arguments, taking the usage branch
-@@ -69,6 +90,387 @@ func TestSubprocessArgsWithoutTheMarker(t *testing.T) {
- 	assert.Equal(t, args, subArgs, "no marker means no strip")
- }
- 
-+func TestRunMainInvalidNativeProfileReturnsNonZero(t *testing.T) {
-+	code := runMain([]string{"milvus", "run", "standalone", "--native-profile=not-a-bool"})
-+	assert.Equal(t, 1, code)
-+}
-+
-+func TestSubprocessExitCodeFallbackOnNilState(t *testing.T) {
-+	assert.Equal(t, 0, subprocessExitCode(nil, nil))
-+	assert.Equal(t, 1, subprocessExitCode(errors.New("wait failed"), nil))
-+}
-+
-+func TestSuperviseSubprocessWithStubbedCleanup(t *testing.T) {
-+	t.Run("start failure returns 1 without calling session cleanup", func(t *testing.T) {
-+		cleanupCalled := false
-+		missingBin := filepath.Join(t.TempDir(), "does-not-exist")
-+		code := superviseSubprocess([]string{missingBin, "run", "standalone"}, os.Environ(), func(pid int) error {
-+			cleanupCalled = true
-+			return nil
-+		})
-+		assert.Equal(t, 1, code)
-+		assert.False(t, cleanupCalled)
-+	})
-+
-+	t.Run("cleanup failure preserves child nonzero exit status", func(t *testing.T) {
-+		var cleanedPid int
-+		env := append(os.Environ(),
-+			supervisorHelperRoleEnv+"=child",
-+			supervisorHelperActionEnv+"=exit",
-+			supervisorHelperCodeEnv+"=7",
-+			supervisorHelperDirEnv+"="+t.TempDir(),
-+		)
-+		code := superviseSubprocess(
-+			[]string{os.Args[0], "-test.run=^TestSupervisorHelperProcess$", "standalone"},
-+			env,
-+			func(pid int) error {
-+				cleanedPid = pid
-+				return errors.New("simulated etcd failure")
-+			},
-+		)
-+		assert.Equal(t, 7, code)
-+		assert.Greater(t, cleanedPid, 0)
-+	})
-+
-+	t.Run("cleanup failure keeps successful child exit zero", func(t *testing.T) {
-+		var cleanedPid int
-+		env := append(os.Environ(),
-+			supervisorHelperRoleEnv+"=child",
-+			supervisorHelperActionEnv+"=exit",
-+			supervisorHelperCodeEnv+"=0",
-+			supervisorHelperDirEnv+"="+t.TempDir(),
-+		)
-+		code := superviseSubprocess(
-+			[]string{os.Args[0], "-test.run=^TestSupervisorHelperProcess$", "standalone"},
-+			env,
-+			func(pid int) error {
-+				cleanedPid = pid
-+				return errors.New("simulated etcd failure")
-+			},
-+		)
-+		assert.Equal(t, 0, code)
-+		assert.Greater(t, cleanedPid, 0)
-+	})
-+}
-+
-+func writeSupervisorHelperMarker(dir, name, content string) {
-+	if dir == "" {
-+		return
-+	}
-+	_ = os.WriteFile(filepath.Join(dir, name), []byte(content), 0o600) //nolint:gosec // test-only marker under t.TempDir()
-+}
-+
-+// TestSupervisorHelperProcess serves as both the outer supervisor helper and
-+// the inner child process when invoked by TestMainSubprocessExitPropagation.
-+func TestSupervisorHelperProcess(t *testing.T) {
-+	role := os.Getenv(supervisorHelperRoleEnv)
-+	if role == "" {
-+		return
-+	}
-+
-+	dir := os.Getenv(supervisorHelperDirEnv)
-+	switch role {
-+	case "supervisor":
-+		require.NoError(t, os.Setenv(supervisorHelperRoleEnv, "child"))
-+		bin := os.Args[0]
-+		if targetBin := os.Getenv(supervisorHelperTargetEnv); targetBin != "" {
-+			bin = targetBin
-+		}
-+		Main([]string{bin, "-test.run=^TestSupervisorHelperProcess$", "standalone", "--run-with-subprocess"})
-+		writeSupervisorHelperMarker(dir, "main_returned", "ok")
-+		os.Exit(0)
-+
-+	case "child":
-+		writeSupervisorHelperMarker(dir, "child_pid", strconv.Itoa(os.Getpid()))
-+		if rawID := os.Getenv(supervisorHelperServerEnv); rawID != "" {
-+			serverID, err := strconv.ParseInt(rawID, 10, 64)
-+			if err == nil {
-+				sessionutil.SaveServerInfo(typeutil.MixCoordRole, serverID)
-+			}
-+		}
-+
-+		switch os.Getenv(supervisorHelperActionEnv) {
-+		case "exit":
-+			code, _ := strconv.Atoi(os.Getenv(supervisorHelperCodeEnv))
-+			os.Exit(code)
-+		case "signal":
-+			sigNum, _ := strconv.Atoi(os.Getenv(supervisorHelperSignalEnv))
-+			sig := syscall.Signal(sigNum)
-+			signal.Reset(sig)
-+			_ = syscall.Kill(os.Getpid(), sig)
-+			time.Sleep(5 * time.Second)
-+			os.Exit(0)
-+		case "wait-signal":
-+		
-```
-
-**File**: `cmd/milvus/session_cleanup_test.go` (modified, +7/-1)
-```diff
-@@ -34,6 +34,12 @@ import (
- )
- 
- func newSessionCleanupEtcd(t *testing.T) *clientv3.Client {
-+	t.Helper()
-+	client, _ := newSessionCleanupEtcdWithEndpoint(t)
-+	return client
-+}
-+
-+func newSessionCleanupEtcdWithEndpoint(t *testing.T) (*clientv3.Client, string) {
- 	t.Helper()
- 	endpoint := func() url.URL {
- 		listener, err := net.Listen("tcp", "127.0.0.1:0")
-@@ -60,7 +66,7 @@ func newSessionCleanupEtcd(t *testing.T) *clientv3.Client {
- 	}
- 	client := v3client.New(server.Server)
- 	t.Cleanup(func() { _ = client.Close() })
--	return client
-+	return client, cfg.ListenClientUrls[0].Host
- }
- 
- func sessionCleanupJSON(serverID int64) string {
-```
-
-**File**: `internal/util/function/manager_resource_test.go` (modified, +4/-3)
-```diff
-@@ -119,6 +119,10 @@ func TestRunnerJoinsNativeBuildWithoutPreparingAgain(t *testing.T) {
- 			if cancelBeforeJoin {
- 				firstCancel()
- 				require.ErrorIs(t, receiveRunnerResult(t, firstDone), context.Canceled)
-+				// The caller can return before its canceled worker leaves waitInit.
-+				// Drain that call before reusing mockey's Origin wrapper, whose
-+				// argument adapter is shared. The native build stays blocked.
-+				receiveRunnerResult(t, waitExited)
- 			}
- 			secondCtx := &runnerWaitContext{Context: t.Context(), waiting: make(chan struct{})}
- 			go func() { secondDone <- entry.ensureRunner(secondCtx) }()
-@@ -135,9 +139,6 @@ func TestRunnerJoinsNativeBuildWithoutPreparingAgain(t *testing.T) {
- 			unblock()
- 			require.NoError(t, receiveRunnerResult(t, secondDone))
- 			receiveRunnerResult(t, waitExited)
--			if cancelBeforeJoin {
--				receiveRunnerResult(t, waitExited)
--			}
- 			require.NoError(t, entry.ensureRunner(t.Context()))
- 			require.Equal(t, 1, prepare.Times())
- 			require.Equal(t, 1, build.Times())
-```
-
----
-
-### Incident Patch 3: `b60787f9` (2026-12-01)
-**Commit Message**: fix: Isolate backup read keys from import writer keys (#55726)
-
-issue: #55664
+issue: #56327
 
 ### Problem
 
-When a live encryption zone and one or more historical backups share an
-`ez_id` on the same worker, registering a backup keyset into the
-worker's writable cipher cache can overwrite or collide with the
-destination collection's active key generation. Subsequent flushes or
-compactions can then wrap new data with a historical backup key instead
-of the destination primary key.
+A 2PC import job waits in `Uncommitted`. If its collection is dropped
+and the job is then committed (by the `CommitImport` RPC, or by the
+import checker for `auto_commit` jobs), DataCoord broadcasts the commit
+and the job ends `Completed`, although no collection can expose the
+data. The import checker fails jobs of dropped collections only in its
+low-frequency pass (`dataCoord.import.checkIntervalLow`, 120 s by
+default). The commit path checks that the collection exists, but not
+that it is being dropped.
 
-In addition:
-- Resolving encryption context after allocating timestamps, log IDs, or
-segments during import/compaction dispatch wastes allocations on
-key-lookup errors.
-- Retrying all import-assembly errors indiscriminately leaves jobs stuck
-in `PreImporting`/`Importing` (and repeatedly calling KMS decrypt) on
-permanent failures such as malformed EZKs, invalid target `ez_id`,
-missing resolver hooks, or revoked source keys.
-- Transient key-lookup errors during bulk-pack writing previously
-bypassed retry handling.
+### Fix
 
-### Design Premises & Compatibility Contract
+`broadcastCommitImportMessage` re-reads the collection after it takes
+the collection lock. A DropCollection issued on this cluster holds the
+same collection-name lock until its ack callback marks the collection
+Dropping, so a drop that finished before the lock was taken is visible
+here. `CreateSnapshot` uses the same check.
 
-To keep review aligned with the deployment model, this PR relies on the
-following explicit constraints:
+If the collection is no longer Created, the commit goes on only if it
+may already be durable: the job carries the commit fence
+(`CommitBroadcastStarted`), or it is in `UnfailableJobStates`
+(`Committing`, `Completed`), the same rule that keeps such jobs from
 
-1. **Matched host + cipher plugin build & release (no mixed-v
-
-**File**: `internal/core/src/segcore/PackedReaderWriterTest.cpp` (modified, +320/-5)
+**File**: `internal/datacoord/ddl_callbacks_import_test.go` (modified, +137/-1)
 ```diff
-@@ -24,19 +24,29 @@
- #include <arrow/status.h>
- #include <arrow/type.h>
- #include <arrow/util/key_value_metadata.h>
-+#include <folly/ScopeGuard.h>
-+#include <gmock/gmock.h>
- #include <cstdint>
- #include <memory>
- #include <numeric>
-+#include <stdexcept>
- #include <string>
-+#include <utility>
- #include <vector>
- 
-+#include "common/EasyAssert.h"
- #include "common/common_type_c.h"
- #include "gtest/gtest.h"
- #include "milvus-storage/common/constants.h"
-+#include "milvus-storage/reader.h"
- #include "segcore/column_groups_c.h"
- #include "segcore/packed_reader_c.h"
- #include "segcore/packed_writer_c.h"
-+#include "storage/KeyRetriever.h"
-+#include "storage/PluginLoader.h"
-+#include "storage/loon_ffi/ffi_reader_c.h"
- #include "test_utils/Constants.h"
-+#include "test_utils/PlannerCipherPlugin.h"
- 
- TEST(CPackedTest, PackedWriterAndReader) {
-     std::vector<int64_t> test_data(5);
-@@ -141,7 +151,8 @@ namespace {
- void
- WriteInt64File(const std::string& file_path,
-                int64_t num_rows,
--               std::shared_ptr<arrow::Schema>* out_schema) {
-+               std::shared_ptr<arrow::Schema>* out_schema,
-+               CPluginContext* target = nullptr) {
-     std::vector<int64_t> values(num_rows);
-     std::iota(values.begin(), values.end(), 0);
-     arrow::Int64Builder builder;
-@@ -155,7 +166,6 @@ WriteInt64File(const std::string& file_path,
-                       arrow::key_value_metadata(
-                           {milvus_storage::ARROW_FIELD_ID_KEY}, {"100"}))});
-     *out_schema = schema;
--    auto batch = arrow::RecordBatch::Make(schema, array->length(), {array});
- 
-     struct ArrowSchema c_write_schema;
-     ASSERT_TRUE(arrow::ExportSchema(*schema, &c_write_schema).ok());
-@@ -169,12 +179,12 @@ WriteInt64File(const std::string& file_path,
- 
-     CPackedWriter writer = nullptr;
-     auto status = NewPackedWriter(
--        &c_write_schema, 10 * 1024 * 1024, paths, 1, 0, cgs, &writer, nullptr);
--    ASSERT_EQ(status.error_code, 0);
-+        &c_write_schema, 10 * 1024 * 1024, paths, 1, 0, cgs, &writer, target);
-+    ASSERT_EQ(status.error_code, 0) << status.error_msg;
- 
-     struct ArrowArray carray;
-     struct ArrowSchema cschema;
--    ASSERT_TRUE(arrow::ExportRecordBatch(*batch, &carray, &cschema).ok());
-+    ASSERT_TRUE(arrow::ExportArray(*array, &carray, &cschema).ok());
-     struct ArrowArray arrays[] = {carray};
-     struct ArrowSchema array_schemas[] = {cschema};
-     status = WriteRecordBatch(writer, arrays, array_schemas, &c_origin_schema);
-@@ -184,8 +194,224 @@ WriteInt64File(const std::string& file_path,
-     FreeCColumnSplits(cgs);
+@@ -54,12 +54,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/util/importutilv2"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/messagespb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/lock"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
+@@ -1477,7 +1479,7 @@ func TestBroadcastCommitImportMarksStartedAfterPreparation(t *testing.T) {
+ 		return nil
+ 	}).Build()
+ 	defer prepare.UnPatch()
+-	server := &Server{importMeta: imports}
++	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
+ 	server.ddl = newDDLCallbacks(server)
+ 	require.ErrorIs(t, server.broadcastCommitImportMessage(ctx, job), merr.ErrServiceUnavailable)
+ 	require.False(t, imports.GetJob(ctx, 7).GetCommitBroadcastStarted())
+@@ -1516,6 +1518,140 @@ func TestBroadcastCommitImportClearsOnlyProvenUnsentFence(t *testing.T) {
+ 	}
  }
  
-+class ParquetFileKey : public milvus::test::PlannerIdentityEncryptor,
-+                       public milvus::test::PlannerIdentityDecryptor {
-+ public:
-+    explicit ParquetFileKey(std::string key = std::string(32, '\0'))
-+        : key_(std::move(key)) {
-+    }
-+    std::string
-+    GetKey() const override {
-+        return key_;
-+    }
-+
-+ private:
-+    std::string key_;
-+};
-+
-+class ImportCipher : public milvus::test::PlannerCipherPlugin {
-+ public:
-+    using EncryptorResult =
-+        std::pair<std::shared_ptr<milvus::storage::plugin::IEncryptor>,
-+                  std::string>;
-+    MOCK_METHOD(EncryptorResult,
-+                GetEncryptorForKeyset,
-+                (int64_t, int64_t, const std::string&),
-+                (override));
-+    MOCK_METHOD(std::shared_ptr<milvus::storage::plugin::IDecryptor>,
-+                GetDecryptor,
-+                (int64_t, int64_t, const std::string&),
-+                (const, override));
-+    MOCK_METHOD(std::shared_ptr<milvus::storage::plugin::IDecryptor>,
-+                GetDecryptorForKeyset,
-+                (int64_t, int64_t, const std::string&, const std::string&),
-+                (const, override));
-+};
-+
-+::testing::AssertionResult
-+CheckStatus(CStatus status) {
-+    if (status.error_code == 0) {
-+        return ::testing::AssertionSuccess();
-+    }
-+    auto failure = ::testing::AssertionFailure() << status.error_msg;
-+    free(const_cast<char*>(status.error_msg));
-+    return failure;
++func droppingCollection(id int64) *meta.CollectionInfo {
++	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
 +}
 +
-+arrow::Result<int64_t>
-+ReadImportFFIFile(const std::string& path,
-+                  const std::shared_ptr<arrow::Schema>& schema,
-+                  CPluginContext* source) {
-+    const char* cols[] = {"int64"};
-+    char fmt[] = "parquet", col[] = "int64";
-+    char *paths[] = {const_cast<char*>(path.c_str())}, *needed[] = {col};
-+    int64_t start = 0, end = 3;
-+    LoonColumnGroups* groups = nullptr;
-+    auto res = loon_column_groups_create(
-+        cols, 1, fmt, paths, &start, &end, nullptr, 1, &groups);
-+    auto free_res = folly::makeGuard([&] { loon_ffi_free_result(&res); });
-+    if (!loon_ffi_is_success(&res)) {
-+        return arrow::Status::Invalid("could not create column group");
-+    }
-+    auto free_groups =
-+        folly::makeGuard([&] { loon_column_groups_destroy(groups); });
-+    CStorageConfig config{};
-+    config.storage_type = "local";
-+    config.root_path = "/";
-+    ArrowSchema ex
++// DropCollection releases the collection lock only after marking the
++// collection Dropping. A commit that acquires the lock afterwards goes on only
++// if it may already be durable (commit fence, Committing, Completed); any
++// other job is rejected without broadcasting.
++func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
++	previous := streaming.WAL()
++	streaming.SetupNoopWALForTest()
++	defer streaming.SetWALForTest(previous)
++	for _, enabled := range []string{"false", "true"} {
++		for _, tc := range []struct {
++			name         string
++			droppedFirst bool // the collection is Dropping before the commit starts
++			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
++			fence        bool
++			// stateOnLock, if set, is the job state another actor writes
++			// while the commit waits for the lock.
++			stateOnLock internalpb.ImportJobState
++			wantErr     bool
++		}{
++			{name: "created"},
++			{name: "dropping", droppedFirst: true, wantErr: true},
++			{name: "dropped_while_waiting_for_lock", dropOnLock: true, wantErr: true},
++			{name: "failed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Failed, wantErr: true},
++			{name: "completed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Completed},
++			{name: "fenced_job_keeps_retrying", droppedFirst: true, fence: true},
++		} {
++			t.Run("segment_change_"+enabled+"/"+tc.name, func(t *testing.T) {
++				setSegmentChangeTestParam(t, &Params.DataCoordCfg.SegmentChangeEnabled, enabled)
++				job := &bulkimport.Job{ImportJob: &datapb.ImportJob{
++					JobID: 7, CollectionID: 7, Vchannels: []string{"v1"},
++					State: internalpb.ImportJobState_Uncommitted, CommitBroadcastStarted: tc.fence,
++				}}
++				server := newBroadcastImportTestServer(t, job)
++				if tc.droppedFirst {
++					server.meta.AddCollection(droppingCollection(7))
++				}
++				capture := &captureBroadcastAPI{}
++				patch := mockey.Mock(broadcast.StartBroadcastWithResourceKeys).To(
++					func(ctx context.Context, _ ...message.ResourceKey) (broadcaster.BroadcastAPI, error) {
++						if tc.dropOnLock {
++							server.meta.AddCollection(droppingCollection(7))
++						}
++						if tc.stateOnLock != internalpb.ImportJobState_None {
++							require.NoError(t, server.importMeta.UpdateJob(ctx, 7, bulkimport.UpdateJobState(tc.stateOnLock)))
++						}
++						return capture, nil
++					}).Build()
++				defer patch.UnPatch()
++
++				err := server.broadcastCommitImportMessage(t.Context(), job)
++				if !tc.wantErr {
++					require.NoError(t, err)
++					if tc.stateOnLock == internalpb.ImportJobState_None {
++						require.NotNil(t, capture.captured)
++					}
++					return
++				}
++				require.ErrorIs(t, err, merr.ErrCollectionNotFound)
++				require.Nil(t, capture.captured)
++				current := server.importMeta.GetJob(t.Context(), 7)
++				wantState := internalpb.ImportJobState_Uncommitted
++				if tc.stateOnLock != internalpb.ImportJobState_None {
++					wantState = tc.stateOnLock
++				}
++				require.Equal(t, wantState, current.GetState())
++				require.False(t, current.GetCommitBroadcastStarted())
++			})
++		}
++	}
++}
++
++// A 2PC job waits in Uncommitted, the user drops its collection, and then the
++// platform (manual) or the import checker (auto) commits it. The commit must
++// fail instead of reporting Completed for data no collection exposes, and the
++// checker then fails the
 ```
 
-**File**: `internal/core/src/segcore/packed_reader_c.cpp` (modified, +13/-20)
+**File**: `internal/datacoord/services.go` (modified, +14/-0)
 ```diff
-@@ -59,17 +59,6 @@ ConvertLoonProperties(const LoonProperties* properties) {
-     return converted;
+@@ -3285,6 +3285,20 @@ func (s *Server) broadcastCommitImportMessage(ctx context.Context, job bulkimpor
+ 		return err
+ 	}
+ 	defer broadcaster.Close()
++	// DropCollection holds the collection-name lock until its ack callback
++	// marks the collection Dropping, so a drop that finished before this lock
++	// was taken is visible here. Once the collection is gone, only a commit
++	// that may already be durable goes on: a job with the commit fence, or one
++	// already Committing or Completed. Any other job is rejected, and the
++	// import checker fails it.
++	if !s.meta.GetCollection(job.GetCollectionID()).IsCreated() {
++		current := s.importMeta.GetJob(ctx, job.GetJobID())
++		mayBeDurable := current != nil &&
++			(current.GetCommitBroadcastStarted() || bulkimport.UnfailableJobStates.Contain(current.GetState()))
++		if !mayBeDurable {
++			return merr.WrapErrCollectionNotFound(job.GetCollectionID(), "collection dropped before import commit")
++		}
++	}
+ 	if err := s.prepareImportPublication(ctx, job); err != nil {
+ 		return err
+ 	}
+```
+
+---
+
+### Incident Patch 2: `4b7392ba` (2026-12-02)
+**Commit Message**: fix: retry timed-out etcd snapshot reads during service discovery (#56055)
+
+Issue: #55757
+
+### What changed
+
+A single etcd Range request can reach its deadline while the component
+that needs the snapshot is still running. In that case RootCoord can
+abort proxy discovery, the membership watcher can close its event
+channel during recovery, and the CDC controller can panic while listing
+replication channels.
+
+Retry these reads using each component’s existing backoff and
+cancellation path. RootCoord retries both the initial snapshot and a
+refresh after watch compaction. Membership recovery retries a timed-out
+read before invoking the callback and opening the replacement watch. CDC
+retries the replication-channel list before it publishes any recovered
+state. Permission errors and unexpected closure of a critical watch
+still follow their existing failure paths.
+
+#54150 also changes the proxy and membership watch loops. This patch can
+be reviewed independently and covers CDC as well. #55988 covers
+component startup and MixCoord promotion.
+
+### Verification
+
+- Injected deadlines at the Range RPC for RootCoord and CDC, and at the
+membership snapshot read. Each regression failed on its origi
+
+**File**: `internal/cdc/controller/controller.go` (modified, +5/-3)
+```diff
+@@ -128,15 +128,17 @@ func (c *controller) startWatchLoop() {
  }
  
--void
--UpdateCipherPluginIfNeeded(CPluginContext* c_plugin_context) {
--    auto plugin_ptr =
--        milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
--    if (plugin_ptr != nullptr && c_plugin_context != nullptr) {
--        plugin_ptr->Update(c_plugin_context->ez_id,
--                           c_plugin_context->collection_id,
--                           std::string(c_plugin_context->key));
--    }
--}
+ // listReplicatePChannels lists the replicate pchannels, retrying transient etcd
+-// errors (e.g. leader changed while etcd restarts). Any other error, including
+-// a request timeout, is returned.
++// errors and per-request timeouts until the controller stops.
+ func (c *controller) listReplicatePChannels() (*meta.ReplicateChannels, error) {
+ 	for {
+ 		m, err := meta.ListReplicatePChannels(c.ctx, resource.Resource().ETCD(), c.prefix)
+ 		if err == nil {
+ 			return m, nil
+ 		}
+-		if c.ctx.Err() != nil || !etcd.IsRetriableEtcdErr(err) {
++		if c.ctx.Err() != nil {
++			return nil, c.ctx.Err()
++		}
++		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableEtcdErr(err) {
+ 			return nil, err
+ 		}
+ 		mlog.Warn(c.ctx, "failed to list replicate pchannels, retry", mlog.Err(err))
+```
+
+**File**: `internal/cdc/controller/controller_test.go` (modified, +41/-10)
+```diff
+@@ -30,6 +30,8 @@ import (
+ 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ 	"google.golang.org/grpc/test/bufconn"
+ 	"google.golang.org/protobuf/proto"
+ 
+@@ -152,16 +154,25 @@ func newBufconnEtcdClient(t *testing.T, kv etcdserverpb.KVServer) *clientv3.Clie
+ }
+ 
+ func TestController_ListRetriesTransientEtcdError(t *testing.T) {
+-	// The leader change outlasts clientv3's own retry and reaches the controller.
+-	kv := &failingRangeServer{failures: 3, err: rpctypes.ErrGRPCLeaderChanged}
+-	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
 -
- milvus_storage::ArrowFileSystemPtr
- GetFsFromStorageConfig(const CStorageConfig& c_storage_config) {
-     return milvus::storage::InitArrowFileSystem(
-@@ -108,14 +97,15 @@ NewPackedReaderWithStorageConfig(char** paths,
-                 schema_result.status().ToString());
-         }
-         auto trueSchema = schema_result.ValueUnsafe();
--        UpdateCipherPluginIfNeeded(c_plugin_context);
-+        auto reader_properties =
-+            milvus::storage::GetReaderProperties(c_plugin_context);
- 
-         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
-             trueFs,
-             truePaths,
-             trueSchema,
-             buffer_size,
--            milvus::storage::GetReaderProperties(),
-+            reader_properties,
-             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
-         *c_packed_reader = reader.release();
-         return milvus::SuccessCStatus();
-@@ -161,14 +151,15 @@ NewPackedReaderWithProperties(char** paths,
-                 schema_result.status().ToString());
-         }
-         auto trueSchema = schema_result.ValueUnsafe();
--        UpdateCipherPluginIfNeeded(c_plugin_context);
-+        auto reader_properties =
-+            milvus::storage::GetReaderProperties(c_plugin_context);
- 
-         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
-             trueFs,
-             truePaths,
-             trueSchema,
-             buffer_size,
--            milvus::storage::GetReaderProperties(),
-+            reader_properties,
-             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
-         *c_packed_reader = reader.release();
-         return milvus::SuccessCStatus();
-@@ -205,14 +196,15 @@ NewPackedReader(char** paths,
-         }
-         auto trueSchema = schema_result.ValueUnsafe();
- 
--        UpdateCipherPluginIfNeeded(c_plugin_context);
-+        auto reader_properties =
-+            milvus::storage::GetReaderProperties(c_plugin_context);
- 
-         auto reader = std::make_unique<milvus_storage::PackedRecordBatchReader>(
-             trueFs,
-             truePaths,
-             trueSchema,
-             buffer_size,
--            milvus::storage::GetReaderProperties(),
-+            reader_properties,
-             milvus::storage::GetArrowReaderProperties(eager_prebuffer));
-         *c_packed_reader = reader.release();
-         return milvus::SuccessCStatus();
-@@ -289,14 +281,15 @@ GetPackedFileFieldIDs(char** paths,
-                 milvus::ErrorCode::FileReadFailed,
-                 "[StorageV2] Failed to get filesystem");
-         }
--        UpdateCipherPluginIfNeeded(c_plugin_context);
-+        auto reader_properties =
-+            milvus::storage::GetReaderProperties(c_plugin_context);
- 
-         std::vector<int64_t> ids;
-         std::vector<int64_t> counts;
-         counts.reserve(num_paths);
-         for (int64_t i = 0; i < num_paths; ++i) {
--            auto file_ids =
--                milvus::storage::GetPackedFileColumnFieldIDs(fs, paths[i]);
-+            auto file_ids = milvus::storage::GetPackedFileColumnFieldIDs(
-+                fs, paths[i], reader_properties);
-             ids.insert(ids.end(), file_ids.begin(), file_ids.end());
-             counts.push_back(static_cast<int64_t>(file_ids.size()));
-         }
-```
-
-**File**: `internal/core/src/segcore/packed_writer_c.cpp` (modified, +6/-27)
-```diff
-@@ -90,21 +90,11 @@ NewPackedWriterWithStorageConfig(struct ArrowSchema* schema,
-             *static_cast<std::vector<std::vector<int>>*>(column_splits);
- 
-         parquet::WriterProperties::Builder builder;
--        auto plugin_ptr =
--            milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
-         if (c_plugin_context != nullptr) {
--            AssertInfo(plugin_ptr != nullptr, "failed to get cipher plugin");
--            plugin_ptr->Update(c_plugin_context->ez_id,
--                               c_plugin_context->collection_id,
--                               std::string(c_plugin_context->key));
--            auto got = plugin_ptr->GetEncryptor(
--                c_plugin_context->ez_id, c_plugin_context->collection_id);
-+            auto [key, metadata] =
-+                milvus::storage::GetWriterEncryptionParams(c_plugin_context);
-             parquet::FileEncryptionProperties::Builder file_encryption_builder(
--                got.first->GetKey());
--            auto metadata = milvus::storage::EncodeKeyMetadata(
--                c_plugin_context->ez_id,
--                c_plugin_context->collection_id,
--                got.second);
-+                key);
- 
-             builder.encryption(
-                 file_encryption_builder.footer_key_metadata(metadata)
-@@ -173,22 +163,11 @@ NewPackedWriter(struct ArrowSchema* schema,
-             *static_cast<std::vector<std::vector<int>>*>(column_splits);
- 
-         parquet::WriterProperties::Builder builder;
--        auto plugin_ptr =
--            milvus::storage::PluginLoader::GetInstance().getCipherPlugin();
-         if (c_plugin_context != nullptr) {
--            AssertInfo(plugin_ptr != nullptr, "failed to get cipher plugin");
--            plugin_ptr->Update(c_plugin_context->ez_id,
--                               c_plugin_context->collection_id,
--                               std::string(c_plugin_context->key));
--
--            auto got = plugin_ptr->GetEncryptor(
--                c_plugin_context->ez_id, c_plugin_context->collection_id);
-+            auto [key, metadata] =
-+                milvus::storage::GetWriterEncryptionParams(c_plugin_context);
-             parquet::FileEncryptionProperties::Builder file_encryption_builder(
--                got.first->GetKey());
--            auto metadata = milvus::storage::EncodeKeyMetadata(
--                c_plugin_context->ez_id,
--                c_plugin_context->collection_id,
--                got.second);
-+                key);
-             builder.encryption(
-                 file_encryption_builder.footer_key_metadata(metadata)
-                     ->algorithm(parquet::ParquetCipher::AES_GCM_V1)
-```
-
-**File**: `internal/core/src/storage/AsyncIndexEntryReaderTest.cpp` (modified, +15/-0)
-```diff
-@@ -234,6 +234,21 @@ class MockCipherPlugin : public plugin::ICipherPlugin {
-     GetDecryptor(int64_t, int64_t, const std::string&) const override {
-         return std::make_shared<MockDecryptor>();
-     }
+-	ctrl := NewController()
+-	defer ctrl.cancel()
+-	m, err := ctrl.listReplicatePChannels()
+-	require.NoError(t, err)
+-	require.EqualValues(t, 10, m.Revision)
+-	require.EqualValues(t, 4, kv.calls.Load())
++	for _, tc := range []struct {
++		name string
++		err  error
++	}{
++		{"leader change", rpctypes.ErrGRPCLeaderChanged},
++		{"request deadline", status.Error(codes.DeadlineExceeded, "range timed out")},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			kv := &failingRangeServer{failures: 3, err: tc.err}
++			resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
 +
-+    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
-+    GetEncryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&) override {
-+        return GetEncryptor(ez_id, coll_id);
-+    }
-+
-+    std::shared_ptr<plugin::IDecryptor>
-+    GetDecryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&,
-+                          const std::string& safe_key) const override {
-+        return GetDecryptor(ez_id, coll_id, safe_key);
-+    }
- };
- 
- class RecordingInputStream : public milvus::InputStream {
-```
-
-**File**: `internal/core/src/storage/IndexEntryWriterTest.cpp` (modified, +30/-0)
-```diff
-@@ -201,6 +201,21 @@ class MockCipherPlugin : public plugin::ICipherPlugin {
-         return std::make_shared<MockDecryptor>(static_cast<uint8_t>(edek[0]));
-     }
- 
-+    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
-+    GetEncryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&) override {
-+        return GetEncryptor(ez_id, coll_id);
-+    }
-+
-+    std::shared_ptr<plugin::IDecryptor>
-+    GetDecryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&,
-+                          const std::string& edek) const override {
-+        return GetDecryptor(ez_id, coll_id, edek);
-+    }
-+
-  private:
-     mutable std::atomic<uint32_t> next_key_{0};
- };
-@@ -248,6 +263,21 @@ class ExpandingMockCipherPlugin : public plugin::ICipherPlugin {
-     GetDecryptor(int64_t, int64_t, const std::string&) const override {
-         return nullptr;
-     }
-+
-+    std::pair<std::shared_ptr<plugin::IEncryptor>, std::string>
-+    GetEncryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&) override {
-+        return GetEncryptor(ez_id, coll_id);
-+    }
-+
-+    std::shared_ptr<plugin::IDecryptor>
-+    GetDecryptorForKeyset(int64_t ez_id,
-+                          int64_t coll_id,
-+                          const std::string&,
-+                          const std::string& safe_key) const override {
-+        return GetDecryptor(ez_id, coll_id, safe_key);
-+    }
- };
- 
- class DelayedFailingInputStream : public milvus::InputStream {
-```
-
-**File**: `internal/core/src/storage/KeyRetriever.cpp` (modified, +80/-22)
-```diff
-@@ -5,46 +5,106 @@
- #include <exception>
- #include <mutex>
- 
--#include "PluginInterface.h"
- #include "arrow/io/caching.h"
- #include "common/EasyAssert.h"
- #include "fmt/format.h"
- #include "glog/logging.h"
- #include "log/Log.h"
- #include "parquet/properties.h"
- #include "storage/PluginLoader.h"
-+#include "storage/plugin/PluginInterface.h"
- 
- namespace milvus::storage {
- namespace {
- std::mutex arrow_reader_properties_mutex;
- parquet::ArrowReaderProperties arrow_reader_properties =
-     parquet::default_arrow_reader_properties();
-+
- }  // namespace
- 
-+std::pair<std::string, std::string>
-+GetWriterEncryptionParams(const CPluginContext* context) {
-+    if (context == nullptr) {
-+        ThrowInfo(ErrorCode::InvalidParameter, "c_plugin_context is nullptr");
-+    }
-+    if (!context->key || !*context->key) {
-+        ThrowInfo(ErrorCode::InvalidParameter, "missing writer keyset");
-+    }
-+    auto plugin = PluginLoader::GetInstance().getCipherPlugin();
-+    if (!plugin) {
-+        ThrowInfo(ErrorCode::Unsupported, "missing cipher plugin");
-+    }
-+    auto result = plugin->GetEncryptorForKeyset(
-+        context->ez_id, context->collection_id, context->key);
-+    if (!result.first) {
-+        ThrowInfo(ErrorCode::InvalidParameter,
-+                  "cipher plugin returned no encryptor");
-+    }
-+    auto key = result.first->GetKey();
-+    if ((key.size() != 16 && key.size() != 24 && key.size() != 32) ||
-+        result.second.empty() ||
-+        result.second.find('\0') != std::string::npos) {
-+        ThrowInfo(ErrorCode::InvalidParameter,
-+                  "cipher plugin returned unusable encryption parameters");
-+    }
-+    return {
-+        std::move(key),
-+        EncodeKeyMetadata(
-+            context->ez_id, context->collection_id, std::move(result.second))};
-+}
-+
-+KeyRetriever::KeyRetriever(const CPluginContext* context) {
-+    if (context == nullptr) {
-+        return;
-+    }
-+    if (!context->key || !*context->key) {
-+        ThrowInfo(ErrorCode::InvalidParameter, "missing reader keyset");
-+    }
-+    auto cipher = PluginLoader::GetInstance().getCipherPlugin();
-+    if (!cipher) {
-+        ThrowInfo(ErrorCode::Unsupported, "missing cipher plugin");
-+    }
-+    has_keyset_ = true;
-+    bound_ez_id_ = context->ez_id;
-+    bound_keyset_ = context->key;
-+}
-+
- std::string
- KeyRetriever::GetKey(const std::string& key_metadata) {
-+    auto context = DecodeKeyMetadata(key_metadata);
-+    if (!context) {
-+        ThrowInfo(ErrorCode::DataFormatBroken, "invalid encryption metadata");
-+    }
-     auto plugin = PluginLoader::GetInstance().getCipherPlugin();
-     AssertInfo(plugin != nullptr, "cipher plugin not found");
--    auto context = DecodeKeyMetadata(key_metadata);
--    if (!(context != nullptr)) {
--        ThrowInfo(ErrorCode::DataFormatBroken,
--                  "invalid key metadata: {}",
--                  key_metadata);
-+    if (has_keyset_ && context->ez_id != bound_ez_id_) {
-+        ThrowInfo(ErrorCode::InvalidParameter,
-+                  "file encryption zone {} does not match bound keyset zone {}",
-+                  context->ez_id,
-+                  bound_ez_id_);
-+    }
-+    auto decryptor =
-+        has_keyset_ ? plugin->GetDecryptorForKeyset(context->ez_id,
-+                                                    context->collection_id,
-+                                                    bound_keyset_,
-+                                                    std::string(context->key))
-+                    : plugin->GetDecryptor(context->ez_id,
-+                                           context->collection_id,
-+                                           std::string(context->key));
-+    if (!decryptor) {
-+        ThrowInfo(ErrorCode::Unsupported,
-+                  "cipher plugin returned no decryptor");
-     }
--    auto decryptor = plugin->GetDecryptor(
--        context->ez_id, context->collection_id, std::string(context->key));
-     return decryptor->GetKey();
++			ctrl := NewController()
++			defer ctrl.cancel()
++			m, err := ctrl.listReplicatePChannels()
++			require.NoError(t, err)
++			require.EqualValues(t, 10, m.Revision)
++			require.EqualValues(t, 4, kv.calls.Load())
++		})
++	}
  }
  
- parquet::ReaderProperties
--GetReaderProperties() {
-+GetReaderProperties(const CPluginContext* context) {
-     parquet::ReaderProperties reader_properties =
-         parquet::default_reader_properties();
--    std::shared_ptr<milvus::storage::KeyRetriever> key_retriever =
--        std::make_shared<milvus::storage::KeyRetriever>();
-     parquet::FileDecryptionProperties::Builder builder;
-     reader_properties.file_decryption_properties(
--        builder.key_retriever(key_retriever)
-+        builder.key_retriever(std::make_shared<KeyRetriever>(context))
-             ->plaintext_files_allowed()
-             ->build());
-     return reader_properties;
-@@ -101,6 +161,11 @@ EncodeKeyMetadata(int64_t ez_id, int64_t collection_id, std::string key) {
+ func TestController_ListAbortsOnNonTransientError(t *testing.T) {
+@@ -175,6 +186,26 @@ func TestController_ListAbortsOnNonTransientError(t *testing.T) {
+ 	require.EqualValues(t, 1, kv.calls.Load())
+ }
  
- std::shared_ptr<CPluginContext>
- DecodeKeyMetadata(const std::string& key_metadata) {
-+    // Keep the wrapped key alive for as long as its C context is used.
-+    struct OwnedContext : CPluginContext {
-+        std::string wrapped_key;
-+    };
-+    auto context = std::make_shared<OwnedContext>
-```
-
-**File**: `internal/core/src/storage/KeyRetriever.h` (modified, +17/-1)
-```diff
-@@ -11,6 +11,10 @@
- 
- #pragma once
- 
-+#include <cstdint>
-+#include <string>
-+#include <utility>
-+
- #include "common/type_c.h"
- #include "parquet/encryption/encryption.h"
- #include "parquet/properties.h"
-@@ -19,12 +23,24 @@ namespace milvus::storage {
- 
- class KeyRetriever : public parquet::DecryptionKeyRetriever {
-  public:
-+    explicit KeyRetriever(const CPluginContext* context = nullptr);
-+
-     std::string
-     GetKey(const std::string& key_metadata) override;
-+
-+ private:
-+    bool has_keyset_{false};
-+    int64_t bound_ez_id_{0};
-+    std::string bound_keyset_;
- };
- 
-+// Raw Parquet DEK and footer metadata. Import writers request a fresh DEK
-+// from the supplied target keyset without changing the ordinary primary.
-+std::pair<std::string, std::string>
-+GetWriterEncryptionParams(const CPluginContext* context);
-+
- parquet::ReaderProperties
--GetReaderProperties();
-+GetReaderProperties(const CPluginContext* context = nullptr);
- 
- parquet::ArrowReaderProperties
- GetArrowReaderProperties();
-```
-
-**File**: `internal/core/src/storage/Util.cpp` (modified, +9/-1)
-```diff
-@@ -3163,9 +3163,17 @@ GetFieldIDList(FieldId column_group_id,
- std::vector<int64_t>
- GetPackedFileColumnFieldIDs(const milvus_storage::ArrowFileSystemPtr& fs,
-                             const std::string& filepath) {
-+    return GetPackedFileColumnFieldIDs(fs, filepath, GetReaderProperties());
++func TestController_CancelWhileRetryingSnapshotTimeout(t *testing.T) {
++	kv := &failingRangeServer{failures: 10, err: status.Error(codes.DeadlineExceeded, "range timed out")}
++	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
++	ctrl := NewController()
++	defer ctrl.cancel()
++	done := make(chan error, 1)
++	go func() {
++		_, err := ctrl.listReplicatePChannels()
++		done <- err
++	}()
++	require.Eventually(t, func() bool { return kv.calls.Load() >= 2 }, 5*time.Second, 10*time.Millisecond)
++	ctrl.cancel()
++	select {
++	case err := <-done:
++		require.ErrorIs(t, err, context.Canceled)
++	case <-time.After(time.Second):
++		t.Fatal("cancellation did not stop snapshot retries")
++	}
 +}
 +
-+std::vector<int64_t>
-+GetPackedFileColumnFieldIDs(
-+    const milvus_storage::ArrowFileSystemPtr& fs,
-+    const std::string& filepath,
-+    const parquet::ReaderProperties& reader_properties) {
-     // Opening the reader reads the footer only; no column data is fetched.
-     auto reader_result = milvus_storage::MakeArrowFileReader(
--        *fs, filepath, GetReaderProperties(), GetArrowReaderProperties());
-+        *fs, filepath, reader_properties, GetArrowReaderProperties());
-     if (!reader_result.ok()) {
-         // Keep the classification the filesystem attached (a transient
-         // storage failure stays retriable, a missing object stays permanent).
+ func TestController_ListWithCanceledContext(t *testing.T) {
+ 	kv := &failingRangeServer{}
+ 	manager := replication.NewMockReplicateManagerClient(t)
+```
+
+**File**: `internal/util/proxyutil/proxy_watcher.go` (modified, +6/-6)
+```diff
+@@ -22,11 +22,8 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"github.com/cockroachdb/errors"
+ 	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
+-	"google.golang.org/grpc/codes"
+-	"google.golang.org/grpc/status"
+ 
+ 	"github.com/milvus-io/milvus/internal/json"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+@@ -120,11 +117,15 @@ func (p *ProxyWatcher) WatchProxy(ctx context.Context) error {
+ 
+ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, error) {
+ 	interval := 200 * time.Millisecond
++	timeout := paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond)
++	if timeout <= 0 {
++		timeout = 10 * time.Second
++	}
+ 	for {
+ 		if err := ctx.Err(); err != nil {
+ 			return nil, err
+ 		}
+-		requestCtx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
++		requestCtx, cancel := context.WithTimeout(ctx, timeout)
+ 		sessions, rev, err := p.getSessionsOnEtcd(requestCtx)
+ 		cancel()
+ 		if err == nil {
+@@ -146,8 +147,7 @@ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, er
+ 			return nil, ctx.Err()
+ 		}
+ 		// A snapshot request deadline does not end the watcher's lifetime.
+-		// clientv3 may return a context error or a gRPC deadline status.
+-		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded && !etcd.IsRetriableWatchErr(err) {
++		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableWatchErr(err) {
+ 			return nil, err
+ 		}
+ 		mlog.Warn(ctx, "failed to list proxy sessions, retry", mlog.Err(err))
+```
+
+**File**: `internal/util/sessionutil/session_util.go` (modified, +6/-6)
+```diff
+@@ -1062,7 +1062,7 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
+ 	// watcher is stopped: deciding that etcd has been unavailable for too long
+ 	// belongs to the session keepalive, which exits the process once the lease
+ 	// really expires. A non-transient failure aborts immediately.
+-	if reErr := retry.Do(w.ctx, w.handleReWatch, retry.Attempts(0), retry.RetryErr(etcd.IsRetriableWatchErr)); reErr != nil {
++	if reErr := retry.Handle(w.ctx, w.handleReWatch, retry.Attempts(0)); reErr != nil {
+ 		if w.ctx.Err() != nil {
+ 			return w.ctx.Err()
+ 		}
+@@ -1077,21 +1077,21 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
+ // sessions (a unary request that also refreshes the etcd auth token), replays
+ // them through the rewatch hook, then opens a fresh watch stream from the new
+ // revision.
+-func (w *sessionWatcher) handleReWatch() error {
++func (w *sessionWatcher) handleReWatch() (bool, error) {
+ 	sessions, revision, err := w.s.GetSessions(w.ctx, w.prefix)
+ 	if err != nil {
+-		return err
++		return etcd.IsRequestTimeout(err) || etcd.IsRetriableWatchErr(err), err
+ 	}
+ 	if w.rewatch == nil {
+ 		mlog.Warn(w.ctx, "re-watch session service but no rewatch logic provided", mlog.String("prefix", w.prefix))
+ 	} else if err = w.rewatch(sessions); err != nil {
+-		return err
++		return retry.IsRecoverable(err) && etcd.IsRetriableWatchErr(err), err
+ 	}
+ 	if w.ctx.Err() != nil {
+-		return w.ctx.Err()
++		return false, w.ctx.Err()
+ 	}
+ 	w.rch = w.s.etcdCli.Watch(w.ctx, path.Join(w.s.metaRoot, DefaultServiceRoot, w.prefix), clientv3.WithPrefix(), clientv3.WithPrevKV(), clientv3.WithRev(revision))
+-	return nil
++	return false, nil
+ }
+ 
+ func (w *sessionWatcher) EventChannel() <-chan *SessionEvent {
+```
+
+**File**: `internal/util/sessionutil/session_watcher_recovery_test.go` (modified, +36/-8)
+```diff
+@@ -19,26 +19,30 @@ package sessionutil
+ import (
+ 	"context"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"go.etcd.io/etcd/api/v3/etcdserverpb"
+ 	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ )
+ 
+ type recoveringSessionEtcd struct {
+ 	clientv3.KV
+ 	clientv3.Watcher
+-	getCalls int
+-	revision int64
+-	events   chan clientv3.WatchResponse
++	getErrors []error
++	getCalls  int
++	revision  int64
++	events    chan clientv3.WatchResponse
+ }
+ 
+ func (c *recoveringSessionEtcd) Get(context.Context, string, ...clientv3.OpOption) (*clientv3.GetResponse, error) {
+ 	c.getCalls++
+-	if c.getCalls == 1 {
+-		return nil, rpctypes.ErrLeaderChanged
++	if c.getCalls <= len(c.getErrors) {
++		return nil, c.getErrors[c.getCalls-1]
+ 	}
+ 	return &clientv3.GetResponse{
+ 		Header: &etcdserverpb.ResponseHeader{Revision: 20},
+@@ -56,7 +60,10 @@ func (c *recoveringSessionEtcd) Close() error { return nil }
+ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	defer cancel()
+-	stub := &recoveringSessionEtcd{events: make(chan clientv3.WatchResponse)}
++	stub := &recoveringSessionEtcd{
++		getErrors: []error{rpctypes.ErrLeaderChanged, status.Error(codes.DeadlineExceeded, "snapshot timed out")},
++		events:    make(chan clientv3.WatchResponse),
++	}
+ 	cli := clientv3.NewCtxClient(ctx)
+ 	cli.KV, cli.Watcher = stub, stub
+ 	defer cli.Close()
+@@ -74,7 +81,7 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 		},
+ 	}
+ 	require.NoError(t, w.handleWatchErr(rpctypes.ErrLeaderChanged))
+-	require.Equal(t, 2, stub.getCalls)
++	require.Equal(t, 3, stub.getCalls)
+ 	require.True(t, rewatched)
+ 	require.EqualValues(t, 20, stub.revision)
+ 	require.Equal(t, clientv3.WatchChan(stub.events), w.rch)
+@@ -85,7 +92,28 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 	}
+ 
+ 	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrPermissionDenied), rpctypes.ErrPermissionDenied)
+-	require.Equal(t, 2, stub.getCalls, "permission denied must not retry")
++	require.Equal(t, 3, stub.getCalls, "permission denied must not retry")
+ 	_, open := <-w.eventCh
+ 	require.False(t, open)
+ }
++
++func TestSessionWatcher_DoesNotRetryRewatchCallbackDeadline(t *testing.T) {
++	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
++	defer cancel()
++	stub := &recoveringSessionEtcd{}
++	cli := clientv3.NewCtxClient(ctx)
++	cli.KV = stub
++	defer cli.Close()
++	calls := 0
++	w := &sessionWatcher{
++		s: &Session{ctx: ctx, etcdCli: cli}, ctx: ctx,
++		eventCh: make(chan *SessionEvent),
++		rewatch: func(map[string]*Session) error {
++			calls++
++			return context.DeadlineExceeded
++		},
++	}
++	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrCompacted), context.DeadlineExceeded)
++	require.NoError(t, ctx.Err())
++	require.Equal(t, 1, calls)
++}
+```
+
+**File**: `pkg/util/etcd/etcd_util.go` (modified, +6/-0)
+```diff
+@@ -41,6 +41,12 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+ 
++// IsRequestTimeout reports whether a single etcd request exceeded its deadline.
++// A caller retrying a background read must also honor its own context.
++func IsRequestTimeout(err error) bool {
++	return errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded
++}
++
+ // IsRetriableWatchErr reports whether an etcd watch error can be recovered by
+ // re-establishing the watch.
+ //
+```
+
+---
+
+### Incident Patch 3: `eba8250d` (2026-12-03)
+**Commit Message**: fix: drain QueryViews when the last QueryNode stops (#56296)
+
+issue: #56268
+
+- QueryNode shutdown: after the migration window, withdraw remaining
+QueryViews when a successful session lookup finds no other non-stopping
+QueryNode. This permits the last QueryNode to stop before a replacement
+registers. An active peer or a failed lookup keeps migration pending.
+- Resource cleanup: monitor local migration while a peer lookup is in
+flight. Once both legacy resources and QueryViews have drained, cancel
+and join the lookup. Wait for in-flight queries and segment releases
+before closing segcore.
+
+---------
+
+Signed-off-by: chyezh <[REDACTED_EMAIL]>
+
+**File**: `docs/design-docs/design_docs/qviews/query_view_handler.md` (modified, +7/-4)
+```diff
+@@ -139,10 +139,13 @@ Views locally and starts final drain; a context error is not proof of completed
+ cleanup. Later Close calls join the same shutdown. On normal migration,
+ ViewSync stays open through the last Dropped report; final drain closes its
+ streams and joins SegmentManager callbacks and shared workers. Only successful
+-Close permits the node to destroy segcore. QueryNode's legacy migration loop
+-does not wait on or count QueryViews; an empty legacy manager cannot cut short
+-the handler's deadline. A QV-only node waits for Coord withdrawal or that deadline,
+-without using the legacy no-active-peer shortcut.
++Close permits the node to destroy segcore. After `queryNode.migrateDataTimeout`,
++a node still waiting for QueryViews or legacy resources checks QueryNode sessions.
++A successful lookup with no other non-stopping QueryNode ends migration and
++triggers local withdrawal. With an active peer or a failed lookup, the node
++continues waiting for coordinated migration up to the graceful-stop deadline.
++Once the legacy resources and the QueryView handler have both drained, Stop
++cancels and joins any outstanding session lookup before tearing down the node.
+ 
+ ### 4.2 SN: ResourceManager + Catalog Interaction
+ 
+```
+
+**File**: `internal/querynodev2/qv_shutdown_test.go` (modified, +187/-12)
+```diff
+@@ -2,25 +2,33 @@ package querynodev2
+ 
+ import (
+ 	"context"
++	"fmt"
+ 	"sync"
+ 	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/bytedance/mockey"
+ 	"github.com/stretchr/testify/require"
++	clientv3 "go.etcd.io/etcd/client/v3"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus/internal/querynodev2/pipeline"
+ 	"github.com/milvus-io/milvus/internal/querynodev2/qnview"
++	"github.com/milvus-io/milvus/internal/querynodev2/segments"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/util"
++	"github.com/milvus-io/milvus/internal/views/qviews"
++	"github.com/milvus-io/milvus/internal/views/worknode/handler"
++	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+ 
+ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+-	for _, mode := range []string{"migrated", "timeout", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
++	for _, mode := range []string{"migrated", "timeout", "lookup_failure", "stalled_lookup", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
+ 		t.Run(mode, func(t *testing.T) {
+ 			mockey.PatchConvey("the node delegates lifecycle to Close and joins cleanup after cancellation", t, func() {
+ 				paramtable.Init()
+@@ -40,7 +48,24 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					wal = message.WALNameRocksmq
+ 				}
+ 				mockey.Mock(util.MustSelectWALName).Return(wal).Build()
+-				peers := mockey.Mock((*QueryNode).hasOtherActiveQueryNode).Return(mode != "no_peers" && mode != "legacy_cluster_stopping", nil).Build()
++				lookupStarted := make(chan struct{})
++				lookupResult := make(chan error, 1)
++				peers := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, ctx context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
++					switch mode {
++					case "migrated", "stalled_lookup":
++						close(lookupStarted)
++						<-ctx.Done()
++						lookupResult <- ctx.Err()
++						return nil, 0, ctx.Err()
++					case "timeout":
++						peer := &sessionutil.Session{SessionRaw: sessionutil.SessionRaw{ServerID: node.GetNodeID() + 1}}
++						return map[string]*sessionutil.Session{"peer": peer}, 0, nil
++					case "lookup_failure":
++						return nil, 0, context.DeadlineExceeded
++					default:
++						return nil, 0, nil
++					}
++				}).Build()
+ 				if mode == "legacy_cluster_stopping" {
+ 					node.pipelineManager = pipeline.NewManager(nil, nil, nil)
+ 					mockey.Mock(mockey.GetMethod(node.pipelineManager, "Num")).Return(1).Build()
+@@ -74,12 +99,11 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					t.Fatal("Close was not called")
+ 				}
+ 				if mode == "migrated" {
+-					// An empty legacy manager must neither cancel QueryView
+-					// migration nor reject queries before the handler finishes.
++					// Coord can finish migration even while the session read is blocked.
+ 					select {
+-					case err := <-closeError:
+-						t.Fatalf("migration ended before Coord withdrawal: %v", err)
+-					case <-time.After(20 * time.Millisecond):
++					case <-lookupStarted:
++					case <-time.After(5 * time.Second):
++						t.Fatal("session lookup did not start")
+ 					}
+ 					require.Equal(t, commonpb.StateCode_Healthy, node.lifetime.GetState())
+ 					close(migrated)
+@@ -93,16 +117,15 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 				switch mode {
+ 				case "migrated":
+ 					require.NoError(t, <-closeError)
+-				case "rocksmq", "legacy_cluster_stopping":
++				case "rocksmq", "no_peers", "legacy_cluster_stopping":
+ 					require.ErrorIs(t, <-closeError, context.Canceled)
+ 				default:
+ 					require.ErrorIs(t, <-closeError, context.DeadlineExceeded)
+ 				}
+-				if mode == "legacy_cluster_stopping" {
+-					require.Positive(t, peers.Times())
+-				} else {
+-					// QV-only shutdown uses Close's deadline, not the legacy peer heuristic.
++				if mode == "rocksmq" {
+ 					require.Zero(t, peers.Times())
++				} else {
++					require.Positive(t, peers.Times())
+ 				}
+ 				close(finish)
+ 				select {
+@@ -111,8 +134,160 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					t.Fatal("Stop did not complete")
+ 				}
+ 				require.True(t, nativeClosed.Load())
++				if mode == "migrated" {
++					require.ErrorIs(t, <-lookupResult, context.Canceled)
++				}
+ 				require.NoError(t, node.Stop())
+ 			})
+ 		})
+ 	}
+ }
++
++func (suite *QueryNodeSuite) TestStopCancelsLookupAfterMixedMigration() {
++	for _, order := range []string{"segment_first", "views_first"} {
++		suite.Run(order, func() {
++			t := suite.T()
++			metaRoot := fmt.Sprintf("milvus-ut/mixed-migration/%d", time.Now().UnixNano())
++			defer suite.etcd.Delete(context.Background(), metaRoot, clientv3.WithPrefix())
++			suite.node = NewQuery
+```
+
+**File**: `internal/querynodev2/server.go` (modified, +57/-26)
+```diff
+@@ -505,8 +505,8 @@ func (node *QueryNode) Start() error {
+ // non-stopping query node, including one embedded in a streaming node. While one
+ // exists the cluster is still serving, and the data can be migrated to it or to
+ // a replacement node. An error means the answer is unknown.
+-func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
+-	ctx, cancel := context.WithTimeout(node.ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
++func (node *QueryNode) hasOtherActiveQueryNode(ctx context.Context) (bool, error) {
++	ctx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
+ 	defer cancel()
+ 	sessions, _, err := node.session.GetSessions(ctx, typeutil.QueryNodeRole)
+ 	if err != nil {
+@@ -521,6 +521,25 @@ func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
+ 	return false, nil
+ }
+ 
++// waitForNoActiveQueryNode returns when a successful lookup finds no peer or
++// when local migration no longer needs the result.
++func (node *QueryNode) waitForNoActiveQueryNode(ctx context.Context) {
++	for {
++		hasOther, err := node.hasOtherActiveQueryNode(ctx)
++		if ctx.Err() != nil || (err == nil && !hasOther) {
++			return
++		}
++		if err != nil {
++			mlog.Warn(ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
++		}
++		select {
++		case <-ctx.Done():
++			return
++		case <-time.After(time.Second):
++		}
++	}
++}
++
+ // Stop mainly stop QueryNode's query service, historical loop and streaming loop.
+ func (node *QueryNode) Stop() error {
+ 	node.stopOnce.Do(func() {
+@@ -534,21 +553,22 @@ func (node *QueryNode) Stop() error {
+ 			cancelMigration()
+ 		}
+ 		handler := node.queryViewHandler.Load()
+-		queryViewClosed := make(chan struct{})
++		viewMigrationCtx, finishViews := context.WithCancel(migrationCtx)
++		var queryViews sync.WaitGroup
+ 		if handler == nil {
+-			close(queryViewClosed)
++			finishViews()
+ 		} else {
+ 			// Share the migration deadline with the legacy path. The handler owns
+ 			// preparation rejection, migration waiting, and physical resource drain.
+-			go func() {
+-				defer close(queryViewClosed)
++			queryViews.Go(func() {
++				defer finishViews()
+ 				if err := handler.Close(migrationCtx); err != nil {
+ 					mlog.Info(node.ctx, "query view graceful close interrupted, waiting for local cleanup", mlog.Err(err))
+ 					// Cancellation ends migration, not native ownership. Join the
+ 					// same cleanup before allowing segcore to be destroyed.
+ 					_ = handler.Close(context.WithoutCancel(node.ctx))
+ 				}
+-			}()
++			})
+ 		}
+ 		if err != nil {
+ 			mlog.Warn(node.ctx, "session fail to go stopping state", mlog.Err(err))
+@@ -558,10 +578,10 @@ func (node *QueryNode) Stop() error {
+ 			// Integration test is still using it, Remove it in future.
+ 			migrateTimeout := paramtable.Get().QueryNodeCfg.MigrateDataTimeout.GetAsDurationByParse()
+ 			migrateDeadline := time.Now().Add(migrateTimeout)
++			var peerCheckDone chan struct{}
+ 
+ 		outer:
+-			for (node.manager != nil && !node.manager.Segment.Empty()) ||
+-				(node.pipelineManager != nil && node.pipelineManager.Num() != 0) {
++			for {
+ 				var (
+ 					sealedSegments  = []segments.Segment{}
+ 					growingSegments = []segments.Segment{}
+@@ -574,19 +594,27 @@ func (node *QueryNode) Stop() error {
+ 				if node.pipelineManager != nil {
+ 					channelNum = node.pipelineManager.Num()
+ 				}
++				waitCtx := migrationCtx
+ 				if len(sealedSegments) == 0 && len(growingSegments) == 0 && channelNum == 0 {
++					// Only QueryViews remain. Wake as soon as the handler finishes.
++					waitCtx = viewMigrationCtx
++				}
++				if waitCtx.Err() != nil {
+ 					break outer
+ 				}
+ 
+-				// After the migrate timeout, stop waiting once every other query node is
+-				// stopping too, e.g. the whole cluster is stopping, since no node is left
+-				// to take the data. A failed lookup keeps waiting, so a transient etcd
+-				// error never skips migration.
+-				if time.Now().After(migrateDeadline) {
+-					hasOther, err := node.hasOtherActiveQueryNode()
+-					if err != nil {
+-						mlog.Warn(node.ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
+-					} else if !hasOther {
++				// Keep observing local migration even if the session read stalls.
++				if peerCheckDone == nil && time.Now().After(migrateDeadline) {
++					peerCheckDone = make(chan struct{})
++					go func() {
++						defer close(peerCheckDone)
++						node.waitForNoActiveQueryNode(migrationCtx)
++					}()
++				}
++
++				select {
++				case <-peerCheckDone:
++					if migrationCtx.Err() == nil {
+ 						mlog.Warn(node.ctx, "migrate data stopped due to no active query node available to accept data",
+ 							mlog.FieldNodeID(node.GetNodeID()),
+ 							mlog.Duration("migrateTimeout", migrateTimeout),
+@@ -598,13 +626,12 @@ func (node *QueryNode) Stop() error {
+ 							})),
+ 							mlog.Int("channelNum", channelNum),
+ 						)
+-						cancelMigration()
++					}
++					break outer
++				case <-waitCtx.Done(
+```
+
+**File**: `internal/querynodev2/server_test.go` (modified, +6/-8)
+```diff
+@@ -271,46 +271,44 @@ func (suite *QueryNodeSuite) TestHasOtherActiveQueryNode() {
+ 	}
+ 
+ 	// No other node registered — should return false.
+-	hasOther, err := node.hasOtherActiveQueryNode()
++	hasOther, err := node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.False(hasOther)
+ 
+ 	// Another active node exists — should return true.
+ 	suite.putQueryNodeSession(metaRoot, 99999, false, nil)
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.True(hasOther)
+ 
+ 	// Only stopping node exists — should return false.
+ 	suite.putQueryNodeSession(metaRoot, 99999, true, nil)
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.False(hasOther)
+ 
+ 	// An active query node embedded in a streaming node means the cluster is still serving.
+ 	suite.putQueryNodeSession(metaRoot, 99998, false, map[string]string{sessionutil.LabelStreamingNodeEmbeddedQueryNode: "1"})
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.True(hasOther)
+ 
+ 	// Context cancellation is an unknown answer, not "no active node".
+ 	canceledCtx, cancel := context.WithCancel(node.ctx)
+ 	cancel()
+-	node.ctx = canceledCtx
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(canceledCtx)
+ 	suite.Error(err)
+ 	suite.False(hasOther)
+ 
+ 	// A lookup error is returned at once; the migrate loop retries on its next tick.
+-	node.ctx = context.Background()
+ 	attempts := 0
+ 	patch := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, _ context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
+ 		attempts++
+ 		return nil, 0, errors.New("transient session lookup failure")
+ 	}).Build()
+ 	defer patch.UnPatch()
+ 
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.Error(err)
+ 	suite.False(hasOther)
+ 	suite.Equal(1, attempts)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56275** (2026-12-01): fix: [3.0] reload segment version before retrying CAS in IncreaseVersion (#55253) (@congqixia)
-- **PR #56261** (2026-12-02): enhance: remove duplicate validateLoadFieldsList (@congqixia)
-- **PR #56259** (2026-12-02): enhance: [3.0] include milvus-common via FetchContent (@yhmo)
-- **PR #56258** (2026-12-01): fix: avoid copying sparse rows when writing disk index raw data (@chasingegg)
-- **PR #56244** (2026-12-01): fix: resume recovery for a dropped legacy vchannel (@congqixia)
-- **PR #56243** (2026-12-01): test: Set the local time tick in the WAL switchover replay test (@sijie-ni-0214)
+- **PR #56338** (closed): fix: [3.0] make the segment mutex writer-preferring so index attach is not starved (@zlg-codes)
+- **PR #56331** (2026-12-03): fix: [cp3.0] reject import commit after the collection is dropped (@liliu-z)
+- **PR #56328** (2026-12-03): fix: reject import commit after the collection is dropped (@liliu-z)
+- **PR #56324** (2026-12-03): fix: [GoSDK] Preserve dial options when setting authority (@congqixia)
+- **PR #56301** (2026-12-02): enhance: [3.0] remove duplicate validateLoadFieldsList (#56261) (@congqixia)
+- **PR #56296** (2026-12-03): fix: drain QueryViews when the last QueryNode stops (@chyezh)
 
 ---
 
@@ -3083,79 +2457,53 @@ following explicit constraints:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retry etcd availability failures during component startup
+## X. reject import commit after the collection is dropped
 
 **RULE**:
-When implementing operations in `cmd/roles/roles.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/datacoord/ddl_callbacks_import_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8193ba35`: retry etcd availability failures during component startup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbf00014`: reject import commit after the collection is dropped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/roles/roles.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/ddl_callbacks_import_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func runComponent[T component](ctx context.Context, shutdown <-chan struct{},
-	// A creator may still be waiting for etcd. Let the readiness wait cancel
-	// incomplete startup even if the synchronous preparation has not returned.
-	select {
-	case <-sign:
-	case <-shutdown:
-	}
-	return runComponent(ctx, mr.closed, localMsg, components.NewProxy, metrics.RegisterProxy)
-	return runComponent(ctx, mr.closed, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
-	return runComponent(ctx, mr.closed, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
-	return runComponent(ctx, mr.closed, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
-	return runComponent(ctx, mr.closed, localMsg, components.NewDataNode, metrics.RegisterDataNode)
-	return runComponent(ctx, mr.closed, localMsg, components.NewCDC, metrics.RegisterCDC)
-			if len(futures) > 0 && lo.EveryBy(futures, (*conc.Future[component]).Done) {
-				// All roles finished before we observed shutdown. Collect their
-				// results with the component context intact for ordered Stop.
-				selectCases[0].Chan = reflect.Value{}
-				continue
-			}
-		role := roles[index-1]
-		component, err := futures[index-1].Await()
-	
+	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
+	"github.com/milvus-io/milvus/pkg/v3/util/lock"
+	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
+func droppingCollection(id int64) *meta.CollectionInfo {
+	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
+}
+
+// DropCollection releases the collection lock only after marking the
+// collection Dropping. A commit that acquires the lock afterwards goes on only
+// if it may already be durable (commit fence, Committing, Completed); any
+// other job is rejected without broadcasting.
+func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
+	previous := streaming.WAL()
+	streaming.SetupNoopWALForTest()
+	defer streaming.SetWALForTest(previous)
+	for _, enabled := range []string{"false", "true"} {
+		for _, tc := range []struct {
+			name         string
+			droppedFirst bool // the collection is Dropping before the commit starts
+			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
+			fence        bool
+			// stateOnLock, if set, is the job state another actor writes
+			// while the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func runComponent[T component](ctx context.Context,
-	<-sign
-	return runComponent(ctx, localMsg, components.NewProxy, metrics.RegisterProxy)
-	return runComponent(ctx, localMsg, components.NewMixCoord, metrics.RegisterMixCoord)
-	return runComponent(ctx, localMsg, components.NewQueryNode, metrics.RegisterQueryNode)
-	return runComponent(ctx, localMsg, components.NewStreamingNode, metrics.RegisterStreamingNode)
-	return runComponent(ctx, localMsg, components.NewDataNode, metrics.RegisterDataNode)
-	return runComponent(ctx, localMsg, components.NewCDC, metrics.RegisterCDC)
-	readyCount := 0
-		} else {
-			role := roles[index-1]
-			component, err := futures[index-1].Await()
-			readyCount++
-			if err != nil {
-				mlog.Warn(context.TODO(), "component is not ready before closing", mlog.String("role", role), mlog.Err(err))
-				cancel()
-				return nil, err
-			} else {
-				componentMap[role] = &stopOnceComponent{component: component}
-				mlog.Info(context.TODO(), "component is ready", mlog.String("role", role))
-			}
-		selectCases[index] = reflect.SelectCase{
-			Dir:  reflect.SelectRecv,
-			Chan: reflect.ValueOf(nil),
-		if readyCount == len(componentFutureMap) {
-			break
-	return componentMap, nil
-fu
+	server := &Server{importMeta: imports}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8193ba35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbf00014` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:33:14.658Z",
+  "last_updated": "2026-12-03T03:44:25.279Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29440,
+  "total_items": 29445,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d137e3ae52d91b76f04bc259e38a56e9f90369ad01710585a880a2cc61d1bd8",
+      "content_hash": "da6023e1004180f6bf50f48d67cd6e991ab2836e19adad4a2184daf1357fd13f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T01:05:51.648Z"
+      "persisted_at": "2026-12-03T03:44:24.975Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "83ae7e82ab82f8786d1ff4b9dab99faaaa9e51e0345de426fc2624c994815e8b",
+      "content_hash": "497d7c1968a41de098cfaa94013cd78d4b09d9a7085fb0c4480d6d4e2103cd9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T01:05:51.951Z"
+      "persisted_at": "2026-12-03T03:44:25.279Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -114177,10 +114177,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-milvus-io-milvus-technical-construction-intelligence-milvus-io-milvus-core-invar.md",
       "title": "Technical Construction Intelligence: milvus-io/milvus Core Invariants",
       "repository": "milvus-io/milvus",
-      "source_version": "c75c899c",
-      "content_hash": "f4531e6dbdec291c312bc732bd81257d3ebdf12d87348a82ffb36ef22fa09b03",
+      "source_version": "d936ee9f",
+      "content_hash": "d9626201cbb51e4387517034f876c019f80997afaedd1638d91f23394ddf2c08",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T11:32:24.984Z"
+      "persisted_at": "2026-12-03T03:44:16.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus",
@@ -114189,10 +114189,10 @@
       "relative_path": "08_VERIFICATION/milvus-io-milvus-verification-protocol-empirical-defect-shield-for-milvus-io-mil.md",
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io/milvus",
       "repository": "milvus-io/milvus",
-      "source_version": "fa4b3a57",
-      "content_hash": "300ab712e839b68bfa3ba4f5d513dc95e9bfa6a244b4843cc03b9fbd3a82453e",
+      "source_version": "d936ee9f",
+      "content_hash": "ceb9e240a5102a85c8922cfcdf4b2dd3fa49276b1efbc3de254d34984fcad3f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:44:54.688Z"
+      "persisted_at": "2026-12-03T03:44:17.152Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-efficient-large-model-open-h3-regenerate-2k-l",
@@ -114214,9 +114214,9 @@
       "title": "Technical Construction Intelligence: milvus-io-milvus-learnings Core Invariants",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b01473cedf494e226b122c69cdd05d2a2f1f32925d74e0b6d0744a4f991570c",
+      "content_hash": "5c37bb7defe55955335759725e4fc805269ff45fed2b07d8817824cc7509a7ed",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:30:39.971Z"
+      "persisted_at": "2026-12-03T03:44:23.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-milvus-io-milvus-learnings",
@@ -114226,9 +114226,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for milvus-io-milvus-learnings",
       "repository": "milvus-io-milvus-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7e65535fb47dc5a5615d93854d86bc53c1b0f91a048f1ccd7ad835859b63539",
+      "content_hash": "2e2c2c049043ca4d5577312e9b2728717dbad447a01cd4ae293ac2466b3fc736",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:44:59.890Z"
+      "persisted_at": "2026-12-03T03:44:23.460Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-akatz-ai-minimax-h3-character-swap-lora-core-inv",
@@ -224587,8 +224587,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "79007955",
-      "content_hash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
+      "source_version": "11f11c0e",
+      "content_hash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -224641,6 +224641,11 @@
           "number": 11735,
           "title": "guidance on resetting the admin password with an external database",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11904,
+          "title": "Update field descriptions to be more accurate and consistently written",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224648,7 +224653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:17:06.757Z",
+      "verified_at": "2026-12-03T03:44:07.633Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224690,10 +224695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "79007955",
-      "content_hash": "3ca9bc285faa2816a1415cf63d4d1410537b17c46db35ef5abce328197e928a1",
+      "source_version": "11f11c0e",
+      "content_hash": "689ac18adb44d39abaee07af9a9ade0e9584289888471a2220c7d1c3019ba3e0",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T08:17:07.766Z"
+      "persisted_at": "2026-12-03T03:44:08.762Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -224702,10 +224707,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "79007955",
-      "content_hash": "b56827852845f1634490dea2d715fa80a7dcaf8dd61ea7139a33d99621858655",
+      "source_version": "11f11c0e",
+      "content_hash": "9a8eee8a3c5c615da42c00d8430c66f9d3ea69d466fcfaf219b166f319c26250",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:17:08.295Z"
+      "persisted_at": "2026-12-03T03:44:09.335Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -224857,9 +224862,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f4f105945b03ed5b85bdbf9e01ce09e305bb1a7499b8513c93901c8060fa9e1",
+      "content_hash": "fbca3e8fb00e38853b099c430cc674578ee59fca68db94d37916c69edb812408",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T08:17:50.393Z"
+      "persisted_at": "2026-12-03T03:44:21.406Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -224869,9 +224874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "988ec8c60b7cace7694c90b0ad462de2209017cef4a9afc632f5fed55009a015",
+      "content_hash": "ff9580aee79ba8a8e715513ac07ff6233e9017aa7d608f97e1b7bb90720bc2cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:17:50.980Z"
+      "persisted_at": "2026-12-03T03:44:21.987Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -247990,8 +247995,8 @@
       "slug": "milvus-io-milvus",
       "platform": "github",
       "source_url": "https://github.com/milvus-io/milvus",
-      "source_version": "fa4b3a57",
-      "content_hash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
+      "source_version": "d936ee9f",
+      "content_hash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
       "dossier_path": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/milvus-io-milvus-learnings.md",
       "promoted_rules": [
@@ -248089,6 +248094,11 @@
           "number": 11724,
           "title": "retry etcd availability failures during component startup",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11905,
+          "title": "reject import commit after the collection is dropped",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248096,7 +248106,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:44:53.699Z",
+      "verified_at": "2026-12-03T03:44:15.756Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -372311,10 +372321,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "79007955",
-      "content_hash": "8703b07ea3bd456c7586944b4c45b11257635f9f166df9443fe7871a8d9982b6",
+      "source_version": "11f11c0e",
+      "content_hash": "05b4f305deb9458e9b25d7f873b7bc3854ff3619fb0be739ad59f5380a348b9e",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T08:17:08.042Z"
+      "persisted_at": "2026-12-03T03:44:09.062Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -372362,9 +372372,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "dca083bced469d3f24e4677b9acd1090b674163f1e55951b6a131ce46aa52b20",
+      "content_hash": "25d1cc4f16c1ef49ff69d64c16759e09cb163a9c7fd0c0b82abf9d1f5c03a30e",
       "domain_letter": "L",
-      "persisted_at": "2026-12-02T08:17:50.706Z"
+      "persisted_at": "2026-12-03T03:44:21.712Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -394905,13 +394915,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SOU7-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLDV-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "71d0f88da07e7e93aae62859fb87c8d9cd7cff0f711888791db0f2f4f9c35842",
+      "content_hash": "c0347747e314a2f438e4905e032a35be388c816f8fe9d655c521c96dc6540e95",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T01:05:51.296Z"
+      "persisted_at": "2026-12-03T03:44:24.644Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",
@@ -407079,6 +407089,70 @@
       "content_hash": "5d8edc97c1ea72b08de7245a9823579a18a9b4c35e56f2834062e64fb4241063",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T03:33:14.099Z"
+    },
+    "rule-11904": {
+      "learning_id": "rule-11904",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11904,
+      "title": "Update field descriptions to be more accurate and consistently written",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "11f11c0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:44:07.633Z"
+    },
+    "candidate_directive-update-field-descriptions-to-be-more-accurate-and-consistently-written": {
+      "item_id": "candidate_directive-update-field-descriptions-to-be-more-accurate-and-consistently-written",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G8UP-update-field-descriptions-to-be-more-accurate-and-consistently-written.md",
+      "title": "Update field descriptions to be more accurate and consistently written",
+      "repository": "loft-sh/vcluster",
+      "source_version": "11f11c0e",
+      "content_hash": "e9d16b1378cd687f48f73dca7b808938d4e2aed42ec31709e8494ac4167e7104",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T03:44:08.402Z"
+    },
+    "rule-11905": {
+      "learning_id": "rule-11905",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11905,
+      "title": "reject import commit after the collection is dropped",
+      "source_url": "https://github.com/milvus-io/milvus",
+      "source_version": "d936ee9f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:44:15.756Z"
+    },
+    "candidate_directive-reject-import-commit-after-the-collection-is-dropped": {
+      "item_id": "candidate_directive-reject-import-commit-after-the-collection-is-dropped",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJZD-reject-import-commit-after-the-collection-is-dropped.md",
+      "title": "reject import commit after the collection is dropped",
+      "repository": "milvus-io-milvus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc340ff95bc6ec8ba2c5d7fd5c894ac4f1fd4bee272c33f6390930705b951403",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:44:22.833Z"
+    },
+    "candidate_directive-config-update-field-descriptions-to-be-more-accurate-and-consistently-written": {
+      "item_id": "candidate_directive-config-update-field-descriptions-to-be-more-accurate-and-consistently-written",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GIMV-config-update-field-descriptions-to-be-more-accurate-and-consistently-written.md",
+      "title": "config): Update field descriptions to be more accurate and consistently written",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "401457b991e0e087f77aa0966302199197cbd431cb99e5e6fc24dd6d5716070d",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-03T03:44:21.081Z"
     }
   },
   "ai-builder-brain": {

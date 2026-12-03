@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T03:33:03.901Z",
+  "last_updated": "2026-12-03T03:44:16.135Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10071,14 +10071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-milvus-io-milvus",
-      "content_hash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
-      "verified_at": "2026-12-02T06:44:53.988Z",
+      "content_hash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
+      "verified_at": "2026-12-03T03:44:16.134Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:44:53.988Z"
+      "last_updated": "2026-12-03T03:44:16.134Z"
     },
     "ynqa/jnv": {
       "repository": "ynqa/jnv",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
-      "verified_at": "2026-12-02T08:17:07.103Z",
+      "content_hash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
+      "verified_at": "2026-12-03T03:44:08.016Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:17:07.103Z"
+      "last_updated": "2026-12-03T03:44:08.016Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",

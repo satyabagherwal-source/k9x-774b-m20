@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T01:30:39.509Z",
+  "timestamp": "2026-12-03T03:44:22.643Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-milvus-io-milvus-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [milvus-io-milvus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T01:30:39.509Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:44:22.643Z`  
 > **Learning ID**: `LEARN-EVO-milvus-io-milvus-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from milvus-io-milvus-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source**: github ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
-> **Source Version**: `ed710e10`  
+> **Source Version**: `d936ee9f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T01:30:28.788Z  
+> **Timestamp**: 2026-12-03T03:44:14.372Z  
 > **Learning ID**: `learn-github-milvus-io-milvus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:30:28.780Z  
+> **Harvest Timestamp**: 2026-12-03T03:44:14.365Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46755 stars
+- **Stars / Engagement**: 46792 stars
 
 ---
 
@@ -1575,11 +1575,11 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56152** (2026-11-28): **fix: Make REST v2 Query and Search default limits configurable**
-  *Symptoms*: Fixes #56151  ## Changes  - Pass omitted REST v2 Query and Search limits through to the shared backend by default. Search, HybridSearch, and the `advanced_search` alias use the same search default. - Add refreshable integer settings `proxy.http.queryDefaultLimit` and `proxy.http.searchDefaultLimit`. Both default to `-1` to leave the limit unset. A positive value supplies the default for requests that omit `limit`. Set either setting to `100` to restore the historical behavior for that operation. - Preserve explicit limits and the existing result-window checks. In a hybrid sub-search, an omitted topK follows the backend's rank limit and offset rule.  ## Compatibility  With the new defaults, `ORDER BY` and ordinary unfiltered Query requests need a limit. Ordinary Search needs a topK and HybridSearch needs a rank limit. Clients can send an explicit `limit` or configure the corresponding server default.  ## Tests  - Focused HTTPServer tests passed for default and configured limits, explicit values, the hybrid aliases, batching, and Query grouping and sorting. The generated YAML consistency test passed. - Updated the REST E2E cases. Ruff checks and targeted pytest collection passed. Server-backed E2E is pending in CI. 
+- **Issue #56338** (2026-12-03): **fix: [3.0] make the segment mutex writer-preferring so index attach is not starved**
+  *Symptoms*: ## What this fixes  On the 3.0 branch, `SegmentInternalInterface::mutex_` is a `std::shared_mutex`. On glibc that implementation prefers readers: `Search`/`Retrieve` hold `std::shared_lock` for their whole call, and a writer such as `ChunkedSegmentSealedImpl::LoadScalarIndex` (attaching a scalar index to a serving sealed segment) can wait minutes behind continuously arriving searches. The QueryCoord `Reopen` task then fails with `DeadlineExceeded`, and by the time the lock arrives the segcore future has been canceled, so the index is not attached and the segment keeps serving searches without it. issue: #56336  ## Change  - `SegmentInterface.h`: `mutable std::shared_mutex mutex_;` → `mutable folly::SharedMutex mutex_;` - folly is already a required dependency (`find_package(folly REQUIRED)`), and `folly::SharedMutex` (whose default alias is write-prioritizing, see `folly/SharedMutex.h`) is a drop-in here:   - every lock on `mutex_` in the segcore/search paths goes through `std::shared_lock`/`std::unique_lock` with class-template argument deduction (verified by grepping all lock sites on the segment mutex across `SegmentInterface.*` and `ChunkedSegmentSealedImpl.cpp`);   - nothing waits on this mutex via a condition variable, and `native_handle()` is not used;   - other classes that declare their own `mutex_` (`ConcurrentVector`, `DeletedRecord`, `InsertRecord`, ...) are untouched — their explicitly-typed locks target their own members. - With a waiting writer, new readers que
 
-- **Issue #56151** (2026-11-28): **[Bug]: REST v2 Query injects a 100-row limit when limit is omitted**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Environment  Milvus `master` at `b1583dc4`. REST v2 and unary gRPC Query.  ### Current Behavior  `POST /v2/vectordb/entities/query` supplies `limit=100` when the request omits `limit`. Unary gRPC Query passes the omission to the shared Query implementation. As a result, the entry point can change the result size and determine whether the backend requires an explicit limit.  ### Expected Behavior  When a REST v2 Query request omits `limit`, pass that omission through to the shared Query implementation by default. Use `proxy.http.queryDefaultLimit` to configure the default. The default value of `-1` leaves the limit unset. Setting it to `100` restores the historical behavior. Explicit positive limits continue to use the shared Query result-window validation.  ### Steps To Reproduce  1. Use a loaded collection with more than 100 entities that match a scalar filter. 2. Run a REST v2 Query with that filter and omit `limit`. The REST entry point caps the results at 100. 3. Send the equivalent raw gRPC Query request without a `limit` query parameter. The shared Query path receives no explicit row limit.  ### Anything else?  Milvus has an [L0 regression test](https://github.com/milvus-io/milvus/blob/b1583dc48279a213a2593570dc8e2b56c8dd2a24/tests/restful_client_v2/testcases/test_query_order_by.py#L270-L288) for the historical REST default. Under the proposed default, `ORDER BY` and ordinary unfilt
+- **Issue #56331** (2026-12-03): **fix: [cp3.0] reject import commit after the collection is dropped**
+  *Symptoms*: issue: #56327 pr: #56328  The master fix (#56328) is not merged yet. This is a separate implementation for 3.0, not a cherry-pick: 3.0 has no commit fence (`CommitBroadcastStarted`), no `prepareImportPublication`, and DataCoord meta does not carry the collection state.  ### Problem  A 2PC import job waits in `Uncommitted`. If its collection is dropped and the job is then committed (by the `CommitImport` RPC, or by the import checker for `auto_commit` jobs), DataCoord broadcasts the commit and the job ends `Completed`, although no collection can expose the data. The import checker fails jobs of dropped collections only in its low-frequency pass (`CheckCollection`, `dataCoord.import.checkIntervalLow`, 120 s by default). On 3.0 the commit path looks the collection up with `DescribeCollectionInternal`, which also returns a collection that is being dropped.  ### Fix  After `broadcastCommitImportMessage` takes the collection lock, it calls `Broker.HasCollection`, the same check the import checker's `CheckCollection` uses (v2 and v3 checkers). A DropCollection issued on this cluster takes the same collection-name lock and releases it only after its ack callback has marked the collection Dropping in RootCoord meta (`MarkAckCallbackDone` releases the resource-key guards; recovered local broadcast tasks re-acquire them), so a drop that finished before the commit took the lock is visible here.  If the collection is gone, the commit goes on only if the job is already `Committing` or `Com
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1596,862 +1596,851 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `25354650` (2026-11-30)
-**Commit Message**: fix: fallback to healthy resource group when primary streaming nodes are unreachable (#55834)
+### Incident Patch 1: `fbf00014` (2026-12-03)
+**Commit Message**: fix: reject import commit after the collection is dropped (#56328)
 
-issue: #55678
+issue: #56327
 
-### What problem does this PR solve?
+### Problem
 
-When `streaming.primaryResourceGroup` is configured (e.g., `rg1`) and
-its StreamingNode container is killed without immediately removing its
-etcd session, `ManagerClient.CollectAllStatus` previously selected `rg1`
-solely from `state.Sessions()` before probing health:
-1. Because `StreamingNodeManagerService` uses `waitForReady: true` and
-`CollectStatus` ran with no per-probe timeout (inheriting the balancer
-loop's unbounded context), probing an unreachable primary node blocked
-the WAL balancer loop instead of failing over.
-2. When a restarted container bound the same pod IP before its new
-session arrived in discovery, `CollectStatus` failed with
-`ErrNodeNotMatch` (`STREAMING_CODE_IGNORED_OPERATION`) and skipped the
-primary node, returning an empty status map without falling back to
-healthy `rg2` nodes — causing `vchannelfair.Balance` to fail with `no
-available streaming node`.
+A 2PC import job waits in `Uncommitted`. If its collection is dropped
+and the job is then committed (by the `CommitImport` RPC, or by the
+import checker for `auto_commit` jobs), DataCoord broadcasts the commit
+and the job ends `Completed`, although no collection can expose the
+data. The import checker fails jobs of dropped collections only in its
+low-frequency pass (`dataCoord.import.checkIntervalLow`, 120 s by
+default). The commit path checks that the collection exists, but not
+that it is being dropped.
 
-### What is changed and how does it work?
+### Fix
 
-1. **Bounded probes
-(`internal/streamingnode/client/manager/manager_client.go`,
-`manager_client_impl.go`)**:
-- Preserve
+`broadcastCommitImportMessage` re-reads the collection after it takes
+the collection lock. A DropCollection issued on this cluster holds the
+same collection-name lock until its ack callback marks the collection
+Dropping, so a drop that finished before the lock was taken is visible
+here. `CreateSnapshot` uses the same check.
 
-**File**: `internal/streamingcoord/server/balancer/balancer_impl.go` (modified, +1/-1)
+If the collection is no longer Created, the commit goes on only if it
+may already be durable: the job carries the commit fence
+(`CommitBroadcastStarted`), or it is in `UnfailableJobStates`
+(`Committing`, `Completed`), the same rule that keeps such jobs from
+
+**File**: `internal/datacoord/ddl_callbacks_import_test.go` (modified, +137/-1)
 ```diff
-@@ -613,7 +613,7 @@ func (b *balancerImpl) fetchStreamingNodeStatus(ctx context.Context, rgName stri
- 	// clean up the freeze node that has been removed from session.
- 	// Use the full session view (all resource groups) instead of nodeStatus:
- 	// nodeStatus only contains nodes of the primary/fallback resource group
--	// (see filterStreamingNodeStatusByResourceGroupHint), so a frozen node in
-+	// (see CollectAllStatus), so a frozen node in
- 	// another resource group would otherwise be wrongly unfrozen.
- 	// Run before marking frozen nodes below so the marking uses the
- 	// post-cleanup freeze set. Non-fatal: a transient failure to get the
-```
-
-**File**: `internal/streamingcoord/server/balancer/balancer_test.go` (modified, +205/-0)
-```diff
-@@ -1118,3 +1118,208 @@ func TestBalancer_NoGracePeriodWhenDisabled(t *testing.T) {
- 	// Grace 0 disables the wait, the helper fails at its 10s assign timeout if the balancer keeps waiting.
- 	reassignFromLostNode(t, types.ErrNotAlive, "0")
- }
-+
-+func TestBalancer_FailoverToBackupRGWithStalePrimarySession(t *testing.T) {
-+	paramtable.Init()
-+	oldPrimaryRG := paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue("rg1")
-+	oldExpectedNum := paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue("0")
-+	oldGrace := paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue("0")
-+	defer paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue(oldPrimaryRG)
-+	defer paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue(oldExpectedNum)
-+	defer paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue(oldGrace)
-+
-+	etcdClient, _ := kvfactory.GetEtcdAndPath()
-+	channel.ResetStaticPChannelStatsManager()
-+	channel.RecoverPChannelStatsManager([]string{})
-+
-+	assignedToRG2 := make(chan struct{})
-+	var assignOnce sync.Once
-+	var removedIDs []int64
-+	var mu sync.Mutex
-+
-+	streamingNodeManager := mock_manager.NewMockManagerClient(t)
-+	streamingNodeManager.EXPECT().WatchNodeChanged(mock.Anything).Return(make(chan struct{}), nil)
-+	// Stale primary node 7 is still in etcd sessions alongside healthy backup node 6.
-+	streamingNodeManager.EXPECT().GetAllStreamingNodes(mock.Anything).Return(map[int64]*types.StreamingNodeInfoWithResourceGroup{
-+		7: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 7, Address: "localhost:7"}, ResourceGroup: "rg1"},
-+		6: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 6, Address: "localhost:6"}, ResourceGroup: "rg2"},
-+	}, nil).Maybe()
-+	// CollectAllStatus falls back to RG2 (node 6) when RG1 (node 7) is unreachable/unhealthy.
-+	streamingNodeManager.EXPECT().CollectAllStatus(mock.Anything, "rg1").Return(map[int64]*types.StreamingNodeStatus{
-+		6: {StreamingNodeInfo: types.StreamingNodeInfo{ServerID: 6, Address: "localhost:6"}},
-+	}, nil)
-+	streamingNodeManager.EXPECT().Remove(mock.Anything, mock.Anything).RunAndReturn(
-+		func(_ context.Context, assignment types.PChannelInfoAssigned) error {
-+			mu.Lock()
-+			removedIDs = append(removedIDs, assignment.Node.ServerID)
-+			mu.Unlock()
-+			return nil
-+		})
-+	streamingNodeManager.EXPECT().Assign(mock.Anything, mock.Anything).RunAndReturn(
-+		func(_ context.Context, assignment types.PChannelInfoAssigned) error {
-+			assert.Equal(t, int64(6), assignment.Node.ServerID)
-+			assignOnce.Do(func() { close(assignedToRG2) })
-+			return nil
-+		})
-+
-+	catalog := mock_metastore.NewMockStreamingCoordCataLog(t)
-+	s := sessionutil.NewMockSession(t)
-+	s.EXPECT().GetRegisteredRevision().Return(int64(1)).Maybe()
-+	resource.InitForTest(
-+		resource.OptETCD(etcdClient),
-+		resource.OptStreamingCatalog(catalog),
-+		resource.OptStreamingManagerClient(streamingNodeManager),
-+		resource.OptSession(s),
-+	)
-+	catalog.EXPECT().GetCChannel(mock.Anything).Return(nil, nil).Maybe()
-+	catalog.EXPECT().SaveCChannel(mock.Anything, mock.Anything).Return(nil).Maybe()
-+	catalog.EXPECT().GetVersion(mock.Anything).Return(&streamingpb.StreamingVersion{Version: channel.StreamingVersion260}, nil).Maybe()
-+	catalog.EXPECT().ListPChannel(mock.Anything).Return([]*streamingpb.PChannelMeta{
-+		{
-+			Channel: &streamingpb.PChannelInfo{
-+				Name:       "test-channel-1",
-+				Term:       4,
-+				AccessMode: streamingpb.PChannelAccessMode_PCHANNEL_ACCESS_READWRITE,
-+			},
-+			State: streamingpb.PChannelMetaState_PCHANNEL_META_STATE_ASSIGNED,
-+			Node:  &streamingpb.StreamingNodeInfo{ServerId: 7},
-+		},
-+	}, nil)
-+	catalog.EXPECT().SavePChannels(mock.Anything, mock.Anything).Return(nil).Maybe()
-+	catalog.EXPECT().GetReplicateConfiguration(mock.Anything).Return(nil, nil).Maybe()
-+
-+	ctx := context.Background()
-+	b, err := balancer.RecoverBalancer(ctx, newStaticChannelProvider("test-channel-1"))
-+	require.NoError(t, err)
-+	defer b.Close()
-+
-+	require.NoError(t, b.Trigger(ctx))
-+	select {
-+	case <-assignedToRG2:
-+	case <-time.After(10 * time.Second):
-+		t.Fatal("channel did not fail over to backup RG node 6")
-+	}
-+
-+	mu.Lock()
-+	defer mu.Unlock()
-+	assert.Contains(t, removedIDs, int64(7))
-+}
-+
-+func TestBalancer_FailoverWaitsForRemoveDeadlineExceededBeforeAssign(t *testing.T) {
-+	paramtable.Init()
-+	oldPrimaryRG := paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue("rg1")
-+	oldExpectedNum := paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue("0")
-+	oldGrace := paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue("0")
-+	defer paramtable.Get().StreamingCfg.PrimaryResourceGroup.SwapTempValue(oldPrimaryRG)
-+	defer paramtable.Get().StreamingCfg.WALBalancerExpectedInitialStreamingNodeNum.SwapTempValue(oldExpectedNum)
-+	defer paramtable.Get().StreamingCfg.WALBalancerNodeLostGracePeriod.SwapTempValue(oldGrace)
-+
-+	etcdC
-```
-
-**File**: `internal/streamingnode/client/manager/manager_client.go` (modified, +6/-5)
-```diff
-@@ -37,7 +37,7 @@ type ManagerClient interface {
- 	GetAllStreamingNodes(ctx context.Context) (map[int64]*types.StreamingNodeInfoWithResourceGroup, error)
- 
- 	// CollectAllStatus collects status of selected streamingnode, such as load balance attributes.
--	// The resourceGroupHint is preferred when it has discovered nodes; otherwise another resource group is selected before RPC.
-+	// The resourceGroupHint is preferred when it has reachable healthy nodes; otherwise another discovered resource group is tried.
- 	CollectAllStatus(ctx context.Context, resourceGroupHint string) (map[int64]*types.StreamingNodeStatus, error)
- 
- 	// Assign a wal instance for the channel on streaming node of given server id.
-@@ -68,10 +68,11 @@ func NewManagerClient(etcdCli *clientv3.Client) ManagerClient {
- 		)
- 	})
- 	return &managerClientImpl{
--		lifetime: typeutil.NewLifetime(),
--		stopped:  make(chan struct{}),
--		rb:       rb,
--		service:  lazygrpc.WithServiceCreator(conn, streamingpb.NewStreamingNodeManagerServiceClient),
-+		lifetime:     typeutil.NewLifetime(),
-+		stopped:      make(chan struct{}),
-+		rb:           rb,
-+		service:      lazygrpc.WithServiceCreator(conn, streamingpb.NewStreamingNodeManagerServiceClient),
-+		probeTimeout: defaultCollectStatusProbeTimeout,
- 	}
- }
- 
-```
-
-**File**: `internal/streamingnode/client/manager/manager_client_impl.go` (modified, +176/-44)
-```diff
-@@ -3,9 +3,11 @@ package manager
- import (
- 	"context"
- 	"sync"
-+	"time"
- 
- 	"golang.org/x/sync/errgroup"
- 
-+	"github.com/milvus-io/milvus/internal/util/sessionutil"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/balancer/picker"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/contextutil"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/discoverer"
-@@ -21,13 +23,23 @@ import (
- 
- var _ ManagerClient = (*managerClientImpl)(nil)
- 
-+const defaultCollectStatusProbeTimeout = 2 * time.Second
-+
- // managerClientImpl implements ManagerClient.
- type managerClientImpl struct {
- 	lifetime *typeutil.Lifetime
- 	stopped  chan struct{}
- 
--	rb      resolver.Builder
--	service lazygrpc.Service[streamingpb.StreamingNodeManagerServiceClient]
-+	rb           resolver.Builder
-+	service      lazygrpc.Service[streamingpb.StreamingNodeManagerServiceClient]
-+	probeTimeout time.Duration
-+}
-+
-+func (c *managerClientImpl) getProbeTimeout() time.Duration {
-+	if c.probeTimeout > 0 {
-+		return c.probeTimeout
-+	}
-+	return defaultCollectStatusProbeTimeout
- }
- 
- func (c *managerClientImpl) WatchNodeChanged(ctx context.Context) (<-chan struct{}, error) {
-@@ -83,8 +95,9 @@ func (c *managerClientImpl) GetAllStreamingNodes(ctx context.Context) (map[int64
- }
- 
- // CollectAllStatus collects status in underlying streamingnodes.
--// If resourceGroupHint has discovered nodes, only nodes in that resource group are collected.
--// Otherwise, it falls back to another discovered resource group.
-+// If resourceGroupHint has discovered nodes, it probes that resource group first.
-+// If the selected resource group yields no healthy nodes (e.g., unreachable or stale registrations),
-+// it falls back across remaining discovered resource groups.
- func (c *managerClientImpl) CollectAllStatus(ctx context.Context, resourceGroupHint string) (map[int64]*types.StreamingNodeStatus, error) {
- 	if !c.lifetime.Add(typeutil.LifetimeStateWorking) {
- 		return nil, status.NewOnShutdownError("manager client is closing")
-@@ -99,56 +112,176 @@ func (c *managerClientImpl) CollectAllStatus(ctx context.Context, resourceGroupH
- 	if len(state.State.Addresses) == 0 {
- 		return make(map[int64]*types.StreamingNodeStatus), nil
- 	}
--	resourceGroupHint = filterStreamingNodeStatusByResourceGroupHint(state, resourceGroupHint)
- 
--	// Collect status from the selected resource group only. The hint fallback
--	// is decided from service discovery before RPC to avoid broadcasting to
--	// resource groups that will not be used for WAL balance.
--	result, err := c.getAllStreamingNodeStatus(ctx, state, resourceGroupHint)
-+	effectiveHint := effectiveResourceGroupHintForCollectAllStatus(state, resourceGroupHint)
-+	if effectiveHint == "" {
-+		result, _, err := c.probeAndAnnotateResourceGroup(ctx, state, "")
-+		return result, err
-+	}
-+
-+	remainingStatsByRG := groupStreamingNodeSessionStatsByResourceGroup(state)
-+	var fallbackResult map[int64]*types.StreamingNodeStatus
-+	reprobedNewPrimary := false
-+	for len(remainingStatsByRG) > 0 {
-+		if err := ctx.Err(); err != nil {
-+			return nil, err
-+		}
-+		targetRG, ok := selectResourceGroupForProbe(remainingStatsByRG, effectiveHint)
-+		if !ok {
-+			break
-+		}
-+		delete(remainingStatsByRG, targetRG)
-+
-+		result, latestState, err := c.probeAndAnnotateResourceGroup(ctx, state, targetRG)
-+		if err != nil {
-+			return nil, err
-+		}
-+		if len(fallbackResult) == 0 {
-+			fallbackResult = result
-+		}
-+		if hasHealthyStreamingNode(result) {
-+			if targetRG != effectiveHint && !reprobedNewPrimary && hasNewHealthySessionInResourceGroup(state, latestState, effectiveHint) {
-+				reprobedNewPrimary = true
-+				primaryResult, primaryLatestState, err := c.probeAndAnnotateResourceGroup(ctx, latestState, effectiveHint)
-+				if err != nil {
-+					return nil, err
-+				}
-+				if hasHealthyStreamingNode(primaryResult) {
-+					return primaryResult, nil
-+				}
-+				if len(primaryResult) == 0 {
-+					result, primaryLatestState, err = c.annotateLatestSessionState(ctx, latestState, result)
-+					if err != nil {
-+						return nil, err
-+					}
-+				} else {
-+					result = applyLatestSessionState(latestState, primaryLatestState, result)
-+				}
-+				if hasHealthyStreamingNode(result) {
-+					return result, nil
-+				}
-+				fallbackResult = result
-+				state = primaryLatestState
-+				continue
-+			}
-+			return result, nil
-+		}
-+		mlog.Warn(ctx, "no healthy streaming node in resource group, trying fallback",
-+			mlog.String("resourceGroup", targetRG),
-+			mlog.Int("probedCount", len(result)))
-+	}
-+	if fallbackResult != nil {
-+		return fallbackResult, nil
-+	}
-+	return make(map[int64]*types.StreamingNodeStatus), nil
-+}
-+
-+func (c *managerClientImpl) probeAndAnnotateResourceGroup(
-+	ctx context.Context,
-+	state discoverer.VersionedState,
-+	resourceGroup string,
-+) (map[int64]*types.StreamingNodeStatus, discoverer.VersionedState, error) {
-+	result, err := c.getAllStreamingNodeStatus(ctx, state, resourceGroup)
- 	if err != nil {
--		return nil, err
-+
-```
-
-**File**: `internal/streamingnode/client/manager/manager_test.go` (modified, +427/-0)
-```diff
-@@ -3,13 +3,16 @@ package manager
- import (
- 	"context"
- 	"fmt"
-+	"net"
- 	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- 
- 	"github.com/cockroachdb/errors"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/resolver"
- 
-@@ -21,10 +24,14 @@ import (
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/balancer/picker"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/contextutil"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/service/discoverer"
-+	streamingserviceinterceptor "github.com/milvus-io/milvus/internal/util/streamingutil/service/interceptor"
-+	"github.com/milvus-io/milvus/internal/util/streamingutil/service/lazygrpc"
-+	sresolver "github.com/milvus-io/milvus/internal/util/streamingutil/service/resolver"
- 	"github.com/milvus-io/milvus/internal/util/streamingutil/status"
- 	"github.com/milvus-io/milvus/pkg/v3/mocks/proto/mock_streamingpb"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
+@@ -54,12 +54,14 @@ import (
+ 	"github.com/milvus-io/milvus/internal/util/importutilv2"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/internalpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/messagespb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
  	"github.com/milvus-io/milvus/pkg/v3/streaming/util/types"
-+	pkginterceptor "github.com/milvus-io/milvus/pkg/v3/util/interceptor"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/funcutil"
++	"github.com/milvus-io/milvus/pkg/v3/util/lock"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
  	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
- 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
- )
-@@ -489,3 +496,423 @@ func TestDial(t *testing.T) {
- 	time.Sleep(100 * time.Millisecond)
- 	client.Close()
+ 	"github.com/milvus-io/milvus/pkg/v3/util/timerecord"
+@@ -1477,7 +1479,7 @@ func TestBroadcastCommitImportMarksStartedAfterPreparation(t *testing.T) {
+ 		return nil
+ 	}).Build()
+ 	defer prepare.UnPatch()
+-	server := &Server{importMeta: imports}
++	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
+ 	server.ddl = newDDLCallbacks(server)
+ 	require.ErrorIs(t, server.broadcastCommitImportMessage(ctx, job), merr.ErrServiceUnavailable)
+ 	require.False(t, imports.GetJob(ctx, 7).GetCommitBroadcastStarted())
+@@ -1516,6 +1518,140 @@ func TestBroadcastCommitImportClearsOnlyProvenUnsentFence(t *testing.T) {
+ 	}
  }
+ 
++func droppingCollection(id int64) *meta.CollectionInfo {
++	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
++}
 +
-+func TestCollectAllStatusFallbackWhenPrimaryUnhealthyOrUnreachable(t *testing.T) {
-+	newClient := func() (*managerClientImpl, *mock_resolver.MockResolver, *mock_streamingpb.MockStreamingNodeManagerServiceClient) {
-+		rb := mock_resolver.NewMockBuilder(t)
-+		managerService := mock_lazygrpc.NewMockService[streamingpb.StreamingNodeManagerServiceClient](t)
-+		m := &managerClientImpl{
-+			lifetime:     typeutil.NewLifetime(),
-+			stopped:      make(chan struct{}),
-+			rb:           rb,
-+			service:      managerService,
-+			probeTimeout: 100 * time.Millisecond,
-+		}
-+		r := mock_resolver.NewMockResolver(t)
-+		rb.EXPECT().Resolver().Return(r)
-+		client := mock_streamingpb.NewMockStreamingNodeManagerServiceClient(t)
-+		managerService.EXPECT().GetService(mock.Anything).Return(client, nil)
-+		t.Cleanup(func() {
-+			managerService.EXPECT().Close().Return()
-+			rb.EXPECT().Close().Return()
-+			m.Close()
-+		})
-+		return m, r, client
-+	}
-+
-+	t.Run("fallback to backup rg when primary returns rpc error", func(t *testing.T) {
-+		m, r, client := newClient()
-+		r.EXPECT().GetLatestState(mock.Anything).Return(newVersionedStateWithRG(1, map[uint64]serverInfo{
-+			7: {resourceGroup: "rg1"},
-+			6: {resourceGroup: "rg2"},
-+		}), nil)
-+
-+		var probed []int64
-+		var mu sync.Mutex
-+		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).RunAndReturn(
-+			func(ctx context.Context, _ *streamingpb.StreamingNodeManagerCollectStatusRequest, _ ...grpc.CallOption) (*streamingpb.StreamingNodeManagerCollectStatusResponse, error) {
-+				id, ok := contextutil.GetPickServerID(ctx)
-+				require.True(t, ok)
-+				mu.Lock()
-+				probed = append(probed, id)
-+				mu.Unlock()
-+				if id == 7 {
-+					return nil, status.NewIgnoreOperation("node not match")
++// DropCollection releases the collection lock only after marking the
++// collection Dropping. A commit that acquires the lock afterwards goes on only
++// if it may already be durable (commit fence, Committing, Completed); any
++// other job is rejected without broadcasting.
++func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
++	previous := streaming.WAL()
++	streaming.SetupNoopWALForTest()
++	defer streaming.SetWALForTest(previous)
++	for _, enabled := range []string{"false", "true"} {
++		for _, tc := range []struct {
++			name         string
++			droppedFirst bool // the collection is Dropping before the commit starts
++			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
++			fence        bool
++			// stateOnLock, if set, is the job state another actor writes
++			// while the commit waits for the lock.
++			stateOnLock internalpb.ImportJobState
++			wantErr     bool
++		}{
++			{name: "created"},
++			{name: "dropping", droppedFirst: true, wantErr: true},
++			{name: "dropped_while_waiting_for_lock", dropOnLock: true, wantErr: true},
++			{name: "failed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Failed, wantErr: true},
++			{name: "completed_while_waiting_for_lock", dropOnLock: true, stateOnLock: internalpb.ImportJobState_Completed},
++			{name: "fenced_job_keeps_retrying", droppedFirst: true, fence: true},
++		} {
++			t.Run("segment_change_"+enabled+"/"+tc.name, func(t *testing.T) {
++				setSegmentChangeTestParam(t, &Params.DataCoordCfg.SegmentChangeEnabled, enabled)
++				job := &bulkimport.Job{ImportJob: &datapb.ImportJob{
++					JobID: 7, CollectionID: 7, Vchannels: []string{"v1"},
++					State: internalpb.ImportJobState_Uncommitted, CommitBroadcastStarted: tc.fence,
++				}}
++				server := newBroadcastImportTestServer(t, job)
++				if tc.droppedFirst {
++					server.meta.AddCollection(droppingCollection(7))
 +				}
-+				return &streamingpb.StreamingNodeManagerCollectStatusResponse{}, nil
++				capture := &captureBroadcastAPI{}
++				patch := mockey.Mock(broadcast.StartBroadcastWithResourceKeys).To(
++					func(ctx context.Context, _ ...message.ResourceKey) (broadcaster.BroadcastAPI, error) {
++						if tc.dropOnLock {
++							server.meta.AddCollection(droppingCollection(7))
++						}
++						if tc.stateOnLock != internalpb.ImportJobState_None {
++							require.NoError(t, server.importMeta.UpdateJob(ctx, 7, bulkimport.UpdateJobState(tc.stateOnLock)))
++						}
++						return capture, nil
++					}).Build()
++				defer patch.UnPatch()
++
++				err := server.broadcastCommitImportMessage(t.Context(), job)
++				if !tc.wantErr {
++					require.NoError(t, err)
++					if tc.stateOnLock == internalpb.ImportJobState_None {
++						require.NotNil(t, capture.captured)
++					}
++					return
++				}
++				require.ErrorIs(t, err, merr.ErrCollectionNotFound)
++				require.Nil(t, capture.captured)
++				current := server.importMeta.GetJob(t.Context(), 7)
++				wantState := internalpb.ImportJobState_Uncommitted
++				if tc.stateOnLock != internalpb.ImportJobState_None {
++					wantState = tc.stateOnLock
++				}
++				require.Equal(t, wantState, current.GetState())
++				require.False(t, current.GetCommitBroadcastStarted())
 +			})
++		}
++	}
++}
 +
-+		nodes, err := m.CollectAllStatus(context.Background(), "rg1")
-+		require.NoError(t, err)
-+		require.Len(t, nodes, 1)
-+		require.Contains(t, nodes, int64(6))
-+		require.NoError(t, nodes[6].Err)
-+		require.Equal(t, []int64{7, 6}, probed)
-+	})
-+
-+	t.Run("fallback to backup rg when primary has only stopping nodes", func(t *testing.T) {
-+		m, r, client := newClient()
-+		calls := 0
-+		r.EXPECT().GetLatestState(mock.Anything).RunAndReturn(func(context.Context) (discoverer.VersionedState, error) {
-+			calls++
-+			if calls == 1 {
-+				return newVersionedStateWithRG(1, map[uint64]serverInfo{
-+					7: {resourceGroup: "rg1"},
-+					6: {resourceGroup: "rg2"},
-+				}), nil
-+			}
-+			return newVersionedStateWithRG(2, map[uint64]serverInfo{
-+				7: {resourceGroup: "rg1", stopping: true},
-+				6: {resourceGroup: "rg2"},
-+			}), nil
-+		})
-+		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).Return(&streamingpb.StreamingNodeManagerCollectStatusResponse{}, nil)
-+
-+		nodes, err := m.CollectAllStatus(context.Background(), "rg1")
-+		require.NoError(t, err)
-+		require.Len(t, nodes, 1)
-+		require.Contains(t, nodes, int64(6))
-+		require.NoError(t, nodes[6].Err)
-+	})
-+
-+	t.Run("keep primary rg when at least one primary node is healthy", func(t *testing.T) {
-+		m, r, client := newClient()
-+		r.EXPECT().GetLatestState(mock.Anything).Return(newVersionedStateWithRG(1, map[uint64]serverInfo{
-+			7: {resourceGroup: "rg1"},
-+			8: {resourceGroup: "rg1"},
-+			6: {resourceGroup: "rg2"},
-+		}), nil)
-+
-+		var probed []int64
-+		var mu sync.Mutex
-+		client.EXPECT().CollectStatus(mock.Anything, mock.Anything).RunAndReturn(
-+			func(ctx context.Context, _ *streamingpb.StreamingNodeManagerCollectStatusRequest, _ ...grpc.CallOption) (*strea
++// A 2PC job waits in Uncommitted, the user drops its collection, and then the
++// platform (manual) or the import checker (auto) commits it. The commit must
++// fail instead of reporting Completed for data no collection exposes, and the
++// checker then fails the
+```
+
+**File**: `internal/datacoord/services.go` (modified, +14/-0)
+```diff
+@@ -3285,6 +3285,20 @@ func (s *Server) broadcastCommitImportMessage(ctx context.Context, job bulkimpor
+ 		return err
+ 	}
+ 	defer broadcaster.Close()
++	// DropCollection holds the collection-name lock until its ack callback
++	// marks the collection Dropping, so a drop that finished before this lock
++	// was taken is visible here. Once the collection is gone, only a commit
++	// that may already be durable goes on: a job with the commit fence, or one
++	// already Committing or Completed. Any other job is rejected, and the
++	// import checker fails it.
++	if !s.meta.GetCollection(job.GetCollectionID()).IsCreated() {
++		current := s.importMeta.GetJob(ctx, job.GetJobID())
++		mayBeDurable := current != nil &&
++			(current.GetCommitBroadcastStarted() || bulkimport.UnfailableJobStates.Contain(current.GetState()))
++		if !mayBeDurable {
++			return merr.WrapErrCollectionNotFound(job.GetCollectionID(), "collection dropped before import commit")
++		}
++	}
+ 	if err := s.prepareImportPublication(ctx, job); err != nil {
+ 		return err
+ 	}
 ```
 
 ---
 
-### Incident Patch 2: `ed710e10` (2026-11-30)
-**Commit Message**: enhance: bump woodpecker to v0.1.50 to fix service-mode WAL cleanup after truncation (#56143)
+### Incident Patch 2: `4b7392ba` (2026-12-02)
+**Commit Message**: fix: retry timed-out etcd snapshot reads during service discovery (#56055)
 
-issue: #43638
+Issue: #55757
 
-Bump the root and `pkg` Go modules and the AMD64, ARM64, and nightly
-service-mode E2E images from Woodpecker v0.1.49 to v0.1.50.
+### What changed
 
-In service mode, truncate GC could report success while leaving
-`footer.blk` and compacted WAL blocks in object storage. The storage
-node listed the segment prefix without its trailing slash, so a
-non-recursive listing could return just the directory prefix and zero
-objects. v0.1.50 lists the exact segment directory and deletes the
-objects it contains. [Woodpecker fix
-#550](https://github.com/zilliztech/woodpecker/pull/550)
+A single etcd Range request can reach its deadline while the component
+that needs the snapshot is still running. In that case RootCoord can
+abort proxy discovery, the membership watcher can close its event
+channel during recovery, and the CDC controller can panic while listing
+replication channels.
 
-Existing service-mode deployments need to upgrade their Woodpecker
-storage nodes for future cleanup operations to pick up the fix. Objects
-left behind after GC already removed their segment metadata require
-separate cleanup. [Historical cleanup tracking
-#551](https://github.com/zilliztech/woodpecker/issues/551)
+Retry these reads using each component’s existing backoff and
+cancellation path. RootCoord retries both the initial snapshot and a
+refresh after watch compaction. Membership recovery retries a timed-out
+read before invoking the callback and opening the replacement watch. CDC
+retries the replication-channel list before it publishes any recovered
+state. Permission errors and unexpected closure of a critical watch
+still follow their existing failure paths.
 
-### Validation
-
-- The root and `pkg` modules both resolve Woodpecker v0.1.50 and pass
-`go mod verify`.
-- Ran the released Woodpecker truncate GC regression against real MinIO.
-The service and embedded object-storage c
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -268,7 +268,7 @@ require (
- 	github.com/x448/float16 v0.8.4 // indirect
- 	github.com/xiang90/probing v0.0.0-20221125231312-a49e3df8f510 // indirect
- 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
--	github.com/zilliztech/woodpecker v0.1.49 // indirect
-+	github.com/zilliztech/woodpecker v0.1.50 // indirect
- 	go.etcd.io/bbolt v1.5.0 // indirect
- 	go.etcd.io/etcd/client/pkg/v3 v3.7.1 // indirect
- 	go.etcd.io/etcd/pkg/v3 v3.7.1 // indirect
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1113,8 +1113,8 @@ github.com/zeebo/assert v1.3.0 h1:g7C04CbJuIDKNPFHmsk4hwZDO5O+kntRxzaUoNXj+IQ=
- github.com/zeebo/assert v1.3.0/go.mod h1:Pq9JiuJQpG8JLJdtkwrJESF0Foym2/D9XMU5ciN/wJ0=
- github.com/zeebo/xxh3 v1.0.2 h1:xZmwmqxHZA8AI603jOQ0tMqmBr9lPeFwGg6d+xy9DC0=
- github.com/zeebo/xxh3 v1.0.2/go.mod h1:5NWz9Sef7zIDm2JHfFlcQvNekmcEl9ekUZQQKCYaDcA=
--github.com/zilliztech/woodpecker v0.1.49 h1:d5KCO7QG1zFzCquf1QqtgKftd50BmP2/wOFGj9EjP2g=
--github.com/zilliztech/woodpecker v0.1.49/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
-+github.com/zilliztech/woodpecker v0.1.50 h1:4uITN8NY0Vja1TV9AqNacUfs0RNozP/oDOc7cSXVcjk=
-+github.com/zilliztech/woodpecker v0.1.50/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
- go.etcd.io/bbolt v1.3.2/go.mod h1:IbVyRI1SCnLcuJnV2u8VeU0CEYM7e686BmAb1XKL+uU=
- go.etcd.io/bbolt v1.3.5/go.mod h1:G5EMThwa9y8QZGBClrRx5EY+Yw9kAhnjy3bSjsnlVTQ=
- go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
-```
-
-**File**: `pkg/go.mod` (modified, +1/-1)
-```diff
-@@ -37,7 +37,7 @@ require (
- 	github.com/tikv/client-go/v2 v2.0.8-0.20260610031342-e999c1f9c7c3
- 	github.com/twpayne/go-geom v1.6.1
- 	github.com/x448/float16 v0.8.4
--	github.com/zilliztech/woodpecker v0.1.49
-+	github.com/zilliztech/woodpecker v0.1.50
- 	go.etcd.io/etcd/api/v3 v3.7.1
- 	go.etcd.io/etcd/client/v3 v3.7.1
- 	go.etcd.io/etcd/server/v3 v3.7.1
-```
-
-**File**: `pkg/go.sum` (modified, +2/-2)
-```diff
-@@ -883,8 +883,8 @@ github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1
- github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
- github.com/yusufpapurcu/wmi v1.2.4 h1:zFUKzehAFReQwLys1b/iSMl+JQGSCSjtVqQn9bBrPo0=
- github.com/yusufpapurcu/wmi v1.2.4/go.mod h1:SBZ9tNy3G9/m5Oi98Zks0QjeHVDvuK0qfxQmPyzfmi0=
--github.com/zilliztech/woodpecker v0.1.49 h1:d5KCO7QG1zFzCquf1QqtgKftd50BmP2/wOFGj9EjP2g=
--github.com/zilliztech/woodpecker v0.1.49/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
-+github.com/zilliztech/woodpecker v0.1.50 h1:4uITN8NY0Vja1TV9AqNacUfs0RNozP/oDOc7cSXVcjk=
-+github.com/zilliztech/woodpecker v0.1.50/go.mod h1:e+qtqOZsfw33pGjxGU0qy2onyL6Weq1bWleRxyIBs8I=
- go.etcd.io/bbolt v1.5.0 h1:S7GAl7Fxv12yohbwFfIbQCGDWbQbtDGPET4P/bD4lxU=
- go.etcd.io/bbolt v1.5.0/go.mod h1:mkltfYE5aUHQxUct9N9V+Kp7aSjFqjgrhcXIS70Lrdk=
- go.etcd.io/etcd/api/v3 v3.7.1 h1:KJG0/DcWGfe3Y1otDf/fsBf0TSSgpxZ5RO/L8SFt73E=
-```
-
-**File**: `tests/_helm/values/e2e-amd/distributed-woodpecker-service-boundary` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ woodpecker:
-   enabled: true
-   image:
-     repository: harbor.milvus.io/milvusdb/woodpecker
--    tag: v0.1.49
-+    tag: v0.1.50
-     pullPolicy: Always
- streaming:
-   enabled: true
-```
-
-**File**: `tests/_helm/values/e2e-arm/distributed-woodpecker-service-boundary` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ woodpecker:
-   enabled: true
-   image:
-     repository: harbor.milvus.io/milvusdb/woodpecker
--    tag: v0.1.49
-+    tag: v0.1.50
-     pullPolicy: Always
- streaming:
-   enabled: true
-```
-
-**File**: `tests/_helm/values/nightly/distributed-woodpecker-service` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ woodpecker:
-   enabled: true
-   image:
-     repository: harbor.milvus.io/milvusdb/woodpecker
--    tag: v0.1.49
-+    tag: v0.1.50
-     pullPolicy: Always
- streaming:
-   enabled: true
-```
-
----
-
-### Incident Patch 3: `3456f0d1` (2026-11-30)
-**Commit Message**: fix: preserve CDC connection counts when a replication stream closes (#56012)
-
-issue: #55989 (row 21)
-
-Closing a CDC replication stream used to delete both
-`milvus_cdc_stream_rpc_connections` series for its target cluster. If
-two channels were connected, closing either one made the remaining
-connection disappear from the next scrape.
-
-Each stream now tracks its current connection status. Closing it removes
-one contribution from that status. The last stream to a target also
-removes its exported series. Stream registration and final cleanup share
-a lock so a closing stream cannot delete a replacement's gauges.
+#54150 also changes the proxy and membership watch loops. This patch can
+be reviewed independently and covers CDC as well. #55988 covers
+component startup and MixCoord promotion.
 
 ### Verification
 
-- On the base branch, the two-channel regression reported 0 connected
-streams after the first close. The expected count was 1.
-- The full `internal/cdc/replication/replicatestream` package passed.
-Both new tests passed 20 consecutive runs, including simultaneous
-shutdown of two out of three clients against a mocked RPC transport.
-- The metric tests passed 20 runs with the Go race detector, including a
-disconnect/reconnect overlapping another stream's close.
+- Injected deadlines at the Range RPC for RootCoord and CDC, and at the
+membership snapshot read. Each regression failed on its origi
 
-Signed-off-by: tinswzy <[REDACTED_EMAIL]>
-
-**File**: `internal/cdc/replication/replicatestream/metrics.go` (modified, +42/-34)
+**File**: `internal/cdc/controller/controller.go` (modified, +5/-3)
 ```diff
-@@ -17,7 +17,7 @@
- package replicatestream
- 
- import (
--	"github.com/prometheus/client_golang/prometheus"
-+	"sync"
- 
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	"github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
-@@ -42,9 +42,18 @@ type msgMetrics struct {
- 	tr *timerecord.TimeRecorder
+@@ -128,15 +128,17 @@ func (c *controller) startWatchLoop() {
  }
  
-+// Serialize changes to the shared gauges with cleanup of the last stream to a target.
-+var (
-+	connectionMu     sync.Mutex
-+	streamsPerTarget = make(map[string]int)
-+)
-+
- type replicateMetrics struct {
- 	replicateInfo *streamingpb.ReplicatePChannelMeta
- 	msgsMetrics   *typeutil.ConcurrentMap[string, msgMetrics] // message id -> msgMetrics
-+
-+	// Guarded by connectionMu. Empty before OnInitiate and after OnClose.
-+	connectionStatus string
- }
- 
- func NewReplicateMetrics(replicateInfo *streamingpb.ReplicatePChannelMeta) ReplicateMetrics {
-@@ -130,46 +139,45 @@ func (m *replicateMetrics) OnConfirmed(msg message.ImmutableMessage) {
- }
- 
- func (m *replicateMetrics) OnInitiate() {
--	metrics.CDCStreamRPCConnections.WithLabelValues(
--		m.replicateInfo.GetTargetCluster().GetClusterId(),
--		metrics.CDCStatusDisconnected,
--	).Inc()
-+	m.setConnectionStatus(metrics.CDCStatusDisconnected)
- }
- 
- func (m *replicateMetrics) OnDisconnect() {
--	targetClusterID := m.replicateInfo.GetTargetCluster().GetClusterId()
--	metrics.CDCStreamRPCConnections.WithLabelValues(
--		targetClusterID,
--		metrics.CDCStatusConnected,
--	).Dec()
--	metrics.CDCStreamRPCConnections.WithLabelValues(
--		targetClusterID,
--		metrics.CDCStatusDisconnected,
--	).Inc()
-+	m.setConnectionStatus(metrics.CDCStatusDisconnected)
- }
- 
- func (m *replicateMetrics) OnConnect() {
--	targetClusterID := m.replicateInfo.GetTargetCluster().GetClusterId()
--	metrics.CDCStreamRPCConnections.WithLabelValues(
--		targetClusterID,
--		metrics.CDCStatusDisconnected,
--	).Dec()
--	metrics.CDCStreamRPCConnections.WithLabelValues(
--		targetClusterID,
--		metrics.CDCStatusConnected,
--	).Inc()
--
--	metrics.CDCStreamRPCReconnectTimes.WithLabelValues(
--		targetClusterID,
--	).Inc()
-+	m.setConnectionStatus(metrics.CDCStatusConnected)
-+	metrics.CDCStreamRPCReconnectTimes.WithLabelValues(m.replicateInfo.GetTargetCluster().GetClusterId()).Inc()
- }
- 
--// OnClose deletes the connection series of the target cluster.
--// CDCStreamRPCConnections is labeled by (target_cluster, status) only, so
--// this removes the series shared by every channel replicating to that
--// cluster, not just the ones owned by this stream instance.
- func (m *replicateMetrics) OnClose() {
--	metrics.CDCStreamRPCConnections.DeletePartialMatch(prometheus.Labels{
--		metrics.CDCLabelTargetCluster: m.replicateInfo.GetTargetCluster().GetClusterId(),
--	})
-+	m.setConnectionStatus("")
-+}
-+
-+func (m *replicateMetrics) setConnectionStatus(status string) {
-+	connectionMu.Lock()
-+	defer connectionMu.Unlock()
-+
-+	if m.connectionStatus == status {
-+		return
-+	}
-+	target := m.replicateInfo.GetTargetCluster().GetClusterId()
-+	if m.connectionStatus == "" {
-+		streamsPerTarget[target]++
-+	} else {
-+		metrics.CDCStreamRPCConnections.WithLabelValues(target, m.connectionStatus).Dec()
-+	}
-+	m.connectionStatus = status
-+	if status != "" {
-+		metrics.CDCStreamRPCConnections.WithLabelValues(target, status).Inc()
-+		return
-+	}
-+
-+	streamsPerTarget[target]--
-+	if streamsPerTarget[target] == 0 {
-+		delete(streamsPerTarget, target)
-+		metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusConnected)
-+		metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusDisconnected)
-+	}
- }
+ // listReplicatePChannels lists the replicate pchannels, retrying transient etcd
+-// errors (e.g. leader changed while etcd restarts). Any other error, including
+-// a request timeout, is returned.
++// errors and per-request timeouts until the controller stops.
+ func (c *controller) listReplicatePChannels() (*meta.ReplicateChannels, error) {
+ 	for {
+ 		m, err := meta.ListReplicatePChannels(c.ctx, resource.Resource().ETCD(), c.prefix)
+ 		if err == nil {
+ 			return m, nil
+ 		}
+-		if c.ctx.Err() != nil || !etcd.IsRetriableEtcdErr(err) {
++		if c.ctx.Err() != nil {
++			return nil, c.ctx.Err()
++		}
++		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableEtcdErr(err) {
+ 			return nil, err
+ 		}
+ 		mlog.Warn(c.ctx, "failed to list replicate pchannels, retry", mlog.Err(err))
 ```
 
-**File**: `internal/cdc/replication/replicatestream/metrics_test.go` (modified, +52/-0)
+**File**: `internal/cdc/controller/controller_test.go` (modified, +41/-10)
 ```diff
-@@ -17,11 +17,13 @@
- package replicatestream
+@@ -30,6 +30,8 @@ import (
+ 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
+ 	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ 	"google.golang.org/grpc/test/bufconn"
+ 	"google.golang.org/protobuf/proto"
+ 
+@@ -152,16 +154,25 @@ func newBufconnEtcdClient(t *testing.T, kv etcdserverpb.KVServer) *clientv3.Clie
+ }
+ 
+ func TestController_ListRetriesTransientEtcdError(t *testing.T) {
+-	// The leader change outlasts clientv3's own retry and reaches the controller.
+-	kv := &failingRangeServer{failures: 3, err: rpctypes.ErrGRPCLeaderChanged}
+-	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
+-
+-	ctrl := NewController()
+-	defer ctrl.cancel()
+-	m, err := ctrl.listReplicatePChannels()
+-	require.NoError(t, err)
+-	require.EqualValues(t, 10, m.Revision)
+-	require.EqualValues(t, 4, kv.calls.Load())
++	for _, tc := range []struct {
++		name string
++		err  error
++	}{
++		{"leader change", rpctypes.ErrGRPCLeaderChanged},
++		{"request deadline", status.Error(codes.DeadlineExceeded, "range timed out")},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			kv := &failingRangeServer{failures: 3, err: tc.err}
++			resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
++
++			ctrl := NewController()
++			defer ctrl.cancel()
++			m, err := ctrl.listReplicatePChannels()
++			require.NoError(t, err)
++			require.EqualValues(t, 10, m.Revision)
++			require.EqualValues(t, 4, kv.calls.Load())
++		})
++	}
+ }
+ 
+ func TestController_ListAbortsOnNonTransientError(t *testing.T) {
+@@ -175,6 +186,26 @@ func TestController_ListAbortsOnNonTransientError(t *testing.T) {
+ 	require.EqualValues(t, 1, kv.calls.Load())
+ }
+ 
++func TestController_CancelWhileRetryingSnapshotTimeout(t *testing.T) {
++	kv := &failingRangeServer{failures: 10, err: status.Error(codes.DeadlineExceeded, "range timed out")}
++	resource.InitForTest(t, resource.OptETCD(newBufconnEtcdClient(t, kv)))
++	ctrl := NewController()
++	defer ctrl.cancel()
++	done := make(chan error, 1)
++	go func() {
++		_, err := ctrl.listReplicatePChannels()
++		done <- err
++	}()
++	require.Eventually(t, func() bool { return kv.calls.Load() >= 2 }, 5*time.Second, 10*time.Millisecond)
++	ctrl.cancel()
++	select {
++	case err := <-done:
++		require.ErrorIs(t, err, context.Canceled)
++	case <-time.After(time.Second):
++		t.Fatal("cancellation did not stop snapshot retries")
++	}
++}
++
+ func TestController_ListWithCanceledContext(t *testing.T) {
+ 	kv := &failingRangeServer{}
+ 	manager := replication.NewMockReplicateManagerClient(t)
+```
+
+**File**: `internal/util/proxyutil/proxy_watcher.go` (modified, +6/-6)
+```diff
+@@ -22,11 +22,8 @@ import (
+ 	"sync"
+ 	"time"
+ 
+-	"github.com/cockroachdb/errors"
+ 	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
+-	"google.golang.org/grpc/codes"
+-	"google.golang.org/grpc/status"
+ 
+ 	"github.com/milvus-io/milvus/internal/json"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+@@ -120,11 +117,15 @@ func (p *ProxyWatcher) WatchProxy(ctx context.Context) error {
+ 
+ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, error) {
+ 	interval := 200 * time.Millisecond
++	timeout := paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond)
++	if timeout <= 0 {
++		timeout = 10 * time.Second
++	}
+ 	for {
+ 		if err := ctx.Err(); err != nil {
+ 			return nil, err
+ 		}
+-		requestCtx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
++		requestCtx, cancel := context.WithTimeout(ctx, timeout)
+ 		sessions, rev, err := p.getSessionsOnEtcd(requestCtx)
+ 		cancel()
+ 		if err == nil {
+@@ -146,8 +147,7 @@ func (p *ProxyWatcher) listAndWatch(ctx context.Context) (clientv3.WatchChan, er
+ 			return nil, ctx.Err()
+ 		}
+ 		// A snapshot request deadline does not end the watcher's lifetime.
+-		// clientv3 may return a context error or a gRPC deadline status.
+-		if !errors.Is(err, context.DeadlineExceeded) && status.Code(err) != codes.DeadlineExceeded && !etcd.IsRetriableWatchErr(err) {
++		if !etcd.IsRequestTimeout(err) && !etcd.IsRetriableWatchErr(err) {
+ 			return nil, err
+ 		}
+ 		mlog.Warn(ctx, "failed to list proxy sessions, retry", mlog.Err(err))
+```
+
+**File**: `internal/util/sessionutil/session_util.go` (modified, +6/-6)
+```diff
+@@ -1062,7 +1062,7 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
+ 	// watcher is stopped: deciding that etcd has been unavailable for too long
+ 	// belongs to the session keepalive, which exits the process once the lease
+ 	// really expires. A non-transient failure aborts immediately.
+-	if reErr := retry.Do(w.ctx, w.handleReWatch, retry.Attempts(0), retry.RetryErr(etcd.IsRetriableWatchErr)); reErr != nil {
++	if reErr := retry.Handle(w.ctx, w.handleReWatch, retry.Attempts(0)); reErr != nil {
+ 		if w.ctx.Err() != nil {
+ 			return w.ctx.Err()
+ 		}
+@@ -1077,21 +1077,21 @@ func (w *sessionWatcher) handleWatchErr(err error) error {
+ // sessions (a unary request that also refreshes the etcd auth token), replays
+ // them through the rewatch hook, then opens a fresh watch stream from the new
+ // revision.
+-func (w *sessionWatcher) handleReWatch() error {
++func (w *sessionWatcher) handleReWatch() (bool, error) {
+ 	sessions, revision, err := w.s.GetSessions(w.ctx, w.prefix)
+ 	if err != nil {
+-		return err
++		return etcd.IsRequestTimeout(err) || etcd.IsRetriableWatchErr(err), err
+ 	}
+ 	if w.rewatch == nil {
+ 		mlog.Warn(w.ctx, "re-watch session service but no rewatch logic provided", mlog.String("prefix", w.prefix))
+ 	} else if err = w.rewatch(sessions); err != nil {
+-		return err
++		return retry.IsRecoverable(err) && etcd.IsRetriableWatchErr(err), err
+ 	}
+ 	if w.ctx.Err() != nil {
+-		return w.ctx.Err()
++		return false, w.ctx.Err()
+ 	}
+ 	w.rch = w.s.etcdCli.Watch(w.ctx, path.Join(w.s.metaRoot, DefaultServiceRoot, w.prefix), clientv3.WithPrefix(), clientv3.WithPrevKV(), clientv3.WithRev(revision))
+-	return nil
++	return false, nil
+ }
+ 
+ func (w *sessionWatcher) EventChannel() <-chan *SessionEvent {
+```
+
+**File**: `internal/util/sessionutil/session_watcher_recovery_test.go` (modified, +36/-8)
+```diff
+@@ -19,26 +19,30 @@ package sessionutil
+ import (
+ 	"context"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"go.etcd.io/etcd/api/v3/etcdserverpb"
+ 	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	"go.etcd.io/etcd/api/v3/v3rpc/rpctypes"
+ 	clientv3 "go.etcd.io/etcd/client/v3"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ )
+ 
+ type recoveringSessionEtcd struct {
+ 	clientv3.KV
+ 	clientv3.Watcher
+-	getCalls int
+-	revision int64
+-	events   chan clientv3.WatchResponse
++	getErrors []error
++	getCalls  int
++	revision  int64
++	events    chan clientv3.WatchResponse
+ }
+ 
+ func (c *recoveringSessionEtcd) Get(context.Context, string, ...clientv3.OpOption) (*clientv3.GetResponse, error) {
+ 	c.getCalls++
+-	if c.getCalls == 1 {
+-		return nil, rpctypes.ErrLeaderChanged
++	if c.getCalls <= len(c.getErrors) {
++		return nil, c.getErrors[c.getCalls-1]
+ 	}
+ 	return &clientv3.GetResponse{
+ 		Header: &etcdserverpb.ResponseHeader{Revision: 20},
+@@ -56,7 +60,10 @@ func (c *recoveringSessionEtcd) Close() error { return nil }
+ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 	ctx, cancel := context.WithCancel(context.Background())
+ 	defer cancel()
+-	stub := &recoveringSessionEtcd{events: make(chan clientv3.WatchResponse)}
++	stub := &recoveringSessionEtcd{
++		getErrors: []error{rpctypes.ErrLeaderChanged, status.Error(codes.DeadlineExceeded, "snapshot timed out")},
++		events:    make(chan clientv3.WatchResponse),
++	}
+ 	cli := clientv3.NewCtxClient(ctx)
+ 	cli.KV, cli.Watcher = stub, stub
+ 	defer cli.Close()
+@@ -74,7 +81,7 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 		},
+ 	}
+ 	require.NoError(t, w.handleWatchErr(rpctypes.ErrLeaderChanged))
+-	require.Equal(t, 2, stub.getCalls)
++	require.Equal(t, 3, stub.getCalls)
+ 	require.True(t, rewatched)
+ 	require.EqualValues(t, 20, stub.revision)
+ 	require.Equal(t, clientv3.WatchChan(stub.events), w.rch)
+@@ -85,7 +92,28 @@ func TestSessionWatcher_LeaderChangedRecovery(t *testing.T) {
+ 	}
+ 
+ 	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrPermissionDenied), rpctypes.ErrPermissionDenied)
+-	require.Equal(t, 2, stub.getCalls, "permission denied must not retry")
++	require.Equal(t, 3, stub.getCalls, "permission denied must not retry")
+ 	_, open := <-w.eventCh
+ 	require.False(t, open)
+ }
++
++func TestSessionWatcher_DoesNotRetryRewatchCallbackDeadline(t *testing.T) {
++	ctx, cancel := context.WithTimeout(t.Context(), 3*time.Second)
++	defer cancel()
++	stub := &recoveringSessionEtcd{}
++	cli := clientv3.NewCtxClient(ctx)
++	cli.KV = stub
++	defer cli.Close()
++	calls := 0
++	w := &sessionWatcher{
++		s: &Session{ctx: ctx, etcdCli: cli}, ctx: ctx,
++		eventCh: make(chan *SessionEvent),
++		rewatch: func(map[string]*Session) error {
++			calls++
++			return context.DeadlineExceeded
++		},
++	}
++	require.ErrorIs(t, w.handleWatchErr(rpctypes.ErrCompacted), context.DeadlineExceeded)
++	require.NoError(t, ctx.Err())
++	require.Equal(t, 1, calls)
++}
+```
+
+**File**: `pkg/util/etcd/etcd_util.go` (modified, +6/-0)
+```diff
+@@ -41,6 +41,12 @@ import (
+ 	"github.com/milvus-io/milvus/pkg/v3/util/merr"
+ )
+ 
++// IsRequestTimeout reports whether a single etcd request exceeded its deadline.
++// A caller retrying a background read must also honor its own context.
++func IsRequestTimeout(err error) bool {
++	return errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded
++}
++
+ // IsRetriableWatchErr reports whether an etcd watch error can be recovered by
+ // re-establishing the watch.
+ //
+```
+
+---
+
+### Incident Patch 3: `eba8250d` (2026-12-03)
+**Commit Message**: fix: drain QueryViews when the last QueryNode stops (#56296)
+
+issue: #56268
+
+- QueryNode shutdown: after the migration window, withdraw remaining
+QueryViews when a successful session lookup finds no other non-stopping
+QueryNode. This permits the last QueryNode to stop before a replacement
+registers. An active peer or a failed lookup keeps migration pending.
+- Resource cleanup: monitor local migration while a peer lookup is in
+flight. Once both legacy resources and QueryViews have drained, cancel
+and join the lookup. Wait for in-flight queries and segment releases
+before closing segcore.
+
+---------
+
+Signed-off-by: chyezh <[REDACTED_EMAIL]>
+
+**File**: `docs/design-docs/design_docs/qviews/query_view_handler.md` (modified, +7/-4)
+```diff
+@@ -139,10 +139,13 @@ Views locally and starts final drain; a context error is not proof of completed
+ cleanup. Later Close calls join the same shutdown. On normal migration,
+ ViewSync stays open through the last Dropped report; final drain closes its
+ streams and joins SegmentManager callbacks and shared workers. Only successful
+-Close permits the node to destroy segcore. QueryNode's legacy migration loop
+-does not wait on or count QueryViews; an empty legacy manager cannot cut short
+-the handler's deadline. A QV-only node waits for Coord withdrawal or that deadline,
+-without using the legacy no-active-peer shortcut.
++Close permits the node to destroy segcore. After `queryNode.migrateDataTimeout`,
++a node still waiting for QueryViews or legacy resources checks QueryNode sessions.
++A successful lookup with no other non-stopping QueryNode ends migration and
++triggers local withdrawal. With an active peer or a failed lookup, the node
++continues waiting for coordinated migration up to the graceful-stop deadline.
++Once the legacy resources and the QueryView handler have both drained, Stop
++cancels and joins any outstanding session lookup before tearing down the node.
+ 
+ ### 4.2 SN: ResourceManager + Catalog Interaction
+ 
+```
+
+**File**: `internal/querynodev2/qv_shutdown_test.go` (modified, +187/-12)
+```diff
+@@ -2,25 +2,33 @@ package querynodev2
  
  import (
-+	"sync"
+ 	"context"
++	"fmt"
+ 	"sync"
+ 	"sync/atomic"
  	"testing"
  	"time"
  
- 	"github.com/prometheus/client_golang/prometheus/testutil"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
+ 	"github.com/bytedance/mockey"
+ 	"github.com/stretchr/testify/require"
++	clientv3 "go.etcd.io/etcd/client/v3"
  
  	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
- 	"github.com/milvus-io/milvus/pkg/v3/metrics"
-@@ -90,3 +92,53 @@ func TestDeleteLastReplicatedTimeTickDeletesExactSeries(t *testing.T) {
+ 	"github.com/milvus-io/milvus/internal/querynodev2/pipeline"
+ 	"github.com/milvus-io/milvus/internal/querynodev2/qnview"
++	"github.com/milvus-io/milvus/internal/querynodev2/segments"
+ 	"github.com/milvus-io/milvus/internal/util/sessionutil"
+ 	"github.com/milvus-io/milvus/internal/util/streamingutil/util"
++	"github.com/milvus-io/milvus/internal/views/qviews"
++	"github.com/milvus-io/milvus/internal/views/worknode/handler"
++	"github.com/milvus-io/milvus/pkg/v3/proto/querypb"
++	"github.com/milvus-io/milvus/pkg/v3/proto/viewpb"
+ 	"github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
  
- 	assert.False(t, metrics.CDCLastReplicatedTimeTick.DeleteLabelValues(source, target))
+ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+-	for _, mode := range []string{"migrated", "timeout", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
++	for _, mode := range []string{"migrated", "timeout", "lookup_failure", "stalled_lookup", "no_peers", "legacy_cluster_stopping", "rocksmq"} {
+ 		t.Run(mode, func(t *testing.T) {
+ 			mockey.PatchConvey("the node delegates lifecycle to Close and joins cleanup after cancellation", t, func() {
+ 				paramtable.Init()
+@@ -40,7 +48,24 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					wal = message.WALNameRocksmq
+ 				}
+ 				mockey.Mock(util.MustSelectWALName).Return(wal).Build()
+-				peers := mockey.Mock((*QueryNode).hasOtherActiveQueryNode).Return(mode != "no_peers" && mode != "legacy_cluster_stopping", nil).Build()
++				lookupStarted := make(chan struct{})
++				lookupResult := make(chan error, 1)
++				peers := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, ctx context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
++					switch mode {
++					case "migrated", "stalled_lookup":
++						close(lookupStarted)
++						<-ctx.Done()
++						lookupResult <- ctx.Err()
++						return nil, 0, ctx.Err()
++					case "timeout":
++						peer := &sessionutil.Session{SessionRaw: sessionutil.SessionRaw{ServerID: node.GetNodeID() + 1}}
++						return map[string]*sessionutil.Session{"peer": peer}, 0, nil
++					case "lookup_failure":
++						return nil, 0, context.DeadlineExceeded
++					default:
++						return nil, 0, nil
++					}
++				}).Build()
+ 				if mode == "legacy_cluster_stopping" {
+ 					node.pipelineManager = pipeline.NewManager(nil, nil, nil)
+ 					mockey.Mock(mockey.GetMethod(node.pipelineManager, "Num")).Return(1).Build()
+@@ -74,12 +99,11 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					t.Fatal("Close was not called")
+ 				}
+ 				if mode == "migrated" {
+-					// An empty legacy manager must neither cancel QueryView
+-					// migration nor reject queries before the handler finishes.
++					// Coord can finish migration even while the session read is blocked.
+ 					select {
+-					case err := <-closeError:
+-						t.Fatalf("migration ended before Coord withdrawal: %v", err)
+-					case <-time.After(20 * time.Millisecond):
++					case <-lookupStarted:
++					case <-time.After(5 * time.Second):
++						t.Fatal("session lookup did not start")
+ 					}
+ 					require.Equal(t, commonpb.StateCode_Healthy, node.lifetime.GetState())
+ 					close(migrated)
+@@ -93,16 +117,15 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 				switch mode {
+ 				case "migrated":
+ 					require.NoError(t, <-closeError)
+-				case "rocksmq", "legacy_cluster_stopping":
++				case "rocksmq", "no_peers", "legacy_cluster_stopping":
+ 					require.ErrorIs(t, <-closeError, context.Canceled)
+ 				default:
+ 					require.ErrorIs(t, <-closeError, context.DeadlineExceeded)
+ 				}
+-				if mode == "legacy_cluster_stopping" {
+-					require.Positive(t, peers.Times())
+-				} else {
+-					// QV-only shutdown uses Close's deadline, not the legacy peer heuristic.
++				if mode == "rocksmq" {
+ 					require.Zero(t, peers.Times())
++				} else {
++					require.Positive(t, peers.Times())
+ 				}
+ 				close(finish)
+ 				select {
+@@ -111,8 +134,160 @@ func TestQueryViewNodeStopWaitsForMigrationAndDrain(t *testing.T) {
+ 					t.Fatal("Stop did not complete")
+ 				}
+ 				require.True(t, nativeClosed.Load())
++				if mode == "migrated" {
++					require.ErrorIs(t, <-lookupResult, context.Canceled)
++				}
+ 				require.NoError(t, node.Stop())
+ 			})
+ 		})
+ 	}
  }
 +
-+func TestReplicateMetricsSharedTargetConnections(t *testing.T) {
-+	target := t.Name()
-+	newStream := func(channel string) ReplicateMetrics {
-+		info := newTestReplicateInfo(channel, channel)
-+		info.TargetCluster.ClusterId = target
-+		stream := NewReplicateMetrics(info)
-+		stream.OnInitiate()
-+		t.Cleanup(stream.OnClose)
-+		return stream
-+	}
-+	connections := metrics.CDCStreamRPCConnections
-+	t.Cleanup(func() { metrics.CDCStreamRPCReconnectTimes.DeleteLabelValues(target) })
-+	checkCounts := func(connected, disconnected float64) {
-+		t.Helper()
-+		require.Equal(t, connected, testutil.ToFloat64(connections.WithLabelValues(target, metrics.CDCStatusConnected)))
-+		require.Equal(t, disconnected, testutil.ToFloat64(connections.WithLabelValues(target, metrics.CDCStatusDisconnected)))
-+	}
-+
-+	first, second := newStream("ch1"), newStream("ch2")
-+	checkCounts(0, 2)
-+	first.OnConnect()
-+	second.OnConnect()
-+	checkCounts(2, 0)
-+	first.OnClose()
-+	checkCounts(1, 0)
-+
-+	second.OnDisconnect()
-+	checkCounts(0, 1)
-+	second.OnConnect()
-+	checkCounts(1, 0)
-+	replacement := newStream("ch1")
-+	checkCounts(1, 1)
-+	first.OnClose() // A repeated close must not release the replacement.
-+	checkCounts(1, 1)
-+	var transitions sync.WaitGroup
-+	transitions.Go(replacement.OnClose) // Closed before it could connect.
-+	transitions.Go(func() {
-+		second.OnDisconnect()
-+		second.OnConnect()
-+	})
-+	transitions.Wait()
-+	checkCounts(1, 0)
-+	require.Equal(t, 4.0, testutil.ToFloat64(metrics.CDCStreamRPCReconnectTimes.WithLabelValues(target)))
-+
-+	second.OnDisconnect()
-+	second.OnClose()
-+	require.False(t, connections.DeleteLabelValues(target, metrics.CDCStatusConnected))
-+	require.False(t, connections.DeleteLabelValues(target, metrics.CDCStatusDisconnected))
-+}
++func (suite *QueryNodeSuite) TestStopCancelsLookupAfterMixedMigration() {
++	for _, order := range []string{"segment_first", "views_first"} {
++		suite.Run(order, func() {
++			t := suite.T()
++			metaRoot := fmt.Sprintf("milvus-ut/mixed-migration/%d", time.Now().UnixNano())
++			defer suite.etcd.Delete(context.Background(), metaRoot, clientv3.WithPrefix())
++			suite.node = NewQuery
 ```
 
-**File**: `internal/cdc/replication/replicatestream/replicate_stream_client_impl_test.go` (modified, +41/-0)
+**File**: `internal/querynodev2/server.go` (modified, +57/-26)
 ```diff
-@@ -25,8 +25,10 @@ import (
- 	"time"
- 
- 	"github.com/cenkalti/backoff/v4"
-+	"github.com/prometheus/client_golang/prometheus/testutil"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/mock"
-+	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
- 	"google.golang.org/grpc/codes"
- 	"google.golang.org/grpc/metadata"
-@@ -38,6 +40,7 @@ import (
- 	"github.com/milvus-io/milvus/internal/cdc/meta"
- 	"github.com/milvus-io/milvus/internal/distributed/streaming"
- 	"github.com/milvus-io/milvus/internal/mocks/distributed/mock_streaming"
-+	"github.com/milvus-io/milvus/pkg/v3/metrics"
- 	mock_message "github.com/milvus-io/milvus/pkg/v3/mocks/streaming/util/mock_message"
- 	streamingpb "github.com/milvus-io/milvus/pkg/v3/proto/streamingpb"
- 	message "github.com/milvus-io/milvus/pkg/v3/streaming/util/message"
-@@ -181,6 +184,44 @@ func TestReplicateStreamClient_Replicate_UnreplicableMessageIgnored(t *testing.T
- 	assert.Equal(t, 0, client.pendingMessages.Len())
+@@ -505,8 +505,8 @@ func (node *QueryNode) Start() error {
+ // non-stopping query node, including one embedded in a streaming node. While one
+ // exists the cluster is still serving, and the data can be migrated to it or to
+ // a replacement node. An error means the answer is unknown.
+-func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
+-	ctx, cancel := context.WithTimeout(node.ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
++func (node *QueryNode) hasOtherActiveQueryNode(ctx context.Context) (bool, error) {
++	ctx, cancel := context.WithTimeout(ctx, paramtable.Get().EtcdCfg.RequestTimeout.GetAsDuration(time.Millisecond))
+ 	defer cancel()
+ 	sessions, _, err := node.session.GetSessions(ctx, typeutil.QueryNodeRole)
+ 	if err != nil {
+@@ -521,6 +521,25 @@ func (node *QueryNode) hasOtherActiveQueryNode() (bool, error) {
+ 	return false, nil
  }
  
-+func TestReplicateStreamClient_ConcurrentCloseKeepsLiveConnection(t *testing.T) {
-+	target := t.Name()
-+	t.Cleanup(func() { metrics.CDCStreamRPCReconnectTimes.DeleteLabelValues(target) })
-+	client := cluster.NewMockMilvusClient(t)
-+	client.EXPECT().CreateReplicateStream(mock.Anything).RunAndReturn(func(ctx context.Context, _ ...grpc.CallOption) (milvuspb.MilvusService_CreateReplicateStreamClient, error) {
-+		stream := newMockReplicateStreamClient(t)
-+		go func() {
-+			<-ctx.Done()
-+			stream.Close()
-+		}()
-+		return stream, nil
-+	}).Times(3)
-+
-+	var streams []ReplicateStreamClient
-+	for _, channel := range []string{"ch1", "ch2", "ch3"} {
-+		info := newTestReplicateInfo(channel, channel)
-+		info.TargetCluster.ClusterId = target
-+		stream := NewReplicateStreamClient(context.Background(), client, &meta.ReplicateChannel{Key: channel, Value: info})
-+		t.Cleanup(stream.Close)
-+		streams = append(streams, stream)
++// waitForNoActiveQueryNode returns when a successful lookup finds no peer or
++// when local migration no longer needs the result.
++func (node *QueryNode) waitForNoActiveQueryNode(ctx context.Context) {
++	for {
++		hasOther, err := node.hasOtherActiveQueryNode(ctx)
++		if ctx.Err() != nil || (err == nil && !hasOther) {
++			return
++		}
++		if err != nil {
++			mlog.Warn(ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
++		}
++		select {
++		case <-ctx.Done():
++			return
++		case <-time.After(time.Second):
++		}
 +	}
-+	connected := func() float64 {
-+		return testutil.ToFloat64(metrics.CDCStreamRPCConnections.WithLabelValues(target, metrics.CDCStatusConnected))
-+	}
-+	require.Eventually(t, func() bool { return connected() == 3 }, 5*time.Second, 10*time.Millisecond)
-+
-+	var closing sync.WaitGroup
-+	closing.Go(streams[0].Close)
-+	closing.Go(streams[1].Close)
-+	closing.Wait()
-+	require.Equal(t, 1.0, connected())
-+	require.Zero(t, testutil.ToFloat64(metrics.CDCStreamRPCConnections.WithLabelValues(target, metrics.CDCStatusDisconnected)))
-+
-+	streams[2].Close()
-+	require.False(t, metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusConnected))
-+	require.False(t, metrics.CDCStreamRPCConnections.DeleteLabelValues(target, metrics.CDCStatusDisconnected))
 +}
 +
- func TestReplicateStreamClient_Reconnect(t *testing.T) {
- 	ctx := context.Background()
- 	targetCluster := &commonpb.MilvusCluster{
+ // Stop mainly stop QueryNode's query service, historical loop and streaming loop.
+ func (node *QueryNode) Stop() error {
+ 	node.stopOnce.Do(func() {
+@@ -534,21 +553,22 @@ func (node *QueryNode) Stop() error {
+ 			cancelMigration()
+ 		}
+ 		handler := node.queryViewHandler.Load()
+-		queryViewClosed := make(chan struct{})
++		viewMigrationCtx, finishViews := context.WithCancel(migrationCtx)
++		var queryViews sync.WaitGroup
+ 		if handler == nil {
+-			close(queryViewClosed)
++			finishViews()
+ 		} else {
+ 			// Share the migration deadline with the legacy path. The handler owns
+ 			// preparation rejection, migration waiting, and physical resource drain.
+-			go func() {
+-				defer close(queryViewClosed)
++			queryViews.Go(func() {
++				defer finishViews()
+ 				if err := handler.Close(migrationCtx); err != nil {
+ 					mlog.Info(node.ctx, "query view graceful close interrupted, waiting for local cleanup", mlog.Err(err))
+ 					// Cancellation ends migration, not native ownership. Join the
+ 					// same cleanup before allowing segcore to be destroyed.
+ 					_ = handler.Close(context.WithoutCancel(node.ctx))
+ 				}
+-			}()
++			})
+ 		}
+ 		if err != nil {
+ 			mlog.Warn(node.ctx, "session fail to go stopping state", mlog.Err(err))
+@@ -558,10 +578,10 @@ func (node *QueryNode) Stop() error {
+ 			// Integration test is still using it, Remove it in future.
+ 			migrateTimeout := paramtable.Get().QueryNodeCfg.MigrateDataTimeout.GetAsDurationByParse()
+ 			migrateDeadline := time.Now().Add(migrateTimeout)
++			var peerCheckDone chan struct{}
+ 
+ 		outer:
+-			for (node.manager != nil && !node.manager.Segment.Empty()) ||
+-				(node.pipelineManager != nil && node.pipelineManager.Num() != 0) {
++			for {
+ 				var (
+ 					sealedSegments  = []segments.Segment{}
+ 					growingSegments = []segments.Segment{}
+@@ -574,19 +594,27 @@ func (node *QueryNode) Stop() error {
+ 				if node.pipelineManager != nil {
+ 					channelNum = node.pipelineManager.Num()
+ 				}
++				waitCtx := migrationCtx
+ 				if len(sealedSegments) == 0 && len(growingSegments) == 0 && channelNum == 0 {
++					// Only QueryViews remain. Wake as soon as the handler finishes.
++					waitCtx = viewMigrationCtx
++				}
++				if waitCtx.Err() != nil {
+ 					break outer
+ 				}
+ 
+-				// After the migrate timeout, stop waiting once every other query node is
+-				// stopping too, e.g. the whole cluster is stopping, since no node is left
+-				// to take the data. A failed lookup keeps waiting, so a transient etcd
+-				// error never skips migration.
+-				if time.Now().After(migrateDeadline) {
+-					hasOther, err := node.hasOtherActiveQueryNode()
+-					if err != nil {
+-						mlog.Warn(node.ctx, "failed to check other active query node, keep migrating data", mlog.Err(err))
+-					} else if !hasOther {
++				// Keep observing local migration even if the session read stalls.
++				if peerCheckDone == nil && time.Now().After(migrateDeadline) {
++					peerCheckDone = make(chan struct{})
++					go func() {
++						defer close(peerCheckDone)
++						node.waitForNoActiveQueryNode(migrationCtx)
++					}()
++				}
++
++				select {
++				case <-peerCheckDone:
++					if migrationCtx.Err() == nil {
+ 						mlog.Warn(node.ctx, "migrate data stopped due to no active query node available to accept data",
+ 							mlog.FieldNodeID(node.GetNodeID()),
+ 							mlog.Duration("migrateTimeout", migrateTimeout),
+@@ -598,13 +626,12 @@ func (node *QueryNode) Stop() error {
+ 							})),
+ 							mlog.Int("channelNum", channelNum),
+ 						)
+-						cancelMigration()
++					}
++					break outer
++				case <-waitCtx.Done(
+```
+
+**File**: `internal/querynodev2/server_test.go` (modified, +6/-8)
+```diff
+@@ -271,46 +271,44 @@ func (suite *QueryNodeSuite) TestHasOtherActiveQueryNode() {
+ 	}
+ 
+ 	// No other node registered — should return false.
+-	hasOther, err := node.hasOtherActiveQueryNode()
++	hasOther, err := node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.False(hasOther)
+ 
+ 	// Another active node exists — should return true.
+ 	suite.putQueryNodeSession(metaRoot, 99999, false, nil)
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.True(hasOther)
+ 
+ 	// Only stopping node exists — should return false.
+ 	suite.putQueryNodeSession(metaRoot, 99999, true, nil)
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.False(hasOther)
+ 
+ 	// An active query node embedded in a streaming node means the cluster is still serving.
+ 	suite.putQueryNodeSession(metaRoot, 99998, false, map[string]string{sessionutil.LabelStreamingNodeEmbeddedQueryNode: "1"})
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.NoError(err)
+ 	suite.True(hasOther)
+ 
+ 	// Context cancellation is an unknown answer, not "no active node".
+ 	canceledCtx, cancel := context.WithCancel(node.ctx)
+ 	cancel()
+-	node.ctx = canceledCtx
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(canceledCtx)
+ 	suite.Error(err)
+ 	suite.False(hasOther)
+ 
+ 	// A lookup error is returned at once; the migrate loop retries on its next tick.
+-	node.ctx = context.Background()
+ 	attempts := 0
+ 	patch := mockey.Mock((*sessionutil.Session).GetSessions).To(func(_ *sessionutil.Session, _ context.Context, _ string) (map[string]*sessionutil.Session, int64, error) {
+ 		attempts++
+ 		return nil, 0, errors.New("transient session lookup failure")
+ 	}).Build()
+ 	defer patch.UnPatch()
+ 
+-	hasOther, err = node.hasOtherActiveQueryNode()
++	hasOther, err = node.hasOtherActiveQueryNode(node.ctx)
+ 	suite.Error(err)
+ 	suite.False(hasOther)
+ 	suite.Equal(1, attempts)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56152** (2026-11-28): fix: Make REST v2 Query and Search default limits configurable (@xiaofan-luan)
-- **PR #56149** (2026-11-28): fix: keep more entities per group in hybrid group_by sub-searches (@xiaofan-luan)
-- **PR #56145** (2026-11-27): test: Check external index state before refresh (@yanliang567)
-- **PR #56143** (2026-11-30): enhance: bump woodpecker to v0.1.50 to fix service-mode WAL cleanup after truncation (@tinswzy)
-- **PR #56137** (2026-11-28): fix: flush pending WALSummary records on FlushAll (@chyezh)
-- **PR #56130** (2026-11-27): enhance: [3.0] Propagate caller context in console metadata handlers (@weiliu1031)
+- **PR #56338** (closed): fix: [3.0] make the segment mutex writer-preferring so index attach is not starved (@zlg-codes)
+- **PR #56331** (2026-12-03): fix: [cp3.0] reject import commit after the collection is dropped (@liliu-z)
+- **PR #56328** (2026-12-03): fix: reject import commit after the collection is dropped (@liliu-z)
+- **PR #56324** (2026-12-03): fix: [GoSDK] Preserve dial options when setting authority (@congqixia)
+- **PR #56301** (2026-12-02): enhance: [3.0] remove duplicate validateLoadFieldsList (#56261) (@congqixia)
+- **PR #56296** (2026-12-03): fix: drain QueryViews when the last QueryNode stops (@chyezh)
 
 ---
 
@@ -2471,31 +2460,53 @@ Signed-off-by: tinswzy <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fallback to healthy resource group when primary streaming nodes are unreachable
+## X. reject import commit after the collection is dropped
 
 **RULE**:
-When implementing operations in `internal/streamingcoord/server/balancer/balancer_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/datacoord/ddl_callbacks_import_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `25354650`: fallback to healthy resource group when primary streaming nodes are unreachable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbf00014`: reject import commit after the collection is dropped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/streamingcoord/server/balancer/balancer_impl.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/datacoord/ddl_callbacks_import_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// (see CollectAllStatus), so a frozen node in
+	"github.com/milvus-io/milvus/pkg/v3/proto/etcdpb"
+	"github.com/milvus-io/milvus/pkg/v3/util/lock"
+	server := &Server{meta: meta.NewMetaWithCollections(&meta.CollectionInfo{ID: 100}), importMeta: imports}
+func droppingCollection(id int64) *meta.CollectionInfo {
+	return &meta.CollectionInfo{ID: id, Schema: readinessVectorSchema(), State: etcdpb.CollectionState_CollectionDropping}
+}
+
+// DropCollection releases the collection lock only after marking the
+// collection Dropping. A commit that acquires the lock afterwards goes on only
+// if it may already be durable (commit fence, Committing, Completed); any
+// other job is rejected without broadcasting.
+func TestBroadcastCommitImportRejectsDroppedCollection(t *testing.T) {
+	previous := streaming.WAL()
+	streaming.SetupNoopWALForTest()
+	defer streaming.SetWALForTest(previous)
+	for _, enabled := range []string{"false", "true"} {
+		for _, tc := range []struct {
+			name         string
+			droppedFirst bool // the collection is Dropping before the commit starts
+			dropOnLock   bool // DropCollection finishes while the commit waits for the lock
+			fence        bool
+			// stateOnLock, if set, is the job state another actor writes
+			// while the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// (see filterStreamingNodeStatusByResourceGroupHint), so a frozen node in
+	server := &Server{importMeta: imports}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `25354650` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbf00014` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

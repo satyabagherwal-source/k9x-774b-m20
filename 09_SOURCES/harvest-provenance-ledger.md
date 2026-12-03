@@ -15572,3 +15572,5 @@ Every entry in this ledger must capture:
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `c0aeba74` | Multi-dimensional audit evidence | 2026-12-03T03:32:49.431Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `abf5e307` | Multi-dimensional audit evidence | 2026-12-03T03:33:00.947Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `be17b607` | Multi-dimensional audit evidence | 2026-12-03T03:33:03.891Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `11f11c0e` | Multi-dimensional audit evidence | 2026-12-03T03:44:08.004Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `d936ee9f` | Multi-dimensional audit evidence | 2026-12-03T03:44:16.123Z |

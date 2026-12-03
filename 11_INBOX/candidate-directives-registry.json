@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:33:14.099Z",
+  "last_updated": "2026-12-03T03:44:24.644Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89545,11 +89545,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-SOU7",
+      "id": "CD-GLDV",
       "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-SOU7-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GLDV-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -98152,6 +98152,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-G8UP",
+      "directive_title": "Update field descriptions to be more accurate and consistently written",
+      "source_repo": "loft-sh/vcluster",
+      "source_commit": "11f11c0e",
+      "staged_file": "11_INBOX/candidate-directives/CD-G8UP-update-field-descriptions-to-be-more-accurate-and-consistently-written.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-GJZD",
+      "directive_title": "reject import commit after the collection is dropped",
+      "source_repo": "milvus-io-milvus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJZD-reject-import-commit-after-the-collection-is-dropped.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-GIMV",
+      "directive_title": "config): Update field descriptions to be more accurate and consistently written",
+      "source_repo": "loft-sh-vcluster-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GIMV-config-update-field-descriptions-to-be-more-accurate-and-consistently-written.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-486285",
+      "directive_title": "reject import commit after the collection is dropped",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "milvus-io-milvus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-486285-reject-import-commit-after-the-collectio.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-0C07D5",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0C07D5-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-03"
     }
   ]
 }

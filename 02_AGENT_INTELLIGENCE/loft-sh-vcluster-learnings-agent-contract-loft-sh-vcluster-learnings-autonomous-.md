@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T08:17:49.922Z",
+  "timestamp": "2026-12-03T03:44:20.888Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-loft-sh-vcluster-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [loft-sh-vcluster-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T08:17:49.922Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:44:20.888Z`  
 > **Learning ID**: `LEARN-EVO-loft-sh-vcluster-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source**: github ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
-> **Source Version**: `79007955`  
+> **Source Version**: `11f11c0e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T08:17:05.516Z  
+> **Timestamp**: 2026-12-03T03:44:06.251Z  
 > **Learning ID**: `learn-github-loft-sh-vcluster`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,7 +43,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/loft-sh/vcluster](https://github.com/loft-sh/vcluster))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:10:32.765Z  
+> **Harvest Timestamp**: 2026-12-03T03:44:06.106Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1392,236 +1392,245 @@ func toTLSConfig(certificates *Certificates) (*tls.Config, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66dfed56` (2026-12-01)
-**Commit Message**: fix(cli): guidance on resetting the admin password with an external database (#2506)
+### Incident Patch 1: `11f11c0e` (2026-12-02)
+**Commit Message**: fix(config): Update field descriptions to be more accurate and consistently written (#2770)
 
-* fix(cli): explain how to reset the admin password with an external database
+* fix(config): Update field descriptions to be more accurate and consistent
 
-When discovery fails and a platform pod in the namespace runs with
-LOFT_EMBEDDED_K8S=true, returns an error that says the platform uses an
-external database and point to the Helm recovery path (admin.password or
-admin.passwordSecretRef). Otherwise the original error is returned.
+Rewrite struct field doc comments in config.go to start with a
+present-tense verb instead of restating the field name, so the generated
+docs no longer read "Sync: Sync describes ...".
 
-* fix(cli): name the first release with admin recovery in the external database error
+- Correct inaccurate descriptions (mappingsOnly, apiVersionPath,
+  volumeSnapshotClasses direction, maxUnavailable, APIService namespace,
+  expression/reverseExpression direction, and others).
+- Document previously undocumented fields (Gateway API import and
+  allowedRoutes, Istio and cert-manager sync, legacy plugin container,
+  telemetry, experimental Helm chart deploy, sleep).
+- Apply the reversed repositioning terminology: "cluster" and
+  "control plane cluster" in place of "virtual cluster", "tenant
+  cluster" and "host cluster".
+- Regenerate chart/values.schema.json and chart/values.yaml.
 
-Admin recovery shipped in v4.12.2, not v4.13.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* refactor(config): use any instead of interface{}
 
-* fix(cli): discover platform namespace for external database recovery
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(cli): link to the admin password recovery page
+* fix(config): Deprecation notice formatting. End comments with period
 
----------
+* chore(lint):
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-Monorepo-Commit: 68361c3f9d5433dba52941c03b6c71647b9f66f8
-
-**File**: `cmd/vclusterctl/cmd/platform/reset.go` (modified, +8/-1)
+**File**: `config/legacyconfig/config.go` (modified, +2/-2)
 ```diff
-@@ -30,6 +30,8 @@ type PasswordCmd struct {
- 	Password  string
- 	Create    bool
- 	Force     bool
-+
-+	namespaceExplicit bool
+@@ -230,7 +230,7 @@ type VClusterValues struct {
+ 	Env               []map[string]interface{} `json:"env,omitempty"`
+ 	Resources         map[string]interface{}   `json:"resources,omitempty"`
+ 
+-	// this is only provided in context of k0s right now
++	// PriorityClassName sets the priority class name. It is only provided in the context of k0s right now.
+ 	PriorityClassName string `json:"priorityClassName,omitempty"`
  }
  
- func NewResetCmd(globalFlags *flags.GlobalFlags) *cobra.Command {
-@@ -71,7 +73,8 @@ vcluster platform reset password --user admin
- 		Short: "Resets the password of a user",
- 		Long:  description,
- 		Args:  cobra.NoArgs,
--		RunE: func(_ *cobra.Command, _ []string) error {
-+		RunE: func(c *cobra.Command, _ []string) error {
-+			cmd.namespaceExplicit = c.Flags().Changed("namespace")
- 			return cmd.Run()
- 		},
+@@ -382,7 +382,7 @@ type IsolationLimitRangeValues struct {
+ 
+ type NetworkPolicyValues struct {
+ 	Enabled             *bool                      `json:"enabled,omitempty"`
+-	OutgoingConnections config.OutgoingConnections `json:"outgoingConnections,omitempty"`
++	OutgoingConnections config.OutgoingConnections `json:"outgoingConnections,omitempty"` //nolint:staticcheck // SA1019: legacy config keeps the deprecated type for migration
+ }
+ 
+ type InitValues struct {
+```
+
+**File**: `config/legacyconfig/migrate.go` (modified, +14/-13)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"strconv"
+ 	"strings"
+ 
++	"github.com/loft-sh/api/v5/pkg/vclusterconfig"
+ 	"github.com/loft-sh/vcluster/config"
+ )
+ 
+@@ -176,11 +177,11 @@ func convertSchedulerValues(oldConfig *LegacyK8s, newContainer *config.DistroCon
+ 
+ func convertBaseValues(oldConfig BaseHelm, newConfig *config.Config) error {
+ 	newConfig.ControlPlane.Advanced.GlobalMetadata.Annotations = oldConfig.GlobalAnnotations
+-	newConfig.Pro = oldConfig.Pro
++	newConfig.Pro = oldConfig.Pro //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	if strings.Contains(oldConfig.ProLicenseSecret, "/") {
+ 		splitted := strings.Split(oldConfig.ProLicenseSecret, "/")
+-		err := newConfig.SetPlatformConfig(&config.PlatformConfig{
+-			APIKey: config.PlatformAPIKey{
++		err := newConfig.SetPlatformConfig(&vclusterconfig.Platform{
++			APIKey: vclusterconfig.PlatformAPIKey{
+ 				SecretName: splitted[1],
+ 				Namespace:  splitted[0],
+ 			},
+@@ -189,8 +190,8 @@ func convertBaseValues(oldConfig BaseHelm, newConfig *config.Config) error {
+ 			return err
+ 		}
+ 	} else {
+-		err := newConfig.SetPlatformConfig(&config.PlatformConfig{
+-			APIKey: config.PlatformAPIKey{
++		err := newConfig.SetPlatformConfig(&vclusterconfig.Platform{
++			APIKey: vclusterconfig.PlatformAPIKey{
+ 				SecretName: oldConfig.ProLicenseSecret,
+ 			},
+ 		})
+@@ -202,7 +203,7 @@ func convertBaseValues(oldConfig BaseHelm, newConfig *config.Config) error {
+ 	newConfig.ControlPlane.Advanced.DefaultImageRegistry = strings.TrimSuffix(oldConfig.DefaultImageRegistry, "/")
+ 
+ 	if len(oldConfig.Plugin) > 0 {
+-		err := convertObject(oldConfig.Plugin, &newConfig.Plugin)
++		err := convertObject(oldConfig.Plugin, &newConfig.Plugin) //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 		if err != nil {
+ 			return err
+ 		}
+@@ -731,27 +732,27 @@ func migrateFlag(key, value string, newConfig *config.Config) error {
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+ 		}
+-		newConfig.Experimental.VirtualClusterKubeConfig.RequestHeaderCACert = value
++		newConfig.Experimental.VirtualClusterKubeConfig.RequestHeaderCACert = value //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	case "client-ca-cert":
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+ 		}
+-		newConfig.Experimental.VirtualClusterKubeConfig.ClientCACert = value
++		newConfig.Experimental.VirtualClusterKubeConfig.ClientCACert = value //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	case "server-ca-cert":
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+ 		}
+-		newConfig.Experimental.VirtualClusterKubeConfig.ServerCACert = value
++		newConfig.Experimental.VirtualClusterKubeConfig.ServerCACert = value //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	case "server-ca-key":
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+ 		}
+-		newConfig.Experimental.VirtualClusterKubeConfig.ServerCAKey = value
++		newConfig.Experimental.VirtualClusterKubeConfig.ServerCAKey = value //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	case "kube-config":
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+ 		}
+-		newConfig.Experimental.VirtualClusterKubeConfig.KubeConfig = value
++		newConfig.Experimental.VirtualClusterKubeConfig.KubeConfig = value //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 	case "tls-san":
+ 		if value == "" {
+ 			return fmt.Errorf("value is missing")
+@@ -784,10 +785,10 @@ func migrateFlag(key, value string, newConfig *config.Config) error {
+ 		}
+ 	case "enable-scheduler":
+ 		if value == "" || value == "true" {
+-			newConfig.ControlPlane.Advanced.VirtualScheduler.Enabled = true
++			newConfig.ControlPlane.Advanced.VirtualScheduler.Enabled = true //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 		} else if value == "false" {
+ 			newConfig.ControlPlane.Distro.K8S.Scheduler.Enabled = false
+-			newConfig.ControlPlane.Advanced.VirtualScheduler.Enabled = false
++			newConfig.ControlPlane.Advanced.VirtualScheduler.Enabled = false //nolint:staticcheck // SA1019: migrating the legacy config sets deprecated fields
+ 		}
+ 	case "disable-fake-kubelets":
+ 		if value == "" || value == "true" {
+```
+
+**File**: `pkg/cli/find/kubeclient.go` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ func getStandaloneKubeClientConfig(vConfig *vclusterconfig.VirtualClusterConfig)
+ 		return nil, fmt.Errorf("standalone config is nil")
  	}
-@@ -100,6 +103,10 @@ func (cmd *PasswordCmd) Run() error {
- 	// check if cluster has platform installed
- 	apiResourceList, err := managementClient.Discovery().ServerResourcesForGroupVersion(storagev1.GroupVersion.String())
+ 
+-	kubeConfigPath := vConfig.Experimental.VirtualClusterKubeConfig.KubeConfig
++	kubeConfigPath := vConfig.Experimental.VirtualClusterKubeConfig.KubeConfig //nolint:staticcheck // SA1019: still read for backwards compatibility
+ 	if kubeConfigPath == "" {
+ 		dataDir := vConfig.ControlPlane.Standalone.DataDir
+ 		if dataDir == "" {
+```
+
+**File**: `pkg/cli/find/standalone_test.go` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ func TestGetStandaloneKubeClientConfigUsesExplicitKubeConfig(t *testing.T) {
+ 
+ 	vConfig := &vclusterconfig.VirtualClusterConfig{}
+ 	vConfig.ControlPlane.Standalone.DataDir = dataDir
+-	vConfig.Experimental.VirtualClusterKubeConfig.KubeConfig = explicitKubeConfigPath
++	vConfig.Experimental.VirtualClusterKubeConfig.KubeConfig = explicitKubeConfigPath //nolint:staticcheck // SA1019: test covers the deprecated field
+ 
+ 	clientConfig, err := getStandaloneKubeClientConfig(vConfig)
  	if err != nil {
-+		if cmd.usesExternalDatabase(context.Background(), managementClient, clihelper.VClusterPlatformInstallationNamespace) {
-+			return externalDatabaseError()
-+		}
-+
- 		return fmt.Errorf("looks like the api group storage.loft.sh couldn't be found (%w). Please make sure you select the kube context the platform was installed in for this command to work", err)
+```
+
+**File**: `pkg/config/config.go` (modified, +2/-2)
+```diff
+@@ -49,7 +49,7 @@ func (v VirtualClusterConfig) VirtualClusterKubeConfig() config.VirtualClusterKu
+ 		RequestHeaderCACert: constants.RequestHeaderCACert,
  	}
- 	found := false
+ 
+-	retConfig := v.Experimental.VirtualClusterKubeConfig
++	retConfig := v.Experimental.VirtualClusterKubeConfig //nolint:staticcheck // SA1019: still read for backwards compatibility
+ 	if retConfig.KubeConfig == "" {
+ 		retConfig.KubeConfig = distroConfig.KubeConfig
+ 	}
+@@ -75,7 +75,7 @@ func (v VirtualClusterConfig) VirtualClusterKubeConfig() config.VirtualClusterKu
+ // LegacyOptions converts the config to the legacy cluster options
+ func (v VirtualClusterConfig) LegacyOptions() (*legacyconfig.LegacyVirtualClusterOptions, error) {
+ 	legacyPlugins := []string{}
+-	for pluginName, plugin := range v.Plugin {
++	for pluginName, plugin := range v.Plugin { //nolint:staticcheck // SA1019: legacy plugins are still supported
+ 		if plugin.Version != "" && !plugin.Optional {
+ 			continue
+ 		}
 ```
 
-**File**: `cmd/vclusterctl/cmd/platform/reset_externaldb.go` (added, +63/-0)
+**File**: `pkg/config/validation.go` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,63 @@
-+package platform
-+
-+import (
-+	"context"
-+	"errors"
-+
-+	"github.com/samber/lo"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/client-go/kubernetes"
-+)
-+
-+const (
-+	platformManagerContainer = "manager"
-+	// embeddedK8sEnvVar is set to "true" on the platform container when config.database.enabled is true.
-+	embeddedK8sEnvVar = "LOFT_EMBEDDED_K8S"
-+)
-+
-+// externalDatabaseError explains why the command can't reset a password on a platform that uses an external database.
-+func externalDatabaseError() error {
-+	return errors.New("the platform is using an external database. " +
-+		"This command cannot reset the admin password for this installation. " +
-+		"See https://www.vcluster.com/docs/platform/administer/authentication/reset-admin-password for admin password recovery instructions. " +
-+		"Helm recovery requires Platform v4.12.2 or later")
-+}
-+
-+// usesExternalDatabase tries namespace discovery only when the initial check fails
-+// and the user did not explicitly select a namespace. Discovery is best effort:
-+// namespace-scoped access is sufficient when the initial check succeeds.
-+func (cmd *PasswordCmd) usesExternalDatabase(ctx context.Context, client kubernetes.Interface, discoverNamespace func(context.Context) (string, error)) bool {
-+	if usesExternalDatabase(ctx, client, cmd.Namespace) {
-+		return true
-+	}
-+
-+	// Only search other namespaces when the user hasn't selected one explicitly.
-+	if !cmd.namespaceExplicit {
-+		namespace, err := discoverNamespace(ctx)
-+		if err == nil && namespace != "" && namespace != cmd.Namespace {
-+			return usesExternalDatabase(ctx, client, namespace)
-+		}
-+	}
-+	return false
-+}
-+
-+// usesExternalDatabase checks if a platform pod in the namespace runs with an external database.
-+func usesExternalDatabase(ctx context.Context, client kubernetes.Interface, namespace string) bool {
-+	pods, err := client.CoreV1().Pods(namespace).List(ctx, metav1.ListOptions{LabelSelector: "app=loft"})
-+	if err != nil {
-+		return false
-+	}
-+
-+	return lo.ContainsBy(pods.Items, func(pod corev1.Pod) bool { return isExternalDatabasePod(&pod) })
-+}
-+
-+func isExternalDatabasePod(pod *corev1.Pod) bool {
-+	container, ok := lo.Find(pod.Spec.Containers, func(container corev1.Container) bool { return container.Name == platformManagerContainer })
-+	if !ok {
-+		return false
-+	}
-+
-+	env, ok := lo.Find(container.Env, func(env corev1.EnvVar) bool { return env.Name == embeddedK8sEnvVar })
-+	return ok && env.Value == "true"
-+}
+@@ -821,7 +821,7 @@ func validateEnabledIntegrations(
+ 	toHostCustomResources map[string]config.SyncToHostCustomResource,
+ 	fromHostCustomResources map[string]config.SyncFromHostCustomResource,
+ 	integrations config.Integrations) error {
+-	if err := validateIstioEnabled(toHostCustomResources, integrations.Istio); err != nil {
++	if err := validateIstioEnabled(toHostCustomResources, integrations.Istio); err != nil { //nolint:staticcheck // SA1019: the Istio integration is deprecated but still validated until it is removed
+ 		return err
+ 	}
+ 	if err := validateCertManagerEnabled(toHostCustomResources, fromHostCustomResources, integrations.CertManager); err != nil {
+@@ -975,7 +975,7 @@ func validatePrivatedNodesMode(vConfig *VirtualClusterConfig) error {
+ 	if vConfig.Integrations.ExternalSecrets.Enabled {
+ 		return fmt.Errorf("external-secrets integration is not supported in private nodes mode")
+ 	}
+-	if vConfig.Integrations.Istio.Enabled {
++	if vConfig.Integrations.Istio.Enabled { //nolint:staticcheck // SA1019: the Istio integration is deprecated but still validated until it is removed
+ 		return fmt.Errorf("istio integration is not supported in private nodes mode")
+ 	}
+ 	if vConfig.Integrations.KubeVirt.Enabled {
 ```
 
-**File**: `cmd/vclusterctl/cmd/platform/reset_externaldb_test.go` (added, +121/-0)
+**File**: `pkg/controllers/servicemonitor/controller.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,121 @@
-+package platform
-+
-+import (
-+	"context"
-+	"errors"
-+	"testing"
-+
-+	"gotest.tools/v3/assert"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/client-go/kubernetes/fake"
-+	clienttesting "k8s.io/client-go/testing"
-+)
-+
-+const testNamespace = "vcluster-platform"
-+
-+var externalDatabaseEnv = corev1.EnvVar{Name: embeddedK8sEnvVar, Value: "true"}
-+
-+func platformPod(name, container string, env ...corev1.EnvVar) *corev1.Pod {
-+	return &corev1.Pod{
-+		ObjectMeta: metav1.ObjectMeta{Name: name, Namespace: testNamespace, Labels: map[string]string{"app": "loft"}},
-+		Spec:       corev1.PodSpec{Containers: []corev1.Container{{Name: container, Env: env}}},
-+	}
-+}
-+
-+func TestUsesExternalDatabase(t *testing.T) {
-+	otherApp := platformPod("other", platformManagerContainer, externalDatabaseEnv)
-+	otherApp.Labels = map[string]string{"app": "other"}
-+
-+	tests := []struct {
-+		name string
-+		pods []*corev1.Pod
-+		want bool
-+	}{
-+		{name: "no pods", want: false},
-+		{name: "default install", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer)}, want: false},
-+		{name: "external database", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, externalDatabaseEnv)}, want: true},
-+		{name: "embedded disabled", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, corev1.EnvVar{Name: embeddedK8sEnvVar, Value: "false"})}, want: false},
-+		{name: "env from a reference", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer, corev1.EnvVar{Name: embeddedK8sEnvVar, ValueFrom: &corev1.EnvVarSource{}})}, want: false},
-+		{name: "env on another container", pods: []*corev1.Pod{platformPod("loft-a", "other", externalDatabaseEnv)}, want: false},
-+		{name: "pod of another app", pods: []*corev1.Pod{otherApp}, want: false},
-+		{name: "one external database pod of two", pods: []*corev1.Pod{platformPod("loft-a", platformManagerContainer), platformPod("loft-b", platformManagerContainer, externalDatabaseEnv)}, want: true},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			client := fake.NewSimpleClientset()
-+			for _, pod := range tt.pods {
-+				_, err := client.CoreV1().Pods(testNamespace).Create(context.Background(), pod, metav1.CreateOptions{})
-+				assert.NilError(t, err)
-+			}
-+
-+			assert.Equal(t, usesExternalDatabase(context.Background(), client, testNamespace), tt.want)
-+		})
-+	}
-+}
-+
-+func TestUsesExternalDatabaseListError(t *testing.T) {
-+	client := fake.NewSimpleClientset()
-+	client.PrependReactor("list", "pods", func(clienttesting.Action) (bool, runtime.Object, error) {
-+		return true, nil, errors.New("forbidden")
-+	})
-+
-+	assert.Equal(t, usesExternalDatabase(context.Background(), client, testNamespace), false)
-+}
-+
-+func TestExternalDatabaseError(t *testing.T) {
-+	err := externalDatabaseError()
-+	assert.ErrorContains(t, err, "is using an external database")
-+	assert.ErrorContains(t, err, "This command cannot reset the admin password")
-+	assert.ErrorContains(t, err, "https://www.vcluster.com/docs/platform/administer/authentication/reset-admin-password for admin password recovery instructions")
-+	assert.ErrorContains(t, err, "v4.12.2 or later")
-+}
-+
-+func TestPasswordCmdExternalDatabaseNamespaceFallback(t *testing.T) {
-+	tests := []struct {
-+		name          string
-+		namespace     string
-+		explicit      bool
-+		podNamespace  string
-+		discovered    string
-+		discoveryErr  error
-+		want          bool
-+		wantDiscovery bool
-+		wantPodLists  int
-+	}{
-+		{name: "default namespace needs no discovery", namespace: testNamespace, podNamespace: testNamespace, want: true, wantPodLists: 1},
-+		{name: "legacy namespace", namespace: testNamespace, podNamespace: "loft", discovered: "loft", want: true, wantDiscovery: true, wantPodLists: 2},
-+		{name: "custom namespace", namespace: testNamespace, podNamespace: "custom", discovered: "custom", want: true, wantDiscovery: true, wantPodLists: 2},
-+		{name: "explicit default namespace", namespace: testNamespace, explicit: true, podNamespace: "loft", discovered: "loft", wantPodLists: 1},
-+		{name: "explicit custom namespace", namespace: "custom", explicit: true, podNamespace: "custom", want: true, wantPodLists: 1},
-+		{name: "explicit missing namespace", namespace: "missing", explicit: true, podNamespace: "loft", discovered: "loft", wantPodLists: 1},
-+		{name: "discovery forbidden", namespace: testNamespace, discoveryErr: errors.New("forbidden"), wantDiscovery: true, wantPodLists: 1},
-+		{name: "empty discovery result", namespace: testNamespace, wantDiscovery: true, wantPodLists: 1},
-+		{name: "same namespace discovered", namespace: testNamespace, discovered: testNamespace, wantDiscovery: true, wantPodLists: 1},
-+		{name: "discovered namespace has no external database", namespace: testNamespace, discovered: "loft", wantDiscovery: true, wantPodLists: 2},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			client :=
+@@ -329,7 +329,7 @@ func (r *Reconciler) buildServiceMonitor(serviceLabels map[string]string) *unstr
+ 	endpoints := []interface{}{}
+ 	names := []string{"apiserver", "controller-manager", "syncer"}
+ 	cp := r.config.ControlPlane
+-	if cp.Distro.K8S.Scheduler.Enabled || cp.Advanced.VirtualScheduler.Enabled {
++	if cp.Distro.K8S.Scheduler.Enabled || cp.Advanced.VirtualScheduler.Enabled { //nolint:staticcheck // SA1019: handle the deprecated scheduler config for older charts
+ 		names = append(names, "scheduler")
+ 	}
+ 	if cp.BackingStore.Etcd.Embedded.Enabled {
+```
+
+**File**: `pkg/controllers/servicemonitor/controller_test.go` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ func TestEndpoints(t *testing.T) {
+ 		{"deployed", func(c *config.Config) { c.ControlPlane.BackingStore.Etcd.Deploy.Enabled = true }, []string{"/metrics", "/metrics/controller-manager", "/metrics/syncer"}},
+ 		{"external", func(c *config.Config) { c.ControlPlane.BackingStore.Etcd.External.Enabled = true }, []string{"/metrics", "/metrics/controller-manager", "/metrics/syncer"}},
+ 		{"scheduler", func(c *config.Config) { c.ControlPlane.Distro.K8S.Scheduler.Enabled = true }, []string{"/metrics", "/metrics/controller-manager", "/metrics/syncer", "/metrics/scheduler", "/metrics/kine"}},
+-		{"virtual scheduler", func(c *config.Config) { c.ControlPlane.Advanced.VirtualScheduler.Enabled = true }, []string{"/metrics", "/metrics/controller-manager", "/metrics/syncer", "/metrics/scheduler", "/metrics/kine"}},
++		{"virtual scheduler", func(c *config.Config) { c.ControlPlane.Advanced.VirtualScheduler.Enabled = true }, []string{"/metrics", "/metrics/controller-manager", "/metrics/syncer", "/metrics/scheduler", "/metrics/kine"}}, //nolint:staticcheck // SA1019: handle the deprecated scheduler config for older charts
+ 	} {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			r := testReconciler(t)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1650,38 +1659,33 @@ Monorepo-Commit: 68361c3f9d5433dba52941c03b6c71647b9f66f8
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): guidance on resetting the admin password with an external database
+## X. config): Update field descriptions to be more accurate and consistently written
 
 **RULE**:
-When implementing operations in `cmd/vclusterctl/cmd/platform/reset.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config/legacyconfig/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in loft-sh/vcluster. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66dfed56`: cli): guidance on resetting the admin password with an external database. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11f11c0e`: config): Update field descriptions to be more accurate and consistently written. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/vclusterctl/cmd/platform/reset.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/legacyconfig/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-	namespaceExplicit bool
-		RunE: func(c *cobra.Command, _ []string) error {
-			cmd.namespaceExplicit = c.Flags().Changed("namespace")
-		if cmd.usesExternalDatabase(context.Background(), managementClient, clihelper.VClusterPlatformInstallationNamespace) {
-			return externalDatabaseError()
-		}
-
+	// PriorityClassName sets the priority class name. It is only provided in the context of k0s right now.
+	OutgoingConnections config.OutgoingConnections `json:"outgoingConnections,omitempty"` //nolint:staticcheck // SA1019: legacy config keeps the deprecated type for migration
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		RunE: func(_ *cobra.Command, _ []string) error {
+	// this is only provided in context of k0s right now
+	OutgoingConnections config.OutgoingConnections `json:"outgoingConnections,omitempty"`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66dfed56` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11f11c0e` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

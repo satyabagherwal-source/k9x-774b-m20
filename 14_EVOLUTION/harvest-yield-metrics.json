@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:33:03.897Z",
-  "total_cycles_completed": 14727,
-  "total_learnings_persisted": 14727,
-  "total_rules_promoted": 12903,
+  "last_updated": "2026-12-03T03:44:16.130Z",
+  "total_cycles_completed": 14729,
+  "total_learnings_persisted": 14729,
+  "total_rules_promoted": 12905,
   "history": [
-    {
-      "timestamp": "2026-12-02T10:06:01.188Z",
-      "repository": "mitmproxy/mitmproxy",
-      "learningId": "learn-github-mitmproxy-mitmproxy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T10:06:01.872Z",
-      "repository": "alibaba/zvec",
-      "learningId": "learn-github-alibaba-zvec",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T10:18:17.851Z",
       "repository": "meta/folly",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T03:33:03.897Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:44:08.012Z",
+      "repository": "loft-sh/vcluster",
+      "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:44:16.130Z",
+      "repository": "milvus-io/milvus",
+      "learningId": "learn-github-milvus-io-milvus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

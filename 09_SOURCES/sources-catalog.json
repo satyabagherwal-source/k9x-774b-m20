@@ -6673,10 +6673,10 @@
     "repository": "milvus-io/milvus",
     "platform": "github",
     "sourceUrl": "https://github.com/milvus-io/milvus",
-    "sourceVersion": "fa4b3a57",
+    "sourceVersion": "d936ee9f",
     "license": "Apache-2.0",
-    "contentHash": "27ff8ee6f72817bf9ba483f2e0b5bbb6af4616f7dfae3127bf7d7ddd0a2cd277",
-    "lastHarvestedAt": "2026-12-02T06:44:53.980Z",
+    "contentHash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
+    "lastHarvestedAt": "2026-12-03T03:44:16.123Z",
     "learningId": "learn-github-milvus-io-milvus"
   },
   "ynqa-jnv": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "79007955",
+    "sourceVersion": "11f11c0e",
     "license": "Apache-2.0",
-    "contentHash": "95ed7a13cd002c23bab5922139e0f004874053dcba75a25899c4630f4242a5df",
-    "lastHarvestedAt": "2026-12-02T08:17:07.093Z",
+    "contentHash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
+    "lastHarvestedAt": "2026-12-03T03:44:08.004Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
