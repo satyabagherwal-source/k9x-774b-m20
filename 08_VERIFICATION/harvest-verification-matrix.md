@@ -15536,3 +15536,6 @@
 | `CYCLE-20261203-BPPB` | `2026-12-03T03:12:37.343Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11899` | Yes (`2ca2e461...`) |
 | `CYCLE-20261203-OF5I` | `2026-12-03T03:22:30.198Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11900` | Yes (`4f035393...`) |
 | `CYCLE-20261203-OHQG` | `2026-12-03T03:22:33.544Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11901` | Yes (`b7f64a55...`) |
+| `CYCLE-20261203-1OYA` | `2026-12-03T03:32:49.426Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11902` | Yes (`196277d1...`) |
+| `CYCLE-20261203-1XU5` | `2026-12-03T03:33:00.941Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md` | Yes (`4a57b170...`) |
+| `CYCLE-20261203-203Z` | `2026-12-03T03:33:03.887Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11903` | Yes (`8e78c95d...`) |

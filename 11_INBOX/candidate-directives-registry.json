@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T03:22:41.804Z",
+  "last_updated": "2026-12-03T03:33:14.099Z",
   "directives": [
     {
       "id": "CD-001",
@@ -98088,6 +98088,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F452B5-bump-version-number.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-1P7G",
+      "directive_title": "soak worker event-loop panic restart",
+      "source_repo": "Xudong-Huang/may",
+      "source_commit": "c0aeba74",
+      "staged_file": "11_INBOX/candidate-directives/CD-1P7G-soak-worker-event-loop-panic-restart.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-1Y4M",
+      "directive_title": "move to signnow-mcp-server 3.x to clear critical fastmcp CVE",
+      "source_repo": "run-llama/llama_index",
+      "source_commit": "abf5e307",
+      "staged_file": "11_INBOX/candidate-directives/CD-1Y4M-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-24NP",
+      "directive_title": "Draft NUC 189 None Quantifiers",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-24NP-draft-nuc-189-none-quantifiers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-23EM",
+      "directive_title": "test: soak worker event-loop panic restart",
+      "source_repo": "xudong-huang-may-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-23EM-test-soak-worker-event-loop-panic-restart.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-1EC8BF",
+      "directive_title": "Draft NUC 189 None Quantifiers",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1EC8BF-draft-nuc-189-none-quantifiers.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-27ZH",
+      "directive_title": "tools-signnow): move to signnow-mcp-server 3.x to clear critical fastmcp CVE",
+      "source_repo": "run-llama-llama_index-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-27ZH-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
     }
   ]
 }

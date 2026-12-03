@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T03:22:37.418Z",
-    "lastVerified": "2026-12-03T03:22:37.418Z",
+    "lastChecked": "2026-12-03T03:33:07.565Z",
+    "lastVerified": "2026-12-03T03:33:07.565Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -292,13 +292,13 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T02:51:33.467Z",
-    "lastVerified": "2026-12-03T02:51:33.467Z",
+    "lastChecked": "2026-12-03T03:33:02.418Z",
+    "lastVerified": "2026-12-03T03:33:02.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a4e5b57d3fe28e97d25201c1fbf85607ed3d81b1edbec0297560d75eb8c8ed28",
-    "promotedRulesCount": 0,
+    "contentHash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -365,14 +365,14 @@
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T06:35:16.311Z",
-    "lastVerified": "2026-12-02T06:35:16.311Z",
+    "lastChecked": "2026-12-03T03:33:00.150Z",
+    "lastVerified": "2026-12-03T03:33:00.150Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
-    "contentHash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1234,9 +1234,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-02T22:45:55.849Z",
+    "lastChecked": "2026-12-03T03:32:52.909Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-02T22:45:55.849Z"
+    "lastVerified": "2026-12-03T03:32:52.909Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1527,9 +1527,9 @@
   "kubesphere-kubesphere": {
     "name": "kubesphere",
     "officialUrl": "https://github.com/kubesphere/kubesphere",
-    "lastChecked": "2026-12-02T07:55:07.307Z",
+    "lastChecked": "2026-12-03T03:32:50.530Z",
     "revisionIdentifier": "04a29b5c",
-    "lastVerified": "2026-12-02T07:55:07.307Z"
+    "lastVerified": "2026-12-03T03:32:50.530Z"
   },
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
@@ -5591,11 +5591,21 @@
     "lastVerified": "2026-12-02T21:40:21.704Z"
   },
   "xudong-huang-may": {
-    "name": "may",
+    "name": "Xudong-Huang/may",
     "officialUrl": "https://github.com/Xudong-Huang/may",
-    "lastChecked": "2026-12-02T01:16:02.448Z",
-    "revisionIdentifier": "cc8fdfa5",
-    "lastVerified": "2026-12-02T01:16:02.448Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-03T03:32:47.739Z",
+    "lastVerified": "2026-12-03T03:32:47.739Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xudong-huang-may",
+    "contentHash": "196277d14821c7f5c76f7dc7e521ad6492e195d4eb15f1b63369688d20ff1c9a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
     "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -10255,5 +10265,19 @@
     "lastChecked": "2026-12-03T03:22:22.021Z",
     "revisionIdentifier": "5f4ea2bf",
     "lastVerified": "2026-12-03T03:22:22.021Z"
+  },
+  "rehypejs-rehype": {
+    "name": "rehype",
+    "officialUrl": "https://github.com/rehypejs/rehype",
+    "lastChecked": "2026-12-03T03:32:45.213Z",
+    "revisionIdentifier": "cae74c7f",
+    "lastVerified": "2026-12-03T03:32:45.213Z"
+  },
+  "kitlangton-hex": {
+    "name": "Hex",
+    "officialUrl": "https://github.com/kitlangton/Hex",
+    "lastChecked": "2026-12-03T03:32:47.718Z",
+    "revisionIdentifier": "3e300721",
+    "lastVerified": "2026-12-03T03:32:47.718Z"
   }
 }

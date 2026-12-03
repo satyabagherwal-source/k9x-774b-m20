@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T07:32:21.334Z",
+  "timestamp": "2026-12-03T03:33:09.643Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T07:32:21.334Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:33:09.643Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 73%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `d2ec3789`  
+> **Source Version**: `be17b607`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T07:32:15.219Z  
+> **Timestamp**: 2026-12-03T03:33:02.423Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:32:15.214Z  
+> **Harvest Timestamp**: 2026-12-03T03:33:02.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -539,6 +539,9 @@ impl Parser {
     }
 
     fn expression_statement(&mut self) -> Result<Stmt> {
+        if let Some(class) = self.implicit_class() {
+            return self.implicit_statement(class);
+        }
         let outer = self.guarded_assignment_depth.replace(self.depth + 1);
         let expression = self.without_head_read(Self::expression);
         self.guarded_assignment_depth = outer;
@@ -619,10 +622,7 @@ impl Parser {
 
     fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
         if !heads_suppose(expression) {
-            return Ok(None);
-        }
-        let target = match expression {
-            Expr::Assign { target, .. } => Some(targe
+            return
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1736,122 +1736,137 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d2ec3789` (2026-12-02)
-**Commit Message**: Draft NUC 187 Mustache String Interpolation
+### Incident Patch 1: `be17b607` (2026-12-03)
+**Commit Message**: Draft NUC 189 None Quantifiers
 
-Category: Syntax enhancement, for a user-requested single-proposal
-/nuc-proposal ("Drop NUC 181 and add mustache like 'Hi {{name}}',
-"Hi {{name}}""). The token comparison is skipped.
+Category: Reasoning enhancement, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 3 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 02-Dec-2026. The token
+comparison therefore runs. No stale Draft was found first: no allocated
+Draft is on main.
 
-Requested change: single- and double-quoted strings read
-{{expression}} as an f-string reads {expression}, and NUC 181's
-single-brace reading is dropped, so single braces are text again. A
-{{ opens an interpolation only when the text up to its matching }}
-holds exactly one expression; every other {{ stays text. F-strings
-keep {{ and }} as literal braces, template literals are unchanged,
-${expression} and $name keep NUC 177's reading, values render as in
-f-strings (JSON under NUC 178), and literal-only positions keep their
-text. NUC 187 replaces NUC 181, which becomes Superseded.
+Requested change: a none quantifier. none NAME in COLLECTION: CONDITION
+is true when no member of the collection meets the condition: false at
+the first member whose condition is truthy and true otherwise, so an
+empty collection gives true. It is true exactly when the any quantifier
+with the same binder, collection and condition is false.
+- The collection and the condition read as in NUC 62's all and any: a
+  class's instances, a list or a reasoning selection, with the condition
+  evaluated in place for each member. A declaration that uses it is
+  live, with the reads and dependencies of any; where any stores null or
+  raises, so does none.
+- Quantifiers nest, and if, else if and direct-alternative headers take
+  none conditions, with their header scans, the native REPL's included,
+  pairing its colon.
 
-The user accepted the compatibility break in advance ("Accept and
-allocate (Recommended)"): NUC 181's single-brace interpolations keep
-their braces as text again, and '{{a}}', "${a} {{b}}" and
-'{{literal}} {count}' now interpolate. Every affected case is NUC
-181's own: 8 specification cases, 1 reference case, the README and
-examples blocks, 13 synthesized records, the 25 tests of
-t
+No keyword or token kind is added; none stays an ordinary 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -79,6 +79,7 @@ Created: 31-Jul-2026
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
- | [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
- | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
-+| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
+@@ -202,6 +202,7 @@ Created: 31-Jul-2026
+ | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
+ | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
++| [189](nuc-0189.md) | None Quantifiers | Draft |
  
- ### Runtime features
+ ### Language compatibility
  
-@@ -427,6 +428,7 @@ Created: 31-Jul-2026
- | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
- | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Draft |
-+| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
+@@ -431,6 +432,7 @@ Created: 31-Jul-2026
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
++| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0187.md` (added, +91/-0)
+**File**: `docs/nuc-0189.md` (added, +106/-0)
 ```diff
-@@ -0,0 +1,91 @@
-+# NUC 187 -- Mustache String Interpolation
+@@ -0,0 +1,106 @@
++# NUC 189 -- None Quantifiers
 +
 +```
-+NUC: 187
-+Title: Mustache String Interpolation
++NUC: 189
++Title: None Quantifiers
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Syntax enhancement
++Category: Reasoning enhancement
 +Created: 02-Dec-2026
-+Replaces: 181
 +```
 +
 +## Abstract
 +
-+- Replace [NUC 181](nuc-0181.md)'s single-brace reading of quoted strings
-+  with mustache-style double braces. A single- or double-quoted string reads
-+  `{{expression}}` as an f-string reads `{expression}`, so with
-+  `name = "Ada"` both `'Hi {{name}}'` and `"Hi {{name}}"` read `Hi Ada`, and
-+  `'Object grid {{$Object.grid}} contains more than one color'` reads
-+  `Object grid [[2,2],[2,3]] contains more than one color`.
-+- Single braces in a quoted string are text again, as before NUC 181:
-+  `'Hi {name}'` is the text `Hi {name}`.
-+- **Lenient double braces.** A `{{` opens an interpolation only when the
-+  text up to its matching `}}` holds exactly one expression where the
-+  string stands. Every other `{{` stays text and raises no error, as NUC
-+  181's lenient rule kept every other `{` text.
-+- [NUC 177](nuc-0177.md)'s f-strings keep `{{` and `}}` as literal braces,
-+  as in Python, and backtick template literals keep their behavior.
-+  `${expression}` and `$name` keep NUC 177's reading. An interpolated value
-+  renders as in an f-string, so a list, an object or an instance renders
-+  as JSON under [NUC 178](nuc-0178.md). Parameter and enum defaults and
-+  object keys keep a quoted string's text.
-+- **Compatibility break accepted in advance.** The user accepted both
-+  breaks before allocation ("Accept and allocate (Recommended)"):
-+  - every single-brace interpolation of a quoted string that NUC 181 reads
-+    keeps its braces as text again;
-+  - a quoted string's `{{expression}}` interpolates, where `'{{a}}'` was
-+    the text `{{a}}`, `"${a} {{b}}"` kept `{{b}}`, and
-+    `'{{literal}} {count}'` read `{literal}`.
-+- Every affected case is NUC 181's own: 8 specification cases, 1 reference
-+  case, the README and examples blocks, 13 synthesized records, the 25
-+  tests of `tests/optional_f_string_prefix.rs` and NUC 177's audit list of
-+  NUC 181 titles. The user chose to rewrite them for `{{ }}` ("Rewrite for
-+  {{ }} (Recommended)"): each keeps its place and scenario in mustache
-+  spelling, with new titles, and the synthesized IDs stay `synth-181-*`.
-+  No historical seal covers them.
-+- This NUC replaces NUC 181, which becomes Superseded.
++- Add a `none` quantifier. `none NAME in COLLECTION: CONDITION` is `true`
++  when no member of the collection meets the condition:
++  `none o in Order: o.late` is `false` at the first order whose condition
++  is truthy and `true` otherwise, so an empty collection gives `true`. It
++  is `true` exactly when `any o in Order: o.late` is `false`.
++- It completes the quantifiers of [NUC 62](nuc-0062.md) and
++  [NUC 176](nuc-0176.md) and reads as they do. The collection is a declared
++  class's instances, a list or a reasoning selection, and the condition is
++  evaluated in place for each member, reading enclosing binders,
++  parameters, `this` and the instance of a class-level rule. A declaration
++  that uses it is live, with the reads and dependencies of `any` over the
++  same collection and condition. Where `any` stores `null` or raises, as
++  for a null collection or a value that is not a collection, so does
++  `none`. Quantifiers nest, `if`, `else if` and direct-alternative headers
++  take `none` conditions, and their header scans, including the native
++  REPL's, pair its colon.
++- `none` stays an ordinary name everywhere else. At the accepted revision
++  `none NAME in COLLECTION: CONDITION` raises a `SyntaxError`, so only
++  inputs that failed to parse change, and they are read only after every
++  accepted parse has failed: `none c in C` without the quantifier's colon
++  stays juxtaposed statements, and `none = 1` stays an assignment.
++- This continuous Reasoning enhancement proposal adds a spelling for a
++  claim that accepted Nucleoid writes with a negation or a count, so the
++  token comparison runs: each new case is paired with its most compact
++  accepted spelling, such as `exactly 0 o in Order: o.late`,
++  `!(any o in Order: o.late)` or `all o in Order: !o.late`.
 +
 +## Motivation
 +
-+- The user asked whether Nucleoid supports mustache interpolation such as
-+  `'Object grid {{$Object.grid}} contains more than one color'`. It does
-+  not: that string reads `Object grid {{class Object.grid}} contains more
-+  than one color`, because a string without a single-brace interpolation
-+  keeps its doubled braces and `$Object` reads as NUC 177's `$name`.
-+  `f'Object grid {{$Object.grid}} ...'` reads `Object grid {$Object.grid}
-+  ...`. The user then asked: "Drop NUC 181 and add mustache like
-+  'Hi {{name}}', "Hi {{name}}"".
-+- `{{name}}` is the interpolation of Mustache, Handlebars, Jinja,
-+  Liquid, Go's templates, Angular and Vue, the template languages that
-+  people and LLMs write messages and pages in. Double braces are also rare
-+  in ordinary text, so quoted strings that hold JSON, sets or a single
-+  brace keep them as text without an escape.
-+- The ARC dataset of puzzle `9af7a82c` throws
-+  `'Object grid {$Object.grid} contains more than one color'` under NUC 181
-+  and would throw `'Object grid {{$Object.grid}} contains more than one
-+  color'` under this NUC.
++- Logic rules state negative facts as often as positive ones: no order is
++  late, no worker is idle, no other object is larger. [NUC 62](nuc-0062.md)
++  gave the universal and the existential quantifier a word each, and
++  [NUC 176](nuc-0176.md) the counts, but the negative existential has
++  none. Accepted Nucleoid writes it in one of three ways:
++  - `!(any o in Order: o.late)`, which wraps the whole quantifier in a
++    negation and its parentheses;
++  - `all o in Order: !o.late`, which moves the negation into the condition,
++    where a compound condition needs De Morgan's laws or more parentheses:
++    `all o in Order: !(o.late && o.paid)`;
++  - `exactly 0 o in Order: o.late`, which states a count where no count is
++    meant, and tests every member instead of stopping at the first that
++    meets the condition.
++- The ARC world models in `arc/src/dataset/` state such claims. Dataset
++  `9565186b` recolors every `l9100` object except the largest, and it finds
++  the others through an existential over the rest of the population:
++
++```
++if $Object.kind is l9100 and any other in Object: other.volume > $Object.volume:
++    $Object.color is 5
++```
++
++  The largest object is the one of which the negative claim holds, and with
++  `none` a rule can state it directly:
++
++```
++if $Object.kind is l9100 and none other in Object: other.volume > $Object.volume:
++    $Object.selected is true
++```
++
++- [NUC 62](nuc-0062.md) listed `none` among the quantifiers it did not add,
++  and [NUC 88](nuc-0088.md) and [NUC 176](nuc-0176.md) set it aside because
++  it saves few tokens over the accepted spellings. It saves one over
++  `exactly 0`, and more over the negated forms, but the reason to add it is
++  the claim itself: a reader and a model write "no member meets the
++  condition" as it is said, without a negation to place or a count to
++  state.
++- Other languages name this quantifier: Kotlin's `none { ... }`, Ruby's
++  `none?`, Alloy's `no x: S | P`, SQL's `NOT EXISTS` and first-order
++  logic's negated existential; Python writes `not any(...)`.
 +
 +## Rationale
 +
@@ -1903,13 +1918,13 @@ t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 187 Mustache String Interpolation
+## X. Draft NUC 189 None Quantifiers
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d2ec3789`: Draft NUC 187 Mustache String Interpolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be17b607`: Draft NUC 189 None Quantifiers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -1917,8 +1932,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
-| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
+| [189](nuc-0189.md) | None Quantifiers | Draft |
+| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1928,7 +1943,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d2ec3789` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be17b607` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

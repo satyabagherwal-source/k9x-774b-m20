@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2602ce7a",
+    "sourceVersion": "be17b607",
     "license": "Apache-2.0",
-    "contentHash": "a4e5b57d3fe28e97d25201c1fbf85607ed3d81b1edbec0297560d75eb8c8ed28",
-    "lastHarvestedAt": "2026-12-03T02:51:34.184Z",
+    "contentHash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
+    "lastHarvestedAt": "2026-12-03T03:33:03.891Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5893,10 +5893,10 @@
     "repository": "Xudong-Huang/may",
     "platform": "github",
     "sourceUrl": "https://github.com/Xudong-Huang/may",
-    "sourceVersion": "cc8fdfa5",
+    "sourceVersion": "c0aeba74",
     "license": "Apache-2.0",
-    "contentHash": "29c58831e793ca5b7b7f623f1f25d8e7d58881ecc8cb0c87b61e9781470c9e51",
-    "lastHarvestedAt": "2026-11-28T01:54:49.215Z",
+    "contentHash": "196277d14821c7f5c76f7dc7e521ad6492e195d4eb15f1b63369688d20ff1c9a",
+    "lastHarvestedAt": "2026-12-03T03:32:49.431Z",
     "learningId": "learn-github-xudong-huang-may"
   },
   "rcbyr-keen-slider": {
@@ -6553,10 +6553,10 @@
     "repository": "run-llama/llama_index",
     "platform": "github",
     "sourceUrl": "https://github.com/run-llama/llama_index",
-    "sourceVersion": "6c0bca0a",
+    "sourceVersion": "abf5e307",
     "license": "MIT",
-    "contentHash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
-    "lastHarvestedAt": "2026-12-02T06:35:17.958Z",
+    "contentHash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
+    "lastHarvestedAt": "2026-12-03T03:33:00.947Z",
     "learningId": "learn-github-run-llama-llama_index"
   },
   "vercel-labs-opensrc": {

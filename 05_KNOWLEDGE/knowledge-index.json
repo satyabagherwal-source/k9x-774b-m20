@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T03:22:42.390Z",
+  "last_updated": "2026-12-03T03:33:14.658Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29431,
+  "total_items": 29440,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219053,8 +219053,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "cc8fdfa5",
-      "content_hash": "29c58831e793ca5b7b7f623f1f25d8e7d58881ecc8cb0c87b61e9781470c9e51",
+      "source_version": "c0aeba74",
+      "content_hash": "196277d14821c7f5c76f7dc7e521ad6492e195d4eb15f1b63369688d20ff1c9a",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -219082,6 +219082,11 @@
           "number": 11011,
           "title": "add JoinHandle::is_finished and deprecate is_done",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11902,
+          "title": "soak worker event-loop panic restart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219089,7 +219094,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:54:48.851Z",
+      "verified_at": "2026-12-03T03:32:49.053Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219143,10 +219148,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "cc8fdfa5",
-      "content_hash": "3b85a17e5fcf8ad33f795c779e750223ce5f4d6a55096a9a2254726a513894a2",
+      "source_version": "c0aeba74",
+      "content_hash": "13be2115e984af81a2064b5f728a402c6e5ec758614afaa5804847b11f8b8748",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:54:50.191Z"
+      "persisted_at": "2026-12-03T03:32:50.362Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -219429,9 +219434,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b01b4bbfda8da9ecfcfc11a95343eb2509f9e4b1f1d9332908ec1a06195f2b1",
+      "content_hash": "2e7042716f6a80315586acf0a3cd426903010d818aba8b7fe4e6dca64e658cd7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:55:04.412Z"
+      "persisted_at": "2026-12-03T03:33:08.667Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -233051,8 +233056,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "2187cd4b",
-      "content_hash": "c353359e7dd3f2ee9d96536f55503ef387af5e37149306cdf4ad27b2e927cbed",
+      "source_version": "be17b607",
+      "content_hash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233530,6 +233535,11 @@
           "number": 11779,
           "title": "Use mustache interpolation in ARC dataset",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11903,
+          "title": "Draft NUC 189 None Quantifiers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233537,7 +233547,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T21:08:30.992Z",
+      "verified_at": "2026-12-03T03:33:03.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233579,10 +233589,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2602ce7a",
-      "content_hash": "ba2aa1cfddadebde2bfbb031f74bcfa26cb12828b84ba0b0632c80dcc1316dfc",
+      "source_version": "be17b607",
+      "content_hash": "c089a81d2ab1261f2af16943fd289292b4f9fc8da14362582d2d15910106bcc4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T02:51:34.766Z"
+      "persisted_at": "2026-12-03T03:33:04.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -233591,10 +233601,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2602ce7a",
-      "content_hash": "4d243faee07163b633f81b47d1e2f2a285bd940870006993cbaef68bea61864f",
+      "source_version": "be17b607",
+      "content_hash": "ab980036a8da289401a73e2aabdf4583f7cb7f3e7da1ccb1122e564ef0104b8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T02:51:35.014Z"
+      "persisted_at": "2026-12-03T03:33:04.771Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234867,9 +234877,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd1436857658efa5520612feedb99349a96dff76289a0921857f53735f9a965e",
+      "content_hash": "302622b1c3be378bb48d7917059261502478c809d3640469a87efa5c5e71d038",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:32:21.726Z"
+      "persisted_at": "2026-12-03T03:33:10.091Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -234879,9 +234889,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "0aa906d722426822301701df7d6078c8ba892b10d8f0c5febe1d9a8ab3c297a7",
+      "content_hash": "cff263942310d29f2bf96763c80127f1f6b833ac8f9d4c6948d675452fc3d211",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:08:39.083Z"
+      "persisted_at": "2026-12-03T03:33:10.340Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -247744,8 +247754,8 @@
       "slug": "run-llama-llama_index",
       "platform": "github",
       "source_url": "https://github.com/run-llama/llama_index",
-      "source_version": "6c0bca0a",
-      "content_hash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
+      "source_version": "abf5e307",
+      "content_hash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
       "dossier_path": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
       "promoted_rules": [
@@ -247775,7 +247785,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:35:17.599Z",
+      "verified_at": "2026-12-03T03:33:00.540Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247817,10 +247827,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "repository": "run-llama/llama_index",
-      "source_version": "6c0bca0a",
-      "content_hash": "cf6c93515fe0f49476d4e54b9f16716a685a87ce05cf6cc22e515832877b118c",
+      "source_version": "abf5e307",
+      "content_hash": "1c8c6be877036ebb93ac48b047c444a1c0cd8ade3b6738c59947bc16f1ecf33a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:35:18.636Z"
+      "persisted_at": "2026-12-03T03:33:01.582Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index",
@@ -247829,10 +247839,10 @@
       "relative_path": "08_VERIFICATION/run-llama-llama_index-verification-protocol-empirical-defect-shield-for-run-llam.md",
       "title": "Verification Protocol: Empirical Defect Shield for run-llama/llama_index",
       "repository": "run-llama/llama_index",
-      "source_version": "6c0bca0a",
-      "content_hash": "ee1e802e8771c4898324633b3d58c77bf56f61f3212e3e47cddf7ff3732eca54",
+      "source_version": "abf5e307",
+      "content_hash": "957a1554ddc187b7c8d0baee6c7b06f3c7dec0b18c66d974505941284789fdb1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:35:18.941Z"
+      "persisted_at": "2026-12-03T03:33:01.895Z"
     },
     "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8": {
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
@@ -394058,9 +394068,9 @@
       "title": "Technical Construction Intelligence: run-llama-llama_index-learnings Core Invariants",
       "repository": "run-llama-llama_index-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfa43a5bbd34620cc209b6353f59fc456f67725e0bc0af52ba94ddd86b56e659",
+      "content_hash": "1cc5ed75acd3feade1e948c292ec3314aee84577b7a3d81410641eebe9c8bbbe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T06:35:27.442Z"
+      "persisted_at": "2026-12-03T03:33:14.350Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-run-llama-llama_index-learning",
@@ -394070,9 +394080,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for run-llama-llama_index-learnings",
       "repository": "run-llama-llama_index-learnings",
       "source_version": "HEAD",
-      "content_hash": "e971c74b198664b36896b7446bfde62f8117d0dba91db62d80dd7deb5a12a59b",
+      "content_hash": "ffe27d392ec9ecaac762f29013a47a54ab9d613011ecd21408bc7994720e19b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:35:27.739Z"
+      "persisted_at": "2026-12-03T03:33:14.658Z"
     },
     "rule-11554": {
       "learning_id": "rule-11554",
@@ -406957,6 +406967,118 @@
       "content_hash": "92dce0d701bc575a85827460be1499c22f51b5e5e75f1b0955c036fe6d2543d8",
       "domain_letter": "M",
       "persisted_at": "2026-12-03T03:22:40.478Z"
+    },
+    "rule-11902": {
+      "learning_id": "rule-11902",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11902,
+      "title": "soak worker event-loop panic restart",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "c0aeba74",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:32:49.053Z"
+    },
+    "candidate_directive-soak-worker-event-loop-panic-restart": {
+      "item_id": "candidate_directive-soak-worker-event-loop-panic-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1P7G-soak-worker-event-loop-panic-restart.md",
+      "title": "soak worker event-loop panic restart",
+      "repository": "Xudong-Huang/may",
+      "source_version": "c0aeba74",
+      "content_hash": "b7c9ced51b03bbecf9786983d3dc08f2583e8f78e91e705a000d7b57ad0275bb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T03:32:49.764Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-xudong-huang-may-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-xudong-huang-may-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xudong-huang-may-quality-verification-intelligence-xudong-huang-may-core-invaria.md",
+      "title": "Quality & Verification Intelligence: Xudong-Huang/may Core Invariants",
+      "repository": "Xudong-Huang/may",
+      "source_version": "c0aeba74",
+      "content_hash": "567cd3af79fa74ab17978f38cdebd9384154b3416e21052d61ac190124159599",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T03:32:50.105Z"
+    },
+    "candidate_directive-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve": {
+      "item_id": "candidate_directive-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1Y4M-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve.md",
+      "title": "move to signnow-mcp-server 3.x to clear critical fastmcp CVE",
+      "repository": "run-llama/llama_index",
+      "source_version": "abf5e307",
+      "content_hash": "fec6786632b9d41015e4f104ee02fd43e8ad63e68f158d799ebc9584e7886618",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:33:01.324Z"
+    },
+    "rule-11903": {
+      "learning_id": "rule-11903",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11903,
+      "title": "Draft NUC 189 None Quantifiers",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "be17b607",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:33:03.536Z"
+    },
+    "candidate_directive-draft-nuc-189-none-quantifiers": {
+      "item_id": "candidate_directive-draft-nuc-189-none-quantifiers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-24NP-draft-nuc-189-none-quantifiers.md",
+      "title": "Draft NUC 189 None Quantifiers",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d95c833b0b60e5abf6ed924dd67537a41907f9a788b9a5b35295f3dcef1cef17",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T03:33:09.786Z"
+    },
+    "candidate_directive-test-soak-worker-event-loop-panic-restart": {
+      "item_id": "candidate_directive-test-soak-worker-event-loop-panic-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-23EM-test-soak-worker-event-loop-panic-restart.md",
+      "title": "test: soak worker event-loop panic restart",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "547f76d2949a04dd687e76994d71db5a2792bb315691a1370b79c711efd84601",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T03:33:08.164Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-xudong-huang-may-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xudong-huang-may-learnings-quality-verification-intelligence-xudong-huang-may-le.md",
+      "title": "Quality & Verification Intelligence: xudong-huang-may-learnings Core Invariants",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "266e592d961a1a432f772b926981f39a6f11c7b1b022fc9b7ad35ff51cf09645",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T03:33:08.426Z"
+    },
+    "candidate_directive-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve": {
+      "item_id": "candidate_directive-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-27ZH-tools-signnow-move-to-signnow-mcp-server-3-x-to-clear-critical-fastmcp-cve.md",
+      "title": "tools-signnow): move to signnow-mcp-server 3.x to clear critical fastmcp CVE",
+      "repository": "run-llama-llama_index-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d8edc97c1ea72b08de7245a9823579a18a9b4c35e56f2834062e64fb4241063",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:33:14.099Z"
     }
   },
   "ai-builder-brain": {

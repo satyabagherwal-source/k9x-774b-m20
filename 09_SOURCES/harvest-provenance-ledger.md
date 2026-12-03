@@ -15569,3 +15569,6 @@ Every entry in this ledger must capture:
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `4517b22a` | Multi-dimensional audit evidence | 2026-12-03T03:12:37.348Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `3cd35429` | Multi-dimensional audit evidence | 2026-12-03T03:22:30.203Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `8e9f0456` | Multi-dimensional audit evidence | 2026-12-03T03:22:33.549Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `c0aeba74` | Multi-dimensional audit evidence | 2026-12-03T03:32:49.431Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `abf5e307` | Multi-dimensional audit evidence | 2026-12-03T03:33:00.947Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `be17b607` | Multi-dimensional audit evidence | 2026-12-03T03:33:03.891Z |

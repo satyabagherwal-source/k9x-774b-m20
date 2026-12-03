@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T03:22:33.559Z",
+  "last_updated": "2026-12-03T03:33:03.901Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a4e5b57d3fe28e97d25201c1fbf85607ed3d81b1edbec0297560d75eb8c8ed28",
-      "verified_at": "2026-12-03T02:51:34.252Z",
+      "content_hash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
+      "verified_at": "2026-12-03T03:33:03.900Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T02:51:34.252Z"
+      "last_updated": "2026-12-03T03:33:03.900Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -8961,14 +8961,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xudong-huang-may",
-      "content_hash": "29c58831e793ca5b7b7f623f1f25d8e7d58881ecc8cb0c87b61e9781470c9e51",
-      "verified_at": "2026-11-28T01:54:49.227Z",
+      "content_hash": "196277d14821c7f5c76f7dc7e521ad6492e195d4eb15f1b63369688d20ff1c9a",
+      "verified_at": "2026-12-03T03:32:49.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:54:49.227Z"
+      "last_updated": "2026-12-03T03:32:49.440Z"
     },
     "rcbyr/keen-slider": {
       "repository": "rcbyr/keen-slider",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
-      "verified_at": "2026-12-02T06:35:17.969Z",
+      "content_hash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
+      "verified_at": "2026-12-03T03:33:01.005Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:35:17.969Z"
+      "last_updated": "2026-12-03T03:33:01.005Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",
