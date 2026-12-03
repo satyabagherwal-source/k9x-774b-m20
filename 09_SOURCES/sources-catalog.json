@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "5f4777ff",
+    "sourceVersion": "b716f09c",
     "license": "NOASSERTION",
-    "contentHash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
-    "lastHarvestedAt": "2026-12-02T20:48:23.020Z",
+    "contentHash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
+    "lastHarvestedAt": "2026-12-03T17:44:07.537Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -10515,8 +10515,8 @@
     "sourceUrl": "https://huggingface.co/RecursiveSI/flint",
     "sourceVersion": "hf-recursivesi-flint",
     "license": "Open-Source",
-    "contentHash": "e3e43ff8a62c7ee00ea9ee5f593a3f48c5498e38df951b65fd595c37f193562b",
-    "lastHarvestedAt": "2026-11-28T20:59:34.460Z",
+    "contentHash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
+    "lastHarvestedAt": "2026-12-03T17:43:50.816Z",
     "learningId": "learn-huggingface-recursivesi-flint"
   },
   "hf-qwen-qwen3-14b": {

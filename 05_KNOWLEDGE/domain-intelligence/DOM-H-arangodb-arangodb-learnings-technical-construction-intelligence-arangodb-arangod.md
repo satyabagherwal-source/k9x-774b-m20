@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T20:48:28.593Z",
+  "timestamp": "2026-12-03T17:44:12.625Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arangodb-arangodb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arangodb-arangodb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T20:48:28.593Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T17:44:12.625Z`  
 > **Learning ID**: `LEARN-EVO-arangodb-arangodb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arangodb-arangodb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source**: github ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
-> **Source Version**: `5f4777ff`  
+> **Source Version**: `b716f09c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T20:48:21.519Z  
+> **Timestamp**: 2026-12-03T17:44:06.109Z  
 > **Learning ID**: `learn-github-arangodb-arangodb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arangodb-arangodb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arangodb/arangodb](https://github.com/arangodb/arangodb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:48:21.514Z  
+> **Harvest Timestamp**: 2026-12-03T17:44:06.104Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1669,13 +1669,15 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23811** (2026-12-02): **[4.0] Upgrade OpenSSL to 3.5.10**
-  *Symptoms*: Upgrade OpenSSL to 3.5.10 in 4.0.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-40:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
+- **Issue #23831** (2026-12-03): **Expose new sanitizer reports per instance**
+  *Symptoms*: ### Scope & Purpose  Stacked on https://github.com/arangodb/arangodb/pull/23830.  - `instance.getNewSanitizerReports()` returns `{instance: <name>, pid, reports}` for report lines written since the previous call, or `null`. Returns `null` without reading if the instance has no PID. - `instanceManager.getNewSanitizerReports()` collects these across all arangods, or returns `null` if none has new lines.  ### Testing  Throwaway arangosh script calling both methods on stub instances/handlers (the `instance` constructor allocates ports and builds arangod args, so it isn't constructed directly).  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
-  > > LGTM. one gap left in oskar 6e39113. when the source has no BUILD_IMAGE_SHA256 it still uses the Hub tag unchecked, which is any 3.12 source from before #23810. could it skip Hub when there's no pin?  oskar won't be used for releases in future. And since 3.12 has #23810 every future release will take it into account.
+  > Folded into #23832.
 
-- **Issue #23810** (2026-12-02): **[3.12] Upgrade OpenSSL to 3.5.10**
-  *Symptoms*: Upgrade OpenSSL to 3.5.10 in 3.12.  The build image pipeline (`rebuild-images` = `build` or `all`) now also copies the multi-arch build image to Docker Hub as `arangodb/ubuntubuildarangodb-312:<tag>` (needs the `coredb-nightly-packages` context), so oskar can pull it from there instead of ECR. The image tag is committed only after the copy succeeded. 
+- **Issue #23830** (2026-12-03): **Add progressive reading of sanitizer logs to sanHandler**
+  *Symptoms*: ### Scope & Purpose  Stacked on #23829.  `sanHandler.readNewReportLines(pid)` returns the complete lines appended to the sanitizer logs (`<log_path>.<exe>.<pid>`) and the report timestamp sidecar (`sanitizer_reports.log.<pid>`) since its previous call, keyed by file name, or `null` if there are none. The number of lines already read is stored per file on the handler instance. A trailing line without newline is left for the next call, since the sanitizer may still be writing it.  The file name construction is shared with `fetchSanFileAfterExit` via `sanLogName`/`reportLogName`.  ### Testing  Throwaway arangosh script against fake files: disabled handler, missing files, first read, nothing new, incremental read, partial line completed later, per-instance state. Existing behaviour of #23829 rechecked.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > Folded into #23832.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1692,32 +1694,131 @@ U_INTERNAL double  U_EXPORT2 uprv_ceil(double d);
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f4777ff` (2026-12-02)
-**Commit Message**: [BTS-2505] Note the smart-join-smart-edge document-not-found fix (#23674)
+### Incident Patch 1: `b716f09c` (2026-12-03)
+**Commit Message**: [COR-1113] Fix a fullCount hang for object iteration over ENTRIES() (#23812)
 
-**File**: `CHANGELOG` (modified, +5/-0)
+**File**: `CHANGELOG` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,11 @@
+@@ -1,6 +1,10 @@
  4.0.0-devel (2026-XX-XX)
  ------------------------
  
-+* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
-+  SmartGraph edge, found through a join condition such as e._from == x._id or
-+  e._to == x._id, could fail with error 1202 (document not found) when the
-+  smart-join-smart-edge optimizer rule was enabled.
++* COR-1113: Fix a hang when `fullCount` is enabled for
++  `FOR [k, v] IN ENTRIES(obj)` with a LIMIT. The object iterator skipped
++  entries already consumed instead of the entries still left in the object.
 +
- * Upgraded OpenSSL to 3.5.10.
+ * Updated minimatch to 11.0.10 to resolve CVE-2026-140006, CVE-2026-140007 and
+   CVE-2026-140008.
  
- * COR-1299: Follow-up to the initial version, to fix a wrong order and
+```
+
+**File**: `arangod/Aql/Executor/EnumerateListExecutor.cpp` (modified, +2/-2)
+```diff
+@@ -566,8 +566,8 @@ EnumerateListObjectExecutor::skipRowsRange(AqlItemBlockInputRange& inputRange,
+           return call.getOffset();
+         } else {
+           TRI_ASSERT(call.needsFullCount());
+-          // fullCount phase - skippen bis zum ende
+-          return _objIterator.index();
++          // Skip the remaining entries in this object.
++          return _objIterator.size() - _objIterator.index();
+         }
+       });
+       auto const skipped = skipElement(skip);
+```
+
+**File**: `tests/js/client/aql/aql-object-enumeration.js` (modified, +43/-0)
+```diff
+@@ -390,6 +390,49 @@ function enumerateObjectLimitTestSuite() {
+   const offsets = [0, 1, 5, 12, 78, 300, 345, 1003];
+   const counts = [1, 5, 80, 501, 1005, 2000, 6000];
+ 
++  // LIMIT is applied directly to object iteration. fullCount previously used
++  // index() as the skip count, but it is 0 for each new object, so the query
++  // never finished. Five objects with ten keys each produce 50 rows.
++  testSuite.testEntriesObjectIterationLimitFullCount = function () {
++    const objs = [];
++    for (let i = 0; i < 5; ++i) {
++      const o = {};
++      for (let j = 0; j < 10; ++j) {
++        o["k" + j] = i * 100 + j;
++      }
++      objs.push(o);
++    }
++    const query = "FOR doc IN @objs FOR [k, v] IN ENTRIES(doc) LIMIT 2, 3 RETURN v";
++    const options = {
++      fullCount: true,
++      optimizer: {rules: ["+replace-entries-with-object-iteration"]}
++    };
++    const stmt = db._createStatement({query, bindVars: {objs}, options});
++    const plan = stmt.explain().plan;
++    // FOR doc IN @objs is a second EnumerateListNode, count only the object one.
++    const enumerate = plan.nodes.filter(node => node.type === "EnumerateListNode" && node.mode === "object");
++    assertEqual(1, enumerate.length);
++    assertTrue(plan.rules.includes("replace-entries-with-object-iteration"));
++
++    const cursor = stmt.execute();
++    assertEqual([2, 3, 4], cursor.toArray());
++    assertEqual(50, cursor.getExtra().stats.fullCount);
++
++    const disabled = db._query(query, {objs}, {
++      fullCount: true,
++      optimizer: {rules: ["-replace-entries-with-object-iteration"]}
++    });
++    assertEqual([2, 3, 4], disabled.toArray());
++    assertEqual(50, disabled.getExtra().stats.fullCount);
++
++    // fullCount starts on a fresh object, where the old skip amount was 0.
++    const none = db._query(
++      "FOR doc IN @objs FOR [k, v] IN ENTRIES(doc) LIMIT 0, 0 RETURN v",
++      {objs}, options);
++    assertEqual([], none.toArray());
++    assertEqual(50, none.getExtra().stats.fullCount);
++  };
++
+   for (const offset of offsets) {
+     for (const count of counts) {
+ 
+```
+
+---
+
+### Incident Patch 2: `cba0f463` (2026-12-03)
+**Commit Message**: Bug fix/fix trx use after free [BTS-2610] (#23817)
+
+* Use call by value
+
+* Add a regression test
+
+* Use simpler fix
+
+**File**: `arangod/Transaction/Manager.cpp` (modified, +4/-1)
+```diff
+@@ -1597,11 +1597,14 @@ futures::Future<bool> Manager::abortFollowerTrxOnShard(DataSourceId cid) {
+     co_return false;
+   }
+ 
++  // the aborts are coroutines that keep a reference to the database name
++  // across suspensions, so it must outlive them: a temporary would not
++  std::string const anyDatabase;
+   std::vector<futures::Future<Result>> aborts;
+   aborts.reserve(selected.size());
+   for (auto tid : selected) {
+     // waits for transactions in use, soft-aborts them if they stay in use
+-    aborts.emplace_back(abortOrSoftAbortManagedTrx(tid, "" /*any database*/));
++    aborts.emplace_back(abortOrSoftAbortManagedTrx(tid, anyDatabase));
+   }
+   auto results = co_await futures::collectAll(aborts.begin(), aborts.end());
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23811** (2026-12-02): [4.0] Upgrade OpenSSL to 3.5.10 (@KVS85)
-- **PR #23810** (2026-12-02): [3.12] Upgrade OpenSSL to 3.5.10 (@KVS85)
-- **PR #23809** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
-- **PR #23808** (closed): Upgrade OpenSSL to 3.5.10 (@KVS85)
-- **PR #23807** (2026-12-02): [3.11.14] Upgrade OpenSSL to 3.5.10 and OpenLDAP to 2.6.16 (@KVS85)
-- **PR #23806** (2026-12-02): Move vector index around (@jbajic)
+- **PR #23831** (closed): Expose new sanitizer reports per instance (@dothebart)
+- **PR #23830** (closed): Add progressive reading of sanitizer logs to sanHandler (@dothebart)
+- **PR #23827** (2026-12-03): [3.12] Mark the remaining nightly publish steps as dry run in PR runs (@KVS85)
+- **PR #23826** (2026-12-03): Mark the remaining nightly publish steps as dry run in PR runs (@KVS85)
+- **PR #23821** (2026-12-03): Update node modules: minimatch to 11.0.10 (@KVS85)
+- **PR #23820** (2026-12-03): backport fix from devel [bts-2610] (@kvahed)
 
 ---
 
@@ -1737,13 +1838,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BTS-2505] Note the smart-join-smart-edge document-not-found fix
+## X. [COR-1113] Fix a fullCount hang for object iteration over ENTRIES()
 
 **RULE**:
 When implementing operations in `CHANGELOG`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arangodb/arangodb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f4777ff`: [BTS-2505] Note the smart-join-smart-edge document-not-found fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b716f09c`: [COR-1113] Fix a fullCount hang for object iteration over ENTRIES(). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG`.
@@ -1751,10 +1852,9 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-* BTS-2505: Fixed an issue where UPDATE, REPLACE, or REMOVE operations on a
-  SmartGraph edge, found through a join condition such as e._from == x._id or
-  e._to == x._id, could fail with error 1202 (document not found) when the
-  smart-join-smart-edge optimizer rule was enabled.
+* COR-1113: Fix a hang when `fullCount` is enabled for
+  `FOR [k, v] IN ENTRIES(obj)` with a LIMIT. The object iterator skipped
+  entries already consumed instead of the entries still left in the object.
 
 ```
 
@@ -1765,7 +1865,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f4777ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b716f09c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

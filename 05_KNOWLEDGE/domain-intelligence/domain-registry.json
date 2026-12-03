@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T17:34:14.804Z",
+  "last_updated": "2026-12-03T17:44:14.283Z",
   "total_records": 3251,
   "domains": {
     "A": {
@@ -16042,8 +16042,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "ce9d8ceb2beccd774234f6eaff9dd7b713acc3dee34b9eee7fa06c81f3a7caf9",
-      "created_at": "2026-12-03T15:57:11.546Z"
+      "content_hash": "35a6f6a20fe58af4c80ca8757968a00aed62d41170a6a05c9da993c50391fd85",
+      "created_at": "2026-12-03T17:44:14.283Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17404,8 +17404,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "2cbd7edaf3e3d4345ea9b6998b053489b7a24345f95faaa385932f02d01ed320",
-      "created_at": "2026-12-02T20:48:23.670Z"
+      "content_hash": "baf9c53a5864dfdb914971224e14143bcb760ff914d88c8ac3c42d9cce0df673",
+      "created_at": "2026-12-03T17:44:08.062Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -17473,8 +17473,8 @@
       "title": "Technical Construction Intelligence: arangodb-arangodb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-learnings-technical-construction-intelligence-arangodb-arangod.md",
       "repository": "arangodb-arangodb-learnings",
-      "content_hash": "b0708a3892c91d54fb57b58db583378dcb0a6ac2cc555e1e03e8bff8fa685b8b",
-      "created_at": "2026-12-02T20:48:29.077Z"
+      "content_hash": "a5e3125eba170b046f60efa33e96b3f0979bc521c3af1ca6a1d7ffb1b8bf588a",
+      "created_at": "2026-12-03T17:44:13.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zai-org-glm-5-3-core-invariants",
@@ -29222,8 +29222,8 @@
       "title": "Research & Knowledge Intelligence: RecursiveSI/flint Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-research-knowledge-intelligence-recursivesi-flint-core-inva.md",
       "repository": "RecursiveSI/flint",
-      "content_hash": "80ee235d8a0292c739c9b35f36146af8e31a39cc3e5a2f64fb2b13839251b76c",
-      "created_at": "2026-11-28T20:59:34.697Z"
+      "content_hash": "156ef6e21a004630495c13cf940d91181e52962a9d38d2e10a2bd51f0bed25f9",
+      "created_at": "2026-12-03T17:43:51.090Z"
     },
     "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-milvus-io-milvus-core-invariants",
@@ -29240,8 +29240,8 @@
       "title": "Research & Knowledge Intelligence: hf-recursivesi-flint-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-recursivesi-flint-learnings-research-knowledge-intelligence-hf-recursivesi-fl.md",
       "repository": "hf-recursivesi-flint-learnings",
-      "content_hash": "b39075dfe18af2e0aa793510a26ef655a60778fa3edbac1313046d79259a6ac0",
-      "created_at": "2026-11-28T20:59:47.744Z"
+      "content_hash": "6c8f855a3f61431e30cd66677e658cc2635de9e9a2531aa6de6b404c7e92923f",
+      "created_at": "2026-12-03T17:44:11.550Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xhtoken-spark-x2-6-4b-core-invariants",

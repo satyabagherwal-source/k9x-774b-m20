@@ -15745,3 +15745,5 @@
 | `CYCLE-20261203-3HR2` | `2026-12-03T17:34:01.886Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12056` | Yes (`9c2468bf...`) |
 | `CYCLE-20261203-3JCO` | `2026-12-03T17:34:03.960Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12057` | Yes (`258f5ee2...`) |
 | `CYCLE-20261203-3MX4` | `2026-12-03T17:34:08.584Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12058` | Yes (`89f0b8e6...`) |
+| `CYCLE-20261203-G462` | `2026-12-03T17:43:50.810Z` | `RecursiveSI/flint` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-recursivesi-flint-learnings.md` | Yes (`a9522713...`) |
+| `CYCLE-20261203-GH2K` | `2026-12-03T17:44:07.532Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12059` | Yes (`0a357e01...`) |

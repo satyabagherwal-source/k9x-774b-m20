@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-OG84",
-    "timestamp": "2026-12-02T03:34:51.172Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-OKSY",
-    "timestamp": "2026-12-02T03:34:57.106Z",
-    "repository": "RediSearch/RediSearch",
-    "learningId": "learn-github-redisearch-redisearch",
-    "contentHash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-ZDU9",
     "timestamp": "2026-12-02T03:43:21.297Z",
     "repository": "BAAI/bge-large-en-v1.5",
@@ -7490,6 +7460,36 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "89f0b8e61a2e25e9d2cda0f550ec0c49d0dceeff43cdda3ef0bf6ac94faa0458",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-G462",
+    "timestamp": "2026-12-03T17:43:50.810Z",
+    "repository": "RecursiveSI/flint",
+    "learningId": "learn-huggingface-recursivesi-flint",
+    "contentHash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-GH2K",
+    "timestamp": "2026-12-03T17:44:07.532Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

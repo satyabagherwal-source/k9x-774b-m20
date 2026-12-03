@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T17:34:08.594Z",
-  "total_cycles_completed": 14922,
-  "total_learnings_persisted": 14922,
-  "total_rules_promoted": 13069,
+  "last_updated": "2026-12-03T17:44:07.543Z",
+  "total_cycles_completed": 14924,
+  "total_learnings_persisted": 14924,
+  "total_rules_promoted": 13070,
   "history": [
-    {
-      "timestamp": "2026-12-03T03:22:30.209Z",
-      "repository": "nats-io/nats-server",
-      "learningId": "learn-github-nats-io-nats-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T03:22:33.555Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T03:32:49.437Z",
       "repository": "Xudong-Huang/may",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T17:34:08.594Z",
       "repository": "apple/foundationdb",
       "learningId": "learn-github-apple-foundationdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T17:43:50.822Z",
+      "repository": "RecursiveSI/flint",
+      "learningId": "learn-huggingface-recursivesi-flint",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T17:44:07.543Z",
+      "repository": "arangodb/arangodb",
+      "learningId": "learn-github-arangodb-arangodb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

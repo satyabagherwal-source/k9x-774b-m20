@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T17:34:12.056Z",
-    "lastVerified": "2026-12-03T17:34:12.056Z",
+    "lastChecked": "2026-12-03T17:44:11.046Z",
+    "lastVerified": "2026-12-03T17:44:11.046Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -293,8 +293,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T17:01:24.421Z",
-    "lastVerified": "2026-12-03T17:01:24.421Z",
+    "lastChecked": "2026-12-03T17:44:01.966Z",
+    "lastVerified": "2026-12-03T17:44:01.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,9 +333,9 @@
   "enaqx-awesome-react": {
     "name": "awesome-react",
     "officialUrl": "https://github.com/enaqx/awesome-react",
-    "lastChecked": "2026-12-01T11:19:51.218Z",
+    "lastChecked": "2026-12-03T17:43:52.290Z",
     "revisionIdentifier": "e6fd973e",
-    "lastVerified": "2026-12-01T11:19:51.218Z"
+    "lastVerified": "2026-12-03T17:43:52.290Z"
   },
   "nginx-kubernetes-ingress": {
     "name": "kubernetes-ingress",
@@ -843,9 +843,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-03T12:43:12.188Z",
+    "lastChecked": "2026-12-03T17:43:56.987Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-03T12:43:12.188Z"
+    "lastVerified": "2026-12-03T17:43:56.987Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -867,9 +867,9 @@
   "ducaale-xh": {
     "name": "xh",
     "officialUrl": "https://github.com/ducaale/xh",
-    "lastChecked": "2026-12-02T15:08:09.683Z",
+    "lastChecked": "2026-12-03T17:43:47.102Z",
     "revisionIdentifier": "8b21cc07",
-    "lastVerified": "2026-12-02T15:08:09.683Z"
+    "lastVerified": "2026-12-03T17:43:47.102Z"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -5351,14 +5351,14 @@
     "officialUrl": "https://github.com/arangodb/arangodb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-02T20:48:21.514Z",
-    "lastVerified": "2026-12-02T20:48:21.514Z",
+    "lastChecked": "2026-12-03T17:44:06.104Z",
+    "lastVerified": "2026-12-03T17:44:06.104Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-arangodb-arangodb",
-    "contentHash": "5c51e372fc4fd7a1d1e2b91760d72cb60281872ea85aa5de0877d3e93db0ebdc",
+    "contentHash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6306,9 +6306,9 @@
   "databricks-click": {
     "name": "click",
     "officialUrl": "https://github.com/databricks/click",
-    "lastChecked": "2026-12-02T22:16:33.030Z",
+    "lastChecked": "2026-12-03T17:43:54.516Z",
     "revisionIdentifier": "47ff7d1b",
-    "lastVerified": "2026-12-02T22:16:33.030Z"
+    "lastVerified": "2026-12-03T17:43:54.516Z"
   },
   "mariadb-server": {
     "name": "server",
@@ -12276,6 +12276,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-orcarouter-orcacyber-nano-1-0",
     "contentHash": "b5de6a78b00f24a74ec0cc5c0cd40aff11df05b313b0efb6279fdc9d07a7eab6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-recursivesi-flint": {
+    "name": "RecursiveSI/flint",
+    "officialUrl": "https://huggingface.co/RecursiveSI/flint",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T17:43:50.013Z",
+    "lastVerified": "2026-12-03T17:43:50.013Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-recursivesi-flint",
+    "contentHash": "a952271376bf9ecdd931782878882db4cf7711f0b26072217cc61236dd42eb90",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -15778,3 +15778,5 @@ Every entry in this ledger must capture:
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `d6fce043` | Multi-dimensional audit evidence | 2026-12-03T17:34:01.892Z |
 | `learn-github-rook-rook` | `https://github.com/rook/rook` | `cf7f54eb` | Multi-dimensional audit evidence | 2026-12-03T17:34:03.965Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `e6b0e7cd` | Multi-dimensional audit evidence | 2026-12-03T17:34:08.589Z |
+| `learn-huggingface-recursivesi-flint` | `https://huggingface.co/RecursiveSI/flint` | `hf-recursi` | Multi-dimensional audit evidence | 2026-12-03T17:43:50.816Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `b716f09c` | Multi-dimensional audit evidence | 2026-12-03T17:44:07.537Z |
