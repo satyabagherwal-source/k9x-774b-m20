@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T10:30:01.864Z",
+  "last_updated": "2026-12-03T10:46:11.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3066,14 +3066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-webdriverio-webdriverio",
-      "content_hash": "6492c11eb0badd4154e9c9aaae4dfa6773c5afd553e68b63e41ff6b82fc6ff79",
-      "verified_at": "2026-11-28T11:47:36.684Z",
+      "content_hash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
+      "verified_at": "2026-12-03T10:46:11.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T11:47:36.684Z"
+      "last_updated": "2026-12-03T10:46:11.827Z"
     },
     "RubenVerborgh/SPARQL.js": {
       "repository": "RubenVerborgh/SPARQL.js",

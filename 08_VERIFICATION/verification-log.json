@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-RV36",
-    "timestamp": "2026-12-01T20:09:36.546Z",
-    "repository": "CompVis/stable-diffusion-v1-4",
-    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-    "contentHash": "e0d69bd7b04239d3fce6899939a9bda58f93e21de437186db3bc8f7f76d6c290",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-S6WX",
     "timestamp": "2026-12-01T20:09:51.873Z",
     "repository": "risingwavelabs/risingwave",
@@ -7490,6 +7475,21 @@
     "repository": "cypress-io/cypress",
     "learningId": "learn-github-cypress-io-cypress",
     "contentHash": "ab81016bdf3bc3dca75c677b8d6070e495992d60b380dc710772487d79f67eb8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-J0IT",
+    "timestamp": "2026-12-03T10:46:11.813Z",
+    "repository": "webdriverio/webdriverio",
+    "learningId": "learn-github-webdriverio-webdriverio",
+    "contentHash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

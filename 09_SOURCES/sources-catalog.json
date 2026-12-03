@@ -1953,10 +1953,10 @@
     "repository": "webdriverio/webdriverio",
     "platform": "github",
     "sourceUrl": "https://github.com/webdriverio/webdriverio",
-    "sourceVersion": "f50ab796",
+    "sourceVersion": "ef46c800",
     "license": "MIT",
-    "contentHash": "6492c11eb0badd4154e9c9aaae4dfa6773c5afd553e68b63e41ff6b82fc6ff79",
-    "lastHarvestedAt": "2026-11-28T11:47:36.675Z",
+    "contentHash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
+    "lastHarvestedAt": "2026-12-03T10:46:11.819Z",
     "learningId": "learn-github-webdriverio-webdriverio"
   },
   "rubenverborgh-sparql.js": {

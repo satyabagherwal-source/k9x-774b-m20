@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T10:30:01.861Z",
-  "total_cycles_completed": 14813,
-  "total_learnings_persisted": 14813,
-  "total_rules_promoted": 12977,
+  "last_updated": "2026-12-03T10:46:11.825Z",
+  "total_cycles_completed": 14814,
+  "total_learnings_persisted": 14814,
+  "total_rules_promoted": 12978,
   "history": [
-    {
-      "timestamp": "2026-12-02T17:48:34.728Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T17:48:43.350Z",
       "repository": "aws/aws-cdk",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-03T10:30:01.861Z",
       "repository": "cypress-io/cypress",
       "learningId": "learn-github-cypress-io-cypress",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T10:46:11.825Z",
+      "repository": "webdriverio/webdriverio",
+      "learningId": "learn-github-webdriverio-webdriverio",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

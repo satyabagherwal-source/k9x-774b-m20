@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T10:30:11.959Z",
+  "last_updated": "2026-12-03T10:46:23.802Z",
   "total_records": 3225,
   "domains": {
     "A": {
@@ -8995,8 +8995,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "c08c7154525d555e65d6df35eda038321a0bbeb12b436f1c7ce97fdda5aeda9d",
-      "created_at": "2026-12-03T08:54:52.058Z"
+      "content_hash": "ef4d682ba1d38b3629c735ea323c21d7197cbaa6506186d5ace29f5acfcfed07",
+      "created_at": "2026-12-03T10:46:21.636Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18875,8 +18875,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6ffdd7890c1faf11ffe24ee60ceb5ebb578d1d666589f12d3117022d5b61b3ab",
-      "created_at": "2026-12-03T08:54:54.112Z"
+      "content_hash": "e1bb89ddee946fbd49aa8dfd20724da602b08b658d825ea422e0522d57bdfd54",
+      "created_at": "2026-12-03T10:46:23.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -38085,8 +38085,8 @@
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "repository": "webdriverio/webdriverio",
-      "content_hash": "16092468c7eeac49366b7fc789d86b8b1dcaaacfe2399b298c1631cf08c3d99d",
-      "created_at": "2026-11-28T11:47:37.182Z"
+      "content_hash": "de9710cffa3b1a18c3d3672803881e6218de57e1bc15e00afc0959d6fd44fa70",
+      "created_at": "2026-12-03T10:46:12.356Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "record_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -38094,8 +38094,8 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-learnings-quality-verification-intelligence-webdriverio-.md",
       "repository": "webdriverio-webdriverio-learnings",
-      "content_hash": "0e8625386d95845efa36ae6ea27b1eab534a95dac99e5a1fa43610525486c05e",
-      "created_at": "2026-11-28T11:47:44.200Z"
+      "content_hash": "01a77f29cd009904b3a6afe98665328197dec87b5977b5a9db4338d240885ec3",
+      "created_at": "2026-12-03T10:46:20.008Z"
     },
     "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mswjs-msw-core-invariants",

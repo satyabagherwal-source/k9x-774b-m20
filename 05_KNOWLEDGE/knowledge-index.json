@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T10:30:12.174Z",
+  "last_updated": "2026-12-03T10:46:23.802Z",
   "total_verified_learnings": 9198,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29635,
+  "total_items": 29639,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c08c7154525d555e65d6df35eda038321a0bbeb12b436f1c7ce97fdda5aeda9d",
+      "content_hash": "ef4d682ba1d38b3629c735ea323c21d7197cbaa6506186d5ace29f5acfcfed07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:52.058Z"
+      "persisted_at": "2026-12-03T10:46:21.636Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dfe102f4b5d652ab7c8f1fa2bcbe182137938a0434bd7f35a3ecb8101ccc1a27",
+      "content_hash": "182ec1abf549a5d823c3cec493a7a90cd542d8f61022acd2d3b18d48bef50b8e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:52.275Z"
+      "persisted_at": "2026-12-03T10:46:21.886Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "71f4667ef4d15f8dbf135fe044e7afb33e4457533223d42025d8bc7a47271d2f",
+      "content_hash": "134ca8fa64cbcf2f3593963e4c7653b8263e81455af9b8ddb92579237fa2d4e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T08:54:52.470Z"
+      "persisted_at": "2026-12-03T10:46:22.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -242521,9 +242521,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ffdd7890c1faf11ffe24ee60ceb5ebb578d1d666589f12d3117022d5b61b3ab",
+      "content_hash": "e1bb89ddee946fbd49aa8dfd20724da602b08b658d825ea422e0522d57bdfd54",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:54.112Z"
+      "persisted_at": "2026-12-03T10:46:23.802Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -278420,8 +278420,8 @@
       "slug": "webdriverio-webdriverio",
       "platform": "github",
       "source_url": "https://github.com/webdriverio/webdriverio",
-      "source_version": "f50ab796",
-      "content_hash": "6492c11eb0badd4154e9c9aaae4dfa6773c5afd553e68b63e41ff6b82fc6ff79",
+      "source_version": "ef46c800",
+      "content_hash": "d188c041fc076f413347cc969b95f5e6b72c84f9217ac4db4fbc4530eca8eb19",
       "dossier_path": "07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/webdriverio-webdriverio-learnings.md",
       "promoted_rules": [
@@ -278439,6 +278439,11 @@
           "number": 11096,
           "title": "docs(devtools): document capture cost changes for the filmstrip, Python and nati",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11973,
+          "title": "docs(devtools): add guides for debugging WebdriverIO, Selenium and Nightwatch te",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278446,7 +278451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T11:47:36.394Z",
+      "verified_at": "2026-12-03T10:46:11.520Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278500,10 +278505,10 @@
       "relative_path": "08_VERIFICATION/webdriverio-webdriverio-verification-protocol-empirical-defect-shield-for-webdri.md",
       "title": "Verification Protocol: Empirical Defect Shield for webdriverio/webdriverio",
       "repository": "webdriverio/webdriverio",
-      "source_version": "f50ab796",
-      "content_hash": "68ceee7c0b136c825a61f8455a6cc74087bd3a28def59ef38ec0997c237fa558",
+      "source_version": "ef46c800",
+      "content_hash": "f0886e3f6be83d4fb5b14938fb8f66f83eb56b718a6e555084e17be8978ebb22",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:47:37.407Z"
+      "persisted_at": "2026-12-03T10:46:12.811Z"
     },
     "learn-github-kirillzyusko-react-native-keyboard-controller": {
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
@@ -278606,9 +278611,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for webdriverio-webdriverio-learnings",
       "repository": "webdriverio-webdriverio-learnings",
       "source_version": "HEAD",
-      "content_hash": "12e1d4edb029ca85ed4e3cb1272c90e9c32aacd4b65e4dec8c68d25aebf312a6",
+      "content_hash": "2c1a24c27613872a75b48110b6c7fbe43ca01aaf9666c2630df91adb2c2a1f5f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:47:44.440Z"
+      "persisted_at": "2026-12-03T10:46:20.449Z"
     },
     "learn-github-mdiri-ai-soduwork": {
       "learning_id": "learn-github-mdiri-ai-soduwork",
@@ -320474,10 +320479,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-webdriverio-webdriverio-quality-verification-intelligence-webdriverio-webdriveri.md",
       "title": "Quality & Verification Intelligence: webdriverio/webdriverio Core Invariants",
       "repository": "webdriverio/webdriverio",
-      "source_version": "f50ab796",
-      "content_hash": "16092468c7eeac49366b7fc789d86b8b1dcaaacfe2399b298c1631cf08c3d99d",
+      "source_version": "ef46c800",
+      "content_hash": "de9710cffa3b1a18c3d3672803881e6218de57e1bc15e00afc0959d6fd44fa70",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:47:37.182Z"
+      "persisted_at": "2026-12-03T10:46:12.356Z"
     },
     "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria": {
       "item_id": "domain_intelligence-quality-verification-intelligence-webdriverio-webdriverio-learnings-core-invaria",
@@ -320487,9 +320492,9 @@
       "title": "Quality & Verification Intelligence: webdriverio-webdriverio-learnings Core Invariants",
       "repository": "webdriverio-webdriverio-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e8625386d95845efa36ae6ea27b1eab534a95dac99e5a1fa43610525486c05e",
+      "content_hash": "01a77f29cd009904b3a6afe98665328197dec87b5977b5a9db4338d240885ec3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T11:47:44.200Z"
+      "persisted_at": "2026-12-03T10:46:20.008Z"
     },
     "rule-9690": {
       "learning_id": "rule-9690",
@@ -408902,13 +408907,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JU76-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J7WV-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "94d47b4316dc4618e27b2fac39af45ccf17f5cd9a4c1a35b3a6b1f03c7b39d39",
+      "content_hash": "d9f3c254d3a239bbbf2ea2f78fbfb1b1a16b362b353b305404a1e5fdab323b85",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T08:54:51.813Z"
+      "persisted_at": "2026-12-03T10:46:21.394Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -409914,6 +409919,56 @@
       "content_hash": "de63a85c94b484c460b81b4d1c2a953b176a628e2d2e7f855033ce03761b7a75",
       "domain_letter": "G",
       "persisted_at": "2026-12-03T10:30:09.225Z"
+    },
+    "rule-11973": {
+      "learning_id": "rule-11973",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11973,
+      "title": "docs(devtools): add guides for debugging WebdriverIO, Selenium and Nightwatch te",
+      "source_url": "https://github.com/webdriverio/webdriverio",
+      "source_version": "ef46c800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T10:46:11.520Z"
+    },
+    "candidate_directive-docs-devtools-add-guides-for-debugging-webdriverio-selenium-and-nightwatch-te": {
+      "item_id": "candidate_directive-docs-devtools-add-guides-for-debugging-webdriverio-selenium-and-nightwatch-te",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J6NJ-docs-devtools-add-guides-for-debugging-webdriverio-selenium-and-nightwatch-te.md",
+      "title": "docs(devtools): add guides for debugging WebdriverIO, Selenium and Nightwatch te",
+      "repository": "webdriverio-webdriverio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "12431bef6ce4927ac01273eaed0c90f96943de6608198e3c2b1d988a37448e32",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T10:46:19.760Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-webdriverio-webdriverio": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-webdriverio-webdriverio",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/webdriverio-webdriverio-skill-operational-integration-playbook-for-webdriverio-w.md",
+      "title": "Skill: Operational & Integration Playbook for webdriverio/webdriverio",
+      "repository": "webdriverio/webdriverio",
+      "source_version": "ef46c800",
+      "content_hash": "4ecce0719770670f9ee3bd52dd15d3db2bb35fda07f274d92880032f30b364da",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T10:46:12.596Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-webdriverio-webdriverio-learnings": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-webdriverio-webdriverio-learnings",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/webdriverio-webdriverio-learnings-skill-operational-integration-playbook-for-web.md",
+      "title": "Skill: Operational & Integration Playbook for webdriverio-webdriverio-learnings",
+      "repository": "webdriverio-webdriverio-learnings",
+      "source_version": "HEAD",
+      "content_hash": "885ca8fdc6fe1cdb1913b201797087800dadfcdb513a165eac102e77b5b04d80",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T10:46:20.244Z"
     }
   },
   "ai-builder-brain": {
