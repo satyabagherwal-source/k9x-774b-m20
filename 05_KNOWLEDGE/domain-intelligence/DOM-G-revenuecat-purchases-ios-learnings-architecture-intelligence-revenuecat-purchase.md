@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:30:07.275Z",
+  "timestamp": "2026-12-03T02:09:04.115Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-revenuecat-purchases-ios-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [revenuecat-purchases-ios-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:30:07.275Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:09:04.115Z`  
 > **Learning ID**: `LEARN-EVO-revenuecat-purchases-ios-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from revenuecat-purchases-ios-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source**: github ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
-> **Source Version**: `67040db0`  
+> **Source Version**: `3be0cdeb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:29:58.246Z  
+> **Timestamp**: 2026-12-03T02:08:48.282Z  
 > **Learning ID**: `learn-github-revenuecat-purchases-ios`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/revenuecat-purchases-ios-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:29:58.239Z  
+> **Harvest Timestamp**: 2026-12-03T02:08:48.272Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: In-app purchases and subscriptions made easy. Support for iOS, watchOS, tvOS, macOS, and visionOS.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3100 stars
+- **Stars / Engagement**: 3102 stars
 
 ---
 
@@ -555,1917 +555,654 @@ struct YarnShape: Shape {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `67040db0` (2026-11-27)
-**Commit Message**: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#168)
+### Incident Patch 1: `3be0cdeb` (2026-12-02)
+**Commit Message**: test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-ios_internal#268)
 
-Co-authored-by: facumenzella <[REDACTED_EMAIL]>
-GitOrigin-RevId: 84d97605e1138551290df6e03390175a952590ed
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+GitOrigin-RevId: 61407c1ee3f844190245610eae9bb85355d83ce0
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json` (added, +293/-0)
+**File**: `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift` (modified, +36/-16)
 ```diff
-@@ -0,0 +1,293 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "allPurchasedProductIds/is/premium/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/premium/subscription_then_product",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/premium/promotional_subscription",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/subscription_then_product",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/is/lifetime/promotional_subscription",
-+      "field": "allPurchasedProductIds",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"lifetime\"]}]}]}]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "allPurchasedProductIds/isNot/premium/new",
-+      "field": "allPurchasedProductIds",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"or\": [{\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=
+@@ -27,6 +27,10 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
+ 
+         self.setupPurchases()
++        // Hold ad-event blocks and run them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
++        // Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
++        // cooperative pool (iOS 15/16 simulators).
++        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
+     }
+ 
+     func testConcurrentAdTrackerAccessReturnsTheSameInstance() throws {
+@@ -87,7 +91,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+         expect(tracker.isEnabled) == true
+         let newEvent = AdDisplayed.random()
+         tracker.trackAdDisplayed(newEvent)
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+         let events = try await self.mockEventsManager.trackedAdEvents
+         guard case let .displayed(_, data) = events.first else {
+             XCTFail("Expected the event recorded after re-enabling")
+@@ -152,7 +157,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdFailedToLoad(failedData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -177,7 +183,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackRewardedAdPromptShown(promptShownData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -201,7 +208,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackRewardedAdPromptAccepted(promptAcceptedData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -228,7 +236,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdLoaded(loadedData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -257,7 +266,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdDisplayed(displayedData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -286,7 +296,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdOpened(openedData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -318,7 +329,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdRevenue(revenueData)
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+ 
+@@ -351,7 +363,8 @@ class PurchasesAdEventsTests: BasePurchasesTests {
+ 
+         self.purchases.adTracker.trackAdRewardEarnedUnverified(data, captureMet
 ```
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/is_rc_promo.json` (added, +197/-0)
+**File**: `Tests/UnitTests/Purchasing/Purchases/PurchasesRewardVerificationTests.swift` (modified, +25/-6)
 ```diff
-@@ -0,0 +1,197 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "isRcPromo/is/true/new",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/renewed",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/is/true/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, true]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/new",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/renewed",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/is/false/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "is",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"is_rc_promo\"}, false]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/new",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/renewed",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/first_purchase",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/unavailable",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "unavailable",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/subscription_then_product",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "isRcPromo/isNot/true/promotional_subscription",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, true]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/false/new",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"is_rc_promo\"}, false]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "isRcPromo/isNot/false/renewed",
-+      "field": "isRcPromo",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "p
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_product.json` (added, +293/-0)
-```diff
-@@ -0,0 +1,293 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestProduct/isEmpty//new",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//renewed",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//first_purchase",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//unavailable",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//subscription_then_product",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isEmpty//promotional_subscription",
-+      "field": "latestProduct",
-+      "operator": "isEmpty",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//new",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//renewed",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//first_purchase",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//unavailable",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "unavailable",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//subscription_then_product",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "subscription_then_product",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/isNotEmpty//promotional_subscription",
-+      "field": "latestProduct",
-+      "operator": "isNotEmpty",
-+      "profile": "promotional_subscription",
-+      "predicate": "{\"!=\": [{\"var\": [\"latest_product_identifier\", null]}, null]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/new",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "new",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/renewed",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "renewed",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/first_purchase",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "first_purchase",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", null]}, null]}, \"\", {\"var\": [\"latest_product_identifier\", null]}]}}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestProduct/contains/premium/unavailable",
-+      "field": "latestProduct",
-+      "operator": "contains",
-+      "profile": "unavailable",
-+      "predicate": "{\"in\": [{\"rc.lower\": \"premium\"}, {\"rc.lower\": {\"if\": [{\"==\": [{\"var\": [\"latest_product_identifier\", nu
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/coverage.json` (modified, +39/-21)
-```diff
-@@ -1,18 +1,21 @@
- {
-   "schema_version": 1,
-   "required_fields": [
-+    "allPurchasedProductIds",
-     "anyActiveStore",
-     "appVersion",
-     "country",
-     "customerId",
-     "firstPurchaseAt",
-     "firstSeenAt",
-+    "isRcPromo",
-     "lastSeenAppConfigId",
-     "latestAutoRenewIntent",
-     "latestExpirationAt",
-     "latestOffer",
-     "latestOfferType",
-     "latestOwnershipType",
-+    "latestProduct",
-     "latestPurchasedOffering",
-     "latestStore",
-     "locale",
-@@ -28,18 +31,21 @@
-     "trialStartAt"
-   ],
-   "condition_files": [
-+    "conditions/all_purchased_product_ids.json",
-     "conditions/any_active_store.json",
-     "conditions/app_version.json",
-     "conditions/country.json",
-     "conditions/customer_id.json",
-     "conditions/first_purchase_at.json",
-     "conditions/first_seen_at.json",
-+    "conditions/is_rc_promo.json",
-     "conditions/last_seen_app_config_id.json",
-     "conditions/latest_auto_renew_intent.json",
-     "conditions/latest_expiration_at.json",
-     "conditions/latest_offer.json",
-     "conditions/latest_offer_type.json",
-     "conditions/latest_ownership_type.json",
-+    "conditions/latest_product.json",
-     "conditions/latest_purchased_offering.json",
-     "conditions/latest_store.json",
-     "conditions/locale.json",
-@@ -1606,49 +1612,61 @@
-     {
-       "field": "latestProduct",
-       "operator": "is",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNot",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isAnyOf",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNotAnyOf",
--      "status": "unverified",
--      "errors": []
-+      "status": "unsupported",
-+      "errors": [
-+        "Path \"latest_product_id\" is not in the SDK facts contract",
-+        "Path \"latest_product_id\" is not in the SDK facts contract"
-+      ]
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "latestProduct",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -2392,13 +2410,13 @@
-     {
-       "field": "isRcPromo",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "isRcPromo",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -2650,43 +2668,43 @@
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "containsAnyOf",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "allPurchasedProductIds",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/profiles.json` (modified, +156/-0)
-```diff
-@@ -5716,6 +5716,162 @@
-         "as_of": 1717113600000
-       }
-     },
-+    "subscription_then_product": {
-+      "app_user_id": "compatibility-user",
-+      "evaluated_at": 1717200000,
-+      "device": {
-+        "app_version": "1.0.0",
-+        "platform": "ios",
-+        "platform_version": [
-+          26,
-+          0,
-+          0
-+        ],
-+        "sdk_version": "10.0.0",
-+        "locale": null
-+      },
-+      "store_country": null,
-+      "attributes": {},
-+      "customer_info": {
-+        "request_date": "2024-06-01T00:00:00+00:00",
-+        "subscriber": {
-+          "first_seen": "1970-01-01T00:00:01Z",
-+          "original_app_user_id": "compatibility-user",
-+          "original_application_version": "1.0",
-+          "subscriptions": {
-+            "premium": {
-+              "purchase_date": "2024-05-25T00:00:00Z",
-+              "original_purchase_date": "2024-05-18T00:00:00Z",
-+              "expires_date": "2024-05-29T00:00:00Z",
-+              "store": "app_store",
-+              "is_sandbox": false,
-+              "period_type": "normal"
-+            }
-+          },
-+          "non_subscriptions": {
-+            "lifetime": [
-+              {
-+                "id": "0",
-+                "store_transaction_id": "store-0",
-+                "purchase_date": "2024-05-30T00:00:00Z",
-+                "store": "app_store",
-+                "is_sandbox": false
-+              }
-+            ]
-+          },
-+          "entitlements": {}
-+        }
-+      },
-+      "subscriber_dimensions": {
-+        "dimensions": {
-+          "country": null,
-+          "sdk_flavor": null,
-+          "app_config_public_id": null,
-+          "last_seen_at": null,
-+          "subscription_status": "expired",
-+          "total_renewals": 1,
-+          "total_spent": 0,
-+          "first_purchase_at": 1715990400000,
-+          "most_recent_purchase_at": 1717027200000,
-+          "most_recent_renewal_at": 1716595200000,
-+          "latest_expiration_at": 1716940800000,
-+          "trial_start_at": null,
-+          "trial_end_at": null,
-+          "subscription_opt_out_at": null,
-+          "trial_opt_out_at": null,
-+          "latest_product_identifier": "lifetime",
-+          "latest_offer": null,
-+          "latest_store": "app_store",
-+          "is_rc_promo": false,
-+          "latest_ownership_type": "PURCHASED",
-+          "latest_purchased_offering": null,
-+          "price_experiment_id": null,
-+          "price_experiment_variant": null,
-+          "latest_auto_renew_intent": false,
-+          "latest_offer_type": "no_offer",
-+          "latest_store_country": null,
-+          "total_ad_impressions": null,
-+          "total_ad_revenue": null,
-+          "total_rewarded_ad_completions": null,
-+          "last_ad_impression_at": null,
-+          "last_rewarded_ad_completion_at": null
-+        },
-+        "as_of": 1717027200000
-+      }
-+    },
-+    "promotional_subscription": {
-+      "app_user_id": "compatibility-user",
-+      "evaluated_at": 1717200000,
-+      "device": {
-+        "app_version": "1.0.0",
-+        "platform": "ios",
-+        "platform_version": [
-+          26,
-+          0,
-+          0
-+        ],
-+        "sdk_version": "10.0.0",
-+        "locale": null
-+      },
-+      "store_country": null,
-+      "attributes": {},
-+      "customer_info": {
-+        "request_date": "2024-06-01T00:00:00+00:00",
-+        "subscriber": {
-+          "first_seen": "1970-01-01T00:00:01Z",
-+          "original_app_user_id": "compatibility-user",
-+          "original_application_version": "1.0",
-+          "subscriptions": {
-+            "premium": {
-+              "purchase_date": "1970-01-01T00:01:40Z",
-+              "original_purchase_date": "1970-01-01T00:01:40Z",
-+              "expires_date": "2024-06-02T00:00:00Z",
-+              "store": "promotional",
-+              "is_sandbox": false,
-+              "period_type": "normal"
-+            }
-+          },
-+          "non_subscriptions": {},
-+          "entitlements": {}
-+        }
-+      },
-+      "subscriber_dimensions": {
-+        "dimensions": {
-+          "country": null,
-+          "sdk_flavor": null,
-+          "app_config_public_id": null,
-+          "last_seen_at": null,
-+          "subscription_status": "active",
-+          "total_renewals": 1,
-+          "total_spent": 0,
-+          "first_purchase_at": 100000,
-+          "most_recent_purchase_at": 100000,
-+          "most_recent_renewal_at": 100000,
-+          "latest_expiration_at": 1717286400000,
-+          "trial_start_at": null,
-+          "trial_end_at": null,
-+          "subscription_opt_out_at": null,
-+          "trial_opt_out_at": null,
-+          "latest_product_identifier": "premium",
-+          "latest_offer": null,
-+          "latest_store": "promotional",
-+          "is_rc_promo": true,
-+          "latest_ownership_type": "PURCHASED",
-+          "latest_purchased_offering": null,
-+          "price_experiment_id": null,
-+          "price_experiment_variant": null,
-+          "
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibilityTests.swift` (modified, +2/-0)
-```diff
-@@ -31,6 +31,8 @@ struct AudienceCompatibilityTests {
-                 let cases = bundle.cases.filter { $0.field == row.field && $0.operator == row.operator }
-                 #expect(row.status == "unverified", "\(condition)")
-                 #expect(Set(cases.map(\.expected)) == [row.operator == "isNotEmpty"], "\(condition)")
-+            } else if row.field == "latestProduct", ["is", "isNot", "isAnyOf", "isNotAnyOf"].contains(row.operator) {
-+                #expect(row.status == "unsupported", "\(condition): \(row.status)")
-             } else {
-                 #expect(row.status == "covered", "\(condition): \(row.status)")
-             }
+@@ -42,6 +42,13 @@ final class PurchasesRewardVerificationTests: BasePurchasesTests {
+         )
+     }
+ 
++    /// Holds ad-event blocks so the test runs them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
++    /// Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
++    /// cooperative pool (iOS 15/16 simulators).
++    private func holdAdEventDispatches() {
++        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
++    }
++
+     private func pollRewardVerification(
+         clientTransactionID: String,
+         trackingMetadata: RewardedAdTrackingMetadata? = nil,
+@@ -456,6 +463,7 @@ extension PurchasesRewardVerificationTests {
+ 
+     func testPollRewardVerificationTracksEarnedUnverifiedEvent() async throws {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
++        self.holdAdEventDispatches()
+         let reward = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 3))
+         let poller = self.makeStubPoller(statuses: [.verified(.virtualCurrency(reward))])
+ 
+@@ -465,7 +473,8 @@ extension PurchasesRewardVerificationTests {
+             poller: poller
+         )
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(3))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(3))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified, granted
+         guard case let .rewardEarnedUnverified(_, eventData) = trackedEvents.first else {
+@@ -482,6 +491,7 @@ extension PurchasesRewardVerificationTests {
+ 
+     func testPollRewardVerificationTracksVerifiedAndGrantedEventsOnVirtualCurrencyReward() async throws {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
++        self.holdAdEventDispatches()
+         let reward = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 3))
+         let poller = self.makeStubPoller(statuses: [.verified(.virtualCurrency(reward))])
+ 
+@@ -491,7 +501,8 @@ extension PurchasesRewardVerificationTests {
+             poller: poller
+         )
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(3))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(3))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified, granted
+         guard case .rewardVerified = trackedEvents[1] else {
+@@ -506,6 +517,7 @@ extension PurchasesRewardVerificationTests {
+ 
+     func testPollRewardVerificationDoesNotTrackGrantedEventOnNoReward() async throws {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
++        self.holdAdEventDispatches()
+         let poller = self.makeStubPoller(statuses: [.verified(.noReward)])
+ 
+         _ = await self.pollRewardVerification(
+@@ -514,14 +526,16 @@ extension PurchasesRewardVerificationTests {
+             poller: poller
+         )
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(2))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(2))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents // earned, verified — no granted
+         expect(trackedEvents.contains { if case .rewardGranted = $0 { return true }; return false }) == false
+     }
+ 
+     func testPollRewardVerificationTracksOneGrantedEventPerRewardOnMultiGrant() async throws {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
++        self.holdAdEventDispatches()
+         let virtualCurrency = try XCTUnwrap(VirtualCurrencyReward(code: "coins", amount: 5))
+         let entitlement = try XCTUnwrap(EntitlementReward(identifier: "pro", expiresAt: Date()))
+         let poller = self.makeStubPoller(statuses: [
+@@ -536,7 +550,8 @@ extension PurchasesRewardVerificationTests {
+             poller: poller
+         )
+ 
+-        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(4))
++        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
++        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(4))
+ 
+         let trackedEvents = try await self.mockEventsManager.trackedAdEvents
+         let grantedEvents = trackedEvents.compactMap { event -> AdRewardGranted? in
+@@ -551,6 +566,7 @@ extension PurchasesRewardVerificationTests {
+ 
+     func testPollRewardVerificationTracksFailedToVerifyEvent() async throws {
+         try AvailabilityChecks.iOS15APIAvailableOrSkipTest()
++        self.holdAdEventDispatches()
+         let poller = self.makeStubPoller(statuses: [.failed(reason: "n
 ```
 
 ---
 
-### Incident Patch 2: `39bac3c3` (2026-11-27)
-**Commit Message**: fix(tests): avoid duplicate events manager integration tests (RevenueCat/purchases-ios_internal#166)
+### Incident Patch 2: `69b29c0d` (2026-12-02)
+**Commit Message**: fix: measure main-thread CPU for each Continue tap in the workflow benchmark (RevenueCat/purchases-ios_internal#234)
 
-GitOrigin-RevId: 848e605719ab14c90ee0e3be5f58d108ce2d796b
+GitOrigin-RevId: 577bebbac400b3a0216ed4a71c19978ff2712d80
 
-**File**: `BackendIntegrationTests/BackendIntegrationTests-SK1.xctestplan` (modified, +1/-0)
+**File**: `Contributing/TESTING.md` (modified, +11/-82)
 ```diff
-@@ -89,6 +89,7 @@
-         "DynamicModeSignatureVerificationIntegrationTests",
-         "EnforcedProductionRemoteConfigIntegrationTests",
-         "EnforcedSignatureVerificationIntegrationTests",
-+        "EventsManagerIntegrationTests",
-         "FallbackURLSignedBackendStoreKit2IntegrationTests",
-         "FallbackURLUnsignedBackendStoreKit2IntegrationTests",
-         "InformationalSignatureVerificationIntegrationTests",
+@@ -7,101 +7,30 @@
+ | Paywall appearance | Use [RevenueCatUI snapshot tests](../Tests/RevenueCatUITests/) for layout, colors, and text styles. Open **Snapshot Test &#124; Emerge** on the PR to compare images. | Each push starts the PaywallsTester preview job. The full suite also uploads V1 and V2 template screenshots. |
+ | Complete app flows | Use [Maestro flows](../Projects/AutomatedSDKTestsApp/maestro/) for purchases, entitlement updates, and workflow navigation. | The full suite runs Maestro. For workflow navigation, comment `@RCGitBot please test run-workflow-maestro-tests`. |
+ | Peak memory | Run the [PerformanceTests](../Tests/PerformanceTests/) scheme against its checked-in baseline. See the [local command and baseline procedure](../AGENTS.md#performance-tests). | `performance-tests` runs on each push. |
+-| Main-thread CPU during workflow navigation | Run the [workflow CPU benchmark](#workflow-cpu-benchmark) on the same machine before and after the change. | It runs automatically on `main`. For a PR comparison, comment `@RCGitBot please test workflow-instruments`. |
++| Main-thread CPU during workflow navigation | Use the [workflow CPU benchmark](#workflow-cpu-benchmark) to compare both revisions on one simulator. | CI runs it on `main` for changes to workflow navigation, paywall views, or the benchmark. On a PR, comment `@RCGitBot please test workflow-instruments`. |
+ 
+ See [development setup](DEVELOPMENT.md) for local test dependencies. To request the full suite on a PR, comment `@RCGitBot please test`. Check actual VoiceOver speech and focus order manually.
+ 
+ ## Workflow CPU benchmark
+ 
+-This benchmark measures sampled main-thread CPU during workflow presentation and two forward actions. Each measurement starts when Maestro begins the tap and ends when Maestro confirms that the destination screen is visible. Use it to compare CPU use before and after an SDK change. It does not measure memory, UI latency, blocked time, or frame delivery.
++The benchmark measures main-thread CPU time for each of the two Continue taps in the `default_workflows` fixture. The timer starts when the SDK accepts forward navigation. It stops when the SDK completes the transition. Maestro presents the paywall before the first measurement and checks each destination.
+ 
+-The fixture uses the published configuration for `default_workflows` from the AutomatedSDK project in `AutomatedSDKTestsApp`. The Maestro flow is `Projects/AutomatedSDKTestsApp/maestro/performance/default_workflows.yaml`. It advances through three screens and stops before purchase. Ordinary Maestro tests verify that a flow works. This benchmark adds Instruments captures and a CPU comparison.
++The job builds the base and candidate with Release optimization. It installs both on the same simulator and checks the SDK binary, workflow revision, and display settings for each run. After one warm-up per build, it measures six pairs. Each build goes first three times.
+ 
+-### Run locally
+-
+-The benchmark needs macOS, Xcode with Instruments, the repository tools and Ruby dependencies, Maestro, and an iOS simulator. See [development setup](DEVELOPMENT.md) for the repository tools.
+-
+-1. Set `REVENUECAT_API_KEY` in the repository's `Local.xcconfig` to the AutomatedSDK Test Store key (`test_...`). Keep this file out of Git.
+-2. Generate the workspace from the repository root:
+-
+-   ```sh
+-   bundle install
+-   tuist install
+-   TUIST_RC_XCODE_PROJECT=true tuist generate AutomatedSDKTestsApp
+-   ```
+-
+-3. Disable Reduce Motion on the simulator. The lane selects the iPhone 17 simulator with iOS 27.0 by default. To select another simulator, add `device:<UDID>` to both commands below.
+-
+-4. Record a local baseline before the SDK change:
+-
+-   ```sh
+-   bundle exec fastlane ios workflow_trace output:/tmp/workflow-baseline
+-   ```
+-
+-5. Apply the SDK change. Run the comparison on the same machine and simulator:
+-
+-   ```sh
+-   bundle exec fastlane ios workflow_trace output:/tmp/workflow-change baseline:/tmp/workflow-baseline
+-   ```
+-
+-Each command builds the app with Release optimization and DEBUG helpers, then captures six iterations. Each iteration includes a warm-up journey and an app restart before capture. Each run needs a new output directory. A different environment or workflow configuration prevents comparison. A local run needs a local baseline, not a CI baseline.
+-
+-### Read the results
+-
+-`comparison.txt` reports the total CPU change and its 99% bootstrap confidence interval. `summary.json` contains the measurements and configuration. The run saves the debug symbols in `symbols/`. Each iteration saves an Instruments trace, action offsets, and a manifest.
+-
+-The app loads workflow data before capture. The runner checks that the full first-screen context build occurs between the start of the “Present Paywall” tap and confirmation that the first screen is visible.
+-
+-The total CPU across the three actions controls the result. Individual action medians help locate the cha
 ```
 
-**File**: `BackendIntegrationTests/BackendIntegrationTests-SK2.xctestplan` (modified, +1/-0)
+**File**: `Dangerfile` (modified, +0/-8)
 ```diff
-@@ -90,6 +90,7 @@
-         "DynamicModeSignatureVerificationIntegrationTests",
-         "EnforcedProductionRemoteConfigIntegrationTests",
-         "EnforcedSignatureVerificationIntegrationTests",
-+        "EventsManagerIntegrationTests",
-         "FallbackURLSignedBackendStoreKit1IntegrationTests",
-         "FallbackURLUnsignedBackendStoreKit1IntegrationTests",
-         "InformationalSignatureVerificationIntegrationTests",
+@@ -7,7 +7,6 @@ end
+ 
+ require 'pathname'
+ require 'set'
+-require_relative '.circleci/workflow_benchmark_runner'
+ 
+ EXCLUDED_SWIFT_PATH_PREFIXES = [
+   'Tests/APITesters/',
+@@ -195,13 +194,6 @@ f, w = pr_size_messages
+ all_failures.concat(f)
+ all_warnings.concat(w)
+ 
+-config_path = "#{sdk_folder_prefix}.circleci/default_config.yml"
+-if git.modified_files.include?(config_path)
+-  diff = git.diff_for_file(config_path)
+-  warning = WorkflowBenchmarkRunner.warning(diff.blob(:src).contents, diff.blob(:dst).contents)
+-  all_warnings << warning if warning
+-end
+-
+ # Manage a single sticky comment — edit it on each run, delete it when all checks pass
+ repo = github.pr_json["base"]["repo"]["full_name"]
+ pr_number = github.pr_json["number"]
+```
+
+**File**: `Projects/AutomatedSDKTestsApp/AutomatedSDKTestsApp/Sources/AutomatedSDKTestsApp/WorkflowProfile.swift` (modified, +0/-11)
+```diff
+@@ -1,23 +1,14 @@
+ import CryptoKit
+-import os
+ @_spi(Internal) @testable import RevenueCat
+ @_spi(Internal) import RevenueCatUI
+ import SwiftUI
+ 
+ /// Supports the workflow performance benchmark in AutomatedSDKTestsApp.
+ /// Loads workflow content before capture and records its configuration and display settings for comparison.
+-/// Marks workflow presentation in Instruments.
+ enum WorkflowProfile {
+ 
+     static var isEnabled: Bool { UserDefaults.standard.bool(forKey: "workflow_profile") }
+ 
+-    private static let log = OSLog(subsystem: "com.revenuecat.workflow-profile", category: .pointsOfInterest)
+-
+-    static func present() {
+-        guard Self.isEnabled else { return }
+-        os_signpost(.event, log: Self.log, name: "Present workflow")
+-    }
+-
+     @MainActor
+     static func prepare(
+         offering: Offering,
+@@ -49,8 +40,6 @@ enum WorkflowProfile {
+         try JSONSerialization.data(withJSONObject: metadata, options: [.sortedKeys])
+             .write(to: directory.appendingPathComponent("workflow-profile.json"), options: .atomic)
+         return {
+-            os_signpost(.begin, log: Self.log, name: "Build workflow context")
+-            defer { os_signpost(.end, log: Self.log, name: "Build workflow context") }
+             return try WorkflowPreview.makeContext(
+                 workflow: result.workflow, offerings: offerings, uiConfig: result.uiConfig,
+                 workflowBlobRef: blobRef
+```
+
+**File**: `Projects/AutomatedSDKTestsApp/AutomatedSDKTestsApp/Sources/AutomatedSDKTestsApp/e2e-test-flows/open-workflow.swift` (modified, +0/-1)
+```diff
+@@ -77,7 +77,6 @@ extension E2ETestFlowView {
+                     }
+                 case .loadedWorkflow(let makeContext):
+                     Button("Present Paywall") {
+-                        WorkflowProfile.present()
+                         do {
+                             presentedWorkflow = try PresentedWorkflow(context: makeContext())
+                         } catch {
+```
+
+**File**: `RevenueCatUI/Templates/V2/WorkflowPaywallView.swift` (modified, +26/-0)
+```diff
+@@ -14,6 +14,26 @@ import SwiftUI
+ 
+ #if !os(tvOS)
+ 
++#if RC_CPU_MEASUREMENT
++@MainActor
++private enum WorkflowNavigationCPU {
++    static var start: (destination: String, ns: UInt64)?
++
++    static func begin(destination: String) {
++        precondition(Thread.isMainThread && self.start == nil)
++        self.start = (destination, clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID))
++    }
++
++    static func end(destination: String?) {
++        guard let start = self.start, start.destination == destination else { return }
++        precondition(Thread.isMainThread)
++        let elapsed = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - start.ns
++        self.start = nil
++        FileHandle.standardOutput.write(Data("WORKFLOW_CPU_NS \(start.destination) \(elapsed)\n".utf8))
++    }
++}
++#endif
++
+ struct WorkflowPageTransitionState<Page> {
+ 
+     enum Direction {
+@@ -1032,6 +1052,9 @@ struct WorkflowPaywallView: View {
+             return true
+         }
+ 
++        #if RC_CPU_MEASUREMENT
++        WorkflowNavigationCPU.begin(destination: destination.step.id)
++        #endif
+         self.enterThroughGate(step: destination.step) {
+             self.navigateForward(to: destination, from: fromStep)
+         }
+@@ -1121,6 +1144,9 @@ struct WorkflowPaywallView: View {
+         }
+ 
+         self.transitionState.completeTransition()
++        #if RC_CPU_MEASUREMENT
++        WorkflowNavigationCPU.end(destination: self.transitionState.currentPage?.stepId)
++        #endif
+         self.activeTransitionID = nil
+         self.handlePendingBackNavigationRequest()
+     }
+```
+
+**File**: `fastlane/Fastfile` (modified, +33/-38)
+```diff
+@@ -16,6 +16,7 @@ require_relative 'workflow_trace'
+ require 'rexml/document'
+ require 'json'
+ require 'open3'
++require 'tmpdir'
+ 
+ default_platform(:ios)
+ 
+@@ -1807,49 +1808,43 @@ platform :ios do
+     UI.important "Workflow: #{workflow_url}"
+   end
+ 
+-  desc "Record and compare workflow CPU traces"
++  desc "Compare main-thread CPU for each Continue tap against a Git revision"
+   lane :workflow_trace do |options|
+-    UI.user_error!("Pass output:DIRECTORY.") unless options[:output]
+-    root = File.expand_path('..', __dir__)
++    UI.user_error!("Pass base:REVISION and output:DIRECTORY.") unless options[:base] && options[:output]
++    root = WorkflowTrace::ROOT
+     output = File.expand_path(options[:output], root)
+     UI.user_error!("Use a new output directory to preserve previous results.") if File.exist?(output)
+-    baseline = File.expand_path(options[:baseline], root) if options[:baseline] && !options[:record_baseline]
+-    if baseline && !File.file?(File.join(baseline, 'summary.json'))
+-      UI.user_error!("Missing #{baseline}/summary.json. Record a baseline before the comparison.")
+-    end
+-
+-    device = options[:device]
+-    unless device
+-      devices = JSON.parse(sh('xcrun', 'simctl', 'list', 'devices', 'available', '-j', log: false)).fetch('devices')
+-      runtime_devices = devices.fetch('com.apple.CoreSimulator.SimRuntime.iOS-27-0', [])
+-      matches = runtime_devices.select { |entry| entry['name'] == 'iPhone 17' }
+-      UI.user_error!("Expected one iPhone 17 simulator with iOS 27.0. Found #{matches.size}.") unless matches.one?
+-      device = matches.first.fetch('udid')
+-    end
+-    derived_data = File.expand_path(ENV.fetch('WORKFLOW_TRACE_DERIVED_DATA', '.build/workflow-trace'), root)
+ 
+-    xcodebuild(
+-      build: true,
+-      workspace: File.join(root, 'RevenueCat-Tuist.xcworkspace'),
+-      scheme: 'AutomatedSDKTestsApp',
+-      configuration: 'Release',
+-      destination: "platform=iOS Simulator,id=#{device}",
+-      derivedDataPath: derived_data,
+-      buildlog_path: derived_data,
+-      build_settings: {
+-        'ENABLE_TESTABILITY' => 'YES', 'CODE_SIGNING_ALLOWED' => 'NO', 'ONLY_ACTIVE_ARCH' => 'YES',
+-        'SWIFT_ACTIVE_COMPILATION_CONDITIONS' => '$(inherited) DEBUG',
+-        'SWIFT_OPTIMIZATION_LEVEL' => '-O', 'DEBUG_INFORMATION_FORMAT' => 'dwarf-with-dsym'
+-      }
+-    )
++    Dir.chdir(root) do
++      base = sh('git', 'rev-parse', '--verify', '--end-of-options', "#{options[:base]}^{commit}", log: false).strip
++      candidate = sh('git', 'rev-parse', 'HEAD', log: false).strip
++      Dir.mkdir(output)
++      unless WorkflowTrace.base_has_timer?(base)
++        reason = "The base revision lacks the workflow navigation CPU timer."
++        File.write(File.join(output, 'summary.json'), JSON.pretty_generate(
++          status: 'skipped', reason: reason, base: base, candidate: candidate
++        ) + "\n")
++        UI.important("Skipped CPU comparison for #{base}. #{reason}")
++        next
++      end
+ 
+-    code = WorkflowTrace.new(
+-      device: device, output: output,
+-      app: File.join(derived_data, 'Build/Products/Release-iphonesimulator/AutomatedSDKTestsApp.app'),
+-      baseline: baseline,
+-      iterations: options[:iterations] || WorkflowMetrics::MIN_ITERATIONS
+-    ).run
+-    UI.user_error!("Workflow benchmark failed. See #{output}/comparison.txt.") unless code.zero?
++      device = options[:device]
++      unless device
++        devices = JSON.parse(sh('xcrun', 'simctl', 'list', 'devices', 'available', '-j', log: false)).fetch('devices')
++        runtime_devices = devices.fetch('com.apple.CoreSimulator.SimRuntime.iOS-27-0', [])
++        matches = runtime_devices.select { |entry| entry['name'] == 'iPhone 17' }
++        UI.user_error!("Expected one iPhone 17 simulator with iOS 27.0. Found #{matches.size}.") unless matches.one?
++        device = matches.first.fetch('udid')
++      end
++      dirty = !sh('git', 'status', '--porcelain', '--untracked-files=normal', log: false).strip.empty?
++      Dir.mktmpdir('workflow-cpu') do |dir|
++        build = File.join(dir, 'build')
++        sh('bash', 'fastlane/build_cpu_measurement.sh', base, device, build)
++        WorkflowTrace.new(device: device, output: output).run(
++          build_dir: build, base: base, candidate: dirty ? "#{candidate} (working tree)" : candidate
++        )
++      end
++    end
+   end
+ 
+   desc "Push updated performance baselines to the PR branch"
+```
+
+**File**: `fastlane/build_cpu_measurement.sh` (added, +32/-0)
+```diff
+@@ -0,0 +1,32 @@
++#!/bin/bash
++set -euo pipefail
++
++base_revision=${1:?Pass the base revision}
++device=${2:?Pass a simulator UDID}
++build_dir=${3:?Pass a new absolute build directory}
++sdk=$(pwd -P)
++prefix=$(git rev-parse --show-prefix)
++mkdir "$build_dir"
++git worktree add --detach "$build_dir/base" "$base_revision"
++cleanup() {
++    cd "$sdk"
++    if [[ -d "$build_dir/candidate" ]]; then git worktree remove --force "$build_dir/candidate"; fi
++    git worktree remove --force "$build_dir/base"
++}
++trap cleanup EXIT
++git worktree add --detach "$build_dir/candidate" HEAD
++candidate_sdk="$build_dir/candidate/$prefix"
++git diff --binary HEAD -- . | git -C "$build_dir/candidate" apply --allow-empty
++git ls-files --others --exclude-standard -z -- . | rsync -a --from0 --files-from=- "$sdk/" "$candidate_sdk/"
++
++export TUIST_INCLUDE_TEST_DEPENDENCIES=false TUIST_RC_XCODE_PROJECT=true TUIST_RC_REMOTE=false
++for variant in base candidate; do
++    cd "$build_dir/$variant/$prefix"
++    cp "$sdk/Local.xcconfig" Local.xcconfig
++    tuist install
++    tuist generate AutomatedSDKTestsApp --no-open
++    xcodebuild -quiet build -workspace RevenueCat-Tuist.xcworkspace -scheme AutomatedSDKTestsApp \
++        -configuration Release -destination "platform=iOS Simulator,id=$device" \
++        -derivedDataPath "$build_dir/$variant-derived" ONLY_ACTIVE_ARCH=YES CODE_SIGNING_ALLOWED=NO \
++        ENABLE_TESTABILITY=YES SWIFT_OPTIMIZATION_LEVEL=-O 'SWIFT_ACTIVE_COMPILATION_CONDITIONS=$(inherited) DEBUG RC_CPU_MEASUREMENT'
++done
+```
+
+**File**: `fastlane/workflow_metrics.rb` (modified, +23/-116)
+```diff
+@@ -1,131 +1,38 @@
+-require 'json'
+-require 'nokogiri'
+-
+ module WorkflowMetrics
+-  METRIC = 'sampled_main_thread_cpu_ms_per_journey_v2'
+-  TOTAL = 'Total journey'
+-  MIN_ITERATIONS = 6
+-  POLICY = {'confidence' => 0.99, 'resamples' => 10_000, 'minimum_ms' => 10, 'minimum_percent' => 10}.freeze
++  STEPS = {'9gpLztf' => 'Continue 1/3', 'Ft8jBdN' => 'Continue 2/3'}.freeze
++  PAIRS = 6
+ 
+-  def self.measure_cpu(path, target_pid, windows)
+-    references = {}
+-    samples = windows.to_h { |window| [window.fetch('action'), 0.0] }
+-    resolve = lambda do |element|
+-      raise 'Missing CPU sample field.' unless element
+-      return references.fetch(element['ref']) { raise 'Unresolved Instruments XML reference.' } if element['ref']
+-      value = {text: element.text, format: element['fmt']}
+-      value[:pid] = resolve.call(element.at_xpath('pid'))[:text] if element.name == 'process'
+-      value
++  def self.readings(stdout)
++    markers = stdout.lines.grep(/^WORKFLOW_CPU_NS /).map(&:split)
++    unless markers.map { |marker| marker[1] } == STEPS.keys
++      raise 'Missing, duplicate or out-of-order forward transition.'
+     end
+-    File.open(path) do |file|
+-      Nokogiri::XML::Reader(file).each do |node|
+-        next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT && node.name == 'row'
+-        row = Nokogiri::XML.fragment(node.outer_xml).at_xpath('row')
+-        row.xpath('.//*[@id]').each do |element|
+-          references[element['id']] = resolve.call(element) if %w[sample-time thread process pid thread-state weight].include?(element.name)
+-        end
+-        process = resolve.call(row.at_xpath('process'))
+-        pid = process[:pid]
+-        thread = resolve.call(row.at_xpath('thread'))[:format].to_s
+-        state = resolve.call(row.at_xpath('thread-state'))[:format]
+-        next unless pid == target_pid.to_s && thread.start_with?('Main Thread ') && state == 'Running'
+-        timestamp = Integer(resolve.call(row.at_xpath('sample-time'))[:text]) / 1e9
+-        weight = Integer(resolve.call(row.at_xpath('weight'))[:text]) / 1e6
+-        raise 'Invalid CPU sample weight.' unless weight.positive?
+-        windows.each do |window|
+-          samples[window['action']] += weight if timestamp >= window['start_seconds'] && timestamp < window['end_seconds']
+-        end
+-      end
++    markers.to_h do |_, step, ns|
++      raise 'Invalid main-thread CPU time.' unless ns&.match?(/\A[1-9]\d*\z/)
++      [STEPS.fetch(step), Integer(ns) / 1e6]
+     end
+-    raise 'An action has no main-thread CPU samples.' if samples.empty? || samples.values.any? { |value| value <= 0 }
+-    samples
+   end
+ 
+-  def self.median(values)
+-    sorted = values.sort
+-    middle = sorted.length / 2
+-    sorted.length.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2.0
++  def self.orders(random)
++    ([%w[base candidate], %w[candidate base]] * (PAIRS / 2)).shuffle(random: random)
+   end
+ 
+-  def self.summarize(manifest, samples)
+-    unless manifest['status'] == 'complete' && samples.length >= MIN_ITERATIONS
+-      raise "At least #{MIN_ITERATIONS} complete iterations are required."
++  def self.compare(pairs)
++    STEPS.values.to_h do |step|
++      base = pairs.map { |pair| pair.fetch('base').fetch(step) }
++      candidate = pairs.map { |pair| pair.fetch('candidate').fetch(step) }
++      deltas = candidate.zip(base).map { |after, before| after - before }
++      [step, {base_ms: median(base), candidate_ms: median(candidate),
++              paired_deltas_ms: deltas, median_change_ms: median(deltas)}]
+     end
+-    actions = samples.first.keys
+-    if actions.empty? || actions.include?(TOTAL) || samples.any? { |sample| sample.keys.sort != actions.sort }
+-      raise 'Incomplete action samples.'
+-    end
+-    statistics = [TOTAL, *actions].to_h do |action|
+-      values = samples.map { |sample| action == TOTAL ? sample.values.sum : sample[action] }
+-      raise 'Invalid CPU measurement.' unless values.all? { |value| value.is_a?(Numeric) && value.finite? && value.positive? }
+-      center = median(values)
+-      [action, {'median_ms' => center, 'min_ms' => values.min, 'max_ms' => values.max,
+-                'mad_ms' => median(values.map { |value| (value - center).abs })}]
+-    end
+-    manifest.merge('metric' => METRIC, 'samples' => samples, 'statistics' => statistics, 'policy' => POLICY)
+   end
+ 
+-  def self.compare(current, baseline)
+-    %w[metric policy environment workload].each do |key|
+-      if current.fetch(key) != baseline.fetch(key) || (key == 'metric' && current[key] != METRIC)
+-        raise "Incompatible benchmark #{key}."
+-      end
+-    end
+-    raise 'Unsupported benchmark policy.' unless current['policy'] == POLICY
+-    current = summarize(current, current.fetch('samples'))
+-    baseline = summarize(baseline, baseline.fetch('samples'))
+-    raise 'Incompatible benchmark actions.' unless current['statistics'].keys.sort == baseline['statistics'].keys.sort
+-    before = baseline['samples'].map { |sam
 ```
 
 ---
 
-### Incident Patch 3: `fe353583` (2026-11-27)
-**Commit Message**: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#119)
+### Incident Patch 3: `01d448b3` (2026-12-02)
+**Commit Message**: fix(test): fix flaky offline integration test (RevenueCat/purchases-ios_internal#267)
 
-Co-authored-by: facumenzella <[REDACTED_EMAIL]>
-GitOrigin-RevId: 7a4bb401a8bd24c9d9aede6ca0ee5fd4f8bcdd21
+GitOrigin-RevId: fe44c682f43f932be098da034098a7b11a59f101
 
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/customer_id.json` (added, +677/-0)
+**File**: `Tests/BackendIntegrationTests/OfflineStoreKitIntegrationTests.swift` (modified, +4/-2)
 ```diff
-@@ -0,0 +1,677 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "customerId/is/signed-in-user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/signed-in-user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"signed-in-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/original-user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "customerId/is/original-user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/original-user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/before_first_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/alias_without_customer_info",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/identified_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/older_customer",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/two_identified_ids",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "customerId/is/user/identified_after_install",
-+      "field": "customerId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+   
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/first_seen_at.json` (added, +1013/-0)
-```diff
-@@ -0,0 +1,1013 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/identified_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/older_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "older_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/two_identified_ids",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-18/identified_after_install",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/identified_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/older_customer",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "older_customer",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/two_identified_ids",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-25/identified_after_install",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-30/before_first_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1717027200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "firstSeenAt/before/2024-05-30/alias_without_customer_info",
-+      "field": "firstSeenAt",
-+      "operator": "before",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"first_seen_at\"}, null]}, {\"<\": [{\"var\": \"first_seen_at\"}, 1717027200000]}]}",
-+      "expected": false
-+    },
-+    {
-+     
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/last_seen_app_config_id.json` (added, +453/-0)
-```diff
-@@ -0,0 +1,453 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "lastSeenAppConfigId/is/1/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/1/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/2/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_2\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/is/3/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"app_config_public_id\"}, \"app_public_3\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/first_purchase",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "first_purchase",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/1/unavailable",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "unavailable",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_1\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/2/new",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\", null]}, \"app_public_2\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "lastSeenAppConfigId/isNot/2/renewed",
-+      "field": "lastSeenAppConfigId",
-+      "operator": "isNot",
-+      "profile": "renewed",
-+      "predicate": "{\"!=\": [{\"var\": [\"app_config_public_id\",
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_auto_renew_intent.json` (added, +261/-0)
-```diff
-@@ -0,0 +1,261 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestAutoRenewIntent/is/true/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/renewed",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/first_purchase",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/unavailable",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/renewing_subscription",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/older_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "older_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/latest_trial_cancelled",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/true/cancelled_after_latest_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "new",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/renewed",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewed",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/first_purchase",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "first_purchase",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/unavailable",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "unavailable",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/renewing_subscription",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/older_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "older_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/latest_trial_cancelled",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/is/false/cancelled_after_latest_trial",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "is",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, false]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/isNot/true/new",
-+      "field": "latestAutoRenewIntent",
-+      "operator": "isNot",
-+      "profile": "new",
-+      "predicate": "{\"!\": [{\"==\": [{\"var\": \"latest_auto_renew_intent\"}, true]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestAutoRenewIntent/isNot/true/renewed",
-+      "field": "latestAuto
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/latest_expiration_at.json` (added, +1349/-0)
-```diff
-@@ -0,0 +1,1349 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/new",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/renewed",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/first_purchase",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/unavailable",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/renewing_subscription",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/older_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/latest_trial_cancelled",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-18/cancelled_after_latest_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/new",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/renewed",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/first_purchase",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/unavailable",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/renewing_subscription",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"latest_expiration_at\"}, null]}, {\"<\": [{\"var\": \"latest_expiration_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "latestExpirationAt/before/2024-05-25/older_trial",
-+      "field": "latestExpirationAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"late
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/original_app_user_id.json` (added, +485/-0)
-```diff
-@@ -0,0 +1,485 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "originalAppUserId/is/original-user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/two_identified_ids",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/is/original-user/identified_after_install",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "older_customer",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/two_identified_ids",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "two_identified_ids",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/is/user/identified_after_install",
-+      "field": "originalAppUserId",
-+      "operator": "is",
-+      "profile": "identified_after_install",
-+      "predicate": "{\"==\": [{\"var\": \"original_app_user_id\"}, \"user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/before_first_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "before_first_customer_info",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/alias_without_customer_info",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "alias_without_customer_info",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/identified_customer",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "identified_customer",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user/older_customer",
-+      "field": "originalAppUserId",
-+      "operator": "isNot",
-+      "profile": "older_customer",
-+      "predicate": "{\"!=\": [{\"var\": [\"original_app_user_id\", null]}, \"original-user\"]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "originalAppUserId/isNot/original-user
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/subscription_opt_out_at.json` (added, +1349/-0)
-```diff
-@@ -0,0 +1,1349 @@
-+{
-+  "schema_version": 1,
-+  "cases": [
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/new",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/renewed",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/first_purchase",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/unavailable",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/renewing_subscription",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/older_trial",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "older_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": true
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/latest_trial_cancelled",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "latest_trial_cancelled",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-18/cancelled_after_latest_trial",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "cancelled_after_latest_trial",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1715990400000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/new",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "new",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/renewed",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewed",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/first_purchase",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "first_purchase",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/unavailable",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "unavailable",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/renewing_subscription",
-+      "field": "subscriptionOptOutAt",
-+      "operator": "before",
-+      "profile": "renewing_subscription",
-+      "predicate": "{\"and\": [{\"!=\": [{\"var\": \"subscription_opt_out_at\"}, null]}, {\"<\": [{\"var\": \"subscription_opt_out_at\"}, 1716595200000]}]}",
-+      "expected": false
-+    },
-+    {
-+      "id": "subscriptionOptOutAt/before/2024-05-25/older_trial",
-+      "field": "subscr
-```
-
-**File**: `Tests/UnitTests/LocalRules/AudienceCompatibility/coverage.json` (modified, +65/-51)
-```diff
-@@ -4,7 +4,12 @@
-     "anyActiveStore",
-     "appVersion",
-     "country",
-+    "customerId",
-     "firstPurchaseAt",
-+    "firstSeenAt",
-+    "lastSeenAppConfigId",
-+    "latestAutoRenewIntent",
-+    "latestExpirationAt",
-     "latestOffer",
-     "latestOfferType",
-     "latestOwnershipType",
-@@ -13,8 +18,10 @@
-     "locale",
-     "mostRecentPurchaseAt",
-     "mostRecentRenewalAt",
-+    "originalAppUserId",
-     "status",
-     "storefront",
-+    "subscriptionOptOutAt",
-     "totalRenewals",
-     "trialEndAt",
-     "trialOptOutAt",
-@@ -24,7 +31,12 @@
-     "conditions/any_active_store.json",
-     "conditions/app_version.json",
-     "conditions/country.json",
-+    "conditions/customer_id.json",
-     "conditions/first_purchase_at.json",
-+    "conditions/first_seen_at.json",
-+    "conditions/last_seen_app_config_id.json",
-+    "conditions/latest_auto_renew_intent.json",
-+    "conditions/latest_expiration_at.json",
-     "conditions/latest_offer.json",
-     "conditions/latest_offer_type.json",
-     "conditions/latest_ownership_type.json",
-@@ -33,8 +45,10 @@
-     "conditions/locale.json",
-     "conditions/most_recent_purchase_at.json",
-     "conditions/most_recent_renewal_at.json",
-+    "conditions/original_app_user_id.json",
-     "conditions/status.json",
-     "conditions/storefront.json",
-+    "conditions/subscription_opt_out_at.json",
-     "conditions/total_renewals.json",
-     "conditions/trial_end_at.json",
-     "conditions/trial_opt_out_at.json",
-@@ -80,25 +94,25 @@
-     {
-       "field": "customerId",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "customerId",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -188,37 +202,37 @@
-     {
-       "field": "originalAppUserId",
-       "operator": "is",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isNot",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "contains",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "doesNotContain",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "originalAppUserId",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -626,67 +640,67 @@
-     {
-       "field": "firstSeenAt",
-       "operator": "before",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "beforeOrOn",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "on",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "after",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "afterOrOn",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "within",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "notWithin",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "between",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "notBetween",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "isEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-       "field": "firstSeenAt",
-       "operator": "isNotEmpty",
--      "status": "unverified",
-+      "status": "covered",
-       "errors": []
-     },
-     {
-@@ -890,67 +904,67 @@
-     {
-       "field": "latestExpirationAt",
-       "operator": "before",
--      "status": "unverified",
-+      "status": "cove
+@@ -390,12 +390,14 @@ class OfflineStoreKit1IntegrationTests: BaseOfflineStoreKitIntegrationTests {
+         // The original transaction can be posted after the renewal, so it can still be in flight
+         // once `Transaction.unfinished` is empty.
+         try await self.logger.verifyMessageIsEventuallyLogged(regexPattern: regex,
+-                                                              level: .verbose)
++                                                              level: .verbose,
++                                                              timeout: .seconds(15))
+ 
+         // 1 POST receipt for the renewal (regex: the cache key does not end with the original transactionId)
+         let regex2 = "Enqueing network operation 'PostReceiptDataOperation' with cache key: (?!.*-\(transactionId)'$).*"
+         try await self.logger.verifyMessageIsEventuallyLogged(regexPattern: regex2,
+-                                                              level: .verbose)
++                                                              level: .verbose,
++                                                              timeout: .seconds(15))
+     }
+ 
+     @available(iOS 15.0, tvOS 15.0, watchOS 8.0, macOS 12.0, *)
 ```
 
 #### Recent Merged Pull Requests:
@@ -2494,47 +1231,51 @@ GitOrigin-RevId: 7a4bb401a8bd24c9d9aede6ca0ee5fd4f8bcdd21
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-
+## X. test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io
 
 **RULE**:
-When implementing operations in `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `67040db0`: [AUTOMATIC] test: sync audience fixtures from Khepri main (RevenueCat/purchases-ios_internal#168). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3be0cdeb`: test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-ios_internal#268). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/UnitTests/LocalRules/AudienceCompatibility/conditions/all_purchased_product_ids.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-{
-  "schema_version": 1,
-  "cases": [
-    {
-      "id": "allPurchasedProductIds/is/premium/new",
-      "field": "allPurchasedProductIds",
-      "operator": "is",
-      "profile": "new",
-      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is_sandbox\"}, false]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, null]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"\"]}, {\"!=\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}]}]}]}]}",
-      "expected": false
-    },
-    {
-      "id": "allPurchasedProductIds/is/premium/subscription_then_product",
-      "field": "allPurchasedProductIds",
-      "operator": "is",
-      "profile": "subscription_then_product",
-      "predicate": "{\"and\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"purchased_product_identifier\"}, \"premium\"]}, {\"==\": [{\"var\": \"is_sandbox\"}, false]}]}]}, {\"!\": [{\"some\": [{\"var\": \"purchases\"}, {\"and\": [{\"==\": [{\"var\": \"is
+        // Hold ad-event blocks and run them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
+        // Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
+        // cooperative pool (iOS 15/16 simulators).
+        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEvent
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `67040db0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3be0cdeb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

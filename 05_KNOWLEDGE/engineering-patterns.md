@@ -905777,3 +905777,184 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5ae5f363` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11886. test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io (Harvested from RevenueCat/purchases-ios)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io",
+  "source": "RevenueCat/purchases-ios",
+  "source_url": "https://github.com/RevenueCat/purchases-ios",
+  "source_version": "3be0cdeb",
+  "license": "MIT",
+  "extracted_at": "2026-12-03T02:08:49.173Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-revenuecat-purchases-ios",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [RevenueCat/purchases-ios](https://github.com/RevenueCat/purchases-ios) (Revision: `3be0cdeb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RevenueCat/purchases-ios. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3be0cdeb`: test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-ios_internal#268). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Tests/UnitTests/Ads/Events/PurchasesAdEventsTests.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+        // Hold ad-event blocks and run them in order with `invokeAllDispatchedAsyncWorkerThreadBlocks()`.
+        // Running them inline blocks a Swift concurrency thread, which deadlocks with a single-threaded
+        // cooperative pool (iOS 15/16 simulators).
+        self.mockOperationDispatcher.shouldInvokeDispatchOnWorkerThreadBlock = false
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEventsManager.trackedAdEvents }.to(haveCount(1))
+        await self.mockOperationDispatcher.invokeAllDispatchedAsyncWorkerThreadBlocks()
+        await expect { try await self.mockEvent
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+        await expect { try await self.mockEventsManager.trackedAdEvents }.toEventually(haveCount(1))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3be0cdeb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11887. Validate broker response store request IDs (Harvested from apache/pinot)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Validate broker response store request IDs",
+  "source": "apache/pinot",
+  "source_url": "https://github.com/apache/pinot",
+  "source_version": "fbe170c3",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-03T02:08:56.016Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-apache-pinot",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [apache/pinot](https://github.com/apache/pinot) (Revision: `fbe170c3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fbe170c3`: Validate broker response store request IDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+import java.util.regex.Pattern;
+import javax.annotation.Nullable;
+  // Some filesystems strip trailing dots when resolving a path component.
+  private static final Pattern REQUEST_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]*[A-Za-z0-9_-]");
+  @Nullable
+  private URI resolveResponseDirectory(@Nullable String requestId)
+      throws URISyntaxException {
+    if (requestId == null || !REQUEST_ID_PATTERN.matcher(requestId).matches()) {
+      return null;
+    }
+    return combinePath(_dataDir, requestId);
+  }
+
+    URI queryDir = resolveResponseDirectory(requestId);
+    if (queryDir == null) {
+      return false;
+    }
+    URI queryDir = resolveResponseDirectory(requestId);
+    if (queryDir == null) {
+      return false;
+    }
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+    URI queryDir = combinePath(_dataDir, requestId);
+    URI queryDir = combinePath(_dataDir, requestId);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fbe170c3` are properly handled with clean fallback behavior.

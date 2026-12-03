@@ -15516,3 +15516,6 @@
 | `CYCLE-20261203-AQQI` | `2026-12-03T01:47:53.178Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11883` | Yes (`adb13f0e...`) |
 | `CYCLE-20261203-MXNL` | `2026-12-03T01:57:22.017Z` | `ArchiveBox/ArchiveBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11884` | Yes (`6e3bc36c...`) |
 | `CYCLE-20261203-N59F` | `2026-12-03T01:57:31.875Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11885` | Yes (`a66b0693...`) |
+| `CYCLE-20261203-1JE0` | `2026-12-03T02:08:43.368Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | Yes (`3df4f026...`) |
+| `CYCLE-20261203-1OKW` | `2026-12-03T02:08:50.096Z` | `RevenueCat/purchases-ios` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11886` | Yes (`b233d551...`) |
+| `CYCLE-20261203-1TU0` | `2026-12-03T02:08:56.904Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11887` | Yes (`3fde5817...`) |

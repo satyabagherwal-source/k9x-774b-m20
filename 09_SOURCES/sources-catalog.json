@@ -5483,10 +5483,10 @@
     "repository": "salvo-rs/salvo",
     "platform": "github",
     "sourceUrl": "https://github.com/salvo-rs/salvo",
-    "sourceVersion": "45e831e5",
+    "sourceVersion": "534cfc73",
     "license": "Apache-2.0",
-    "contentHash": "5e20710d123727b35506370a4c752a5c0c9fd67a634bb9589e1cae1b058f784c",
-    "lastHarvestedAt": "2026-11-27T00:24:31.102Z",
+    "contentHash": "3df4f0265387852b29fa31959c1288f215ea5cd7b112e0bffc0053df806008cd",
+    "lastHarvestedAt": "2026-12-03T02:08:43.375Z",
     "learningId": "learn-github-salvo-rs-salvo"
   },
   "react-metro": {
@@ -9213,10 +9213,10 @@
     "repository": "RevenueCat/purchases-ios",
     "platform": "github",
     "sourceUrl": "https://github.com/RevenueCat/purchases-ios",
-    "sourceVersion": "67040db0",
+    "sourceVersion": "3be0cdeb",
     "license": "MIT",
-    "contentHash": "e6d496ff7c4abb92682f42316a21ad0abb04fc38d5c37ed4308c316ecacdc27b",
-    "lastHarvestedAt": "2026-11-28T04:29:59.608Z",
+    "contentHash": "b233d5519c305086331b39416c86352272847dee2464826189149b2a0d3672e5",
+    "lastHarvestedAt": "2026-12-03T02:08:50.103Z",
     "learningId": "learn-github-revenuecat-purchases-ios"
   },
   "hf-reflection-beam-1.0-501b-a23b": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "2f8fd729",
+    "sourceVersion": "fbe170c3",
     "license": "Apache-2.0",
-    "contentHash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
-    "lastHarvestedAt": "2026-12-02T05:11:16.657Z",
+    "contentHash": "3fde5817a3e357189d66a04872ea85f06f90c1e71da104fb353c461214bbafd9",
+    "lastHarvestedAt": "2026-12-03T02:08:56.911Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {

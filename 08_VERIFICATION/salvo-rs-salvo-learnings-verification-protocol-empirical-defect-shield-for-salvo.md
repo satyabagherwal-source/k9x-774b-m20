@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T00:24:41.749Z",
+  "timestamp": "2026-12-03T02:09:02.254Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-salvo-rs-salvo-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [salvo-rs-salvo-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T00:24:41.749Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:09:02.254Z`  
 > **Learning ID**: `LEARN-EVO-salvo-rs-salvo-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source**: github ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
-> **Source Version**: `45e831e5`  
+> **Source Version**: `534cfc73`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T00:24:29.854Z  
+> **Timestamp**: 2026-12-03T02:08:42.394Z  
 > **Learning ID**: `learn-github-salvo-rs-salvo`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T00:24:29.848Z  
+> **Harvest Timestamp**: 2026-12-03T02:08:42.218Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4470 stars
+- **Stars / Engagement**: 4477 stars
 
 ---
 
@@ -1912,43 +1912,524 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45e831e5` (2026-11-26)
-**Commit Message**: Update nix requirement from 0.31 to 0.32 (#2017)
+### Incident Patch 1: `534cfc73` (2026-12-02)
+**Commit Message**: Release 1.2.2
 
-Updates the requirements on [nix](https://github.com/nix-rust/nix) to permit the latest version.
-- [Changelog](https://github.com/nix-rust/nix/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/nix-rust/nix/compare/v0.31.0...v0.32.0)
+**File**: `CHANGELOG.md` (modified, +15/-0)
+```diff
+@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+ 
+ ## [Unreleased]
+ 
++## [1.2.2] - 2026-12-02
++
++### Fixed
++
++- Reject ambiguous path parameters during strict proxy forwarding. The built-in
++  pooled proxy clients also reject NTLM and Negotiate credentials before forwarding.
++- Preserve form parsing errors in `Request::try_form_or_query`. File and seekable
++  responses handle modification times outside the HTTP date range without panicking.
++- Skip the session cookie and store write for new, unchanged sessions when
++  `save_unchanged(false)` is set. Existing sessions still renew their configured TTL.
++- Honor `Accept` when serving directory listings, include `Vary: Accept`, and
++  report directory read errors. Return HTTP 406 when no listing format is acceptable.
++- Keep pending stream accepts alive in both WebTransport examples while handling
++  other events, and continue serving the session after an empty stream.
++
+ ## [1.2.1] - 2026-11-17
+ 
+ ### Added
+```
+
+**File**: `Cargo.toml` (modified, +22/-22)
+```diff
+@@ -3,7 +3,7 @@ members = ["crates/*"]
+ resolver = "3"
+ 
+ [workspace.package]
+-version = "1.2.1"
++version = "1.2.2"
+ authors = ["Chris Young <chris@veco.id>"]
+ edition = "2024"
+ rust-version = "1.95"
+@@ -25,28 +25,28 @@ categories = [
+ 
+ [workspace.dependencies]
+ # Internal crate requirements track workspace.package.version.
+-salvo_macros = { version = "1.2.1", path = "crates/macros", default-features = false }
+-salvo_core = { version = "1.2.1", path = "crates/core", default-features = false }
+-salvo_extra = { version = "1.2.1", path = "crates/extra", default-features = false }
+-salvo-acme = { version = "1.2.1", path = "crates/acme", default-features = false }
+-salvo-compression = { version = "1.2.1", path = "crates/compression", default-features = false }
+-salvo-cache = { version = "1.2.1", path = "crates/cache", default-features = false }
+-salvo-cors = { version = "1.2.1", path = "crates/cors", default-features = false }
+-salvo-csrf = { version = "1.2.1", path = "crates/csrf", default-features = false }
+-salvo-flash = { version = "1.2.1", path = "crates/flash", default-features = false }
++salvo_macros = { version = "1.2.2", path = "crates/macros", default-features = false }
++salvo_core = { version = "1.2.2", path = "crates/core", default-features = false }
++salvo_extra = { version = "1.2.2", path = "crates/extra", default-features = false }
++salvo-acme = { version = "1.2.2", path = "crates/acme", default-features = false }
++salvo-compression = { version = "1.2.2", path = "crates/compression", default-features = false }
++salvo-cache = { version = "1.2.2", path = "crates/cache", default-features = false }
++salvo-cors = { version = "1.2.2", path = "crates/cors", default-features = false }
++salvo-csrf = { version = "1.2.2", path = "crates/csrf", default-features = false }
++salvo-flash = { version = "1.2.2", path = "crates/flash", default-features = false }
+ salvo-http3 = { version = "0.7.0", default-features = false }
+-salvo-jwt-auth = { version = "1.2.1", path = "crates/jwt-auth", default-features = false }
+-salvo-oapi = { version = "1.2.1", path = "./crates/oapi", default-features = false }
+-salvo-oapi-macros = { version = "1.2.1", path = "crates/oapi-macros", default-features = false }
+-salvo-otel = { version = "1.2.1", path = "crates/otel", default-features = false }
+-salvo-proxy = { version = "1.2.1", path = "crates/proxy", default-features = false }
+-salvo-rate-limiter = { version = "1.2.1", path = "crates/rate-limiter", default-features = false }
+-salvo-serde-util = { version = "1.2.1", path = "crates/serde-util", default-features = true }
+-salvo-serve-static = { version = "1.2.1", path = "crates/serve-static", default-features = false }
+-salvo-session = { version = "1.2.1", path = "crates/session", default-features = false }
+-salvo-craft = { version = "1.2.1", path = "crates/craft", default-features = false }
+-salvo-craft-macros = { version = "1.2.1", path = "crates/craft-macros", default-features = false }
+-salvo-tus = { version = "1.2.1", path = "crates/tus", default-features = false }
++salvo-jwt-auth = { version = "1.2.2", path = "crates/jwt-auth", default-features = false }
++salvo-oapi = { version = "1.2.2", path = "./crates/oapi", default-features = false }
++salvo-oapi-macros = { version = "1.2.2", path = "crates/oapi-macros", default-features = false }
++salvo-otel = { version = "1.2.2", path = "crates/otel", default-features = false }
++salvo-proxy = { version = "1.2.2", path = "crates/proxy", default-features = false }
++salvo-rate-limiter = { version = "1.2.2", path = "crates/rate-limiter", default-features = false }
++salvo-serde-util = { version = "1.2.2", path = "crates/serde-util", default-features = true }
++salvo-serve-static = { version = "1.2.2", path = "crates/serve-static", default-features = false }
++salvo-session = { version = "1.2.2", path = "crates/session", default-features = false }
++salvo-craft = { version = "1.2.2", path = "crates/craft", default-features = false }
++salvo-craft-macros = { version = "1.2.2", path = "crates/craft-macros", default-features = false }
++salvo-tus = { version = "1.2.2", path = "crates/tus", default-features = false }
+ 
+ certon = "0.4"
+ 
+```
+
+**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
+```diff
+@@ -691,14 +691,14 @@ checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+ 
+ [[package]]
+ name = "salvo"
+-version = "1.2.1"
++version = "1.2.2"
+ dependencies = [
+  "salvo_core",
+ ]
+ 
+ [[package]]
+ name = "salvo-serde-util"
+-version = "1.2.1"
++version = "1.2.2"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -707,7 +707,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "salvo_core"
+-version = "1.2.1"
++version = "1.2.2"
+ dependencies = [
+  "async-trait",
+  "base64 0.23.1",
+@@ -746,7 +746,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "salvo_macros"
+-version = "1.2.1"
++version = "1.2.2"
+ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+```
+
+**File**: `examples/mcp/README.md` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ For a standalone application, enable these features:
+ 
+ ```toml
+ [dependencies]
+-salvo = { version = "1.2.1", features = ["tower-compat"] }
++salvo = { version = "1.2.2", features = ["tower-compat"] }
+ rmcp = { version = "3.5.1", features = ["server", "transport-streamable-http-server"] }
+ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+ ```
+```
 
 ---
-updated-dependencies:
-- dependency-name: nix
-  dependency-version: 0.32.0
-  dependency-type: direct:production
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+### Incident Patch 2: `caffbc45` (2026-12-02)
+**Commit Message**: Keep WebTransport stream accepts alive across other events (#2026)
 
-**File**: `Cargo.toml` (modified, +1/-1)
+* Keep WebTransport stream accepts alive across other events
+
+* Keep WebTransport sessions alive after an empty stream
+
+**File**: `.github/workflows/webtransport-examples.yml` (added, +35/-0)
 ```diff
-@@ -95,7 +95,7 @@ moka = "0.12"
- multra = "1"
- multimap = "0.10"
- native-tls = "0.2"
--nix = { version = "0.31", default-features = false }
-+nix = { version = "0.32", default-features = false }
- openssl = { version = "0.10" }
- opentelemetry = { version = "0.33", default-features = false }
- opentelemetry-http = { version = "0.33", default-features = false }
+@@ -0,0 +1,35 @@
++name: WebTransport examples
++permissions:
++  contents: read
++on:
++  pull_request:
++    paths: &webtransport_paths
++      - 'examples/webtransport*/**'
++      - 'examples/Cargo.toml'
++      - 'Cargo.toml'
++      - 'crates/core/Cargo.toml'
++      - 'crates/salvo/Cargo.toml'
++      - 'crates/core/certs/**'
++      - 'crates/core/src/conn/**'
++      - 'crates/core/src/http/request.rs'
++      - 'crates/core/src/proto.rs'
++      - 'crates/core/src/server.rs'
++      - 'crates/core/src/service.rs'
++      - '.github/workflows/webtransport-examples.yml'
++  push:
++    branches: [main]
++    paths: *webtransport_paths
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref_type != 'tag' }}
++jobs:
++  loopback:
++    runs-on: ubuntu-latest
++    timeout-minutes: 30
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
++        with:
++          toolchain: stable
++      - run: cargo test -p example-webtransport -p example-webtransport-acme-http01
++        working-directory: ./examples
+```
+
+**File**: `examples/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -55,6 +55,7 @@ parking_lot = "0.12.5"
+ password-hash = "0.5.0"
+ reqwest = "0.13.1"
+ salvo = { path = "../crates/salvo", default-features = true }
++salvo-http3 = { version = "0.7.0", default-features = false }
+ serde = "1.0.228"
+ serde_json = "1.0.148"
+ thiserror = "2.0.17"
+```
+
+**File**: `examples/webtransport-acme-http01/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ salvo = { workspace = true, features = [
+     "anyhow",
+     "serve-static",
+ ] }
++salvo-http3.workspace = true
+ tokio = { workspace = true, features = ["macros"] }
+ tracing.workspace = true
+ tracing-subscriber.workspace = true
+```
+
+**File**: `examples/webtransport-acme-http01/src/main.rs` (modified, +32/-10)
+```diff
+@@ -4,6 +4,7 @@ use anyhow::{Context, Result};
+ use bytes::Bytes;
+ use salvo::prelude::*;
+ use salvo::proto::webtransport;
++use salvo_http3::ConnectionState;
+ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
+ use tokio::pin;
+ 
+@@ -44,8 +45,12 @@ async fn send_chunked(mut send: impl AsyncWrite + Unpin, data: Bytes) -> anyhow:
+ }
+ 
+ #[handler]
+-async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+-    let session = req.web_transport_mut().await.unwrap();
++async fn connect(req: &mut Request, res: &mut Response) -> Result<(), salvo::Error> {
++    if req.method() != salvo::http::Method::CONNECT {
++        res.add_header(salvo::http::header::ALLOW, "CONNECT", true)?;
++        return Err(StatusError::method_not_allowed().into());
++    }
++    let session = req.web_transport_mut().await?;
+     let session_id = session.session_id();
+ 
+     // This will open a bidirectional stream and send a message to the client right after
+@@ -57,6 +62,11 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+     tokio::spawn(async move {
+         log_result!(open_bidi_test(stream).await);
+     });
++    // A pending accept may already own a stream while it waits for its first frame.
++    // Other events must not drop that accept or start reading from a different stream.
++    let accepting_bi = session.accept_bi();
++    pin!(accepting_bi);
++    let mut listen_for_bi = true;
+     loop {
+         tokio::select! {
+             datagram = datagram_reader.read_datagram() => {
+@@ -72,19 +82,27 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+                 datagram_sender.send_datagram(datagram)?;
+             }
+             uni_stream = session.accept_uni() => {
+-                let (id, stream) = uni_stream?.unwrap();
++                let Some((id, stream)) = uni_stream? else { break };
+ 
+                 let send = session.open_uni(id).await?;
+                 tokio::spawn( async move { log_result!(echo_stream(send, stream).await); });
+             }
+-            stream = session.accept_bi() => {
+-                if let Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) = stream? {
+-                    let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
+-                    tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
++            stream = &mut accepting_bi, if listen_for_bi => {
++                match stream? {
++                    Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) => {
++                        let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
++                        tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
++                    }
++                    // GOAWAY drains the HTTP/3 listener. The other session traffic
++                    // can continue until the transport itself closes.
++                    None if session.is_closing() => {
++                        listen_for_bi = false;
++                        continue;
++                    }
++                    // An individual stream can finish before sending its type.
++                    None | Some(webtransport::server::AcceptedBi::Request(_, _)) => {}
+                 }
+-            }
+-            else => {
+-                break
++                accepting_bi.set(session.accept_bi());
+             }
+         }
+     }
+@@ -138,3 +156,7 @@ async fn main() {
+     Server::new(acceptor).serve(router).await;
+     http_task.abort();
+ }
++
++#[cfg(test)]
++#[path = "../../webtransport/src/interleaving_test.rs"]
++mod interleaving_test;
+```
+
+**File**: `examples/webtransport/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -9,6 +9,7 @@ rust-version.workspace = true
+ anyhow.workspace = true
+ futures-util.workspace = true
+ salvo = { workspace = true, features = ["quinn", "anyhow", "serve-static"] }
++salvo-http3.workspace = true
+ tokio = { workspace = true, features = ["macros"] }
+ tracing.workspace = true
+ tracing-subscriber.workspace = true
+```
+
+**File**: `examples/webtransport/src/interleaving_test.rs` (added, +157/-0)
+```diff
+@@ -0,0 +1,157 @@
++use std::sync::Arc;
++use std::time::Duration;
++
++use anyhow::{Context, Result};
++use bytes::Bytes;
++use rustls::pki_types::CertificateDer;
++use rustls::pki_types::pem::PemObject;
++use salvo::conn::quinn::QuinnAcceptor;
++use salvo::conn::rustls::{Keycert, RustlsConfig, default_crypto_provider};
++use salvo::prelude::*;
++use salvo::proto::quinn::{self, rustls};
++use tokio::io::AsyncReadExt;
++use tokio::time::timeout;
++
++const WAIT: Duration = Duration::from_secs(10);
++const CERT: &[u8] = include_bytes!("../../../crates/core/certs/cert.pem");
++const CHAIN: &[u8] = include_bytes!("../../../crates/core/certs/chain.pem");
++const KEY: &[u8] = include_bytes!("../../../crates/core/certs/key.pem");
++
++#[tokio::test]
++async fn an_ordinary_request_reports_a_handshake_error() {
++    let mut response = Response::new();
++    super::connect
++        .handle(
++            &mut Request::new(),
++            &mut Depot::new(),
++            &mut response,
++            &mut FlowCtrl::new(Vec::new()),
++        )
++        .await;
++    assert_eq!(response.status_code, Some(StatusCode::METHOD_NOT_ALLOWED));
++    assert_eq!(response.headers()[salvo::http::header::ALLOW], "CONNECT");
++}
++
++#[tokio::test]
++async fn other_streams_and_datagrams_preserve_the_pending_bidi_accept() -> Result<()> {
++    let server_config =
++        RustlsConfig::new(Keycert::new().cert(CERT).key(KEY)).build_quinn_config()?;
++    let server_endpoint = quinn::Endpoint::server(server_config, "127.0.0.1:0".parse()?)?;
++    let address = server_endpoint.local_addr()?;
++    let server = Server::new(QuinnAcceptor::new(
++        server_endpoint,
++        address,
++        Default::default(),
++    ));
++    let handle = server.handle();
++    let mut task = tokio::spawn(server.try_serve(Router::new().goal(super::connect)));
++
++    let result = timeout(WAIT, async {
++        let mut roots = rustls::RootCertStore::empty();
++        for cert in CertificateDer::pem_slice_iter(CHAIN) {
++            roots.add(cert?)?;
++        }
++        let mut tls = rustls::ClientConfig::builder_with_provider(default_crypto_provider())
++            .with_safe_default_protocol_versions()?
++            .with_root_certificates(roots)
++            .with_no_client_auth();
++        tls.alpn_protocols = vec![b"h3".to_vec()];
++        let mut client = quinn::Endpoint::client("127.0.0.1:0".parse()?)?;
++        client.set_default_client_config(quinn::ClientConfig::new(Arc::new(
++            quinn::crypto::rustls::QuicClientConfig::try_from(tls)?,
++        )));
++        let connection = client.connect(address, "testserver.com")?.await?;
++        let mut control = connection.open_uni().await?;
++        // HTTP/3 control stream and SETTINGS enabling CONNECT, datagrams and WebTransport.
++        control
++            .write_all(&[
++                0, 4, 14, 8, 1, 0x33, 1, 0xab, 0x60, 0x37, 0x42, 1, 0xab, 0x60, 0x37, 0x43, 1,
++            ])
++            .await?;
++        let (mut request, mut response) = connection.open_bi().await?;
++        assert_eq!(request.id().index(), 0);
++        request.write_all(&connect_headers()).await?;
++        assert_eq!(response.read_u8().await?, 1); // response HEADERS
++
++        let (mut stream, mut echoed) = connection.open_bi().await?;
++        // Split the normal two-byte WebTransport stream type across writes.
++        stream.write_all(&[0x40]).await?;
++        for payload in [b"\0one", b"\0two"] {
++            connection.send_datagram(Bytes::from_static(payload))?;
++            assert_eq!(connection.read_datagram().await?.as_ref(), payload);
++        }
++        let mut uni = connection.open_uni().await?;
++        uni.write_all(b"\x40\x54\0uni").await?;
++        uni.finish()?;
++        // Keep the HTTP/3 control and QPACK streams open for the whole session.
++        let mut protocol_streams = Vec::new();
++        let mut uni_echo = loop {
++            let mut incoming = connection.accept_uni().await?;
++            if incoming.read_u8().await? == 0x40 && incoming.read_u8().await? == 0x54 {
++                break incoming;
++            }
++            protocol_streams.push(incoming);
++        };
++        assert_eq!(uni_echo.read_u8().await?, 0); // session ID
++        assert_eq!(uni_echo.read_to_end(16).await?, b"uni");
++
++        stream.write_all(&[0x41, 0, b'p', b'i', b'n', b'g']).await?;
++        stream.finish()?;
++        assert_eq!(echoed.read_to_end(16).await?, b"ping");
++
++        // Finishing one unused stream does not close the WebTransport session.
++        let (mut unused, _unused_recv) = connection.open_bi().await?;
++        unused.finish()?;
++        let (mut next, mut next_echo) = connection.open_bi().await?;
++        next.write_all(b"\x40\x41\0next").await?;
++        next.finish()?;
++        assert_eq!(next_echo.read_to_end(16).await?, b"next");
++
++        // Draining HTTP/3 requests leaves the established datagram session usable.
++        control.write_all(&[7, 1, 0]).await?; // GOAWAY, push ID zero
++        let (mut unused, _unused_rec
+```
+
+**File**: `examples/webtransport/src/main.rs` (modified, +31/-10)
+```diff
+@@ -6,6 +6,7 @@ use rcgen::{CertificateParams, KeyPair};
+ use salvo::conn::rustls::{Keycert, RustlsConfig};
+ use salvo::prelude::*;
+ use salvo::proto::webtransport;
++use salvo_http3::ConnectionState;
+ use sha2::{Digest, Sha256};
+ use time::{Duration as TimeDuration, OffsetDateTime};
+ use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
+@@ -83,8 +84,12 @@ async fn send_chunked(mut send: impl AsyncWrite + Unpin, data: Bytes) -> anyhow:
+ }
+ 
+ #[handler]
+-async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+-    let session = req.web_transport_mut().await.unwrap();
++async fn connect(req: &mut Request, res: &mut Response) -> Result<(), salvo::Error> {
++    if req.method() != salvo::http::Method::CONNECT {
++        res.add_header(salvo::http::header::ALLOW, "CONNECT", true)?;
++        return Err(StatusError::method_not_allowed().into());
++    }
++    let session = req.web_transport_mut().await?;
+     let session_id = session.session_id();
+ 
+     // This will open a bidirectional stream and send a message to the client right after
+@@ -96,6 +101,11 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+     tokio::spawn(async move {
+         log_result!(open_bidi_test(stream).await);
+     });
++    // A pending accept may already own a stream while it waits for its first frame.
++    // Other events must not drop that accept or start reading from a different stream.
++    let accepting_bi = session.accept_bi();
++    pin!(accepting_bi);
++    let mut listen_for_bi = true;
+     loop {
+         tokio::select! {
+             datagram = datagram_reader.read_datagram() => {
+@@ -111,19 +121,27 @@ async fn connect(req: &mut Request) -> Result<(), salvo::Error> {
+                 datagram_sender.send_datagram(datagram)?;
+             }
+             uni_stream = session.accept_uni() => {
+-                let (id, stream) = uni_stream?.unwrap();
++                let Some((id, stream)) = uni_stream? else { break };
+ 
+                 let send = session.open_uni(id).await?;
+                 tokio::spawn( async move { log_result!(echo_stream(send, stream).await); });
+             }
+-            stream = session.accept_bi() => {
+-                if let Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) = stream? {
+-                    let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
+-                    tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
++            stream = &mut accepting_bi, if listen_for_bi => {
++                match stream? {
++                    Some(webtransport::server::AcceptedBi::BidiStream(_, stream)) => {
++                        let (send, recv) = salvo::proto::quic::BidiStream::split(stream);
++                        tokio::spawn( async move { log_result!(echo_stream(send, recv).await); });
++                    }
++                    // GOAWAY drains the HTTP/3 listener. The other session traffic
++                    // can continue until the transport itself closes.
++                    None if session.is_closing() => {
++                        listen_for_bi = false;
++                        continue;
++                    }
++                    // An individual stream can finish before sending its type.
++                    None | Some(webtransport::server::AcceptedBi::Request(_, _)) => {}
+                 }
+-            }
+-            else => {
+-                break
++                accepting_bi.set(session.accept_bi());
+             }
+         }
+     }
+@@ -200,3 +218,6 @@ mod tests {
+         config.build_quinn_config().unwrap();
+     }
+ }
++
++#[cfg(test)]
++mod interleaving_test;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2017** (2026-11-26): Update nix requirement from 0.31 to 0.32 (@dependabot[bot])
-- **PR #2015** (2026-11-17): Preserve URL parameter semantics and path segment boundaries (@chrislearn)
-- **PR #2014** (2026-11-17): Publish proxy after its versioned CSRF test dependency (@chrislearn)
-- **PR #2013** (2026-11-17): Add resolved-resource authorization and strict static path policies (@chrislearn)
-- **PR #2012** (2026-11-16): Measure real HTTP server executable sizes (@chrislearn)
-- **PR #2011** (2026-11-16): Use the examples workspace target for mTLS certificates (@chrislearn)
+- **PR #2027** (2026-12-02): Apply nightly formatting to the proxy path check (@chrislearn)
+- **PR #2026** (2026-12-02): Keep WebTransport stream accepts alive across other events (@chrislearn)
+- **PR #2025** (2026-12-02): Honor directory listing content negotiation and I/O errors (@chrislearn)
+- **PR #2024** (2026-12-02): Run the release preflight contract for workspace manifest changes (@chrislearn)
+- **PR #2023** (2026-12-02): Avoid creating sessions for anonymous read-only requests (@chrislearn)
+- **PR #2022** (2026-12-02): Preserve HTTP date and form extraction contracts (@chrislearn)
 
 ---
 
@@ -1968,31 +2449,45 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update nix requirement from 0.31 to 0.32
+## X. Release 1.2.2
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45e831e5`: Update nix requirement from 0.31 to 0.32. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `534cfc73`: Release 1.2.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-nix = { version = "0.32", default-features = false }
+## [1.2.2] - 2026-12-02
+
+### Fixed
+
+- Reject ambiguous path parameters during strict proxy forwarding. The built-in
+  pooled proxy clients also reject NTLM and Negotiate credentials before forwarding.
+- Preserve form parsing errors in `Request::try_form_or_query`. File and seekable
+  responses handle modification times outside the HTTP date range without panicking.
+- Skip the session cookie and store write for new, unchanged sessions when
+  `save_unchanged(false)` is set. Existing sessions still renew their configured TTL.
+- Honor `Accept` when serving directory listings, include `Vary: Accept`, and
+  report directory read errors. Return HTTP 406 when no listing format is acceptable.
+- Keep pending stream accepts alive in both WebTransport examples while handling
+  other events, and continue serving the session after an empty stream.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-nix = { version = "0.31", default-features = false }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45e831e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `534cfc73` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

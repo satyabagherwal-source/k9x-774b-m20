@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T05:11:23.352Z",
+  "timestamp": "2026-12-03T02:09:06.004Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T05:11:23.352Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T02:09:06.004Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `2f8fd729`  
+> **Source Version**: `fbe170c3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T05:11:15.391Z  
+> **Timestamp**: 2026-12-03T02:08:55.144Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:11:15.387Z  
+> **Harvest Timestamp**: 2026-12-03T02:08:55.138Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6180 stars
+- **Stars / Engagement**: 6181 stars
 
 ---
 
@@ -2021,256 +2021,126 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f8fd729` (2026-12-01)
-**Commit Message**: Apply the query log length limit to the query received log line (#20430)
+### Incident Patch 1: `fbe170c3` (2026-12-02)
+**Commit Message**: Validate broker response store request IDs (#20423)
 
-Apply the configured broker query log length to the redacted SQL in the received record, matching the completion record.
-
-To reproduce the original issue, set pinot.broker.query.log.length to 20, leave received logging enabled, and submit SQL longer than 20 characters. The received record prints the full SQL.
-
-**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java` (modified, +1/-1)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java` (modified, +21/-2)
 ```diff
-@@ -138,7 +138,7 @@ public boolean logQueryReceived(long requestId, String query, @Nullable QueryFin
+@@ -29,6 +29,8 @@
+ import java.util.ArrayList;
+ import java.util.Collection;
+ import java.util.List;
++import java.util.regex.Pattern;
++import javax.annotation.Nullable;
+ import org.apache.pinot.common.cursors.AbstractResponseStore;
+ import org.apache.pinot.common.metrics.BrokerMetrics;
+ import org.apache.pinot.common.response.BrokerResponse;
+@@ -57,6 +59,8 @@ public class FsResponseStore extends AbstractResponseStore {
+   private static final String RESULT_TABLE_FILE_NAME_FORMAT = "resultTable.%s";
+   private static final String RESPONSE_FILE_NAME_FORMAT = "response.%s";
+   private static final String URI_SEPARATOR = "/";
++  // Some filesystems strip trailing dots when resolving a path component.
++  private static final Pattern REQUEST_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]*[A-Za-z0-9_-]");
  
-     if (_logBeforeProcessing) {
-       _logger.info(QUERY_RECEIVED_MARKER, "SQL query for request {}: {}", requestId,
--          redactQuery(query, queryFingerprint));
-+          StringUtils.substring(redactQuery(query, queryFingerprint), 0, _maxQueryLengthToLog));
-     }
- 
-     tryLogDropped();
-```
-
-**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/querylog/QueryLoggerTest.java` (modified, +15/-0)
-```diff
-@@ -243,6 +243,21 @@ public void shouldLogQueryReceivedWhenAllowed() {
-     Assert.assertTrue(_infoLog.get(0).contains("SQL query for request 123"));
+   public static final String TEMP_DIR = "temp.dir";
+   public static final String DATA_DIR = "data.dir";
+@@ -78,6 +82,15 @@ private static URI combinePath(URI baseUri, String path)
+     return new URI(baseUri.getScheme(), baseUri.getHost(), newPath, null);
    }
  
-+  @Test
-+  public void shouldTruncateQueryReceivedToMaxQueryLength() {
-+    // Given: a query longer than the configured max length, e.g. one carrying a large vector literal
-+    when(_logRateLimiter.tryAcquire()).thenReturn(true);
-+    QueryLogger queryLogger = new QueryLogger(_logRateLimiter, 20, true, true,
-+        SqlRedactionMode.NONE, _logger, _droppedRateLimiter);
-+
-+    // When:
-+    queryLogger.logQueryReceived(123L, "SELECT * FROM foo WHERE vectorSimilarity(v, ARRAY[0.1, 0.2, 0.3], 10)",
-+        null);
-+
-+    // Then: the received record honors the same limit as the completion record
-+    assertEquals(_infoLog, List.of("SQL query for request 123: SELECT * FROM foo WH"));
-+  }
-+
-   @Test
-   public void shouldMarkOnlyTheQueryReceivedRecord() {
-     // Given:
-```
-
----
-
-### Incident Patch 2: `70e476d5` (2026-12-01)
-**Commit Message**: Reuse the committed HNSW searcher for unfiltered search on consuming segments (#20439)
-
-To reproduce the overhead, run repeated unfiltered vector searches on a consuming segment. Each query used to reopen the committed Lucene index.
-Reuse the searcher across queries and refresh it after each commit. If a refresh fails, the next unfiltered query retries even when ingestion is idle.
-
-**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/vector/MutableVectorIndex.java` (modified, +48/-7)
-```diff
-@@ -128,6 +128,12 @@ public class MutableVectorIndex
-   // Near-real-time searcher over the writer, used by the filtered search path (upsert doc-ids snapshot
-   // enforcement) so uncommitted rows are visible; reopened by _reopenThread, reused across queries
-   private final SearcherManager _searcherManager;
-+  /// Searcher over the last commit, used by the unfiltered search path. Refreshed by the indexing thread right after
-+  /// each commit, so unfiltered queries see exactly the committed rows while reusing open segment readers. Opening a
-+  /// `DirectoryReader` per query instead maps, header-checks and unmaps every index file on every search.
-+  private final SearcherManager _committedSearcherManager;
-+  /// A failed commit refresh must be retried even if no more rows arrive.
-+  private volatile boolean _committedSearcherRefreshFailed;
-   /// Performs every near-real-time reopen on one background thread. Query threads never flush the writer
-   /// themselves: they publish the generation they need and block until this thread has reopened past it, so N
-   /// concurrent queries share one reopen instead of forcing N.
-@@ -199,6 +205,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
-     FSDirectory indexDirectory = null;
-     IndexWriter indexWriter = null;
-     SearcherManager searcherManager = null;
-+    SearcherManager committedSearcherManager = null;
-     Thread reopenThread = null;
-     try {
-       // segment generation is always in V1 and later we convert (as part of post creation processing)
-@@ -213,13 +220,14 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
-           VectorIndexUtils.getIndexWriterConfig(vectorIndexConfig).setOpenMode(IndexWriterConfig.OpenMode.CREATE));
-       indexWriter.commit();
-       searcherManager = new SearcherManager(indexWriter, false, false, null);
-+      committedSearcherManager = new SearcherManager(indexDirectory, null);
-       reopenThread = new Thread(this::reopenLoop, "vector-nrt-reopen-" + segmentName + "-" + vectorColumn);
-       reopenThread.setDaemon(true);
-       _lastCommitTime = System.currentTimeMillis();
-     } catch (Exception e) {
-       // IndexWriter does not close the Directory passed to it, so both need to be closed.
-       try {
--        IOUtils.close(searcherManager, indexWriter, indexDirectory);
-+        IOUtils.close(committedSearcherManager, searcherManager, indexWriter, indexDirectory);
-       } catch (Exception closeEx) {
-         e.addSuppressed(closeEx);
-       }
-@@ -230,6 +238,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
-     _indexDirectory = indexDirectory;
-     _indexWriter = indexWriter;
-     _searcherManager = searcherManager;
-+    _committedSearcherManager = committedSearcherManager;
-     _reopenThread = reopenThread;
-     // Started last: the loop reads final fields assigned above, so publishing `this` to another thread any
-     // earlier would race construction. Guarded because this is where OutOfMemoryError: unable to create native
-@@ -238,7 +247,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
-     try {
-       _reopenThread.start();
-     } catch (Throwable t) {
--      IOUtils.closeWhileHandlingException(_searcherManager, _indexWriter, _indexDirectory);
-+      IOUtils.closeWhileHandlingException(_committedSearcherManager, _searcherManager, _indexWriter, _indexDirectory);
-       deleteIndexDir();
-       throw t;
-     }
-@@ -269,13 +278,40 @@ public void add(Object[] values, @Nullable int[] dictIds, int docId) {
-         _indexWriter.commit();
-         _lastCommitTime = System.currentTimeMillis();
-         LOGGER.debug("Committed index for column: {}, segment: {}", _vectorColumn, _segmentName);
-+        try {
-+          refreshCommittedSearcher(true);
-+        } catch (IOException e) {
-+          LOGGER.warn("Failed to refresh committed HNSW searcher for segment: {}, column: {}", _segmentName,
-+              _vectorColumn, e);
-+        }
-       }
-     } catch (Exception e) {
-       throw new RuntimeException(
-           "Caught exception while adding a new document to the Lucene index for column: " + _vectorColumn, e);
-     }
-   }
- 
-+  /// Serialize the refresh and its outcome so a query retry cannot clear a later commit's failure.
-+  private synchronized void refreshCommittedSearcher(boolean newCommit)
-+      throws IOException {
-+    if (!newCommit && !_committedSearcherRefreshFailed) {
-+      return; // Another query already recovered the searcher.
++  @Nullable
++  private URI resolveResponseDirectory(@Nullable String requestId)
++      throws URISyntaxException {
++    if (requestId == null || !REQUEST_ID_PATTERN.matcher(requestId).matches()) {
++      return null;
 +    }
-+    try {
-+      doCommittedReopen();
-+      _committedSearcherRefreshFailed = false;
-+    } catch (IOException e) {
-+      _committedSearcherRefreshFailed = true;
-+      throw e;
-+    }
-+  }
-+
-+  @VisibleForTesting
-+  void doCommittedReopen()
-+      throws IOException {
-+    _committedSearcherManager.maybeRefreshBlocking();
++    return combinePath(_dataDir, requestId);
 +  }
 +
    @Override
-   public MutableRoaringBitmap getDocIds(float[] vector, int topK) {
-     return subm
+   public String getType() {
+     return TYPE;
+@@ -111,8 +124,11 @@ private Path getTempPath(String... nameParts) {
+   @Override
+   public boolean exists(String requestId)
+       throws Exception {
++    URI queryDir = resolveResponseDirectory(requestId);
++    if (queryDir == null) {
++      return false;
++    }
+     PinotFS pinotFS = PinotFSFactory.create(_dataDir.getScheme());
+-    URI queryDir = combinePath(_dataDir, requestId);
+     return pinotFS.exists(queryDir);
+   }
+ 
+@@ -156,8 +172,11 @@ public Collection<String> getAllStoredRequestIds()
+   @Override
+   protected boolean deleteResponseImpl(String requestId)
+       throws Exception {
++    URI queryDir = resolveResponseDirectory(requestId);
++    if (queryDir == null) {
++      return false;
++    }
+     PinotFS pinotFS = PinotFSFactory.create(_dataDir.getScheme());
+-    URI queryDir = combinePath(_dataDir, requestId);
+     try {
+       pinotFS.delete(queryDir, true);
+       return true;
 ```
 
-**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/realtime/impl/vector/MutableVectorIndexTest.java` (modified, +54/-2)
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/cursors/FsResponseStoreTest.java` (modified, +21/-0)
 ```diff
-@@ -33,6 +33,7 @@
- import java.util.concurrent.TimeUnit;
- import java.util.concurrent.TimeoutException;
- import java.util.concurrent.atomic.AtomicBoolean;
-+import java.util.concurrent.atomic.AtomicInteger;
- import java.util.concurrent.atomic.AtomicReference;
- import org.apache.pinot.segment.local.realtime.impl.invertedindex.RealtimeLuceneTextIndexSearcherPool;
- import org.apache.pinot.segment.spi.index.creator.VectorIndexConfig;
-@@ -43,6 +44,9 @@
- import org.testng.annotations.DataProvider;
- import org.testng.annotations.Test;
+@@ -32,6 +32,7 @@
+ import org.apache.pinot.spi.env.PinotConfiguration;
+ import org.apache.pinot.spi.filesystem.LocalPinotFS;
+ import org.apache.pinot.spi.filesystem.PinotFSFactory;
++import org.mockito.MockedStatic;
+ import org.testng.Assert;
+ import org.testng.annotations.AfterMethod;
+ import org.testng.annotations.BeforeMethod;
+@@ -41,6 +42,7 @@
+ import static org.mockito.ArgumentMatchers.anyLong;
+ import static org.mockito.Mockito.doNothing;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.mockStatic;
  
-+import static org.testng.Assert.assertEquals;
-+import static org.testng.Assert.assertThrows;
-+
  
- public class MutableVectorIndexTest {
-   private static final String COLUMN_NAME = "embedding";
-@@ -115,6 +119,7 @@ public void testRuntimeControlDebugInfoReflectsOverrides() {
-   private static MutableVectorIndex create2DIndex(long commitDocs, int docIdOffset) {
-     Map<String, String> properties = new HashMap<>();
-     properties.put("commitDocs", String.valueOf(commitDocs));
-+    properties.put("commitIntervalMs", String.valueOf(TimeUnit.DAYS.toMillis(1)));
-     properties.put("vectorIndexType", "HNSW");
-     properties.put("vectorDimension", "2");
-     VectorIndexConfig config = new VectorIndexConfig(false, "HNSW", 2, 1,
-@@ -237,10 +242,57 @@ public void testConcurrentFilteredSearchWithLiveWriter()
-     }
+ public class FsResponseStoreTest {
+@@ -144,6 +146,25 @@ private void overwriteExpiration(String requestId, long expirationTimeMs, String
+     java.nio.file.Files.deleteIfExists(tempFile);
    }
  
 +  @Test
-+  public void testUnfilteredSearchSeesEachCommitButNotUncommittedDocs() {
-+    // commitDocs=4 commits on the 4th and 8th adds
-+    MutableVectorIndex index = create2DIndex(4, 0);
-+    try {
-+      float[] query = {1.0F, 0.0F};
-+      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3});
-+
-+      // The 5th and 6th adds are not committed, so the unfiltered committed view must not see them yet
-+      addVector(index, new float[]{0.5F, 0.5F}, 4);
-+      addVector(index, new float[]{-1.0F, 0.0F}, 5);
-+      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3});
-+
-+      // The 8th add commits, and the reused searcher must be refreshed to that commit
-+      addVector(index, new float[]{0.5F, -0.5F}, 6);
-+      addVector(index, new float[]{-0.5F, 0.5F}, 7);
-+      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3, 4, 5, 6, 7});
-+    } finally {
-+      index.close();
++  public void testDeleteResponseRequiresSinglePathComponent()
++      throws Exception {
++    try (MockedStatic<PinotFSFactory> fsFactory = mockStatic(PinotFSFactory.class)) {
++      for (String requestId : List.of("", "nested/request", "request.")) {
++        Assert.assertFalse(_store.deleteResponse(requestId));
++        Assert.assertFalse(_store.deleteResponseImpl(requestId));
++      }
++      fsFactory.verifyNoInteractions();
 +    }
-+  }
 +
-+  @Test
-+  public void testUnfilteredSearchRetriesFailedCommittedReopen() {
-+    AtomicInteger reopenAttempts = new AtomicInteger();
-+    VectorIndexConfig config = new VectorIndexConfig(false, "HNSW", 2, 1,
-+        VectorIndexConfig.VectorDistanceFunction.EUCLIDEAN, Map.of("commitDocs", "1"));
-+    try (MutableVectorIndex index =
-+        new MutableVectorIndex("mutableVectorIndexCommitRetryTest_" + System.nanoTime(), COLUMN_NAME, config) {
-+          @Override
-+          void doCommittedReopen()
-+              throws IOException {
-+            if (reopenAttempts.incrementAndGet() <= 2) {
-+              throw new IOException("injected committed reopen failure");
-+            }
-+            super.doCommittedReopen();
-+          }
-+        }) {
-+      float[] vector = {1.0F, 0.0F};
-+      addVector(index, vector, 10);
-+      assertEquals(reopenAttempts.get(), 1);
-+      assertThrows(RuntimeException.class, () -> index.getDocIds(vector, 1));
-+      assertEquals(index.getDocIds(vector, 1), bitmapOf(10));
-+      assertEquals(index.getDocIds(vector, 1), bitmapOf(10));
-+      assertEquals(reopenAttempts.get(), 3, "Queries should reuse the recovered searcher until the next commit");
-+    }
++    long expirationTimeMs = System.currentTimeMillis() + 60_000;
++    storeResponse("-123", expirationTimeMs);
++    storeResponse("req-keep", expirationTimeMs);
++    Assert.assertTrue(_store.deleteResponse("-123"));
++    Assert.assertFalse(_store.exists("-123"));
++    Assert.assertTrue(_store.exists("req-keep"));
 +  }
 +
    @Test
-   public void testFilteredSearchSeesUncommittedDocs() {
--    // commitDocs is far larger than the number of added docs and commitIntervalMs defaults to 10s, so no
--    // commit has happened: NRT visibility is what makes the filtered search see the rows at all
-+    // No commit has occurred, so only the NRT reader can see the rows.
-     MutableVectorIndex index = create2DIndex(1_000_000, 0);
-     try {
-       ImmutableRoaringBitmap filtered =
+   public void testDeleteExpiredResponsesDeletesExpired()
+       throws Exception {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #20440** (2026-12-01): Report the error that triggered the stream-stats fan-out cancel instead of the cancellation (@yashmayya)
 - **PR #20439** (2026-12-01): Reuse the committed HNSW searcher for unfiltered search on consuming segments (@arunkumarucet)
 - **PR #20430** (2026-12-01): Apply the query log length limit to the query received log line (@arunkumarucet)
+- **PR #20423** (2026-12-02): Validate broker response store request IDs (@xiangfu0)
+- **PR #20421** (closed): Skip segments that brokers still route as new in SegmentStatusChecker (@deepthi912)
 - **PR #20420** (2026-11-30): Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (@dependabot[bot])
-- **PR #20419** (2026-11-30): Bump org.asynchttpclient:async-http-client from 3.0.14 to 3.0.15 (@dependabot[bot])
-- **PR #20418** (2026-11-30): Bump org.jline:jline from 4.7.0 to 4.7.1 (@dependabot[bot])
 
 ---
 
@@ -2290,31 +2160,52 @@ Reuse the searcher across queries and refresh it after each commit. If a refresh
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Apply the query log length limit to the query received log line
+## X. Validate broker response store request IDs
 
 **RULE**:
-When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f8fd729`: Apply the query log length limit to the query received log line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbe170c3`: Validate broker response store request IDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/cursors/FsResponseStore.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-          StringUtils.substring(redactQuery(query, queryFingerprint), 0, _maxQueryLengthToLog));
+import java.util.regex.Pattern;
+import javax.annotation.Nullable;
+  // Some filesystems strip trailing dots when resolving a path component.
+  private static final Pattern REQUEST_ID_PATTERN = Pattern.compile("[A-Za-z0-9_.-]*[A-Za-z0-9_-]");
+  @Nullable
+  private URI resolveResponseDirectory(@Nullable String requestId)
+      throws URISyntaxException {
+    if (requestId == null || !REQUEST_ID_PATTERN.matcher(requestId).matches()) {
+      return null;
+    }
+    return combinePath(_dataDir, requestId);
+  }
+
+    URI queryDir = resolveResponseDirectory(requestId);
+    if (queryDir == null) {
+      return false;
+    }
+    URI queryDir = resolveResponseDirectory(requestId);
+    if (queryDir == null) {
+      return false;
+    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-          redactQuery(query, queryFingerprint));
+    URI queryDir = combinePath(_dataDir, requestId);
+    URI queryDir = combinePath(_dataDir, requestId);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f8fd729` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbe170c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

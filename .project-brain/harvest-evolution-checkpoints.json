@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:57:40.916Z",
+  "last_updated": "2026-12-03T02:09:07.204Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T01:05:50.482Z",
@@ -808,7 +808,7 @@
       "staged_for_review": 1
     },
     "apache-pinot-learnings.md": {
-      "processed_at": "2026-12-02T05:11:22.958Z",
+      "processed_at": "2026-12-03T02:09:05.390Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -963,7 +963,7 @@
       "staged_for_review": 1
     },
     "salvo-rs-salvo-learnings.md": {
-      "processed_at": "2026-11-27T00:24:41.079Z",
+      "processed_at": "2026-12-03T02:09:01.184Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1478,7 +1478,7 @@
       "staged_for_review": 0
     },
     "revenuecat-purchases-ios-learnings.md": {
-      "processed_at": "2026-11-28T04:30:07.104Z",
+      "processed_at": "2026-12-03T02:09:03.848Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7104,
+  "total_dossiers_evaluated": 7107,
   "total_canonical_promoted": 685,
-  "total_staged_for_review": 5344
+  "total_staged_for_review": 5347
 }

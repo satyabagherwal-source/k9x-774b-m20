@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T01:57:31.888Z",
+  "last_updated": "2026-12-03T02:08:56.923Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "5e20710d123727b35506370a4c752a5c0c9fd67a634bb9589e1cae1b058f784c",
-      "verified_at": "2026-11-27T00:24:31.124Z",
+      "content_hash": "3df4f0265387852b29fa31959c1288f215ea5cd7b112e0bffc0053df806008cd",
+      "verified_at": "2026-12-03T02:08:43.475Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T00:24:31.124Z"
+      "last_updated": "2026-12-03T02:08:43.475Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -13866,14 +13866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-revenuecat-purchases-ios",
-      "content_hash": "e6d496ff7c4abb92682f42316a21ad0abb04fc38d5c37ed4308c316ecacdc27b",
-      "verified_at": "2026-11-28T04:29:59.617Z",
+      "content_hash": "b233d5519c305086331b39416c86352272847dee2464826189149b2a0d3672e5",
+      "verified_at": "2026-12-03T02:08:50.117Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T04:29:59.617Z"
+      "last_updated": "2026-12-03T02:08:50.117Z"
     },
     "reflection/Beam-1.0-501B-A23B": {
       "repository": "reflection/Beam-1.0-501B-A23B",
@@ -18006,14 +18006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-pinot",
-      "content_hash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
-      "verified_at": "2026-12-02T05:11:16.664Z",
+      "content_hash": "3fde5817a3e357189d66a04872ea85f06f90c1e71da104fb353c461214bbafd9",
+      "verified_at": "2026-12-03T02:08:56.922Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:11:16.664Z"
+      "last_updated": "2026-12-03T02:08:56.922Z"
     },
     "N1nEmAn/sapper-v2": {
       "repository": "N1nEmAn/sapper-v2",

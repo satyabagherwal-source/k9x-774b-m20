@@ -15549,3 +15549,6 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `3140b43f` | Multi-dimensional audit evidence | 2026-12-03T01:47:53.183Z |
 | `learn-github-archivebox-archivebox` | `https://github.com/ArchiveBox/ArchiveBox` | `55f43f37` | Multi-dimensional audit evidence | 2026-12-03T01:57:22.021Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `5ae5f363` | Multi-dimensional audit evidence | 2026-12-03T01:57:31.880Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `534cfc73` | Multi-dimensional audit evidence | 2026-12-03T02:08:43.375Z |
+| `learn-github-revenuecat-purchases-ios` | `https://github.com/RevenueCat/purchases-ios` | `3be0cdeb` | Multi-dimensional audit evidence | 2026-12-03T02:08:50.103Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `fbe170c3` | Multi-dimensional audit evidence | 2026-12-03T02:08:56.911Z |

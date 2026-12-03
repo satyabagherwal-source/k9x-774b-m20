@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T01:57:40.123Z",
+  "last_updated": "2026-12-03T02:09:06.201Z",
   "directives": [
     {
       "id": "CD-001",
@@ -97683,6 +97683,66 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D080B3-index-stop-failing-a-file-for-records-th.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-1Y44",
+      "directive_title": "Release 1.2.2",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1Y44-release-1-2-2.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1ZJL",
+      "directive_title": "test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io",
+      "source_repo": "revenuecat-purchases-ios-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1ZJL-test-ads-stop-ad-event-tests-deadlocking-on-ios-15-16-revenuecat-purchases-io.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2104",
+      "directive_title": "Validate broker response store request IDs",
+      "source_repo": "apache-pinot-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2104-validate-broker-response-store-request-ids.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-6625D0",
+      "directive_title": "Release 1.2.2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "salvo-rs-salvo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6625D0-release-1-2-2.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-8E47B0",
+      "directive_title": "test(ads): stop ad-event tests deadlocking on iOS 15/16 (RevenueCat/purchases-io",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "revenuecat-purchases-ios",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8E47B0-test-ads-stop-ad-event-tests-deadlocking.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-DB086A",
+      "directive_title": "Validate broker response store request IDs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-pinot",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DB086A-validate-broker-response-store-request-i.md",
       "staged_date": "2026-12-03"
     }
   ]
