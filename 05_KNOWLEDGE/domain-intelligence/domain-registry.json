@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T13:28:29.481Z",
+  "last_updated": "2026-12-03T13:38:26.294Z",
   "total_records": 3235,
   "domains": {
     "A": {
@@ -9218,8 +9218,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "e6555fcdcf1708b1f803b563d973718ca56e99cdcb154c70a31013750c84b210",
-      "created_at": "2026-12-02T18:18:07.803Z"
+      "content_hash": "3947941a5f702d0c763bfc0d5991423d852fff256ad85b71385ba90e79aa72cb",
+      "created_at": "2026-12-03T13:38:18.240Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9296,8 +9296,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "2fef780ecc3afdf425a67240f1ddb3ea0c58dc55c596928a1085c923b51bb456",
-      "created_at": "2026-12-02T18:18:13.564Z"
+      "content_hash": "dc04965767b419df7623bfd39ab782657f7a6f4bfb6bd115be3fc4dfcf0dcd71",
+      "created_at": "2026-12-03T13:38:25.031Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -10091,8 +10091,8 @@
       "title": "Technical Construction Intelligence: kirillzyusko-react-native-keyboard-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kirillzyusko-react-native-keyboard-controller-learnings-technical-construction-i.md",
       "repository": "kirillzyusko-react-native-keyboard-controller-learnings",
-      "content_hash": "d635a9477d79a668f8c2cc3d96ef8fe18dec30759de81f189bd3708d46eedf7c",
-      "created_at": "2026-11-28T19:36:08.802Z"
+      "content_hash": "4b9a67c4e3f474537d6f2c54f1512d99fc53152d1d37ad32c60cc06f01dc15e3",
+      "created_at": "2026-12-03T13:38:23.694Z"
     },
     "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-pimalaya-himalaya-learnings-core-invariants",
@@ -16026,8 +16026,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8e1f624c849e29607d6f5d3b2e33994da8fd6466894657d2f001e593d0de4f2d",
-      "created_at": "2026-12-03T12:09:38.159Z"
+      "content_hash": "632c98f4fc3c4eed93802e83d268f5aec62d23aea0cc7e268012de01a5665740",
+      "created_at": "2026-12-03T13:38:26.294Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",

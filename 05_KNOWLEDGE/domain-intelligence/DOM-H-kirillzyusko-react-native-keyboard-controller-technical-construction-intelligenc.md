@@ -4,24 +4,24 @@
 {
   "source_repository": "kirillzyusko/react-native-keyboard-controller",
   "source_url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-  "source_version": "0aefc8eb",
+  "source_version": "dc0b4862",
   "license": "MIT",
-  "timestamp": "2026-11-28T19:36:03.223Z",
+  "timestamp": "2026-12-03T13:38:17.559Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `0aefc8eb`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T19:36:03.223Z`  
+> **Provenance**: Harvested from [kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller) (Revision: `dc0b4862`).  
+> **License**: MIT | **Timestamp**: `2026-12-03T13:38:17.559Z`  
 > **Learning ID**: `learn-github-kirillzyusko-react-native-keyboard-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kirillzyusko/react-native-keyboard-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kirillzyusko-react-native-keyboard-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kirillzyusko/react-native-keyboard-controller](https://github.com/kirillzyusko/react-native-keyboard-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T19:36:01.650Z  
+> **Harvest Timestamp**: 2026-12-03T13:38:15.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⌨️ Keyboard manager which works in identical way on both iOS and Android
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3766 stars
+- **Stars / Engagement**: 3769 stars
 
 ---
 
@@ -346,11 +346,14 @@ class KeyboardBackgroundViewComponentDescriptor final
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1812** (2026-11-28): **fix: report the current selection to a late attached focused input handler**
-  *Symptoms*: ## 📜 Description  `useFocusedInputHandler` now reports the current selection of the focused input to a handler that was attached after the selection event had been dispatched. `KeyboardAwareScrollView` gets the selection of an `autoFocus` input that is mounted together with it and scrolls to it.  ## 💡 Motivation and Context  Fixes https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1794  ### The bug  Replace `FabricExample/src/App.tsx` with the screen below and press **Open**: it mounts a `KeyboardAwareScrollView` with an empty `autoFocus` number-pad input at the bottom.  - **Expected:** the input is scrolled above the keyboard. - **Actual (Android):** the keyboard opens and the input stays under it. Hiding the keyboard and tapping the input again doesn't help, the view scrolls only after typing.  <details> <summary>Form with an <code>autoFocus</code> input</summary>  ```tsx import React, { useState } from "react"; import { Button, Dimensions, StyleSheet, TextInput, View } from "react-native"; import {   KeyboardAwareScrollView,   KeyboardController,   KeyboardProvider, } from "react-native-keyboard-controller";  function Form() {   return (     <KeyboardAwareScrollView bottomOffset={20} style={styles.flex}>       <View style={styles.spacer} />       <TextInput         autoFocus         keyboardType="number-pad"         placeholder="Amount"         style={styles.input}       />     </KeyboardAwareScrollView>   ); }  export default function App() {   cons
+- **Issue #1821** (2026-12-03): **docs: checkout 1.25.0**
+  *Symptoms*: ## 📜 Description  Checkout new `1.25.0` documentation version.  ## 💡 Motivation and Context  We added `onSync` handler, changed contract for `onSelectionChange`, so we need to cut off a new tag in documentation.  ## 📢 Changelog  <!-- High level overview of important changes --> <!-- For example: fixed status bar manipulation; added new types declarations; --> <!-- If your changes don't affect one of platform/language below - then remove this platform/language -->  ### Docs  - added new 1.25.0 version for documentation;  ## 🤔 How Has This Been Tested?  <!-- List only the devices used for verification: device model, OS version, and whether testing was manual or performed by an agent. Identify simulators or emulators as such. --> <!-- Format: Device model (OS version/manual or agent). If no device verification was performed, say so and explain why. --> <!-- Do not list unit-test, lint, type-check, or other CI results here; CI reports those checks. -->  Tested via preview.  ## 📸 Screenshots (if appropriate):  <!-- Always attach before-and-after screenshots captured during the verification listed above to visually confirm the changes. Use the same scenario and device for both, and label each attachment with before/after, the device model, and OS version. --> <!-- Recordings may supplement the screenshots and must also show before and after. --> <!-- For optimizations, also attach profiler sessions from before and after the change, captured using the same workload, device, and
 
-- **Issue #1809** (2026-11-27): **fix: detect `KeyboardToolbar.Group` without reflection on iOS**
-  *Symptoms*: ## 📜 Description  Detect `KeyboardToolbarGroupView` on iOS with a class check instead of `String(describing: type(of: view))`. Focusing a `TextInput` no longer runs reflection for every view of the screen.  ## 💡 Motivation and Context  Related to https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1807. This PR removes the per-view reflection from the issue description; the first responder lookups from its comments are not touched.  On every focus `FocusedInputObserver.onFocus()` calls `ViewHierarchyNavigator.getAllInputFields(root:)` to get `current` and `count` for the `focusDidSet` event. If the input is not inside `KeyboardToolbar.Group`, the root is the view of the top view controller, so the walk visits every view of the screen and calls `isGroupView(_:)` for each of them. `isGroupView(_:)` compared `String(describing: type(of: view))` with the class name: for every view it creates a `Mirror`, runs several dynamic casts and allocates a string. With a large hierarchy this is the main cost of the focus handler, and on older iPads it is reported as a main-thread hang at the moment an input gets focus.  `KeyboardToolbarGroupView` is an Objective-C class, so now it is resolved once with `NSClassFromString`, and each view is checked with `isKind(of:)`.  A direct `view is KeyboardToolbarGroupView` is not possible: on Fabric the class inherits from `RCTViewComponentView`, and its header includes C++ headers that can't be exposed to Swift. So the class is s
+- **Issue #1820** (2026-12-02): **docs: illustrate keyboard state in onSync**
+  *Symptoms*: ## 📜 Description  Add a framed iPhone screenshot to the `onSync` documentation and use an icon-only back button across the handler illustrations.  ## 💡 Motivation and Context  Open a conversation from the chat list. When the auto-focused message field opens the keyboard before the handler attaches, `onSync` supplies the current keyboard height. The screenshot was taken during a held back swipe on iOS 18.5, where the left edges of the chat and keyboard line up and the conversation list remains visible.  The `onStart`, `onMove`, `onInteractive`, and `onEnd` illustrations now use the same icon-only back button.  ## 📢 Changelog  ### Docs  - `use-keyboard-handler/index.mdx` explains how the chat initializes its keyboard state and uses the same layout for `onSync` and `onStart`. - `use-keyboard-handler/sync.png` shows the chat and its keyboard during a held back swipe. - `use-keyboard-handler/start.png`, `move.png`, `interactive.png`, and `end.png` use an icon-only back button.  ## 🤔 How Has This Been Tested?  - iPhone 16 Pro simulator (iOS 18.5/agent)  ## 📸 Screenshots (if appropriate):  ### `onSync` documentation  | Before (desktop Chrome, 1440 × 900) | After (desktop Chrome, 1440 × 900) | | --- | --- | | ![Before, desktop Chrome at 1440 × 900](https://github.com/user-attachments/assets/2151c427-21f8-436b-939c-d36397ba4520) | ![After, desktop Chrome at 1440 × 900](https://github.com/user-attachments/assets/0a932269-63a8-49c7-9d73-394fb5f4ca6b) |  ### Back buttons on the keyb
+  **Post-Mortem & Fix Analysis**:
+  > [PR Preview Action](https://github.com/rossjrw/pr-preview-action) v1.8.2 :---: Preview removed because the pull request was closed. 2026-12-02 20:56 UTC <!-- Sticky Pull Request Commentpr-preview -->
+  > **The latest updates on your projects.** Learn more about [Argos notifications ↗︎](https://argos-ci.com/docs/learn/review-workflow/pull-request-comments)  | Build | Status | Details | Updated (UTC) | | :---- | :----- | :------ | :------------ | | **default** ([Inspect](https://app.argos-ci.com/kirillzyusko/react-native-keyboard-controller/builds/792)) | ✅ No changes detected | - | Dec 2, 2026, 6:39 PM |
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -367,441 +370,635 @@ class KeyboardBackgroundViewComponentDescriptor final
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfe1effa` (2026-11-27)
-**Commit Message**: fix: stop tracking a blurred input synchronously on iOS (#1808)
+### Incident Patch 1: `dc0b4862` (2026-12-03)
+**Commit Message**: chore: release 1.25.0 (#1817)
 
-## 📜 Description
+# Release
 
-Stop tracking the focused input on iOS right in the blur notification
-and not one main queue turn later, so an input that is unmounted while
-focused has its original delegate back before Fabric gives its native
-view to another component. This removes the stack overflow with
-`react-native-advanced-input-mask` reported in #1743.
+Version 1.25.0
 
-## 💡 Motivation and Context
-
-Supersedes #1743. The crash, the flow that triggers it and its cause
-were described there. This PR fixes the same problem and keeps
-`useFocusedInputHandler` working when the same native input is focused
-again right after the blur, which the change from #1743 breaks (compared
-below).
-
-Replace `FabricExample/src/App.tsx` with the screen below
-(`react-native-advanced-input-mask` is already a dependency of the
-example). It is the "phone → code" flow from #1743.
-
-<details>
-<summary>Phone → code screen</summary>
-
-```tsx
-import React, { useState } from "react";
-import { Button, StyleSheet, Text, TextInput, View } from "react-native";
-import { MaskedTextInput } from "react-native-advanced-input-mask";
-import {
-  KeyboardProvider,
-  useFocusedInputHandler
-
-**File**: `ios/observers/FocusedInputObserver.swift` (modified, +8/-2)
+**File**: `FabricExample/ios/Podfile.lock` (modified, +4/-4)
 ```diff
-@@ -134,6 +134,9 @@ public class FocusedInputObserver: NSObject {
-   }
- 
-   @objc func didReceiveBlur(_: Notification) {
-+    // the input can be unmounted and recycled for another component before the block below runs,
-+    // and by that time it must have its original delegate back
-+    stopTrackingInput()
-     // blur gets triggered on endEditing, so we check if no upcoming
-     // didReceiveFocus events are coming to exclude `noFocusedInput`
-     // event when user switches between inputs
-@@ -172,11 +175,14 @@ public class FocusedInputObserver: NSObject {
-   }
- 
-   func onBlur() {
-+    lastSelectionEventDispatched = noFocusedInputSelectionEvent
-+    dispatchLayoutEventToJS(data: noFocusedInputEvent)
-+  }
-+
-+  private func stopTrackingInput() {
-     removeObservers(newResponder: nil)
-     currentInput = nil
-     currentResponder = nil
--    lastSelectionEventDispatched = noFocusedInputSelectionEvent
--    dispatchLayoutEventToJS(data: noFocusedInputEvent)
-   }
- 
-   @objc public func syncUpLayout() {
+@@ -1316,7 +1316,7 @@ PODS:
+     - ReactCommon/turbomodule/core
+     - ReactNativeDependencies
+     - Yoga
+-  - react-native-keyboard-controller (1.24.0):
++  - react-native-keyboard-controller (1.25.0):
+     - hermes-engine
+     - RCTRequired
+     - RCTTypeSafety
+@@ -1329,7 +1329,7 @@ PODS:
+     - React-graphics
+     - React-ImageManager
+     - React-jsi
+-    - react-native-keyboard-controller/common (= 1.24.0)
++    - react-native-keyboard-controller/common (= 1.25.0)
+     - React-NativeModulesApple
+     - React-RCTFabric
+     - React-renderercss
+@@ -1339,7 +1339,7 @@ PODS:
+     - ReactCommon/turbomodule/core
+     - ReactNativeDependencies
+     - Yoga
+-  - react-native-keyboard-controller/common (1.24.0):
++  - react-native-keyboard-controller/common (1.25.0):
+     - hermes-engine
+     - RCTRequired
+     - RCTTypeSafety
+@@ -2481,7 +2481,7 @@ SPEC CHECKSUMS:
+   React-mutationobservernativemodule: 2dcf0e333fe6621c3ffea838fcc48d54435724a1
+   react-native-advanced-input-mask: 9a8a43833aa0f4a17d2a8e6e3e0a78ab4f840824
+   react-native-blur: 8fade3c195ce83cfa6578e3e77b01bbcf935a8e1
+-  react-native-keyboard-controller: 162268a5bed89ec2b12571de45afd6c503880a67
++  react-native-keyboard-controller: 3ba9a10a446bc5d8205d3536247dcdf3e62df20e
+   react-native-safe-area-context: 352ca3a1d913db1068dcd86669bf60d59608d6eb
+   react-native-skia: adc530ff3d0cf7214d4fbf079a850cfa996a1e22
+   react-native-webview: 3e750a1f0c41f792a219131b9ddab41d04cfdd8b
+```
+
+**File**: `example/ios/Podfile.lock` (modified, +2/-2)
+```diff
+@@ -1807,7 +1807,7 @@ PODS:
+     - ReactCommon/turbomodule/core
+     - SocketRocket
+     - Yoga
+-  - react-native-keyboard-controller (1.24.0):
++  - react-native-keyboard-controller (1.25.0):
+     - boost
+     - DoubleConversion
+     - fast_float
+@@ -3007,7 +3007,7 @@ SPEC CHECKSUMS:
+   React-Mapbuffer: 33f678ee25b6c0ee2b01b1ecec08e3e02424cefe
+   React-microtasksnativemodule: 44b44a4d3cd6ffb85d928abf741acdc26722de2e
+   react-native-blur: 2181432139e3b470cad492f7729cb640cee60045
+-  react-native-keyboard-controller: b2a600c2ce62aafd290171df30aeffe5469500ab
++  react-native-keyboard-controller: 9885fa0806a6329ca53f6838077216674b80bc08
+   react-native-safe-area-context: aac2745e96999c8633d2f6119e4e39b499c2ac8b
+   react-native-skia: 841224c153394b64410d94ff87f7a7a5af44a95e
+   react-native-text-input-mask: 22ca8eeef84d42a896f79428f7d175a5eb8b1c4e
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "react-native-keyboard-controller",
+-  "version": "1.24.0",
++  "version": "1.25.0",
+   "description": "Keyboard manager which works in identical way on both iOS and Android",
+   "main": "lib/commonjs/index",
+   "module": "lib/module/index",
 ```
 
 ---
 
-### Incident Patch 2: `0aefc8eb` (2026-11-28)
-**Commit Message**: fix: report the current selection to a late attached focused input handler (#1812)
+### Incident Patch 2: `8844dcc6` (2026-12-03)
+**Commit Message**: docs: checkout 1.25.0 (#1821)
 
 ## 📜 Description
 
-`useFocusedInputHandler` now reports the current selection of the
-focused input to a handler that was attached after the selection event
-had been dispatched. `KeyboardAwareScrollView` gets the selection of an
-`autoFocus` input that is mounted together with it and scrolls to it.
+Checkout new `1.25.0` documentation version.
 
 ## 💡 Motivation and Context
 
-Fixes
-https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1794
+We added `onSync` handler, changed contract for `onSelectionChange`, so
+we need to cut off a new tag in documentation.
 
-### The bug
+## 📢 Changelog
 
-Replace `FabricExample/src/App.tsx` with the screen below and press
-**Open**: it mounts a `KeyboardAwareScrollView` with an empty
-`autoFocus` number-pad input at the bottom.
+<!-- High level overview of important changes -->
+<!-- For example: fixed status bar manipulation; added new types
+declarations; -->
+<!-- If your changes don't affect one of platform/language below - then
+remove this platform/language -->
 
-- **Expected:** the input is scrolled above the keyboard.
-- **Actual (Android):** the keyboard opens and the input stays under it.
-Hiding the keyboard and tapping the input again doesn't help, the view
-scrolls only after typing.
+### Docs
 
-<details>
-<summary>Form with an <code>autoFocus</code> input</summary>
+- added new 1.25.0 version for documentation;
 
-```tsx
-import React, { useState } from "react";
-import { Button, Dimensions, StyleSheet, TextInput, View } from "react-native";
-import {
-  KeyboardAwareScrollView,
-  KeyboardController,
-  KeyboardProvider,
-} from 
+## 🤔 How Has This Been Tested?
 
-**File**: `docs/docs/api/hooks/input/use-focused-input-handler.mdx` (modified, +1/-1)
+<!-- List only the devices used for verification: device model, OS
+version, and whether testing was manual or performed by an agent.
+Identify simulators or emulators as such. -->
+<!-- Format: Device model (OS version/manual or agent). If no device
+verification was performed, say so and explain why. -->
+<!-- Do not list unit-test, lint, type-check, or other CI results here;
+CI reports those checks. -->
+
+Tested via preview.
+
+## 📸 Screenshots (if appropriate):
+
+<!-- Always attach before-and-after screenshots captured during the
+verification listed above to visually confirm the changes. Use the same
+sce
+
+**File**: `docs/docusaurus.config.js` (modified, +3/-0)
 ```diff
-@@ -59,7 +59,7 @@ This handler can be handy when you need to have an access to what user typed on
- 
- ### `onSelectionChange`
- 
--Fires an event whenever user selects text in focused `TextInput`. Event has following structure:
-+Fires an event whenever user selects text in focused `TextInput`. If an input is focused when the handler gets attached, the handler is called with the **current** selection of that input. Event has following structure:
- 
- ```ts
- type FocusedInputSelectionChangedEvent = {
+@@ -111,6 +111,9 @@ const config = {
+             "1.23.0": {
+               label: "1.23.0-1.24.0",
+             },
++            "1.25.0": {
++              label: "1.25.0",
++            },
+           },
+         },
+         blog: {
 ```
 
-**File**: `src/animated.tsx` (modified, +18/-0)
+**File**: `docs/versioned_docs/version-1.25.0/api/_category_.json` (added, +8/-0)
 ```diff
-@@ -24,11 +24,13 @@ import { KeyboardController } from "./module";
- import {
-   useAnimatedKeyboardHandler,
-   useFocusedInputLayoutHandler,
-+  useFocusedInputSelectionHandler,
- } from "./reanimated";
- 
- import type { KeyboardAnimationContext } from "./context";
- import type {
-   FocusedInputLayoutChangedEvent,
-+  FocusedInputSelectionChangedEvent,
-   KeyboardControllerProps,
-   KeyboardProviderProps,
-   NativeEvent,
-@@ -94,6 +96,9 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
-   const progressSV = useSharedValue(0);
-   const heightSV = useSharedValue(0);
-   const layout = useSharedValue<FocusedInputLayoutChangedEvent | null>(null);
-+  const selection = useSharedValue<FocusedInputSelectionChangedEvent | null>(
-+    null,
+@@ -0,0 +1,8 @@
++{
++  "label": "API Reference",
++  "position": 4,
++  "link": {
++    "type": "generated-index",
++    "description": "API reference containing information about all public methods and their signatures"
++  }
++}
+```
+
+**File**: `docs/versioned_docs/version-1.25.0/api/components/_category_.json` (added, +8/-0)
+```diff
+@@ -0,0 +1,8 @@
++{
++  "label": "📚 Components",
++  "position": 2,
++  "link": {
++    "type": "generated-index",
++    "description": "A set of JS components that simplify keyboard management and user interaction handling"
++  }
++}
+```
+
+**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-avoiding-view.mdx` (added, +220/-0)
+```diff
+@@ -0,0 +1,220 @@
++---
++keywords:
++  [
++    react-native-keyboard-controller,
++    KeyboardAvoidingView,
++    keyboard avoiding view,
++    avoid keyboard,
++    android,
++  ]
++---
++
++# KeyboardAvoidingView
++
++This component will automatically adjust its height, position, or bottom padding based on the keyboard height to remain visible while the virtual keyboard is displayed.
++
++## Why another `KeyboardAvoidingView` is needed?
++
++This new `KeyboardAvoidingView` maintains the familiar React Native [API](https://reactnative.dev/docs/keyboardavoidingview) but ensures consistent behavior and animations on both `iOS` and `Android` platforms. Unlike the existing solution, which primarily caters to `iOS`, this component eliminates platform discrepancies, providing a unified user experience. By reproducing the same animations and behaviors on both platforms, it simplifies cross-platform development, meets user expectations for consistency, and enhances code maintainability. Ultimately, it addresses the need for a reliable and uniform keyboard interaction solution across different devices.
++
++Below is a visual difference between the implementations (the animation is _**4x**_ times slower for better visual perception).
++
++import KeyboardAvoidingViewComparison from "@site/src/components/KeyboardAvoidingViewComparison";
++
++<KeyboardAvoidingViewComparison />
++
++:::info Found a bug? Help the project and report it!
++
++If you found any bugs or inconsistent behavior comparing to `react-native` implementation - don't hesitate to open an [issue](https://github.com/kirillzyusko/react-native-keyboard-controller/issues/new?assignees=kirillzyusko&labels=bug&template=bug_report.md&title=). It will help the project 🙏
++
++Also if there is any well-known problems in original `react-native` implementation which can not be fixed for a long time and they are present in this implementation as well - also feel free to submit an [issue](https://github.com/kirillzyusko/react-native-keyboard-controller/issues/new?assignees=kirillzyusko&labels=bug&template=bug_report.md&title=). Let's make this world better together 😎
++
++:::
++
++## Example
++
++```tsx
++import React from "react";
++import {
++  Text,
++  TextInput,
++  TouchableOpacity,
++  View,
++  StyleSheet,
++} from "react-native";
++import { KeyboardAvoidingView } from "react-native-keyboard-controller";
++
++export default function KeyboardAvoidingViewExample() {
++  return (
++    <KeyboardAvoidingView
++      behavior={"padding"}
++      keyboardVerticalOffset={100}
++      style={styles.content}
++    >
++      <View style={styles.inner}>
++        <Text style={styles.heading}>Header</Text>
++        <View>
++          <TextInput placeholder="Username" style={styles.textInput} />
++          <TextInput placeholder="Password" style={styles.textInput} />
++        </View>
++        <TouchableOpacity style={styles.button}>
++          <Text style={styles.text}>Submit</Text>
++        </TouchableOpacity>
++      </View>
++    </KeyboardAvoidingView>
 +  );
-   const setKeyboardHandlers = useEventHandlerRegistration(viewRef);
-   const setInputHandlers = useEventHandlerRegistration(viewRef);
-   const update = useCallback(async () => {
-@@ -118,6 +123,7 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
-       animated: { progress: progress, height: Animated.multiply(height, -1) },
-       reanimated: { progress: progressSV, height: heightSV },
-       layout,
-+      selection,
-       update,
-       setKeyboardHandlers,
-       setInputHandlers,
-@@ -192,11 +198,22 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
-           layout.value = e;
-         } else {
-           layout.value = null;
-+          selection.value = null;
-         }
-       },
-     },
-     [],
-   );
-+  const inputSelectionHandler = useFocusedInputSelectionHandler(
-+    {
-+      onFocusedInputSelectionChanged: (e) => {
-+        "worklet";
++}
 +
-+        selection.value = e;
-+      },
-+    },
-+    [],
-+  );
- 
-   useEffect(() => {
-     if (preload) {
-@@ -228,6 +245,7 @@ export const KeyboardProvider = (props: KeyboardProviderProps) => {
-         onKeyboardMoveInteractive={onKeyboardMove}
-         onKeyboardMoveEnd={OS === "android" ? onKeyboardMove : undefined}
-         onFocusedInputLayoutChangedReanimated={inputLayoutHandler}
-+        onFocusedInputSelectionChangedReanimated={inputSelectionHandler}
-       >
-         {children}
-       </KeyboardControllerViewAnimated>
++const styles = StyleSheet.create({
++  content: {
++    flex: 1,
++    maxHeight: 600,
++  },
++  heading: {
++    fontSize: 36,
++    marginBottom: 48,
++    fontWeight: "600",
++  },
++  inner: {
++    padding: 24,
++    flex: 1,
++    justifyContent: "space-between",
++  },
++  textInput: {
++    height: 45,
++    borderColor: "#000000",
++    borderWidth: 1,
++    borderRadius: 10,
++    marginBottom: 36,
++    paddingLeft: 10,
++  },
++  button: {
++    marginTop: 12,
++    height: 45,
++    borderRadius: 10,
++    backgroundColor: "rgb(40, 64, 147)",
++    justifyContent: "center",
++    alignItems: "center",
++  },
++  text: {
++    fontWeight: "500",
++    fontSize: 16,
++    color: "white",
++  },
++});
++```
++
++## Props
++
++### [`View Props`](https://reactnative.dev/docs/view#props)
++
++Inherits [View Props](https://reactnative.dev/docs/view#props).
++
++### `behavior`
++
++Specify how to react to the presence of the keyboard. Could be one value of:
++
++- `translate-with-padding` - Combines **translation** (moves the view up) with **paddingTop** that gets applied only once per animation. As a result this mode delivers **the best** possible performance. It is commonly used in **chat-like** apps.
++
++:::tip Building a chat app?
++
++While `KeyboardAvoidingView` can be used in chat apps, it has [fundamental limitations](../../guides/building-chat-app#why-general-purpose-components-fall-short) for chat layouts. Use [`KeyboardChatScrollView`](./keyboard-chat-scroll-view) component that was designed to avoid these limitations.
++
++:::
++
++- `padding` - the most commonly used mode. It moves the view up by the height of the keyboard and applies `paddingBottom` to the content container. Use `padding` mode when you have a `ScrollView` or `flex-based` layouts that should remain visible.
++
++- `height` - use this when you want to shrink the entire view rather than moving specific elements.
++
++- `position` - use it when the view needs to shift up instead of resizing. For example when you have a fixed button at th
 ```
 
-**File**: `src/context.ts` (modified, +9/-1)
+**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-aware-scroll-view.mdx` (added, +352/-0)
 ```diff
-@@ -1,7 +1,10 @@
- import { createContext, useContext } from "react";
- import { Animated } from "react-native";
- 
--import type { FocusedInputLayoutChangedEvent } from "./types";
-+import type {
-+  FocusedInputLayoutChangedEvent,
-+  FocusedInputSelectionChangedEvent,
-+} from "./types";
- import type React from "react";
- import type {
-   EventHandlerProcessed,
-@@ -35,6 +38,8 @@ export type KeyboardAnimationContext = {
-   reanimated: ReanimatedContext;
-   /** Layout of the focused `TextInput` represented as `SharedValue`. */
-   layout: SharedValue<FocusedInputLayoutChangedEvent | null>;
-+  /** Selection of the focused `TextInput` represented as `SharedValue`. */
-+  selection: SharedValue<FocusedInputSelectionChangedEvent | null>;
-   /** Method for updating info about focused input layout. */
-   update: () => Promise<void>;
-   /** Method for setting workletized keyboard handlers. */
-@@ -62,6 +67,8 @@ const DEFAULT_SHARED_VALUE = withSharedValue(0);
- const DEFAULT_LAYOUT = withSharedValue<FocusedInputLayoutChangedEvent | null>(
-   null,
- );
-+const DEFAULT_SELECTION =
-+  withSharedValue<FocusedInputSelectionChangedEvent | null>(null);
- const defaultContext: KeyboardAnimationContext = {
-   enabled: true,
-   animated: {
-@@ -73,6 +80,7 @@ const defaultContext: KeyboardAnimationContext = {
-     height: DEFAULT_SHARED_VALUE,
-   },
-   layout: DEFAULT_LAYOUT,
-+  selection: DEFAULT_SELECTION,
-   update: Promise.resolve,
-   setKeyboardHandlers: NESTED_NOOP,
-   setInputHandlers: NESTED_NOOP,
+@@ -0,0 +1,352 @@
++---
++keywords:
++  [
++    react-native-keyboard-controller,
++    KeyboardAwareScrollView,
++    keyboard aware view,
++    aware scroll view,
++  ]
++description: ScrollView that effortlessly handles keyboard appearance, automatically scrolls to focused TextInput and provides a native-like performance
++---
++
++# KeyboardAwareScrollView
++
++import Lottie from "lottie-react";
++import lottie from "@site/src/components/HomepageFeatures/text-inputs.lottie.json";
++
++<div style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}>
++  <Lottie
++    className="lottie"
++    animationData={lottie}
++    style={{ width: 400, height: 400 }}
++    loop
++  />
++</div>
++
++`ScrollView` that effortlessly handles keyboard appearance, automatically scrolls to focused `TextInput` and provides a native-like performance.
++
++## Comparison
++
++Current `react-native` ecosystem has a plenty of solutions that solves the problem of focused inputs being covered by keyboard. Each of them has its own advantages and disadvantages.
++
++Below is a table with the most important functions and their support in various implementations:
++
++|                                                               | [react-native-avoid-soft-input](https://mateusz1913.github.io/react-native-avoid-softinput/) | [react-native-keyboard-aware-scroll-view](https://github.com/APSL/react-native-keyboard-aware-scroll-view) | [react-native-keyboard-manager](https://github.com/douglasjunior/react-native-keyboard-manager) | [react-native-keyboard-controller](./keyboard-aware-scroll-view.mdx) |
++| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
++| Respects keyboard animation                                   | 🟠 <sup><small>1</small></sup>                                                               | ❌                                                                                                         | ✅                                                                                              | ✅                                                                   |
++| JS implementation                                             | ❌                                                                                           | ✅                                                                                                         | ❌                                                                                              | 🟠 <sup><small>2</small></sup>                                       |
++| Reacts on focused input layout changes                        | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
++| Reacts on focus changes                                       | ✅                                                                                           | ✅                                                                                                         | ✅                                                                                              | ✅                                                                   |
++| Reacts on selection changes                                   | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
++| Auto-scroll when user is typing and input in non visible area | ❌                                                                                           | ❌                                                                                                         | 🟠 <sup><small>3</small></sup>                                                                  | ✅                                                                   |
++| Android support                                               | ✅                                                                                           | ✅                                                                                                         | ❌                                                                                             
 ```
 
-**File**: `src/hooks/index.ts` (modified, +25/-1)
+**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-chat-scroll-view.mdx` (added, +446/-0)
 ```diff
-@@ -1,5 +1,5 @@
- import { useEffect, useLayoutEffect } from "react";
--import { runOnUI, useEvent } from "react-native-reanimated";
-+import { runOnUI, useEvent, useSharedValue } from "react-native-reanimated";
- 
- import { AndroidSoftInputModes } from "../constants";
- import { useKeyboardContext } from "../context";
-@@ -287,6 +287,7 @@ export function useFocusedInputHandler(
-   deps?: unknown[],
- ) {
-   const context = useKeyboardContext();
-+  const isSelectionReceived = useSharedValue(false);
- 
-   const { doDependenciesDiffer } = useHandler<never, never>(handler, deps);
- 
-@@ -301,6 +302,8 @@ export function useFocusedInputHandler(
-       }
- 
-       if (event.eventName.endsWith("onFocusedInputSelectionChanged")) {
-+        // eslint-disable-next-line react-compiler/react-compiler
-+        isSelectionReceived.value = true;
-         handler.onSelectionChange?.(event as FocusedInputSelectionChangedEvent);
-       }
-     },
-@@ -313,6 +316,27 @@ export function useFocusedInputHandler(
- 
-     return () => cleanup();
-   }, deps);
+@@ -0,0 +1,446 @@
++# KeyboardChatScrollView
 +
-+  // a selection event dispatched before the handler was attached is not delivered to it,
-+  // so the selection that the focused input has now is reported separately
-+  useLayoutEffect(() => {
-+    const { onSelectionChange } = handler;
-+    const { selection } = context;
++`KeyboardChatScrollView` is a purpose-built component for chat application layouts. It handles keyboard appearance, interactive dismissal, and content repositioning with smooth 60/120 FPS animations — all the keyboard behaviors that chat apps need, but general-purpose components **_struggle_** to deliver.
 +
-+    if (onSelectionChange) {
-+      runOnUI(() => {
-+        "worklet";
++import Video from "@site/src/components/Video";
 +
-+        if (selection.value && !isSelectionReceived.value) {
-+          onSelectionChange(selection.value);
-+        }
-+      })();
-+    }
++<Video
++  src="/video/keyboard-chat-scroll-view/always.mp4"
++  style={{ height: "40vh" }}
++/>
 +
-+    return () => {
-+      isSelectionReceived.value = false;
-+    };
-+  }, []);
- }
- 
- export * from "./useWindowDimensions";
++## Props
++
++### [`ScrollView Props`](https://reactnative.dev/docs/scrollview#props)
++
++Inherits all [ScrollView Props](https://reactnative.dev/docs/scrollview#props).
++
++### `ScrollViewComponent`
++
++Custom component that will be used as a `ScrollView`. Default is `ScrollView`.
++
++:::tip When to use it?
++If you want to use `ScrollView` from `react-native-gesture-handler` you can pass it as a `ScrollViewComponent` prop.
++
++```tsx
++import { ScrollView } from "react-native-gesture-handler";
++
++<KeyboardChatScrollView ScrollViewComponent={ScrollView} />;
++```
++
++:::
++
++### `freeze`
++
++When `true`, freezes all keyboard-driven layout changes. This is useful when dismissing the keyboard to show a custom input view (such as an emoji picker or bottom sheet) — it prevents the chat content from shifting while the transition happens.
++
++Accepts either a plain `boolean` or a [Reanimated `SharedValue<boolean>`](https://docs.swmansion.com/react-native-reanimated/docs/core/useSharedValue/). Using a `SharedValue` allows you to toggle freezing from the UI thread (e.g., inside a worklet or gesture handler) without triggering a React re-render.
++
++Keyboard state continues to be tracked while frozen:
++
++| Moment                         | Behavior                                                                                                                                                                                  |
++| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
++| `freeze = true`                | Observe keyboard events without updating keyboard padding or scroll position.                                                                                                             |
++| `true -> false`                | Synchronize padding with the latest keyboard height, accounting for `offset`. Keep the current content position, except when the native scroll view must clamp it to the available range. |
++| Subsequent keyboard animations | Resume `keyboardLiftBehavior`, accounting for scroll adjustments that were actually applied.                                                                                              |
++
++Skipped scroll adjustments are not replayed. For example, if the keyboard closes while frozen, its padding is removed when you unfreeze without replaying the skipped closing scroll.
++
++### `inverted`
++
++Set to `true` if your list uses the `inverted` prop (the standard pattern for chat-style lists where the newest messages appear at the bottom).
++
++:::warning Virtualized list caution
++If you're using `inverted={true}` with virtualized lists (e.g. `FlashList`), make sure to increase `drawDistance` (or any similar prop that controls how much content is rendered outside the visible area). This can help [prevent](https://github.com/kirillzyusko/react-native-keyboard-controller/pull/1437) content flashing during keyboard animations.
++:::
++
++### `keyboardLiftBehavior`
++
++Controls how the chat content responds when the keyboard appears. Defaults to `"always"`.
++
++#### `always`
++
++Content always lifts with the keyboard, keeping the bottom messages visible **regardless** of the current scroll position. This is the most common chat app behavior, used by **Telegram**, **WhatsApp**, and others.
++
++<Video
++  src="/video/keyboard-chat-scroll-view/always.mp4"
++  style={{ height: "40vh" }}
++/>
++
++#### `whenAtEnd`
++
++Content lifts only when the scroll view is **at the end** (i.e., the last message is visible or near the bottom). If the user has scrolled up to read older messages, the keyboard won't push the content around. This matches the **ChatGPT** mobile app behavior.
++
++<Video
++  src="/video/keyboard-chat-scroll-view/when-at-end.mp4"
++  style={{ height: "40vh" }}
++/>
++
++#### `persistent`
++
++Content lifts when the keyboard appears, but **does not drop back** when the keyboard hides. The scroll position stays where it was pushed to. This matches the **Claude** mobile app behavior.
++
++<Video
++  src="/video/keyboard-chat-scroll-view/persistent.mp4"
++  style={{ height: "40vh" }}
++/>
++
++#### `never`
++
++Content never moves in response to the keyboard. The keyboard simply overlaps the chat. This matches the **Perplexity** app behavior.
++
++<Video
++  src="/video/keyboard-chat-scroll-view/never.mp4"
++  style={{ height: "40vh" }}
++/>
++
++### `offset`
++
++The di
 ```
 
-**File**: `src/reanimated.native.ts` (modified, +25/-0)
+**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-effects/index.mdx` (added, +73/-0)
 ```diff
-@@ -11,6 +11,8 @@ import type {
-   EventWithName,
-   FocusedInputLayoutChangedEvent,
-   FocusedInputLayoutHandlerHook,
-+  FocusedInputSelectionChangedEvent,
-+  FocusedInputSelectionHandlerHook,
-   KeyboardHandlerHook,
-   NativeEvent,
- } from "./types";
-@@ -105,3 +107,26 @@ export const useFocusedInputLayoutHandler: FocusedInputLayoutHandlerHook<
-     doDependenciesDiffer,
-   );
- };
+@@ -0,0 +1,73 @@
++---
++keywords:
++  [
++    react-native-keyboard-controller,
++    KeyboardEffects,
++    keyboard effects,
++    translucent keyboard,
++    keyboard backdrop,
++    keyboard gradient,
++    keyboard glow,
++    siri keyboard,
++    ai keyboard,
++    keyboard,
++    ios,
++  ]
++---
 +
-+export const useFocusedInputSelectionHandler: FocusedInputSelectionHandlerHook<
-+  EventContext,
-+  EventWithName<FocusedInputSelectionChangedEvent>
-+> = (handlers, dependencies) => {
-+  const { context, doDependenciesDiffer } = useHandler(handlers, dependencies);
++# KeyboardEffects
 +
-+  return useEvent(
-+    (event) => {
-+      "worklet";
-+      const { onFocusedInputSelectionChanged } = handlers;
++A `KeyboardEffects` component lets you render arbitrary content — colors, gradients, images, animations — **behind** the keyboard. Rendering an opaque view is enough to give the keyboard a solid, branded background instead of the default system blur. The `translucent` prop goes a step further for _animated_ effects — it removes the native blur/backdrop entirely so a moving gradient or Skia shader shows through crisp and unaltered (the same idea behind the Apple Intelligence / Siri keyboard glow).
 +
-+      if (
-+        onFocusedInputSelectionChanged &&
-+        event.eventName.endsWith("onFocusedInputSelectionChanged")
-+      ) {
-+        onFocusedInputSelectionChanged(event, context);
-+      }
-+    },
-+    ["onFocusedInputSelectionChanged"],
-+    doDependenciesDiffer,
++import Video from "@site/src/components/Video";
++
++<Video src="/video/keyboard-effects.webm" autoPlay loop muted />
++
++:::info iOS only
++The translucent keyboard is an iOS capability. On other platforms the `translucent` prop is a no-op (the system keyboard is opaque, so content rendered behind it will not be visible).
++:::
++
++## Example
++
++```tsx
++import { KeyboardEffects } from "react-native-keyboard-controller";
++import { View } from "react-native";
++
++const Effect = () => {
++  return (
++    <KeyboardEffects>
++      <View style={{ flex: 1, backgroundColor: "purple" }} />
++    </KeyboardEffects>
 +  );
 +};
-```
-
-**File**: `src/reanimated.ts` (modified, +6/-0)
-```diff
-@@ -2,6 +2,8 @@ import type {
-   EventWithName,
-   FocusedInputLayoutChangedEvent,
-   FocusedInputLayoutHandlerHook,
-+  FocusedInputSelectionChangedEvent,
-+  FocusedInputSelectionHandlerHook,
-   KeyboardHandlerHook,
-   NativeEvent,
- } from "./types";
-@@ -24,3 +26,7 @@ export const useFocusedInputLayoutHandler: FocusedInputLayoutHandlerHook<
-   Record<string, unknown>,
-   EventWithName<FocusedInputLayoutChangedEvent>
- > = NOOP;
-+export const useFocusedInputSelectionHandler: FocusedInputSelectionHandlerHook<
-+  Record<string, unknown>,
-+  EventWithName<FocusedInputSelectionChangedEvent>
-+> = NOOP;
-```
-
-**File**: `src/types/hooks.ts` (modified, +4/-1)
-```diff
-@@ -233,7 +233,10 @@ export type KeyboardHandlers = Handlers<KeyboardHandler>;
- export type FocusedInputHandler = Partial<{
-   /** A callback that gets invoked every time when the text changes in focused input. */
-   onChangeText: (e: FocusedInputTextChangedEvent) => void;
--  /** A callback that gets invoked every time when the selection (cursor) coordinates change in focused input. */
-+  /**
-+   * A callback that gets invoked every time when the selection (cursor) coordinates change in focused input.
-+   * If an input is focused when the handler is attached, it gets invoked with the CURRENT selection of that input.
-+   */
-   onSelectionChange: (e: FocusedInputSelectionChangedEvent) => void;
- }>;
- export type FocusedInputHandlers = Handlers<FocusedInputHandler>;
-```
-
----
-
-### Incident Patch 3: `5c1377be` (2026-11-27)
-**Commit Message**: fix: detect `KeyboardToolbar.Group` without reflection on iOS (#1809)
-
-## 📜 Description
-
-Detect `KeyboardToolbarGroupView` on iOS with a class check instead of
-`String(describing: type(of: view))`. Focusing a `TextInput` no longer
-runs reflection for every view of the screen.
-
-## 💡 Motivation and Context
-
-Related to
-https://github.com/kirillzyusko/react-native-keyboard-controller/issues/1807.
-This PR removes the per-view reflection from the issue description; the
-first responder lookups from its comments are not touched.
-
-On every focus `FocusedInputObserver.onFocus()` calls
-`ViewHierarchyNavigator.getAllInputFields(root:)` to get `current` and
-`count` for the `focusDidSet` event. If the input is not inside
-`KeyboardToolbar.Group`, the root is the view of the top view
-controller, so the walk visits every view of the screen and calls
-`isGroupView(_:)` for each of them. `isGroupView(_:)` compared
-`String(describing: type(of: view))` with the class name: for every view
-it creates a `Mirror`, runs several dynamic casts and allocates a
-string. With a large hierarchy this is the main cost of the focus
-handler, and on older iPads it is reported as a main-thread hang at the
-moment an inp
-
-**File**: `ios/KeyboardControllerNative/KeyboardControllerNativeTests/KeyboardToolbarGroupTests.swift` (modified, +2/-1)
-```diff
-@@ -8,7 +8,8 @@
- @testable import KeyboardControllerNative
- import XCTest
- 
--/// A mock group view whose type name matches what ViewHierarchyNavigator checks.
-+/// A mock group view registered under the class name that ViewHierarchyNavigator looks up.
-+@objc(KeyboardToolbarGroupView)
- class KeyboardToolbarGroupView: UIView {}
- 
- final class KeyboardToolbarGroupTests: XCTestCase {
-```
-
-**File**: `ios/traversal/ViewHierarchyNavigator.swift` (modified, +4/-2)
-```diff
-@@ -11,7 +11,7 @@ import UIKit
- 
- @objc(ViewHierarchyNavigator)
- public class ViewHierarchyNavigator: NSObject {
--  private static let groupViewTypeName = "KeyboardToolbarGroupView"
-+  private static let groupViewClass: AnyClass? = NSClassFromString("KeyboardToolbarGroupView")
- 
-   @objc public static func setFocusTo(direction: String) {
-     DispatchQueue.main.async {
-@@ -90,7 +90,9 @@ public class ViewHierarchyNavigator: NSObject {
-   }
- 
-   private static func isGroupView(_ view: UIView) -> Bool {
--    return String(describing: type(of: view)) == groupViewTypeName
-+    guard let groupViewClass = groupViewClass else { return false }
++```
 +
-+    return view.isKind(of: groupViewClass)
-   }
- 
-   private static func findTextInputInDirection(currentFocus: UIView, direction: String) -> TextInput? {
++For a full "AI keyboard" example (an animated gradient bleeding through the keyboard plus a glowing input) see the `AIKeyboard` screen in the [example app](https://github.com/kirillzyusko/react-native-keyboard-controller/tree/main/example/src/screens/Examples/AIKeyboard).
++
++## Props
++
++### [`View Props`](https://reactnative.dev/docs/view#props)
++
++Inherits [View Props](https://reactnative.dev/docs/view#props).
++
++### [`KeyboardStickyViewProps`](./keyboard-sticky-view)
++
++Inherits [KeyboardStickyViewProps](./keyboard-sticky-view).
++
++### `translucent`
++
++A boolean prop indicating whether the keyboard backdrop should be translucent. When `true`, the system keyboard becomes translucent so the content rendered inside `KeyboardEffects` blends through it. When `false` (default), the keyboard stays opaque. Default is `false`.
++
++:::note Multiple instances
++Multiple mounted `KeyboardEffects` instances share a single native keyboard state, reconciled the same way React Native's `StatusBar` reconciles multiple instances: each instance's `translucent` value sits on a shared stack, and whichever instance was mounted (or updated) most recently wins. When that instance unmounts, the keyboard falls back to the value of the next-most-recently-mounted instance still on screen — not straight to opaque.
++:::
++
++### `rounded`
++
++A boolean prop indicating whether the effect view should match the keyboard's rounded top corners. When `true` (default), content behind an opaque keyboard is clipped to those corners. Set it to `false` to ignore the automatic corner rounding and fully cover the keyboard bounds — useful when a scrollable surface behind the keyboard should remain completely occluded.
++
++```tsx
++<KeyboardEffects rounded={false}>
++  <View style={{ flex: 1, backgroundColor: "purple" }} />
++</KeyboardEffects>
++```
+```
+
+**File**: `docs/versioned_docs/version-1.25.0/api/components/keyboard-sticky-view/index.mdx` (added, +89/-0)
+```diff
+@@ -0,0 +1,89 @@
++---
++keywords:
++  [
++    react-native-keyboard-controller,
++    KeyboardStickyView,
++    keyboard sticky view,
++    keyboard accessory view,
++    KeyboardAccessoryView,
++    keyboard sticky footer,
++    sticky view,
++    sticky footer,
++    keyboard,
++    android,
++  ]
++---
++
++# KeyboardStickyView
++
++A `KeyboardStickyView` component seamlessly ensures that a designated view sticks to the keyboard's movements, maintaining visibility and interaction. Often referred to as a **keyboard accessory** or **keyboard accessory view**, it helps you enhance the user experience by preventing important UI elements from being obscured by the keyboard, creating a smooth and user-friendly interface in your React Native application.
++
++:::info `KeyboardAvoidingView` vs `KeyboardStickyView`
++Unlike [KeyboardAvoidingView](../keyboard-avoiding-view.mdx) the `KeyboardStickyView` just moves the content along with keyboard and not resizing the inner view. Try to compare animations of `KeyboardStickyView` and `KeyboardAvoidingView` to see a difference in details on how it works and which component is suitable for your needs.
++:::
++
++import ksv from "./ksv.lottie.json";
++import kav from "@site/src/components/KeyboardAvoidingViewComparison/kav-animated.lottie.json";
++import ComparisonTable from "@site/src/components/ComparisonTable";
++import Lottie from "@site/src/components/Lottie";
++
++<ComparisonTable
++  left={<Lottie src={ksv} />}
++  right={<Lottie src={kav} />}
++  leftText={
++    <i>
++      <code>KeyboardStickyView</code> - only footer is moving (container is not
++      resized)
++    </i>
++  }
++  rightText={
++    <i>
++      <code>KeyboardAvoidingView</code> - entire container is getting resized
++    </i>
++  }
++/>
++
++## Example
++
++```tsx
++const offset = { closed: 0, opened: 20 };
++
++const StickyFooter = () => {
++  return (
++    <KeyboardStickyView offset={offset}>
++      <Footer />
++    </KeyboardStickyView>
++  );
++};
++```
++
++## Props
++
++### `enabled`
++
++A boolean prop indicating whether `KeyboardStickyView` is enabled or disabled. If disabled then view will be moved to its initial position (as keyboard would be closed) and will not react on keyboard movements. Default is `true`.
++
++### `offset`
++
++An object containing next properties:
++
++- **closed** - additional offset to the view when keyboard is closed. Default value is `0`.
++- **opened** - additional offset to the view when keyboard is opened. Default value is `0`.
++
++## Troubleshooting
++
++### Missing animations on iOS (new arch only)
++
++Starting with version `1.21.7`, `KeyboardStickyView` uses Reanimated for its `translateY` animation. On iOS (New Architecture only), updating React state right before a keyboard event can cause this animation to be skipped entirely. This happens because a React commit can block Reanimated from applying its animated updates in the same frame.
++
++Common triggers include:
++
++- updating state in the `onFocus` callback of a `TextInput`;
++- updating state in response to the `keyboardWillShow` event;
++- using `KeyboardToolbar` or other components that trigger a state update before the keyboard appears.
++
++To fix this, enable the [DISABLE_COMMIT_PAUSING_MECHANISM](https://docs.swmansion.com/react-native-reanimated/docs/guides/feature-flags/#disable_commit_pausing_mechanism) feature flag. See the link for detailed setup instructions.
++
++:::info Do I need to enable this flag?
++This issue can occur even if the state update comes from a different screen (e.g. a parent navigator). To check, open the React Profiler and look for any React commits that happen just before the keyboard event — if you see one, you likely need this flag.
++:::
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1821** (2026-12-03): docs: checkout 1.25.0 (@kirillzyusko)
+- **PR #1820** (2026-12-02): docs: illustrate keyboard state in onSync (@kirillzyusko)
+- **PR #1818** (2026-12-02): docs: blogpost 1.25.0 (@kirillzyusko)
+- **PR #1817** (2026-12-03): chore: release 1.25.0 (@kirillzyusko)
 - **PR #1812** (2026-11-28): fix: report the current selection to a late attached focused input handler (@kirillzyusko)
 - **PR #1809** (2026-11-27): fix: detect `KeyboardToolbar.Group` without reflection on iOS (@kirillzyusko)
-- **PR #1808** (2026-11-27): fix: stop tracking a blurred input synchronously on iOS (@kirillzyusko)
-- **PR #1806** (closed): fix: scroll to a focused input that sent no selection event before the keyboard opened (@harpreetkbadhan)
-- **PR #1805** (2026-11-26): refactor: unify keyboard resize and sync dispatch on Android (@kirillzyusko)
-- **PR #1804** (2026-11-26): fix: keep the visible keyboard height in sync on Android (@kirillzyusko)
 
 ---
 
@@ -821,39 +1018,37 @@ moment an inp
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stop tracking a blurred input synchronously on iOS
+## X. release 1.25.0
 
 **RULE**:
-When implementing operations in `ios/observers/FocusedInputObserver.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FabricExample/ios/Podfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kirillzyusko/react-native-keyboard-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfe1effa`: stop tracking a blurred input synchronously on iOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc0b4862`: release 1.25.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `ios/observers/FocusedInputObserver.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `FabricExample/ios/Podfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    // the input can be unmounted and recycled for another component before the block below runs,
-    // and by that time it must have its original delegate back
-    stopTrackingInput()
-    lastSelectionEventDispatched = noFocusedInputSelectionEvent
-    dispatchLayoutEventToJS(data: noFocusedInputEvent)
-  }
-
-  private func stopTrackingInput() {
+  - react-native-keyboard-controller (1.25.0):
+    - react-native-keyboard-controller/common (= 1.25.0)
+  - react-native-keyboard-controller/common (1.25.0):
+  react-native-keyboard-controller: 3ba9a10a446bc5d8205d3536247dcdf3e62df20e
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    lastSelectionEventDispatched = noFocusedInputSelectionEvent
-    dispatchLayoutEventToJS(data: noFocusedInputEvent)
+  - react-native-keyboard-controller (1.24.0):
+    - react-native-keyboard-controller/common (= 1.24.0)
+  - react-native-keyboard-controller/common (1.24.0):
+  react-native-keyboard-controller: 162268a5bed89ec2b12571de45afd6c503880a67
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfe1effa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc0b4862` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

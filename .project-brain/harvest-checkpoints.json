@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T13:28:22.735Z",
+  "last_updated": "2026-12-03T13:38:17.646Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "70adef4571837c50ff928f54260bc226885d19852b3890f8fe8adc72f9485d5c",
-      "verified_at": "2026-12-02T18:18:07.217Z",
+      "content_hash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
+      "verified_at": "2026-12-03T13:38:17.645Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T18:18:07.217Z"
+      "last_updated": "2026-12-03T13:38:17.645Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -17046,14 +17046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kirillzyusko-react-native-keyboard-controller",
-      "content_hash": "cd0df8e71502a848baccbe433cff17bdc3839e364bf6f63d0ebd2d51206e120f",
-      "verified_at": "2026-11-28T19:36:02.977Z",
+      "content_hash": "2938b810f511bc3e4292b98ade13c79cfc72f3b3f08c5a64ce21d26fd8368662",
+      "verified_at": "2026-12-03T13:38:17.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T19:36:02.977Z"
+      "last_updated": "2026-12-03T13:38:17.262Z"
     },
     "margelo/react-native-blur": {
       "repository": "margelo/react-native-blur",

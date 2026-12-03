@@ -15673,3 +15673,5 @@
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T13:18:24.066Z` | `infracost-infracost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13A02C7A` [Domain D] | Yes (`eb2eb5ec...`) |
 | `CYCLE-20261203-BC77` | `2026-12-03T13:28:11.395Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12007` | Yes (`bd3c18f4...`) |
 | `CYCLE-20261203-BKXT` | `2026-12-03T13:28:22.721Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12008` | Yes (`06592a93...`) |
+| `CYCLE-20261203-OBOG` | `2026-12-03T13:38:17.248Z` | `kirillzyusko/react-native-keyboard-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12009` | Yes (`2938b810...`) |
+| `CYCLE-20261203-OBZ3` | `2026-12-03T13:38:17.631Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`520580db...`) |

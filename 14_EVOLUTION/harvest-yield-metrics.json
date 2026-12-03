@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T13:28:22.732Z",
-  "total_cycles_completed": 14853,
-  "total_learnings_persisted": 14853,
-  "total_rules_promoted": 13015,
+  "last_updated": "2026-12-03T13:38:17.642Z",
+  "total_cycles_completed": 14855,
+  "total_learnings_persisted": 14855,
+  "total_rules_promoted": 13017,
   "history": [
-    {
-      "timestamp": "2026-12-02T21:50:04.229Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T21:50:11.040Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T22:05:42.280Z",
       "repository": "JuulLabs/kable",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-03T13:28:22.732Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:38:17.260Z",
+      "repository": "kirillzyusko/react-native-keyboard-controller",
+      "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T13:38:17.642Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

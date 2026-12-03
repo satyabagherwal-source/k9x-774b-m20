@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T13:28:29.237Z",
+  "last_updated": "2026-12-03T13:38:26.049Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-IC4J",
+      "id": "CD-OIGW",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IC4J-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OIGW-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-03",
@@ -84222,14 +84222,14 @@
       "staged_date": "2026-11-30"
     },
     {
-      "id": "CD-8GVI",
+      "id": "CD-OHHE",
       "directive_title": "Empirical Invariant Guard in renovate.yml",
       "source_repo": "crossplane-crossplane-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8GVI-empirical-invariant-guard-in-renovate-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OHHE-empirical-invariant-guard-in-renovate-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
+      "date_staged": "2026-12-03",
       "domain_letter": "D"
     },
     {
@@ -100868,6 +100868,44 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-9A54F5-search-deduplicate-nested-code-entities-.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-OGGT",
+      "directive_title": "release 1.25.0",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OGGT-release-1-25-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-03",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0A5AEA",
+      "directive_title": "release 1.25.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kirillzyusko-react-native-keyboard-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0A5AEA-release-1-25-0.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-B6457F",
+      "directive_title": "Empirical Invariant Guard in renovate.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B6457F-empirical-invariant-guard-in-renovate-ym.md",
+      "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-D1C1DD",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D1C1DD-bump-version-number.md",
       "staged_date": "2026-12-03"
     }
   ]

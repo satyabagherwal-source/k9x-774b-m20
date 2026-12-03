@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-QOTV",
-    "timestamp": "2026-12-01T23:24:39.091Z",
-    "repository": "baidu/Unlimited-OCR",
-    "learningId": "learn-huggingface-baidu-unlimited-ocr",
-    "contentHash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-QX2A",
-    "timestamp": "2026-12-01T23:24:49.762Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "5537181da028f204f22e8f6e30345a825c3b179c6a60b4d863e96ca27686edc0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-QZSS",
     "timestamp": "2026-12-01T23:24:53.308Z",
     "repository": "sqlpage/SQLPage",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "06592a93def0ab072aec0dea528f13e75b17b5f5cc72d00b8b3b4402bf60232b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OBOG",
+    "timestamp": "2026-12-03T13:38:17.248Z",
+    "repository": "kirillzyusko/react-native-keyboard-controller",
+    "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller",
+    "contentHash": "2938b810f511bc3e4292b98ade13c79cfc72f3b3f08c5a64ce21d26fd8368662",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-OBZ3",
+    "timestamp": "2026-12-03T13:38:17.631Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

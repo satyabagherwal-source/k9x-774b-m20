@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "e2d23a40",
+    "sourceVersion": "a8526600",
     "license": "Apache-2.0",
-    "contentHash": "70adef4571837c50ff928f54260bc226885d19852b3890f8fe8adc72f9485d5c",
-    "lastHarvestedAt": "2026-12-02T18:18:07.208Z",
+    "contentHash": "520580db7e2480be2e4008c57552e528ac36a43054966d93065ac85a4fcede13",
+    "lastHarvestedAt": "2026-12-03T13:38:17.636Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -11343,10 +11343,10 @@
     "repository": "kirillzyusko/react-native-keyboard-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kirillzyusko/react-native-keyboard-controller",
-    "sourceVersion": "0aefc8eb",
+    "sourceVersion": "dc0b4862",
     "license": "MIT",
-    "contentHash": "cd0df8e71502a848baccbe433cff17bdc3839e364bf6f63d0ebd2d51206e120f",
-    "lastHarvestedAt": "2026-11-28T19:36:02.969Z",
+    "contentHash": "2938b810f511bc3e4292b98ade13c79cfc72f3b3f08c5a64ce21d26fd8368662",
+    "lastHarvestedAt": "2026-12-03T13:38:17.254Z",
     "learningId": "learn-github-kirillzyusko-react-native-keyboard-controller"
   },
   "margelo-react-native-blur": {
