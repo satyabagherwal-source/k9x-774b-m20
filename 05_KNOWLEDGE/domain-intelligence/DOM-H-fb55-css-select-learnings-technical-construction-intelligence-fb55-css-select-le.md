@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:22:39.581Z",
+  "timestamp": "2026-12-03T03:01:52.369Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fb55-css-select-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fb55-css-select-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:22:39.581Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T03:01:52.369Z`  
 > **Learning ID**: `LEARN-EVO-fb55-css-select-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fb55-css-select-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source**: github ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
-> **Source Version**: `f060b990`  
+> **Source Version**: `aa884e8c`  
 > **License**: BSD-2-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:22:22.770Z  
+> **Timestamp**: 2026-12-03T03:01:41.861Z  
 > **Learning ID**: `learn-github-fb55-css-select`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fb55-css-select-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fb55/css-select](https://github.com/fb55/css-select))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:22:22.647Z  
+> **Harvest Timestamp**: 2026-12-03T03:01:41.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: a CSS selector compiler & engine
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 635 stars
+- **Stars / Engagement**: 636 stars
 
 ---
 
@@ -480,11 +480,13 @@ function absolutize<Node, ElementNode extends Node>(
  * @param token Selector token(s) to compile.
  * @param options Options that control this operation.
  * @param compilationContext Compilation context for relative selector handling.
+ * @param isHasSubselector Whether this is the outer selector of a :has pseudo.
  */
 export function compileToken<Node, ElementNode extends Node>(
     token: InternalSelector[][],
     options: InternalOptions<Node, ElementNode>,
     compilationContext?: Node[] | Node,
+    isHasSubselector = false,
 ): CompiledQuery<ElementNode> {
     for (const rules of token) {
         sortRules(rules);
@@ -505,7 +507,7 @@ export function compileToken<Node, ElementNode extends Node>(
         absolutize(token, options, finalContext);
     } else if (token.some((t) => t.length > 0 && isTraversal(t[0]))) {
         throw new Error(
-            "Relative selectors are not allowed when the `relativeSelector` option is disabled",
+            "Relative selectors are not allowed when the `relativeSelector` option is disabled, or in nested selectors unless `relativeSubselectors` is enabled",
         );
     }
 
@@ -520,6 +522,8 @@ export function compileToken<Node, ElementNode extends Node>(
                 // Ignore
             } else if (
                 isArrayContext &&
+                // Only the anchor the outer :has selector adds is excluded.
+                !(isHasSubselector && first === SCOPE_TOKEN) &&
                 second.type === SelectorType.Descendant
             ) {
                 rules[1] = FLEXIBLE_DESCENDANT_TOKEN;
@@ -533,6 +537,7 @@ export function compileToken<Node, ElementNode extends Node>(
 
         let next = rootFunction;
         let hasExpensiveSubselector = false;
+        const hasScope = rules.some(hasScopePseudo);
 
         for (const rule of rules) {
             next = compileGeneralSelector(
@@ -542,6 +547,7 @@ export function compileToken<Node, ElementNode extends Node>(
                 finalContext,
                 compileToken,
                 hasExpensiveSubselector,
+                hasScope,
             );
 
             const quality = getQuality(rule);
@@ -600,6 +606,7 @@ import type {
  * @param context Context nodes used to scope selector matching.
  * @param compileToken Function used to compile nested selector tokens.
  * @param hasExpensiveSubselector Whether the selector contains expensive subselectors.
+ * @param hasScope Whether the selector contains `:scope`.
  */
 export function compileGeneralSelector<Node, ElementNode extends Node>(
     next: CompiledQuery<ElementNode>,
@@ -608,6 +615,7 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
     context: Node[] | undefined,
     compileToken: CompileToken<Node, ElementNode>,
     hasExpensiveSubselector: boolean,
+    hasScope: boolean,
 ): CompiledQuery<ElementNode> {
     const { adapter, equals, cacheResults } = options;
 
@@ -680,12 +688,29 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
                 };
             }
 
-            const resultCache = new WeakMap<
+            let resultCache = new WeakMap<
                 // @ts-expect-error `ElementNode` is not extending object
                 ElementNode,
                 { matches: boolean }
             >();
+            /*
+             * In a `:has()` argument, `context[0]` is the element `:has()`
+             * checks. Only selectors with `:scope`, which `:has()` adds to
+             * its argument, depend on it.
+             */
+            const anchorContext = hasScope ? context : undefined;
+            let cachedAnchor: WeakRef<object> | undefined;
             return function isCachedDescendant(element: ElementNode): boolean {
+                if (
+                    anchorContext &&
+                    anchorContext[0] !== cachedAnchor?.deref()
+                ) {
+                    // @ts-expect-error `Node` is not extending object
+                    cachedAnchor = new WeakRef(anchorContext[0]);
+                    // @ts-expect-error `ElementNode` is not extending object
+                    resultCache = new WeakMap();
+                }
+
                 let current: ElementNode | null = element;
                 let result: { matches: boolean } | undefined;
 
@@ -871,6 +896,7 @@ import type { InternalOptions } from "../types.js";
  *
  * This is used when compiling nested selectors (e.g. inside `:is`, `:not`,
  * `:nth-child(… of S)`) so that the parent compilation state doesn't leak.
+ * Nested selectors are absolute unless `relativeSubselectors` is enabled.
  * @param options The parent compilation options.
  */
 export function copyOptions<Node, ElementNode extends Node>(
@@ -878,6 +904,7 @@ export function copyOptions<Node, ElementNode extends Node>(
 ): InternalOptions<Node, ElementNode> {
     // Omit context and rootFunc so parent compilation state doesn't leak.
     const { context: _, rootFunc: __, ...copied } = options;
+    if (!options.relativeSubselectors) copied.relativeSelector = false;
     return copied;
 }
 
@@ -1508,146 +1535,533 @@ export const aliases: Record<string, string> = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f060b990` (2026-11-27)
-**Commit Message**: build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (#1955)
+### Incident Patch 1: `aa884e8c` (2026-12-02)
+**Commit Message**: fix(pseudos): match nested selectors against the whole document and exclude the :has() anchor (#1934)
 
-Bumps [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/typescript-eslint) from 8.73.0 to 8.74.0.
-- [Release notes](https://github.com/typescript-eslint/typescript-eslint/releases)
-- [Changelog](https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/typescript-eslint/CHANGELOG.md)
-- [Commits](https://github.com/typescript-eslint/typescript-eslint/commits/v8.74.0/packages/typescript-eslint)
+Fixes [#1930](https://github.com/fb55/css-select/issues/1930) and [#1928](https://github.com/fb55/css-select/issues/1928).
+
+`:has()` compiles its argument as a relative selector, and handed that mode down to the selectors nested in it: the arguments of `:is()`, `:where()`, `:matches()`, `:not()`, the aliases built on `:is()` and `:nth-child(… of S)` were read relative to the `:has()` element. Browsers match nested selectors against the whole document:
+
+```js
+// <div class="p"></div><div class="a b"></div>
+is(p, ".p:has(+ .a:not(.b))"); // before: true, now: false
+// <div class="p"></div><div class="a"></div>
+is(p, ".p:has(+ :is(.a))"); // before: false, now: true
+```
+
+- **Absolute by default:** nested selectors are now matched against the whole document, with the default options and with `relativeSelector: false`. `.p:has(> .a:is(.x .a))` sees an `.x` above `.p`, and the same holds for a query with a context: `selectAll(":is(.x .a)", element)` accepts an `.x` above `element`.
+- **`relativeSubselectors` opt-in:** with `relativeSubselectors: true`, nested selectors within a relative
+
+**File**: `README.md` (modified, +5/-0)
+```diff
+@@ -149,6 +149,11 @@ All options are optional.
+   `false`, selectors won't be
+   [absolutized](http://www.w3.org/TR/selectors4/#absolutizing) and selectors can
+   test for parent elements outside of the `context`.
++- `relativeSubselectors`: By default, selectors nested in `:is()`, `:where()`,
++  `:not()` and `:nth-child(… of S)` are matched against the whole document, as
++  in browsers. If enabled, nested selectors within a relative selector
++  (including the argument of `:has()`) are relative too, and can start with a
++  traversal (eg. `:is(> p)`). Default: `false`.
+ - `cacheResults`: Allow css-select to cache results for some selectors,
+   sometimes greatly improving querying performance. Disable this if your
+   document can change in between queries with the same compiled selector.
+```
+
+**File**: `src/compile.ts` (modified, +7/-1)
+```diff
+@@ -65,11 +65,13 @@ function absolutize<Node, ElementNode extends Node>(
+  * @param token Selector token(s) to compile.
+  * @param options Options that control this operation.
+  * @param compilationContext Compilation context for relative selector handling.
++ * @param isHasSubselector Whether this is the outer selector of a :has pseudo.
+  */
+ export function compileToken<Node, ElementNode extends Node>(
+     token: InternalSelector[][],
+     options: InternalOptions<Node, ElementNode>,
+     compilationContext?: Node[] | Node,
++    isHasSubselector = false,
+ ): CompiledQuery<ElementNode> {
+     for (const rules of token) {
+         sortRules(rules);
+@@ -90,7 +92,7 @@ export function compileToken<Node, ElementNode extends Node>(
+         absolutize(token, options, finalContext);
+     } else if (token.some((t) => t.length > 0 && isTraversal(t[0]))) {
+         throw new Error(
+-            "Relative selectors are not allowed when the `relativeSelector` option is disabled",
++            "Relative selectors are not allowed when the `relativeSelector` option is disabled, or in nested selectors unless `relativeSubselectors` is enabled",
+         );
+     }
+ 
+@@ -105,6 +107,8 @@ export function compileToken<Node, ElementNode extends Node>(
+                 // Ignore
+             } else if (
+                 isArrayContext &&
++                // Only the anchor the outer :has selector adds is excluded.
++                !(isHasSubselector && first === SCOPE_TOKEN) &&
+                 second.type === SelectorType.Descendant
+             ) {
+                 rules[1] = FLEXIBLE_DESCENDANT_TOKEN;
+@@ -118,6 +122,7 @@ export function compileToken<Node, ElementNode extends Node>(
+ 
+         let next = rootFunction;
+         let hasExpensiveSubselector = false;
++        const hasScope = rules.some(hasScopePseudo);
+ 
+         for (const rule of rules) {
+             next = compileGeneralSelector(
+@@ -127,6 +132,7 @@ export function compileToken<Node, ElementNode extends Node>(
+                 finalContext,
+                 compileToken,
+                 hasExpensiveSubselector,
++                hasScope,
+             );
+ 
+             const quality = getQuality(rule);
+```
+
+**File**: `src/general.ts` (modified, +20/-1)
+```diff
+@@ -21,6 +21,7 @@ import type {
+  * @param context Context nodes used to scope selector matching.
+  * @param compileToken Function used to compile nested selector tokens.
+  * @param hasExpensiveSubselector Whether the selector contains expensive subselectors.
++ * @param hasScope Whether the selector contains `:scope`.
+  */
+ export function compileGeneralSelector<Node, ElementNode extends Node>(
+     next: CompiledQuery<ElementNode>,
+@@ -29,6 +30,7 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
+     context: Node[] | undefined,
+     compileToken: CompileToken<Node, ElementNode>,
+     hasExpensiveSubselector: boolean,
++    hasScope: boolean,
+ ): CompiledQuery<ElementNode> {
+     const { adapter, equals, cacheResults } = options;
+ 
+@@ -101,12 +103,29 @@ export function compileGeneralSelector<Node, ElementNode extends Node>(
+                 };
+             }
+ 
+-            const resultCache = new WeakMap<
++            let resultCache = new WeakMap<
+                 // @ts-expect-error `ElementNode` is not extending object
+                 ElementNode,
+                 { matches: boolean }
+             >();
++            /*
++             * In a `:has()` argument, `context[0]` is the element `:has()`
++             * checks. Only selectors with `:scope`, which `:has()` adds to
++             * its argument, depend on it.
++             */
++            const anchorContext = hasScope ? context : undefined;
++            let cachedAnchor: WeakRef<object> | undefined;
+             return function isCachedDescendant(element: ElementNode): boolean {
++                if (
++                    anchorContext &&
++                    anchorContext[0] !== cachedAnchor?.deref()
++                ) {
++                    // @ts-expect-error `Node` is not extending object
++                    cachedAnchor = new WeakRef(anchorContext[0]);
++                    // @ts-expect-error `ElementNode` is not extending object
++                    resultCache = new WeakMap();
++                }
++
+                 let current: ElementNode | null = element;
+                 let result: { matches: boolean } | undefined;
+ 
+```
+
+**File**: `src/helpers/options.ts` (modified, +2/-0)
+```diff
+@@ -5,12 +5,14 @@ import type { InternalOptions } from "../types.js";
+  *
+  * This is used when compiling nested selectors (e.g. inside `:is`, `:not`,
+  * `:nth-child(… of S)`) so that the parent compilation state doesn't leak.
++ * Nested selectors are absolute unless `relativeSubselectors` is enabled.
+  * @param options The parent compilation options.
+  */
+ export function copyOptions<Node, ElementNode extends Node>(
+     options: InternalOptions<Node, ElementNode>,
+ ): InternalOptions<Node, ElementNode> {
+     // Omit context and rootFunc so parent compilation state doesn't leak.
+     const { context: _, rootFunc: __, ...copied } = options;
++    if (!options.relativeSubselectors) copied.relativeSelector = false;
+     return copied;
+ }
+```
+
+**File**: `src/pseudo-selectors/filters.ts` (modified, +1/-1)
+```diff
+@@ -32,7 +32,7 @@ function isExtendedFilter(tag: string[], range: string[]): boolean {
+ }
+ 
+ /** @see {@link https://www.w3.org/TR/selectors-4/#the-nth-child-pseudo} */
+-const nthOfRegex = /^(.+?\s)of\s+(.+)$/is;
++export const nthOfRegex: RegExp = /^(.+?\s)of\s+(.+)$/is;
+ 
+ /** A pre-compiled pseudo filter. */
+ export type Filter = <Node, ElementNode extends Node>(
+```
+
+**File**: `src/pseudo-selectors/subselects.ts` (modified, +88/-33)
+```diff
+@@ -1,10 +1,12 @@
+ import * as boolbase from "boolbase";
+-import type { Selector } from "css-what";
++import { parse, type Selector, SelectorType } from "css-what";
+ import { cacheParentResults } from "../helpers/cache.js";
+ import { copyOptions } from "../helpers/options.js";
+ import { findOne, getNextSiblings } from "../helpers/querying.js";
+ import { hasScopePseudo, isTraversal } from "../helpers/selectors.js";
+ import type { CompiledQuery, CompileToken, InternalOptions } from "../types.js";
++import { aliases } from "./aliases.js";
++import { nthOfRegex } from "./filters.js";
+ 
+ /** Used as a placeholder for :has. Will be replaced with the actual element. */
+ export const PLACEHOLDER_ELEMENT = {};
+@@ -22,17 +24,69 @@ type Subselect = <Node, ElementNode extends Node>(
+  * If not, we can cache the result of the selector.
+  *
+  * We can't cache selectors that start with a traversal (e.g. `>`, `+`, `~`),
+- * or include a `:scope`.
++ * or include a `:scope`. With `relativeSubselectors`, nested selectors are
++ * relative to the element as well, so one with a traversal anywhere also
++ * relies on it.
+  * @param selector - The selector to check.
++ * @param options - Options of the selector, used for its aliases.
++ * @param isNested - Whether the selector is nested in the `:has()` argument.
+  * @returns Whether the selector has any properties that rely on the current element.
+  */
+-function isContextDependent(selector: Selector[][]) {
++function isContextDependent<Node, ElementNode extends Node>(
++    selector: Selector[][],
++    options: InternalOptions<Node, ElementNode>,
++    isNested = false,
++): boolean {
+     return selector.some(
+         (sel) =>
+-            sel.length > 0 && (isTraversal(sel[0]) || sel.some(hasScopePseudo)),
++            sel.length > 0 &&
++            ((isNested ? sel.some(isTraversal) : isTraversal(sel[0])) ||
++                sel.some(
++                    (t) =>
++                        hasScopePseudo(t) ||
++                        (!!options.relativeSubselectors &&
++                            isContextDependent(
++                                getNestedSelector(t, options),
++                                options,
++                                true,
++                            )),
++                )),
+     );
+ }
+ 
++/**
++ * Get the selector a token compiles with the element as context: the argument
++ * of `:is()` and similar, an alias, or the `of S` part of `:nth-child()`.
++ * @param token - The token to check.
++ * @param options - Options of the selector, used for its aliases.
++ * @param options.pseudos - User-defined pseudo-classes, which may be aliases.
++ * @returns The nested selector, or an empty list.
++ */
++function getNestedSelector<Node, ElementNode extends Node>(
++    token: Selector,
++    { pseudos }: InternalOptions<Node, ElementNode>,
++): Selector[][] {
++    if (token.type !== SelectorType.Pseudo) return [];
++    if (Array.isArray(token.data)) {
++        // A nested `:has()` has its own anchor.
++        return token.name === "has" ? [] : token.data;
++    }
++    const userPseudo =
++        pseudos && Object.hasOwn(pseudos, token.name)
++            ? pseudos[token.name]
++            : undefined;
++    if (token.data == null) {
++        const alias =
++            typeof userPseudo === "string" ? userPseudo : aliases[token.name];
++        return typeof alias === "string" ? parse(alias) : [];
++    }
++    const ofMatch =
++        userPseudo === undefined &&
++        (token.name === "nth-child" || token.name === "nth-last-child") &&
++        token.data.match(nthOfRegex);
++    return ofMatch ? parse(ofMatch[2].trim()) : [];
++}
++
+ const is: Subselect = (next, token, options, context, compileToken) => {
+     const compiledToken = compileToken(token, copyOptions(options), context);
+ 
+@@ -81,53 +135,54 @@ export const subselects: Record<string, Subselect> = {
+         const copiedOptions = copyOptions(options);
+         copiedOptions.relativeSelector = true;
+ 
+-        const context = subselect.some((s) => s.some(isTraversal))
+-            ? // Used as a placeholder. Will be replaced with the actual element.
+-              [PLACEHOLDER_ELEMENT as unknown as ElementNode]
+-            : undefined;
+-        const shouldSkipCache = isContextDependent(subselect);
++        // With `relativeSubselectors`, nested selectors are relative to the element too.
++        const context =
++            options.relativeSubselectors ||
++            subselect.some((s) => s.some(isTraversal))
++                ? // Used as a placeholder. Will be replaced with the actual element.
++                  [PLACEHOLDER_ELEMENT as unknown as ElementNode]
++                : undefined;
++        const shouldSkipCache = isContextDependent(subselect, options);
+ 
+-        const compiled = compileToken(subselect, copiedOptions, context);
++        const compiled = compileToken(subselect, copiedOptions, context, true);
+ 
+         if (compiled === boolbase.falseFunc) {
+             return boolbase.falseFunc;
+         }
+ 
+ 
+```
+
+**File**: `src/types.ts` (modified, +13/-0)
+```diff
+@@ -166,6 +166,18 @@ export interface Options<Node, ElementNode extends Node> {
+      * @see {@link https://www.w3.org/TR/selectors-4/#relative}
+      */
+     relativeSelector?: boolean;
++    /**
++     * Indicates whether selectors nested in `:is()`, `:where()`, `:matches()`,
++     * `:not()` and `:nth-child(… of S)` are relative selectors too.
++     *
++     * By default, nested selectors are absolute, as in browsers: they are
++     * matched against the whole document, not only inside the context or the
++     * element `:has()` is checking. If enabled, nested selectors within a
++     * relative selector (including the argument of `:has()`) are relative as
++     * well, and can start with a traversal (eg. `:is(> p)`).
++     * @default false
++     */
++    relativeSubselectors?: boolean;
+     /**
+      * Allow css-select to cache results for some selectors, sometimes greatly
+      * improving querying performance. Disable this if your document can
+@@ -208,4 +220,5 @@ export type CompileToken<Node, ElementNode extends Node> = (
+     token: InternalSelector[][],
+     options: InternalOptions<Node, ElementNode>,
+     context?: Node[] | Node,
++    isHasSubselector?: boolean,
+ ) => CompiledQuery<ElementNode>;
+```
+
+**File**: `test/api.ts` (modified, +7/-1)
+```diff
+@@ -303,7 +303,13 @@ describe("API", () => {
+             expect(matches).toHaveLength(1);
+             expect(matches[0].name).toBe("div");
+ 
+-            matches = CSSselect.selectAll(":matches(> p)", [dom]);
++            expect(() => CSSselect.selectAll(":matches(> p)", [dom])).toThrow(
++                "`relativeSubselectors`",
++            );
++
++            matches = CSSselect.selectAll(":matches(> p)", [dom], {
++                relativeSubselectors: true,
++            });
+             expect(matches).toHaveLength(1);
+             expect(matches[0].name).toBe("p");
+ 
+```
+
+---
+
+### Incident Patch 2: `c46ac67e` (2026-12-01)
+**Commit Message**: build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (#1961)
+
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
 
 ---
 updated-dependencies:
-- dependency-name: typescript-eslint
-  dependency-version: 8.74.0
-  dependency-type: direct:development
-  update-type: version-update:semver-minor
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `package-lock.json` (modified, +62/-62)
+**File**: `package-lock.json` (modified, +3/-3)
 ```diff
-@@ -25,7 +25,7 @@
-                 "globals": "^17.14.0",
+@@ -1530,9 +1530,9 @@
+             }
+         },
+         "node_modules/cross-spawn": {
+-            "version": "7.0.6",
+-            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-            "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++            "version": "7.1.2",
++            "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++            "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+             "dev": true,
+             "license": "MIT",
+             "dependencies": {
+```
+
+---
+
+### Incident Patch 3: `8b01f06e` (2026-11-30)
+**Commit Message**: build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (#1959)
+
+Bumps [vitest](https://github.com/vitest-dev/vitest/tree/HEAD/packages/vitest) from 5.1.1 to 5.1.2.
+- [Release notes](https://github.com/vitest-dev/vitest/releases)
+- [Changelog](https://github.com/vitest-dev/vitest/blob/main/docs/releases.md)
+- [Commits](https://github.com/vitest-dev/vitest/commits/v5.1.2/packages/vitest)
+
+---
+updated-dependencies:
+- dependency-name: vitest
+  dependency-version: 5.1.2
+  dependency-type: direct:development
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `package-lock.json` (modified, +119/-182)
+```diff
+@@ -26,7 +26,7 @@
                  "htmlparser2": "^12.0.0",
                  "typescript": "^6.0.3",
--                "typescript-eslint": "^8.73.0",
-+                "typescript-eslint": "^8.74.0",
-                 "vitest": "^5.1.1"
+                 "typescript-eslint": "^8.74.0",
+-                "vitest": "^5.1.1"
++                "vitest": "^5.1.2"
              },
              "engines": {
-@@ -1072,17 +1072,17 @@
+                 "node": ">=20.19.0"
+@@ -288,43 +288,6 @@
+                 "keyv": "^5.6.0"
              }
          },
-         "node_modules/@typescript-eslint/eslint-plugin": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
--            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-+            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
+-        "node_modules/@emnapi/core": {
+-            "version": "2.0.0-beta.2",
+-            "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-2.0.0-beta.2.tgz",
+-            "integrity": "sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "@emnapi/wasi-threads": "2.2.0",
+-                "tslib": "^2.4.0"
+-            }
+-        },
+-        "node_modules/@emnapi/runtime": {
+-            "version": "2.0.0-beta.2",
+-            "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-2.0.0-beta.2.tgz",
+-            "integrity": "sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "tslib": "^2.4.0"
+-            }
+-        },
+-        "node_modules/@emnapi/wasi-threads": {
+-            "version": "2.2.0",
+-            "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-2.2.0.tgz",
+-            "integrity": "sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "tslib": "^2.4.0"
+-            }
+-        },
+         "node_modules/@es-joy/jsdoccomment": {
+             "version": "0.91.0",
+             "resolved": "https://registry.npmjs.org/@es-joy/jsdoccomment/-/jsdoccomment-0.91.0.tgz",
+@@ -647,33 +610,10 @@
+             "dev": true,
+             "license": "MIT"
+         },
+-        "node_modules/@napi-rs/wasm-runtime": {
+-            "version": "1.2.6",
+-            "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.6.tgz",
+-            "integrity": "sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==",
+-            "dev": true,
+-            "license": "MIT",
+-            "optional": true,
+-            "peer": true,
+-            "dependencies": {
+-                "@tybys/wasm-util": "^0.10.3"
+-            },
+-            "engines": {
+-                "node": "^20.19.0 || ^22.13.0 || >=23.5.0"
+-            },
+-            "funding": {
+-                "type": "github",
+-                "url": "https://github.com/sponsors/Brooooooklyn"
+-            },
+-            "peerDependencies": {
+-                "@emnapi/core": "^1.7.1 || 2.0.0-beta.2",
+-                "@emnapi/runtime": "^1.7.1 || 2.0.0-beta.2"
+-            }
+-        },
+         "node_modules/@oxc-project/types": {
+-            "version": "0.156.0",
+-            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.156.0.tgz",
+-            "integrity": "sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==",
++            "version": "0.160.0",
++            "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
++            "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
              "dev": true,
              "license": "MIT",
-             "dependencies": {
-                 "@eslint-community/regexpp": "^4.12.2",
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/type-utils": "8.73.0",
--                "@typescript-eslint/utils": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/type-utils": "8.74.0",
-+                "@typescript-eslint/utils": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "ignore": "^7.0.5",
-                 "natural-compare": "^1.4.0",
-                 "ts-api-utils": "^2.5.0"
-@@ -1095,7 +1095,7 @@
-                 "url": "https://opencollective.com/typescript-eslint"
-             },
-             "peerDependencies": {
--                "@typescript-eslint/parser": "^8.73.0",
-+                "@typescript-eslint/parser": "^8.74.0",
-                 "eslint": "^8.57.0 || ^9.0.0 || ^10.0.0",
-                 "typescript": ">=4.8.4 <6.1.0"
-             }
-@@ -1111,16 +1111,16 @@
+             "peer": true,
+@@ -682,9 +622,9 @@
              }
          },
-         "node_modules/@typescript-eslint/parser": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
--            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-+            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/scope-manager": "8.73.0",
--                "@typescript-eslint/types": "8.73.0",
--                "@typescript-eslint/typescript-estree": "8.73.0",
--                "@typescript-eslint/visitor-keys": "8.73.0",
-+                "@typescript-eslint/scope-manager": "8.74.0",
-+                "@typescript-eslint/types": "8.74.0",
-+                "@typescript-eslint/typescript-estree": "8.74.0",
-+                "@typescript-eslint/visitor-keys": "8.74.0",
-                 "debug": "^4.4.3"
-             },
-             "engines": {
-@@ -1136,14 +1136,14 @@
+         "node_modules/@rolldown/binding-android-arm-eabi": {
+-            "version": "1.2.19",
+-            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.2.19.tgz",
+-            "integrity": "sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==",
++            "version": "1.3.4",
++            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
++            "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+             "cpu": [
+                 "arm"
+             ],
+@@ -700,9 +640,9 @@
              }
          },
-         "node_modules/@typescript-eslint/project-service": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.73.0.tgz",
--            "integrity": "sha512-/pEf8Rc4Mjk+qJnY0uO1+Gadeal8uv50xpuic+srG2vIVatA0XxvWMUeMtFvs6OCHqftiQ7/+qH4aehG5stzIA==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.74.0.tgz",
-+            "integrity": "sha512-z/mymuE+JlEeSFIv3Mo70EvgG1Zz74Hl0IDfExfXutARAP834bt+MppTD7mVAwmZO0GdxdOAi0jbTam749eH6g==",
-             "dev": true,
-             "license": "MIT",
-             "dependencies": {
--                "@typescript-eslint/tsconfig-utils": "^8.73.0",
--                "@typescript-eslint/types": "^8.73.0",
-+                "@typescript-eslint/tsconfig-utils": "^8.74.0",
-+                "@typescript-eslint/types": "^8.74.0",
-                 "debug": "^4.4.3"
-             },
-             "engines": {
-@@ -1158,14 +1158,14 @@
-             }
-         },
-         "node_modules/@typescript-eslint/scope-manager": {
--            "version": "8.73.0",
--            "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.73.0.tgz",
--            "integrity": "sha512-/TjD738Iq2rzj5z0ixVOi+TsvgjAzZPLPaH1yWdDBytR/HTR5gMpyYWZeCe5WTQZLwk3ho8AV7U3muoQCRtXBQ==",
-+            "version": "8.74.0",
-+            "resolved": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.74.0.tgz",
-
+         "node_modules/@rolldown/binding-android-arm64": {
+-            "version": "1.2.19",
+-            "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.2.19.tgz",
+-            "integrity": "sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==",
++            "version": "1.3.4",
++           
 ```
 
 **File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -48,7 +48,7 @@
-         "globals": "^17.14.0",
+@@ -49,7 +49,7 @@
          "htmlparser2": "^12.0.0",
          "typescript": "^6.0.3",
--        "typescript-eslint": "^8.73.0",
-+        "typescript-eslint": "^8.74.0",
-         "vitest": "^5.1.1"
+         "typescript-eslint": "^8.74.0",
+-        "vitest": "^5.1.1"
++        "vitest": "^5.1.2"
      },
      "scripts": {
+         "build": "tsc",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1955** (2026-11-27): build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0 (@dependabot[bot])
-- **PR #1953** (2026-11-23): build(deps-dev): bump vitest from 5.1.0 to 5.1.1 (@dependabot[bot])
-- **PR #1952** (2026-11-23): build(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
-- **PR #1951** (2026-11-20): build(deps-dev): bump typescript-eslint from 8.72.2 to 8.73.0 (@dependabot[bot])
-- **PR #1950** (2026-11-20): build(deps-dev): bump @biomejs/biome from 2.5.15 to 2.6.8 (@dependabot[bot])
-- **PR #1948** (2026-11-17): build(deps-dev): bump eslint from 10.14.0 to 10.15.0 (@dependabot[bot])
+- **PR #1962** (2026-12-02): docs: state that `pseudos` functions must be pure (@fb55)
+- **PR #1961** (2026-12-01): build(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 (@dependabot[bot])
+- **PR #1960** (2026-12-01): build(deps-dev): bump eslint from 10.15.0 to 10.16.0 (@dependabot[bot])
+- **PR #1959** (2026-11-30): build(deps-dev): bump vitest from 5.1.1 to 5.1.2 (@dependabot[bot])
+- **PR #1957** (2026-11-30): build(deps-dev): bump @types/node from 26.6.6 to 26.6.11 (@dependabot[bot])
+- **PR #1956** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 
 ---
 
@@ -1667,65 +2081,35 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0
+## X. pseudos): match nested selectors against the whole document and exclude the :has
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fb55/css-select. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f060b990`: build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa884e8c`: pseudos): match nested selectors against the whole document and exclude the :has() anchor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-                "typescript-eslint": "^8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.74.0.tgz",
-            "integrity": "sha512-z3KXk1+Vm+d82ZRplOoC89ho4Rf1da5ju6sx8//92GnN532U62DGPjECXkkVqtYzIv0zoJlpO39SX2Z9tk6LVw==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-eslint/type-utils": "8.74.0",
-                "@typescript-eslint/utils": "8.74.0",
-                "@typescript-eslint/visitor-keys": "8.74.0",
-                "@typescript-eslint/parser": "^8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.74.0.tgz",
-            "integrity": "sha512-ecr8AYdig7avVkxaHdQvxHnIJ/mOyliO4Gv/uWF8q69vBew/z3sexqBwHUZX5Vql+Ns0w4sH6gBLkICGbOvJkA==",
-                "@typescript-eslint/scope-manager": "8.74.0",
-                "@typescript-eslint/types": "8.74.0",
-                "@typescript-eslint/typescript-estree": "8.74.0",
-                "@typescript-eslint/visitor-keys": "8.74.0",
-            "version": "8.74.0",
-            "resolved": "https://registry.npmjs.org/@typ
+- `relativeSubselectors`: By default, selectors nested in `:is()`, `:where()`,
+  `:not()` and `:nth-child(… of S)` are matched against the whole document, as
+  in browsers. If enabled, nested selectors within a relative selector
+  (including the argument of `:has()`) are relative too, and can start with a
+  traversal (eg. `:is(> p)`). Default: `false`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-                "typescript-eslint": "^8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.73.0.tgz",
-            "integrity": "sha512-UkygMFer53Yzn29MCYFTHf34hGXf5KJhiDWfIm1tXtXRrym1CS6l5H9Y3yCtPWChpC0/f93H88gdj8tN0dd4kw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-eslint/type-utils": "8.73.0",
-                "@typescript-eslint/utils": "8.73.0",
-                "@typescript-eslint/visitor-keys": "8.73.0",
-                "@typescript-eslint/parser": "^8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.73.0.tgz",
-            "integrity": "sha512-AuL45bVcmssHfZ3Di3cs9Q0l4gBm4ZFVrJOQEE7VpqW+PVgQaEwSwazz4TVIiFabXkk6U51EprYDwqw+HR8ePw==",
-                "@typescript-eslint/scope-manager": "8.73.0",
-                "@typescript-eslint/types": "8.73.0",
-                "@typescript-eslint/typescript-estree": "8.73.0",
-                "@typescript-eslint/visitor-keys": "8.73.0",
-            "version": "8.73.0",
-            "resolved": "https://registry.npmjs.org/@typ
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f060b990` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa884e8c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

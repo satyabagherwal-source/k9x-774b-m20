@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T02:51:34.249Z",
-  "total_cycles_completed": 14717,
-  "total_learnings_persisted": 14717,
-  "total_rules_promoted": 12894,
+  "last_updated": "2026-12-03T03:01:47.273Z",
+  "total_cycles_completed": 14719,
+  "total_learnings_persisted": 14719,
+  "total_rules_promoted": 12896,
   "history": [
-    {
-      "timestamp": "2026-12-02T09:28:40.863Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T09:28:45.018Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T09:38:51.672Z",
       "repository": "astral-sh/uv",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:01:43.163Z",
+      "repository": "fb55/css-select",
+      "learningId": "learn-github-fb55-css-select",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T03:01:47.273Z",
+      "repository": "goharbor/harbor",
+      "learningId": "learn-github-goharbor-harbor",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

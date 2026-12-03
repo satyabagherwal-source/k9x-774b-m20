@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source**: github ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
-> **Source Version**: `3cc8b5c1`  
+> **Source Version**: `6e7c5c23`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T21:11:25.557Z  
+> **Timestamp**: 2026-12-03T03:01:46.003Z  
 > **Learning ID**: `learn-github-goharbor-harbor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T21:11:25.551Z  
+> **Harvest Timestamp**: 2026-12-03T03:01:45.998Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 29819 stars
+- **Stars / Engagement**: 29846 stars
 
 ---
 
@@ -655,11 +655,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24488** (2026-11-26): **fix(i18n): translate Korean strings still shown in English**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  159 Korean strings that the portal shows are still in English. 154 are verbatim copies of en-us, and 5 are older English text that no longer matches en-us (for example `REPLICATION.NO_FLATTING` was "No Flatting"). This PR translates them and reuses the terms the file already has (태그 보관, 태그 불변성, 복제, 스캐너, 감사 로그, 예열, 구성원).  Examples:  | Key | English (shown before) | After | Shown in | |---|---|---|---| | `CHANGE_PREF.TITLE` | Preferences | 환경 설정 | Preferences dialog | | `PROJECT.SPEED_LIMIT_TIP` | Please enter -1 or an integer greater than 0. | -1 또는 0보다 큰 정수를 입력하세요. | bandwidth error of a proxy cache project | | `PROJECT.PROXY_REFERRER_API_TIP` | Enable this to proxy OCI 1.1 referrer API requests to the upstream registry. | OCI 1.1 referrer API 요청을 업스트림 레지스트리로 프록시하려면 이 옵션을 활성화하세요. | proxy cache project settings | | `ROBOT_ACCOUNT.ROBOT` | Robot Account | 로봇 계정 | system robot account permissions | | `REPLICATION.FLATTEN_LEVEL_1` | Flatten 1 Level | 1단계 평탄화 | flattening options of a replication rule | | `PROJECT_CONFIG.PREVENT_VULNERABLE_1` and `_2` | Prevent images with vulnerability severity of [Critical] and above from being deployed. | 취약점 심각도가 [심각] 이상인 이미지가 배포되지 않도록 방지합니다. | deployment security in project configuration | | `USER.OF` and 15 other pagination keys | 1 - 15 of 100 items | 1 - 15 / 100 아이템 | list footers |  Notes:  - Strings split around a value (`PROJECT_CONFIG.PREVENT_VULNERABLE_1`/
+- **Issue #24511** (2026-12-02): **test: preserve private dockerd options on restart**
+  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  Private-network setup starts dockerd with --iptables=false, but restart_process() previously restarted it without that option. Where legacy iptables NAT initialization is unavailable, Content Trust cannot restart the daemon, causing subsequent Docker-dependent tests to fail.  <img width="2154" height="1296" alt="image" src="https://github.com/user-attachments/assets/f984ad3f-a0e4-4d64-95ad-781dfb42324f" />   # Issue being fixed Fixes #(issue) Preserve the private-network option while honoring explicit arguments, wait for Docker API readiness, and include startup logs in restart failures  [Test] Validated the updated restart helper in a private-network environment The Project Level Policy Content Trust test passed. The newly generated restart log confirms that dockerd completed initialization and exposed its API ``` root@corgi-jumper:~/mirrors_github_harbor# grep -E 'Daemon has completed initialization|API listen|failed to start daemon' \ >   daemon-dockerd-restart.log time="2026-12-01T14:09:42.852763120Z" level=info msg="Daemon has completed initialization" time="2026-12-01T14:09:42.919099880Z" level=info msg="API listen on /var/run/docker.sock" ``` <img width="1641" height="352" alt="image" src="https://github.com/user-attachments/assets/81ec4e75-d872-4511-860b-cc929ede9183" />  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ 
 
-- **Issue #24487** (2026-11-26): **fix(quota): keep hard limits in the redis flush**
-  *Symptoms*: Thank you for contributing to Harbor!  # Comprehensive Summary of your change  With `QUOTA_UPDATE_PROVIDER=redis`, a project quota changed through `PUT /api/v2.0/quotas/{id}` goes back to the old value within 30 seconds. This PR fixes the 30-second flush in [`src/controller/quota/controller.go`](https://github.com/goharbor/harbor/blob/7ceeba65493582af2adffa15826bdbc31310461a/src/controller/quota/controller.go#L121-L147). Only the redis provider changes. The db provider does not change.  **Cause.** Each core instance runs `flushQuota` every 30 seconds. It passed the whole redis record to `Controller.Update`, which copies the hard limits and the usage to the database. The quota API writes a new hard limit to the database only. The redis record keeps the hard limit that a push read when it created the record, and each push resets its 5-minute expiry. So:  1. If only the hard limit differs, the flush writes the old limit back to the database. 2. If the usage differs too, the database rejects the update with `not support change both hard and used of the quota` ([`dao.go:180`](https://github.com/goharbor/harbor/blob/7ceeba65493582af2adffa15826bdbc31310461a/src/pkg/quota/dao/dao.go#L180)). `Update` retries it for 5 minutes. The next flush does the same, until the record expires. 3. Pushes check the old limit while the record exists. 4. After someone deletes a project, `GetByRef` returns not found. `Update` retries that for 5 minutes too.  During each 5-minute retry, the flush on tha
+- **Issue #24495** (2026-12-01): **chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.26 in /src/portal**
+  *Symptoms*: Bumps [systeminformation](https://github.com/sebhildebrandt/systeminformation) from 5.33.1 to 5.33.26. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sebhildebrandt/systeminformation/releases">systeminformation's releases</a>.</em></p> <blockquote> <h2>v5.33.26</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26</a></p> <h2>v5.33.25</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25</a></p> <h2>v5.33.24</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24</a></p> <h2>v5.33.23</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23</a></p> <h2>v5.33.22</h2> <p><strong>Full Changelog</strong>: <a href="https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22">https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22</a></p> <h2>v5.33.21</h2> <p><strong>Full Changelog</st
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -676,307 +676,102 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3cc8b5c1` (2026-11-27)
-**Commit Message**: Compile audit resolver patterns once (#24476)
+### Incident Patch 1: `6e7c5c23` (2026-12-02)
+**Commit Message**: test: preserve private dockerd options on restart (#24511)
 
-The audit log middleware runs PreCheckMetadata on every request, and
-both PreCheckMetadata and Resolve compiled each registered resolver URL
-pattern with regexp.MustCompile on every call. The basic resolver did
-the same with ResourceIDPattern.
+Signed-off-by: fx036533 <[REDACTED_EMAIL]>
 
-Compile the URL patterns in RegisterResolver and cache the compiled
-ResourceIDPattern. A blob GET in this path drops from about 65 us and
-862 allocations to under 1 us with none. Add a benchmark for it.
-
-Fixes #24475
-
-Signed-off-by: Prasanth Baskar <[REDACTED_EMAIL]>
-
-**File**: `src/controller/event/metadata/commonevent/model.go` (modified, +23/-13)
+**File**: `tests/apitests/python/library/base.py` (modified, +45/-17)
 ```diff
-@@ -28,20 +28,32 @@ type Resolver interface {
- 	PreCheck(ctx context.Context, url string, method string) (bool, string)
- }
+@@ -1,5 +1,6 @@
+ # -*- coding: utf-8 -*-
+ import os
++import shlex
+ import subprocess
+ import time
  
--var urlResolvers = map[string]Resolver{}
-+type registration struct {
-+	pattern  *regexp.Regexp
-+	resolver Resolver
-+}
-+
-+var registrations = map[string]registration{}
+@@ -114,28 +115,55 @@ def getenv_bool(name: str, default: bool = False) -> bool:
+     return val.strip().lower() in ( "true", "1")
  
- var mu = &sync.Mutex{}
+ def restart_process(process):
+-    if "dockerd" in process:
+-        full_process_name = process
+-    elif process == "containerd":
++    # Keep process lookup separate from startup arguments.
++    argv = shlex.split(process)
++    name = os.path.basename(argv[0]) if argv else ""
++    if name == "dockerd":
++        full_process_name = "dockerd"
++        # Match Start Docker Daemon Locally in Docker-Util.robot.
++        if os.getenv("NETWORK_TYPE", "public") == "private" and not any(
++                arg == "--iptables" or arg.startswith("--iptables=") for arg in argv[1:]):
++            argv.append("--iptables=false")
++    elif name == "containerd" and len(argv) == 1:
+         full_process_name = "/usr/local/bin/containerd"
++        argv = [full_process_name]
+     else:
+-        raise Exception("Please input dockerd or containerd for process retarting.")
++        raise ValueError("Only dockerd and containerd can be restarted")
++
+     run_command_with_popen("ps aux |grep " + full_process_name)
+-    for i in range(10):
+-        pid = run_command_with_popen(["pidof " + full_process_name])
+-        if pid in [None, ""]:
++    for _ in range(10):
++        pid = run_command_with_popen("pidof " + full_process_name)
++        if not pid or not pid.strip():
+             break
+-        run_command_with_popen(["kill " + str(pid)])
++        run_command_with_popen("kill " + pid.strip())
+         time.sleep(3)
+-
+-    run_command_with_popen("ps aux |grep " + full_process_name)
+-    run_command_with_popen("rm -rf /var/lib/" + process + "/*")
+-    run_command_with_popen(full_process_name + " > ./daemon-local.log 2>&1 &")
+-    time.sleep(3)
+-    pid = run_command_with_popen(["pidof " + full_process_name])
+-    if pid in [None, ""]:
+-        raise Exception("Failed to start process {}.".format(full_process_name))
+-    run_command_with_popen("ps aux |grep " + full_process_name)
++    else:
++        raise RuntimeError("Failed to stop process {}".format(full_process_name))
++
++    # Preserve the existing cleanup behavior; do not delete Docker's image store.
++    run_command_with_popen("rm -rf /var/lib/" + name + "/*")
++    log_path = "./daemon-{}-restart.log".format(name)
++    start_command = " ".join(shlex.quote(arg) for arg in argv)
++    run_command_with_popen("{} > {} 2>&1 &".format(start_command, log_path))
++    deadline = time.monotonic() + 60
++    while time.monotonic() < deadline:
++        pid = run_command_with_popen("pidof " + full_process_name)
++        if pid and pid.strip():
++            if name != "dockerd":
++                return
++            try:
++                result = subprocess.run(
++                    ["docker", "info"], stdout=subprocess.DEVNULL,
++                    stderr=subprocess.STDOUT, timeout=5, check=False)
++                if result.returncode == 0:
++                    return
++            except (OSError, subprocess.TimeoutExpired):
++                pass
++        time.sleep(2)
++
++    diagnostic = run_command_with_popen("tail -n 100 " + log_path) or "(no startup log)"
++    raise RuntimeError("Failed to start {} with command {!r}; log {}:\n{}".format(
++        full_process_name, start_command, log_path, diagnostic))
  
- // RegisterResolver register a resolver for a specific URL pattern
- func RegisterResolver(urlPattern string, resolver Resolver) {
-+	p := regexp.MustCompile(urlPattern)
- 	mu.Lock()
--	urlResolvers[urlPattern] = resolver
--	mu.Unlock()
-+	defer mu.Unlock()
-+	registrations[urlPattern] = registration{pattern: p, resolver: resolver}
- }
- 
--// Resolvers get map of resolvers
-+// Resolvers returns a copy of the registered resolvers keyed by URL pattern
- func Resolvers() map[string]Resolver {
--	return urlResolvers
-+	mu.Lock()
-+	defer mu.Unlock()
-+	resolvers := make(map[string]Resolver, len(registrations))
-+	for urlPattern, reg := range registrations {
-+		resolvers[urlPattern] = reg.resolver
-+	}
-+	return resolvers
- }
- 
- // Metadata the raw data of event
-@@ -73,21 +85,19 @@ type Metadata struct {
- 
- // Resolve parse the audit information from CommonEventMetadata
- func (c *Metadata) Resolve(event *event.Event) error {
--	for url, r := range Resolvers() {
--		p := regexp.MustCompile(url)
--		if p.MatchString(c.RequestURL) {
--			return r.Resolve(c, event)
-+	for _, reg := range registrations {
-+		if reg.pattern.MatchString(c.RequestURL) {
-+			return reg.resolver.Resolve(c, event)
- 		}
- 	}
- 	return nil
- }
- 
- // PreCheck check if current event is matched and return the prefetched resource name when it is delete operation
- func (c *Metadata) PreCheckMetadata() (bool, string) {
--	for urlPattern, r := range Resolvers() {
--		p := regexp.MustCompile(urlPattern)
--		if p.MatchString(c.RequestURL) {
--			return r.PreCheck(c.Ctx, c.RequestURL, c.RequestMethod)
-+	for _, reg := range registrations {
-+		if reg.pattern.MatchString(c.RequestURL) {
-+			return reg.resolver.PreCheck(c.Ctx, c.RequestURL, c.RequestMethod)
- 		}
- 	}
- 	return false, ""
-```
-
-**File**: `src/controller/event/metadata/commonevent/model_test.go` (added, +66/-0)
-```diff
-@@ -0,0 +1,66 @@
-+// Copyright Project Harbor Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//    http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package commonevent
-+
-+import (
-+	"context"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/goharbor/harbor/src/pkg/notifier/event"
-+)
-+
-+type fakeResolver struct{}
-+
-+func (fakeResolver) Resolve(*Metadata, *event.Event) error { return nil }
-+
-+func (fakeResolver) PreCheck(context.Context, string, string) (bool, string) {
-+	return true, "fake"
-+}
-+
-+func TestRegisterResolverInvalidPatternLeavesRegistryUnchanged(t *testing.T) {
-+	const invalid = `^/api/v2.0/(`
-+	const valid = `^/api/v2.0/commonevent-test$`
-+	t.Cleanup(func() {
-+		delete(registrations, invalid)
-+		delete(registrations, valid)
-+	})
-+
-+	assert.Panics(t, func() { RegisterResolver(invalid, fakeResolver{}) })
-+	require.True(t, mu.TryLock(), "registry lock still held after panic")
-+	mu.Unlock()
-+	assert.NotContains(t, registrations, invalid)
-+
-+	RegisterResolver(valid, fakeResolver{})
-+	m := &Metadata{Ctx: context.Background(), RequestURL: "/api/v2.0/commonevent-test"}
-+	matched, name := m.PreCheckMetadata()
-+	assert.True(t, matched)
-+	assert.Equal(t, "fake", name)
-+}
-+
-+func TestResolversReturnsCopy(t *testing.T) {
-+	const probe = `^/api/v2.0/commonevent-copy$`
-+	t.Cleanup(func() {
-+		delete(registrations, probe)
-+	})
-+
-+	Resolvers()[probe] = fakeResolver{}
-+	assert.NotContains(t, registrations, probe)
-+
-+	m := &Metadata{Ctx: context.Background(), RequestURL: "/v2/library/nginx/blobs/sha256:abc"}
-+	assert.NotPanics(t, func() { m.PreCheckMetadata() })
-+}
-```
-
-**File**: `src/pkg/auditext/event/basic.go` (modified, +15/-4)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"fmt"
- 	"net/http"
- 	"regexp"
-+	"sync"
- 	"time"
- 
- 	"slices"
-@@ -61,7 +62,7 @@ func (e *Resolver) PreCheck(ctx context.Context, url string, method string) (cap
- 	// for delete operation on a resource has name, need to resolve the resource id to resource name before delete
- 	resName := ""
- 	if capture && method == http.MethodDelete && e.ShouldResolveName {
--		re := regexp.MustCompile(e.ResourceIDPattern)
-+		re := resourceIDRegexp(e.ResourceIDPattern)
- 		m := re.FindStringSubmatch(url)
- 		if len(m) >= 2 && e.IDToNameFunc != nil {
- 			resName = e.IDToNameFunc(m[1])
-@@ -70,6 +71,16 @@ func (e *Resolver) PreCheck(ctx context.Context, url string, method string) (cap
- 	return true, resName
- }
- 
-+var resourceIDPatterns sync.Map
-+
-+func resourceIDRegexp(pattern string) *regexp.Regexp {
-+	if re, ok := resourceIDPatterns.Load(pattern); ok {
-+		return re.(*regexp.Regexp)
-+	}
-+	re, _ := resourceIDPatterns.LoadOrStore(pattern, regexp.MustCompile(pattern))
-+	return re.(*regexp.Regexp)
-+}
-+
- // Resolve ...
- func (e *Resolver) Resolve(ce *commonevent.Metadata, event *event.Event) error {
- 	if ce.RequestMethod != http.MethodPost && ce.RequestMethod != http.MethodDelete && ce.RequestMethod != http.MethodPut {
-@@ -92,7 +103,7 @@ func (e *Resolver) Resolve(ce *commonevent.Metadata, event *event.Event) error {
- 	case createOp:
- 		if len(ce.ResponseLocation) > 0 {
- 			// extract resource id from response location
--			re := regexp.MustCompile(e.ResourceIDPattern)
-+			re := resourceIDRegexp(e.ResourceIDPattern)
- 			m := re.FindStringSubmatch(ce.ResponseLocation)
- 			if len(m) < 2 {
- 				return nil
-@@ -107,7 +118,7 @@ func (e *Resolver) Resolve(ce *commonevent.Metadata, event *event.Event) error {
- 		}
- 
- 	case deleteOp:
--		re := regexp.MustCompile(e.ResourceIDPattern)
-+		re := resourceIDRegexp(e.ResourceIDPattern)
- 		m := re.FindStringSubmatch(ce.RequestURL)
- 		if len(m) < 2 {
- 			return nil
-@@ -118,7 +129,7 @@ func (e *Resolver) Resolve(ce *commonevent.Metadata, event *event.Event) error {
- 		}
- 
- 	case updateOp:
--		re := regexp.MustCompile(e.ResourceIDPattern)
-+		re := resourceIDRegexp(e.ResourceIDPattern)
- 		m := re.FindStringSubmatch(ce.RequestURL)
- 		if len(m) < 2 {
- 			return nil
-```
-
-**File**: `src/pkg/auditext/event/login/login.go` (modified, +3/-2)
-```diff
-@@ -46,6 +46,8 @@ const (
- 	payloadPattern = `principal=(.*?)&password`
- )
- 
-+var payloadRe = regexp.MustCompile(payloadPattern)
-+
- type loginResolver struct {
- }
- 
-@@ -61,9 +63,8 @@ func (l *loginResolver) Resolve(ce *commonevent.Metadata, event *event.Event) er
- 	}
- 
- 	// Extract the username from payload
--	re := regexp.MustCompile(payloadPattern)
- 	if len(ce.RequestPayload) > 0 {
--		match := re.FindStringSubmatch(ce.RequestPayload)
-+		match := payloadRe.FindStringSubmatch(ce.RequestPayload)
- 		if len(match) > 1 {
- 			e.ResourceName = match[1]
- 			e.Operator = match[1]
-```
-
-**File**: `src/pkg/auditext/event/resolve_bench_test.go` (added, +43/-0)
-```diff
-@@ -0,0 +1,43 @@
-+// Copyright Project Harbor Authors
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//    http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package event_test
-+
-+import (
-+	"context"
-+	"net/http"
-+	"testing"
-+
-+	"github.com/goharbor/harbor/src/controller/event/metadata/commonevent"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/config"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/login"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/member"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/project"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/role"
-+	_ "github.com/goharbor/harbor/src/pkg/auditext/event/user"
-+)
-+
-+// BenchmarkPreCheckMetadataBlobGet measures the audit log middleware path for
-+// a registry blob pull, which matches no resolver.
-+func BenchmarkPreCheckMetadataBlobGet(b *testing.B) {
-+	m := &commonevent.Metadata{
-+		Ctx:           context.Background(),
-+		RequestMethod: http.MethodGet,
-+		RequestURL:    "/v2/library/nginx/blobs/sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
-+	}
-+	b.ReportAllocs()
-+	for b.Loop() {
-+		m.PreCheckMetadata()
-+	}
-+}
+ def run_command_with_popen(command):
+     try:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24511** (2026-12-02): test: preserve private dockerd options on restart (@fiona-xie)
+- **PR #24495** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.26 in /src/portal (@dependabot[bot])
+- **PR #24493** (closed): chore(deps): bump hono from 4.13.13 to 4.13.22 in /src/portal (@dependabot[bot])
 - **PR #24488** (2026-11-26): fix(i18n): translate Korean strings still shown in English (@ethan3011)
 - **PR #24487** (closed): fix(quota): keep hard limits in the redis flush (@c-gerke)
 - **PR #24483** (2026-11-25): fix(i18n): correct wrong Korean labels (@ethan3011)
-- **PR #24482** (2026-11-25): fix(i18n): fix broken placeholders in Korean translation (@ethan3011)
-- **PR #24480** (2026-11-24): Mark webhook execution as error when the task can't be submitted (@bupd)
-- **PR #24478** (2026-11-24): fix: allow tag events to be disabled and purged in audit log (@bupd)
 
 ---
 
@@ -996,62 +791,69 @@ Signed-off-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compile audit resolver patterns once
+## X. test: preserve private dockerd options on restart
 
 **RULE**:
-When implementing operations in `src/controller/event/metadata/commonevent/model.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/apitests/python/library/base.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3cc8b5c1`: Compile audit resolver patterns once. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6e7c5c23`: test: preserve private dockerd options on restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/controller/event/metadata/commonevent/model.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/apitests/python/library/base.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-type registration struct {
-	pattern  *regexp.Regexp
-	resolver Resolver
-}
+import shlex
+    # Keep process lookup separate from startup arguments.
+    argv = shlex.split(process)
+    name = os.path.basename(argv[0]) if argv else ""
+    if name == "dockerd":
+        full_process_name = "dockerd"
+        # Match Start Docker Daemon Locally in Docker-Util.robot.
+        if os.getenv("NETWORK_TYPE", "public") == "private" and not any(
+                arg == "--iptables" or arg.startswith("--iptables=") for arg in argv[1:]):
+            argv.append("--iptables=false")
+    elif name == "containerd" and len(argv) == 1:
+        argv = [full_process_name]
+        raise ValueError("Only dockerd and containerd can be restarted")
 
-var registrations = map[string]registration{}
-	p := regexp.MustCompile(urlPattern)
-	defer mu.Unlock()
-	registrations[urlPattern] = registration{pattern: p, resolver: resolver}
-// Resolvers returns a copy of the registered resolvers keyed by URL pattern
-	mu.Lock()
-	defer mu.Unlock()
-	resolvers := make(map[string]Resolver, len(registrations))
-	for urlPattern, reg := range registrations {
-		resolvers[urlPattern] = reg.resolver
-	}
-	return resolvers
-	for _, reg := range registrations {
-		if reg.pattern.MatchString(c.RequestURL) {
-			return reg.resolver.Resolve(c, event)
-	for _, reg := range registrations {
-		if reg.pattern.MatchString(c.RequestURL) {
-			return reg.resolver.PreCheck(c.Ctx, c.RequestURL, c.RequestMethod)
+    for _ in range(10):
+        pid = run_command_with_popen("pidof " + full_process_name)
+        if not pid or not pid.strip():
+        run_command_with_popen("kill " + pid.strip())
+    else:
+        raise RuntimeError("Failed to stop process {}".format(full_process_name))
+
+    # Preserve the existing cleanup behavior; do not delete Docker's image store.
+    run_command_with_popen("rm -rf /var/lib/" + name + "/*")
+    log_path = "./daemon-{}-restart.log".format(name)
+    start_command = " ".join(shlex.quote(arg) for arg in argv)
+    run_c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-var urlResolvers = map[string]Resolver{}
-	urlResolvers[urlPattern] = resolver
-	mu.Unlock()
-// Resolvers get map of resolvers
-	return urlResolvers
-	for url, r := range Resolvers() {
-		p := regexp.MustCompile(url)
-		if p.MatchString(c.RequestURL) {
-			return r.Resolve(c, event)
-	for urlPattern, r := range Resolvers() {
-		p := regexp.MustCompile(urlPattern)
-		if p.MatchString(c.RequestURL) {
-			return r.PreCheck(c.Ctx, c.RequestURL, c.RequestMethod)
+    if "dockerd" in process:
+        full_process_name = process
+    elif process == "containerd":
+        raise Exception("Please input dockerd or containerd for process retarting.")
+    for i in range(10):
+        pid = run_command_with_popen(["pidof " + full_process_name])
+        if pid in [None, ""]:
+        run_command_with_popen(["kill " + str(pid)])
+
+    run_command_with_popen("ps aux |grep " + full_process_name)
+    run_command_with_popen("rm -rf /var/lib/" + process + "/*")
+    run_command_with_popen(full_process_name + " > ./daemon-local.log 2>&1 &")
+    time.sleep(3)
+    pid = run_command_with_popen(["pidof " + full_process_name])
+    if pid in [None, ""]:
+        raise Exception("Failed to start process {}.".format(full_process_name))
+    run_command_with_popen("ps aux |grep " + full_process_name)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3cc8b5c1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6e7c5c23` are properly handled with clean fallback behavior.

@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "3cc8b5c1",
+    "sourceVersion": "6e7c5c23",
     "license": "Apache-2.0",
-    "contentHash": "dd074d2abd8729615588501adc9647f0ab14c658cd14948aaa3a7fed7b7ff885",
-    "lastHarvestedAt": "2026-11-27T21:11:27.088Z",
+    "contentHash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
+    "lastHarvestedAt": "2026-12-03T03:01:47.267Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -9393,10 +9393,10 @@
     "repository": "fb55/css-select",
     "platform": "github",
     "sourceUrl": "https://github.com/fb55/css-select",
-    "sourceVersion": "f060b990",
+    "sourceVersion": "aa884e8c",
     "license": "BSD-2-Clause",
-    "contentHash": "62e9390d62369b016b6619efa31fbbb6948004798c18d04472f80a48e522c6e4",
-    "lastHarvestedAt": "2026-11-28T02:22:23.659Z",
+    "contentHash": "efb828636109ccd9f4efaac2831f52dca60295d182978a100ffb2eb28b53688e",
+    "lastHarvestedAt": "2026-12-03T03:01:43.158Z",
     "learningId": "learn-github-fb55-css-select"
   },
   "sindresorhus-keyboardshortcuts": {

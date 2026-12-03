@@ -15562,3 +15562,5 @@ Every entry in this ledger must capture:
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d601720d` | Multi-dimensional audit evidence | 2026-12-03T02:51:33.720Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2602ce7a` | Multi-dimensional audit evidence | 2026-12-03T02:51:34.184Z |
 | `learn-dom-h-e43ba3bd` | `project://apache-shardingsphere` | `d601720d` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md` | 2026-12-03T02:52:10.635Z |
+| `learn-github-fb55-css-select` | `https://github.com/fb55/css-select` | `aa884e8c` | Multi-dimensional audit evidence | 2026-12-03T03:01:43.158Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `6e7c5c23` | Multi-dimensional audit evidence | 2026-12-03T03:01:47.267Z |

@@ -15529,3 +15529,5 @@
 | `CYCLE-20261203-KMOJ` | `2026-12-03T02:51:33.715Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11895` | Yes (`21efba70...`) |
 | `CYCLE-20261203-KN1E` | `2026-12-03T02:51:34.178Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a4e5b57d...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T02:52:10.635Z` | `apache-shardingsphere` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E43BA3BD` [Domain H] | Yes (`19f12d44...`) |
+| `CYCLE-20261203-XOXD` | `2026-12-03T03:01:43.153Z` | `fb55/css-select` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11896` | Yes (`efb82863...`) |
+| `CYCLE-20261203-XS3I` | `2026-12-03T03:01:47.262Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11897` | Yes (`29130d33...`) |

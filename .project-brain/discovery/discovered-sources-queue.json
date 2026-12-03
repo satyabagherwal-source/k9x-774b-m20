@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T02:52:10.978Z",
+  "updated_at": "2026-12-03T03:01:54.309Z",
   "stats": {
-    "total_discovered": 13315,
-    "approved_pending_harvest": 12651,
+    "total_discovered": 13328,
+    "approved_pending_harvest": 12663,
     "harvested_count": 0,
-    "rejected_count": 664,
+    "rejected_count": 665,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12676,
+      "COMMUNITY_AND_EXPERT": 12687,
       "OFFICIAL_DOCUMENTATION": 357,
-      "STANDARDS_AND_SPECIFICATIONS": 177,
+      "STANDARDS_AND_SPECIFICATIONS": 179,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 83,
       "LEGAL_AND_REGULATORY": 2,
@@ -288312,6 +288312,285 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
         "fileName": "apache-shardingsphere-learnings.md"
+      }
+    },
+    "SRC-098A1F94C3D7": {
+      "id": "SRC-098A1F94C3D7",
+      "url": "https://github.com/fb55/css-select/issues/1930",
+      "title": "https://github.com/fb55/css-select/issues/1930",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:51.231Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-8D1620238C51": {
+      "id": "SRC-8D1620238C51",
+      "url": "https://github.com/fb55/css-select/issues/1928",
+      "title": "https://github.com/fb55/css-select/issues/1928",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:51.317Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-B61DD18E3C8A": {
+      "id": "SRC-B61DD18E3C8A",
+      "url": "http://www.w3.org/TR/selectors4",
+      "title": "http://www.w3.org/TR/selectors4",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "discovered_at": "2026-12-03T03:01:51.406Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-A04779658FCB": {
+      "id": "SRC-A04779658FCB",
+      "url": "https://www.w3.org/TR/selectors-4",
+      "title": "https://www.w3.org/TR/selectors-4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:51.496Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fb55-css-select-learnings.md",
+        "fileName": "fb55-css-select-learnings.md"
+      }
+    },
+    "SRC-1F66F80922DC": {
+      "id": "SRC-1F66F80922DC",
+      "url": "https://github.com/user-attachments/assets/f984ad3f-a0e4-4d64-95ad-781dfb42324f",
+      "title": "https://github.com/user-attachments/assets/f984ad3f-a0e4-4d64-95ad-781dfb42324f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:53.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-58DCF230E055": {
+      "id": "SRC-58DCF230E055",
+      "url": "https://github.com/user-attachments/assets/81ec4e75-d872-4511-860b-cc929ede9183",
+      "title": "https://github.com/user-attachments/assets/81ec4e75-d872-4511-860b-cc929ede9183",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:53.689Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-E71BAAEEF092": {
+      "id": "SRC-E71BAAEEF092",
+      "url": "https://github.com/sebhildebrandt/systeminformation",
+      "title": "https://github.com/sebhildebrandt/systeminformation",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:53.782Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-722FB2940351": {
+      "id": "SRC-722FB2940351",
+      "url": "https://github.com/sebhildebrandt/systeminformation/releases",
+      "title": "https://github.com/sebhildebrandt/systeminformation/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:53.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-16CDE0A2B5EA": {
+      "id": "SRC-16CDE0A2B5EA",
+      "url": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26",
+      "title": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.25...v5.33.26",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:53.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-5944123765BC": {
+      "id": "SRC-5944123765BC",
+      "url": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25",
+      "title": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.24...v5.33.25",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:54.059Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-217BAB9E3AEE": {
+      "id": "SRC-217BAB9E3AEE",
+      "url": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24",
+      "title": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.23...v5.33.24",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:54.144Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-20E759D454A7": {
+      "id": "SRC-20E759D454A7",
+      "url": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23",
+      "title": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.22...v5.33.23",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:54.225Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
+      }
+    },
+    "SRC-A050D6ADFD8B": {
+      "id": "SRC-A050D6ADFD8B",
+      "url": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22",
+      "title": "https://github.com/sebhildebrandt/systeminformation/compare/v5.33.21...v5.33.22",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-03T03:01:54.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
+        "fileName": "goharbor-harbor-learnings.md"
       }
     }
   }

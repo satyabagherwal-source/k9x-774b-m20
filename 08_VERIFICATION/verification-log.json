@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-2RRR",
-    "timestamp": "2026-12-01T14:14:10.455Z",
-    "repository": "SupersonicLabs/Julia-1",
-    "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "57b197fa2c245c91b8774dc0a979a363410f6051f410de1fe83526b31dcc5732",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-2UHY",
-    "timestamp": "2026-12-01T14:14:13.990Z",
-    "repository": "FalkorDB/FalkorDB",
-    "learningId": "learn-github-falkordb-falkordb",
-    "contentHash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-30ST",
     "timestamp": "2026-12-01T14:14:22.157Z",
     "repository": "siderolabs/talos",
@@ -7492,6 +7462,36 @@
     "contentHash": "a4e5b57d3fe28e97d25201c1fbf85607ed3d81b1edbec0297560d75eb8c8ed28",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-XOXD",
+    "timestamp": "2026-12-03T03:01:43.153Z",
+    "repository": "fb55/css-select",
+    "learningId": "learn-github-fb55-css-select",
+    "contentHash": "efb828636109ccd9f4efaac2831f52dca60295d182978a100ffb2eb28b53688e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-XS3I",
+    "timestamp": "2026-12-03T03:01:47.262Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

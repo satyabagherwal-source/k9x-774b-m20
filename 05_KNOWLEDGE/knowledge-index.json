@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T02:52:11.868Z",
+  "last_updated": "2026-12-03T03:01:56.469Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29416,
+  "total_items": 29422,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223776,8 +223776,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "3cc8b5c1",
-      "content_hash": "dd074d2abd8729615588501adc9647f0ab14c658cd14948aaa3a7fed7b7ff885",
+      "source_version": "6e7c5c23",
+      "content_hash": "29130d33c40a5029cd5ed2cccabcc126aeca70c427383b179d2ef2437618b4d0",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -223820,6 +223820,11 @@
           "number": 10966,
           "title": "Compile audit resolver patterns once",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11897,
+          "title": "preserve private dockerd options on restart",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223827,7 +223832,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:11:26.727Z",
+      "verified_at": "2026-12-03T03:01:47.008Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223869,10 +223874,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goharbor-harbor-architecture-intelligence-goharbor-harbor-core-invariants.md",
       "title": "Architecture Intelligence: goharbor/harbor Core Invariants",
       "repository": "goharbor/harbor",
-      "source_version": "3cc8b5c1",
-      "content_hash": "44e522029ac980aae419cca32161efbde0d6ca473d4e329e8e24c7a19d9bcb14",
+      "source_version": "6e7c5c23",
+      "content_hash": "de1059b91e3acc1e87fded56fbe4a21814c0b3225f7c86fba841fc4f6dd06ace",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T21:11:27.720Z"
+      "persisted_at": "2026-12-03T03:01:47.755Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor",
@@ -223881,10 +223886,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "3cc8b5c1",
-      "content_hash": "95ebeca15f9e809af78285c5175e506f3bbc5dece2a0ddb5f17e5a6c03e58a1f",
+      "source_version": "6e7c5c23",
+      "content_hash": "467761a5ebcee855f4a4e6df278d2d95c888aa8274d3436d516037272eaf7893",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:11:27.989Z"
+      "persisted_at": "2026-12-03T03:01:47.961Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -224117,9 +224122,9 @@
       "title": "Architecture Intelligence: goharbor-harbor-learnings Core Invariants",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ce6f0ca048cf49ed031f5449fe7f4503b85bc4552eb2691ed4b576a8b37dad3",
+      "content_hash": "5250b712a0e65cd479a722b2889d6a80b694d69678fc7dcf07e3dd70a85c63e8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T21:11:36.086Z"
+      "persisted_at": "2026-12-03T03:01:54.810Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goharbor-harbor-learnings",
@@ -224129,9 +224134,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "cd1dcf6d1c052b7bc8f78ea0f63f7f21170333b40535f24abf8eab750661a28d",
+      "content_hash": "7e03939b842f4ef0a1a4134594383ca74760b5bf8dd9071fd273e89b430a5d38",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:11:36.362Z"
+      "persisted_at": "2026-12-03T03:01:55.010Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -242346,9 +242351,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a5952fccc731a686c0d647d4d13d14883a39596b9f03d870469b8b07ad076ca",
+      "content_hash": "ce96ba1d6c2f1adec13e81be60025d74292906b0e82f90526bd532b3ea5edf50",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:28:11.482Z"
+      "persisted_at": "2026-12-03T03:01:56.469Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -269303,8 +269308,8 @@
       "slug": "fb55-css-select",
       "platform": "github",
       "source_url": "https://github.com/fb55/css-select",
-      "source_version": "f060b990",
-      "content_hash": "62e9390d62369b016b6619efa31fbbb6948004798c18d04472f80a48e522c6e4",
+      "source_version": "aa884e8c",
+      "content_hash": "efb828636109ccd9f4efaac2831f52dca60295d182978a100ffb2eb28b53688e",
       "dossier_path": "07_PROJECT_LEARNING/fb55-css-select-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fb55-css-select-learnings.md",
       "promoted_rules": [
@@ -269327,6 +269332,11 @@
           "number": 11012,
           "title": "build(deps-dev): bump typescript-eslint from 8.73.0 to 8.74.0",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11896,
+          "title": "match nested selectors against the whole document and exclude the :has",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269334,7 +269344,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T02:22:23.372Z",
+      "verified_at": "2026-12-03T03:01:42.881Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269350,10 +269360,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-fb55-css-select-technical-construction-intelligence-fb55-css-select-core-invaria.md",
       "title": "Technical Construction Intelligence: fb55/css-select Core Invariants",
       "repository": "fb55/css-select",
-      "source_version": "f060b990",
-      "content_hash": "5f99cf9df2ac5b96ccff190845784e7084d98ba63df50bc595599fd9e96fb56c",
+      "source_version": "aa884e8c",
+      "content_hash": "a02053409d7a03bc06719270c25b22e5633b0544f86ec773ba764e5c28899486",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:22:24.125Z"
+      "persisted_at": "2026-12-03T03:01:43.642Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select",
@@ -269362,10 +269372,10 @@
       "relative_path": "08_VERIFICATION/fb55-css-select-verification-protocol-empirical-defect-shield-for-fb55-css-selec.md",
       "title": "Verification Protocol: Empirical Defect Shield for fb55/css-select",
       "repository": "fb55/css-select",
-      "source_version": "f060b990",
-      "content_hash": "321a4692c602d70bbe6785af01eb3e07261fed57e9d9300834fae9f513e14682",
+      "source_version": "aa884e8c",
+      "content_hash": "8c458a678545285f783340cf068f8f4c12bf2e6a9cdfe401db09c64c7d17db5c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:22:24.333Z"
+      "persisted_at": "2026-12-03T03:01:43.846Z"
     },
     "rule-8784": {
       "learning_id": "rule-8784",
@@ -269401,9 +269411,9 @@
       "title": "Technical Construction Intelligence: fb55-css-select-learnings Core Invariants",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e672869a16b07a2b2b9de3aaa44d3cb7e6384ce13b7980b89e5da4b16549845",
+      "content_hash": "c69cb2098520c12882a092235931c519f20d660e59a8e5c2935cf7394691087a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:22:39.935Z"
+      "persisted_at": "2026-12-03T03:01:52.741Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fb55-css-select-learnings",
@@ -269413,9 +269423,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fb55-css-select-learnings",
       "repository": "fb55-css-select-learnings",
       "source_version": "HEAD",
-      "content_hash": "080dd3721f8bc83937199aa1b8d976bbe1be753437f28944f635aca12aa84819",
+      "content_hash": "5be54b22a8cb95d3f34bf7dbf62facb787a855e775f869b1df7b7047720c357e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:22:40.142Z"
+      "persisted_at": "2026-12-03T03:01:52.945Z"
     },
     "learn-github-cheeriojs-dom-serializer": {
       "learning_id": "learn-github-cheeriojs-dom-serializer",
@@ -406735,6 +406745,82 @@
       "content_hash": "864e8963c370ec340c510523e6f455fd8f067d0769fce965355f7fa5233fd748",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T02:51:38.812Z"
+    },
+    "rule-11896": {
+      "learning_id": "rule-11896",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11896,
+      "title": "match nested selectors against the whole document and exclude the :has",
+      "source_url": "https://github.com/fb55/css-select",
+      "source_version": "aa884e8c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:01:42.881Z"
+    },
+    "candidate_directive-match-nested-selectors-against-the-whole-document-and-exclude-the-has": {
+      "item_id": "candidate_directive-match-nested-selectors-against-the-whole-document-and-exclude-the-has",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XP4X-match-nested-selectors-against-the-whole-document-and-exclude-the-has.md",
+      "title": "match nested selectors against the whole document and exclude the :has",
+      "repository": "fb55/css-select",
+      "source_version": "aa884e8c",
+      "content_hash": "7779efadb227267807f36094585b82f1b4ccc87b76748b13846e6daa11f9529e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:01:43.428Z"
+    },
+    "rule-11897": {
+      "learning_id": "rule-11897",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11897,
+      "title": "preserve private dockerd options on restart",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "6e7c5c23",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T03:01:47.008Z"
+    },
+    "candidate_directive-preserve-private-dockerd-options-on-restart": {
+      "item_id": "candidate_directive-preserve-private-dockerd-options-on-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XSB8-preserve-private-dockerd-options-on-restart.md",
+      "title": "preserve private dockerd options on restart",
+      "repository": "goharbor/harbor",
+      "source_version": "6e7c5c23",
+      "content_hash": "a69549056742113cf0598d9b69c652179f2a3aeab4e3cda6dfdfc5a9baeba4bd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T03:01:47.541Z"
+    },
+    "candidate_directive-pseudos-match-nested-selectors-against-the-whole-document-and-exclude-the-has": {
+      "item_id": "candidate_directive-pseudos-match-nested-selectors-against-the-whole-document-and-exclude-the-has",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XW55-pseudos-match-nested-selectors-against-the-whole-document-and-exclude-the-has.md",
+      "title": "pseudos): match nested selectors against the whole document and exclude the :has",
+      "repository": "fb55-css-select-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d4f003c51278298af4a97fd112f7f1d55cbebcb3749a81bd7b71b4535166bb4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T03:01:52.508Z"
+    },
+    "candidate_directive-test-preserve-private-dockerd-options-on-restart": {
+      "item_id": "candidate_directive-test-preserve-private-dockerd-options-on-restart",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XXQZ-test-preserve-private-dockerd-options-on-restart.md",
+      "title": "test: preserve private dockerd options on restart",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7db884340ae7a948db61d9a4ff5466b9ffb87e72e1102401a8221f1884e3538b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-03T03:01:54.587Z"
     }
   },
   "ai-builder-brain": {
