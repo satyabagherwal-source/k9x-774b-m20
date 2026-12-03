@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T20:50:22.385Z",
+  "last_updated": "2026-12-03T21:02:01.911Z",
   "total_records": 3261,
   "domains": {
     "A": {
@@ -20700,8 +20700,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "4f4b74f8e0f58f29575b9e1ff878410b36dbc9aa3772eea013735ccf1ec1f9c4",
-      "created_at": "2026-12-01T15:58:19.287Z"
+      "content_hash": "0abcb834345a3b9f7851e2d7a5a55d74d21757258277efea6515b1f4044c1550",
+      "created_at": "2026-12-03T21:01:43.389Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -20709,8 +20709,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "29227df58aadbe78e0ba0933925eee03c0bb3cd7095991e5a8826fad129b4352",
-      "created_at": "2026-12-01T15:58:34.915Z"
+      "content_hash": "0ff822d9cf4f62b0777ae223af98bbafffb5687bf60fb0fe55c26b08ab456231",
+      "created_at": "2026-12-03T21:01:59.587Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -21588,8 +21588,8 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-learnings-content-information-intelligence-gravitl-netmaker-lea.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "684444c0548e613000752b974967069bb5098a730c9756384e76a82defed8234",
-      "created_at": "2026-11-17T14:01:55.403Z"
+      "content_hash": "594f224ec3d88e6d2c82c139e7b86ff781333eef980600204086e8d4c030ccd4",
+      "created_at": "2026-12-03T21:02:01.911Z"
     },
     "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tuist-tuist-core-invariants",
@@ -28716,8 +28716,8 @@
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "76370b57a968d8af63c80b995fe9c53909ae3afd75d0c6b993cc1ad3eeb13312",
-      "created_at": "2026-11-17T14:01:47.616Z"
+      "content_hash": "e0c2eb57ce7146edf79dea006c1065be972e7ab68dd9cbcb4333381013607837",
+      "created_at": "2026-12-03T21:01:53.417Z"
     },
     "DOM-D-8E8B1BED": {
       "record_id": "DOM-D-8E8B1BED",
@@ -29830,8 +29830,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-research-knowledge-intelligence-baidu-unlimited-ocr-2-c.md",
       "repository": "baidu/Unlimited-OCR-2",
-      "content_hash": "cb9bea87f3cc9227fa5e3dc1c3a6983c4bde5e633c5c108dd93de5e31169f403",
-      "created_at": "2026-11-29T00:19:22.092Z"
+      "content_hash": "df82b5b971db150fcf40d969190cc2efb26cc15b0962fa62f1cb5afa4f85ea86",
+      "created_at": "2026-12-03T21:01:40.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-2-learnings-core-invarian",
@@ -29839,8 +29839,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-2-learnings-research-knowledge-intelligence-hf-baidu-unli.md",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
-      "content_hash": "f9720e711c5185cc6e99917ef442f2a2c58833587a3c7e3b8fb5f592adc8b543",
-      "created_at": "2026-11-29T00:19:36.233Z"
+      "content_hash": "b2db91f34813ba6adb4488c7febe64876153c7787992a9707994f29370ae006d",
+      "created_at": "2026-12-03T21:02:00.687Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ccore-qwen3-5-4b-3d-coder-core-invariants",

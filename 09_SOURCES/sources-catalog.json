@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "bbba1e1c",
+    "sourceVersion": "802dd1a5",
     "license": "GPL-3.0",
-    "contentHash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
-    "lastHarvestedAt": "2026-12-02T18:08:01.794Z",
+    "contentHash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
+    "lastHarvestedAt": "2026-12-03T21:01:42.591Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "26c04faf",
+    "sourceVersion": "537f03ee",
     "license": "NOASSERTION",
-    "contentHash": "a87b55802189c0b7f64494bdcb334d7bfa68417afb89e7aa6b1b7d80e2364ae4",
-    "lastHarvestedAt": "2026-11-27T13:14:01.561Z",
+    "contentHash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
+    "lastHarvestedAt": "2026-12-03T21:01:52.665Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -10915,8 +10915,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
     "sourceVersion": "hf-baidu-unlimited-ocr-2",
     "license": "Open-Source",
-    "contentHash": "c03ed55bd6a2b90da9e6df94da940c1c5e248cecdade06db8344e132612555e0",
-    "lastHarvestedAt": "2026-11-29T00:19:21.852Z",
+    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
+    "lastHarvestedAt": "2026-12-03T21:01:40.583Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr-2"
   },
   "joooook-12306-mcp": {

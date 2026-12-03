@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T20:49:36.461Z",
-    "lastVerified": "2026-12-03T20:49:36.461Z",
+    "lastChecked": "2026-12-03T21:01:56.607Z",
+    "lastVerified": "2026-12-03T21:01:56.607Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -94,11 +94,21 @@
     "lastVerified": "2026-12-03T19:52:07.268Z"
   },
   "gravitl-netmaker": {
-    "name": "netmaker",
+    "name": "gravitl/netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-03T15:57:02.475Z",
-    "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-03T15:57:02.475Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-03T21:01:50.770Z",
+    "lastVerified": "2026-12-03T21:01:50.770Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -108,12 +118,12 @@
     "lastVerified": "2026-12-03T03:01:46.044Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T20:13:13.953Z",
-    "lastVerified": "2026-12-03T20:13:13.953Z",
+    "lastChecked": "2026-12-03T21:01:51.558Z",
+    "lastVerified": "2026-12-03T21:01:51.558Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -122,7 +132,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "97c18480"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -595,12 +606,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "projectcontour-contour": {
-    "name": "projectcontour/contour",
+    "name": "contour",
     "officialUrl": "https://github.com/projectcontour/contour",
     "sourceType": "github",
     "technology": "HTML",
-    "lastChecked": "2026-12-03T01:28:18.465Z",
-    "lastVerified": "2026-12-03T01:28:18.465Z",
+    "lastChecked": "2026-12-03T21:01:44.524Z",
+    "lastVerified": "2026-12-03T21:01:44.524Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectcontour-contour",
@@ -609,7 +620,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "86bd3ae1"
   },
   "hashicorp-boundary": {
     "name": "boundary",
@@ -1793,12 +1805,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "streetwriters-notesnook": {
-    "name": "streetwriters/notesnook",
+    "name": "notesnook",
     "officialUrl": "https://github.com/streetwriters/notesnook",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-01T14:24:41.388Z",
-    "lastVerified": "2026-12-01T14:24:41.388Z",
+    "lastChecked": "2026-12-03T21:01:41.965Z",
+    "lastVerified": "2026-12-03T21:01:41.965Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-streetwriters-notesnook",
@@ -1807,7 +1819,8 @@
     "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "bb69d390"
   },
   "moby-buildkit": {
     "name": "buildkit",
@@ -2389,14 +2402,14 @@
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T18:08:00.710Z",
-    "lastVerified": "2026-12-02T18:08:00.710Z",
+    "lastChecked": "2026-12-03T21:01:41.223Z",
+    "lastVerified": "2026-12-03T21:01:41.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
+    "contentHash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 6,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6480,9 +6493,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-02T23:58:04.933Z",
+    "lastChecked": "2026-12-03T21:01:49.025Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-02T23:58:04.933Z"
+    "lastVerified": "2026-12-03T21:01:49.025Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -12634,6 +12647,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-fastvideo-fasth3-omni-comfy",
     "contentHash": "0d0b797797a8093d10392cf587208a8db2e7042e43088d1c36cbce3b85a3c733",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-unlimited-ocr-2": {
+    "name": "baidu/Unlimited-OCR-2",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-OCR-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-03T21:01:39.423Z",
+    "lastVerified": "2026-12-03T21:01:39.423Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-5S20",
-    "timestamp": "2026-12-02T07:32:16.584Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6ee66cadbb4ab3a9b0adc9faca81d61f64d3b538da53f344dcf8a9d3d2815ac3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-MCGV",
-    "timestamp": "2026-12-02T07:45:09.535Z",
-    "repository": "speridlabs/iris-3b",
-    "learningId": "learn-huggingface-speridlabs-iris-3b",
-    "contentHash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-MPDC",
-    "timestamp": "2026-12-02T07:45:26.256Z",
-    "repository": "weaviate/weaviate",
-    "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-Z2VQ",
     "timestamp": "2026-12-02T07:55:03.638Z",
     "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
@@ -7490,6 +7445,51 @@
     "repository": "vespa-engine/vespa",
     "learningId": "learn-github-vespa-engine-vespa",
     "contentHash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IIXS",
+    "timestamp": "2026-12-03T21:01:40.576Z",
+    "repository": "baidu/Unlimited-OCR-2",
+    "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+    "contentHash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IKHL",
+    "timestamp": "2026-12-03T21:01:42.585Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261203-IS9F",
+    "timestamp": "2026-12-03T21:01:52.659Z",
+    "repository": "gravitl/netmaker",
+    "learningId": "learn-github-gravitl-netmaker",
+    "contentHash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

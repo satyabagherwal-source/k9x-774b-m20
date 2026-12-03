@@ -15853,3 +15853,6 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `24b82809` | Multi-dimensional audit evidence | 2026-12-03T20:49:30.066Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `f6ed4e4e` | Multi-dimensional audit evidence | 2026-12-03T20:49:32.248Z |
 | `learn-dom-l-16bc2142` | `project://aleo-labs-protocol-snarkos` | `24b82809` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md` | 2026-12-03T20:50:20.787Z |
+| `learn-huggingface-baidu-unlimited-ocr-2` | `https://huggingface.co/baidu/Unlimited-OCR-2` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-03T21:01:40.583Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `802dd1a5` | Multi-dimensional audit evidence | 2026-12-03T21:01:42.591Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `537f03ee` | Multi-dimensional audit evidence | 2026-12-03T21:01:52.665Z |

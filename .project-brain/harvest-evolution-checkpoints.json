@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:50:23.049Z",
+  "last_updated": "2026-12-03T21:02:02.599Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T19:52:26.499Z",
@@ -178,7 +178,7 @@
       "staged_for_review": 1
     },
     "gravitl-netmaker-learnings.md": {
-      "processed_at": "2026-11-27T13:14:05.503Z",
+      "processed_at": "2026-12-03T21:02:01.080Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -488,7 +488,7 @@
       "staged_for_review": 1
     },
     "kuddev-pebrel-learnings.md": {
-      "processed_at": "2026-12-02T18:08:14.541Z",
+      "processed_at": "2026-12-03T21:01:56.882Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1668,7 +1668,7 @@
       "staged_for_review": 0
     },
     "hf-baidu-unlimited-ocr-2-learnings.md": {
-      "processed_at": "2026-11-29T00:19:35.969Z",
+      "processed_at": "2026-12-03T21:02:00.279Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4328,7 +4328,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7410,
+  "total_dossiers_evaluated": 7413,
   "total_canonical_promoted": 701,
-  "total_staged_for_review": 5607
+  "total_staged_for_review": 5609
 }

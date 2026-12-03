@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T20:49:32.256Z",
-  "total_cycles_completed": 14993,
-  "total_learnings_persisted": 14993,
-  "total_rules_promoted": 13116,
+  "last_updated": "2026-12-03T21:01:52.673Z",
+  "total_cycles_completed": 14996,
+  "total_learnings_persisted": 14996,
+  "total_rules_promoted": 13118,
   "history": [
-    {
-      "timestamp": "2026-12-03T09:17:47.337Z",
-      "repository": "KeyboardKit/KeyboardKit",
-      "learningId": "learn-github-keyboardkit-keyboardkit",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T09:17:49.760Z",
-      "repository": "liftbridge-io/liftbridge",
-      "learningId": "learn-github-liftbridge-io-liftbridge",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T09:17:51.525Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T09:17:52.837Z",
       "repository": "TanStack/router",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-03T20:49:32.256Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T21:01:40.591Z",
+      "repository": "baidu/Unlimited-OCR-2",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T21:01:42.600Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-03T21:01:52.673Z",
+      "repository": "gravitl/netmaker",
+      "learningId": "learn-github-gravitl-netmaker",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

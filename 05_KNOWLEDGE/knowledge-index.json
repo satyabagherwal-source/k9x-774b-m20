@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T20:50:22.730Z",
+  "last_updated": "2026-12-03T21:02:02.265Z",
   "total_verified_learnings": 9204,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29985,
+  "total_items": 29987,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217056,26 +217056,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "d142eb6f",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "802dd1a5",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-03T07:45:38.351Z"
+      "verified_at": "2026-12-03T21:01:42.132Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2XXC-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IXA3-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d3603a317dc031868e8b2e6d01746831e5228b4aee43d08fdd9694af9fa9596",
+      "content_hash": "949c63544059cc135465a1c92466cc501bb85cae42faed80d283376524029ad9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-03T07:45:44.262Z"
+      "persisted_at": "2026-12-03T21:01:59.169Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -249926,11 +249926,16 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "bbba1e1c",
-      "content_hash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
+      "source_version": "802dd1a5",
+      "content_hash": "997f6b6a14334c1898c2d0152be47b2afccda358810f115be5c03c664f3cc9e5",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
+        {
+          "number": 8012,
+          "title": "Empirical Invariant Guard in Cargo.lock",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8819,
           "title": "count lock creation failures instead of retrying",
@@ -249977,7 +249982,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T18:08:01.528Z",
+      "verified_at": "2026-12-03T21:01:42.132Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250005,10 +250010,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "d825a802",
-      "content_hash": "4f4b74f8e0f58f29575b9e1ff878410b36dbc9aa3772eea013735ccf1ec1f9c4",
+      "source_version": "802dd1a5",
+      "content_hash": "0abcb834345a3b9f7851e2d7a5a55d74d21757258277efea6515b1f4044c1550",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:58:19.287Z"
+      "persisted_at": "2026-12-03T21:01:43.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -250017,10 +250022,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "bbba1e1c",
-      "content_hash": "8556a012d919e7b3450ec59fca71da1531b2aaf6a7e612508812201620478e8f",
+      "source_version": "802dd1a5",
+      "content_hash": "a95323afefda52d435b2a4c9b74015b4e425f5148c498c6a468441f08a7148f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:08:02.524Z"
+      "persisted_at": "2026-12-03T21:01:43.719Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -250030,9 +250035,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "29227df58aadbe78e0ba0933925eee03c0bb3cd7095991e5a8826fad129b4352",
+      "content_hash": "0ff822d9cf4f62b0777ae223af98bbafffb5687bf60fb0fe55c26b08ab456231",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:58:34.915Z"
+      "persisted_at": "2026-12-03T21:01:59.587Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -250042,9 +250047,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "14b111f4b856ae223a33821fb1535d6b208fadfc727d695861b7f0a5a9ff4f0f",
+      "content_hash": "2b4e0adc091007f2c7d2573b15dc11edc997caee5088a688184f15a4c2caafd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:08:15.406Z"
+      "persisted_at": "2026-12-03T21:01:59.930Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -252091,8 +252096,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "26c04faf",
-      "content_hash": "a87b55802189c0b7f64494bdcb334d7bfa68417afb89e7aa6b1b7d80e2364ae4",
+      "source_version": "537f03ee",
+      "content_hash": "585458f0af93e74a302f592b87ef25274f2e459fe508e6f1718fb46b5a4870ba",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -252125,6 +252130,11 @@
           "number": 10907,
           "title": "Empirical Invariant Guard in enrollmentkeys.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12102,
+          "title": "Empirical Invariant Guard in acls.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252132,7 +252142,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T13:14:01.205Z",
+      "verified_at": "2026-12-03T21:01:52.213Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252186,10 +252196,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "26c04faf",
-      "content_hash": "1530e1f24bd41195672d323bc1d5fb38897e30410014084a884d2c4ba8c23fca",
+      "source_version": "537f03ee",
+      "content_hash": "1fb6088c165b177e44edf446a094a414c0ce2c4aaa06bd5cf47fdca83527555f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T13:14:02.462Z"
+      "persisted_at": "2026-12-03T21:01:53.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -252247,9 +252257,9 @@
       "title": "Content & Information Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "684444c0548e613000752b974967069bb5098a730c9756384e76a82defed8234",
+      "content_hash": "594f224ec3d88e6d2c82c139e7b86ff781333eef980600204086e8d4c030ccd4",
       "domain_letter": "I",
-      "persisted_at": "2026-11-17T14:01:55.403Z"
+      "persisted_at": "2026-12-03T21:02:01.911Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker-learnings",
@@ -252259,9 +252269,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "432ca38b496169c28c91810101cb6cd3c5fd6beea366b6e4b67ef30acada7b43",
+      "content_hash": "84e8bc9558d1ded0484e9ee0de69f7f6744cdca981f21764d085321d08793771",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T13:14:06.519Z"
+      "persisted_at": "2026-12-03T21:02:02.265Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -284121,10 +284131,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-gravitl-netmaker-content-information-intelligence-gravitl-netmaker-core-invarian.md",
       "title": "Content & Information Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "28560362",
-      "content_hash": "76370b57a968d8af63c80b995fe9c53909ae3afd75d0c6b993cc1ad3eeb13312",
+      "source_version": "537f03ee",
+      "content_hash": "e0c2eb57ce7146edf79dea006c1065be972e7ab68dd9cbcb4333381013607837",
       "domain_letter": "I",
-      "persisted_at": "2026-11-17T14:01:47.616Z"
+      "persisted_at": "2026-12-03T21:01:53.417Z"
     },
     "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes": {
       "item_id": "candidate_directive-nm-356-fix-device-join-pull-when-host-nodes-drifts-from-live-nodes",
@@ -289119,7 +289129,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR-2",
       "source_version": "hf-baidu-unlimited-ocr-2",
-      "content_hash": "c03ed55bd6a2b90da9e6df94da940c1c5e248cecdade06db8344e132612555e0",
+      "content_hash": "d4258d735b8cfc4a399c7c649b27c6c86189e25edf73ae8fff98bbfcdc52a4c5",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md",
       "promoted_rules": [],
@@ -289128,7 +289138,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:19:21.574Z",
+      "verified_at": "2026-12-03T21:01:40.076Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289145,9 +289155,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR-2 Core Invariants",
       "repository": "baidu/Unlimited-OCR-2",
       "source_version": "hf-baidu-unlimited-ocr-2",
-      "content_hash": "cb9bea87f3cc9227fa5e3dc1c3a6983c4bde5e633c5c108dd93de5e31169f403",
+      "content_hash": "df82b5b971db150fcf40d969190cc2efb26cc15b0962fa62f1cb5afa4f85ea86",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:19:22.092Z"
+      "persisted_at": "2026-12-03T21:01:40.941Z"
     },
     "rule-9037": {
       "learning_id": "rule-9037",
@@ -289247,9 +289257,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-2-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9720e711c5185cc6e99917ef442f2a2c58833587a3c7e3b8fb5f592adc8b543",
+      "content_hash": "b2db91f34813ba6adb4488c7febe64876153c7787992a9707994f29370ae006d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T00:19:36.233Z"
+      "persisted_at": "2026-12-03T21:02:00.687Z"
     },
     "learn-huggingface-ccore-qwen3-5-4b-3d-coder": {
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-3d-coder",
@@ -415090,6 +415100,32 @@
       "content_hash": "cd5216bedf980061a20ca19aeb9aeab62185489bb7166b57fb72459283a85623",
       "domain_letter": "H",
       "persisted_at": "2026-12-03T20:49:38.116Z"
+    },
+    "rule-12102": {
+      "learning_id": "rule-12102",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12102,
+      "title": "Empirical Invariant Guard in acls.go",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "537f03ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T21:01:52.213Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-acls-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-acls-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IZ42-empirical-invariant-guard-in-acls-go.md",
+      "title": "Empirical Invariant Guard in acls.go",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1be2a3a1b2fe8ff357fe5bcd29c199f5b175edbda4d35897522c4b2e172aceb3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T21:02:01.539Z"
     }
   },
   "ai-builder-brain": {

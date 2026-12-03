@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T18:08:14.833Z",
+  "timestamp": "2026-12-03T21:01:58.963Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T18:08:14.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:01:58.963Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `bbba1e1c`  
+> **Source Version**: `802dd1a5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T18:08:00.865Z  
+> **Timestamp**: 2026-12-03T21:01:41.233Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T18:08:00.710Z  
+> **Harvest Timestamp**: 2026-12-03T21:01:41.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3996 stars
+- **Stars / Engagement**: 4015 stars
 
 ---
 
@@ -969,7 +969,7 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
-            if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") and payload.get("tool_input") is not None:
+            if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
@@ -1035,8 +1035,7 @@ def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=No
     try:
         if route:
             info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["device"]:
-                raise V
+            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["devic
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1524,11 +1523,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1150** (2026-12-03): **[Bug] git clone 后显示错位**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11 25H2  ### Pebrel version / 版本号  2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Markdown / LaTeX / image reader — 阅读页与内联渲染  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. git clone https://github.com/obsidianmd/obsidian-clipper.git 2. 完成后观察渲染的进度条  ### Expected behavior / 期望结果  不错位  ### Actual behavior / 实际结果  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/cbebb07a-a23e-40fc-b80f-d8943ce5804d" />  如图，多个条目重叠，进度条显示混乱。  ### Logs / screenshots / 日志或截图  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/f79d3046-00a2-469f-b84f-e45d6d7c245a" />  ### Non-default settings / 改过的设置  [pebrel_settings.txt](https://github.com/user-attachments/files/35690313/pebrel_settings.txt)  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+
 - **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
-
-- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1545,329 +1544,762 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c9fa5060` (2026-12-01)
-**Commit Message**: Drain the private PTY fixture group before reaping its leader
+### Incident Patch 1: `802dd1a5` (2026-12-03)
+**Commit Message**: Merge pull request #1165 from Kuddev/fix/verified-issue-integration-20261203
 
-**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
+Integrate the verified December issue repairs
+
+**File**: `Cargo.lock` (modified, +2/-4)
 ```diff
-@@ -13,6 +13,8 @@
- from unittest import mock
- from urllib.parse import quote
+@@ -12361,8 +12361,7 @@ checksum = "3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a"
+ [[package]]
+ name = "zune-core"
+ version = "0.5.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
++source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
  
-+from scripts.conformance import posix_process
-+
- SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
- # Hosted runners ship group/world-writable fpath directories; a native compinit would
- # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
-@@ -70,24 +72,7 @@ def close(self) -> None:
-             os.close(self.master)
-             self.master = -1
-         if self.process.returncode is None:
--            # start_new_session gives the fixture its own group. Signal it before
--            # reaping the leader so its PID cannot be reused for another group.
--            try:
--                os.killpg(self.process.pid, signal.SIGKILL)
--            except ProcessLookupError:
--                pass
--            except PermissionError:
--                # Accept a denied signal only if both the leader and group are
--                # gone. After reaping, probe only: the group ID may be reused.
--                if self.process.poll() is None:
--                    raise
--                try:
--                    os.killpg(self.process.pid, 0)
--                except ProcessLookupError:
--                    pass
--                else:
--                    raise
--        self.process.wait(timeout=5)
-+            posix_process.stop_group(self.process, force=True, timeout=5)
+ [[package]]
+ name = "zune-inflate"
+@@ -12385,8 +12384,7 @@ dependencies = [
+ [[package]]
+ name = "zune-jpeg"
+ version = "0.5.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
++source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
+ dependencies = [
+  "zune-core 0.5.1",
+ ]
+```
+
+**File**: `Cargo.toml` (modified, +4/-0)
+```diff
+@@ -82,6 +82,10 @@ gpui_platform = { git = "https://github.com/Kuddev/zed", rev = "8088bac944afedf2
  
- 
- @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
-@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
-                 self.assertEqual(peer.recv(1), b"")
- 
-     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
--        for leader_status, probe, succeeds in (
--            (0, ProcessLookupError(), True),
--            (None, None, False),
--            (0, None, False),
--            (0, PermissionError(), False),
--        ):
--            with self.subTest(leader=leader_status, probe=probe):
-+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-+            with self.subTest(leader=leader_status, live=live):
-                 session = ShellSession.__new__(ShellSession)
-                 session.master = -1
-                 session.process = mock.Mock(pid=41, returncode=None)
--                session.process.poll.return_value = leader_status
--                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
-+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                     if succeeds:
-                         session.close()
-+                        session.process.wait.assert_called_once()
-                     else:
-                         with self.assertRaises(PermissionError):
-                             session.close()
--                calls = [mock.call(41, signal.SIGKILL)]
--                if leader_status is not None:
--                    calls.append(mock.call(41, 0))
--                self.assertEqual(send.call_args_list, calls)
-+                        session.process.wait.assert_not_called()
-+                send.assert_called_once_with(41, signal.SIGKILL)
- 
-     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
-               user_files: bool = True, global_rcs: bool = False, profile: str = "",
+ # TODO: Drop this pin and return to the crates.io release once the fix ships there.
+ [patch.crates-io]
++# 0.5.15 的非交错多扫描 JPEG 解码会产生绿色条纹（#993）；固定上游已合并修复。
++# zune-core 同源固定，保证 image 与 JPEG decoder 使用同一个公开类型。
++zune-jpeg = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.15" }
++zune-core = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.1" }
+ x11-clipboard = { git = "https://github.com/quininer/x11-clipboard.git", rev = "19ab2163cf0bd0db607e827a5214571990307866" }
+ # Keep the 0.30.13 API/rwh_06 surface while backporting winit upstream
+ # 488c036a's Windows 11 mixed-DPI positioning fix. The upstream revision has
 ```
 
----
-
-### Incident Patch 2: `bbba1e1c` (2026-12-02)
-**Commit Message**: Merge pull request #1153 from Life-go-on/fix/provider-svg-line-endings
-
-fix(assets): normalize provider SVG line endings
-
-**File**: `pebrel_app/assets/icons/nebula-provider-anthropic.svg` (modified, +1/-1)
+**File**: `architecture/notes/pebrel_app/gpui_shell/wallpaper/2026-12-03-jpeg-multiscan-colors.md` (added, +54/-0)
 ```diff
-@@ -1 +1 @@
--<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
-+<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
-```
-
-**File**: `pebrel_app/assets/icons/nebula-provider-azure.svg` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
-```
-
-**File**: `pebrel_app/assets/icons/nebula-provider-deepseek.svg` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
-```
-
-**File**: `pebrel_app/assets/icons/nebula-provider-doubao.svg` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
-```
-
-**File**: `pebrel_app/assets/icons/nebula-provider-gemini.svg` (modified, +1/-1)
-```diff
-@@ -1 +1 @@
--<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
-+<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradie
-```
-
----
-
-### Incident Patch 3: `642dfd83` (2026-12-02)
-**Commit Message**: Merge branch 'main' into fix/provider-svg-line-endings
-
-**File**: `architecture/notes/pebrel_app/platform/2026-12-01-bash-login-prompt.md` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+# Restore shell command boundaries in macOS Bash
+@@ -0,0 +1,54 @@
++# Preserve chroma in non-interleaved JPEG wallpapers
 +
 +## Status
-+Implemented; desktop acceptance is tracked separately from shell tests.
++
++Upstream defect reproduced locally; fixed revision pinned for validation.
 +
 +## Context
-+The default Darwin terminal can launch Bash through `login`. The Linux `--rcfile`
-+adapter is not a replacement for a login shell and its profile startup.
++
++Issue #993 reports green stripes in wallpaper photographs that display correctly
++in Windows Photos. The image decoder reported success, so the UI showed no error.
 +
 +## Evidence
-+In the macOS profile restore comparison, both the input mirror and the echoed
-+line contained the complete synthetic launch. Enter classified it as input to
-+the preceding command, so neither hook nor native thread identification had a
-+launch profile to save. The same input was captured on Linux and Windows.
++
++The locked image 0.25.10 uses zune-jpeg 0.5.15. With the upstream 640 × 640
++multi-scan sample, the production dependency decoded pixel (320, 400) as
++RGB (1, 255, 0); libjpeg decoded it as (180, 180, 180). Upstream
++[issue 419](https://github.com/etemesi254/zune-image/issues/419) identifies incorrect
++component scan dimensions and a doubled vertical offset. Its merged
++[PR 421](https://github.com/etemesi254/zune-image/pull/421) fixes these calculations.
 +
 +## Decision
-+For an uncustomized macOS Bash launch, install the existing shell lifecycle
-+reports from the first prompt. Keep the login invocation, let profiles run, and
-+do not source the user's rc file a second time. An inherited prompt command or
-+a profile that replaces it retains ownership.
++
++Pin zune-jpeg and its shared zune-core to upstream commit
++`0346b875169ed528e206441c97899d99002e17ca`. Keep the existing image loader, resource
++budgets, cancellation and BGRA output. The small neutral-color regression sample
++exercises both wallpaper and preview through the existing loader.
 +
 +## Rejected alternatives
-+Accepting a command-shaped line from a foreground process could persist input
-+that was never a shell launch. Forcing a different shell would change startup.
++
++- Changing GPU pitch does not repair already corrupted CPU pixels.
++- A second JPEG decoder duplicates image-format and allocation policy.
++- Taking a development release with unrelated progressive-decoding work expands
++  the dependency change beyond the merged baseline scan fix.
 +
 +## Consequences
-+An owner-supplied prompt hook can still leave the shell without lifecycle
-+reports. Foreground input remains subject to the existing capture boundary.
++
++Cargo uses a fixed upstream source for the existing decoder. No product setting
++or new runtime dependency is introduced. The sample identifies this decoder
++failure; the original reporter's exact photograph has not been supplied.
 +
 +## Validation
-+`scripts/tests/test_shell_integration.py` checks login status, consecutive command
-+boundaries, foreground `read`, exit status, and custom prompt ownership over a PTY.
++
++The original locked decoder was compared directly with libjpeg and produced the
++documented green pixels. The loader regression checks all three RGB channels and
++alpha, then verifies neutral chroma in the downscaled preview.
 +
 +## Supersedes
++
 +None.
 +
 +## Revisit when
-+Bash provides a login-safe startup hook that can coexist with arbitrary prompt
-+commands without rewriting user startup files.
++
++A stable zune-jpeg release includes PR 421; replace the Git patch after the same
++fixture passes with that release.
 ```
 
-**File**: `architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md` (added, +58/-0)
+**File**: `architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-12-03-durable-update-recovery.md` (added, +62/-0)
 ```diff
-@@ -0,0 +1,58 @@
-+# Restore the launch mode of the exact foreground conversation
+@@ -0,0 +1,62 @@
++# Acknowledge update recovery after persisting its current layout
 +
 +## Status
 +
-+Candidate for desktop cold restore.
++Implemented for validation.
 +
 +## Context
 +
-+A provider's resume verb selects a conversation. It does not necessarily select
-+the model, sandbox, tool restrictions, or print mode used by the original process.
++Closed tabs reappeared after restarting 2.6.6. The ordinary session contained
++current edits, but an unacknowledged update ticket retained startup precedence.
 +
 +## Evidence
 +
-+`claude -p` selects print mode; `codex -p work` selects a named profile. A single
-+interpretation of `-p` cannot restore both. A Claude hook may report a permission
-+mode different from the one requested when its process started.
++`ready_update_windows` waited for every provider identity to be confirmed.
++`SessionRecovery` deliberately keeps an unconfirmed target in workspace snapshots
++while withholding its live identity. These two contracts left an update ticket
++pending indefinitely when a CLI supplied no usable identity. `restore_ticket`
++then replayed its original layout instead of the newer automatic session.
 +
 +## Decision
 +
-+Capture a direct CLI's recognized literal options on shell submission. Bind them
-+to the foreground provider and discard them at command end. Restore them only
-+with the saved identity. Prefer the most recent same-session Claude hook mode to
-+a startup mode; a missing mode is not a revocation. A bare Codex profile can still
-+open the native chooser. Sandbox and approval options require the exact thread.
++After all target window slots have been created and the current combined session
++has been saved successfully, acknowledge the update ticket. Pending provider
++targets and failed launches remain durable in the ordinary or privileged session
++store and retry through normal startup. Window creation failure retains the
++missing slot and its existing bounded update retry.
 +
-+A Claude print session needs fresh input. Stage its resume command at the restored
-+prompt without sending Enter. This avoids replaying an old request or resuming a
-+deferred tool without new input. Editing the line into a different command releases
-+the staged session identity.
++All successful checkpoint, explicit tab close, last-window close and quit saves
++share this acknowledgement boundary. A failed save never acknowledges a ticket.
++Live agent identity still requires its existing hook or native probe evidence.
 +
 +## Rejected alternatives
 +
-+Saving the entire command could replay a prompt or a second command. Dropping
-+an unknown restriction could restart with more permission than the user chose.
-+An unrecognized option on a supported direct invocation makes automatic replay
-+unavailable instead. The application does not modify OS privileges.
++- Deleting the user's old update files treats only one occurrence.
++- Treating a submitted resume command as confirmed identity weakens ownership.
++- Updating an old installation snapshot introduces a second mutable session store.
++- Waiting for provider confirmation lets an unrelated unidentified agent undo
++  deliberate tab closures.
 +
 +## Consequences
 +
-+The optional snapshot field is separate from the previous Codex profile field.
-+Older snapshots still use the existing recovery path. The current option grammar
-+applies to Claude, Codex, Gemini, and OpenCode; other clients retain their native
-+session-specific resume adapters. Explicit executable tabs retain their literal argv.
++The latest successfully saved workspace owns subsequent startup. The original
++update snapshot remains available as installation evidence. No persisted format,
++provider identity rule or cross-privilege boundary changes.
 +
 +## Validation
 +
-+The launch option tests check the two meanings of `-p`, mode changes, tool filters,
-+unsupported input, and isolation by provider. The GPUI regression serializes a
-+Claude pane, reloads it, and checks the bytes sent to the new shell.
++The existing recovery tests retain missing-slot and duplicate-window checks.
++A regression closes one restored tab while another agent remains unconfirmed,
++saves on quit, and checks both the remaining recovery identity and eligibility
++to acknowledge the obsolete ticket. Existing ticket tests cover replay rejection
++after acknowledgement.
 +
 +## Supersedes
 +
-+None. Extends the [Codex profile decision](2026-12-01-codex-profile-restore.md).
++The requirement that surviving provider sessions be ready before acknowledging
++an already durable layout in the 2026-10-21 privileged-recovery decision.
 +
 +## Revisit when
 +
-+A provider can report its effective launch state and exact session identity directly,
-+or supports resuming a mode that is not represented in the literal grammar.
++Workspace snapshots stop preserving pending recovery targets or window creation
++becomes asynchronous after its registry slot is marked created.
 ```
 
-**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
 ```diff
-@@ -50,3 +50,4 @@
+@@ -0,0 +1,54 @@
++# Refresh Aero composition after a window resize
++
++## Status
++
++Implemented for native validation.
++
++## Context
++
++Issue #934 shows a blurred rectangle outside the restored window on Windows 10
++22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
++does not own the Aero AccentPolicy path.
++
++## Evidence
++
++The old Aero path enables a whole-window DWM region and AccentPolicy once per
++material change. The visual-effects cache skips native calls when only window
++geometry changes. The issue screenshot retains the previous larger rectangle.
++Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
++blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
++The two channels therefore need distinct cleanup, not the WinRT brush workaround.
++
++## Decision
++
++Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
++updates its client rectangle, clear the old Accent and DWM region, assign the
++current bounded client region, then reapply the existing Aero recipe. Ignore
++minimized zero-size surfaces. Material changes remove the subclass before
++installing their new policy; HWND destruction removes it as well. A per-subclass
++busy state prevents nested native calls from repeating the refresh.
++
++## Rejected alternatives
++
++- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
++- Polling every frame: the relevant boundary is native geometry change.
++- Turning off Aero at zero opacity: removes the requested material.
++
++## Consequences
++
++The Aero recipe stays unchanged. Other materials keep their existing ownership
++and animation handling. Native resize work is limited to actual WM_SIZE events.
++
++## Validation
++
++The native HWND fixture covers attachment, resize reentry state, switching off
++and destruction. Windows 10 22H2 visual acceptance remains a separate platform
++check; a Windows 11 lifecycle pass does not establish that screenshot result.
++
++## Supersedes
++
++None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
++
++## Revisit when
++
++The platform supplies a supported Aero composition API with geometry ownership.
+```
+
+**File**: `pebrel_app/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -216,10 +216,13 @@ objc2-foundation = { version = "0.3.1", default-features = false, features = [
+     "NSBundle",
+     "NSNotification",
+     "NSUserDefaults",
++    "NSData",
+ ] }
+ objc2-app-kit = { version = "0.3.1", default-features = false, features = [
+     "std",
+     "NSAccessibility",
++    "NSApplication",
++    "NSImage",
+     "NSColorSpace",
+     "NSButton",
+     "NSControl",
+```
+
+**File**: `pebrel_app/i18n/en-US.json` (modified, +1/-0)
+```diff
+@@ -868,6 +868,7 @@
+     "update_notice": "Pebrel v{latest} is available (current v{current})",
+     "copied_lines": "Copied {lines} lines to clipboard",
+     "copy_working_directory": "Copy working directory",
++    "open_folder": "Open folder",
+     "cwd_copied": "Working directory copied",
+     "paste_lines": "Paste {lines} lines?",
+     "drop_paths_invalid": "Could not paste these paths. Check for special characters or drop fewer files.",
+```
+
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +1/-0)
+```diff
+@@ -868,6 +868,7 @@
+     "update_notice": "Pebrel v{latest} 已发布（当前 v{current}）",
+     "copied_lines": "已复制 {lines} 行到剪贴板",
+     "copy_working_directory": "复制工作目录",
++    "open_folder": "打开文件夹",
+     "cwd_copied": "工作目录已复制",
+     "paste_lines": "粘贴 {lines} 行文本？",
+     "drop_paths_invalid": "无法粘贴这些路径，请检查特殊字符或减少拖入的文件数量。",
+```
+
+---
+
+### Incident Patch 2: `5b7b03c5` (2026-12-03)
+**Commit Message**: Keep native icon and opaque rendering decisions in platform adapters
+
+**File**: `pebrel_app/src/app_icon.rs` (modified, +0/-2)
+```diff
+@@ -1,5 +1,3 @@
+-#[cfg(target_os = "macos")]
+-pub(crate) mod macos;
+ mod selection;
+ mod status_badge;
+ #[cfg(feature = "gpui-shell")]
+```
+
+**File**: `pebrel_app/src/gpui_shell/mod.rs` (modified, +2/-4)
+```diff
+@@ -313,8 +313,7 @@ fn init(cx: &mut App, startup_window: config::StartupWindow) {
+     // immutable value and cannot diverge during bootstrap.
+     let runtime = pebrel_settings::RuntimeSettings::load();
+     typography::init(cx, runtime.text_antialiasing);
+-    #[cfg(target_os = "macos")]
+-    crate::app_icon::macos::apply(runtime.app_icon);
++    crate::platform::app_icon::apply(runtime.app_icon);
+     let theme = theme::resolve_theme_name(
+         runtime.theme,
+         runtime.follow_system_theme,
+@@ -480,8 +479,7 @@ pub(crate) fn apply_app_icon(variant: pebrel_settings::AppIconName, cx: &mut App
+         return;
+     }
+     crate::tray::refresh_app_icon();
+-    #[cfg(target_os = "macos")]
+-    crate::app_icon::macos::apply(variant);
++    crate::platform::app_icon::apply(variant);
+     #[cfg(windows)]
+     cx.defer(move |cx| {
+         for handle in cx.windows() {
+```
+
+**File**: `pebrel_app/src/gpui_shell/wallpaper.rs` (modified, +2/-2)
+```diff
+@@ -419,7 +419,7 @@ pub(super) fn set_image_opacity_live(opacity: f32, cx: &mut App) {
+ pub fn initial_background_appearance() -> WindowBackgroundAppearance {
+     let runtime = pebrel_settings::RuntimeSettings::load();
+     let (opacity, blur) = effective_material(&runtime);
+-    if cfg!(windows)
++    if crate::platform::window_material::supports_opaque_subpixel_surface()
+         && runtime.text_antialiasing != pebrel_settings::TextAntialiasing::Grayscale
+         && opacity >= 1.0
+         && runtime.tab_bar_material.opacity.unwrap_or(opacity) >= 1.0
+@@ -532,7 +532,7 @@ fn apply_window_effects(cx: &mut App) {
+ fn opaque_text_surface(cx: &App) -> bool {
+     // ClearType 的 RGB coverage 只能落在完整不透明的窗口；壁纸下衬和独立透明
+     // Tab 仍保留原有合成，不能仅凭主滑块为 100% 就取消透明通道。
+-    cfg!(windows)
++    crate::platform::window_material::supports_opaque_subpixel_surface()
+         && cx.text_rendering_mode() != gpui::TextRenderingMode::Grayscale
+         && cx.try_global::<VisualEffects>().is_some_and(|effects| effects.wallpaper.is_none())
+         && !native_underlay_active(cx)
+```
+
+**File**: `pebrel_app/src/platform/app_icon.rs` (renamed, +9/-5)
+```diff
+@@ -1,13 +1,14 @@
+ //! Dock 图标由 AppKit 管理，设置预览与托盘刷新不会自动更换它。
+-use image::ImageEncoder as _;
+-use objc2::{AllocAnyThread as _, MainThreadMarker};
+-use objc2_app_kit::{NSApplication, NSImage};
+-use objc2_foundation::NSData;
+ use pebrel_settings::AppIconName;
  
- - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
- - Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
-+- 多种 CLI 启动选项与同会话权限的恢复边界见[启动模式](../architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md)。
++#[cfg(target_os = "macos")]
+ pub(crate) fn apply(variant: AppIconName) {
++    use image::ImageEncoder as _;
++    use objc2::{AllocAnyThread as _, MainThreadMarker};
++    use objc2_app_kit::{NSApplication, NSImage};
++    use objc2_foundation::NSData;
+     let Some(main_thread) = MainThreadMarker::new() else { return };
+-    let Some(pixels) = super::rgba(variant, 440) else { return };
++    let Some(pixels) = crate::app_icon::rgba(variant, 440) else { return };
+     // 与打包图标使用相同的透明留白，避免 Dock 中比邻近应用明显偏大。
+     let mut canvas = image::RgbaImage::new(512, 512);
+     image::imageops::overlay(&mut canvas, &pixels, 36, 36);
+@@ -25,3 +26,6 @@ pub(crate) fn apply(variant: AppIconName) {
+         NSApplication::sharedApplication(main_thread).setApplicationIconImage(Some(&icon));
+     }
+ }
++
++#[cfg(not(target_os = "macos"))]
++pub(crate) fn apply(_: AppIconName) {}
 ```
 
-**File**: `pebrel_app/res/shell/bash-login-prompt` (added, +11/-0)
+**File**: `pebrel_app/src/platform/mod.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+if [[ -n ${PEBREL_BASH_LOGIN_INIT-} ]]; then
-+    __pebrel_login_init=$PEBREL_BASH_LOGIN_INIT
-+    unset PEBREL_BASH_LOGIN_INIT
-+    export -n PROMPT_COMMAND
-+    builtin source "$__pebrel_login_init" --after-login-profile
-+    unset __pebrel_login_init
-+    if declare -F _nebula_precmd >/dev/null; then
-+        _nebula_last_status=0
-+        _nebula_precmd
-+    fi
-+fi
+@@ -13,6 +13,7 @@
+ pub(crate) mod acrylic;
+ pub(crate) mod agent_launch;
+ pub(crate) mod ai_session_identity;
++pub(crate) mod app_icon;
+ pub(crate) mod appimage;
+ #[cfg(all(feature = "gpui-shell", feature = "video-background"))]
+ pub(crate) mod background_media;
 ```
 
-**File**: `pebrel_app/res/shell/bashrc` (modified, +3/-1)
+**File**: `pebrel_app/src/platform/window_material.rs` (modified, +4/-0)
 ```diff
-@@ -5,7 +5,9 @@ if [[ ${__pebrel_integration_pid:-} == ${BASHPID:-$$} ]]; then
- fi
- __pebrel_integration_pid=${BASHPID:-$$}
+@@ -71,6 +71,10 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
+     }
+ }
  
--if [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
-+if [[ ${1-} == --after-login-profile && ${__pebrel_login_init-} == "${BASH_SOURCE[0]}" ]]; then
-+    : # The real login shell has already run the user's profile.
-+elif [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
-     # Startup source observation: Copyright 2026 l0ng-ai, Apache-2.0.
-     # See THIRD-PARTY-NOTICES; Pebrel supplies the lifecycle/prompt integration.
-     unset PEBREL_REMOTE_LOGIN
++pub(crate) fn supports_opaque_subpixel_surface() -> bool {
++    cfg!(windows)
++}
++
+ #[cfg(windows)]
+ #[repr(C)]
+ #[derive(Clone, Copy)]
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
+---
+
+### Incident Patch 3: `1529cf5c` (2026-12-03)
+**Commit Message**: Merge fix/aero-resize-region-20261203 into the verified issue batch
+
+**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
 ```diff
-@@ -693,6 +693,7 @@ mod tests {
-         )
-         .unwrap();
-         let saved = crate::session::AgentSession {
-+            launch_options: None,
-             codex_profile: None,
-             permission_mode: None,
-             source: event.source,
-@@ -718,6 +719,7 @@ mod tests {
-         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
-         {
-             let saved = crate::session::AgentSession {
-+                launch_options: None,
-                 codex_profile: None,
-                 permission_mode: None,
-                 source: "antigravity".into(),
+@@ -0,0 +1,54 @@
++# Refresh Aero composition after a window resize
++
++## Status
++
++Implemented for native validation.
++
++## Context
++
++Issue #934 shows a blurred rectangle outside the restored window on Windows 10
++22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
++does not own the Aero AccentPolicy path.
++
++## Evidence
++
++The old Aero path enables a whole-window DWM region and AccentPolicy once per
++material change. The visual-effects cache skips native calls when only window
++geometry changes. The issue screenshot retains the previous larger rectangle.
++Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
++blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
++The two channels therefore need distinct cleanup, not the WinRT brush workaround.
++
++## Decision
++
++Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
++updates its client rectangle, clear the old Accent and DWM region, assign the
++current bounded client region, then reapply the existing Aero recipe. Ignore
++minimized zero-size surfaces. Material changes remove the subclass before
++installing their new policy; HWND destruction removes it as well. A per-subclass
++busy state prevents nested native calls from repeating the refresh.
++
++## Rejected alternatives
++
++- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
++- Polling every frame: the relevant boundary is native geometry change.
++- Turning off Aero at zero opacity: removes the requested material.
++
++## Consequences
++
++The Aero recipe stays unchanged. Other materials keep their existing ownership
++and animation handling. Native resize work is limited to actual WM_SIZE events.
++
++## Validation
++
++The native HWND fixture covers attachment, resize reentry state, switching off
++and destruction. Windows 10 22H2 visual acceptance remains a separate platform
++check; a Windows 11 lifecycle pass does not establish that screenshot result.
++
++## Supersedes
++
++None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
++
++## Revisit when
++
++The platform supplies a supported Aero composition API with geometry ownership.
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/platform/window_material.rs` (modified, +66/-50)
 ```diff
-@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
-         assert_eq!(active_session.as_deref(), Some(root_id));
+@@ -3,6 +3,8 @@ use gpui::{Window, WindowBackgroundAppearance};
+ use pebrel_settings::BlurModeName;
+ #[cfg(windows)]
+ use std::sync::OnceLock;
++#[cfg(windows)]
++mod aero;
  
-         let saved = crate::session::AgentSession {
-+            launch_options: None,
-             codex_profile: None,
-             permission_mode: None,
-             source: "antigravity".into(),
+ /// 模糊开关 → 窗口背景外观。**唯一落笔点**，启动与热应用共用。
+ ///
+@@ -69,6 +71,65 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
+     }
+ }
+ 
++#[cfg(windows)]
++#[repr(C)]
++#[derive(Clone, Copy)]
++struct AccentPolicy {
++    state: u32,
++    flags: u32,
++    gradient_color: u32,
++    animation_id: u32,
++}
++
++#[cfg(windows)]
++#[repr(C)]
++struct WindowCompositionAttributeData {
++    attribute: u32,
++    data: *mut core::ffi::c_void,
++    size: usize,
++}
++
++#[cfg(windows)]
++type SetWindowCompositionAttribute =
++    unsafe extern "system" fn(
++        windows_sys::Win32::Foundation::HWND,
++        *mut WindowCompositionAttributeData,
++    ) -> windows_sys::Win32::Foundation::BOOL;
++
++#[cfg(windows)]
++fn apply_native_accent(
++    hwnd: windows_sys::Win32::Foundation::HWND,
++    mut accent: AccentPolicy,
++    phase: &str,
++) -> bool {
++    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
++    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
++        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
++        if user32.is_null() {
++            None
++        } else {
++            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
++                .map(|procedure| std::mem::transmute(procedure))
++        }
++    };
++    if set_attribute.is_none() {
++        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
++    }
++
++    let Some(set_attribute) = set_attribute else { return false };
++    let mut data = WindowCompositionAttributeData {
++        attribute: 19, // WCA_ACCENT_POLICY
++        data: &mut accent as *mut _ as *mut core::ffi::c_void,
++        size: std::mem::size_of::<AccentPolicy>(),
++    };
++    // 参数只在同步调用期间借用；HWND 的有效期由窗口或已安装 subclass 保证。
++    if unsafe { set_attribute(hwnd, &mut data) } == 0 {
++        log::warn!("SetWindowCompositionAttribute({phase}) failed");
++        return false;
++    }
++    true
++}
++
+ /// `GetVersionEx` 会受应用兼容清单影响；RtlGetVersion 才能可靠决定公开的
+ /// `DWMWA_SYSTEMBACKDROP_TYPE` 是否存在。缓存结果，避免热应用时重复进内核。
+ #[cfg(windows)]
+@@ -117,70 +178,24 @@ pub(crate) fn apply_windows_accent_policy(
+     blur: BlurModeName,
+     appearance: WindowBackgroundAppearance,
+ ) {
+-    use windows_sys::Win32::Foundation::{BOOL, HWND};
+     use windows_sys::Win32::Graphics::Dwm::{
+         DWM_BB_ENABLE, DWM_BLURBEHIND, DWMSBT_MAINWINDOW, DWMSBT_NONE, DWMSBT_TABBEDWINDOW,
+         DWMWA_SYSTEMBACKDROP_TYPE, DwmEnableBlurBehindWindow, DwmSetWindowAttribute,
+     };
+-    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
+     use windows_sys::Win32::UI::WindowsAndMessaging::{
+         SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
+     };
+     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+ 
+-    #[repr(C)]
+-    #[derive(Clone, Copy)]
+-    struct AccentPolicy {
+-        state: u32,
+-        flags: u32,
+-        gradient_color: u32,
+-        animation_id: u32,
+-    }
+-
+-    #[repr(C)]
+-    struct WindowCompositionAttributeData {
+-        attribute: u32,
+-        data: *mut core::ffi::c_void,
+-        size: usize,
+-    }
+-
+-    type SetWindowCompositionAttribute =
+-        unsafe extern "system" fn(HWND, *mut WindowCompositionAttributeData) -> BOOL;
+-
+     let Ok(handle) = HasWindowHandle::window_handle(window) else {
+         return;
+     };
+     let RawWindowHandle::Win32(handle) = handle.as_raw() else {
+         return;
+     };
+     let hwnd = handle.hwnd.get() as *mut core::ffi::c_void;
+-    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
+-        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
+-        if user32.is_null() {
+-            None
+-        } else {
+-            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
+-                .map(|procedure| std::mem::transmute(procedure))
+-        }
+-    };
+-    if set_attribute.is_none() {
+-        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
+-    }
+-
+-    let apply_accent = |mut accent: AccentPolicy, phase: &str| {
+-        let Some(set_attribute) = set_attribute else { return false };
+-        let mut data = WindowCompositionAttributeData {
+-            attribute: 19, // WCA_ACCENT_POLICY
+-            data: &mut accent as *mut _ as *mut core::ffi::c_void,
+-            size: std::mem::size_of::<AccentPolicy>(),
+-        };
+-        // SAFETY: hwnd 来自当前存活的 GPUI 窗口，数据在调用期间保持有效。
+-        if unsafe { set_attribute(hwnd, &mut data) } == 0 {
+-            log::warn!("SetWindowCompositionAttribute({phase}) failed");
+-            return false;
+-        }
+-        true
+-    };
++    aero::configure(hwnd, false);
++    let apply_accent = |accent, phase| apply_native_accent(hwnd, accent, phase);
+
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/platform/window_material/aero.rs` (added, +140/-0)
 ```diff
-@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
-             assert_eq!(event.session_id.as_deref(), Some(THREAD));
-             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
-             let target = crate::session::AgentSession {
-+                launch_options: None,
-                 codex_profile: None,
-                 permission_mode: None,
-                 source: event.source,
+@@ -0,0 +1,140 @@
++//! Aero 的 DWM 区域必须随真实 HWND 尺寸更新，不能保留最大化时的旧区域。
++use windows_sys::Win32::Foundation::HWND;
++use windows_sys::Win32::Graphics::Dwm::{
++    DWM_BB_BLURREGION, DWM_BB_ENABLE, DWM_BLURBEHIND, DwmEnableBlurBehindWindow,
++};
++use windows_sys::Win32::Graphics::Gdi::{CreateRectRgn, DeleteObject};
++use windows_sys::Win32::UI::Shell::{
++    DefSubclassProc, GetWindowSubclass, RemoveWindowSubclass, SetWindowSubclass,
++};
++use windows_sys::Win32::UI::WindowsAndMessaging::{
++    GetClientRect, SIZE_MINIMIZED, WM_NCDESTROY, WM_SIZE,
++};
++
++const SUBCLASS_ID: usize = 0x5042_4145;
++
++pub(super) fn configure(hwnd: HWND, enabled: bool) {
++    unsafe {
++        if !enabled {
++            RemoveWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID);
++            return;
++        }
++        if SetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, 1) == 0 {
++            log::warn!(
++                "Could not attach Aero resize tracking: {}",
++                std::io::Error::last_os_error()
++            );
++        }
++    }
++    refresh_region(hwnd);
++}
++
++fn refresh_region(hwnd: HWND) {
++    unsafe {
++        let mut rect = std::mem::zeroed();
++        if GetClientRect(hwnd, &mut rect) == 0 || rect.right <= 0 || rect.bottom <= 0 {
++            return;
++        }
++        let region = CreateRectRgn(0, 0, rect.right, rect.bottom);
++        if region.is_null() {
++            return;
++        }
++        let mut blur: DWM_BLURBEHIND = std::mem::zeroed();
++        blur.dwFlags = DWM_BB_ENABLE;
++        super::apply_native_accent(
++            hwnd,
++            super::AccentPolicy { state: 0, flags: 2, gradient_color: 0, animation_id: 0 },
++            "aero-clear-before-resize",
++        );
++        // 先撤销旧范围，再提交客户端矩形，让还原后的窗口不继承最大化表面。
++        let cleared = DwmEnableBlurBehindWindow(hwnd, &blur);
++        blur.dwFlags |= DWM_BB_BLURREGION;
++        blur.fEnable = 1;
++        blur.hRgnBlur = region;
++        let applied = DwmEnableBlurBehindWindow(hwnd, &blur);
++        DeleteObject(region);
++        super::apply_native_accent(
++            hwnd,
++            super::AccentPolicy {
++                state: 3,
++                flags: 0,
++                gradient_color: 0x982B_2B2B,
++                animation_id: 0,
++            },
++            "aero-resize",
++        );
++        if cleared < 0 || applied < 0 {
++            log::warn!("Aero region refresh failed: clear={cleared:#x}, apply={applied:#x}");
++        }
++    }
++}
++
++unsafe extern "system" fn window_proc(
++    hwnd: HWND,
++    message: u32,
++    wparam: usize,
++    lparam: isize,
++    id: usize,
++    _data: usize,
++) -> isize {
++    if message == WM_NCDESTROY {
++        unsafe {
++            RemoveWindowSubclass(hwnd, Some(window_proc), id);
++        }
++    }
++    let result = unsafe { DefSubclassProc(hwnd, message, wparam, lparam) };
++    if message == WM_SIZE && wparam != SIZE_MINIMIZED as usize {
++        let mut state = 0;
++        unsafe {
++            // 原生调用会重入；subclass 仍存在且空闲才刷新，关闭/切换材质后不再写回。
++            if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 1 {
++                SetWindowSubclass(hwnd, Some(window_proc), id, 2);
++                refresh_region(hwnd);
++                if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 2 {
++                    SetWindowSubclass(hwnd, Some(window_proc), id, 1);
++                }
++            }
++        }
++    }
++    result
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
++    use windows_sys::Win32::UI::WindowsAndMessaging::{
++        CreateWindowExW, DestroyWindow, SIZE_RESTORED, SendMessageW, WS_OVERLAPPEDWINDOW,
++    };
++
++    #[test]
++    fn native_aero_resize_hook_tracks_only_its_live_material() {
++        unsafe {
++            let hwnd = CreateWindowExW(
++                0,
++                windows_core::w!("STATIC").as_ptr(),
++                windows_core::w!("Aero region fixture").as_ptr(),
++                WS_OVERLAPPEDWINDOW,
++                -10000,
++                -10000,
++                320,
++                240,
++                std::ptr::null_mut(),
++                std::ptr::null_mut(),
++                GetModuleHandleW(std::ptr::null()),
++                std::ptr::null(),
++            );
++            assert!(!hwnd.is_null());
++            configure(hwnd, true);
++            let mut state = 0;
++            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            SendMessageW(hwnd, WM_SIZE, SIZE_RESTORED as usize, 0);
++            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            assert_eq!(state, 1);
++            configure(hwnd, false);
++            assert_eq!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            configure(hwnd, true);
++            assert_ne!(DestroyWindow(hwnd), 0);
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1154** (2026-12-02): Fix app icon synchronization for 2.6.5 (@Kuddev)
-- **PR #1153** (2026-12-02): fix(assets): normalize provider SVG line endings (@Life-go-on)
-- **PR #1149** (2026-12-01): Preserve launch profiles after short commands in macOS Bash (@Kuddev)
-- **PR #1148** (2026-12-02): Restore the CLI launch mode and permissions of the same desktop session (@Kuddev)
-- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
-- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
+- **PR #1166** (closed): Connect OSC 1337 metadata and WSL command notifications (@Kuddev)
+- **PR #1165** (2026-12-03): Integrate the verified December issue repairs (@Kuddev)
+- **PR #1164** (2026-12-03): Refresh Aero composition bounds when restoring window size (@Kuddev)
+- **PR #1163** (2026-12-03): Unify macOS window controls and update the selected Dock icon (@Kuddev)
+- **PR #1162** (2026-12-03): Open the tab working directory in the default file manager (@Kuddev)
+- **PR #1161** (2026-12-03): Restore background shaders, JPEG colors and opaque ClearType rendering (@Kuddev)
 
 ---
 
@@ -1887,67 +2319,35 @@ fix(assets): normalize provider SVG line endings
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drain the private PTY fixture group before reaping its leader
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c9fa5060`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `802dd1a5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-from scripts.conformance import posix_process
-
-            posix_process.stop_group(self.process, force=True, timeout=5)
-        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-            with self.subTest(leader=leader_status, live=live):
-                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                        session.process.wait.assert_called_once()
-                        session.process.wait.assert_not_called()
-                send.assert_called_once_with(41, signal.SIGKILL)
+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            # start_new_session gives the fixture its own group. Signal it before
-            # reaping the leader so its PID cannot be reused for another group.
-            try:
-                os.killpg(self.process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            except PermissionError:
-                # Accept a denied signal only if both the leader and group are
-                # gone. After reaping, probe only: the group ID may be reused.
-                if self.process.poll() is None:
-                    raise
-                try:
-                    os.killpg(self.process.pid, 0)
-                except ProcessLookupError:
-                    pass
-                else:
-                    raise
-        self.process.wait(timeout=5)
-        for leader_status, probe, succeeds in (
-            (0, ProcessLookupError(), True),
-            (None, None, False),
-            (0, None, False),
-            (0, PermissionError(), False),
-        ):
-            with self.subTest(leader=leader_status, probe=probe):
-                session.process.poll.return_value = leader_status
-                with mock.patch.object(os, "killpg", side_effect=[
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c9fa5060` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `802dd1a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

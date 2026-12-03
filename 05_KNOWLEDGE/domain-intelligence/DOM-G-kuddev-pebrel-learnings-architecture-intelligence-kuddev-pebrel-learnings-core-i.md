@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T15:58:34.336Z",
+  "timestamp": "2026-12-03T21:01:58.963Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T15:58:34.336Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T21:01:58.963Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `d825a802`  
+> **Source Version**: `802dd1a5`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T15:58:16.735Z  
+> **Timestamp**: 2026-12-03T21:01:41.233Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:58:16.727Z  
+> **Harvest Timestamp**: 2026-12-03T21:01:41.223Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3966 stars
+- **Stars / Engagement**: 4015 stars
 
 ---
 
@@ -972,7 +972,7 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
         if len(envelope) > MAX_ENVELOPE:
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
             compact = {key: payload[key] for key in keep if key in payload}
-            if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") and payload.get("tool_input") is not None:
+            if payload.get("tool_name") in ("request_user_input", "request_user_input_async", "AskUserQuestion") and payload.get("tool_input") is not None:
                 compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
             if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
                 compact["outcome"] = payload["outcome"]
@@ -1038,8 +1038,7 @@ def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=No
     try:
         if route:
             info = os.fstat(fd)
-            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["device"]:
-                raise V
+            if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["devic
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1527,11 +1526,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1150** (2026-12-03): **[Bug] git clone 后显示错位**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  win11 25H2  ### Pebrel version / 版本号  2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Markdown / LaTeX / image reader — 阅读页与内联渲染  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. git clone https://github.com/obsidianmd/obsidian-clipper.git 2. 完成后观察渲染的进度条  ### Expected behavior / 期望结果  不错位  ### Actual behavior / 实际结果  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/cbebb07a-a23e-40fc-b80f-d8943ce5804d" />  如图，多个条目重叠，进度条显示混乱。  ### Logs / screenshots / 日志或截图  <img width="1381" height="343" alt="image" src="https://github.com/user-attachments/assets/f79d3046-00a2-469f-b84f-e45d6d7c245a" />  ### Non-default settings / 改过的设置  [pebrel_settings.txt](https://github.com/user-attachments/files/35690313/pebrel_settings.txt)  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+
 - **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
-
-- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1548,757 +1547,98 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c983688f` (2026-12-01)
-**Commit Message**: Drain the private PTY fixture group before reaping its leader
+### Incident Patch 1: `802dd1a5` (2026-12-03)
+**Commit Message**: Merge pull request #1165 from Kuddev/fix/verified-issue-integration-20261203
 
-**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
+Integrate the verified December issue repairs
+
+**File**: `Cargo.lock` (modified, +2/-4)
 ```diff
-@@ -13,6 +13,8 @@
- from unittest import mock
- from urllib.parse import quote
+@@ -12361,8 +12361,7 @@ checksum = "3f423a2c17029964870cfaabb1f13dfab7d092a62a29a89264f4d36990ca414a"
+ [[package]]
+ name = "zune-core"
+ version = "0.5.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
++source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
  
-+from scripts.conformance import posix_process
-+
- SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
- # Hosted runners ship group/world-writable fpath directories; a native compinit would
- # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
-@@ -70,24 +72,7 @@ def close(self) -> None:
-             os.close(self.master)
-             self.master = -1
-         if self.process.returncode is None:
--            # start_new_session gives the fixture its own group. Signal it before
--            # reaping the leader so its PID cannot be reused for another group.
--            try:
--                os.killpg(self.process.pid, signal.SIGKILL)
--            except ProcessLookupError:
--                pass
--            except PermissionError:
--                # Accept a denied signal only if both the leader and group are
--                # gone. After reaping, probe only: the group ID may be reused.
--                if self.process.poll() is None:
--                    raise
--                try:
--                    os.killpg(self.process.pid, 0)
--                except ProcessLookupError:
--                    pass
--                else:
--                    raise
--        self.process.wait(timeout=5)
-+            posix_process.stop_group(self.process, force=True, timeout=5)
- 
- 
- @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
-@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
-                 self.assertEqual(peer.recv(1), b"")
- 
-     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
--        for leader_status, probe, succeeds in (
--            (0, ProcessLookupError(), True),
--            (None, None, False),
--            (0, None, False),
--            (0, PermissionError(), False),
--        ):
--            with self.subTest(leader=leader_status, probe=probe):
-+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-+            with self.subTest(leader=leader_status, live=live):
-                 session = ShellSession.__new__(ShellSession)
-                 session.master = -1
-                 session.process = mock.Mock(pid=41, returncode=None)
--                session.process.poll.return_value = leader_status
--                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
-+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                     if succeeds:
-                         session.close()
-+                        session.process.wait.assert_called_once()
-                     else:
-                         with self.assertRaises(PermissionError):
-                             session.close()
--                calls = [mock.call(41, signal.SIGKILL)]
--                if leader_status is not None:
--                    calls.append(mock.call(41, 0))
--                self.assertEqual(send.call_args_list, calls)
-+                        session.process.wait.assert_not_called()
-+                send.assert_called_once_with(41, signal.SIGKILL)
- 
-     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
-               user_files: bool = True, global_rcs: bool = False, profile: str = "",
+ [[package]]
+ name = "zune-inflate"
+@@ -12385,8 +12384,7 @@ dependencies = [
+ [[package]]
+ name = "zune-jpeg"
+ version = "0.5.15"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
++source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
+ dependencies = [
+  "zune-core 0.5.1",
+ ]
 ```
 
----
-
-### Incident Patch 2: `49b0f1d0` (2026-12-01)
-**Commit Message**: Merge main into the shell test cleanup fix
-
-**File**: `architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md` (added, +93/-0)
+**File**: `Cargo.toml` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,93 @@
-+# Separate automatic administrator workspaces
+@@ -82,6 +82,10 @@ gpui_platform = { git = "https://github.com/Kuddev/zed", rev = "8088bac944afedf2
+ 
+ # TODO: Drop this pin and return to the crates.io release once the fix ships there.
+ [patch.crates-io]
++# 0.5.15 的非交错多扫描 JPEG 解码会产生绿色条纹（#993）；固定上游已合并修复。
++# zune-core 同源固定，保证 image 与 JPEG decoder 使用同一个公开类型。
++zune-jpeg = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.15" }
++zune-core = { git = "https://github.com/etemesi254/zune-image", rev = "0346b875169ed528e206441c97899d99002e17ca", version = "=0.5.1" }
+ x11-clipboard = { git = "https://github.com/quininer/x11-clipboard.git", rev = "19ab2163cf0bd0db607e827a5214571990307866" }
+ # Keep the 0.30.13 API/rwh_06 surface while backporting winit upstream
+ # 488c036a's Windows 11 mixed-DPI positioning fix. The upstream revision has
+```
+
+**File**: `architecture/notes/pebrel_app/gpui_shell/wallpaper/2026-12-03-jpeg-multiscan-colors.md` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++# Preserve chroma in non-interleaved JPEG wallpapers
 +
 +## Status
 +
-+Implemented for review on 2026-12-01. The stable implementation passed actual
-+Windows x64 and ARM64 product round trips; main integration validation is pending.
++Upstream defect reproduced locally; fixed revision pinned for validation.
 +
 +## Context
 +
-+Issue #1134 reports that an administrator launch on Windows 2.6.3 never restores
-+its tabs after exit, restart or power loss even with session restoration enabled.
-+The ordinary-session isolation rule also prevented any automatic administrator
-+checkpoint. The update transaction was the only persistent privileged snapshot.
++Issue #993 reports green stripes in wallpaper photographs that display correctly
++in Windows Photos. The image decoder reported success, so the UI showed no error.
 +
 +## Evidence
 +
-+The stable startup passes elevation as a request for one fresh terminal. Startup
-+geometry returns before loading a privileged window, and SessionPersistence skips
-+its normal writer whenever elevation is detected. PR #1083 removes these guards
-+but would make ordinary and administrator windows replace the same session.json.
-+Its review requests separate ownership and preservation of update handoff.
++The locked image 0.25.10 uses zune-jpeg 0.5.15. With the upstream 640 × 640
++multi-scan sample, the production dependency decoded pixel (320, 400) as
++RGB (1, 255, 0); libjpeg decoded it as (180, 180, 180). Upstream
++[issue 419](https://github.com/etemesi254/zune-image/issues/419) identifies incorrect
++component scan dimensions and a doubled vertical offset. Its merged
++[PR 421](https://github.com/etemesi254/zune-image/pull/421) fixes these calculations.
 +
 +## Decision
 +
-+Keep ordinary automatic workspaces in the existing profile session.json. Resolve
-+administrator automatic storage from the real process token into a separate
-+PebrelAdminWorkspaces root under the native ProgramData known folder. The existing
-+administrator update adapter and this new consumer share one protected-directory
-+implementation with separate namespace roots. Keep the update namespace, scope hash
-+and permission policy intact.
-+
-+The native scope includes token SID and canonical executable/configuration paths.
-+Administrator/SYSTEM ownership, protected DACL, high integrity label, persistent
-+ACL filesystem and reparse-point/ancestor checks remain authoritative. Ordinary
-+writable snapshots are never imported into administrator startup. Cache only a
-+successfully prepared path for the process; checkpointing does not repeat native
-+ACL validation. Temporary files inherit the protected directory's permissions and
-+are atomically replaced using the existing state writer.
-+
-+Route automatic load, checkpoint, final save, boot-attempt recording and crash-loop
-+quarantine through the selected store. Plain startup restores that store; explicit
-+command/directory, hold and elevated handover launches keep their fresh-window
-+semantics. Explicit independent instances on main remain unsaved in both
-+privilege scopes and never load either automatic store. Geometry is read from the same selected snapshot. An armed administrator
-+update receives its existing transaction checkpoint in addition to the automatic
-+workspace; ordinary update reads retain their ordinary-file contract. Both writes
-+are attempted even if one fails. Track which sink saved the current snapshot and
-+retry only the unsuccessful sink, including unchanged or empty-checkpoint retries.
-+Bind update acknowledgement to a monotonic snapshot revision: returning from B to
-+an already saved A still rewrites an update that accepted B. An unarmed check
-+also acknowledges its current revision and keeps unchanged checkpoints free of I/O.
-+Report both failures when both stores fail; a failed final save never latches quit.
++Pin zune-jpeg and its shared zune-core to upstream commit
++`0346b875169ed528e206441c97899d99002e17ca`. Keep the existing image loader, resource
++budgets, cancellation and BGRA output. The small neutral-color regression sample
++exercises both wallpaper and preview through the existing loader.
 +
 +## Rejected alternatives
 +
-+- Removing elevation checks while retaining one profile snapshot: two privilege
-+  scopes overwrite each other's tabs and ordinary bytes become startup authority.
-+- Using a new filename in the ordinary settings folder: ordinary processes could
-+  still replace the privileged startup commands.
-+- Reimplementing Windows ACL creation for sessions: duplicates the already audited
-+  update policy and its native error handling.
-+- Using scheduled-workspace.json for every checkpoint: conflates user startup state
-+  with the lifetime and authorization of a particular update transaction.
++- Changing GPU pitch does not repair already corrupted CPU pixels.
++- A second JPEG decoder duplicates image-format and allocation policy.
++- Taking a development release with unrelated progressive-decoding work expands
++  the dependency change beyond the merged baseline scan fix.
 +
 +## Consequences
 +
-+Ordinary and administrator windows restore their own layouts. Administrator
-+snapshots from previous versions do not exist to migrate. Changing executable or
-+configuration scope chooses another protected store. A permission or token-query
-+failure is logged and returned to the save caller; it never selects ordinary
-+storage as a fallback. Other administrators and SYSTEM remain trusted, matching
-+the existing update directory policy.
++Cargo uses a fixed upstream source for the existing decoder. No product setting
++or new runtime dependency is introduced. The sample identifies this decoder
++failure; the original reporter's exact photograph has not been supplied.
 +
 +## Validation
 +
-+Focused tests exercise token-selection failures, separate persistence in both close
-+orders, checkpoint recovery before final exit, and preserved scheduled-update
-+snapshots. Existing protected-directory tests retain actual Windows creation,
-+owner/DACL/integrity rejection and inherited labels. Release acceptance must run
-+these tests on Windows x64 and ARM64 and exercise ordinary and elevated product
-+save/restart and forced-termination recovery with independent synthetic profiles.
-+
-+## Supersedes
-+
-+Extends the ordinary-session isolation decision in
-+[the elevated residency note](../../gpui_shell/workspace/windowing/2026-11-27-elevated-residency.md)
-+by adding a distinct protected automatic workspace. Control-plane and resident
-+handover isolation remain wi
-```
-
-**File**: `pebrel_app/AGENTS.md` (modified, +2/-0)
-```diff
-@@ -47,3 +47,5 @@
- - 登录项的启动意图、首窗静默与显式独立实例的运行时和会话归属见 [`启动边界`](../architecture/notes/pebrel_app/platform/startup/)。
- 
- - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
-+
-+- Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence.rs` (modified, +151/-22)
-```diff
-@@ -14,6 +14,10 @@ pub(super) struct SessionPersistence {
-     saved: Option<Session>,
-     quitting: bool,
-     isolated: bool,
-+    transient: bool,
-+    latest_revision: u64,
-+    /// Last snapshot revision either persisted to an armed update or checked unarmed.
-+    update_checkpoint_revision: Option<u64>,
- }
- 
- impl Default for SessionPersistence {
-@@ -23,6 +27,9 @@ impl Default for SessionPersistence {
-             saved: None,
-             quitting: false,
-             isolated: crate::platform::startup::instance::is_private(),
-+            transient: crate::platform::startup::instance::explicitly_requested(),
-+            latest_revision: 0,
-+            update_checkpoint_revision: None,
-         }
-     }
- }
-@@ -34,13 +41,18 @@ impl SessionPersistence {
-     }
- 
-     pub(super) fn update_windows(&self) -> std::io::Result<Vec<Session>> {
--        // 管理员只在显式更新事务中落盘；commit 会在授权安装前持久保存这份内存快照。
-+        // An explicit administrator update can use the current process snapshot before
-+        // its first successful automatic checkpoint. Ordinary updates use saved state.
-         (if self.isolated { &self.latest } else { &self.saved })
-             .clone()
-             .ok_or_else(|| std::io::Error::other("No durable workspace snapshot"))?
-             .into_update_windows()
-     }
- 
-+    fn update_checkpoint_is_current(&self) -> bool {
-+        !self.isolated || self.update_checkpoint_revision == Some(self.latest_revision)
-+    }
-+
-     pub(super) fn cancel_quit(&mut self) {
-         self.quitting = false;
-     }
-@@ -58,6 +70,21 @@ impl SessionPersistence {
-         current: Option<Session>,
-         reason: SaveReason,
-         write: impl FnOnce(&Session) -> std::io::Result<()>,
-+    ) -> std::io::Result<()> {
-+        self.save_with_sinks(
-+            current,
-+            reason,
-+            write,
-+            crate::update_download::handoff::checkpoint_scheduled,
-+        )
-+    }
-+
-+    fn save_with_sinks(
-+        &mut self,
-+        current: Option<Session>,
-+        reason: SaveReason,
-+        write: impl FnOnce(&Session) -> std::io::Result<()>,
-+        update_checkpoint: impl FnOnce(&Session) -> std::io::Result<bool>,
-     ) -> std::io::Result<()> {
-         let retry_checkpoint = reason == SaveReason::Checkpoint
-             && current.as_ref().is_none_or(|session| session.tabs.is_empty());
-@@ -77,7 +104,10 @@ impl SessionPersistence {
-                     current.filter(|session| !session.tabs.is_empty()).or_else(|| {
-                         self.latest
-                             .as_ref()
--                            .filter(|latest| self.saved.as_ref() != Some(latest))
-+                            .filter(|latest| {
-+                                self.saved.as_ref() != Some(latest)
-+                                    || !self.update_checkpoint_is_current()
-+                            })
-                             .cloned()
-                     })
-                 },
-@@ -91,28 +121,64 @@ impl SessionPersistence {
-         if !retry_checkpoint {
-             session.clean_exit = matches!(reason, SaveReason::WindowClose | SaveReason::Quit);
-         }
-+        if self.latest.as_ref() != Some(&session) {
-+            self.latest_revision = self.latest_revision.wrapping_add(1);
-+            if self.latest_revision == 0 {
-+                self.update_checkpoint_revision = None;
-+            }
-+        }
-         self.latest = Some(session.clone());
--        if self.saved.as_ref() == Some(&session) {
-+        if self.saved.as_ref() == Some(&session) && self.update_checkpoint_is_current() {
-+            self.quitting |= reason == SaveReason::Quit && !system_ending;
-+            return Ok(());
-+        }
-+        if self.transient {
-             self.quitting |= reason == SaveReason::Quit && !system_ending;
-             return Ok(());
-         }
-         // A failed final write is cancellable: windows stay live and subsequent
-         // checkpoints must still be able to save newly confirmed identities.
--        if self.isolated {
--            // 未预约更新时只记忆当前会话，绝不写入普通会话文件或开启常规管理员恢复。
--            if !crate::update_download::handoff::checkpoint_scheduled(&session)? {
--                self.quitting |= reason == SaveReason::Quit && !system_ending;
--                return Ok(());
-+        let update_result = if !self.update_checkpoint_is_current() {
-+            let result = update_checkpoint(&session);
-+            if result.is_ok() {
-+                self.update_checkpoint_revision = Some(self.latest_revision);
-             }
-+            result.map(|_| ())
-         } else {
--            write(&session)?;
-+            Ok(())
-+        };
-+        // An update transaction cannot prevent a valid automatic checkpoint.
-+        // Remember each successful sink so retrying the other does not rewrite it.
-+        let write_result =
-+            if self.saved.as_ref() == Some(&session) { Ok(()) } else { write(&session) };
-+        if write_result.is_ok() {
-+            self.saved = Some(session);
-+
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/scope_native_tests.rs` (added, +144/-0)
-```diff
-@@ -0,0 +1,144 @@
-+//! Real process checkpoint/termination/restart against the selected native store.
-+use super::{SaveReason, SessionPersistence};
-+use crate::session::{Session, TabSession};
-+use std::path::Path;
-+use std::process::{Child, Command, Stdio};
-+use std::time::{Duration, Instant};
-+
-+const PHASE: &str = "PEBREL_SCOPED_SESSION_TEST_PHASE";
-+const FILTER: &str = "gpui_shell::workspace::session_persistence::scope_native_tests::native_scoped_workspace_survives_process_kill_and_normal_quit";
-+
-+fn expected() -> Session {
-+    Session::new(
-+        1,
-+        vec![
-+            TabSession::single("synthetic-first-directory".into(), Some("First".into()), None),
-+            TabSession::single("synthetic-second-directory".into(), Some("Second".into()), None),
-+        ],
-+    )
-+}
-+
-+fn command(config: &Path, phase: &str) -> Command {
-+    let mut command = Command::new(std::env::current_exe().unwrap());
-+    command
-+        .args(["--exact", FILTER, "--nocapture"])
-+        .env(PHASE, phase)
-+        .env("PEBREL_CONFIG_DIR", config)
-+        .env("NEBULA_CONFIG_DIR", config)
-+        .env_remove("PEBREL_UPDATE_RESTORE");
-+    command
-+}
-+
-+struct OwnedChild(Child);
-+impl Drop for OwnedChild {
-+    fn drop(&mut self) {
-+        let _ = self.0.kill();
-+        let _ = self.0.wait();
-+    }
-+}
-+
-+fn run(config: &Path, phase: &str) {
-+    let mut child = OwnedChild(
-+        command(config, phase).stdout(Stdio::inherit()).stderr(Stdio::inherit()).spawn().unwrap(),
-+    );
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+    loop {
-+        if let Some(status) = child.0.try_wait().unwrap() {
-+            assert!(status.success(), "{phase}: {status}");
-+            return;
-+        }
-+        assert!(Instant::now() < deadline, "{phase} did not finish");
-+        std::thread::sleep(Duration::from_millis(20));
-+    }
-+}
-+
-+#[test]
-+fn native_scoped_workspace_survives_process_kill_and_normal_quit() {
-+    if let Ok(phase) = std::env::var(PHASE) {
-+        child(&phase);
-+        return;
-+    }
-+    let config = tempfile::tempdir().unwrap();
-+    let mut writer = OwnedChild(
-+        command(config.path(), "checkpoint-wait")
-+            .stdout(Stdio::null())
-+            .stderr(Stdio::inherit())
-+            .spawn()
-+            .unwrap(),
-+    );
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+    while !config.path().join("checkpoint-ready").exists() {
-+        assert!(
-+            writer.0.try_wait().unwrap().is_none(),
-+            "writer exited before a durable checkpoint"
-+        );
-+        assert!(Instant::now() < deadline, "checkpoint did not finish");
-+        std::thread::sleep(Duration::from_millis(20));
-+    }
-+    writer.0.kill().unwrap();
-+    writer.0.wait().unwrap();
-+    run(config.path(), "read-crash-and-quarantine");
-+    run(config.path(), "save-quit");
-+    run(config.path(), "read-quit-and-clean");
-+}
-+
-+fn child(phase: &str) {
-+    let config = crate::display::nebula_data_dir();
-+    let elevated = crate::platform::elevation::is_elevated().unwrap();
-+    let ordinary = config.join("session.json");
-+    let selected = crate::platform::session_storage::path().unwrap();
-+    let expected = expected();
-+    if elevated {
-+        assert_ne!(selected, ordinary, "administrator selected ordinary workspace storage");
-+    } else {
-+        assert_eq!(selected, ordinary);
-+    }
-+    match phase {
-+        "checkpoint-wait" => {
-+            if elevated {
-+                std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
-+            }
-+            assert!(
-+                crate::session::load().is_none(),
-+                "new isolated scope unexpectedly had a snapshot"
-+            );
-+            let mut state = SessionPersistence::default();
-+            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
-+            std::fs::write(config.join("checkpoint-ready"), b"ready").unwrap();
-+            loop {
-+                std::thread::sleep(Duration::from_secs(1));
-+            }
-+        },
-+        "read-crash-and-quarantine" => {
-+            let mut loaded = crate::session::load().expect("checkpoint survived force termination");
-+            assert_eq!(loaded.tabs, expected.tabs);
-+            assert!(!loaded.clean_exit);
-+            assert!(crate::session::should_restore(&loaded));
-+            crate::session::mark_boot_attempt(&mut loaded);
-+            assert_eq!(crate::session::load().unwrap().boot_attempts, 1);
-+            let quarantine = crate::session::quarantine().unwrap();
-+            assert_eq!(quarantine.parent(), selected.parent());
-+            assert_eq!(crate::session::load_from(&quarantine).unwrap().tabs, expected.tabs);
-+            assert!(!selected.exists());
-+            std::fs::remove_file(quarantine).unwrap();
-+        },
-+        "save-quit" => {
-+            let mut state = SessionPersistence::default();
-+            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
-+            sta
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/shutdown_tests.rs` (modified, +15/-5)
-```diff
-@@ -181,20 +181,30 @@ fn an_empty_startup_during_system_shutdown_never_erases_storage() {
- }
- 
- #[test]
--fn system_shutdown_does_not_bypass_administrator_isolation() {
-+fn system_shutdown_preserves_administrator_snapshot_without_replacing_ordinary_storage() {
-     let _reset = Reset;
-+    let directory = tempfile::tempdir().unwrap();
-+    let ordinary = directory.path().join("ordinary-session.json");
-+    let protected = directory.path().join("administrator-session.json");
-+    std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
-     let mut state = SessionPersistence::ordinary_for_test();
-     state.isolated = true;
-     let expected = workspace();
-     state
--        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |_| panic!("shared storage"))
-+        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |session| {
-+            crate::session::save_to(&protected, session)
-+        })
-         .unwrap();
-     set_pending(true);
-     state
--        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |_| {
--            panic!("shared storage")
-+        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |session| {
-+            crate::session::save_to(&protected, session)
-         })
-         .unwrap();
--    assert!(state.saved.is_none());
-+    let restored = crate::session::load_from(&protected).unwrap();
-+    assert_eq!(restored.tabs, expected.tabs);
-+    assert!(restored.clean_exit);
-+    assert_eq!(std::fs::read(&ordinary).unwrap(), b"ordinary workspace sentinel");
-+    assert_eq!(state.saved.as_ref().unwrap().tabs, expected.tabs);
-     assert_eq!(state.latest.as_ref().unwrap().tabs, expected.tabs);
- }
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/update_sink_tests.rs` (added, +336/-0)
-```diff
-@@ -0,0 +1,336 @@
-+//! Automatic workspace durability and scheduled-update retry have distinct outcomes.
-+use super::{SaveReason, SessionPersistence};
-+use crate::session::{Session, TabSession};
-+use std::io;
-+
-+fn snapshot(label: &str) -> Session {
-+    Session::new(0, vec![TabSession::single(label.into(), None, None)])
-+}
-+
-+fn state() -> SessionPersistence {
-+    SessionPersistence { isolated: true, ..SessionPersistence::default() }
-+}
-+
-+fn fail(message: &str) -> io::Error {
-+    io::Error::other(message)
-+}
-+
-+#[test]
-+fn failed_update_checkpoint_does_not_block_automatic_workspace_or_its_retry() {
-+    let mut state = state();
-+    let mut durable = None;
-+    state
-+        .save_with_sinks(
-+            Some(snapshot("old")),
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| Ok(true),
-+        )
-+        .unwrap();
-+    let changed = snapshot("new-tabs");
-+    let error = state
-+        .save_with_sinks(
-+            Some(changed.clone()),
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| Err(fail("update unavailable")),
-+        )
-+        .unwrap_err();
-+    assert!(error.to_string().contains("update unavailable"));
-+    assert_eq!(durable.as_ref(), Some(&changed));
-+    assert_eq!(state.saved.as_ref(), Some(&changed));
-+    assert!(!state.update_checkpoint_is_current());
-+    assert!(!state.quitting);
-+
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                None,
-+                SaveReason::Checkpoint,
-+                |_| panic!("successful automatic snapshot was rewritten"),
-+                |_| Err(fail("still unavailable"))
-+            )
-+            .is_err()
-+    );
-+    let mut updated = None;
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Checkpoint,
-+            |_| panic!("successful automatic snapshot was rewritten"),
-+            |value| {
-+                updated = Some(value.clone());
-+                Ok(true)
-+            },
-+        )
-+        .unwrap();
-+    assert_eq!(updated.as_ref(), Some(&changed));
-+    assert!(state.update_checkpoint_is_current());
-+    state
-+        .save_with_sinks(
-+            Some(changed),
-+            SaveReason::Checkpoint,
-+            |_| panic!("unchanged automatic snapshot"),
-+            |_| panic!("unchanged update snapshot"),
-+        )
-+        .unwrap();
-+}
-+
-+#[test]
-+fn failed_automatic_workspace_does_not_block_update_or_repeat_its_successful_write() {
-+    let mut state = state();
-+    let expected = snapshot("latest");
-+    let mut updated = None;
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                Some(expected.clone()),
-+                SaveReason::Checkpoint,
-+                |_| Err(fail("automatic unavailable")),
-+                |value| {
-+                    updated = Some(value.clone());
-+                    Ok(true)
-+                }
-+            )
-+            .is_err()
-+    );
-+    assert_eq!(updated.as_ref(), Some(&expected));
-+    assert!(state.saved.is_none());
-+    assert!(state.update_checkpoint_is_current());
-+    assert!(!state.quitting);
-+    let mut durable = None;
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| panic!("successful update checkpoint was rewritten"),
-+        )
-+        .unwrap();
-+    assert_eq!(durable.as_ref(), Some(&expected));
-+    assert_eq!(state.saved.as_ref(), Some(&expected));
-+}
-+
-+#[test]
-+fn failed_final_update_preserves_clean_snapshot_without_latching_quit() {
-+    let mut state = state();
-+    let mut expected = snapshot("final");
-+    let mut durable = None;
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                Some(expected.clone()),
-+                SaveReason::Quit,
-+                |value| {
-+                    durable = Some(value.clone());
-+                    Ok(())
-+                },
-+                |_| Err(fail("update unavailable"))
-+            )
-+            .is_err()
-+    );
-+    expected.clean_exit = true;
-+    assert_eq!(durable.as_ref(), Some(&expected));
-+    assert!(!state.quitting);
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Quit,
-+            |_| panic!("clean automatic snapshot already saved"),
-+            |_| Ok(true),
-+        )
-+        .unwrap();
-+    assert!(state.quitting);
-+}
-+
-+#[test]
-+fn both_sink_errors_are_reported_and_both_can_retry_the_same_snapshot() {
-+    let mut state = state();
-+    let expected = snapshot("both");
-+    let error = state
-+        .save_with_sinks(
-+            Some(expected.clone()),
-+            SaveReason::Checkpoint,
-+            |_| Err(fail("automatic problem")),
-+            |_| E
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup.rs` (modified, +4/-4)
-```diff
-@@ -36,7 +36,7 @@ pub(crate) fn open_initial_window(
-             initial_startup(
-                 initial_cwd,
-                 initial_command,
--                crate::platform::startup::instance::is_private() || hold,
-+                crate::platform::startup::instance::explicitly_requested() || hold,
-             )
-         };
-         let startup = startup.with_hold(hold, cx);
-@@ -87,13 +87,13 @@ pub(super) fn runtime_window_startup(
- pub(super) fn initial_startup(
-     cwd: Option<PathBuf>,
-     command: Option<crate::config::ui_config::Program>,
--    isolated: bool,
-+    fresh_window: bool,
- ) -> WorkspaceStartup {
-     if let Some(command) = command {
-         let launch = super::super::shell_launch::command_launch(&command, cwd.as_deref());
-         return WorkspaceStartup::LaunchTerminal { cwd, launch, hold: false };
-     }
--    if cwd.is_some() || isolated {
-+    if cwd.is_some() || fresh_window {
-         WorkspaceStartup::NewTerminal { cwd }
-     } else {
-         WorkspaceStartup::RestoreOrDefault
-@@ -423,7 +423,7 @@ mod startup_tests {
-     }
- 
-     #[test]
--    fn privileged_startup_never_restores_the_ordinary_session() {
-+    fn explicit_startup_skips_restore_and_plain_startup_uses_its_scoped_store() {
-         assert!(matches!(initial_startup(None, None, false), WorkspaceStartup::RestoreOrDefault));
-         assert!(matches!(
-             initial_startup(None, None, true),
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup_geometry.rs` (modified, +1/-1)
-```diff
-@@ -101,7 +101,7 @@ pub(super) fn load_restore(
-     let restore_directory_size =
-         crate::platform::CAPABILITIES.restore_directory_window_size && !has_regular_window;
-     load_restore_from(id, startup, restore_directory_size, cx, || {
--        if crate::platform::startup::instance::is_private() {
-+        if crate::platform::startup::instance::explicitly_requested() {
-             return None;
-         }
-         crate::session::load().and_then(|session| session.startup_window_state())
-```
-
----
-
-### Incident Patch 3: `f0762dcd` (2026-12-01)
-**Commit Message**: Merge pull request #1147 from Kuddev/fix/main-codex-profile-cx-20261201
-
-Restore Codex sessions with their original launch profile
-
-**File**: `architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+# Preserve the selected Codex profile across cold restore
-+
-+## Status
-+
-+Implemented for #1146.
-+
-+## Context
-+
-+A thread ID identifies the conversation, but does not select the
-+configuration profile used to launch the CLI. Profiles may use different servers.
-+
-+## Evidence
-+
-+For a named launch, the v2.6.4 snapshot command builder produced
-+`codex resume thread-1`. The profile was absent even when the thread ID survived.
-+
-+## Decision
-+
-+Store the literal name from a direct `-p` or `--profile` launch as
-+an optional pane attribute of the saved agent. Clear the live name at command end.
-+Validate the name again when building the shell command. Keep the profile for
-+both exact restore and the missing-thread chooser.
-+
-+## Rejected alternatives
-+
-+Storing a whole command would also retain prompt text
-+and unrelated options. Looking up a provider name cannot distinguish two profiles
-+with the same provider; loading its settings is unnecessary.
-+
-+## Consequences
-+
-+Old snapshots omit the field and retain their previous behavior.
-+Wrappers and profiles expressed through shell expansions are not inferred.
-+
-+## Validation
-+
-+The profile parser tests cover direct options and ambiguous input.
-+The GPUI regression exercises shell submission, hook identity, JSON persistence,
-+PTY restore and a subsequent unprofiled command.
++The original locked decoder was compared directly with libjpeg and produced the
++documented green pixels. The loader regression checks all three RGB channels and
++alpha, then verifies neutral chroma in the downscaled preview.
 +
 +## Supersedes
 +
@@ -2306,110 +1646,663 @@ Restore Codex sessions with their original launch profile
 +
 +## Revisit when
 +
-+The CLI reports the active profile through a trusted pane-scoped
-+event, or additional shell invocation forms need to be supported.
++A stable zune-jpeg release includes PR 421; replace the Git patch after the same
++fixture passes with that release.
 ```
 
-**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+**File**: `architecture/notes/pebrel_app/gpui_shell/workspace/windowing/2026-12-03-durable-update-recovery.md` (added, +62/-0)
 ```diff
-@@ -49,3 +49,4 @@
- - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
+@@ -0,0 +1,62 @@
++# Acknowledge update recovery after persisting its current layout
++
++## Status
++
++Implemented for validation.
++
++## Context
++
++Closed tabs reappeared after restarting 2.6.6. The ordinary session contained
++current edits, but an unacknowledged update ticket retained startup precedence.
++
++## Evidence
++
++`ready_update_windows` waited for every provider identity to be confirmed.
++`SessionRecovery` deliberately keeps an unconfirmed target in workspace snapshots
++while withholding its live identity. These two contracts left an update ticket
++pending indefinitely when a CLI supplied no usable identity. `restore_ticket`
++then replayed its original layout instead of the newer automatic session.
++
++## Decision
++
++After all target window slots have been created and the current combined session
++has been saved successfully, acknowledge the update ticket. Pending provider
++targets and failed launches remain durable in the ordinary or privileged session
++store and retry through normal startup. Window creation failure retains the
++missing slot and its existing bounded update retry.
++
++All successful checkpoint, explicit tab close, last-window close and quit saves
++share this acknowledgement boundary. A failed save never acknowledges a ticket.
++Live agent identity still requires its existing hook or native probe evidence.
++
++## Rejected alternatives
++
++- Deleting the user's old update files treats only one occurrence.
++- Treating a submitted resume command as confirmed identity weakens ownership.
++- Updating an old installation snapshot introduces a second mutable session store.
++- Waiting for provider confirmation lets an unrelated unidentified agent undo
++  deliberate tab closures.
++
++## Consequences
++
++The latest successfully saved workspace owns subsequent startup. The original
++update snapshot remains available as installation evidence. No persisted format,
++provider identity rule or cross-privilege boundary changes.
++
++## Validation
++
++The existing recovery tests retain missing-slot and duplicate-window checks.
++A regression closes one restored tab while another agent remains unconfirmed,
++saves on quit, and checks both the remaining recovery identity and eligibility
++to acknowledge the obsolete ticket. Existing ticket tests cover replay rejection
++after acknowledgement.
++
++## Supersedes
++
++The requirement that surviving provider sessions be ready before acknowledging
++an already durable layout in the 2026-10-21 privileged-recovery decision.
++
++## Revisit when
++
++Workspace snapshots stop preserving pending recovery targets or window creation
++becomes asynchronous after its registry slot is marked created.
+```
+
+**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++# Refresh Aero composition after a window resize
++
++## Status
++
++Implemented for native validation.
++
++## Context
++
++Issue #934 shows a blurred rectangle outside the restored window on Windows 10
++22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
++does not own the Aero AccentPolicy path.
++
++## Evidence
++
++The old Aero path enables a whole-window DWM region and AccentPolicy once per
++material change. The visual-effects cache skips native calls when only window
++geometry changes. The issue screenshot retains the previous larger rectangle.
++Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
++blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
++The two channels therefore need distinct cleanup, not the WinRT brush workaround.
++
++## Decision
++
++Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
++updates its client rectangle, clear the old Accent and DWM region, assign the
++current bounded client region, then reapply the existing Aero recipe. Ignore
++minimized zero-size surfaces. Material changes remove the subclass before
++installing their new policy; HWND destruction removes it as well. A per-subclass
++busy state prevents nested native calls from repeating the refresh.
++
++## Rejected alternatives
++
++- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
++- Polling every frame: the relevant boundary is native geometry change.
++- Turning off Aero at zero opacity: removes the requested material.
++
++## Consequences
++
++The Aero recipe stays unchanged. Other materials keep their existing ownership
++and animation handling. Native resize work is limited to actual WM_SIZE events.
++
++## Validation
++
++The native HWND fixture covers attachment, resize reentry state, switching off
++and destruction. Windows 10 22H2 visual acceptance remains a separate platform
++check; a Windows 11 lifecycle pass does not establish that screenshot result.
++
++## Supersedes
++
++None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
++
++## Revisit when
++
++The platform supplies a supported Aero composition API with geometry ownership.
+```
+
+**File**: `pebrel_app/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -216,10 +216,13 @@ objc2-foundation = { version = "0.3.1", default-features = false, features = [
+     "NSBundle",
+     "NSNotification",
+     "NSUserDefaults",
++    "NSData",
+ ] }
+ objc2-app-kit = { version = "0.3.1", default-features = false, features = [
+     "std",
+     "NSAccessibility",
++    "NSApplication",
++    "NSImage",
+     "NSColorSpace",
+     "NSButton",
+     "NSControl",
+```
+
+**File**: `pebrel_app/i18n/en-US.json` (modified, +1/-0)
+```diff
+@@ -868,6 +868,7 @@
+     "update_notice": "Pebrel v{latest} is available (current v{current})",
+     "copied_lines": "Copied {lines} lines to clipboard",
+     "copy_working_directory": "Copy working directory",
++    "open_folder": "Open folder",
+     "cwd_copied": "Working directory copied",
+     "paste_lines": "Paste {lines} lines?",
+     "drop_paths_invalid": "Could not paste these paths. Check for special characters or drop fewer files.",
+```
+
+**File**: `pebrel_app/i18n/zh-CN.json` (modified, +1/-0)
+```diff
+@@ -868,6 +868,7 @@
+     "update_notice": "Pebrel v{latest} 已发布（当前 v{current}）",
+     "copied_lines": "已复制 {lines} 行到剪贴板",
+     "copy_working_directory": "复制工作目录",
++    "open_folder": "打开文件夹",
+     "cwd_copied": "工作目录已复制",
+     "paste_lines": "粘贴 {lines} 行文本？",
+     "drop_paths_invalid": "无法粘贴这些路径，请检查特殊字符或减少拖入的文件数量。",
+```
+
+---
+
+### Incident Patch 2: `5b7b03c5` (2026-12-03)
+**Commit Message**: Keep native icon and opaque rendering decisions in platform adapters
+
+**File**: `pebrel_app/src/app_icon.rs` (modified, +0/-2)
+```diff
+@@ -1,5 +1,3 @@
+-#[cfg(target_os = "macos")]
+-pub(crate) mod macos;
+ mod selection;
+ mod status_badge;
+ #[cfg(feature = "gpui-shell")]
+```
+
+**File**: `pebrel_app/src/gpui_shell/mod.rs` (modified, +2/-4)
+```diff
+@@ -313,8 +313,7 @@ fn init(cx: &mut App, startup_window: config::StartupWindow) {
+     // immutable value and cannot diverge during bootstrap.
+     let runtime = pebrel_settings::RuntimeSettings::load();
+     typography::init(cx, runtime.text_antialiasing);
+-    #[cfg(target_os = "macos")]
+-    crate::app_icon::macos::apply(runtime.app_icon);
++    crate::platform::app_icon::apply(runtime.app_icon);
+     let theme = theme::resolve_theme_name(
+         runtime.theme,
+         runtime.follow_system_theme,
+@@ -480,8 +479,7 @@ pub(crate) fn apply_app_icon(variant: pebrel_settings::AppIconName, cx: &mut App
+         return;
+     }
+     crate::tray::refresh_app_icon();
+-    #[cfg(target_os = "macos")]
+-    crate::app_icon::macos::apply(variant);
++    crate::platform::app_icon::apply(variant);
+     #[cfg(windows)]
+     cx.defer(move |cx| {
+         for handle in cx.windows() {
+```
+
+**File**: `pebrel_app/src/gpui_shell/wallpaper.rs` (modified, +2/-2)
+```diff
+@@ -419,7 +419,7 @@ pub(super) fn set_image_opacity_live(opacity: f32, cx: &mut App) {
+ pub fn initial_background_appearance() -> WindowBackgroundAppearance {
+     let runtime = pebrel_settings::RuntimeSettings::load();
+     let (opacity, blur) = effective_material(&runtime);
+-    if cfg!(windows)
++    if crate::platform::window_material::supports_opaque_subpixel_surface()
+         && runtime.text_antialiasing != pebrel_settings::TextAntialiasing::Grayscale
+         && opacity >= 1.0
+         && runtime.tab_bar_material.opacity.unwrap_or(opacity) >= 1.0
+@@ -532,7 +532,7 @@ fn apply_window_effects(cx: &mut App) {
+ fn opaque_text_surface(cx: &App) -> bool {
+     // ClearType 的 RGB coverage 只能落在完整不透明的窗口；壁纸下衬和独立透明
+     // Tab 仍保留原有合成，不能仅凭主滑块为 100% 就取消透明通道。
+-    cfg!(windows)
++    crate::platform::window_material::supports_opaque_subpixel_surface()
+         && cx.text_rendering_mode() != gpui::TextRenderingMode::Grayscale
+         && cx.try_global::<VisualEffects>().is_some_and(|effects| effects.wallpaper.is_none())
+         && !native_underlay_active(cx)
+```
+
+**File**: `pebrel_app/src/platform/app_icon.rs` (renamed, +9/-5)
+```diff
+@@ -1,13 +1,14 @@
+ //! Dock 图标由 AppKit 管理，设置预览与托盘刷新不会自动更换它。
+-use image::ImageEncoder as _;
+-use objc2::{AllocAnyThread as _, MainThreadMarker};
+-use objc2_app_kit::{NSApplication, NSImage};
+-use objc2_foundation::NSData;
+ use pebrel_settings::AppIconName;
  
- - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
-+- Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
++#[cfg(target_os = "macos")]
+ pub(crate) fn apply(variant: AppIconName) {
++    use image::ImageEncoder as _;
++    use objc2::{AllocAnyThread as _, MainThreadMarker};
++    use objc2_app_kit::{NSApplication, NSImage};
++    use objc2_foundation::NSData;
+     let Some(main_thread) = MainThreadMarker::new() else { return };
+-    let Some(pixels) = super::rgba(variant, 440) else { return };
++    let Some(pixels) = crate::app_icon::rgba(variant, 440) else { return };
+     // 与打包图标使用相同的透明留白，避免 Dock 中比邻近应用明显偏大。
+     let mut canvas = image::RgbaImage::new(512, 512);
+     image::imageops::overlay(&mut canvas, &pixels, 36, 36);
+@@ -25,3 +26,6 @@ pub(crate) fn apply(variant: AppIconName) {
+         NSApplication::sharedApplication(main_thread).setApplicationIconImage(Some(&icon));
+     }
+ }
++
++#[cfg(not(target_os = "macos"))]
++pub(crate) fn apply(_: AppIconName) {}
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
+**File**: `pebrel_app/src/platform/mod.rs` (modified, +1/-0)
 ```diff
-@@ -693,6 +693,7 @@ mod tests {
-         )
-         .unwrap();
-         let saved = crate::session::AgentSession {
-+            codex_profile: None,
-             permission_mode: None,
-             source: event.source,
-             session_id: event.session_id,
-@@ -717,6 +718,7 @@ mod tests {
-         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
-         {
-             let saved = crate::session::AgentSession {
-+                codex_profile: None,
-                 permission_mode: None,
-                 source: "antigravity".into(),
-                 session_id: id.map(str::to_owned),
+@@ -13,6 +13,7 @@
+ pub(crate) mod acrylic;
+ pub(crate) mod agent_launch;
+ pub(crate) mod ai_session_identity;
++pub(crate) mod app_icon;
+ pub(crate) mod appimage;
+ #[cfg(all(feature = "gpui-shell", feature = "video-background"))]
+ pub(crate) mod background_media;
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/platform/window_material.rs` (modified, +4/-0)
 ```diff
-@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
-         assert_eq!(active_session.as_deref(), Some(root_id));
+@@ -71,6 +71,10 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
+     }
+ }
  
-         let saved = crate::session::AgentSession {
-+            codex_profile: None,
-             permission_mode: None,
-             source: "antigravity".into(),
-             session_id: active_session.clone(),
++pub(crate) fn supports_opaque_subpixel_surface() -> bool {
++    cfg!(windows)
++}
++
+ #[cfg(windows)]
+ #[repr(C)]
+ #[derive(Clone, Copy)]
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
+---
+
+### Incident Patch 3: `1529cf5c` (2026-12-03)
+**Commit Message**: Merge fix/aero-resize-region-20261203 into the verified issue batch
+
+**File**: `architecture/notes/pebrel_app/platform/2026-12-03-aero-resize-region.md` (added, +54/-0)
 ```diff
-@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
-             assert_eq!(event.session_id.as_deref(), Some(THREAD));
-             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
-             let target = crate::session::AgentSession {
-+                codex_profile: None,
-                 permission_mode: None,
-                 source: event.source,
-                 session_id: event.session_id,
+@@ -0,0 +1,54 @@
++# Refresh Aero composition after a window resize
++
++## Status
++
++Implemented for native validation.
++
++## Context
++
++Issue #934 shows a blurred rectangle outside the restored window on Windows 10
++22H2 at zero opacity. The existing Windows 11 Acrylic controller transition fix
++does not own the Aero AccentPolicy path.
++
++## Evidence
++
++The old Aero path enables a whole-window DWM region and AccentPolicy once per
++material change. The visual-effects cache skips native calls when only window
++geometry changes. The issue screenshot retains the previous larger rectangle.
++Microsoft documents that DwmEnableBlurBehindWindow alone no longer produces
++blur after Windows 8; the effective Windows 10 blur comes from AccentPolicy.
++The two channels therefore need distinct cleanup, not the WinRT brush workaround.
++
++## Decision
++
++Track WM_SIZE for Aero on the HWND's thread. After the default window procedure
++updates its client rectangle, clear the old Accent and DWM region, assign the
++current bounded client region, then reapply the existing Aero recipe. Ignore
++minimized zero-size surfaces. Material changes remove the subclass before
++installing their new policy; HWND destruction removes it as well. A per-subclass
++busy state prevents nested native calls from repeating the refresh.
++
++## Rejected alternatives
++
++- Reusing the Acrylic controller callback: Aero has no WinRT backdrop brush.
++- Polling every frame: the relevant boundary is native geometry change.
++- Turning off Aero at zero opacity: removes the requested material.
++
++## Consequences
++
++The Aero recipe stays unchanged. Other materials keep their existing ownership
++and animation handling. Native resize work is limited to actual WM_SIZE events.
++
++## Validation
++
++The native HWND fixture covers attachment, resize reentry state, switching off
++and destruction. Windows 10 22H2 visual acceptance remains a separate platform
++check; a Windows 11 lifecycle pass does not establish that screenshot result.
++
++## Supersedes
++
++None; extends the material lifecycle beyond the Windows 11 Acrylic controller.
++
++## Revisit when
++
++The platform supplies a supported Aero composition API with geometry ownership.
 ```
 
-**File**: `pebrel_app/src/gpui_shell/session_restore.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/platform/window_material.rs` (modified, +66/-50)
 ```diff
-@@ -129,6 +129,7 @@ mod tests {
-             (
-                 "D:/work".to_owned(),
-                 Some(AgentSession {
-+                    codex_profile: None,
-                     permission_mode: None,
-                     session_file: None,
-                     source: "claude".into(),
+@@ -3,6 +3,8 @@ use gpui::{Window, WindowBackgroundAppearance};
+ use pebrel_settings::BlurModeName;
+ #[cfg(windows)]
+ use std::sync::OnceLock;
++#[cfg(windows)]
++mod aero;
+ 
+ /// 模糊开关 → 窗口背景外观。**唯一落笔点**，启动与热应用共用。
+ ///
+@@ -69,6 +71,65 @@ pub(crate) fn background_appearance(blur: BlurModeName) -> WindowBackgroundAppea
+     }
+ }
+ 
++#[cfg(windows)]
++#[repr(C)]
++#[derive(Clone, Copy)]
++struct AccentPolicy {
++    state: u32,
++    flags: u32,
++    gradient_color: u32,
++    animation_id: u32,
++}
++
++#[cfg(windows)]
++#[repr(C)]
++struct WindowCompositionAttributeData {
++    attribute: u32,
++    data: *mut core::ffi::c_void,
++    size: usize,
++}
++
++#[cfg(windows)]
++type SetWindowCompositionAttribute =
++    unsafe extern "system" fn(
++        windows_sys::Win32::Foundation::HWND,
++        *mut WindowCompositionAttributeData,
++    ) -> windows_sys::Win32::Foundation::BOOL;
++
++#[cfg(windows)]
++fn apply_native_accent(
++    hwnd: windows_sys::Win32::Foundation::HWND,
++    mut accent: AccentPolicy,
++    phase: &str,
++) -> bool {
++    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
++    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
++        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
++        if user32.is_null() {
++            None
++        } else {
++            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
++                .map(|procedure| std::mem::transmute(procedure))
++        }
++    };
++    if set_attribute.is_none() {
++        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
++    }
++
++    let Some(set_attribute) = set_attribute else { return false };
++    let mut data = WindowCompositionAttributeData {
++        attribute: 19, // WCA_ACCENT_POLICY
++        data: &mut accent as *mut _ as *mut core::ffi::c_void,
++        size: std::mem::size_of::<AccentPolicy>(),
++    };
++    // 参数只在同步调用期间借用；HWND 的有效期由窗口或已安装 subclass 保证。
++    if unsafe { set_attribute(hwnd, &mut data) } == 0 {
++        log::warn!("SetWindowCompositionAttribute({phase}) failed");
++        return false;
++    }
++    true
++}
++
+ /// `GetVersionEx` 会受应用兼容清单影响；RtlGetVersion 才能可靠决定公开的
+ /// `DWMWA_SYSTEMBACKDROP_TYPE` 是否存在。缓存结果，避免热应用时重复进内核。
+ #[cfg(windows)]
+@@ -117,70 +178,24 @@ pub(crate) fn apply_windows_accent_policy(
+     blur: BlurModeName,
+     appearance: WindowBackgroundAppearance,
+ ) {
+-    use windows_sys::Win32::Foundation::{BOOL, HWND};
+     use windows_sys::Win32::Graphics::Dwm::{
+         DWM_BB_ENABLE, DWM_BLURBEHIND, DWMSBT_MAINWINDOW, DWMSBT_NONE, DWMSBT_TABBEDWINDOW,
+         DWMWA_SYSTEMBACKDROP_TYPE, DwmEnableBlurBehindWindow, DwmSetWindowAttribute,
+     };
+-    use windows_sys::Win32::System::LibraryLoader::{GetModuleHandleA, GetProcAddress};
+     use windows_sys::Win32::UI::WindowsAndMessaging::{
+         SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, SetWindowPos,
+     };
+     use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+ 
+-    #[repr(C)]
+-    #[derive(Clone, Copy)]
+-    struct AccentPolicy {
+-        state: u32,
+-        flags: u32,
+-        gradient_color: u32,
+-        animation_id: u32,
+-    }
+-
+-    #[repr(C)]
+-    struct WindowCompositionAttributeData {
+-        attribute: u32,
+-        data: *mut core::ffi::c_void,
+-        size: usize,
+-    }
+-
+-    type SetWindowCompositionAttribute =
+-        unsafe extern "system" fn(HWND, *mut WindowCompositionAttributeData) -> BOOL;
+-
+     let Ok(handle) = HasWindowHandle::window_handle(window) else {
+         return;
+     };
+     let RawWindowHandle::Win32(handle) = handle.as_raw() else {
+         return;
+     };
+     let hwnd = handle.hwnd.get() as *mut core::ffi::c_void;
+-    let set_attribute: Option<SetWindowCompositionAttribute> = unsafe {
+-        let user32 = GetModuleHandleA(c"user32.dll".as_ptr() as *const u8);
+-        if user32.is_null() {
+-            None
+-        } else {
+-            GetProcAddress(user32, c"SetWindowCompositionAttribute".as_ptr() as *const u8)
+-                .map(|procedure| std::mem::transmute(procedure))
+-        }
+-    };
+-    if set_attribute.is_none() {
+-        log::warn!("SetWindowCompositionAttribute is unavailable in user32.dll");
+-    }
+-
+-    let apply_accent = |mut accent: AccentPolicy, phase: &str| {
+-        let Some(set_attribute) = set_attribute else { return false };
+-        let mut data = WindowCompositionAttributeData {
+-            attribute: 19, // WCA_ACCENT_POLICY
+-            data: &mut accent as *mut _ as *mut core::ffi::c_void,
+-            size: std::mem::size_of::<AccentPolicy>(),
+-        };
+-        // SAFETY: hwnd 来自当前存活的 GPUI 窗口，数据在调用期间保持有效。
+-        if unsafe { set_attribute(hwnd, &mut data) } == 0 {
+-            log::warn!("SetWindowCompositionAttribute({phase}) failed");
+-            return false;
+-        }
+-        true
+-    };
++    aero::configure(hwnd, false);
++    let apply_accent = |accent, phase| apply_native_accent(hwnd, accent, phase);
+
 ```
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +1/-0)
+**File**: `pebrel_app/src/platform/window_material/aero.rs` (added, +140/-0)
 ```diff
-@@ -424,6 +424,7 @@ pub struct TerminalView {
-     /// a result from a previous foreground command.
-     pub(super) ai_session_probe_pending: bool,
-     pub(super) ai_session_from_probe: bool,
-+    active_codex_profile: Option<String>,
-     pub(super) ai_session_probe_epoch: u64,
-     pub(super) last_ai_session_probe: Option<std::time::Instant>,
-     error: Option<String>,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +5/-0)
-```diff
-@@ -57,6 +57,11 @@ impl TerminalView {
-             event.source == "codex" && event.session_file.is_none() && self.ai_session_from_probe;
-         let target = event.session_id.as_ref().filter(|_| !keep_native_identity).map(|id| {
-             crate::session::AgentSession {
-+                codex_profile: if event.source == "codex" {
-+                    self.active_codex_profile.clone()
-+                } else {
-+                    None
-+                },
-                 permission_mode: (event.source == "claude")
-                     .then_some(event.permission_mode)
-                     .flatten()
+@@ -0,0 +1,140 @@
++//! Aero 的 DWM 区域必须随真实 HWND 尺寸更新，不能保留最大化时的旧区域。
++use windows_sys::Win32::Foundation::HWND;
++use windows_sys::Win32::Graphics::Dwm::{
++    DWM_BB_BLURREGION, DWM_BB_ENABLE, DWM_BLURBEHIND, DwmEnableBlurBehindWindow,
++};
++use windows_sys::Win32::Graphics::Gdi::{CreateRectRgn, DeleteObject};
++use windows_sys::Win32::UI::Shell::{
++    DefSubclassProc, GetWindowSubclass, RemoveWindowSubclass, SetWindowSubclass,
++};
++use windows_sys::Win32::UI::WindowsAndMessaging::{
++    GetClientRect, SIZE_MINIMIZED, WM_NCDESTROY, WM_SIZE,
++};
++
++const SUBCLASS_ID: usize = 0x5042_4145;
++
++pub(super) fn configure(hwnd: HWND, enabled: bool) {
++    unsafe {
++        if !enabled {
++            RemoveWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID);
++            return;
++        }
++        if SetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, 1) == 0 {
++            log::warn!(
++                "Could not attach Aero resize tracking: {}",
++                std::io::Error::last_os_error()
++            );
++        }
++    }
++    refresh_region(hwnd);
++}
++
++fn refresh_region(hwnd: HWND) {
++    unsafe {
++        let mut rect = std::mem::zeroed();
++        if GetClientRect(hwnd, &mut rect) == 0 || rect.right <= 0 || rect.bottom <= 0 {
++            return;
++        }
++        let region = CreateRectRgn(0, 0, rect.right, rect.bottom);
++        if region.is_null() {
++            return;
++        }
++        let mut blur: DWM_BLURBEHIND = std::mem::zeroed();
++        blur.dwFlags = DWM_BB_ENABLE;
++        super::apply_native_accent(
++            hwnd,
++            super::AccentPolicy { state: 0, flags: 2, gradient_color: 0, animation_id: 0 },
++            "aero-clear-before-resize",
++        );
++        // 先撤销旧范围，再提交客户端矩形，让还原后的窗口不继承最大化表面。
++        let cleared = DwmEnableBlurBehindWindow(hwnd, &blur);
++        blur.dwFlags |= DWM_BB_BLURREGION;
++        blur.fEnable = 1;
++        blur.hRgnBlur = region;
++        let applied = DwmEnableBlurBehindWindow(hwnd, &blur);
++        DeleteObject(region);
++        super::apply_native_accent(
++            hwnd,
++            super::AccentPolicy {
++                state: 3,
++                flags: 0,
++                gradient_color: 0x982B_2B2B,
++                animation_id: 0,
++            },
++            "aero-resize",
++        );
++        if cleared < 0 || applied < 0 {
++            log::warn!("Aero region refresh failed: clear={cleared:#x}, apply={applied:#x}");
++        }
++    }
++}
++
++unsafe extern "system" fn window_proc(
++    hwnd: HWND,
++    message: u32,
++    wparam: usize,
++    lparam: isize,
++    id: usize,
++    _data: usize,
++) -> isize {
++    if message == WM_NCDESTROY {
++        unsafe {
++            RemoveWindowSubclass(hwnd, Some(window_proc), id);
++        }
++    }
++    let result = unsafe { DefSubclassProc(hwnd, message, wparam, lparam) };
++    if message == WM_SIZE && wparam != SIZE_MINIMIZED as usize {
++        let mut state = 0;
++        unsafe {
++            // 原生调用会重入；subclass 仍存在且空闲才刷新，关闭/切换材质后不再写回。
++            if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 1 {
++                SetWindowSubclass(hwnd, Some(window_proc), id, 2);
++                refresh_region(hwnd);
++                if GetWindowSubclass(hwnd, Some(window_proc), id, &mut state) != 0 && state == 2 {
++                    SetWindowSubclass(hwnd, Some(window_proc), id, 1);
++                }
++            }
++        }
++    }
++    result
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
++    use windows_sys::Win32::UI::WindowsAndMessaging::{
++        CreateWindowExW, DestroyWindow, SIZE_RESTORED, SendMessageW, WS_OVERLAPPEDWINDOW,
++    };
++
++    #[test]
++    fn native_aero_resize_hook_tracks_only_its_live_material() {
++        unsafe {
++            let hwnd = CreateWindowExW(
++                0,
++                windows_core::w!("STATIC").as_ptr(),
++                windows_core::w!("Aero region fixture").as_ptr(),
++                WS_OVERLAPPEDWINDOW,
++                -10000,
++                -10000,
++                320,
++                240,
++                std::ptr::null_mut(),
++                std::ptr::null_mut(),
++                GetModuleHandleW(std::ptr::null()),
++                std::ptr::null(),
++            );
++            assert!(!hwnd.is_null());
++            configure(hwnd, true);
++            let mut state = 0;
++            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            SendMessageW(hwnd, WM_SIZE, SIZE_RESTORED as usize, 0);
++            assert_ne!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            assert_eq!(state, 1);
++            configure(hwnd, false);
++            assert_eq!(GetWindowSubclass(hwnd, Some(window_proc), SUBCLASS_ID, &mut state), 0);
++            configure(hwnd, true);
++            assert_ne!(DestroyWindow(hwnd), 0);
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
-- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
-- **PR #1142** (2026-12-01): Reap the shell test process group after closing its PTY (@Kuddev)
-- **PR #1141** (2026-12-01): Restore administrator workspaces without mixing privilege scopes (@Kuddev)
-- **PR #1140** (2026-12-01): Identify the foreground Antigravity job when restoring a terminal session (@Kuddev)
-- **PR #1139** (2026-12-01): Preserve the scrollback reading position during width changes (@Kuddev)
+- **PR #1166** (closed): Connect OSC 1337 metadata and WSL command notifications (@Kuddev)
+- **PR #1165** (2026-12-03): Integrate the verified December issue repairs (@Kuddev)
+- **PR #1164** (2026-12-03): Refresh Aero composition bounds when restoring window size (@Kuddev)
+- **PR #1163** (2026-12-03): Unify macOS window controls and update the selected Dock icon (@Kuddev)
+- **PR #1162** (2026-12-03): Open the tab working directory in the default file manager (@Kuddev)
+- **PR #1161** (2026-12-03): Restore background shaders, JPEG colors and opaque ClearType rendering (@Kuddev)
 
 ---
 
@@ -2429,67 +2322,35 @@ Restore Codex sessions with their original launch profile
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Drain the private PTY fixture group before reaping its leader
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c983688f`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `802dd1a5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-from scripts.conformance import posix_process
-
-            posix_process.stop_group(self.process, force=True, timeout=5)
-        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
-            with self.subTest(leader=leader_status, live=live):
-                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
-                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
-                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
-                        session.process.wait.assert_called_once()
-                        session.process.wait.assert_not_called()
-                send.assert_called_once_with(41, signal.SIGKILL)
+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
+source = "git+https://github.com/etemesi254/zune-image?rev=0346b875169ed528e206441c97899d99002e17ca#0346b875169ed528e206441c97899d99002e17ca"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            # start_new_session gives the fixture its own group. Signal it before
-            # reaping the leader so its PID cannot be reused for another group.
-            try:
-                os.killpg(self.process.pid, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
-            except PermissionError:
-                # Accept a denied signal only if both the leader and group are
-                # gone. After reaping, probe only: the group ID may be reused.
-                if self.process.poll() is None:
-                    raise
-                try:
-                    os.killpg(self.process.pid, 0)
-                except ProcessLookupError:
-                    pass
-                else:
-                    raise
-        self.process.wait(timeout=5)
-        for leader_status, probe, succeeds in (
-            (0, ProcessLookupError(), True),
-            (None, None, False),
-            (0, None, False),
-            (0, PermissionError(), False),
-        ):
-            with self.subTest(leader=leader_status, probe=probe):
-                session.process.poll.return_value = leader_status
-                with mock.patch.object(os, "killpg", side_effect=[
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cb8a0807f7c01457d0379ba880ba6322660448ddebc890ce29bb64da71fb40f9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c983688f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `802dd1a5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15820,3 +15820,6 @@
 | `CYCLE-20261203-2V9O` | `2026-12-03T20:49:30.060Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12100` | Yes (`1a3f7de6...`) |
 | `CYCLE-20261203-2WYB` | `2026-12-03T20:49:32.243Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12101` | Yes (`b48ad701...`) |
 | `CYCLE-2026-12-03-PROJ-EVOLVE` | `2026-12-03T20:50:20.787Z` | `aleo-labs-protocol-snarkos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-16BC2142` [Domain L] | Yes (`c53e53dd...`) |
+| `CYCLE-20261203-IIXS` | `2026-12-03T21:01:40.576Z` | `baidu/Unlimited-OCR-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-2-learnings.md` | Yes (`d4258d73...`) |
+| `CYCLE-20261203-IKHL` | `2026-12-03T21:01:42.585Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`997f6b6a...`) |
+| `CYCLE-20261203-IS9F` | `2026-12-03T21:01:52.659Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12102` | Yes (`585458f0...`) |
