@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "0043e8e9",
+  "source_version": "a937f5e9",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-02T11:34:44.008Z",
+  "timestamp": "2026-12-03T07:36:50.382Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `0043e8e9`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T11:34:44.008Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `a937f5e9`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-03T07:36:50.382Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:34:41.980Z  
+> **Harvest Timestamp**: 2026-12-03T07:36:48.755Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9584 stars
+- **Stars / Engagement**: 9585 stars
 
 ---
 
@@ -2337,905 +2337,470 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0043e8e9` (2026-12-02)
-**Commit Message**: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (#7753)
+### Incident Patch 1: `30a3826c` (2026-12-02)
+**Commit Message**: build: live status per worker and a summary at the end (#7700)
 
-Bumps the cargo-dependencies group with 12 updates in the / directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [arrow-array](https://github.com/apache/arrow-rs) | `59.3.2` |
-`60.1.0` |
-| [arrow-buffer](https://github.com/apache/arrow-rs) | `59.3.2` |
-`59.3.3` |
-| [arrow-schema](https://github.com/apache/arrow-rs) | `59.3.2` |
-`59.3.3` |
-| [arrow-select](https://github.com/apache/arrow-rs) | `59.3.2` |
-`60.1.0` |
-| [postcard](https://github.com/jamesmunns/postcard) | `1.1.3` | `1.2.0`
-|
-| [rstest](https://github.com/la10736/rstest) | `0.28.0` | `0.29.0` |
-| [duckdb](https://github.com/duckdb/duckdb-rs) | `1.20000.1` |
-`1.20001.0` |
-| [sha2](https://github.com/RustCrypto/hashes) | `0.10.9` | `0.11.0` |
-| [antithesis_sdk](https://github.com/antithesishq/antithesis-sdk-rust)
-| `0.2.9` | `0.4.0` |
-| [syn](https://github.com/dtolnay/syn) | `3.0.6` | `3.0.10` |
-| [pg_query](https://github.com/pganalyze/pg_query.rs) | `6.2.1` |
-`18.1.0` |
-| [lindera-analysis](https://github.com/lindera/lindera) | `6.2.0` |
-`7.1.0` |
-
-
-Updates `arrow-array` from 59.3.2 to 60.1.0
-<details>
-<summary>Release notes
-
-**File**: `Cargo.lock` (modified, +241/-156)
-```diff
-@@ -200,17 +200,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "61d285d16bce7d0be61912f7928342b673067b6b7d7ef6cc179258ba7de1fecf"
- dependencies = [
-  "arrow-arith 59.2.0",
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-  "arrow-csv",
-- "arrow-data 59.3.2",
-+ "arrow-data 59.3.3",
-  "arrow-ipc",
-  "arrow-json",
-  "arrow-ord 59.2.0",
-  "arrow-row 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "arrow-string 59.2.0",
- ]
- 
-@@ -238,10 +238,10 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "757ef1836251e88222542a7da2623bc1c9cb9e20afefa6db2c41e79991cd91d4"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "num-traits",
- ]
-@@ -262,14 +262,14 @@ dependencies = [
- 
- [[package]]
- name = "arrow-array"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
-+checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
- dependencies = [
-  "ahash",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "chrono-tz",
-  "half 2.7.1",
-@@ -300,9 +300,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-buffer"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
-+checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
- dependencies = [
-  "bytes",
-  "half 2.7.1",
-@@ -328,12 +328,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "68338a9096a5dc9bc11927c58c43a8526d96bf6abd2012ef6c0c9f505991cc79"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-  "arrow-ord 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "atoi 2.0.0",
-  "base64 0.23.1",
-  "chrono",
-@@ -383,9 +383,9 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "25011b52b346407d497ef0030e12b45e4f2d0cc279efc09c4f3d09106db30e36"
- dependencies = [
-- "arrow-array 59.3.2",
-+ "arrow-array 59.3.3",
-  "arrow-cast 59.2.0",
-- "arrow-schema 59.3.2",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "csv",
-  "csv-core",
-@@ -394,12 +394,12 @@ dependencies = [
- 
- [[package]]
- name = "arrow-data"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
-+checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
- dependencies = [
-- "arrow-buffer 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-buffer 59.3.3",
-+ "arrow-schema 59.3.3",
-  "half 2.7.1",
-  "num-integer",
-  "num-traits",
-@@ -424,12 +424,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2bebfacc9d71f0728f6774164e4d4254b5e504d2b46812d0512d8290ec119a64"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-- "arrow-data 59.3.2",
-+ "arrow-data 59.3.3",
-  "arrow-ipc",
-- "arrow-schema 59.3.2",
-+ "arrow-schema 59.3.3",
-  "base64 0.23.1",
-  "bytes",
-  "futures",
-@@ -445,11 +445,11 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "149437b14371f5b9ec60f5ddc751483ae99d7a7072653c0075e5e469156eea7b"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "flatbuffers",
-  "lz4_flex",
-  "zstd 0.13.3",
-@@ -461,12 +461,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f18b9123ccfec418a663f821c9a034af339711678c11ffe00d3ec07da5ff9f7e"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-  "arrow-ord 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "chrono",
-  "half 2.7.1",
-  "indexmap",
-@@ -486,11 +486,11 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e6c08dff0686cf23ca4f562803f191ccbeb726dbae6309cd4b4aaf65e0f2c979"
- de
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -180,7 +180,7 @@ datafusion-distributed = { git = "https://github.com/paradedb/datafusion-distrib
- futures = "0.3.34"
- async-stream = "0.3.6"
- prost = "0.14.3"
--rstest = "0.28.0"
-+rstest = "0.29.0"
- postgres = "0.19.14"
- 
- [patch.crates-io]
-```
-
-**File**: `benchmarks/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -26,11 +26,11 @@ toml = "1.1.6"
- duckdb = { version = "1.10506.1", features = ["bundled"] }
- distrs = "0.2.3"
- regex = "1.13.1"
--sha2 = "0.10.9"
-+sha2 = "0.11.0"
- 
- [dev-dependencies]
- approx = "0.5.1"
--rstest = "0.28.0"
-+rstest = "0.29.0"
- 
- [lib]
- name = "paradedb"
-```
-
-**File**: `nix/pg_search.nix` (modified, +12/-13)
-```diff
-@@ -22,34 +22,34 @@ let
-   cargoPackages = (builtins.fromTOML (builtins.readFile ../Cargo.lock)).package;
-   linderaVersion = (builtins.head (builtins.filter (p: p.name == "lindera") cargoPackages)).version;
- 
--  # Lindera 6.2 keys its dictionary cache by crate and dictionary format version.
--  linderaCacheKey = "${linderaVersion}-fmt2";
-+  # Lindera keys its dictionary cache by crate and dictionary format version.
-+  linderaCacheKey = "${linderaVersion}-fmt3";
- 
-   linderaWebsite = "https://lindera.dev";
- 
-   # pg_search's tokenizer uses several language dictionaries used by the Lindera crate
-   dictionaries = {
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ko-dic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ko-dic/build.rs
-     lindera-ko-dic = rec {
-       language = "Korean";
-       filename = "mecab-ko-dic-2.1.1-20180720.tar.gz";
-       source = fetchurl {
--        url = "${linderaWebsite}/${filename}";
--        hash = "sha256-cCztIcYWfp2a68Z0q17lSvWNREOXXylA030FZ8AgWRo=";
-+        url = "https://bitbucket.org/eunjeon/mecab-ko-dic/downloads/${filename}";
-+        hash = "sha256-/WLT1tj6hRRVKAZfq61NfLIPayIB5xvkCBpOlwGlszA=";
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-cc-cedict/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-cc-cedict/build.rs
-     lindera-cc-cedict = rec {
-       language = "Chinese";
--      filename = "CC-CEDICT-MeCab-0.1.0-20200409.tar.gz";
-+      filename = "CC-CEDICT-MeCab-0.1.0-20261021.tar.gz";
-       source = fetchurl {
-         url = "${linderaWebsite}/${filename}";
--        hash = "sha256-7Tz54+yKgGR/DseD3Ana1DuMytLplPXqtv8TpB0JFsg=";
-+        hash = "sha256-grp5b8l7ZsrpeVeFWlg/3tB2+c2+CtDJl/gpP+G9en8=";
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ipadic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ipadic/build.rs
-     lindera-ipadic = rec {
-       language = "Japanese";
-       filename = "mecab-ipadic-2.7.0-20250920.tar.gz";
-@@ -78,11 +78,10 @@ buildPgrxExtension (finalAttrs: {
-     exec ${cargo-pgrx}/bin/cargo-pgrx "$@"
-   '';
- 
--  # Lindera dictionaries are copied to a temporary directory and the
--  # LINDERA_BUILD_DICTIONARY_CACHE_DIR environment variable prevents the
--  # build.rs files in the Lindera crates from downloading their dictionary
--  # from an external URL, which doesn't work in the Nix sandbox.
-+  # Build from the pinned source archives staged below so Lindera can run
-+  # inside the Nix sandbox without network access.
-   preConfigure = ''
-+    export LINDERA_BUILD_DICTIONARY_FROM_SOURCE=1
-     export LINDERA_BUILD_DICTIONARY_CACHE_DIR=$TMPDIR/lindera-cache
-     mkdir -p $LINDERA_BUILD_DICTIONARY_CACHE_DIR/${linderaCacheKey}
- 
-```
-
-**File**: `nix/vendor-proptests.nix` (modified, +9/-1)
-```diff
-@@ -24,15 +24,23 @@ let
- 
-   importLock = args: rustPlatform.importCargoLock ({ allowBuiltinFetchGit = true; } // args);
-   selectPackages = blocks: lib.concatStringsSep "\n[[package]]\n" ([ header ] ++ blocks);
-+  workspaceHashes = {
-+    # The fork rebases main. Fetch the exact Cargo.lock commit directly.
-+    "opencc-jieba-rs-0.9.1" = "sha256-vSsc7oy7vjvJ0A91zksn8wIGS+GW7sjXGpzMg/JnZLM=";
-+  };
-   workspaceVendor = importLock {
-     lockFileContents = selectPackages packages.wrong;
-+    outputHashes = workspaceHashes;
-   };
-   dstVendor = importLock {
-     lockFileContents = selectPackages packages.right;
-   };
- in
- if packages.right == [ ] then
--  importLock { inherit lockFile; }
-+  importLock {
-+    inherit lockFile;
-+    outputHashes = workspaceHashes;
-+  }
- else
-   runCommand "cargo-vendor-dir" { } ''
-     mkdir -p "$out/.cargo" "$out/dst"
-```
-
-**File**: `schemabot/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,5 +11,5 @@ workspace = true
- 
- [dependencies]
- # Keep parser upgrades deliberate; both schemas use this grammar.
--pg_query = "=6.2.1"
-+pg_query = "=18.1.0"
- serde_json = "1"
-```
-
-**File**: `schemabot/src/schema.rs` (modified, +3/-3)
-```diff
-@@ -364,7 +364,7 @@ fn removal(statement: &ParsedStatement) -> Result<Option<Removal>, String> {
-             // Removing a grant with GRANT OPTION removes the privilege too.
-             revoke.grant_option = false;
-             let sql = NodeEnum::GrantStmt(revoke)
--                .deparse()
-+                .deparse(Default::default())
-                 .map_err(|error| error.to_string())?;
-             return Ok(Some(Removal {
-                 identity: statement.comparison.clone(),
-@@ -399,7 +399,7 @@ fn drop_object(
-         ..Default::default()
-     }));
-     let sql = drop
--        .deparse()
-+        .deparse(Default::default())
-         .map_err(|error| format!("cannot render DROP statement: {error}"))?;
-     Ok(Removal {
-         identity: comparison(&drop),
-@@ -435,7 +435,7 @@ fn schema_owner(before: &ParsedStatement, after: &ParsedStatement) -> Result<Str
-         newowner: Some(role),
-         ..Default::default()
-     }))
--    .deparse()
-+    .deparse(Default::default())
-     .map_err(|error| error.to_string())
- }
- 
-```
-
-**File**: `schemabot/src/sql.rs` (modified, +19/-2)
-```diff
-@@ -58,7 +58,16 @@ fn remove_offsets(value: &mut Value) {
-         Value::Object(fields) => {
-             fields.retain(|name, value| {
-                 !(value.is_number()
--                    && (name == "location" || name.ends_with("_location") || name == "stmt_len"))
-+                    && (name == "location"
-+                        || name.ends_with("_location")
-+                        || matches!(
-+                            name.as_str(),
-+                            "stmt_len"
-+                                | "list_start"
-+                                | "list_end"
-+                                | "rexpr_list_start"
-+                                | "rexpr_list_end"
-+                        )))
-             });
-             fields.values_mut().for_each(remove_offsets);
-         }
-@@ -73,7 +82,8 @@ pub fn parse(input: &str) -> Result<Vec<ParsedStatement>, String> {
-         Some((guard, sql)) if guard.starts_with("\\echo Use ") && guard.ends_with("\\quit") => sql,
-         _ => input,
-     };
--    let result = pg_query::parse(input).map_err(|error| format!("SQL parse error: {error}"))?;
-+    let result = pg_query::parse(input, pg_query::ParserOptions::default())
-+        .map_err(|error| format!("SQL parse error: {error}"))?;
-     result
-         .protobuf
-         .stmts
-@@ -119,6 +129,13 @@ pub fn read(path: &str) -> Result<Vec<ParsedStatement>, String> {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn ignores_array_and_in_list_offsets() {
-+        let before = parse("CREATE VIEW v AS SELECT ARRAY[NULL], 1 IN (1, 2);").unwrap();
-+        let after = parse("CREATE VIEW v AS SELECT ARRAY [ NULL ], 1 IN ( 1, 2 );").unwrap();
-+        assert_eq!(before[0].comparison, after[0].comparison);
-+    }
-+
-     #[test]
-     fn ignores_formatting_comments_and_type_aliases() {
-         assert_eq!(
-```
-
----
-
-### Incident Patch 2: `e93a4149` (2026-12-02)
-**Commit Message**: feat: build pg_search against PostgreSQL 19 (#7653)
-
-# Ticket(s) Closed
-
-- Part of #5405
-
-## Stack
-
-Draft stacked PR #7729 tracks the full PG19 regression/default-job
-migration and the remaining CI and release rollout.
+Depends on https://github.com/paradedb/tantivy/pull/455
 
 ## What
-
-Adds a `pg19` feature to the `pg_search` crates, makes them compile and
-run on PostgreSQL 19, and adds PG19 to the CI test matrix.
-
-PG18 stays the default. The regression suite and its expected outputs
-stay on PG18.
-
-Not in this PR:
-
-- PG19 as the default feature, and PG19 expected outputs.
-- Prebuilt packages. Their publish matrices are part of #7729.
-- Docker images and their dependency/package pins, tracked in #7729.
-- The upgrade test, because no earlier release compiles on PG19.
-- Nix. The pinned nixpkgs exposes PG19 beta 4; the stable-version and CI
-work is tracked in #7729.
+- Each build worker reports what it is doing as its `query` in
+`pg_stat_activity`.
+- A build of 60 s or more ends with one NOTICE: time per phase for each
+process, and rows, lists, times and size for each segment.
+- A build worker's line shows the merge phase while it builds a segment.
+Background merge workers report a line of the same kind. Includes the
+merge progress work from PR 7647.
 
 ## Why
+A long build showed one phase name and nothing per worker. Every phase
+write now goes through one function, so the process title, the progress
+view and the live line agree.
 
-`pgrx` 0.20 ships PG19 bindings, but none of our crates had a `pg19`
-feature.
+## Example
+Two lines from a local release build of 4M 64-dimension vectors, three
+workers and the leader:
 
-Adding the feature alone is not enough. Most version gates named `pg18`,
-so on PG19 they drop out with no error. These would have been silently
-missing:
+```
+pg_search build: worker 1/3, segment 25f74d17, partition 1/4, indexing, 419.8K of 997.4K rows
+pg_search build: worker 2/3, segment 50d1e0f0, partition 2/4, clustering: assigning, 1.0M rows
+```
 
-- `aminsertcleanup` and `amcanbuildparallel` in the index handler
-- the `ExecutorRun` hook of `fake_aminsertcleanup`
-- the `RTE_GROUP` resolu
+The same build's summary, with
+`paradedb.index_build_summary_min_duration = 0` since it took 16.0 s:
 
-**File**: `.github/workflows/test-pg_search.yml` (modified, +12/-4)
+```
+NOTICE:  pg_search index build "items_idx": 4.0M rows into 4 segments (1422 MB) in 16.0
+
+**File**: `Cargo.lock` (modified, +10/-10)
 ```diff
-@@ -61,7 +61,7 @@ jobs:
-       fail-fast: false
-       matrix:
-         # Base: system Postgres on ARM Ubuntu 26.04 for all versions.
--        pg_version: [15, 16, 17, 18]
-+        pg_version: [15, 16, 17, 18, 19]
-         pg_impl: [system]
-         cpu: [8]
-         ram: [16]
-@@ -186,7 +186,7 @@ jobs:
-           sudo PG_CONFIG="${PG_CONFIG}" make install -j"$(nproc)"
+@@ -5230,7 +5230,7 @@ dependencies = [
+ [[package]]
+ name = "ownedbytes"
+ version = "0.9.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "stable_deref_trait",
+ ]
+@@ -7463,7 +7463,7 @@ checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
+ [[package]]
+ name = "tantivy"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "aho-corasick",
+  "arc-swap",
+@@ -7523,15 +7523,15 @@ dependencies = [
+ [[package]]
+ name = "tantivy-bitpacker"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "bitpacking",
+ ]
  
-       - name: Build & install Citus 14 (PG 16-18)
--        if: matrix.pg_version >= 16
-+        if: matrix.pg_version >= 16 && matrix.pg_version <= 18
-         env:
-           CITUS_VERSION: v14.1.0
-         run: |
-@@ -204,9 +204,13 @@ jobs:
-       - name: Add extensions to shared_preload_libraries
-         working-directory: /home/runner/.pgrx/data-${{ matrix.pg_version }}/
-         run: |
--          sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
-+          if [[ "${{ matrix.pg_version }}" -le 18 ]]; then
-+            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
-+            echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
-+          else
-+            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'pg_search'/" postgresql.conf
-+          fi
-           sed -i "s/^max_connections = .*/max_connections = 300/" postgresql.conf
--          echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
-           echo "max_worker_processes = 32" >> postgresql.conf
+ [[package]]
+ name = "tantivy-columnar"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "downcast-rs",
+  "fastdivide",
+@@ -7547,7 +7547,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-common"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "async-trait",
+  "byteorder",
+@@ -7581,7 +7581,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-quant"
+ version = "0.1.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "rand_chacha 0.3.1",
+  "rand_core 0.6.4",
+@@ -7590,7 +7590,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-query-grammar"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "fnv",
+  "nom 7.1.3",
+@@ -7602,7 +7602,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-sstable"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "futures-util",
+  "itertools 0.14.0",
+@@ -7615,7 +7615,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-stacker"
+ version = "0.27.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "fixedbitset",
+  "murmurhash32",
+@@ -7651,7 +7651,7 @@ dependencies = [
+ [[package]]
+ name = "tantivy-tokenizer-api"
+ version = "0.7.0"
+-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
++source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+ dependencies = [
+  "serde",
+ ]
+```
+
+**File**: `common/src/gucs.rs` (modified, +20/-0)
+```diff
+@@ -182,6 +182,8 @@ static COLUMNAR_EXEC_COLUMN_THRESHOLD_NAME: &CStr = c"paradedb.columnar_exec_col
+ static PER_TUPLE_COST: GucSetting<f64> = GucSetting::<f64>::new(100_000_000.0);
  
-       - name: Compile & install pg_search extension (system)
-@@ -292,6 +296,10 @@ jobs:
-         if: matrix.pg_impl == 'pgrx'
-         run: RUST_BACKTRACE=1 DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/pg_search cargo test --jobs $(nproc) --no-default-features --package tests --package tokenizers -- --skip replication --skip ephemeral
+ static GLOBAL_TARGET_SEGMENT_COUNT: GucSetting<i32> = GucSetting::<i32>::new(0);
++/// The shortest index build, in milliseconds, that ends with a summary; `-1` for none.
++static INDEX_BUILD_SUMMARY_MIN_DURATION: GucSetting<i32> = GucSetting::<i32>::new(60_000);
+ static GLOBAL_ENABLE_BACKGROUND_MERGING: GucSetting<bool> = GucSetting::<bool>::new(true);
+ static GLOBAL_MUTABLE_SEGMENT_ROWS: GucSetting<i32> = GucSetting::<i32>::new(-1);
+ static EXPLAIN_RECURSIVE_ESTIMATES: GucSetting<bool> = GucSetting::<bool>::new(false);
+@@ -793,6 +795,17 @@ pub fn init() {
+         GucFlags::default(),
+     );
  
-+      - name: Run PG19 semijoin regression
-+        if: matrix.pg_version == 19
-+        run: cargo pgrx regress --package pg_search pg19 join_semi_unique_rhs
++    GucRegistry::define_int_guc(
++        c"paradedb.index_build_summary_min_duration",
++        c"Shortest CREATE INDEX or REINDEX that ends with a build summary",
++        c"A build that takes at least this long ends with a NOTICE giving each build process's time per phase and each segment's rows, lists, times and size. 0 prints it for every build, -1 for none.",
++        &INDEX_BUILD_SUMMARY_MIN_DURATION,
++        -1,
++        i32::MAX,
++        GucContext::Userset,
++        GucFlags::UNIT_MS,
++    );
 +
-       - name: Run pg_search Regression Tests (pgrx-managed)
-         if: matrix.pg_impl == 'pgrx'
-         run: |
+     GucRegistry::define_bool_guc(
+         c"paradedb.global_enable_background_merging",
+         c"Enable write-triggered background merging",
+@@ -1377,6 +1390,13 @@ pub fn global_enable_background_merging() -> bool {
+     GLOBAL_ENABLE_BACKGROUND_MERGING.get()
+ }
+ 
++/// The shortest index build that ends with a summary; `None` when no build does.
++pub fn index_build_summary_min_duration() -> Option<std::time::Duration> {
++    u64::try_from(INDEX_BUILD_SUMMARY_MIN_DURATION.get())
++        .ok()
++        .map(std::time::Duration::from_millis)
++}
++
+ // NB:  MEMORY_BUDGET_NUM_BYTES_MIN comes from [`tantivy::index_writer::MEMORY_BUDGET_NUM_BYTES_MIN`], which is not publicly exposed
+ pub mod limits {
+     const MARGIN_IN_BYTES: usize = 1_000_000;
 ```
 
-**File**: `basescan/Cargo.toml` (modified, +1/-0)
+**File**: `common/src/postgres/ps_status.rs` (modified, +0/-3)
 ```diff
-@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15", "scan/pg15", "planner/pg15"]
- pg16 = ["pgrx/pg16", "scan/pg16", "planner/pg16"]
- pg17 = ["pgrx/pg17", "scan/pg17", "planner/pg17"]
- pg18 = ["pgrx/pg18", "scan/pg18", "planner/pg18"]
-+pg19 = ["pgrx/pg19", "scan/pg19", "planner/pg19"]
- pg_test = ["scan/pg_test", "planner/pg_test"]
+@@ -20,10 +20,7 @@ use pgrx::pg_sys;
+ use std::ffi::CStr;
+ use std::os::raw::c_char;
  
- # Leaf crate for single-table `BaseScan` execution. Do NOT add `datafusion-distributed`,
+-pub const INDEXING: &CStr = c"indexing";
+ pub const MERGING: &CStr = c"merging";
+-pub const COMMITTING: &CStr = c"committing";
+-pub const FINALIZING: &CStr = c"finalizing";
+ 
+ pub unsafe fn set_ps_display_suffix(suffix: *const c_char) {
+     #[cfg(feature = "pg15")]
 ```
 
-**File**: `basescan/src/postgres/customscan/basescan/exec_methods/fast_fields/columnar.rs` (modified, +1/-1)
+**File**: `common/src/postgres/utils.rs` (modified, +10/-0)
 ```diff
-@@ -70,7 +70,7 @@ impl Inner {
-             self.tupdesc = Some(PgTupleDesc::from_pg_unchecked(
-                 (*cstate).ss.ps.ps_ResultTupleDesc,
-             ));
--            self.slot = pg_sys::MakeTupleTableSlot(
-+            self.slot = crate::postgres::utils::make_tuple_table_slot(
-                 (*cstate).ss.ps.ps_ResultTupleDesc,
-                 &pg_sys::TTSOpsVirtual,
-             );
+@@ -554,6 +554,16 @@ pub fn format_u64_ctid(value: u64) -> String {
+     format!("({blockno},{offno})")
+ }
+ 
++/// `bytes` as `pg_size_pretty` prints it.
++pub fn format_bytes(bytes: u64) -> String {
++    let bytes = bytes.min(i64::MAX as u64) as i64;
++    // SAFETY: `pg_size_pretty` takes one `int8` datum, which `bytes` is, and returns text.
++    unsafe {
++        direct_function_call::<String>(pg_sys::pg_size_pretty, &[bytes.into_datum()])
++            .expect("pg_size_pretty should not return NULL")
++    }
++}
++
+ /// Returns `true` if the block referenced by `ctid` (u64-packed form) exists
+ /// in `rel`. A `false` result means VACUUM has truncated the page.
+ #[inline(always)]
 ```
 
-**File**: `basescan/src/postgres/customscan/basescan/exec_methods/normal.rs` (modified, +4/-1)
+**File**: `docs/project/changelog/unreleased/7700.features.mdx` (added, +5/-0)
 ```diff
-@@ -203,7 +203,10 @@ impl ExecMethod for NormalScanExecState {
-     fn init(&mut self, state: &mut BaseScanState, cstate: *mut pg_sys::CustomScanState) {
-         let cstate_ref = unsafe { &*cstate };
-         self.slot = unsafe {
--            pg_sys::MakeTupleTableSlot(cstate_ref.ss.ps.ps_ResultTupleDesc, &pg_sys::TTSOpsVirtual)
-+            crate::postgres::utils::make_tuple_table_slot(
-+                cstate_ref.ss.ps.ps_ResultTupleDesc,
-+                &pg_sys::TTSOpsVirtual,
-+            )
-         };
-         // Use the visibility map only when we have no columns to project AND no
-         // executor-level quals (e.g. RLS SubPlan expressions). Virtual slots lack
+@@ -0,0 +1,5 @@
++---
++header: features
++---
++
++Each parallel worker of a `CREATE INDEX` or `REINDEX` shows its phase and progress as its `query` in `pg_stat_activity`, and a build that takes at least `paradedb.index_build_summary_min_duration` (one minute by default) ends with a NOTICE giving each build process's time per phase and each segment's rows, lists, times and size. `pg_stat_progress_create_index` gains the `scanning table` and `committing segment` phases.
 ```
 
-**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +24/-9)
+**File**: `docs/reference/configuration.mdx` (modified, +2/-1)
 ```diff
-@@ -1053,7 +1053,7 @@ impl CustomScan for BaseScan {
+@@ -130,7 +130,7 @@ These settings affect pushed-down `IN`, `ANY`, and term-set queries.
  
-             #[cfg(feature = "pg15")]
-             let baserels = (*builder.args().root).all_baserels;
--            #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
-+            #[cfg(not(feature = "pg15"))]
-             let baserels = (*builder.args().root).all_query_rels;
+ ## Index Maintenance
  
-             // Detect if we are in a join context (more than 1 base relation in the query)
-@@ -1832,7 +1832,7 @@ impl CustomScan for BaseScan {
-         // (matching what begin_custom_scan will use via table_slot_callbacks).
-         // This ensures ExecInitQual compiles plan.qual expressions for the
-         // correct slot type, avoiding TTS_IS_VIRTUAL assertion failures.
--        #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
-+        #[cfg(not(feature = "pg15"))]
-         unsafe {
-             (*state).csstate.slotOps =
-                 pg_sys::table_slot_callbacks((*state).custom_state().heaprel().as_ptr());
-@@ -2106,13 +2106,18 @@ impl CustomScan for BaseScan {
-             }
+-These settings affect segment layout and background merging.
++These settings affect segment layout, background merging and index builds.
  
-             // setup the structures we need to do mvcc checking and heap fetching
--            state.custom_state_mut().visibility_checker =
--                Some(VisibilityChecker::with_rel_and_snap(
--                    state.custom_state().heaprel(),
--                    pg_sys::GetActiveSnapshot(),
--                ));
--            state.custom_state_mut().doc_from_heap_state =
--                Some(HeapFetchState::new(state.custom_state().heaprel()));
-+            let rel_read_only =
-+                crate::postgres::utils::scan_rel_is_read_only(&raw mut state.csstate.ss);
-+            state.custom_state_mut().rel_read_only = rel_read_only;
-+            state.custom_state_mut().visibility_checker = Some(VisibilityChecker::for_scan(
-+                state.custom_state().heaprel(),
-+                pg_sys::GetActiveSnapshot(),
-+                rel_read_only,
-+            ));
-+            state.custom_state_mut().doc_from_heap_state = Some(HeapFetchState::for_scan(
-+                state.custom_state().heaprel(),
-+                rel_read_only,
-+            ));
+ | Setting                                     | Default | Context    | Description                                                                                                                    |
+ | ------------------------------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+@@ -140,6 +140,7 @@ These settings affect segment layout and background merging.
+ | `paradedb.mutable_sweep_interval`           | `1s`    | sighup     | Interval between periodic mutable-segment sweeps. Set to `0` to disable; write-triggered merging is unchanged.                 |
+ | `paradedb.enable_mutable_segment_cache`     | `on`    | user       | Reuses indexed mutable segments across queries and parallel workers through a shared-memory cache.                             |
+ | `paradedb.mutable_segment_cache_size`       | `64MB`  | postmaster | Size of the shared cache's data arena across all databases. Must be a power of two between `1MB` and `1GB`. Requires restart.  |
++| `paradedb.index_build_summary_min_duration` | `1min`  | user       | A `CREATE INDEX` or `REINDEX` that takes at least this long ends with a summary NOTICE. `0` prints it always, `-1` never.      |
  
-             // and finally, get the custom scan itself properly initialized
-             let tupdesc = state.custom_state().heaptupdesc();
-@@ -2122,6 +2127,16 @@ impl CustomScan for BaseScan {
-                 addr_of_mut!(state.csstate.ss),
-                 tupdesc,
-                 pg_sys::table_slot_callbacks(state.custom_state().heaprel().as_ptr()),
-+                // No `TTS_FLAG_OBEYS_NOT_NULL_CONSTRAINTS`: a snapshot older than a `SET NOT NULL`
-+                // can still see deleted rows with a NULL in that column, and the flag would
-+                // deform them at the wrong offsets.
-+                #[cfg(not(any(
-+                    feature = "pg15",
-+                    feature = "pg16",
-+                    feature = "pg17",
-+                    feature = "pg18"
-+                )))]
-+                0,
-             );
- 
-             // On PG15, ExecInitCustomScan hardcodes &TTSOpsVirtual for the scan slot
+ The mutable segment cache holds up to 256 segments, each using at least 256kB of
+ arena space. Metadata uses additional shared memory. When an entry cannot fit,
 ```
 
-**File**: `basescan/src/postgres/customscan/basescan/scan_state.rs` (modified, +19/-6)
+**File**: `docs/reference/indexing/create-index.mdx` (modified, +57/-0)
 ```diff
-@@ -93,6 +93,8 @@ pub struct BaseScanState {
-     pub runtime_context: Option<NonNull<pg_sys::ExprContext>>,
-     pub visibility_checker: Option<VisibilityChecker>,
-     pub doc_from_heap_state: Option<HeapFetchState>,
-+    /// Preserve the scan's read-only hint when rescans recreate heap fetch states.
-+    pub rel_read_only: bool,
-     pub search_reader: Option<SearchIndexReader>,
-     /// Executor startup before `SearchIndexReader::open`; consumed into the
-     /// reader's flat `scan_init_ns` metric on first execution.
-@@ -578,16 +580,19 @@ impl BaseScanState {
-         self.telemetry.reset();
-         self.virtual_tuple_count = 0;
-         if self.visibility_checker.is_some() {
--            let mut checker = VisibilityChecker::with_rel_and_snap(self.heaprel(), unsafe {
--                pg_sys::GetActiveSnapshot()
--            });
-+            let mut checker = VisibilityChecker::for_scan(
-+                self.heaprel(),
-+                unsafe { pg_sys::GetActiveSnapshot() },
-+                self.rel_read_only,
-+            );
-             if let Some(reader) = &self.search_reader {
-                 checker.set_ffhelper(Arc::new(FFHelper::for_ctid(reader)));
-             }
-             self.visibility_checker = Some(checker);
-         }
-         if self.doc_from_heap_state.is_some() {
--            self.doc_from_heap_state = Some(HeapFetchState::new(self.heaprel()));
-+            self.doc_from_heap_state =
-+                Some(HeapFetchState::for_scan(self.heaprel(), self.rel_read_only));
-         }
-         self.window_aggregate_results = None;
-         self.exec_method_mut().reset(self);
-@@ -807,6 +812,10 @@ mod tests {
-             );",
-         )
-         .unwrap();
-+        // Keep the rows uncompressed, so the table spans several blocks whatever
-+        // `default_toast_compression` is.
-+        Spi::run("ALTER TABLE basescan_reset_refresh ALTER COLUMN value SET STORAGE PLAIN;")
-+            .unwrap();
-         Spi::run(
-             "INSERT INTO basescan_reset_refresh (value)
-              SELECT repeat('beer ', 1500)
-@@ -859,8 +868,12 @@ mod tests {
+@@ -342,6 +342,63 @@ FROM pg_stat_progress_create_index;
+ Comparing `blocks_done` to `blocks_total` will provide a good approximation of the progress so far. If `blocks_done` equals
+ `blocks_total`, that means that all rows have been indexed and the index is being flushed to disk.
  
-         state.reset();
++`phase` names the step the backend running `CREATE INDEX` is in:
++
++| Phase                                                               | Step                                                    |
++| ------------------------------------------------------------------- | ------------------------------------------------------- |
++| `building index: sampling partition boundaries`                     | Sampling rows to place the `partition_by` boundaries    |
++| `building index: training vector partitions`                        | Training the centroids that partition a vector index    |
++| `building index: scanning table`                                    | Reading the table and sending each row to its partition |
++| `building index: indexing tuples`                                   | Adding rows to the index                                |
++| `building index: committing segment`                                | Writing out a segment that reached its memory budget    |
++| `building index: clustering/training vectors`                       | Building the vector clusters of a final segment         |
++| `building index: merging segments`                                  | Merging segments into a final segment                   |
++| `building index: waiting for workers to finish indexing/clustering` | Waiting for the parallel workers                        |
++| `building index: finalizing index`                                  | Flushing the finished index                             |
++
++Each parallel worker reports what it is doing as its `query` in `pg_stat_activity`. The backend running `CREATE INDEX` keeps
++the statement as its `query`:
++
++```sql
++SELECT a.pid, a.query
++FROM pg_stat_activity a
++JOIN pg_stat_progress_create_index p ON a.leader_pid = p.pid
++WHERE a.query LIKE 'pg_search build:%';
++```
++
++```text
++pg_search build: worker 1/3, segment 25f74d17, partition 1/4, indexing, 419.8K of 997.4K rows
++pg_search build: worker 2/3, segment 50d1e0f0, partition 2/4, clustering: assigning, 1.0M rows
++pg_search build: worker 3/3, segment 7e387a44, partition 3/4, clustering: writing vectors, 991.3K rows
++```
++
++A worker's line names the final segment it is building while that segment exists and the partition it is indexing, then its
++phase and the rows that phase has counted.
++
++While a process makes a final segment, its phase is followed by the step of that segment's merge: `document mapping`,
++`inverted index`, `fast fields`, `document store`, `vectors`, then `training`, `assigning` and `writing vectors` when the
++segment's vectors are clustered, then `statistics` and `tuple map`. The backend running `CREATE INDEX` shows the same words
++in its process title.
++
++A build that takes at least [`paradedb.index_build_summary_min_duration`](/reference/configuration#index-maintenance) (one
++minute by default) ends with a `NOTICE`: the time each process spent in each phase, and the rows, IVF lists, build times and
++size of each final segment. `0` prints it for every build and `-1` for none:
++
++```text
++NOTICE:  pg_search index build "items_idx": 4.0M rows into 4 segments (1422 MB) in 15.2 s
++DETAIL:  leader: sampling 0.0 s, training 0.0 s, finalizing 4.6 s
++participant  scanned  indexed   scan   wait  index  commit  segments
++worker 1/3      1.0M   997.4K  0.3 s  0.0 s  2.2 s   0.4 s     7.6 s
++worker 2/3    994.8K     1.0M  0.3 s  0.0 s  2.2 s   0.4 s     7.7 s
++worker 3/3    991.0K   991.3K  0.3 s  0.0 s  2.2 s   0.4 s     6.8 s
++leader          1.0M     1.0M  0.3 s  0.0 s  2.2 s   0.4 s     7.7 s
++segment   participant  partition    rows  lists  train  cluster  write  total   bytes
++e1e69ab1  worker 1/3   1/4        997.4K   3663  1.6 s    3.9 s  0.6 s  7.6 s  355 MB
++b6218f25  worker 2/3   2/4          1.0M   3696  1.6 s    3.9 s  0.6 s  7.7 s  356 MB
++225b0f5d  worker 3/3   3/4        991.3K   3618  1.4 s    3.4 s  0.4 s  6.8 s  352 MB
++e141034c  leader       4/4          1.0M   3708  1.6 s    3.9 s  0.6 s  7.7 s  359 MB
++```
++
+ ## Index Partitioning (Beta)
  
--        let slot =
--            unsafe { pg_sys::MakeTupleTableSlot(heaprel.rd_att, &pg_sys::TTSOpsBufferHeapTuple) };
-+        let slot = unsafe {
-+            crate::postgres::utils::make_tuple_table_slot(
-+                heaprel.rd_att,
-+                &pg_sys::TTSOpsBufferHeapTuple,
-+            )
-+        };
-         let visible = state
-             .visibility_checker()
-             .exec_if_visible(stale_ctid, slot, |_| true);
+ To speed up filtered queries by skipping non-matching segments or accelerate parallel joins between tables, you can configure the `partition_by` option. This example partitions the demo table by `rating`. In a multi-tenant application, use your tenant identifier instead:
 ```
 
-**File**: `common/Cargo.toml` (modified, +1/-0)
+**File**: `index_write/src/postgres/build.rs` (modified, +34/-15)
 ```diff
-@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15"]
- pg16 = ["pgrx/pg16"]
- pg17 = ["pgrx/pg17"]
- pg18 = ["pgrx/pg18"]
-+pg19 = ["pgrx/pg19"]
- pg_test = ["dep:proptest"]
- dst = ["dep:dst", "dst/enabled"]
+@@ -26,7 +26,6 @@ use crate::postgres::build_partitioning::{
+     check_fast_dims, normalized_dims, partition_vector_field,
+ };
+ use crate::postgres::options::BM25IndexOptions;
+-use crate::postgres::ps_status::{set_ps_display_remove_suffix, set_ps_display_suffix};
+ use crate::postgres::rel::PgSearchRelation;
+ use crate::postgres::storage::custom_rmgr;
+ use crate::postgres::storage::metadata::MetaPage;
+@@ -41,7 +40,9 @@ use tantivy::Index;
+ use tantivy::schema::Schema;
+ use tantivy::schema::VectorOptions;
  
-```
-
-**File**: `common/src/api/mod.rs` (modified, +1/-1)
-```diff
-@@ -307,7 +307,7 @@ impl SortDirection {
+-#[derive(Clone, Copy)]
++/// The steps of an index build. A variant's number is its `pg_stat_progress_create_index`
++/// subphase, so variants are added only at the end.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ #[repr(i64)]
+ pub(super) enum BuildPhase {
+     Indexing = pg_sys::PROGRESS_CREATEIDX_SUBPHASE_INITIALIZE as i64 + 1,
+@@ -51,19 +52,31 @@ pub(super) enum BuildPhase {
+     Merging,
+     Waiting,
+     Finalizing,
++    Scanning,
++    Committing,
+ }
+ 
+ impl BuildPhase {
+-    const ALL: [Self; 7] = [
++    pub(super) const ALL: [Self; 9] = [
+         Self::Indexing,
+         Self::Sampling,
+         Self::Training,
+         Self::Clustering,
+         Self::Merging,
+         Self::Waiting,
+         Self::Finalizing,
++        Self::Scanning,
++        Self::Committing,
+     ];
+ 
++    pub(super) const COUNT: usize = Self::ALL.len();
++
++    /// The phase's position in [`Self::ALL`].
++    pub(super) fn index(self) -> usize {
++        (self as i64 - Self::Indexing as i64) as usize
++    }
++
++    /// The phase's name in `pg_stat_progress_create_index`.
+     fn name(self) -> &'static CStr {
+         match self {
+             Self::Indexing => c"indexing tuples",
+@@ -73,18 +86,23 @@ impl BuildPhase {
+             Self::Merging => c"merging segments",
+             Self::Waiting => c"waiting for workers to finish indexing/clustering",
+             Self::Finalizing => c"finalizing index",
++            Self::Scanning => c"scanning table",
++            Self::Committing => c"committing segment",
          }
      }
  
--    #[cfg(feature = "pg18")]
-+    #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17")))]
-     pub unsafe fn from_sort_op(sortop: pg_sys::Oid, nulls_first: bool) -> Option<Self> {
-         let mut opfamily = pg_sys::InvalidOid;
-         let mut opcintype = pg_sys::InvalidOid;
+-    pub(super) fn report(self, is_leader: bool) {
+-        unsafe {
+-            if is_leader {
+-                pg_sys::pgstat_progress_update_param(
+-                    pg_sys::PROGRESS_CREATEIDX_SUBPHASE as i32,
+-                    self as i64,
+-                );
+-            }
+-            set_ps_display_suffix(self.name().as_ptr());
++    /// The phase in one word, for the process title and a worker's activity line.
++    pub(super) fn label(self) -> &'static str {
++        match self {
++            Self::Indexing => "indexing",
++            Self::Sampling => "sampling",
++            Self::Training => "training",
++            Self::Clustering => "clustering",
++            Self::Merging => "merging",
++            Self::Waiting => "waiting",
++            Self::Finalizing => "finalizing",
++            Self::Scanning => "scanning",
++            Self::Committing => "committing",
+         }
+     }
+ }
+@@ -131,10 +149,11 @@ pub extern "C-unwind" fn ambuild(
+         index_relation.refuse_second_index(&heap_relation);
+     }
+ 
+-    let heap_tuples = build_index(heap_relation, index_relation.clone(), is_concurrent)
++    let mut build = build_index(heap_relation, index_relation.clone(), is_concurrent)
+         .unwrap_or_else(|e| panic!("{e}"));
++    let heap_tuples = build.reltuples();
+ 
+-    BuildPhase::Finalizing.report(true);
++    build.leader.enter(BuildPhase::Finalizing);
+     pgrx::debug1!("build_index: flushing buffers");
+ 
+     // At the conclusion of the build, log all pages to the WAL if required.
+@@ -156,7 +175,7 @@ pub extern "C-unwind" fn ambuild(
+     // `emit_init_record` checks `need_wal`; restore the flag suppressed above.
+     index_relation.set_need_wal(needs_wal);
+     custom_rmgr::emit_init_record(&index_relation);
+-    unsafe { set_ps_display_remove_suffix() };
++    build.finish(index_relation.name()).report();
+ 
+     let mut result = unsafe { PgBox::<pg_sys::IndexBuildResult>::alloc0() };
+     result.heap_tuples = heap_tuples;
 ```
 
 ---
 
-### Incident Patch 3: `6f916a78` (2026-12-01)
-**Commit Message**: build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (#7750)
+### Incident Patch 2: `9ae4d132` (2026-12-02)
+**Commit Message**: test: Retry the qgen fixture cleanup connection (#7764)
 
-Bumps the github-actions-dependencies group with 6 updates in the /
-directory:
+## What
 
-| Package | From | To |
-| --- | --- | --- |
-|
-[actions/create-github-app-token](https://github.com/actions/create-github-app-token)
-| `3.3.0` | `3.4.0` |
-| [runs-on/action](https://github.com/runs-on/action) | `2.6.0` |
-`2.7.1` |
-|
-[korthout/backport-action](https://github.com/korthout/backport-action)
-| `4.7.0` | `5.0.0` |
-| [docker/login-action](https://github.com/docker/login-action) |
-`4.7.0` | `4.8.0` |
-| [ruby/setup-ruby](https://github.com/ruby/setup-ruby) | `1.336.0` |
-`1.345.0` |
-| [actions/setup-dotnet](https://github.com/actions/setup-dotnet) |
-`6.0.0` | `6.1.0` |
+Use the existing transient setup retry for the test fixture's initial
+cleanup connection.
 
-Bumps the github-actions-dependencies group with 1 update in the
-/.github/actions/setup-benchmarker directory:
-[actions/setup-go](https://github.com/actions/setup-go).
+## Why
 
-Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/actions/create-github-app-token/releases">actions/create-github-app-token's
-releases</a>.</em></p>
-<blockquote>
-<h
+Two Antithesis qgen invocations started while PostgreSQL was shutting
+down. The cleanup connection received SQLSTATE `57P03` and panicked,
+poisoning the shared `Once` and failing 19 tests per invocation.
 
-**File**: `.github/actions/setup-benchmarker/action.yml` (modified, +1/-1)
+## Tests
+
+Checked formatting and the diff. The Antithesis shutdown scenario still
+needs a rerun.
+
+**File**: `tests/src/fixtures/db.rs` (modified, +2/-3)
 ```diff
-@@ -21,7 +21,7 @@ runs:
-         path: benchmarker
- 
-     - name: Set Up Go
--      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
-+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-       with:
-         go-version-file: benchmarker/go.mod
-         cache-dependency-path: benchmarker/go.sum
-```
-
-**File**: `.github/workflows/benchmark-backfill.yml` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ jobs:
-       - name: Generate GitHub App Token
-         id: app-token
-         if: ${{ inputs.reset_data }}
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.2.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-cohere.yml` (modified, +4/-4)
-```diff
-@@ -129,12 +129,12 @@ jobs:
-         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-@@ -576,12 +576,12 @@ jobs:
-           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-hn.yml` (modified, +2/-2)
-```diff
-@@ -132,12 +132,12 @@ jobs:
-           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-msmarco.yml` (modified, +2/-2)
-```diff
-@@ -129,12 +129,12 @@ jobs:
-         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker.yml` (modified, +2/-2)
-```diff
-@@ -107,7 +107,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Build ParadeDB Image
-         id: build_image
-@@ -261,7 +261,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Set Up Benchmarker
-         uses: ./.github/actions/setup-benchmarker
-```
-
-**File**: `.github/workflows/benchmark-pg_search-queries.yml` (modified, +1/-1)
-```diff
-@@ -147,7 +147,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Configure AWS Credentials
-         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
-```
-
-**File**: `.github/workflows/benchmark-pg_search-stressgres.yml` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Fetch Latest Benchmark Code, Suites
-         if: ${{ !inputs.use_benchmarks_from_ref && github.event.label.name != 'benchmarks' && github.event.label.name != 'benchmark-stressgres' }}
+@@ -112,9 +112,8 @@ impl Db {
+         CLEANUP.call_once(|| {
+             block_on(async {
+                 let url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
+-                let mut conn = PgConnection::connect(&url)
+-                    .await
+-                    .expect("test cleanup connection");
++                let mut conn =
++                    tolerate_transient_setup!("test cleanup connection", PgConnection::connect(&url));
+                 let exists: bool =
+                     sqlx::query_scalar("SELECT to_regclass('_sqlx_test.databases') IS NOT NULL")
+                         .fetch_one(&mut conn)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7756** (2026-12-02): fix: Retain unsafe TOAST rows during mutable merges (@paradedb-github-bot[bot])
-- **PR #7754** (2026-12-02): fix: Allow benchmark cache misses in S3 (@philippemnoel)
-- **PR #7753** (2026-12-02): build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #7752** (closed): chore: Fix authentication for fetch in schema checking. (@paradedb-github-bot[bot])
-- **PR #7751** (2026-12-01): chore: Fix authentication for fetch in schema checking. (@stuhood)
-- **PR #7750** (2026-12-01): build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (@dependabot[bot])
+- **PR #7774** (2026-12-03): ci: Run scheduled benchmarks twice a week (@philippemnoel)
+- **PR #7772** (2026-12-03): docs: Link specalised index types from create page (@jamessewell)
+- **PR #7771** (2026-12-03): docs: Add missing redirects needed for agents (@jamessewell)
+- **PR #7770** (2026-12-03): docs: show plain SQL equality in vector queries (@philippemnoel)
+- **PR #7764** (2026-12-02): test: Retry the qgen fixture cleanup connection (@philippemnoel)
+- **PR #7761** (2026-12-02): test: Reduce Stressgres merge-pressure seed data (@philippemnoel)
 
 ---
 
@@ -3255,13 +2820,13 @@ releases</a>.</em></p>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the cargo-dependencies group across 1 directory with 12 update
+## X. build: live status per worker and a summary at the end
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0043e8e9`: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30a3826c`: build: live status per worker and a summary at the end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -3269,95 +2834,35 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
- "arrow-buffer 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
- "arrow-buffer 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0043e8e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30a3826c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

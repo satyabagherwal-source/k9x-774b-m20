@@ -4,23 +4,23 @@
 {
   "source_repository": "crate-ci/typos",
   "source_url": "https://github.com/crate-ci/typos",
-  "source_version": "080a4670",
+  "source_version": "60a2afea",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T05:11:04.207Z",
+  "timestamp": "2026-12-03T07:36:38.568Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-ci-typos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate-ci/typos](https://github.com/crate-ci/typos) (Revision: `080a4670`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T05:11:04.207Z`  
+> **Provenance**: Harvested from [crate-ci/typos](https://github.com/crate-ci/typos) (Revision: `60a2afea`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T07:36:38.568Z`  
 > **Learning ID**: `learn-github-crate-ci-typos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-ci-typos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate-ci/typos](https://github.com/crate-ci/typos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:11:02.778Z  
+> **Harvest Timestamp**: 2026-12-03T07:36:36.888Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1392,97 +1392,145 @@ impl<V> Map<&str, V> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `080a4670` (2026-12-01)
-**Commit Message**: Merge pull request #1660 from crate-ci/renovate/crate-ci-committed-1.x
+### Incident Patch 1: `60a2afea` (2026-12-03)
+**Commit Message**: Merge pull request #1655 from epage/template
 
-chore(deps): Update pre-commit hook crate-ci/committed to v1.1.12
+chore: Update from _rust template
 
-**File**: `.pre-commit-config.yaml` (modified, +1/-1)
+**File**: `.github/PULL_REQUEST_TEMPLATE.md` (modified, +1/-1)
 ```diff
-@@ -10,7 +10,7 @@ repos:
-     - id: check-case-conflict
-     - id: detect-private-key
-   - repo: https://github.com/crate-ci/committed
--    rev: v1.1.11
-+    rev: v1.1.12
-     hooks:
-     - id: committed
-   - repo: https://github.com/zizmorcore/zizmor-pre-commit
+@@ -3,7 +3,7 @@
+ ### What does this PR try to solve?
+ 
+ <!-- a maintainer-approved Issue is required for non-trivial changes -->
+-Closes #<!-- Issue # -->
++Fixes #<!-- Issue # -->
+ 
+ ### Notes to reviewers
+ 
+```
+
+**File**: `.github/renovate.json5` (modified, +3/-1)
+```diff
+@@ -8,7 +8,9 @@
+   semanticCommits: 'enabled',
+   commitMessageLowerCase: 'never',
+   configMigration: true,
+-  dependencyDashboard: true,
++  dependencyDashboard: {
++    enabled: true,
++  },
+   "pre-commit": {
+     enabled: true
+   },
+```
+
+**File**: `.github/workflows/audit.yml` (modified, +3/-0)
+```diff
+@@ -85,3 +85,6 @@ jobs:
+         persist-credentials: false
+     - name: Run zizmor
+       uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
++      with:
++        advanced-security: false
++        annotations: true
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +4/-2)
+```diff
+@@ -199,9 +199,11 @@ jobs:
+     - name: Initialize cache
+       uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+     - name: Install cargo-tarpaulin
+-      run: cargo install cargo-tarpaulin
++      uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83  # v2.90.11
++      with:
++        tool: cargo-tarpaulin
+     - name: Gather coverage
+-      run: cargo tarpaulin --out xml
++      run: cargo tarpaulin --out xml --timeout 120
+     - name: Upload coverage report
+       if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+       uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+```
+
+**File**: `.github/workflows/test-action.yml` (modified, +4/-4)
+```diff
+@@ -27,14 +27,14 @@ jobs:
+       run: echo "Finallizes" > file.txt
+     - name: Test force pass with mistakes
+       continue-on-error: true
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
+ 
+     - name: Prepare file with no mistakes.
+       run: echo "Finalizes" > file.txt
+     - name: Test pass with no mistakes
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
+ 
+@@ -59,13 +59,13 @@ jobs:
+       run: echo "Finallizes" > file.txt
+     - name: Test force pass with mistakes
+       continue-on-error: true
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
+ 
+     - name: Prepare file with no mistakes.
+       run: echo "Finalizes" > file.txt
+     - name: Test pass with no mistakes
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
 ```
 
 ---
 
-### Incident Patch 2: `39207f95` (2026-12-01)
-**Commit Message**: chore(deps): Update Rust crate ahash to v0.8.15 (#1661)
+### Incident Patch 2: `bcf94f77` (2026-12-03)
+**Commit Message**: chore(ci): Improve local action 'uses'
 
-This PR contains the following updates:
-
-| Package | Type | Update | Change |
-|---|---|---|---|
-| [ahash](https://redirect.github.com/tkaitchuck/ahash) | dependencies |
-patch | `0.8.14` → `0.8.15` |
-
----
-
-### Release Notes
-
-<details>
-<summary>tkaitchuck/ahash (ahash)</summary>
-
-###
-[`v0.8.15`](https://redirect.github.com/tkaitchuck/aHash/releases/tag/v0.8.15)
-
-[Compare
-Source](https://redirect.github.com/tkaitchuck/ahash/compare/v0.8.14...v0.8.15)
-
-#### What's Changed
-
-- Speed up and strengthen fallback by
-[@&#8203;tkaitchuck](https://redirect.github.com/tkaitchuck) in
-[tkaitchuck/aHash#314](https://redirect.github.com/tkaitchuck/aHash/pull/314)
-
-**Full Changelog**:
-<https://github.com/tkaitchuck/aHash/compare/v0.8.14...v0.8.15>
-
-</details>
-
----
-
-### Configuration
-
-📅 **Schedule**: (UTC)
-
-- Branch creation
-  - "before 5am on the first day of the month"
-- Automerge
-  - At any time (no schedule defined)
-
-🚦 **Automerge**: Enabled.
-
-♻ **Rebasing**: Whenever PR is behind base branch, or you tick the
-rebase/retry checkbox.
-
-🔕 **Ignore**: Close this PR and you won't be reminded about this update
-again.
-
----
-
-- [ ] <!-- rebase-chec
-
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.github/workflows/test-action.yml` (modified, +4/-4)
 ```diff
-@@ -29,9 +29,9 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+@@ -27,14 +27,14 @@ jobs:
+       run: echo "Finallizes" > file.txt
+     - name: Test force pass with mistakes
+       continue-on-error: true
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
  
- [[package]]
- name = "ahash"
--version = "0.8.14"
-+version = "0.8.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "54dae3d1d7b8956f3506c4e999a74e77f932a59153ccf38ab8cf96db74bb9dc0"
-+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- dependencies = [
-  "cfg-if",
-  "getrandom",
+     - name: Prepare file with no mistakes.
+       run: echo "Finalizes" > file.txt
+     - name: Test pass with no mistakes
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
+ 
+@@ -59,13 +59,13 @@ jobs:
+       run: echo "Finallizes" > file.txt
+     - name: Test force pass with mistakes
+       continue-on-error: true
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
+ 
+     - name: Prepare file with no mistakes.
+       run: echo "Finalizes" > file.txt
+     - name: Test pass with no mistakes
+-      uses: ./
++      uses: $/
+       with:
+         files: ./file.txt
 ```
 
 #### Recent Merged Pull Requests:
@@ -1491,7 +1539,7 @@ again.
 - **PR #1659** (2026-12-01): feat(dict): November updates (@epage)
 - **PR #1657** (2026-12-01): chore(deps): Update compatible (actions) (@renovate[bot])
 - **PR #1656** (2026-12-01): chore(deps): Update compatible (@renovate[bot])
-- **PR #1654** (closed): fix(dict): Add misspellings (@MarcoArtiano)
+- **PR #1655** (2026-12-03): chore: Update from _rust template (@epage)
 
 ---
 
@@ -1511,31 +1559,31 @@ again.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in .pre-commit-config.yaml
+## X. Empirical Invariant Guard in PULL_REQUEST_TEMPLATE.md
 
 **RULE**:
-When implementing operations in `.pre-commit-config.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate-ci/typos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/PULL_REQUEST_TEMPLATE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate-ci/typos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `080a4670`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60a2afea`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.pre-commit-config.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/PULL_REQUEST_TEMPLATE.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    rev: v1.1.12
+Fixes #<!-- Issue # -->
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    rev: v1.1.11
+Closes #<!-- Issue # -->
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `080a4670` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60a2afea` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

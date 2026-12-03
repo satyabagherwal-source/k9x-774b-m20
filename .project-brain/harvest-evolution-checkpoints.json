@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T07:27:17.522Z",
+  "last_updated": "2026-12-03T07:36:58.061Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T04:54:20.853Z",
@@ -1063,7 +1063,7 @@
       "staged_for_review": 1
     },
     "google-closure-compiler-learnings.md": {
-      "processed_at": "2026-11-28T07:13:08.564Z",
+      "processed_at": "2026-12-03T07:36:55.230Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1288,7 +1288,7 @@
       "staged_for_review": 1
     },
     "crate-ci-typos-learnings.md": {
-      "processed_at": "2026-12-02T05:11:20.283Z",
+      "processed_at": "2026-12-03T07:36:53.749Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1658,7 +1658,7 @@
       "staged_for_review": 1
     },
     "skyhook-io-radar-learnings.md": {
-      "processed_at": "2026-12-02T13:01:59.998Z",
+      "processed_at": "2026-12-03T07:36:56.946Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4293,7 +4293,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7200,
+  "total_dossiers_evaluated": 7203,
   "total_canonical_promoted": 689,
-  "total_staged_for_review": 5435
+  "total_staged_for_review": 5438
 }

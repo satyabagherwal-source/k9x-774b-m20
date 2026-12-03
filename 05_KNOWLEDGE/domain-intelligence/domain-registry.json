@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T07:27:16.949Z",
+  "last_updated": "2026-12-03T07:36:57.656Z",
   "total_records": 3213,
   "domains": {
     "A": {
@@ -16136,8 +16136,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "3e3e01e0f2b1640d8b31c3efec413460501c23f258562849e2a367223f77fb09",
-      "created_at": "2026-12-01T03:14:05.719Z"
+      "content_hash": "66b24a06066d74457fc5d297b88aa65a3d81baabe139d356d5cd742e7dbcc3a6",
+      "created_at": "2026-12-03T07:36:46.097Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16247,8 +16247,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "fa3af77ceb3ae92025f3c37973700452b769f8af9a3ca694b5f036587a241290",
-      "created_at": "2026-12-01T03:14:15.386Z"
+      "content_hash": "d8344fd3385c7511cc352ecbe3f5629e5b20fa4995a9da3894542907668a349e",
+      "created_at": "2026-12-03T07:36:57.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -22029,8 +22029,8 @@
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "2481c8596db48e62dcd44847839f7b44b8417be847e2f7f0ce2d9b9c1f86b57a",
-      "created_at": "2026-12-02T11:34:44.361Z"
+      "content_hash": "150fccb767abf65f3cb3d3d5ebb2ff17752562eb156615b950ee2b8fc4b8ea1c",
+      "created_at": "2026-12-03T07:36:50.610Z"
     },
     "DOM-D-53AB726C": {
       "record_id": "DOM-D-53AB726C",
@@ -24270,8 +24270,8 @@
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "repository": "crate-ci/typos",
-      "content_hash": "3c25f1b009bbd5db164de0b63b6a35f17a5b8ce63692be6b653fdadb40944eff",
-      "created_at": "2026-12-02T05:11:04.421Z"
+      "content_hash": "459ae1ce4c12b46e95a9f9c71826cf554576653726314e25622ff9c345397050",
+      "created_at": "2026-12-03T07:36:38.796Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -24297,8 +24297,8 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-learnings-product-intelligence-crate-ci-typos-learnings-core-inva.md",
       "repository": "crate-ci-typos-learnings",
-      "content_hash": "775fe6bb79d8969b3e5f279d1ba0bbb3816e63cc02d25cc7335337affb48581c",
-      "created_at": "2026-12-02T05:11:22.052Z"
+      "content_hash": "ca3fd71087a47480085d6c2dd9db0d3b5b49c70393ca4a4e1223edb3511401d7",
+      "created_at": "2026-12-03T07:36:54.775Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -26706,8 +26706,8 @@
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "repository": "google/closure-compiler",
-      "content_hash": "f8bf2319da235047d60eda38533709540011d80c1aa4a51ba0a9b91f1752c1af",
-      "created_at": "2026-11-28T07:12:55.571Z"
+      "content_hash": "0b3dbccf91e816899ed9732cd43af6a1c4712f04818c4bb71491cf69f5357a67",
+      "created_at": "2026-12-03T07:36:41.293Z"
     },
     "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-google-closure-compiler-learnings-core-invar",
@@ -26715,8 +26715,8 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-learnings-technical-construction-intelligence-google-clo.md",
       "repository": "google-closure-compiler-learnings",
-      "content_hash": "3a74d55fd59bb81ae519f2bcfaedf19b0298ed1ea4cf09ded091e9539f5fffde",
-      "created_at": "2026-11-28T07:13:09.654Z"
+      "content_hash": "1434a68777e8ffd67202ddf6f0da53dcfb5c22671f13ed80dde9fea4069bf5d5",
+      "created_at": "2026-12-03T07:36:56.490Z"
     },
     "DOM-H-7AD63040": {
       "record_id": "DOM-H-7AD63040",

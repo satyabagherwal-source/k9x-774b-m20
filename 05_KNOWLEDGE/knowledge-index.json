@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T07:27:17.251Z",
+  "last_updated": "2026-12-03T07:36:57.870Z",
   "total_verified_learnings": 9197,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29538,
+  "total_items": 29547,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219265,8 +219265,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "0043e8e9",
-      "content_hash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
+      "source_version": "a937f5e9",
+      "content_hash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219344,6 +219344,11 @@
           "number": 11768,
           "title": "build(deps): bump the cargo-dependencies group across 1 directory with 12 update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11943,
+          "title": "live status per worker and a summary at the end",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219351,7 +219356,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:34:43.276Z",
+      "verified_at": "2026-12-03T07:36:49.820Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219405,10 +219410,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "0043e8e9",
-      "content_hash": "8ccbaf5625ad35c3dde96f639e67621b22e5893e3221603dbae619ff1966a8b2",
+      "source_version": "a937f5e9",
+      "content_hash": "dda161f93fdad35e39446bae335a366f4d0b55132b03388d63f95f738a73169f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:34:44.660Z"
+      "persisted_at": "2026-12-03T07:36:50.829Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -232457,8 +232462,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "c16220c5",
-      "content_hash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
+      "source_version": "d1be64fa",
+      "content_hash": "0c1cd01fcb9089422793d1c48eb662e7e5bf70198581d41c4c010b19f0a6b319",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -232551,6 +232556,11 @@
           "number": 11781,
           "title": "Stop the workload Timeline tab crashing when you pick a second event",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11942,
+          "title": "query Caretta windowed byte increases and join roles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232558,7 +232568,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T13:01:23.765Z",
+      "verified_at": "2026-12-03T07:36:45.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232600,10 +232610,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "2433f41a",
-      "content_hash": "3e3e01e0f2b1640d8b31c3efec413460501c23f258562849e2a367223f77fb09",
+      "source_version": "d1be64fa",
+      "content_hash": "66b24a06066d74457fc5d297b88aa65a3d81baabe139d356d5cd742e7dbcc3a6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:14:05.719Z"
+      "persisted_at": "2026-12-03T07:36:46.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -232612,10 +232622,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "c16220c5",
-      "content_hash": "712e90130d031394880b9f6c5de62f4d6bec5cbafa2468fc4538083e001abae5",
+      "source_version": "d1be64fa",
+      "content_hash": "7292e86a2e7b2b2a8b87d5c97a96a57e996186f997b3afe4c14a5dac504b4f07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:01:25.062Z"
+      "persisted_at": "2026-12-03T07:36:46.310Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -232649,9 +232659,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa3af77ceb3ae92025f3c37973700452b769f8af9a3ca694b5f036587a241290",
+      "content_hash": "d8344fd3385c7511cc352ecbe3f5629e5b20fa4995a9da3894542907668a349e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:14:15.386Z"
+      "persisted_at": "2026-12-03T07:36:57.656Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -232661,9 +232671,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "718a844fd50751548fafec9ed8c7696a4e51eaa31fc9ebc13a0cf085a338ac85",
+      "content_hash": "0ce77297497481f9100f168b3ae4541beb232e75beeb5d0f820bd79ffd0808cb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:02:01.348Z"
+      "persisted_at": "2026-12-03T07:36:57.870Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -253830,10 +253840,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "0043e8e9",
-      "content_hash": "2481c8596db48e62dcd44847839f7b44b8417be847e2f7f0ce2d9b9c1f86b57a",
+      "source_version": "a937f5e9",
+      "content_hash": "150fccb767abf65f3cb3d3d5ebb2ff17752562eb156615b950ee2b8fc4b8ea1c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T11:34:44.361Z"
+      "persisted_at": "2026-12-03T07:36:50.610Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -261758,8 +261768,8 @@
       "slug": "crate-ci-typos",
       "platform": "github",
       "source_url": "https://github.com/crate-ci/typos",
-      "source_version": "080a4670",
-      "content_hash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
+      "source_version": "60a2afea",
+      "content_hash": "45607530316a00815c77987e9fd6a554fc24ce7cb135a9941c12539d5c9e09b6",
       "dossier_path": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "promoted_rules": [
@@ -261772,6 +261782,11 @@
           "number": 11707,
           "title": "Empirical Invariant Guard in .pre-commit-config.yaml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11940,
+          "title": "Empirical Invariant Guard in PULL_REQUEST_TEMPLATE.md",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261779,7 +261794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:11:03.701Z",
+      "verified_at": "2026-12-03T07:36:38.027Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261821,10 +261836,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "repository": "crate-ci/typos",
-      "source_version": "080a4670",
-      "content_hash": "3c25f1b009bbd5db164de0b63b6a35f17a5b8ce63692be6b653fdadb40944eff",
+      "source_version": "60a2afea",
+      "content_hash": "459ae1ce4c12b46e95a9f9c71826cf554576653726314e25622ff9c345397050",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T05:11:04.421Z"
+      "persisted_at": "2026-12-03T07:36:38.796Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos",
@@ -261833,10 +261848,10 @@
       "relative_path": "08_VERIFICATION/crate-ci-typos-verification-protocol-empirical-defect-shield-for-crate-ci-typos.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci/typos",
       "repository": "crate-ci/typos",
-      "source_version": "080a4670",
-      "content_hash": "46ac2f1b367c62bb86626cfe4bea9d0b260c0823b2b25fb889a3341b544ed879",
+      "source_version": "60a2afea",
+      "content_hash": "97624a1c35dcac68e8e2d33ce7ff7d85d8292454b87de29fdcffaca7cf40d38a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:11:04.627Z"
+      "persisted_at": "2026-12-03T07:36:39.038Z"
     },
     "rule-8692": {
       "learning_id": "rule-8692",
@@ -261987,9 +262002,9 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "775fe6bb79d8969b3e5f279d1ba0bbb3816e63cc02d25cc7335337affb48581c",
+      "content_hash": "ca3fd71087a47480085d6c2dd9db0d3b5b49c70393ca4a4e1223edb3511401d7",
       "domain_letter": "B",
-      "persisted_at": "2026-12-02T05:11:22.052Z"
+      "persisted_at": "2026-12-03T07:36:54.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings",
@@ -261999,9 +262014,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci-typos-learnings",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e9a83f5f1fed720f1c9a013f9da4a2a47f6e51b2bd934fc9f4e8cdaef302643",
+      "content_hash": "794644997750c1ca9f03813ddb883100423ac2ac953f11c1ceff9fb50b15cd23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:11:22.269Z"
+      "persisted_at": "2026-12-03T07:36:54.999Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "item_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -275130,8 +275145,8 @@
       "slug": "google-closure-compiler",
       "platform": "github",
       "source_url": "https://github.com/google/closure-compiler",
-      "source_version": "3d283ce1",
-      "content_hash": "10602e485d9135740316beeacdd407c466be2507498210d88ed5592cd3575da8",
+      "source_version": "3eb2da18",
+      "content_hash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
       "dossier_path": "07_PROJECT_LEARNING/google-closure-compiler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-closure-compiler-learnings.md",
       "promoted_rules": [
@@ -275154,6 +275169,11 @@
           "number": 11057,
           "title": "Keep labels attached to instrumented `for await` loops.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11941,
+          "title": "DToA subnormal bit length and unsigned lower-word conversion.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -275161,7 +275181,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T07:12:54.830Z",
+      "verified_at": "2026-12-03T07:36:40.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275203,10 +275223,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-closure-compiler-technical-construction-intelligence-google-closure-compi.md",
       "title": "Technical Construction Intelligence: google/closure-compiler Core Invariants",
       "repository": "google/closure-compiler",
-      "source_version": "3d283ce1",
-      "content_hash": "f8bf2319da235047d60eda38533709540011d80c1aa4a51ba0a9b91f1752c1af",
+      "source_version": "3eb2da18",
+      "content_hash": "0b3dbccf91e816899ed9732cd43af6a1c4712f04818c4bb71491cf69f5357a67",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:12:55.571Z"
+      "persisted_at": "2026-12-03T07:36:41.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler",
@@ -275215,10 +275235,10 @@
       "relative_path": "08_VERIFICATION/google-closure-compiler-verification-protocol-empirical-defect-shield-for-google.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/closure-compiler",
       "repository": "google/closure-compiler",
-      "source_version": "3d283ce1",
-      "content_hash": "03263d42e7d466d8a77d6bd7bbdc1692af5164015dc0504ecd1969f1e2a962b1",
+      "source_version": "3eb2da18",
+      "content_hash": "837a19bd1067c1b12b5418800f6773a68158cd814651385d496f43145ed997e6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:12:55.767Z"
+      "persisted_at": "2026-12-03T07:36:41.514Z"
     },
     "rule-8858": {
       "learning_id": "rule-8858",
@@ -275266,9 +275286,9 @@
       "title": "Technical Construction Intelligence: google-closure-compiler-learnings Core Invariants",
       "repository": "google-closure-compiler-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a74d55fd59bb81ae519f2bcfaedf19b0298ed1ea4cf09ded091e9539f5fffde",
+      "content_hash": "1434a68777e8ffd67202ddf6f0da53dcfb5c22671f13ed80dde9fea4069bf5d5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T07:13:09.654Z"
+      "persisted_at": "2026-12-03T07:36:56.490Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-closure-compiler-learni",
@@ -275278,9 +275298,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-closure-compiler-learnings",
       "repository": "google-closure-compiler-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff567492aa0f169fea3fd62e29b194430e2ec412322a4518e1339c41031063b9",
+      "content_hash": "a2820ad073caf0a9abc9a8aba1011c37166c88e8a5468227b207321d2da459fd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T07:13:09.873Z"
+      "persisted_at": "2026-12-03T07:36:56.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-learnings-core-": {
       "item_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-learnings-core-",
@@ -408505,6 +408525,122 @@
       "content_hash": "ea779887b3495917a8dda2911cd457e2e1b9a5b22e48020fee93694fafad8569",
       "domain_letter": "L",
       "persisted_at": "2026-12-03T07:27:16.615Z"
+    },
+    "rule-11940": {
+      "learning_id": "rule-11940",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11940,
+      "title": "Empirical Invariant Guard in PULL_REQUEST_TEMPLATE.md",
+      "source_url": "https://github.com/crate-ci/typos",
+      "source_version": "60a2afea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:36:38.027Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-pull_request_template-md": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-pull_request_template-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RL6L-empirical-invariant-guard-in-pull_request_template-md.md",
+      "title": "Empirical Invariant Guard in PULL_REQUEST_TEMPLATE.md",
+      "repository": "crate-ci-typos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83ab9d3538979249451a0403354ba4fc46e86211354d254163a2dee9ac2c4da2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-03T07:36:54.526Z"
+    },
+    "rule-11941": {
+      "learning_id": "rule-11941",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11941,
+      "title": "DToA subnormal bit length and unsigned lower-word conversion.",
+      "source_url": "https://github.com/google/closure-compiler",
+      "source_version": "3eb2da18",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:36:40.460Z"
+    },
+    "candidate_directive-dtoa-subnormal-bit-length-and-unsigned-lower-word-conversion": {
+      "item_id": "candidate_directive-dtoa-subnormal-bit-length-and-unsigned-lower-word-conversion",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RMIJ-dtoa-subnormal-bit-length-and-unsigned-lower-word-conversion.md",
+      "title": "DToA subnormal bit length and unsigned lower-word conversion.",
+      "repository": "google-closure-compiler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f789fb83c6c442e974ae4d43fdb42d1bc839a4fb461fd37e9726446a743804f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-03T07:36:56.255Z"
+    },
+    "rule-11942": {
+      "learning_id": "rule-11942",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11942,
+      "title": "query Caretta windowed byte increases and join roles",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "d1be64fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:36:45.282Z"
+    },
+    "candidate_directive-query-caretta-windowed-byte-increases-and-join-roles": {
+      "item_id": "candidate_directive-query-caretta-windowed-byte-increases-and-join-roles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-REI3-query-caretta-windowed-byte-increases-and-join-roles.md",
+      "title": "query Caretta windowed byte increases and join roles",
+      "repository": "skyhook-io/radar",
+      "source_version": "d1be64fa",
+      "content_hash": "43fa5ef670ed79b1747e4c417458aa7b6ffa0a74231f304d231609b3147b7a59",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:36:45.871Z"
+    },
+    "rule-11943": {
+      "learning_id": "rule-11943",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11943,
+      "title": "live status per worker and a summary at the end",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "a937f5e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-03T07:36:49.820Z"
+    },
+    "candidate_directive-live-status-per-worker-and-a-summary-at-the-end": {
+      "item_id": "candidate_directive-live-status-per-worker-and-a-summary-at-the-end",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RHZI-live-status-per-worker-and-a-summary-at-the-end.md",
+      "title": "live status per worker and a summary at the end",
+      "repository": "paradedb/paradedb",
+      "source_version": "a937f5e9",
+      "content_hash": "182fde64f63d9c56786f52d780cd6c2a7568b48f83dfc4be7cc8cd2fe2dac921",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:36:50.386Z"
+    },
+    "candidate_directive-traffic-query-caretta-windowed-byte-increases-and-join-roles": {
+      "item_id": "candidate_directive-traffic-query-caretta-windowed-byte-increases-and-join-roles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RNF4-traffic-query-caretta-windowed-byte-increases-and-join-roles.md",
+      "title": "traffic): query Caretta windowed byte increases and join roles",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d464a45032e5a6b4ec5d4c6ec0acbe7b0e0e696ee5e034fef49b2debc69c14d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-03T07:36:57.428Z"
     }
   },
   "ai-builder-brain": {

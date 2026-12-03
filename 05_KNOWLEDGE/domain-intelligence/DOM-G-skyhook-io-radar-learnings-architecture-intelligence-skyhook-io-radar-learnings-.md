@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T03:14:14.918Z",
+  "timestamp": "2026-12-03T07:36:57.273Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T03:14:14.918Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:36:57.273Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `2433f41a`  
+> **Source Version**: `d1be64fa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T03:14:03.311Z  
+> **Timestamp**: 2026-12-03T07:36:44.184Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T03:14:03.300Z  
+> **Harvest Timestamp**: 2026-12-03T07:36:44.178Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4302 stars
+- **Stars / Engagement**: 4330 stars
 
 ---
 
@@ -2547,836 +2547,573 @@ func DefaultEngine() *Engine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9592d5d` (2026-11-30)
-**Commit Message**: Fix a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch (#3008)
+### Incident Patch 1: `880b40ad` (2026-12-02)
+**Commit Message**: fix(traffic): query Caretta windowed byte increases and join roles (#2981)
 
-## Why
+Fixes #2945
 
-`TestSSEChangeReaderFollowsServingAdmission` failed in CI on #3007 with
-"no change frame for before-retirement". The CI log shows six SSE
-broadcasters reacting to every connection status in that test, five of
-them left over from earlier tests.
+### Summary
+- Query `increase(caretta_links_observed[w])` using
+`rateWindowFor(opts.Since)` in `internal/traffic/caretta.go`, and
+propagate `w.span()` into `resolveClusterScope` and the empty-map
+identity check so Caretta respects the selected time range instead of
+reading raw cumulative counters.
+- Join `role=1` (`BytesSent`) and `role=2` (`BytesRecv`) series on
+`(client_name, client_namespace, server_name, server_namespace, port)`
+rather than `server_kind`, so ClusterIP `Service` (`role=1`) and
+workload `Deployment`/`StatefulSet` (`role=2`) measurements merge onto a
+single edge and prefer the non-`Service` workload kind regardless of
+result ordering.
+- Set `Connections: 0` on Caretta flows and skip zero/non-positive
+windowed increases so idle links are not plotted.
+- Update `TrafficGraph.tsx` so Caretta edges (`connections === 0`)
+display per-protocol throughput (`throughputLabel`) on edges and omit
+`Connections: 0` in the edge details card alongside `Data`.
 
-**Cause:**
-- Each `Server.StartWithReady` registers a connection observer for its
-SSE broadcaster, and `Stop` doesn't remove it. `listen_address_test.go`
-starts and stops several servers, so their observers stay registered.
-- When a later test's connection becomes connected, each stopped
-broadcaster still called `startAdmissionWorkers`. That started a change
-reader on the new admission.
-- Each such reader's `select` races its closed stop channel against the
-first change. Whenever a change is already waiting, Go picks either case
-at random, so a leftover reader can consume the change and stream it to
-no one.
+### Verification
+- Ran `go vet ./internal/traffic/...` and `go test -count=1 -skip
+TestCarettaReleasedForward ./internal/traffic/...` (
 
-The race has existed since the change readers became per-admission. It
-turns up when the scheduler is slow. Production runs one server per
-process and never stops a broadcaster before exit, so users weren't
-affected.
-
-##
-
-**File**: `cmd/desktop/app.go` (modified, +3/-2)
+**File**: `internal/traffic/caretta.go` (modified, +111/-40)
 ```diff
-@@ -96,9 +96,10 @@ func (a *DesktopApp) startup(ctx context.Context) {
+@@ -5,6 +5,7 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"log"
++	"math"
+ 	"net/http"
+ 	"net/url"
+ 	"sort"
+@@ -307,11 +308,12 @@ func (c *CarettaSource) GetFlows(ctx context.Context, opts FlowOptions) (*FlowsR
+ 		}, nil
+ 	}
  
- 	// The OS titlebar must track the active kubeconfig context for the same
- 	// reason the in-page selector does: a fleet UI showing the wrong cluster
--	// name invites destructive actions on the wrong cluster.
-+	// name invites destructive actions on the wrong cluster. A failed switch
-+	// leaves the target selected, so the title names it while disconnected too.
- 	k8s.OnConnectionChange(func(status k8s.ConnectionStatus) {
--		if status.State == k8s.StateConnected {
-+		if status.Context != "" {
- 			a.updateWindowTitle(status.Context)
+-	scope, err := c.resolveClusterScope(ctx)
++	w := rateWindowFor(opts.Since)
++	scope, err := c.resolveClusterScope(ctx, w)
+ 	if err != nil {
+ 		return scopeCheckFailed("caretta"), nil
+ 	}
+-	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope)
++	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope, w)
+ 	if err != nil {
+ 		if ctx.Err() == nil {
+ 			log.Printf("[caretta] Error querying Prometheus: %v", err)
+@@ -332,7 +334,7 @@ func (c *CarettaSource) GetFlows(ctx context.Context, opts FlowOptions) (*FlowsR
+ 
+ 	mismatch := ""
+ 	if len(flows) == 0 && scope.matchers != "" {
+-		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}))); err == nil {
++		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}, w))); err == nil {
+ 			mismatch = scope.clusterMismatchWarning(rows, "Caretta")
  		}
- 	})
-```
-
-**File**: `internal/server/sse.go` (modified, +7/-0)
-```diff
-@@ -232,6 +232,13 @@ func (b *SSEBroadcaster) startAdmissionWorkers() {
- 	b.admissionMu.Lock()
- 	defer b.admissionMu.Unlock()
- 
-+	// The connection observer outlives Stop. A reader started after Stop
-+	// would race the live broadcaster's reader for the same change channel.
-+	select {
-+	case <-b.stopCh:
-+		return
-+	default:
-+	}
- 	adm, ok := k8s.ServingAdmission()
- 	if !ok || adm.ID() == b.lastAdmissionID {
- 		return
-```
-
-**File**: `internal/server/sse_topology_worker_test.go` (modified, +16/-0)
-```diff
-@@ -433,6 +433,22 @@ func drainForTopologyFrame(ch chan SSEEvent) bool {
+ 	}
+@@ -727,26 +729,28 @@ func noBackendWarning(noData, unreachable []string) string {
  	}
  }
  
-+func TestStoppedBroadcasterStartsNoChangeReader(t *testing.T) {
-+	t.Cleanup(k8s.SnapshotTestConnection())
-+	cfg := k8score.CacheConfig{Client: fake.NewClientset(), ResourceTypes: map[string]bool{}}
-+	stopped := NewSSEBroadcaster()
-+	stopped.Stop()
-+	adm := admitSSETestCache(t, cfg)
-+	stopped.startAdmissionWorkers()
-+
-+	changes := adm.Connection().ResourceCache().ChangesRaw()
-+	changes <- k8s.ResourceChange{Kind: "Pod", Name: "unread", Operation: "add"}
-+	time.Sleep(50 * time.Millisecond)
-+	if len(changes) != 1 {
-+		t.Fatal("a stopped broadcaster started a reader that consumed the new admission's changes")
-+	}
+-// carettaLinksQuery selects Caretta's links, in namespace when set (as either
+-// client or server), within the cluster scope.
+-func carettaLinksQuery(namespace string, sc clusterScope) string {
+-	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, ...}
++// carettaLinksQuery selects the increase in bytes observed per Caretta link over
++// w, in namespace when set (as either client or server), within the cluster
++// scope. caretta_links_observed is a cumulative bytes_sent counter whose
++// role="1" series measures client→server and role="2" measures server→client.
++func carettaLinksQuery(namespace string, sc clusterScope, w rateWindow) string {
++	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, role, ...}
+ 	if namespace == "" {
+ 		if sc.matchers == "" {
+-			return "caretta_links_observed"
++			return fmt.Sprintf("increase(caretta_links_observed[%s])", w.promQL)
+ 		}
+-		return "caretta_links_observed{" + sc.matchers + "}"
++		return fmt.Sprintf("increase(caretta_links_observed{%s}[%s])", sc.matchers, w.promQL)
+ 	}
+ 	safeNS := prom.SanitizeLabelValue(namespace)
+-	return fmt.Sprintf(`caretta_links_observed{%s} or caretta_links_observed{%s}`,
+-		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)),
+-		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)))
++	return fmt.Sprintf(`increase(caretta_links_observed{%s}[%s]) or increase(caretta_links_observed{%s}[%s])`,
++		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)), w.promQL,
++		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)), w.promQL)
+ }
+ 
+ // resolveClusterScope decides the cluster scope of Caretta's queries. Only a
+ // store the operator configured can hold several clusters; Caretta's own
+ // caretta-vm and any store found in the cluster hold this one.
+-func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope, error) {
++func (c *CarettaSource) resolveClusterScope(ctx context.Context, w rateWindow) (clusterScope, error) {
+ 	if c.metricsURL != "" && c.metrics != nil && c.metrics.relayActive != nil && c.metrics.relayActive() {
+ 		// Caretta reads the configured store directly, but while an
+ 		// OpenObserve relay serves metrics the shared cluster check answers
+@@ -762,7 +766,7 @@ func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope,
+ 		}
+ 		return clusterScope{mixed: true}, nil
+ 	}
+-	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", 0)
++	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", w.span())
+ }
+ 
+ func (c *CarettaSource) identityRows(ctx context.Context, query string) ([]map[string]string, error) {
+@@ -777,26 +781,58 @@ func (c *CarettaSource) identityRows(ctx context.Context, query string) ([]map[s
+ 	return rows, nil
+ }
+ 
++type carettaLinkKey struct {
++	clientName      string
++	clientNamespace string
++	serverName      string
++	serverNamespace string
++	port            int
 +}
 +
- func TestTopologyWorkerStopsWithBroadcaster(t *testing.T) {
- 	b := NewSSEBroadcaster()
- 
++type carettaLinkAcc struct {
++	key        carettaLinkKey
++	clientKind string
++	serverKind string
++	bytesSent  float64
++	bytesRecv  float64
++}
++
++func preferWorkloadKind(current, candidate, fallback string) string {
++	if candidate == "" {
++		return current
++	}
++	if current == "" || current == fallback {
++		return candidate
++	}
++	return current
++}
++
+ // queryPrometheusForFlows queries Prometheus for caretta_links_observed metrics
+-func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, endpoint carettaEndpoint, opts FlowOptions, sc clusterScope) ([]Flow, error) {
+-	promResp, err := c.queryMetrics(ctx, endpoint, carettaLinksQuery(opts.Namespace, sc))
++func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, 
 ```
 
----
-
-### Incident Patch 2: `6df10cab` (2026-11-30)
-**Commit Message**: Open every replacement connection as a new candidate, with no rebuild in place (#3006)
-
-## Why
-
-This is the second of three PRs that turn a cluster switch into "retire
-the old connection, close it, open a new one, admit it". The first gave
-teardown one home, `(*Connection).Close()`. Today each lane rebuilds
-differently:
-- the picker switch installs the target's clients and then builds on
-them;
-- same-context Retry and the in-cluster reconnect reuse the clients
-through a separate rebuild function;
-- a namespace rescope rebuilds in place, and on failure rebuilds the
-previous scope (a rollback);
-- temporary client-only installs and cache resets sit between the steps.
-
-Every variant is another way to leave a half-built connection behind.
-
-## What changes
-
-Every lane that replaces a connection now does the same thing. That
-covers the picker switch, kubeconfig Retry, in-cluster reconnect,
-runtime auth recovery, namespace rescope and CAPI connect:
-1. Its existing preflight, unchanged.
-2. Retire and close the serving connection.
-3. Install a **new** candidate connection (`installPreparedContext`,
-`newCandidateOnCurrentClients`).
-4. Initialize it, then admit it (`openCandidate`).
-
-A failed 
-
-**File**: `docs/configuration.md` (modified, +1/-1)
+**File**: `internal/traffic/caretta_flows_test.go` (added, +222/-0)
 ```diff
-@@ -1232,7 +1232,7 @@ The picker's list comes from a live namespace LIST. When that LIST fails for a r
- 
- The picker shows your own filter. Radar itself can collect some kinds in only some namespaces, for example when its credentials can list Pods only in `team-a`. When it does, a **Partial** button appears beside the picker, unless you picked only namespaces where Radar collects every kind. Click or tap it (or focus it and press Enter or Space) to open a panel that lists which built-in kinds Radar collects in which namespaces, the same limit lists, counts and search report for the kinds they show; Esc, a click elsewhere or moving focus away closes it. A group of more than three kinds shows a count that expands into the full list. On a phone there is no room beside the picker, so the same list is at the bottom of the namespace dropdown instead. Only namespaces you can see are named. When Radar can't list every namespace it collects in (its namespace LIST is denied, or the namespaces it checked at startup were capped), the panel adds that it may collect in more than it lists. It covers the built-in kinds Radar watches through its dynamic cache too, such as DRA ResourceClaims; custom resources aren't covered yet. Under `--namespace-scope` the picker already says Radar watches one namespace, so it adds nothing.
- 
--When Radar starts with `--namespace-scope`, the picker controls the process-wide cache scope instead of just a view filter, so it is one setting for every tab and every user. Namespaced informer caches are pinned to one namespace while cluster-scoped resources remain cluster-wide. Local/no-auth sessions can switch the scoped namespace, which rebuilds the cache in place. Auth-enabled and Radar Cloud sessions lock the picker to the startup namespace so one user cannot reshape the shared backend cache for everyone.
-+When Radar starts with `--namespace-scope`, the picker controls the process-wide cache scope instead of just a view filter, so it is one setting for every tab and every user. Namespaced informer caches are pinned to one namespace while cluster-scoped resources remain cluster-wide. Local/no-auth sessions can switch the scoped namespace by opening a fresh connection on the same clients. If opening fails, Radar goes disconnected and Retry opens the previous namespace pin. Auth-enabled and Radar Cloud sessions lock the picker to the startup namespace so one user cannot reshape the shared backend cache for everyone.
- 
- **Single namespace only.** `--namespace-scope` pins the cache to exactly one namespace; scoping to several namespaces at once is not supported yet. Passing more than one (e.g. `--namespace=a,b`) fails at startup with a clear error rather than silently caching nothing. When scoped, the namespace picker becomes single-select, and a switch re-points the whole cache to the new namespace rather than adding to it.
- 
-```
-
-**File**: `docs/connection-lifecycle.md` (modified, +12/-9)
-```diff
-@@ -28,7 +28,7 @@ External MCP callers name no connection. Each Helm write or preview uses the con
- 
- The live update stream's change reader, deferred-sync watch and topology builds belong to the admission they run on. On retirement, the reader and watch exit and unfinished topology builds are discarded, while clients stay subscribed and receive `context_changed` when a context switch completes.
- 
--A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. A first load runs the same build as a switch's steps 5–7.
-+A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and runs cache initialization in parallel with its connectivity check. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
- 
- ```mermaid
- sequenceDiagram
-@@ -37,7 +37,7 @@ sequenceDiagram
-   participant A as Cluster A
-   participant B as Cluster B
-   Note over Radar: start · nothing serving · writes get 503
--  Radar->>A: install clients, build caches (as steps 5–7)
-+  Radar->>A: install a candidate, probe and build caches in parallel
-   Radar->>Radar: admit K7QXM2RDTA-1
-   Radar-->>Tab: connected A · K7QXM2RDTA-1
-   Tab->>Radar: writes send X-Radar-Connection: K7QXM2RDTA-1
-@@ -49,21 +49,24 @@ sequenceDiagram
-     Note over Radar: 2. before-switch callbacks: in-flight context operations cancelled
-     Radar->>Radar: 3. retire K7QXM2RDTA-1 · writes get 503 · port-forwards & exec sessions end · Diagnose runs go stale
-     Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index and dynamic informers,<br/>typed informers, timeline
--    Note over Radar: 5. install B's clients · restore the namespace scope ·<br/>drop capability, permission, server-version and platform caches
-+    Note over Radar: 5. install B’s candidate with prepared clients and its namespace scope ·<br/>fresh discovery, permissions, version and platform memos
-     Radar->>B: 6. build: timeline, ResourceCache + ResourceDiscovery,<br/>DynamicResourceCache, then metrics history
--    alt build fails
--      Radar-->>Tab: disconnected · no ID · "Back to A"
--    else build succeeds
-+    opt build succeeds
-       Note over Radar: 7. after-switch callbacks: per-user namespace picks and RBAC index
--      Radar->>Radar: 8. build integrations and admit K7QXM2RDTA-2
-+      Radar->>Radar: 8. build integrations and attempt admission
-+    end
-+    alt admitted
-       Radar-->>Tab: connected B · K7QXM2RDTA-2 (SSE context_changed and status)
-       Tab->>Tab: adopt K7QXM2RDTA-2, reset views
-       Note over Tab,Radar: a tab still sending K7QXM2RDTA-1 gets 409 context_changed
-+    else open fails or is stopped
-+      Radar->>Radar: close B’s candidate
-+      Radar-->>Tab: disconnected B · no ID
-     end
-   end
- ```
- 
--Switching back to A admits `K7QXM2RDTA-3`, never `-1` again. After a restart the nonce changes (say `P4WNB7ZHQE-1`), so an ID from the previous process also gets 409. The client bundle, REST config and API discovery belong to one connection. A subsystem rebuild on the same clients installs a fresh connection with its own discovery slot. Metrics, Argo CD, cost and currency, traffic, the Helm uninstall memo and the upgrade scan memo are available from the first request after admission. Backend checks and discovery can continue in the background. Reads already using a retired connection keep their captured memo.
-+Switching back to A admits `K7QXM2RDTA-3`, never `-1` again. After a restart the nonce changes (say `P4WNB7ZHQE-1`), so an ID from the previous process also gets 409. Every replacement installs a fresh candidate, including a rescope or in-cluster Retry that reuses the client bundle. `Current()` keeps the selected connection through opening, admission, a failed open or auth demotion. A closed selection keeps its identity and REST config for offline settings, Retry and auth recovery. Stop also drops the clients and discovery and requires an explicit cluster selection. Metrics, Argo CD, cost and currency, traffic, the Helm uninstall memo and the upgrade scan memo are available from the first request after admission. Backend checks and discovery can continue in the background. Reads already using a retired connection keep their captured memo.
- 
- Saving settings replaces the affected members on the same admission. A Metrics change also replaces cost and traffic because they use that metrics backend. Other members and the Helm memo retain their state. Radar cancels requests on replaced members and stops their automatic forwards as soon as the replacement is published.
- 
-@@ -119,7 +122,7 @@ Run these on major changes to connec
-```
-
-**File**: `internal/app/bootstrap.go` (modified, +6/-10)
-```diff
-@@ -661,11 +661,9 @@ func InitializeCluster() {
- 		})
- 		log.Printf("[ops] InitializeCluster FAILED: %v (errorType=%s, %v elapsed)", err, errorType, time.Since(clusterStart))
- 
--		// Drain subsystem goroutine in background to prevent goroutine leak.
--		// Cleanup is handled by the next context switch or retry.
--		go func() {
--			<-subsystemErr
--		}()
-+		// The timeline may still be opening. Let startup finish while this
-+		// candidate closes. A Retry waits for the same Close before reopening.
-+		go build.Close()
- 		return
- 	}
- 	connected.Store(true)
-@@ -680,6 +678,7 @@ func InitializeCluster() {
- 
- 	// Connectivity confirmed — wait for subsystem init to finish
- 	if err := <-subsystemErr; err != nil {
-+		build.Close()
- 		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
- 			State:     k8s.StateDisconnected,
- 			Context:   k8s.GetContextName(),
-@@ -691,14 +690,11 @@ func InitializeCluster() {
- 	}
- 	k8s.LogTiming(" Total cluster init: %v", time.Since(clusterStart))
- 
--	if !k8s.AdmitStartup(operation, build, k8s.ConnectionStatus{
-+	k8s.AdmitStartup(operation, build, k8s.ConnectionStatus{
- 		State:       k8s.StateConnected,
- 		Context:     build.ContextName(),
- 		ClusterName: build.ClusterName(),
--	}) {
--		return
--	}
--
-+	})
- }
- 
- // mcpPortFileDisabled suppresses port-file writes AND removals — an ephemeral
-```
-
-**File**: `internal/app/bootstrap_test.go` (modified, +117/-0)
-```diff
-@@ -4,9 +4,13 @@ import (
- 	"context"
- 	"errors"
- 	"fmt"
-+	"io"
+@@ -0,0 +1,222 @@
++package traffic
++
++import (
++	"context"
++	"encoding/json"
 +	"net/http"
 +	"net/http/httptest"
- 	"path/filepath"
- 	"slices"
- 	"strings"
++	"net/url"
++	"strings"
 +	"sync"
- 	"testing"
- 	"time"
- 
-@@ -16,6 +20,8 @@ import (
- 	"github.com/skyhook-io/radar/internal/settings"
- 	"github.com/skyhook-io/radar/internal/timeline"
- 	"github.com/skyhook-io/radar/pkg/prom"
-+	"k8s.io/client-go/kubernetes"
-+	"k8s.io/client-go/rest"
- )
- 
- func TestValidateStartupWorkloadMetricsScope(t *testing.T) {
-@@ -568,3 +574,114 @@ func TestValidateNamespaceFanout(t *testing.T) {
- 		t.Fatalf("list longer than the cap: err = %#v", err)
- 	}
- }
++	"testing"
++	"time"
 +
-+type startupCloseStore struct {
-+	timeline.EventStore
-+	release <-chan struct{}
-+	closed  chan<- struct{}
-+}
++	promclient "github.com/skyhook-io/radar/internal/prometheus"
++)
 +
-+func (s startupCloseStore) Close() error {
-+	<-s.release
-+	defer close(s.closed)
-+	return s.EventStore.Close()
-+}
++func TestCarettaUsesWindowIncreaseAndJoinsRoles(t *testing.T) {
++	var (
++		mu      sync.Mutex
++		queries []string
++	)
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		q, err := url.QueryUnescape(r.URL.Query().Get("query"))
++		if err != nil {
++			w.WriteHeader(http.StatusBadRequest)
++			return
++		}
++		mu.Lock()
++		queries = append(queries, q)
++		mu.Unlock()
 +
-+func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
-+	for _, scenario := range []string{"access", "subsystems", "admission"} {
-+		t.Run(scenario, func(t *testing.T) {
-+			t.Cleanup(k8s.SnapshotTestConnection())
-+			k8s.ResetTestState()
-+			t.Cleanup(k8s.ResetTestState)
-+			api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				w.Header().Set("Content-Type", "application/json")
-+				w.WriteHeader(http.StatusForbidden)
-+				_, _ = io.WriteString(w, `{"kind":"Status","apiVersion":"v1","status":"Failure","reason":"Forbidden","code":403}`)
-+			}))
-+			t.Cleanup(api.Close)
-+			cfg := &rest.Config{Host: api.URL}
-+			build := k8s.InstallTestConnection("startup", cfg, kubernetes.NewForConfigOrDie(cfg), nil)
-+			t.Cleanup(build.Close)
-+			var typed *k8s.ResourceCache
-+			k8s.RegisterIntegrationBuilder(func(context.Context, *k8s.Connection) (io.Closer, func()) {
-+				typed = build.ResourceCache()
-+				return nil, nil
-+			})
-+			t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
-+			binding := make(chan *timeline.StoreBinding, 1)
-+			release, closed := make(chan struct{}), make(chan struct{})
-+			releaseClose := sync.OnceFunc(func() { close(release) })
-+			defer releaseClose()
-+			k8s.RegisterTimelineInit(func(b *timeline.StoreBinding) error {
-+				if scenario == "access" {
-+					if err := b.InitStore(timeline.DefaultStoreConfig()); err != nil {
-+						t.Error(err)
-+					} else {
-+						timeline.SetStoreForTest(startupCloseStore{b.Store(), release, closed})
-+					}
-+				}
-+				binding <- b
-+				if scenario == "subsystems" {
-+					return errors.New("cannot initialize timeline")
-+				}
-+				return nil
-+			})
-+			t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
-+			previousProbe := clusterConnectionProbe
-+			t.Cleanup(func() { clusterConnectionProbe = previousProbe })
-+			clusterConnectionProbe = func(ctx context.Context) error {
-+				if scenario == "access" {
-+					select {
-+					case b := <-binding:
-+						binding <- b
-+					case <-ctx.Done():
-+						return ctx.Err()
-+					}
-+					return errors.New("connection refused")
-+				}
-+				return nil
-+			}
-+			if scenario == "admission" {
-+				k8s.CloseConnectionAdmissions()
-+			}
-+
-+			startupDone := make(chan struct{})
-+			go func() {
-+				InitializeCluster()
-+				close(startupDone)
-+			}()
-+			select {
-+			case <-startupDone:
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("startup waited for the failed candidate's timeline to close")
-+			}
-+			if scenario == "access" {
-+				releaseClose()
-+				select {
-+				case <-closed:
-+				case <-time.After(5 * time.Second):
-+					t.Fatal("access failure did not close the startup timeline")
-+				}
-+			}
-+			if k8s.Current() != build || !build.PortForwards().Closed() || build.ID() != "" ||
-+				!(<-binding).Retired() || k8s.ServingConnectionID() != "" {
-+				t.Fatal("startup failure left the candidate open or lost its identity")
-+			}
-+			if promoted, syncing := build.SnapshotCaches(); promoted != nil || syncing != nil {
-+				t.Fatal("startup failure left a cache attached")
-+			}
-+			if scenario == "admission" {
-+				if typed == nil {
-+					t.Fatal("startup never built the cache before admission failed")
-+				}
-+				select {
-+				case <-typed.Done():
-+				default:
-+					t.Fatal("admission rejection left the startup cache running")
-+				}
-+			} else if status := k8s.GetConnectionStatus(); status.State != k8s.StateDisconnected || status.Context != "startup" {
-+				t.Fatalf("startup failure status = %+v", status)
-+			}
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(map[string]any{
++			"status": "success",
++			"data": map[string]any{
++				"resultType": "vector",
++				"result": []any{
++					// role="1" sees client->server bytes with server_kind="Service"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "pgbouncer",
++							"server_namespace": "data",
++							"server_kind":      "Service",
++							"server_port":      "6432",
++							"role":             "1",
++						},
++						"value": []any{1.0, "16420018"},
++					},
++					// role="2" sees server->client bytes with server_kind="Deployment"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "pgbouncer",
++							"server_namespace": "data",
++							"server_kind":      "Deployment",
++							"server_port":      "6432",
++							"role":             "2",
++						},
++						"value": []any{1.0, "4713239"},
++					},
++					// role="2" arriving before role="1" must produce the same merged workload kind
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "worker",
++							"client_namespace": "jobs",
++							"client_kind":      "Deployment",
++							"server_name":      "redis",
++							"server_namespace": "cache",
++							"server_kind":      "StatefulSet",
++							"server_port":      "6379",
++							"role":             "2",
++						},
++						"value": []any{1.0, "900"},
++					},
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "worker",
++							"client_namespace": "jobs",
++							"client_kind":      "Deployment",
++							"server_name":      "redis",
++							"server_namespace": "cache",
++							"server_kind":      "Service",
++							"server_port":      "6379",
++							"role":             "1",
++						},
++						"value": []any{1.0, "300"},
++					},
++					// Idle series in this window must not produce an edge
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"server_name":      "idle-svc",
++							"server_namespace": "data",
++							"server_port":      "80",
++							"role":             "1",
++						},
++						"value": []any{1.0, "0"},
++					},
++					// External target has only role="1"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "api.example.com",
++							"server_namespace": "",
++							"server_port":      "443",
++							"role":             "1",
++						},
++						"value": []any{1.0, "1200"},
++					},
++				},
++			},
 +		})
++	}))
++	defer srv.Close()
++
++	c := &CarettaSource{
++		isConnected:         true,
++		prometheusAddr:      srv.URL,
++		boundIsCarettaStore: true,
++		httpClient:          &http.Client{Timeout: 2 * time.Second},
 +	}
-+}
++
++	cases := []struct {
++		name string
++		opts FlowOptions
++		want string
++	}{
++		{name: "default", opts: FlowOptions{}, want: "increase(caretta_links_observed[5m])"},
++		{name: "15m", opts: FlowOptions{Since: 15 * time.Minute}, want: "increase(caretta_links_observed[900s])"},
++		{name: "capped-1h", opts: FlowOptions{Since: 2 * time.Hour}, want: "increase(caretta_links_observed[3600s])"},
++		{
++			name: "namespaced",
++			opts: FlowOptions{Namespace: "data", Since: 10 * time.Minute},
++			want: `increase(caretta_links_observed{client_namespace="data"}[600s]) or increase(caretta_links_observed{server_namespace="data"}[600s])`,
++		},
++	}
++	for _, tc := range cases {
++		resp, err := c.GetFlows(t.Context(), tc.opts)
++		if err != nil {
++			t.Fatalf("%s: GetFlows error: %v", tc.name, err)
++		}
++		if len(resp.Flows) != 3 {
++			t.Fatalf("%s: got %d flows, want 3 (idle link skipped and roles joined): %+v", tc.name, len(resp.Flows), resp.Flows)
++		}
++
++		pg := resp.Flows[0]
++		if pg.Source.Name != "app" || pg.Destination.Name != "pgbouncer" || pg.Destination.Kind != "Deployment" ||
++			pg.Port != 6432 || pg.Protocol != "tcp" ||
++			pg.BytesSent != 16420018 || pg.BytesRecv != 4713239 || pg.Connections != 0 {
++			t.Errorf(
 ```
 
-**File**: `internal/connectionruntime/runtime_test.go` (modified, +132/-16)
+**File**: `internal/traffic/cluster_matchers_test.go` (modified, +3/-3)
 ```diff
-@@ -6,6 +6,9 @@ import (
- 	"io"
- 	"net/http"
- 	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"slices"
- 	"strings"
- 	"sync"
- 	"sync/atomic"
-@@ -684,12 +687,12 @@ func TestOfflineMetricsSaveKeepsScopeClearedNotice(t *testing.T) {
+@@ -130,7 +130,7 @@ func TestCarettaWarnsWhileARelayServesMetrics(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Error("the relay's cluster check was used for Caretta's direct store")
+ 	}
+-	if got := sent(); len(got) != 1 || got[0] != "caretta_links_observed" {
++	if got := sent(); len(got) != 1 || got[0] != "increase(caretta_links_observed[5m])" {
+ 		t.Errorf("queries = %q, want the unfiltered query", got)
+ 	}
+ 	if !strings.Contains(resp.Warning, mixedClustersNote) {
+@@ -157,7 +157,7 @@ func TestCarettaKeepsTheOperatorScopeWhileARelayServesMetrics(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Error("the relay's cluster check was used for Caretta's direct store")
+ 	}
+-	if got := sent(); len(got) != 1 || got[0] != `caretta_links_observed{cluster="prod"}` {
++	if got := sent(); len(got) != 1 || got[0] != `increase(caretta_links_observed{cluster="prod"}[5m])` {
+ 		t.Errorf("queries = %q, want the operator's cluster filter", got)
+ 	}
+ 	if strings.Contains(resp.Warning, mixedClustersNote) {
+@@ -180,7 +180,7 @@ func TestCarettaOwnStoreIsNotFiltered(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Errorf("cluster scope resolved for Caretta's own store")
+ 	}
+-	if got := sent(); len(got) != 1 || got[0] != "caretta_links_observed" {
++	if got := sent(); len(got) != 1 || got[0] != "increase(caretta_links_observed[5m])" {
+ 		t.Errorf("queries = %q, want the unfiltered query", got)
  	}
  }
- 
--func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
-+func TestRescopeFailureKeepsPinAndOfflineProfileThroughRetry(t *testing.T) {
-+	t.Setenv("HOME", t.TempDir())
- 	t.Cleanup(k8s.SnapshotTestConnection())
- 	t.Cleanup(k8s.SetTestLocalMode())
- 	prevNS := k8s.GetNamespaceScopeTarget()
- 	t.Cleanup(func() { k8s.SetNamespaceScopeOverride(prevNS) })
--	t.Cleanup(k8s.ResetAllSubsystems)
- 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
- 		w.Header().Set("Content-Type", "application/json")
- 		switch r.URL.Path {
-@@ -707,34 +710,147 @@ func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
- 		}
- 	}))
- 	t.Cleanup(api.Close)
--	installTestBuild(t, &rest.Config{Host: api.URL})
--	k8s.SetNamespaceScopeOverride("initial")
--	runtime := New(nil, Settings{})
-+	path := filepath.Join(t.TempDir(), "kubeconfig")
-+	if err := os.WriteFile(path, []byte(`apiVersion: v1
-+kind: Config
-+clusters:
-+- name: cluster
-+  cluster:
-+    server: `+api.URL+`
-+contexts:
-+- name: local
-+  context:
-+    cluster: cluster
-+    namespace: initial
-+    user: user
-+current-context: local
-+users:
-+- name: user
-+  user:
-+    token: test-token
-+`), 0600); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(k8s.SetTestRegistryEntry("local", path, "local"))
-+	t.Cleanup(k8s.SetTestProfileSource(path, "local", "user"))
-+	k8s.SetTestConfig(&rest.Config{Host: api.URL})
-+	target, err := k8s.CurrentProfileTarget()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	resolver := connections.NewResolver(config.NewProfileStore(), target, nil)
-+	runtime := New(resolver, Settings{})
- 	k8s.RegisterIntegrationBuilder(runtime.Build)
- 	t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
+```
+
+**File**: `web/src/components/traffic/TrafficConnectionsTable.test.tsx` (modified, +9/-0)
+```diff
+@@ -74,6 +74,15 @@ describe('TrafficConnectionsTable', () => {
+     act(() => root.render(<TrafficConnectionsTable flows={[{ ...tcp, connections: 2 }]} isRateBased selection={null} onSelect={vi.fn()} onFocus={vi.fn()} />))
+     expect(container.querySelector('[role="row"]')!.textContent).toContain('2.03 KB')
+   })
 +
-+	var saved []string
-+	var saves []string
-+	saveErr := errors.New("settings disk unavailable")
-+	k8s.SetNamespaceScopePreferencePersister(func(contextName string, pick []string) ([]string, error) {
-+		if contextName != "local" {
-+			t.Fatalf("saved pick to context %q", contextName)
-+		}
-+		if slices.Equal(pick, []string{"save-error"}) {
-+			return nil, saveErr
-+		}
-+		previous := saved
-+		saved = pick
-+		saves = append(saves, pick...)
-+		return previous, nil
-+	})
-+	t.Cleanup(func() { k8s.SetNamespaceScopePreferencePersister(nil) })
-+	k8s.SetNamespaceScopePreferenceResolver(func(name string) (string, bool) {
-+		if name == "local" && len(saved) == 1 {
-+			return saved[0], true
-+		}
-+		return "", false
-+	})
-+	t.Cleanup(func() { k8s.SetNamespaceScopePreferenceResolver(nil) })
-+	scopeMode := k8s.ForceNamespaceScope
-+	k8s.ForceNamespaceScope = true
-+	t.Cleanup(func() { k8s.ForceNamespaceScope = scopeMode })
-+	var attemptedScopes []string
-+	initErr := errors.New("test namespace cannot initialize")
- 	k8s.RegisterTimelineInit(func(*timeline.StoreBinding) error {
--		if k8s.GetNamespaceScopeTarget() == "refused" {
--			return errors.New("test namespace cannot initialize")
-+		scope := k8s.GetNamespaceScopeTarget()
-+		attemptedScopes = append(attemptedScopes, scope)
-+		if scope == "refused" {
-+			return initErr
- 		}
- 		return nil
- 	})
- 	t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
--	before := admitRuntime(t, runtime)
--	if err := k8s.PerformNamespaceRescope("selected"); err != nil {
-+	if err := k8s.PerformContextSwitch("local"); err != nil {
- 		t.Fatal(err)
- 	}
-+	t.Cleanup(k8s.ResetAllSubsystems)
-+	before := SetFor(k8s.Current())
-+	if changed, err := k8s.PerformNamespaceRescope("other-context", "selected"); changed || !errors.Is(err, k8s.ErrNamespaceScopeContextChanged) || len(saves) != 0 {
-+		t.Fatalf("a rescope validated on another context changed = %t, error = %v, saves %v", changed, err, saves)
-+	}
-+	if changed, err := k8s.PerformNamespaceRescope("local", "selected"); err != nil || !changed {
-+		t.Fatalf("rescope changed = %t, error = %v", changed, err)
-+	}
- 	selected := SetFor(k8s.Current())
--	id := k8s.ServingConnectionID()
- 	if !before.Metrics.Closed() || selected.Metrics == nil || selected.Metrics == before.Metrics || selected.Helm == before.Helm {
- 		t.Fatal("rescope did not replace the set")
- 	}
--	if err := k8s.PerformNamespaceRescope("refused"); err == nil {
--		t.Fatal("the refused scope unexpectedly initialized")
-+	selectedConn := k8s.Current()
-+	if changed, err := k8s.PerformNamespaceRescope("local", "save-error"); changed || !errors.Is(err, saveErr) ||
-+		!errors.Is(err, k8s.ErrNamespaceScopePreferenceSave) || k8s.Current() != selectedConn || selected.Metrics.Closed() {
-+		t.Fatalf("save failure disturbed the serving scope: %v", err)
-+	}
-+	if changed, err := k8s.PerformNamespaceRescope("local", "refused"); !errors.Is(err, initErr) || changed {
-+		t.Fatalf("the refused scope unexpectedly initialized: %v", err)
-+	}
-+	failed := k8s.Current()
-+	disconnected := SetFor(failed)
-+	if !selected.Metrics.C
-```
-
-**File**: `internal/k8s/cache_generation_test.go` (modified, +3/-0)
-```diff
-@@ -42,6 +42,8 @@ func TestInitResourceCache_ReplacementHasNewGeneration(t *testing.T) {
- 	}
++  it('shows unmeasured count and orders by bytes when hasVolumeCounts is false', () => {
++    const busy = { ...tcp, destination: { ...tcp.destination, name: 'busy-db' }, bytesSent: 50000, bytesRecv: 50000 }
++    act(() => root.render(<TrafficConnectionsTable flows={[tcp, busy]} isRateBased={false} hasVolumeCounts={false} selection={null} onSelect={vi.fn()} onFocus={vi.fn()} />))
++    const rows = Array.from(container.querySelectorAll('[role="row"]'))
++    expect(rows[0].textContent).toContain('busy-db')
++    expect(rows[0].textContent).toContain('—97.7 KB')
++    expect(rows[1].textContent).toContain('—3 KB')
++  })
+ })
  
- 	ResetAllSubsystems()
-+
-+	newCandidateOnCurrentClients("")
- 	if err := InitResourceCache(context.Background()); err != nil {
- 		t.Fatalf("second init: %v", err)
- 	}
-@@ -85,6 +87,7 @@ func TestInitResourceCacheProbeFinishesAfterClose(t *testing.T) {
- 		t.Fatal("construction never reached the permission probe")
- 	}
- 	ResetAllSubsystems()
-+	newCandidateOnCurrentClients("")
- 	unblock()
- 	select {
- 	case err := <-done:
+ describe('TrafficConnectionsTable ports taken from a Service', () => {
 ```
 
-**File**: `internal/k8s/cache_permission_recovery_test.go` (modified, +7/-3)
+**File**: `web/src/components/traffic/TrafficConnectionsTable.tsx` (modified, +4/-2)
 ```diff
-@@ -290,16 +290,20 @@ func TestResetAllSubsystemsIsolatesInFlightPermissionProbe(t *testing.T) {
- 	t.Cleanup(ResetTestState)
- 	client := kubernetes.NewForConfigOrDie(&rest.Config{Host: "http://127.0.0.1:1"})
- 	t.Cleanup(ReconnectTestClient(client))
--	reset := sync.OnceFunc(ResetAllSubsystems)
-+	reset := sync.OnceFunc(func() {
-+		ResetAllSubsystems()
-+		newCandidateOnCurrentClients("")
-+	})
- 	t.Cleanup(SetTestPermissionProbeClient(reset))
- 	before := Current()
- 
- 	probed, current := CheckResourcePermissions(t.Context())
- 	if current || Current() == before || Current().Client() != client {
- 		t.Fatal("reset must install a fresh connection on the same client")
- 	}
--	if !probed.Perms.Pods || before.permissions().cachedPermResult != probed {
--		t.Fatal("the completed probe did not land on its original connection")
-+	// The original connection closed, so its probe result is detached, not served.
-+	if !probed.Perms.Pods || before.CachedPermissionResult() != nil {
-+		t.Fatal("the completed probe was served from the closed connection")
- 	}
- 	if got := GetCachedPermissionResult(); got != nil {
- 		t.Fatalf("the fresh connection served the earlier probe: %+v", got)
+@@ -15,6 +15,8 @@ import {
+ interface TrafficConnectionsTableProps {
+   flows: AggregatedFlow[]
+   isRateBased: boolean
++  /** False when the source exports only byte volume without connection counts (Caretta). */
++  hasVolumeCounts?: boolean
+   selection: TrafficGraphSelection | null
+   onSelect: (selection: TrafficGraphSelection | null) => void
+   onFocus: (focus: TrafficFocus) => void
+@@ -57,7 +59,7 @@ function selectedRows(rows: GraphFlow[], selection: TrafficGraphSelection | null
+  * the problems are comes first. Selecting a row loads its records into the
+  * flow list, as selecting an edge does; a name narrows the view to it.
+  */
+-export function TrafficConnectionsTable({ flows, isRateBased, selection, onSelect, onFocus, focusedId }: TrafficConnectionsTableProps) {
++export function TrafficConnectionsTable({ flows, isRateBased, hasVolumeCounts = true, selection, onSelect, onFocus, focusedId }: TrafficConnectionsTableProps) {
+   const rows = useMemo(() => connectionRows(flows), [flows])
+   const selected = useMemo(() => selectedRows(rows, selection), [rows, selection])
+   const showStatus = useMemo(() => flows.some(hasStatusData), [flows])
+@@ -137,7 +139,7 @@ export function TrafficConnectionsTable({ flows, isRateBased, selection, onSelec
+                 {isExternalKind(flow.destination.kind) && <span className="ml-1 text-theme-text-tertiary">ext</span>}
+               </span>
+               <span className="text-right tabular-nums text-theme-text-secondary">
+-                {isRateBased && !flow.connections ? '—' : isRateBased ? formatRate(displayVolume(flow, true)) : flow.connections.toLocaleString()}
++                {(isRateBased || !hasVolumeCounts) && !flow.connections ? '—' : isRateBased ? formatRate(displayVolume(flow, true)) : flow.connections.toLocaleString()}
+               </span>
+               {showData && (
+                 <span className="text-right tabular-nums text-theme-text-secondary">
 ```
 
-**File**: `internal/k8s/capabilities.go` (modified, +6/-0)
+**File**: `web/src/components/traffic/TrafficFilterSidebar.tsx` (modified, +19/-14)
 ```diff
-@@ -643,6 +643,9 @@ func GetCachedCapabilities() *Capabilities {
- // CachedCapabilities returns c's cached capabilities without triggering RBAC
- // checks, or nil if none are cached.
- func (c *Connection) CachedCapabilities() *Capabilities {
-+	if c == nil || c.closed.Load() {
-+		return nil
-+	}
- 	state := c.permissions()
- 	state.capabilitiesMu.RLock()
- 	defer state.capabilitiesMu.RUnlock()
-@@ -1733,6 +1736,9 @@ func (c *Connection) CachedPermissionResult() *PermissionCheckResult {
- }
- 
- func (c *Connection) cachedPermissionResult() *PermissionCheckResult {
-+	if c == nil || c.closed.Load() {
-+		return nil
-+	}
- 	state := c.permissions()
- 	state.resourcePermsMu.RLock()
- 	defer state.resourcePermsMu.RUnlock()
-```
-
----
-
-### Incident Patch 3: `2433f41a` (2026-12-01)
-**Commit Message**: Add a host-rendered action review footer to investigation Findings (#2951)
-
-An operator opening an investigation from a change request needs to see
-the proposed action in the same Findings pane as its evidence. Add an
-optional host-rendered footer after the assessment and evidence. The
-host can reveal its own linked card, bring the supporting result into
-view, or focus the existing follow-up composer. An ordinary
-investigation still opens in its usual reading position.
-
-Keep a maximized embedded investigation within the host's width on a
-phone, including a narrow window with a fine pointer. Existing
-desktop-only cluster views retain their layout. Use the existing
-responsive switch between tabs and split panes.
-
-## Screenshots
-
-Captured in the paired Hub build with synthetic data. Hub Web supplies
-the approval card through Radar’s optional Findings footer.
-
-**Laptop** · Opening the review link focuses the exact proposal in
-Findings.
-
-![Laptop with the linked proposal in
-Findings](https://radar-investigation-layouts.nadav168665.chatgpt.site/implementation/team-approve-arrival.png)
-
-**Phone** · The same link selects Findings and fits the proposal to the
-viewport at 390 px.
-
-![Phone wi
-
-**File**: `web/src/App.tsx` (modified, +9/-3)
-```diff
-@@ -149,7 +149,7 @@ type ExtendedMainView = MainView | 'traffic' | 'cost' | 'capacity' | 'cnpg' | 'v
- // Views that have been laid out for phone width (640px and below). The rest
- // keep their desktop width on a phone and scroll sideways; add a view here in
- // the PR that gives it a phone layout.
--const PHONE_READY_VIEWS: ReadonlySet<ExtendedMainView> = new Set<ExtendedMainView>(['issues', 'resources', 'helm', 'home', 'topology', 'capacity'])
-+const PHONE_READY_VIEWS: ReadonlySet<ExtendedMainView> = new Set<ExtendedMainView>(['issues', 'resources', 'helm', 'home', 'topology', 'capacity', 'investigations'])
- 
- // Extract view from URL path
- function getViewFromPath(pathname: string): ExtendedMainView {
-@@ -384,6 +384,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-     dismissForNavigation: dismissDiagnoseForNavigation,
-     contentGutter,
-     maximized: diagnoseMaximized,
-+    fullWidthForced: diagnoseFillsViewport,
-   } = useDiagnoseLayout()
-   // Hand off to a host-owned URL. The host's `onHostNavigate` (Radar Cloud's
-   // cross-tree swap) navigates same-document so the chrome morphs instead of
-@@ -718,6 +719,11 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-   // Views with a deliberate phone layout. On a phone every other view keeps
-   // its desktop width and scrolls sideways rather than squeezing.
-   const phoneScroll = isMobile && !PHONE_READY_VIEWS.has(mainView)
-+  // Investigations own their responsive panes. A narrow embedded window can
-+  // have a fine pointer (or a tablet keyboard); the host width is the boundary.
-+  const investigationFillsHost = embedded && (
-+    mainView === 'investigations' || (diagnoseOpen && (diagnoseMaximized || diagnoseFillsViewport))
-+  )
- 
-   // On a history Pop (back/forward) the URL is authoritative. The URL-write
-   // effect, running with not-yet-synced state, would otherwise write the stale
-@@ -1943,8 +1949,8 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
-         scroll sideways at desktop width instead (see PHONE_READY_VIEWS). */}
-     <div
-       className={`relative flex bg-theme-base ${navCustomization.embedded ? 'h-full min-h-0' : 'h-screen'}`}
--      style={{ minWidth: isMobile && mainView === 'issues'
--        ? 0 // Issue rows adapt to the space beside the rail, even on a 360px phone.
-+      style={{ minWidth: investigationFillsHost || (isMobile && mainView === 'issues')
-+        ? 0 // Embedded investigations fill the host; mobile issue rows adapt beside the rail.
-         : (isMobile ? 360 : 800) + (showNavRail ? (navRailEffectivePinned ? 176 : 56) : 0) }}
-     >
-       {showNavRail && (
-```
-
-**File**: `web/src/RadarApp.tsx` (modified, +5/-0)
-```diff
-@@ -51,6 +51,7 @@ import { DiagnoseCustomizationProvider } from "./context/DiagnoseCustomization";
- import type {
-   RenderDiagnoseAction,
-   RenderInvestigationRunActions,
-+  RenderInvestigationFindingsFooter,
-   RenderInvestigationRefusalAction,
-   DiagnoseConsentCopy,
- } from "./context/DiagnoseCustomization";
-@@ -135,6 +136,8 @@ export interface RadarAppProps {
-   renderDiagnoseAction?: RenderDiagnoseAction;
-   /** Host-owned controls for the focused investigation; absent in standalone Radar. */
-   renderInvestigationRunActions?: RenderInvestigationRunActions;
-+  /** Host content at the end of the current investigation's Findings pane. */
-+  renderInvestigationFindingsFooter?: RenderInvestigationFindingsFooter;
-   /** Host action beside a refused investigation start or follow-up, e.g. Radar
-    *  Cloud's "Upgrade" when the organization has used its investigations.
-    *  Absent in standalone Radar, whose backend sends no refusal details. */
-@@ -243,6 +246,7 @@ export function RadarApp({
-   documentTitleSuffix,
-   renderDiagnoseAction,
-   renderInvestigationRunActions,
-+  renderInvestigationFindingsFooter,
-   renderInvestigationRefusalAction,
-   diagnoseConsent,
-   initialPath,
-@@ -285,6 +289,7 @@ export function RadarApp({
-                       value={renderDiagnoseAction ?? defaultDiagnoseAction}
-                       consentCopy={diagnoseConsent}
-                       renderRunActions={renderInvestigationRunActions}
-+                      renderFindingsFooter={renderInvestigationFindingsFooter}
-                       renderRefusalAction={renderInvestigationRefusalAction}
-                     >
-                       <DiagnoseProvider
-```
-
-**File**: `web/src/components/diagnose/ActivityTurn.tsx` (modified, +6/-4)
-```diff
-@@ -316,11 +316,13 @@ export function TurnView({
-           <div className="flex items-center gap-2 rounded-md border border-theme-border/60 bg-theme-base/40 px-2.5 py-2 text-xs text-theme-text-secondary">
-             <RefreshCw className="h-3.5 w-3.5 shrink-0 text-accent" />
-             <span className="font-medium text-theme-text-primary">
--              Automatic verification
--            </span>
--            <span className="text-theme-text-tertiary">
--              Re-checking after apply
-+              Workload verification
-             </span>
-+            {turn.status === "running" && (
-+              <span className="text-theme-text-tertiary">
-+                Checking the current workload
-+              </span>
-+            )}
+@@ -77,6 +77,8 @@ interface TrafficFilterSidebarProps {
+   /** The active source measures rates rather than counting events, which changes
+    *  both the unit and the useful scale of the volume filter. */
+   isRateBased?: boolean
++  /** Set when the active source exports only byte volume with no counts (Caretta). */
++  hideVolumeFilter?: boolean
+   l7Protocol: string // 'all' | 'HTTP' | 'DNS' | 'TCP'
+   setL7Protocol: (v: string) => void
+   l7Methods: Set<string>
+@@ -181,6 +183,7 @@ export const TrafficFilterSidebar = memo(function TrafficFilterSidebar({
+   hasDNSQueries,
+   availableHTTPMethods = [],
+   isRateBased,
++  hideVolumeFilter,
+   l7Protocol,
+   setL7Protocol,
+   l7Methods,
+@@ -228,20 +231,22 @@ export const TrafficFilterSidebar = memo(function TrafficFilterSidebar({
+             </select>
+             </Tooltip>
            </div>
-         ) : (
-           <QuestionBubble text={turn.question} actor={turn.actor} />
-```
-
-**File**: `web/src/components/diagnose/AssessmentCard.tsx` (modified, +1/-2)
-```diff
-@@ -1288,8 +1288,7 @@ function DiagnosisResult({
-           {!actionNotice && !recValid && (
-             <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-theme-text-tertiary">
-               <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0" />
--              No one-click fix is available. Review these steps and apply them
--              manually, or ask the agent to continue.
-+              Review these steps before changing the workload.
-             </p>
-           )}
+-          <div className="flex items-center gap-2">
+-            <Filter className="w-3.5 h-3.5 text-theme-text-tertiary" />
+-            <Tooltip content="Hide low-traffic flows to reduce noise" wrapperClassName="!flex flex-1">
+-            <select
+-              value={minConnections}
+-              onChange={(e) => setMinConnections(Number(e.target.value))}
+-              className="flex-1 bg-theme-elevated text-theme-text-primary text-xs rounded px-2 py-1.5 border border-theme-border focus:outline-none focus:ring-1 focus:ring-blue-500"
+-            >
+-              {volumeThresholds(isRateBased).map(({ value, label }) => (
+-                <option key={value} value={value}>{label}</option>
+-              ))}
+-            </select>
+-            </Tooltip>
+-          </div>
++          {!hideVolumeFilter && (
++            <div className="flex items-center gap-2">
++              <Filter className="w-3.5 h-3.5 text-theme-text-tertiary" />
++              <Tooltip content="Hide low-traffic flows to reduce noise" wrapperClassName="!flex flex-1">
++              <select
++                value={minConnections}
++                onChange={(e) => setMinConnections(Number(e.target.value))}
++                className="flex-1 bg-theme-elevated text-theme-text-primary text-xs rounded px-2 py-1.5 border border-theme-border focus:outline-none focus:ring-1 focus:ring-blue-500"
++              >
++                {volumeThresholds(isRateBased).map(({ value, label }) => (
++                  <option key={value} value={value}>{label}</option>
++                ))}
++              </select>
++              </Tooltip>
++            </div>
++          )}
          </div>
+ 
+         {/* Filtering */}
 ```
 
-**File**: `web/src/components/diagnose/ContinueInAgentButton.test.tsx` (modified, +7/-0)
+**File**: `web/src/components/traffic/TrafficGraph.test.tsx` (modified, +26/-0)
 ```diff
-@@ -85,6 +85,13 @@ describe("canContinueInOwnAgent", () => {
-     ).toBe(true);
-   });
+@@ -243,6 +243,32 @@ describe('TrafficGraph edge labels for traffic measured only in bytes', () => {
+     expect(httpLabel).toBe('HTTP · 1.9/s')
+   })
  
-+  it("keeps the investigator's private agent session out of an assigned reader's controls", () => {
-+    expect(canContinueInOwnAgent({
-+      ...settled,
-+      run: run({ visibility: "private", ownedByMe: false, status: "running" }),
-+    })).toBe(false);
-+  });
++  it('labels Caretta bytes-only edges with throughput and omits Connections: 0 in details', async () => {
++    await act(async () => root.render(<TrafficGraph flows={[tcpOnly]} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    const edge = container.querySelector<HTMLButtonElement>('[data-edge="demo/httpbin->demo/curl:0"]')!
++    expect(edge.textContent).toBe('TCP · 2.4 KB/s')
++    act(() => edge.click())
++    expect(container.textContent).toContain('Data')
++    expect(container.textContent).not.toContain('Connections')
++  })
 +
-   it("stays hidden on a run that is gone", () => {
-     expect(canContinueInOwnAgent({ ...settled, gone: true })).toBe(false);
-   });
-```
-
-**File**: `web/src/components/diagnose/Home.test.tsx` (modified, +6/-0)
-```diff
-@@ -77,6 +77,12 @@ describe("RecentList", () => {
-     );
-   });
- 
-+  it("identifies an invited private run without implying organization-wide access", () => {
-+    const html = visible(render([run({ ownedByMe: false, visibility: "private" })]));
-+    expect(html).toContain("Shared with you for review");
-+    expect(html).not.toContain("Organization");
-+  });
++  it('relabels the same flows when the source switches to Caretta', async () => {
++    const flows = [tcpOnly]
++    await act(async () => root.render(<TrafficGraph flows={flows} trafficSource="hubble" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    const edge = () => container.querySelector<HTMLButtonElement>('[data-edge="demo/httpbin->demo/curl:0"]')!
++    expect(edge().textContent).not.toContain('KB/s')
++    await act(async () => root.render(<TrafficGraph flows={flows} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    expect(edge().textContent).toBe('TCP · 2.4 KB/s')
++  })
 +
-   it("keeps the whole row as one button and labels individual identity fields without native tooltips", () => {
-     const html = render([run()]);
-     expect(html.match(/<button\b/g)).toHaveLength(1);
++  it('shows no count beside a Caretta node protocol, only the data it moved', async () => {
++    await act(async () => root.render(<TrafficGraph flows={[tcpOnly]} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    act(() => container.querySelector<HTMLButtonElement>('[data-node="demo/httpbin"]')!.click())
++    const protocols = Array.from(container.querySelectorAll('div')).find(el => el.textContent === 'Protocols')!.parentElement!
++    expect(protocols.textContent).toBe('ProtocolsTCP')
++    expect(container.textContent).toContain('Data transferred')
++  })
++
+   it('claims no throughput for an older Radar whose byte sum can mix TCP and UDP', async () => {
+     const legacyTcp = { ...incoming, bytesByProtocol: undefined, bytesSent: 300, bytesRecv: 0 }
+     const legacyUdp = { ...incoming, protocol: 'udp', bytesByProtocol: undefined, bytesSent: 600, bytesRecv: 0 }
 ```
 
-**File**: `web/src/components/diagnose/Home.tsx` (modified, +10/-3)
+**File**: `web/src/components/traffic/TrafficGraph.tsx` (modified, +17/-14)
 ```diff
-@@ -21,6 +21,7 @@ import {
- } from "./target";
- import { Tooltip } from "../ui/Tooltip";
- import { QuestionComposer } from "./QuestionComposer";
-+import { isPrivateRunReviewer } from "./investigationState";
- import { plainVerdictText } from "./verdictText";
- import { ExampleInvestigationLink } from "./ExampleInvestigationLink";
+@@ -26,7 +26,7 @@ import { getNamespaceColor } from '../../utils/traffic-colors'
+ import { Tooltip } from '../ui/Tooltip'
+ import { TrafficData } from './TrafficData'
+ import { describeTrafficNode } from './traffic-export'
+-import { dataByProtocol, protocolsOf, throughputLabel, totalDataByProtocol, protocolName, isRateBasedSource, isExternalKind, requestRateOf, errorRateOf, formatRate, formatConnections, formatVolume, MAX_VISIBLE_PORTS, displayVolume, latencyWeightOf, edgesOnPort, protocolLabel, portLabel, type TrafficFocus } from './trafficFilters'
++import { dataByProtocol, protocolsOf, throughputLabel, totalDataByProtocol, protocolName, isRateBasedSource, reportsVolumeCounts, isExternalKind, requestRateOf, errorRateOf, formatRate, formatConnections, formatVolume, MAX_VISIBLE_PORTS, displayVolume, latencyWeightOf, edgesOnPort, protocolLabel, portLabel, type TrafficFocus } from './trafficFilters'
  
-@@ -255,13 +256,19 @@ export function RecentList({
-     groups.add(groupQualifiesLaneId(r.group) ? r.group : "");
-     groupsByKind.set(kind, groups);
-   }
-+  const reviewRuns = runs.filter(isPrivateRunReviewer);
-   const organizationRuns = runs.filter(
--    (r) => r.trigger === "background" || r.ownedByMe === false,
-+    (r) =>
-+      !isPrivateRunReviewer(r) &&
-+      (r.trigger === "background" || r.ownedByMe === false),
-   );
--  const yourRuns = runs.filter((r) => !organizationRuns.includes(r));
--  const collections = organizationRuns.length
-+  const yourRuns = runs.filter(
-+    (r) => r.trigger !== "background" && r.ownedByMe !== false,
-+  );
-+  const collections = reviewRuns.length || organizationRuns.length
-     ? [
-         { label: "Your investigations", runs: yourRuns },
-+        { label: "Shared with you for review", runs: reviewRuns },
-         { label: "Organization", runs: organizationRuns },
-       ].filter((collection) => collection.runs.length > 0)
-     : [{ label: "", runs }];
-```
-
-**File**: `web/src/components/diagnose/InvestigationEvidencePane.story.test.tsx` (modified, +1/-1)
-```diff
-@@ -190,7 +190,7 @@ describe("InvestigationEvidencePane under a story", () => {
-     );
-     expect(html).toContain('data-story-lost-support="nocard"');
-     expect(html).toContain("Result in Activity");
--    expect(html).toContain("None shown above");
-+    expect(html).toContain("Recorded during this investigation");
-     expect(html).toMatch(
-       /aria-expanded="true"[^>]*aria-controls="investigation-captured-results"/,
-     );
+ // ELK is 1.5 MB; load it with the first traffic layout, not with the app.
+ let elkPromise: Promise<ELK> | null = null
+@@ -449,6 +449,7 @@ function DetailsPanel({
+   onFocus,
+   flows,
+   isRateBased,
++  hasVolumeCounts,
+ }: {
+   selection: Selection
+   onClose: () => void
+@@ -457,6 +458,7 @@ function DetailsPanel({
+   // True for sources that measure a rate rather than counting connections —
+   // Istio and Beyla both do. Changes the wording and the /s suffix.
+   isRateBased: boolean
++  hasVolumeCounts: boolean
+ }) {
+   if (!selection) return null
+ 
+@@ -680,7 +682,7 @@ function DetailsPanel({
+                         .map(([proto, count]) => (
+                           <span key={proto} className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-theme-bg text-theme-text-secondary">
+                             <span className="font-medium">{proto}</span>
+-                            {!(isRateBased && !count) && <span className="text-theme-text-tertiary">{formatVolume(count, isRateBased)}{isRateBased ? '/s' : ''}</span>}
++                            {!((isRateBased || !hasVolumeCounts) && !count) &&<span className="text-theme-text-tertiary">{formatVolume(count, isRateBased)}{isRateBased ? '/s' : ''}</span>}
+                           </span>
+                         ))}
+                     </div>
+@@ -875,10 +877,10 @@ function DetailsPanel({
+                       : protocolLabel(edgeData.flow?.l7Protocol && protocolName(edgeData.flow.l7Protocol), protocolName(edgeData.protocol))}
+                   </div>
+                 </div>
+-                {(!isRateBased || edgeData.connections > 0) && (
+-                  // A rate-based source reports no request rate for traffic with no
+-                  // HTTP, and "0/s" beside a data figure in megabytes reads as "no
+-                  // traffic" rather than "not measured".
++                {(edgeData.connections > 0 || (!isRateBased && !(edgeData.flow && (edgeData.flow.bytesSent > 0 || edgeData.flow.bytesRecv > 0)))) && (
++                  // Rate-based sources and bytes-only sources (like Caretta) report
++                  // no count here; showing "0" beside megabytes of Data reads as no
++                  // traffic rather than unmeasured count.
+                   <div className="p-2 rounded bg-theme-elevated">
+                     <div className="text-theme-text-tertiary">{isRateBased ? 'Request Rate' : 'Connections'}</div>
+                     <div className="text-theme-text-primary font-medium">
+@@ -1162,6 +1164,7 @@ export function TrafficGraph({ flows, hotPathThreshold = 0, showNamespaceGroups
+   // Beyla is rate-based too: its Connections field carries requests per second,
+   // not a connection count, so it needs the same label Istio gets.
+   const isRateBased = isRateBasedSource(trafficSource)
++  const hasVolumeCounts = reportsVolumeCounts(trafficSource)
+   const connLabel = isRateBased ? 'req/s' : 'conn'
+   const [layoutedNodes, setLayoutedNodes] = useState<Node<TrafficNodeData>[]>([])
+   const [layoutedEdges, setLayoutedEdges] = useState<Edge[]>([])
+@@ -1405,10 +1408,9 @@ export function TrafficGraph({ flows, hotPathThreshold = 0, showNamespaceGroups
+       const errorLabel = hasErrors
+         ? ` · ${isRateBased ? `${formatRate(errorRateOf(flow))} err/s` : `${formatConnections(flow.errorCount ?? 0)} err`}`
+         : ''
+-      // A source that measures rates has no count for an edge with no requests on
+-      // it — a plain TCP conversation, or one whose direction is unknown. Printing
+-      // "0/s" there reads as no traffic, on an edge that may be carrying megabytes.
+-      const bytesOnly = isRateBased && !flow.connections
++      // Sources that measure only bytes on TCP edges (Istio TCP, Beyla TCP,
++      // Caretta) report connections=0; draw throughput rather than "0".
++      const bytesOnly = !flow.connections && (isRateBased || !hasVolumeCounts)
+       const countLabel = bytesOnly ? '' : connStr
+       const throughput = bytesOnly ? throughputLabel(flow, windowSeconds) : ''
+       const edgeLabel = [throughput || l7Label + countLab
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3016** (2026-11-30): Say when the cluster's API server stops answering (@nadaverell)
-- **PR #3014** (closed): Show a Radar Cloud page on a cloud-mode Radar's own address (@hisco)
-- **PR #3013** (2026-11-30): Harden resource action write receipts and replay recovery (@nadaverell)
-- **PR #3008** (2026-11-30): Fix a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch (@nadaverell)
-- **PR #3007** (2026-11-30): Announce a cluster switch only once its connection is admitted (@nadaverell)
-- **PR #3006** (2026-11-30): Open every replacement connection as a new candidate, with no rebuild in place (@nadaverell)
+- **PR #3086** (2026-12-02): Keep the first row click on a Resources link without apiGroup (@nadaverell)
+- **PR #3084** (2026-12-02): Watch CRD kinds with no objects with one watch instead of an informer (@nadaverell)
+- **PR #3083** (2026-12-02): Show every relationship rule's link as References and Referenced By (@nadaverell)
+- **PR #3080** (closed): Watch empty CRD kinds with a bare watch instead of an informer (@nadaverell)
+- **PR #3078** (2026-12-02): Vulnerabilities: name the risky image past the cap, and check Radar Cloud's feeds only on reads (@hisco)
+- **PR #3077** (2026-12-02): deps(npm): bump react-virtuoso to 4.18.24 and update timeline jsdom test harness (@nadaverell)
 
 ---
 
@@ -3396,34 +3133,62 @@ viewport at 390 px.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a flaky SSE reader test, and name the selected cluster in the Desktop title afte
+## X. traffic): query Caretta windowed byte increases and join roles
 
 **RULE**:
-When implementing operations in `cmd/desktop/app.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/traffic/caretta.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9592d5d`: a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `880b40ad`: traffic): query Caretta windowed byte increases and join roles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/desktop/app.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/traffic/caretta.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// name invites destructive actions on the wrong cluster. A failed switch
-	// leaves the target selected, so the title names it while disconnected too.
-		if status.Context != "" {
+	"math"
+	w := rateWindowFor(opts.Since)
+	scope, err := c.resolveClusterScope(ctx, w)
+	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope, w)
+		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}, w))); err == nil {
+// carettaLinksQuery selects the increase in bytes observed per Caretta link over
+// w, in namespace when set (as either client or server), within the cluster
+// scope. caretta_links_observed is a cumulative bytes_sent counter whose
+// role="1" series measures client→server and role="2" measures server→client.
+func carettaLinksQuery(namespace string, sc clusterScope, w rateWindow) string {
+	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, role, ...}
+			return fmt.Sprintf("increase(caretta_links_observed[%s])", w.promQL)
+		return fmt.Sprintf("increase(caretta_links_observed{%s}[%s])", sc.matchers, w.promQL)
+	return fmt.Sprintf(`increase(caretta_links_observed{%s}[%s]) or increase(caretta_links_observed{%s}[%s])`,
+		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)), w.promQL,
+		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)), w.promQL)
+fun
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// name invites destructive actions on the wrong cluster.
-		if status.State == k8s.StateConnected {
+	scope, err := c.resolveClusterScope(ctx)
+	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope)
+		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}))); err == nil {
+// carettaLinksQuery selects Caretta's links, in namespace when set (as either
+// client or server), within the cluster scope.
+func carettaLinksQuery(namespace string, sc clusterScope) string {
+	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, ...}
+			return "caretta_links_observed"
+		return "caretta_links_observed{" + sc.matchers + "}"
+	return fmt.Sprintf(`caretta_links_observed{%s} or caretta_links_observed{%s}`,
+		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)),
+		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)))
+func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope, error) {
+	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", 0)
+func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, endpoint carettaEndpoint, opts FlowOptions, sc clusterScope) ([]Flow, error) {
+	promResp, err := c.queryMetrics(ctx, endpoint,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9592d5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `880b40ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

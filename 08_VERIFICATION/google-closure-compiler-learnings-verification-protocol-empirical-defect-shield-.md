@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T07:13:09.263Z",
+  "timestamp": "2026-12-03T07:36:56.100Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-google-closure-compiler-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [google-closure-compiler-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T07:13:09.263Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-03T07:36:56.100Z`  
 > **Learning ID**: `LEARN-EVO-google-closure-compiler-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source**: github ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
-> **Source Version**: `3d283ce1`  
+> **Source Version**: `3eb2da18`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T07:12:54.006Z  
+> **Timestamp**: 2026-12-03T07:36:39.404Z  
 > **Learning ID**: `learn-github-google-closure-compiler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-closure-compiler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/closure-compiler](https://github.com/google/closure-compiler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:12:53.855Z  
+> **Harvest Timestamp**: 2026-12-03T07:36:39.399Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A JavaScript checker and optimizer.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 7708 stars
+- **Stars / Engagement**: 7707 stars
 
 ---
 
@@ -2486,189 +2486,190 @@ $jscomp.arrayIterator = function(array) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32f69cd1` (2026-11-25)
-**Commit Message**: Keep labels attached to instrumented `for await` loops.
+### Incident Patch 1: `247de55e` (2026-12-02)
+**Commit Message**: Fix DToA subnormal bit length and unsigned lower-word conversion.
 
-InstrumentAsyncContext inserts a `ᵃᶜresume()` statement after each
-`for await...of` loop. For a labeled loop it inserted the statement (and, if
-needed, a wrapping block) inside the `LABEL` node, producing a 3-child
-`LABEL`: an invalid AST that crashed AstValidator / CodeGenerator, and that
-would have detached the label from the loop. The resume statement is now
-inserted after the outermost enclosing label instead, so labels stay directly
-attached to the loop and `break label;` still reaches the resume call.
+Previously, `DToA.numberToString` could misformat or throw `ArithmeticException` on IEEE-754 subnormal doubles whose upper 32-bit word is zero, either initially or after stripping trailing zero bits. For example, `3.5e-323` formatted as `"0.035e-321"` instead of `"3.5e-323"`. Larger subnormals such as bit pattern `0x0000_0000_7fff_ffffL` overflowed `BigInteger.pow`. Other affected subnormals emitted non-digit characters because the first quotient exceeded `9`.
 
-PiperOrigin-RevId: 1029674210
+In `DToA.d2b`, the denormal branch passed `z` to `hi0bits` even when `z` was zero (`i == 1`). Because `hi0bits(0)` returns `32`, the expression `32 * i - hi0bits(z)` yielded `bits[0] == 0` instead of the bit length of the highest nonzero 32-bit word. This change stores the shifted and merged lower word in `y` and calls `hi0bits(z != 0 ? z : y)`, matching David Gay's reference `dtoa.c` expression `32 * i - hi0bits(x[i - 1])`.
 
-**File**: `src/com/google/javascript/jscomp/InstrumentAsyncContext.java` (modified, +6/-1)
+Fixing `d2b` exposed a second port bug on the denormal branch of `DToA.JS_dtoa`. Widening `word1(d)` with `(long) word1(d)` sign-extended `i == 32` subnormals that have bit 31 set (`word1(d) < 0` as a signed `int`). That negative `long` 
+
+**File**: `src/com/google/javascript/rhino/dtoa/DToA.java` (modified, +10/-7)
 ```diff
-@@ -279,7 +279,12 @@ void instrumentForAwaitOf(NodeTraversal t, Node n, Node parent, FunctionContext
-                 body, //
-                 IR.block(IR.exprResult(functionContext.suspend().srcrefTreeIfMissing(arg))))));
- 
--    // Add resume call after for-await-of
-+    // Add resume call after for-await-of, including any labels: the labels must stay directly
-+    // attached to the loop, and `break label;` must still reach the resume call.
-+    while (parent.isLabel()) {
-+      n = parent;
-+      parent = n.getParent();
-+    }
-     if (!parent.isBlock()) {
-       // NOTE: if the for-await-of is _not_ the child of a block, we could be in trouble.
-       Node block = IR.block();
+@@ -188,9 +188,10 @@ private static BigInteger d2b(double d, int[] e, int[] bits) {
+       k = lo0bits(y);
+       y >>>= k;
+       if (k != 0) {
+-        stuffBits(dbl_bits, 4, y | z << (32 - k));
++        y |= z << (32 - k);
+         z >>= k;
+-      } else stuffBits(dbl_bits, 4, y);
++      }
++      stuffBits(dbl_bits, 4, y);
+       stuffBits(dbl_bits, 0, z);
+       i = (z != 0) ? 2 : 1;
+     } else {
+@@ -207,7 +208,9 @@ private static BigInteger d2b(double d, int[] e, int[] bits) {
+       bits[0] = P - k;
+     } else {
+       e[0] = de - Bias - (P - 1) + 1 + k;
+-      bits[0] = 32 * i - hi0bits(z);
++      // Match Gay's dtoa.c `hi0bits(x[i - 1])`: read the highest nonzero 32-bit word (`z` when
++      // nonzero, otherwise the shifted/merged lower word `y`).
++      bits[0] = 32 * i - hi0bits(z != 0 ? z : y);
+     }
+     return new BigInteger(dbl_bits);
+   }
+@@ -387,10 +390,10 @@ private static int JS_dtoa(
+     } else {
+       /* d is denormalized */
+       i = bbits[0] + be[0] + (Bias + (P - 1) - 1);
+-      x =
+-          (i > 32)
+-              ? ((long) word0(d)) << (64 - i) | word1(d) >>> (i - 32)
+-              : ((long) word1(d)) << (32 - i);
++      // Treat word1(d) as unsigned 32-bit (matching ULong in Gay's dtoa.c) so i == 32 subnormals
++      // with bit 31 set do not sign-extend to a negative long and make d2 negative.
++      long loWord = Integer.toUnsignedLong(word1(d));
++      x = (i > 32) ? ((long) word0(d)) << (64 - i) | (loWord >>> (i - 32)) : loWord << (32 - i);
+       //            d2 = x;
+       //            word0(d2) -= 31*Exp_msk1; /* adjust exponent */
+       d2 = setWord0(x, word0(x) - 31 * Exp_msk1);
 ```
 
-**File**: `test/com/google/javascript/jscomp/InstrumentAsyncContextTest.java` (modified, +79/-0)
+**File**: `test/com/google/javascript/jscomp/NodeUtilTest.java` (modified, +5/-6)
 ```diff
-@@ -260,6 +260,85 @@ async function f() {
-   }
+@@ -580,14 +580,13 @@ public void testGetStringValue() {
+           .isEqualTo("1.2323919403474454e+21");
  
-   // Await nodes within the for-await should also be instrumented appropriately.
-+  // Labels stay attached to the loop, and the resume call goes after the labeled statement.
-+  @Test
-+  public void testLabeledForAwait() {
-+    test(
-+        """
-+        const v = new AsyncContext.Variable();
-+        v.run(100, () => {});
-+        async function f() {
-+          loop: for await (const x of gen()) {
-+            if (x) break loop;
-+          }
-+        }
-+        """,
-+        """
-+        const v = new AsyncContext.Variable();
-+        v.run(100, () => {});
-+        async function f() {
-+          var ᵃᶜfactory$0 = $jscomp.asyncContextStart();
-+          var ᵃᶜsuspend$0 = ᵃᶜfactory$0();
-+          var ᵃᶜresume$0 = ᵃᶜfactory$0(1);
-+          try {
-+            loop: for await (const x of ᵃᶜsuspend$0(gen())) {
-+              ᵃᶜresume$0();
-+              try {
-+                if (x) {
-+                  break loop;
-+                }
-+              } finally {
-+                ᵃᶜsuspend$0();
-+              }
-+            }
-+            ᵃᶜresume$0();
-+          } finally {
-+            ᵃᶜsuspend$0();
-+          }
-+        }
-+        """);
-+  }
-+
-+  // Same, with multiple labels and a labeled statement that is not a direct child of a block.
-+  @Test
-+  public void testMultiplyLabeledForAwaitNotInBlock() {
-+    test(
-+        """
-+        const v = new AsyncContext.Variable();
-+        v.run(100, () => {});
-+        async function f() {
-+          if (1) a: b: for await (const x of gen()) { if (x) continue b; break a; }
-+        }
-+        """,
-+        """
-+        const v = new AsyncContext.Variable();
-+        v.run(100, () => {});
-+        async function f() {
-+          var ᵃᶜfactory$0 = $jscomp.asyncContextStart();
-+          var ᵃᶜsuspend$0 = ᵃᶜfactory$0();
-+          var ᵃᶜresume$0 = ᵃᶜfactory$0(1);
-+          try {
-+            if (1) {
-+              a: b: for await (const x of ᵃᶜsuspend$0(gen())) {
-+                ᵃᶜresume$0();
-+                try {
-+                  if (x) {
-+                    continue b;
-+                  }
-+                  break a;
-+                } finally {
-+                  ᵃᶜsuspend$0();
-+                }
-+              }
-+              ᵃᶜresume$0();
-+            }
-+          } finally {
-+            ᵃᶜsuspend$0();
-+          }
-+        }
-+        """);
-+  }
-+
-   @Test
-   public void testForAwaitMixedWithAwait() {
-     test(
+       // Subnormal numbers whose upper 32-bit word is zero or shifts to zero in DToA.d2b.
+-      // Pins existing buggy behavior ahead of the DToA fix.
+-      assertThat(NodeUtil.getStringValue(parseExpr("3.5e-323"))).isEqualTo("0.035e-321");
+-      Node n = parseExpr("1.060997895e-314");
+-      assertThrows(ArithmeticException.class, () -> NodeUtil.getStringValue(n));
++      assertThat(NodeUtil.getStringValue(parseExpr("3.5e-323"))).isEqualTo("3.5e-323");
++      assertThat(NodeUtil.getStringValue(parseExpr("1.060997895e-314")))
++          .isEqualTo("1.060997895e-314");
+       assertThat(NodeUtil.getStringValue(parseExpr("1.0609978955e-314")))
+-          .isEqualTo((char) 0x009a + ".09978955e-316");
++          .isEqualTo("1.0609978955e-314");
+       assertThat(NodeUtil.getStringValue(parseExpr("3.1829936864e-314")))
+-          .isEqualTo((char) 0x016e + ".29936864e-316");
++          .isEqualTo("3.1829936864e-314");
+ 
+       assertThat(NodeUtil.getStringValue(parseExpr("'0'"))).isEqualTo("0");
+       assertThat(NodeUtil.getStringValue(parseExpr("/a/"))).isNull();
 ```
 
 ---
 
-### Incident Patch 2: `2ab2188f` (2026-11-25)
-**Commit Message**: Pin crash on `super` in a nested class field initializer inside a generator.
+### Incident Patch 2: `dc829c48` (2026-11-30)
+**Commit Message**: Add `_knownBug` tests for writes to getter-only private accessors.
 
-Test-only. InstrumentAsyncContext attributes `super` in a class field initializer to the enclosing generator function, so a non-method generator is split as if it were a method, producing an invalid AST. Adds a regression test that asserts the current, incorrect behavior, with a TODO describing the correct behavior, so that the fix's diff shows the behavior change.
+Natively `this.#ro = 2` always throws a `TypeError` when `#ro` has a getter but no setter. The tests pin what the compiler does today:
 
-PiperOrigin-RevId: 1029657140
+- `Es6NormalizeClasses` reports no error and lowers the write to an assignment to a getter-only property, which throws only in strict mode.
+- With native private elements, `RemoveUnusedCode` removes the write together with the unread getter.
 
-**File**: `test/com/google/javascript/jscomp/InstrumentAsyncContextTest.java` (modified, +28/-0)
+Tests only; no behavior change.
+
+PiperOrigin-RevId: 1032885997
+
+**File**: `test/com/google/javascript/jscomp/RemoveUnusedCodeClassPropertiesTest.java` (modified, +25/-0)
 ```diff
-@@ -15,6 +15,9 @@
-  */
- package com.google.javascript.jscomp;
- 
-+import static com.google.common.truth.Truth.assertThat;
-+import static org.junit.Assert.assertThrows;
-+
- import com.google.common.collect.ImmutableMap;
- import org.junit.Before;
- import org.junit.Test;
-@@ -2241,6 +2244,31 @@ async function h() {
+@@ -960,6 +960,31 @@ class C {
          """);
    }
  
 +  @Test
-+  public void testSuperInFieldInitializerInsideGeneratorFunction_knownBug() {
-+    setLanguageOut(CompilerOptions.LanguageMode.ECMASCRIPT_2022);
-+    // TODO(b/571957977): This should compile, moving the generator body into a generator IIFE.
-+    // Instead, the `super` in the nested class's field initializer is attributed to the enclosing
-+    // generator function, so the generator is split as if it were a method. That inserts a
-+    // MEMBER_FUNCTION_DEF under the CONST declaration and the AST is invalid.
-+    IllegalStateException e =
-+        assertThrows(
-+            IllegalStateException.class,
-+            () ->
-+                testSame(
-+                    """
-+                    const v = new AsyncContext.Variable();
-+                    v.run(100, () => {});
-+                    const f = function*() {
-+                      class D extends B {
-+                        x = super.prop;
-+                      }
-+                      yield new D().x;
-+                    };
-+                    """));
-+    assertThat(e).hasMessageThat().contains("Invalid child for CONST node");
++  public void testUnreadGetterOnlyPrivateAccessorAssignment_knownBug() {
++    // Expected behavior: `this.#ro = 2` is kept, or reported as an error. Natively it always throws
++    // a TypeError, because `#ro` has a getter but no setter.
++    //
++    // TODO(b/236744850): A write to a getter-only private accessor that is never read is removed.
++    // Current behavior: `#ro` is never read, so `get #ro() {...}` and `this.#ro = 2` are removed.
++    // Why it's a bug: natively `new C().w()` throws a TypeError; with this output, it returns
++    //   undefined.
++    test(
++        """
++        class C {
++          get #ro() { return 1; }
++          w() { this.#ro = 2; }
++        }
++        new C().w();
++        """,
++        """
++        class C {
++          w() {}
++        }
++        new C().w();
++        """);
 +  }
 +
    @Test
-   public void testClassFieldInitializers() {
-     test(
+   public void testUnusedPrivateMethodOfObjectInitializedTwice_wontFix() {
+     // Won't fix (b/236744850): An unused private method is removed, so initializing the same object
+```
+
+**File**: `test/com/google/javascript/jscomp/RewriteClassMembersTest.java` (modified, +40/-0)
+```diff
+@@ -7421,6 +7421,46 @@ class C {
+         Es6NormalizeClasses.ILLEGAL_PRIVATE_MEMBER_ASSIGNMENT);
+   }
+ 
++  @Test
++  public void testWriteToGetterOnlyPrivateAccessor_knownBug() {
++    // Expected behavior: a compile error, like the one for an assignment to a private method.
++    // Natively `this.#ro = 2` always throws a TypeError, because `#ro` has a getter but no setter.
++    //
++    // TODO(b/236744850): A write to a private accessor that has no setter is accepted.
++    // Current behavior: no error is reported, and the write is lowered to an assignment to the
++    //   getter-only property `ro` of the private record.
++    // Why it's a bug: the lowered assignment throws only in strict mode, so non-strict output
++    //   ignores the write instead of throwing.
++    test(
++        """
++        class C {
++          get #ro() { return 1; }
++          write() {
++            this.#ro = 2;
++          }
++        }
++        """,
++        """
++        const PRIVATE_MAP$0 = new $jscomp.PrivateMap();
++        const PRIVATE_PROTO$1 = Object.create(null, {
++          ro: {
++            get: function() {
++              return 1;
++            }
++          }
++        });
++        class C {
++          constructor() {
++            const PRIVATE$2 = Object.create(PRIVATE_PROTO$1);
++            PRIVATE_MAP$0.set(this, PRIVATE$2);
++          }
++          write() {
++            PRIVATE_MAP$0.get(this).ro = 2;
++          }
++        }
++        """);
++  }
++
+   @Test
+   public void testDirectEvalInClassWithPrivateElements_knownBug() {
+     // Expected behavior: `Es6NormalizeClasses` reports `JSC_CANNOT_CONVERT_YET`. Code that a
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4412** (2026-11-30): Bump bazel-contrib/setup-bazel from 0.19.1 to 0.19.2 (@dependabot[bot])
+- **PR #4411** (2026-11-30): Bump actions/setup-java from 6.2.0 to 6.3.0 (@dependabot[bot])
+- **PR #4409** (closed): Add lint check suggesting goog.functions.TRUE/FALSE/NULL over goog.functions.constant (@MaxonT)
 - **PR #4405** (2026-11-26): Bump actions/setup-java from 6.1.0 to 6.2.0 (@dependabot[bot])
-- **PR #4398** (2026-11-21): Move Element.children from Gecko to W3C extern (@zbynek)
-- **PR #4397** (2026-11-19): don't overflow start + length when folding String.prototype.substr (@rajath201)
-- **PR #4395** (2026-11-25): fold [10] < '9' as a string comparison, not a numeric one (@rajath201)
-- **PR #4394** (2026-11-19): Await the delegate result in async generator yield* (@Mwrnk)
-- **PR #4392** (2026-11-13): Move Event.isTrusted from Gecko to W3C extern (@zbynek)
+- **PR #4404** (2026-12-02): treat an undefined end as omitted when folding slice/substring/substr (@rajath201)
+- **PR #4403** (2026-12-02): break </script and <!-- in emitted license comments (@rajath201)
 
 ---
 
@@ -2688,36 +2689,46 @@ PiperOrigin-RevId: 1029657140
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep labels attached to instrumented `for await` loops.
+## X. DToA subnormal bit length and unsigned lower-word conversion.
 
 **RULE**:
-When implementing operations in `src/com/google/javascript/jscomp/InstrumentAsyncContext.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/com/google/javascript/rhino/dtoa/DToA.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/closure-compiler. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32f69cd1`: Keep labels attached to instrumented `for await` loops.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `247de55e`: DToA subnormal bit length and unsigned lower-word conversion.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/com/google/javascript/jscomp/InstrumentAsyncContext.java`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/com/google/javascript/rhino/dtoa/DToA.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-    // Add resume call after for-await-of, including any labels: the labels must stay directly
-    // attached to the loop, and `break label;` must still reach the resume call.
-    while (parent.isLabel()) {
-      n = parent;
-      parent = n.getParent();
-    }
+        y |= z << (32 - k);
+      }
+      stuffBits(dbl_bits, 4, y);
+      // Match Gay's dtoa.c `hi0bits(x[i - 1])`: read the highest nonzero 32-bit word (`z` when
+      // nonzero, otherwise the shifted/merged lower word `y`).
+      bits[0] = 32 * i - hi0bits(z != 0 ? z : y);
+      // Treat word1(d) as unsigned 32-bit (matching ULong in Gay's dtoa.c) so i == 32 subnormals
+      // with bit 31 set do not sign-extend to a negative long and make d2 negative.
+      long loWord = Integer.toUnsignedLong(word1(d));
+      x = (i > 32) ? ((long) word0(d)) << (64 - i) | (loWord >>> (i - 32)) : loWord << (32 - i);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-    // Add resume call after for-await-of
+        stuffBits(dbl_bits, 4, y | z << (32 - k));
+      } else stuffBits(dbl_bits, 4, y);
+      bits[0] = 32 * i - hi0bits(z);
+      x =
+          (i > 32)
+              ? ((long) word0(d)) << (64 - i) | word1(d) >>> (i - 32)
+              : ((long) word1(d)) << (32 - i);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32f69cd1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `247de55e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -15588,3 +15588,7 @@
 | `CYCLE-20261203-EU6I` | `2026-12-03T07:26:59.658Z` | `mikelikesdesign/SwiftUI-experiments` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11937` | Yes (`48145aa8...`) |
 | `CYCLE-20261203-EWHP` | `2026-12-03T07:27:02.653Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11938` | Yes (`0a4364b8...`) |
 | `CYCLE-20261203-F0LI` | `2026-12-03T07:27:07.974Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11939` | Yes (`79640b3c...`) |
+| `CYCLE-20261203-R8NZ` | `2026-12-03T07:36:38.303Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11940` | Yes (`45607530...`) |
+| `CYCLE-20261203-RAK0` | `2026-12-03T07:36:40.752Z` | `google/closure-compiler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11941` | Yes (`dc76b109...`) |
+| `CYCLE-20261203-REA3` | `2026-12-03T07:36:45.579Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11942` | Yes (`0c1cd01f...`) |
+| `CYCLE-20261203-RHRJ` | `2026-12-03T07:36:50.095Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11943` | Yes (`160c65ab...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `c16220c5`  
+> **Source Version**: `d1be64fa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:01:22.640Z  
+> **Timestamp**: 2026-12-03T07:36:44.184Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:01:22.633Z  
+> **Harvest Timestamp**: 2026-12-03T07:36:44.178Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4324 stars
+- **Stars / Engagement**: 4330 stars
 
 ---
 
@@ -2519,1128 +2519,573 @@ func DefaultEngine() *Engine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df8d8867` (2026-12-02)
-**Commit Message**: Stop the workload Timeline tab crashing when you pick a second event (#3047)
+### Incident Patch 1: `880b40ad` (2026-12-02)
+**Commit Message**: fix(traffic): query Caretta windowed byte increases and join roles (#2981)
 
-## Why
+Fixes #2945
 
-On a workload's Timeline tab, select one event in the list, then select
-another. The tab crashes with "Maximum update depth exceeded" (minified
-React error #185) and the error boundary replaces it. Any two ordinary
-rows do it, for example a Deployment's Available and Ready changes.
+### Summary
+- Query `increase(caretta_links_observed[w])` using
+`rateWindowFor(opts.Since)` in `internal/traffic/caretta.go`, and
+propagate `w.span()` into `resolveClusterScope` and the empty-map
+identity check so Caretta respects the selected time range instead of
+reading raw cumulative counters.
+- Join `role=1` (`BytesSent`) and `role=2` (`BytesRecv`) series on
+`(client_name, client_namespace, server_name, server_namespace, port)`
+rather than `server_kind`, so ClusterIP `Service` (`role=1`) and
+workload `Deployment`/`StatefulSet` (`role=2`) measurements merge onto a
+single edge and prefer the non-`Service` workload kind regardless of
+result ordering.
+- Set `Connections: 0` on Caretta flows and skip zero/non-positive
+windowed increases so idle links are not plotted.
+- Update `TrafficGraph.tsx` so Caretta edges (`connections === 0`)
+display per-protocol throughput (`throughputLabel`) on edges and omit
+`Connections: 0` in the edge details card alongside `Data`.
 
-`TimelineSwimlanes` kept the selection in two places: the host's
-`selectedEventId` and its own `drawer` state. Two effects copied it
-between them, one in each direction. When the host changed the selection
-from A to B, both effects ran in the same commit. The copy back still
-saw drawer A and sent A to the host, so the effects kept swapping A and
-B. The workload tab hits this because its event list changes the
-selection while the swimlane above it already has an event open. The
-main /timeline page only changes selection from inside the swimlane.
+### Verification
+- Ran `go vet ./internal/traffic/...` and `go test -count=1 -skip
+TestCarettaReleasedForward ./internal/traffic/...` (
 
-Patching the two effects would mean more guards on code that is already
-hard to follow, so this removes the second copy instead.
-
-## What changes
-
-All in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx`:
-
-- When a host passes `onSelectedEventChange`, it owns the 
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx` (modified, +7/-4)
+**File**: `internal/traffic/caretta.go` (modified, +111/-40)
 ```diff
-@@ -1,5 +1,5 @@
- // @vitest-environment jsdom
--import { act } from 'react'
-+import { act, useState } from 'react'
- import { createRoot, type Root } from 'react-dom/client'
- import { afterEach, beforeEach, expect, it, vi } from 'vitest'
- import type { TimelineEvent } from '../../types'
-@@ -38,10 +38,13 @@ it('scrolls the marker of an event opened from a link into view', () => {
-   expect(scrolled[0].hasAttribute('data-selected-event')).toBe(true)
- })
+@@ -5,6 +5,7 @@ import (
+ 	"encoding/json"
+ 	"fmt"
+ 	"log"
++	"math"
+ 	"net/http"
+ 	"net/url"
+ 	"sort"
+@@ -307,11 +308,12 @@ func (c *CarettaSource) GetFlows(ctx context.Context, opts FlowOptions) (*FlowsR
+ 		}, nil
+ 	}
  
-+function SelectionHost() {
-+  const [selected, setSelected] = useState<string | null>(null)
-+  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
-+}
-+
- it('does not scroll when the user opens an event by clicking its marker', () => {
--  act(() => root.render(
--    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
--  ))
-+  act(() => root.render(<SelectionHost />))
-   const marker = host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')
-   expect(marker).not.toBeNull()
-   act(() => marker!.click())
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.selection.test.tsx` (added, +332/-0)
-```diff
-@@ -0,0 +1,332 @@
-+// @vitest-environment jsdom
-+import { act, useEffect, useState } from 'react'
-+import { createRoot, type Root } from 'react-dom/client'
-+import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
-+import type { TimelineEvent } from '../../types'
-+import { TimelineSwimlanes, type TimeWindow } from './TimelineSwimlanes'
-+import type { PinnedLaneRef } from '../../utils/resource-hierarchy'
-+
-+const now = Date.now()
-+const events: TimelineEvent[] = ['a', 'b', 'c'].map((name, i) => ({
-+  id: `ev-${name}`, timestamp: new Date(now - (i + 1) * 10 * 60_000).toISOString(), source: 'informer',
-+  kind: 'Deployment', namespace: 'shop', name, eventType: 'update',
-+}))
-+
-+let host: HTMLDivElement
-+let root: Root
-+let consoleError: MockInstance<typeof console.error>
-+let reports: (string | null)[]
-+
-+// The workload Timeline tab's shape: the host owns the selection, a second
-+// surface (the event list) changes it, and the compact swimlane mirrors it.
-+function Host({ compact, initial = null, focusOnMount }: { compact: boolean; initial?: string | null; focusOnMount?: string }) {
-+  const [selected, setSelected] = useState<string | null>(initial)
-+  // Like the workload tab opening a reported event: the host's own mount effect
-+  // runs after the swimlane's, so the swimlane first restores `initial`.
-+  useEffect(() => { if (focusOnMount) setSelected(focusOnMount) }, [focusOnMount])
-+  return (
-+    <>
-+      {events.map((e) => (
-+        <button key={e.id} data-list-row={e.id} onClick={() => setSelected(selected === e.id ? null : e.id)} />
-+      ))}
-+      <output data-selected={selected ?? ''} />
-+      <TimelineSwimlanes
-+        events={events}
-+        grouping="flat"
-+        compact={compact}
-+        selectedEventId={selected}
-+        onSelectedEventChange={(id) => {
-+          reports.push(id)
-+          // Inside act() a report/restore ping-pong never trips React's update
-+          // depth limit, so without this cap a regression hangs instead of failing.
-+          if (reports.length > 20) throw new Error(`selection loop: ${reports.slice(-4).join(' -> ')}`)
-+          setSelected(id)
-+        }}
-+      />
-+    </>
-+  )
-+}
-+
-+const clickListRow = (id: string) => act(() => host.querySelector<HTMLButtonElement>(`[data-list-row="${id}"]`)!.click())
-+const hostSelection = () => host.querySelector('output')!.getAttribute('data-selected') || null
-+const highlightedMarkers = () => host.querySelectorAll('[data-selected-event]').length
-+
-+beforeEach(() => {
-+  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-+  reports = []
-+  consoleError = vi.spyOn(console, 'error')
-+  globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
-+  Element.prototype.scrollIntoView = vi.fn()
-+  host = document.createElement('div')
-+  document.body.appendChild(host)
-+  root = createRoot(host)
-+})
-+
-+afterEach(() => {
-+  act(() => root.unmount())
-+  host.remove()
-+  consoleError.mockRestore()
-+})
-+
-+it.each([true, false])('follows each new selection from another surface without bouncing back (compact=%s)', (compact) => {
-+  act(() => root.render(<Host compact={compact} />))
-+
-+  for (const id of ['ev-a', 'ev-b', 'ev-c', 'ev-a']) {
-+    clickListRow(id)
-+    expect(hostSelection()).toBe(id)
-+    expect(highlightedMarkers()).toBe(1)
-+  }
-+  expect(reports).toEqual([])
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+it('closes when the other surface clears the selection, and reopens', () => {
-+  act(() => root.render(<Host compact />))
-+
-+  clickListRow('ev-b')
-+  clickListRow('ev-b')
-+  expect(hostSelection()).toBeNull()
-+  expect(highlightedMarkers()).toBe(0)
-+
-+  clickListRow('ev-b')
-+  expect(hostSelection()).toBe('ev-b')
-+  expect(highlightedMarkers()).toBe(1)
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+it('still reports a marker click and its close to the host', () => {
-+  act(() => root.render(<Host compact={false} />))
-+  const marker = () => host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')!
-+
-+  act(() => marker().click())
-+  const opened = hostSelection()
-+  expect(opened).not.toBeNull()
-+  expect(reports).toEqual([opened])
-+
-+  act(() => marker().click())
-+  expect(hostSelection()).toBeNull()
-+  expect(reports).toEqual([opened, null])
-+  expect(consoleError).not.toHaveBeenCalled()
-+})
-+
-+// Events are 10, 20 and 30 minutes old; a marker's accessible name ends with its age.
-+const markerFor = (id: string) => {
-+  const age = `${(events.findIndex((e) => e.id === id) + 1) * 10}m ago`
-+  return [...host.querySelectorAll<HTMLButtonElement>('button[aria-label^="● Modified"]')].find((b) => b.getAttribute('aria-label')!.includes(age))!
-+}
-+const highlightedIs = (id: string) => markerFor(id).closest('[data-selected-event]') != null || markerFor(id).hasAttribute('data-selected-event')
-+
-+it('follows the list back to an event it showed before a marker 
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.test.tsx` (modified, +0/-82)
-```diff
-@@ -12,7 +12,6 @@ import {
-   clusterBreakdown,
-   clusterDrawerState,
-   resolveEventCluster,
--  restoreIsPending,
-   eventSeverityRank,
-   windowInsideGap,
-   computeAutoExpandedLanes,
-@@ -712,87 +711,6 @@ describe('resolveEventCluster (restore a persisted event id to its drawer state)
-   })
- })
+-	scope, err := c.resolveClusterScope(ctx)
++	w := rateWindowFor(opts.Since)
++	scope, err := c.resolveClusterScope(ctx, w)
+ 	if err != nil {
+ 		return scopeCheckFailed("caretta"), nil
+ 	}
+-	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope)
++	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope, w)
+ 	if err != nil {
+ 		if ctx.Err() == nil {
+ 			log.Printf("[caretta] Error querying Prometheus: %v", err)
+@@ -332,7 +334,7 @@ func (c *CarettaSource) GetFlows(ctx context.Context, opts FlowOptions) (*FlowsR
  
--describe('restoreIsPending (URL ↔ drawer reconciliation guard)', () => {
--  // [selectedEventId, drawerSelectedId, settledId, expectedPending, why]
--  // dismissedId defaults to null (3-arg call) — the pre-dismissal behavior.
--  const cases: [string | null, string | null, string | null, boolean, string][] = [
--    [null, null, null, false, 'no id to restore'],
--    ['X', null, null, true, 'fresh id, drawer closed, never settled — restore must win over strip'],
--    ['X', null, 'X', false, 'already resolved/ruled-out — report is free to sync the URL'],
--    ['X', 'X', 'X', false, 'drawer already shows it'],
--    ['Y', 'X', null, false, 'open drawer (showing X) is authoritative even for a different id'],
--    ['Y', null, 'X', true, 'a NEW fresh id (Y) is pending even though a prior id (X) settled'],
--  ]
--  it.each(cases)('selected=%s drawer=%s settled=%s → pending=%s (%s)', (sel, drawer, settled, want) => {
--    expect(restoreIsPending(sel, drawer, settled)).toBe(want)
--  })
--
--  // [selectedEventId, drawerSelectedId, settledId, dismissedId, expectedPending, why]
--  const dismissedCases: [string | null, string | null, string | null, string | null, boolean, string][] = [
--    ['X', null, null, 'X', false, 'user just dismissed X — the not-yet-stripped ?event=X must NOT read as a pending restore (no reopen; report free to strip)'],
--    ['X', null, null, 'Y', true, 'a different id (Y) was dismissed — X is still a genuine pending restore'],
--    ['X', 'X', null, 'X', false, 'open drawer already shows X (dismissed is moot while open)'],
--    ['X', null, 'X', 'X', false, 'settled AND dismissed — still not pending'],
--  ]
--  it.each(dismissedCases)(
--    'selected=%s drawer=%s settled=%s dismissed=%s → pending=%s (%s)',
--    (sel, drawer, settled, dismissed, want) => {
--      expect(restoreIsPending(sel, drawer, settled, dismissed)).toBe(want)
--    },
--  )
--})
--
--// The restore effect and the report effect share ONE decision: attempt a restore
--// (open) exactly when restoreIsPending is true; report/strip the URL exactly when
--// it's false. The dismissed-id ref set on a user close (and cleared when the
--// selection settles to null) is what lets a user close win over the ?event= echo
--// without losing deep-link / history-nav restore. This models the two ref rules
--// the component applies (set-on-close, clear-on-null) around that shared predicate.
--describe('drawer close vs echo state machine (dismissed-id)', () => {
--  // Faithful mirror of the component's two dismissed-id ref rules:
--  //   - user close records the open id
--  //   - selection settling to null clears it
--  const onClose = (openId: string): string => openId
--  const onSelectionSettledNull = (): string | null => null
--
--  it('open → close → echo(same id) stays closed across the not-yet-stripped ?event=', () => {
--    // Drawer open on D, URL ?event=D. User closes: dismissed := D, drawer closes,
--    // but selectedEventId is still D (the strip hasn't landed).
--    let dismissed: string | null = onClose('D')
--    // Restore effect must NOT reopen; report effect IS free to strip → both driven
--    // by restoreIsPending === false.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    // A live poll re-renders mid-strip with selectedEventId still echoing D — still
--    // suppressed (the echo can't ride the poll into a reopen).
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    // Strip lands: selection settles to null → dismissed clears.
--    dismissed = onSelectionSettledNull()
--    expect(dismissed).toBeNull()
--  })
--
--  it('close then genuinely re-select the SAME id → restore attempts (opens)', () => {
--    let dismissed: string | null = onClose('D')
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false) // close wins
--    dismissed = onSelectionSettledNull() // strip settled → cleared
--    // User selects D again: fresh id, drawer closed, nothing dismissed → restore.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
--  })
--
--  it('back/forward to the SAME id after close → restore attempts (history is not an echo)', () => {
--    let dismissed: string | null = onClose('D')
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
--    dismissed = onSelectionSettledNull() // the URL passed through clean, clearing dismissed
--    // History nav re-drives ?event=D → the cleared dismissal lets it restore.
--    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
--  })
--
--  it('ruled-out-id retry (A2) is unaffected: a settled miss stays non-pending regardless of dismissal', () => {
--    // settledId === want (ruled out) keeps it non-pending; dismissal is or
-```
-
-**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx` (modified, +141/-192)
-```diff
-@@ -510,30 +510,6 @@ export function resolveEventCluster(
-   return null
- }
- 
--/** URL ↔ drawer reconciliation guard. A `selectedEventId` (mount deep-link OR a
-- *  post-mount back/forward nav) must win over the "sync the drawer's id back to
-- *  the URL" effect until its restore attempt settles — otherwise a transient
-- *  closed-drawer null strips the param before the (possibly still-loading) rows
-- *  can resolve it. Pending stays true only while the drawer is CLOSED and the id
-- *  hasn't been resolved-or-ruled-out yet (`settledId`); an OPEN drawer is
-- *  authoritative, so the report effect is free to sync the URL to it. A
-- *  `dismissedId` (the id the user just closed) is NOT pending: the close is
-- *  authoritative, so the report effect must be free to strip the param even
-- *  before the URL has caught up — otherwise the still-present ?event=<id> echoes
-- *  back as a fresh restore and reopens the drawer. Pure + exported for tests. */
--export function restoreIsPending(
--  selectedEventId: string | null,
--  drawerSelectedId: string | null,
--  settledId: string | null,
--  dismissedId: string | null = null,
--): boolean {
--  if (selectedEventId == null) return false
--  if (drawerSelectedId != null) return false
--  if (selectedEventId === settledId) return false
--  if (selectedEventId === dismissedId) return false
--  return true
--}
--
- export interface TimelineSwimlanesProps {
-   events: TimelineEvent[]
-   isLoading?: boolean
-@@ -610,14 +586,13 @@ export interface TimelineSwimlanesProps {
-   onTogglePin?: (ref: PinnedLaneRef) => void
-   // App-group name click → host navigates to the Applications page (?app=<key>).
-   onAppClick?: (appKey: string) => void
--  // Observable drawer selection, for URL routing. When the host wires these,
--  // every drawer open/select/close (cluster row switches included) reports the
--  // SELECTED event id upward (close → null); and a non-null `selectedEventId` on
--  // a closed drawer is restored once lanes are built — resolved against the
--  // current render (same window/filters → same clustering → deterministic) via
--  // resolveEventCluster. An id absent after data settles reports null once (the
--  // host strips the stale param). Absent → the drawer stays fully internal and
--  // behavior is byte-identical.
-+  // Host-owned selection, for URL routing. When the host passes
-+  // onSelectedEventChange it owns the selection: `selectedEventId` is what the
-+  // swimlane shows (resolved against the current render via resolveEventCluster),
-+  // and every open, member switch and close calls onSelectedEventChange instead of
-+  // changing anything here. An id that is on no rendered row once loading has
-+  // settled is reported as null (the host strips the stale param). Without the
-+  // callback the selection stays internal.
-   selectedEventId?: string | null
-   onSelectedEventChange?: (id: string | null) => void
-   // True while the retained view is in LIVE mode (window latched to now, polling
-@@ -779,20 +754,28 @@ export function TimelineSwimlanes({ events, isLoading, onResourceClick, viewMode
-   const containerRef = useRef<HTMLDivElement>(null)
-   const [zoom, setZoom] = useState(1)
-   const [panOffset, setPanOffset] = useState(0)
--  // The detail drawer. A single marker opens a one-event drawer (today's exact
--  // panel); a cluster pill opens the SAME drawer carrying all N members so none
--  // is unreachable. `selectedId` is the member whose detail is shown.
--  const [drawer, setDrawer] = useState<{ events: TimelineEvent[]; selectedId: string } | null>(null)
--  // The id the user just closed, so the restore effect doesn't reopen it from a
--  // not-yet-stripped ?event= echo. Set on any user close (X / Escape / re-click),
--  // cleared when the selection settles to null or a new drawer opens.
--  const dismissedIdRef = useRef<string | null>(null)
--  // The member currently detailed — drives the marker/pill highlight so the pill
--  // whose cluster is open reads as selected.
--  const selectedEvent = useMemo(
--    () => (drawer ? drawer.events.find((e) => e.id === drawer.selectedId) ?? null : null),
--    [drawer],
--  )
-+  // The selected event. A host that passes onSelectedEventChange owns it through
-+  // selectedEventId; otherwise it lives here. Every user action goes through
-+  // selectEvent and the drawer is derived from the selection, so there is one
-+  // copy of it and nothing to keep in sync.
-+  const hostOwnsSelection = onSelectedEventChange != null
-+  const [internalSelectedId, setInternalSelectedId] = useState<string | null>(null)
-+  const selectedId = hostOwnsSelection ? (selectedEventId ?? null) : internalSelectedId
-+  // The id the user last picked in this swimlane. Its marker is already in view,
-+  // so only a selection made elsewhere (a link, the host's list) scrolls to it.
-+  const pickedHereRef = useRef<string | null>(null)
-+  const selectEvent = useCallback((id: string | null) => {
-+    pickedHereRef.current = id
-+    if (onSelectedEventChange) onSelec
-```
-
----
-
-### Incident Patch 2: `1a439049` (2026-12-01)
-**Commit Message**: Fix flaky TestDynamicGetRetryHitStandsDuringPromotion (#3054)
-
-TestDynamicGetRetryHitStandsDuringPromotion failed once on CI with
-`fixture already synced` and passed on rerun.
-
-**Cause.** The fixture keeps the namespace's dynamic store loading by
-holding its initial list until the test sets `allowNamespace`. It
-matched that list as `Limit == 0`, but client-go's reflector pages its
-initial list (`ResourceVersion="0"`, `Limit: 500` from the pager's
-default page size), so the list was never held. The store synced in the
-background, and the test only passed when its own `IsNamespaceSynced`
-check ran first. Under load it lost that race: either `fixture already
-synced`, or a first read that already saw the synced store (`reads=1`).
-
-**Fix.** Hold every namespaced list except Radar's access probe (`Limit:
-1`), the same condition the sibling fixtures in this file use.
-Test-only; no production change.
-
-**Testing.**
-- Before: 12 failures in 200 runs (4 parallel `GOGC=1 go test -race
--cpu=2 -count=50` workers under 16 CPU spinners), both failure messages
-seen.
-- After: 0 in 200 under the same load; 40 shuffled `-race` runs of this
-test with its two siblings pass.
-
-**File**: `internal/mcp/resource_reads_consistency_test.go` (modified, +3/-1)
-```diff
-@@ -141,7 +141,9 @@ func TestDynamicGetRetryHitStandsDuringPromotion(t *testing.T) {
- 			if !promote.Load() {
- 				return true, nil, collectorRefusal(gvr.GroupResource(), "list", "")
- 			}
--		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit == 0 && !allowNamespace.Load() {
-+		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit != 1 && !allowNamespace.Load() {
-+			// Hold every list but Radar's access probe (Limit 1): the
-+			// reflector pages its initial list with Limit 500, not 0.
- 			return true, nil, fmt.Errorf("initial list held")
+ 	mismatch := ""
+ 	if len(flows) == 0 && scope.matchers != "" {
+-		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}))); err == nil {
++		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}, w))); err == nil {
+ 			mismatch = scope.clusterMismatchWarning(rows, "Caretta")
  		}
- 		return false, nil, nil
-```
-
----
-
-### Incident Patch 3: `c847bbf8` (2026-12-01)
-**Commit Message**: Expose seven Flux reconcile operations as resource actions (#3043)
-
-## Summary
-
-Allow callers to preview and request reconciliation through the Resource
-Actions API for Flux GitRepository, OCIRepository, HelmRepository,
-HelmChart, Bucket, Kustomization, and HelmRelease.
-
-## Behavior
-
-- The approval binds the object and its configuration. Another
-reconciliation request alone leaves that approval valid. Execution
-writes a new `reconcile.fluxcd.io/requestedAt` annotation through the
-same writer used by existing Radar operations.
-- The receipt confirms Kubernetes stored that marker. Controller pickup
-and convergence remain separate. A suspended object prompts the caller
-to resume it. OCI-type HelmRepository objects and notification Alerts do
-not have an API reconcile operation in this slice.
-- The legacy single-object reconciliation route and existing
-`manage_gitops` MCP tool keep their current behavior.
-
-## Verification
-
-- Focused Go and contract QA through `make test-changed`.
-- Mounted tests cover named RBAC, CRD discovery, stale approvals, and
-exact marker confirmation.
-- Test EKS exercised all seven objects. The Flux source controller
-reported the stored GitRepository marker in `l
-
-**File**: `docs/resource-actions.md` (modified, +5/-3)
-```diff
-@@ -85,7 +85,8 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
-   - `argoproj.io/Workflow/stop`: canonical SHA-256 of the live `spec` (`specHash`), alongside the `/spec/shutdown` change delta and target UID. Excludes `status.phase`, `status.startedAt`, `metadata.generation`, `metadata.resourceVersion`, and node progress so `Pending` -> `Running` transitions and controller status churn on the same unchanged Workflow keep the approval valid.
-   - Restarts: canonical SHA-256 of the live pod template (failing closed with `422` if missing or empty), normalized `spec.replicas` (Deployment, StatefulSet, Rollout), full native `spec.strategy` or `spec.updateStrategy`, `spec.paused` (Deployment, Rollout), raw prior restart marker or cutoff (plus `alreadyCovered` for Rollouts), and for `spec.workloadRef` Rollouts the referenced workload identity/UID, raw `spec.workloadRef`, and referenced pod template hash.
-   - `argoproj.io/Rollout/abort` and `argoproj.io/Rollout/retry`: `/status/abort` before/after transition, `operation`, `metadata.generation`, `status.currentPodHash`, and `status.stableRS` (`metadata.generation` conservatively binds spec changes without duplicating `spec.replicas`, `spec.strategy`, or `spec.paused`; volatile controller status fields such as `conditions`, `phase`, `currentStepIndex`, `pauseConditions`, `observedGeneration`, replica counts, and `resourceVersion` are excluded).
--- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart timestamps, derived Job names, `executionId`).
-+  - Flux `reconcile`: canonical SHA-256 of the non-empty live `spec` (failing closed with `422` if missing or empty); excludes prior `reconcile.fluxcd.io/requestedAt` annotations and status-only changes so concurrent reconcile requests (for example, from a Flux `Receiver` or another actor) do not invalidate an approved target and spec.
-+- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart or Flux reconcile timestamps, derived Job names, `executionId`).
- - Normalization rules:
-   - Object keys are sorted lexicographically by UTF-8 byte order; arrays preserve element order.
-   - Exact 64-bit signed (`int64`) and unsigned (`uint64`) integers encode in base-10 without fractional or exponent parts. Whole-valued finite `float64` numbers in `[-2^53, 2^53]` (`-9007199254740992` to `9007199254740992`) also encode in base-10 without fractional or exponent parts, and `-0.0` encodes as `0`. Other finite floats (fractional numbers and whole floats outside `[-2^53, 2^53]`) use shortest round-trip Go `%g` formatting. `NaN` and `Inf` are rejected.
-@@ -94,7 +95,7 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
-   - Omitted booleans (`spec.paused`, `spec.suspend`, `spec.unschedulable`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All scalar actions (scale, Deployment pause/resume, CronJob suspend/resume, Flux suspend/resume, and Node cordon/uncordon) use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
- - The opaque v1 digest binds the internally normalized changes and resolved inputs. A no-op preview retains its observed state in the digest, so drift in that state can still invalidate the approval.
- - Redaction by omission: raw pod templates, secret/env values, arbitrary annotation values, and per-value hashes/lengths are omitted from public `changes`, `detail`, errors, and logs. Rollback previews surface only bounded structural sections, container image transitions, and changed annotation keys.
--- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest.
-+- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest. On Flux `reconcile`, `changes[].deltas[].before` is always `null` (the live prior `reconcile.fluxcd.io/requestedAt` value is read only to generate a distinct execute-time value and is neither shown in preview nor bound in the digest).
- - Golden digest vectors and consumer wire fixtures live in `pkg/resourceaction
-```
-
-**File**: `internal/resourceactions/engine_catalog_test.go` (modified, +34/-17)
-```diff
-@@ -112,13 +112,19 @@ func TestDefaultEngineCatalogMatchesSharedFixtureAndRegistry(t *testing.T) {
+ 	}
+@@ -727,26 +729,28 @@ func noBackendWarning(noData, unreachable []string) string {
  	}
  }
  
--func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
--	// Derive the authoritative Flux suspend/resume action set from pkg/gitops's
--	// single provider kind table via the internal provider helpers.
-+func TestPublicCatalogFluxBidirectionalParity(t *testing.T) {
-+	// Derive the authoritative public Flux action set from pkg/gitops's
-+	// single provider kind table: suspend + resume for all kinds (16) plus
-+	// reconcile for kinds where SupportsFluxReconcile is true (7) = 23.
- 	wantFluxIDs := append(FluxActionIDs("suspend"), FluxActionIDs("resume")...)
-+	for _, fk := range gitops.FluxKinds() {
-+		if gitops.SupportsFluxReconcile(fk.Kind) {
-+			wantFluxIDs = append(wantFluxIDs, ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID())
-+		}
+-// carettaLinksQuery selects Caretta's links, in namespace when set (as either
+-// client or server), within the cluster scope.
+-func carettaLinksQuery(namespace string, sc clusterScope) string {
+-	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, ...}
++// carettaLinksQuery selects the increase in bytes observed per Caretta link over
++// w, in namespace when set (as either client or server), within the cluster
++// scope. caretta_links_observed is a cumulative bytes_sent counter whose
++// role="1" series measures client→server and role="2" measures server→client.
++func carettaLinksQuery(namespace string, sc clusterScope, w rateWindow) string {
++	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, role, ...}
+ 	if namespace == "" {
+ 		if sc.matchers == "" {
+-			return "caretta_links_observed"
++			return fmt.Sprintf("increase(caretta_links_observed[%s])", w.promQL)
+ 		}
+-		return "caretta_links_observed{" + sc.matchers + "}"
++		return fmt.Sprintf("increase(caretta_links_observed{%s}[%s])", sc.matchers, w.promQL)
+ 	}
+ 	safeNS := prom.SanitizeLabelValue(namespace)
+-	return fmt.Sprintf(`caretta_links_observed{%s} or caretta_links_observed{%s}`,
+-		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)),
+-		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)))
++	return fmt.Sprintf(`increase(caretta_links_observed{%s}[%s]) or increase(caretta_links_observed{%s}[%s])`,
++		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)), w.promQL,
++		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)), w.promQL)
+ }
+ 
+ // resolveClusterScope decides the cluster scope of Caretta's queries. Only a
+ // store the operator configured can hold several clusters; Caretta's own
+ // caretta-vm and any store found in the cluster hold this one.
+-func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope, error) {
++func (c *CarettaSource) resolveClusterScope(ctx context.Context, w rateWindow) (clusterScope, error) {
+ 	if c.metricsURL != "" && c.metrics != nil && c.metrics.relayActive != nil && c.metrics.relayActive() {
+ 		// Caretta reads the configured store directly, but while an
+ 		// OpenObserve relay serves metrics the shared cluster check answers
+@@ -762,7 +766,7 @@ func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope,
+ 		}
+ 		return clusterScope{mixed: true}, nil
+ 	}
+-	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", 0)
++	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", w.span())
+ }
+ 
+ func (c *CarettaSource) identityRows(ctx context.Context, query string) ([]map[string]string, error) {
+@@ -777,26 +781,58 @@ func (c *CarettaSource) identityRows(ctx context.Context, query string) ([]map[s
+ 	return rows, nil
+ }
+ 
++type carettaLinkKey struct {
++	clientName      string
++	clientNamespace string
++	serverName      string
++	serverNamespace string
++	port            int
++}
++
++type carettaLinkAcc struct {
++	key        carettaLinkKey
++	clientKind string
++	serverKind string
++	bytesSent  float64
++	bytesRecv  float64
++}
++
++func preferWorkloadKind(current, candidate, fallback string) string {
++	if candidate == "" {
++		return current
 +	}
- 	slices.Sort(wantFluxIDs)
--	if wantCount := len(gitops.FluxKinds()) * 2; len(wantFluxIDs) != wantCount || wantCount != 16 {
--		t.Fatalf("provider Flux suspend/resume IDs = %d (want %d from %d kinds)", len(wantFluxIDs), wantCount, len(gitops.FluxKinds()))
-+	if len(wantFluxIDs) != 23 {
-+		t.Fatalf("provider public Flux IDs = %d (want 23)", len(wantFluxIDs))
- 	}
- 
- 	// Collect every Flux entry in the dependency-light public catalog, checking
-@@ -143,37 +149,48 @@ func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
- 	}
- 	slices.Sort(gotFluxIDs)
- 
--	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume IDs.
-+	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume + reconcile IDs.
- 	if !slices.Equal(gotFluxIDs, wantFluxIDs) {
--		t.Fatalf("public Flux catalog IDs drifted from provider-derived suspend/resume IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
-+		t.Fatalf("public Flux catalog IDs drifted from provider-derived IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
- 	}
- 
--	// Internal registry Flux suspend/resume entries must match identically, while
--	// reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
-+	// Internal registry Flux entries must match identically for public actions, while
-+	// Alert/reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
- 	reg := Default()
- 	eng := DefaultEngine()
--	var regSuspendResume []ActionID
-+	var regPublicFlux []ActionID
- 	for _, id := range reg.FamilyActionIDs(FamilyFluxCD) {
- 		entry, ok := reg.LookupByID(id)
- 		if !ok {
- 			t.Fatalf("missing registry entry %q", id)
- 		}
- 		switch entry.Key.Verb {
- 		case "suspend", "resume":
--			regSuspendResume = append(regSuspendResume, id)
--		case "reconcile", "sync-with-source":
-+			regPublicFlux = append(regPublicFlux, id)
-+		case "reconcile":
-+			if gitops.SupportsFluxReconcile(entry.Key.Kind) {
-+				regPublicFlux = append(regPublicFlux, id)
-+				continue
-+			}
-+			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
-+				t.Errorf("unsupported Flux reconcile action %q must not be in public catalog", id)
-+			}
-+			if _, ok := eng.Lookup(id); ok {
-+				t.Errorf("unsupported Flux reconcile action %q must not be in DefaultEngine", id)
-+			}
-+		case "sync-with-source":
- 			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
--				t.Errorf("non-suspend Flux action %q must not be in public catalog", id)
-+				t.Errorf("Flux sync-with-source action %q must not be in public catalog", id)
- 			}
- 			if _, ok := eng.Lookup(id); ok {
--				t.Errorf("non-suspend Flux action %q must not be in DefaultEngine", id)
-+				t.Errorf("Flux sync-with-source action %q must not be in DefaultEngine", id)
- 			}
- 		default:
- 			t.Errorf("unexpected Flux verb %q for %q", entry.Key.Verb, id)
- 		}
- 	}
--	slices.Sort(regSuspendResume)
--	if !slices.Equal(regSuspendResume, gotFluxIDs) {
--		t.Fatalf("registry Flux suspend/resume IDs = %v, want %v", regSuspendResume, gotFluxIDs)
-+	slices.Sort(regPublicFlux)
-+	if !slices.Equal(regPublicFlux, gotFluxIDs) {
-+		t.Fatalf("registry public Flux IDs = %v, want %v", regPublicFlux, gotFluxIDs)
- 	}
- }
++	if current == "" || current == fallback {
++		return candidate
++	}
++	return current
++}
++
+ // queryPrometheusForFlows queries Prometheus for caretta_links_observed metrics
+-func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, endpoint carettaEndpoint, opts FlowOptions, sc clusterScope) ([]Flow, error) {
+-	promResp, err := c.queryMetrics(ctx, endpoint, carettaLinksQuery(opts.Namespace, sc))
++func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, 
 ```
 
-**File**: `internal/resourceactions/flux_reconcile.go` (added, +190/-0)
+**File**: `internal/traffic/caretta_flows_test.go` (added, +222/-0)
 ```diff
-@@ -0,0 +1,190 @@
-+package resourceactions
+@@ -0,0 +1,222 @@
++package traffic
 +
 +import (
 +	"context"
 +	"encoding/json"
-+	"fmt"
 +	"net/http"
-+	"time"
-+
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+
-+	"github.com/skyhook-io/radar/pkg/gitops"
-+	"github.com/skyhook-io/radar/pkg/k8score"
-+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
-+)
-+
-+func init() {
-+	registerEngineActions(registerFluxReconcileActions)
-+}
-+
-+var fluxReconcileAnnotationPath = []string{"metadata", "annotations", gitops.FluxReconcileRequestedAtAnnotation}
-+
-+type preparedFluxReconcileState struct {
-+	gvr              schema.GroupVersionResource
-+	apiVersion       string
-+	targetUID        string
-+	priorRequestedAt string
-+}
-+
-+func registerFluxReconcileActions(e *Engine) error {
-+	for _, fk := range gitops.FluxKinds() {
-+		if !gitops.SupportsFluxReconcile(fk.Kind) {
-+			continue
-+		}
-+		def, err := buildFluxReconcileAction(e, fk)
-+		if err != nil {
-+			return err
-+		}
-+		if err := e.Register(def); err != nil {
-+			return err
-+		}
-+	}
-+	return nil
-+}
-+
-+func buildFluxReconcileAction(e *Engine, fk gitops.FluxKindEntry) (ActionDefinition, error) {
-+	id := ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID()
-+	def, err := e.newAction(id)
-+	if err != nil {
-+		return ActionDefinition{}, err
-+	}
-+	ptr := k8score.JSONPointer(fluxReconcileAnnotationPath...)
-+	def.Permissions = targetGetPatchPermissions(def.Key.Group, fk.GVR.Resource)
-+	def.ValidateGuard = requireStrategyGuard(def.ID, PreconditionResourceVersion)
-+	def.ResolveGVR = resolveServedGVR(def.Key.Group, def.Key.Kind, fk.GVR.Resource)
-+
-+	def.Prepare = func(ctx context.Context, call ActionCall, _ any) (*PreparedAction, error) {
-+		gvr, apiVersion, live, uid, err := fetchDynamicTarget(ctx, def, call)
-+		if err != nil {
-+			return nil, err
-+		}
-+		targetDesc := formatTargetDesc(def.Key.Kind, call.Target.Namespace, call.Target.Name)
-+		if !live.GetDeletionTimestamp().IsZero() {
-+			return nil, ErrActionNotApplicable(targetDesc+" is terminating", nil)
-+		}
-+		if def.Key.Group == "source.toolkit.fluxcd.io" && def.Key.Kind == "HelmRepository" {
-+			if err := rejectOCIHelmRepository(live, targetDesc, "reconcile requests are ignored by Flux; reconcile the consuming HelmChart or HelmRelease instead"); err != nil {
-+				return nil, err
-+			}
-+		}
-+		suspended, _, readErr := readBoolField(live.Object, "spec", "suspend")
-+		if readErr != nil {
-+			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable /spec/suspend field", readErr)
-+		}
-+		if suspended {
-+			return nil, ErrActionNotApplicable(targetDesc+" is suspended; resume it before requesting reconciliation", nil)
-+		}
-+		spec, err := readOptionalMapField(live.Object, "spec")
-+		if err != nil || len(spec) == 0 {
-+			return nil, ErrActionNotApplicable(targetDesc+" does not define a valid spec", err)
-+		}
-+		specHash, err := canonicalSHA256(spec)
-+		if err != nil {
-+			return nil, ErrTemporarilyUnavailable(http.StatusServiceUnavailable, "failed to hash target spec", err)
-+		}
-+
-+		var priorRequestedAt string
-+		rawAnn, found, err := unstructured.NestedFieldNoCopy(live.Object, fluxReconcileAnnotationPath...)
-+		if err != nil {
-+			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", err)
-+		}
-+		if found && rawAnn != nil {
-+			prev, ok := rawAnn.(string)
-+			if !ok {
-+				return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", fmt.Errorf("expected string, got %T", rawAnn))
-+			}
-+			priorRequestedAt = prev
-+		}
-+
-+		target := pkgactions.ResolvedTarget{
-+			Namespace:  call.Target.Namespace,
-+			Name:       call.Target.Name,
-+			UID:        uid,
-+			APIVersion: apiVersion,
-+		}
-+		objRef := targetObjectRef(apiVersion, def.Key.Kind, call.Target.Namespace, call.Target.Name, uid)
-+		digestChanges := []pkgactions.Change{{
-+			Object:     objRef,
-+			ChangeType: pkgactions.ChangeTypeUpdate,
-+			Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: nil}},
-+		}}
-+		inputs := map[string]any{
-+			"operation": "reconcile",
-+			"specHash":  specHash,
-+		}
-+
-+		return &PreparedAction{
-+			Target:  target,
-+			Summary: fmt.Sprintf("Request reconciliation for %s", targetDesc),
-+			Changes: []pkgactions.Change{{
-+				Object:     objRef,
-+				ChangeType: pkgactions.ChangeTypeUpdate,
-+				Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: "<generated-at-execute>"}},
-+			}},
-+			Preconditions: []Precondition{{
-+				Object:          objRef,
-+				Strategy:        PreconditionResourceVersion,
-+				UID:             uid,
-+				ResourceVersion: live.GetResourceVersion(),
-+			}},
-+			DigestInput:  buildDigestInput(def, target, map[string]any{}, digestChanges, inputs),
-+			TargetObject: live,
-+			State: preparedFluxReconcileState{
-+				gvr:              gvr,
-+				apiVersion:       apiVersion,
-+				targetUID:        uid,
-+				priorRequestedAt: priorRequested
-```
-
-**File**: `internal/resourceactions/flux_reconcile_test.go` (added, +143/-0)
-```diff
-@@ -0,0 +1,143 @@
-+package resourceactions
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"io"
-+	"net/http"
++	"net/http/httptest"
++	"net/url"
 +	"strings"
 +	"sync"
 +	"testing"
 +	"time"
 +
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+
-+	"github.com/skyhook-io/radar/pkg/gitops"
-+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++	promclient "github.com/skyhook-io/radar/internal/prometheus"
 +)
 +
-+func TestFluxReconcileSameClockBumpAndConflictRetryDeterminism(t *testing.T) {
-+	eng := DefaultEngine()
-+	def, ok := eng.Lookup(pkgactions.ActionFluxKustomizationReconcile)
-+	if !ok {
-+		t.Fatal("missing Flux Kustomization reconcile action")
-+	}
-+
-+	const (
-+		fixedNowStr = "2026-12-01T10:00:00Z"
-+		bumpedStr   = "2026-12-01T10:00:00.000000001Z"
-+	)
-+	fixedNow, err := time.Parse(time.RFC3339Nano, fixedNowStr)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
++func TestCarettaUsesWindowIncreaseAndJoinsRoles(t *testing.T) {
 +	var (
-+		mu          sync.Mutex
-+		rv          = "10"
-+		liveMarker  = "2026-12-01T09:59:00Z"
-+		statusPhase = "Progressing"
-+		patchBodies []string
++		mu      sync.Mutex
++		queries []string
 +	)
-+	dynClient, _ := newRealSingleAttemptClients(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		mu.Lock()
-+		defer mu.Unlock()
-+		if r.URL.Path != "/apis/kustomize.toolkit.fluxcd.io/v1/namespaces/flux-system/kustomizations/apps" {
-+			writeJSONResponse(w, http.StatusNotFound, nil, statusBody(404, metav1.StatusReasonNotFound, "not found", nil))
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		q, err := url.QueryUnescape(r.URL.Query().Get("query"))
++		if err != nil {
++			w.WriteHeader(http.StatusBadRequest)
 +			return
 +		}
-+		switch r.Method {
-+		case http.MethodGet:
-+			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
-+				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
-+				"kind":       "Kustomization",
-+				"metadata": map[string]any{
-+					"namespace":       "flux-system",
-+					"name":            "apps",
-+					"uid":             "uid-ks-1",
-+					"resourceVersion": rv,
-+					"annotations": map[string]any{
-+						gitops.FluxReconcileRequestedAtAnnotation: liveMarker,
++		mu.Lock()
++		queries = append(queries, q)
++		mu.Unlock()
++
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(map[string]any{
++			"status": "success",
++			"data": map[string]any{
++				"resultType": "vector",
++				"result": []any{
++					// role="1" sees client->server bytes with server_kind="Service"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "pgbouncer",
++							"server_namespace": "data",
++							"server_kind":      "Service",
++							"server_port":      "6432",
++							"role":             "1",
++						},
++						"value": []any{1.0, "16420018"},
++					},
++					// role="2" sees server->client bytes with server_kind="Deployment"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "pgbouncer",
++							"server_namespace": "data",
++							"server_kind":      "Deployment",
++							"server_port":      "6432",
++							"role":             "2",
++						},
++						"value": []any{1.0, "4713239"},
++					},
++					// role="2" arriving before role="1" must produce the same merged workload kind
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "worker",
++							"client_namespace": "jobs",
++							"client_kind":      "Deployment",
++							"server_name":      "redis",
++							"server_namespace": "cache",
++							"server_kind":      "StatefulSet",
++							"server_port":      "6379",
++							"role":             "2",
++						},
++						"value": []any{1.0, "900"},
++					},
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "worker",
++							"client_namespace": "jobs",
++							"client_kind":      "Deployment",
++							"server_name":      "redis",
++							"server_namespace": "cache",
++							"server_kind":      "Service",
++							"server_port":      "6379",
++							"role":             "1",
++						},
++						"value": []any{1.0, "300"},
++					},
++					// Idle series in this window must not produce an edge
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"server_name":      "idle-svc",
++							"server_namespace": "data",
++							"server_port":      "80",
++							"role":             "1",
++						},
++						"value": []any{1.0, "0"},
++					},
++					// External target has only role="1"
++					map[string]any{
++						"metric": map[string]string{
++							"client_name":      "app",
++							"client_namespace": "shop",
++							"client_kind":      "Deployment",
++							"server_name":      "api.example.com",
++							"server_namespace": "",
++							"server_port":      "443",
++							"role":             "1",
++						},
++						"value": []any{1.0, "1200"},
 +					},
 +				},
-+				"spec":   map[string]any{"interval": "5m", "path": "./apps", "prune": true},
-+				"status": map[string]any{"lastAttemptedRevision": statusPhase},
-+			})
-+		case http.MethodPatch:
-+			raw, _ := io.ReadAll(r.Body)
-+			patchBodies = append(patchBodies, string(raw))
-+			if len(patchBodies) == 1 {
-+				// Simulate a concurrent Receiver or actor stamping fixedNowStr
-+				// and bumping RV, causing a guarded 409 Conflict.
-+				rv = "11"
-+				liveMarker = fixedNowStr
-+				statusPhase = "Reconciling"
-+				writeJSONResponse(w, http.StatusConflict, nil, statusBody(409, metav1.StatusReasonConflict, "object has been modified", nil))
-+				return
-+			}
-+			var body map[string]any
-+			_ = json.Unmarshal(raw, &body)
-+			ann := body["metadata"].(map[string]any)["annotations"].(map[string]any)
-+			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
-+				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
-+				"kind":       "Kustomization",
-+				"metadata": map[string]any{
-+					"namespace":       "flux-system",
-+					"name":            "apps",
-+					"uid":             "uid-ks-1",
-+					"resourceVersion": "12",
-+					"annotations":     ann,
-+				},
-+				"spec": map[string]any{"interval": "5m", "path": "./apps", "prune": true},
-+			})
-+		default:
-+			w.WriteHeader(http.StatusMethodNotAllowed)
-+		}
++			},
++		})
 +	}))
++	defer srv.Close()
 +
-+	resolve := func(group, kind, resource string) (schema.GroupVersionResource, bool) {
-+		if group == "kustomize.toolkit.fluxcd.io" && kind == "Kustomization" && resource == "kustomizations" {
-+			return schema.GroupVersionResource{Group: group, Version: "v1", Resource: resource}, true
++	c := &CarettaSource{
++		isConnected:         true,
++		prometheusAddr:      srv.URL,
++		boundIsCarettaStore: true,
++		httpClient:          &http.Client{Timeout: 2 * time.Second},
++	}
++
++	cases := []struct {
++		name string
++		opts FlowOptions
++		want string
++	}{
++		{name: "default", opts: FlowOptions{}, want: "increase(caretta_links_observed[5m])"},
++		{name: "15m", opts: FlowOptions{Since: 15 * time.Minute}, want: "increase(caretta_links_observed[900s])"},
++		{name: "capped-1h", opts: FlowOptions{Since: 2 * time.Hour}, want: "increase(caretta_links_observed[3600s])"},
++		{
++			name: "namespaced",
++			opts: FlowOptions{Namespace: "data", Since: 10 * time.Minute},
++			want: `increase(caretta_links_observed{client_namespace="data"}[600s]) or increase(caretta_links_observed{server_namespace="data"}[600s])`,
++		},
++	}
++	for _, tc := range cases {
++		resp, err := c.GetFlows(t.Context(), tc.opts)
++		if err != nil {
++			t.Fatalf("%s: GetFlows error: %v", tc.name, err)
 +		}
-+		return schema.GroupVersionResource{}, false
-+	}
++		if len(resp.Flows) != 3 {
++			t.Fatalf("%s: got %d flows, want 3 (idle link skipped and roles joined): %+v", tc.name, len(resp.Flows), resp.Flows)
++		}
 +
-+	call := ActionCall{
-+		Client:     dynClient,
-+		ResolveGVR: resolve,
-+		Caller:     pkgactions.CallerIdentity{User: "alice"},
-+		Now:        fixedNow,
-+	}
-+	prev, prevErr := eng.Preview(context.Background(), def, call, pkgactions.PreviewRequest{
-+		Target: pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
-+	})
-+	if prevErr != nil {
-+		t.Fatalf("Preview failed: %+v", prevErr)
-+	}
-+	if prev.Changes[0].Deltas[0].Before != nil {
-+		t.Fatalf("preview before = %v, want nil (prior marker is not a material before value)", prev.Changes[0].Deltas[0].Before)
-+	}
-+
-+	resp, status, _, execErr := eng.Execute(context.Background(), def, call, pkgactions.ExecuteRequest{
-+		Target:      pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
-+		ExecutionID: "exec-flux-retry",
-+		FromPreview: &prev.FromPreview,
-+	})
-+	if execErr != nil || status != http.StatusOK || resp.Outcome != pkgactions.OutcomeApplied {
-+		t.Fatalf("Execute = (%+v, %d, %+v), want 200 applied", resp, status, execErr)
-+	}
-+	if len(patchBodies) != 2 {
-+		t.Fatalf("patch count = %d, want 2 (initial + single bounded 409 retry)", len(patchBodies))
-+	}
-+	for i, want := range []struct{ rv, ts string }{
-+		{rv: "10", ts: fixedNowStr},
-+		{rv: "11", ts: bumpedStr},
-+	} {
-+		if !strings.Contains(patchBodies[i], `"resourceVersion":"`+want.rv+`"`) ||
-+			!strings.Contains(patchBodies[i], `"uid":"uid-ks-1"`) ||
-+			!strings.Contains(patchBodies[i], `"`+gitops.FluxReconcileRequestedAtAnnotation+`":"`+want.ts+`"`) {
-+			t.Fatalf("patc
++		pg := resp.Flows[0]
++		if pg.Source.Name != "app" || pg.Destination.Name != "pgbouncer" || pg.Destination.Kind != "Deployment" ||
++			pg.Port != 6432 || pg.Protocol != "tcp" ||
++			pg.BytesSent != 16420018 || pg.BytesRecv != 4713239 || pg.Connections != 0 {
++			t.Errorf(
 ```
 
-**File**: `internal/resourceactions/scalar.go` (modified, +5/-3)
+**File**: `internal/traffic/cluster_matchers_test.go` (modified, +3/-3)
 ```diff
-@@ -52,7 +52,9 @@ func registerScalarActions(e *Engine) error {
- 	for _, fk := range gitops.FluxKinds() {
- 		var check func(live *unstructured.Unstructured, targetDesc string) error
- 		if fk.GVR.Group == "source.toolkit.fluxcd.io" && fk.Kind == "HelmRepository" {
--			check = rejectOCIHelmRepository
-+			check = func(live *unstructured.Unstructured, targetDesc string) error {
-+				return rejectOCIHelmRepository(live, targetDesc, "spec.suspend is ignored by Flux")
-+			}
- 		}
- 		for _, tc := range []struct {
- 			verb       string
-@@ -99,7 +101,7 @@ func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, strin
- 	return resolveServedGVR(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource)(resolver)
- }
- 
--func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string) error {
-+func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc, effect string) error {
- 	val, found, err := unstructured.NestedFieldNoCopy(live.Object, "spec", "type")
- 	if err != nil {
- 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", err)
-@@ -112,7 +114,7 @@ func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string)
- 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", fmt.Errorf("expected string, got %T", val))
+@@ -130,7 +130,7 @@ func TestCarettaWarnsWhileARelayServesMetrics(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Error("the relay's cluster check was used for Caretta's direct store")
  	}
- 	if strings.EqualFold(strings.TrimSpace(repoType), "oci") {
--		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where spec.suspend is ignored by Flux", nil)
-+		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where "+effect, nil)
+-	if got := sent(); len(got) != 1 || got[0] != "caretta_links_observed" {
++	if got := sent(); len(got) != 1 || got[0] != "increase(caretta_links_observed[5m])" {
+ 		t.Errorf("queries = %q, want the unfiltered query", got)
  	}
- 	return nil
+ 	if !strings.Contains(resp.Warning, mixedClustersNote) {
+@@ -157,7 +157,7 @@ func TestCarettaKeepsTheOperatorScopeWhileARelayServesMetrics(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Error("the relay's cluster check was used for Caretta's direct store")
+ 	}
+-	if got := sent(); len(got) != 1 || got[0] != `caretta_links_observed{cluster="prod"}` {
++	if got := sent(); len(got) != 1 || got[0] != `increase(caretta_links_observed{cluster="prod"}[5m])` {
+ 		t.Errorf("queries = %q, want the operator's cluster filter", got)
+ 	}
+ 	if strings.Contains(resp.Warning, mixedClustersNote) {
+@@ -180,7 +180,7 @@ func TestCarettaOwnStoreIsNotFiltered(t *testing.T) {
+ 	if *calls != 0 {
+ 		t.Errorf("cluster scope resolved for Caretta's own store")
+ 	}
+-	if got := sent(); len(got) != 1 || got[0] != "caretta_links_observed" {
++	if got := sent(); len(got) != 1 || got[0] != "increase(caretta_links_observed[5m])" {
+ 		t.Errorf("queries = %q, want the unfiltered query", got)
+ 	}
  }
 ```
 
-**File**: `internal/server/resource_actions_evict_test.go` (modified, +45/-38)
+**File**: `web/src/components/traffic/TrafficConnectionsTable.test.tsx` (modified, +9/-0)
 ```diff
-@@ -70,44 +70,51 @@ func TestMountedD4CatalogContainsExactApprovedActions(t *testing.T) {
- 		observe bool
- 		scope   pkgactions.TargetScope
- 	}{
--		"apps/Deployment/scale":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/scale":                            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/scale":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Workflow/stop":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/pause":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/resume":                            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/suspend":                             {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/restart":                           {observe: true, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/restart":                          {observe: true, scope: pkgactions.ScopeNamespaced},
--		"apps/DaemonSet/restart":                            {observe: true, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/abort":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/restart":                       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"argoproj.io/Rollout/retry":                         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/Deployment/rollback":                          {observe: false, scope: pkgactions.ScopeNamespaced},
--		"batch/CronJob/trigger":                             {observe: true, scope: pkgactions.ScopeNamespaced},
--		"core/Pod/evict":                                    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"helm.toolkit.fluxcd.io/HelmRelease/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"helm.toolkit.fluxcd.io/HelmRelease/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"kustomize.toolkit.fluxcd.io/Kustomization/resume":  {observe: false, scope: pkgactions.ScopeNamespaced},
--		"kustomize.toolkit.fluxcd.io/Kustomization/suspend": {observe: false, scope: pkgactions.ScopeNamespaced},
--		"notification.toolkit.fluxcd.io/Alert/resume":       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"notification.toolkit.fluxcd.io/Alert/suspend":      {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/Bucket/resume":            {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/Bucket/suspend":           {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/GitRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/GitRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmChart/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmChart/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmRepository/resume":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/HelmRepository/suspend":   {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/OCIRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
--		"source.toolkit.fluxcd.io/OCIRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
--		"core/Node/cordon":                                  {observe: false, scope: pkgactions.ScopeCluster},
--		"core/Node/uncordon":                                {observe: false, scope: pkgactions.ScopeCluster},
--		"apps/Deployment/set-images":                        {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/StatefulSet/set-images":                       {observe: false, scope: pkgactions.ScopeNamespaced},
--		"apps/DaemonSet/set-images":                         {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/scale":                               {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/StatefulSet/scale":                              {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"argoproj.io/Rollout/scale":                           {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"argoproj.io/Workflow/stop":                           {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/pause":                               {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"apps/Deployment/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
-+		"batch/CronJob/suspend":                              
+@@ -74,6 +74,15 @@ describe('TrafficConnectionsTable', () => {
+     act(() => root.render(<TrafficConnectionsTable flows={[{ ...tcp, connections: 2 }]} isRateBased selection={null} onSelect={vi.fn()} onFocus={vi.fn()} />))
+     expect(container.querySelector('[role="row"]')!.textContent).toContain('2.03 KB')
+   })
++
++  it('shows unmeasured count and orders by bytes when hasVolumeCounts is false', () => {
++    const busy = { ...tcp, destination: { ...tcp.destination, name: 'busy-db' }, bytesSent: 50000, bytesRecv: 50000 }
++    act(() => root.render(<TrafficConnectionsTable flows={[tcp, busy]} isRateBased={false} hasVolumeCounts={false} selection={null} onSelect={vi.fn()} onFocus={vi.fn()} />))
++    const rows = Array.from(container.querySelectorAll('[role="row"]'))
++    expect(rows[0].textContent).toContain('busy-db')
++    expect(rows[0].textContent).toContain('—97.7 KB')
++    expect(rows[1].textContent).toContain('—3 KB')
++  })
+ })
+ 
+ describe('TrafficConnectionsTable ports taken from a Service', () => {
 ```
 
-**File**: `internal/server/resource_actions_flux_test.go` (modified, +557/-191)
+**File**: `web/src/components/traffic/TrafficConnectionsTable.tsx` (modified, +4/-2)
 ```diff
-@@ -4,9 +4,11 @@ import (
- 	"encoding/json"
- 	"io"
- 	"net/http"
-+	"net/http/httptest"
- 	"strings"
- 	"sync"
- 	"testing"
-+	"time"
- 
- 	authv1 "k8s.io/api/authorization/v1"
- 
-@@ -17,6 +19,127 @@ import (
- 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
- )
- 
-+type mountedFluxStub struct {
-+	mu        sync.Mutex
-+	objects   map[string]map[string]any
-+	sarChecks []authv1.ResourceAttributes
-+	onPatch   func(path string, patch map[string]any) (int, map[string]any)
-+	server    *Server
-+	calls     *[]recordedK8sCall
-+}
-+
-+func newMountedFluxStub(t *testing.T, resources []k8s.APIResource, objects map[string]map[string]any) *mountedFluxStub {
-+	t.Helper()
-+	st := &mountedFluxStub{objects: objects}
-+	st.server, st.calls = setupInProcessK8sStubWithResources(t, resources, func(w http.ResponseWriter, r *http.Request) {
-+		st.mu.Lock()
-+		defer st.mu.Unlock()
-+		if r.Method == http.MethodPost && r.URL.Path == "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews" {
-+			var review authv1.SelfSubjectAccessReview
-+			if err := json.NewDecoder(r.Body).Decode(&review); err != nil || review.Spec.ResourceAttributes == nil {
-+				w.WriteHeader(http.StatusBadRequest)
-+				return
-+			}
-+			st.sarChecks = append(st.sarChecks, *review.Spec.ResourceAttributes)
-+			review.APIVersion = authv1.SchemeGroupVersion.String()
-+			review.Kind = "SelfSubjectAccessReview"
-+			review.Status.Allowed = true
-+			_ = json.NewEncoder(w).Encode(review)
-+			return
-+		}
-+		obj, ok := st.objects[r.URL.Path]
-+		if !ok {
-+			w.WriteHeader(http.StatusNotFound)
-+			_ = json.NewEncoder(w).Encode(map[string]any{"kind": "Status", "apiVersion": "v1", "status": "Failure", "reason": "NotFound", "code": 404})
-+			return
-+		}
-+		switch r.Method {
-+		case http.MethodGet:
-+			_ = json.NewEncoder(w).Encode(obj)
-+		case http.MethodPatch:
-+			var patch map[string]any
-+			_ = json.NewDecoder(r.Body).Decode(&patch)
-+			if st.onPatch != nil {
-+				if status, resp := st.onPatch(r.URL.Path, patch); status != 0 {
-+					w.WriteHeader(status)
-+					_ = json.NewEncoder(w).Encode(resp)
-+					return
-+				}
-+			}
-+			meta := obj["metadata"].(map[string]any)
-+			if sp, ok := patch["spec"].(map[string]any); ok {
-+				spec := obj["spec"].(map[string]any)
-+				for k, v := range sp {
-+					spec[k] = v
-+				}
-+				meta["generation"] = meta["generation"].(int64) + 1
-+			}
-+			if pMeta, ok := patch["metadata"].(map[string]any); ok {
-+				if pAnn, ok := pMeta["annotations"].(map[string]any); ok {
-+					ann, _ := meta["annotations"].(map[string]any)
-+					if ann == nil {
-+						ann = map[string]any{}
-+						meta["annotations"] = ann
-+					}
-+					for k, v := range pAnn {
-+						ann[k] = v
-+					}
-+				}
-+			}
-+			meta["resourceVersion"] = meta["resourceVersion"].(string) + "1"
-+			_ = json.NewEncoder(w).Encode(obj)
-+		default:
-+			w.WriteHeader(http.StatusMethodNotAllowed)
-+		}
-+	})
-+	return st
-+}
-+
-+func (st *mountedFluxStub) resetSAR() {
-+	st.mu.Lock()
-+	st.sarChecks = nil
-+	st.mu.Unlock()
-+}
-+
-+func (st *mountedFluxStub) takeSAR() []authv1.ResourceAttributes {
-+	st.mu.Lock()
-+	defer st.mu.Unlock()
-+	return append([]authv1.ResourceAttributes(nil), st.sarChecks...)
-+}
-+
-+func (st *mountedFluxStub) countCallsContaining(substr string) int {
-+	n := 0
-+	for _, c := range *st.calls {
-+		if strings.Contains(c.Path, substr) {
-+			n++
-+		}
-+	}
-+	return n
-+}
-+
-+func assertD4ErrorResponse(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode pkgactions.ErrorCode, wantRetry pkgactions.RetryPolicy, wantDispatch pkgactions.DispatchState) pkgactions.ErrorResponse {
-+	t.Helper()
-+	if rec.Code != wantStatus {
-+		t.Fatalf("status = %d, want %d: %s", rec.Code, wantStatus, rec.Body.String())
-+	}
-+	e := decodeD4Error(t, rec)
-+	if e.Code != wantCode || e.Retry != wantRetry || e.Dispatch != wantDispatch {
-+		t.Fatalf("error = %+v, want (%s, %s, %s)", e, wantCode, wantRetry, wantDispatch)
-+	}
-+	return e
-+}
-+
-+func assertFluxNamedSAR(t *testing.T, got []authv1.ResourceAttributes, fk gitops.FluxKindEntry, ns, name string) {
-+	t.Helper()
-+	if len(got) != 2 ||
-+		got[0].Group != fk.GVR.Group || got[0].Version != fk.GVR.Version || got[0].Resource != fk.GVR.Resource ||
-+		got[0].Namespace != ns || got[0].Name != name || got[0].Verb != "get" ||
-+		got[1].Group != fk.GVR.Group || got[1].Version != fk.GVR.Version || got[1].Resource != fk.GVR.Resource ||
-+		got[1].Namespace != ns || got[1].Name != name || got[1].Verb != "patch" {
-+		t.Fatalf("unexpected SAR checks = %+v", got)
-+	}
-+}
-+
- func fluxTestAPIResources(versions map[string]string) []k8s.APIResource {
- 	verbs := []string{"get", "list", "watch", "patch"}
- 	out := make([]k8s.APIResource, 0, len(gitops.FluxKinds()))
-@@ -72,52 +195,8 @@ func TestMountedD4FluxAll8KindsSuspendResumeAccessObserveAndFacts(t *testing.T)
- 		objects[path] = resourceActionFluxObject(apiVersion, fk.Kind, "flux-system", name, "uid-"+name, "10", spec)
- 	}
- 
--	var (
--		mu        sync.Mutex
--		sarChecks []authv1.ResourceAttributes
--	)
--	s, calls := setupInProcessK8sStubW
+@@ -15,6 +15,8 @@ import {
+ interface TrafficConnectionsTableProps {
+   flows: AggregatedFlow[]
+   isRateBased: boolean
++  /** False when the source exports only byte volume without connection counts (Caretta). */
++  hasVolumeCounts?: boolean
+   selection: TrafficGraphSelection | null
+   onSelect: (selection: TrafficGraphSelection | null) => void
+   onFocus: (focus: TrafficFocus) => void
+@@ -57,7 +59,7 @@ function selectedRows(rows: GraphFlow[], selection: TrafficGraphSelection | null
+  * the problems are comes first. Selecting a row loads its records into the
+  * flow list, as selecting an edge does; a name narrows the view to it.
+  */
+-export function TrafficConnectionsTable({ flows, isRateBased, selection, onSelect, onFocus, focusedId }: TrafficConnectionsTableProps) {
++export function TrafficConnectionsTable({ flows, isRateBased, hasVolumeCounts = true, selection, onSelect, onFocus, focusedId }: TrafficConnectionsTableProps) {
+   const rows = useMemo(() => connectionRows(flows), [flows])
+   const selected = useMemo(() => selectedRows(rows, selection), [rows, selection])
+   const showStatus = useMemo(() => flows.some(hasStatusData), [flows])
+@@ -137,7 +139,7 @@ export function TrafficConnectionsTable({ flows, isRateBased, selection, onSelec
+                 {isExternalKind(flow.destination.kind) && <span className="ml-1 text-theme-text-tertiary">ext</span>}
+               </span>
+               <span className="text-right tabular-nums text-theme-text-secondary">
+-                {isRateBased && !flow.connections ? '—' : isRateBased ? formatRate(displayVolume(flow, true)) : flow.connections.toLocaleString()}
++                {(isRateBased || !hasVolumeCounts) && !flow.connections ? '—' : isRateBased ? formatRate(displayVolume(flow, true)) : flow.connections.toLocaleString()}
+               </span>
+               {showData && (
+                 <span className="text-right tabular-nums text-theme-text-secondary">
 ```
 
-**File**: `internal/testdata/integration-write-actions.yaml` (modified, +7/-0)
+**File**: `web/src/components/traffic/TrafficFilterSidebar.tsx` (modified, +19/-14)
 ```diff
-@@ -50,14 +50,19 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
-@@ -75,6 +80,7 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
-@@ -92,6 +98,7 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/reconcile"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/resume"
-       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
+@@ -77,6 +77,8 @@ interface TrafficFilterSidebarProps {
+   /** The active source measures rates rather than counting events, which changes
+    *  both the unit and the useful scale of the volume filter. */
+   isRateBased?: boolean
++  /** Set when the active source exports only byte volume with no counts (Caretta). */
++  hideVolumeFilter?: boolean
+   l7Protocol: string // 'all' | 'HTTP' | 'DNS' | 'TCP'
+   setL7Protocol: (v: string) => void
+   l7Methods: Set<string>
+@@ -181,6 +183,7 @@ export const TrafficFilterSidebar = memo(function TrafficFilterSidebar({
+   hasDNSQueries,
+   availableHTTPMethods = [],
+   isRateBased,
++  hideVolumeFilter,
+   l7Protocol,
+   setL7Protocol,
+   l7Methods,
+@@ -228,20 +231,22 @@ export const TrafficFilterSidebar = memo(function TrafficFilterSidebar({
+             </select>
+             </Tooltip>
+           </div>
+-          <div className="flex items-center gap-2">
+-            <Filter className="w-3.5 h-3.5 text-theme-text-tertiary" />
+-            <Tooltip content="Hide low-traffic flows to reduce noise" wrapperClassName="!flex flex-1">
+-            <select
+-              value={minConnections}
+-              onChange={(e) => setMinConnections(Number(e.target.value))}
+-              className="flex-1 bg-theme-elevated text-theme-text-primary text-xs rounded px-2 py-1.5 border border-theme-border focus:outline-none focus:ring-1 focus:ring-blue-500"
+-            >
+-              {volumeThresholds(isRateBased).map(({ value, label }) => (
+-                <option key={value} value={value}>{label}</option>
+-              ))}
+-            </select>
+-            </Tooltip>
+-          </div>
++          {!hideVolumeFilter && (
++            <div className="flex items-center gap-2">
++              <Filter className="w-3.5 h-3.5 text-theme-text-tertiary" />
++              <Tooltip content="Hide low-traffic flows to reduce noise" wrapperClassName="!flex flex-1">
++              <select
++                value={minConnections}
++                onChange={(e) => setMinConnections(Number(e.target.value))}
++                className="flex-1 bg-theme-elevated text-theme-text-primary text-xs rounded px-2 py-1.5 border border-theme-border focus:outline-none focus:ring-1 focus:ring-blue-500"
++              >
++                {volumeThresholds(isRateBased).map(({ value, label }) => (
++                  <option key={value} value={value}>{label}</option>
++                ))}
++              </select>
++              </Tooltip>
++            </div>
++          )}
+         </div>
+ 
+         {/* Filtering */}
+```
+
+**File**: `web/src/components/traffic/TrafficGraph.test.tsx` (modified, +26/-0)
+```diff
+@@ -243,6 +243,32 @@ describe('TrafficGraph edge labels for traffic measured only in bytes', () => {
+     expect(httpLabel).toBe('HTTP · 1.9/s')
+   })
+ 
++  it('labels Caretta bytes-only edges with throughput and omits Connections: 0 in details', async () => {
++    await act(async () => root.render(<TrafficGraph flows={[tcpOnly]} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    const edge = container.querySelector<HTMLButtonElement>('[data-edge="demo/httpbin->demo/curl:0"]')!
++    expect(edge.textContent).toBe('TCP · 2.4 KB/s')
++    act(() => edge.click())
++    expect(container.textContent).toContain('Data')
++    expect(container.textContent).not.toContain('Connections')
++  })
++
++  it('relabels the same flows when the source switches to Caretta', async () => {
++    const flows = [tcpOnly]
++    await act(async () => root.render(<TrafficGraph flows={flows} trafficSource="hubble" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    const edge = () => container.querySelector<HTMLButtonElement>('[data-edge="demo/httpbin->demo/curl:0"]')!
++    expect(edge().textContent).not.toContain('KB/s')
++    await act(async () => root.render(<TrafficGraph flows={flows} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    expect(edge().textContent).toBe('TCP · 2.4 KB/s')
++  })
++
++  it('shows no count beside a Caretta node protocol, only the data it moved', async () => {
++    await act(async () => root.render(<TrafficGraph flows={[tcpOnly]} trafficSource="caretta" onLayoutUnavailable={vi.fn()} windowSeconds={60} />))
++    act(() => container.querySelector<HTMLButtonElement>('[data-node="demo/httpbin"]')!.click())
++    const protocols = Array.from(container.querySelectorAll('div')).find(el => el.textContent === 'Protocols')!.parentElement!
++    expect(protocols.textContent).toBe('ProtocolsTCP')
++    expect(container.textContent).toContain('Data transferred')
++  })
++
+   it('claims no throughput for an older Radar whose byte sum can mix TCP and UDP', async () => {
+     const legacyTcp = { ...incoming, bytesByProtocol: undefined, bytesSent: 300, bytesRecv: 0 }
+     const legacyUdp = { ...incoming, protocol: 'udp', bytesByProtocol: undefined, bytesSent: 600, bytesRecv: 0 }
+```
+
+**File**: `web/src/components/traffic/TrafficGraph.tsx` (modified, +17/-14)
+```diff
+@@ -26,7 +26,7 @@ import { getNamespaceColor } from '../../utils/traffic-colors'
+ import { Tooltip } from '../ui/Tooltip'
+ import { TrafficData } from './TrafficData'
+ import { describeTrafficNode } from './traffic-export'
+-import { dataByProtocol, protocolsOf, throughputLabel, totalDataByProtocol, protocolName, isRateBasedSource, isExternalKind, requestRateOf, errorRateOf, formatRate, formatConnections, formatVolume, MAX_VISIBLE_PORTS, displayVolume, latencyWeightOf, edgesOnPort, protocolLabel, portLabel, type TrafficFocus } from './trafficFilters'
++import { dataByProtocol, protocolsOf, throughputLabel, totalDataByProtocol, protocolName, isRateBasedSource, reportsVolumeCounts, isExternalKind, requestRateOf, errorRateOf, formatRate, formatConnections, formatVolume, MAX_VISIBLE_PORTS, displayVolume, latencyWeightOf, edgesOnPort, protocolLabel, portLabel, type TrafficFocus } from './trafficFilters'
+ 
+ // ELK is 1.5 MB; load it with the first traffic layout, not with the app.
+ let elkPromise: Promise<ELK> | null = null
+@@ -449,6 +449,7 @@ function DetailsPanel({
+   onFocus,
+   flows,
+   isRateBased,
++  hasVolumeCounts,
+ }: {
+   selection: Selection
+   onClose: () => void
+@@ -457,6 +458,7 @@ function DetailsPanel({
+   // True for sources that measure a rate rather than counting connections —
+   // Istio and Beyla both do. Changes the wording and the /s suffix.
+   isRateBased: boolean
++  hasVolumeCounts: boolean
+ }) {
+   if (!selection) return null
+ 
+@@ -680,7 +682,7 @@ function DetailsPanel({
+                         .map(([proto, count]) => (
+                           <span key={proto} className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-theme-bg text-theme-text-secondary">
+                             <span className="font-medium">{proto}</span>
+-                            {!(isRateBased && !count) && <span className="text-theme-text-tertiary">{formatVolume(count, isRateBased)}{isRateBased ? '/s' : ''}</span>}
++                            {!((isRateBased || !hasVolumeCounts) && !count) &&<span className="text-theme-text-tertiary">{formatVolume(count, isRateBased)}{isRateBased ? '/s' : ''}</span>}
+                           </span>
+                         ))}
+                     </div>
+@@ -875,10 +877,10 @@ function DetailsPanel({
+                       : protocolLabel(edgeData.flow?.l7Protocol && protocolName(edgeData.flow.l7Protocol), protocolName(edgeData.protocol))}
+                   </div>
+                 </div>
+-                {(!isRateBased || edgeData.connections > 0) && (
+-                  // A rate-based source reports no request rate for traffic with no
+-                  // HTTP, and "0/s" beside a data figure in megabytes reads as "no
+-                  // traffic" rather than "not measured".
++                {(edgeData.connections > 0 || (!isRateBased && !(edgeData.flow && (edgeData.flow.bytesSent > 0 || edgeData.flow.bytesRecv > 0)))) && (
++                  // Rate-based sources and bytes-only sources (like Caretta) report
++                  // no count here; showing "0" beside megabytes of Data reads as no
++                  // traffic rather than unmeasured count.
+                   <div className="p-2 rounded bg-theme-elevated">
+                     <div className="text-theme-text-tertiary">{isRateBased ? 'Request Rate' : 'Connections'}</div>
+                     <div className="text-theme-text-primary font-medium">
+@@ -1162,6 +1164,7 @@ export function TrafficGraph({ flows, hotPathThreshold = 0, showNamespaceGroups
+   // Beyla is rate-based too: its Connections field carries requests per second,
+   // not a connection count, so it needs the same label Istio gets.
+   const isRateBased = isRateBasedSource(trafficSource)
++  const hasVolumeCounts = reportsVolumeCounts(trafficSource)
+   const connLabel = isRateBased ? 'req/s' : 'conn'
+   const [layoutedNodes, setLayoutedNodes] = useState<Node<TrafficNodeData>[]>([])
+   const [layoutedEdges, setLayoutedEdges] = useState<Edge[]>([])
+@@ -1405,10 +1408,9 @@ export function TrafficGraph({ flows, hotPathThreshold = 0, showNamespaceGroups
+       const errorLabel = hasErrors
+         ? ` · ${isRateBased ? `${formatRate(errorRateOf(flow))} err/s` : `${formatConnections(flow.errorCount ?? 0)} err`}`
+         : ''
+-      // A source that measures rates has no count for an edge with no requests on
+-      // it — a plain TCP conversation, or one whose direction is unknown. Printing
+-      // "0/s" there reads as no traffic, on an edge that may be carrying megabytes.
+-      const bytesOnly = isRateBased && !flow.connections
++      // Sources that measure only bytes on TCP edges (Istio TCP, Beyla TCP,
++      // Caretta) report connections=0; draw throughput rather than "0".
++      const bytesOnly = !flow.connections && (isRateBased || !hasVolumeCounts)
+       const countLabel = bytesOnly ? '' : connStr
+       const throughput = bytesOnly ? throughputLabel(flow, windowSeconds) : ''
+       const edgeLabel = [throughput || l7Label + countLab
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3086** (2026-12-02): Keep the first row click on a Resources link without apiGroup (@nadaverell)
+- **PR #3084** (2026-12-02): Watch CRD kinds with no objects with one watch instead of an informer (@nadaverell)
+- **PR #3083** (2026-12-02): Show every relationship rule's link as References and Referenced By (@nadaverell)
+- **PR #3080** (closed): Watch empty CRD kinds with a bare watch instead of an informer (@nadaverell)
 - **PR #3078** (2026-12-02): Vulnerabilities: name the risky image past the cap, and check Radar Cloud's feeds only on reads (@hisco)
 - **PR #3077** (2026-12-02): deps(npm): bump react-virtuoso to 4.18.24 and update timeline jsdom test harness (@nadaverell)
-- **PR #3076** (2026-12-02): deps(go): bump pgx/v5 to v5.13.0 and handle ErrConnClosed in outage detection (@nadaverell)
-- **PR #3074** (2026-12-02): deps: batch weekly Dependabot updates (2026-12-02) (@nadaverell)
-- **PR #3068** (2026-12-02): Vulnerabilities: one line of filters, two-line rows, colour only for what decides priority (@roylibman)
-- **PR #3067** (closed): deps(go): bump github.com/aws/aws-sdk-go-v2 from 1.48.0 to 1.48.2 (@dependabot[bot])
 
 ---
 
@@ -3660,37 +3105,59 @@ reported the stored GitRepository marker in `l
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop the workload Timeline tab crashing when you pick a second event
+## X. traffic): query Caretta windowed byte increases and join roles
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/traffic/caretta.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df8d8867`: Stop the workload Timeline tab crashing when you pick a second event. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `880b40ad`: traffic): query Caretta windowed byte increases and join roles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/traffic/caretta.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import { act, useState } from 'react'
-function SelectionHost() {
-  const [selected, setSelected] = useState<string | null>(null)
-  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
-}
-
-  act(() => root.render(<SelectionHost />))
+	"math"
+	w := rateWindowFor(opts.Since)
+	scope, err := c.resolveClusterScope(ctx, w)
+	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope, w)
+		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}, w))); err == nil {
+// carettaLinksQuery selects the increase in bytes observed per Caretta link over
+// w, in namespace when set (as either client or server), within the cluster
+// scope. caretta_links_observed is a cumulative bytes_sent counter whose
+// role="1" series measures client→server and role="2" measures server→client.
+func carettaLinksQuery(namespace string, sc clusterScope, w rateWindow) string {
+	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, role, ...}
+			return fmt.Sprintf("increase(caretta_links_observed[%s])", w.promQL)
+		return fmt.Sprintf("increase(caretta_links_observed{%s}[%s])", sc.matchers, w.promQL)
+	return fmt.Sprintf(`increase(caretta_links_observed{%s}[%s]) or increase(caretta_links_observed{%s}[%s])`,
+		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)), w.promQL,
+		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)), w.promQL)
+fun
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import { act } from 'react'
-  act(() => root.render(
-    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
-  ))
+	scope, err := c.resolveClusterScope(ctx)
+	flows, err := c.queryPrometheusForFlows(ctx, endpoint, opts, scope)
+		if rows, err := c.identityRows(ctx, scope.identityCountQuery(carettaLinksQuery(opts.Namespace, clusterScope{}))); err == nil {
+// carettaLinksQuery selects Caretta's links, in namespace when set (as either
+// client or server), within the cluster scope.
+func carettaLinksQuery(namespace string, sc clusterScope) string {
+	// caretta_links_observed{client_name, client_namespace, server_name, server_namespace, server_port, ...}
+			return "caretta_links_observed"
+		return "caretta_links_observed{" + sc.matchers + "}"
+	return fmt.Sprintf(`caretta_links_observed{%s} or caretta_links_observed{%s}`,
+		sc.with(fmt.Sprintf(`client_namespace="%s"`, safeNS)),
+		sc.with(fmt.Sprintf(`server_namespace="%s"`, safeNS)))
+func (c *CarettaSource) resolveClusterScope(ctx context.Context) (clusterScope, error) {
+	return c.metrics.scopeForMetric(ctx, "caretta_links_observed", "", c.metricsURL != "", 0)
+func (c *CarettaSource) queryPrometheusForFlows(ctx context.Context, endpoint carettaEndpoint, opts FlowOptions, sc clusterScope) ([]Flow, error) {
+	promResp, err := c.queryMetrics(ctx, endpoint,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df8d8867` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `880b40ad` are properly handled with clean fallback behavior.

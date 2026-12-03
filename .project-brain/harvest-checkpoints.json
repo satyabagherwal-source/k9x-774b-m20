@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T07:27:07.991Z",
+  "last_updated": "2026-12-03T07:36:50.109Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
-      "verified_at": "2026-12-02T13:01:24.069Z",
+      "content_hash": "0c1cd01fcb9089422793d1c48eb662e7e5bf70198581d41c4c010b19f0a6b319",
+      "verified_at": "2026-12-03T07:36:45.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:01:24.069Z"
+      "last_updated": "2026-12-03T07:36:45.592Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -10656,14 +10656,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-ci-typos",
-      "content_hash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
-      "verified_at": "2026-12-02T05:11:03.955Z",
+      "content_hash": "45607530316a00815c77987e9fd6a554fc24ce7cb135a9941c12539d5c9e09b6",
+      "verified_at": "2026-12-03T07:36:38.316Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T05:11:03.955Z"
+      "last_updated": "2026-12-03T07:36:38.316Z"
     },
     "emberstack/kubernetes-reflector": {
       "repository": "emberstack/kubernetes-reflector",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
-      "verified_at": "2026-12-02T11:34:43.643Z",
+      "content_hash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
+      "verified_at": "2026-12-03T07:36:50.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T11:34:43.643Z"
+      "last_updated": "2026-12-03T07:36:50.108Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -14946,14 +14946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-closure-compiler",
-      "content_hash": "10602e485d9135740316beeacdd407c466be2507498210d88ed5592cd3575da8",
-      "verified_at": "2026-11-28T07:12:55.151Z",
+      "content_hash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
+      "verified_at": "2026-12-03T07:36:40.765Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T07:12:55.151Z"
+      "last_updated": "2026-12-03T07:36:40.766Z"
     },
     "Shpigford/chops": {
       "repository": "Shpigford/chops",

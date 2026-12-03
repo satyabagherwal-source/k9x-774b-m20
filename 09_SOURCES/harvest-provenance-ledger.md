@@ -15621,3 +15621,7 @@ Every entry in this ledger must capture:
 | `learn-github-mikelikesdesign-swiftui-experiments` | `https://github.com/mikelikesdesign/SwiftUI-experiments` | `3af0984d` | Multi-dimensional audit evidence | 2026-12-03T07:26:59.663Z |
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `a4854073` | Multi-dimensional audit evidence | 2026-12-03T07:27:02.658Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `37dee804` | Multi-dimensional audit evidence | 2026-12-03T07:27:07.980Z |
+| `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `60a2afea` | Multi-dimensional audit evidence | 2026-12-03T07:36:38.308Z |
+| `learn-github-google-closure-compiler` | `https://github.com/google/closure-compiler` | `3eb2da18` | Multi-dimensional audit evidence | 2026-12-03T07:36:40.757Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `d1be64fa` | Multi-dimensional audit evidence | 2026-12-03T07:36:45.584Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `a937f5e9` | Multi-dimensional audit evidence | 2026-12-03T07:36:50.100Z |

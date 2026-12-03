@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "c16220c5",
+    "sourceVersion": "d1be64fa",
     "license": "Apache-2.0",
-    "contentHash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
-    "lastHarvestedAt": "2026-12-02T13:01:24.060Z",
+    "contentHash": "0c1cd01fcb9089422793d1c48eb662e7e5bf70198581d41c4c010b19f0a6b319",
+    "lastHarvestedAt": "2026-12-03T07:36:45.584Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -7073,10 +7073,10 @@
     "repository": "crate-ci/typos",
     "platform": "github",
     "sourceUrl": "https://github.com/crate-ci/typos",
-    "sourceVersion": "080a4670",
+    "sourceVersion": "60a2afea",
     "license": "Apache-2.0",
-    "contentHash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
-    "lastHarvestedAt": "2026-12-02T05:11:03.947Z",
+    "contentHash": "45607530316a00815c77987e9fd6a554fc24ce7cb135a9941c12539d5c9e09b6",
+    "lastHarvestedAt": "2026-12-03T07:36:38.308Z",
     "learningId": "learn-github-crate-ci-typos"
   },
   "emberstack-kubernetes-reflector": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "0043e8e9",
+    "sourceVersion": "a937f5e9",
     "license": "AGPL-3.0",
-    "contentHash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
-    "lastHarvestedAt": "2026-12-02T11:34:43.633Z",
+    "contentHash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
+    "lastHarvestedAt": "2026-12-03T07:36:50.100Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -9933,10 +9933,10 @@
     "repository": "google/closure-compiler",
     "platform": "github",
     "sourceUrl": "https://github.com/google/closure-compiler",
-    "sourceVersion": "3d283ce1",
+    "sourceVersion": "3eb2da18",
     "license": "Apache-2.0",
-    "contentHash": "10602e485d9135740316beeacdd407c466be2507498210d88ed5592cd3575da8",
-    "lastHarvestedAt": "2026-11-28T07:12:55.143Z",
+    "contentHash": "dc76b1099c16bd6d68c80bac87eaec70dcc6ad42c5a216ee5faef8b6a4b5c3b9",
+    "lastHarvestedAt": "2026-12-03T07:36:40.757Z",
     "learningId": "learn-github-google-closure-compiler"
   },
   "shpigford-chops": {
