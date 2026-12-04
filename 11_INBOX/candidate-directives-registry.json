@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T12:31:06.287Z",
+  "last_updated": "2026-12-04T12:49:00.025Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105576,6 +105576,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F11011-bump-version-number.md",
       "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-8AWY",
+      "directive_title": "Fix sysdump panic without network driver CRDs",
+      "source_repo": "cilium/cilium",
+      "source_commit": "71321daa",
+      "staged_file": "11_INBOX/candidate-directives/CD-8AWY-fix-sysdump-panic-without-network-driver-crds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-8DSV",
+      "directive_title": "log per-cluster 0dt stability wait at debug",
+      "source_repo": "MaterializeInc/materialize",
+      "source_commit": "cfdd612d",
+      "staged_file": "11_INBOX/candidate-directives/CD-8DSV-log-per-cluster-0dt-stability-wait-at-debug.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-CPYR",
+      "directive_title": "Fine-Grained 2D-Blocked FP8 Matrix Multiplication with Dynamic Outlier Clamping",
+      "source_repo": "hf-deepseek-ai-deepseek-v3.2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CPYR-fine-grained-2d-blocked-fp8-matrix-multiplication-with-dynamic-outlier-clamping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-CPYS",
+      "directive_title": "Feedback & Evolution Intelligence: hf-deepseek-ai-deepseek-v3.2-learnings Core Invariants",
+      "source_repo": "hf-deepseek-ai-deepseek-v3.2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CPYS-feedback-evolution-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "reason": "Human approval authorization required before canonical promotion",
+      "date_staged": "2026-12-04",
+      "domain_letter": "M"
+    },
+    {
+      "id": "CD-CRCI",
+      "directive_title": "cilium-cli: Fix sysdump panic without network driver CRDs",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CRCI-cilium-cli-fix-sysdump-panic-without-network-driver-crds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-CSIZ",
+      "directive_title": "adapter: log per-cluster 0dt stability wait at debug",
+      "source_repo": "materializeinc-materialize-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-CSIZ-adapter-log-per-cluster-0dt-stability-wait-at-debug.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-63RE",
-    "timestamp": "2026-12-03T01:16:17.162Z",
-    "repository": "scrapy-plugins/scrapy-zyte-api",
-    "learningId": "learn-github-scrapy-plugins-scrapy-zyte-api",
-    "contentHash": "27cb71f7d355b6a7794ca1cd7c3359cf08c1626b4b58fae1810a2fdd25651be1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-65PW",
-    "timestamp": "2026-12-03T01:16:19.700Z",
-    "repository": "open-policy-agent/gatekeeper",
-    "learningId": "learn-github-open-policy-agent-gatekeeper",
-    "contentHash": "2d51d4de57a6a2caa77e2625cc7044e08de95de3c721ba122a87454af7219db4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-6C05",
-    "timestamp": "2026-12-03T01:16:27.845Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "2e9cda0777ae0aa510f429c899e3f3015c917c496e949b76d697364e9f849e85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-LH7S",
     "timestamp": "2026-12-03T01:28:14.440Z",
     "repository": "jina-ai/reader",
@@ -7492,6 +7447,51 @@
     "contentHash": "c36a231d39eb859d51619aad7a7145f8044822efb736d49f768c3478221676d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-8AOW",
+    "timestamp": "2026-12-04T12:45:30.272Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-8DL1",
+    "timestamp": "2026-12-04T12:45:34.021Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "3a79a92147f64069155d8f2f2b5562ef0c84712286868a25ebe7ce5a3880561e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-C0OM",
+    "timestamp": "2026-12-04T12:48:23.926Z",
+    "repository": "deepseek-ai/DeepSeek-V3.2",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "f4affed258652ddc9b8258978115745059fcbc3e114811b18709062d5c93f1a3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "7659e7e1",
+    "sourceVersion": "71321daa",
     "license": "Apache-2.0",
-    "contentHash": "e50527b3b334c68793d3f44a6e7f27ad733a2ee02701a67f092774a705c73ccd",
-    "lastHarvestedAt": "2026-12-04T05:25:40.278Z",
+    "contentHash": "86586097e24091ca8f2c6ebb3b1757b3587fbe4b2ade1cd1ea8f6d0fe460d2af",
+    "lastHarvestedAt": "2026-12-04T12:45:30.276Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "6801abe9",
+    "sourceVersion": "cfdd612d",
     "license": "NOASSERTION",
-    "contentHash": "5399b22f7b24c4875bc8bb422882a6011ea10626dd1a9bfe93af9b90ce9436d9",
-    "lastHarvestedAt": "2026-12-03T13:48:17.493Z",
+    "contentHash": "3a79a92147f64069155d8f2f2b5562ef0c84712286868a25ebe7ce5a3880561e",
+    "lastHarvestedAt": "2026-12-04T12:45:34.025Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {
@@ -12565,8 +12565,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
     "sourceVersion": "hf-deepseek-ai-deepseek-v3.2",
     "license": "Open-Source",
-    "contentHash": "d80182b2207ec4d00f1e1623c89573b33729d34bab558f4cc7e8abbad56bc834",
-    "lastHarvestedAt": "2026-11-29T18:10:59.749Z",
+    "contentHash": "f4affed258652ddc9b8258978115745059fcbc3e114811b18709062d5c93f1a3",
+    "lastHarvestedAt": "2026-12-04T12:48:23.930Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2"
   },
   "hf-higurashi-ai-haru-4b": {

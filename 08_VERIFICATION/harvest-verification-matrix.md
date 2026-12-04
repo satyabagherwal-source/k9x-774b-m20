@@ -16033,3 +16033,7 @@
 | `CYCLE-20261204-2JZ5` | `2026-12-04T12:13:02.753Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12214` | Yes (`d0ea8677...`) |
 | `CYCLE-20261204-PGGW` | `2026-12-04T12:30:51.296Z` | `adventists-ai/Sophon-Realtime-v1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-adventists-ai-sophon-realtime-v1-learnings.md` | Yes (`fff7995f...`) |
 | `CYCLE-20261204-PLRW` | `2026-12-04T12:30:58.172Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12215` | Yes (`c36a231d...`) |
+| `CYCLE-20261204-8AOW` | `2026-12-04T12:45:30.272Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12216` | Yes (`86586097...`) |
+| `CYCLE-20261204-8DL1` | `2026-12-04T12:45:34.021Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12217` | Yes (`3a79a921...`) |
+| `CYCLE-20261204-C0OM` | `2026-12-04T12:48:23.926Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12218, Rule 12219, Rule 12220` | Yes (`f4affed2...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T12:48:56.331Z` | `hf-deepseek-ai-deepseek-v3.2` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-AC60EF3F` [Domain F] | Yes (`fa4f3d60...`) |

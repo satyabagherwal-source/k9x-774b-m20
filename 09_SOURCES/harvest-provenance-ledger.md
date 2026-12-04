@@ -16066,3 +16066,7 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `90d96641` | Multi-dimensional audit evidence | 2026-12-04T12:13:02.758Z |
 | `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-04T12:30:51.302Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `79937002` | Multi-dimensional audit evidence | 2026-12-04T12:30:58.177Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `71321daa` | Multi-dimensional audit evidence | 2026-12-04T12:45:30.276Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `cfdd612d` | Multi-dimensional audit evidence | 2026-12-04T12:45:34.025Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-04T12:48:23.930Z |
+| `learn-dom-f-ac60ef3f` | `project://hf-deepseek-ai-deepseek-v3.2` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | 2026-12-04T12:48:56.331Z |

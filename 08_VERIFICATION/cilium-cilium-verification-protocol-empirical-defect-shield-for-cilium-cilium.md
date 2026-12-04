@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "7659e7e1",
+  "source_version": "71321daa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T05:25:40.565Z",
+  "timestamp": "2026-12-04T12:45:30.562Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `7659e7e1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T05:25:40.565Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `71321daa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T12:45:30.562Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `7659e7e1`)
+- **Target Repository**: `cilium/cilium` (Commit: `71321daa`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:25:38.855Z  
+> **Harvest Timestamp**: 2026-12-04T12:45:28.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1268,13 +1268,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50468** (2026-12-03): **bpf: tests: cleanup of tc_redirect files and introduce missing test permutations (v2)**
-  *Symptoms*: PR to re-introduce tests originally landed in #50254 but reverted in #50444 due to a "remove this line" entry from AI agent being merged into the tree in error. The offending line is removed here.  **Original PR cover below** ---  This PR is providing cleanups to existing tc_redirect_* BPF tests, which mostly exercise the local_delivery logic across a range of different configuration permutations, BPF programs and network devices.  Permutations are a matrix of: - Datapath mode (netkit, veth) - Host Routing mode (bpf, legacy) - Policy enforcement point (per endpoint routes [enabled, disabled]) - BPF program (host, lxc, netdev)  **I recommend this is reviewed commit by commit, in order.**  - Commit 1 is a minor reordering of existing code in tc_redirect_netdev.h, preparing for commit 2. - Commit 2 is a clean-up of all existing test cases to ensure as much as possible is reusable, enabling space for additional test permutations to be added. - Commit 3 introduces missing tc_redirect_lxc permutations. - Commit 4 introduces missing tc_redirect_host permutations. - Commit 5 introduces missing tc_redirect_netdev permutations.  With this PR, the following output is observed when running the tc_redirect tests. Note I have manually sorted the output lines (filename, test name) for human readability. Hence, line numbers are out of order. (This has also been done in each commit log that provides output).  ``` $ make -j10 run_bpf_tests BPF_TEST='tc_redirect_.*' BPF_TEST_FLAGS='-test tc_red
+- **Issue #50485** (2026-12-04): **cilium-cli: Fix sysdump panic without network driver CRDs**
+  *Symptoms*: cilium sysdump panics on any cluster without the Cilium network driver CRDs:    panic: runtime error: invalid memory address or nil pointer dereference   [...]   /go/src/github.com/cilium/cilium/cilium-cli/sysdump/sysdump.go:2292 +0x153  The network driver task ignores a NotFound error from each list call and then passes the nil list to WriteYAML. Since 5c4833896459 ("k8s: register network driver CRDs only when enabled"), most CI clusters have no network driver CRDs.  The panic stops the whole sysdump. The panic also stops a cilium connectivity test that collects a sysdump on failure, before the test removes its policies. CI jobs that collect a sysdump then fail, for example the scheduled tests-ces-migrate runs on main.  This commit skips a resource when its list returns NotFound and writes the other files as before. We also replace the six copies of the list-and-write code with one loop.  Fixes: 870bc8a56a8b ("network driver: add network driver CRD collection to sysdump")  This PR was prepared with AIL:3. I personally checked a sysdump of a kind cluster without the network driver CRDs, before and after this PR. 
 
-- **Issue #50459** (2026-12-03): **ci: Stop scheduling Gateway API and Ingress conformance**
-  *Symptoms*: Gateway API and Ingress already run on pushes on main and stable branches and via /test for PRs.  Skip both in the release-branch scheduler to avoid redundant runs without changing push or PR coverage.  Remove Gateway API's standalone nightly cron on main as well. Pushes continue to run its full test matrix.  Note: The release-branch scheduler includes every workflow listed under /test, so Gateway API and Ingress need explicit exclusions to retain PR coverage without running on a schedule. This also means other workflows still run periodically even when they already run on push. Changing that behavior is outside the scope of this commit.  And yes, from a sig-servicemesh point of view i'd like to keep these on push rather than having them only on schedule. IMO this gives way better signal when something breaks / gets flaky - and i hope we do the same for others (e.g. ci-integration, ci-runtime, ... (and not the opposite to only run them on schedule)).   Note2: Two potential follow ups: * do the same for other workflows (e.g. ci-integration, ci-runtime, ...) * don't run all `/test` workflows blindly on schedule / nightly and instead define them explicitly (not with the current hack introduced in this PR of excluding some of them)
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50483** (2026-12-04): **v1.19: ci: use versioned Ubuntu 24 runner variables**
+  *Symptoms*: Please ensure your pull request adheres to the following guidelines:  - [ ] For first time contributors, read [Submitting a pull request] - [ ] All code is covered by unit and/or runtime tests where feasible. - [ ] All commits contain a well written commit description including a title,       description and a `Fixes: #XXX` line if the commit addresses a particular       GitHub issue. - [ ] If your commit description contains a `Fixes: <commit-id>` tag, then       please add the commit author[s] as reviewer[s] to this issue. - [x] All commits are signed off. See the section [Developer’s Certificate of Origin] - [x] Provide a title or release-note blurb suitable for the release notes. - [ ] Describe how you have tested this change in a live environment such as       [kind], if applicable. - [ ] Thanks for contributing!  <!-- Description of change -->  Adapt #49623 for v1.19, where CI uses Ubuntu 24.04.  Use `UBUNTU_2404_AMD64_4CPU_16GB` for standard jobs and `UBUNTU_2404_AMD64_NV_4CPU_16GB` for Little VM Helper jobs and their cache-key jobs. Keep `ubuntu-24.04` as the fallback for both variables. Route Runtime dispatch to the same runner as scheduled tests and use nested virtualization for the ztunnel conformance test. Set Go lint's `GOTMPDIR` to `RUNNER_TEMP` for runners with a tmpfs-backed `/tmp`.  Validation: actionlint 1.7.12 with Cilium's ShellCheck settings passed. Checked all 23 job mappings and ran the Go lint environment step locally. GitHu
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1291,806 +1289,233 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `44944e0b` (2026-10-28)
-**Commit Message**: gateway-api: fix mirroring failures to TLS-only backends
+### Incident Patch 1: `122fcc03` (2026-12-04)
+**Commit Message**: cilium-cli: Fix sysdump panic without network driver CRDs
 
-Signed-off-by: weizhoublue <[REDACTED_EMAIL]>
+cilium sysdump panics on any cluster without the Cilium network driver
+CRDs:
 
-**File**: `operator/pkg/model/ingestion/gateway.go` (modified, +16/-6)
+  panic: runtime error: invalid memory address or nil pointer dereference
+  [...]
+  /go/src/github.com/cilium/cilium/cilium-cli/sysdump/sysdump.go:2292 +0x153
+
+The network driver task ignores a NotFound error from each list call
+and then passes the nil list to WriteYAML. Since 5c4833896459 ("k8s:
+register network driver CRDs only when enabled"), most CI clusters
+have no network driver CRDs.
+
+The panic stops the whole sysdump. The panic also stops a cilium
+connectivity test that collects a sysdump on failure, before the test
+removes its policies. CI jobs that collect a sysdump then fail, for
+example the scheduled tests-ces-migrate runs on main.
+
+This commit skips a resource when its list returns NotFound and writes
+the other files as before. We also replace the six copies of the
+list-and-write code with one loop.
+
+This commit was prepared with AIL:3. I personally checked a sysdump of
+a kind cluster without the network driver CRDs, before and after this
+commit.
+
+Fixes: 870bc8a56a8b ("network driver: add network driver CRD collection to sysdump")
+Sig
+
+**File**: `cilium-cli/sysdump/sysdump.go` (modified, +21/-76)
 ```diff
-@@ -442,10 +442,15 @@ func extractRoutes(logger *slog.Logger,
- 					continue
- 				}
- 
--				backend, _, ok := resolveBackendRef(hr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
--				if ok {
--					requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
-+				backend, svc, ok := resolveBackendRef(hr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
-+				if !ok {
+@@ -2280,82 +2280,27 @@ func (c *Collector) networkDriverTask() Task {
+ 		Description: "Collecting Cilium Network Driver information",
+ 		Quick:       true,
+ 		Task: func(ctx context.Context) error {
+-			nodeCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "cilium.io",
+-				Resource: "ciliumnetworkdrivernodeconfigs",
+-				Version:  "v2alpha1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "nodeconfigs"), nodeCfgs); err != nil {
+-				return err
+-			}
+-
+-			clusterCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "cilium.io",
+-				Resource: "ciliumnetworkdriverclusterconfigs",
+-				Version:  "v2alpha1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "clusterconfigs"), clusterCfgs); err != nil {
+-				return err
+-			}
+-
+-			resourceSlices, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "resource.k8s.io",
+-				Resource: "resourceslices",
+-				Version:  "v1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceslices"), resourceSlices); err != nil {
+-				return err
+-			}
+-
+-			deviceClasses, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "resource.k8s.io",
+-				Resource: "deviceclasses",
+-				Version:  "v1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "deviceclasses"), deviceClasses); err != nil {
+-				return err
+-			}
+-
+-			resourceClaims, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "resource.k8s.io",
+-				Resource: "resourceclaims",
+-				Version:  "v1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceclaims"), resourceClaims); err != nil {
+-				return err
+-			}
+-
+-			resourceClaimTemplates, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+-				Group:    "resource.k8s.io",
+-				Resource: "resourceclaimtemplates",
+-				Version:  "v1",
+-			}, nil, metav1.ListOptions{})
+-			if err != nil && !k8sErrors.IsNotFound(err) {
+-				return err
+-			}
+-
+-			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceclaimTemplates"), resourceClaimTemplates); err != nil {
+-				return err
++			for _, r := range []struct {
++				gvr  schema.GroupVersionResource
++				name string
++			}{
++				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}, "nodeconfigs"},
++				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"}, "clusterconfigs"},
++				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"}, "resourceslices"},
++				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"}, "deviceclasses"},
++				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"}, "resourceclaims"},
++				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"}, "resourceclaimTemplates"},
++			} {
++				list, err := c.Client.ListUnstructured(ctx, r.gvr, nil, metav1.ListOptions{})
++				if k8sErrors.IsNotFound(err) {
 +					continue
 +				}
-+				backend, include := addBackendTLSDetails(logger, backend, svc, btlspMap)
-+				if !include {
-+					continue
- 				}
-+				requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
- 			case gatewayv1.HTTPRouteFilterExternalAuth:
- 				if f.ExternalAuth == nil {
- 					continue
-@@ -806,10 +811,15 @@ func extractGRPCRoutes(log *slog.Logger, hostnames []string, grpcr gatewayv1.GRP
- 					continue
- 				}
- 
--				backend, _, ok := resolveBackendRef(grpcr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("GRPCRoute"), services, serviceImports, grants)
--				if ok {
--					requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
-+				backend, svc, ok := resolveBackendRef(grpcr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("GRPCRoute"), services, serviceImports, grants)
-+				if !ok {
-+					continue
++				if err != nil {
++					return err
 +				}
-+				backend, include := addBackendTLSDetails(log, backend, svc, btlspMap)
-+				if !include {
-+					continue
- 				}
-+				requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
++				if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, r.name), list); err != nil {
++					return err
++				}
  			}
- 		}
  
+ 			return nil
 ```
 
-**File**: `operator/pkg/model/ingestion/gateway_test.go` (modified, +102/-0)
+**File**: `cilium-cli/sysdump/sysdump_test.go` (modified, +70/-0)
 ```diff
-@@ -1656,6 +1656,108 @@ func TestGRPCRequestMirrorServiceImportIsResolved(t *testing.T) {
- 	assert.Equal(t, "default", routes[0].RequestMirrors[0].Backend.Namespace)
+@@ -388,6 +388,76 @@ func TestCollectCiliumV2OrV2Alpha1Resource(t *testing.T) {
+ 	}
  }
  
-+func TestRequestMirrorBackendTLSPolicy(t *testing.T) {
-+	logger := hivetest.Logger(t)
-+	backend := gatewayv1.BackendRef{BackendObjectReference: gatewayv1.BackendObjectReference{
-+		Name: "backend",
-+		Port: ptr.To(gatewayv1.PortNumber(8080)),
-+	}}
-+	mirror := &gatewayv1.HTTPRequestMirrorFilter{BackendRef: gatewayv1.BackendObjectReference{
-+		Name: "mirror-backend",
-+		Port: ptr.To(gatewayv1.PortNumber(8443)),
-+	}}
-+	httpRoute := gatewayv1.HTTPRoute{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "default"},
-+		Spec: gatewayv1.HTTPRouteSpec{Rules: []gatewayv1.HTTPRouteRule{{
-+			BackendRefs: []gatewayv1.HTTPBackendRef{{BackendRef: backend}},
-+			Filters: []gatewayv1.HTTPRouteFilter{{
-+				Type:          gatewayv1.HTTPRouteFilterRequestMirror,
-+				RequestMirror: mirror,
-+			}},
-+		}}},
++func TestNetworkDriverTask(t *testing.T) {
++	nodeConfigs := schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}
++	gvrs := []schema.GroupVersionResource{
++		nodeConfigs,
++		{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"},
++		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"},
++		{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"},
++		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"},
++		{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"},
 +	}
-+	grpcRoute := gatewayv1.GRPCRoute{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "default"},
-+		Spec: gatewayv1.GRPCRouteSpec{Rules: []gatewayv1.GRPCRouteRule{{
-+			BackendRefs: []gatewayv1.GRPCBackendRef{{BackendRef: backend}},
-+			Filters: []gatewayv1.GRPCRouteFilter{{
-+				Type:          gatewayv1.GRPCRouteFilterRequestMirror,
-+				RequestMirror: mirror,
-+			}},
-+		}}},
++	notServed := func() map[schema.GroupVersionResource]listResult {
++		lists := map[schema.GroupVersionResource]listResult{}
++		for _, gvr := range gvrs {
++			lists[gvr] = listResult{err: errors.NewNotFound(gvr.GroupResource(), "")}
++		}
++		return lists
 +	}
-+	mirrorService := testService("default", "mirror-backend", 8443)
-+	mirrorService.Spec.Ports[0].Name = "https"
-+	services := []corev1.Service{testService("default", "backend", 8080), mirrorService}
-+	policy := &gatewayv1.BackendTLSPolicy{
-+		ObjectMeta: metav1.ObjectMeta{Name: "mirror-tls", Namespace: "default"},
-+		Spec: gatewayv1.BackendTLSPolicySpec{
-+			Validation: gatewayv1.BackendTLSPolicyValidation{
-+				Hostname: "mirror.example.com",
-+				CACertificateRefs: []gatewayv1.LocalObjectReference{{
-+					Group: "",
-+					Kind:  "ConfigMap",
-+					Name:  "mirror-ca",
-+				}},
-+			},
++
++	tests := []struct {
++		name      string
++		lists     map[schema.GroupVersionResource]listResult
++		wantFiles []string
++	}{
++		{
++			name:  "no resource is served",
++			lists: notServed(),
++		},
++		{
++			name: "only node configs are served",
++			lists: func() map[schema.GroupVersionResource]listResult {
++				lists := notServed()
++				list := &unstructured.UnstructuredList{}
++				list.SetAPIVersion(nodeConfigs.GroupVersion().String())
++				list.SetKind("CiliumNetworkDriverNodeConfigList")
++				lists[nodeConfigs] = listResult{list: list}
++				return lists
++			}(),
++			wantFiles: []string{"ciliumnetworkdriver-nodeconfigs-<ts>.yaml"},
 +		},
 +	}
 +
-+	for _, kind := range []string{"HTTPRoute", "GRPCRoute"} {
-+		t.Run(kind, func(t *testing.T) {
-+			for _, tt := range []struct {
-+				name    string
-+				section gatewayv1.SectionName
-+				invalid bool
-+			}{
-+				{name: "valid policy for all ports"},
-+				{name: "valid policy for mirror port", section: "https"},
-+				{name: "invalid policy for all ports", invalid: true},
-+				{name: "invalid policy for mirror port", section: "https", invalid: true},
-+			} {
-+				t.Run(tt.name, func(t *testing.T) {
-+					collection := &helpers.BackendTLSPolicyTargetServiceCollection{}
-+					if tt.invalid {
-+						collection.Invalid = map[gatewayv1.SectionName]*gatewayv1.BackendTLSPolicy{tt.section: policy}
-+					} else {
-+						collection.Valid = map[gatewayv1.SectionName]*gatewayv1.BackendTLSPolicy{tt.section: policy}
-+					}
-+					policies := helpers.BackendTLSPolicyServiceMap{
-+						{Namespace: "default", Name: "mirror-backend"}: collection,
-+					}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			client := &fakeClient{
++				nodeList: &corev1.NodeList{
++					Items: []corev1.Node{{ObjectMeta: metav1.ObjectMeta{Name: "node-a"}}},
++				},
++				lists: tt.lists,
++			}
++			options := Options{
++				OutputFileName: "my-sysdump-<ts>",
++				Writer:         io.Discard,
++			}
++			collector, err := NewCollector(client, options, &nopHooks{}, time.Now())
++			assert.NoError(t, err)
 +
-+					var routes []model.HTTPRoute
-+					if kind == "HTTPRoute" {
-+						routes = extractRoutes(logger, 80, nil, httpRoute, services, nil, nil, policies, nil)
-+					} else {
-+						routes = extractGRPCRoutes(logger, nil, grpcRoute, services, nil, nil, policies)
-+					}
++			assert.NoError(t, collector.networkDriverTask().Task(context.Background()))
 +
-+					require.Len(t, routes, 1)
-+					require.Len(t, routes[0].Backends, 1)
-+					assert.Nil(t, routes[0].Backends[0].TLS)
-+					assert.Nil(t, routes[0].DirectResponse)
-+					if tt.invalid {
-+						assert.Empty(t, routes[0].RequestMirrors)
-+						return
-+					}
-+					require.Len(t, routes[0].RequestMirrors, 1)
-+					assert.Equal(t, &model.BackendTLSOrigination{
-+						SNI: "mirror.example.com",
-+						CACertRef: &model.FullyQualifiedResource{
-+							Group:     "",
-+							Kind:      "ConfigMap",
-+							Version:   "v1",
-+							Name:      "mirror-ca",
-+							Namespace: "default",
-+						},
-+					}, routes[0].RequestMirrors[0].Backend.TLS)
-+				})
++			for _, name := range []string{"nodeconfigs", "clusterconfigs", "resourceslices", "deviceclasses", "resourceclaims", "resourceclaimTemplates"} {
++				file := fmt.Sprintf(ciliumNetworkDriverFileName, name)
++				if slices.Contains(tt.wantFiles, file) {
++					assert.FileExists(t, collector.AbsoluteTempPath(file))
++				} else {
++					assert.NoFileExists(t, collector.AbsoluteTempPath(file))
++				}
 +			}
 +		})
 +	}
 +}
 +
- func TestGatewayAPIGRPCBackendTLSPolicy(t *testing.T) {
- 	logger := hivetest.Logger(t, hivetest.LogLevel(slog.LevelDebug))
- 	policy := &gatewayv1.BackendTLSPolicy{
-```
-
-**File**: `operator/pkg/model/translation/cec_translator.go` (modified, +11/-0)
-```diff
-@@ -348,6 +348,17 @@ func getTLSOrigination(m *model.Model, ns string, name string, port string) *mod
- 					}
- 				}
- 			}
-+			for _, rm := range r.RequestMirrors {
-+				if rm.Backend == nil {
-+					continue
-+				}
-+				be := rm.Backend
-+				if be.Name == name && be.Namespace == ns && be.Port != nil && be.Port.GetPort() == port {
-+					if be.TLS != nil {
-+						return be.TLS
-+					}
-+				}
-+			}
- 			if r.ExternalAuth != nil {
- 				be := r.ExternalAuth.Backend
- 				if be.Name == name && be.Namespace == ns && be.Port != nil && be.Port.GetPort() == port {
-```
-
-**File**: `operator/pkg/model/translation/envoy_cluster_test.go` (modified, +53/-0)
-```diff
-@@ -123,6 +123,59 @@ func Test_httpClusterWithTLSOriginationAllowsTLS13(t *testing.T) {
- 	require.Equal(t, envoy_config_tls.TlsParameters_TLSv1_3, tlsContext.CommonTlsContext.TlsParams.TlsMaximumProtocolVersion)
- }
- 
-+func Test_desiredEnvoyCluster_requestMirrorWithTLS(t *testing.T) {
-+	tls := &model.BackendTLSOrigination{
-+		SNI:       "mirror.example.com",
-+		CACertRef: &model.FullyQualifiedResource{Name: "mirror-ca", Namespace: "default"},
-+	}
-+	m := &model.Model{
-+		HTTP: []model.HTTPListener{{
-+			Routes: []model.HTTPRoute{{
-+				Backends: []model.Backend{{
-+					Name:      "backend",
-+					Namespace: "default",
-+					Port:      &model.BackendPort{Port: 8080},
-+				}},
-+				RequestMirrors: []*model.HTTPRequestMirror{
-+					{},
-+					{Backend: &model.Backend{
-+						Name:      "mirror-backend",
-+						Namespace: "default",
-+						Port:      &model.BackendPort{Port: 8443},
-+						TLS:       tls,
-+					}},
-+				},
-+			}},
-+		}},
-+	}
-+	c := &cecTranslator{Config: Config{SecretsNamespace: "cilium-secrets"}}
-+	clusters, err := c.desiredEnvoyCluster(m)
-+	require.NoError(t, err)
-+	require.Len(t, clusters, 2)
-+
-+	for _, res := range clusters {
-+		cluster := &envoy_config_cluster_v3.Cluster{}
-+		require.NoError(t, proto.Unmarshal(res.Value, cluster))
-+		if cluster.Name == "default:backend:8080" {
-+			require.Nil(t, cluster.TransportSocket)
-+			continue
-+		}
-+		require.Equal(t, "default:mirror-backend:8443", cluster.Name)
-+		require.NotNil(t, cluster.TransportSocket)
-+		require.Equal(t, "envoy.transport_sockets.tls", cluster.TransportSocket.Name)
-+
-+		tlsContext := &envoy_config_tls.UpstreamTlsContext{}
-+		require.NoError(t, cluster.TransportSocket.GetTypedConfig().UnmarshalTo(tlsContext))
-+		require.Equal(t, tls.SNI, tlsContext.Sni)
-+		validation := tlsContext.CommonTlsContext.GetCombinedValidationContext()
-+		require.NotNil(t, validation)
-+		require.Equal(t, syncnames.SyncedConfigMapSDSSecretName("cilium-secrets", types.NamespacedName{
-+			Namespace: "default",
-+			Name:      "mirror-ca",
-+		}), validation.ValidationContextSdsSecretConfig.GetName())
-+	}
-+}
-+
- func Test_withTLSOrigination(t *testing.T) {
- 	tls := &model.BackendTLSOrigination{
- 		SNI: "my-backend.svc.cluster.local",
-```
-
----
-
-### Incident Patch 2: `2cde0cef` (2026-11-11)
-**Commit Message**: gateway-api: align TLS mirroring tests with existing fixture suites
-
-Signed-off-by: weizhoublue <[REDACTED_EMAIL]>
-
-**File**: `operator/pkg/gateway-api/gateway_reconcile_test.go` (modified, +1/-0)
-```diff
-@@ -303,6 +303,7 @@ func Test_Conformance(t *testing.T) {
- 		{name: "httproute-request-header-modifier", gateway: []gwDetails{gatewaySameNamespace}},
- 		{name: "httproute-request-header-modifier-backend-weights", gateway: []gwDetails{gatewaySameNamespace}},
- 		{name: "httproute-request-mirror", gateway: []gwDetails{gatewaySameNamespace}},
-+		{name: "httproute-request-mirror-backendtlspolicy", gateway: []gwDetails{gatewaySameNamespace}},
- 		{name: "httproute-request-multiple-mirrors", gateway: []gwDetails{gatewaySameNamespace}},
- 		{name: "httproute-request-percentage-mirror", gateway: []gwDetails{gatewaySameNamespace}},
- 		{name: "httproute-response-header-modifier", gateway: []gwDetails{gatewaySameNamespace}},
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/httproute-request-mirror-backendtlspolicy/input/httproute-request-mirror.yaml` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: request-mirror-tls
-+  namespace: gateway-conformance-infra
-+spec:
-+  parentRefs:
-+    - name: same-namespace
-+  rules:
-+    - matches:
-+        - path:
-+            type: Exact
-+            value: /mirror
-+      backendRefs:
-+        - name: infra-backend-v1
-+          port: 8080
-+      filters:
-+        - type: RequestMirror
-+          requestMirror:
-+            backendRef:
-+              name: tls-backend
-+              port: 443
-+---
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: BackendTLSPolicy
-+metadata:
-+  name: mirror-tls
-+  namespace: gateway-conformance-infra
-+spec:
-+  targetRefs:
-+    - group: ""
-+      kind: Service
-+      name: tls-backend
-+  validation:
-+    caCertificateRefs:
-+      - group: ""
-+        kind: ConfigMap
-+        name: tls-checks-ca-certificate
-+    hostname: mirror.example.com
-+---
-+apiVersion: v1
-+kind: ConfigMap
-+metadata:
-+  name: tls-checks-ca-certificate
-+  namespace: gateway-conformance-infra
-+data:
-+  ca.crt: |
-+    -----BEGIN CERTIFICATE-----
-+    Q0Ey
-+    -----END CERTIFICATE-----
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/httproute-request-mirror-backendtlspolicy/output/backendtlspolicy-mirror-tls.yaml` (added, +35/-0)
-```diff
-@@ -0,0 +1,35 @@
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: BackendTLSPolicy
-+metadata:
-+  name: mirror-tls
-+  namespace: gateway-conformance-infra
-+spec:
-+  targetRefs:
-+    - group: ""
-+      kind: Service
-+      name: tls-backend
-+  validation:
-+    caCertificateRefs:
-+      - group: ""
-+        kind: ConfigMap
-+        name: tls-checks-ca-certificate
-+    hostname: mirror.example.com
-+status:
-+  ancestors:
-+    - controllerName: io.cilium/gateway-controller
-+      ancestorRef:
-+        group: gateway.networking.k8s.io
-+        kind: Gateway
-+        namespace: gateway-conformance-infra
-+        name: same-namespace
-+      conditions:
-+        - lastTransitionTime: "2025-07-01T14:19:43Z"
-+          message: Accepted BackendTLSPolicy
-+          reason: Accepted
-+          status: "True"
-+          type: Accepted
-+        - lastTransitionTime: "2025-07-01T14:19:43Z"
-+          message: All references are valid
-+          reason: ResolvedRefs
-+          status: "True"
-+          type: ResolvedRefs
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/httproute-request-mirror-backendtlspolicy/output/cec-same-namespace.yaml` (added, +145/-0)
-```diff
-@@ -0,0 +1,145 @@
-+metadata:
-+  annotations:
-+    cec.cilium.io/use-original-source-address: "false"
-+  labels:
-+    gateway.networking.k8s.io/gateway-name: same-namespace
-+  name: cilium-gateway-same-namespace
-+  namespace: gateway-conformance-infra
-+  ownerReferences:
-+    - apiVersion: gateway.networking.k8s.io/v1
-+      controller: true
-+      kind: Gateway
-+      name: same-namespace
-+      uid: ""
-+  resourceVersion: "1"
-+spec:
-+  backendServices:
-+    - name: infra-backend-v1
-+      namespace: gateway-conformance-infra
-+      number:
-+        - "8080"
-+    - name: tls-backend
-+      namespace: gateway-conformance-infra
-+      number:
-+        - "443"
-+  resources:
-+    - "@type": type.googleapis.com/envoy.config.listener.v3.Listener
-+      filterChains:
-+        - filterChainMatch:
-+            transportProtocol: raw_buffer
-+          filters:
-+            - name: envoy.filters.network.http_connection_manager
-+              typedConfig:
-+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
-+                commonHttpProtocolOptions:
-+                  maxStreamDuration: 0s
-+                httpFilters:
-+                  - name: envoy.filters.http.grpc_web
-+                    typedConfig:
-+                      "@type": type.googleapis.com/envoy.extensions.filters.http.grpc_web.v3.GrpcWeb
-+                  - name: envoy.filters.http.grpc_stats
-+                    typedConfig:
-+                      "@type": type.googleapis.com/envoy.extensions.filters.http.grpc_stats.v3.FilterConfig
-+                      emitFilterState: true
-+                      enableUpstreamStats: true
-+                  - name: envoy.filters.http.router
-+                    typedConfig:
-+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
-+                internalAddressConfig: {}
-+                rds:
-+                  routeConfigName: listener-insecure
-+                statPrefix: listener-insecure
-+                streamIdleTimeout: 300s
-+                upgradeConfigs:
-+                  - upgradeType: websocket
-+                useRemoteAddress: true
-+      listenerFilters:
-+        - name: envoy.filters.listener.tls_inspector
-+          typedConfig:
-+            "@type": type.googleapis.com/envoy.extensions.filters.listener.tls_inspector.v3.TlsInspector
-+      name: listener
-+      socketOptions:
-+        - description: Enable TCP keep-alive (default to enabled)
-+          intValue: "1"
-+          level: "1"
-+          name: "9"
-+        - description: TCP keep-alive idle time (in seconds) (defaults to 10s)
-+          intValue: "10"
-+          level: "6"
-+          name: "4"
-+        - description: TCP keep-alive probe intervals (in seconds) (defaults to 5s)
-+          intValue: "5"
-+          level: "6"
-+          name: "5"
-+        - description: TCP keep-alive probe max failures.
-+          intValue: "10"
-+          level: "6"
-+          name: "6"
-+    - "@type": type.googleapis.com/envoy.config.route.v3.RouteConfiguration
-+      name: listener-insecure
-+      virtualHosts:
-+        - domains:
-+            - "*"
-+          name: "*"
-+          routes:
-+            - match:
-+                path: /mirror
-+              route:
-+                cluster: gateway-conformance-infra:infra-backend-v1:8080
-+                maxStreamDuration:
-+                  maxStreamDuration: 0s
-+                requestMirrorPolicies:
-+                  - cluster: gateway-conformance-infra:tls-backend:443
-+                    runtimeFraction:
-+                      defaultValue:
-+                        numerator: 100
-+    - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-+      edsClusterConfig:
-+        serviceName: gateway-conformance-infra/infra-backend-v1:8080
-+      name: gateway-conformance-infra:infra-backend-v1:8080
-+      outlierDetection:
-+        splitExternalLocalOriginErrors: true
-+      type: EDS
-+      typedExtensionProtocolOptions:
-+        envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
-+          "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
-+          commonHttpProtocolOptions:
-+            idleTimeout: 60s
-+          useDownstreamProtocolConfig:
-+            http2ProtocolOptions: {}
-+    - "@type": type.googleapis.com/envoy.config.cluster.v3.Cluster
-+      edsClusterConfig:
-+        serviceName: gateway-conformance-infra/tls-backend:443
-+      name: gateway-conformance-infra:tls-backend:443
-+      outlierDetection:
-+        splitExternalLocalOriginErrors: true
-+      transportSocket:
-+        name: envoy.transport_sockets.tls
-+        typedConfig:
-+          "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.UpstreamTlsContext
-+          commonTlsContext:
-+            tlsParams:
-+              tlsMaximumProtocolVersion: TLSv1_3
-+            combinedValidationContext:
-+              defaultValidationContext:
-+            
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/httproute-request-mirror-backendtlspolicy/output/httproute-request-mirror-tls.yaml` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: HTTPRoute
-+metadata:
-+  name: request-mirror-tls
-+  namespace: gateway-conformance-infra
-+spec:
-+  parentRefs:
-+    - name: same-namespace
-+  rules:
-+    - matches:
-+        - path:
-+            type: Exact
-+            value: /mirror
-+      backendRefs:
-+        - name: infra-backend-v1
-+          port: 8080
-+      filters:
-+        - type: RequestMirror
-+          requestMirror:
-+            backendRef:
-+              name: tls-backend
-+              port: 443
-+status:
-+  parents:
-+    - conditions:
-+        - lastTransitionTime: "2025-07-01T14:19:44Z"
-+          message: Accepted HTTPRoute
-+          reason: Accepted
-+          status: "True"
-+          type: Accepted
-+        - lastTransitionTime: "2025-07-01T14:19:44Z"
-+          message: Service reference is valid
-+          reason: ResolvedRefs
-+          status: "True"
-+          type: ResolvedRefs
-+      controllerName: io.cilium/gateway-controller
-+      parentRef:
-+        name: same-namespace
-```
-
-**File**: `operator/pkg/gateway-api/testdata/gateway/httproute-request-mirror-backendtlspolicy/output/same-namespace.yaml` (added, +50/-0)
-```diff
-@@ -0,0 +1,50 @@
-+apiVersion: gateway.networking.k8s.io/v1
-+kind: Gateway
-+metadata:
-+  name: same-namespace
-+  namespace: gateway-conformance-infra
-+spec:
-+  gatewayClassName: cilium
-+  listeners:
-+    - allowedRoutes:
-+        namespaces:
-+          from: Same
-+      name: http
-+      port: 80
-+      protocol: HTTP
-+status:
-+  conditions:
-+    - lastTransitionTime: "2025-07-01T14:29:32Z"
-+      message: Gateway successfully scheduled
-+      reason: Accepted
-+      status: "True"
-+      type: Accepted
-+    - lastTransitionTime: "2025-07-01T05:06:15Z"
-+      message: Gateway waiting for address
-+      reason: AddressNotAssigned
-+      status: "False"
-+      type: Programmed
-+  listeners:
-+    - attachedRoutes: 1
-+      conditions:
-+        - lastTransitionTime: "2025-07-01T14:29:32Z"
-+          message: Resolved Refs
-+          reason: ResolvedRefs
-+          status: "True"
-+          type: ResolvedRefs
-+        - lastTransitionTime: "2025-07-01T14:29:32Z"
-+          message: Listener Accepted
-+          reason: Accepted
-+          status: "True"
-+          type: Accepted
-+        - lastTransitionTime: "2025-07-01T14:29:32Z"
-+          message: Address not ready yet
-+          reason: Pending
-+          status: "False"
-+          type: Programmed
-+      name: http
-+      supportedKinds:
-+        - group: gateway.networking.k8s.io
-+          kind: HTTPRoute
-+        - group: gateway.networking.k8s.io
-+          kind: GRPCRoute
-```
-
-**File**: `operator/pkg/model/ingestion/gateway_test.go` (modified, +1/-102)
-```diff
-@@ -103,6 +103,7 @@ func TestHTTPGatewayAPI(t *testing.T) {
- 		"http route ordering":                                             {},
- 		"http skips backends missing port":                                {},
- 		"multiple parentRefs":                                             {},
-+		"request mirror backend tls":                                      {},
- 	}
- 
- 	for name := range tests {
-@@ -1656,108 +1657,6 @@ func TestGRPCRequestMirrorServiceImportIsResolved(t *testing.T) {
- 	assert.Equal(t, "default", routes[0].RequestMirrors[0].Backend.Namespace)
- }
- 
--func TestRequestMirrorBackendTLSPolicy(t *testing.T) {
--	logger := hivetest.Logger(t)
--	backend := gatewayv1.BackendRef{BackendObjectReference: gatewayv1.BackendObjectReference{
--		Name: "backend",
--		Port: ptr.To(gatewayv1.PortNumber(8080)),
--	}}
--	mirror := &gatewayv1.HTTPRequestMirrorFilter{BackendRef: gatewayv1.BackendObjectReference{
--		Name: "mirror-backend",
--		Port: ptr.To(gatewayv1.PortNumber(8443)),
--	}}
--	httpRoute := gatewayv1.HTTPRoute{
--		ObjectMeta: metav1.ObjectMeta{Namespace: "default"},
--		Spec: gatewayv1.HTTPRouteSpec{Rules: []gatewayv1.HTTPRouteRule{{
--			BackendRefs: []gatewayv1.HTTPBackendRef{{BackendRef: backend}},
--			Filters: []gatewayv1.HTTPRouteFilter{{
--				Type:          gatewayv1.HTTPRouteFilterRequestMirror,
--				RequestMirror: mirror,
--			}},
--		}}},
--	}
--	grpcRoute := gatewayv1.GRPCRoute{
--		ObjectMeta: metav1.ObjectMeta{Namespace: "default"},
--		Spec: gatewayv1.GRPCRouteSpec{Rules: []gatewayv1.GRPCRouteRule{{
--			BackendRefs: []gatewayv1.GRPCBackendRef{{BackendRef: backend}},
--			Filters: []gatewayv1.GRPCRouteFilter{{
--				Type:          gatewayv1.GRPCRouteFilterRequestMirror,
--				RequestMirror: mirror,
--			}},
--		}}},
--	}
--	mirrorService := testService("default", "mirror-backend", 8443)
--	mirrorService.Spec.Ports[0].Name = "https"
--	services := []corev1.Service{testService("default", "backend", 8080), mirrorService}
--	policy := &gatewayv1.BackendTLSPolicy{
--		ObjectMeta: metav1.ObjectMeta{Name: "mirror-tls", Namespace: "default"},
--		Spec: gatewayv1.BackendTLSPolicySpec{
--			Validation: gatewayv1.BackendTLSPolicyValidation{
--				Hostname: "mirror.example.com",
--				CACertificateRefs: []gatewayv1.LocalObjectReference{{
--					Group: "",
--					Kind:  "ConfigMap",
--					Name:  "mirror-ca",
--				}},
--			},
--		},
--	}
--
--	for _, kind := range []string{"HTTPRoute", "GRPCRoute"} {
--		t.Run(kind, func(t *testing.T) {
--			for _, tt := range []struct {
--				name    string
--				section gatewayv1.SectionName
--				invalid bool
--			}{
--				{name: "valid policy for all ports"},
--				{name: "valid policy for mirror port", section: "https"},
--				{name: "invalid policy for all ports", invalid: true},
--				{name: "invalid policy for mirror port", section: "https", invalid: true},
--			} {
--				t.Run(tt.name, func(t *testing.T) {
--					collection := &helpers.BackendTLSPolicyTargetServiceCollection{}
--					if tt.invalid {
--						collection.Invalid = map[gatewayv1.SectionName]*gatewayv1.BackendTLSPolicy{tt.section: policy}
--					} else {
--						collection.Valid = map[gatewayv1.SectionName]*gatewayv1.BackendTLSPolicy{tt.section: policy}
--					}
--					policies := helpers.BackendTLSPolicyServiceMap{
--						{Namespace: "default", Name: "mirror-backend"}: collection,
--					}
--
--					var routes []model.HTTPRoute
--					if kind == "HTTPRoute" {
--						routes = extractRoutes(logger, 80, nil, httpRoute, services, nil, nil, policies, nil)
--					} else {
--						routes = extractGRPCRoutes(logger, nil, grpcRoute, services, nil, nil, policies)
--					}
--
--					require.Len(t, routes, 1)
--					require.Len(t, routes[0].Backends, 1)
--					assert.Nil(t, routes[0].Backends[0].TLS)
--					assert.Nil(t, routes[0].DirectResponse)
--					if tt.invalid {
--						assert.Empty(t, routes[0].RequestMirrors)
--						return
--					}
--					require.Len(t, routes[0].RequestMirrors, 1)
--					assert.Equal(t, &model.BackendTLSOrigination{
--						SNI: "mirror.example.com",
--						CACertRef: &model.FullyQualifiedResource{
--							Group:     "",
--							Kind:      "ConfigMap",
--							Version:   "v1",
--							Name:      "mirror-ca",
--							Namespace: "default",
--						},
--					}, routes[0].RequestMirrors[0].Backend.TLS)
--				})
--			}
--		})
--	}
--}
--
- func TestGatewayAPIGRPCBackendTLSPolicy(t *testing.T) {
- 	logger := hivetest.Logger(t, hivetest.LogLevel(slog.LevelDebug))
- 	policy := &gatewayv1.BackendTLSPolicy{
-```
-
-**File**: `operator/pkg/model/ingestion/testdata/gateway/request_mirror_backend_tls/input-backendtlspolicy.yaml` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+policies:
-+  - svcName: default/mirror-valid-all
-+    valid:
-+      "":
-+        apiVersion: gateway.networking.k8s.io/v1
-+        kind: BackendTLSPolicy
-+        metadata:
-+          name: mirror-tls-valid-all
-+          namespace: default
-+        spec:
-+          targetRefs:
-+            - group: ""
-+              kind: Service
-+              name: mirror-valid-all
-+          validation:
-+            hostname: mirror.example.com
-+            caCertificateRefs:
-+              - group: ""
-+                kind: ConfigMap
-+                name: mirror-ca
-+  - svcName: default/mirror-valid-port
-+    valid:
-+      https:
-+        apiVersion: gateway.networking.k8s.io/v1
-+        kind: BackendTLSPolicy
-+        metadata:
-+          name: mirror-tls-valid-port
-+          namespace: default
-+        spec:
-+          targetRefs:
-+            - group: ""
-+              kind: Service
-+              name: mirror-valid-port
-+              sectionName: https
-+          validation:
-+            hostname: mirror.example.com
-+            caCertificateRefs:
-+              - group: ""
-+                kind: ConfigMap
-+                name: mirror-ca
-+  - svcName: default/mirror-invalid-all
-+    invalid:
-+      "":
-+        apiVersion: gateway.networking.k8s.io/v1
-+        kind: BackendTLSPolicy
-+        metadata:
-+          name: mirror-tls-invalid-all
-+          namespace: default
-+        spec:
-+          targetRefs:
-+            - group: ""
-+              kind: Service
-+              name: mirror-invalid-all
-+          validation:
-+            hostname: mirror.example.com
-+            caCertificateRefs:
-+              - group: ""
-+                kind: ConfigMap
-+                name: nonexistent-ca
-+  - svcName: default/mirror-invalid-port
-+    invalid:
-+      https:
-+        apiVersion: gateway.networking.k8s.io/v1
-+        kind: BackendTLSPolicy
-+        metadata:
-+          name: mirror-tls-invalid-port
-+          namespace: default
-+        spec:
-+          targetRefs:
-+            - group: ""
-+              kind: Service
-+              name: mirror-invalid-port
-+              sectionName: https
-+          validation:
-+            hostname: mirror.example.com
-+            caCertificateRefs:
-+              - group: ""
-+                kind: ConfigMap
-+                name: nonexistent-ca
+ func TestListCiliumEndpointSlices(t *testing.T) {
+ 	assert := assert.New(t)
+ 	client := &fakeClient{}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50485** (2026-12-04): cilium-cli: Fix sysdump panic without network driver CRDs (@aanm)
+- **PR #50483** (2026-12-04): v1.19: ci: use versioned Ubuntu 24 runner variables (@bogdankrasko)
+- **PR #50471** (closed): [v1.18] minor fixes in the development process tooling (@kaworu)
+- **PR #50470** (closed): [v1.19] minor fixes in the development process tooling (@kaworu)
+- **PR #50469** (closed): [v1.20] minor fixes in the development process tooling (@kaworu)
 - **PR #50468** (2026-12-03): bpf: tests: cleanup of tc_redirect files and introduce missing test permutations (v2) (@ajmmm)
-- **PR #50459** (2026-12-03): ci: Stop scheduling Gateway API and Ingress conformance (@mhofstetter)
-- **PR #50449** (2026-12-03): README: Update releases (@joestringer)
-- **PR #50444** (2026-12-03): Revert 50254 (@joestringer)
-- **PR #50437** (2026-12-03): bpf: nodeport: fix trace aggregation bypass in NAT fwd tail call (@sjohnsonpal)
-- **PR #50436** (2026-12-02): defaults: Restrict runtime access to user/group (@joestringer)
 
 ---
 
@@ -2110,51 +1535,86 @@ Signed-off-by: weizhoublue <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway-api: fix mirroring failures to TLS-only backends
+## X. cilium-cli: Fix sysdump panic without network driver CRDs
 
 **RULE**:
-When implementing operations in `operator/pkg/model/ingestion/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cilium-cli/sysdump/sysdump.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `44944e0b`: gateway-api: fix mirroring failures to TLS-only backends. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `122fcc03`: cilium-cli: Fix sysdump panic without network driver CRDs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `operator/pkg/model/ingestion/gateway.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cilium-cli/sysdump/sysdump.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				backend, svc, ok := resolveBackendRef(hr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
-				if !ok {
+			for _, r := range []struct {
+				gvr  schema.GroupVersionResource
+				name string
+			}{
+				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdrivernodeconfigs"}, "nodeconfigs"},
+				{schema.GroupVersionResource{Group: "cilium.io", Version: "v2alpha1", Resource: "ciliumnetworkdriverclusterconfigs"}, "clusterconfigs"},
+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceslices"}, "resourceslices"},
+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "deviceclasses"}, "deviceclasses"},
+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaims"}, "resourceclaims"},
+				{schema.GroupVersionResource{Group: "resource.k8s.io", Version: "v1", Resource: "resourceclaimtemplates"}, "resourceclaimTemplates"},
+			} {
+				list, err := c.Client.ListUnstructured(ctx, r.gvr, nil, metav1.ListOptions{})
+				if k8sErrors.IsNotFound(err) {
 					continue
 				}
-				backend, include := addBackendTLSDetails(logger, backend, svc, btlspMap)
-				if !include {
-					continue
-				requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
-				backend, svc, ok := resolveBackendRef(grpcr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("GRPCRoute"), services, serviceImports, grants)
-				if !ok {
-					continue
+				if err != nil {
+					return err
 				}
-				backend, include := addBackendTLSDetails(log, backend, svc, btlspMap)
-				if !include {
-					continue
-				requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
+				if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, r.name), list); err != nil {
+					return err
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				backend, _, ok := resolveBackendRef(hr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("HTTPRoute"), services, serviceImports, grants)
-				if ok {
-					requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
-				backend, _, ok := resolveBackendRef(grpcr.GetNamespace(), gatewayv1.BackendRef{BackendObjectReference: f.RequestMirror.BackendRef}, gatewayv1.SchemeGroupVersion.WithKind("GRPCRoute"), services, serviceImports, grants)
-				if ok {
-					requestMirrors = append(requestMirrors, toHTTPRequestMirror(backend, f.RequestMirror))
+			nodeCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+				Group:    "cilium.io",
+				Resource: "ciliumnetworkdrivernodeconfigs",
+				Version:  "v2alpha1",
+			}, nil, metav1.ListOptions{})
+			if err != nil && !k8sErrors.IsNotFound(err) {
+				return err
+			}
+
+			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "nodeconfigs"), nodeCfgs); err != nil {
+				return err
+			}
+
+			clusterCfgs, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+				Group:    "cilium.io",
+				Resource: "ciliumnetworkdriverclusterconfigs",
+				Version:  "v2alpha1",
+			}, nil, metav1.ListOptions{})
+			if err != nil && !k8sErrors.IsNotFound(err) {
+				return err
+			}
+
+			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "clusterconfigs"), clusterCfgs); err != nil {
+				return err
+			}
+
+			resourceSlices, err := c.Client.ListUnstructured(ctx, schema.GroupVersionResource{
+				Group:    "resource.k8s.io",
+				Resource: "resourceslices",
+				Version:  "v1",
+			}, nil, metav1.ListOptions{})
+			if err != nil && !k8sErrors.IsNotFound(err) {
+				return err
+			}
+
+			if err := c.WriteYAML(fmt.Sprintf(ciliumNetworkDriverFileName, "resourceslices"), resourc
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `44944e0b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `122fcc03` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

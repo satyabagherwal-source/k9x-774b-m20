@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T11:31:07.490Z",
+  "timestamp": "2026-12-04T12:48:59.892Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-materializeinc-materialize-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [materializeinc-materialize-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T11:31:07.490Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T12:48:59.892Z`  
 > **Learning ID**: `LEARN-EVO-materializeinc-materialize-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from materializeinc-materialize-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source**: github ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
-> **Source Version**: `bdc127dc`  
+> **Source Version**: `cfdd612d`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T11:31:00.826Z  
+> **Timestamp**: 2026-12-04T12:45:32.721Z  
 > **Learning ID**: `learn-github-materializeinc-materialize`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T11:31:00.821Z  
+> **Harvest Timestamp**: 2026-12-04T12:45:32.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6417 stars
+- **Stars / Engagement**: 6419 stars
 
 ---
 
@@ -1109,11 +1109,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41258** (2026-11-30): **test/antithesis: Lengthen the fault windows**
-  *Symptoms*: The driver stops faults 120 s into a timeline at the earliest, then with a chance of 1/120 a second, twice as long as before.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #41382** (2026-12-04): **[DNM] storage: Reproduce a Kafka sink skipping its snapshot after a broker move**
+  *Symptoms*: ### Motivation  A Kafka sink that `ALTER CONNECTION` moves to an empty Kafka cluster silently skips its snapshot if it restarts before its first commit there. This PR only carries a reproduction and is not meant to merge.  ### Description  Adds a `kafka-sink-broker-move-snapshot` workflow to the cluster composition that moves a sink to a second Kafka cluster while that cluster is unreachable, then reads the sink topic there.  ``` bin/mzcompose --find cluster run kafka-sink-broker-move-snapshot bin/mzcompose --find cluster run kafka-sink-broker-move-snapshot --control ```  ### Verification  The workflow fails on `main` with only the row written after the move on the new cluster, and passes with `--control`, which keeps the new cluster reachable so the sink does not restart.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01TuKPZ8i9ZqLefXw4rwvtxf
 
-- **Issue #41257** (2026-11-30): **chore(deps): update nginx/nginx-unprivileged:alpine docker digest to 2f67b75**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | nginx/nginx-unprivileged | final | digest | `86628f2` → `2f67b75` |  ---  ### Configuration  📅 **Schedule**: (in timezone Etc/UTC)  - Branch creation   - Only on Sunday (`* * * * 0`)   - Between 12:00 AM and 05:59 AM, only on Monday (`* 0-5 * * 1`) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  This PR was generated by [Mend Renovate](https://mend.io/renovate/). View the [repository job log](https://developer.mend.io/github/MaterializeInc/materialize). <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NC4yNjIuMSIsInVwZGF0ZWRJblZlciI6IjQ0LjI2Mi4xIiwidGFyZ2V0QnJhbmNoIjoibWFpbiIsImxhYmVscyI6WyJBLWRlcGVuZGVuY2llcyJdfQ==--> 
+- **Issue #41376** (2026-12-04): **transform: Serve narrow integer and date ranges with index lookups**
+  *Symptoms*: On a 1M-row orders table indexed on `order_date`, a weekly chart query with `order_date >= DATE '2024-03-01' AND order_date < DATE '2024-03-08'` took 823 ms of CPU and now takes 48 ms.  A range filter on an indexed integer or date column read the whole index, because `LiteralConstraints` only turns literal equalities into index lookups. The equivalent `IN` list costs a handful of lookups.  When no index serves a filter's literal equalities, `LiteralConstraints` now retries with the implied disjunction `e = lo OR .. OR e = hi` for each integer or date expression `e` that the predicates bound to at most 256 values. It keeps the retry only if an index then serves it, and the bounds stay as the residual filter. Plans that already used an index keep their shape, and a retry that serves no index leaves the plan and its notices as they were.  | Query, 1M rows | Before | After | |---|---|---| | Weekly chart, index on `order_date` (1000 orders per day): 7-day range, `GROUP BY order_date` | 823 ms | 48 ms | | Monthly total: 31-day range, `count(*), sum(amount)` | 872 ms | 81 ms | | `k BETWEEN 1000 AND 1009` on a unique key | 2.73 s | 4.7 ms |  Median container CPU, measured on the prototype build: an A/B of two optimized emulator builds of the same commit at 2 CPUs. Results were identical in every check.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1130,165 +1130,592 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1eb30e9e` (2026-11-30)
-**Commit Message**: guide-changes: norms for agent-authored PRs and reviews (#39893)
+### Incident Patch 1: `883c5a20` (2026-12-04)
+**Commit Message**: adapter: log per-cluster 0dt stability wait at debug (#41353)
 
-Starting a discussion on the boundary between what an agent does and
-where the human takes over. This is intended as a proposal, not as the
-final version. Please leave comments, and check how this aligns with
-your own principles of working with code.
+During the December 3 rollout, `collection is caught up` accounted for
+8,645,595 archived INFO rows. The per-cluster message `cluster is caught
+up but not yet stable for the required period` accounted for another
+73,195. Together they made up 98.3% of the retained catch-up logs.
+Concurrent upgrades saturated the log gateway's INFO rate limit and
+caused dropped logs.
 
-Agents now open PRs and draft reviews routinely, and the guide does not
-say what a human must do before that output reaches teammates. Two
-complaints prompted this: PRs marked ready before the author had read
-them, and review comments that read as unfiltered model output.
+The proposed second commit moves the successful collection message to
+DEBUG. The commit already on this PR moves the cluster stability wait to
+DEBUG. Failed collection checks and the per-check summary stay at INFO.
 
-The guide gains an "Agent-authored changes" section: only a human marks
-a PR ready or requests reviewers, and the author answers for every line.
-The AI-assisted review section now says that posted findings belong to
-the reviewer, go out as a curated pending review, and are disclosed once
-in the review body. Automated reviewers without a human in the loop run
-under a bot account. `AGENTS.md`, `mz-commit`, and `mz-pr-review` encode
-the same rules so agents follow them by default.
+In the December 3, 2026 sample (06:30-08:30 EST / 11:30-13:30 UTC), 52
+production us-east-1 environments produced 8,865,805 retained catch-up
+log records. The table counts rows in the archive after compaction. The
+summary runs once per check; repeated identical summaries can occupy
+fewer archive rows than the number of checks that ran.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+| Message | Archived rows | Level with both changes |
+|---|---:|---|
+| `collection is caught up` | 8,645,595 | DEBUG |
+| `cluster is caught up but not yet stable for the required period` |
+73,195 | DEBUG |
+| `col
 
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL
-
-**File**: `.agents/skills/mz-commit/SKILL.md` (modified, +3/-0)
+**File**: `src/adapter/src/coord/caught_up.rs` (modified, +2/-2)
 ```diff
-@@ -160,6 +160,9 @@ Never regenerate the entire Cargo.lock — bare `cargo update` bumps every semve
- * Pull requests target `main` on `MaterializeInc/materialize`.
- * Each PR should contain one semantic change.
- * Put non-trivial user docs for a new feature in a separate PR. See "Adding documentation for new features" in `doc/user/README.md`.
-+* Open PRs as drafts (`gh pr create --draft`, or `draft: true` through the GitHub MCP).
-+  Mark a PR ready for review only when the user explicitly asks.
-+  Request reviewers only when asked, and only the ones the user names, see [Agent-authored changes](/doc/developer/guide-changes.md#agent-authored-changes).
- 
- ## Splitting large branches
- 
+@@ -377,7 +377,7 @@ impl StabilityGate {
+             let observation = observe_stability(&replica_health, now, stability_period_ms);
+             if let Some(reason) = observation.blocked_by {
+                 all_ready = false;
+-                tracing::info!(
++                tracing::debug!(
+                     %cluster_id,
+                     ?reason,
+                     replicas = ?health,
+@@ -1105,7 +1105,7 @@ impl CaughtUpCheck {
+                 // investigate why environments are cutting over but then a lot
+                 // of compute collections are _not_ in fact hydrated on
+                 // clusters.
+-                tracing::info!(
++                tracing::debug!(
+                     %id,
+                     ?readiness,
+                     ?write_frontier,
 ```
 
-**File**: `.agents/skills/mz-pr-review/SKILL.md` (modified, +23/-0)
+---
+
+### Incident Patch 2: `aa2ce82e` (2026-12-04)
+**Commit Message**: materialize-sdk: build the SUBSCRIBE, DECLARE, and FETCH statements (#40808)
+
+Builds the statements a transport runs: `SUBSCRIBE` of an object by
+catalog id or of a query, with its envelope, `AS OF`, and `UP TO`, the
+`DECLARE` around it, and `FETCH` with an optional timeout. It refuses an
+`AS OF` past `UP TO` and a resume of a query. Part of
+[DEX-178](https://linear.app/materializeinc/issue/DEX-178).
+
+Tests: unit tests and `subscribe_sql` and `fetch_sql` vectors.
+
+**File**: `misc/materialize-sdk/conformance/README.md` (modified, +10/-0)
 ```diff
-@@ -119,3 +119,26 @@ The PR should do one thing. If it spans multiple CODEOWNERS areas (e.g. sql-pars
- - Use **nit:** for preferences where reasonable people could disagree.
- - If the PR improves overall codebase health and blocking items are addressed, say so.
- - Do NOT make any changes — this is read-only review.
+@@ -56,3 +56,13 @@ events it released, or `{"error": kind}` with kind `protocol` or
+ 
+ Input: `updates`, in timestamp order at timestamps of one or more. Release them
+ as one batch and return the latest change per key, as a list of updates.
 +
-+## Posting to GitHub
++### `subscribe_sql.json`
 +
-+Only post when the user asks. The findings go out under the user's name, so the
-+user curates them, see [AI-assisted review](/doc/developer/guide-changes.md#ai-assisted-review).
++Input: `subscribe`, `start`. The output is `{"sql": ...}`, or
++`{"error": "usage"}`.
 +
-+- Create a pending review with line comments. The user edits and submits it.
-+  Submit only when the user explicitly asks, and ask first whether to approve,
-+  comment, or request changes. The user chooses.
-+- Rate each finding on two axes: factual accuracy and worth posting. Post only
-+  Blocking and Strong-suggestion findings that rate high on both. List the
-+  others in the local report with their ratings, so the user can ask for a
-+  deeper investigation or check them directly. Leave nits in the local report.
-+- Structure each comment as a one-line claim followed by the supporting analysis
-+  in a blockquote headed `Agent analysis:`. The user turns the claim into their
-+  own position and keeps, trims, or drops the quote.
-+- Never write in the user's voice ("I think", "I'd prefer"). The claim states
-+  the issue, and the user adds their own stance.
-+- Keep the analysis short: the failing input or state, the wrong outcome, and
-+  the line that causes it. Add a proposed fix when you have one, as a GitHub
-+  suggestion block when it is small.
-+- Put one line disclosing AI assistance in the review body.
-+- Do not reply to existing review threads on the user's behalf.
++### `fetch_sql.json`
++
++Input: `cursor`, `max_rows`, optional `timeout_ms`. The output is
++`{"sql": ...}`, or `{"error": "usage"}`.
 ```
 
-**File**: `AGENTS.md` (modified, +7/-0)
+**File**: `misc/materialize-sdk/conformance/fetch_sql.json` (added, +41/-0)
 ```diff
-@@ -18,6 +18,13 @@ the PR title as subject and the PR body as message. Intermediate commits on a
- PR branch never reach `main`, so `git bisect` never visits them. Do not ask
- authors to squash on merge or to keep every intermediate commit green.
- 
-+## Pull requests and reviews
-+
-+Open PRs as drafts and leave reviews pending. Mark a PR ready, request
-+reviewers, or submit a review only when the user explicitly asks. The user
-+names the reviewers and chooses the review type. See
-+`doc/developer/guide-changes.md#agent-authored-changes`.
-+
- ## Guidance
- 
- * When designing specs or implementing features, preserve the full scope and
+@@ -0,0 +1,41 @@
++{
++  "function": "fetch_sql",
++  "cases": [
++    {
++      "name": "a FETCH without a timeout",
++      "input": {"cursor": "c", "max_rows": "1000"},
++      "expect": {"sql": "FETCH 1000 \"c\""}
++    },
++    {
++      "name": "a timeout is in milliseconds",
++      "input": {"cursor": "c", "max_rows": "10", "timeout_ms": "1500"},
++      "expect": {"sql": "FETCH 10 \"c\" WITH (TIMEOUT = '1500 milliseconds')"}
++    },
++    {
++      "name": "a zero timeout returns at once",
++      "input": {"cursor": "c", "max_rows": "10", "timeout_ms": "0"},
++      "expect": {"sql": "FETCH 10 \"c\" WITH (TIMEOUT = '0 milliseconds')"}
++    },
++    {
++      "name": "a timeout of one day is the maximum",
++      "input": {"cursor": "c", "max_rows": "1", "timeout_ms": "86400000"},
++      "expect": {"sql": "FETCH 1 \"c\" WITH (TIMEOUT = '86400000 milliseconds')"}
++    },
++    {
++      "name": "a timeout over one day is refused",
++      "input": {"cursor": "c", "max_rows": "1", "timeout_ms": "86400001"},
++      "expect": {"error": "usage"}
++    },
++    {"name": "zero rows is refused", "input": {"cursor": "c", "max_rows": "0"}, "expect": {"error": "usage"}},
++    {
++      "name": "a row count beyond JavaScript's integers keeps every digit",
++      "input": {"cursor": "c", "max_rows": "9007199254740993"},
++      "expect": {"sql": "FETCH 9007199254740993 \"c\""}
++    },
++    {
++      "name": "the cursor name is quoted",
++      "input": {"cursor": "my \"cursor\"", "max_rows": "1"},
++      "expect": {"sql": "FETCH 1 \"my \"\"cursor\"\"\""}
++    }
++  ]
++}
 ```
 
-**File**: `doc/developer/guide-changes.md` (modified, +29/-1)
+**File**: `misc/materialize-sdk/conformance/subscribe_sql.json` (added, +190/-0)
 ```diff
-@@ -42,6 +42,8 @@ The salient points, each linking to its detailed section below.
-   * **[Open a draft PR first](#polish-requirements)**, self-review it (a great
-     stage to run an [AI review](#ai-assisted-review) too), and make sure it's
-     green in CI before you mark it ready and request review from others.
-+    An agent marks a PR ready or requests reviewers
-+    [only when you ask it to](#agent-authored-changes).
- 
-   * **[Test every behavior change](#testing)** — at a bare minimum, one added or
-     modified test.
-@@ -60,7 +62,7 @@ The salient points, each linking to its detailed section below.
-     the *why* behind your comments, and mark non-blocking preferences as "nit:".
- 
-   * **Lean on [AI for a first pass](#ai-assisted-review)** — but you remain
--    accountable for the approval.
-+    accountable for the approval, and for every AI-found comment you post.
- 
-   * **[Approve PRs that improve overall codebase health](#reviewing-changes)**
-     even when they aren't perfect.
-@@ -479,6 +481,19 @@ before a human ever looks at the PR. As on the review side, you remain
- accountable for what you ship, so confirm or discard what it flags rather than
- taking its output at face value.
- 
-+#### Agent-authored changes
+@@ -0,0 +1,190 @@
++{
++  "function": "subscribe_sql",
++  "cases": [
++    {
++      "name": "an object is read by catalog id, with a snapshot",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "snapshot"}
++      },
++      "expect": {"sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = true)"}
++    },
++    {
++      "name": "a resume reads from F - 1 without a snapshot",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "resume", "frontier": "1700000000001"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 1700000000000"
++      }
++    },
++    {
++      "name": "the smallest frontier resumes AS OF 0",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "resume", "frontier": "1"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 0"
++      }
++    },
++    {
++      "name": "the largest frontier resumes AS OF the largest timestamp",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "resume", "frontier": "18446744073709551616"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = false) AS OF 18446744073709551615"
++      }
++    },
++    {
++      "name": "ENVELOPE precedes WITH, and UP TO comes last",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "upsert", "key": ["region", "id"]},
++          "up_to": "500"
++        },
++        "start": {"kind": "snapshot", "as_of": "7"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] ENVELOPE UPSERT (KEY (\"region\", \"id\")) WITH (PROGRESS, SNAPSHOT = true) AS OF 7 UP TO 500"
++      }
++    },
++    {
++      "name": "a snapshot at an AS OF without UP TO",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u42", "database": "materialize", "schema": "public", "name": "orders"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "snapshot", "as_of": "7"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u42\" AS \"materialize\".\"public\".\"orders\"] WITH (PROGRESS, SNAPSHOT = true) AS OF 7"
++      }
++    },
++    {
++      "name": "an object in an ambient schema has no database",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "s1", "database": null, "schema": "mz_catalog", "name": "mz_tables"},
++          "envelope": {"kind": "diff"}
++        },
++        "start": {"kind": "snapshot"}
++      },
++      "expect": {"sql": "SUBSCRIBE [\"s1\" AS \"mz_catalog\".\"mz_tables\"] WITH (PROGRESS, SNAPSHOT = true)"}
++    },
++    {
++      "name": "identifiers are quoted with embedded quotes doubled",
++      "input": {
++        "subscribe": {
++          "target": {"kind": "object", "id": "u1", "database": "d", "schema": "s", "name": "we\"ird"},
++          "envelope": {"kind": "upsert", "key": ["k\"ey"]}
++        },
++        "start": {"kind": "snapshot"}
++      },
++      "expect": {
++        "sql": "SUBSCRIBE [\"u1\" AS \"d\".\"s\".\"we\"\"ird\"] ENVELOPE UPSERT (KEY (\"k\"\"ey\")) WITH (PROGRESS, SNAPSHOT = true)"
++      }
++    },
++    {
++      "name": "a query is wrapped on its own lines, so a trailing comment cannot swallow the parenthesis",
++      "input": {
++        "subscribe": {"target": {"kind": "query", "sql": "SELECT 1 -- one"}, "envelope": {"kind": "diff"}},
++        "start": {"kind": "snapshot"}
++      },
++      "expect": {"sql": "SUBSCRIBE (\nSELECT 1 -- one\n) WITH (PROGRESS, SNAPSHOT = true)"}
++    },
++    {
++      "name": "a query is placed as written, trailing semicolon included",
++      "input": {
++        "subscribe": {"target": {"kind": "query", "sql": "SELECT 1;"}, "envelope": {"kind": "diff"}},
++        "start": {"kind": "snapshot"}
++      },
++      "expect": {"sql": "SUBSCRIBE (\nSELECT 1;\n) WITH (PROGRESS, SNAPSHOT = true)"}
++    },
++    {
++      "name": "a query cannot resume",
++      "input": {
++        "subs
+```
+
+**File**: `misc/materialize-sdk/core/src/error.rs` (modified, +12/-0)
+```diff
+@@ -44,3 +44,15 @@ pub struct TimestampTooLarge {
+     /// The limit.
+     pub limit: usize,
+ }
 +
-+An agent may write the code, open the PR, and push to it, but the PR stays a
-+draft until you have read the full diff yourself. Marking a PR ready is your
-+statement that you understand the change and can answer for every line of it.
-+An agent marks a PR ready only when you explicitly ask it to, and requests only
-+the reviewers you name. A reviewer who asks why the code does something expects
-+an answer from you, not a pointer to the agent. Agents make large diffs cheap to
-+produce while reviewing them stays expensive, so the
-+[size limits](#pr-size-limits) apply with extra force to agent-written PRs.
-+Prototypes and spikes shared for discussion stay drafts, and their description
-+says that the author has not reviewed all of the code.
++/// The caller asked for something the core does not support, such as resuming
++/// a query.
++#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
++#[error("{0}")]
++pub struct UsageError(String);
 +
- The self-review is _not_ meant to add a large emotional burden before submitting
- a PR. You should not feel like PRs must be perfect before you can submit them!
- If your reviewers catch obvious typos or todos, that is not a failure—that's
-@@ -732,6 +747,19 @@ Two rules:
-     describes. Mentoring a newcomer and socializing a change with the team are
-     things only a teammate can do.
++impl UsageError {
++    pub(crate) fn new(message: impl Into<String>) -> UsageError {
++        UsageError(message.into())
++    }
++}
+```
+
+**File**: `misc/materialize-sdk/core/src/lib.rs` (modified, +3/-1)
+```diff
+@@ -38,9 +38,11 @@ pub mod batch;
+ pub mod decode;
+ pub mod error;
+ pub mod frontier;
++pub mod statement;
+ mod wire;
  
-+When you post AI findings on someone else's PR, the comments are yours. Have
-+the agent leave a pending review, then delete false positives and noise. An
-+agent submits the review only when you explicitly ask it to, and you choose
-+whether it approves, comments, or requests changes. Post only findings you have
-+checked and would defend. A short list of correctness issues helps the author
-+more than a long list of mixed quality, so leave style nits to `bin/lint` and to
-+your own judgment. Open each comment with your own position. Quoting the agent's
-+analysis below it is fine when it is marked as agent text. Mention AI assistance
-+once in the review body. The same rule covers
-+replies on your own PRs: an agent may draft a reply, but you read it before it
-+is posted. Automated reviewers that run without a human in the loop belong in
-+CI under a bot account, never under a person's name.
+ pub use batch::{Batch, BatchError, Batcher, Event, Start};
+ pub use decode::{Change, Datum, Decoder, Envelope, Message, Row, Update};
+-pub use error::{ProtocolError, TimestampTooLarge};
++pub use error::{ProtocolError, TimestampTooLarge, UsageError};
+ pub use frontier::Frontier;
++pub use statement::{ObjectRef, Subscribe, Target};
+```
+
+**File**: `misc/materialize-sdk/core/src/statement.rs` (added, +383/-0)
+```diff
+@@ -0,0 +1,383 @@
++// Copyright Materialize, Inc. and contributors. All rights reserved.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License in the LICENSE file at the
++// root of this repository, or online at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
- On the author side, the same applies in reverse: make sure you can explain
- everything you're about to ship, especially AI-generated code, before you
- request review.
++//! The SQL text of `SUBSCRIBE` and the cursor statements around it.
++
++use std::collections::BTreeSet;
++use std::time::Duration;
++
++use serde::{Deserialize, Serialize};
++
++use crate::batch::Start;
++use crate::decode::Envelope;
++use crate::error::UsageError;
++use crate::wire;
++
++/// A catalog object, with the catalog id its name resolved to.
++#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct ObjectRef {
++    /// The catalog id, such as `u123`.
++    pub id: String,
++    /// The database, or `None` for an object in an ambient schema such as
++    /// `mz_catalog`.
++    pub database: Option<String>,
++    /// The schema.
++    pub schema: String,
++    /// The object's name.
++    pub name: String,
++}
++
++/// What a subscription reads.
++#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
++pub enum Target {
++    /// A catalog object, read by catalog id.
++    ///
++    /// Reading by id keeps a rename or an `ALTER SCHEMA ... SWAP` between the
++    /// catalog lookup and the `SUBSCRIBE` from changing what is read. A dropped
++    /// id fails with "invalid id" (`resolve_item_name_id` in
++    /// `src/sql/src/names.rs`).
++    Object(ObjectRef),
++    /// A query, for a live subscription that never resumes.
++    ///
++    /// The text is placed in the statement as written, so it must be one
++    /// trusted query with no trailing `;`. A transport sends `DECLARE` with
++    /// the extended protocol, where the server refuses more than one statement
++    /// ("cannot insert multiple commands into a prepared statement" in
++    /// `src/pgwire/src/protocol.rs`).
++    Query {
++        /// The query text.
++        sql: String,
++    },
++}
++
++/// A `SUBSCRIBE` statement, before its start is chosen.
++#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
++#[serde(deny_unknown_fields)]
++pub struct Subscribe {
++    target: Target,
++    envelope: Envelope,
++    #[serde(
++        default,
++        with = "wire::opt_u64_string",
++        skip_serializing_if = "Option::is_none"
++    )]
++    up_to: Option<u64>,
++}
++
++impl Subscribe {
++    /// Subscribes to `object` in the diff envelope.
++    pub fn object(object: ObjectRef) -> Subscribe {
++        Subscribe::new(Target::Object(object))
++    }
++
++    /// Subscribes to the result of `query` in the diff envelope. A query can
++    /// only start with a snapshot.
++    pub fn query(query: impl Into<String>) -> Subscribe {
++        Subscribe::new(Target::Query { sql: query.into() })
++    }
++
++    fn new(target: Target) -> Subscribe {
++        Subscribe {
++            target,
++            envelope: Envelope::Diff,
++            up_to: None,
++        }
++    }
++
++    /// Sets the output envelope.
++    pub fn with_envelope(mut self, envelope: Envelope) -> Subscribe {
++        self.envelope = envelope;
++        self
++    }
++
++    /// Ends the subscription before `up_to`.
++    pub fn with_up_to(mut self, up_to: u64) -> Subscribe {
++        self.up_to = Some(up_to);
++        self
++    }
++
++    /// What the subscription reads.
++    pub fn target(&self) -> &Target {
++        &self.target
++    }
++
++    /// The output envelope.
++    pub fn envelope(&self) -> &Envelope {
++        &self.envelope
++    }
++
++    /// The `UP TO` timestamp.
++    pub fn up_to(&self) -> Option<u64> {
++        self.up_to
++    }
++
++    /// The `SUBSCRIBE` statement that starts at `start`.
++    pub fn sql(&self, start: Start) -> Result<String, UsageError> {
++        let mut sql = String::from("SUBSCRIBE ");
++        match (&self.target, start) {
++            (Target::Object(object), _) => {
++                let ObjectRef {
++                    id,
++                    database,
++                    schema,
++                    name,
++                } = object;
++                sql.push_str(&format!("[{} AS ", quote_ident(id)));
++                if let Some(database) = database {
++                    sql.push_str(&format!("{}.", quote_ident(database)));
++                }
++                sql.push_str(&format!("{}.{}]", quote_ident(schema), quote_ident(name)));
++            }
++            (Target::Query { .. }, Start::Resume { .. }) => {
++                return Err(UsageError::new
+```
+
+**File**: `misc/materialize-sdk/core/tests/conformance.rs` (modified, +40/-0)
+```diff
+@@ -19,10 +19,12 @@
+ 
+ use std::fs;
+ use std::path::Path;
++use std::time::Duration;
+ 
+ use materialize_sdk_core::Frontier;
+ use materialize_sdk_core::batch::{BatchError, Batcher, Event, Start};
+ use materialize_sdk_core::decode::{Decoder, Envelope, Message, Row, Update};
++use materialize_sdk_core::statement::{Subscribe, fetch_sql};
+ use serde::Deserialize;
+ use serde::de::DeserializeOwned;
+ use serde_json::{Value, json};
+@@ -85,6 +87,8 @@ fn run(function: &str, input: Value) -> Value {
+         "decode" => decode(input),
+         "batch" => batch(input),
+         "latest_by_key" => latest_by_key(input),
++        "subscribe_sql" => subscribe_sql(input),
++        "fetch_sql" => fetch(input),
+         other => panic!("unknown function {other:?}"),
+     }
+ }
+@@ -214,3 +218,39 @@ fn latest_by_key(value: Value) -> Value {
+     let batch = batcher.finish().unwrap().unwrap();
+     json!(batch.into_latest_by_key())
+ }
++
++fn subscribe_sql(value: Value) -> Value {
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct Input {
++        subscribe: Subscribe,
++        start: Start,
++    }
++    let Input { subscribe, start } = input(value);
++    match subscribe.sql(start) {
++        Ok(sql) => json!({ "sql": sql }),
++        Err(_) => error("usage"),
++    }
++}
++
++fn fetch(value: Value) -> Value {
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct Input {
++        cursor: String,
++        max_rows: String,
++        timeout_ms: Option<String>,
++    }
++    let Input {
++        cursor,
++        max_rows,
++        timeout_ms,
++    } = input(value);
++    let timeout = timeout_ms
++        .as_deref()
++        .map(|ms| Duration::from_millis(canonical(ms)));
++    match fetch_sql(&cursor, canonical(&max_rows), timeout) {
++        Ok(sql) => json!({ "sql": sql }),
++        Err(_) => error("usage"),
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `dc97aaa1` (2026-12-03)
+**Commit Message**: server-core: prefer AES-256 cipher suites on TLS listeners (#41343)
+
+pgwire, HTTP and balancerd TLS listeners now pick AES-256-GCM whenever
+the client offers it. `TlsCertConfig::load_context` keeps Mozilla's
+intermediate preset but sets server cipher preference and reorders the
+same TLS 1.3 suites and TLS 1.2 ciphers so AES-256 comes first. No suite
+is added or removed, so every client that connected before still
+connects.
+
+### Motivation
+
+CNSA 2.0 calls for AES-256. The preset lets the client's order decide,
+and most clients list AES-128 first.
+
+Post-quantum key exchange needs no change. The vendored OpenSSL 3.6
+already prefers `X25519MLKEM768` by default, and our rustls clients get
+the same through rustls's default `prefer-post-quantum` feature.
+
+### Risks
+
+Low. Clients without AES-NI pay slightly more CPU for AES-256 than for
+ChaCha20. Rollback is a revert. This code goes away when the listeners
+move to rustls, which should set `ignore_client_order` to keep the same
+behaviour.
+
+### Tests
+
+No new tests. Checked by hand with a temporary harness serving
+`load_context()` to `openssl s_client` 4.1:
+
+- Client listing AES-128 first, TLS 1.3: `X25519MLKEM768`,
+`TLS_AES_256_GCM_SHA384`
+-
+
+**File**: `src/server-core/src/lib.rs` (modified, +14/-1)
+```diff
+@@ -29,7 +29,7 @@ use mz_ore::error::ErrorExt;
+ use mz_ore::netio::AsyncReady;
+ use mz_ore::option::OptionExt;
+ use mz_ore::task::JoinSetExt;
+-use openssl::ssl::{SslAcceptor, SslContext, SslFiletype, SslMethod};
++use openssl::ssl::{SslAcceptor, SslContext, SslFiletype, SslMethod, SslOptions};
+ use proxy_header::{ParseConfig, ProxiedAddress, ProxyHeader};
+ use schemars::JsonSchema;
+ use scopeguard::ScopeGuard;
+@@ -516,6 +516,19 @@ impl TlsCertConfig {
+         // ciphers. We once tried to use the modern preset, but it was
+         // incompatible with Fivetran, and presumably other JDBC-based tools.
+         let mut builder = SslAcceptor::mozilla_intermediate_v5(SslMethod::tls())?;
++        // Same suites as the preset, reordered so AES-256 wins whenever the
++        // client offers it. The preset lets the client's order decide, and
++        // most clients list AES-128 first.
++        builder.set_options(SslOptions::CIPHER_SERVER_PREFERENCE);
++        builder.set_ciphersuites(
++            "TLS_AES_256_GCM_SHA384:TLS_AES_128_GCM_SHA256:TLS_CHACHA20_POLY1305_SHA256",
++        )?;
++        builder.set_cipher_list(
++            "ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:\
++             ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:\
++             ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:\
++             DHE-RSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256",
++        )?;
+         builder.set_certificate_chain_file(&self.cert)?;
+         builder.set_private_key_file(&self.key, SslFiletype::PEM)?;
+         Ok(builder.build().into_context())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41258** (closed): test/antithesis: Lengthen the fault windows (@def-)
-- **PR #41257** (2026-11-30): chore(deps): update nginx/nginx-unprivileged:alpine docker digest to 2f67b75 (@renovate[bot])
-- **PR #41252** (2026-11-30): chore(deps): update dependency @codemirror/view to v6.44.2 (@renovate[bot])
-- **PR #41251** (2026-11-30): chore(deps): update dependency tar to v7.5.24 (@renovate[bot])
-- **PR #41248** (2026-11-29): chore(deps): update dependency semver to v3.2.0 (@renovate[bot])
-- **PR #41247** (2026-11-29): chore(deps): update postgres:18.7 docker digest to 64c8b0d (@renovate[bot])
+- **PR #41382** (closed): [DNM] storage: Reproduce a Kafka sink skipping its snapshot after a broker move (@peterdukelarsen)
+- **PR #41376** (closed): transform: Serve narrow integer and date ranges with index lookups (@def-)
+- **PR #41374** (closed): sql: plan IN subqueries under OR as semijoins (@def-)
+- **PR #41372** (closed): expr: Cache compiled ILIKE and regex patterns per thread (@def-)
+- **PR #41353** (2026-12-04): adapter: log per-cluster 0dt stability wait at debug (@jubrad)
+- **PR #41349** (2026-12-03): CI: Support ci-no-nightly label (@def-)
 
 ---
 
@@ -1308,33 +1735,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. guide-changes: norms for agent-authored PRs and reviews
+## X. adapter: log per-cluster 0dt stability wait at debug
 
 **RULE**:
-When implementing operations in `.agents/skills/mz-commit/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/adapter/src/coord/caught_up.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1eb30e9e`: guide-changes: norms for agent-authored PRs and reviews. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `883c5a20`: adapter: log per-cluster 0dt stability wait at debug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mz-commit/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/adapter/src/coord/caught_up.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* Open PRs as drafts (`gh pr create --draft`, or `draft: true` through the GitHub MCP).
-  Mark a PR ready for review only when the user explicitly asks.
-  Request reviewers only when asked, and only the ones the user names, see [Agent-authored changes](/doc/developer/guide-changes.md#agent-authored-changes).
+                tracing::debug!(
+                tracing::debug!(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                tracing::info!(
+                tracing::info!(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1eb30e9e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `883c5a20` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

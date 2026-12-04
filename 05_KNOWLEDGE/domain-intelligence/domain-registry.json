@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T12:31:06.539Z",
-  "total_records": 3313,
+  "last_updated": "2026-12-04T12:49:00.343Z",
+  "total_records": 3315,
   "domains": {
     "A": {
       "total": 32,
@@ -1300,7 +1300,7 @@
       ]
     },
     "F": {
-      "total": 142,
+      "total": 143,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1443,7 +1443,8 @@
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-core-invariants",
         "domain_intelligence-design-intelligence-shiguangschedule-shiguangschedule-learnings-core-invariants",
         "DOM-F-64AEA0A4",
-        "DOM-F-D3B6077B"
+        "DOM-F-D3B6077B",
+        "DOM-F-AC60EF3F"
       ]
     },
     "G": {
@@ -3084,7 +3085,7 @@
       ]
     },
     "K": {
-      "total": 243,
+      "total": 244,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3328,7 +3329,8 @@
         "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian",
         "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-",
         "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg",
-        "DOM-K-46EE1F77"
+        "DOM-K-46EE1F77",
+        "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants"
       ]
     },
     "L": {
@@ -9056,8 +9058,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "16d5ccdf0aec21d25a1ec7c49353b3d3d1e9c32383f3acfec3571f5f1f94d08e",
-      "created_at": "2026-12-04T05:25:40.820Z"
+      "content_hash": "5aaf1604722fe4194e011ecd3bee00438e740f76e3fd3f474f26e7ba5c0deb40",
+      "created_at": "2026-12-04T12:45:30.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -9074,8 +9076,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "bf60b0cd4e595e88b9df2a7e03769aabe9515d47ed34730069ffd3f598c6fa2a",
-      "created_at": "2026-12-04T05:25:48.617Z"
+      "content_hash": "da2e753d11e34600580b4b1fdda9e37407e0503dbf4e1febf09fa4c3e0894c1a",
+      "created_at": "2026-12-04T12:48:58.748Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -15378,8 +15380,8 @@
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "repository": "MaterializeInc/materialize",
-      "content_hash": "08ca68e365c6f6550668756ec8e5746feceb4acdfd95ac41bd1fa9d52a8bcac7",
-      "created_at": "2026-12-03T13:48:17.965Z"
+      "content_hash": "b0e5a8435fac873cae407a65c047fb0f622636d3705227c011a890e3ff03d03a",
+      "created_at": "2026-12-04T12:45:34.572Z"
     },
     "DOM-K-C3DCBF34": {
       "record_id": "DOM-K-C3DCBF34",
@@ -23363,8 +23365,8 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-learnings-architecture-intelligence-materializeinc-ma.md",
       "repository": "materializeinc-materialize-learnings",
-      "content_hash": "7ffc433f7676424a6be517eafc6ea89b66924c4cbb8f90055a8f30db739c0ebb",
-      "created_at": "2026-11-30T11:31:07.960Z"
+      "content_hash": "98a9e5ac651f95268a2ad17515fe24c68a32c56d4e049fa39471f2f1436ef725",
+      "created_at": "2026-12-04T12:49:00.343Z"
     },
     "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mlua-rs-mlua-core-invariants",
@@ -57138,6 +57140,49 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T11:53:08.017Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: deepseek-ai/DeepSeek-V3.2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-deepseek-ai-deepseek-v3-2-quality-verification-intelligence-deepseek-ai-deeps.md",
+      "repository": "deepseek-ai/DeepSeek-V3.2",
+      "content_hash": "2ed3bcb685c5b7cfa1dbefd2a341668945c5b9d7cb818444ae77886a6abea6af",
+      "created_at": "2026-12-04T12:48:24.518Z"
+    },
+    "DOM-F-AC60EF3F": {
+      "record_id": "DOM-F-AC60EF3F",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "No-Auxiliary Router Zero-Division Collapse in Inactive Expert Groups (BUG-MOE-NOAUX-02)",
+      "content": "Normalization of non-softmax independent gating activations (e.g., Sigmoids) must always enforce numerical floors prior to tensor division.",
+      "content_hash": "fa4f3d609feb35c56c96413b107bec8ee5f5107007cf6604b3648dfb90acd327",
+      "summary": "Sigmoid activation operates independently over $[0, 1]$. When non-selected groups were zeroed, tokens with all negative pre-activation logit -> Normalization of non-softmax independent gating activations (e.g., Sigmoids) must always enforce numerical floors prior to tensor division.",
+      "provenance": {
+        "source_uri": "project://hf-deepseek-ai-deepseek-v3.2/hf-deepseek-ai-deepseek-v3.2-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T12:48:28.070Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-deepseek-ai-deepseek-v3.2)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Config parameters `topk_method: \"noaux_tc\"`, `scoring_func: \"sigmoid\"`, `norm_topk_prob: true`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T12:48:56.296Z"
     }
   }
 }
