@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T22:00:08.552Z",
-  "total_records": 3359,
+  "last_updated": "2026-12-04T22:13:04.167Z",
+  "total_records": 3361,
   "domains": {
     "A": {
-      "total": 32,
+      "total": 34,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -38,7 +38,9 @@
         "domain_intelligence-human-need-intelligence-rtk-ai-rtk-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-dragonflydb-dragonfly-core-invariants",
         "domain_intelligence-human-need-intelligence-revenuecat-purchases-ios-core-invariants",
-        "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants"
+        "domain_intelligence-human-need-intelligence-pingcap-autoflow-core-invariants",
+        "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-core-invariants",
+        "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants"
       ]
     },
     "B": {
@@ -13407,8 +13409,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "5477e1c40a001a8913d18082d1dfe31689f347bbbe57401ddeb88d297743cd54",
-      "created_at": "2026-12-03T22:18:02.661Z"
+      "content_hash": "5c5ffc8355669a5c7f0cc3c6f7f27dd03ab2dde0c5ae2d27df942a45b012d572",
+      "created_at": "2026-12-04T22:12:51.713Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13476,8 +13478,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "c7b72908299c71109b59652327f4994d6a5b29cb1855589d9612b0574ad30b33",
-      "created_at": "2026-12-03T22:18:14.868Z"
+      "content_hash": "1a8af983f0205fe4c219ae2702b6a03e096a760b0c990a927d112f4c170cae30",
+      "created_at": "2026-12-04T22:13:04.167Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -19045,8 +19047,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "20695d48cd099168103643565e07685d14d98f880df418d70138dc84083b0174",
-      "created_at": "2026-12-03T20:49:33.023Z"
+      "content_hash": "96343ea8d066990d9491818a2dc42809755f54b02c53b6469ea53519cd14f550",
+      "created_at": "2026-12-04T22:12:57.105Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -37854,8 +37856,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Inkling-2-Mini-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-research-knowledge-intelligence-unsloth-inkling-2.md",
       "repository": "unsloth/Inkling-2-Mini-GGUF",
-      "content_hash": "6c2fd6e7e2df0396e15dc6c71169f9894dbf68bfa18236817a99940dd96efde6",
-      "created_at": "2026-11-28T06:04:14.110Z"
+      "content_hash": "96df799456323de870a2312b7e0d6e5dd0c11da1e1efa058ec3219b23ce265bf",
+      "created_at": "2026-12-04T22:12:41.745Z"
     },
     "DOM-D-0EAB1E60": {
       "record_id": "DOM-D-0EAB1E60",
@@ -37905,8 +37907,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-inkling-2-mini-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-inkling-2-mini-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-inkling-2-mini-gguf-learnings",
-      "content_hash": "35f336bdfa40b461c789d0044555fdab107e7024a0ed58840a40df49e12ae854",
-      "created_at": "2026-11-28T06:04:36.465Z"
+      "content_hash": "925a4e38666815460a0b544d8b5d2e23b6d18dd32ec2723b0f175e7515cbc0cf",
+      "created_at": "2026-12-04T22:13:02.646Z"
     },
     "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-skyhook-io-radar-core-invariants",
@@ -58053,6 +58055,24 @@
       "confidence": 0.64,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T21:41:00.399Z"
+    },
+    "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: vercel-labs/agent-desktop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-vercel-labs-agent-desktop-human-need-intelligence-vercel-labs-agent-desktop-core.md",
+      "repository": "vercel-labs/agent-desktop",
+      "content_hash": "04c8bf7afea3f4033bb250f9efe503e5633942a103f43e9ee70f9f6f111b5ffd",
+      "created_at": "2026-12-04T22:12:43.983Z"
+    },
+    "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-vercel-labs-agent-desktop-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-vercel-labs-agent-desktop-learnings-human-need-intelligence-vercel-labs-agent-de.md",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "content_hash": "4b287f4f59dcba7b59fe119c5690e0f3f19ddab06ef49c4bc4902812b1f2890c",
+      "created_at": "2026-12-04T22:13:01.613Z"
     }
   }
 }

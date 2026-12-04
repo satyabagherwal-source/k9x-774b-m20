@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "f6ed4e4e",
+    "sourceVersion": "05025183",
     "license": "Apache-2.0",
-    "contentHash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
-    "lastHarvestedAt": "2026-12-03T20:49:32.248Z",
+    "contentHash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
+    "lastHarvestedAt": "2026-12-04T22:12:56.387Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "15c040c6",
+    "sourceVersion": "86e528b3",
     "license": "Apache-2.0",
-    "contentHash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
-    "lastHarvestedAt": "2026-12-03T22:18:02.114Z",
+    "contentHash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
+    "lastHarvestedAt": "2026-12-04T22:12:50.991Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "ae0ebde7",
+    "sourceVersion": "11e4b24b",
     "license": "Apache-2.0",
-    "contentHash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
-    "lastHarvestedAt": "2026-12-03T14:10:09.065Z",
+    "contentHash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
+    "lastHarvestedAt": "2026-12-04T22:12:43.276Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {
@@ -13115,8 +13115,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF",
     "sourceVersion": "hf-unsloth-inkling-2-mini-gguf",
     "license": "Open-Source",
-    "contentHash": "b0f8c879fca20c937d608ff8713edc94fa95e4793d2585e99c45a5f1b13935dd",
-    "lastHarvestedAt": "2026-11-28T06:04:13.859Z",
+    "contentHash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
+    "lastHarvestedAt": "2026-12-04T22:12:41.355Z",
     "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf"
   },
   "dosco-deeporg": {

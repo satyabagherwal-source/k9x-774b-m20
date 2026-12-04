@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `ae0ebde7`  
+> **Source Version**: `11e4b24b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T14:10:07.655Z  
+> **Timestamp**: 2026-12-04T22:12:41.528Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T14:10:07.549Z  
+> **Harvest Timestamp**: 2026-12-04T22:12:41.521Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 27891 stars
+- **Stars / Engagement**: 28080 stars
 
 ---
 
@@ -1196,564 +1196,1011 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `660f3d2a` (2026-12-03)
-**Commit Message**: fix: harden snapshot status, refmap overflow, session gc, trace redaction and state-root checks (#780)
+### Incident Patch 1: `11e4b24b` (2026-12-04)
+**Commit Message**: fix: wait for checks before preparing releases (#571)
 
-1. Deleted latest snapshots crashed `status`, oversized ref maps failed as `INTERNAL`, session `gc` raced with ending sessions, credential-shaped trace keys leaked, Windows state-root and lock-directory checks skipped or obscured ownership validation, and minimized-window snapshots omitted `offscreen` on descendants.
-2. `status` now treats pruned or deleted latest snapshots as absent, oversized ref maps return `TREE_TOO_LARGE` with size and depth details, `gc` re-reads manifests under `refstore.lock`, trace sanitization redacts whole-word credential pairs, Windows validates state-root and lock-directory ownership through `PrivateFileOps`, and minimized-window walks mark every descendant `offscreen`.
-3. Fixes #537, #463, #700, #486. Supersedes #498, #500, #585, #560, #466, #588, #750.
+* fix: wait for checks before preparing releases
 
-Co-authored by @rudycelekli, @Sunil56224972, @KunjShah95, @acantrell0523, @princejain756, and @argszero, based on #498, #500, #560, #585, #466, #588, and #750.
+* fix: wait only on release checks that still exist
 
-Co-Authored-By: Rudy Mizrahi Celekli <[REDACTED_EMAIL]>
-Co-Authored-By: Sunil <[REDACTED_EMAIL]>
-Co-Authored-By: Kunj SHAH <[REDACTED_EMAIL
+CodeQL was removed in 1.4.0, so the wait loop could never see a run for a
+new commit and every release would time out after 60 minutes. Wait on CI
+and Supply Chain instead, and fail preparation at once when a named
+workflow file is missing.
 
-**File**: `AGENTS.md` (modified, +1/-1)
+* fix: retry release check API errors and keep main runs alive
+
+Main CI and Supply Chain runs are no longer cancelled by a later push,
+so the release can wait on the exact release commit. A GitHub API error is
+retried three times instead of aborting on the first response, and a
+cancelled run fails at once with the commit to rerun.
+
+* fix: group main runs by commit and keep gate progress off stdout
+
+The concurrency group and the stderr change were left unstaged by the
+previous merge commit. Group main runs by commit so a queued release run
+cannot be cancelled, and write progress lines to stderr so preparation
+keeps an empty stdout.
+
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -198,7 +198,7 @@ remain the transitive check.
- - Codes: `PERM_DENIED`, `ELEMENT_NOT_FOUND`, `APP_NOT_FOUND`, `ACTION_FAILED`, `ACTION_NOT_SUPPORTED`, `STALE_REF`,
-   `AMBIGUOUS_TARGET`, `WINDOW_NOT_FOUND`, `PLATFORM_NOT_SUPPORTED`, `TIMEOUT`, `INVALID_ARGS`,
-   `NOTIFICATION_NOT_FOUND`, `SNAPSHOT_NOT_FOUND`, `SANDBOX_NOT_FOUND`, `POLICY_DENIED`, `APP_UNRESPONSIVE`,
--  `INTERNAL`.
-+  `TREE_TOO_LARGE`, `INTERNAL`.
- - Exit codes: `0` success, `1` structured error, `2` argument or parse error.
+@@ -8,8 +8,8 @@ on:
  
- ## Output contract
+ # Cancel in-progress runs for the same ref so stale PR builds don't burn minutes.
+ concurrency:
+-  group: ci-${{ github.ref }}
+-  cancel-in-progress: true
++  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+ 
+ # Deny all permissions at workflow level; each job declares only what it needs.
+ permissions: {}
 ```
 
-**File**: `Cargo.lock` (modified, +2/-2)
+**File**: `.github/workflows/release.yml` (modified, +3/-2)
 ```diff
-@@ -880,9 +880,9 @@ checksum = "f38d5652c16fde515bb1ecef450ab0f6a219d619a7274976324d5e377f7dceba"
+@@ -19,8 +19,9 @@ jobs:
+   check-release:
+     name: Check for new version
+     runs-on: ubuntu-latest
+-    timeout-minutes: 10
++    timeout-minutes: 70
+     permissions:
++      actions: read
+       contents: write
+     outputs:
+       tag_name: ${{ steps.prepare.outputs.tag_name }}
+@@ -44,7 +45,7 @@ jobs:
+           fetch-depth: 0
+           ref: ${{ github.sha }}
  
- [[package]]
- name = "pin-project-lite"
--version = "0.2.16"
-+version = "0.2.19"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3b3cff922bd51709b605d9ead9aa71031d81447142d828eb4a6eba76fe619f9b"
-+checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
- 
- [[package]]
- name = "piper"
+-      - name: Validate release metadata and create immutable tag
++      - name: Validate metadata, wait for checks, and create immutable tag
+         id: prepare
+         env:
+           GH_TOKEN: ${{ github.token }}
 ```
 
-**File**: `apps/docs/content/docs/configuration.mdx` (modified, +1/-1)
+**File**: `.github/workflows/supply-chain.yml` (modified, +2/-2)
 ```diff
-@@ -68,7 +68,7 @@ agent-desktop snapshot --app gnome-calculator -w "button:7"
-   </tbody>
- </table>
+@@ -9,8 +9,8 @@ on:
+   workflow_dispatch:
  
--An invalid value returns `INVALID_ARGS` with `not_delivered`, and nothing runs. In PowerShell, set a variable with `$env:AGENT_DESKTOP_HOME = "$env:TEMP\ad-scratch"`. On Linux the adapter also reads the desktop session's `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, and `DBUS_SESSION_BUS_ADDRESS`; see [Linux](/desktop/platforms/linux).
-+An invalid value returns `INVALID_ARGS` with `not_delivered`, and nothing runs. A directory that exists must belong to the current user, and on Windows the platform reads its owner; when it cannot read the owner the value is refused, never accepted. In PowerShell, set a variable with `$env:AGENT_DESKTOP_HOME = "$env:TEMP\ad-scratch"`. On Linux the adapter also reads the desktop session's `DISPLAY`, `WAYLAND_DISPLAY`, `XDG_RUNTIME_DIR`, and `DBUS_SESSION_BUS_ADDRESS`; see [Linux](/desktop/platforms/linux).
- 
- ## State root
- 
-```
-
-**File**: `apps/docs/content/docs/errors-and-recovery.mdx` (modified, +1/-0)
-```diff
-@@ -64,6 +64,7 @@ A failed command prints an envelope with `ok: false` and exits `1` (or `2` for a
-     <tr><td><code>SNAPSHOT_NOT_FOUND</code></td><td>The snapshot id is missing, pruned, or belongs to another <a href="/desktop/sessions">session</a> namespace.</td><td>Take a snapshot in the same session scope you act in, then use its refs.</td></tr>
-     <tr><td><code>SANDBOX_NOT_FOUND</code></td><td>No sandbox has that name.</td><td>Run <code>agent-desktop sandbox list</code> to see the sandboxes that exist.</td></tr>
-     <tr><td><code>POLICY_DENIED</code></td><td>Headless mode blocked a physical or headed path, or the platform blocks a destructive key combo.</td><td>Do not switch modes to recover. A blocked key combo needs <code>--force</code> and the user's authorization for its effect. See <a href="/desktop/guides/headed-mode">Headed mode</a>.</td></tr>
-+    <tr><td><code>TREE_TOO_LARGE</code></td><td>The ref map of one snapshot serialized above its 1 MB cap. The observation finished; only the save was refused.</td><td>Read <code>details.serialized_bytes</code>, <code>details.limit_bytes</code>, <code>details.ref_count</code> and <code>details.observed_depth</code> (the deepest recorded ref path), then retry with <code>--skeleton</code> and then <code>--root</code> to drill into one subtree, or a lower <code>--max-depth</code> when the tree is deep rather than wide. <code>disposition.retry</code> is <code>safe</code>. It never carries <code>recovery</code>.</td></tr>
-     <tr><td><code>APP_UNRESPONSIVE</code></td><td>The application stopped responding.</td><td>Wait, take a fresh snapshot, then retry only if <code>disposition.retry</code> is <code>safe</code>.</td></tr>
-     <tr><td><code>INTERNAL</code></td><td>An unexpected error.</td><td>Read <code>message</code>. Retry once only if <code>disposition.retry</code> is <code>safe</code>.</td></tr>
-   </tbody>
-```
-
-**File**: `apps/docs/content/docs/ffi/api.mdx` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ Enum fields inside structs are stored as `int32_t`. The library validates each o
-     <tr><th>Enum</th><th>Values</th></tr>
-   </thead>
-   <tbody>
--    <tr><td><code>AdResult</code></td><td><code>AD_RESULT_OK</code> 0, <code>AD_RESULT_ERR_PERM_DENIED</code> -1, <code>AD_RESULT_ERR_ELEMENT_NOT_FOUND</code> -2, <code>AD_RESULT_ERR_APP_NOT_FOUND</code> -3, <code>AD_RESULT_ERR_ACTION_FAILED</code> -4, <code>AD_RESULT_ERR_ACTION_NOT_SUPPORTED</code> -5, <code>AD_RESULT_ERR_STALE_REF</code> -6, <code>AD_RESULT_ERR_WINDOW_NOT_FOUND</code> -7, <code>AD_RESULT_ERR_PLATFORM_NOT_SUPPORTED</code> -8, <code>AD_RESULT_ERR_TIMEOUT</code> -9, <code>AD_RESULT_ERR_INVALID_ARGS</code> -10, <code>AD_RESULT_ERR_NOTIFICATION_NOT_FOUND</code> -11, <code>AD_RESULT_ERR_INTERNAL</code> -12, <code>AD_RESULT_ERR_SNAPSHOT_NOT_FOUND</code> -13, <code>AD_RESULT_ERR_POLICY_DENIED</code> -14, <code>AD_RESULT_ERR_AMBIGUOUS_TARGET</code> -15, <code>AD_RESULT_ERR_APP_UNRESPONSIVE</code> -16, <code>AD_RESULT_ERR_SANDBOX_NOT_FOUND</code> -17</td></tr>
-+    <tr><td><code>AdResult</code></td><td><code>AD_RESULT_OK</code> 0, <code>AD_RESULT_ERR_PERM_DENIED</code> -1, <code>AD_RESULT_ERR_ELEMENT_NOT_FOUND</code> -2, <code>AD_RESULT_ERR_APP_NOT_FOUND</code> -3, <code>AD_RESULT_ERR_ACTION_FAILED</code> -4, <code>AD_RESULT_ERR_ACTION_NOT_SUPPORTED</code> -5, <code>AD_RESULT_ERR_STALE_REF</code> -6, <code>AD_RESULT_ERR_WINDOW_NOT_FOUND</code> -7, <code>AD_RESULT_ERR_PLATFORM_NOT_SUPPORTED</code> -8, <code>AD_RESULT_ERR_TIMEOUT</code> -9, <code>AD_RESULT_ERR_INVALID_ARGS</code> -10, <code>AD_RESULT_ERR_NOTIFICATION_NOT_FOUND</code> -11, <code>AD_RESULT_ERR_INTERNAL</code> -12, <code>AD_RESULT_ERR_SNAPSHOT_NOT_FOUND</code> -13, <code>AD_RESULT_ERR_POLICY_DENIED</code> -14, <code>AD_RESULT_ERR_AMBIGUOUS_TARGET</code> -15, <code>AD_RESULT_ERR_APP_UNRESPONSIVE</code> -16, <code>AD_RESULT_ERR_SANDBOX_NOT_FOUND</code> -17, <code>AD_RESULT_ERR_TREE_TOO_LARGE</code> -18</td></tr>
-     <tr><td><code>AdImageFormat</code></td><td><code>AD_IMAGE_FORMAT_PNG</code> 0, <code>AD_IMAGE_FORMAT_JPG</code> 1</td></tr>
-     <tr><td><code>AdActionKind</code></td><td><code>AD_ACTION_KIND_CLICK</code> 0, <code>AD_ACTION_KIND_DOUBLE_CLICK</code> 1, <code>AD_ACTION_KIND_RIGHT_CLICK</code> 2, <code>AD_ACTION_KIND_TRIPLE_CLICK</code> 3, <code>AD_ACTION_KIND_SET_VALUE</code> 4, <code>AD_ACTION_KIND_SET_FOCUS</code> 5, <code>AD_ACTION_KIND_EXPAND</code> 6, <code>AD_ACTION_KIND_COLLAPSE</code> 7, <code>AD_ACTION_KIND_SELECT</code> 8, <code>AD_ACTION_KIND_TOGGLE</code> 9, <code>AD_ACTION_KIND_CHECK</code> 10, <code>AD_ACTION_KIND_UNCHECK</code> 11, <code>AD_ACTION_KIND_SCROLL</code> 12, <code>AD_ACTION_KIND_SCROLL_TO</code> 13, <code>AD_ACTION_KIND_PRESS_KEY</code> 14, <code>AD_ACTION_KIND_KEY_DOWN</code> 15, <code>AD_ACTION_KIND_KEY_UP</code> 16, <code>AD_ACTION_KIND_TYPE_TEXT</code> 17, <code>AD_ACTION_KIND_CLEAR</code> 18, <code>AD_ACTION_KIND_HOVER</code> 19, <code>AD_ACTION_KIND_DRAG</code> 20</td></tr>
-     <tr><td><code>AdDirection</code></td><td><code>AD_DIRECTION_UP</code> 0, <code>AD_DIRECTION_DOWN</code> 1, <code>AD_DIRECTION_LEFT</code> 2, <code>AD_DIRECTION_RIGHT</code> 3</td></tr>
-```
-
-**File**: `apps/docs/content/docs/ffi/ownership-and-threading.mdx` (modified, +1/-1)
-```diff
-@@ -93,7 +93,7 @@ ad_release_exact_window_fields(&win);
- 
- The strings stay valid across later successful calls on the same thread; only the next failing call replaces them, like POSIX `errno`. The slot is thread-local. Retry only when the retry disposition is `AD_RETRY_DISPOSITION_SAFE`, as described in [Errors and recovery](/desktop/errors-and-recovery#disposition).
- 
--`AdResult` codes mirror the CLI's [error codes](/desktop/errors-and-recovery#error-codes): `AD_RESULT_ERR_PERM_DENIED` is -1 through `AD_RESULT_ERR_SANDBOX_NOT_FOUND` at -17. The full list is on the [API page](/desktop/ffi/api#enums). Treat any negative value outside that list as an unknown error, because new codes can be appended.
-+`AdResult` codes mirror the CLI's [error codes](/desktop/errors-and-recovery#error-codes): `AD_RESULT_ERR_PERM_DENIED` is -1 through `AD_RESULT_ERR_TREE_TOO_LARGE` at -18. The full list is on the [API page](/desktop/ffi/api#enums). Treat any negative value outside that list as an unknown error, because new codes can be appended.
- 
- ### Two failure modes for JSON entrypoints
- 
-```
-
-**File**: `apps/docs/content/docs/guides/traces.mdx` (modified, +1/-1)
-```diff
-@@ -102,7 +102,7 @@ agent-desktop --debug --screenshot /tmp/click-debug.html click @s8f3k2p9:e12
-   Snapshot trees, window titles, clipboard reads, notifications, screenshots, and command results contain what you asked agent-desktop to inspect. Treat these files as private.
- </Callout>
- 
--- Trace lines replace sensitive fields, such as `text`, `value`, `name`, `title`, `url`, `label`, `description`, and `password`, with `{ "redacted": true }`. Command names, app names, ref and snapshot ids, error codes, and durations stay readable.
-+- Trace lines replace sensitive fields, such as `text`, `value`, `name`, `title`, `url`, `label`, `description`, and `password`, and credential names such as `authorization`, `cookie`, `api_key`, `access_token` and `private_key`, with `{ "redacted": true }`. Command names, app names, ref and snapshot ids, error codes, and durations stay readable.
- - Session screenshots, the exported HTML that embeds them, and visual debug files are not redacted.
- - Keep these files, and the transcripts of the calling agent, out of public repositories and issue reports.
- 
-```
-
-**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ Headless ref actions never move the user's foreground. The client turns off `Aut
- - `launch` takes an absolute path, or a bare name under System32 or the Windows directory, with or without `.exe` (`notepad` or `notepad.exe`). It does not resolve a display name such as "Google Chrome".
- - For a running app, pass the name `list-apps` prints to `--app`, such as `notepad.exe`.
- - Window ids are `w-` followed by the window handle. A hosted (UWP) app is reported through its `ApplicationFrameHost` frame.
--- A window behind another window is drivable. A minimized one is not: every element reports `offscreen`. Headless `restore` of a minimized window fails with `POLICY_DENIED` and nothing is sent, because some applications activate themselves when restored, whatever show command is used; `restore --headed` un-minimizes it and may take the user's foreground. Restoring a maximized window stays headless.
-+- A window behind another window is drivable. A minimized one is not: a snapshot marks every element `offscreen`. Headless `restore` of a minimized window fails with `POLICY_DENIED` and nothing is sent, because some applications activate themselves when restored, whatever show command is used; `restore --headed` un-minimizes it and may take the user's foreground. Restoring a maximized window stays headless.
- 
- ## Surfaces
- 
-```
-
----
-
-### Incident Patch 2: `17ac74a9` (2026-12-03)
-**Commit Message**: fix: make npm shims relocatable, link Windows CRT statically and trust Homebrew helper dirs (#782)
-
-* fix: make npm shims relocatable and forward signals through the launcher
-
-Windows shims held the absolute install path, so a Volta staging move or
-a non-ASCII profile path broke them, and the extensionless sh shim that
-Git Bash runs kept the Node launcher. One contract in windows-bin.js now
-writes .cmd (%~dp0), .ps1 ($PSScriptRoot) and the sh shim with a path
-relative to the shim, all plain ASCII, and keeps the launcher when a
-target cannot be carried safely.
-
-The launcher left its native child running when it got SIGINT or SIGTERM.
-Its child lifecycle is now an explicit state machine (starting, running,
-stopping, done) with one transition function. It forwards every signal to
-the child, waits for the child to exit, then mirrors the exit code or
-re-raises the child's signal. An exhaustive test covers every event
-sequence to depth 6; real runs cover the signals.
-
-The launcher notice no longer suggests --allow-scripts, which npm 11
-rejects.
-
-Fixes #532
-Fixes #618
-Fixes #653
-Supersedes #536
-Supersedes #620
-Supersedes #655
-Supersedes #489
-
-* fix: build from the workspace root on every 
-
-**File**: `.cargo/config.toml` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+# Link the MSVC C runtime into the binary. A Windows build then starts without
-+# the Visual C++ Redistributable. RUSTFLAGS in the environment replaces these
-+# flags, so a workflow that sets RUSTFLAGS has to keep +crt-static itself.
-+[target.'cfg(all(windows, target_env = "msvc"))']
-+rustflags = ["-C", "target-feature=+crt-static"]
-```
-
-**File**: `.github/workflows/release-dry-run.yml` (modified, +11/-1)
-```diff
-@@ -32,6 +32,8 @@ on:
-       - 'tests/linux-dist/**'
-       - 'tests/ffi-python/**'
-       - 'scripts/ci-ffi-helper-discovery-smoke.sh'
-+      - '.cargo/config.toml'
-+      - 'scripts/check-windows-crt-imports.ps1'
+ concurrency:
+-  group: supply-chain-${{ github.ref }}
+-  cancel-in-progress: true
++  group: supply-chain-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
++  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
  
  permissions: {}
  
-@@ -150,7 +152,15 @@ jobs:
-       - name: Smoke-run the built binary (Windows)
-         if: runner.os == 'Windows'
-         shell: pwsh
--        run: '& "target/${{ matrix.target }}/release/agent-desktop.exe" version'
-+        run: |
-+          $binary = "target/${{ matrix.target }}/release/agent-desktop.exe"
-+          & scripts/check-windows-crt-imports.ps1 $binary
-+          if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-+          & $binary version
-+          if ($LASTEXITCODE -ne 0) {
-+            Write-Host "FAIL: agent-desktop version exited $LASTEXITCODE on the freshly built binary"
-+            exit $LASTEXITCODE
-+          }
- 
-       - name: Create tarball (macOS)
-         if: runner.os == 'macOS'
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +4/-1)
+**File**: `docs/releasing.md` (modified, +9/-0)
 ```diff
-@@ -205,7 +205,10 @@ jobs:
-         if: runner.os == 'Windows'
-         shell: pwsh
-         run: |
--          & "target/${{ matrix.target }}/release/agent-desktop.exe" version
-+          $binary = "target/${{ matrix.target }}/release/agent-desktop.exe"
-+          & scripts/check-windows-crt-imports.ps1 $binary
-+          if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-+          & $binary version
-           if ($LASTEXITCODE -ne 0) {
-             Write-Host "FAIL: agent-desktop version exited $LASTEXITCODE on the freshly built binary"
-             exit $LASTEXITCODE
+@@ -62,6 +62,15 @@ without requiring historical notes to adopt the new format.
+ For a pending new release, preparation rejects missing, malformed, empty, or wrong-version notes,
+ including missing or invalid contributor entries, before creating the release tag.
+ 
++Before creating a tag or building release artifacts, the workflow waits up to 60 minutes for CI and
++Supply Chain push runs on `main` to succeed for the exact release source commit. Main runs no longer cancel
++each other, so a later merge cannot cancel the run being awaited. A failed run blocks the release. A cancelled
++run fails at once and names the commit to rerun. A transient GitHub API error is retried three times before it
++blocks the release, and missing or unfinished checks wait until they pass or the wait times out. A workflow
++named in the wait script that no longer exists in `.github/workflows` fails preparation at once instead of waiting.
++Retries of an existing tag check that tag's commit, even when `main` has advanced. Rerun failed checks
++for that commit before retrying Release.
++
+ The workflow builds and checks the native CLI and FFI archives, bundles the CLI executables into npm,
+ and publishes npm through trusted publishing (OIDC). The npm job runs in the `Release` environment,
+ so a reviewer approves it in the workflow run before it publishes.
 ```
 
-**File**: `AGENTS.md` (modified, +5/-3)
+**File**: `scripts/prepare-release.sh` (modified, +3/-0)
 ```diff
-@@ -18,9 +18,11 @@ in examples and verification scenarios, never in runtime special cases.
- 
- ## Commands
- 
--Each platform adapter compiles only on its own OS and the workspace names all three, so an unscoped `cargo build`,
--`cargo test --workspace` or `cargo clippy --all-targets` fails on every host. Scope cargo to the host's package set,
--the same set `.githooks/pre-commit` uses:
-+Each platform adapter compiles only on its own OS. The workspace default members are the core crate and the CLI, so a
-+bare `cargo build`, `cargo test` or `cargo clippy --all-targets`, with no `-p` and no `--workspace`, compiles the host
-+adapter through the CLI's target-gated dependency and never reads the other two. Adding `--workspace` selects all
-+three adapters, which fail to compile on every host. Scope the commands to the host's package set instead, the same
-+set `.githooks/pre-commit` uses:
- 
- ```bash
- HOST_PKGS=(-p agent-desktop-core -p agent-desktop-macos -p agent-desktop -p agent-desktop-ffi)
+@@ -25,6 +25,9 @@ if [ "$SHOULD_RELEASE" = true ] || [ "$NEEDS_GITHUB_RELEASE" = true ]; then
+     git show "${SOURCE_SHA}:CHANGELOG.md" | node "${SCRIPT_DIR}/release-notes.js" --allow-missing-contributors "$VERSION" - >/dev/null
+   else
+     node "${SCRIPT_DIR}/release-notes.js" "$VERSION" >/dev/null
++  fi
++  bash "${SCRIPT_DIR}/wait-release-checks.sh" "$SOURCE_SHA"
++  if ! git rev-parse --verify "refs/tags/${TAG_NAME}" >/dev/null 2>&1; then
+     gh api "repos/${GH_REPO}/git/refs" -f "ref=refs/tags/${TAG_NAME}" -f "sha=${SOURCE_SHA}"
+   fi
+ fi
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `scripts/wait-release-checks.sh` (added, +51/-0)
 ```diff
-@@ -38,7 +38,7 @@ cd agent-desktop
- git config core.hooksPath .githooks
- ```
- 
--Every platform adapter compiles only on its own OS, and the workspace names all three. An unscoped `cargo build` or `cargo test --workspace` fails on every host, so scope cargo to the host's packages. The example uses macOS. On Windows, replace `agent-desktop-macos` with `agent-desktop-windows`. On Linux, use `agent-desktop-linux`.
-+Every platform adapter compiles only on its own OS, and the workspace names all three. The workspace default members are the core crate and the CLI, so a bare `cargo build`, `cargo test` or `cargo clippy --all-targets` compiles the host adapter through the CLI's target-gated dependency and leaves the other two out. Adding `--workspace` selects all three adapters, which fail to compile on every host, so scope the commands to the host's packages. The example uses macOS. On Windows, replace `agent-desktop-macos` with `agent-desktop-windows`. On Linux, use `agent-desktop-linux`.
- 
- ```bash
- HOST_PKGS=(-p agent-desktop-core -p agent-desktop-macos -p agent-desktop -p agent-desktop-ffi)
+@@ -0,0 +1,51 @@
++#!/usr/bin/env bash
++set -euo pipefail
++SOURCE_SHA=${1:?Release source commit is required}
++if [[ ! "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]; then
++  echo "Release source must be a full commit SHA" >&2
++  exit 1
++fi
++WORKFLOWS=(ci.yml supply-chain.yml)
++for WORKFLOW in "${WORKFLOWS[@]}"; do
++  if [ ! -f ".github/workflows/${WORKFLOW}" ]; then
++    echo "Release check workflow ${WORKFLOW} is not in .github/workflows" >&2
++    exit 1
++  fi
++done
++API_FAILURES=0
++while [ "$SECONDS" -lt 3600 ]; do
++  READY=true
++  for WORKFLOW in "${WORKFLOWS[@]}"; do
++    if ! STATE=$(gh api --method GET "repos/${GH_REPO}/actions/workflows/${WORKFLOW}/runs" \
++      -f head_sha="$SOURCE_SHA" -f branch=main -f event=push -f per_page=1 \
++      --jq '.workflow_runs[0] | if .status == "completed" then "completed \(.conclusion)" else .status // "missing" end' 2>/dev/null); then
++      API_FAILURES=$((API_FAILURES + 1))
++      echo "${WORKFLOW} at ${SOURCE_SHA}: API error (${API_FAILURES} of 3)" >&2
++      if [ "$API_FAILURES" -ge 3 ]; then
++        echo "Release blocked: could not read ${WORKFLOW} runs at ${SOURCE_SHA}" >&2
++        exit 1
++      fi
++      READY=false
++      break
++    fi
++    echo "${WORKFLOW} at ${SOURCE_SHA}: ${STATE}" >&2
++    case "$STATE" in
++      'completed success') ;;
++      'completed cancelled')
++        echo "Release blocked: the ${WORKFLOW} run at ${SOURCE_SHA} was cancelled. Rerun it for that commit, then retry Release." >&2
++        exit 1
++        ;;
++      missing|queued|in_progress|waiting|pending|requested) READY=false ;;
++      *)
++        echo "Release blocked by ${WORKFLOW}: ${STATE}" >&2
++        exit 1
++        ;;
++    esac
++  done
++  if [ "$READY" = true ]; then
++    exit 0
++  fi
++  sleep 30
++done
++echo "Timed out waiting for release checks at ${SOURCE_SHA}" >&2
++exit 1
 ```
 
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `tests/release/prepare.test.js` (modified, +151/-32)
 ```diff
 @@ -1,6 +1,6 @@
- [workspace]
- members         = ["crates/core", "crates/macos", "crates/windows", "crates/linux", "crates/ffi", "src"]
--default-members = ["crates/core", "crates/macos", "crates/windows", "crates/linux", "src"]
-+default-members = ["crates/core", "src"]
- resolver = "2"
+ const assert = require('node:assert/strict');
+ const { execFileSync, spawnSync } = require('node:child_process');
+-const { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
++const { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } = require('node:fs');
+ const { tmpdir } = require('node:os');
+ const { join, resolve } = require('node:path');
+ const { test } = require('node:test');
+@@ -27,8 +27,34 @@ function fixture() {
+   writeFileSync(join(root, 'Cargo.toml'), '[workspace.package]\nversion = "0.10.2"\n');
+   writeFileSync(join(root, 'CHANGELOG.md'), changelog);
+   writeFileSync(join(root, 'scripts/check-release-consistency.sh'), 'exit 0\n');
++  mkdirSync(join(root, '.github/workflows'), { recursive: true });
++  for (const workflow of ['ci.yml', 'supply-chain.yml']) {
++    writeFileSync(join(root, '.github/workflows', workflow), '');
++  }
+   writeFileSync(join(root, 'tools/npm'), '#!/bin/sh\nprintf "%s\\n" "$TEST_NPM_VERSION"\n', { mode: 0o755 });
+-  writeFileSync(join(root, 'tools/gh'), '#!/bin/sh\nif [ "$1" = release ]; then exit "$TEST_GITHUB_STATUS"; fi\nprintf "%s\\n" "$*" >> "$TEST_GH_LOG"\n', { mode: 0o755 });
++  writeFileSync(join(root, 'tools/gh'), `#!/bin/sh
++if [ "$1" = release ]; then exit "$TEST_GITHUB_STATUS"; fi
++printf "%s\\n" "$*" >> "$TEST_GH_LOG"
++case "$*" in
++  *actions/workflows/*)
++    if [ "\${TEST_FAIL_ONCE:-}" = 1 ] && [ ! -f "\$TEST_GH_LOG.failed" ]; then
++      touch "\$TEST_GH_LOG.failed"
++      exit 1
++    fi
++    case "$*" in
++      *"/\${TEST_CHECK_WORKFLOW:-ci.yml}/"*) ;;
++      *) printf "%s\\n" "completed success"; exit 0 ;;
++    esac
++    if [ "\${TEST_CHECK_STATE:-}" = api-error ]; then exit 1; fi
++    if [ -n "\${TEST_INITIAL_STATE:-}" ] && [ ! -f "$TEST_GH_LOG.polled" ]; then
++      printf "%s\\n" "$TEST_INITIAL_STATE"
++    else
++      printf "%s\\n" "\${TEST_CHECK_STATE:-completed success}"
++    fi
++    ;;
++esac
++`, { mode: 0o755 });
++  writeFileSync(join(root, 'tools/sleep'), '#!/bin/sh\ntouch "$TEST_GH_LOG.polled"\n', { mode: 0o755 });
+   const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+   git('init', '-q');
+   git('config', 'user.name', 'Release Fixture');
+@@ -38,7 +64,7 @@ function fixture() {
+   return { root, git };
+ }
  
- [workspace.package]
-```
-
-**File**: `apps/docs/content/docs/installation.mdx` (modified, +2/-2)
-```diff
-@@ -42,10 +42,10 @@ gh attestation verify <downloaded-archive> --repo vercel-labs/agent-desktop
+-function prepare(root, npmVersion = '0.10.1', githubStatus = '1') {
++function prepare(root, npmVersion = '0.10.1', githubStatus = '1', extra = {}) {
+   const output = join(root, 'output');
+   const log = join(root, 'gh.log');
+   writeFileSync(output, '');
+@@ -47,16 +73,20 @@ function prepare(root, npmVersion = '0.10.1', githubStatus = '1') {
+     cwd: root, encoding: 'utf8',
+     env: { ...process.env, PATH: `${join(root, 'tools')}:${process.env.PATH}`,
+       GH_REPO: 'fixture/agent-desktop', GITHUB_OUTPUT: output,
+-      TEST_NPM_VERSION: npmVersion, TEST_GITHUB_STATUS: githubStatus, TEST_GH_LOG: log },
++      TEST_NPM_VERSION: npmVersion, TEST_GITHUB_STATUS: githubStatus, TEST_GH_LOG: log,
++      ...extra },
+   });
+   const values = Object.fromEntries(readFileSync(output, 'utf8').trim().split('\n').filter(Boolean).map((line) => line.split('=')));
+-  return { result, values, calls: readFileSync(log, 'utf8') };
++  const calls = readFileSync(log, 'utf8').trim().split('\n').filter(Boolean);
++  return { result, values, calls };
+ }
  
- ## Blocked install scripts
- 
--The package's `postinstall` script replaces the Node launcher with a link to the native binary. If your package manager blocks install scripts, the Node launcher runs instead. It works, but every call starts Node first, which adds more than 100 ms. The launcher prints a one-time notice to stderr with the fix. Allow the script and reinstall:
-+The package's `postinstall` script replaces the Node launcher with a link to the native binary. If your package manager blocks install scripts, the Node launcher runs instead. It works, but every call starts Node first, which adds more than 100 ms. The launcher prints a one-time notice to stderr with the fix. Allow the install script for `agent-desktop` in your package manager, then rebuild the package:
- 
- ```bash
--npm install -g agent-desktop --allow-scripts=agent-desktop
-+npm rebuild -g agent-desktop
- ```
- 
- ## Homebrew
-```
-
-**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +1/-0)
-```diff
-@@ -9,6 +9,7 @@ agent-desktop reads Windows apps through UI Automation (UIA). The loop, refs, JS
- ## Requirements
- 
- - Windows 10 1809 or later, or Windows Server 2019 or later, on x64 or ARM64.
-+- The executable links the Microsoft C runtime statically, so it does not need the Visual C++ Redistributable.
- - The interactive desktop session of the signed-in user. Session 0 (services and SYSTEM tasks), Server Core, the secure desktop (UAC prompts and the sign-in screen), a locked desktop, and another user's session are not supported.
- - The binary is unsigned. SmartScreen can warn on a browser download, antivirus can quarantine it, and Smart App Control on a clean Windows 11 install blocks it.
- 
+ for (const scenario of [
+   { name: 'unchanged published version skips publication with a corrupt changelog', npm: '0.10.2', github: '0', release: 'false', githubRelease: 'false', corrupt: true },
+   { name: 'unchanged published version skips publication without a changelog', npm: '0.10.2', github: '0', release: 'false', githubRelease: 'false', missing: true },
+   { name: 'new version prepares publication', npm: '0.10.1', github: '1', release: 'true', githubRelease: 'true' },
++  { name: 'missing checks wait before preparing publication', npm: '0.10.1', github: '1', release: 'true', githubRelease: 'true', initial: 'missing' },
++  { name: 'running checks wait before preparing publication', npm: '0.10.1', github: '1', release: 'true', githubRelease: 'true', initial: 'in_progress' },
+   { name: 'missing GitHub release rebuilds the tagged source without republishing npm', npm: '0.10.2', github: '1', release: 'false', githubRelease: 'true', tagged: true, corrupt: true },
+   { name: 'npm retry uses the existing tag despite corrupt checkout notes', npm: '0.10.1', github: '1', release: 'true', githubRelease: 'true', tagged: true, corrupt: true },
+ ]) {
+@@ -71,18 +101,34 @@ for (const scenario of [
+       git('add', '.');
+       git('commit', '-qm', 'test: advance main after tag');
+     }
+-    const { result, values, calls } = prepare(root, scenario.npm, scenario.github);
++    const { result, values, calls } = prepare(root, scenario.npm, scenario.github, {
++      TEST_INITIAL_STATE: scenario.initial ?? '',
++    });
+     assert.equal(result.status, 0, result.stderr);
+     assert.equal(result.stdout, '');
+     as
 ```
 
 ---
 
-### Incident Patch 3: `ae0ebde7` (2026-12-03)
-**Commit Message**: fix(windows): raise tree walk depth to 128 and report modal, text, integrity and disclosure outcomes (#787)
+### Incident Patch 2: `ae94bb57` (2026-12-04)
+**Commit Message**: fix: keep the interaction lock out of a directory other accounts can create (#590)
 
-* fix: walk windows trees in one batched read, to 128 levels, with real list, disclosure and clipboard actions
+* fix: keep the interaction lock out of a directory other accounts can create
 
-The Windows tree walk read every child with a first_child and next_sibling
-round trip, stopped at 50 raw levels, and the wait --text snapshot stopped at
-10. Four action gaps sat beside it.
+The Unix interaction lock lived at /tmp/agent-desktop-<uid>, a fixed name any
+local account could create first. The ownership check then refused it, so every
+action command failed until an admin removed the folder or the host rebooted.
 
-- Read the children of a non-collection container in one cached
-  TreeScope::Children call. Lists, grids, tables, trees and documents stay on
-  the one-by-one walk, which keeps the sibling cap and the deadline. On Chrome
-  the minimum snapshot time fell from 470 ms to 327 ms with a byte-identical
-  tree.
-- Raise the raw depth ceiling to one shared ObservationRequest::MAX_RAW_DEPTH
-  of 128 for the core validators, wait --text, saved-ref resolution and the
-  macOS, Linux and Windows walkers, and retry ReplaceFileW on
-  ERROR_UNABLE_TO_REMOVE_REPLACED.
-- Send Win+N on Windows 11 builds and keep Win+A before them, chosen by build.
-- Advertise Select on a selection container such as a list box.
-- Click a button that only offers ExpandCollapse by toggling it and reading the
-  state b
+Each adapter now resolves one lock root that depends only on the user and host:
 
-**File**: `apps/docs/content/docs/commands/observation.mdx` (modified, +2/-2)
+- Linux: /run/user/<uid> when it is a private, user-owned directory, or /tmp
+  when neither that directory nor logind's /run/systemd/seats marker exists. A
+  logind host without the user's runtime directory refuses before delivery.
+- macOS: Darwin's per-user cache directory at its shared /C component (avoiding
+  per-process suffixes and TMPDIR mutation), failing closed before delivery on
+  any lookup or validation error so processes of one user never split onto /tmp.
+
+The FFI's duplicate inherited-lease path is removed so FFI goes through the
+adapter, and tests/e2e/interaction_lock.py resolves the same platform root.
+
+* test: create lock-root test fixtures exclusively with mode 0700
+
+Use agent_desktop_core::te
+
+**File**: `apps/docs/content/docs/configuration.mdx` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ agent-desktop snapshot [--app NAME] [--window-id ID] [-i] [--compact] [--skeleto
-     <tr><td><code>--include-bounds</code></td><td>off</td><td>Add <code>bounds</code> to each node.</td></tr>
-     <tr><td><code>--skeleton</code></td><td>off</td><td>Clamp depth to 3 and mark cut containers with <code>children_count</code>. See <a href="/desktop/skeleton-and-drill-down#take-a-skeleton">Take a skeleton</a>.</td></tr>
-     <tr><td><code>--root REF</code></td><td>none</td><td>Drill into one ref's subtree and replace that region's refs. Cannot combine with <code>--surface</code> or <code>--wait-for</code>. See <a href="/desktop/skeleton-and-drill-down#drill-into-a-region">Drill into a region</a>.</td></tr>
--    <tr><td><code>--max-depth N</code></td><td><code>10</code></td><td>Maximum depth, up to 50. See <a href="/desktop/skeleton-and-drill-down#depth-with-max-depth">Depth with max-depth</a>.</td></tr>
-+    <tr><td><code>--max-depth N</code></td><td><code>10</code></td><td>Maximum depth, up to 128. See <a href="/desktop/skeleton-and-drill-down#depth-with-max-depth">Depth with max-depth</a>.</td></tr>
-     <tr><td><code>--timeout-ms MS</code></td><td><code>3000</code></td><td>Observation deadline. A full snapshot that runs out succeeds with <code>complete: false</code>. See <a href="/desktop/skeleton-and-drill-down#partial-observations">Partial observations</a>.</td></tr>
-     <tr><td><code>--surface KIND</code></td><td><code>window</code></td><td>Read the selected UI surface. On macOS, <code>menu</code> and <code>menubar</code> are application-owned. See <a href="/desktop/surfaces#surface-kinds">Surface kinds</a>.</td></tr>
-     <tr><td><code>--force-electron-a11y</code></td><td>off</td><td>Assume Chromium renderer accessibility is already forced, which skips the activation guidance.</td></tr>
-@@ -39,7 +39,7 @@ agent-desktop snapshot [--app NAME] [--window-id ID] [-i] [--compact] [--skeleto
+@@ -105,4 +105,4 @@ agent-desktop status                       # data.state_root shows this path
+ - **Sessions.** `session start` creates `sessions/<id>/` with its own `snapshots/`, so one session's refs are invisible to another. `session gc` deletes ended sessions with their traces. See [Sessions](/desktop/sessions).
+ - **Traces.** A tracing session writes one JSONL segment per process under `trace/`, plus `screens/` and `refmaps/` with `--screenshots`. See [Traces](/desktop/guides/traces).
  
- `data` carries `app`, `snapshot_id`, `ref_count`, `complete`, and `tree`. Window-owned snapshots also carry `window`; macOS application-owned `menu` and `menubar` snapshots, and process-owned snapshots of a background app with no window, omit it. [Snapshots and refs](/desktop/snapshots-and-refs) shows the window-owned shape. With a post-action `--wait-for` ([Configuration](/desktop/configuration#post-action-wait-flags)), a successful snapshot adds `elapsed_ms` and `matched_selector`.
- 
--Errors specific to `snapshot`: `INVALID_ARGS` for `--root` with `--surface` or `--wait-for`, a bare ref, `--max-depth` above 50, or an unsupported `--surface` when the platform supports other surfaces; `PLATFORM_NOT_SUPPORTED` when the adapter supports no surfaces; `WINDOW_NOT_FOUND` when a window-owned surface has no window; `APP_NOT_FOUND` when an application-owned surface has no matching app; `AMBIGUOUS_TARGET` when a window-owned lookup has several candidate windows; `ELEMENT_NOT_FOUND` when a macOS application-owned menu surface is absent; `STALE_REF`, `SNAPSHOT_NOT_FOUND`, or `TIMEOUT` for a `--root` drill. See [What a drill refuses](/desktop/skeleton-and-drill-down#what-a-drill-refuses).
-+Errors specific to `snapshot`: `INVALID_ARGS` for `--root` with `--surface` or `--wait-for`, a bare ref, `--max-depth` above 128, or an unsupported `--surface` when the platform supports other surfaces; `PLATFORM_NOT_SUPPORTED` when the adapter supports no surfaces; `WINDOW_NOT_FOUND` when a window-owned surface has no window; `APP_NOT_FOUND` when an application-owned surface has no matching app; `AMBIGUOUS_TARGET` when a window-owned lookup has several candidate windows; `ELEMENT_NOT_FOUND` when a macOS application-owned menu surface is absent; `STALE_REF`, `SNAPSHOT_NOT_FOUND`, or `TIMEOUT` for a `--root` drill. See [What a drill refuses](/desktop/skeleton-and-drill-down#what-a-drill-refuses).
- Platform limits: supported surfaces and Chromium settle time differ by OS. See [macOS](/desktop/platforms/macos), [Windows](/desktop/platforms/windows), and [Linux](/desktop/platforms/linux).
- 
- ## find
+-The cross-process interaction lock lives outside the state root (under `/tmp` on macOS and Linux), so every agent of one user shares it whatever their `AGENT_DESKTOP_HOME`. Files you name yourself, such as a `--trace` path or a screenshot path, are also outside it.
++The cross-process interaction lock lives outside the state root: in Darwin's per-user cache directory on macOS (at its shared `/C` parent), and in `/run/user/<uid>` on Linux while it exists and is private to the user, or `/tmp` when neither logind's marker nor the user's runtime directory is visible. A logind host whose user has no runtime directory refuses mutations instead of taking a second lock. The lock coordinates processes that share the selected directory; a process that hides it in a private mount namespace is outside it. Every agent of one user shares the lock whatever their `AGENT_DESKTOP_HOME`. Files you name yourself, such as a `--trace` path or a screenshot path, are also outside it.
 ```
 
-**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +10/-1)
+**File**: `crates/core/src/session/interaction_lease.rs` (modified, +7/-26)
 ```diff
-@@ -54,7 +54,7 @@ Headless ref actions never move the user's foreground. The client turns off `Aut
- 
- ## Surfaces
- 
--`supported_surfaces` lists `window`, `focused`, `sheet` (a Chromium modal), `menu`, and the shell kinds `start-menu`, `taskbar`, `system-tray`, `system-tray-overflow`, and `action-center`. There is no `menubar` surface. `snapshot --surface KIND` reads a shell surface without `--app` and without `--headed`; a closed one returns `WINDOW_NOT_FOUND` with a suggestion that names `open-system-surface`. The `menu` detector covers classic Win32, WPF, and Chromium or Electron menus, but not WinUI 3 or MSIX hosts, so read "no menu" as "not detected" there. See [Surfaces](/desktop/surfaces).
-+`supported_surfaces` lists `window`, `focused`, `sheet` (a Chromium modal), `menu`, and the shell kinds `start-menu`, `taskbar`, `system-tray`, `system-tray-overflow`, and `action-center`. There is no `menubar` surface. `open-system-surface --surface action-center` raises the notification center with Win+A before Windows 11 and with Win+N from Windows 11 (build 22000), where Win+A opens Quick Settings. `snapshot --surface KIND` reads a shell surface without `--app` and without `--headed`; a closed one returns `WINDOW_NOT_FOUND` with a suggestion that names `open-system-surface`. The `menu` detector covers classic Win32, WPF, and Chromium or Electron menus, but not WinUI 3 or MSIX hosts, so read "no menu" as "not detected" there. See [Surfaces](/desktop/surfaces).
- 
- ## Use PowerShell
- 
-@@ -81,10 +81,19 @@ Use `$env:NAME = 'value'` instead of `export`, and `| ConvertFrom-Json` instead
- Chromium 138 and later exposes a full UIA tree with no flag, but the first read starts the renderer's accessibility build and returns a small fraction of the tree. A cold launch takes 10 to 25 seconds to settle.
- 
- - Pass a longer `--timeout-ms` to `snapshot` instead of concluding the tree is empty.
-+- A window that stays thin after the settle returns `ACTION_FAILED` and names `--force-electron-a11y` in its suggestion, instead of a bare `TIMEOUT`.
- - A settled tree with boundary nodes carrying `children_count` and no controls is a depth effect: drill into a boundary with `snapshot --root`.
- - For the web contents of an app you can launch fresh, `launch --cdp` opens a DevTools port for agent-browser; see [Chromium and Electron apps](/desktop/guides/chromium-and-electron).
- - A WPF window read before its automation peer exists can bind an empty generic provider. Take a new snapshot after a few seconds.
- 
-+## Actions that open dialogs, expanders and editors
-+
-+- `click` on a button that offers Expand and Collapse but no Invoke toggles it through ExpandCollapse and reads the state back. It takes the foreground, so headless it returns `POLICY_DENIED`; pass `--headed`.
-+- A press that opens a modal dialog returns `delivered_verified` as soon as the target process shows a new window. Read the dialog by its own window id from `list-windows`.
-+- A text control that exposes `TextPattern` and no `ValuePattern` advertises `TypeText` and gets a ref. `get` returns its document text up to 2048 characters.
-+- A selection container such as a list box advertises `Select`; pass the item name.
-+- A snapshot walks up to 128 raw levels. A target at a higher integrity level than the caller returns `PERM_DENIED` when its tree is hidden by UIPI, never an empty complete tree.
-+
- ## Troubleshooting
- 
- <table>
-```
-
-**File**: `apps/docs/content/docs/skeleton-and-drill-down.mdx` (modified, +3/-3)
-```diff
-@@ -273,13 +273,13 @@ It does not change the snapshot of the root ref you searched. `find --count` sav
- 
- ## Depth with max-depth
- 
--`--max-depth` limits how many levels `snapshot` reads. The default is 10, and the largest accepted value is 50:
-+`--max-depth` limits how many levels `snapshot` reads. The default is 10, and the largest accepted value is 128:
- 
- ```json
- {
-   "code": "INVALID_ARGS",
--  "message": "max depth 60 exceeds the supported maximum of 50",
--  "suggestion": "Use a max depth of 50 or less, or drill into a subtree with snapshot --root <ref>"
-+  "message": "max depth 129 exceeds the supported maximum of 128",
-+  "suggestion": "Use a max depth of 128 or less, or drill into a subtree with snapshot --root <ref>"
+@@ -128,12 +128,15 @@ pub fn interaction_lease_timeout(deadline: Deadline, details: serde_json::Value)
+     ))
  }
- ```
  
++/// Acquires the desktop interaction lease kept under `root`. The adapter
++/// chooses a per-user directory that no other account can create first.
+ #[cfg(unix)]
+ pub fn acquire_unix_interaction_lease(
+     deadline: Deadline,
++    root: &std::path::Path,
+ ) -> Result<InteractionLease, AdapterError> {
+     let process_guard = crate::session::process_lease_guard::ProcessLeaseGuard::acquire(deadline)?;
+-    let path = interaction_lock_path_at(std::path::Path::new("/tmp"))?;
++    let path = interaction_lock_path_at(root)?;
+     let lock = FileLock::acquire(&path, deadline, INTERACTION_LEASE_PURPOSE)
+         .map_err(lease_not_acquired)?;
+     Ok(InteractionLease::from_file_lock(
+@@ -143,14 +146,6 @@ pub fn acquire_unix_interaction_lease(
+     ))
+ }
+ 
+-#[cfg(unix)]
+-pub fn adopt_inherited_unix_interaction_lease(
+-    raw_fd: std::os::fd::RawFd,
+-    deadline: Deadline,
+-) -> Result<InteractionLease, AdapterError> {
+-    adopt_inherited_unix_interaction_lease_at(raw_fd, deadline, std::path::Path::new("/tmp"))
+-}
+-
+ #[cfg(unix)]
+ fn interaction_lock_path_at(root: &std::path::Path) -> Result<PathBuf, AdapterError> {
+     let uid = unsafe { libc::geteuid() };
+@@ -159,24 +154,10 @@ fn interaction_lock_path_at(root: &std::path::Path) -> Result<PathBuf, AdapterEr
+     Ok(directory.join("interaction.lock"))
+ }
+ 
+-#[cfg(all(unix, test))]
+-fn acquire_unix_interaction_lease_at(
+-    deadline: Deadline,
+-    root: &std::path::Path,
+-) -> Result<InteractionLease, AdapterError> {
+-    let process_guard = crate::session::process_lease_guard::ProcessLeaseGuard::acquire(deadline)?;
+-    let path = interaction_lock_path_at(root)?;
+-    let lock = FileLock::acquire(&path, deadline, "test desktop interaction lease")
+-        .map_err(lease_not_acquired)?;
+-    Ok(InteractionLease::from_file_lock(
+-        deadline,
+-        lock,
+-        process_guard,
+-    ))
+-}
+-
++/// Adopts an interaction lease descriptor inherited from a parent that holds
++/// the lock under the same `root`.
+ #[cfg(unix)]
+-fn adopt_inherited_unix_interaction_lease_at(
++pub fn adopt_inherited_unix_interaction_lease(
+     raw_fd: std::os::fd::RawFd,
+     deadline: Deadline,
+     root: &std::path::Path,
 ```
 
-**File**: `apps/docs/content/docs/snapshots-and-refs.mdx` (modified, +1/-1)
+**File**: `crates/core/src/session/interaction_lease_tests.rs` (modified, +22/-28)
 ```diff
-@@ -79,7 +79,7 @@ A node always carries `role` and, when they exist, `ref_id`, `name`, `value`, `d
- 
- - `-i` (`--interactive-only`) drops leaves that have no ref. It keeps nodes that lead to refs and nodes marked with `children_count`. Static text has no ref, so a row's label is dropped: to see which row a repeated button belongs to, drill that row's container with `--root` and leave out `-i`.
- - `--compact` collapses a single-child wrapper that has no name, value, description, id, state, or action.
--- `--max-depth` limits depth. The default is 10 and the maximum is 50.
-+- `--max-depth` limits depth. The default is 10 and the maximum is 128.
- 
- ## Choose the window
- 
-```
-
-**File**: `crates/core/src/actionability/actionability_live_tests.rs` (modified, +3/-0)
-```diff
-@@ -392,3 +392,6 @@ mod semantic_geometry_tests;
- 
- #[path = "actionability_live_failure_tests.rs"]
- mod failure_tests;
-+
-+#[path = "actionability_live_value_free_tests.rs"]
-+mod value_free_tests;
-```
-
-**File**: `crates/core/src/actionability/actionability_live_value_free_tests.rs` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+use super::*;
-+
-+struct UnreadableValueAdapter;
-+
-+impl ObservationOps for UnreadableValueAdapter {
-+    fn get_live_element(
-+        &self,
-+        _handle: &NativeHandle,
-+        _deadline: crate::Deadline,
-+    ) -> Result<LiveElement, AdapterError> {
-+        Err(crate::adapter::live_element::incomplete_live_evidence())
-+    }
-+
-+    fn get_live_element_without_value(
-+        &self,
-+        _handle: &NativeHandle,
-+        _deadline: crate::Deadline,
-+    ) -> Result<LiveElement, AdapterError> {
-+        Ok(LiveElement {
-+            identity: crate::adapter::live_identity("OK"),
-+            state: ElementState {
-+                role: "button".into(),
-+                states: vec![],
-+                value: None,
-+                enabled: Some(true),
-+                hidden: Some(false),
-+                offscreen: Some(false),
-+            },
-+            states_complete: true,
-+            bounds: Some(Rect {
-+                x: 1.0,
-+                y: 1.0,
-+                width: 20.0,
-+                height: 20.0,
-+            }),
-+            available_actions: vec![capability::CLICK.into()],
-+        })
-+    }
-+
-+    fn hit_test(
-+        &self,
-+        _handle: &NativeHandle,
-+        _point: crate::Point,
-+        _deadline: crate::Deadline,
-+    ) -> Result<crate::adapter::hit_test::HitTestResult, AdapterError> {
-+        Ok(crate::adapter::hit_test::HitTestResult::ReachesTarget)
-+    }
-+}
-+
-+impl ActionOps for UnreadableValueAdapter {}
-+
-+impl InputOps for UnreadableValueAdapter {}
-+
-+impl SystemOps for UnreadableValueAdapter {}
-+
-+/// The preflight gates on the value-free element read, so a value the adapter
-+/// could not settle - a document body whose text pattern failed - refuses
-+/// nothing. The value-carrying read answers the retryable `AppUnresponsive`
-+/// `get` reports for that same control; routing the preflight through it would
-+/// refuse this click.
-+#[test]
-+fn live_actionability_is_not_refused_by_an_unreadable_value() {
-+    let target = entry();
-+
-+    let report = check_live(
-+        &target,
-+        &NativeHandle::null(),
-+        &UnreadableValueAdapter,
-+        &ActionRequest::headless(Action::Click),
-+    )
-+    .expect("an unread value is not the target's problem");
-+
-+    assert!(report.actionable);
-+}
-```
-
-**File**: `crates/core/src/actionability/actionability_semantic_geometry_tests.rs` (modified, +16/-4)
-```diff
-@@ -265,17 +265,29 @@ fn semantic_geometry_exception_preserves_live_state_gates() {
+@@ -54,9 +54,9 @@ fn test_root(label: &str) -> PathBuf {
+ fn a_second_lease_times_out_and_drop_releases_the_first() {
+     let _test_guard = interaction_lease_test_guard();
+     let root = test_root("contention");
+-    let first = acquire_unix_interaction_lease_at(Deadline::after(100).unwrap(), &root).unwrap();
++    let first = acquire_unix_interaction_lease(Deadline::after(100).unwrap(), &root).unwrap();
+     let deadline = Deadline::after(10).unwrap();
+-    let error = match acquire_unix_interaction_lease_at(deadline, &root) {
++    let error = match acquire_unix_interaction_lease(deadline, &root) {
+         Ok(_) => panic!("contended lease unexpectedly acquired"),
+         Err(error) => error,
+     };
+@@ -69,21 +69,20 @@ fn a_second_lease_times_out_and_drop_releases_the_first() {
+     );
+     assert!(deadline.elapsed() < Duration::from_secs(5));
+     drop(first);
+-    acquire_unix_interaction_lease_at(Deadline::after(100).unwrap(), &root).unwrap();
++    acquire_unix_interaction_lease(Deadline::after(100).unwrap(), &root).unwrap();
+     std::fs::remove_dir_all(root).unwrap();
+ }
  
  #[test]
- fn semantic_geometry_exception_requires_live_support_and_editability() {
--    let (target, mut adapter) = target("button", &[capability::TYPE_TEXT]);
-+    let (button, adapter) = target("button", &[capability::TYPE_TEXT]);
-     let err = evaluate(
--        &target,
-+        &button,
-         &adapter,
--        ActionRequest::headless(Action::TypeText("x".into())),
-+        ActionRequest::headless(Action::SetValue("x".into())),
-     )
-     .unwrap_err();
-     assert!(err.message.contains("editable"));
-+
-+    let (group, adapter) = target("group", &[capability::TYPE_TEXT]);
-+    let report = evaluate(
-+        &group,
-+        &adapter,
-+        ActionRequest::headless(Action::TypeText("x".into())),
-+    )
-+    .expect("a control that advertises TypeText takes type without pointer geometry");
-+    assert!(report.actionable);
-+    assert_eq!(report.pointer_delivery, PointerDelivery::NotApplicable);
-+
-+    let (unadvertised, mut adapter) = target("button", &[capability::TYPE_TEXT]);
-     adapter.0.available_actions.clear();
-     for action in [Action::Click, Action::TypeText("x".into())] {
--        let err = evaluate(&target, &adapter, ActionRequest::headless(action)).unwrap_err();
-+        let err = evaluate(&unadvertised, &adapter, ActionRequest::headless(action)).unwrap_err();
-         assert!(err.message.contains("supported_action"));
-         assert_eq!(err.disposition, crate::DeliverySemantics::not_delivered());
-     }
-```
-
-**File**: `crates/core/src/actionability/gates.rs` (modified, +9/-0)
-```diff
-@@ -215,6 +215,10 @@ pub(super) fn policy(request: &ActionRequest) -> ActionabilityCheck {
-     pass("policy")
+ fn a_recovery_lease_retains_file_and_process_ownership_after_parent_drop() {
+     let _test_guard = interaction_lease_test_guard();
+     let root = test_root("recovery");
+-    let original =
+-        acquire_unix_interaction_lease_at(Deadline::after(1_000).unwrap(), &root).unwrap();
++    let original = acquire_unix_interaction_lease(Deadline::after(1_000).unwrap(), &root).unwrap();
+     let recovery = original.with_deadline(Deadline::detached_after(5_000).unwrap());
+     let inherited = recovery.duplicate_inheritable_fd().unwrap();
+     drop(original);
+     assert!(FileLock::is_held(&interaction_lock_path_at(&root).unwrap()));
+-    let error = acquire_unix_interaction_lease_at(Deadline::after(10).unwrap(), &root)
++    let error = acquire_unix_interaction_lease(Deadline::after(10).unwrap(), &root)
+         .err()
+         .expect("the recovery lease must retain the process guard");
+     assert_eq!(
+@@ -94,7 +93,7 @@ fn a_recovery_lease_retains_file_and_process_ownership_after_parent_drop() {
+     drop(recovery);
+     assert!(FileLock::is_held(&interaction_lock_path_at(&root).unwrap()));
+     drop(inherited);
+-    acquire_unix_interaction_lease_at(Deadline::after(1_000).unwrap(), &root).unwrap();
++    acquire_unix_interaction_lease(Deadline::after(1_000).unwrap(), &root).unwrap();
+     std::fs::remove_dir_all(root).unwrap();
  }
  
-+/// Whether the target takes a text write. A role that is not a text field is
-+/// still editable when the adapter advertises the write itself: `SetValue` for
-+/// the value writes, and `TypeText` for typing, which a `TextPattern` control
-+/// with no `ValuePattern` advertises even though it exposes no `SetValue`.
- pub(super) fn editable(evidence: &ActionabilityEvidence, action: &Action) -> ActionabilityCheck {
-     if !matches!(
-         action,
-@@ -228,6 +232,11 @@ pub(super) fn editable(evidence: &ActionabilityEvidence, action: &Action) -> Act
-     if capability::contains(&evidence.available_actions, capability::SET_VALUE) {
-         return pass("editable");
+@@ -104,7 +103,7 @@ fn subprocess_holder() {
+         return;
+     };
+     let root = PathBuf::from(std::env::var_os("AGENT_DESKTOP_LOCK_HELPER_ROOT").unwrap());
+-    let _lease = acquire_unix_interaction_lease_at(Deadline::after(5_000).unwrap(), &root).unwrap();
++    let _lease = acquire_unix_interaction_lease(Deadline::after(5_000).unwrap(), &root).unwrap();
+     std::fs::write(ready_path, b"ready").unwrap();
+     hold_until_parent_releases();
+ }
+@@ -122,7 +121,7 @@ fn subprocess_adopted_holder() {
+         .parse::<RawFd>()
+         .unwrap();
+     let _lease =
+-        adopt_inherited_unix_interaction_lease_at(raw_fd, Deadline::after(5_000).unwrap(), &root)
++        adopt_inherited_unix_interaction_lease(raw_fd, Deadline::after(5_000).unwrap(), &root)
+             .unwrap();
+     let filter = "session::interaction_lease::tests::subprocess_inherited_fd_is_closed";
+     let output = std::process::Command::new(std::env::current_exe().unwrap())
+@@ -181,14 +180,14 @@ fn different_home_subprocess_contends_and_crash_releases() {
+         "subprocess did not acquire interaction lease"
+     );
+     let error =
+-        match acquire_unix_interaction_lease_at(Deadline::after(25).unwrap(), &interaction_root) {
++        match acquire_unix_interaction_lease(Deadline::after(25).unwrap(), &interaction_root) {
+             Ok(_) => panic!("different HOME subprocess bypassed interaction lock"),
+             Err(error) => error,
+         };
+     assert_eq!(error.code, ErrorCode::Timeout);
+     let _ = child.kill();
+     reap_child(&mut child, Duration::from_secs(60));
+-    acquire_unix_interaction_lease_at(Deadline::after(1_000).unwrap(), &interaction_root).unwrap();
++    acquire_unix_interaction_lease(Deadline::after(1_000).unwrap(), &interaction_root).unwrap();
+     std::fs::remove_dir_all(directory).unwrap();
+ }
+ 
+@@ -199,7 +198,7 @@ fn inherited_descriptor_survives_parent_drop_and_crash_releases() {
+     let _test_guard = interaction_lease_test_guard();
+     let root = test_root("inherited");
+     let ready = root.join("adopted-ready");
+-    let lease = acquire_unix_interaction_lease_at(Deadline::after(1_000).unwrap(), &root).unwrap();
++    let lease = acquire_unix_interaction_lease(Deadline::after(1_000).unwrap(), &root).unwrap();
+     let inherited = lease.duplicate_inheritable_fd().unwrap();
+     let mut child = std::process::Command::new(std::env::current_exe().unwrap())
+         .arg("--exact")
+@@ -226,13 +225,13 @@ fn inherited_descriptor_survives_parent_drop_and_crash_releases() {
+     );
+     drop(
+```
+
+**File**: `crates/ffi/src/operation.rs` (modified, +1/-32)
+```diff
+@@ -7,38 +7,7 @@ pub(crate) fn deadline() -> Result<Deadline, AdapterError> {
+ }
+ 
+ pub(crate) fn lease(adapter: &dyn PlatformAdapter) -> Result<InteractionLease, AdapterError> {
+-    let deadline = deadline()?;
+-    #[cfg(unix)]
+-    if let Some(raw_fd) = inherited_lease_fd()? {
+-        return agent_desktop_core::adopt_inherited_unix_interaction_lease(raw_fd, deadline);
+-    }
+-    adapter.acquire_interaction_lease(deadline)
+-}
+-
+-#[cfg(unix)]
+-fn inherited_lease_fd() -> Result<Option<std::os::fd::RawFd>, AdapterError> {
+-    let Some(value) = std::env::var_os(agent_desktop_core::INTERACTION_LEASE_FD_ENV) else {
+-        return Ok(None);
+-    };
+-    let value = value.into_string().map_err(|_| {
+-        AdapterError::new(
+-            agent_desktop_core::ErrorCode::InvalidArgs,
+-            "Inherited interaction lease FD is not valid UTF-8",
+-        )
+-    })?;
+-    let raw_fd = value.parse::<std::os::fd::RawFd>().map_err(|_| {
+-        AdapterError::new(
+-            agent_desktop_core::ErrorCode::InvalidArgs,
+-            "Inherited interaction lease FD must be a nonnegative decimal integer",
+-        )
+-    })?;
+-    if raw_fd < 0 {
+-        return Err(AdapterError::new(
+-            agent_desktop_core::ErrorCode::InvalidArgs,
+-            "Inherited interaction lease FD must be nonnegative",
+-        ));
+-    }
+-    Ok(Some(raw_fd))
++    adapter.acquire_interaction_lease(deadline()?)
+ }
+ 
+ macro_rules! operation_deadline {
+```
+
+**File**: `crates/linux/src/input/x11/session_lease_tests.rs` (modified, +16/-5)
+```diff
+@@ -13,9 +13,10 @@ fn session_lease_contender() {
+         return;
+     };
+     if expected == "blocked" {
+-        let path = format!("/tmp/agent-desktop-{}/interaction.lock", unsafe {
+-            libc::geteuid()
+-        });
++        let path = crate::system::interaction::interaction_lease::lock_root()
++            .expect("the interaction lock root resolves")
++            .join(format!("agent-desktop-{}", unsafe { libc::geteuid() }))
++            .join("interaction.lock");
+         let file = std::fs::OpenOptions::new()
+             .read(true)
+             .write(true)
+@@ -26,7 +27,12 @@ fn session_lease_contender() {
+             Err(std::fs::TryLockError::WouldBlock)
+         ));
+     } else {
+-        acquire_unix_interaction_lease(deadline(30_000)).expect("cleanup freed the lease");
++        acquire_unix_interaction_lease(
++            deadline(30_000),
++            &crate::system::interaction::interaction_lease::lock_root()
++                .expect("the interaction lock root resolves"),
++        )
++        .expect("cleanup freed the lease");
      }
-+    if matches!(action, Action::TypeText(_))
-+        && capability::contains(&evidence.available_actions, capability::TYPE_TEXT)
-+    {
-+        return pass("editable");
+ }
+ 
+@@ -44,7 +50,12 @@ fn contender(expected: &str) -> bool {
+ 
+ #[test]
+ fn a_timed_out_input_worker_keeps_other_processes_out_until_exit() {
+-    let lease = acquire_unix_interaction_lease(deadline(30_000)).unwrap();
++    let lease = acquire_unix_interaction_lease(
++        deadline(30_000),
++        &crate::system::interaction::interaction_lease::lock_root()
++            .expect("the interaction lock root resolves"),
++    )
++    .unwrap();
+     let slot = Arc::default();
+     let (started, ready) = channel();
+     let (finish, wait) = channel();
+```
+
+**File**: `crates/linux/src/notifications/session_lease_tests.rs` (modified, +6/-1)
+```diff
+@@ -60,7 +60,12 @@ fn notification_cleanup_retains_the_input_workers_interaction_lease() {
+         &log(),
+         vec![reading(&[spec("Mail", "message")])],
+     ));
+-    let lease = acquire_unix_interaction_lease(Deadline::after(30_000).unwrap()).unwrap();
++    let lease = acquire_unix_interaction_lease(
++        Deadline::after(30_000).unwrap(),
++        &crate::system::interaction::interaction_lease::lock_root()
++            .expect("the interaction lock root resolves"),
++    )
++    .unwrap();
+     let session = Session::open(&world, InteractionPolicy::headed(), &lease).unwrap();
+     session.finish(Ok(())).expect("owned popup restored");
+     assert!(!world.0.showing.get());
+```
+
+**File**: `crates/linux/src/system/interaction/interaction_lease.rs` (modified, +69/-14)
+```diff
+@@ -1,15 +1,29 @@
+ use std::os::fd::RawFd;
++use std::os::unix::fs::{MetadataExt, PermissionsExt};
++use std::path::{Path, PathBuf};
+ 
+ use agent_desktop_core::{
+     AdapterError, Deadline, ErrorCode, INTERACTION_LEASE_FD_ENV, InteractionLease,
+     acquire_unix_interaction_lease, adopt_inherited_unix_interaction_lease,
+ };
+ 
+ const INVALID_FD: &str = "Inherited interaction lease FD must be a nonnegative integer";
++const LOGIND_SEATS: &str = "/run/systemd/seats";
++const RUN_USER: &str = "/run/user";
++const FALLBACK_ROOT: &str = "/tmp";
++
++#[derive(Debug, PartialEq, Eq)]
++enum LockRoot {
++    UserRuntime(PathBuf),
++    SharedTmp,
++    MissingSession(PathBuf),
++    InvalidRuntime(String),
++}
+ 
+ pub(crate) fn acquire(deadline: Deadline) -> Result<InteractionLease, AdapterError> {
++    let root = lock_root()?;
+     let Some(raw) = std::env::var_os(INTERACTION_LEASE_FD_ENV) else {
+-        return acquire_unix_interaction_lease(deadline);
++        return acquire_unix_interaction_lease(deadline, &root);
+     };
+     let raw = raw.into_string().map_err(|_| {
+         AdapterError::new(
+@@ -18,7 +32,58 @@ pub(crate) fn acquire(deadline: Deadline) -> Result<InteractionLease, AdapterErr
+         )
+     })?;
+     let fd = parse_fd(&raw)?;
+-    adopt_inherited_unix_interaction_lease(fd, deadline)
++    adopt_inherited_unix_interaction_lease(fd, deadline, &root)
++}
++
++/// Resolves the lock root from `/run/user/<uid>` and logind's `/run/systemd/seats`.
++/// Refuses on a logind host without a user runtime directory instead of falling
++/// back to `/tmp`, so processes of one user never lock different files.
++pub(crate) fn lock_root() -> Result<PathBuf, AdapterError> {
++    let uid = unsafe { libc::geteuid() };
++    match resolve_lock_root(Path::new(LOGIND_SEATS), Path::new(RUN_USER), uid) {
++        LockRoot::UserRuntime(path) => Ok(path),
++        LockRoot::SharedTmp => Ok(PathBuf::from(FALLBACK_ROOT)),
++        LockRoot::MissingSession(path) => Err(AdapterError::new(
++            ErrorCode::Internal,
++            format!("User runtime directory {} does not exist", path.display()),
++        )
++        .with_suggestion(
++            "Log in to a desktop session and retry; logind creates the runtime directory at login.",
++        )
++        .unsent()),
++        LockRoot::InvalidRuntime(detail) => {
++            Err(AdapterError::new(ErrorCode::Internal, detail).unsent())
++        }
 +    }
-     fail_terminal(
-         "editable",
-         format!("role {} is not editable", evidence.state.role),
++}
++
++fn resolve_lock_root(seats: &Path, run_user: &Path, uid: u32) -> LockRoot {
++    let session = run_user.join(uid.to_string());
++    match std::fs::symlink_metadata(&session) {
++        Ok(meta)
++            if meta.is_dir() && meta.uid() == uid && meta.permissions().mode() & 0o077 == 0 =>
++        {
++            LockRoot::UserRuntime(session)
++        }
++        Ok(_) => LockRoot::InvalidRuntime(format!(
++            "User runtime path {} is not a private user-owned directory",
++            session.display()
++        )),
++        Err(err) if err.kind() != std::io::ErrorKind::NotFound => {
++            LockRoot::InvalidRuntime(format!("Could not inspect {}: {err}", session.display()))
++        }
++        Err(_) => match std::fs::symlink_metadata(seats) {
++            Err(err) if err.kind() == std::io::ErrorKind::NotFound => LockRoot::SharedTmp,
++            Ok(meta) if meta.is_dir() => LockRoot::MissingSession(session),
++            Ok(_) => LockRoot::InvalidRuntime(format!(
++                "Logind marker {} is not a directory",
++                seats.display()
++            )),
++            Err(err) => {
++                LockRoot::InvalidRuntime(format!("Could not inspect {}: {err}", seats.display()))
++            }
++        },
++    }
+ }
+ 
+ fn parse_fd(raw: &str) -> Result<RawFd, AdapterError> {
+@@ -29,15 +94,5 @@ fn parse_fd(raw: &str) -> Result<RawFd, AdapterError> {
+ }
+ 
+ #[cfg(test)]
+-mod tests {
+-    use super::*;
+-
+-    #[test]
+-    fn an_inherited_descriptor_must_be_a_nonnegative_integer() {
+-        assert_eq!(parse_fd("7").expect("a plain descriptor parses"), 7);
+-        for bad in ["-1", "x", ""] {
+-            let error = parse_fd(bad).expect_err("a malformed descriptor must be refused");
+-            assert_eq!(error.code, ErrorCode::InvalidArgs);
+-        }
+-    }
+-}
++#[path = "interaction_lease_tests.rs"]
++mod tests;
+```
+
+**File**: `crates/linux/src/system/interaction/interaction_lease_tests.rs` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
++
++use super::*;
++
++fn scratch(name: &str) -> PathBuf {
++    let name = agent_desktop_core::temporary_file_name(std::ffi::OsStr::new(name));
++    let dir = std::env::temp_dir().join(name);
++    std::fs::DirBuilder::new()
++        .mode(0o700)
++        .create(&dir)
++        .expect("exclusive private temporary directory");
++    dir
++}
++
++#[test]
++fn an_inherited_descriptor_must_be_a_nonnegative_integer() {
++    assert_eq!(parse_fd("7").expect("a plain descriptor parses"), 7);
++    for bad in ["-1", "x", ""] {
++        let error = parse_fd(bad).expect_err("a malformed descriptor must be refused");
++        assert_eq!(error.code, ErrorCode::InvalidArgs);
++    }
++}
++
++#[test]
++fn lock_root_selects_runtime_tmp_or_refuses() {
++    let uid = unsafe { libc::geteuid() };
++    let root = scratch("linux-lock-root");
++    let seats = root.join("seats");
++    let run_user = root.join("run-user");
++    let session = run_user.join(uid.to_string());
++    std::fs::create_dir(&run_user).unwrap();
++
++    assert_eq!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::SharedTmp
++    );
++
++    std::fs::create_dir(&seats).unwrap();
++    assert_eq!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::MissingSession(session.clone())
++    );
++
++    std::fs::create_dir(&session).unwrap();
++    std::fs::set_permissions(&session, std::fs::Permissions::from_mode(0o755)).unwrap();
++    assert!(matches!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::InvalidRuntime(_)
++    ));
++
++    std::fs::set_permissions(&session, std::fs::Permissions::from_mode(0o700)).unwrap();
++    assert_eq!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::UserRuntime(session.clone())
++    );
++
++    std::fs::remove_dir(&seats).unwrap();
++    assert_eq!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::UserRuntime(session.clone())
++    );
++
++    std::fs::remove_dir(&session).unwrap();
++    std::os::unix::fs::symlink(&root, &session).unwrap();
++    assert!(matches!(
++        resolve_lock_root(&seats, &run_user, uid),
++        LockRoot::InvalidRuntime(_)
++    ));
++
++    std::fs::remove_dir_all(&root).unwrap();
++}
+```
+
+---
+
+### Incident Patch 3: `a2867f6d` (2026-12-04)
+**Commit Message**: Fix core subprocess stdout interleaving and file_lock_wait start race (#808)
+
+* Capture child stdio in core subprocess tests to prevent libtest output corruption
+
+* Synchronize worker start in file_lock_wait fairness test
+
+**File**: `crates/core/src/refs/refs_store_transaction_tests.rs` (modified, +18/-5)
+```diff
+@@ -101,6 +101,8 @@ fn two_process_transactions_preserve_disjoint_drill_updates() {
+             .env("AGENT_DESKTOP_TX_LABEL", label)
+             .env("AGENT_DESKTOP_TX_READY", &ready)
+             .env("AGENT_DESKTOP_TX_GO", &go)
++            .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::piped())
+             .spawn()
+             .unwrap();
+         children.push((child, ready));
+@@ -111,8 +113,14 @@ fn two_process_transactions_preserve_disjoint_drill_updates() {
+         std::thread::sleep(std::time::Duration::from_millis(5));
+     }
+     std::fs::write(&go, b"go").unwrap();
+-    for (child, _) in &mut children {
+-        assert!(child.wait().unwrap().success());
++    for (child, _) in children {
++        let output = child.wait_with_output().unwrap();
++        assert!(
++            output.status.success(),
++            "transaction writer failed\nstdout: {}\nstderr: {}",
++            String::from_utf8_lossy(&output.stdout),
++            String::from_utf8_lossy(&output.stderr)
++        );
+     }
+     let updated = store.load_snapshot(&snapshot_id).unwrap();
+     assert_eq!(updated.len(), 4);
+@@ -163,17 +171,22 @@ fn crash_before_rename_preserves_the_previous_snapshot() {
+     map.try_allocate(entry("Original", None)).unwrap();
+     let snapshot_id = store.save_new_snapshot(&map).unwrap();
+     let snapshot_path = store.snapshot_path(&snapshot_id);
+-    let status = std::process::Command::new(std::env::current_exe().unwrap())
++    let output = std::process::Command::new(std::env::current_exe().unwrap())
+         .arg("--exact")
+         .arg("refs::refs_store::transaction_tests::subprocess_crash_before_snapshot_rename")
+         .arg("--nocapture")
+         .env("HOME", &home)
+         .env("AGENT_DESKTOP_CRASH_SNAPSHOT", &snapshot_id)
+         .env("AGENT_DESKTOP_TEST_CRASH_BEFORE_RENAME", &snapshot_path)
+-        .status()
++        .output()
+         .unwrap();
+ 
+-    assert!(!status.success());
++    assert!(
++        !output.status.success(),
++        "crash child must abort\nstdout: {}\nstderr: {}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
+     let persisted = store.load_snapshot(&snapshot_id).unwrap();
+     assert_eq!(persisted.len(), 1);
+     assert_eq!(
+```
+
+**File**: `crates/core/src/sandbox/sandbox_store_tests.rs` (modified, +8/-3)
+```diff
+@@ -164,15 +164,20 @@ fn a_crash_before_publish_leaves_no_record_and_the_next_create_publishes() {
+     let scratch = Scratch::new("crash");
+     let root = scratch.root();
+     let destination = root.join("crash").join(RECORD_FILE);
+-    let status = std::process::Command::new(std::env::current_exe().unwrap())
++    let output = std::process::Command::new(std::env::current_exe().unwrap())
+         .arg("--exact")
+         .arg("sandbox::sandbox_store::tests::subprocess_crash_before_record_publish")
+         .arg("--nocapture")
+         .env("AGENT_DESKTOP_CRASH_SANDBOX_ROOT", &root)
+         .env("AGENT_DESKTOP_TEST_CRASH_BEFORE_RENAME", &destination)
+-        .status()
++        .output()
+         .unwrap();
+-    assert!(!status.success(), "the failpoint aborts the writer");
++    assert!(
++        !output.status.success(),
++        "the failpoint aborts the writer\nstdout: {}\nstderr: {}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
+     assert_eq!(
+         load(&root, "crash")
+             .expect_err("nothing was published")
+```
+
+**File**: `crates/core/src/session/interaction_lease_tests.rs` (modified, +4/-0)
+```diff
+@@ -172,6 +172,8 @@ fn different_home_subprocess_contends_and_crash_releases() {
+         .env("AGENT_DESKTOP_LOCK_HELPER_READY", &ready)
+         .env("AGENT_DESKTOP_LOCK_HELPER_ROOT", &interaction_root)
+         .stdin(std::process::Stdio::piped())
++        .stdout(std::process::Stdio::null())
++        .stderr(std::process::Stdio::null())
+         .spawn()
+         .unwrap();
+     assert!(
+@@ -210,6 +212,8 @@ fn inherited_descriptor_survives_parent_drop_and_crash_releases() {
+             inherited.as_raw_fd().to_string(),
+         )
+         .stdin(std::process::Stdio::piped())
++        .stdout(std::process::Stdio::null())
++        .stderr(std::process::Stdio::null())
+         .spawn()
+         .unwrap();
+     let ready_deadline = std::time::Instant::now() + Duration::from_secs(2);
+```
+
+**File**: `crates/core/src/session/session_gc_tests.rs` (modified, +2/-0)
+```diff
+@@ -62,6 +62,8 @@ fn gc_retains_idle_cross_process_owner_and_reaps_after_crash() {
+         .env("HOME", guard.path())
+         .env("AGENT_DESKTOP_SESSION_LEASE_READY", &ready)
+         .env("AGENT_DESKTOP_SESSION_LEASE_ID", &manifest.id)
++        .stdout(std::process::Stdio::null())
++        .stderr(std::process::Stdio::null())
+         .spawn()
+         .unwrap();
+     let ready_deadline = std::time::Instant::now() + Duration::from_secs(2);
+```
+
+**File**: `crates/core/src/storage/file_lock_wait_tests.rs` (modified, +3/-0)
+```diff
+@@ -52,12 +52,15 @@ fn three_agents_looping_on_one_lock_take_turns_instead_of_one_repeating() {
+     let home = HomeGuard::new();
+     let path = lock_path(&home);
+     let order = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
++    let start = std::sync::Arc::new(std::sync::Barrier::new(3));
+     #[allow(clippy::needless_collect)]
+     let workers: Vec<_> = (0..3_usize)
+         .map(|worker| {
+             let path = path.clone();
+             let order = order.clone();
++            let start = start.clone();
+             std::thread::spawn(move || {
++                start.wait();
+                 for _ in 0..12 {
+                     let lock = FileLock::acquire(&path, Deadline::after(30_000).unwrap(), "loop")
+                         .expect("every waiter is eventually served");
+```
+
+**File**: `crates/core/src/trace/trace_read/input_tests.rs` (modified, +24/-6)
+```diff
+@@ -68,14 +68,19 @@ fn fifo_segment_is_rejected_instead_of_read_as_a_trace() {
+             ])
+             .env(CHILD, "1")
+             .stdout(std::process::Stdio::piped())
++            .stderr(std::process::Stdio::piped())
+             .spawn()
+             .unwrap();
+         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+         loop {
+-            if let Some(status) = child.try_wait().unwrap() {
++            if child.try_wait().unwrap().is_some() {
+                 let output = child.wait_with_output().unwrap();
+                 let stdout = String::from_utf8(output.stdout).unwrap();
+-                assert!(status.success(), "{stdout}");
++                let stderr = String::from_utf8_lossy(&output.stderr);
++                assert!(
++                    output.status.success(),
++                    "stdout: {stdout}\nstderr: {stderr}"
++                );
+                 assert!(stdout.contains("test result: ok. 1 passed;"), "{stdout}");
+                 return;
+             }
+@@ -209,14 +214,27 @@ fn concurrent_session_writers_share_the_remaining_event_budget() {
+     writer.emit("parent", None, serde_json::json!({})).unwrap();
+     let mut children = Vec::new();
+     for _ in 0..2 {
+-        children.push(std::process::Command::new(std::env::current_exe().unwrap())
+-            .args(["--exact", "trace::trace_read::input_tests::concurrent_session_writers_share_the_remaining_event_budget"])
+-            .env(CHILD, &*dir).stdout(std::process::Stdio::piped()).spawn().unwrap());
++        children.push(
++            std::process::Command::new(std::env::current_exe().unwrap())
++                .args([
++                    "--exact",
++                    "trace::trace_read::input_tests::concurrent_session_writers_share_the_remaining_event_budget",
++                ])
++                .env(CHILD, &*dir)
++                .stdout(std::process::Stdio::piped())
++                .stderr(std::process::Stdio::piped())
++                .spawn()
++                .unwrap(),
++        );
+     }
+     for child in children {
+         let output = child.wait_with_output().unwrap();
+         let stdout = String::from_utf8(output.stdout).unwrap();
+-        assert!(output.status.success(), "{stdout}");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        assert!(
++            output.status.success(),
++            "stdout: {stdout}\nstderr: {stderr}"
++        );
+         assert!(stdout.contains("test result: ok. 1 passed;"), "{stdout}");
+     }
+     let trace = read_merged(&dir, &ReadOptions::default()).unwrap();
+```
+
+**File**: `crates/core/src/trace/trace_tests.rs` (modified, +11/-11)
+```diff
+@@ -287,20 +287,20 @@ fn explicit_trace_appends_are_cross_process_atomic_with_one_meta() {
+         "agent-desktop-cross-process-trace-{}.jsonl",
+         crate::refs::new_snapshot_id()
+     ));
+-    let mut children = Vec::new();
+-    for _ in 0..2 {
+-        children.push(
++    let children: Vec<_> = (0..2)
++        .map(|_| {
+             std::process::Command::new(std::env::current_exe().unwrap())
+-                .arg("--exact")
+-                .arg("trace::tests::cross_process_writer_helper")
+-                .arg("--nocapture")
++                .args(["cross_process_writer_helper", "--nocapture"])
+                 .env("AGENT_DESKTOP_TRACE_HELPER_PATH", &path)
++                .stdout(std::process::Stdio::piped())
++                .stderr(std::process::Stdio::piped())
+                 .spawn()
+-                .unwrap(),
+-        );
+-    }
+-    for child in &mut children {
+-        assert!(child.wait().unwrap().success());
++                .unwrap()
++        })
++        .collect();
++    for child in children {
++        let output = child.wait_with_output().unwrap();
++        assert!(output.status.success(), "{}", output.stderr.escape_ascii());
+     }
+ 
+     let body = fs::read_to_string(&path).unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #790** (2026-12-03): fix(linux): honor lost-bus reconnect state in SharedBus::probe (@lahfir)
-- **PR #789** (2026-12-03): fix: verify cursor overlay renderer lifecycle and npm binary names on macOS and Windows (@lahfir)
-- **PR #788** (2026-12-03): fix(mcp): adopt sessions created via session start and clean up on replace or shutdown (@lahfir)
-- **PR #787** (2026-12-03): fix(windows): raise tree walk depth to 128 and report modal, text, integrity and disclosure outcomes (@lahfir)
-- **PR #786** (2026-12-03): fix(windows): read full process tables, launch packaged apps and report close-app dialogs (@lahfir)
-- **PR #785** (2026-12-03): fix(macos): unify scoped window resolution, report clamped moves and reach off-Space windows (@lahfir)
+- **PR #809** (2026-12-04): fix: publish legacy release tags without contributor credits (@lahfir)
+- **PR #808** (2026-12-04): Fix core subprocess stdout interleaving and file_lock_wait start race (@lahfir)
+- **PR #807** (2026-12-04): ci: gate the docs changelog and drop the plan rule (@lahfir)
+- **PR #806** (closed): feat: add platform-independent change proofs (@lahfir)
+- **PR #805** (2026-12-04): feat: add a policy lane separation gate (@lahfir)
+- **PR #804** (2026-12-04): feat(windows): type into native edits and empty writable fields headlessly (@lahfir)
 
 ---
 
@@ -1773,28 +2220,30 @@ round trip, stopped at 50 raw levels, and the wait --text snapshot stopped at
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. harden snapshot status, refmap overflow, session gc, trace redaction and state-r
+## X. wait for checks before preparing releases
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `660f3d2a`: harden snapshot status, refmap overflow, session gc, trace redaction and state-root checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11e4b24b`: wait for checks before preparing releases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  `TREE_TOO_LARGE`, `INTERNAL`.
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-  `INTERNAL`.
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `660f3d2a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11e4b24b` are properly handled with clean fallback behavior.

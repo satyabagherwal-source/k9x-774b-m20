@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:00:08.298Z",
+  "last_updated": "2026-12-04T22:13:03.827Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107201,6 +107201,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2657B0-mdev-42741-innodb-log-archive-on-debug-a.md",
       "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-I4LM",
+      "directive_title": "wait for checks before preparing releases",
+      "source_repo": "vercel-labs-agent-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I4LM-wait-for-checks-before-preparing-releases.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-HWZA",
+      "directive_title": "support null-aware LeftOuterSemiJoin in HashJoinV1",
+      "source_repo": "pingcap/tidb",
+      "source_commit": "86e528b3",
+      "staged_file": "11_INBOX/candidate-directives/CD-HWZA-support-null-aware-leftoutersemijoin-in-hashjoinv1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-I156",
+      "directive_title": "Require cell type float for searchable-labels tensor attributes",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "05025183",
+      "staged_file": "11_INBOX/candidate-directives/CD-I156-require-cell-type-float-for-searchable-labels-tensor-attributes.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-1AA9EF",
+      "directive_title": "wait for checks before preparing releases",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vercel-labs-agent-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1AA9EF-wait-for-checks-before-preparing-release.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-I6KS",
+      "directive_title": "executor: support null-aware LeftOuterSemiJoin in HashJoinV1",
+      "source_repo": "pingcap-tidb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I6KS-executor-support-null-aware-leftoutersemijoin-in-hashjoinv1.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T22:00:02.230Z",
+  "last_updated": "2026-12-04T22:12:56.400Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "b48ad70196a832019dac7e55ce87d58075341f4fca65daeee9cec7cd179c29c2",
-      "verified_at": "2026-12-03T20:49:32.259Z",
+      "content_hash": "f79e3ce3b89b1ad5d627b2c68cdc8e1a05037d6a74c676c466c53913a54128b4",
+      "verified_at": "2026-12-04T22:12:56.399Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:49:32.259Z"
+      "last_updated": "2026-12-04T22:12:56.399Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "9b31e98709fa4a0288a8fbb30b90784514dab89d81deef8eed273d0d85ca88ff",
-      "verified_at": "2026-12-03T22:18:02.122Z",
+      "content_hash": "d77a7382b530e3c8e0456a0fffb09c5683d4a79a82d6efb07b4ecd120272a0de",
+      "verified_at": "2026-12-04T22:12:51.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T22:18:02.122Z"
+      "last_updated": "2026-12-04T22:12:51.001Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "7a7b5c7d1c039013e6575f69366c427a59c0b44a9903be60e37256c8c626a50c",
-      "verified_at": "2026-12-03T14:10:09.074Z",
+      "content_hash": "f228b012f47506d64ba36e92a474f9af2a07acf7fdd17702198aa08f3a45fd32",
+      "verified_at": "2026-12-04T22:12:43.287Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:10:09.074Z"
+      "last_updated": "2026-12-04T22:12:43.287Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
@@ -19761,14 +19761,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-inkling-2-mini-gguf",
-      "content_hash": "b0f8c879fca20c937d608ff8713edc94fa95e4793d2585e99c45a5f1b13935dd",
-      "verified_at": "2026-11-28T06:04:13.867Z",
+      "content_hash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
+      "verified_at": "2026-12-04T22:12:41.367Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:04:13.867Z"
+      "last_updated": "2026-12-04T22:12:41.367Z"
     },
     "dosco/deeporg": {
       "repository": "dosco/deeporg",

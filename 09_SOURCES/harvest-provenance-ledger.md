@@ -16203,3 +16203,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-04T21:59:45.778Z |
 | `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `fae01382` | Multi-dimensional audit evidence | 2026-12-04T21:59:54.232Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `ebb93fd0` | Multi-dimensional audit evidence | 2026-12-04T22:00:02.221Z |
+| `learn-huggingface-unsloth-inkling-2-mini-gguf` | `https://huggingface.co/unsloth/Inkling-2-Mini-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T22:12:41.355Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `11e4b24b` | Multi-dimensional audit evidence | 2026-12-04T22:12:43.276Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `86e528b3` | Multi-dimensional audit evidence | 2026-12-04T22:12:50.991Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `05025183` | Multi-dimensional audit evidence | 2026-12-04T22:12:56.387Z |

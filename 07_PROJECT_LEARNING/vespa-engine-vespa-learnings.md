@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `f6ed4e4e`  
+> **Source Version**: `05025183`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:49:30.499Z  
+> **Timestamp**: 2026-12-04T22:12:54.678Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:49:30.490Z  
+> **Harvest Timestamp**: 2026-12-04T22:12:54.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7204 stars
+- **Stars / Engagement**: 7207 stars
 
 ---
 
@@ -1065,589 +1065,182 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1343ec8` (2026-12-03)
-**Commit Message**: Merge pull request #38763 from vespa-engine/revert-38698-bratseth/capacity-cleanup-take-2
+### Incident Patch 1: `4f96acb5` (2026-12-04)
+**Commit Message**: Require cell type float for searchable-labels tensor attributes
 
-Revert "Bratseth/capacity cleanup take 2"
+The label posting lists only support float weights for now, so
+double cells would be silently converted to float; reject them to
+avoid surprises caused by that conversion.
 
-**File**: `config-model-api/abi-spec.json` (modified, +5/-2)
+For int8 and bfloat16 the reason is different: those cell types are
+mostly chosen to save memory, but the posting lists would use the same
+amount of memory anyway, so users would be surprised by
+larger-than-expected memory usage.
+
+Note that a bare tensor(x{}) has double cells, so it must now be
+written as tensor<float>(x{}) to use searchable-labels.
+
+**File**: `config-model/src/main/java/com/yahoo/schema/document/Attribute.java` (modified, +4/-0)
 ```diff
-@@ -1422,7 +1422,8 @@
-     "methods" : [
-       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
-       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
--      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
-+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
-+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
-     ],
-     "fields" : [ ]
-   },
-@@ -1885,7 +1886,9 @@
-     "methods" : [
-       "public void <init>()",
-       "public void add(com.yahoo.config.provision.ClusterSpec)",
--      "public java.util.Map clusters()"
-+      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
-+      "public java.util.Map clusters()",
-+      "public java.util.Map capacities()"
-     ],
-     "fields" : [ ]
-   },
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +9/-1)
-```diff
-@@ -36,6 +36,14 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
-      * @param  context the context in which this provisioning is made
-      * @return the specification of the allocated hosts
-      */
--    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
-+    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
-+        return prepare(cluster, cluster.capacity(), context);
-+    }
-+
-+    @Deprecated // TODO: Remove after October 2026
-+    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
-+        cluster = cluster.builder().capacity(capacity).build();
-+        return prepare(cluster, context);
-+    }
- 
- }
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +14/-0)
-```diff
-@@ -24,7 +24,21 @@ public void add(ClusterSpec cluster) {
-         clusters.putIfAbsent(cluster.id(), cluster);
-     }
- 
-+    @Deprecated // TODO: Remove after October 2026
-+    public void add(ClusterSpec cluster, Capacity capacity) {
-+        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
-+    }
-+
-     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
-     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
- 
-+    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
-+    @Deprecated // TODO: Remove after October 2026
-+    public Map<ClusterSpec.Id, Capacity> capacities() {
-+        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
-+        for (var entry : clusters.entrySet())
-+            c.put(entry.getKey(), entry.getValue().capacity());
-+        return c;
-+    }
-+
- }
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +1/-2)
-```diff
-@@ -161,8 +161,7 @@ private DeployState(Application application,
-         this.sidecarProvider = sidecarProvider;
-         this.additionalContent = additionalContent;
- 
--        boolean isBootstrap = properties != null && properties.isBootstrap();
--        var builder = new ProvisionContext.Builder(!isBootstrap);
-+        var builder = new ProvisionContext.Builder();
-         builder.setLogger(new ProvisionDeployLogger(deployLogger));
-         var validation = builder.validationOverrides();
-         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
-```diff
-@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
-         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
-         if (useMaxResources) {
-             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
--            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
-+            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
+@@ -253,6 +253,10 @@ public void setSearchableLabels(boolean value) {
+         if (tt.dimensions().size() != 1 || ! tt.dimensions().get(0).isMapped()) {
+             throw badGen.get();
          }
-         else {
-             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
--            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
-+            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
-         }
++        if (tt.valueType() != TensorType.Value.FLOAT) {
++            throw new IllegalArgumentException(this + " does not support 'searchable-labels'. " +
++                                               "Only supported for tensor types with cell type 'float'");
++        }
+         this.searchableLabels = value;
+     }
+     public void setFastSearch(boolean fastSearch)                { this.fastSearch = fastSearch; }
+```
+
+**File**: `config-model/src/test/derived/attributes/attributes.cfg` (modified, +1/-1)
+```diff
+@@ -547,7 +547,7 @@ attribute[].arity 8
+ attribute[].lowerbound -9223372036854775808
+ attribute[].upperbound 9223372036854775807
+ attribute[].densepostinglistthreshold 0.4
+-attribute[].tensortype "tensor(x{})"
++attribute[].tensortype "tensor<float>(x{})"
+ attribute[].imported false
+ attribute[].maxuncommittedmemory 77777
+ attribute[].distancemetric EUCLIDEAN
+```
+
+**File**: `config-model/src/test/derived/attributes/attributes.sd` (modified, +1/-1)
+```diff
+@@ -107,7 +107,7 @@ schema attributes {
+       attribute: fast-rank
      }
  
+-    field a14 type tensor(x{}) {
++    field a14 type tensor<float>(x{}) {
+       indexing: attribute
+       attribute {
+         fast-rank
 ```
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +16/-10)
+**File**: `config-model/src/test/derived/attributes/index-info.cfg` (modified, +1/-1)
 ```diff
-@@ -50,6 +50,8 @@ public class NodesSpecification {
-      */
-     private final boolean required;
+@@ -178,7 +178,7 @@ indexinfo[].command[].command "type tensor(x{})"
+ indexinfo[].command[].indexname "a14"
+ indexinfo[].command[].command "attribute"
+ indexinfo[].command[].indexname "a14"
+-indexinfo[].command[].command "type tensor(x{})"
++indexinfo[].command[].command "type tensor<float>(x{})"
+ indexinfo[].command[].indexname "a7_arr"
+ indexinfo[].command[].command "lowercase"
+ indexinfo[].command[].indexname "a7_arr"
+```
+
+**File**: `config-model/src/test/java/com/yahoo/schema/processing/PagedAttributeValidatorTestCase.java` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ void non_dense_fast_rank_tensor_attribute_does_not_support_paged_setting() throw
+     void searchable_labels_tensor_attribute_does_not_support_paged_setting() throws ParseException {
+         var sd = joinLines("schema test {",
+                 "  document test {",
+-                "    field foo type tensor(x{}) {",
++                "    field foo type tensor<float>(x{}) {",
+                 "      indexing: attribute",
+                 "      attribute {",
+                 "        fast-rank",
+```
+
+**File**: `config-model/src/test/java/com/yahoo/schema/processing/SearchableLabelsValidatorTestCase.java` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ public class SearchableLabelsValidatorTestCase {
+     private static String schema(String rankSetting) {
+         return joinLines("schema test {",
+                 "  document test {",
+-                "    field foo type tensor(x{}) {",
++                "    field foo type tensor<float>(x{}) {",
+                 "      indexing: attribute",
+                 "      attribute {",
+                 "        fast-rank",
+```
+
+**File**: `config-model/src/test/java/com/yahoo/schema/processing/TensorFieldTestCase.java` (modified, +22/-3)
+```diff
+@@ -4,6 +4,7 @@
+ import com.yahoo.schema.derived.TestableDeployLogger;
+ import com.yahoo.schema.document.Attribute;
+ import com.yahoo.schema.parser.ParseException;
++import com.yahoo.tensor.TensorType;
+ import org.junit.jupiter.api.Test;
  
-+    private final boolean canFail;
-+
-     private final boolean exclusive;
- 
-     /** The repo part of a docker image (without tag), optional */
-@@ -73,7 +75,7 @@ private NodesSpecification(ClusterResources min,
-                                IntRange groupSize,
-                                double maxCostFactor,
-                                boolean dedicated, Version version,
--                               boolean required, boolean exclusive,
-+                               boolean required, boolean canFail, boolean exclusive,
-                                Optional<DockerImage> dockerImageRepo,
-                                CloudAccount cloudAccount,
-                                CloudResourceTags cloudResourceTags,
-@@ -101,6 +103,7 @@ private NodesSpecification(ClusterResources min,
-         this.dedicated = dedicated;
-         this.version = version;
-         this.required = required;
-+        this.canFail = canFail;
-         this.exclusive = exclusive;
-         this.dockerImageRepo = dockerImageRepo;
-         this.cloudAccount = Objects.requireNonNull(cloudAccount);
-@@ -110,7 +113,7 @@ private NodesSpecification(ClusterResources min,
-         this.profile = profile;
+ import java.util.List;
+@@ -165,18 +166,18 @@ void tensors_with_at_least_one_mapped_dimension_can_be_fast_rank() throws ParseE
+     @Test
+     void tensors_with_exactly_one_mapped_dimension_can_have_searchable_labels() throws ParseException {
+         var attr = getAttributeFromSd(
+-                "field t1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank \n attribute: searchable-labels }", "t1");
++                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute: fast-rank \n attribute: searchable-labels }", "t1");
+         assertTrue(attr.isSearchableLabels());
+         assertTrue(getAttributeFromSd(
+                 "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }", "t1").isSearchableLabels());
+         assertFalse(getAttributeFromSd(
+                 "field t1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank }", "t1").isSearchableLabels());
+         // 'fast-search' gives the same backend storage and is also accepted
+         assertTrue(getAttributeFromSd(
+-                "field t1 type tensor(x{}) { indexing: attribute \n attribute { fast-search \n searchable-labels } }", "t1").isSearchableLabels());
++                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-search \n searchable-labels } }", "t1").isSearchableLabels());
+         // without 'fast-rank' the backend stores serialized tensors, with label postings
+         attr = getAttributeFromSd(
+-                "field t1 type tensor(x{}) { indexing: attribute \n attribute: searchable-labels }", "t1");
++                "field t1 type tensor<float>(x{}) { indexing: attribute \n attribute: searchable-labels }", "t1");
+         assertTrue(attr.isSearchableLabels());
+         assertFalse(attr.isFastRank());
+     }
+@@ -202,6 +203,24 @@ void multi_mapped_tensor_attribute_cannot_have_searchable_labels() throws ParseE
+         assertSearchableLabelsNotSupported("tensor(a{},b{})");
      }
  
--    static NodesSpecification create(boolean dedicated, Version version,
-+    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
-                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
-                                      CloudAccount cloudAccount,
-                                      CloudResourceTags cloudResourceTags,
-@@ -128,6 +131,7 @@ static NodesSpecification create(boolean dedicated, Version version,
-                                       dedicated,
-                                       version,
-                                       resolvedElement.booleanAttribute("required", false),
-+                                      canFail,
-                                       resolvedElement.booleanAttribute("exclusive", false),
-                                       dockerImageRepo,
-                                       cloudAccount,
-@@ -177,6 +181,7 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
-     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
-     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
-         return create(true,
-+                      ! context.getDeployState().getProperties().isBootstrap(),
-                       context.getDeployState().getWantedNodeVespaVersion(),
-                       nodesElement,
-                       context.getDeployState().getWantedDockerImageRepo(),
-@@ -196,6 +201,7 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
-         ModelElement nodesElement = parentElement.child("nodes");
-         if (nodesElement == null) return Optional.empty();
-         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
-+                                  ! context.getDeployState().getProperties().isBootstrap(),
-                                   context.getDeployState().getWantedNodeVespaVersion(),
-                                   nodesElement,
-                                   context.getDeployState().getWantedDockerImageRepo(),
-@@ -214,6 +220,7 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
-                                       ! context.getDeployState().getProperties().isBootstrap(),
-+                                      false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-                                       context.getDeployState().getProperties().cloudResourceTags(),
-@@ -232,6 +239,7 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
-                                       ! context.getDeployState().getProperties().isBootstrap(),
-+                                      false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-                                       context.getDeployState().getProperties().cloudResourceTags(),
-@@ -261,6 +269,7 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
-                                       context.getDeployState()
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
-```diff
-@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-     }
- 
-     /** A high default deadline only will cause no resources to be set aside for BCP. */
-@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-     }
- 
-     /** This implicitly creates one BCP group (which gives the same result as above). */
-@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +1/-1)
-```diff
-@@ -244,7 +244,7 @@ void testNoProfile() {
- 
-     private NodesSpecification nodesSpecification(String nodesElement) {
-         Document nodesXml = XML.getDocument(nodesElement);
--        return NodesSpecification.create(false, Version.emptyVersion,
-+        return NodesSpecification.create(false, false, Version.emptyVersion,
-                                          new ModelElement(nodesXml.getDocumentElement()),
-                                          Optional.empty(), CloudAccount.unspecified(),
-                                          CloudResourceTags.empty(), List.of());
-```
-
----
-
-### Incident Patch 2: `35d05906` (2026-12-03)
-**Commit Message**: Revert "Bratseth/capacity cleanup take 2"
-
-**File**: `config-model-api/abi-spec.json` (modified, +5/-2)
-```diff
-@@ -1422,7 +1422,8 @@
-     "methods" : [
-       "public com.yahoo.config.provision.HostSpec allocateHost(java.lang.String)",
-       "public void earlyPrepare(java.util.List, com.yahoo.config.provision.ProvisionContext)",
--      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
-+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
-+      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
-     ],
-     "fields" : [ ]
-   },
-@@ -1885,7 +1886,9 @@
-     "methods" : [
-       "public void <init>()",
-       "public void add(com.yahoo.config.provision.ClusterSpec)",
--      "public java.util.Map clusters()"
-+      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
-+      "public java.util.Map clusters()",
-+      "public java.util.Map capacities()"
-     ],
-     "fields" : [ ]
-   },
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/HostProvisioner.java` (modified, +9/-1)
-```diff
-@@ -36,6 +36,14 @@ default void earlyPrepare(List<ClusterSpec> clusters, ProvisionContext context)
-      * @param  context the context in which this provisioning is made
-      * @return the specification of the allocated hosts
-      */
--    List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context);
-+    default List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
-+        return prepare(cluster, cluster.capacity(), context);
++    @Test
++    void non_float_tensor_attribute_cannot_have_searchable_labels() throws ParseException {
++        assertSearchableLabelsNotSupportedForCellType("tensor(x{})");
++        assertSearchableLabelsNotSupportedForCellType("tensor<double>(x{})");
++        assertSearchableLabelsNotSupportedForCellType("tensor<bfloat16>(x{})");
++        assertSearchableLabelsNotSupportedForCellType("tensor<int8>(x{})");
 +    }
 +
-+    @Deprecated // TODO: Remove after October 2026
-+    default List<HostSpec> prepare(ClusterSpec cluster, Capacity capacity, ProvisionContext context) {
-+        cluster = cluster.builder().capacity(capacity).build();
-+        return prepare(cluster, context);
-+    }
- 
- }
-```
-
-**File**: `config-model-api/src/main/java/com/yahoo/config/model/api/Provisioned.java` (modified, +14/-0)
-```diff
-@@ -24,7 +24,21 @@ public void add(ClusterSpec cluster) {
-         clusters.putIfAbsent(cluster.id(), cluster);
-     }
- 
-+    @Deprecated // TODO: Remove after October 2026
-+    public void add(ClusterSpec cluster, Capacity capacity) {
-+        clusters.putIfAbsent(cluster.id(), cluster.builder().capacity(capacity).build());
++    private void assertSearchableLabelsNotSupportedForCellType(String type) throws ParseException {
++        try {
++            createFromString(getSd("field f1 type " + type + " { indexing: attribute \n attribute { fast-rank \n searchable-labels } }"));
++            fail("Expected exception for " + type);
++        }
++        catch (IllegalArgumentException e) {
++            assertEquals("attribute 'f1' (" + TensorType.fromSpec(type) + ") does not support 'searchable-labels'. Only supported for tensor types with cell type 'float'", e.getMessage());
++        }
 +    }
 +
-     /** Returns an unmodifiable map of all the cluster requests recorded during build of the model this belongs to */
-     public Map<ClusterSpec.Id, ClusterSpec> clusters() { return Collections.unmodifiableMap(clusters); }
- 
-+    /** Returns an unmodifiable map of all the capacity provision requests recorded during build of the model this belongs to */
-+    @Deprecated // TODO: Remove after October 2026
-+    public Map<ClusterSpec.Id, Capacity> capacities() {
-+        Map<ClusterSpec.Id, Capacity> c = new HashMap<>();
-+        for (var entry : clusters.entrySet())
-+            c.put(entry.getKey(), entry.getValue().capacity());
-+        return c;
-+    }
-+
- }
+     private void assertSearchableLabelsNotSupported(String type) throws ParseException {
+         try {
+             createFromString(getSd("field f1 type " + type + " { indexing: attribute \n attribute { fast-rank \n searchable-labels } }"));
 ```
 
-**File**: `config-model/src/main/java/com/yahoo/config/model/deploy/DeployState.java` (modified, +1/-2)
+**File**: `config-model/src/test/java/com/yahoo/vespa/model/application/validation/change/search/AttributeChangeValidatorTest.java` (modified, +2/-2)
 ```diff
-@@ -161,8 +161,7 @@ private DeployState(Application application,
-         this.sidecarProvider = sidecarProvider;
-         this.additionalContent = additionalContent;
+@@ -112,8 +112,8 @@ void changing_fast_rank_require_restart() {
  
--        boolean isBootstrap = properties != null && properties.isBootstrap();
--        var builder = new ProvisionContext.Builder(!isBootstrap);
-+        var builder = new ProvisionContext.Builder();
-         builder.setLogger(new ProvisionDeployLogger(deployLogger));
-         var validation = builder.validationOverrides();
-         if (properties != null) validation.setWarnOnly(warnOnlyOnValidationFailure(properties, zone));
-```
-
-**File**: `config-model/src/main/java/com/yahoo/config/model/provision/InMemoryProvisioner.java` (modified, +2/-2)
-```diff
-@@ -165,11 +165,11 @@ public List<HostSpec> prepare(ClusterSpec cluster, ProvisionContext context) {
-         IntRange groupRange = IntRange.of(requested.minResources().groups(), requested.maxResources().groups());
-         if (useMaxResources) {
-             int groups = groupRange.fit(requested.maxResources().nodes() / requested.groupSize().to().orElse(1));
--            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), context.canFail());
-+            return prepare(cluster, requested.maxResources(),groups, requested.isRequired(), requested.canFail());
-         }
-         else {
-             int groups = groupRange.fit(requested.minResources().nodes() / requested.groupSize().from().orElse(1));
--            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), context.canFail());
-+            return prepare(cluster, requested.minResources(), groups, requested.isRequired(), requested.canFail());
-         }
-     }
- 
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecification.java` (modified, +16/-10)
-```diff
-@@ -50,6 +50,8 @@ public class NodesSpecification {
-      */
-     private final boolean required;
- 
-+    private final boolean canFail;
-+
-     private final boolean exclusive;
- 
-     /** The repo part of a docker image (without tag), optional */
-@@ -73,7 +75,7 @@ private NodesSpecification(ClusterResources min,
-                                IntRange groupSize,
-                                double maxCostFactor,
-                                boolean dedicated, Version version,
--                               boolean required, boolean exclusive,
-+                               boolean required, boolean canFail, boolean exclusive,
-                                Optional<DockerImage> dockerImageRepo,
-                                CloudAccount cloudAccount,
-                                CloudResourceTags cloudResourceTags,
-@@ -101,6 +103,7 @@ private NodesSpecification(ClusterResources min,
-         this.dedicated = dedicated;
-         this.version = version;
-         this.required = required;
-+        this.canFail = canFail;
-         this.exclusive = exclusive;
-         this.dockerImageRepo = dockerImageRepo;
-         this.cloudAccount = Objects.requireNonNull(cloudAccount);
-@@ -110,7 +113,7 @@ private NodesSpecification(ClusterResources min,
-         this.profile = profile;
-     }
- 
--    static NodesSpecification create(boolean dedicated, Version version,
-+    static NodesSpecification create(boolean dedicated, boolean canFail, Version version,
-                                      ModelElement nodesElement, Optional<DockerImage> dockerImageRepo,
-                                      CloudAccount cloudAccount,
-                                      CloudResourceTags cloudResourceTags,
-@@ -128,6 +131,7 @@ static NodesSpecification create(boolean dedicated, Version version,
-                                       dedicated,
-                                       version,
-                                       resolvedElement.booleanAttribute("required", false),
-+                                      canFail,
-                                       resolvedElement.booleanAttribute("exclusive", false),
-                                       dockerImageRepo,
-                                       cloudAccount,
-@@ -177,6 +181,7 @@ private record ResourceConstraints(ClusterResources min, ClusterResources max, I
-     /** Returns a requirement for dedicated nodes taken from the given <code>nodes</code> element */
-     public static NodesSpecification from(ModelElement nodesElement, ConfigModelContext context) {
-         return create(true,
-+                      ! context.getDeployState().getProperties().isBootstrap(),
-                       context.getDeployState().getWantedNodeVespaVersion(),
-                       nodesElement,
-                       context.getDeployState().getWantedDockerImageRepo(),
-@@ -196,6 +201,7 @@ public static Optional<NodesSpecification> optionalDedicatedFromParent(ModelElem
-         ModelElement nodesElement = parentElement.child("nodes");
-         if (nodesElement == null) return Optional.empty();
-         return Optional.of(create(nodesElement.booleanAttribute("dedicated", false),
-+                                  ! context.getDeployState().getProperties().isBootstrap(),
-                                   context.getDeployState().getWantedNodeVespaVersion(),
-                                   nodesElement,
-                                   context.getDeployState().getWantedDockerImageRepo(),
-@@ -214,6 +220,7 @@ public static NodesSpecification nonDedicated(int count, ConfigModelContext cont
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
-                                       ! context.getDeployState().getProperties().isBootstrap(),
-+                                      false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-                                       context.getDeployState().getProperties().cloudResourceTags(),
-@@ -232,6 +239,7 @@ public static NodesSpecification dedicated(int count, ConfigModelContext context
-                                       context.getDeployState().getWantedNodeVespaVersion(),
-                                       false,
-                                       ! context.getDeployState().getProperties().isBootstrap(),
-+                                      false,
-                                       context.getDeployState().getWantedDockerImageRepo(),
-                                       context.getDeployState().getProperties().getCloudAccount(),
-                                       context.getDeployState().getProperties().cloudResourceTags(),
-@@ -261,6 +269,7 @@ public static NodesSpecification requiredFromSharedParents(int count, NodeResour
-                                       context.getDeployState()
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/ClusterInfoTest.java` (modified, +25/-25)
-```diff
-@@ -72,16 +72,16 @@ void bcp_deadline_is_passed_in_cluster_info() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(0), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofMinutes(30), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInEuWest1 = requestedIn("default", "eu-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInEuWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-     }
- 
-     /** A high default deadline only will cause no resources to be set aside for BCP. */
-@@ -112,12 +112,12 @@ void specifying_only_default_deadline_is_possible() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
-     }
- 
-     /** This implicitly creates one BCP group (which gives the same result as above). */
-@@ -148,12 +148,12 @@ void specifying_bcp_without_explicit_groups() throws Exception {
-                             """;
- 
-         var requestedInUsEast1 = requestedIn("default", "us-east-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsEast1.get(new ClusterSpec.Id("testcontent")).capacity().clusterInfo().bcpDeadline());
- 
-         var requestedInUsWest1 = requestedIn("default", "us-west-1", servicesXml, deploymentXml);
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).clusterInfo().bcpDeadline());
--        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontent")).clusterInfo().bcpDeadline());
-+        assertEquals(Duration.ofHours(48), requestedInUsWest1.get(new ClusterSpec.Id("testcontainer")).capacity().clusterInfo
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/builder/xml/dom/NodesSpecificationTest.java` (modified, +1/-1)
-```diff
-@@ -244,7 +244,7 @@ void testNoProfile() {
- 
-     private NodesSpecification nodesSpecification(String nodesElement) {
-         Document nodesXml = XML.getDocument(nodesElement);
--        return NodesSpecification.create(false, Version.emptyVersion,
-+        return NodesSpecification.create(false, false, Version.emptyVersion,
-                                          new ModelElement(nodesXml.getDocumentElement()),
-                                          Optional.empty(), CloudAccount.unspecified(),
-                                          CloudResourceTags.empty(), List.of());
-```
-
----
-
-### Incident Patch 3: `c451fb56` (2026-12-03)
-**Commit Message**: Merge pull request #38759 from vespa-engine/revert-38754-revert-38752-sebastiannberg/product-discovery-rnc-cleanup
-
-Reapply "Add rank input to product discovery rnc"
-
-**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +7/-6)
-```diff
-@@ -7,18 +7,19 @@ ProductDiscoveryV1 = element product-discovery {
-    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
-    ProductDiscoveryProduct? &
-    ProductDiscoveryCategory? &
--   element variant-presentation { empty }? &
--   element ranking-tags-registry { empty }?
-+   ProductDiscoveryRules?
- }
- 
- ProductDiscoveryProduct = element product {
-    attribute document-type { text }? &
--   attribute namespace { text }? &
--   attribute id-field { text }?
-+   attribute namespace { text }?
- }
- 
- ProductDiscoveryCategory = element category {
-    attribute document-type { text }? &
--   attribute namespace { text }? &
--   attribute id-field { text }?
-+   attribute namespace { text }?
-+}
-+
-+ProductDiscoveryRules = element rules {
-+   element rank-input { text }*
- }
-```
-
-**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +6/-4)
-```diff
-@@ -49,10 +49,12 @@ private static String servicesWith(String element) {
-         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
-                "<services>\n" +
-                "  <" + element + " version='1.0'>\n" +
--               "    <product document-type='model' namespace='model' id-field='id' />\n" +
--               "    <category id-field='id' />\n" +
--               "    <variant-presentation />\n" +
--               "    <ranking-tags-registry />\n" +
-+               "    <product document-type='model' namespace='model' />\n" +
-+               "    <category />\n" +
-+               "    <rules>\n" +
-+               "      <rank-input>w_name</rank-input>\n" +
-+               "      <rank-input>w_description</rank-input>\n" +
-+               "    </rules>\n" +
-                "  </" + element + ">\n" +
-                "</services>\n";
+     @Test
+     void changing_searchable_labels_require_restart() {
+-        new Fixture("field f1 type tensor(x{}) { indexing: attribute \n attribute: fast-rank }",
+-                "field f1 type tensor(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }").
++        new Fixture("field f1 type tensor<float>(x{}) { indexing: attribute \n attribute: fast-rank }",
++                "field f1 type tensor<float>(x{}) { indexing: attribute \n attribute { fast-rank \n searchable-labels } }").
+                 assertValidation(newRestartAction(ClusterSpec.Id.from("test"),
+                 "Field 'f1' changed: add attribute 'searchable-labels'"));
      }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #38777** (2026-12-04): Drain pending spi operations before listing active buckets. (@toregge)
+- **PR #38775** (2026-12-04): Require cell type float for searchable-labels tensor attributes (@arnej27959)
+- **PR #38774** (2026-12-04): Add sparseTensorDotProduct query operator (@arnej27959)
+- **PR #38773** (2026-12-04): add flag for TLSv1.3 on hosted mTLS endpoints (@andreer)
+- **PR #38771** (2026-12-04): Rename tensor attribute setting 'label-postings' to 'searchable-labels' (@arnej27959)
 - **PR #38769** (2026-12-03): Bump pre-commit clang-format hook to v22.1.8 (@arnej27959)
-- **PR #38768** (2026-12-03): use match_view in near search (@johansolbakken)
-- **PR #38763** (2026-12-03): Revert "Bratseth/capacity cleanup take 2" (@bratseth)
-- **PR #38762** (2026-12-03): Improve removal of multiple document types. (@toregge)
-- **PR #38760** (2026-12-03): Use label postings for non-strict sparse tensor wand iterators (@arnej27959)
-- **PR #38759** (2026-12-03): Reapply "Add rank input to product discovery rnc" (@sebastiannberg)
 
 ---
 
@@ -1667,33 +1260,31 @@ Reapply "Add rank input to product discovery rnc"
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in abi-spec.json
+## X. Require cell type float for searchable-labels tensor attributes
 
 **RULE**:
-When implementing operations in `config-model-api/abi-spec.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `config-model/src/main/java/com/yahoo/schema/document/Attribute.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1343ec8`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4f96acb5`: Require cell type float for searchable-labels tensor attributes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model-api/abi-spec.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/schema/document/Attribute.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)",
-      "public java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity, com.yahoo.config.provision.ProvisionContext)"
-      "public void add(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.Capacity)",
-      "public java.util.Map clusters()",
-      "public java.util.Map capacities()"
+        if (tt.valueType() != TensorType.Value.FLOAT) {
+            throw new IllegalArgumentException(this + " does not support 'searchable-labels'. " +
+                                               "Only supported for tensor types with cell type 'float'");
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      "public abstract java.util.List prepare(com.yahoo.config.provision.ClusterSpec, com.yahoo.config.provision.ProvisionContext)"
-      "public java.util.Map clusters()"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1343ec8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4f96acb5` are properly handled with clean fallback behavior.

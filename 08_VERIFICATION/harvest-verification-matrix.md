@@ -16170,3 +16170,7 @@
 | `CYCLE-20261204-12SS` | `2026-12-04T21:59:45.772Z` | `thinkingmachines/Inkling-2-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md` | Yes (`957d96fa...`) |
 | `CYCLE-20261204-19BN` | `2026-12-04T21:59:54.227Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12301` | Yes (`5419dbb9...`) |
 | `CYCLE-20261204-1FHJ` | `2026-12-04T22:00:02.215Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12302` | Yes (`4e99bac8...`) |
+| `CYCLE-20261204-HP8L` | `2026-12-04T22:12:41.349Z` | `unsloth/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-inkling-2-mini-gguf-learnings.md` | Yes (`e55fba81...`) |
+| `CYCLE-20261204-HQPZ` | `2026-12-04T22:12:43.271Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12303` | Yes (`f228b012...`) |
+| `CYCLE-20261204-HWO9` | `2026-12-04T22:12:50.985Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12304` | Yes (`d77a7382...`) |
+| `CYCLE-20261204-I0U5` | `2026-12-04T22:12:56.381Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12305` | Yes (`f79e3ce3...`) |
