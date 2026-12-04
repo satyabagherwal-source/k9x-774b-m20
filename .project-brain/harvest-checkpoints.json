@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T01:06:55.046Z",
+  "last_updated": "2026-12-04T01:18:30.224Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
-      "verified_at": "2026-12-04T00:32:58.253Z",
+      "content_hash": "243118cac3b111e82b71f3f6c8c5e0d9a239b4c7a04607aadaf7cd3c2876b0ea",
+      "verified_at": "2026-12-04T01:18:30.223Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:32:58.253Z"
+      "last_updated": "2026-12-04T01:18:30.223Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -4161,14 +4161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-permify-permify",
-      "content_hash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
-      "verified_at": "2026-12-03T05:34:05.091Z",
+      "content_hash": "16129d411d857e6ad120ed3090e2be0c95ba5bb9172f58f4e6fd2eb02ff152f9",
+      "verified_at": "2026-12-04T01:18:23.543Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:34:05.091Z"
+      "last_updated": "2026-12-04T01:18:23.543Z"
     },
     "rustls/rustls": {
       "repository": "rustls/rustls",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
-      "verified_at": "2026-12-03T20:26:05.615Z",
+      "content_hash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
+      "verified_at": "2026-12-04T01:18:26.049Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T20:26:05.615Z"
+      "last_updated": "2026-12-04T01:18:26.049Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -17601,14 +17601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
-      "content_hash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
-      "verified_at": "2026-11-29T04:34:35.887Z",
+      "content_hash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
+      "verified_at": "2026-12-04T01:18:13.550Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:34:35.887Z"
+      "last_updated": "2026-12-04T01:18:13.550Z"
     },
     "burner22/numbat": {
       "repository": "burner22/numbat",

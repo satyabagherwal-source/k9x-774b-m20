@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T01:07:01.805Z",
+  "last_updated": "2026-12-04T01:18:36.232Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -13335,8 +13335,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "f2d7c77ed70bc1e19dd48a31b318ac391403f438ead2fd525a74c3d89008eeae",
-      "created_at": "2026-12-04T00:32:58.778Z"
+      "content_hash": "8c829bc994ade651624522739914f31740bd10ffb0ad809a15990b525495c3dc",
+      "created_at": "2026-12-04T01:18:30.763Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -26307,8 +26307,8 @@
       "title": "Content & Information Intelligence: Permify/permify Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-content-information-intelligence-permify-permify-core-invariants.md",
       "repository": "Permify/permify",
-      "content_hash": "807ee74beeaebf8e854360abd6192b886a497eb41149164741da4bccbd56e0df",
-      "created_at": "2026-12-03T05:34:05.548Z"
+      "content_hash": "e1a545fae64277e7990b26c6ecc24e955207a6a07c05b1aa5521110802bd4c4c",
+      "created_at": "2026-12-04T01:18:24.090Z"
     },
     "DOM-D-C8024830": {
       "record_id": "DOM-D-C8024830",
@@ -26376,8 +26376,8 @@
       "title": "Content & Information Intelligence: permify-permify-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-learnings-content-information-intelligence-permify-permify-learn.md",
       "repository": "permify-permify-learnings",
-      "content_hash": "de8ce83a60cb8290d61de435972a30b9809244b85bee0a939a6f36c382250773",
-      "created_at": "2026-12-03T05:34:10.479Z"
+      "content_hash": "c73ff29a5920d2101a80d971c382d4cf91c94a0e6cbfc9e76c3bdfbef3e82273",
+      "created_at": "2026-12-04T01:18:35.130Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-core-invariants",
@@ -32920,8 +32920,8 @@
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "8bafde942b064b5d59a8690f93577ba5fd068468901d6613288d5f30e6e1d768",
-      "created_at": "2026-11-25T04:15:58.640Z"
+      "content_hash": "95eae131db44316105513295dc3e7d943d2c97b5301d1003cfc6ca12fadbf991",
+      "created_at": "2026-12-04T01:18:26.581Z"
     },
     "DOM-D-714854BB": {
       "record_id": "DOM-D-714854BB",
@@ -32971,8 +32971,8 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-learnings-technical-construction-intelligence-tailscale-tail.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "a14b27bc1f4c370bdc3233285dfb1dd93d4d9720c315451fd520df8486f784f3",
-      "created_at": "2026-11-25T04:16:03.876Z"
+      "content_hash": "2d44a7537a24200990d608dfaed9e7be7349472cfab1c4389b5fac9d9e612098",
+      "created_at": "2026-12-04T01:18:36.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-compvis-stable-diffusion-v1-4-core-invariants",
@@ -39760,8 +39760,8 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-research-knowledge-intellige.md",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
-      "content_hash": "311d8a12f88e37ba45e48bea98442a027316e15bceecad9f7f566a2b231121ff",
-      "created_at": "2026-11-29T04:34:36.117Z"
+      "content_hash": "ccedf4ebcc26f2e055e6ea8dadd3cca4ebaed0a4a3f1f8a3653167c1a384dd79",
+      "created_at": "2026-12-04T01:18:13.814Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblitera",
@@ -39769,8 +39769,8 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-obliteratus-deepseek-v4-1-flash-1017-obliterated-learnings-research-knowledge.md",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
-      "content_hash": "86dd2c793b91b9bb463de41505c6ccaee5898a8014cd0e2e87c8e12f83a828d2",
-      "created_at": "2026-11-29T04:34:50.330Z"
+      "content_hash": "abe5d099b4fc1635fc4c4db01b22616715f1ee43bc38c458dd628688fbe1e2ac",
+      "created_at": "2026-12-04T01:18:34.227Z"
     },
     "DOM-D-6EECDBA7": {
       "record_id": "DOM-D-6EECDBA7",

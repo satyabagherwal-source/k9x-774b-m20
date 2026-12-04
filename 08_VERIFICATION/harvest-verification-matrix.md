@@ -15896,3 +15896,7 @@
 | `CYCLE-20261204-9N19` | `2026-12-04T01:06:42.525Z` | `Edge0/Audio8-TTS-Realistic-Air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-tts-realistic-air-learnings.md` | Yes (`cfaf5a47...`) |
 | `CYCLE-20261204-9WMH` | `2026-12-04T01:06:54.953Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12144` | Yes (`50b6e434...`) |
 | `CYCLE-20261204-9WOP` | `2026-12-04T01:06:55.033Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12144` | Yes (`2b9864f3...`) |
+| `CYCLE-20261204-OG80` | `2026-12-04T01:18:13.536Z` | `OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md` | Yes (`c83211c7...`) |
+| `CYCLE-20261204-ONXL` | `2026-12-04T01:18:23.529Z` | `Permify/permify` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12145` | Yes (`16129d41...`) |
+| `CYCLE-20261204-OPV8` | `2026-12-04T01:18:26.036Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12146` | Yes (`024d147b...`) |
+| `CYCLE-20261204-OT1S` | `2026-12-04T01:18:30.160Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`243118ca...`) |

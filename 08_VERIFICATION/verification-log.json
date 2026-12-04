@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-84OC",
-    "timestamp": "2026-12-02T12:42:02.028Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-KGGQ",
-    "timestamp": "2026-12-02T12:51:37.178Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-WQ7M",
-    "timestamp": "2026-12-02T13:01:09.682Z",
-    "repository": "caveman-so/caveling-2-mini",
-    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
-    "contentHash": "2cbf5f43513e26d521522d88e3138fe60baee8109ad8c76746754aa38c2272ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-X1AV",
-    "timestamp": "2026-12-02T13:01:24.055Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-X2Y8",
     "timestamp": "2026-12-02T13:01:26.192Z",
     "repository": "freenet/freenet-core",
@@ -7492,6 +7432,66 @@
     "contentHash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OG80",
+    "timestamp": "2026-12-04T01:18:13.536Z",
+    "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
+    "learningId": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
+    "contentHash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ONXL",
+    "timestamp": "2026-12-04T01:18:23.529Z",
+    "repository": "Permify/permify",
+    "learningId": "learn-github-permify-permify",
+    "contentHash": "16129d411d857e6ad120ed3090e2be0c95ba5bb9172f58f4e6fd2eb02ff152f9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OPV8",
+    "timestamp": "2026-12-04T01:18:26.036Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OT1S",
+    "timestamp": "2026-12-04T01:18:30.160Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "243118cac3b111e82b71f3f6c8c5e0d9a239b4c7a04607aadaf7cd3c2876b0ea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

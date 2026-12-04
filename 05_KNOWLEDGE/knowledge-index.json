@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T01:07:02.015Z",
+  "last_updated": "2026-12-04T01:18:36.463Z",
   "total_verified_learnings": 9208,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30104,
+  "total_items": 30109,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "9863be1b",
-      "content_hash": "d0203c0bca947fcda99860b63e3da4ff59f4800792e40e1db09e858bbe9bcc73",
+      "source_version": "c1e6fc95",
+      "content_hash": "e3ada77b7929f2bca767af2d13872d77f8fa9a7f371bb5a3a697850d1058f934",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:32:59.013Z"
+      "persisted_at": "2026-12-04T01:18:30.996Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "bf353f97",
-      "content_hash": "05a3f78582a98f962f6f7eb90ae0f55e323380bdfc9fb8253f813d323bd9ba54",
+      "source_version": "ec75c026",
+      "content_hash": "c6c5807cd7ecb116cf35f0692c3b4f49a12cf3418def0bad4cc71a005dfd9056",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:26:06.462Z"
+      "persisted_at": "2026-12-04T01:18:26.819Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -221744,8 +221744,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "9863be1b",
-      "content_hash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
+      "source_version": "c1e6fc95",
+      "content_hash": "243118cac3b111e82b71f3f6c8c5e0d9a239b4c7a04607aadaf7cd3c2876b0ea",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222125,7 +222125,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:32:57.953Z",
+      "verified_at": "2026-12-04T01:18:29.815Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223467,10 +223467,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "9863be1b",
-      "content_hash": "f2d7c77ed70bc1e19dd48a31b318ac391403f438ead2fd525a74c3d89008eeae",
+      "source_version": "c1e6fc95",
+      "content_hash": "8c829bc994ade651624522739914f31740bd10ffb0ad809a15990b525495c3dc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T00:32:58.778Z"
+      "persisted_at": "2026-12-04T01:18:30.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -226160,8 +226160,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "bf353f97",
-      "content_hash": "767cfa4e7f16fb3b367da7bde22b6e390de029eaee7e6d6f382a57d6ae62312a",
+      "source_version": "ec75c026",
+      "content_hash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226419,6 +226419,11 @@
           "number": 12096,
           "title": "ssh/tailssh: don't switch host keys when OpenSSH creates new ones",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12146,
+          "title": "ssh/tailssh: add pure ML-DSA-44 host key support",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226426,7 +226431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:26:05.246Z",
+      "verified_at": "2026-12-04T01:18:25.739Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226529,9 +226534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "10127a70acf61ebf0d53daadccc2506ac5f9c13c3702c5964cfb158cccc7e31e",
+      "content_hash": "88329e058ff4281bcebb5d5cf78428557616ca8d836e5480bb8276ab0b8eb4c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T10:20:40.375Z"
+      "persisted_at": "2026-12-04T01:18:36.463Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -252590,7 +252595,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "5e359501ae1d47d1f6b6dad8262a1ae5603eefae237f69331a8a5ed9d8813501",
+      "content_hash": "c83211c782692c2bbdcdbd451eb92210e7cf7bdb4bb82fcd8494362ee4070e02",
       "dossier_path": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings.md",
       "promoted_rules": [
@@ -252615,7 +252620,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:34:35.589Z",
+      "verified_at": "2026-12-04T01:18:13.217Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273871,8 +273876,8 @@
       "slug": "permify-permify",
       "platform": "github",
       "source_url": "https://github.com/Permify/permify",
-      "source_version": "94b34b42",
-      "content_hash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
+      "source_version": "27b5f792",
+      "content_hash": "16129d411d857e6ad120ed3090e2be0c95ba5bb9172f58f4e6fd2eb02ff152f9",
       "dossier_path": "07_PROJECT_LEARNING/permify-permify-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/permify-permify-learnings.md",
       "promoted_rules": [
@@ -273885,6 +273890,11 @@
           "number": 11922,
           "title": "fix schema-write variable declarations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12145,
+          "title": "preserve hierarchy seeds during lookup pagination",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -273892,7 +273902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T05:34:04.788Z",
+      "verified_at": "2026-12-04T01:18:23.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273934,10 +273944,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-permify-permify-content-information-intelligence-permify-permify-core-invariants.md",
       "title": "Content & Information Intelligence: Permify/permify Core Invariants",
       "repository": "Permify/permify",
-      "source_version": "94b34b42",
-      "content_hash": "807ee74beeaebf8e854360abd6192b886a497eb41149164741da4bccbd56e0df",
+      "source_version": "27b5f792",
+      "content_hash": "e1a545fae64277e7990b26c6ecc24e955207a6a07c05b1aa5521110802bd4c4c",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T05:34:05.548Z"
+      "persisted_at": "2026-12-04T01:18:24.090Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify",
@@ -273946,10 +273956,10 @@
       "relative_path": "08_VERIFICATION/permify-permify-verification-protocol-empirical-defect-shield-for-permify-permif.md",
       "title": "Verification Protocol: Empirical Defect Shield for Permify/permify",
       "repository": "Permify/permify",
-      "source_version": "94b34b42",
-      "content_hash": "0aa223601b55d8f9cb46685563e66ec30905b6f3bf370e8c54fef737444a431c",
+      "source_version": "27b5f792",
+      "content_hash": "b48184b2815d848d29d125269cea4f426ea8573e68805a68acbfd3bfbef22fe8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:34:05.768Z"
+      "persisted_at": "2026-12-04T01:18:24.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -274007,9 +274017,9 @@
       "title": "Content & Information Intelligence: permify-permify-learnings Core Invariants",
       "repository": "permify-permify-learnings",
       "source_version": "HEAD",
-      "content_hash": "de8ce83a60cb8290d61de435972a30b9809244b85bee0a939a6f36c382250773",
+      "content_hash": "c73ff29a5920d2101a80d971c382d4cf91c94a0e6cbfc9e76c3bdfbef3e82273",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T05:34:10.479Z"
+      "persisted_at": "2026-12-04T01:18:35.130Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-permify-permify-learnings",
@@ -274019,9 +274029,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for permify-permify-learnings",
       "repository": "permify-permify-learnings",
       "source_version": "HEAD",
-      "content_hash": "47ac35849124b691620e3a5029f34318cebeb26efedd20953343f1c3c035c036",
+      "content_hash": "bfb022cbca0b65037f29c0711faf5ad97d99370c4547bff5d3ac02f7e2d870c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T05:34:10.686Z"
+      "persisted_at": "2026-12-04T01:18:35.380Z"
     },
     "rule-8829": {
       "learning_id": "rule-8829",
@@ -301938,10 +301948,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tailscale-tailscale-technical-construction-intelligence-tailscale-tailscale-core.md",
       "title": "Technical Construction Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "e906a6a4",
-      "content_hash": "8bafde942b064b5d59a8690f93577ba5fd068468901d6613288d5f30e6e1d768",
+      "source_version": "ec75c026",
+      "content_hash": "95eae131db44316105513295dc3e7d943d2c97b5301d1003cfc6ca12fadbf991",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T04:15:58.640Z"
+      "persisted_at": "2026-12-04T01:18:26.581Z"
     },
     "rule-9268": {
       "learning_id": "rule-9268",
@@ -301977,9 +301987,9 @@
       "title": "Technical Construction Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "a14b27bc1f4c370bdc3233285dfb1dd93d4d9720c315451fd520df8486f784f3",
+      "content_hash": "2d44a7537a24200990d608dfaed9e7be7349472cfab1c4389b5fac9d9e612098",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T04:16:03.876Z"
+      "persisted_at": "2026-12-04T01:18:36.232Z"
     },
     "rule-9269": {
       "learning_id": "rule-9269",
@@ -328292,9 +328302,9 @@
       "title": "Research & Knowledge Intelligence: OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated Core Invariants",
       "repository": "OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated",
       "source_version": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated",
-      "content_hash": "311d8a12f88e37ba45e48bea98442a027316e15bceecad9f7f566a2b231121ff",
+      "content_hash": "ccedf4ebcc26f2e055e6ea8dadd3cca4ebaed0a4a3f1f8a3653167c1a384dd79",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:34:36.117Z"
+      "persisted_at": "2026-12-04T01:18:13.814Z"
     },
     "rule-9869": {
       "learning_id": "rule-9869",
@@ -328330,9 +328340,9 @@
       "title": "Research & Knowledge Intelligence: hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings Core Invariants",
       "repository": "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated-learnings",
       "source_version": "HEAD",
-      "content_hash": "86dd2c793b91b9bb463de41505c6ccaee5898a8014cd0e2e87c8e12f83a828d2",
+      "content_hash": "abe5d099b4fc1635fc4c4db01b22616715f1ee43bc38c458dd628688fbe1e2ac",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T04:34:50.330Z"
+      "persisted_at": "2026-12-04T01:18:34.227Z"
     },
     "rule-9870": {
       "learning_id": "rule-9870",
@@ -416891,6 +416901,70 @@
       "content_hash": "6c0669dd1289bc5b5e423305d7ba0eb716297e65450c2cb7506639a01190bdcd",
       "domain_letter": "F",
       "persisted_at": "2026-12-04T01:07:01.584Z"
+    },
+    "rule-12145": {
+      "learning_id": "rule-12145",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12145,
+      "title": "preserve hierarchy seeds during lookup pagination",
+      "source_url": "https://github.com/Permify/permify",
+      "source_version": "27b5f792",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T01:18:23.242Z"
+    },
+    "candidate_directive-preserve-hierarchy-seeds-during-lookup-pagination": {
+      "item_id": "candidate_directive-preserve-hierarchy-seeds-during-lookup-pagination",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OWP1-preserve-hierarchy-seeds-during-lookup-pagination.md",
+      "title": "preserve hierarchy seeds during lookup pagination",
+      "repository": "permify-permify-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e0d4f2913349f0259afd1f878dda0ee1676c3d67b87179b8a3228c4635f5b714",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T01:18:34.889Z"
+    },
+    "rule-12146": {
+      "learning_id": "rule-12146",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12146,
+      "title": "ssh/tailssh: add pure ML-DSA-44 host key support",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "ec75c026",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T01:18:25.739Z"
+    },
+    "candidate_directive-ssh-tailssh-add-pure-ml-dsa-44-host-key-support": {
+      "item_id": "candidate_directive-ssh-tailssh-add-pure-ml-dsa-44-host-key-support",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OXJ9-ssh-tailssh-add-pure-ml-dsa-44-host-key-support.md",
+      "title": "ssh/tailssh: add pure ML-DSA-44 host key support",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3585d7ea841936f7a1ccc17847bfafbc66cd30119a429aee8fcaa370ec55c38c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T01:18:35.974Z"
+    },
+    "candidate_directive-bump-polars-to-b70a8ad-69-commits-past-4ba28fb": {
+      "item_id": "candidate_directive-bump-polars-to-b70a8ad-69-commits-past-4ba28fb",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OTBN-bump-polars-to-b70a8ad-69-commits-past-4ba28fb.md",
+      "title": "bump polars to b70a8ad (69 commits past 4ba28fb)",
+      "repository": "dathere/qsv",
+      "source_version": "c1e6fc95",
+      "content_hash": "8b9d6e3b160a2abbec34ae3a4d471a0823d67f1dc95a73bc3472834a2ea243b1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T01:18:30.519Z"
     }
   },
   "ai-builder-brain": {

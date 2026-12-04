@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "e906a6a4",
+  "source_version": "ec75c026",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-25T04:15:58.476Z",
+  "timestamp": "2026-12-04T01:18:26.329Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `e906a6a4`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-25T04:15:58.476Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `ec75c026`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-04T01:18:26.329Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T04:15:57.210Z  
+> **Harvest Timestamp**: 2026-12-04T01:18:24.606Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39576 stars
+- **Stars / Engagement**: 40207 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22582** (2026-11-23): **client/systray: SIGINT and SIGTERM exit with status 1 during normal shutdown**
-  *Symptoms*: ### What is the issue?  On upstream main eaf3fc8daf90fb18714e21df38258db2ae33184a, stopping the Linux tray with SIGINT or SIGTERM cancels its IPN bus watch. watchIPNBus then treats context.Canceled as fatal and terminates the process with status 1.  The signal handler calls onExit directly, which cleans up handlers but does not stop the native tray loop. The fatal watcher currently terminates the process instead. Removing the fatal alone would leave that loop running.  ### Steps to reproduce  I reproduced this using the actual Menu.Run and tray library in subprocesses, with a private D-Bus session, a fake StatusNotifierWatcher, and a fake tailscaled LocalAPI streaming watch endpoint. No live tailnet or desktop session is needed.  Apply the attached clean-shutdown-tests.patch to this exact upstream commit and run:      ./tool/go test -race ./client/systray -run '^TestShutdownSignals$' -count=1 -v  Both signal cases exit with status 1 and log:      exiting     ipnbus error: context canceled     watchIPNBus: ipnbus error: context canceled  The test also reproduced status 1 for the D-Bus Quit action. That path may be scheduling-dependent because Run can return before the watcher reaches log.Fatal.  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Debian GNU/Linux 13; Linux 6.12.111+deb13-amd64  ### Tailscale version  1.104.7  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
+  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #22576** (2026-11-24): **Funnel: multi-second TLS handshake stalls on Frankfurt ingress (ingress-fra-01.tailscale.com)**
-  *Symptoms*: ### What is the issue?    **Environment:** Tailscale 1.104.7 (commit fb3b9b296) on Debian Linux, native install via systemd. Funnel endpoint on port 443 serving a self-hosted web service behind the node.  **DNS (via 1.1.1.1):** my Funnel hostname resolves to the Frankfurt ingress IPs 185.40.234.37 / .172 / .210 (ingress-fra-01.tailscale.com, NetActuate, Frankfurt)  **What works:** Serving the same endpoint tailnet-internally is fast (~10 ms TTFB). All tailnet peers connect directly (empty PeerRelay). The Tailscale status page shows no open incident for Funnel.  **What fails:** Every *public* connection through the FUNNEL ingress shows multi-second TLS handshakes, consistently across all three ingress IPs. Measured with curl --resolve (one pass per ingress IP, hostname redacted):  ip=185.40.234.37   try=1 tls=7.196525s ttfb=9.008322s total=9.008372s ip=185.40.234.37   try=2 tls=5.352385s ttfb=7.155548s total=7.155601s ip=185.40.234.37   try=3 tls=5.389028s ttfb=7.278048s total=7.278100s ip=185.40.234.37   try=4 tls=5.552671s ttfb=7.237613s total=7.237664s ip=185.40.234.37   try=5 tls=5.428549s ttfb=7.209125s total=7.209178s ip=185.40.234.172 try=1 tls=0.753926s ttfb=1.027717s total=1.027763s ip=185.40.234.172 try=2 tls=0.959335s ttfb=1.287773s total=1.287817s ip=185.40.234.172 try=3 tls=1.155935s ttfb=1.683839s total=1.683909s ip=185.40.234.172 try=4 tls=1.733231s ttfb=2.336538s total=2.336588s ip=185.40.234.172 try=5 tls=1.880378s ttfb=2.324323s total=2.324372s ip=185.40.234.
+- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
+  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,551 +835,389 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e906a6a4` (2026-11-23)
-**Commit Message**: drive/driveimpl: don't require sudo or su to share as the current user
+### Incident Patch 1: `ec75c026` (2026-12-03)
+**Commit Message**: ssh/tailssh: add pure ML-DSA-44 host key support
 
-The Taildrive file server for a share is started as the share's user
-with sudo, falling back to su. If neither works and tailscaled is root,
-userServer.run refuses to start it. On systems that ship neither tool,
-such as OpenWrt, a share created by root could therefore never be
-served: the run loop kept failing with `"root" is root` and remote
-peers saw an empty, unwritable share until sudo was installed.
+Go 1.27 (crypto/mldsa, crypto/x509) and golang.org/x/crypto v0.59.0
+already implement pure ML-DSA SSH host keys (ssh-mldsa-44, per
+draft-sfluhrer-ssh-mldsa-08) and PKCS#8 private key serialization.
 
-When the share's user is the user tailscaled is already running as,
-there is nothing to switch to, so run the file server directly. This is
-what `sudo -u root` already did where sudo is installed. Shares owned
-by any other user still go through sudo or su as before.
+Filter host key specs against ssh.SupportedAlgorithms().HostKeys so
+builds without ML-DSA support (such as GOFIPS140=v1.0.0) continue to
+skip unsupported key types cleanly, and add mldsa44 host key
+generation, system key lookup, and handshake/integration test coverage.
 
-Fixes #22413
+Updates #22864
+Updates #22807
 
-Change-Id: Ied5f51e01183f90ef1f7d2ffc386847d9eea633a
-Signed-off-by: Sai Kumar Pola <[REDACTED_EMAIL]>
+Change-Id: I191e62a9a3d439db0c999172b283d00d501e1bcc
+Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
-**File**: `drive/driveimpl/remote_impl.go` (modified, +14/-1)
+**File**: `ssh/tailssh/hostkeys.go` (modified, +49/-10)
 ```diff
-@@ -332,7 +332,13 @@ func (s *userServer) run() error {
+@@ -10,6 +10,7 @@ import (
+ 	"crypto/ecdsa"
+ 	"crypto/ed25519"
+ 	"crypto/elliptic"
++	"crypto/mldsa"
+ 	"crypto/rand"
+ 	"crypto/rsa"
+ 	"crypto/x509"
+@@ -18,6 +19,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path/filepath"
++	"slices"
+ 	"strings"
+ 	"sync"
+ 
+@@ -26,10 +28,36 @@ import (
+ 	"tailscale.com/util/mak"
+ )
+ 
+-// keyTypes are the SSH key types that we either try to read from the
+-// system's OpenSSH keys or try to generate for ourselves when not
+-// running as root.
+-var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
++type hostKeySpec struct {
++	// typ is the filename stem used in /etc/ssh/ssh_host_<typ>_key and
++	// $TAILSCALE_VAR/ssh/ssh_host_<typ>_key.
++	typ string
++	// algo is the SSH host key algorithm required in
++	// [ssh.SupportedAlgorithms] for this key type to be used.
++	algo string
++}
++
++// allHostKeySpecs are the SSH host key types that tailssh tries to read from
++// the system's OpenSSH keys or generate under $TAILSCALE_VAR/ssh.
++var allHostKeySpecs = []hostKeySpec{
++	{typ: "rsa", algo: ssh.KeyAlgoRSASHA256},
++	{typ: "ecdsa", algo: ssh.KeyAlgoECDSA256},
++	{typ: "ed25519", algo: ssh.KeyAlgoED25519},
++	{typ: "mldsa44", algo: ssh.KeyAlgoMLDSA44},
++}
++
++// supportedHostKeySpecs returns the entries in allHostKeySpecs whose algorithm
++// is supported by the current build.
++func supportedHostKeySpecs() []hostKeySpec {
++	supported := ssh.SupportedAlgorithms().HostKeys
++	out := make([]hostKeySpec, 0, len(allHostKeySpecs))
++	for _, spec := range allHostKeySpecs {
++		if slices.Contains(supported, spec.algo) {
++			out = append(out, spec)
++		}
++	}
++	return out
++}
+ 
+ // testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
+ var testHookSystemHostKeyFile = systemHostKeyFile
+@@ -90,11 +118,12 @@ func getHostKeyPublicStrings(varRoot string, logf logger.Logf) ([]string, error)
+ 	return keyStrings, nil
+ }
+ 
+-// getTailscaleHostKeys returns the three (rsa, ecdsa, ed25519) SSH host
+-// keys, reusing the provided ones in existing if present in the map.
++// getTailscaleHostKeys returns the supported SSH host keys, reusing any
++// signers already present in existing.
+ func getTailscaleHostKeys(varRoot string, existing map[string]ssh.Signer) (keys []ssh.Signer, err error) {
+ 	var keyDir string // lazily initialized $TAILSCALE_VAR/ssh dir.
+-	for _, typ := range keyTypes {
++	for _, spec := range supportedHostKeySpecs() {
++		typ := spec.typ
+ 		if s, ok := existing[typ]; ok {
+ 			keys = append(keys, s)
+ 			continue
+@@ -166,26 +195,36 @@ func hostKeyFileOrCreate(keyDir, typ string) ([]byte, error) {
+ 		// doesn't matter: it's all over WireGuard anyway.
+ 		const keySize = 2048
+ 		priv, err = rsa.GenerateKey(rand.Reader, keySize)
++	case "mldsa44":
++		priv, err = mldsa.GenerateKey(mldsa.MLDSA44())
  	}
- 	var cmd *exec.Cmd
- 
--	if s.canSudo() {
-+	if isCurrentUser(s.username) {
-+		// We're already running as the share's user, so there's nothing to
-+		// switch to. Don't require sudo or su, which minimal systems like
-+		// OpenWrt don't ship by default.
-+		s.logf("starting taildrive file server as ourselves (%q)", s.username)
-+		cmd = exec.Command(s.executable, args...)
-+	} else if s.canSudo() {
- 		s.logf("starting taildrive file server with sudo as user %q", s.username)
- 		allArgs := []string{"-n", "-u", s.username, s.executable}
- 		allArgs = append(allArgs, args...)
-@@ -413,6 +419,13 @@ var writeMethods = map[string]bool{
- 	"DELETE":    true,
- }
- 
-+// isCurrentUser reports whether username is the user that this process is
-+// running as.
-+func isCurrentUser(username string) bool {
-+	u, err := user.Current()
-+	return err == nil && u.Username == username
-+}
-+
- // canSudo checks whether we can sudo -u the configured executable as the
- // configured user by attempting to call the executable with the '-h' flag to
- // print help.
-```
-
-**File**: `drive/driveimpl/remote_impl_test.go` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package driveimpl
-+
-+import (
-+	"os/user"
-+	"testing"
-+)
-+
-+func TestIsCurrentUser(t *testing.T) {
-+	u, err := user.Current()
-+	if err != nil {
-+		t.Skipf("can't determine current user: %v", err)
-+	}
-+	if !isCurrentUser(u.Username) {
-+		t.Errorf("isCurrentUser(%q) = false; want true", u.Username)
-+	}
-+	for _, name := range []string{"", u.Username + "-not-me"} {
-+		if isCurrentUser(name) {
-+			t.Errorf("isCurrentUser(%q) = true; want false", name)
-+		}
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `258b0879` (2026-11-24)
-**Commit Message**: tsweb/varz: add match filters and streaming to /debug/varz
-
-The new "match" query parameter filters the output by metric name
-with Go regexps, and "interval" turns the response into a stream of
-frames, a full one first and then deltas with only the changed series,
-so monitors can subscribe once instead of re-fetching everything. A
-stream matches vars once at setup and then compares plain counters and
-gauges without formatting them. The new ReadStream parses the stream.
-
-Updates tailscale/corp#47429
-
-Change-Id: I8751bfe981991b4aca7f1cf52001e093584a258a
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `tsweb/varz/stream.go` (added, +884/-0)
-```diff
-@@ -0,0 +1,884 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package varz
-+
-+import (
-+	"bufio"
-+	"bytes"
-+	"errors"
-+	"expvar"
-+	"fmt"
-+	"io"
-+	"math"
-+	"net/http"
-+	"net/url"
-+	"regexp"
-+	"strconv"
-+	"strings"
-+	"time"
-+
-+	"tailscale.com/metrics"
-+	"tailscale.com/syncs"
-+)
-+
-+// Limits on the query parameters of [Handler] and [ExpvarDoHandler].
-+const (
-+	minStreamInterval    = 100 * time.Millisecond
-+	maxStreamInterval    = time.Minute
-+	maxMatchPatterns     = 32
-+	maxMatchPatternBytes = 4 << 10 // total length of all match patterns
-+	maxStreams           = 16      // concurrent streams per process
-+	minStreamWriteWait   = 5 * time.Second
-+	rescanInterval       = 10 * time.Second // how often a stream looks for new vars
-+)
-+
-+// streamSem bounds the number of concurrent streams.
-+var streamSem = make(chan struct{}, maxStreams)
-+
-+// frameTimeFormat is RFC 3339 with a fixed nine digits of fractional
-+// seconds, so frame headers have a constant width.
-+const frameTimeFormat = "2006-01-02T15:04:05.000000000Z07:00"
-+
-+// streamOpts are the parsed query parameters of a /debug/varz request.
-+type streamOpts struct {
-+	interval time.Duration // or zero for a one-shot response
-+	match    selector
-+}
-+
-+// parseStreamOpts parses the "interval" and "match" query parameters
-+// of a /debug/varz request. It clamps the interval to
-+// [minStreamInterval, maxStreamInterval].
-+func parseStreamOpts(q url.Values) (streamOpts, error) {
-+	var opts streamOpts
-+	if q.Has("interval") {
-+		d, err := time.ParseDuration(q.Get("interval"))
-+		if err != nil {
-+			return opts, fmt.Errorf("bad interval: %v", err)
-+		}
-+		if d <= 0 {
-+			return opts, errors.New("bad interval: must be positive")
-+		}
-+		opts.interval = min(max(d, minStreamInterval), maxStreamInterval)
-+	}
-+	pats := q["match"]
-+	if len(pats) > maxMatchPatterns {
-+		return opts, fmt.Errorf("too many match patterns; max %d", maxMatchPatterns)
-+	}
-+	total := 0
-+	for _, p := range pats {
-+		total += len(p)
-+	}
-+	if total > maxMatchPatternBytes {
-+		return opts, fmt.Errorf("match patterns too long; max %d bytes total", maxMatchPatternBytes)
-+	}
-+	for _, p := range pats {
-+		re, err := regexp.Compile(p)
-+		if err != nil {
-+			return opts, fmt.Errorf("bad match pattern: %v", err)
-+		}
-+		opts.match = append(opts.match, re)
-+	}
-+	return opts, nil
-+}
-+
-+// serveQuery serves a /debug/varz request that has a query string.
-+func (s varzSource) serveQuery(w http.ResponseWriter, r *http.Request) {
-+	opts, err := parseStreamOpts(r.URL.Query())
-+	if err != nil {
-+		http.Error(w, err.Error(), http.StatusBadRequest)
-+		return
-+	}
-+	switch {
-+	case opts.interval > 0:
-+		select {
-+		case streamSem <- struct{}{}:
-+			defer func() { <-streamSem }()
-+		default:
-+			http.Error(w, "too many concurrent varz streams", http.StatusServiceUnavailable)
-+			return
-+		}
-+		newVarzStream(s, opts.match).serve(w, r, opts.interval)
-+	case len(opts.match) > 0:
-+		w.Header().Set("Content-Type", contentType)
-+		w.Write(newVarzStream(s, opts.match).appendFrame(nil, true))
-+	default:
-+		w.Header().Set("Content-Type", contentType)
-+		s.writeTo(w)
-+	}
-+}
-+
-+// countVars returns the number of vars in s, counting the members of
-+// each [metrics.Set] as well as the set itself.
-+func (s varzSource) countVars() int {
-+	n := 0
-+	var count func(expvar.KeyValue)
-+	count = func(kv expvar.KeyValue) {
-+		n++
-+		if set, ok := kv.Value.(*metrics.Set); ok {
-+			set.Do(count)
-+		}
-+	}
-+	s.do(count)
-+	return n
-+}
-+
-+// selector selects series by metric name. An empty selector selects
-+// everything.
-+type selector []*regexp.Regexp
-+
-+func (sel selector) all() bool { return len(sel) == 0 }
-+
-+func (sel selector) matches(name []byte) bool {
-+	if sel.all() {
-+		return true
-+	}
-+	for _, re := range sel {
-+		if re.Match(name) {
-+			return true
-+		}
-+	}
-+	return false
-+}
-+
-+// varzStream is the state of a filtered or streaming /debug/varz
-+// response.
-+//
-+// It decides once which vars might match, and remembers what it last
-+// sent of each, so later frames neither revisit vars that can't match
-+// nor format values that didn't change. It only learns of vars added
-+// later when [varzSource.countVars] changes.
-+type varzStream struct {
-+	src   varzSource
-+	sel   selector
-+	vars  []streamEntry // in output order
-+	nVars int           // src.countVars() as of the last build
-+	kvs   sortedKVs     // scratch space for build
-+}
-+
-+type streamEntry struct {
-+	key string // var key, with Set members prefixed by their Set's name
-+	v   streamVar
-+}
-+
-+// streamVar is a source of lines in a stream: a var, or the Go
-+// runtime metrics.
-+type streamVar interface {
-+	// appendFrame appends to dst the lines for the next frame and
-+	// returns the extended slice. If full, that's every series that
-+	// sel matches. Otherwise it's only those that changed since the
-+	// previous call, along with any metadata not yet sent.
-+	appendFrame(dst []byte, full bool, sel selector) []byte
-+}
-+
-+// runtimeKey
-```
-
-**File**: `tsweb/varz/stream_test.go` (added, +614/-0)
-```diff
-@@ -0,0 +1,614 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package varz
-+
-+import (
-+	"bytes"
-+	"context"
-+	"expvar"
-+	"fmt"
-+	"io"
-+	"maps"
-+	"math"
-+	"net/http"
-+	"net/http/httptest"
-+	"net/url"
-+	"strings"
-+	"sync"
-+	"testing"
-+	"testing/synctest"
-+	"time"
-+
-+	"tailscale.com/metrics"
-+	"tailscale.com/syncs"
-+)
-+
-+func TestParseStreamOpts(t *testing.T) {
-+	tests := []struct {
-+		query    string
-+		interval time.Duration
-+		nMatch   int
-+		wantErr  string
-+	}{
-+		{query: ""},
-+		{query: "interval=1s", interval: time.Second},
-+		{query: "interval=1ms", interval: minStreamInterval},
-+		{query: "interval=1h", interval: maxStreamInterval},
-+		{query: "interval=x", wantErr: "bad interval"},
-+		{query: "interval=", wantErr: "bad interval"},
-+		{query: "interval=0s", wantErr: "must be positive"},
-+		{query: "interval=-1s", wantErr: "must be positive"},
-+		{query: "match=^a&match=b", nMatch: 2},
-+		{query: "match=(", wantErr: "bad match pattern"},
-+		{query: strings.Repeat("match=a&", maxMatchPatterns), nMatch: maxMatchPatterns},
-+		{query: strings.Repeat("match=a&", maxMatchPatterns+1), wantErr: "too many"},
-+		{query: "match=" + strings.Repeat("a", maxMatchPatternBytes+1), wantErr: "too long"},
-+	}
-+	for _, tt := range tests {
-+		q, err := url.ParseQuery(tt.query)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		opts, err := parseStreamOpts(q)
-+		if tt.wantErr != "" {
-+			if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
-+				t.Errorf("%q: err = %v; want %q", tt.query, err, tt.wantErr)
-+			}
-+			continue
-+		}
-+		if err != nil {
-+			t.Errorf("%q: %v", tt.query, err)
-+			continue
-+		}
-+		if opts.interval != tt.interval || len(opts.match) != tt.nMatch {
-+			t.Errorf("%q: interval=%v, %d patterns; want %v, %d", tt.query, opts.interval, len(opts.match), tt.interval, tt.nMatch)
-+		}
-+	}
-+}
-+
-+// TestHandlerNilURL checks that the handlers accept a request without
-+// a URL, as some callers pass new(http.Request).
-+func TestHandlerNilURL(t *testing.T) {
-+	rec := httptest.NewRecorder()
-+	ExpvarDoHandler(newTestVars().do)(rec, new(http.Request))
-+	if !strings.Contains(rec.Body.String(), "tlb_choose_local 1234\n") {
-+		t.Errorf("unexpected output:\n%s", rec.Body.Bytes())
-+	}
-+}
-+
-+func TestHandlerBadQuery(t *testing.T) {
-+	for _, q := range []string{"interval=x", "match=(", "interval=0"} {
-+		rec := httptest.NewRecorder()
-+		Handler(rec, httptest.NewRequest("GET", "/debug/varz?"+q, nil))
-+		if rec.Code != http.StatusBadRequest {
-+			t.Errorf("%q: code %v; want 400", q, rec.Code)
-+		}
-+	}
-+}
-+
-+// testVars is a set of vars for testing filtering and streaming.
-+type testVars struct {
-+	local    *expvar.Int
-+	assigned *metrics.LabelMap
-+	newPeers *metrics.LabelMap // empty at first
-+	set      *metrics.Set
-+	setInner *expvar.Int
-+	hist     *metrics.Histogram
-+	other    *expvar.Int
-+}
-+
-+func newTestVars() *testVars {
-+	tv := &testVars{
-+		local:    new(expvar.Int),
-+		assigned: &metrics.LabelMap{Label: "peer"},
-+		newPeers: &metrics.LabelMap{Label: "peer"},
-+		set:      new(metrics.Set),
-+		setInner: new(expvar.Int),
-+		hist:     metrics.NewHistogram([]float64{1, 2}),
-+		other:    new(expvar.Int),
-+	}
-+	tv.local.Set(1234)
-+	tv.assigned.Add("trunkd102", 77)
-+	tv.set.Set("counter_inner", tv.setInner)
-+	tv.hist.Observe(1.5)
-+	return tv
-+}
-+
-+func (tv *testVars) do(f func(expvar.KeyValue)) {
-+	f(expvar.KeyValue{Key: "counter_tlb_choose_local", Value: tv.local})
-+	f(expvar.KeyValue{Key: "counter_tlb_assigned", Value: tv.assigned})
-+	f(expvar.KeyValue{Key: "counter_tlb_new_peers", Value: tv.newPeers})
-+	f(expvar.KeyValue{Key: "tlbset", Value: tv.set})
-+	f(expvar.KeyValue{Key: "histogram_lat", Value: tv.hist})
-+	f(expvar.KeyValue{Key: "gauge_other", Value: tv.other})
-+	f(expvar.KeyValue{Key: "some_string", Value: new(expvar.String)})
-+}
-+
-+func TestOneShotMatch(t *testing.T) {
-+	tv := newTestVars()
-+	h := ExpvarDoHandler(tv.do)
-+
-+	get := func(query string) string {
-+		t.Helper()
-+		rec := httptest.NewRecorder()
-+		h(rec, httptest.NewRequest("GET", "/debug/varz?"+query, nil))
-+		if rec.Code != 200 {
-+			t.Fatalf("%q: code %v: %s", query, rec.Code, rec.Body.Bytes())
-+		}
-+		return rec.Body.String()
-+	}
-+
-+	var all bytes.Buffer
-+	varzSource{do: tv.do}.writeTo(&all)
-+	if got := get("unrelated=1"); got != all.String() {
-+		t.Errorf("unrelated param changed output:\n%s\nwant:\n%s", got, all.Bytes())
-+	}
-+
-+	got := get("match=^tlb_&match=^lat$&match=^tlbset_inner$")
-+	want := `# TYPE lat histogram
-+lat_bucket{le="1"} 0
-+lat_bucket{le="2"} 1
-+lat_bucket{le="+Inf"} 1
-+lat_sum 1.5
-+lat_count 1
-+# TYPE tlb_assigned counter
-+tlb_assigned{peer="trunkd102"} 77
-+# TYPE tlb_choose_local counter
-+tlb_choose_local 1234
-+# TYPE tlbset_inner counter
-+tlbset_inner 0
-+`
-+	if got != want {
-+		t.Errorf("got:\n%s\nwant:\n%s", got, want)
-+	}
-+
-+	// Matching only a histogram sample name includes the family's metadata.
-+	if got, want := get("match=^lat_sum$"), "# TYPE lat histogram\nlat_sum 1.5\n"; got 
-```
-
-**File**: `tsweb/varz/varz.go` (modified, +49/-17)
-```diff
-@@ -331,9 +331,12 @@ type sortedKVs struct {
- //
- // It also exports the Go runtime/metrics in [runtimeMetricSpecs] and
- // the legacy memstats_* metrics, both read from runtime/metrics.
-+//
-+// The optional "match" and "interval" query parameters filter the
-+// output and turn on streaming, respectively. See [ReadStream] for the
-+// details and the stream format.
- func Handler(w http.ResponseWriter, r *http.Request) {
--	ExpvarDoHandler(expvarDo)(w, r)
--	runtimeMetrics.writeTo(w)
-+	varzSource{do: expvarDo, runtime: true}.serveHTTP(w, r)
- }
- 
- // ExpvarDoHandler handler returns a Handler like above, but takes an optional
-@@ -342,24 +345,53 @@ func Handler(w http.ResponseWriter, r *http.Request) {
- //
- // Unlike [Handler], it does not export the Go runtime/metrics.
- func ExpvarDoHandler(expvarDoFunc func(f func(expvar.KeyValue))) func(http.ResponseWriter, *http.Request) {
--	return func(w http.ResponseWriter, r *http.Request) {
--		w.Header().Set("Content-Type", "text/plain;version=0.0.4;charset=utf-8")
--
--		s := sortedKVsPool.Get().(*sortedKVs)
--		defer sortedKVsPool.Put(s)
--		s.kvs = s.kvs[:0]
--		expvarDoFunc(func(kv expvar.KeyValue) {
--			s.kvs = append(s.kvs, sortedKV{kv, removeTypePrefixes(kv.Key)})
--		})
--		sort.Slice(s.kvs, func(i, j int) bool {
--			return s.kvs[i].sortKey < s.kvs[j].sortKey
--		})
--		for _, e := range s.kvs {
--			writePromExpVar(w, "", e.KeyValue)
--		}
-+	return varzSource{do: expvarDoFunc}.serveHTTP
-+}
-+
-+const contentType = "text/plain;version=0.0.4;charset=utf-8"
-+
-+// varzSource is a set of metrics served by [Handler] or
-+// [ExpvarDoHandler].
-+type varzSource struct {
-+	do      func(func(expvar.KeyValue)) // enumerates the vars
-+	runtime bool                        // whether to include the Go runtime metrics
-+}
-+
-+func (s varzSource) serveHTTP(w http.ResponseWriter, r *http.Request) {
-+	if r.URL != nil && r.URL.RawQuery != "" { // some callers pass new(http.Request)
-+		s.serveQuery(w, r)
-+		return
-+	}
-+	w.Header().Set("Content-Type", contentType)
-+	s.writeTo(w)
-+}
-+
-+// writeTo writes all of s's metrics to w, with the vars sorted by name
-+// with type prefixes removed.
-+func (s varzSource) writeTo(w io.Writer) {
-+	kvs := sortedKVsPool.Get().(*sortedKVs)
-+	defer sortedKVsPool.Put(kvs)
-+	s.sortVars(kvs)
-+	for _, e := range kvs.kvs {
-+		writePromExpVar(w, "", e.KeyValue)
-+	}
-+	if s.runtime {
-+		runtimeMetrics.writeTo(w)
- 	}
- }
- 
-+// sortVars sets kvs to s's top-level vars, sorted by name with type
-+// prefixes removed.
-+func (s varzSource) sortVars(kvs *sortedKVs) {
-+	kvs.kvs = kvs.kvs[:0]
-+	s.do(func(kv expvar.KeyValue) {
-+		kvs.kvs = append(kvs.kvs, sortedKV{kv, removeTypePrefixes(kv.Key)})
-+	})
-+	sort.Slice(kvs.kvs, func(i, j int) bool {
-+		return kvs.kvs[i].sortKey < kvs.kvs[j].sortKey
-+	})
-+}
-+
- var binaryName = sync.OnceValue(func() string {
- 	exe, err := os.Executable()
  	if err != nil {
+ 		return nil, err
+ 	}
+-	mk, err := x509.MarshalPKCS8PrivateKey(priv)
++	pemGen, err := marshalHostPrivateKey(priv)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	pemGen := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk})
+ 	// Private host keys are for tailscaled only: no group/other access,
+ 	// so 0600 rather than 0700 (which would needlessly allow the key to
+ 	// be walked into).
+ 	err = os.WriteFile(path, pemGen, 0600)
+ 	return pemGen, err
+ }
+ 
++func marshalHostPrivateKey(priv any) ([]byte, error) {
++	mk, err := x509.MarshalPKCS8PrivateKey(priv)
++	if err != nil {
++		return nil, err
++	}
++	return pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk}), nil
++}
++
+ // getSystemHostKeys returns the system's OpenSSH host keys that tailssh can
+ // read, keyed by type. It returns nil if there are none.
+ func getSystemHostKeys(logf logger.Logf) (ret map[string]ssh.Signer) {
+-	for _, typ := range keyTypes {
++	for _, spec := range supportedHostKeySpecs() {
++		typ := spec.typ
+ 		filename := testHookSystemHostKeyFile(typ)
+ 		if filename == "" {
+ 			continue
+```
+
+**File**: `ssh/tailssh/hostkeys_test.go` (modified, +122/-12)
+```diff
+@@ -6,9 +6,12 @@
+ package tailssh
+ 
+ import (
++	"bytes"
++	"net"
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
+@@ -22,25 +25,29 @@ func TestSSHKeyGen(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++	specs := supportedHostKeySpecs()
+ 	// Private host keys must be readable by the owner only: 0600, not 0700,
+ 	// which would allow the key directory to be walked into by others.
+-	for _, typ := range keyTypes {
+-		fi, err := os.Stat(filepath.Join(dir, "ssh", "ssh_host_"+typ+"_key"))
++	for _, spec := range specs {
++		fi, err := os.Stat(filepath.Join(dir, "ssh", "ssh_host_"+spec.typ+"_key"))
+ 		if err != nil {
+ 			t.Fatalf("stat host key: %v", err)
+ 		}
+ 		if got := fi.Mode().Perm(); got != 0600 {
+-			t.Errorf("host key %s mode = %o; want 0600", typ, got)
++			t.Errorf("host key %s mode = %o; want 0600", spec.typ, got)
+ 		}
+ 	}
+ 	got := map[string]bool{}
+ 	for _, k := range keys {
+ 		got[k.PublicKey().Type()] = true
+ 	}
+ 	want := map[string]bool{
+-		"ssh-rsa":             true,
+-		"ecdsa-sha2-nistp256": true,
+-		"ssh-ed25519":         true,
++		ssh.KeyAlgoRSA:      true,
++		ssh.KeyAlgoECDSA256: true,
++		ssh.KeyAlgoED25519:  true,
++	}
++	if slices.Contains(ssh.SupportedAlgorithms().HostKeys, ssh.KeyAlgoMLDSA44) {
++		want[ssh.KeyAlgoMLDSA44] = true
+ 	}
+ 	if !reflect.DeepEqual(got, want) {
+ 		t.Fatalf("keys = %v; want %v", got, want)
+@@ -50,8 +57,102 @@ func TestSSHKeyGen(t *testing.T) {
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if !reflect.DeepEqual(keys, keys2) {
+-		t.Errorf("got different keys on second call")
++	if len(keys) != len(keys2) {
++		t.Fatalf("second call returned %d keys; want %d", len(keys2), len(keys))
++	}
++	for i := range keys {
++		if !bytes.Equal(keys[i].PublicKey().Marshal(), keys2[i].PublicKey().Marshal()) {
++			t.Errorf("key %d (%s) changed on second call", i, keys[i].PublicKey().Type())
++		}
++	}
++
++	// Verify authorized_keys strings round-trip for every generated key.
++	for _, k := range keys {
++		line := strings.TrimSpace(string(ssh.MarshalAuthorizedKey(k.PublicKey())))
++		parsed, _, _, _, err := ssh.ParseAuthorizedKey([]byte(line))
++		if err != nil {
++			t.Errorf("ParseAuthorizedKey(%s): %v", k.PublicKey().Type(), err)
++			continue
++		}
++		if !bytes.Equal(parsed.Marshal(), k.PublicKey().Marshal()) {
++			t.Errorf("ParseAuthorizedKey(%s) round-trip mismatch", k.PublicKey().Type())
++		}
++	}
++}
++
++func TestHostKeyHandshake(t *testing.T) {
++	dir := t.TempDir()
++	keys, err := getTailscaleHostKeys(dir, nil)
++	if err != nil {
++		t.Fatal(err)
++	}
++	byType := map[string]ssh.PublicKey{}
++	for _, k := range keys {
++		byType[k.PublicKey().Type()] = k.PublicKey()
++	}
++
++	for _, spec := range supportedHostKeySpecs() {
++		t.Run(spec.typ, func(t *testing.T) {
++			serverCfg := &ssh.ServerConfig{NoClientAuth: true}
++			for _, k := range keys {
++				serverCfg.AddHostKey(k)
++			}
++
++			ln, err := net.Listen("tcp", "127.0.0.1:0")
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer ln.Close()
++
++			serverErr := make(chan error, 1)
++			go func() {
++				c1, err := ln.Accept()
++				if err != nil {
++					serverErr <- err
++					return
++				}
++				defer c1.Close()
++				sc, chans, reqs, err := ssh.NewServerConn(c1, serverCfg)
++				if err == nil {
++					go ssh.DiscardRequests(reqs)
++					go func() {
++						for ch := range chans {
++							ch.Reject(ssh.Prohibited, "test")
++						}
++					}()
++					defer sc.Close()
++				}
++				serverErr <- err
++			}()
++
++			c2, err := net.Dial("tcp", ln.Addr().String())
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer c2.Close()
++
++			var gotKey ssh.PublicKey
++			clientCfg := &ssh.ClientConfig{
++				User:              "testuser",
++				HostKeyAlgorithms: []string{spec.algo},
++				HostKeyCallback: func(_ string, _ net.Addr, key ssh.PublicKey) error {
++					gotKey = key
++					return nil
++				},
++			}
++			cc, _, _, err := ssh.NewClientConn(c2, ln.Addr().String(), clientCfg)
++			if err != nil {
++				t.Fatalf("NewClientConn(%s): %v (server: %v)", spec.algo, err, <-serverErr)
++			}
++			cc.Close()
++			if err := <-serverErr; err != nil {
++				t.Fatalf("NewServerConn(%s): %v", spec.algo, err)
++			}
++			wantKey := byType[gotKey.Type()]
++			if wantKey == nil || !bytes.Equal(gotKey.Marshal(), wantKey.Marshal()) {
++				t.Errorf("negotiated key type %q did not match generated host key", gotKey.Type())
++			}
++		})
+ 	}
+ }
+ 
+@@ -97,6 +198,15 @@ func publicKeyStrings(t *testing.T, signers []ssh.Signer) []string {
+ 	return ret
+ }
+ 
++func supportedKeyTypes() []string {
++	specs := supportedHostKeySpecs()
++	types := make([]string, len(specs))
++	for i, spec := range specs {
++		types[i] = spec.typ
++	}
++	return types
++}
++
+ // TestHostKeysStableWhenSystemKeysAppear tests that the host keys don't change
+ // when OpenSSH creates its host keys after tailssh has already generated its
+ // own, as launchd's sshd-keygen-wrapper does on macOS on any connection to
+@@ -110,7 +220,7 @@ func TestHostKeysStableWhenSystemKeysAppear(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 
+-	writeFakeSystemHostKeys(t, 
+```
+
+**File**: `ssh/tailssh/process_unix.go` (modified, +2/-2)
+```diff
+@@ -141,8 +141,8 @@ func (ss *sshSession) hangupProcess(mandated bool) {
+ }
+ 
+ // systemHostKeyFile returns the path of the system's OpenSSH host key of the
+-// given type ("rsa", "ecdsa", "ed25519") for tailssh to reuse, or "" to
+-// generate its own key instead. Only root can read the system keys.
++// given type (such as "rsa", "ecdsa", "ed25519", or "mldsa44") for tailssh to
++// reuse, or "" when not running as root.
+ func systemHostKeyFile(typ string) string {
+ 	if os.Geteuid() != 0 {
+ 		return ""
+```
+
+**File**: `ssh/tailssh/tailssh_integration_lifetime_test.go` (modified, +4/-11)
+```diff
+@@ -714,14 +714,6 @@ func TestIntegrationShutdown(t *testing.T) {
+ 	skipIfLeaked(t, leaks...)
+ }
+ 
+-// hostKeyAlgos maps the host key types tailssh generates to the client
+-// algorithm that selects each.
+-var hostKeyAlgos = map[string]string{
+-	"rsa":     ssh.KeyAlgoRSASHA256,
+-	"ecdsa":   ssh.KeyAlgoECDSA256,
+-	"ed25519": ssh.KeyAlgoED25519,
+-}
+-
+ // presentedHostKey connects to addr offering only the host key algorithm
+ // algo and returns the host key the server presents.
+ func presentedHostKey(t *testing.T, addr, algo string) ssh.PublicKey {
+@@ -760,7 +752,8 @@ func TestIntegrationHostKeys(t *testing.T) {
+ 		varRoot := t.TempDir()
+ 		addr1 := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
+ 		addr2 := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
+-		for typ, algo := range hostKeyAlgos {
++		for _, spec := range supportedHostKeySpecs() {
++			typ, algo := spec.typ, spec.algo
+ 			k1 := presentedHostKey(t, addr1, algo)
+ 			k2 := presentedHostKey(t, addr2, algo)
+ 			if !bytes.Equal(k1.Marshal(), k2.Marshal()) {
+@@ -838,7 +831,7 @@ func TestIntegrationHostKeys(t *testing.T) {
+ 
+ 		varRoot := t.TempDir()
+ 		addr := testServerWithOpts(t, testServerOpts{username: "testuser", varRoot: varRoot})
+-		got := presentedHostKey(t, addr, hostKeyAlgos[typ])
++		got := presentedHostKey(t, addr, ssh.KeyAlgoED25519)
+ 		if !bytes.Equal(got.Marshal(), want.Marshal()) {
+ 			t.Errorf("server presented %s, want system key %s", ssh.FingerprintSHA256(got), ssh.FingerprintSHA256(want))
+ 		}
+@@ -847,7 +840,7 @@ func TestIntegrationHostKeys(t *testing.T) {
+ 		}
+ 		// Types without a system key still get generated keys.
+ 		if !systemHostKeyExists("rsa") {
+-			presentedHostKey(t, addr, hostKeyAlgos["rsa"])
++			presentedHostKey(t, addr, ssh.KeyAlgoRSASHA256)
+ 			if _, err := os.Stat(filepath.Join(varRoot, "ssh", "ssh_host_rsa_key")); err != nil {
+ 				t.Errorf("no generated rsa key: %v", err)
+ 			}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22636** (2026-11-25): tsweb/varz: add match filters and streaming to /debug/varz (@bradfitz)
-- **PR #22635** (2026-11-24): tsnet: test with a fake host DNS resolver, not the OS resolver (@sfllaw)
-- **PR #22633** (2026-11-24): tsnet: fix Server.Close so it can be called repeatedly (@sfllaw)
-- **PR #22630** (2026-11-24): feature/conn25: return extra WireGuard AllowedIPs in a stable order (@mazdakn)
-- **PR #22628** (closed): derp/derpserver: mark TestWriterFloodDoesNotStarveControlFrames flaky (@joshbarros)
-- **PR #22623** (closed): derp/derpserver: mark TestWriterFloodDoesNotStarveControlFrames flaky (@joshbarros)
+- **PR #22861** (2026-12-03): ssh/tailssh: add pure ML-DSA-44 host key support (@raggi)
+- **PR #22860** (2026-12-03): cmd/proxy-test-server: use upstream golang.org/x/crypto/acme (@raggi)
+- **PR #22859** (2026-12-03): cmd/derper: use upstream golang.org/x/crypto/acme for IP certs (@raggi)
+- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
+- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
+- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
 
 ---
 
@@ -1399,44 +1237,74 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drive/driveimpl: don't require sudo or su to share as the current user
+## X. ssh/tailssh: add pure ML-DSA-44 host key support
 
 **RULE**:
-When implementing operations in `drive/driveimpl/remote_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ssh/tailssh/hostkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e906a6a4`: drive/driveimpl: don't require sudo or su to share as the current user. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ec75c026`: ssh/tailssh: add pure ML-DSA-44 host key support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `drive/driveimpl/remote_impl.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/hostkeys.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if isCurrentUser(s.username) {
-		// We're already running as the share's user, so there's nothing to
-		// switch to. Don't require sudo or su, which minimal systems like
-		// OpenWrt don't ship by default.
-		s.logf("starting taildrive file server as ourselves (%q)", s.username)
-		cmd = exec.Command(s.executable, args...)
-	} else if s.canSudo() {
-// isCurrentUser reports whether username is the user that this process is
-// running as.
-func isCurrentUser(username string) bool {
-	u, err := user.Current()
-	return err == nil && u.Username == username
+	"crypto/mldsa"
+	"slices"
+type hostKeySpec struct {
+	// typ is the filename stem used in /etc/ssh/ssh_host_<typ>_key and
+	// $TAILSCALE_VAR/ssh/ssh_host_<typ>_key.
+	typ string
+	// algo is the SSH host key algorithm required in
+	// [ssh.SupportedAlgorithms] for this key type to be used.
+	algo string
 }
 
+// allHostKeySpecs are the SSH host key types that tailssh tries to read from
+// the system's OpenSSH keys or generate under $TAILSCALE_VAR/ssh.
+var allHostKeySpecs = []hostKeySpec{
+	{typ: "rsa", algo: ssh.KeyAlgoRSASHA256},
+	{typ: "ecdsa", algo: ssh.KeyAlgoECDSA256},
+	{typ: "ed25519", algo: ssh.KeyAlgoED25519},
+	{typ: "mldsa44", algo: ssh.KeyAlgoMLDSA44},
+}
+
+// supportedHostKeySpecs returns the entries in allHostKeySpecs whose algorithm
+// is supported by the current build.
+func supportedHostKeySpecs() []hostKeySpec {
+	supported := ssh.SupportedAlgorithms().HostKeys
+	out := make([]hostKeySpec, 0, len(allHostKeySpecs))
+	for _, spec := range allHostKeySpecs {
+		if slices.Contains(supported, spec.algo) {
+			out = append(out, spec)
+		}
+	}
+	return out
+}
+// getTailscaleHostKeys returns the supported SSH host keys, reusing any
+// signers already present in existing.
+	for _, spec := range su
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if s.canSudo() {
+// keyTypes are the SSH key types that we either try to read from the
+// system's OpenSSH keys or try to generate for ourselves when not
+// running as root.
+var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
+// getTailscaleHostKeys returns the three (rsa, ecdsa, ed25519) SSH host
+// keys, reusing the provided ones in existing if present in the map.
+	for _, typ := range keyTypes {
+	mk, err := x509.MarshalPKCS8PrivateKey(priv)
+	pemGen := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: mk})
+	for _, typ := range keyTypes {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e906a6a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ec75c026` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

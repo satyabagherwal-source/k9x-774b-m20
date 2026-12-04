@@ -15929,3 +15929,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-04T01:06:42.530Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `85e30590` | Multi-dimensional audit evidence | 2026-12-04T01:06:54.958Z |
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `7319e8d0` | Multi-dimensional audit evidence | 2026-12-04T01:06:55.037Z |
+| `learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated` | `https://huggingface.co/OBLITERATUS/DeepSeek-V4.1-Flash-1017-obliterated` | `hf-obliter` | Multi-dimensional audit evidence | 2026-12-04T01:18:13.542Z |
+| `learn-github-permify-permify` | `https://github.com/Permify/permify` | `27b5f792` | Multi-dimensional audit evidence | 2026-12-04T01:18:23.535Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ec75c026` | Multi-dimensional audit evidence | 2026-12-04T01:18:26.041Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c1e6fc95` | Multi-dimensional audit evidence | 2026-12-04T01:18:30.165Z |

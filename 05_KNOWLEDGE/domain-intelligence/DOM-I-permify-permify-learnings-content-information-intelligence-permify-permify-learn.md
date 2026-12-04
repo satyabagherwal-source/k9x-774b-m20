@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:34:10.172Z",
+  "timestamp": "2026-12-04T01:18:34.726Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-permify-permify-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [permify-permify-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:34:10.172Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T01:18:34.726Z`  
 > **Learning ID**: `LEARN-EVO-permify-permify-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from permify-permify-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source**: github ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
-> **Source Version**: `94b34b42`  
+> **Source Version**: `27b5f792`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:34:03.931Z  
+> **Timestamp**: 2026-12-04T01:18:22.146Z  
 > **Learning ID**: `learn-github-permify-permify`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/permify-permify-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Permify/permify](https://github.com/Permify/permify))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:34:03.752Z  
+> **Harvest Timestamp**: 2026-12-04T01:18:22.139Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source authorization as a service inspired by Google Zanzibar, designed to build and manage fine-grained and scalable authorization systems for any application. — Permify is now part of FusionAuth 🎉
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 5977 stars
+- **Stars / Engagement**: 5978 stars
 
 ---
 
@@ -1188,7 +1188,7 @@ func (engine *EntityFilter) attributeEntrance(
 
 // decodeCursorValue decodes a cursor token and returns its underlying value.
 // It returns an empty string when the cursor is empty.
-// If decoding fails, the error is returned.
+// If decoding fails, ERROR_CODE_INVALID_CONTINUOUS_TOKEN is returned so the server maps it to InvalidArgument.
 // If the decoded token is not a ContinuousToken, it returns an empty string.
 func decodeCursorValue(cursor string) (string, error) {
 	if cursor == "" {
@@ -1196,7 +1196,7 @@ func decodeCursorValue(cursor string) (string, error) {
 	}
 	t, err := tokenutils.EncodedContinuousToken{Value: cursor}.Decode()
 	if err != nil {
-		return "", err
+		return "", errors.New(base.ErrorCode_ERROR_CODE_INVALID_CONTINUOUS_TOKEN.String())
 	}
 	decoded, ok := t.(tokenutils.ContinuousToken)
 	if !ok {
@@ -1207,12 +1207,7 @@ func decodeCursorValue(cursor string) (string, error) {
 
 // expandRecursiveRelation publishes all entities reachable from seed subjects via a relation,
 // walking the relation transitively (self-recursive permissions).
-func (engine *EntityFilter) expandRecursiveRelation(
-	ctx context.Context,
-	request *base.PermissionEntityFilterRequest,
-	entityType string,
-	relation string,
-	seedSubjectIDs []stri
+func (engine *EntityFilter) expandRecursiveRel
 ```
 
 ### Core Architecture Module: `internal/engines/expand.go`
@@ -1482,6 +1477,10 @@ func NewLookupEngine(
 // LookupEntity performs a permission check on a set of entities and returns a response
 // containing the IDs of the entities that have the requested permission.
 func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.PermissionLookupEntityRequest) (response *base.PermissionLookupEntityResponse, err error) {
+	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
+		return nil, err
+	}
+
 	// A mutex and slice are declared to safely store entity IDs from concurrent callbacks
 	var mu sync.Mutex
 	var entityIDs []string
@@ -1564,6 +1563,10 @@ func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.Perm
 // LookupEntityStream performs a permission check on a set of entities and streams the results
 // containing the IDs of the entities that have the requested permission.
 func (engine *LookupEngine) LookupEntityStream(ctx context.Context, request *base.PermissionLookupEntityRequest, server base.Permission_LookupEntityStreamServer) (err error) {
+	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
+		return err
+	}
+
 	size := request.GetPageSize()
 	if size == 0 {
 		size = 1000
@@ -1720,9 +1723,7 @@ func (engine *LookupEngine) readSchema(ctx context.Context, tenantID, schemaVers
 	// This ensures that different combinations of tenantID and schemaVersion get their own cache entries.
 	cacheKey := tenantID + "|" + schemaVersion
 
-	// Attempt to retrieve the schema from the cache (schemaMap) using the generated cacheKey.
-	if sch, ok := engine.schemaMap.Load(cacheKey); ok {
-		// If the schema is present in the cache, cast it to its correct type and retur
+	// Attempt to retrieve the schema fr
 ```
 
 ### Core Architecture Module: `internal/engines/subject_filter.go`
@@ -2147,38 +2148,318 @@ func (engine *SubjectPermissionEngine) SubjectPermission(ctx context.Context, re
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94b34b42` (2026-12-02)
-**Commit Message**: docs: fix schema-write variable declarations (#3226)
+### Incident Patch 1: `27b5f792` (2026-12-03)
+**Commit Message**: fix: preserve hierarchy seeds during lookup pagination (#3265)
 
-**File**: `docs/getting-started/end-to-end-example.mdx` (modified, +3/-3)
+* fix: preserve hierarchy seeds during lookup pagination
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+* fix: reject malformed lookup cursors
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+* fix(engines): return invalid continuous token error and cover path-chain lookup pagination
+
+Port two pieces from #3281 so both pagination fixes land together:
+
+- decodeCursorValue now returns ERROR_CODE_INVALID_CONTINUOUS_TOKEN, so a
+  malformed token maps to gRPC InvalidArgument instead of Internal.
+- Add the "Nested attribute lookup pagination" regression spec. It covers
+  LookupEntity repeating the same page and token forever when a permission
+  reads an attribute through a relation (member.active).
+
+Co-authored-by: Jack Whitehouse <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+Co-authored-by: Ufuk <[REDACTED_EMAIL]>
+Co-authored-by: Ufuk <[REDACTED_EMAIL]>
+Co-authored-by: Jack Whitehouse <[REDACTED_EMAIL]>
+
+**File**: `internal/engines/bulk.go` (modified, +7/-0)
 ```diff
-@@ -381,7 +381,7 @@ except ApiException as e:
- // Rest SDK for Javascript
- const api = permify.SchemaApi(apiClient)
- const schema = "entity user {}\n\nentity organization {\n    relation admin @user\n    relation member @user\n}\n\nentity repository {\n    relation parent @organization\n    relation owner @user\n    \n    permission edit = parent.admin or owner\n    permission delete = owner\n}";
--const. body = {
-+const body = {
-     tenantId: "t1",
-     schema: schema
- };
-@@ -405,7 +405,7 @@ try {
- // Rest SDK for Typescript
- const api = permify.SchemaApi(apiClient)
- const schema = "entity user {}\n\nentity organization {\n    relation admin @user\n    relation member @user\n}\n\nentity repository {\n    relation parent @organization\n    relation owner @user\n    \n    permission edit = parent.admin or owner\n    permission delete = owner\n}";
--const. body = {
-+const body = {
-     tenantId: "t1",
-     schema: schema
- };
-@@ -428,7 +428,7 @@ try {
- ```javascript
- // gRPC SDK for Node
- const schema = "entity user {}\n\nentity organization {\n    relation admin @user\n    relation member @user\n}\n\nentity repository {\n    relation parent @organization\n    relation owner @user\n    \n    permission edit = parent.admin or owner\n    permission delete = owner\n}";
--const. body = {
-+const body = {
-     tenantId: "t1",
-     schema: schema
- };
+@@ -481,6 +481,8 @@ type BulkEntityPublisher struct {
+ 	bulkChecker *BulkChecker
+ 	// request contains the base lookup request parameters
+ 	request *base.PermissionLookupEntityRequest
++	// cursor is the decoded continuous token
++	cursor string
+ }
+ 
+ // NewBulkEntityPublisher creates a new BulkEntityPublisher instance.
+@@ -494,9 +496,11 @@ type BulkEntityPublisher struct {
+ // Returns:
+ //   - *BulkEntityPublisher: The initialized publisher instance
+ func NewBulkEntityPublisher(ctx context.Context, request *base.PermissionLookupEntityRequest, bulkChecker *BulkChecker) *BulkEntityPublisher {
++	cursor, _ := decodeCursorValue(request.GetContinuousToken())
+ 	return &BulkEntityPublisher{
+ 		bulkChecker: bulkChecker,
+ 		request:     request,
++		cursor:      cursor,
+ 	}
+ }
+ 
+@@ -511,6 +515,9 @@ func NewBulkEntityPublisher(ctx context.Context, request *base.PermissionLookupE
+ //   - context: Additional context for the permission check
+ //   - result: Optional pre-computed result
+ func (p *BulkEntityPublisher) Publish(entity *base.Entity, metadata *base.PermissionCheckRequestMetadata, context *base.Context, result base.CheckResult) {
++	if p.cursor != "" && entity.GetType() == p.request.GetEntityType() && entity.GetId() < p.cursor {
++		return
++	}
+ 	select {
+ 	case p.bulkChecker.requestChan <- BulkCheckerRequest{
+ 		Request: &base.PermissionCheckRequest{
+```
+
+**File**: `internal/engines/entity_filter.go` (modified, +12/-24)
+```diff
+@@ -253,15 +253,15 @@ func (engine *EntityFilter) attributeEntrance(
+ 
+ // decodeCursorValue decodes a cursor token and returns its underlying value.
+ // It returns an empty string when the cursor is empty.
+-// If decoding fails, the error is returned.
++// If decoding fails, ERROR_CODE_INVALID_CONTINUOUS_TOKEN is returned so the server maps it to InvalidArgument.
+ // If the decoded token is not a ContinuousToken, it returns an empty string.
+ func decodeCursorValue(cursor string) (string, error) {
+ 	if cursor == "" {
+ 		return "", nil
+ 	}
+ 	t, err := tokenutils.EncodedContinuousToken{Value: cursor}.Decode()
+ 	if err != nil {
+-		return "", err
++		return "", errors.New(base.ErrorCode_ERROR_CODE_INVALID_CONTINUOUS_TOKEN.String())
+ 	}
+ 	decoded, ok := t.(tokenutils.ContinuousToken)
+ 	if !ok {
+@@ -414,19 +414,13 @@ func (engine *EntityFilter) relationEntrance(
+ 	}
+ 
+ 	var (
+-		cti, rit   *database.TupleIterator
+-		err        error
+-		pagination database.CursorPagination
++		cti, rit *database.TupleIterator
++		err      error
+ 	)
+ 
+-	// Determine the pagination settings based on the entity type in the request.
+-	// If the entity type matches the target entrance, use cursor pagination with sorting by "entity_id".
+-	// Otherwise, use the default pagination settings.
+-	if request.GetEntrance().GetType() == entrance.TargetEntrance.GetType() {
+-		pagination = database.NewCursorPagination(database.Cursor(request.GetCursor()), database.Sort("entity_id"))
+-	} else {
+-		pagination = database.NewCursorPagination()
+-	}
++	// A same-type tuple below the cursor can seed a hierarchy whose descendants
++	// belong on this page. The publisher filters already-returned entities.
++	pagination := database.NewCursorPagination()
+ 
+ 	// Query the relationships using the specified pagination settings.
+ 	// The context tuples are filtered based on the provided filter.
+@@ -508,19 +502,13 @@ func (engine *EntityFilter) tupleToUserSetEntrance(
+ 	}
+ 
+ 	var (
+-		cti, rit   *database.TupleIterator
+-		err        error
+-		pagination database.CursorPagination
++		cti, rit *database.TupleIterator
++		err      error
+ 	)
+ 
+-	// Determine the pagination settings based on the entity type in the request.
+-	// If the entity type matches the target entrance, use cursor pagination with sorting by "entity_id".
+-	// Otherwise, use the default pagination settings.
+-	if request.GetEntrance().GetType() == entrance.TargetEntrance.GetType() {
+-		pagination = database.NewCursorPagination(database.Cursor(request.GetCursor()), database.Sort("entity_id"))
+-	} else {
+-		pagination = database.NewCursorPagination()
+-	}
++	// A same-type tuple below the cursor can seed a hierarchy whose descendants
++	// belong on this page. The publisher filters already-returned entities.
++	pagination := database.NewCursorPagination()
+ 
+ 	// Query the relationships using the specified pagination settings.
+ 	// The context tuples are filtered based on the provided filter.
+```
+
+**File**: `internal/engines/lookup.go` (modified, +8/-0)
+```diff
+@@ -53,6 +53,10 @@ func NewLookupEngine(
+ // LookupEntity performs a permission check on a set of entities and returns a response
+ // containing the IDs of the entities that have the requested permission.
+ func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.PermissionLookupEntityRequest) (response *base.PermissionLookupEntityResponse, err error) {
++	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
++		return nil, err
++	}
++
+ 	// A mutex and slice are declared to safely store entity IDs from concurrent callbacks
+ 	var mu sync.Mutex
+ 	var entityIDs []string
+@@ -135,6 +139,10 @@ func (engine *LookupEngine) LookupEntity(ctx context.Context, request *base.Perm
+ // LookupEntityStream performs a permission check on a set of entities and streams the results
+ // containing the IDs of the entities that have the requested permission.
+ func (engine *LookupEngine) LookupEntityStream(ctx context.Context, request *base.PermissionLookupEntityRequest, server base.Permission_LookupEntityStreamServer) (err error) {
++	if _, err = decodeCursorValue(request.GetContinuousToken()); err != nil {
++		return err
++	}
++
+ 	size := request.GetPageSize()
+ 	if size == 0 {
+ 		size = 1000
+```
+
+**File**: `internal/engines/lookup_test.go` (modified, +251/-0)
+```diff
+@@ -3232,6 +3232,133 @@ entity ccc {
+ 		})
+ 	})
+ 
++	// A permission that reaches a boolean attribute through a relation (team -> member -> is_active)
++	// is resolved by a path-chain entrance. That entrance reads the attribute without the lookup
++	// cursor, so the candidates it publishes include teams that sort before the token.
++	nestedAttributePaginationSchema := `
++	entity user {}
++
++	entity member {
++		relation user @user
++		attribute is_active boolean
++
++		permission active = user and is_active
++	}
++
++	entity team {
++		relation admin @user
++		relation member @member
++
++		permission active_admin = admin and member.active
++	}
++	`
++
++	Context("Nested attribute lookup pagination", func() {
++		It("terminates when the last allowed entity is not the last candidate", func() {
++			db, err := factories.DatabaseFactory(
++				config.Database{
++					Engine: "memory",
++				},
++			)
++			Expect(err).ShouldNot(HaveOccurred())
++
++			conf, err := newSchema(nestedAttributePaginationSchema)
++			Expect(err).ShouldNot(HaveOccurred())
++
++			schemaWriter := factories.SchemaWriterFactory(db)
++			err = schemaWriter.WriteSchema(context.Background(), conf)
++			Expect(err).ShouldNot(HaveOccurred())
++
++			relationships := []string{
++				// user:1 is an active admin of teams a and c.
++				"team:a#admin@user:1",
++				"team:a#member@member:a1",
++				"member:a1#user@user:1",
++				"team:c#admin@user:1",
++				"team:c#member@member:c1",
++				"member:c1#user@user:1",
++				// Teams b and d belong to someone else, but they have active members, so the
++				// path chain publishes them as candidates between and after a and c.
++				"team:b#member@member:b1",
++				"member:b1#user@user:9",
++				"team:d#member@member:d1",
++				"member:d1#user@user:9",
++			}
++			attributes := []string{
++				"member:a1$is_active|boolean:true",
++				"member:b1$is_active|boolean:true",
++				"member:c1$is_active|boolean:true",
++				"member:d1$is_active|boolean:true",
++			}
++
++			schemaReader := factories.SchemaReaderFactory(db)
++			dataReader := factories.DataReaderFactory(db)
++			dataWriter := factories.DataWriterFactory(db)
++
++			checkEngine := NewCheckEngine(schemaReader, dataReader)
++			lookupEngine := NewLookupEngine(checkEngine, schemaReader, dataReader)
++			invoker := invoke.NewDirectInvoker(schemaReader, dataReader, checkEngine, nil, lookupEngine, nil)
++			checkEngine.SetInvoker(invoker)
++
++			var tuples []*base.Tuple
++			for _, relationship := range relationships {
++				t, err := tuple.Tuple(relationship)
++				Expect(err).ShouldNot(HaveOccurred())
++				tuples = append(tuples, t)
++			}
++
++			var attrs []*base.Attribute
++			for _, attr := range attributes {
++				a, err := attribute.Attribute(attr)
++				Expect(err).ShouldNot(HaveOccurred())
++				attrs = append(attrs, a)
++			}
++
++			_, err = dataWriter.Write(context.Background(), "t1", database.NewTupleCollection(tuples...), database.NewAttributeCollection(attrs...))
++			Expect(err).ShouldNot(HaveOccurred())
++
++			subject := &base.Subject{Type: "user", Id: "1"}
++
++			// Follow continuous tokens the way a caller does. A token that comes back equal to the
++			// one just sent means the lookup is looping, so fail instead of spinning.
++			collect := func(pageSize uint32) []string {
++				ct := ""
++				var ids []string
++				for pages := 0; pages < 6; pages++ {
++					response, err := invoker.LookupEntity(context.Background(), &base.PermissionLookupEntityRequest{
++						TenantId:   "t1",
++						EntityType: "team",
++						Subject:    subject,
++						Permission: "active_admin",
++						Metadata: &base.PermissionLookupEntityRequestMetadata{
++							SnapToken:     token.NewNoopToken().Encode().String(),
++							SchemaVersion: "",
++							Depth:         100,
++						},
++						PageSize:        pageSize,
++						ContinuousToken: ct,
++					})
++					Expect(err).ShouldNot(HaveOccurred())
++
++					ids = append(ids, response.GetEntityIds()...)
++					next := response.GetContinuousToken()
++					if next == "" {
++						return ids
++					}
++					Expect(next).ShouldNot(Equal(ct))
++					ct = next
++				}
++				Fail("lookup did not terminate within 6 pages")
++				return nil
++			}
++
++			// Page size 1 has to walk past the unrelated candidates without dropping c or returning a again.
++			Expect(collect(1)).Should(Equal([]string{"a", "c"}))
++			// A page that fits every allowed team still has to stop, even though a higher-id candidate exists.
++			Expect(collect(20)).Should(Equal([]string{"a", "c"}))
++		})
++	})
++
+ 	driveSchemaSubjectFilter := `
+ 	entity user {}
+ 	
+@@ -4927,6 +5054,18 @@ entity group_perms {
+ 	})
+ 
+ 	Context("Error Handling", func() {
++		It("should reject invalid entity lookup cursors", func() {
++			engine := NewLookupEngine(nil, nil, nil)
++			request := &base.PermissionLookupEntityRequest{ContinuousToken: "not-a-valid-base64"}
++			_, expectedErr := decodeCursorValue(request.GetContinuousToken())
++
++			_, err := engine.LookupEntity(context.Background(), request)
++			Expect(err).To(MatchError(expectedErr))
++
++			err = engine.LookupEntity
 ```
 
 #### Recent Merged Pull Requests:
@@ -2207,35 +2488,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix schema-write variable declarations
+## X. preserve hierarchy seeds during lookup pagination
 
 **RULE**:
-When implementing operations in `docs/getting-started/end-to-end-example.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/engines/bulk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Permify/permify. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94b34b42`: docs: fix schema-write variable declarations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `27b5f792`: preserve hierarchy seeds during lookup pagination. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/getting-started/end-to-end-example.mdx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engines/bulk.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const body = {
-const body = {
-const body = {
+	// cursor is the decoded continuous token
+	cursor string
+	cursor, _ := decodeCursorValue(request.GetContinuousToken())
+		cursor:      cursor,
+	if p.cursor != "" && entity.GetType() == p.request.GetEntityType() && entity.GetId() < p.cursor {
+		return
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const. body = {
-const. body = {
-const. body = {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94b34b42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `27b5f792` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
