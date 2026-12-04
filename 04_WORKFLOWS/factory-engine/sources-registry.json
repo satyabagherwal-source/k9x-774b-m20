@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T04:14:54.476Z",
-    "lastVerified": "2026-12-04T04:14:54.476Z",
+    "lastChecked": "2026-12-04T04:24:45.490Z",
+    "lastVerified": "2026-12-04T04:24:45.490Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -300,22 +300,21 @@
     "lastVerified": "2026-12-04T00:18:01.507Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T03:44:35.834Z",
-    "lastVerified": "2026-12-04T03:44:35.834Z",
+    "lastChecked": "2026-12-04T04:24:40.977Z",
+    "lastVerified": "2026-12-04T04:24:40.977Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
+    "contentHash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5cfd075e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1363,8 +1362,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T23:39:50.389Z",
-    "lastVerified": "2026-12-03T23:39:50.389Z",
+    "lastChecked": "2026-12-04T04:24:31.439Z",
+    "lastVerified": "2026-12-04T04:24:31.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2121,9 +2120,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-03T07:16:11.206Z",
+    "lastChecked": "2026-12-04T04:24:33.959Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-03T07:16:11.206Z"
+    "lastVerified": "2026-12-04T04:24:33.959Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -3657,9 +3656,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-03T08:54:43.487Z",
+    "lastChecked": "2026-12-04T04:24:28.929Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-03T08:54:43.487Z"
+    "lastVerified": "2026-12-04T04:24:28.929Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -4510,9 +4509,9 @@
   "ivpusic-react-native-image-crop-picker": {
     "name": "react-native-image-crop-picker",
     "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
-    "lastChecked": "2026-12-01T21:42:51.171Z",
+    "lastChecked": "2026-12-04T04:24:26.667Z",
     "revisionIdentifier": "a18a50d4",
-    "lastVerified": "2026-12-01T21:42:51.171Z"
+    "lastVerified": "2026-12-04T04:24:26.667Z"
   },
   "vinceanalytics-vince": {
     "name": "vince",
@@ -4792,9 +4791,9 @@
   "telemt-telemt": {
     "name": "telemt",
     "officialUrl": "https://github.com/telemt/telemt",
-    "lastChecked": "2026-12-03T01:16:07.339Z",
+    "lastChecked": "2026-12-04T04:24:21.489Z",
     "revisionIdentifier": "dac7aeee",
-    "lastVerified": "2026-12-03T01:16:07.339Z"
+    "lastVerified": "2026-12-04T04:24:21.489Z"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
     "name": "stabilityai/stable-diffusion-3-medium",
@@ -13523,6 +13522,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
     "contentHash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ccore-qwen3.5-4b-glb-3d-coder": {
+    "name": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "officialUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T04:24:24.296Z",
+    "lastVerified": "2026-12-04T04:24:24.296Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+    "contentHash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

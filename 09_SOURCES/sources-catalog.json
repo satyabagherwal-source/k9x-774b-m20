@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "5cfd075e",
+    "sourceVersion": "3b7de99e",
     "license": "Apache-2.0",
-    "contentHash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
-    "lastHarvestedAt": "2026-12-04T00:55:21.222Z",
+    "contentHash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
+    "lastHarvestedAt": "2026-12-04T04:24:41.982Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12015,8 +12015,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-glb-3d-coder",
     "license": "Open-Source",
-    "contentHash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
-    "lastHarvestedAt": "2026-11-29T07:39:51.346Z",
+    "contentHash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
+    "lastHarvestedAt": "2026-12-04T04:24:25.057Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder"
   },
   "davila7-claude-code-templates": {

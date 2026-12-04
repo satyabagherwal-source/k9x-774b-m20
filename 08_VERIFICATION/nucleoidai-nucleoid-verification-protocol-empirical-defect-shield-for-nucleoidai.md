@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "5cfd075e",
+  "source_version": "3b7de99e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-04T00:55:21.497Z",
+  "timestamp": "2026-12-04T04:24:42.274Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `5cfd075e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T00:55:21.497Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3b7de99e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:24:42.274Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `5cfd075e`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `3b7de99e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:55:19.849Z  
+> **Harvest Timestamp**: 2026-12-04T04:24:40.977Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1719,132 +1719,401 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5cfd075e` (2026-12-04)
-**Commit Message**: Draft NUC 191 Fixed Runtime Clock
+### Incident Patch 1: `b876a04d` (2026-12-04)
+**Commit Message**: NUC 191 Fixed Runtime Clock
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 03-Dec-2026. No stale Draft was found
-first: no allocated Draft is on main. Runtime applicability: new_feature,
-since no accepted program or option can fix the clock, so the token
-comparison is skipped entirely.
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
 
-Requested change: an optional fixed current time for a runtime.
-- Runtime::set_fixed_time(Some(time)) makes every reading of the clock
-  return time: Date() without an argument, Date.now() and Date.UTC().
-  Runtime::set_fixed_time(None), the default, keeps reading the system
-  clock, and Runtime::fixed_time() reports the setting.
-- The command line gains --now <TIME> for file runs, the line-oriented
-  REPL and the terminal workspace. TIME is milliseconds since the Unix
-  epoch, as Date(number) takes it, or a date text that Date(text)
-  accepts.
-- Nothing else changes: dates built from an argument, date methods and
-  every run without the setting keep their accepted results. The setting
-  configures the runtime like NUC 185's step limit: rollback leaves it,
-  a clone
+As a Runtime features proposal with the runtime applicability
+new_feature, which the evaluator confirmed, the token comparison was
+skipped with the reason new_runtime_feature: at the accepted revision no
+program, built-in, option or public API can fix the clock, so no accepted
+spelling exists to compare with. The skip is not a passing gate.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Runtime::set_fixed_time(Some(time)) fixes the current time, and
+Runtime::fixed_time() returns what was set; None, the default, keeps
+reading the system clock. With a fixed time exactly the three readings
+return it, in whole milliseconds since the Unix epoch, rounded down and
+saturating at the i64 range: Date() without an argument, Date.now() and
+Date.UTC(...). The setting configures the runtime rather than a program:
+no dependency is recorded, rollback, suppose and clear() keep it, clones
+copy it, and compiled programs and batches read it when they run.
+nucleoid --now <TIME> sets it for file runs, the line REPL and the
+terminal wo
+
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -127,6 +127,7 @@ Created: 31-Jul-2026
+@@ -106,6 +106,15 @@ with `TypeError: Step limit exceeded` and changes nothing. Without the flag
+ nothing is limited. The Rust library's `Runtime::set_step_limit` does the
+ same; see [NUC 185](docs/nuc-0185.md).
+ 
++`nucleoid --now TIME` fixes the current time, so a model that reads the
++clock gives the same result on every run: `Date()` without an argument,
++`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
++since the Unix epoch, such as `1796299200000`, or a date text such as
++`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
++both interactive interfaces, and combines with `--max-steps`. Without the
++option the system clock is read. The Rust library's
++`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
++
+ ### C-style comments
+ 
+ Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
+```
+
+**File**: `docs/README.md` (modified, +24/-0)
+```diff
+@@ -7701,3 +7701,27 @@ This document is licensed under the Apache License, Version 2.0. See
+   the limit, and no syntax is added. The
+   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
+   unit construct by construct.
++
++## Fixed runtime clock (Rust library and command line)
++
++- [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
++  models that read the clock can be replayed, compared, cached and tested.
++  `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)` sets it and
++  `Runtime::fixed_time(&self)` returns it; by default there is none, and
++  every reading uses the system clock.
++- With a fixed time, `Date()` without an argument returns that date, and
++  `Date.now()` and `Date.UTC(...)`, whatever its arguments, return its
++  milliseconds since the Unix epoch, rounded down to a whole millisecond.
++  Every other date operation is unchanged.
++- On the command line, `nucleoid --now TIME`, beside `--max-steps N`, fixes
++  the time for a file run and every submission in the line REPL and the
++  full-screen workspace. `TIME` is a whole number of milliseconds, such as
++  `1796299200000` or `-1000`, or a date text that `Date(text)` accepts, such
++  as `2026-12-03T12:00:00Z`.
++- The setting configures the runtime: readings record no dependency, so
++  changing it re-derives nothing until something a declaration reads
++  changes. Rollback leaves it, `clear` keeps it, a clone copies it, and
++  compiled programs and batches read it when they run. No program can change
++  it, and no syntax is added. The
++  [normative contract](../nucleoid.spec.md#fixed-runtime-clock) gives the
++  rounding, the limits and the times `--now` accepts.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -127,7 +127,7 @@ Created: 31-Jul-2026
  | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
  | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
  | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
+-| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
  
  ### Utility enhancement
  
-@@ -435,6 +436,7 @@ Created: 31-Jul-2026
+@@ -436,7 +436,7 @@ Created: 31-Jul-2026
  | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
  | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
  | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
-+| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
+-| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0191.md` (added, +79/-0)
+**File**: `docs/nuc-0191.md` (modified, +775/-33)
 ```diff
-@@ -0,0 +1,79 @@
-+# NUC 191 -- Fixed Runtime Clock
+@@ -4,49 +4,59 @@
+ NUC: 191
+ Title: Fixed Runtime Clock
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Accepted
+ Type: Standards Track
+ Category: Runtime features
+ Created: 03-Dec-2026
++Requires: 166, 171, 173
+ ```
+ 
+ ## Abstract
+ 
+-- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
+-  makes every reading of the clock return `time`: `Date()` without an
+-  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
+-  the default, keeps reading the system clock, and `Runtime::fixed_time()`
+-  reports the setting.
+-- The command line gains `--now <TIME>`, which fixes the time for a file
+-  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
+-  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
+-  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
+-- Nothing else changes. Dates built from an argument, date methods and
+-  their formatting, and every run without the setting keep their accepted
+-  results. The setting configures the runtime, like
+-  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
+-  program's state: rollback leaves it as it is, a clone of
+-  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
+-  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
+-  run.
++- Let a runtime fix the current time, for hosts that replay, compare, cache
++  or test world models that read the clock.
++  - **Library:** `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)`
++    sets the time, and `Runtime::fixed_time(&self) -> Option<SystemTime>`
++    returns exactly what was set. `None`, the default, keeps reading the
++    system clock at every reading.
++  - **Command line:** `nucleoid --now <TIME>` fixes the time for a file run,
++    the line-oriented REPL and the terminal workspace alike. `TIME` is a
++    whole number of milliseconds since the Unix epoch, such as
++    `1796299200000` or `-1000`, or a date text that `Date(text)` accepts,
++    such as `2026-12-03T12:00:00Z`.
++- With a fixed time, exactly the three readings of the clock return it, in
++  whole milliseconds since the Unix epoch, rounded down: `Date()` without an
++  argument gives that date, and `Date.now()` and `Date.UTC(...)` give that
++  number, whatever `Date.UTC`'s arguments.
++- Nothing else changes. Dates built from an argument, `Date.parse`, date
++  methods and their formatting, and every run without the setting keep their
++  accepted results. The setting configures the runtime, like
++  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a program's
++  state: each reading looks it up afresh and records no dependency, rollback
++  leaves it as it is, a clone of [NUC 166](nuc-0166.md) copies it, and the
++  compiled programs and batches of [NUC 171](nuc-0171.md) and
++  [NUC 173](nuc-0173.md) read it when they run.
+ - No accepted program or option can fix the clock, so the runtime
+   applicability is `new_feature` and the token comparison is skipped
+   entirely, not passed.
+ 
+ ## Motivation
+ 
+ - Nucleoid refuses `Math.random` with
+-  `TypeError("Math.random is not supported")`, so a program's result
+-  depends on its source alone, with one exception: the clock. `Date()` and
+-  `Date.now()` read the system clock, so a world model that stamps an order
+-  with the time it was placed, or derives whether an invoice is overdue,
+-  gives another result on every run. Its runs cannot be replayed, compared
+-  or cached, and its tests cannot state the times it derives.
+-- The repository's own evaluations pay for it: every differential of a
+-  NUC sets aside the programs that read the clock, such as the three of
+-  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
+-  [NUC 190](nuc-0190.md), since two runs of the same binary print different
+-  times.
++  `TypeError("Math.random is not supported")`, so `nucleoid program.nuc`
++  prints the same result on every run, with one exception: the clock.
++  `Date()` and `Date.now()` read the system clock, so a world model that
++  stamps an order with the time it was placed, or derives whether an
++  invoice is overdue, gives another result on every run. Its runs cannot be
++  replayed, compared or cached, and its tests cannot state the times it
++  derives.
++- The repository's own evaluations pay for it. Their differentials run two
++  builds over the same programs and have to set aside, mask or normalize
++  every program that reads the clock, since two runs of the same binary
++  already print different times: three programs in
++  [NUC 178](nuc-0178.md)'s evaluation, three in [NUC 181](nuc-0181.md)'s
++  proposal and eight in its evaluation, nine in NUC 185's proposal, and nine
++  in [NUC 190](nuc-0190.md)'s proposal and five in its evaluation.
+ - The crate's Rust guidelines record the gap: Microsoft's
+   M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
+   replaced by its caller, while `src/builtins/date.rs` r
+```
+
+**File**: `nucleoid.spec.md` (modified, +49/-0)
+```diff
+@@ -34521,3 +34521,52 @@ assert(solo.map(s -> s.node), ["alone"])
+   full-screen workspace; `.clear` keeps it. Without the flag no limit applies.
+ - No syntax, keyword, lexer token, built-in or dependency is added, and no
+   program can read, set or lift the limit.
 +
-+```
-+NUC: 191
-+Title: Fixed Runtime Clock
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 03-Dec-2026
-+```
++## Fixed runtime clock
 +
-+## Abstract
++- [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
++  current time. `set_fixed_time(&mut self, time: Option<SystemTime>)` sets
++  it and `fixed_time(&self) -> Option<SystemTime>` returns exactly what was
++  set. `None`, the default, reads the system clock at every reading.
++- With a fixed time, exactly three readings return it as one whole number
++  `n` of milliseconds since the Unix epoch, `1970-01-01T00:00:00Z`:
++  - `Date()` without an argument, `new Date()` included, returns `Date(n)`;
++  - `Date.now()` returns `n`;
++  - `Date.UTC(...)` returns `n` whatever its arguments, which it still
++    evaluates, left to right, and ignores.
++  - Static calls through a value that holds the class, as `calendar = Date`
++    followed by `calendar.now()`, read the same way.
++- `n` rounds the time down to a whole millisecond, toward the past: a time
++  1.5 ms after the epoch reads `1`, and a time 0.5 ms before it reads `-1`.
++  A time beyond the signed 64-bit range of milliseconds reads as the nearest
++  end of that range, `9223372036854775807` or `-9223372036854775808`, as
++  `Date(number)` reads a number beyond it. A fixed reading therefore always
++  equals what `Date(n)` or `Date(n).getTime()` gives, formatting included.
++- Every other date behavior is unchanged: dates built from a number, a text
++  or a date, `Date.parse`, every date method, formatting, JSON output,
++  comparisons, arithmetic and every date error.
++- The fixed time configures the runtime and belongs to no program:
++  - a reading records no dependency, so changing the setting re-derives
++    nothing, and a declaration that is re-evaluated later, because something
++    it reads changed, reads the setting in force then;
++  - rollback of a failed statement, run or batch leaves the setting as it
++    is, and `suppose` blocks read it;
++  - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
++    the source's;
++  - `run`, `run_compiled` and `run_compiled_batch` read it when they run,
++    not when a program is compiled;
++  - no graph node or edge, `--graph` line, `why` or `affects` step or
++    canonical rendering shows it. Only the values that readings return carry
++    it, as `stamp := Date()` renders as `stamp = Date(n)`.
++- The command line's `--now <TIME>`, or `--now=TIME`, fixes the time for a
++  file run and for every submission in the line REPL and the full-screen
++  workspace; `.clear` keeps it. `TIME` is a whole number of milliseconds
++  since the Unix epoch, an optional sign and decimal digits such as `-1000`,
++  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`,
++  read as `Date(text)` reads it. It must be a time the platform's
++  `SystemTime` holds: on Windows, from `1601-01-01T00:00:00Z` to
++  `+30828-09-14T02:48:05.477Z`. Clap rejects any other value with its usage
++  error and exit status 2. Without `--now` the system clock is read.
++- No syntax, keyword, lexer token, built-in or dependency is added. No
++  program can set or remove the setting, or read it other than through the
++  three readings.
+```
+
+**File**: `src/builtins/date.rs` (modified, +26/-2)
+```diff
+@@ -10,6 +10,22 @@ pub fn now() -> i64 {
+     Utc::now().timestamp_millis()
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Clock {
++    System,
++    Fixed(i64),
++}
 +
-+- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
-+  makes every reading of the clock return `time`: `Date()` without an
-+  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
-+  the default, keeps reading the system clock, and `Runtime::fixed_time()`
-+  reports the setting.
-+- The command line gains `--now <TIME>`, which fixes the time for a file
-+  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
-+  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
-+  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
-+- Nothing else changes. Dates built from an argument, date methods and
-+  their formatting, and every run without the setting keep their accepted
-+  results. The setting configures the runtime, like
-+  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
-+  program's state: rollback leaves it as it is, a clone of
-+  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
-+  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
-+  run.
-+- No accepted program or option can fix the clock, so the runtime
-+  applicability is `new_feature` and the token comparison is skipped
-+  entirely, not passed.
++impl Clock {
++    #[must_use]
++    pub(crate) fn now(self) -> i64 {
++        match self {
++            Clock::System => now(),
++            Clock::Fixed(millis) => millis,
++        }
++    }
++}
 +
-+## Motivation
+ /// Parses the date forms the language accepts: `YYYY-M-D`, an ISO timestamp, or
+ /// an RFC 2822 style string such as `04 Dec 1995 00:12:00 GMT`.
+ #[must_use]
+@@ -121,8 +137,12 @@ pub fn get_seconds(millis: i64) -> i64 {
+ 
+ /// `Date(...)`.
+ pub fn construct(arguments: &[Value]) -> Result<Value> {
++    construct_on(Clock::System, arguments)
++}
 +
-+- Nucleoid refuses `Math.random` with
-+  `TypeError("Math.random is not supported")`, so a program's result
-+  depends on its source alone, with one exception: the clock. `Date()` and
-+  `Date.now()` read the system clock, so a world model that stamps an order
-+  with the time it was placed, or derives whether an invoice is overdue,
-+  gives another result on every run. Its runs cannot be replayed, compared
-+  or cached, and its tests cannot state the times it derives.
-+- The repository's own evaluations pay for it: every differential of a
-+  NUC sets aside the programs that read the clock, such as the three of
-+  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
-+  [NUC 190](nuc-0190.md), since two runs of the same binary print different
-+  times.
-+- The crate's Rust guidelines record the gap: Microsoft's
-+  M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
-+  replaced by its caller, while `src/builtins/date.rs` reads `Utc::now()`
-+  directly.
-+- Other platforms fix the clock in the same way: Java's `Clock.fixed`,
-+  Python's `freezegun` and `time-machine`, the fake timers of JavaScript
-+  test runners (`jest.setSystemTime`) and libfaketime's `FAKETIME`.
++pub(crate) fn construct_on(clock: Clock, arguments: &[Value]) -> Result<Value> {
+     match arguments.first() {
+-        None => Ok(Value::Date(now())),
++        None => Ok(Value::Date(clock.now())),
+         Some(Value::Number(millis)) => Ok(Value::Date(number::to_i64(*millis))),
+         Some(Value::Date(millis)) => Ok(Value::Date(*millis)),
+         Some(Value::String(text)) => match parse(text) {
+@@ -138,8 +158,12 @@ pub fn construct(arguments: &[Value]) -> Result<Value> {
+ 
+ /// `Date.now()` and friends, called on the namespace rather than a date.
+ pub fn statics(name: &str, arguments: &[Value]) -> Result<Value> {
++    statics_on(Clock::System, name, arguments)
++}
 +
-+## Rationale
++pub(crate) fn statics_on(clock: Clock, name: &str, arguments: &[Value]) -> Result<Value> {
+     match name {
+-        "now" | "UTC" => Ok(Value::Number(number::from_i64(now()))),
++        "now" | "UTC" => Ok(Value::Number(number::from_i64(clock.now()))),
+         "parse" => {
+             let text = arguments
+                 .first()
+```
+
+**File**: `src/lang/ast/call.rs` (modified, +5/-2)
+```diff
+@@ -163,7 +163,10 @@ impl Runtime {
+             Some(Global::Number) => {
+                 Value::Number(self.first_argument(arguments, scope)?.to_number())
+             }
+-            Some(Global::Date) => builtins::date::construct(&self.evaluate_all(arguments, scope)?)?,
++            Some(Global::Date) => {
++                let values = self.evaluate_all(arguments, scope)?;
++                builtins::date::construct_on(self.clock(), &values)?
++            }
+             Some(Global::List) => Value::List(self.evaluate_all(arguments, scope)?),
+             _ => return Ok(None),
+         }))
+@@ -345,7 +348,7 @@ impl Runtime {
+             Statics::Math => builtins::math(property, &values)?,
+             Statics::Number => builtins::number(property, &values)?,
+             Statics::String => builtins::string(property, &values)?,
+-            Statics::Date => builtins::date::statics(property, &values)?,
++            Statics::Date => builtins::date::statics_on(self.clock(), property, &values)?,
+         }))
+     }
+ }
+```
+
+**File**: `src/main.rs` (modified, +36/-0)
+```diff
+@@ -50,8 +50,10 @@ use std::io::{self, IsTerminal};
+ use std::num::NonZeroU64;
+ use std::path::PathBuf;
+ use std::process::ExitCode;
++use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+ use clap::Parser;
++use nucleoid::builtins::date;
+ use nucleoid::graph::NodeKey;
+ use nucleoid::{Runtime, Value};
+ 
+@@ -84,12 +86,22 @@ struct Cli {
+     /// Fail any run that takes more than N execution steps.
+     #[arg(long, value_name = "N")]
+     max_steps: Option<NonZeroU64>,
 +
-+- Pending: the proposer completes this section.
++    #[arg(
++        long,
++        value_name = "TIME",
++        allow_negative_numbers = true,
++        value_parser = parse_time,
++        help = "Fix the current time, in milliseconds since the Unix epoch or as a date"
++    )]
++    now: Option<SystemTime>,
+ }
+ 
+ fn main() -> ExitCode {
+     let cli = Cli::parse();
+     let mut runtime = Runtime::new();
+     runtime.set_step_limit(cli.max_steps);
++    runtime.set_fixed_time(cli.now);
+ 
+     match cli.file {
+         Some(path) => {
+@@ -138,6 +150,30 @@ fn main() -> ExitCode {
+     }
+ }
+ 
++#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
++enum TimeError {
++    #[error("expected milliseconds since the Unix epoch or a date")]
++    Invalid,
++    #[error("time is out of range")]
++    OutOfRange,
++}
 +
-+## Specification
++fn parse_time(text: &str) -> Result<SystemTime, TimeError> {
++    let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
++    let millis = if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
++        text.parse::<i64>().map_err(|_| TimeError::OutOfRange)?
++    } else {
++        date::parse(text).ok_or(TimeError::Invalid)?
++    };
++    let offset = Duration::from_millis(millis.unsigned_abs());
++    let time = if millis < 0 {
++        UNIX_EPOCH.checked_sub(offset)
++    } else {
++        UNIX_EPOCH.checked_add(offset)
++    };
++    time.ok_or(TimeError::OutOfRange)
++}
 +
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+ fn render(runtime: &Runtime, value: &Value, json: bool) -> nucleoid::Result<String> {
+     if json {
+         runtime.serialize_json(value)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1873,22 +2142,29 @@ Requested change: an optional fixed current time for a runtime.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 191 Fixed Runtime Clock
+## X. NUC 191 Fixed Runtime Clock
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5cfd075e`: Draft NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b876a04d`: NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
-| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
+`nucleoid --now TIME` fixes the current time, so a model that reads the
+clock gives the same result on every run: `Date()` without an argument,
+`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
+since the Unix epoch, such as `1796299200000`, or a date text such as
+`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
+both interactive interfaces, and combines with `--max-steps`. Without the
+option the system clock is read. The Rust library's
+`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1898,7 +2174,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5cfd075e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b876a04d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

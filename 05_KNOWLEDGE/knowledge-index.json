@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T04:14:57.366Z",
+  "last_updated": "2026-12-04T04:24:48.661Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30181,
+  "total_items": 30182,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220662,9 +220662,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "96b76bd646170b9dda9372963cee392d17345e39955904068afde662a7e21077",
+      "content_hash": "e2a60f69af0400834615d21ccb93a46e3916cfa1ba8cdf2278a4f05341c19337",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:18:05.776Z"
+      "persisted_at": "2026-12-04T04:24:48.426Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220674,9 +220674,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad7c5808f17e55e3628379ae5f42d805a98a84bd0c4c787c73409f2e0844ee64",
+      "content_hash": "22a94ad6765067f0724ab6eb27878cfd03280a0dac19aa85a805fc405682b2a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:18:06.032Z"
+      "persisted_at": "2026-12-04T04:24:48.661Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -233551,8 +233551,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "5cfd075e",
-      "content_hash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
+      "source_version": "3b7de99e",
+      "content_hash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233793,7 +233793,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "NUC 165 C# Sine Method Alias",
+          "title": "NUC 191 Fixed Runtime Clock",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -234057,7 +234057,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T00:55:20.943Z",
+      "verified_at": "2026-12-04T04:24:41.685Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234111,10 +234111,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "5cfd075e",
-      "content_hash": "375ab1621602f3229c0572987cb498e3575325728496edd8c4f607dab497e894",
+      "source_version": "3b7de99e",
+      "content_hash": "594e0dbcbb9b1c6539e6f7708faf20de4a0f0afb12765f81be52904f8b322d80",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T00:55:21.931Z"
+      "persisted_at": "2026-12-04T04:24:42.747Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -235424,9 +235424,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cff263942310d29f2bf96763c80127f1f6b833ac8f9d4c6948d675452fc3d211",
+      "content_hash": "8c5efa6a503ab3b8f10d5096c97079f84917ddfba003696d904d964e7cabaf2d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:33:10.340Z"
+      "persisted_at": "2026-12-04T04:24:47.532Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -235965,10 +235965,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "2245f9c8",
-      "content_hash": "bef1dc00f5ff07e3d128edf0a1f92fee2d8aac981fb2f5b42c0ae67280b2ba71",
+      "source_version": "3b7de99e",
+      "content_hash": "8c4e05afe0cbf30b6e6f8aaa204aa6de2c67602ca3970f02e452534786567d31",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T19:07:52.064Z"
+      "persisted_at": "2026-12-04T04:24:42.514Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -235990,9 +235990,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d497d6a436df2a42361c351a23db973471ee0212b11253e6ec38d1f38139c52d",
+      "content_hash": "d959204ce37332ebb971fcf6e32d5f3f0cc952a6fd696de5f3fdb045e62868ab",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:42:10.076Z"
+      "persisted_at": "2026-12-04T04:24:47.290Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -255298,7 +255298,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
+      "content_hash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
       "dossier_path": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md",
       "promoted_rules": [],
@@ -255307,7 +255307,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:39:50.995Z",
+      "verified_at": "2026-12-04T04:24:24.758Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255324,9 +255324,9 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
       "source_version": "hf-ccore-qwen3.5-4b-glb-3d-coder",
-      "content_hash": "c35733b56f282fcfcdb6bbd6eb1e476974fbcf23a681afe79b833cc97f96da11",
+      "content_hash": "2b025979f36af4e9be232fb612af1f58957ad5870a9e6ff7f63a3a34f679c49e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:39:51.674Z"
+      "persisted_at": "2026-12-04T04:24:25.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-core-",
@@ -255336,9 +255336,9 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
       "source_version": "HEAD",
-      "content_hash": "647458d164995856cb27490e9344ec86716ef47fe6ed7ffa2fa8d98692f4813c",
+      "content_hash": "f55a34869953239b9f24e4c274219a43366c389c0d83b2b52b7b9fa17709d037",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:40:03.104Z"
+      "persisted_at": "2026-12-04T04:24:45.994Z"
     },
     "rule-8619": {
       "learning_id": "rule-8619",
@@ -356375,13 +356375,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-G40Z-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-CE2P-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "92ecf1a3cd5b86bea3ebf0c153c02b74ec5fe59f11b3b6fd85b9c04fd48d2ea8",
+      "content_hash": "6676ab1c2b7848f5f1cafb093ff1303e17fbe752f91be2b8be3b47e4db5f1b53",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:03:42.948Z"
+      "persisted_at": "2026-12-04T04:24:48.194Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -418050,6 +418050,18 @@
       "content_hash": "8b28c62360ccd056b5456f8105bff6c599c79933026133d48c933403fe7b0422",
       "domain_letter": "D",
       "persisted_at": "2026-12-04T04:14:56.870Z"
+    },
+    "candidate_directive-nuc-191-fixed-runtime-clock": {
+      "item_id": "candidate_directive-nuc-191-fixed-runtime-clock",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CD7A-nuc-191-fixed-runtime-clock.md",
+      "title": "NUC 191 Fixed Runtime Clock",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a2fffcd68ecd7b731d466cefe44f775983a3ae4d84735ef4603b8b1ab6a4c25c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:24:47.065Z"
     }
   },
   "ai-builder-brain": {

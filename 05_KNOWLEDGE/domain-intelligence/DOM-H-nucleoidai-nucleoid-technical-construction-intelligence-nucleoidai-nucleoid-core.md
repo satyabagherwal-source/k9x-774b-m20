@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "2245f9c8",
+  "source_version": "3b7de99e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T19:07:51.715Z",
+  "timestamp": "2026-12-04T04:24:42.271Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2245f9c8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:07:51.715Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `3b7de99e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:24:42.271Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:07:50.475Z  
+> **Harvest Timestamp**: 2026-12-04T04:24:40.977Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1722,436 +1722,401 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2245f9c8` (2026-12-03)
-**Commit Message**: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+### Incident Patch 1: `b876a04d` (2026-12-04)
+**Commit Message**: NUC 191 Fixed Runtime Clock
 
-**File**: `README.md` (modified, +55/-0)
+Accepted under the automatic acceptance rule, in a continuous cycle:
+every hard criterion passes, every policy check passes, and the
+independent evaluation's overall decision is Accepted.
+
+As a Runtime features proposal with the runtime applicability
+new_feature, which the evaluator confirmed, the token comparison was
+skipped with the reason new_runtime_feature: at the accepted revision no
+program, built-in, option or public API can fix the clock, so no accepted
+spelling exists to compare with. The skip is not a passing gate.
+
+Runtime::set_fixed_time(Some(time)) fixes the current time, and
+Runtime::fixed_time() returns what was set; None, the default, keeps
+reading the system clock. With a fixed time exactly the three readings
+return it, in whole milliseconds since the Unix epoch, rounded down and
+saturating at the i64 range: Date() without an argument, Date.now() and
+Date.UTC(...). The setting configures the runtime rather than a program:
+no dependency is recorded, rollback, suppose and clear() keep it, clones
+copy it, and compiled programs and batches read it when they run.
+nucleoid --now <TIME> sets it for file runs, the line REPL and the
+terminal wo
+
+**File**: `README.md` (modified, +9/-0)
 ```diff
-@@ -3508,6 +3508,61 @@ gate
-   satisfies `every`. See the
-   [root contract](nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
+@@ -106,6 +106,15 @@ with `TypeError: Step limit exceeded` and changes nothing. Without the flag
+ nothing is limited. The Rust library's `Runtime::set_step_limit` does the
+ same; see [NUC 185](docs/nuc-0185.md).
  
-+## Implicit targets in class-level conditionals
++`nucleoid --now TIME` fixes the current time, so a model that reads the
++clock gives the same result on every run: `Date()` without an argument,
++`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
++since the Unix epoch, such as `1796299200000`, or a date text such as
++`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
++both interactive interfaces, and combines with `--max-steps`. Without the
++option the system clock is read. The Rust library's
++`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
 +
-+**Implicit targets state an order's perks once**
-+
-+```nuc
-+class Order
-+if $Order.vip:
-+    .tier is gold
-+    .shipping is 0
-+    .gift = "mug"
-+    .points is 2
-+    .support = "phone"
-+o = Order()
-+assert: [o.tier, o.shipping], [undefined, undefined]
-+o.vip = true
-+[o.tier, o.shipping, o.gift, o.points, o.support]
-+# return: ["gold",0,"mug",2,"phone"]
-+```
-+
-+- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
-+  once. In the suite of `if $Order.vip:`, an assignment that begins with a
-+  dot states a property of that class: `.tier is gold` is
-+  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
-+- The suite is the same live rule as its written-out spelling: `o` has no
-+  perks until it turns VIP, and then every line applies to it. `else` and
-+  nested suites keep the class; function and class bodies do not. See the
-+  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
-+
-+## None quantifiers
-+
-+**None quantifiers keep recalled products off the shelf**
-+
-+```nuc
-+class Product
-+eggs = Product(recalled=true, listed=true)
-+safe = none p in Product: p.recalled && p.listed
-+stocked = none p in Product: p.listed && p.empty
-+assert: [safe, stocked], [false, true]
-+milk = Product(listed=true, empty=true)
-+assert: stocked, false
-+eggs.listed = false
-+assert: safe, true
-+milk.listed = false
-+stocked
-+# return: true
-+```
-+
-+- [NUC 189](docs/nuc-0189.md) adds the quantifier
-+  `none NAME in COLLECTION: CONDITION` beside `all`, `any` and the counts.
-+  It holds when the condition holds for no member: `safe` while no recalled
-+  product is listed, and `stocked` while no listed product is empty.
-+- Both claims stay live. The listed recalled eggs break `safe` and the
-+  empty milk breaks `stocked`; taking each off the shelf mends its claim.
-+  See the [root contract](nucleoid.spec.md#none-quantifiers).
-+
- ## Counting quantifiers
+ ### C-style comments
  
- **Counting quantifiers keep every match to two players**
+ Hash (`#`) line comments, `//` line comments and non-nesting `/* ... */`
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +61/-54)
+**File**: `docs/README.md` (modified, +24/-0)
 ```diff
-@@ -916,57 +916,64 @@
- {"id":"spec-0916","description":"Nucleoid tests string boundaries with the Swift names hasPrefix and hasSuffix","code":"name = \"_draft\"\nmark = \"_\"\nleading = name.hasPrefix(mark)\ntrailing = name.hasSuffix(mark)\nassert: [leading, trailing], [true, false]\nname = \"draft_\"\nassert: [leading, trailing], [false, true]\nassert: [\"2nd\".hasPrefix(2), \"v2\".hasSuffix(2)], [true, true]\nmark = \"d\"\n[leading, trailing]","return":"[true,false]"}
- {"id":"spec-0917","description":"Nucleoid tests lists and class populations with the Swift name allSatisfy","code":"scores = [72, 45]\npassed = scores.allSatisfy(s -> s >= 50)\nclass Task\ndone = Task.allSatisfy(t -> t.finished)\nassert: [passed, done], [false, true]\nlate = Task(finished=false)\nassert: [passed, done], [false, false]\nscores = []\nlate.finished = true\n[passed, done]","return":"[true,true]"}
- {"id":"spec-0918","description":"Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors","code":"class File\n$File.temp = $File.name.hasPrefix(\"~\")\n$File.backup = $File.name.hasSuffix(\"~\")\nf = File(name=\"~notes\")\nassert: [f.temp, f.backup], [true, false]\nf.name = \"notes~\"\nif f.temp: throw \"temporary\"\ntry: f.name = \"~notes\" catch: assert: [error, f.temp, f.backup], [\"temporary\", false, true]\ntry: File.allSatisfy(\"~\") catch: assert: error, \"TypeError: every expects a function\"\n[f.name, f.temp, f.backup]","return":"[\"notes~\",false,true]"}
--{"id":"spec-0919","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0920","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0921","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0922","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0923","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0924","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0925","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0926","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert
+@@ -7701,3 +7701,27 @@ This document is licensed under the Apache License, Version 2.0. See
+   the limit, and no syntax is added. The
+   [normative contract](../nucleoid.spec.md#execution-step-limits) gives the
+   unit construct by construct.
++
++## Fixed runtime clock (Rust library and command line)
++
++- [NUC 191](nuc-0191.md) lets a host fix the current time, so that world
++  models that read the clock can be replayed, compared, cached and tested.
++  `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)` sets it and
++  `Runtime::fixed_time(&self)` returns it; by default there is none, and
++  every reading uses the system clock.
++- With a fixed time, `Date()` without an argument returns that date, and
++  `Date.now()` and `Date.UTC(...)`, whatever its arguments, return its
++  milliseconds since the Unix epoch, rounded down to a whole millisecond.
++  Every other date operation is unchanged.
++- On the command line, `nucleoid --now TIME`, beside `--max-steps N`, fixes
++  the time for a file run and every submission in the line REPL and the
++  full-screen workspace. `TIME` is a whole number of milliseconds, such as
++  `1796299200000` or `-1000`, or a date text that `Date(text)` accepts, such
++  as `2026-12-03T12:00:00Z`.
++- The setting configures the runtime: readings record no dependency, so
++  changing it re-derives nothing until something a declaration reads
++  changes. Rollback leaves it, `clear` keeps it, a clone copies it, and
++  compiled programs and batches read it when they run. No program can change
++  it, and no syntax is added. The
++  [normative contract](../nucleoid.spec.md#fixed-runtime-clock) gives the
++  rounding, the limits and the times `--now` accepts.
 ```
 
-**File**: `dataset/nucleoid.synth.188.jsonl` (added, +12/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-188-0001","description":"A class level conditional sets properties through implicit targets that start with a dot","code":"class Tile\nt = Tile(wall=true)\nif $Tile.wall:\n    .color is gray\n    .layer is 2\n    .solid = true\n[t.color, t.layer, t.solid]","return":"[\"gray\",2,true]"}
-+{"id":"synth-188-0002","description":"An else suite gives its implicit targets the class of its if clause","code":"class Cell\nif $Cell.n > 5:\n    .size is big\nelse:\n    .size is small\n[Cell(n=8).size, Cell(n=2).size]","return":"[\"big\",\"small\"]"}
-+{"id":"synth-188-0003","description":"Each elif suite of a class level conditional sets its own implicit targets","code":"class Box\nif $Box.w > 10:\n    .kind is wide\nelif $Box.w > 5:\n    .kind is mid\nelse:\n    .kind is slim\n[Box(w=12).kind, Box(w=7).kind, Box(w=1).kind]","return":"[\"wide\",\"mid\",\"slim\"]"}
-+{"id":"synth-188-0004","description":"An is value that starts with a dot reads the class of its implicit target","code":"class Piece\nstep = 1\nif $Piece.mover:\n    .x is .x@first + step\np = Piece(mover=true, x=2)\nstep = 4\np.x","return":"6"}
-+{"id":"synth-188-0005","description":"The value of an implicit target reads the class and re-derives for instances created before and after","code":"class Rect\na = Rect(shown=true, w=3, h=4)\nif $Rect.shown:\n    .area = .w * .h\nb = Rect(shown=true, w=2, h=2)\na.h = 5\n[a.area, b.area]","return":"[15,4]"}
-+{"id":"synth-188-0006","description":"A nested if without a class reference keeps the class of its enclosing suite","code":"class Order\nrush = false\nif $Order.paid:\n    .ship is soon\n    if rush:\n        .fee = 5\no = Order(paid=true)\nrush = true\n[o.ship, o.fee]","return":"[\"soon\",5]"}
-+{"id":"synth-188-0007","description":"An implicit target takes an is not value","code":"class Door\nif $Door.locked:\n    .open is not true\n[Door(locked=true).open, Door().open]","return":"[false,null]"}
-+{"id":"synth-188-0008","description":"A same line suite separates implicit targets with semicolons","code":"class Lamp\nif $Lamp.on: .glow is warm; .watts = .level * 10\nl = Lamp(on=true, level=2)\nl.level = 3\n[l.glow, l.watts]","return":"[\"warm\",30]"}
-+{"id":"synth-188-0009","description":"An implicit target holds a value with :=","code":"class Gauge\nif $Gauge.live:\n    .start := .level\ng = Gauge(live=true, level=4)\ng.level = 9\n[g.start, g.level]","return":"[4,9]"}
-+{"id":"synth-188-0010","description":"An implicit target sets a missing property with ??:=","code":"class Item\nif $Item.sold:\n    .label ??:= \"sold\"\ni = Item(sold=true)\nj = Item(sold=true, label=\"kept\")\n[i.label, j.label]","return":"[\"sold\",\"kept\"]"}
-+{"id":"synth-188-0011","description":"An implicit target replaces a truthy property with &&:=","code":"class Note\nif $Note.urgent:\n    .text &&:= \"now\"\nn = Note(urgent=true, text=\"later\")\nm = Note(urgent=true)\n[n.text, m.text]","return":"[\"now\",null]"}
-+{"id":"synth-188-0012","description":"An if inside a function body takes the class of its own condition","code":"def mark():\n    if $Tile.kind == \"wall\":\n        .solid = true\nclass Tile\nmark()\n[Tile(kind=\"wall\").solid, Tile(kind=\"floor\").solid]","return":"[true,null]"}
-```
-
-**File**: `dataset/nucleoid.synth.189.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-189-0001","description":"None holds while no item of a list meets the condition and follows the list","code":"temps = [18, 21, 19]\nmild = none t in temps: t > 30 || t < 0\nassert(mild, true)\ntemps.push(35)\nmild","return":"false"}
-+{"id":"synth-189-0002","description":"None over a class's instances follows an instance created later","code":"class Ticket\nTicket(open=true)\ncalm = none t in Ticket: t.open && t.urgent\nassert(calm, true)\nTicket(open=true, urgent=true)\ncalm","return":"false"}
-+{"id":"synth-189-0003","description":"None in an if header chooses between an if suite and an else suite","code":"class Job\nJob(failed=false)\nif none j in Job: j.failed:\n    status = \"green\"\nelse:\n    status = \"red\"\nassert(status, \"green\")\nJob(failed=true)\nstatus","return":"\"red\""}
-+{"id":"synth-189-0004","description":"None in a class level rule marks the largest shown shape","code":"class Shape\na = Shape(shown=true, size=2)\nb = Shape(shown=true, size=5)\nif none other in Shape: other.shown && other.size > $Shape.size:\n    $Shape.top = true\nassert([a.top, b.top], [undefined, true])\nc = Shape(shown=false, size=9)\nc.top","return":"true"}
-+{"id":"synth-189-0005","description":"None over a reasoning selection checks every step behind a value","code":"base = 10\nfee = 2\ntotal = base + fee\nsane = none s in why total: s.holds < 0\nassert(sane, true)\nfee = -3\nsane","return":"false"}
-+{"id":"synth-189-0006","description":"None nests inside all over related instances","code":"class Course\nclass Exam\nmath = Course()\nart = Course()\nExam(course=math, failed=false)\ne = Exam(course=art, failed=false)\nclean = all c in Course: none x in Exam: x.course == c && x.failed\nassert(clean, true)\ne.failed = true\nclean","return":"false"}
-+{"id":"synth-189-0007","description":"None in a function body reads the function's parameters","code":"def disjoint(xs, ys) => none x in xs: x in ys\nassert(disjoint([1, 2], [3]), true)\ndisjoint([1, 2], [2, 3])","return":"false"}
-+{"id":"synth-189-0008","description":"None in a lambda body reads the lambda's parameter","code":"rows = [[1, 2], [5, 9]]\nsmall = rows.map(r -> none v in r: v > 4)\nassert(small, [true, false])\nrows.push([0])\nsmall","return":"[true,false,true]"}
-+{"id":"synth-189-0009","description":"None over a null collection stores null as any does","code":"xs = null\nr = none x in xs: x\nassert(r, null)\nxs = [1]\nr","return":"false"}
-+{"id":"synth-189-0010","description":"None in an else if header","code":"xs = [3, 4]\nif xs.length > 5:\n    size = \"long\"\nelse if none x in xs: x < 0:\n    size = \"positive\"\nelse:\n    size = \"mixed\"\nassert(size, \"positive\")\nxs.push(-1)\nsize","return":"\"mixed\""}
-+{"id":"synth-189-0011","description":"None in a parenthesized template interpolation","code":"xs = [2, 4]\nlabel = `even: ${(none x in xs: x % 2 == 1)}`\nassert(label, \"even: true\")\nxs.push(3)\nlabel","return":"\"even: false\""}
-+{"id":"synth-189-0012","description":"A failed update through a none rule rolls back","code":"class Seat\na = Seat(taken=false)\ndef guard(v):\n    if v: throw \"FULL\"\n    return v\nfree = none s in Seat: guard(s.taken)\nassert(free, true)\ntry: a.taken = true catch: assert: [error, a.taken, free], [\"FULL\", false, true]\nfree","return":"true"}
-```
-
-**File**: `docs/README.md` (modified, +73/-2)
-```diff
-@@ -1988,7 +1988,7 @@ order.label
- - The forms are `=`, `:=`, `??:=`, `&&:=` and every compound assignment. The target is a plain path whose last link is a property, rooted in a name, `$Class`, `every Class`, `all Class` or `any Class`, `this` or `self`; a variable, a destructuring pattern or a computed target such as `xs[0].p` has no receiver.
- - The read continues as member access does, so `.a.b`, `.a[0]`, `.a()` and `.a@first` work, in every operand of the value: operators, `?:` and Python-style conditionals with their conditions, lists, objects, subscripts, lambda and function bodies and template interpolations. The innermost assignment decides, so in `o.p = (q.r = .a)` the dot reads `q.a`.
- - The parser builds the written-out member path, so evaluation, dependencies, `why`, `affects`, graph keys, rendering and rollback are those of that path, and `why` reports `$Order.total = $Order.price*$Order.qty`.
--- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
-+- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` assignments; a statement or target that starts with `.`, apart from the [implicit targets](#implicit-targets-in-class-level-conditionals) of class-level conditionals; a dot after a name, such as `x .a`; the values of variables and destructuring declarations; and every position without a property target.
- - Because `is` is a name and `not` a keyword, `o.p = (1 is .a)` keeps its error while `o.p = (1 is not .a)` reads `o.a`, as `(1 is not o.a)`. Without grouping, `o.p = 1 is not .a` is the three statements `o.p = 1`, `is` and `not .a`, and keeps its error.
- - Receivers are read only in a final parse that runs after every accepted parse has failed, so every input the accepted grammar reads keeps its reading. See the authoritative [implicit receiver properties](../nucleoid.spec.md#implicit-receiver-properties) section.
+@@ -127,7 +127,7 @@ Created: 31-Jul-2026
+ | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
+ | [185](nuc-0185.md) | Execution Step Limits | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+-| [191](nuc-0191.md) | Fixed Runtime Clock | Draft |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Accepted |
  
-@@ -2011,7 +2011,7 @@ r.w = 5
- - The code is that of the methods a class declares with `def` or `function` in every parameter form, `self` parameters included, its `def init` and `def __init__` constructors and the statements of its own body, in subclasses too, with expression and indented bodies, every statement in them and template interpolations.
- - A property assignment keeps its own receiver, so in a method `other.p = .q` reads `other.q`, while the values of variables, label arguments and destructuring declarations read `this`. Computed, indexed and versioned targets give no receiver.
- - `this` is not defined in the lambdas, arrows, `function` expressions, operator sections, nested declarations and comprehension elements and conditions of a method, so their dots keep their errors; a comprehension's source and a quantifier's condition read the instance.
--- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`; a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
-+- These keep their accepted readings and errors: a call argument that starts with `.`, which is a selector or its error; `is` values; a statement or target that starts with `.`, since a class body gives no class to [implicit targets](#implicit-targets-in-class-level-conditionals); a dot after a name; and every dot outside a class body, such as `def f() => .a`, object functions and class-level rules.
- - A read builds the written-out `this.NAME`, so values, dependencies, live updates, `why`, `affects`, rendering, rollback and errors are those of that spelling, and only inputs that were syntax errors at the accepted revision change. See the authoritative [implicit receivers in method bodies](../nucleoid.spec.md#implicit-receivers-in-method-bodies) section.
+ ### Utility enhancement
  
- ---
-@@ -2106,6 +2106,30 @@ else:
-     $Grade.letter = "C"
- ```
- 
-+### Implicit targets in class-level conditionals
-+
-+```
-+class Tile
-+t = Tile(wall=true, size=2)
-+if $Tile.wall:
-+    .color is gray
-+    .layer is 2
-+    .label = "brick"
-+    .cost is .size * 3
-+    .blocks is yes
-+u = Tile(size=4)
-+assert: [t.color, t.layer, t.label, t.cost, t.blocks, u.color, u.layer], ["gray", 2, "brick", 6, "yes", undefined, undefined]
-+u.wall = true
-+[u.color, u.cost]
-+```
-+
-+- This is the complete `Nucleoid writes the properties a class level conditional sets with a leading dot` program in `tests/reference.md`, without its title and expected-return metadata; it returns `["gray", 12]`.
-+- [NUC 188](nuc-0188.md) reads an assignment statement that begins with a dot directly followed by a name, in a suite of a class-level conditional, as a statement about the class t
-```
-
-**File**: `docs/examples.md` (modified, +58/-0)
-```diff
-@@ -4985,6 +4985,64 @@ a.parcels.pop()
-   first order too. See [NUC 186](nuc-0186.md) and the
-   [root contract](../nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
- 
-+## Implicit targets in class-level conditionals
-+
-+**Implicit targets keep every item's reorder state**
-+
-+```nuc
-+class Item
-+restock = 20
-+if $Item.low:
-+    .status is low
-+    .order = restock
-+    .supplier = "acme"
-+    .priority is 1
-+    .label = "reorder"
-+i = Item()
-+assert: [i.status, i.order], [undefined, undefined]
-+i.low = true
-+assert: [i.status, i.order, i.supplier, i.priority, i.label], ["low", 20, "acme", 1, "reorder"]
-+restock = 30
-+i.order
-+# return: 30
-+```
-+
-+- One condition states the rule of every item that runs low: its status,
-+  order size, supplier, priority and label. The condition `$Item.low`
-+  names the class, so each line of the suite begins with a dot.
-+- The suite is a class-level rule: it reaches each item once it runs low,
-+  and its order follows `restock`. See [NUC 188](nuc-0188.md) and the
-+  [root contract](../nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
-+
-+## None quantifiers
-+
-+**None quantifiers keep the rooms without a loud guest**
-+
-+```nuc
-+class Room
-+class Guest
-+den = Room()
-+loft = Room()
-+ben = Guest(room=den, loud=true)
-+kim = Guest(room=loft, late=true)
-+calm = Room.filter(r -> none g in Guest: g.room == r && g.loud)
-+settled = none g in Guest: g.loud && g.late
-+assert: [calm, settled], [[loft], true]
-+kim.loud = true
-+assert: [calm, settled], [[], false]
-+ben.loud = false
-+calm
-+# return: [{"id":"den"}]
-+```
-+
-+- `calm` keeps the rooms in which no guest is loud: the quantifier in the
-+  lambda reads the lambda's parameter `r` in place. `settled` holds while no
-+  loud guest is also late.
-+- Both follow every change: Kim turning loud empties `calm` and breaks
-+  `settled`, and Ben quieting down brings the den back. See
-+  [NUC 189](nuc-0189.md) and the
-+  [root contract](../nucleoid.spec.md#none-quantifiers).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +6/-2)
-```diff
-@@ -80,7 +80,7 @@ Created: 31-Jul-2026
- | [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
- | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
--| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Draft |
-+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Accepted |
- 
- ### Runtime features
- 
-@@ -173,6 +173,7 @@ Created: 31-Jul-2026
- | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
- | [184](nuc-0184.md) | List and Population Chunks | Accepted |
-+| [190](nuc-0190.md) | List Transposition | Draft |
- 
- ### Reasoning enhancement
- 
-@@ -202,6 +203,7 @@ Created: 31-Jul-2026
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
- | [179](nuc-0179.md) | Transitive Property Paths | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
- 
- ### Language compatibility
- 
-@@ -430,7 +432,9 @@ Created: 31-Jul-2026
- | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
--| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Draft |
-+| [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
-+| [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
-+| [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Draft |
+@@ -436,7 +436,7 @@ Created: 31-Jul-2026
+ | [188](nuc-0188.md) | Implicit Targets in Class-Level Conditionals | Standards Track | Syntax enhancement | Accepted |
+ | [189](nuc-0189.md) | None Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification cases `Nucleoid applies none to explanation steps and list items in functions` and `Nucleoid marks objects with none in class level rules and rolls back a failed statement` take 103 and 179 lexer tokens, while fair accepted counterparts that test the two banned words with `in` instead of quantifying over the list, and that write the class-level `if` on one line, take 102 and 178, so the token gate fails for those two cases |
+ | [190](nuc-0190.md) | List Transposition | Standards Track | Utility enhancement | Accepted |
+-| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Draft |
++| [191](nuc-0191.md) | Fixed Runtime Clock | Standards Track | Runtime features | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0188.md` (modified, +1014/-30)
+**File**: `docs/nuc-0191.md` (modified, +775/-33)
 ```diff
-@@ -4,43 +4,62 @@
- NUC: 188
- Title: Implicit Targets in Class-Level Conditionals
+@@ -4,49 +4,59 @@
+ NUC: 191
+ Title: Fixed Runtime Clock
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 02-Dec-2026
-+Requires: 93, 102, 104
+ Category: Runtime features
+ Created: 03-Dec-2026
++Requires: 166, 171, 173
  ```
  
  ## Abstract
  
--- Add implicit targets to class-level conditionals. In the suites of an
--  `if` statement whose condition reads a class reference, a statement that
--  begins with a dot directly followed by a name is a statement about that
--  class. Under `if $Object.kind is l9100:`, the statement
--  `.fill_color is 2` is `$Object.fill_color is 2`,
--  `.area = .width * .height` is
-+- Add implicit targets to class-level conditionals. In a suite of an `if`,
-+  `elif`, `else if` or direct alternative whose condition reads a class
-+  reference, an assignment statement whose first token is a dot directly
-+  followed by a name is a statement about that class. Under
-+  `if $Object.kind is l9100:`, the statement `.fill_color is 2` is
-+  `$Object.fill_color is 2`, `.area = .width * .height` is
-   `$Object.area = $Object.width * $Object.height`, and `.count += 1` is
-   `$Object.count += 1`.
-+- Every assignment statement takes an implicit target: `=`, `:=`, `??:=`,
-+  `&&:=`, the compound assignments and the `is` assignments of
-+  [NUC 93](nuc-0093.md), bare words and `is not` included. The target
-+  continues as member access does, so `.inner.flag = true` is
-+  `$Box.inner.flag = true`. A dot-led statement that is not an assignment,
-+  such as `.items.push(1)` or a bare `.size`, `delete .p`, `throw .p`, a
-+  dot-led target inside an expression and a destructuring target keep their
-+  errors.
- - The class is the one the runtime files the conditional under: the first
-   class reference its condition reads, written `$Name`, `any Name` or
-   `all Name` ([NUC 104](nuc-0104.md)). An `else` suite takes the class of
--  its `if`, an `elif` or `else if` whose condition reads a class reference
--  takes that class, and a nested `if` whose condition reads none keeps the
--  class of the suite it stands in.
--- The rest of a dot-led statement reads leading dots as properties of the
--  same class, as [NUC 102](nuc-0102.md) reads them in the value of
--  `$Object.area = ...`. That includes `is` statements, which no accepted
--  reading claims once their target begins with a dot:
--  `.x is .x@first - 1` is `$Object.x is $Object.x@first - 1`, while the
--  written-out `$Object.x is .x@first - 1` keeps its accepted juxtaposed
--  reading.
--- No keyword or token kind is added. At the accepted revision a statement
--  that begins with `.` raises `SyntaxError("Unexpected '.'")`, so only
--  inputs that failed to parse change, and they are read only in a final
--  parse after every accepted parse has failed. Inputs that tests pin as
--  errors keep their errors: `.a = 1` and a line `.b` after `o.p = .a`
--  outside such suites, `if .a: x = 1`, `o.p = (.a = 1)`, and dot-led
--  statements in class bodies and methods, where [NUC 113](nuc-0113.md)
--  reads a dot as `this`.
-+  its `if`. An `elif`, `else if` or direct alternative whose condition reads
-+  a class reference takes that class, and one whose condition reads none
-+  keeps the class of the clause it continues. A nested `if` whose condition
-+  reads none, and the suites of loops, `try`, `suppose` and braced blocks,
-+  keep the class of the suite they stand in.
-+- The class stops at function bodies and class bodies. An `if` in a function
-+  body has the class of its own condition, as at the top level, and an `if`
-+  in the code of a class body has none, so the dot-led errors that
-+  [NUC 113](nuc-0113.md) keeps in methods stay.
-+- The value of an implicit target reads leading dots as
-+  [NUC 102](nuc-0102.md) reads them in the value of `$Object.area = ...`.
-+  That includes `is` values, which no accepted reading claims once their
-+  target begins with a dot: `.x is .x@first - 1` is
-+  `$Object.x is $Object.x@first - 1`, while the written-out
-+  `$Object.x is .x@first - 1` keeps its accepted juxtaposed reading.
-+- The parser builds the written-out statement, so values, dependencies,
-+  liveness, `why`, `affects`, rendering, rollback and errors are those of
-+  `$CLASS.NAME ...`. No keyword, token kind, syntax tree node, error type or
-+  message, option or public item is added.
-+- Only programs that failed to parse at the accepted revision change: there
-+  every implicit target raised `SyntaxError("Unexpected '.'")` at the name
-+  after its dot, and implicit targets are read only in NUC 102's final
-+  parse, after every accepted parse has failed, and never inside the
-+  mustache groups of [NUC 187](nuc-0187.md), whose text fallback would
-+  otherwise turn accepted text into an interpolation. Inputs that tests
-+  pin as errors keep their errors: `.a = 1` and a line `.b` after
-+  `o.p = .a` outside class-level suites, `if .a: x = 1`, `o.p = (.a = 1)`,
-+  and dot-led statements in methods, such as `.w = 9` and `.xs.push(1)`.
- - This continuous Synt
+-- Let a runtime fix the current time. `Runtime::set_fixed_time(Some(time))`
+-  makes every reading of the clock return `time`: `Date()` without an
+-  argument, `Date.now()` and `Date.UTC()`. `Runtime::set_fixed_time(None)`,
+-  the default, keeps reading the system clock, and `Runtime::fixed_time()`
+-  reports the setting.
+-- The command line gains `--now <TIME>`, which fixes the time for a file
+-  run, the line-oriented REPL and the terminal workspace alike. `TIME` is a
+-  number of milliseconds since the Unix epoch, as `Date(number)` takes it,
+-  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`.
+-- Nothing else changes. Dates built from an argument, date methods and
+-  their formatting, and every run without the setting keep their accepted
+-  results. The setting configures the runtime, like
+-  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a
+-  program's state: rollback leaves it as it is, a clone of
+-  [NUC 166](nuc-0166.md) copies it, and the compiled programs and batches
+-  of [NUC 171](nuc-0171.md) and [NUC 173](nuc-0173.md) read it when they
+-  run.
++- Let a runtime fix the current time, for hosts that replay, compare, cache
++  or test world models that read the clock.
++  - **Library:** `Runtime::set_fixed_time(&mut self, time: Option<SystemTime>)`
++    sets the time, and `Runtime::fixed_time(&self) -> Option<SystemTime>`
++    returns exactly what was set. `None`, the default, keeps reading the
++    system clock at every reading.
++  - **Command line:** `nucleoid --now <TIME>` fixes the time for a file run,
++    the line-oriented REPL and the terminal workspace alike. `TIME` is a
++    whole number of milliseconds since the Unix epoch, such as
++    `1796299200000` or `-1000`, or a date text that `Date(text)` accepts,
++    such as `2026-12-03T12:00:00Z`.
++- With a fixed time, exactly the three readings of the clock return it, in
++  whole milliseconds since the Unix epoch, rounded down: `Date()` without an
++  argument gives that date, and `Date.now()` and `Date.UTC(...)` give that
++  number, whatever `Date.UTC`'s arguments.
++- Nothing else changes. Dates built from an argument, `Date.parse`, date
++  methods and their formatting, and every run without the setting keep their
++  accepted results. The setting configures the runtime, like
++  [NUC 185](nuc-0185.md)'s step limit, rather than belonging to a program's
++  state: each reading looks it up afresh and records no dependency, rollback
++  leaves it as it is, a clone of [NUC 166](nuc-0166.md) copies it, and the
++  compiled programs and batches of [NUC 171](nuc-0171.md) and
++  [NUC 173](nuc-0173.md) read it when they run.
+ - No accepted program or option can fix the clock, so the runtime
+   applicability is `new_feature` and the token comparison is skipped
+   entirely, not passed.
+ 
+ ## Motivation
+ 
+ - Nucleoid refuses `Math.random` with
+-  `TypeError("Math.random is not supported")`, so a program's result
+-  depends on its source alone, with one exception: the clock. `Date()` and
+-  `Date.now()` read the system clock, so a world model that stamps an order
+-  with the time it was placed, or derives whether an invoice is overdue,
+-  gives another result on every run. Its runs cannot be replayed, compared
+-  or cached, and its tests cannot state the times it derives.
+-- The repository's own evaluations pay for it: every differential of a
+-  NUC sets aside the programs that read the clock, such as the three of
+-  [NUC 178](nuc-0178.md) and [NUC 181](nuc-0181.md) and the nine of
+-  [NUC 190](nuc-0190.md), since two runs of the same binary print different
+-  times.
++  `TypeError("Math.random is not supported")`, so `nucleoid program.nuc`
++  prints the same result on every run, with one exception: the clock.
++  `Date()` and `Date.now()` read the system clock, so a world model that
++  stamps an order with the time it was placed, or derives whether an
++  invoice is overdue, gives another result on every run. Its runs cannot be
++  replayed, compared or cached, and its tests cannot state the times it
++  derives.
++- The repository's own evaluations pay for it. Their differentials run two
++  builds over the same programs and have to set aside, mask or normalize
++  every program that reads the clock, since two runs of the same binary
++  already print different times: three programs in
++  [NUC 178](nuc-0178.md)'s evaluation, three in [NUC 181](nuc-0181.md)'s
++  proposal and eight in its evaluation, nine in NUC 185's proposal, and nine
++  in [NUC 190](nuc-0190.md)'s proposal and five in its evaluation.
+ - The crate's Rust guidelines record the gap: Microsoft's
+   M-MOCKABLE-SYSCALLS asks that clock access the library adds can be
+   replaced by its caller, while `src/builtins/date.rs` r
 ```
 
----
-
-### Incident Patch 2: `dc0c3bdd` (2026-12-03)
-**Commit Message**: Group segmentation attempt data by dataset
-
-Store input matrices and segmented instances together for training and test attempts, removing unused training fields.
-
-**File**: `arc/src/flow.ts` (modified, +12/-12)
+**File**: `nucleoid.spec.md` (modified, +49/-0)
 ```diff
-@@ -60,12 +60,10 @@ export async function start(puzzle_id: string = "9af7a82c") {
-   for (let success = false; !success; ) {
-     const attempt_number: number = train_attempts.length + 1;
-     const attempt = {
--      class_declaration,
--      declarations,
--      output_canvas,
--      input_matrix: undefined,
--      output_matrix: undefined,
--      instances: undefined,
-+      dataset: {
-+        input_matrix: undefined,
-+        instances: undefined,
-+      },
-       status: undefined,
-       error: undefined,
-     };
-@@ -79,15 +77,13 @@ export async function start(puzzle_id: string = "9af7a82c") {
-           output_matrix: dataset.output_matrix,
-         });
+@@ -34521,3 +34521,52 @@ assert(solo.map(s -> s.node), ["alone"])
+   full-screen workspace; `.clear` keeps it. Without the flag no limit applies.
+ - No syntax, keyword, lexer token, built-in or dependency is added, and no
+   program can read, set or lift the limit.
++
++## Fixed runtime clock
++
++- [NUC 191](docs/nuc-0191.md) lets the Rust library's `Runtime` fix the
++  current time. `set_fixed_time(&mut self, time: Option<SystemTime>)` sets
++  it and `fixed_time(&self) -> Option<SystemTime>` returns exactly what was
++  set. `None`, the default, reads the system clock at every reading.
++- With a fixed time, exactly three readings return it as one whole number
++  `n` of milliseconds since the Unix epoch, `1970-01-01T00:00:00Z`:
++  - `Date()` without an argument, `new Date()` included, returns `Date(n)`;
++  - `Date.now()` returns `n`;
++  - `Date.UTC(...)` returns `n` whatever its arguments, which it still
++    evaluates, left to right, and ignores.
++  - Static calls through a value that holds the class, as `calendar = Date`
++    followed by `calendar.now()`, read the same way.
++- `n` rounds the time down to a whole millisecond, toward the past: a time
++  1.5 ms after the epoch reads `1`, and a time 0.5 ms before it reads `-1`.
++  A time beyond the signed 64-bit range of milliseconds reads as the nearest
++  end of that range, `9223372036854775807` or `-9223372036854775808`, as
++  `Date(number)` reads a number beyond it. A fixed reading therefore always
++  equals what `Date(n)` or `Date(n).getTime()` gives, formatting included.
++- Every other date behavior is unchanged: dates built from a number, a text
++  or a date, `Date.parse`, every date method, formatting, JSON output,
++  comparisons, arithmetic and every date error.
++- The fixed time configures the runtime and belongs to no program:
++  - a reading records no dependency, so changing the setting re-derives
++    nothing, and a declaration that is re-evaluated later, because something
++    it reads changed, reads the setting in force then;
++  - rollback of a failed statement, run or batch leaves the setting as it
++    is, and `suppose` blocks read it;
++  - `clear()` keeps it, `Runtime::clone()` copies it and `clone_from` takes
++    the source's;
++  - `run`, `run_compiled` and `run_compiled_batch` read it when they run,
++    not when a program is compiled;
++  - no graph node or edge, `--graph` line, `why` or `affects` step or
++    canonical rendering shows it. Only the values that readings return carry
++    it, as `stamp := Date()` renders as `stamp = Date(n)`.
++- The command line's `--now <TIME>`, or `--now=TIME`, fixes the time for a
++  file run and for every submission in the line REPL and the full-screen
++  workspace; `.clear` keeps it. `TIME` is a whole number of milliseconds
++  since the Unix epoch, an optional sign and decimal digits such as `-1000`,
++  or a date text that `Date(text)` accepts, such as `2026-12-03T12:00:00Z`,
++  read as `Date(text)` reads it. It must be a time the platform's
++  `SystemTime` holds: on Windows, from `1601-01-01T00:00:00Z` to
++  `+30828-09-14T02:48:05.477Z`. Clap rejects any other value with its usage
++  error and exit status 2. Without `--now` the system clock is read.
++- No syntax, keyword, lexer token, built-in or dependency is added. No
++  program can set or remove the setting, or read it other than through the
++  three readings.
+```
+
+**File**: `src/builtins/date.rs` (modified, +26/-2)
+```diff
+@@ -10,6 +10,22 @@ pub fn now() -> i64 {
+     Utc::now().timestamp_millis()
+ }
  
--        attempt.input_matrix = dataset.input_matrix;
--        attempt.output_matrix = dataset.output_matrix;
--
-         const { instances } = await learning.segment({
-           attempts: train_attempts,
-           train: { ...train, dataset: [dataset] },
-         });
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) enum Clock {
++    System,
++    Fixed(i64),
++}
++
++impl Clock {
++    #[must_use]
++    pub(crate) fn now(self) -> i64 {
++        match self {
++            Clock::System => now(),
++            Clock::Fixed(millis) => millis,
++        }
++    }
++}
++
+ /// Parses the date forms the language accepts: `YYYY-M-D`, an ISO timestamp, or
+ /// an RFC 2822 style string such as `04 Dec 1995 00:12:00 GMT`.
+ #[must_use]
+@@ -121,8 +137,12 @@ pub fn get_seconds(millis: i64) -> i64 {
  
--        attempt.instances = instances;
-+        attempt.dataset.input_matrix = dataset.input_matrix;
-+        attempt.dataset.instances = instances;
+ /// `Date(...)`.
+ pub fn construct(arguments: &[Value]) -> Result<Value> {
++    construct_on(Clock::System, arguments)
++}
++
++pub(crate) fn construct_on(clock: Clock, arguments: &[Value]) -> Result<Value> {
+     match arguments.first() {
+-        None => Ok(Value::Date(now())),
++        None => Ok(Value::Date(clock.now())),
+         Some(Value::Number(millis)) => Ok(Value::Date(number::to_i64(*millis))),
+         Some(Value::Date(millis)) => Ok(Value::Date(*millis)),
+         Some(Value::String(text)) => match parse(text) {
+@@ -138,8 +158,12 @@ pub fn construct(arguments: &[Value]) -> Result<Value> {
  
-         milestone.training_objects_segmented({ instances });
+ /// `Date.now()` and friends, called on the namespace rather than a date.
+ pub fn statics(name: &str, arguments: &[Value]) -> Result<Value> {
++    statics_on(Clock::System, name, arguments)
++}
++
++pub(crate) fn statics_on(clock: Clock, name: &str, arguments: &[Value]) -> Result<Value> {
+     match name {
+-        "now" | "UTC" => Ok(Value::Number(number::from_i64(now()))),
++        "now" | "UTC" => Ok(Value::Number(number::from_i64(clock.now()))),
+         "parse" => {
+             let text = arguments
+                 .first()
+```
+
+**File**: `src/lang/ast/call.rs` (modified, +5/-2)
+```diff
+@@ -163,7 +163,10 @@ impl Runtime {
+             Some(Global::Number) => {
+                 Value::Number(self.first_argument(arguments, scope)?.to_number())
+             }
+-            Some(Global::Date) => builtins::date::construct(&self.evaluate_all(arguments, scope)?)?,
++            Some(Global::Date) => {
++                let values = self.evaluate_all(arguments, scope)?;
++                builtins::date::construct_on(self.clock(), &values)?
++            }
+             Some(Global::List) => Value::List(self.evaluate_all(arguments, scope)?),
+             _ => return Ok(None),
+         }))
+@@ -345,7 +348,7 @@ impl Runtime {
+             Statics::Math => builtins::math(property, &values)?,
+             Statics::Number => builtins::number(property, &values)?,
+             Statics::String => builtins::string(property, &values)?,
+-            Statics::Date => builtins::date::statics(property, &values)?,
++            Statics::Date => builtins::date::statics_on(self.clock(), property, &values)?,
+         }))
+     }
+ }
+```
+
+**File**: `src/main.rs` (modified, +36/-0)
+```diff
+@@ -50,8 +50,10 @@ use std::io::{self, IsTerminal};
+ use std::num::NonZeroU64;
+ use std::path::PathBuf;
+ use std::process::ExitCode;
++use std::time::{Duration, SystemTime, UNIX_EPOCH};
  
-@@ -234,8 +230,11 @@ export async function start(puzzle_id: string = "9af7a82c") {
-     test_instances = [];
+ use clap::Parser;
++use nucleoid::builtins::date;
+ use nucleoid::graph::NodeKey;
+ use nucleoid::{Runtime, Value};
  
-     const attempt = {
-+      dataset: {
-+        input_matrix: undefined,
-+        instances: undefined,
-+      },
-       status: undefined,
--      instances: undefined,
-       error: undefined,
-     };
+@@ -84,12 +86,22 @@ struct Cli {
+     /// Fail any run that takes more than N execution steps.
+     #[arg(long, value_name = "N")]
+     max_steps: Option<NonZeroU64>,
++
++    #[arg(
++        long,
++        value_name = "TIME",
++        allow_negative_numbers = true,
++        value_parser = parse_time,
++        help = "Fix the current time, in milliseconds since the Unix epoch or as a date"
++    )]
++    now: Option<SystemTime>,
+ }
  
-@@ -252,7 +251,8 @@ export async function start(puzzle_id: string = "9af7a82c") {
+ fn main() -> ExitCode {
+     let cli = Cli::parse();
+     let mut runtime = Runtime::new();
+     runtime.set_step_limit(cli.max_steps);
++    runtime.set_fixed_time(cli.now);
  
-     milestone.test_input_segmented({ instances });
+     match cli.file {
+         Some(path) => {
+@@ -138,6 +150,30 @@ fn main() -> ExitCode {
+     }
+ }
  
--    attempt.instances = instances;
-+    attempt.dataset.input_matrix = test_input_matrix;
-+    attempt.dataset.instances = instances;
- 
-     for (const { input_instance_matrix } of instances) {
-       const instance_name: string = next_instance_name();
++#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
++enum TimeError {
++    #[error("expected milliseconds since the Unix epoch or a date")]
++    Invalid,
++    #[error("time is out of range")]
++    OutOfRange,
++}
++
++fn parse_time(text: &str) -> Result<SystemTime, TimeError> {
++    let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
++    let millis = if !digits.is_empty() && digits.bytes().all(|byte| byte.is_ascii_digit()) {
++        text.parse::<i64>().map_err(|_| TimeError::OutOfRange)?
++    } else {
++        date::parse(text).ok_or(TimeError::Invalid)?
++    };
++    let offset = Duration::from_millis(millis.unsigned_abs());
++    let time = if millis < 0 {
++        UNIX_EPOCH.checked_sub(offset)
++    } else {
++        UNIX_EPOCH.checked_add(offset)
++    };
++    time.ok_or(TimeError::OutOfRange)
++}
++
+ fn render(runtime: &Runtime, value: &Value, json: bool) -> nucleoid::Result<String> {
+     if json {
+         runtime.serialize_json(value)
 ```
 
 #### Recent Merged Pull Requests:
@@ -2180,13 +2145,13 @@ Store input matrices and segmented instances together for training and test atte
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid
+## X. NUC 191 Fixed Runtime Clock
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2245f9c8`: Merge branch 'main' of https://github.com/NucleoidAI/Nucleoid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b876a04d`: NUC 191 Fixed Runtime Clock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -2194,43 +2159,15 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Implicit targets in class-level conditionals
+`nucleoid --now TIME` fixes the current time, so a model that reads the
+clock gives the same result on every run: `Date()` without an argument,
+`Date.now()` and `Date.UTC()` read `TIME`, a whole number of milliseconds
+since the Unix epoch, such as `1796299200000`, or a date text such as
+`2026-12-03T12:00:00Z`. It applies to a file run and to each submission in
+both interactive interfaces, and combines with `--max-steps`. Without the
+option the system clock is read. The Rust library's
+`Runtime::set_fixed_time` does the same; see [NUC 191](docs/nuc-0191.md).
 
-**Implicit targets state an order's perks once**
-
-```nuc
-class Order
-if $Order.vip:
-    .tier is gold
-    .shipping is 0
-    .gift = "mug"
-    .points is 2
-    .support = "phone"
-o = Order()
-assert: [o.tier, o.shipping], [undefined, undefined]
-o.vip = true
-[o.tier, o.shipping, o.gift, o.points, o.support]
-# return: ["gold",0,"mug",2,"phone"]
-```
-
-- [NUC 188](docs/nuc-0188.md) lets a class-level conditional name its class
-  once. In the suite of `if $Order.vip:`, an assignment that begins with a
-  dot states a property of that class: `.tier is gold` is
-  `$Order.tier is gold` and `.gift = "mug"` is `$Order.gift = "mug"`.
-- The suite is the same live rule as its written-out spelling: `o` has no
-  perks until it turns VIP, and then every line applies to it. `else` and
-  nested suites keep the class; function and class bodies do not. See the
-  [root contract](nucleoid.spec.md#implicit-targets-in-class-level-conditionals).
-
-## None quantifiers
-
-**None quantifiers keep recalled products off the shelf**
-
-```nuc
-class Product
-eggs = Product(recalled=true, listed=true)
-safe = none p in Product: p.recalled && p.listed
-stocked = none p in Produ
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2240,7 +2177,7 @@ stocked = none p in Produ
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2245f9c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b876a04d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

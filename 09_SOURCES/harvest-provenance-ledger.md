@@ -15982,3 +15982,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-04T04:14:41.682Z |
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `c135b62a` | Multi-dimensional audit evidence | 2026-12-04T04:14:43.341Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `595cc34f` | Multi-dimensional audit evidence | 2026-12-04T04:14:50.950Z |
+| `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-04T04:24:25.057Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3b7de99e` | Multi-dimensional audit evidence | 2026-12-04T04:24:41.982Z |

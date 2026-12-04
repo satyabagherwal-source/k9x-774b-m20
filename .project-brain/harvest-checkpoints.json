@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T04:14:50.960Z",
+  "last_updated": "2026-12-04T04:24:41.991Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "92b00519b9a30c1fcb31de555d4cb267ca9d4f5f8df1621a44ae72c93c2282c8",
-      "verified_at": "2026-12-04T00:55:21.231Z",
+      "content_hash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
+      "verified_at": "2026-12-04T04:24:41.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T00:55:21.231Z"
+      "last_updated": "2026-12-04T04:24:41.990Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18081,14 +18081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "content_hash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
-      "verified_at": "2026-11-29T07:39:51.356Z",
+      "content_hash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
+      "verified_at": "2026-12-04T04:24:25.065Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:39:51.356Z"
+      "last_updated": "2026-12-04T04:24:25.065Z"
     },
     "davila7/claude-code-templates": {
       "repository": "davila7/claude-code-templates",

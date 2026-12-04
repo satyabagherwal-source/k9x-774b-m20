@@ -15949,3 +15949,5 @@
 | `CYCLE-20261204-ZE30` | `2026-12-04T04:14:41.676Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`b2d5163c...`) |
 | `CYCLE-20261204-ZFD3` | `2026-12-04T04:14:43.335Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12171` | Yes (`fd13e4dc...`) |
 | `CYCLE-20261204-ZL8H` | `2026-12-04T04:14:50.945Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12086` | Yes (`3e4e7977...`) |
+| `CYCLE-20261204-BW7W` | `2026-12-04T04:24:25.052Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`31872cc7...`) |
+| `CYCLE-20261204-C9A1` | `2026-12-04T04:24:41.977Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`604cf6d0...`) |

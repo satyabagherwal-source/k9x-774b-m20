@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T04:14:57.114Z",
+  "last_updated": "2026-12-04T04:24:48.426Z",
   "total_records": 3292,
   "domains": {
     "A": {
@@ -12683,8 +12683,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "96b76bd646170b9dda9372963cee392d17345e39955904068afde662a7e21077",
-      "created_at": "2026-12-04T00:18:05.776Z"
+      "content_hash": "e2a60f69af0400834615d21ccb93a46e3916cfa1ba8cdf2278a4f05341c19337",
+      "created_at": "2026-12-04T04:24:48.426Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17055,8 +17055,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "bef1dc00f5ff07e3d128edf0a1f92fee2d8aac981fb2f5b42c0ae67280b2ba71",
-      "created_at": "2026-12-03T19:07:52.064Z"
+      "content_hash": "8c4e05afe0cbf30b6e6f8aaa204aa6de2c67602ca3970f02e452534786567d31",
+      "created_at": "2026-12-04T04:24:42.514Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -17115,8 +17115,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d497d6a436df2a42361c351a23db973471ee0212b11253e6ec38d1f38139c52d",
-      "created_at": "2026-12-02T12:42:10.076Z"
+      "content_hash": "d959204ce37332ebb971fcf6e32d5f3f0cc952a6fd696de5f3fdb045e62868ab",
+      "created_at": "2026-12-04T04:24:47.290Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -22462,8 +22462,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4.md",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "content_hash": "c35733b56f282fcfcdb6bbd6eb1e476974fbcf23a681afe79b833cc97f96da11",
-      "created_at": "2026-11-29T07:39:51.674Z"
+      "content_hash": "2b025979f36af4e9be232fb612af1f58957ad5870a9e6ff7f63a3a34f679c49e",
+      "created_at": "2026-12-04T04:24:25.317Z"
     },
     "DOM-D-55AF5812": {
       "record_id": "DOM-D-55AF5812",
@@ -22513,8 +22513,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
-      "content_hash": "647458d164995856cb27490e9344ec86716ef47fe6ed7ffa2fa8d98692f4813c",
-      "created_at": "2026-11-29T07:40:03.104Z"
+      "content_hash": "f55a34869953239b9f24e4c274219a43366c389c0d83b2b52b7b9fa17709d037",
+      "created_at": "2026-12-04T04:24:45.994Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants",
