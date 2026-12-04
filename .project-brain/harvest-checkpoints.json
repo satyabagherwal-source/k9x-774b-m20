@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T15:46:04.215Z",
+  "last_updated": "2026-12-04T16:06:42.771Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
-      "verified_at": "2026-12-04T10:40:03.812Z",
+      "content_hash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
+      "verified_at": "2026-12-04T16:06:42.771Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T10:40:03.812Z"
+      "last_updated": "2026-12-04T16:06:42.771Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
-      "verified_at": "2026-12-03T17:24:12.713Z",
+      "content_hash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
+      "verified_at": "2026-12-04T16:06:34.290Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:24:12.713Z"
+      "last_updated": "2026-12-04T16:06:34.290Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -19251,14 +19251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-      "content_hash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
-      "verified_at": "2026-11-29T20:05:30.936Z",
+      "content_hash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
+      "verified_at": "2026-12-04T16:06:24.222Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:05:30.936Z"
+      "last_updated": "2026-12-04T16:06:24.222Z"
     },
     "internlm/Sage-S2.1-Flash": {
       "repository": "internlm/Sage-S2.1-Flash",

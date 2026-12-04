@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "bf9b0e2a",
+    "sourceVersion": "4aa81721",
     "license": "Apache-2.0",
-    "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
-    "lastHarvestedAt": "2026-12-04T10:40:03.798Z",
+    "contentHash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
+    "lastHarvestedAt": "2026-12-04T16:06:42.764Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "b23e2af7",
+    "sourceVersion": "983abf6e",
     "license": "Apache-2.0",
-    "contentHash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
-    "lastHarvestedAt": "2026-12-03T17:24:12.702Z",
+    "contentHash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
+    "lastHarvestedAt": "2026-12-04T16:06:34.282Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
-    "lastHarvestedAt": "2026-11-29T20:05:30.927Z",
+    "contentHash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
+    "lastHarvestedAt": "2026-12-04T16:06:24.214Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

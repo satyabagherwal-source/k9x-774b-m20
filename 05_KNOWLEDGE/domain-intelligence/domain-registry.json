@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T15:47:20.195Z",
-  "total_records": 3328,
+  "last_updated": "2026-12-04T16:06:49.009Z",
+  "total_records": 3330,
   "domains": {
     "A": {
       "total": 32,
@@ -2824,7 +2824,7 @@
       ]
     },
     "I": {
-      "total": 197,
+      "total": 199,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3022,7 +3022,9 @@
         "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",
         "DOM-I-E2E7E848",
-        "DOM-I-517CC451"
+        "DOM-I-517CC451",
+        "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
+        "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants"
       ]
     },
     "J": {
@@ -11096,8 +11098,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "679be85f143aa1305b9a1d51b3c9a8970f2f8911e87a4191d8bb033b58e4180b",
-      "created_at": "2026-12-03T17:24:13.467Z"
+      "content_hash": "c8959b57afd946215c49f285e321b2f60902b7afb14eb64e91bf202fa3bf6a0d",
+      "created_at": "2026-12-04T16:06:34.767Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -25063,8 +25065,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "8614d371423816b5625449a1256ad8b6ee1d822401d1060ce91cc327c4fd0421",
-      "created_at": "2026-12-03T17:24:21.193Z"
+      "content_hash": "4a893cf792f4ad8476a8c692911bafada5f6677da166db80ab43e8dc041d514c",
+      "created_at": "2026-12-04T16:06:47.611Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -28591,8 +28593,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-research-knowledge-intelligence-minimaxai-minim.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "content_hash": "5545648bda78e88529d92e163fd51a194171bd65ddf883673006353e70dab13a",
-      "created_at": "2026-11-29T20:05:31.173Z"
+      "content_hash": "347cb6b1cf2e492619e4c50991775291c17b887d8583d301396e470370e1ba38",
+      "created_at": "2026-12-04T16:06:24.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants",
@@ -28660,8 +28662,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-learnings-research-knowledge-intelligence-hf-mi.md",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
-      "content_hash": "149b0f0b4c6613be82b05775ddfd5fc1c1bec4046e88ab10f461653c77c3adce",
-      "created_at": "2026-11-29T20:05:42.602Z"
+      "content_hash": "563e13e78573c515eb910f53efe4702876fcd7cff0eea7b520ed6e41d2f7c55f",
+      "created_at": "2026-12-04T16:06:46.759Z"
     },
     "DOM-D-84284456": {
       "record_id": "DOM-D-84284456",
@@ -57479,6 +57481,24 @@
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "content_hash": "2c35484f3f174b0a42e670b979078a89490b71fa5bbf38957acfc9742695fca0",
       "created_at": "2026-12-04T15:47:15.674Z"
+    },
+    "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: NucleoidAI/Nucleoid Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nucleoidai-nucleoid-content-information-intelligence-nucleoidai-nucleoid-core-in.md",
+      "repository": "NucleoidAI/Nucleoid",
+      "content_hash": "80cae01f101b2e66861256ddfea24d5059166566af506013d3521e3a2c7a4fca",
+      "created_at": "2026-12-04T16:06:43.347Z"
+    },
+    "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nucleoidai-nucleoid-learnings-content-information-intelligence-nucleoidai-nucleo.md",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "content_hash": "492a676bbf9b0ab6d06387b4b897e4569199514cfa96dffc29458742febabdcf",
+      "created_at": "2026-12-04T16:06:49.009Z"
     }
   }
 }

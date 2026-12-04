@@ -16100,3 +16100,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-04T15:46:04.203Z |
 | `learn-dom-b-b648300f` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-04T15:46:40.460Z |
 | `learn-dom-k-0f22a908` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-04T15:47:14.309Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-04T16:06:24.214Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `983abf6e` | Multi-dimensional audit evidence | 2026-12-04T16:06:34.282Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4aa81721` | Multi-dimensional audit evidence | 2026-12-04T16:06:42.764Z |

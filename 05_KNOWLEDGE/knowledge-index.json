@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T15:47:20.493Z",
+  "last_updated": "2026-12-04T16:06:49.218Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30394,
+  "total_items": 30401,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212902,8 +212902,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "b23e2af7",
-      "content_hash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
+      "source_version": "983abf6e",
+      "content_hash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -212986,6 +212986,11 @@
           "number": 12054,
           "title": "update minio for CRC64NVME trailers",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12242,
+          "title": "evict deleted inode from openfiles cache",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212993,7 +212998,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:24:12.293Z",
+      "verified_at": "2026-12-04T16:06:34.025Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213021,10 +213026,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "b23e2af7",
-      "content_hash": "679be85f143aa1305b9a1d51b3c9a8970f2f8911e87a4191d8bb033b58e4180b",
+      "source_version": "983abf6e",
+      "content_hash": "c8959b57afd946215c49f285e321b2f60902b7afb14eb64e91bf202fa3bf6a0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:24:13.467Z"
+      "persisted_at": "2026-12-04T16:06:34.767Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213045,10 +213050,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "b23e2af7",
-      "content_hash": "cad9c74400836f8bab9ecd234d41b5f2df4ea31130fa9c6d7734fe27ea7d4df7",
+      "source_version": "983abf6e",
+      "content_hash": "1aec8b9107a6e9d31a530f20f5627c7a0c1de432e616f14a446a7006f1973752",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:24:13.819Z"
+      "persisted_at": "2026-12-04T16:06:34.979Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -233743,8 +233748,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "bf9b0e2a",
-      "content_hash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
+      "source_version": "4aa81721",
+      "content_hash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -234247,6 +234252,11 @@
           "number": 12205,
           "title": "Draft NUC 193 List Copy Method Aliases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12243,
+          "title": "Draft NUC 194 Command-Line Syntax Check",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234254,7 +234264,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T10:40:03.401Z",
+      "verified_at": "2026-12-04T16:06:42.448Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234308,10 +234318,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "bf9b0e2a",
-      "content_hash": "396c454f83a1e365894a813a5b1656936a8d6bdf6820c530e9a5847230096e58",
+      "source_version": "4aa81721",
+      "content_hash": "62e83914df485803e16b95018cf4f2ed423fce1c1eeeb620c7193b33799acee5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T10:40:04.935Z"
+      "persisted_at": "2026-12-04T16:06:43.562Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -235631,9 +235641,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7f8dd59fcc4e1b8627dbf978d262fdbda04a33954c74c647ce9ed639cf33021",
+      "content_hash": "133331e67f02df670d44ccaf4343663acb42f1a3ebff9c208ee136646fe9cd4e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T10:40:13.302Z"
+      "persisted_at": "2026-12-04T16:06:49.218Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -266138,9 +266148,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "8614d371423816b5625449a1256ad8b6ee1d822401d1060ce91cc327c4fd0421",
+      "content_hash": "4a893cf792f4ad8476a8c692911bafada5f6677da166db80ab43e8dc041d514c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T17:24:21.193Z"
+      "persisted_at": "2026-12-04T16:06:47.611Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -266162,9 +266172,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8942d6ac4652076a4b9975a75b5983b576650299dba7515d77f6bdf1ce771ab",
+      "content_hash": "4b7f0b39e89ec5fc9b2db06d309b97e0c19be64d1a3ebbeec53ca1b18cc33553",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:24:21.545Z"
+      "persisted_at": "2026-12-04T16:06:47.823Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -283975,7 +283985,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
+      "content_hash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "promoted_rules": [],
@@ -283984,7 +283994,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:05:30.647Z",
+      "verified_at": "2026-12-04T16:06:23.933Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284001,9 +284011,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "5545648bda78e88529d92e163fd51a194171bd65ddf883673006353e70dab13a",
+      "content_hash": "347cb6b1cf2e492619e4c50991775291c17b887d8583d301396e470370e1ba38",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:05:31.173Z"
+      "persisted_at": "2026-12-04T16:06:24.487Z"
     },
     "learn-huggingface-internlm-sage-s2-1-flash": {
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
@@ -284173,9 +284183,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
       "source_version": "HEAD",
-      "content_hash": "149b0f0b4c6613be82b05775ddfd5fc1c1bec4046e88ab10f461653c77c3adce",
+      "content_hash": "563e13e78573c515eb910f53efe4702876fcd7cff0eea7b520ed6e41d2f7c55f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:05:42.602Z"
+      "persisted_at": "2026-12-04T16:06:46.759Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar",
@@ -421137,6 +421147,94 @@
       "content_hash": "f41b7130967063bbfd53dad5d47701211c44218b86cb2977a681e52b111f3827",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T15:47:19.826Z"
+    },
+    "rule-12242": {
+      "learning_id": "rule-12242",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12242,
+      "title": "evict deleted inode from openfiles cache",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "983abf6e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T16:06:34.025Z"
+    },
+    "candidate_directive-evict-deleted-inode-from-openfiles-cache": {
+      "item_id": "candidate_directive-evict-deleted-inode-from-openfiles-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EVJM-evict-deleted-inode-from-openfiles-cache.md",
+      "title": "evict deleted inode from openfiles cache",
+      "repository": "juicedata/juicefs",
+      "source_version": "983abf6e",
+      "content_hash": "9078a3a9b6de14693d008a2f1440e39183defcf0d0c17ddbbf1a9fcebb0351a2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T16:06:34.547Z"
+    },
+    "rule-12243": {
+      "learning_id": "rule-12243",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12243,
+      "title": "Draft NUC 194 Command-Line Syntax Check",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4aa81721",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T16:06:42.448Z"
+    },
+    "candidate_directive-draft-nuc-194-command-line-syntax-check": {
+      "item_id": "candidate_directive-draft-nuc-194-command-line-syntax-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F6I5-draft-nuc-194-command-line-syntax-check.md",
+      "title": "Draft NUC 194 Command-Line Syntax Check",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7bb58742f520bd273ad58dcf525abf371b7d704a42cc420959f36379884efaa",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:06:48.756Z"
+    },
+    "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nucleoidai-nucleoid-content-information-intelligence-nucleoidai-nucleoid-core-in.md",
+      "title": "Content & Information Intelligence: NucleoidAI/Nucleoid Core Invariants",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "4aa81721",
+      "content_hash": "80cae01f101b2e66861256ddfea24d5059166566af506013d3521e3a2c7a4fca",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:06:43.347Z"
+    },
+    "candidate_directive-meta-evict-deleted-inode-from-openfiles-cache": {
+      "item_id": "candidate_directive-meta-evict-deleted-inode-from-openfiles-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F5FU-meta-evict-deleted-inode-from-openfiles-cache.md",
+      "title": "meta: evict deleted inode from openfiles cache",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c497156902e3a76374a914015b162f092c5e3f790e15921db73f0dacfe3a3fc",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-04T16:06:47.370Z"
+    },
+    "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-nucleoidai-nucleoid-learnings-content-information-intelligence-nucleoidai-nucleo.md",
+      "title": "Content & Information Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "492a676bbf9b0ab6d06387b4b897e4569199514cfa96dffc29458742febabdcf",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T16:06:49.009Z"
     }
   },
   "ai-builder-brain": {

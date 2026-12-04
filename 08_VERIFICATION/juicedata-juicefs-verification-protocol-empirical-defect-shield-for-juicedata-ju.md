@@ -4,22 +4,22 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "b23e2af7",
+  "source_version": "983abf6e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T17:24:13.067Z",
+  "timestamp": "2026-12-04T16:06:34.547Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `b23e2af7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T17:24:13.067Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `983abf6e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T16:06:34.547Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `juicedata/juicefs` (Commit: `b23e2af7`)
+- **Target Repository**: `juicedata/juicefs` (Commit: `983abf6e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:24:10.824Z  
+> **Harvest Timestamp**: 2026-12-04T16:06:33.054Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14803 stars
+- **Stars / Engagement**: 14804 stars
 
 ---
 
@@ -1170,11 +1170,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #7976** (2026-12-04): **gateway: validate multipart upload IDs**
+  *Symptoms*: ## Problem  The gateway uses the `uploadId` query parameter to build multipart storage paths and only checks the length of the ID.  ## Change  Require the same canonical UUID format that the gateway issues. Return `InvalidUploadID` before building the path if the ID is malformed.  ## Validation  - The regression test fails before the fix and passes after it. It covers malformed IDs and checks that a server-issued ID still works. - `go test ./pkg/gateway -count=1` passed. 
+
 - **Issue #7972** (2026-12-03): **deps: update minio for CRC64NVME trailers**
   *Symptoms*: ## Problem  AWS CLI 2.38.0 and 2.38.1 uploads using the CRT transfer client fail against JuiceFS Gateway with `XAmzContentSHA256Mismatch`.  Fixes #7723.  ## Change  Update the MinIO fork dependency to `493f62a6112e`, which includes CRC64NVME trailer support for `PutObject` and `UploadPart` from juicedata/minio#89.  ## Validation  - `go test -mod=readonly -tags kqueue ./pkg/gateway -count=1` passed. - Reproduced the error with AWS CLI 2.38.0 and 2.38.1 in CRT mode against a local Gateway using SQLite and file storage. With the new dependency, both versions uploaded empty, 3-byte, and 32 MiB files. The 32 MiB tests exercised multipart uploads, and all downloads matched the source files by SHA-256. 
-
-- **Issue #7971** (2026-12-03): **sdk/java: preserve cached groups when groups file is unchanged**
-  *Symptoms*: ## Problem  When `juicefs.groups` points to a file, the 1-minute `Refresh guid` background task skips re-reading the file when its modification time and length are unchanged and calls `jfs_update_uid_grouping(name, uidstr, nil)`. `jfs_update_uid_grouping` unconditionally replaced `userGroupCache[name]` with an empty map even when `grouping` was `nil`: - `jfs_getGroups` (used by Ranger permission checks and `isSuperUser()`) returned empty and fell back to local UGI groups after the first unchanged refresh tick. - Existing handles that gained `supergroup` via `juicefs.groups` lost `uid=0` on the next refresh tick, and handles opened afterward or refreshed on `OnReload` could no longer resolve their cached groups from `userGroupCache`.  ## Change  - Extract the Go logic from `jfs_update_uid_grouping` into `updateUidGrouping(name string, uidstr, grouping *string)` and return early when both `uidstr` and `grouping` are `nil`. - Only replace `userGroupCache[name]` when `grouping != nil`; otherwise reuse the existing cached groups when refreshing handles (e.g., when only `juicefs.users` changed).  ## Validation  - Added `TestUpdateUidGroupingPreservesGroupCache` in `sdk/java/libjfs/guid_test.go` covering initial mapping load, unchanged refresh (`nil, nil`), UID-only refresh (`non-nil, nil`) including new handle initialization, and explicit group map replacement (`nil, non-nil`). Verified it failed before the fix and passes with `-race` after (`go test -vet=off -race -count=1 ./sdk/j
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1191,239 +1191,112 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b23e2af7` (2026-12-03)
-**Commit Message**: deps: update minio for CRC64NVME trailers (#7972)
+### Incident Patch 1: `983abf6e` (2026-12-04)
+**Commit Message**: meta: evict deleted inode from openfiles cache (#7970)
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `pkg/meta/base.go` (modified, +1/-0)
 ```diff
-@@ -347,7 +347,7 @@ require (
- 	xorm.io/builder v0.3.13 // indirect
- )
+@@ -3115,6 +3115,7 @@ func (m *baseMeta) fileDeleted(opened, force bool, inode Ino, length uint64) {
+ }
  
--replace github.com/minio/minio v0.0.0-20210206053228-97fe57bba92c => github.com/juicedata/minio v0.0.0-20261116023327-7e740330b5f7
-+replace github.com/minio/minio v0.0.0-20210206053228-97fe57bba92c => github.com/juicedata/minio v0.0.0-20261203094958-493f62a6112e
- 
- replace github.com/hanwen/go-fuse/v2 v2.1.1-0.20210611132105-24a1dfe6b4f8 => github.com/juicedata/go-fuse/v2 v2.1.1-0.20260819084346-22b3157c2d7f
- 
+ func (m *baseMeta) tryDeleteFileData(inode Ino, length uint64, force bool) {
++	m.of.Delete(inode)
+ 	if force {
+ 		m.maxDeleting <- struct{}{}
+ 	} else {
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `pkg/meta/openfile.go` (modified, +8/-0)
 ```diff
-@@ -503,8 +503,8 @@ github.com/juicedata/golang-lru/v2 v2.0.8-0.20251126062551-1b321869f904 h1:oNtkL
- github.com/juicedata/golang-lru/v2 v2.0.8-0.20251126062551-1b321869f904/go.mod h1:qnbgnNzfydwuHjSCApF4bdul+tZ8T3y1MkZG/OFczLA=
- github.com/juicedata/huaweicloud-sdk-go-obs v3.22.12-0.20230228031208-386e87b5c091+incompatible h1:2/ttSmYoX+QMegpNyAJR0Y6aHcVk57F7RJit5xN2T/s=
- github.com/juicedata/huaweicloud-sdk-go-obs v3.22.12-0.20230228031208-386e87b5c091+incompatible/go.mod h1:Ukwa8ffRQLV6QRwpqGioPjn2Wnf7TBDA4DbennDOqHE=
--github.com/juicedata/minio v0.0.0-20261116023327-7e740330b5f7 h1:zzO3iHWk8N3z5B6yZJb7OSb+p4snF6BPMk2ymCLxiNw=
--github.com/juicedata/minio v0.0.0-20261116023327-7e740330b5f7/go.mod h1:1/4WHQKDOsWA1dd3ADrq9IE/jtFec9MHLy656kIXjNg=
-+github.com/juicedata/minio v0.0.0-20261203094958-493f62a6112e h1:fOI7ASV64qeKVCndt5FK9Y6ujvgzAyY/j56fmkjmSQk=
-+github.com/juicedata/minio v0.0.0-20261203094958-493f62a6112e/go.mod h1:1/4WHQKDOsWA1dd3ADrq9IE/jtFec9MHLy656kIXjNg=
- github.com/juicedata/mpb/v7 v7.0.4-0.20231024073412-2b8d31be510b h1:0/6suPNZnrOlRlBaU/Bnitu8HiKkkLSzQhHbwQ9AysM=
- github.com/juicedata/mpb/v7 v7.0.4-0.20231024073412-2b8d31be510b/go.mod h1:NXGsfPGx6G2JssqvEcULtDqUrxuuYs4llpv8W6ZUpzk=
- github.com/juicedata/xorm v1.4.2-0.20260909084754-f6c8d2b84ec2 h1:j1Ngfz6mtEA8YUhhN3ULLz9UNprl5HLv0SKxsN5cvEY=
+@@ -251,6 +251,14 @@ func (o *openfiles) InvalidateChunk(ino Ino, indx uint32) {
+ 	}
+ }
+ 
++func (o *openfiles) Delete(ino Ino) {
++	o.Lock()
++	defer o.Unlock()
++	if of, ok := o.files[ino]; ok && of.refs <= 0 {
++		delete(o.files, ino)
++	}
++}
++
+ func (o *openfiles) find(ino Ino) *openFile {
+ 	o.Lock()
+ 	defer o.Unlock()
 ```
 
 ---
 
-### Incident Patch 2: `561e66b9` (2026-12-03)
-**Commit Message**: sdk/java: preserve cached groups when groups file is unchanged (#7971)
+### Incident Patch 2: `acf56ca2` (2026-12-04)
+**Commit Message**: gateway: validate multipart upload IDs (#7976)
 
-**File**: `sdk/java/libjfs/guid_test.go` (modified, +113/-0)
+**File**: `pkg/gateway/gateway.go` (modified, +1/-1)
 ```diff
-@@ -18,8 +18,11 @@ package main
- 
- import (
- 	"math"
-+	"slices"
- 	"strconv"
- 	"testing"
-+
-+	"github.com/juicedata/juicefs/pkg/fs"
- )
- 
- func TestGuidMask(t *testing.T) {
-@@ -105,3 +108,113 @@ func TestGenGuidRespectsMask(t *testing.T) {
- 		t.Fatalf("int31 id = %#x, want %#x", int31, raw&0x7FFFFFFF)
- 	}
+@@ -1333,7 +1333,7 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
  }
-+
-+func TestUpdateUidGroupingPreservesGroupCache(t *testing.T) {
-+	name := t.Name()
-+	key := fsKey{name: name}
-+	m := newMapping(name)
-+	activefs[key] = []*wrapper{{FileSystem: &fs.FileSystem{}, volname: name, m: m}}
-+	t.Cleanup(func() {
-+		delete(activefs, key)
-+		delete(userGroupCache, name)
-+	})
-+
-+	newHandle := func(user, groups string) *wrapper {
-+		h := getOrCreate(name, user, groups, "hdfs", "supergroup", javaConf{}, nil)
-+		t.Cleanup(func() { delete(handlers, h) })
-+		return handlers[h]
-+	}
-+	ptr := func(s string) *string { return &s }
-+
-+	alice := newHandle("alice", "nogroup")
-+	activefs[key] = activefs[key][1:]
-+	ops := newHandle("ops", "nogroup")
-+
-+	// Initial load from users and groups files.
-+	updateUidGrouping(name, ptr("alice:2001\nops:2002\n"), ptr("g1:3001:alice,carol\nsupergroup:3002:ops\n"))
-+	if got := alice.ctx.Uid(); got != 2001 {
-+		t.Fatalf("initial alice uid = %d, want 2001", got)
-+	}
-+	if got := alice.ctx.Gids(); !slices.Equal(got, []uint32{3001}) {
-+		t.Fatalf("initial alice gids = %v, want [3001]", got)
-+	}
-+	if got := ops.ctx.Uid(); got != 0 {
-+		t.Fatalf("initial ops uid = %d, want 0", got)
-+	}
-+	if got := ops.ctx.Gids(); !slices.Equal(got, []uint32{0}) {
-+		t.Fatalf("initial ops gids = %v, want [0]", got)
-+	}
-+	if got := userGroupCache[name]["alice"]; !slices.Equal(got, []string{"g1"}) {
-+		t.Fatalf("initial cached groups for alice = %v, want [g1]", got)
-+	}
-+	if got := userGroupCache[name]["carol"]; !slices.Equal(got, []string{"g1"}) {
-+		t.Fatalf("initial cached groups for carol = %v, want [g1]", got)
-+	}
-+	if got := userGroupCache[name]["ops"]; !slices.Equal(got, []string{"supergroup"}) {
-+		t.Fatalf("initial cached groups for ops = %v, want [supergroup]", got)
-+	}
-+
-+	// Unchanged files tick passes nil for both uidstr and grouping.
-+	updateUidGrouping(name, nil, nil)
-+	if got := userGroupCache[name]["alice"]; !slices.Equal(got, []string{"g1"}) {
-+		t.Errorf("after unchanged refresh, cached groups for alice = %v, want [g1]", got)
-+	}
-+	if got := userGroupCache[name]["carol"]; !slices.Equal(got, []string{"g1"}) {
-+		t.Errorf("after unchanged refresh, cached groups for carol = %v, want [g1]", got)
-+	}
-+	if got := userGroupCache[name]["ops"]; !slices.Equal(got, []string{"supergroup"}) {
-+		t.Errorf("after unchanged refresh, cached groups for ops = %v, want [supergroup]", got)
-+	}
-+	if got := ops.ctx.Uid(); got != 0 {
-+		t.Errorf("after unchanged refresh, ops uid = %d, want 0", got)
-+	}
-+	if got := ops.ctx.Gids(); !slices.Equal(got, []uint32{0}) {
-+		t.Errorf("after unchanged refresh, ops gids = %v, want [0]", got)
-+	}
-+	if got := alice.ctx.Uid(); got != 2001 {
-+		t.Errorf("after unchanged refresh, alice uid = %d, want 2001", got)
-+	}
-+	if got := alice.ctx.Gids(); !slices.Equal(got, []uint32{3001}) {
-+		t.Errorf("after unchanged refresh, alice gids = %v, want [3001]", got)
-+	}
-+
-+	// Users file updated while groups file is unchanged.
-+	updateUidGrouping(name, ptr("alice:2011\nops:2012\ncarol:2013\n"), nil)
-+	if got := alice.ctx.Uid(); got != 2011 {
-+		t.Errorf("after uid-only refresh, alice uid = %d, want 2011", got)
-+	}
-+	if got := alice.ctx.Gids(); !slices.Equal(got, []uint32{3001}) {
-+		t.Errorf("after uid-only refresh, alice gids = %v, want [3001]", got)
-+	}
-+	if got := ops.ctx.Uid(); got != 0 {
-+		t.Errorf("after uid-only refresh, ops uid = %d, want 0", got)
-+	}
-+	if got := ops.ctx.Gids(); !slices.Equal(got, []uint32{0}) {
-+		t.Errorf("after uid-only refresh, ops gids = %v, want [0]", got)
-+	}
-+	carol := newHandle("carol", "nogroup")
-+	if got := carol.ctx.Uid(); got != 2013 {
-+		t.Errorf("new handle carol uid = %d, want 2013", got)
-+	}
-+	if got := carol.ctx.Gids(); !slices.Equal(got, []uint32{3001}) {
-+		t.Errorf("new handle carol gids = %v, want [3001]", got)
-+	}
-+
-+	// Groups file explicitly updated replaces the cached groups.
-+	updateUidGrouping(name, nil, ptr("g2:3003:alice\n"))
-+	if got := userGroupCache[name]["alice"]; !slices.Equal(got, []string{"g2"}) {
-+		t.Errorf("after group update, cached groups for alice = %v, want [g2]", got)
-+	}
-+	if got := userGroupCache[name]["ops"]; got != nil {
-+		t.Errorf("after group update, cached groups for ops = %v, want nil", got)
-+	}
-+	if got := userGroupCache[name]["carol"]; got != nil {
-+		t.Errorf("after group update, cached groups for carol = %v, want nil", got)
-+	}
-+	if got := alice.ctx.Gids(); !slices.Equal(got, []uint32{3003}) {
-+		t.Errorf("after group update, alice gids = %v, want [3003]", got)
-+	}
-+	if got := ops.ctx.Uid(); got != 2012 {
-+		t.Errorf("after group update, ops uid = %d, want 2012", got)
-+	}
-+}
+ 
+ func (n *jfsObjects) checkUploadIDExists(ctx context.Context, bucket, object, uploadID string) (err error) {
+-	if len(uploadID) < subDirPrefix {
++	if id, parseErr := uuid.Parse(uploadID); parseErr != nil || id.String() != uploadID {
+ 		return minio.InvalidUploadID{Bucket: bucket, Object: object, UploadID: uploadID}
+ 	}
+ 	if err = n.checkBucket(ctx, bucket); err != nil {
 ```
 
-**File**: `sdk/java/libjfs/main.go` (modified, +25/-6)
+**File**: `pkg/gateway/gateway_test.go` (modified, +36/-0)
 ```diff
-@@ -841,10 +841,25 @@ func F(p int64) *wrapper {
+@@ -1247,6 +1247,42 @@ func TestDeleteObjects(t *testing.T) {
+ 	})
+ }
  
- //export jfs_update_uid_grouping
- func jfs_update_uid_grouping(cname, uidstr *C.char, grouping *C.char) {
--	name := C.GoString(cname)
-+	var uids, groups *string
-+	if uidstr != nil {
-+		s := C.GoString(uidstr)
-+		uids = &s
++func TestMultipartUploadIDValidation(t *testing.T) {
++	g, _, bucket := newTestGateway(t, Config{})
++	ctx := context.Background()
++	const object = "object"
++	opts := minio.ObjectOptions{}
++
++	uploadID, err := g.NewMultipartUpload(ctx, bucket, object, opts)
++	if err != nil {
++		t.Fatalf("start upload: %v", err)
 +	}
-+	if grouping != nil {
-+		s := C.GoString(grouping)
-+		groups = &s
++	if _, err := g.GetMultipartInfo(ctx, bucket, object, uploadID, opts); err != nil {
++		t.Fatalf("look up server-issued upload ID: %v", err)
 +	}
-+	updateUidGrouping(C.GoString(cname), uids, groups)
++
++	for _, tc := range []struct {
++		name     string
++		uploadID string
++	}{
++		{"empty", ""},
++		{"short", "ab"},
++		{"non-UUID", "not-a-uuid"},
++		{"path separator", "abc/def"},
++		{"uppercase UUID", "01234567-89AB-4CDE-8FAB-0123456789AB"},
++		{"UUID without hyphens", "0123456789ab4cde8fab0123456789ab"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			// A missing bucket makes an upload ID that reaches bucket lookup return BucketNotFound.
++			_, err := g.GetMultipartInfo(ctx, "missing-bucket", object, tc.uploadID, opts)
++			var invalid minio.InvalidUploadID
++			if !errors.As(err, &invalid) {
++				t.Fatalf("upload ID %q: got %v, want InvalidUploadID", tc.uploadID, err)
++			}
++		})
++	}
 +}
 +
-+func updateUidGrouping(name string, uidstr, grouping *string) {
-+	if uidstr == nil && grouping == nil {
-+		return
-+	}
- 	var uids []pwent
- 	if uidstr != nil {
--		for _, line := range strings.Split(C.GoString(uidstr), "\n") {
-+		for _, line := range strings.Split(*uidstr, "\n") {
- 			fields := strings.Split(line, ":")
- 			if len(fields) < 2 {
- 				continue
-@@ -861,11 +876,11 @@ func jfs_update_uid_grouping(cname, uidstr *C.char, grouping *C.char) {
- 		logger.Debugf("Update uids mapping\n %s", buffer.String())
- 	}
- 
--	var userGroups = make(map[string][]string) // user -> groups
--
-+	var userGroups map[string][]string // user -> groups
- 	var gids []pwent
- 	if grouping != nil {
--		for _, line := range strings.Split(C.GoString(grouping), "\n") {
-+		userGroups = make(map[string][]string)
-+		for _, line := range strings.Split(*grouping, "\n") {
- 			fields := strings.Split(line, ":")
- 			if len(fields) < 2 {
- 				continue
-@@ -888,7 +903,11 @@ func jfs_update_uid_grouping(cname, uidstr *C.char, grouping *C.char) {
- 
- 	fslock.Lock()
- 	defer fslock.Unlock()
--	userGroupCache[name] = userGroups
-+	if grouping != nil {
-+		userGroupCache[name] = userGroups
-+	} else {
-+		userGroups = userGroupCache[name]
-+	}
- 	var ws []*wrapper
- 	for k, wrappers := range activefs {
- 		if k.name == name {
+ func TestMultipartListing(t *testing.T) {
+ 	jfsObj, _, bucket := newTestGateway(t, Config{})
+ 	ctx := context.Background()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7976** (2026-12-04): gateway: validate multipart upload IDs (@myangitzh)
 - **PR #7972** (2026-12-03): deps: update minio for CRC64NVME trailers (@myangitzh)
 - **PR #7971** (2026-12-03): sdk/java: preserve cached groups when groups file is unchanged (@jiefenghuang)
+- **PR #7970** (2026-12-04): meta: evict deleted inode from openfiles cache (@zxh326)
 - **PR #7969** (2026-12-03): object: resolve storage capabilities through wrappers with `As` (@zxh326)
 - **PR #7965** (2026-12-02): fuse: do not include host supplementary GIDs for squashed users (@jiefenghuang)
-- **PR #7964** (2026-12-02): meta: enforce owner check on chmod with POSIX ACL (@jiefenghuang)
-- **PR #7962** (2026-12-02): CI: remove SDK mutation testing workflow (@tangyoupeng)
 
 ---
 
@@ -1443,31 +1316,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update minio for CRC64NVME trailers
+## X. meta: evict deleted inode from openfiles cache
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/meta/base.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b23e2af7`: deps: update minio for CRC64NVME trailers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `983abf6e`: meta: evict deleted inode from openfiles cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/meta/base.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-replace github.com/minio/minio v0.0.0-20210206053228-97fe57bba92c => github.com/juicedata/minio v0.0.0-20261203094958-493f62a6112e
+	m.of.Delete(inode)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-replace github.com/minio/minio v0.0.0-20210206053228-97fe57bba92c => github.com/juicedata/minio v0.0.0-20261116023327-7e740330b5f7
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b23e2af7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `983abf6e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T15:46:08.562Z",
-    "lastVerified": "2026-12-04T15:46:08.562Z",
+    "lastChecked": "2026-12-04T16:06:46.283Z",
+    "lastVerified": "2026-12-04T16:06:46.283Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -300,22 +300,21 @@
     "lastVerified": "2026-12-04T00:18:01.507Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T14:50:54.331Z",
-    "lastVerified": "2026-12-04T14:50:54.331Z",
+    "lastChecked": "2026-12-04T16:06:41.475Z",
+    "lastVerified": "2026-12-04T16:06:41.475Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "259c71b460c311c24f28771aa7233f23bbb99f4eec531a94e8f65560911f4aa2",
+    "contentHash": "50a6dbfdc8a9effdbce97dd0706086001a369cd5cce6bce8a57ae6e7eec664a3",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "bf9b0e2a"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -537,8 +536,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T07:17:49.256Z",
-    "lastVerified": "2026-12-04T07:17:49.256Z",
+    "lastChecked": "2026-12-04T16:06:30.779Z",
+    "lastVerified": "2026-12-04T16:06:30.779Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -4843,9 +4842,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-03T15:46:52.299Z",
+    "lastChecked": "2026-12-04T16:06:33.272Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-03T15:46:52.299Z"
+    "lastVerified": "2026-12-04T16:06:33.272Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -6348,12 +6347,12 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T17:24:10.824Z",
-    "lastVerified": "2026-12-03T17:24:10.824Z",
+    "lastChecked": "2026-12-04T16:06:33.054Z",
+    "lastVerified": "2026-12-04T16:06:33.054Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "2cee2925d4be3a557aaa96fe01e1bf9a110c6eb2a9428dd2a15b8e2e8dec27f0",
+    "contentHash": "47a0eb6b0c8ec68057721cfa69d5d60c78fac12366eb37835d8a06f5b556ff9c",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -7313,9 +7312,9 @@
   "joreilly-peopleinspace": {
     "name": "PeopleInSpace",
     "officialUrl": "https://github.com/joreilly/PeopleInSpace",
-    "lastChecked": "2026-12-02T05:02:22.033Z",
+    "lastChecked": "2026-12-04T16:06:25.938Z",
     "revisionIdentifier": "2db46a03",
-    "lastVerified": "2026-12-02T05:02:22.033Z"
+    "lastVerified": "2026-12-04T16:06:25.938Z"
   },
   "volcengine-openviking": {
     "name": "volcengine/OpenViking",
@@ -7644,9 +7643,9 @@
   "railwayapp-nixpacks": {
     "name": "nixpacks",
     "officialUrl": "https://github.com/railwayapp/nixpacks",
-    "lastChecked": "2026-12-03T08:54:35.977Z",
+    "lastChecked": "2026-12-04T16:06:20.814Z",
     "revisionIdentifier": "144b4f9a",
-    "lastVerified": "2026-12-03T08:54:35.977Z"
+    "lastVerified": "2026-12-04T16:06:20.814Z"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -14348,6 +14347,23 @@
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
     "contentHash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-minimaxai-minimax-h3-image-pe": {
+    "name": "MiniMaxAI/MiniMax-H3-Image-PE",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T16:06:23.443Z",
+    "lastVerified": "2026-12-04T16:06:23.443Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+    "contentHash": "27d83b071b08c586ac90710975005c9ac9157c9ae92f7cd7f8f5b2c37fcf02f9",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
