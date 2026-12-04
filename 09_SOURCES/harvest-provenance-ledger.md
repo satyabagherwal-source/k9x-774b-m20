@@ -16024,3 +16024,5 @@ Every entry in this ledger must capture:
 | `learn-github-react-native-webrtc-react-native-webrtc` | `https://github.com/react-native-webrtc/react-native-webrtc` | `bc3d2942` | Multi-dimensional audit evidence | 2026-12-04T06:57:24.390Z |
 | `learn-dom-h-039105b2` | `project://react-native-webrtc-react-native-webrtc` | `bc3d2942` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md` | 2026-12-04T06:58:09.375Z |
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-04T07:08:02.737Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-04T07:17:42.512Z |
+| `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `b42b8ab7` | Multi-dimensional audit evidence | 2026-12-04T07:17:44.164Z |

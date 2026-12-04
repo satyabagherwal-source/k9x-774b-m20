@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "b65ce188",
+    "sourceVersion": "b42b8ab7",
     "license": "BSD-3-Clause",
-    "contentHash": "0dc8fc8d1e1fdacda0e9fb1b3e82c3ba91d1e4b04bc0b51c3d8fbf3b83aa18eb",
-    "lastHarvestedAt": "2026-12-03T04:05:51.508Z",
+    "contentHash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
+    "lastHarvestedAt": "2026-12-04T07:17:44.164Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {
@@ -12285,8 +12285,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
     "sourceVersion": "hf-comfy-org-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "5dc6b2134955c83b9dc836c01a9c0b61eae0c870e4ac90fd46fd74adaaa18d11",
-    "lastHarvestedAt": "2026-11-29T13:47:34.008Z",
+    "contentHash": "09209341e1ba0eff34e64749d735fa068cfa2c088852b345c3727f9e8cb4cccd",
+    "lastHarvestedAt": "2026-12-04T07:17:42.512Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3-image"
   },
   "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {

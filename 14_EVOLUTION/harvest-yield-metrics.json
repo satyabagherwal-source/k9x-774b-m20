@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:08:02.743Z",
-  "total_cycles_completed": 15155,
-  "total_learnings_persisted": 15155,
-  "total_rules_promoted": 13211,
+  "last_updated": "2026-12-04T07:17:44.170Z",
+  "total_cycles_completed": 15157,
+  "total_learnings_persisted": 15157,
+  "total_rules_promoted": 13212,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:07:36.588Z",
-      "repository": "Comfy-Org/Fibo-2.0",
-      "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:07:41.181Z",
-      "repository": "NervJS/taro",
-      "learningId": "learn-github-nervjs-taro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:07:44.583Z",
       "repository": "prometheus/prometheus",
@@ -1403,6 +1389,20 @@
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:17:42.518Z",
+      "repository": "Comfy-Org/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:17:44.170Z",
+      "repository": "u-root/u-root",
+      "learningId": "learn-github-u-root-u-root",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

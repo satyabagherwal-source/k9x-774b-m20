@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-D0JA",
-    "timestamp": "2026-12-02T22:05:42.262Z",
-    "repository": "JuulLabs/kable",
-    "learningId": "learn-github-juullabs-kable",
-    "contentHash": "d287a0b461767d4111cb0ee90500035daf87a1074626c2c4fcff96d42310a863",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-D181",
-    "timestamp": "2026-12-02T22:05:43.153Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "2b7ab3ae08311f9a9d511f5a0c97c1cd80b3658b4a6a112439e6fc6f8f1b9ffb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-D6LJ",
     "timestamp": "2026-12-02T22:05:50.119Z",
     "repository": "GreptimeTeam/greptimedb",
@@ -7492,6 +7462,36 @@
     "contentHash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-IQY4",
+    "timestamp": "2026-12-04T07:17:42.508Z",
+    "repository": "Comfy-Org/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+    "contentHash": "09209341e1ba0eff34e64749d735fa068cfa2c088852b345c3727f9e8cb4cccd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-IS7Z",
+    "timestamp": "2026-12-04T07:17:44.159Z",
+    "repository": "u-root/u-root",
+    "learningId": "learn-github-u-root-u-root",
+    "contentHash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

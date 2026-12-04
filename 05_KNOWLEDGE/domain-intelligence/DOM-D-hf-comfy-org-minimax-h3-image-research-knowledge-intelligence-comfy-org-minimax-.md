@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
   "source_version": "hf-comfy-org-minimax-h3-image",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T13:47:34.341Z",
+  "timestamp": "2026-12-04T07:17:42.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image) (Revision: `hf-comfy-o`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T13:47:34.341Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T07:17:42.760Z`  
 > **Learning ID**: `learn-huggingface-comfy-org-minimax-h3-image`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Comfy-Org/MiniMax-H3-Image](https://huggingface.co/Comfy-Org/MiniMax-H3-Image))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T13:47:33.088Z  
+> **Harvest Timestamp**: 2026-12-04T07:17:41.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 5238938 downloads | 816 likes
+- **Stars / Engagement**: 5940796 downloads | 534 likes
 
 ---
 

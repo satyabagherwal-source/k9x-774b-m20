@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source**: github ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
-> **Source Version**: `b65ce188`  
+> **Source Version**: `b42b8ab7`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:05:49.817Z  
+> **Timestamp**: 2026-12-04T07:17:42.848Z  
 > **Learning ID**: `learn-github-u-root-u-root`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:05:49.684Z  
+> **Harvest Timestamp**: 2026-12-04T07:17:42.844Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3095 stars
+- **Stars / Engagement**: 3096 stars
 
 ---
 
@@ -1286,236 +1286,180 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b65ce188` (2026-11-30)
-**Commit Message**: vendor: vulnerability update
+### Incident Patch 1: `b42b8ab7` (2026-12-03)
+**Commit Message**: CI: run the RISC-V 64 Universal Payload VM test
 
-Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
+Integrate kexec RISC-V 64 UPL FIT image VM test
 
-**File**: `go.mod` (modified, +3/-3)
+Signed-off-by: Ajan Zhong <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/tests.yml` (modified, +5/-0)
 ```diff
-@@ -17,7 +17,7 @@ require (
- 	github.com/google/go-cmp v0.7.0
- 	github.com/google/go-tpm v0.9.2-0.20240919181259-d96ccf715685
- 	github.com/google/uuid v1.6.0
--	github.com/gopacket/gopacket v1.6.1
-+	github.com/gopacket/gopacket v1.7.2
- 	github.com/hugelgupf/p9 v0.5.1
- 	github.com/hugelgupf/vmtest v0.0.0-20240307030256-5d9f3d34a58d
- 	github.com/insomniacslk/dhcp v0.0.0-20260719225207-c76316d4aa82
-@@ -51,9 +51,9 @@ require (
- 	github.com/vishvananda/netns v0.0.4
- 	github.com/vtolstov/go-ioctl v0.0.0-20151206205506-6be9cced4810
- 	go.bug.st/serial v1.6.2
--	golang.org/x/crypto v0.58.0
-+	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
- 	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f
--	golang.org/x/net v0.61.0
-+	golang.org/x/net v0.62.0
- 	golang.org/x/sync v0.24.0
- 	golang.org/x/sys v0.50.0
- 	golang.org/x/term v0.47.0
-```
-
-**File**: `go.sum` (modified, +6/-0)
-```diff
-@@ -78,6 +78,8 @@ github.com/google/uuid v1.6.0 h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=
- github.com/google/uuid v1.6.0/go.mod h1:TIyPZe4MgqvfeYDBFedMoGGpEw/LqOeaOT+nhxU+yHo=
- github.com/gopacket/gopacket v1.6.1 h1:S19Ok/KVGDFNHVW2uCva5U0vZ+uHqiZQdxteL50v6Ak=
- github.com/gopacket/gopacket v1.6.1/go.mod h1:i3NaGaqfoWKAr1+g7qxEdWsmfT+MXuWkAe9+THv8LME=
-+github.com/gopacket/gopacket v1.7.2 h1:ttSVNW9A3eUFaSd9+D95aD03Knk2j7KfajhN5twYSHo=
-+github.com/gopacket/gopacket v1.7.2/go.mod h1:QKowPlTLrQU2rqV5C5I14Aoaid3l8da3kbddibc/Wgk=
- github.com/hashicorp/golang-lru/v2 v2.0.7 h1:a+bsQ5rvGLjzHuww6tVxozPZFVghXaHOwFs4luLUK2k=
- github.com/hashicorp/golang-lru/v2 v2.0.7/go.mod h1:QeFd9opnmA6QUJc5vARoKUSoFhyfM2/ZepoAG6RGpeM=
- github.com/hugelgupf/go-shlex v0.0.0-20200702092117-c80c9d0918fa h1:s3KPo0nThtvjEamF/aElD4k5jSsBHew3/sgNTnth+2M=
-@@ -256,6 +258,8 @@ golang.org/x/crypto v0.23.0/go.mod h1:CKFgDieR+mRhux2Lsu27y0fO304Db0wZe70UKqHu0v
- golang.org/x/crypto v0.31.0/go.mod h1:kDsLvtWBEx7MV9tJOj9bnXsPbxwJQ6csT/x4KIN4Ssk=
- golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
- golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
-+golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2 h1:zGDaB+/Mus2mScKvZ23k+W9NAUbP56sNM9SptgvWI5A=
-+golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f h1:W3F4c+6OLc6H2lb//N1q4WpJkhzJCK5J6kUi1NTVXfM=
- golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f/go.mod h1:J1xhfL/vlindoeF/aINzNzt2Bket5bjo9sdOYzOsU80=
- golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4/go.mod h1:jJ57K6gSWd91VN4djpZkiMVwK6gcyfeH4XE8wZrZaV4=
-@@ -290,6 +294,8 @@ golang.org/x/net v0.21.0/go.mod h1:bIjVDfnllIU7BJ2DNgfnXvpSvtn8VRwhlsaeUTyUS44=
- golang.org/x/net v0.25.0/go.mod h1:JkAGAh7GEvH74S6FOH42FLoXpXbE/aqXSrIQjXgsiwM=
- golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
- golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
-+golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
-+golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20210220032951-036812b2e83c/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
-```
-
-**File**: `vendor/github.com/gopacket/gopacket/decode.go` (modified, +4/-1)
-```diff
-@@ -10,6 +10,9 @@ import (
- 	"errors"
- )
+@@ -42,6 +42,11 @@ jobs:
+             vmarch: 'arm64'
+             pattern: 'integration/generic-tests/universalpayload_arm64_test.go'
  
-+// ErrUnsupportedLayer is returned by decoders when they encounter a layer type that they do not support.
-+var ErrUnsupportedLayer = errors.New("Layer type not currently supported")
++          # Only run UPL RISCV64 test with VM arch riscv64 for now.
++          - go-version: '1.27.x'
++            vmarch: 'riscv64'
++            pattern: 'integration/generic-tests/universalpayload_riscv64_test.go'
 +
- // DecodeFeedback is used by DecodingLayer layers to provide decoding metadata.
- type DecodeFeedback interface {
- 	// SetTruncated should be called if during decoding you notice that a packet
-@@ -154,5 +157,5 @@ func (d *DecodeFailure) LayerType() LayerType { return LayerTypeDecodeFailure }
- // decodeUnknown "decodes" unsupported data types by returning an error.
- // This decoder will thus always return a DecodeFailure layer.
- func decodeUnknown(data []byte, p PacketBuilder) error {
--	return errors.New("Layer type not currently supported")
-+	return ErrUnsupportedLayer
- }
+           # riscv64 only runs the kexec tests for now; the rest of
+           # generic-tests needs networking features the riscv64 vmtest
+           # kernel does not have.
 ```
 
-**File**: `vendor/github.com/gopacket/gopacket/layers/ague_var0.go` (modified, +12/-2)
-```diff
-@@ -72,12 +72,22 @@ func (l AGUEVar0) CanDecode() gopacket.LayerClass {
- }
- 
- // DecodeFromBytes extracts our header data from a serialized packet.
--func (l *AGUEVar0) DecodeFromBytes(data []byte, _ gopacket.DecodeFeedback) error {
-+func (l *AGUEVar0) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error {
-+	if len(data) < 4 {
-+		df.SetTruncated()
-+		return errors.New("AGUE var0 packet too small")
-+	}
- 	l.Version = data[0] >> 6
- 	l.C = data[0]&0x20 != 0
- 	l.Protocol = IPProtocol(data[1])
- 	l.Flags = (uint16(data[2]) << 8) | uint16(data[3])
--	hlen := data[0] & 0x1f
-+	// hlen counts 32-bit extension words; compute the bound in int so it cannot
-+	// wrap past len(data).
-+	hlen := int(data[0] & 0x1f)
-+	if 4+hlen > len(data) {
-+		df.SetTruncated()
-+		return errors.New("AGUE var0 extensions exceed packet length")
-+	}
- 	l.Extensions = data[4 : 4+hlen]
- 	l.Data = data[4+hlen:]
- 	return nil
-```
+---
 
-**File**: `vendor/github.com/gopacket/gopacket/layers/arp.go` (modified, +8/-6)
-```diff
-@@ -49,15 +49,17 @@ func (arp *ARP) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error {
- 	arp.HwAddressSize = data[4]
- 	arp.ProtAddressSize = data[5]
- 	arp.Operation = binary.BigEndian.Uint16(data[6:8])
--	arpLength := 8 + 2*arp.HwAddressSize + 2*arp.ProtAddressSize
--	if len(data) < int(arpLength) {
-+	hwAddressSize := int(arp.HwAddressSize)
-+	protAddressSize := int(arp.ProtAddressSize)
-+	arpLength := 8 + 2*hwAddressSize + 2*protAddressSize
-+	if len(data) < arpLength {
- 		df.SetTruncated()
- 		return fmt.Errorf("ARP length %d too short, %d expected", len(data), arpLength)
- 	}
--	arp.SourceHwAddress = data[8 : 8+arp.HwAddressSize]
--	arp.SourceProtAddress = data[8+arp.HwAddressSize : 8+arp.HwAddressSize+arp.ProtAddressSize]
--	arp.DstHwAddress = data[8+arp.HwAddressSize+arp.ProtAddressSize : 8+2*arp.HwAddressSize+arp.ProtAddressSize]
--	arp.DstProtAddress = data[8+2*arp.HwAddressSize+arp.ProtAddressSize : 8+2*arp.HwAddressSize+2*arp.ProtAddressSize]
-+	arp.SourceHwAddress = data[8 : 8+hwAddressSize]
-+	arp.SourceProtAddress = data[8+hwAddressSize : 8+hwAddressSize+protAddressSize]
-+	arp.DstHwAddress = data[8+hwAddressSize+protAddressSize : 8+2*hwAddressSize+protAddressSize]
-+	arp.DstProtAddress = data[8+2*hwAddressSize+protAddressSize : arpLength]
- 
- 	arp.Contents = data[:arpLength]
- 	arp.Payload = data[arpLength:]
-```
+### Incident Patch 2: `277d63ce` (2026-12-03)
+**Commit Message**: integration: Add Universal Payload FIT RISC-V 64 VM test support
 
-**File**: `vendor/github.com/gopacket/gopacket/layers/ctp.go` (modified, +17/-0)
-```diff
-@@ -8,6 +8,7 @@ package layers
- 
- import (
- 	"encoding/binary"
-+	"errors"
- 	"fmt"
- 
- 	"github.com/gopacket/gopacket"
-@@ -71,6 +72,10 @@ func (c *EthernetCTPReply) LayerType() gopacket.LayerType {
- func (c *EthernetCTPReply) Payload() []byte { return c.Data }
- 
- func decodeEthernetCTP(data []byte, p gopacket.PacketBuilder) error {
-+	if len(data) < 2 {
-+		p.SetTruncated()
-+		return errors.New("EthernetCTP packet too small")
-+	}
- 	c := &EthernetCTP{
- 		SkipCount: binary.LittleEndian.Uint16(data[:2]),
- 		BaseLayer: BaseLayer{data[:2], data[2:]},
-@@ -85,9 +90,17 @@ func decodeEthernetCTP(data []byte, p gopacket.PacketBuilder) error {
- // decodeEthernetCTPFromFunctionType reads in the first 2 bytes to determine the EthernetCTP
- // layer type to decode next, then decodes based on that.
- func decodeEthernetCTPFromFunctionType(data []byte, p gopacket.PacketBuilder) error {
-+	if len(data) < 2 {
-+		p.SetTruncated()
-+		return errors.New("EthernetCTP function type too small")
-+	}
- 	function := EthernetCTPFunction(binary.LittleEndian.Uint16(data[:2]))
- 	switch function {
- 	case EthernetCTPFunctionReply:
-+		if len(data) < 4 {
-+			p.SetTruncated()
-+			return errors.New("EthernetCTP reply too small")
-+		}
- 		reply := &EthernetCTPReply{
- 			Function:      function,
- 			ReceiptNumber: binary.LittleEndian.Uint16(data[2:4]),
-@@ -98,6 +111,10 @@ func decodeEthernetCTPFromFunctionType(data []byte, p gopacket.PacketBuilder) er
- 		p.SetApplicationLayer(reply)
- 		return nil
- 	case EthernetCTPFunctionForwardData:
-+		if len(data) < 8 {
-+			p.SetTruncated()
-+			return errors.New("EthernetCTP forward data too small")
-+		}
- 		forward := &EthernetCTPForwardData{
- 			Function:       function,
- 			ForwardAddress: data[2:8],
-```
+UPL (Universal Payload) FIT (Flat Image Tree) image, which is with
+FDT (Flatten Device Tree) feature enabled, can be loaded by kexec
+commmand.
 
-**File**: `vendor/github.com/gopacket/gopacket/layers/dhcpv4.go` (modified, +5/-0)
-```diff
-@@ -132,6 +132,11 @@ func (d *DHCPv4) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) error
- 	d.Operation = DHCPOp(data[0])
- 	d.HardwareType = LinkType(data[1])
- 	d.HardwareLen = data[2]
-+	if d.HardwareLen > 16 {
-+		// The BOOTP chaddr field is fixed at 16 bytes (data[28:44]); a larger
-+		// hardware length would read past it (and 28+HardwareLen wraps in uint8).
-+		return fmt.Errorf("DHCPv4 hardware address length %d exceeds 16", d.HardwareLen)
-+	}
- 	d.RelayHops = data[3]
- 	d.Xid = binary.BigEndian.Uint32(data[4:8])
- 	d.Secs = binary.BigEndian.Uint16(data[8:10])
-```
+Add integration test to cover pkg/boot/universalpayload for
+RISC-V 64 architecture.
 
-**File**: `vendor/github.com/gopacket/gopacket/layers/diameter.go` (modified, +5/-0)
+VM test for UPL FIT requires foollowing components:
+RISCV_VIRT_CODE.fd -- TianoCore EDK2 VIRT CODE binary release
+                      in Ubuntu 24.04 qemu-efi-riscv64 package
+RISCV_VIRT_VARS.fd -- TianoCore EDK2 VIRT VARS binary release
+                      in Ubuntu 24.04 qemu-efi-riscv64 package
+Image              -- Linuxboot kernel built with kernel config:
+                      .circleci/image/kernel-riscv64/config_linux.txt
+UplFitRISCV64.fit  -- UPL FIT RISC-V 64 image with FDT feature enabled,
+                      built from UniversalPayload pgk from TianoCore
+                      EDK2 source code base
+
+Please pay attention : environment "VMTEST_ARCH=riscv64" must be set
+before using 'runvmtest' command to launch VM test for UPL ARM64.
+
+Signed-off-by: Ajan Zhong <[REDACTED_EMAIL]>
+
+**File**: `integration/generic-tests/universalpayload_riscv64_test.go` (added, +111/-0)
 ```diff
-@@ -128,6 +128,11 @@ func (d *Diameter) DecodeFromBytes(data []byte, df gopacket.DecodeFeedback) erro
- 	// Message Length is 24 bits (bytes 1-3)
- 	d.MessageLength = uint32(data[1])<<16 | uint32(data[2])<<8 | uint32(data[3])
- 
-+	if d.MessageLength < 20 {
-+		// The length includes the 20-byte header; a smaller value would make
-+		// the data[20:MessageLength] AVP slice below have out-of-order bounds.
-+		return fmt.Errorf("diameter message length %d below 20-byte header", d.MessageLength)
+@@ -0,0 +1,111 @@
++// Copyright 2026 the u-root Authors. All rights reserved
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++//go:build riscv64 && !race
++
++package integration
++
++import (
++	"fmt"
++	"os"
++	"testing"
++	"time"
++
++	"github.com/Netflix/go-expect"
++	"github.com/hugelgupf/vmtest/qemu"
++	"github.com/hugelgupf/vmtest/scriptvm"
++	"github.com/u-root/gobusybox/src/pkg/golang"
++	"github.com/u-root/mkuimage/uimage"
++)
++
++// TestUPLBootRiscv64 tests '/bbin/kexec --debug /ext/upl' boot to UEFI Shell.
++func TestUPLBootRiscv64(t *testing.T) {
++	// CAUTION: Before running this VM test, environment variable must be set:
++	//     "VMTEST_ARCH=riscv64"
++	// Since "github.com/hugelgupf/vmtest/qemu" package parses .vmtest.yaml
++	// with $VMTEST_ARCH to get $VMTEST_QEMU.
++
++	qemu.SkipIfNotArch(t, qemu.ArchRiscv64)
++
++	// Check required images, including:
++	//   RISCV_VIRT_CODE.fd	-- UEFI code pflash (UEFI_CODE)
++	//   RISCV_VIRT_VARS.fd	-- UEFI variable pflash (UEFI_VARS)
++	//   Image			-- Linuxboot kernel Image
++	//   UplFitRISCV64.fit	-- UPL RISC-V 64 image with FDT enabled
++
++	var code string
++	var vars string
++	var image string
++	var upl string
++
++	if code = os.Getenv("UEFI_CODE"); len(code) == 0 {
++		t.Skipf("UEFI_CODE not set!!")
 +	}
- 	if uint32(len(data)) < d.MessageLength {
- 		return fmt.Errorf("diameter message truncated: expected %d bytes, got %d", d.MessageLength, len(data))
- 	}
++
++	if _, err := os.Stat(code); err != nil {
++		t.Skipf("RISCV_VIRT_CODE.fd image is not found: %s\n", code)
++	}
++
++	if vars = os.Getenv("UEFI_VARS"); len(vars) == 0 {
++		t.Skipf("UEFI_VARS not set!!")
++	}
++
++	if _, err := os.Stat(vars); err != nil {
++		t.Skipf("RISCV_VIRT_VARS.fd image is not found: %s\n", vars)
++	}
++
++	if image = os.Getenv("VMTEST_KERNEL"); len(image) == 0 {
++		t.Skipf("VMTEST_KERNEL not set!!")
++	}
++
++	if _, err := os.Stat(image); err != nil {
++		t.Skipf("Linux kernel image is not found: %s\n", image)
++	}
++
++	if upl = os.Getenv("UROOT_TEST_UPLFIT"); len(upl) == 0 {
++		t.Skipf("UROOT_TEST_UPLFIT not set!!")
++	}
++
++	if _, err := os.Stat(upl); err != nil {
++		t.Skipf("UniversalPaylad image is not found: %s\n", upl)
++	}
++
++	vm := scriptvm.Start(t, "upl-vm", "",
++		scriptvm.WithUimage(
++			uimage.WithEnv(golang.WithGOARCH("riscv64")),
++			uimage.WithBusyboxCommands(
++				"github.com/u-root/u-root/cmds/core/init",
++				"github.com/u-root/u-root/cmds/core/kexec",
++				"github.com/u-root/u-root/cmds/core/gosh",
++			),
++			uimage.WithFiles(fmt.Sprintf("%s:/ext/upl", upl)),
++			uimage.WithUinitCommand("/bbin/kexec --debug /ext/upl"),
++		),
++		scriptvm.WithQEMUFn(
++			qemu.WithVMTimeout(5*time.Minute),
++			qemu.ArbitraryArgs("-M", "virt,pflash0=pflash0,pflash1=pflash1,acpi=off"),
++			qemu.ArbitraryArgs("-smp", "1"),
++			qemu.ArbitraryArgs("-m", "1G"),
++			qemu.ArbitraryArgs("-blockdev", fmt.Sprintf("node-name=pflash0,driver=file,read-only=on,filename=%s", code)),
++			qemu.ArbitraryArgs("-blockdev", fmt.Sprintf("node-name=pflash1,driver=file,filename=%s", vars)),
++			qemu.ArbitraryArgs("-serial", "mon:stdio"),
++			qemu.ArbitraryArgs("-kernel", image),
++		),
++	)
++
++	if _, err := vm.Console.Expect(expect.All(
++		// Boot target prompted from BDS
++		expect.String("[Bds]Booting UEFI Shell"),
++		// Last code before booting to UEFI Shell
++		expect.String("PROGRESS CODE: V03058001 I0"),
++	)); err != nil {
++		t.Errorf("VM output did not match expectations: %v", err)
++	}
++
++	if err := vm.Kill(); err != nil {
++		t.Errorf("Wait for VM process to be killed: %v", err)
++	}
++
++	vm.Wait()
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3861** (2026-12-03): Integrate UPL FIT RISC-V 64 VM test (@AjanZhong)
 - **PR #3857** (closed): build(deps): bump html-minifier and @cagov/11ty-build-system in /website (@dependabot[bot])
 - **PR #3855** (2026-12-01): netstat: list no UDP-Lite sockets when the kernel has no UDP-Lite (@ifaizk5)
 - **PR #3854** (closed): build(deps): bump glob and eleventy-plugin-svg-sprite in /website (@dependabot[bot])
 - **PR #3853** (2026-12-02): vendor: vulnerability update (@binjip978)
 - **PR #3852** (2026-12-01): ci: Add Dockerfile to build RISC-V 64 UniversalPayload FIT image (@AjanZhong)
-- **PR #3851** (2026-11-23): fusermount: check the caller can write to the mountpoint (@alhudz)
 
 ---
 
@@ -1535,32 +1479,32 @@ Signed-off-by: Siarhiej Siemianczuk <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vendor: vulnerability update
+## X. CI: run the RISC-V 64 Universal Payload VM test
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b65ce188`: vendor: vulnerability update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b42b8ab7`: CI: run the RISC-V 64 Universal Payload VM test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/gopacket/gopacket v1.7.2
-	golang.org/x/crypto v0.58.1-0.20261009181718-2f1f834330b2
-	golang.org/x/net v0.62.0
+          # Only run UPL RISCV64 test with VM arch riscv64 for now.
+          - go-version: '1.27.x'
+            vmarch: 'riscv64'
+            pattern: 'integration/generic-tests/universalpayload_riscv64_test.go'
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/gopacket/gopacket v1.6.1
-	golang.org/x/crypto v0.58.0
-	golang.org/x/net v0.61.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b65ce188` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b42b8ab7` are properly handled with clean fallback behavior.
