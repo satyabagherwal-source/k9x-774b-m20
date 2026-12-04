@@ -16121,3 +16121,6 @@ Every entry in this ledger must capture:
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `c7015d4c` | Multi-dimensional audit evidence | 2026-12-04T17:11:36.330Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `fdc841b6` | Multi-dimensional audit evidence | 2026-12-04T17:11:38.172Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `ba12fade` | Multi-dimensional audit evidence | 2026-12-04T17:11:43.640Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-04T17:23:06.729Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `45dbae62` | Multi-dimensional audit evidence | 2026-12-04T17:23:15.147Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `d868e6c1` | Multi-dimensional audit evidence | 2026-12-04T17:23:17.607Z |

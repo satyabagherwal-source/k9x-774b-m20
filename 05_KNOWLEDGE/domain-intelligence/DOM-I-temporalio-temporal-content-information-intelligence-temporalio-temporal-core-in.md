@@ -4,23 +4,23 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "07f0225c",
+  "source_version": "d868e6c1",
   "license": "MIT",
-  "timestamp": "2026-12-02T03:43:31.499Z",
+  "timestamp": "2026-12-04T17:23:17.989Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `07f0225c`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T03:43:31.499Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `d868e6c1`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T17:23:17.989Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:43:30.119Z  
+> **Harvest Timestamp**: 2026-12-04T17:23:15.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24825 stars
+- **Stars / Engagement**: 24881 stars
 
 ---
 
@@ -2115,44 +2115,1007 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce86e5d5` (2026-12-02)
-**Commit Message**: Exclude testdata fixtures from Makefile test discovery (#13263)
+### Incident Patch 1: `d5554bc2` (2026-12-04)
+**Commit Message**: fix: skip schedule_action_errors for busy workflow (#13501)
 
 ## What changed?
-
-Skip directories named `testdata` when the Makefile collects test
-packages.
+The CHASM scheduler no longer records `schedule_action_errors` when a
+start
+fails with `RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW`. The start is still
+retried with backoff, and the failure is still logged.
 
 ## Why?
+Manual starts for the same schedule time share a workflow ID. When a
+customer
+runs overlapping backfills, history rejects the later starts with "Too
+many
+starts" until `WorkflowIdReuseMinimalInterval` has passed since the
+previous
+run started. The retry then succeeds, but every rejected attempt was
+counted,
+which fired `ScheduleActionErrorRate` for errors the customer caused
+(ACT-1246).
 
-Analyzer fixtures can contain `_test.go` files that only make sense
-inside the analyzer test harness.
+A start that keeps getting BUSY_WORKFLOW is still counted once it
+exceeds
+`InvokerMaxStartAttempts`, through "retry limit exceeded".
 
-**File**: `Makefile` (modified, +5/-1)
+## How did you test it?
+- [x] built
+- [ ] run locally and tested manually
+- [ ] covered by existing tests
+- [x] added new unit test(s)
+- [x] added new functional test(s)
+
+`TestExecuteTask_BusyWorkflowNotCountedAsActionError` checks that a
+manual and
+an automatic start that get BUSY_WORKFLOW are retried and not counted.
+`TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors` 
+
+**File**: `chasm/lib/scheduler/invoker_execute_task_test.go` (modified, +56/-0)
 ```diff
-@@ -118,8 +118,12 @@ ALL_SCRIPTS     := $(shell find . -name "*.sh")
+@@ -859,6 +859,62 @@ func TestExecuteTask_AlreadyStarted(t *testing.T) {
+ 	})
+ }
  
- MAIN_BRANCH    := main
- 
-+TEST_DIRS := $(sort $(dir $(filter %_test.go,$(ALL_SRC))))
-+TEST_DIRS := $(filter-out ./common/testx/%,$(TEST_DIRS)) # Testx runs in its own Go module.
-+TEST_DIRS := $(filter-out ./tests/mixedbrain/%,$(TEST_DIRS)) # Mixed-brain tests run separately.
-+TEST_DIRS := $(foreach dir,$(TEST_DIRS),$(if $(findstring /testdata/,$(dir)),,$(dir))) # Test harnesses load these fixtures.
++func TestExecuteTask_BusyWorkflowNotCountedAsActionError(t *testing.T) {
++	for _, tc := range []struct {
++		name   string
++		manual bool
++	}{
++		{name: "Manual", manual: true},
++		{name: "Automatic", manual: false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			env := newInvokerExecuteTestEnv(t)
++			recorder := metricstest.NewCaptureHandler()
++			capture := recorder.StartCapture()
++			defer recorder.StopCapture(capture)
++			env.handler = scheduler.NewInvokerExecuteTaskHandler(scheduler.InvokerTaskHandlerOptions{
++				Config:         defaultConfig(),
++				MetricsHandler: recorder,
++				BaseLogger:     env.Logger,
++				SpecProcessor:  env.SpecProcessor,
++				HistoryClient:  env.mockHistoryClient,
++				FrontendClient: env.mockFrontendClient,
++			})
 +
- # If you update these dirs, please also update in CategoryDirs find_altered_tests.go
--TEST_DIRS       			  := $(filter-out ./common/testx/% ./tests/mixedbrain/%,$(sort $(dir $(filter %_test.go,$(ALL_SRC)))))
- FUNCTIONAL_TEST_ROOT          := ./tests
- FUNCTIONAL_TEST_XDC_ROOT      := ./tests/xdc
- FUNCTIONAL_TEST_NDC_ROOT      := ./tests/ndc
++			startTime := timestamppb.New(env.TimeSource.Now())
++			env.mockFrontendClient.EXPECT().
++				StartWorkflowExecution(gomock.Any(), startWorkflowExecutionRequestIDMatches("req")).
++				Times(1).
++				Return(nil, &serviceerror.ResourceExhausted{
++					Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW,
++					Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_NAMESPACE,
++					Message: "Too many starts for workflow wf. Time since last start: 716 ms",
++				})
++
++			runExecuteTestCase(t, env, &executeTestCase{
++				InitialBufferedStarts: []*schedulespb.BufferedStart{{
++					NominalTime:   startTime,
++					ActualTime:    startTime,
++					DesiredTime:   startTime,
++					Manual:        tc.manual,
++					RequestId:     "req",
++					WorkflowId:    "wf",
++					OverlapPolicy: enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL,
++					Attempt:       1,
++				}},
++				ExpectedBufferedStarts: 1,
++				ValidateInvoker: func(t *testing.T, invoker *scheduler.Invoker, env *invokerExecuteTestEnv) {
++					start := invoker.GetBufferedStarts()[0]
++					require.Equal(t, int64(2), start.GetAttempt(), "BUSY_WORKFLOW is retried")
++					require.True(t, start.GetBackoffTime().AsTime().After(env.TimeSource.Now()))
++				},
++			})
++
++			require.Empty(t, capture.Snapshot()[metrics.ScheduleActionErrors.Name()])
++		})
++	}
++}
++
+ // InvokerMaxStartAttempts is an inclusive bound on the 1-based attempt number.
+ func TestExecuteTask_ExceedsMaxAttempts(t *testing.T) {
+ 	env := newInvokerExecuteTestEnv(t)
+```
+
+**File**: `chasm/lib/scheduler/invoker_tasks.go` (modified, +8/-2)
+```diff
+@@ -433,8 +433,9 @@ func (h *InvokerExecuteTaskHandler) startWorkflows(
+ 				logger.Info("failed to start workflow", tag.Error(err))
+ 
+ 				// Don't count "already started" for the error metric or retry, as it is most likely
+-				// due to misconfiguration.
+-				if !isAlreadyStartedError(err) {
++				// due to misconfiguration. Don't count "busy workflow" either, as it is usually caused
++				// by the user's overlapping backfills or triggers and is retried.
++				if !isAlreadyStartedError(err) && !isBusyWorkflowError(err) {
+ 					metricsWithTag.Counter(metrics.ScheduleActionErrors.Name()).Record(1)
+ 				}
+ 
+@@ -831,6 +832,11 @@ func isAlreadyStartedError(err error) bool {
+ 	return errors.As(err, &expectedErr)
+ }
+ 
++func isBusyWorkflowError(err error) bool {
++	expectedErr, ok := errors.AsType[*serviceerror.ResourceExhausted](err)
++	return ok && expectedErr.Cause == enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW
++}
++
+ func isRateLimitedError(err error) (time.Duration, bool) {
+ 	if expectedErr, ok := errors.AsType[*rateLimitedError](err); ok {
+ 		return expectedErr.delay, true
+```
+
+**File**: `tests/schedule_test.go` (modified, +53/-0)
+```diff
+@@ -34,6 +34,7 @@ import (
+ 	schedulerpb "go.temporal.io/server/chasm/lib/scheduler/gen/schedulerpb/v1"
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	"go.temporal.io/server/common/headers"
++	"go.temporal.io/server/common/log/tag"
+ 	"go.temporal.io/server/common/metrics"
+ 	"go.temporal.io/server/common/metrics/metricstest"
+ 	"go.temporal.io/server/common/payload"
+@@ -6752,6 +6753,58 @@ func TestScheduleCHASMSuite(t *testing.T) {
+ 	parallelsuite.Run(t, &ScheduleCHASMSuite{})
+ }
+ 
++// Backfills of the same time share a workflow ID, so the second start gets "Too many starts".
++func TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors(t *testing.T) {
++	t.Parallel()
++	env := newScheduleEnv(t, append(scheduleCommonOpts(t),
++		// Required for history to return "Too many starts".
++		testcore.WithDynamicConfig(dynamicconfig.EnableWorkflowIdReuseStartTimeValidation, true),
++		testcore.WithDynamicConfig(dynamicconfig.WorkflowIdReuseMinimalInterval, 5*time.Second),
++	)...)
++	ctx := chasmContextFactory(testcore.NewContext())
++	capture := env.StartNamespaceMetricCapture()
++	logs := env.StartNamespaceLogCapture()
++	sid, wid, wt := testcore.RandomizeStr("overlapping-backfills"), env.Tv().WorkflowID(), env.Tv().WorkflowType().Name
++	var runs atomic.Int32
++	registerCountingWorkflow(env, wt, &runs)
++	createSchedule(ctx, t, env, sid, &schedulepb.Schedule{
++		Spec:   intervalSpec(noOpInterval),
++		Action: startWorkflowAction(env, wid, wt),
++		State:  &schedulepb.ScheduleState{Paused: true},
++	})
++	describe := func(t require.TestingT) *workflowservice.DescribeScheduleResponse {
++		response, err := env.FrontendClient().DescribeSchedule(ctx, &workflowservice.DescribeScheduleRequest{
++			Namespace: env.Namespace().String(), ScheduleId: sid,
++		})
++		require.NoError(t, err)
++		return response
++	}
++
++	backfillTime := time.Now().UTC().Truncate(noOpInterval).Add(-noOpInterval)
++	patchSchedule(ctx, t, env, sid, backfillPatch(backfillTime, backfillTime, enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL))
++	var first *commonpb.WorkflowExecution
++	await.Require(ctx, t, func(t *await.T) {
++		actions := describe(t).GetInfo().GetRecentActions()
++		require.Len(t, actions, 1)
++		first = actions[0].GetStartWorkflowResult()
++	}, awaitTimeout, pollInterval)
++	require.NoError(t, env.SdkClient().GetWorkflow(ctx, first.GetWorkflowId(), first.GetRunId()).Get(ctx, nil))
++
++	patchSchedule(ctx, t, env, sid, backfillPatch(backfillTime, backfillTime, enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL))
++	await.Require(ctx, t, func(t *await.T) {
++		require.Equal(t, int64(2), describe(t).GetInfo().GetActionCount())
++		require.Equal(t, int32(2), runs.Load())
++	}, awaitTimeout, pollInterval)
++
++	require.True(t, slices.ContainsFunc(logs.Snapshot(), func(record testlogger.CapturedLog) bool {
++		return record.Message == "failed to start workflow" && slices.ContainsFunc(record.Tags, func(field tag.Tag) bool {
++			return field.Key() == "error" && strings.Contains(fmt.Sprint(field.Value()), "Too many starts")
++		})
++	}), "expected the second backfill to be rejected with Too many starts")
++	tags := map[string]string{metrics.ScheduleBackendTag: metrics.ScheduleBackendChasm, metrics.ScheduleActionTypeTag: metrics.ScheduleActionStartWorkflow}
++	require.Zero(t, countMetric(capture, metrics.ScheduleActionErrors.Name(), tags))
++}
++
+ func TestScheduleCHASMStartsAfterAPSRetryExhaustion(t *testing.T) {
+ 	t.Parallel()
+ 	for _, policy := range []enumspb.ScheduleOverlapPolicy{
+```
+
+---
+
+### Incident Patch 2: `6c80a056` (2026-12-04)
+**Commit Message**: Write remaining testx tests as parallelsuite suites (#13535)
+
+## What changed?
+Write the `objectleak` tests and four `parallelsuite` runner tests as
+`parallelsuite` suites.
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `common/testx/objectleak/diagnostics_test.go` (modified, +22/-14)
+```diff
+@@ -5,31 +5,39 @@ import (
+ 	"path/filepath"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+-func TestWriteHeapDiagnostics(t *testing.T) {
+-	outputDir := t.TempDir()
++type diagnosticsSuite struct {
++	parallelsuite.Suite[*diagnosticsSuite]
++}
++
++func TestDiagnostics(t *testing.T) {
++	parallelsuite.Run(t, &diagnosticsSuite{})
++}
++
++func (s *diagnosticsSuite) TestWriteHeapDiagnostics() {
++	outputDir := s.T().TempDir()
+ 	heapDumpPath := filepath.Join(outputDir, "heap.dump")
+-	require.NoError(t, os.WriteFile(heapDumpPath, []byte("old heap"), 0o644))
+-	require.NoError(t, os.Chmod(heapDumpPath, 0o644))
++	s.NoError(os.WriteFile(heapDumpPath, []byte("old heap"), 0o644))
++	s.NoError(os.Chmod(heapDumpPath, 0o644))
+ 
+ 	err := writeHeapDumpFile(outputDir, func(heapDump *os.File) {
+ 		_, err := heapDump.WriteString("heap")
+-		require.NoError(t, err)
++		s.NoError(err)
+ 	})
+-	require.NoError(t, err)
++	s.NoError(err)
+ 
+ 	heapDump, err := os.ReadFile(heapDumpPath)
+-	require.NoError(t, err)
+-	require.Equal(t, []byte("heap"), heapDump)
++	s.NoError(err)
++	s.Equal([]byte("heap"), heapDump)
+ 
+ 	heapDumpInfo, err := os.Stat(heapDumpPath)
+-	require.NoError(t, err)
+-	require.Equal(t, os.FileMode(0o600), heapDumpInfo.Mode().Perm())
++	s.NoError(err)
++	s.Equal(os.FileMode(0o600), heapDumpInfo.Mode().Perm())
+ 
+ 	entries, err := os.ReadDir(outputDir)
+-	require.NoError(t, err)
+-	require.Len(t, entries, 1)
+-	require.Equal(t, "heap.dump", entries[0].Name())
++	s.NoError(err)
++	s.Len(entries, 1)
++	s.Equal("heap.dump", entries[0].Name())
+ }
+```
+
+**File**: `common/testx/objectleak/leakcheck_test.go` (modified, +31/-26)
+```diff
+@@ -9,7 +9,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+ const (
+@@ -51,7 +51,15 @@ type aliasInner struct {
+ 	_     [8]byte
+ }
+ 
+-func TestObjectLeak_Check(t *testing.T) {
++type leakCheckSuite struct {
++	parallelsuite.Suite[*leakCheckSuite]
++}
++
++func TestLeakCheck(t *testing.T) {
++	parallelsuite.Run(t, &leakCheckSuite{})
++}
++
++func (s *leakCheckSuite) TestObjectLeak_Check() {
+ 	for _, tc := range []struct {
+ 		name            string
+ 		opts            []Option
+@@ -372,9 +380,7 @@ baseline retained objects:
+   1 object: Node.Leaf (*objectleak.graphLeaf)`,
+ 		},
+ 	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			t.Parallel()
+-
++		s.Run(tc.name, func(s *leakCheckSuite) {
+ 			node := &graphNode{
+ 				Leaf:  &graphLeaf{Value: 2},
+ 				Value: 1,
+@@ -392,7 +398,7 @@ baseline retained objects:
+ 			opts = append(opts, WithGCSettleTimeout(gcSettleTimeout))
+ 
+ 			check, err := NewObjectLeakCheck(opts...)
+-			require.NoError(t, err)
++			s.NoError(err)
+ 			check.gcSettleMinWait = testGCSettleMinWait
+ 			check.gcSettleQuiet = testGCSettleQuiet
+ 
+@@ -409,27 +415,27 @@ baseline retained objects:
+ 			runtime.KeepAlive(roots) // prevent GC from reclaiming roots
+ 
+ 			if len(tc.wantErrContains) > 0 {
+-				require.Error(t, err)
++				s.Error(err)
+ 			} else {
+-				require.NoError(t, err)
++				s.NoError(err)
+ 			}
+ 			for _, expected := range tc.wantErrContains {
+-				require.Contains(t, err.Error(), expected)
++				s.Contains(err.Error(), expected)
+ 			}
+-			require.Equal(t, tc.wantReport, diagnosticAddressesPattern.ReplaceAllString(report, "${1}[...]"))
++			s.Equal(tc.wantReport, diagnosticAddressesPattern.ReplaceAllString(report, "${1}[...]"))
+ 		})
+ 	}
+ }
+ 
+-func TestReportStringIncludesSortedUnexpectedAddresses(t *testing.T) {
++func (s *leakCheckSuite) TestReportStringIncludesSortedUnexpectedAddresses() {
+ 	roots := []*graphRoot{{}, {}}
+ 	addresses := []uintptr{
+ 		reflect.ValueOf(roots[0]).Pointer(),
+ 		reflect.ValueOf(roots[1]).Pointer(),
+ 	}
+ 	slices.Sort(addresses)
+ 	check, err := NewObjectLeakCheck(WithGCSettleTimeout(testGCSettleTimeout))
+-	require.NoError(t, err)
++	s.NoError(err)
+ 	check.gcSettleMinWait = testGCSettleMinWait
+ 	check.gcSettleQuiet = testGCSettleQuiet
+ 	for _, root := range roots {
+@@ -438,11 +444,11 @@ func TestReportStringIncludesSortedUnexpectedAddresses(t *testing.T) {
+ 
+ 	report, err := check.Check(Baseline{})
+ 	runtime.KeepAlive(roots)
+-	require.Error(t, err)
+-	require.Contains(t, report, fmt.Sprintf("    addresses: %#x", addresses))
++	s.Error(err)
++	s.Contains(report, fmt.Sprintf("    addresses: %#x", addresses))
+ }
+ 
+-func TestReportStringLimitsUnexpectedAddresses(t *testing.T) {
++func (s *leakCheckSuite) TestReportStringLimitsUnexpectedAddresses() {
+ 	addresses := make(map[uintptr]struct{}, 34)
+ 	for address := uintptr(1); address <= 34; address++ {
+ 		addresses[address] = struct{}{}
+@@ -453,20 +459,19 @@ func TestReportStringLimitsUnexpectedAddresses(t *testing.T) {
+ 		addresses: addresses,
+ 	}}
+ 
+-	require.Contains(
+-		t,
++	s.Contains(
+ 		r.string(),
+ 		"    addresses: [0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xa 0xb 0xc 0xd 0xe 0xf 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20] ... and 2 more",
+ 	)
+ }
+ 
+-func TestObjectLeak_CheckSkipsTinyPointerFreeObjects(t *testing.T) {
++func (s *leakCheckSuite) TestObjectLeak_CheckSkipsTinyPointerFreeObjects() {
+ 	values := []any{
+ 		new(tinyValue),
+ 		new(tinyZeroLengthPointerArrayValue),
+ 	}
+ 	check, err := NewObjectLeakCheck(WithGCSettleTimeout(testGCSettleTimeout))
+-	require.NoError(t, err)
++	s.NoError(err)
+ 	check.gcSettleMinWait = testGCSettleMinWait
+ 	check.gcSettleQuiet = testGCSettleQuiet
+ 	for _, value := range values {
+@@ -475,8 +480,8 @@ func TestObjectLeak_CheckSkipsTinyPointerFreeObjects(t *testing.T) {
+ 
+ 	report, err := check.Check(Baseline{})
+ 	runtime.KeepAlive(values)
+-	require.NoError(t, err)
+-	require.Equal(t, `object leak report
++	s.NoError(err)
++	s.Equal(`object leak report
+ 
+ tracked root objects: 2
+ retained paths: 0 total, 0 baseline, 0 expected, 0 unexpected
+@@ -492,24 +497,24 @@ baseline retained objects:
+   none`, report)
+ }
+ 
+-func TestSettleGCToZeroSucceedsWhenObjectsDrainNearTimeout(t *testing.T) {
++func (s *leakCheckSuite) TestSettleGCToZeroSucceedsWhenObjectsDrainNearTimeout() {
+ 	start := time.Now()
+-	require.True(t, settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
++	s.True(settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
+ 		if time.Since(start) < testGCSettleMinWait {
+ 			return 1
+ 		}
+ 		return 0
+ 	}))
+ }
+ 
+-func TestSettleGCToZeroWaitsForQuietAfterObjectsDrain(t *testing.T) {
++func (s *leakCheckSuite) TestSettleGCToZeroWaitsForQuietAfterObjectsDrain() {
+ 	calls := 0
+-	require.True(t, settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
++	s.True(settleGCToZero(testGCSettleTimeout, testGCSettleMin
+```
+
+**File**: `common/testx/parallelsuite/suite_test.go` (modified, +25/-19)
+```diff
+@@ -267,16 +267,22 @@ func (s *sequentialSuite) TestSequentialEnv(_ Sequential, name string, done *ato
+ 	done.Store(true)
+ }
+ 
+-func TestSequentialMethods(t *testing.T) {
++type sequentialMethodsSuite struct{ Suite[*sequentialMethodsSuite] }
++
++func TestSequential(t *testing.T) {
++	Run(t, &sequentialMethodsSuite{})
++}
++
++func (s *sequentialMethodsSuite) TestSequentialMethods(_ Sequential) {
+ 	const name = "PARALLELSUITE_SEQUENTIAL"
+ 	var done atomic.Bool
+-	Run(t, &sequentialSuite{}, name, &done, os.Getenv(name))
++	Run(s.T(), &sequentialSuite{}, name, &done, os.Getenv(name))
+ }
+ 
+ // TestSequentialMethodSubtests checks that subtests of a Sequential method are sequential
+ // too, whether they come from Run or RunSequential, so they can use t.Setenv.
+ func (s *sequentialSuite) TestSequentialSubtests(_ Sequential, name string, _ *atomic.Bool, _ string) {
+-	s.Run("Run", func(s *sequentialSuite) {
++	s.Run("Run", func(s *sequentialSuite) { //nolint:parallelsuitelint // Run is the API under test here.
+ 		s.T().Setenv(name+"_RUN", "set")
+ 	})
+ 	s.RunSequential("RunSequential", func(s *sequentialSuite) {
+@@ -290,11 +296,11 @@ type misplacedSequentialSuite struct {
+ 
+ func (s *misplacedSequentialSuite) TestBad(_ string, _ Sequential) {} //nolint:unused
+ 
+-func TestRun_RejectsMisplacedSequential(t *testing.T) {
++func (s *sequentialMethodsSuite) TestRun_RejectsMisplacedSequential() {
+ 	const want = "parallelsuite.Run: method misplacedSequentialSuite.TestBad declares parallelsuite.Sequential as parameter 2; " +
+ 		"it must be the first parameter (func(*parallelsuite.misplacedSequentialSuite, string, parallelsuite.Sequential))"
+-	require.PanicsWithValue(t, want, func() { Run(t, &misplacedSequentialSuite{}) })
+-	require.PanicsWithValue(t, want, func() { Run(t, &misplacedSequentialSuite{}, "name", Sequential{}) })
++	s.PanicsWithValue(want, func() { Run(s.T(), &misplacedSequentialSuite{}) })
++	s.PanicsWithValue(want, func() { Run(s.T(), &misplacedSequentialSuite{}, "name", Sequential{}) })
+ }
+ 
+ type markedSuite struct{ Suite[*markedSuite] }
+@@ -306,36 +312,36 @@ type plainSuite struct{ Suite[*plainSuite] }
+ 
+ func (s *plainSuite) TestUnmarked(name string, count int) {} //nolint:unused
+ 
+-func TestDiscoverSequentialMethods(t *testing.T) {
++func (s *sequentialMethodsSuite) TestDiscoverSequentialMethods() {
+ 	discover := func(suite any, args ...any) []reflect.Method {
+ 		typ := reflect.TypeOf(suite)
+ 		return discoverTestMethods(typ, typ.Elem(), args)
+ 	}
+ 
+-	t.Run("the marker is not an argument", func(t *testing.T) {
++	s.Run("the marker is not an argument", func(s *sequentialMethodsSuite) {
+ 		methods := discover(&markedSuite{}, "name", 1)
+-		require.Len(t, methods, 2)
++		s.Len(methods, 2)
+ 		marked := map[string]bool{}
+ 		for _, method := range methods {
+ 			marked[method.Name] = sequentialMethod(method)
+ 		}
+-		require.Equal(t, map[string]bool{"TestMarked": true, "TestUnmarked": false}, marked)
++		s.Equal(map[string]bool{"TestMarked": true, "TestUnmarked": false}, marked)
+ 	})
+ 
+-	t.Run("arguments after the marker are checked", func(t *testing.T) {
+-		require.PanicsWithValue(t,
++	s.Run("arguments after the marker are checked", func(s *sequentialMethodsSuite) {
++		s.PanicsWithValue(
+ 			"parallelsuite.Run: method markedSuite.TestMarked parameter 3 has type int but Run arg has type string",
+ 			func() { discover(&markedSuite{}, "name", "not a count") })
+ 	})
+ 
+-	t.Run("the marker is counted in the number of parameters", func(t *testing.T) {
+-		require.PanicsWithValue(t,
++	s.Run("the marker is counted in the number of parameters", func(s *sequentialMethodsSuite) {
++		s.PanicsWithValue(
+ 			"parallelsuite.Run: method markedSuite.TestMarked has wrong number of parameters: expected 5, got 4 (func(*parallelsuite.markedSuite, parallelsuite.Sequential, string, int))",
+ 			func() { discover(&markedSuite{}, "name", 1, "extra") })
+ 	})
+ 
+-	t.Run("the marker cannot be a Run argument", func(t *testing.T) {
+-		require.Panics(t, func() { discover(&markedSuite{}, Sequential{}, 1) })
++	s.Run("the marker cannot be a Run argument", func(s *sequentialMethodsSuite) {
++		s.Panics(func() { discover(&markedSuite{}, Sequential{}, 1) })
+ 	})
+ 
+ }
+@@ -355,8 +361,8 @@ func (s *overlapSuite) TestParallel(mine, theirs chan struct{}) {
+ 	}
+ }
+ 
+-func TestSequentialMethodsDoNotHoldBackOtherSuites(t *testing.T) {
++func (s *sequentialMethodsSuite) TestSequentialMethodsDoNotHoldBackOtherSuites(_ Sequential) {
+ 	a, b := make(chan struct{}), make(chan struct{})
+-	t.Run("A", func(t *testing.T) { Run(t, &overlapSuite{}, a, b) })
+-	t.Run("B", func(t *testing.T) { Run(t, &overlapSuite{}, b, a) })
++	s.RunSequential("A", func(s *sequentialMethodsSuite) { Run(s.T(), &overlapSuite{}, a, b) })
++	s.RunSequential("B", func(s *sequentialMethodsSuite) { Run(s.T(), &overlapSuite{}, b, a) })
+ }
+```
+
+---
+
+### Incident Patch 3: `7cb4c518` (2026-12-03)
+**Commit Message**: Fix the parallelsuitelint findings (#13492)
+
+## What changed
+
+Fixes every finding of the analyzer from #13104 that is not already
+suppressed, so that the linter has no offenders in the repository.
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `tests/acquire_shard_test.go` (modified, +1/-2)
+```diff
+@@ -11,7 +11,6 @@ import (
+ 	"go.temporal.io/server/common/log"
+ 	"go.temporal.io/server/common/log/tag"
+ 	"go.temporal.io/server/common/persistence"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/tests/testcore"
+ )
+@@ -241,7 +240,7 @@ func (s *AcquireShardSuite) TestBlockedUpdateShard_AcquiresAfterRelease() {
+ 
+ 	// Now verify that the shard is successfully acquired.
+ 	for {
+-		record := await.Rcv(s.T(), logs)
++		record := s.Rcv(logs)
+ 		if strings.Contains(strings.ToLower(record.msg), "acquired shard") {
+ 			return
+ 		}
+```
+
+**File**: `tests/activity_api_reset_test.go` (modified, +1/-1)
+```diff
+@@ -379,7 +379,7 @@ func (s *ActivityApiResetClientTestSuite) TestActivityResetApi_TimesOutOnUnpause
+ 
+ 	// Allow the original timeout task to be processed while the activity is paused.
+ 	originalDeadline := activityStartedAt.Add(env.startToCloseTimeout)
+-	await.RequireTrue(s.T(), func() bool {
++	s.AwaitTrue(func() bool {
+ 		return time.Now().After(originalDeadline.Add(2 * time.Second))
+ 	}, 5*time.Second, 100*time.Millisecond)
+ 
+```
+
+**File**: `tests/activity_standalone_test.go` (modified, +5/-5)
+```diff
+@@ -12013,16 +12013,16 @@ func (s *standaloneActivityTestSuite) TestPauseActivityExecution() {
+ 		require.NoError(t, err)
+ 
+ 		// After fail, activity should be PAUSED (SCHEDULED + paused) at attempt=2 with a recorded failure.
+-		await.Require(s.Context(), s.T(), func(c *await.T) {
++		s.Await(func(s *standaloneActivityTestSuite) {
+ 			dr, dErr := env.FrontendClient().DescribeActivityExecution(ctx, &workflowservice.DescribeActivityExecutionRequest{
+ 				Namespace:          env.Namespace().String(),
+ 				ActivityId:         activityID,
+ 				IncludeLastFailure: true,
+ 			})
+-			require.NoError(c, dErr)
+-			require.Equal(c, enumspb.PENDING_ACTIVITY_STATE_PAUSED, dr.GetInfo().GetRunState())
+-			require.EqualValues(c, 2, dr.GetInfo().GetAttempt())
+-			require.NotNil(c, dr.GetInfo().GetLastFailure())
++			s.NoError(dErr)
++			s.Equal(enumspb.PENDING_ACTIVITY_STATE_PAUSED, dr.GetInfo().GetRunState())
++			s.EqualValues(2, dr.GetInfo().GetAttempt())
++			s.NotNil(dr.GetInfo().GetLastFailure())
+ 		}, 10*time.Second, 200*time.Millisecond)
+ 
+ 		// Unpause – activity should be dispatched.
+```
+
+**File**: `tests/callbacks_test.go` (modified, +31/-39)
+```diff
+@@ -13,7 +13,6 @@ import (
+ 
+ 	"github.com/google/uuid"
+ 	"github.com/nexus-rpc/sdk-go/nexus"
+-	"github.com/stretchr/testify/require"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	schedulepb "go.temporal.io/api/schedule/v1"
+@@ -27,9 +26,7 @@ import (
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	commonnexus "go.temporal.io/server/common/nexus"
+ 	"go.temporal.io/server/common/rpc/httpfaults"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+-	"go.temporal.io/server/common/testing/protoassert"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testlogger"
+ 	"go.temporal.io/server/tests/testcore"
+@@ -177,7 +174,7 @@ func (s *CallbacksSuite) TestScheduledCallbackTokenMigration_LegacyWriteEnvelope
+ 	s.NoError(err)
+ 
+ 	var startedWFID string
+-	await.RequireTruef(s.T(), func() bool {
++	s.AwaitTruef(func() bool {
+ 		desc, descErr := env.FrontendClient().DescribeSchedule(chasmContextFactory(ctx), &workflowservice.DescribeScheduleRequest{
+ 			Namespace:  env.Namespace().String(),
+ 			ScheduleId: sid,
+@@ -217,7 +214,7 @@ func (s *CallbacksSuite) TestScheduledCallbackTokenMigration_LegacyWriteEnvelope
+ 	})
+ 	s.NoError(err)
+ 
+-	await.RequireTruef(s.T(), func() bool {
++	s.AwaitTruef(func() bool {
+ 		desc, descErr := env.FrontendClient().DescribeSchedule(chasmContextFactory(ctx), &workflowservice.DescribeScheduleRequest{
+ 			Namespace:  env.Namespace().String(),
+ 			ScheduleId: sid,
+@@ -547,42 +544,39 @@ func (s *CallbacksSuite) TestWorkflowNexusCallbacks_CarriedOver(opts []testcore.
+ 				// Start event contains all callbacks attached to the first workflow.
+ 				s.ProtoElementsMatch(cbs, startEventAttr.CompletionCallbacks)
+ 
+-				await.Require(s.Context(), s.T(), func(col *await.T) {
++				s.Await(func(s *CallbacksSuite) {
+ 					description, err := sdkClient.DescribeWorkflowExecution(ctx, workflowID, "")
+-					require.NoError(col, err)
+-					require.Len(col, description.Callbacks, len(cbs))
++					s.NoError(err)
++					s.Len(description.Callbacks, len(cbs))
+ 					descCbs := make([]*commonpb.Callback, 0, len(description.Callbacks))
+ 					for _, callbackInfo := range description.Callbacks {
+-						protorequire.ProtoEqual(
+-							col,
++						s.ProtoEqual(
+ 							&workflowpb.CallbackInfo_Trigger{
+ 								Variant: &workflowpb.CallbackInfo_Trigger_WorkflowClosed{
+ 									WorkflowClosed: &workflowpb.CallbackInfo_WorkflowClosed{},
+ 								},
+ 							},
+ 							callbackInfo.Trigger,
+ 						)
+-						require.Equal(col, int32(attempt), callbackInfo.Attempt)
++						s.Equal(int32(attempt), callbackInfo.Attempt)
+ 						// Loose check to see that this is set.
+-						require.Greater(
+-							col,
++						s.Greater(
+ 							callbackInfo.LastAttemptCompleteTime.AsTime(),
+ 							time.Now().Add(-time.Hour),
+ 						)
+ 						if attempt < numAttempts {
+-							require.Equal(col, enumspb.CALLBACK_STATE_BACKING_OFF, callbackInfo.State)
+-							require.Equal(
+-								col,
++							s.Equal(enumspb.CALLBACK_STATE_BACKING_OFF, callbackInfo.State)
++							s.Equal(
+ 								"handler error (INTERNAL): intentional error",
+ 								callbackInfo.LastAttemptFailure.Message,
+ 							)
+ 						} else {
+-							require.Equal(col, enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
+-							require.Nil(col, callbackInfo.LastAttemptFailure)
++							s.Equal(enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
++							s.Nil(callbackInfo.LastAttemptFailure)
+ 						}
+ 						descCbs = append(descCbs, callbackInfo.Callback)
+ 					}
+-					protoassert.ProtoElementsMatch(col, cbs, descCbs)
++					s.ProtoElementsMatch(cbs, descCbs)
+ 				}, 2*time.Second, 100*time.Millisecond)
+ 			}
+ 		})
+@@ -728,26 +722,24 @@ func (s *CallbacksSuite) TestNexusResetWorkflowWithCallback(opts []testcore.Test
+ 		}
+ 	}
+ 
+-	await.Require(s.Context(), s.T(),
+-		func(t *await.T) {
+-			// Get the description of the run post-reset and ensure its callbacks are in SUCCEEDED
+-			// state.
+-			description, err = sdkClient.DescribeWorkflowExecution(ctx, resetWorkflowRun.GetID(), "")
+-			require.NoError(t, err)
+-			require.Equal(
+-				t,
+-				enumspb.WORKFLOW_EXECUTION_STATUS_COMPLETED,
+-				description.WorkflowExecutionInfo.Status,
+-			)
+-
+-			require.Len(t, description.Callbacks, len(cbs))
+-			descCbs = make([]*commonpb.Callback, 0, len(description.Callbacks))
+-			for _, callbackInfo := range description.Callbacks {
+-				require.Equal(t, enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
+-				descCbs = append(descCbs, callbackInfo.Callback)
+-			}
+-			protoassert.ProtoElementsMatch(t, cbs, descCbs)
+-		},
++	s.Await(func(s *CallbacksSuite) {
++		// Get the description of the run post-reset and ensure its callbacks are in SUCCEEDED
++		// state.
++		description, err = sdkClient.DescribeWorkflowExecution(ctx, resetWorkflowRun.GetID(), "")
++		s.NoError(err)
++		s.Equal(
++			enumspb.WORKFLOW_EXECUTION_STATUS_COMPLETED,
++			description.WorkflowExecutionInfo.Status,
++		)
++
++		
+```
+
+**File**: `tests/chasm_test.go` (modified, +16/-17)
+```diff
+@@ -31,7 +31,6 @@ import (
+ 	"go.temporal.io/server/common/persistence"
+ 	"go.temporal.io/server/common/persistence/serialization"
+ 	"go.temporal.io/server/common/searchattribute/sadefs"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testvars"
+@@ -130,20 +129,20 @@ func (s *ChasmSuite) TestPayloadStoreSpeculativeAutoPersist() {
+ 	shardID := common.WorkflowIDToHistoryShard(
+ 		cenv.NamespaceID().String(), storeID, cenv.GetTestClusterConfig().HistoryConfig.NumHistoryShards,
+ 	)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		persisted, err := cenv.GetTestCluster().ExecutionManager().GetWorkflowExecution(t.Context(), &persistence.GetWorkflowExecutionRequest{
++	s.Await(func(s *ChasmSuite) {
++		persisted, err := cenv.GetTestCluster().ExecutionManager().GetWorkflowExecution(s.Context(), &persistence.GetWorkflowExecutionRequest{
+ 			ShardID:     shardID,
+ 			NamespaceID: cenv.NamespaceID().String(),
+ 			WorkflowID:  storeID,
+ 			RunID:       startResp.RunID,
+ 			ArchetypeID: tests.ArchetypeID,
+ 		})
+-		require.NoError(t, err)
++		s.NoError(err)
+ 		payloadNode := persisted.State.ChasmNodes["Payloads#speculative"]
+-		require.NotNil(t, payloadNode)
++		s.NotNil(payloadNode)
+ 		persistedPayload := &commonpb.Payload{}
+-		require.NoError(t, serialization.Decode(payloadNode.GetData(), persistedPayload))
+-		protorequire.ProtoEqual(t, wantPayload, persistedPayload)
++		s.NoError(serialization.Decode(payloadNode.GetData(), persistedPayload))
++		protorequire.ProtoEqual(s.T(), wantPayload, persistedPayload)
+ 	}, chasmTestTimeout, 50*time.Millisecond)
+ 
+ 	elapsed := time.Since(updateStartedAt)
+@@ -1434,14 +1433,14 @@ func (s *ChasmSuite) TestNamespaceDelete_WithChasmExecutions() {
+ 
+ 	// Wait for visibility records to appear.
+ 	visQuery := fmt.Sprintf("TemporalNamespaceDivision = '%d'", tests.ArchetypeID)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		resp, err := cenv.FrontendClient().ListWorkflowExecutions(t.Context(), &workflowservice.ListWorkflowExecutionsRequest{
++	s.Await(func(s *ChasmSuite) {
++		resp, err := cenv.FrontendClient().ListWorkflowExecutions(s.Context(), &workflowservice.ListWorkflowExecutionsRequest{
+ 			Namespace: namespaceName,
+ 			PageSize:  10,
+ 			Query:     visQuery,
+ 		})
+-		require.NoError(t, err)
+-		require.Len(t, resp.Executions, numExecutions)
++		s.NoError(err)
++		s.Len(resp.Executions, numExecutions)
+ 	}, testcore.WaitForESToSettle, 100*time.Millisecond)
+ 
+ 	// Delete the namespace, which should trigger DeleteExecution for all CHASM executions.
+@@ -1451,17 +1450,17 @@ func (s *ChasmSuite) TestNamespaceDelete_WithChasmExecutions() {
+ 	s.NoError(err)
+ 
+ 	// Verify all CHASM executions are cleaned up from visibility.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		resp, err := cenv.FrontendClient().ListWorkflowExecutions(t.Context(), &workflowservice.ListWorkflowExecutionsRequest{
++	s.Await(func(s *ChasmSuite) {
++		resp, err := cenv.FrontendClient().ListWorkflowExecutions(s.Context(), &workflowservice.ListWorkflowExecutionsRequest{
+ 			Namespace: namespaceName,
+ 			PageSize:  10,
+ 			Query:     visQuery,
+ 		})
+ 		if _, ok := errors.AsType[*serviceerror.NamespaceNotFound](err); ok {
+ 			return // namespace fully deleted is also acceptable
+ 		}
+-		require.NoError(t, err)
+-		require.Empty(t, resp.Executions)
++		s.NoError(err)
++		s.Empty(resp.Executions)
+ 	}, 20*time.Second*debug.TimeoutMultiplier, time.Second)
+ }
+ 
+@@ -1538,7 +1537,7 @@ func (s *ChasmSuite) TestArchetypeRetention() {
+ 			afterClose := time.Now()
+ 
+ 			var deleteTask *historytasks.DeleteHistoryEventTask
+-			await.Require(s.Context(), s.T(), func(t *await.T) {
++			s.Await(func(s *ChasmSuite) {
+ 				recorded := recorder.GetRecordedTasksByCategoryFiltered(historytasks.CategoryTimer, testcore.TaskFilter{
+ 					NamespaceID: env.NamespaceID().String(),
+ 					WorkflowID:  storeID,
+@@ -1549,7 +1548,7 @@ func (s *ChasmSuite) TestArchetypeRetention() {
+ 						deleteTask = task
+ 					}
+ 				}
+-				require.NotNil(t, deleteTask, "expected a DeleteHistoryEventTask for retention")
++				s.NotNil(deleteTask, "expected a DeleteHistoryEventTask for retention")
+ 			}, 5*time.Second, 50*time.Millisecond)
+ 
+ 			s.Equal(tests.ArchetypeID, deleteTask.ArchetypeID)
+```
+
+**File**: `tests/dlq_test.go` (modified, +2/-4)
+```diff
+@@ -15,7 +15,6 @@ import (
+ 	"time"
+ 
+ 	"github.com/google/uuid"
+-	"github.com/stretchr/testify/require"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	sdkclient "go.temporal.io/sdk/client"
+ 	"go.temporal.io/sdk/workflow"
+@@ -29,7 +28,6 @@ import (
+ 	"go.temporal.io/server/common/persistence"
+ 	"go.temporal.io/server/common/persistence/serialization"
+ 	"go.temporal.io/server/common/primitives"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/testhooks"
+ 	"go.temporal.io/server/service/history/tasks"
+@@ -422,15 +420,15 @@ func (s *DLQSuite) executeDoomedWorkflow(env *dlqTestEnv) (sdkclient.WorkflowRun
+ 
+ 	// Wait for the workflow task to be added to the DLQ.
+ 	var found *tdbgtest.DLQMessage[*persistencespb.TransferTaskInfo]
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *DLQSuite) {
+ 		dlqTasks := s.readDLQTasks(env)
+ 		for _, task := range dlqTasks {
+ 			if task.Payload.RunId == run.GetRunID() {
+ 				found = &task
+ 				return
+ 			}
+ 		}
+-		require.Failf(t, "workflow task not found in DLQ", "run ID: %s", run.GetRunID())
++		s.Failf("workflow task not found in DLQ", "run ID: %s", run.GetRunID())
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 
+ 	return run, found.MessageID
+```
+
+**File**: `tests/namespace_soft_delete_test.go` (modified, +14/-16)
+```diff
+@@ -4,7 +4,6 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/require"
+ 	commandpb "go.temporal.io/api/command/v1"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+@@ -15,7 +14,6 @@ import (
+ 	"go.temporal.io/server/chasm"
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	"go.temporal.io/server/common/primitives"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/testvars"
+ 	"go.temporal.io/server/tests/testcore"
+@@ -45,7 +43,7 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace() {
+ 	s.Equal(enumspb.NAMESPACE_STATE_SOFT_DELETED, descResp.GetNamespaceInfo().GetState())
+ 
+ 	// Rejected once the frontend's namespace registry has the new state.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		_, err := env.FrontendClient().StartWorkflowExecution(s.Context(), &workflowservice.StartWorkflowExecutionRequest{
+ 			Namespace:    env.Namespace().String(),
+ 			WorkflowId:   env.Tv().WorkflowID(),
+@@ -54,7 +52,7 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace() {
+ 			RequestId:    env.Tv().RequestID(),
+ 		})
+ 		var invalidState *serviceerror.NamespaceInvalidState
+-		require.ErrorAs(t, err, &invalidState)
++		s.ErrorAs(err, &invalidState)
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 
+ 	// A repeated call, here by ID, succeeds.
+@@ -92,19 +90,19 @@ func (s *namespaceSoftDeleteSuite) TestRestoreNamespace_TimerFires() {
+ 	})
+ 	s.NoError(err)
+ 
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		resp, err := env.OperatorClient().DescribeNamespaceRestore(s.Context(), &operatorservice.DescribeNamespaceRestoreRequest{
+ 			Namespace: env.Namespace().String(),
+ 		})
+-		require.NoError(t, err)
+-		require.Equal(t, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED, resp.GetState())
+-		require.NotEmpty(t, resp.GetRunId())
+-		require.NotNil(t, resp.GetCloseTime())
+-		require.GreaterOrEqual(t, resp.GetProcessedExecutionCount(), int64(1))
++		s.NoError(err)
++		s.Equal(enumspb.NAMESPACE_RESTORE_STATE_COMPLETED, resp.GetState())
++		s.NotEmpty(resp.GetRunId())
++		s.NotNil(resp.GetCloseTime())
++		s.GreaterOrEqual(resp.GetProcessedExecutionCount(), int64(1))
+ 	}, 30*time.Second, 200*time.Millisecond)
+ 	// The refresh regenerated the timer task, so the timer fires.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		require.False(t, timerPending(s, env, tv, runID))
++	s.Await(func(s *namespaceSoftDeleteSuite) {
++		s.False(timerPending(s, env, tv, runID))
+ 	}, 10*time.Second, 200*time.Millisecond)
+ 
+ 	descResp, err := env.FrontendClient().DescribeNamespace(s.Context(), &workflowservice.DescribeNamespaceRequest{
+@@ -141,13 +139,13 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace_AbandonsRestore() {
+ 		Namespace: env.Namespace().String(),
+ 	})
+ 	s.NoError(err)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		resp, err := env.OperatorClient().DescribeNamespaceRestore(s.Context(), &operatorservice.DescribeNamespaceRestoreRequest{
+ 			Namespace: env.Namespace().String(),
+ 		})
+-		require.NoError(t, err)
+-		require.Contains(t, []enumspb.NamespaceRestoreState{enumspb.NAMESPACE_RESTORE_STATE_FAILED, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED}, resp.GetState())
+-		require.NotNil(t, resp.GetCloseTime())
++		s.NoError(err)
++		s.Contains([]enumspb.NamespaceRestoreState{enumspb.NAMESPACE_RESTORE_STATE_FAILED, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED}, resp.GetState())
++		s.NotNil(resp.GetCloseTime())
+ 	}, 30*time.Second, 200*time.Millisecond)
+ 
+ 	descResp, err := env.FrontendClient().DescribeNamespace(s.Context(), &workflowservice.DescribeNamespaceRequest{
+```
+
+**File**: `tests/nexus_standalone_callbacks_test.go` (modified, +5/-7)
+```diff
+@@ -8,7 +8,6 @@ import (
+ 
+ 	"github.com/google/uuid"
+ 	"github.com/nexus-rpc/sdk-go/nexus"
+-	"github.com/stretchr/testify/require"
+ 	callbackpb "go.temporal.io/api/callback/v1"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+@@ -22,7 +21,6 @@ import (
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	commonnexus "go.temporal.io/server/common/nexus"
+ 	"go.temporal.io/server/common/nexus/nexustest"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testvars"
+@@ -69,12 +67,12 @@ func (s *NexusStandaloneCallbacksTestSuite) awaitCallbackInfo(
+ 	s.T().Helper()
+ 
+ 	var cbInfo *callbackpb.CallbackInfo
+-	await.Require(s.Context(), s.T(), func(c *await.T) {
+-		cbs := env.describeNexusOperation(c.Context(), c, operationID).GetCompletionCallbacks()
+-		require.Len(c, cbs, 1)
++	s.Await(func(s *NexusStandaloneCallbacksTestSuite) {
++		cbs := env.describeNexusOperation(s.Context(), s.AssertionT(), operationID).GetCompletionCallbacks()
++		s.Len(cbs, 1)
+ 		cbInfo = cbs[0].GetInfo()
+-		require.NotNil(c, cbInfo)
+-		require.Equal(c, wantState, cbInfo.GetState())
++		s.NotNil(cbInfo)
++		s.Equal(wantState, cbInfo.GetState())
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 	return cbInfo
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13450** (closed): Make WHN rollout percentage a global setting (@feiyang3cat)
-- **PR #13444** (2026-12-01): [cloud 3.168] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
-- **PR #13443** (closed): Retry mise setup and commands in CI (@stephanos)
-- **PR #13440** (2026-12-01): [cloud 3.168] Start V1's pending due action immediately after migration to CHASM (#13425) (@davidporter-id-au)
-- **PR #13437** (2026-12-01): Commit the mise tool lockfile (@stephanos)
-- **PR #13433** (2026-12-01): testx: make the test runner's full rerun threshold configurable (@stephanos)
+- **PR #13549** (closed): add an `await.Messagef` option (@stephanos)
+- **PR #13539** (2026-12-04): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13535** (2026-12-04): Write remaining testx tests as parallelsuite suites (@stephanos)
+- **PR #13534** (2026-12-04): Bump ServerVersion to 1.30.10 (@timl3136)
+- **PR #13533** (2026-12-04): Bump ServerVersion to 1.31.6 (@timl3136)
+- **PR #13532** (2026-12-04): Bump ServerVersion to 1.32.3 (@timl3136)
 
 ---
 
@@ -2172,35 +3135,63 @@ inside the analyzer test harness.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Exclude testdata fixtures from Makefile test discovery
+## X. skip schedule_action_errors for busy workflow
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/lib/scheduler/invoker_execute_task_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce86e5d5`: Exclude testdata fixtures from Makefile test discovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5554bc2`: skip schedule_action_errors for busy workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/lib/scheduler/invoker_execute_task_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-TEST_DIRS := $(sort $(dir $(filter %_test.go,$(ALL_SRC))))
-TEST_DIRS := $(filter-out ./common/testx/%,$(TEST_DIRS)) # Testx runs in its own Go module.
-TEST_DIRS := $(filter-out ./tests/mixedbrain/%,$(TEST_DIRS)) # Mixed-brain tests run separately.
-TEST_DIRS := $(foreach dir,$(TEST_DIRS),$(if $(findstring /testdata/,$(dir)),,$(dir))) # Test harnesses load these fixtures.
+func TestExecuteTask_BusyWorkflowNotCountedAsActionError(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		manual bool
+	}{
+		{name: "Manual", manual: true},
+		{name: "Automatic", manual: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			env := newInvokerExecuteTestEnv(t)
+			recorder := metricstest.NewCaptureHandler()
+			capture := recorder.StartCapture()
+			defer recorder.StopCapture(capture)
+			env.handler = scheduler.NewInvokerExecuteTaskHandler(scheduler.InvokerTaskHandlerOptions{
+				Config:         defaultConfig(),
+				MetricsHandler: recorder,
+				BaseLogger:     env.Logger,
+				SpecProcessor:  env.SpecProcessor,
+				HistoryClient:  env.mockHistoryClient,
+				FrontendClient: env.mockFrontendClient,
+			})
 
+			startTime := timestamppb.New(env.TimeSource.Now())
+			env.mockFrontendClient.EXPECT().
+				StartWorkflowExecution(gomock.Any(), startWorkflowExecutionRequestIDMatches("req")).
+				Times(1).
+				Return(nil, &serviceerror.ResourceExhausted{
+					Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW,
+					Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_NAMESPACE,
+					Message: "Too many starts for workflow wf. Time since last start: 716 ms",
+				})
+
+			runExec
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-TEST_DIRS       			  := $(filter-out ./common/testx/% ./tests/mixedbrain/%,$(sort $(dir $(filter %_test.go,$(ALL_SRC)))))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce86e5d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5554bc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

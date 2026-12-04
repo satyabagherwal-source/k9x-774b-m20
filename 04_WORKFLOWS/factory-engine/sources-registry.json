@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T17:11:47.037Z",
-    "lastVerified": "2026-12-04T17:11:47.037Z",
+    "lastChecked": "2026-12-04T17:23:21.624Z",
+    "lastVerified": "2026-12-04T17:23:21.624Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T16:37:44.964Z",
+    "lastChecked": "2026-12-04T17:23:18.047Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T16:37:44.964Z"
+    "lastVerified": "2026-12-04T17:23:18.047Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1084,8 +1084,8 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T09:10:10.210Z",
-    "lastVerified": "2026-12-04T09:10:10.210Z",
+    "lastChecked": "2026-12-04T17:23:12.608Z",
+    "lastVerified": "2026-12-04T17:23:12.608Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
@@ -5300,12 +5300,12 @@
     "lastVerified": "2026-12-04T10:18:42.198Z"
   },
   "cockroachdb-cockroach": {
-    "name": "cockroachdb/cockroach",
+    "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T17:11:37.385Z",
-    "lastVerified": "2026-12-03T17:11:37.385Z",
+    "lastChecked": "2026-12-04T17:23:15.364Z",
+    "lastVerified": "2026-12-04T17:23:15.364Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cockroachdb-cockroach",
@@ -5314,7 +5314,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "11147ab5"
   },
   "async-rs-async-std": {
     "name": "async-std",
@@ -6793,14 +6794,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T18:36:47.498Z",
-    "lastVerified": "2026-12-03T18:36:47.498Z",
+    "lastChecked": "2026-12-04T17:23:15.722Z",
+    "lastVerified": "2026-12-04T17:23:15.722Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
+    "contentHash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7679,14 +7680,14 @@
     "officialUrl": "https://github.com/linkwarden/linkwarden",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-02T06:15:05.961Z",
-    "lastVerified": "2026-12-02T06:15:05.961Z",
+    "lastChecked": "2026-12-04T17:23:13.205Z",
+    "lastVerified": "2026-12-04T17:23:13.205Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkwarden-linkwarden",
-    "contentHash": "5249e69eb1891369af3ef30fa1316ddf608de224d45852d794f81cf8f8cbf38f",
+    "contentHash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7971,9 +7972,9 @@
   "imsnif-diskonaut": {
     "name": "diskonaut",
     "officialUrl": "https://github.com/imsnif/diskonaut",
-    "lastChecked": "2026-12-03T10:29:50.848Z",
+    "lastChecked": "2026-12-04T17:23:02.729Z",
     "revisionIdentifier": "65cd8290",
-    "lastVerified": "2026-12-03T10:29:50.848Z"
+    "lastVerified": "2026-12-04T17:23:02.729Z"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
     "name": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -14475,6 +14476,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-apple-fastframes-l",
     "contentHash": "d0512709df01496f18e7a4e9c5ff20aa91e29abc6c33ef53acfc9bceff4d9dd7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy4-flash": {
+    "name": "tencent/Hy4-flash",
+    "officialUrl": "https://huggingface.co/tencent/Hy4-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T17:23:05.599Z",
+    "lastVerified": "2026-12-04T17:23:05.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy4-flash",
+    "contentHash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

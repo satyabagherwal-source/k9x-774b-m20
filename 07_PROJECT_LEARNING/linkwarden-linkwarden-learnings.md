@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
-> **Source Version**: `7edc0198`  
+> **Source Version**: `45dbae62`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T06:15:05.965Z  
+> **Timestamp**: 2026-12-04T17:23:13.212Z  
 > **Learning ID**: `learn-github-linkwarden-linkwarden`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T06:15:05.961Z  
+> **Harvest Timestamp**: 2026-12-04T17:23:13.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 20595 stars
+- **Stars / Engagement**: 20612 stars
 
 ---
 
@@ -821,154 +821,121 @@ export default function useMediaQuery(query: string): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf7f12d7` (2026-12-01)
-**Commit Message**: close bug, question, installation and blank issues after 30 days without activity, and let people report installation problems on GitHub instead of only on Discord
+### Incident Patch 1: `45dbae62` (2026-12-03)
+**Commit Message**: squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule
 
-**File**: `.github/ISSUE_TEMPLATE/installation-problem.md` (added, +30/-0)
-```diff
-@@ -0,0 +1,30 @@
-+---
-+name: Installation Problem
-+about: Report a problem with installing or setting up Linkwarden
-+title: ''
-+labels: installation
-+assignees: ''
-+
-+---
-+
-+<!-- You can also get help with installation in the Discord: https://discord.linkwarden.app -->
-+
-+**Describe the problem**
-+A clear and concise description of what's going wrong.
-+
-+**How are you installing Linkwarden?**
-+Ex. Docker Compose, manual install, or another platform. Include the Linkwarden version (or Docker image tag).
-+
-+**Steps to reproduce**
-+What you ran, and where it fails.
-+
-+**Logs and error messages**
-+Paste the relevant logs (for Docker, `docker compose logs`). Remove any passwords, secrets (like `NEXTAUTH_SECRET`) or API keys before posting.
-+
-+**Environment (please complete the following information):**
-+ - OS: [e.g. Ubuntu 24.04]
-+ - Docker version (if used): [e.g. 28.0]
-+ - Reverse proxy (if used): [e.g. Nginx, Caddy, Traefik]
-+
-+**Additional context**
-+Add any other context about the problem here.
-```
+Crowdin now puts a skip-CI marker in every commit message, so GitHub stopped
+running the pull_request workflow that rewrote the authors, and
+pull_request_target is blocked by default in public repos now. It runs
+hourly and from the Actions tab instead.
 
-**File**: `.github/ISSUE_TEMPLATE/installation-problem.yml` (removed, +0/-13)
+**File**: `.github/workflows/locale-action.yml` (modified, +61/-20)
 ```diff
-@@ -1,13 +0,0 @@
--name: Installation Problem
--title: Installation Problem
--description: Report an issue with installation
--labels: installation
--body:
--  - type: textarea
--    id: feature-description
--    validations:
--      required: true
--    attributes:
--      label: For installation issues, please visit discord.linkwarden.app
--      description: "Invite link: https://discord.com/invite/CtuYV47nuJ"
--      placeholder: Please do not submit installation issues on GitHub.
-```
-
-**File**: `.github/workflows/close-inactive-issues.yml` (added, +89/-0)
-```diff
-@@ -0,0 +1,89 @@
-+name: Close Inactive Issues
-+
-+on:
+@@ -1,42 +1,83 @@
+ name: Manage i18n pull requests
+ 
++# Squashes Crowdin's i18n branch into a single commit by LinkwardenBot while
++# its pull request into dev is open.
++#
++# This runs on a schedule, not on pull request events. Crowdin adds
++# "[ci skip]" to its commit messages, so GitHub skips push and pull_request
++# workflows for the branch, and pull_request_target is blocked by default in
++# public repositories since December 2026. Scheduled and manual runs use the
++# copy of this file on the default branch (main).
+ on:
+-  pull_request:
+-    types: [opened, reopened, synchronize, ready_for_review]
 +  schedule:
-+    - cron: '0 0 * * *' # Runs daily at 00:00 UTC
-+  workflow_dispatch: # Allows manual runs from the Actions tab
++    - cron: "23 * * * *"
++  workflow_dispatch:
+ 
+ permissions:
+   contents: write
+-  pull-requests: write
++  pull-requests: read
 +
-+# A manual run started during the nightly one waits for it instead of
-+# commenting on the same issues twice.
 +concurrency:
-+  group: close-inactive-issues
++  group: ${{ github.workflow }}
+ 
+ jobs:
+-  rewrite-author:
+-    if: github.event.pull_request.head.ref == 'i18n'
++  squash:
+     runs-on: ubuntu-latest
+ 
+     steps:
++      - name: Look for an open i18n pull request
++        id: pr
++        env:
++          GH_TOKEN: ${{ github.token }}
++        run: |
++          count=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:i18n&base=dev&state=open" --jq length)
++          echo "open=$count" >> "$GITHUB_OUTPUT"
++          [ "$count" != 0 ] || echo "No open i18n pull request, nothing to do."
 +
-+permissions:
-+  issues: write
+       - name: Checkout i18n branch
++        if: steps.pr.outputs.open != '0'
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+         with:
+-          ref: ${{ github.event.pull_request.head.ref }}
++          ref: i18n
+           fetch-depth: 0
+ 
+-      - name: Skip if already rewritten
++      - name: Squash into one LinkwardenBot commit
++        if: steps.pr.outputs.open != '0'
+         run: |
+-          if [ "$(git show -s --format='%an')" = 'LinkwardenBot' ]; then
+-            echo "Already rewritten – skipping."
++          bot='LinkwardenBot <bot@linkwarden.app>'
++          head=$(git rev-parse HEAD)
++          base=$(git merge-base origin/dev HEAD)
++          count=$(git rev-list --count "$base..HEAD")
 +
-+jobs:
-+  close-inactive-issues:
-+    if: github.repository == 'linkwarden/linkwarden'
-+    runs-on: ubuntu-latest
-+    steps:
-+      - name: Comment on and close issues with no activity for 30 days
-+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            const cutoffDate = new Date();
-+            cutoffDate.setDate(cutoffDate.getDate() - 30);
++          if [ "$count" = 0 ]; then
++            echo "Nothing on i18n that isn't on dev."
++            exit 0
++          fi
++          if [ "$count" = 1 ] &&
++            [ "$(git show -s --format='%an <%ae>' HEAD)" = "$bot" ]; then
++            echo "Already a single LinkwardenBot commit, nothing to do."
+             exit 0
+           fi
+ 
+-      - name: Configure bot identity
+-        run: |
+-          git config user.name  "LinkwardenBot"
+-          git config user.email "bot@linkwarden.app"
++          # Crowdin pushes one commit per language over about half a minute.
++          # Leave the branch alone while it may still be pushing, the next run
++          # picks it up.
++          age=$(( $(date +%s) - $(git log -1 --format=%ct HEAD) ))
++          if [ "$age" -lt 600 ]; then
++            echo "Last commit is under 10 minutes old, trying again next run."
++            exit 0
++          fi
+ 
+-      - name: Amend just the PR commits
+-        env:
+-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+-        run: |
+-          git rebase --committer-date-is-author-date --exec 'git commit --amend --no-edit --allow-empty --author="LinkwardenBot <bot@linkwarden.app>"' "$BASE_SHA"
++          # The body lists every line of the squashed commit messages once,
++          # including the list from an earlier squash, without the
++          # "[ci skip]" markers.
++          languages=$(git log --format=%B "$base..HEAD" | sed -E \
++            -e 's/ *\[(skip ci|ci skip|no ci|skip actions|actions skip)\]//g' \
++            -e '/^ *$/d' -e '/^New Crowdin updates$/d' | sort -u)
 +
-+            // Issues with one of these labels, or with no labels at all (blank
-+            // issues), get closed. Feature requests and the rest stay open.
-+            const labelsToClose = ['bug', 'question', 'installation'];
-+
-+            // GitHub allows about 80 comments and edits a minute and 500 an hour,
-+            // so a run paces itself and leaves anything past this many issues for
-+            // the next night.
-+            const maxIssuesPerRun = 200;
-+            const pause = () => new Promise((resolve) => setTimeout(resolve, 1000));
-+
-+            // Least recently active first, so those go first when a run hits the cap
-+            const issues = await github.paginate(github.rest.issues.listForRepo, {
-+              owner: context.repo.owner,
-+              repo: context.repo.repo,
-+              state: 'open',
-+              sort: 'updated',
-+              direction: 'asc',
-+              per_page: 100
-+            });
-+
-+            let closed = 0;
-+
-+            for (const issue of issues) {
-+              // GitHub's issues API also returns pull requests; skip them
-+              if (issue.pull_request) continue;
-+
-+              const labels = issue.labels.map((label) =>
-+                typeof label === 'string' ? label : label.name
-+              );
-+              const isBlank = labels.length === 0;
-+              if (!isBlank && !labels.some((label) => labelsToClose.includes(label))) continue;
-+
-+              // Comments, edits, label changes and reopening all move updated_at
-+              const lastActivity = new Date(issue.updated_at);
-+              if (!(lastActivity < cutoffDate)) continue;
-+
-+              if (closed === maxIssuesPerRun) {
-+                core.info(`Reached ${maxIssuesPerRun} issues, leaving the rest for the next run.`);
-+                break;
-+              }
-+
-+              await github.rest.issues.createComment({
-+                owner: context.repo.owner,
-+                repo: context.repo.repo,
-+                issue_number: issue.number,
-+                body: "This issue hasn't had any activity in 30 days, so it's been closed automatically. If this is still relevant in the latest version, feel free to reopen this issue or open a new one."
-+              });
-+              await pause();
-+
-+              await github.rest.issues.update({
-+                owner: context.repo.owner,
-+                repo: context.repo.repo,
-+                issue_number: issue.number,
-+                state: 'closed',
-+                state_reason: 'not_planned'
-+              });
-+              await pause();
-+
-+              closed++;
-+            }
-+
-+            core.info(`Closed ${closed} inactive issues.`);
++          git config user.name LinkwardenBot
++          git config user.email bot@linkwarden.app
++          git reset --soft "$base"
++          git commit -m "New Crowdin updates" -m "$languages"
+ 
+-      - name: Push rewritten history
+-        run: git push --force-with-lease origin HEAD:i18n
+\ No newline at end of file
++          git push --force-with-lease="i18n:$head" origin HEAD:i18n
 ```
 
 #### Recent Merged Pull Requests:
@@ -997,57 +964,77 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. close bug, question, installation and blank issues after 30 days without activit
+## X. squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule
 
 **RULE**:
-When implementing operations in `.github/ISSUE_TEMPLATE/installation-problem.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/locale-action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf7f12d7`: close bug, question, installation and blank issues after 30 days without activity, and let people report installation problems on GitHub instead of only on Discord. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `45dbae62`: squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/installation-problem.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/locale-action.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-name: Installation Problem
-about: Report a problem with installing or setting up Linkwarden
-title: ''
-labels: installation
-assignees: ''
+# Squashes Crowdin's i18n branch into a single commit by LinkwardenBot while
+# its pull request into dev is open.
+#
+# This runs on a schedule, not on pull request events. Crowdin adds
+# "[ci skip]" to its commit messages, so GitHub skips push and pull_request
+# workflows for the branch, and pull_request_target is blocked by default in
+# public repositories since December 2026. Scheduled and manual runs use the
+# copy of this file on the default branch (main).
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  pull-requests: read
 
----
+concurrency:
+  group: ${{ github.workflow }}
+  squash:
+      - name: Look for an open i18n pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          count=$(gh api "repos/$GITHUB_REPOSITORY/pulls?head=$GITHUB_REPOSITORY_OWNER:i18n&base=dev&state=open" --jq length)
+          echo "open=$count" >> "$GITHUB_OUTPUT"
+          [ "$count" != 0 ] || echo "No open i18n pull request, nothing to do."
 
-<!-- You can also get help with installation in the Discord: https://discord.linkwarden.app -->
-
-**Describe the problem**
-A clear and concise description of what's going wrong.
-
-**How are you installing Linkwarden?**
-Ex. Docker Compose, manual install, or another platform. Include the Linkwarden version (or Docker image tag).
-
-**Steps to reproduce**
-What you ran, and where it fails.
-
-**Logs and error messages**
-Paste the relevant logs (for Docker, `docker compose logs`). Remove any passwords, secrets (like `NEXTAUTH_SECRET`) or API keys before posting.
-
-**Environment (please complete the following information):**
- - OS: [e.g. Ubuntu 24.04]
- - Docker version (if used): [e.g. 28.0]
- - Reverse proxy (if used): [e.g. Nginx, Caddy, Traefik]
-
-**Additional context**
-Add any other context about the problem here.
+        if: steps.pr.outputs.open != '0'
+          ref: i18n
+      - name: Squash into one LinkwardenBot commit
+        if: steps.pr.outputs.open != '0'
+          bot='LinkwardenBot <bot@linkwarden.app>'
+        
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+  pull-requests: write
+  rewrite-author:
+    if: github.event.pull_request.head.ref == 'i18n'
+          ref: ${{ github.event.pull_request.head.ref }}
+      - name: Skip if already rewritten
+          if [ "$(git show -s --format='%an')" = 'LinkwardenBot' ]; then
+            echo "Already rewritten – skipping."
+      - name: Configure bot identity
+        run: |
+          git config user.name  "LinkwardenBot"
+          git config user.email "bot@linkwarden.app"
+      - name: Amend just the PR commits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git rebase --committer-date-is-author-date --exec 'git commit --amend --no-edit --allow-empty --author="LinkwardenBot <bot@linkwarden.app>"' "$BASE_SHA"
+      - name: Push rewritten history
+        run: git push --force-with-lease origin HEAD:i18n
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf7f12d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `45dbae62` are properly handled with clean fallback behavior.

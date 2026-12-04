@@ -16088,3 +16088,6 @@
 | `CYCLE-20261204-QI6E` | `2026-12-04T17:11:36.326Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12251` | Yes (`35fac0c7...`) |
 | `CYCLE-20261204-QJLJ` | `2026-12-04T17:11:38.167Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12252` | Yes (`0b9c7cda...`) |
 | `CYCLE-20261204-QNTF` | `2026-12-04T17:11:43.635Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12253` | Yes (`b5c3b96a...`) |
+| `CYCLE-20261204-5AW2` | `2026-12-04T17:23:06.722Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`2feb0c7e...`) |
+| `CYCLE-20261204-5HDW` | `2026-12-04T17:23:15.140Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12254` | Yes (`a46b4cdf...`) |
+| `CYCLE-20261204-5JA8` | `2026-12-04T17:23:17.600Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12255` | Yes (`af0a71ec...`) |

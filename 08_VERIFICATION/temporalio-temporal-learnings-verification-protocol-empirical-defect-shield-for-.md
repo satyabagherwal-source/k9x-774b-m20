@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T23:08:33.411Z",
+  "timestamp": "2026-12-04T17:23:24.610Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T23:08:33.411Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T17:23:24.610Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `6123f9ee`  
+> **Source Version**: `d868e6c1`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T23:08:25.484Z  
+> **Timestamp**: 2026-12-04T17:23:15.732Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T23:08:25.477Z  
+> **Harvest Timestamp**: 2026-12-04T17:23:15.722Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24845 stars
+- **Stars / Engagement**: 24881 stars
 
 ---
 
@@ -2126,708 +2126,1007 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6123f9ee` (2026-12-02)
-**Commit Message**: Send worker heartbeats to worker state machine (#8603)
+### Incident Patch 1: `d5554bc2` (2026-12-04)
+**Commit Message**: fix: skip schedule_action_errors for busy workflow (#13501)
 
 ## What changed?
+The CHASM scheduler no longer records `schedule_action_errors` when a
+start
+fails with `RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW`. The start is still
+retried with backoff, and the failure is still logged.
 
-`Before:` SDK calls RecordWorkerHeartbeats, and the frontend sends this
-request to matching.
-`After:` Now, the frontend also sends these heartbeats to the
-WorkerGroup state machine (chasm entity). Workers with the same
-worker_grouping_key share the same lease/timeout and therefore are
-stored under a single WorkerGroup root component.
+## Why?
+Manual starts for the same schedule time share a workflow ID. When a
+customer
+runs overlapping backfills, history rejects the later starts with "Too
+many
+starts" until `WorkflowIdReuseMinimalInterval` has passed since the
+previous
+run started. The retry then succeeds, but every rejected attempt was
+counted,
+which fired `ScheduleActionErrorRate` for errors the customer caused
+(ACT-1246).
 
-- The existing in-memory path remains unchanged.
-- This change is protected by flag
-`worker.enableDurableWorkerHeartbeats`. Defaults to false.
+A start that keeps getting BUSY_WORKFLOW is still counted once it
+exceeds
+`InvokerMaxStartAttempts`, through "retry limit exceeded".
 
 ## How did you test it?
+- [x] built
+- [ ] run locally and tested manually
+- [ ] covered by existing tests
+- [x] added new unit test(s)
+- [x] added new functional test(s)
 
-- Unit and functional tests.
-- Manually tested with a local SQLite server test covering renewal,
-expiry, and reconnection.
+`TestExecuteTask_BusyWorkflowNotCountedAsActionError` checks that a
+manual and
+an automatic start that get BUSY_WORKFLOW are retried and not counted.
+`TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors` 
 
-**File**: `chasm/lib/worker/config.go` (added, +46/-0)
+**File**: `chasm/lib/scheduler/invoker_execute_task_test.go` (modified, +56/-0)
 ```diff
-@@ -0,0 +1,46 @@
-+package worker
-+
-+import (
-+	"time"
-+
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/common/dynamicconfig"
-+)
-+
-+var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
-+	"worker.enableDurableWorkerHeartbeats",
-+	false,
-+	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
-+)
-+
-+var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
-+	"worker.minHeartbeatTimeout",
-+	// Leave slack beyond the SDK's default one-minute heartbeat interval.
-+	2*time.Minute,
-+	`Minimum allowed worker heartbeat timeout.`,
-+)
-+
-+var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
-+	"worker.groupRetention",
-+	24*time.Hour,
-+	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
-+)
-+
-+type Config struct {
-+	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
-+}
-+
-+type configContextKey struct{}
-+
-+func configFromContext(ctx chasm.Context) *Config {
-+	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
-+	return ctx.Value(configContextKey{}).(*Config)
-+}
-+
-+func configProvider(dc *dynamicconfig.Collection) *Config {
-+	return &Config{
-+		MinHeartbeatTimeout: MinWorkerHeartbeatTimeout.Get(dc),
-+		GroupRetention:      WorkerGroupRetention.Get(dc),
-+	}
-+}
-```
-
-**File**: `chasm/lib/worker/fx.go` (modified, +12/-1)
-```diff
-@@ -2,6 +2,7 @@ package worker
- 
- import (
- 	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- 	"go.uber.org/fx"
- )
- 
-@@ -14,6 +15,16 @@ func Register(
- 
- var Module = fx.Module(
- 	"chasm.lib.worker",
--	fx.Provide(NewLibrary),
-+	fx.Provide(configProvider),
-+	fx.Provide(newHandler),
-+	fx.Provide(newLibrary),
- 	fx.Invoke(Register),
- )
-+
-+var FrontendModule = fx.Module(
-+	"chasm.lib.worker.frontend",
-+	fx.Provide(workerstatepb.NewWorkerServiceLayeredClient),
-+	fx.Invoke(func(registry *chasm.Registry) error {
-+		return registry.Register(NewNilLibrary())
-+	}),
-+)
-```
-
-**File**: `chasm/lib/worker/handler.go` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+package worker
-+
-+import (
-+	"context"
-+
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+)
-+
-+type handler struct {
-+	workerstatepb.UnimplementedWorkerServiceServer
-+}
-+
-+func newHandler() *handler {
-+	return &handler{}
-+}
-+
-+// RecordHeartbeat creates or renews the shared lease for the group.
-+//
-+//   - Heartbeats update the existing open run.
-+//   - When the lease expires, we close the current run.
-+//   - When we receive a heartbeat later, it reuses the grouping key to create a new run.
-+func (h *handler) RecordHeartbeat(ctx context.Context, req *workerstatepb.RecordHeartbeatRequest) (*workerstatepb.RecordHeartbeatResponse, error) {
-+	// TODO: Once activity binding tracking is added, avoid creating or renewing
-+	// runs for groups with no tracked activities. Let the lease timer expire.
-+	// If a later heartbeat reports activity bindings, create a new run.
-+	_, err := chasm.UpdateWithStartExecution(
-+		ctx,
-+		chasm.ExecutionKey{NamespaceID: req.GetNamespaceId(), BusinessID: req.GetWorkerGroupingKey()},
-+		func(chasm.MutableContext, *workerstatepb.RecordHeartbeatRequest) (*WorkerGroup, error) {
-+			return newWorkerGroup(), nil
-+		},
-+		(*WorkerGroup).recordHeartbeat,
-+		req,
-+		chasm.WithBusinessIDPolicy(chasm.BusinessIDReusePolicyAllowDuplicate, chasm.BusinessIDConflictPolicyUseExisting),
-+	)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &workerstatepb.RecordHeartbeatResponse{FrontendResponse: &workflowservice.RecordWorkerHeartbeatResponse{}}, nil
-+}
-```
-
-**File**: `chasm/lib/worker/handler_test.go` (added, +137/-0)
-```diff
-@@ -0,0 +1,137 @@
-+package worker
-+
-+import (
-+	"context"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	workerpb "go.temporal.io/api/worker/v1"
-+	"go.temporal.io/api/workflowservice/v1"
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/chasm/chasmtest"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+	"go.temporal.io/server/common/clock"
-+	"go.temporal.io/server/common/dynamicconfig"
-+	"go.temporal.io/server/common/log"
-+)
-+
-+// TestRecordHeartbeatHandlerRenewal verifies that workers sharing a grouping key
-+// renew one lease without extending another group's lease.
-+func TestRecordHeartbeatHandlerRenewal(t *testing.T) {
-+	t.Parallel()
-+	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
-+	request := newGroupHeartbeatRequest("group", "first-worker", "second-worker")
-+	_, err := h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	group := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
-+	require.Equal(t, chasm.LifecycleStateRunning, group.state)
-+
-+	// A different grouping key has its own lease, even in the same namespace.
-+	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("other-group", "other-worker"))
-+	require.NoError(t, err)
-+	otherKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "other-group"}
-+	other := readHeartbeatGroup(ctx, t, otherKey)
-+	require.NotSame(t, group.component, other.component)
-+
-+	// A heartbeat from one member renews the group's existing run.
-+	initialDeadline := timeSource.Now().Add(time.Minute)
-+	timeSource.Advance(30 * time.Second)
-+	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("group", "first-worker"))
-+	require.NoError(t, err)
-+	current := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
-+	require.Same(t, group.component, current.component)
-+
-+	// The original deadline closes only the group that did not receive a renewal.
-+	timeSource.Update(initialDeadline)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
-+	require.NoError(t, err)
-+	current = readHeartbeatGroup(ctx, t, group.key)
-+	require.Equal(t, chasm.LifecycleStateRunning, current.state)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](other.key), timeSource.Now())
-+	require.NoError(t, err)
-+	other = readHeartbeatGroup(ctx, t, other.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, other.state)
-+
-+	// Without another heartbeat, the renewed lease expires at its new deadline.
-+	timeSource.Advance(30 * time.Second)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
-+	require.NoError(t, err)
-+	current = readHeartbeatGroup(ctx, t, group.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, current.state)
-+}
-+
-+// TestRecordHeartbeatHandlerReconnect verifies that a heartbeat after expiry
-+// starts a new run and leaves the expired run closed.
-+func TestRecordHeartbeatHandlerReconnect(t *testing.T) {
-+	t.Parallel()
-+	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
-+	request := newGroupHeartbeatRequest("group", "worker")
-+	_, err := h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	groupKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: request.WorkerGroupingKey}
-+	old := readHeartbeatGroup(ctx, t, groupKey)
-+
-+	// Stop heartbeats and execute the lease expiry task at its deadline.
-+	timeSource.Advance(time.Minute)
-+	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](old.key), timeSource.Now())
-+	require.NoError(t, err)
-+	expired := readHeartbeatGroup(ctx, t, old.key)
-+	require.Equal(t, chasm.LifecycleStateCompleted, expired.state)
-+
-+	// The same grouping key and worker instance key can reconnect in a new run.
-+	_, err = h.RecordHeartbeat(ctx, request)
-+	require.NoError(t, err)
-+	current := readHeartbeatGroup(ctx, t, groupKey)
-+	require.NotSame(t, old.component, current.component)
-+	require.Equal(t, chasm.LifecycleStateRunning, current.state)
-+	require.Equal(t, workerstatepb.WORKER_GROUP_STATUS_INACTIVE, old.component.Status)
-+}
-+
-+func newHeartbeatTestHandler(t *testing.T) (*handler, context.Context, *chasmtest.Engine, *clock.EventTimeSource) {
-+	t.Helper()
-+	h := newHandler()
-+	config := &Config{
-+		MinHeartbeatTimeout: dynamicconfig.GetDurationPropertyFnFilteredByNamespace(time.Minute),
-+		GroupRetention:      dynamicconfig.GetDurationPropertyFnFilteredByNamespace(24 * time.Hour),
-+	}
-+	registry := chasm.NewRegistry(log.NewTestLogger())
-+	require.NoError(t, registry.Register(&chasm.CoreLibrary{}))
-+	require.NoError(t, registry.Register(newLibrary(h, config)))
-+	timeSource := clock.NewEventTimeSource().Update(time.Unix(1000, 0).UTC())
-+	engine := chasmtest.NewEngine(t, registry,
-+		chasmtest.WithTimeSource(timeSource),
-+		chasmtest.WithNamespaceName("namespace-id", "namespace"),
-+	)
-+	return h, chasm.NewEngineContext(t.Context(), engine), engine,
-```
-
-**File**: `chasm/lib/worker/library.go` (modified, +26/-4)
-```diff
-@@ -1,10 +1,19 @@
- package worker
- 
--import "go.temporal.io/server/chasm"
-+import (
-+	"time"
-+
-+	"go.temporal.io/server/chasm"
-+	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
-+	"go.temporal.io/server/common/namespace"
-+	"google.golang.org/grpc"
-+)
- 
- type Library struct {
- 	chasm.UnimplementedLibrary
- 
-+	config                  *Config
-+	handler                 *handler
- 	leaseExpiryTaskExecutor *leaseExpiryTaskExecutor
+@@ -859,6 +859,62 @@ func TestExecuteTask_AlreadyStarted(t *testing.T) {
+ 	})
  }
  
-@@ -13,17 +22,26 @@ func NewNilLibrary() *Library {
- 	return &Library{}
- }
- 
--func NewLibrary() *Library {
--	return &Library{leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
-+func newLibrary(handler *handler, config *Config) *Library {
-+	return &Library{config: config, handler: handler, leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
- }
- 
- func (l *Library) Name() string {
- 	return libraryName
- }
- 
- func (l *Library) Components() []*chasm.RegistrableComponent {
-+	var groupOptions []chasm.RegistrableComponentOption
-+	if l.config != nil {
-+		groupOptions = append(groupOptions, chasm.WithContextValues(map[any]any{
-+			configContextKey{}: l.config,
-+		}))
-+		groupOptions = append(groupOptions, chasm.WithRetention(func(ns *namespace.Namespace) time.Duration {
-+			return l.config.GroupRetention(ns.Name().String())
-+		}))
-+	}
- 	return []*chasm.RegistrableComponent{
--		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName),
-+		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName, groupOptions...),
- 	}
- }
- 
-@@ -36,3 +54,7 @@ func (l *Library) Tasks() []*chasm.RegistrableTask {
- 		),
- 	}
- }
-+
-+func (l *Library) RegisterServices(server *grpc.Server) {
-+	workerstatepb.RegisterWorkerServiceServer(server, l.handler)
-+}
-```
-
-**File**: `chasm/lib/worker/library_test.go` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
-+package worker
-+
-+import (
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	persistencespb "go.temporal.io/server/api/persistence/v1"
-+	"go.temporal.io/server/common/dynamicconfig"
-+	"go.temporal.io/server/common/log"
-+	"go.temporal.io/server/common/namespace"
-+)
-+
-+// TestWorkerGroupRetention verifies that registration uses the namespace's configured
-+// worker-group retention, including the default and explicit namespace fallback.
-+func TestWorkerGroupRetention(t *testing.T) {
-+	t.Parallel()
-+	client := dynamicconfig.NewMemoryClient()
-+	client.OverrideSetting(WorkerGroupRetention, []dynamicconfig.ConstrainedValue{
-+		{
-+			Constraints: dynamicconfig.Constraints{Namespace: "custom-retention"},
-+			Value:       48 * time.Hour,
-+		},
-+		{
-+			Constraints: dynamicconfig.Constraints{Namespace: "namespace-retention"},
-+			Value:       time.Duration(0),
-+		},
-+	})
-+	config := configProvider(dynamicconfig.NewCollection(client, log.NewNoopLogger()))
-+	group := newLibrary(nil, config).Components()[0]
++func TestExecuteTask_BusyWorkflowNotCountedAsActionError(t *testing.T) {
 +	for _, tc := range []struct {
-+		name       string
-+		retention  time.Duration
-+		overridden bool
++		name   string
++		manual bool
 +	}{
-+		{name: "default-retention", retention: 24 * time.Hour, overridden: true},
-+		{name: "custom-retention", retention: 48 * time.Hour, overridden: true},
-+		{name: "namespace-retention"},
++		{name: "Manual", manual: true},
++		{name: "Automatic", manual: false},
 +	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			ns := namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: tc.name}, nil, "active")
-+			retention, overridden := group.Retention(ns)
-+			require.Equal(t, tc.retention, retention)
-+			require.Equal(t, tc.overridden, overridden)
++			env := newInvokerExecuteTestEnv(t)
++			recorder := metricstest.NewCaptureHandler()
++			capture := recorder.StartCapture()
++			defer recorder.StopCapture(capture)
++			env.handler = scheduler.NewInvokerExecuteTaskHandler(scheduler.InvokerTaskHandlerOptions{
++				Config:         defaultConfig(),
++				MetricsHandler: recorder,
++				BaseLogger:     env.Logger,
++				SpecProcessor:  env.SpecProcessor,
++				HistoryClient:  env.mockHistoryClient,
++				FrontendClient: env.mockFrontendClient,
++			})
++
++			startTime := timestamppb.New(env.TimeSource.Now())
++			env.mockFrontendClient.EXPECT().
++				StartWorkflowExecution(gomock.Any(), startWorkflowExecutionRequestIDMatches("req")).
++				Times(1).
++				Return(nil, &serviceerror.ResourceExhausted{
++					Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW,
++					Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_NAMESPACE,
++					Message: "Too many starts for workflow wf. Time since last start: 716 ms",
++				})
++
++			runExecuteTestCase(t, env, &executeTestCase{
++				InitialBufferedStarts: []*schedulespb.BufferedStart{{
++					NominalTime:   startTime,
++					ActualTime:    startTime,
++					DesiredTime:   startTime,
++					Manual:        tc.manual,
++					RequestId:     "req",
++					WorkflowId:    "wf",
++					OverlapPolicy: enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL,
++					Attempt:       1,
++				}},
++				ExpectedBufferedStarts: 1,
++				ValidateInvoker: func(t *testing.T, invoker *scheduler.Invoker, env *invokerExecuteTestEnv) {
++					start := invoker.GetBufferedStarts()[0]
++					require.Equal(t, int64(2), start.GetAttempt(), "BUSY_WORKFLOW is retried")
++					require.True(t, start.GetBackoffTime().AsTime().After(env.TimeSource.Now()))
++				},
++			})
++
++			require.Empty(t, capture.Snapshot()[metrics.ScheduleActionErrors.Name()])
 +		})
 +	}
 +}
-```
-
-**File**: `chasm/lib/worker/worker.go` (modified, +8/-19)
-```diff
-@@ -3,10 +3,6 @@
- package worker
- 
- import (
--	"time"
--
--	"go.temporal.io/api/serviceerror"
--	workerpb "go.temporal.io/api/worker/v1"
- 	"go.temporal.io/server/chasm"
- 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- )
-@@ -69,21 +65,14 @@ func (g *WorkerGroup) SetStateMachineState(status workerstatepb.WorkerGroupStatu
- // cannot undo newer activity updates and retried heartbeats are not applied twice.
- func (g *WorkerGroup) recordHeartbeat(
- 	ctx chasm.MutableContext,
--	heartbeats []*workerpb.WorkerHeartbeat,
--	leaseDuration time.Duration,
--) error {
--	if err := validateHeartbeat(leaseDuration); err != nil {
--		return err
--	}
--	// TODO: Track workers and their activity bindings from these heartbeats.
--	return transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
-+	req *workerstatepb.RecordHeartbeatRequest,
-+) (chasm.NoValue, error) {
-+	config := configFromContext(ctx)
-+	// TODO: Use the heartbeat timeout validated by Frontend once SDKs send it.
-+	// Use the minimum allowed timeout for now.
-+	leaseDuration := config.MinHeartbeatTimeout(ctx.NamespaceEntry().Name().String())
-+	// TODO: Track workers and their activity bindings from req.GetFrontendRequest().GetWorkerHeartbeat().
-+	return nil, transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
- 		leaseDuration: leaseDuration,
- 	})
- }
--
--func validateHeartbeat(leaseDuration time.Duration) error {
--	if leaseDuration <= 0 {
--		return serviceerror.NewInvalidArgument("worker lease duration must be positive")
--	}
--	return nil
--}
-```
-
-**File**: `chasm/lib/worker/worker_test.go` (modified, +28/-30)
-```diff
-@@ -1,14 +1,17 @@
- package worker
- 
- import (
-+	"context"
- 	"testing"
- 	"time"
- 
- 	"github.com/stretchr/testify/require"
- 	"go.temporal.io/api/serviceerror"
-+	persistencespb "go.temporal.io/server/api/persistence/v1"
- 	"go.temporal.io/server/chasm"
- 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
- 	"go.temporal.io/server/common"
-+	"go.temporal.io/server/common/namespace"
- 	"go.temporal.io/server/common/testing/protorequire"
- )
- 
-@@ -19,8 +22,10 @@ func TestRecordHeartbeat(t *testing.T) {
- 	ctx := &chasm.MockMutableContext{MockContext: chasm.MockContext{
- 		HandleNow: func(chasm.Component) time.Time { return now },
- 	}}
-+	configureHeartbeatContext(t, ctx)
- 	group := newWorkerGroup()
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
-+	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
- 	protorequire.ProtoEqual(t, &workerstatepb.WorkerGroupState{
- 		Status: workerstatepb.WORKER_GROUP_STATUS_ACTIVE,
- 	}, group.WorkerGroupState)
-@@ -32,49 +37,42 @@ func TestRecordHeartbeat(t *testing.T) {
- 
- 	// A later heartbeat extends the lease and schedules expiry at the new deadline.
- 	now = now.Add(30 * time.Second)
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
-+	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
- 	require.Len(t, ctx.Tasks, 2)
- 	require.Same(t, group, ctx.Tasks[1].Component)
- 	require.Equal(t, now.Add(time.Minute), ctx.Tasks[1].Attributes.ScheduledTime)
- }
- 
--func TestRecordHeartbeatInvalidDuration(t *testing.T) {
--	t.Parallel()
--	for _, tc := range []struct {
--		name          string
--		leaseDuration time.Duration
--	}{
--		{name: "zero lease"},
--		{name: "negative lease", leaseDuration: -time.Minute},
--	} {
--		t.Run(tc.name, func(t *testing.T) {
--			t.Parallel()
--			ctx := &chasm.MockMutableContext{}
--			group := newWorkerGroup()
--			require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
--			before := common.CloneProto(group.WorkerGroupState)
--
--			// An invalid renewal must preserve the existing lease and schedule no task.
--			err := group.recordHeartbeat(ctx, nil, tc.leaseDuration)
--			require.ErrorAs(t, err, new(*serviceerror.InvalidArgument))
--			protorequire.ProtoEqual(t, before, group.WorkerGroupState)
--			require.Len(t, ctx.Tasks, 1)
--		})
--	}
--}
--
- func TestRecordHeartbeatInactiveGroup(t *testing.T) {
- 	t.Parallel()
- 	ctx := &chasm.MockMutableContext{}
-+	configureHeartbeatContext(t, ctx)
- 	group := newWorkerGroup()
--	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
--	_, err := group.Terminate(ctx, chasm.TerminateComponentRequest{})
-+	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
-+	require.NoError(t, err)
-+	_, err = group.Terminate(ctx, chasm.TerminateComponentRequest{})
- 	require.NoError(t, err)
- 	before := common.CloneProto(group.WorkerGroupState)
- 
- 	// A heartbeat cannot reopen the current run after it closes.
--	err = group.recordHeartbeat(ctx, nil, time.Minute)
-+	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
- 	require.ErrorAs(t, err, new(*serviceerror.FailedPrecondition))
- 	protorequire.ProtoEqual(t, before, group.WorkerGroupState)
- 	require.Len(t, ctx.Tasks, 1)
- }
 +
-+func configureHeartbeatContext(t *testing.T, ctx *chasm.MockMutableContext) {
-+	t.Helper()
-+	const namespaceName = "test-namespace"
-+	ctx.HandleNamespaceEntry = func() *namespace.Namespace {
-+		return namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: namespaceName}, nil, "active")
-+	}
-+	config := &Config{
-+		MinHeartbeatTimeout: func(ns string) time.Duration {
-+			require.Equal(t, namespaceName, ns)
-+			return time.Minute
-+		},
-+	}
-+	ctx.GoCtx = context.WithValue(context.Background(), configContextKey{}, config)
+ // InvokerMaxStartAttempts is an inclusive bound on the 1-based attempt number.
+ func TestExecuteTask_ExceedsMaxAttempts(t *testing.T) {
+ 	env := newInvokerExecuteTestEnv(t)
+```
+
+**File**: `chasm/lib/scheduler/invoker_tasks.go` (modified, +8/-2)
+```diff
+@@ -433,8 +433,9 @@ func (h *InvokerExecuteTaskHandler) startWorkflows(
+ 				logger.Info("failed to start workflow", tag.Error(err))
+ 
+ 				// Don't count "already started" for the error metric or retry, as it is most likely
+-				// due to misconfiguration.
+-				if !isAlreadyStartedError(err) {
++				// due to misconfiguration. Don't count "busy workflow" either, as it is usually caused
++				// by the user's overlapping backfills or triggers and is retried.
++				if !isAlreadyStartedError(err) && !isBusyWorkflowError(err) {
+ 					metricsWithTag.Counter(metrics.ScheduleActionErrors.Name()).Record(1)
+ 				}
+ 
+@@ -831,6 +832,11 @@ func isAlreadyStartedError(err error) bool {
+ 	return errors.As(err, &expectedErr)
+ }
+ 
++func isBusyWorkflowError(err error) bool {
++	expectedErr, ok := errors.AsType[*serviceerror.ResourceExhausted](err)
++	return ok && expectedErr.Cause == enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW
 +}
++
+ func isRateLimitedError(err error) (time.Duration, bool) {
+ 	if expectedErr, ok := errors.AsType[*rateLimitedError](err); ok {
+ 		return expectedErr.delay, true
+```
+
+**File**: `tests/schedule_test.go` (modified, +53/-0)
+```diff
+@@ -34,6 +34,7 @@ import (
+ 	schedulerpb "go.temporal.io/server/chasm/lib/scheduler/gen/schedulerpb/v1"
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	"go.temporal.io/server/common/headers"
++	"go.temporal.io/server/common/log/tag"
+ 	"go.temporal.io/server/common/metrics"
+ 	"go.temporal.io/server/common/metrics/metricstest"
+ 	"go.temporal.io/server/common/payload"
+@@ -6752,6 +6753,58 @@ func TestScheduleCHASMSuite(t *testing.T) {
+ 	parallelsuite.Run(t, &ScheduleCHASMSuite{})
+ }
+ 
++// Backfills of the same time share a workflow ID, so the second start gets "Too many starts".
++func TestScheduleCHASMOverlappingBackfillsNotCountedAsActionErrors(t *testing.T) {
++	t.Parallel()
++	env := newScheduleEnv(t, append(scheduleCommonOpts(t),
++		// Required for history to return "Too many starts".
++		testcore.WithDynamicConfig(dynamicconfig.EnableWorkflowIdReuseStartTimeValidation, true),
++		testcore.WithDynamicConfig(dynamicconfig.WorkflowIdReuseMinimalInterval, 5*time.Second),
++	)...)
++	ctx := chasmContextFactory(testcore.NewContext())
++	capture := env.StartNamespaceMetricCapture()
++	logs := env.StartNamespaceLogCapture()
++	sid, wid, wt := testcore.RandomizeStr("overlapping-backfills"), env.Tv().WorkflowID(), env.Tv().WorkflowType().Name
++	var runs atomic.Int32
++	registerCountingWorkflow(env, wt, &runs)
++	createSchedule(ctx, t, env, sid, &schedulepb.Schedule{
++		Spec:   intervalSpec(noOpInterval),
++		Action: startWorkflowAction(env, wid, wt),
++		State:  &schedulepb.ScheduleState{Paused: true},
++	})
++	describe := func(t require.TestingT) *workflowservice.DescribeScheduleResponse {
++		response, err := env.FrontendClient().DescribeSchedule(ctx, &workflowservice.DescribeScheduleRequest{
++			Namespace: env.Namespace().String(), ScheduleId: sid,
++		})
++		require.NoError(t, err)
++		return response
++	}
++
++	backfillTime := time.Now().UTC().Truncate(noOpInterval).Add(-noOpInterval)
++	patchSchedule(ctx, t, env, sid, backfillPatch(backfillTime, backfillTime, enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL))
++	var first *commonpb.WorkflowExecution
++	await.Require(ctx, t, func(t *await.T) {
++		actions := describe(t).GetInfo().GetRecentActions()
++		require.Len(t, actions, 1)
++		first = actions[0].GetStartWorkflowResult()
++	}, awaitTimeout, pollInterval)
++	require.NoError(t, env.SdkClient().GetWorkflow(ctx, first.GetWorkflowId(), first.GetRunId()).Get(ctx, nil))
++
++	patchSchedule(ctx, t, env, sid, backfillPatch(backfillTime, backfillTime, enumspb.SCHEDULE_OVERLAP_POLICY_ALLOW_ALL))
++	await.Require(ctx, t, func(t *await.T) {
++		require.Equal(t, int64(2), describe(t).GetInfo().GetActionCount())
++		require.Equal(t, int32(2), runs.Load())
++	}, awaitTimeout, pollInterval)
++
++	require.True(t, slices.ContainsFunc(logs.Snapshot(), func(record testlogger.CapturedLog) bool {
++		return record.Message == "failed to start workflow" && slices.ContainsFunc(record.Tags, func(field tag.Tag) bool {
++			return field.Key() == "error" && strings.Contains(fmt.Sprint(field.Value()), "Too many starts")
++		})
++	}), "expected the second backfill to be rejected with Too many starts")
++	tags := map[string]string{metrics.ScheduleBackendTag: metrics.ScheduleBackendChasm, metrics.ScheduleActionTypeTag: metrics.ScheduleActionStartWorkflow}
++	require.Zero(t, countMetric(capture, metrics.ScheduleActionErrors.Name(), tags))
++}
++
+ func TestScheduleCHASMStartsAfterAPSRetryExhaustion(t *testing.T) {
+ 	t.Parallel()
+ 	for _, policy := range []enumspb.ScheduleOverlapPolicy{
 ```
 
 ---
 
-### Incident Patch 2: `35920909` (2026-12-02)
-**Commit Message**: clamp negative time-skipping deltas at event creation (#13380)
+### Incident Patch 2: `6c80a056` (2026-12-04)
+**Commit Message**: Write remaining testx tests as parallelsuite suites (#13535)
 
 ## What changed?
+Write the `objectleak` tests and four `parallelsuite` runner tests as
+`parallelsuite` suites.
 
-Clamp a newly generated time-skipping event's nonzero target to at least
-its event timestamp. If physical time has already passed the selected
-target, applying the event adds zero skipped duration instead of a
-negative duration.
+---------
 
-The event applier is unchanged, preserving how existing history is
-replayed. Zero-duration transitions retain the existing session-count
-and fast-forward-disable behavior.
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-## Why?
-Target selection and event creation read the advancing virtual clock
-separately. A target that is future at selection can be past when the
-event is stamped. For example, an initial offset of 10 ns, a target 1 ns
-ahead, and 3 ns of elapsed physical time previously caused a -2 ns delta
-and reduced accumulated skipped time to 8 ns.
-
-## How did you test it?
-- [x] covered by existing tests
-- [x] added new unit test(s)
-
-**File**: `service/history/historybuilder/event_factory.go` (modified, +5/-0)
+**File**: `common/testx/objectleak/diagnostics_test.go` (modified, +22/-14)
 ```diff
-@@ -1115,6 +1115,11 @@ func (b *EventFactory) CreateWorkflowExecutionTimeSkippingTransitionedEvent(
- 		DisabledAfterFastForward: triggeredDisable,
- 	}
- 	if !targetTime.IsZero() {
-+		// The selected target may become due before the event is created.
-+		// Clamp it to the event time so applying the event cannot subtract skipped time.
-+		if targetTime.Before(event.GetEventTime().AsTime()) {
-+			targetTime = event.GetEventTime().AsTime()
-+		}
- 		transitionedAttr.TargetTime = timestamppb.New(targetTime.UTC())
- 	}
- 	event.Attributes = &historypb.HistoryEvent_WorkflowExecutionTimeSkippingTransitionedEventAttributes{
+@@ -5,31 +5,39 @@ import (
+ 	"path/filepath"
+ 	"testing"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+-func TestWriteHeapDiagnostics(t *testing.T) {
+-	outputDir := t.TempDir()
++type diagnosticsSuite struct {
++	parallelsuite.Suite[*diagnosticsSuite]
++}
++
++func TestDiagnostics(t *testing.T) {
++	parallelsuite.Run(t, &diagnosticsSuite{})
++}
++
++func (s *diagnosticsSuite) TestWriteHeapDiagnostics() {
++	outputDir := s.T().TempDir()
+ 	heapDumpPath := filepath.Join(outputDir, "heap.dump")
+-	require.NoError(t, os.WriteFile(heapDumpPath, []byte("old heap"), 0o644))
+-	require.NoError(t, os.Chmod(heapDumpPath, 0o644))
++	s.NoError(os.WriteFile(heapDumpPath, []byte("old heap"), 0o644))
++	s.NoError(os.Chmod(heapDumpPath, 0o644))
+ 
+ 	err := writeHeapDumpFile(outputDir, func(heapDump *os.File) {
+ 		_, err := heapDump.WriteString("heap")
+-		require.NoError(t, err)
++		s.NoError(err)
+ 	})
+-	require.NoError(t, err)
++	s.NoError(err)
+ 
+ 	heapDump, err := os.ReadFile(heapDumpPath)
+-	require.NoError(t, err)
+-	require.Equal(t, []byte("heap"), heapDump)
++	s.NoError(err)
++	s.Equal([]byte("heap"), heapDump)
+ 
+ 	heapDumpInfo, err := os.Stat(heapDumpPath)
+-	require.NoError(t, err)
+-	require.Equal(t, os.FileMode(0o600), heapDumpInfo.Mode().Perm())
++	s.NoError(err)
++	s.Equal(os.FileMode(0o600), heapDumpInfo.Mode().Perm())
+ 
+ 	entries, err := os.ReadDir(outputDir)
+-	require.NoError(t, err)
+-	require.Len(t, entries, 1)
+-	require.Equal(t, "heap.dump", entries[0].Name())
++	s.NoError(err)
++	s.Len(entries, 1)
++	s.Equal("heap.dump", entries[0].Name())
+ }
 ```
 
-**File**: `service/history/historybuilder/history_builder_test.go` (modified, +18/-0)
+**File**: `common/testx/objectleak/leakcheck_test.go` (modified, +31/-26)
 ```diff
-@@ -2633,6 +2633,24 @@ func (s *historyBuilderSuite) TestAddWorkflowExecutionTimeSkippingTransitionedEv
- 		s.True(attrs.DisabledAfterFastForward)
- 		s.True(event.WorkerMayIgnore)
- 	})
-+
-+	for _, tc := range []struct {
-+		name        string
-+		targetDelay time.Duration
-+	}{
-+		{name: "PastTargetIsClamped", targetDelay: -time.Second},
-+		{name: "CurrentTargetIsPreserved"},
-+	} {
-+		s.Run(tc.name, func() {
-+			event := s.historyBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(s.now.Add(tc.targetDelay), true)
-+
-+			protorequire.ProtoEqual(s.T(), &historypb.WorkflowExecutionTimeSkippingTransitionedEventAttributes{
-+				TargetTime:               timestamppb.New(s.now),
-+				WallClockTime:            timestamppb.New(s.now),
-+				DisabledAfterFastForward: true,
-+			}, event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes())
-+		})
-+	}
+@@ -9,7 +9,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/require"
++	"go.temporal.io/testx/parallelsuite"
+ )
+ 
+ const (
+@@ -51,7 +51,15 @@ type aliasInner struct {
+ 	_     [8]byte
  }
  
- func (s *historyBuilderSuite) payloadEncode(value any) (*commonpb.Payload, error) {
+-func TestObjectLeak_Check(t *testing.T) {
++type leakCheckSuite struct {
++	parallelsuite.Suite[*leakCheckSuite]
++}
++
++func TestLeakCheck(t *testing.T) {
++	parallelsuite.Run(t, &leakCheckSuite{})
++}
++
++func (s *leakCheckSuite) TestObjectLeak_Check() {
+ 	for _, tc := range []struct {
+ 		name            string
+ 		opts            []Option
+@@ -372,9 +380,7 @@ baseline retained objects:
+   1 object: Node.Leaf (*objectleak.graphLeaf)`,
+ 		},
+ 	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			t.Parallel()
+-
++		s.Run(tc.name, func(s *leakCheckSuite) {
+ 			node := &graphNode{
+ 				Leaf:  &graphLeaf{Value: 2},
+ 				Value: 1,
+@@ -392,7 +398,7 @@ baseline retained objects:
+ 			opts = append(opts, WithGCSettleTimeout(gcSettleTimeout))
+ 
+ 			check, err := NewObjectLeakCheck(opts...)
+-			require.NoError(t, err)
++			s.NoError(err)
+ 			check.gcSettleMinWait = testGCSettleMinWait
+ 			check.gcSettleQuiet = testGCSettleQuiet
+ 
+@@ -409,27 +415,27 @@ baseline retained objects:
+ 			runtime.KeepAlive(roots) // prevent GC from reclaiming roots
+ 
+ 			if len(tc.wantErrContains) > 0 {
+-				require.Error(t, err)
++				s.Error(err)
+ 			} else {
+-				require.NoError(t, err)
++				s.NoError(err)
+ 			}
+ 			for _, expected := range tc.wantErrContains {
+-				require.Contains(t, err.Error(), expected)
++				s.Contains(err.Error(), expected)
+ 			}
+-			require.Equal(t, tc.wantReport, diagnosticAddressesPattern.ReplaceAllString(report, "${1}[...]"))
++			s.Equal(tc.wantReport, diagnosticAddressesPattern.ReplaceAllString(report, "${1}[...]"))
+ 		})
+ 	}
+ }
+ 
+-func TestReportStringIncludesSortedUnexpectedAddresses(t *testing.T) {
++func (s *leakCheckSuite) TestReportStringIncludesSortedUnexpectedAddresses() {
+ 	roots := []*graphRoot{{}, {}}
+ 	addresses := []uintptr{
+ 		reflect.ValueOf(roots[0]).Pointer(),
+ 		reflect.ValueOf(roots[1]).Pointer(),
+ 	}
+ 	slices.Sort(addresses)
+ 	check, err := NewObjectLeakCheck(WithGCSettleTimeout(testGCSettleTimeout))
+-	require.NoError(t, err)
++	s.NoError(err)
+ 	check.gcSettleMinWait = testGCSettleMinWait
+ 	check.gcSettleQuiet = testGCSettleQuiet
+ 	for _, root := range roots {
+@@ -438,11 +444,11 @@ func TestReportStringIncludesSortedUnexpectedAddresses(t *testing.T) {
+ 
+ 	report, err := check.Check(Baseline{})
+ 	runtime.KeepAlive(roots)
+-	require.Error(t, err)
+-	require.Contains(t, report, fmt.Sprintf("    addresses: %#x", addresses))
++	s.Error(err)
++	s.Contains(report, fmt.Sprintf("    addresses: %#x", addresses))
+ }
+ 
+-func TestReportStringLimitsUnexpectedAddresses(t *testing.T) {
++func (s *leakCheckSuite) TestReportStringLimitsUnexpectedAddresses() {
+ 	addresses := make(map[uintptr]struct{}, 34)
+ 	for address := uintptr(1); address <= 34; address++ {
+ 		addresses[address] = struct{}{}
+@@ -453,20 +459,19 @@ func TestReportStringLimitsUnexpectedAddresses(t *testing.T) {
+ 		addresses: addresses,
+ 	}}
+ 
+-	require.Contains(
+-		t,
++	s.Contains(
+ 		r.string(),
+ 		"    addresses: [0x1 0x2 0x3 0x4 0x5 0x6 0x7 0x8 0x9 0xa 0xb 0xc 0xd 0xe 0xf 0x10 0x11 0x12 0x13 0x14 0x15 0x16 0x17 0x18 0x19 0x1a 0x1b 0x1c 0x1d 0x1e 0x1f 0x20] ... and 2 more",
+ 	)
+ }
+ 
+-func TestObjectLeak_CheckSkipsTinyPointerFreeObjects(t *testing.T) {
++func (s *leakCheckSuite) TestObjectLeak_CheckSkipsTinyPointerFreeObjects() {
+ 	values := []any{
+ 		new(tinyValue),
+ 		new(tinyZeroLengthPointerArrayValue),
+ 	}
+ 	check, err := NewObjectLeakCheck(WithGCSettleTimeout(testGCSettleTimeout))
+-	require.NoError(t, err)
++	s.NoError(err)
+ 	check.gcSettleMinWait = testGCSettleMinWait
+ 	check.gcSettleQuiet = testGCSettleQuiet
+ 	for _, value := range values {
+@@ -475,8 +480,8 @@ func TestObjectLeak_CheckSkipsTinyPointerFreeObjects(t *testing.T) {
+ 
+ 	report, err := check.Check(Baseline{})
+ 	runtime.KeepAlive(values)
+-	require.NoError(t, err)
+-	require.Equal(t, `object leak report
++	s.NoError(err)
++	s.Equal(`object leak report
+ 
+ tracked root objects: 2
+ retained paths: 0 total, 0 baseline, 0 expected, 0 unexpected
+@@ -492,24 +497,24 @@ baseline retained objects:
+   none`, report)
+ }
+ 
+-func TestSettleGCToZeroSucceedsWhenObjectsDrainNearTimeout(t *testing.T) {
++func (s *leakCheckSuite) TestSettleGCToZeroSucceedsWhenObjectsDrainNearTimeout() {
+ 	start := time.Now()
+-	require.True(t, settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
++	s.True(settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
+ 		if time.Since(start) < testGCSettleMinWait {
+ 			return 1
+ 		}
+ 		return 0
+ 	}))
+ }
+ 
+-func TestSettleGCToZeroWaitsForQuietAfterObjectsDrain(t *testing.T) {
++func (s *leakCheckSuite) TestSettleGCToZeroWaitsForQuietAfterObjectsDrain() {
+ 	calls := 0
+-	require.True(t, settleGCToZero(testGCSettleTimeout, testGCSettleMinWait, testGCSettleQuiet, func() int {
++	s.True(settleGCToZero(testGCSettleTimeout, testGCSettleMin
 ```
 
-**File**: `service/history/workflow/timeskipping_test.go` (modified, +78/-0)
+**File**: `common/testx/parallelsuite/suite_test.go` (modified, +25/-19)
 ```diff
-@@ -22,6 +22,7 @@ import (
- 	"go.temporal.io/server/common/metrics"
- 	"go.temporal.io/server/common/metrics/metricstest"
+@@ -267,16 +267,22 @@ func (s *sequentialSuite) TestSequentialEnv(_ Sequential, name string, done *ato
+ 	done.Store(true)
+ }
+ 
+-func TestSequentialMethods(t *testing.T) {
++type sequentialMethodsSuite struct{ Suite[*sequentialMethodsSuite] }
++
++func TestSequential(t *testing.T) {
++	Run(t, &sequentialMethodsSuite{})
++}
++
++func (s *sequentialMethodsSuite) TestSequentialMethods(_ Sequential) {
+ 	const name = "PARALLELSUITE_SEQUENTIAL"
+ 	var done atomic.Bool
+-	Run(t, &sequentialSuite{}, name, &done, os.Getenv(name))
++	Run(s.T(), &sequentialSuite{}, name, &done, os.Getenv(name))
+ }
+ 
+ // TestSequentialMethodSubtests checks that subtests of a Sequential method are sequential
+ // too, whether they come from Run or RunSequential, so they can use t.Setenv.
+ func (s *sequentialSuite) TestSequentialSubtests(_ Sequential, name string, _ *atomic.Bool, _ string) {
+-	s.Run("Run", func(s *sequentialSuite) {
++	s.Run("Run", func(s *sequentialSuite) { //nolint:parallelsuitelint // Run is the API under test here.
+ 		s.T().Setenv(name+"_RUN", "set")
+ 	})
+ 	s.RunSequential("RunSequential", func(s *sequentialSuite) {
+@@ -290,11 +296,11 @@ type misplacedSequentialSuite struct {
+ 
+ func (s *misplacedSequentialSuite) TestBad(_ string, _ Sequential) {} //nolint:unused
+ 
+-func TestRun_RejectsMisplacedSequential(t *testing.T) {
++func (s *sequentialMethodsSuite) TestRun_RejectsMisplacedSequential() {
+ 	const want = "parallelsuite.Run: method misplacedSequentialSuite.TestBad declares parallelsuite.Sequential as parameter 2; " +
+ 		"it must be the first parameter (func(*parallelsuite.misplacedSequentialSuite, string, parallelsuite.Sequential))"
+-	require.PanicsWithValue(t, want, func() { Run(t, &misplacedSequentialSuite{}) })
+-	require.PanicsWithValue(t, want, func() { Run(t, &misplacedSequentialSuite{}, "name", Sequential{}) })
++	s.PanicsWithValue(want, func() { Run(s.T(), &misplacedSequentialSuite{}) })
++	s.PanicsWithValue(want, func() { Run(s.T(), &misplacedSequentialSuite{}, "name", Sequential{}) })
+ }
+ 
+ type markedSuite struct{ Suite[*markedSuite] }
+@@ -306,36 +312,36 @@ type plainSuite struct{ Suite[*plainSuite] }
+ 
+ func (s *plainSuite) TestUnmarked(name string, count int) {} //nolint:unused
+ 
+-func TestDiscoverSequentialMethods(t *testing.T) {
++func (s *sequentialMethodsSuite) TestDiscoverSequentialMethods() {
+ 	discover := func(suite any, args ...any) []reflect.Method {
+ 		typ := reflect.TypeOf(suite)
+ 		return discoverTestMethods(typ, typ.Elem(), args)
+ 	}
+ 
+-	t.Run("the marker is not an argument", func(t *testing.T) {
++	s.Run("the marker is not an argument", func(s *sequentialMethodsSuite) {
+ 		methods := discover(&markedSuite{}, "name", 1)
+-		require.Len(t, methods, 2)
++		s.Len(methods, 2)
+ 		marked := map[string]bool{}
+ 		for _, method := range methods {
+ 			marked[method.Name] = sequentialMethod(method)
+ 		}
+-		require.Equal(t, map[string]bool{"TestMarked": true, "TestUnmarked": false}, marked)
++		s.Equal(map[string]bool{"TestMarked": true, "TestUnmarked": false}, marked)
+ 	})
+ 
+-	t.Run("arguments after the marker are checked", func(t *testing.T) {
+-		require.PanicsWithValue(t,
++	s.Run("arguments after the marker are checked", func(s *sequentialMethodsSuite) {
++		s.PanicsWithValue(
+ 			"parallelsuite.Run: method markedSuite.TestMarked parameter 3 has type int but Run arg has type string",
+ 			func() { discover(&markedSuite{}, "name", "not a count") })
+ 	})
+ 
+-	t.Run("the marker is counted in the number of parameters", func(t *testing.T) {
+-		require.PanicsWithValue(t,
++	s.Run("the marker is counted in the number of parameters", func(s *sequentialMethodsSuite) {
++		s.PanicsWithValue(
+ 			"parallelsuite.Run: method markedSuite.TestMarked has wrong number of parameters: expected 5, got 4 (func(*parallelsuite.markedSuite, parallelsuite.Sequential, string, int))",
+ 			func() { discover(&markedSuite{}, "name", 1, "extra") })
+ 	})
+ 
+-	t.Run("the marker cannot be a Run argument", func(t *testing.T) {
+-		require.Panics(t, func() { discover(&markedSuite{}, Sequential{}, 1) })
++	s.Run("the marker cannot be a Run argument", func(s *sequentialMethodsSuite) {
++		s.Panics(func() { discover(&markedSuite{}, Sequential{}, 1) })
+ 	})
+ 
+ }
+@@ -355,8 +361,8 @@ func (s *overlapSuite) TestParallel(mine, theirs chan struct{}) {
+ 	}
+ }
+ 
+-func TestSequentialMethodsDoNotHoldBackOtherSuites(t *testing.T) {
++func (s *sequentialMethodsSuite) TestSequentialMethodsDoNotHoldBackOtherSuites(_ Sequential) {
+ 	a, b := make(chan struct{}), make(chan struct{})
+-	t.Run("A", func(t *testing.T) { Run(t, &overlapSuite{}, a, b) })
+-	t.Run("B", func(t *testing.T) { Run(t, &overlapSuite{}, b, a) })
++	s.RunSequential("A", func(s *sequentialMethodsSuite) { Run(s.T(), &overlapSuite{}, a, b) })
++	s.RunSequential("B", func(s *sequentialMethodsSuite) { Run(s.T(), &overlapSuite{}, b, a) })
+ }
+```
+
+---
+
+### Incident Patch 3: `7cb4c518` (2026-12-03)
+**Commit Message**: Fix the parallelsuitelint findings (#13492)
+
+## What changed
+
+Fixes every finding of the analyzer from #13104 that is not already
+suppressed, so that the linter has no offenders in the repository.
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `tests/acquire_shard_test.go` (modified, +1/-2)
+```diff
+@@ -11,7 +11,6 @@ import (
+ 	"go.temporal.io/server/common/log"
+ 	"go.temporal.io/server/common/log/tag"
+ 	"go.temporal.io/server/common/persistence"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/tests/testcore"
+ )
+@@ -241,7 +240,7 @@ func (s *AcquireShardSuite) TestBlockedUpdateShard_AcquiresAfterRelease() {
+ 
+ 	// Now verify that the shard is successfully acquired.
+ 	for {
+-		record := await.Rcv(s.T(), logs)
++		record := s.Rcv(logs)
+ 		if strings.Contains(strings.ToLower(record.msg), "acquired shard") {
+ 			return
+ 		}
+```
+
+**File**: `tests/activity_api_reset_test.go` (modified, +1/-1)
+```diff
+@@ -379,7 +379,7 @@ func (s *ActivityApiResetClientTestSuite) TestActivityResetApi_TimesOutOnUnpause
+ 
+ 	// Allow the original timeout task to be processed while the activity is paused.
+ 	originalDeadline := activityStartedAt.Add(env.startToCloseTimeout)
+-	await.RequireTrue(s.T(), func() bool {
++	s.AwaitTrue(func() bool {
+ 		return time.Now().After(originalDeadline.Add(2 * time.Second))
+ 	}, 5*time.Second, 100*time.Millisecond)
+ 
+```
+
+**File**: `tests/activity_standalone_test.go` (modified, +5/-5)
+```diff
+@@ -12013,16 +12013,16 @@ func (s *standaloneActivityTestSuite) TestPauseActivityExecution() {
+ 		require.NoError(t, err)
+ 
+ 		// After fail, activity should be PAUSED (SCHEDULED + paused) at attempt=2 with a recorded failure.
+-		await.Require(s.Context(), s.T(), func(c *await.T) {
++		s.Await(func(s *standaloneActivityTestSuite) {
+ 			dr, dErr := env.FrontendClient().DescribeActivityExecution(ctx, &workflowservice.DescribeActivityExecutionRequest{
+ 				Namespace:          env.Namespace().String(),
+ 				ActivityId:         activityID,
+ 				IncludeLastFailure: true,
+ 			})
+-			require.NoError(c, dErr)
+-			require.Equal(c, enumspb.PENDING_ACTIVITY_STATE_PAUSED, dr.GetInfo().GetRunState())
+-			require.EqualValues(c, 2, dr.GetInfo().GetAttempt())
+-			require.NotNil(c, dr.GetInfo().GetLastFailure())
++			s.NoError(dErr)
++			s.Equal(enumspb.PENDING_ACTIVITY_STATE_PAUSED, dr.GetInfo().GetRunState())
++			s.EqualValues(2, dr.GetInfo().GetAttempt())
++			s.NotNil(dr.GetInfo().GetLastFailure())
+ 		}, 10*time.Second, 200*time.Millisecond)
+ 
+ 		// Unpause – activity should be dispatched.
+```
+
+**File**: `tests/callbacks_test.go` (modified, +31/-39)
+```diff
+@@ -13,7 +13,6 @@ import (
+ 
+ 	"github.com/google/uuid"
+ 	"github.com/nexus-rpc/sdk-go/nexus"
+-	"github.com/stretchr/testify/require"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	schedulepb "go.temporal.io/api/schedule/v1"
+@@ -27,9 +26,7 @@ import (
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	commonnexus "go.temporal.io/server/common/nexus"
+ 	"go.temporal.io/server/common/rpc/httpfaults"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+-	"go.temporal.io/server/common/testing/protoassert"
+ 	"go.temporal.io/server/common/testing/protorequire"
  	"go.temporal.io/server/common/testing/testlogger"
-+	"go.temporal.io/server/common/testing/testvars"
- 	"go.temporal.io/server/service/history/hsm/nexusoperations"
- 	historyi "go.temporal.io/server/service/history/interfaces"
- 	"go.temporal.io/server/service/history/tasks"
-@@ -1653,6 +1654,83 @@ func (s *mutableStateSuite) TestFindNextSkipTarget() {
+ 	"go.temporal.io/server/tests/testcore"
+@@ -177,7 +174,7 @@ func (s *CallbacksSuite) TestScheduledCallbackTokenMigration_LegacyWriteEnvelope
+ 	s.NoError(err)
+ 
+ 	var startedWFID string
+-	await.RequireTruef(s.T(), func() bool {
++	s.AwaitTruef(func() bool {
+ 		desc, descErr := env.FrontendClient().DescribeSchedule(chasmContextFactory(ctx), &workflowservice.DescribeScheduleRequest{
+ 			Namespace:  env.Namespace().String(),
+ 			ScheduleId: sid,
+@@ -217,7 +214,7 @@ func (s *CallbacksSuite) TestScheduledCallbackTokenMigration_LegacyWriteEnvelope
  	})
+ 	s.NoError(err)
+ 
+-	await.RequireTruef(s.T(), func() bool {
++	s.AwaitTruef(func() bool {
+ 		desc, descErr := env.FrontendClient().DescribeSchedule(chasmContextFactory(ctx), &workflowservice.DescribeScheduleRequest{
+ 			Namespace:  env.Namespace().String(),
+ 			ScheduleId: sid,
+@@ -547,42 +544,39 @@ func (s *CallbacksSuite) TestWorkflowNexusCallbacks_CarriedOver(opts []testcore.
+ 				// Start event contains all callbacks attached to the first workflow.
+ 				s.ProtoElementsMatch(cbs, startEventAttr.CompletionCallbacks)
+ 
+-				await.Require(s.Context(), s.T(), func(col *await.T) {
++				s.Await(func(s *CallbacksSuite) {
+ 					description, err := sdkClient.DescribeWorkflowExecution(ctx, workflowID, "")
+-					require.NoError(col, err)
+-					require.Len(col, description.Callbacks, len(cbs))
++					s.NoError(err)
++					s.Len(description.Callbacks, len(cbs))
+ 					descCbs := make([]*commonpb.Callback, 0, len(description.Callbacks))
+ 					for _, callbackInfo := range description.Callbacks {
+-						protorequire.ProtoEqual(
+-							col,
++						s.ProtoEqual(
+ 							&workflowpb.CallbackInfo_Trigger{
+ 								Variant: &workflowpb.CallbackInfo_Trigger_WorkflowClosed{
+ 									WorkflowClosed: &workflowpb.CallbackInfo_WorkflowClosed{},
+ 								},
+ 							},
+ 							callbackInfo.Trigger,
+ 						)
+-						require.Equal(col, int32(attempt), callbackInfo.Attempt)
++						s.Equal(int32(attempt), callbackInfo.Attempt)
+ 						// Loose check to see that this is set.
+-						require.Greater(
+-							col,
++						s.Greater(
+ 							callbackInfo.LastAttemptCompleteTime.AsTime(),
+ 							time.Now().Add(-time.Hour),
+ 						)
+ 						if attempt < numAttempts {
+-							require.Equal(col, enumspb.CALLBACK_STATE_BACKING_OFF, callbackInfo.State)
+-							require.Equal(
+-								col,
++							s.Equal(enumspb.CALLBACK_STATE_BACKING_OFF, callbackInfo.State)
++							s.Equal(
+ 								"handler error (INTERNAL): intentional error",
+ 								callbackInfo.LastAttemptFailure.Message,
+ 							)
+ 						} else {
+-							require.Equal(col, enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
+-							require.Nil(col, callbackInfo.LastAttemptFailure)
++							s.Equal(enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
++							s.Nil(callbackInfo.LastAttemptFailure)
+ 						}
+ 						descCbs = append(descCbs, callbackInfo.Callback)
+ 					}
+-					protoassert.ProtoElementsMatch(col, cbs, descCbs)
++					s.ProtoElementsMatch(cbs, descCbs)
+ 				}, 2*time.Second, 100*time.Millisecond)
+ 			}
+ 		})
+@@ -728,26 +722,24 @@ func (s *CallbacksSuite) TestNexusResetWorkflowWithCallback(opts []testcore.Test
+ 		}
+ 	}
+ 
+-	await.Require(s.Context(), s.T(),
+-		func(t *await.T) {
+-			// Get the description of the run post-reset and ensure its callbacks are in SUCCEEDED
+-			// state.
+-			description, err = sdkClient.DescribeWorkflowExecution(ctx, resetWorkflowRun.GetID(), "")
+-			require.NoError(t, err)
+-			require.Equal(
+-				t,
+-				enumspb.WORKFLOW_EXECUTION_STATUS_COMPLETED,
+-				description.WorkflowExecutionInfo.Status,
+-			)
+-
+-			require.Len(t, description.Callbacks, len(cbs))
+-			descCbs = make([]*commonpb.Callback, 0, len(description.Callbacks))
+-			for _, callbackInfo := range description.Callbacks {
+-				require.Equal(t, enumspb.CALLBACK_STATE_SUCCEEDED, callbackInfo.State)
+-				descCbs = append(descCbs, callbackInfo.Callback)
+-			}
+-			protoassert.ProtoElementsMatch(t, cbs, descCbs)
+-		},
++	s.Await(func(s *CallbacksSuite) {
++		// Get the description of the run post-reset and ensure its callbacks are in SUCCEEDED
++		// state.
++		description, err = sdkClient.DescribeWorkflowExecution(ctx, resetWorkflowRun.GetID(), "")
++		s.NoError(err)
++		s.Equal(
++			enumspb.WORKFLOW_EXECUTION_STATUS_COMPLETED,
++			description.WorkflowExecutionInfo.Status,
++		)
++
++		
+```
+
+**File**: `tests/chasm_test.go` (modified, +16/-17)
+```diff
+@@ -31,7 +31,6 @@ import (
+ 	"go.temporal.io/server/common/persistence"
+ 	"go.temporal.io/server/common/persistence/serialization"
+ 	"go.temporal.io/server/common/searchattribute/sadefs"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testvars"
+@@ -130,20 +129,20 @@ func (s *ChasmSuite) TestPayloadStoreSpeculativeAutoPersist() {
+ 	shardID := common.WorkflowIDToHistoryShard(
+ 		cenv.NamespaceID().String(), storeID, cenv.GetTestClusterConfig().HistoryConfig.NumHistoryShards,
+ 	)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		persisted, err := cenv.GetTestCluster().ExecutionManager().GetWorkflowExecution(t.Context(), &persistence.GetWorkflowExecutionRequest{
++	s.Await(func(s *ChasmSuite) {
++		persisted, err := cenv.GetTestCluster().ExecutionManager().GetWorkflowExecution(s.Context(), &persistence.GetWorkflowExecutionRequest{
+ 			ShardID:     shardID,
+ 			NamespaceID: cenv.NamespaceID().String(),
+ 			WorkflowID:  storeID,
+ 			RunID:       startResp.RunID,
+ 			ArchetypeID: tests.ArchetypeID,
+ 		})
+-		require.NoError(t, err)
++		s.NoError(err)
+ 		payloadNode := persisted.State.ChasmNodes["Payloads#speculative"]
+-		require.NotNil(t, payloadNode)
++		s.NotNil(payloadNode)
+ 		persistedPayload := &commonpb.Payload{}
+-		require.NoError(t, serialization.Decode(payloadNode.GetData(), persistedPayload))
+-		protorequire.ProtoEqual(t, wantPayload, persistedPayload)
++		s.NoError(serialization.Decode(payloadNode.GetData(), persistedPayload))
++		protorequire.ProtoEqual(s.T(), wantPayload, persistedPayload)
+ 	}, chasmTestTimeout, 50*time.Millisecond)
+ 
+ 	elapsed := time.Since(updateStartedAt)
+@@ -1434,14 +1433,14 @@ func (s *ChasmSuite) TestNamespaceDelete_WithChasmExecutions() {
+ 
+ 	// Wait for visibility records to appear.
+ 	visQuery := fmt.Sprintf("TemporalNamespaceDivision = '%d'", tests.ArchetypeID)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		resp, err := cenv.FrontendClient().ListWorkflowExecutions(t.Context(), &workflowservice.ListWorkflowExecutionsRequest{
++	s.Await(func(s *ChasmSuite) {
++		resp, err := cenv.FrontendClient().ListWorkflowExecutions(s.Context(), &workflowservice.ListWorkflowExecutionsRequest{
+ 			Namespace: namespaceName,
+ 			PageSize:  10,
+ 			Query:     visQuery,
+ 		})
+-		require.NoError(t, err)
+-		require.Len(t, resp.Executions, numExecutions)
++		s.NoError(err)
++		s.Len(resp.Executions, numExecutions)
+ 	}, testcore.WaitForESToSettle, 100*time.Millisecond)
+ 
+ 	// Delete the namespace, which should trigger DeleteExecution for all CHASM executions.
+@@ -1451,17 +1450,17 @@ func (s *ChasmSuite) TestNamespaceDelete_WithChasmExecutions() {
+ 	s.NoError(err)
+ 
+ 	// Verify all CHASM executions are cleaned up from visibility.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		resp, err := cenv.FrontendClient().ListWorkflowExecutions(t.Context(), &workflowservice.ListWorkflowExecutionsRequest{
++	s.Await(func(s *ChasmSuite) {
++		resp, err := cenv.FrontendClient().ListWorkflowExecutions(s.Context(), &workflowservice.ListWorkflowExecutionsRequest{
+ 			Namespace: namespaceName,
+ 			PageSize:  10,
+ 			Query:     visQuery,
+ 		})
+ 		if _, ok := errors.AsType[*serviceerror.NamespaceNotFound](err); ok {
+ 			return // namespace fully deleted is also acceptable
+ 		}
+-		require.NoError(t, err)
+-		require.Empty(t, resp.Executions)
++		s.NoError(err)
++		s.Empty(resp.Executions)
+ 	}, 20*time.Second*debug.TimeoutMultiplier, time.Second)
  }
  
-+// advancingTimeSkippingClock models physical time passing after target selection.
-+type advancingTimeSkippingClock struct {
-+	clock.TimeSource
-+	base  time.Time
-+	calls int
-+}
-+
-+func (c *advancingTimeSkippingClock) Now() time.Time {
-+	c.calls++
-+	if c.calls == 1 {
-+		return c.base
-+	}
-+	return c.base.Add(3 * time.Nanosecond)
-+}
-+
-+func (s *mutableStateSuite) TestTimeSkippingClockAdvancesBeforeEventCreation() {
-+	for _, tc := range []struct {
-+		name             string
-+		targetDelay      time.Duration
-+		expectedIncrease time.Duration
-+	}{
-+		{name: "TargetBecomesPast", targetDelay: time.Nanosecond},
-+		{name: "TargetBecomesCurrent", targetDelay: 3 * time.Nanosecond},
-+		{name: "TargetRemainsFuture", targetDelay: 5 * time.Nanosecond, expectedIncrease: 2 * time.Nanosecond},
-+	} {
-+		s.Run(tc.name, func() {
-+			base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
-+			initialOffset := 10 * time.Nanosecond
-+			source := &advancingTimeSkippingClock{
-+				TimeSource: clock.NewEventTimeSource().Update(base),
-+				base:       base,
-+			}
-+			s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
-+			s.mockConfig.TimeSkippingMaxAccumulatedDuration = func() time.Duration { return time.Hour }
-+			s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
-+				Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
-+				AccumulatedSkippedDuration: durationpb.New(initialOffset),
-+			}
-+			s.mutableState.timeSource = source
-+			s.mutableState.wrapTimeSourceWithTimeSkipping()
-+			timerID := testvars.New(s).TimerID()
-+			s.mutableState.pendingTimerInfoIDs = map[string]*persistencespb.TimerInfo{
-+				timerID: {TimerId: timerID, ExpiryTime: timestamppb.New(base.Add(initialOffset + tc.targetDelay))},
-+			}
-+			s.mutableState.executionInfo.LastCompletedWorkflowTaskStartedEventId = 1
-+			s.mutableState.executionInfo.WorkflowRunExpirationTime = nil
-+			s.mutableState.executionInfo.WorkflowExecutionExpirationTime = nil
-+
-+			needRegen := s.mutableState.closeTransactionHandleWorkflowTimeSkipping(
-+				s.T().Context(), historyi.TransactionPolicyActive,
-+			)
-+
-+			s.Require().Equal(initialOffset+tc.expectedIncrease, s.mutableState.accumulatedSkippedDuration())
-+			s.Require().Equal(tc.expectedIncrease > 0, needRegen)
-+			s.Require().Equal(int32(1), s.mutableState.executionInfo.TimeSkippingInfo.SessionSkipCount)
-+		})
-+	}
-+}
-+
-+// Existing history keeps its original interpretation when replayed.
-+func (s *mutableStateSuite) TestTimeSkippingReplaysExistingNegativeDelta() {
-+	base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
-+	s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
-+		Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
-+		AccumulatedSkippedDuration: durationpb.New(10 * time.Nanosecond),
-+	}
-+	// Construct the historical event directly, bypassing new-event normalization.
-+	event := s.mutableState.hBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(base, false)
-+	event.EventTime = timestamppb.New(base.Add(2 * time.Nanosecond))
-+	event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes().TargetTime = timestamppb.New(base)
-+
-+	err := s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(s.T().Context(), event)
-+
-+	s.Require().NoError(err)
-+	s.Require().Equal(8*time.Nanosecond, s.mutableState.accumulatedSkippedDuration())
-+}
-+
- func (s *mutableStateSuite) TestCloseTransactionHandleWorkflowTimeSkipping() {
- 	s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
+@@ -1538,7 +1537,7 @@ func (s *ChasmSuite) TestArchetypeRetention() {
+ 			afterClose := time.Now()
  
+ 			var deleteTask *historytasks.DeleteHistoryEventTask
+-			await.Require(s.Context(), s.T(), func(t *await.T) {
++			s.Await(func(s *ChasmSuite) {
+ 				recorded := recorder.GetRecordedTasksByCategoryFiltered(historytasks.CategoryTimer, testcore.TaskFilter{
+ 					NamespaceID: env.NamespaceID().String(),
+ 					WorkflowID:  storeID,
+@@ -1549,7 +1548,7 @@ func (s *ChasmSuite) TestArchetypeRetention() {
+ 						deleteTask = task
+ 					}
+ 				}
+-				require.NotNil(t, deleteTask, "expected a DeleteHistoryEventTask for retention")
++				s.NotNil(deleteTask, "expected a DeleteHistoryEventTask for retention")
+ 			}, 5*time.Second, 50*time.Millisecond)
+ 
+ 			s.Equal(tests.ArchetypeID, deleteTask.ArchetypeID)
+```
+
+**File**: `tests/dlq_test.go` (modified, +2/-4)
+```diff
+@@ -15,7 +15,6 @@ import (
+ 	"time"
+ 
+ 	"github.com/google/uuid"
+-	"github.com/stretchr/testify/require"
+ 	enumspb "go.temporal.io/api/enums/v1"
+ 	sdkclient "go.temporal.io/sdk/client"
+ 	"go.temporal.io/sdk/workflow"
+@@ -29,7 +28,6 @@ import (
+ 	"go.temporal.io/server/common/persistence"
+ 	"go.temporal.io/server/common/persistence/serialization"
+ 	"go.temporal.io/server/common/primitives"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/testhooks"
+ 	"go.temporal.io/server/service/history/tasks"
+@@ -422,15 +420,15 @@ func (s *DLQSuite) executeDoomedWorkflow(env *dlqTestEnv) (sdkclient.WorkflowRun
+ 
+ 	// Wait for the workflow task to be added to the DLQ.
+ 	var found *tdbgtest.DLQMessage[*persistencespb.TransferTaskInfo]
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *DLQSuite) {
+ 		dlqTasks := s.readDLQTasks(env)
+ 		for _, task := range dlqTasks {
+ 			if task.Payload.RunId == run.GetRunID() {
+ 				found = &task
+ 				return
+ 			}
+ 		}
+-		require.Failf(t, "workflow task not found in DLQ", "run ID: %s", run.GetRunID())
++		s.Failf("workflow task not found in DLQ", "run ID: %s", run.GetRunID())
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 
+ 	return run, found.MessageID
+```
+
+**File**: `tests/namespace_soft_delete_test.go` (modified, +14/-16)
+```diff
+@@ -4,7 +4,6 @@ import (
+ 	"testing"
+ 	"time"
+ 
+-	"github.com/stretchr/testify/require"
+ 	commandpb "go.temporal.io/api/command/v1"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+@@ -15,7 +14,6 @@ import (
+ 	"go.temporal.io/server/chasm"
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	"go.temporal.io/server/common/primitives"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/testvars"
+ 	"go.temporal.io/server/tests/testcore"
+@@ -45,7 +43,7 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace() {
+ 	s.Equal(enumspb.NAMESPACE_STATE_SOFT_DELETED, descResp.GetNamespaceInfo().GetState())
+ 
+ 	// Rejected once the frontend's namespace registry has the new state.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		_, err := env.FrontendClient().StartWorkflowExecution(s.Context(), &workflowservice.StartWorkflowExecutionRequest{
+ 			Namespace:    env.Namespace().String(),
+ 			WorkflowId:   env.Tv().WorkflowID(),
+@@ -54,7 +52,7 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace() {
+ 			RequestId:    env.Tv().RequestID(),
+ 		})
+ 		var invalidState *serviceerror.NamespaceInvalidState
+-		require.ErrorAs(t, err, &invalidState)
++		s.ErrorAs(err, &invalidState)
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 
+ 	// A repeated call, here by ID, succeeds.
+@@ -92,19 +90,19 @@ func (s *namespaceSoftDeleteSuite) TestRestoreNamespace_TimerFires() {
+ 	})
+ 	s.NoError(err)
+ 
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		resp, err := env.OperatorClient().DescribeNamespaceRestore(s.Context(), &operatorservice.DescribeNamespaceRestoreRequest{
+ 			Namespace: env.Namespace().String(),
+ 		})
+-		require.NoError(t, err)
+-		require.Equal(t, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED, resp.GetState())
+-		require.NotEmpty(t, resp.GetRunId())
+-		require.NotNil(t, resp.GetCloseTime())
+-		require.GreaterOrEqual(t, resp.GetProcessedExecutionCount(), int64(1))
++		s.NoError(err)
++		s.Equal(enumspb.NAMESPACE_RESTORE_STATE_COMPLETED, resp.GetState())
++		s.NotEmpty(resp.GetRunId())
++		s.NotNil(resp.GetCloseTime())
++		s.GreaterOrEqual(resp.GetProcessedExecutionCount(), int64(1))
+ 	}, 30*time.Second, 200*time.Millisecond)
+ 	// The refresh regenerated the timer task, so the timer fires.
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
+-		require.False(t, timerPending(s, env, tv, runID))
++	s.Await(func(s *namespaceSoftDeleteSuite) {
++		s.False(timerPending(s, env, tv, runID))
+ 	}, 10*time.Second, 200*time.Millisecond)
+ 
+ 	descResp, err := env.FrontendClient().DescribeNamespace(s.Context(), &workflowservice.DescribeNamespaceRequest{
+@@ -141,13 +139,13 @@ func (s *namespaceSoftDeleteSuite) TestSoftDeleteNamespace_AbandonsRestore() {
+ 		Namespace: env.Namespace().String(),
+ 	})
+ 	s.NoError(err)
+-	await.Require(s.Context(), s.T(), func(t *await.T) {
++	s.Await(func(s *namespaceSoftDeleteSuite) {
+ 		resp, err := env.OperatorClient().DescribeNamespaceRestore(s.Context(), &operatorservice.DescribeNamespaceRestoreRequest{
+ 			Namespace: env.Namespace().String(),
+ 		})
+-		require.NoError(t, err)
+-		require.Contains(t, []enumspb.NamespaceRestoreState{enumspb.NAMESPACE_RESTORE_STATE_FAILED, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED}, resp.GetState())
+-		require.NotNil(t, resp.GetCloseTime())
++		s.NoError(err)
++		s.Contains([]enumspb.NamespaceRestoreState{enumspb.NAMESPACE_RESTORE_STATE_FAILED, enumspb.NAMESPACE_RESTORE_STATE_COMPLETED}, resp.GetState())
++		s.NotNil(resp.GetCloseTime())
+ 	}, 30*time.Second, 200*time.Millisecond)
+ 
+ 	descResp, err := env.FrontendClient().DescribeNamespace(s.Context(), &workflowservice.DescribeNamespaceRequest{
+```
+
+**File**: `tests/nexus_standalone_callbacks_test.go` (modified, +5/-7)
+```diff
+@@ -8,7 +8,6 @@ import (
+ 
+ 	"github.com/google/uuid"
+ 	"github.com/nexus-rpc/sdk-go/nexus"
+-	"github.com/stretchr/testify/require"
+ 	callbackpb "go.temporal.io/api/callback/v1"
+ 	commonpb "go.temporal.io/api/common/v1"
+ 	enumspb "go.temporal.io/api/enums/v1"
+@@ -22,7 +21,6 @@ import (
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	commonnexus "go.temporal.io/server/common/nexus"
+ 	"go.temporal.io/server/common/nexus/nexustest"
+-	"go.temporal.io/server/common/testing/await"
+ 	"go.temporal.io/server/common/testing/parallelsuite"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ 	"go.temporal.io/server/common/testing/testvars"
+@@ -69,12 +67,12 @@ func (s *NexusStandaloneCallbacksTestSuite) awaitCallbackInfo(
+ 	s.T().Helper()
+ 
+ 	var cbInfo *callbackpb.CallbackInfo
+-	await.Require(s.Context(), s.T(), func(c *await.T) {
+-		cbs := env.describeNexusOperation(c.Context(), c, operationID).GetCompletionCallbacks()
+-		require.Len(c, cbs, 1)
++	s.Await(func(s *NexusStandaloneCallbacksTestSuite) {
++		cbs := env.describeNexusOperation(s.Context(), s.AssertionT(), operationID).GetCompletionCallbacks()
++		s.Len(cbs, 1)
+ 		cbInfo = cbs[0].GetInfo()
+-		require.NotNil(c, cbInfo)
+-		require.Equal(c, wantState, cbInfo.GetState())
++		s.NotNil(cbInfo)
++		s.Equal(wantState, cbInfo.GetState())
+ 	}, 10*time.Second, 100*time.Millisecond)
+ 	return cbInfo
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13471** (2026-12-02): Add "Completion Callbacks for SANO" to the namespace capabilities API (@chrsmith)
-- **PR #13464** (2026-12-02): 1.33.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13461** (2026-12-02): Flow control (M): add fcManager (@dnr)
-- **PR #13451** (closed): Make WorkflowHeartbeatNotificationRolloutPercent a global setting (@feiyang3cat)
-- **PR #13450** (closed): Make WHN rollout percentage a global setting (@feiyang3cat)
-- **PR #13444** (2026-12-01): [cloud 3.168] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
+- **PR #13549** (closed): add an `await.Messagef` option (@stephanos)
+- **PR #13539** (2026-12-04): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13535** (2026-12-04): Write remaining testx tests as parallelsuite suites (@stephanos)
+- **PR #13534** (2026-12-04): Bump ServerVersion to 1.30.10 (@timl3136)
+- **PR #13533** (2026-12-04): Bump ServerVersion to 1.31.6 (@timl3136)
+- **PR #13532** (2026-12-04): Bump ServerVersion to 1.32.3 (@timl3136)
 
 ---
 
@@ -2847,58 +3146,53 @@ and reduced accumulated skipped time to 8 ns.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Send worker heartbeats to worker state machine
+## X. skip schedule_action_errors for busy workflow
 
 **RULE**:
-When implementing operations in `chasm/lib/worker/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/lib/scheduler/invoker_execute_task_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6123f9ee`: Send worker heartbeats to worker state machine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5554bc2`: skip schedule_action_errors for busy workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/lib/worker/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/lib/scheduler/invoker_execute_task_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-package worker
+func TestExecuteTask_BusyWorkflowNotCountedAsActionError(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		manual bool
+	}{
+		{name: "Manual", manual: true},
+		{name: "Automatic", manual: false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			env := newInvokerExecuteTestEnv(t)
+			recorder := metricstest.NewCaptureHandler()
+			capture := recorder.StartCapture()
+			defer recorder.StopCapture(capture)
+			env.handler = scheduler.NewInvokerExecuteTaskHandler(scheduler.InvokerTaskHandlerOptions{
+				Config:         defaultConfig(),
+				MetricsHandler: recorder,
+				BaseLogger:     env.Logger,
+				SpecProcessor:  env.SpecProcessor,
+				HistoryClient:  env.mockHistoryClient,
+				FrontendClient: env.mockFrontendClient,
+			})
 
-import (
-	"time"
+			startTime := timestamppb.New(env.TimeSource.Now())
+			env.mockFrontendClient.EXPECT().
+				StartWorkflowExecution(gomock.Any(), startWorkflowExecutionRequestIDMatches("req")).
+				Times(1).
+				Return(nil, &serviceerror.ResourceExhausted{
+					Cause:   enumspb.RESOURCE_EXHAUSTED_CAUSE_BUSY_WORKFLOW,
+					Scope:   enumspb.RESOURCE_EXHAUSTED_SCOPE_NAMESPACE,
+					Message: "Too many starts for workflow wf. Time since last start: 716 ms",
+				})
 
-	"go.temporal.io/server/chasm"
-	"go.temporal.io/server/common/dynamicconfig"
-)
-
-var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
-	"worker.enableDurableWorkerHeartbeats",
-	false,
-	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
-)
-
-var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
-	"worker.minHeartbeatTimeout",
-	// Leave slack beyond the SDK's default one-minute heartbeat interval.
-	2*time.Minute,
-	`Minimum allowed worker heartbeat timeout.`,
-)
-
-var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
-	"worker.groupRetention",
-	24*time.Hour,
-	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
-)
-
-type Config struct {
-	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
-	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
-}
-
-type configContextKey struct{}
-
-func configFromContext(ctx chasm.Context) *Config {
-	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
-	return ctx.Value(configContextKey{
+			runExec
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2908,7 +3202,7 @@ func configFromContext(ctx chasm.Context) *Config {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6123f9ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5554bc2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

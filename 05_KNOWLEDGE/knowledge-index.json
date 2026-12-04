@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T17:11:49.997Z",
+  "last_updated": "2026-12-04T17:23:25.584Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30425,
+  "total_items": 30429,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216258,8 +216258,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "624f45c6",
-      "content_hash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
+      "source_version": "d868e6c1",
+      "content_hash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -216342,6 +216342,11 @@
           "number": 12072,
           "title": "scheduler migration data transforms",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12255,
+          "title": "skip schedule_action_errors for busy workflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216349,7 +216354,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:36:48.661Z",
+      "verified_at": "2026-12-04T17:23:17.166Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216391,10 +216396,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "07f0225c",
-      "content_hash": "1b00f151b42578dc7f5969921f83f6888b099d1011c4e0fe3eb066f706bb1076",
+      "source_version": "d868e6c1",
+      "content_hash": "ef690333d755e5ea5bc0ad0c97d9724baab4dad4cf7909fdb5e60b693163142a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T03:43:31.704Z"
+      "persisted_at": "2026-12-04T17:23:18.364Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal",
@@ -216403,10 +216408,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "624f45c6",
-      "content_hash": "dcc9d570a6abb273cf7a66c83631c4daa365961cb8c2593e6b76c834d0b9abca",
+      "source_version": "d868e6c1",
+      "content_hash": "09ff79c38435b787860726680fa0d02ef45599c475f31370d21f561e5a3d1157",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:36:49.766Z"
+      "persisted_at": "2026-12-04T17:23:18.759Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -216561,9 +216566,9 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cf7da3833549084661374a4e4548ae2a0ade2ba35b2e00ca6624b41daeb9d37",
+      "content_hash": "9b84076943608f740cab5c4441c924619b509dc36f31e35b5ec86e0c16e3c163",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T03:43:43.039Z"
+      "persisted_at": "2026-12-04T17:23:25.226Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings",
@@ -216573,9 +216578,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "33a7f74800f1b11b172c791b6822d76f7f2653c7827a75361943cd15222d95e1",
+      "content_hash": "30f2f731837b6a407ad02e2f7e4f7aa8b2fa86802b093b386e3acb5d18f483dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:08:34.246Z"
+      "persisted_at": "2026-12-04T17:23:25.584Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -297246,7 +297251,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy4-flash",
       "source_version": "hf-tencent-hy4-flash",
-      "content_hash": "b51fa00e91144fefa1babedd1370bd97b692c7caff13a11543bd753a5168e1ba",
+      "content_hash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md",
       "promoted_rules": [],
@@ -297255,7 +297260,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T21:16:27.471Z",
+      "verified_at": "2026-12-04T17:23:06.226Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -297272,9 +297277,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "repository": "tencent/Hy4-flash",
       "source_version": "hf-tencent-hy4-flash",
-      "content_hash": "3e1caaae135cb2e0be98acb0d7ef79d0602fe48f8f4809ec37af0a81251998e7",
+      "content_hash": "aacf43470ec79e6a5996e9e3d9f34a925c80d6c1102231b1574d797cd4942647",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:16:28.024Z"
+      "persisted_at": "2026-12-04T17:23:07.096Z"
     },
     "rule-9157": {
       "learning_id": "rule-9157",
@@ -297322,9 +297327,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "repository": "hf-tencent-hy4-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "525a35198424b668c99dc9f1b69c4931d7bdb8b1abb1ae3b038428e59e42f791",
+      "content_hash": "607dca881f5c108b95257415c700cb43b90d5fe3691bca2fa9186b2764863c23",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T21:16:43.281Z"
+      "persisted_at": "2026-12-04T17:23:22.241Z"
     },
     "learn-github-o2sh-onefetch": {
       "learning_id": "learn-github-o2sh-onefetch",
@@ -401567,14 +401572,19 @@
       "slug": "linkwarden-linkwarden",
       "platform": "github",
       "source_url": "https://github.com/linkwarden/linkwarden",
-      "source_version": "7edc0198",
-      "content_hash": "5249e69eb1891369af3ef30fa1316ddf608de224d45852d794f81cf8f8cbf38f",
+      "source_version": "45dbae62",
+      "content_hash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
       "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
       "promoted_rules": [
         {
           "number": 11717,
           "title": "close bug, question, installation and blank issues after 30 days without activit",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12254,
+          "title": "squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -401583,7 +401593,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:15:06.927Z",
+      "verified_at": "2026-12-04T17:23:14.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -401625,10 +401635,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
       "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
       "repository": "linkwarden/linkwarden",
-      "source_version": "7edc0198",
-      "content_hash": "a2bc46f1d379ef52c2ae16e82d80c13797d1d1656edbc0494c783ace5979e63d",
+      "source_version": "45dbae62",
+      "content_hash": "75681dd78a06e297a959e13dda155e7d9988a79dbce380b563cdeb679e858bd3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T06:15:07.722Z"
+      "persisted_at": "2026-12-04T17:23:15.931Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden",
@@ -401637,10 +401647,10 @@
       "relative_path": "08_VERIFICATION/linkwarden-linkwarden-verification-protocol-empirical-defect-shield-for-linkward.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden/linkwarden",
       "repository": "linkwarden/linkwarden",
-      "source_version": "7edc0198",
-      "content_hash": "88a0450afe8dc20f1e300875c28d1673a8f4051c8a57cb78261c9b31d9bbfadf",
+      "source_version": "45dbae62",
+      "content_hash": "f65d234c3cb505e030fbfac7c47225c619236a0808a50b7c839bb69888038e45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:15:07.936Z"
+      "persisted_at": "2026-12-04T17:23:16.344Z"
     },
     "rule-11718": {
       "learning_id": "rule-11718",
@@ -401702,9 +401712,9 @@
       "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "c323a739286c0607d37e820653d6d897f6953eef9391aa796a2cda48ac380a8f",
+      "content_hash": "31b4be183be8ebf7f1d683a64863040fd2d3b3848a22d469faeeba9208bef873",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T06:15:22.729Z"
+      "persisted_at": "2026-12-04T17:23:23.456Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning",
@@ -401714,9 +401724,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkwarden-linkwarden-learnings",
       "repository": "linkwarden-linkwarden-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b45739c816d8269d4e256ab572896c041b3b3a7f1b2f75feef6459aef372d56",
+      "content_hash": "6858259bf8275295041bf3732ed4af3be58294be664a47355dc36c8793a1ee0a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:15:22.929Z"
+      "persisted_at": "2026-12-04T17:23:23.804Z"
     },
     "rule-11720": {
       "learning_id": "rule-11720",
@@ -421593,6 +421603,58 @@
       "content_hash": "73c2dbe8131150bdc14c21ca270a0f61657f852699fb251b45b4d28cb90883bf",
       "domain_letter": "D",
       "persisted_at": "2026-12-04T17:11:43.899Z"
+    },
+    "rule-12254": {
+      "learning_id": "rule-12254",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12254,
+      "title": "squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "45dbae62",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T17:23:14.675Z"
+    },
+    "candidate_directive-squash-crowdin-s-i18n-branch-into-one-linkwardenbot-commit-on-a-schedule": {
+      "item_id": "candidate_directive-squash-crowdin-s-i18n-branch-into-one-linkwardenbot-commit-on-a-schedule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5NI9-squash-crowdin-s-i18n-branch-into-one-linkwardenbot-commit-on-a-schedule.md",
+      "title": "squash Crowdin's i18n branch into one LinkwardenBot commit on a schedule",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a5940728e00dceb68782370b6d15739143679b8a33c4948264fdf9dc6a98d954",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T17:23:23.074Z"
+    },
+    "rule-12255": {
+      "learning_id": "rule-12255",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12255,
+      "title": "skip schedule_action_errors for busy workflow",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "d868e6c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T17:23:17.166Z"
+    },
+    "candidate_directive-skip-schedule_action_errors-for-busy-workflow": {
+      "item_id": "candidate_directive-skip-schedule_action_errors-for-busy-workflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5OTZ-skip-schedule_action_errors-for-busy-workflow.md",
+      "title": "skip schedule_action_errors for busy workflow",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdf9844815b267ba4d93ff17ade6f480f71e8909aa0ba910033ab9b548e90f7f",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-04T17:23:24.796Z"
     }
   },
   "ai-builder-brain": {

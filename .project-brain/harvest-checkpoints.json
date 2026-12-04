@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T17:11:43.648Z",
+  "last_updated": "2026-12-04T17:23:17.620Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "188504c51971fcd4fab1952986a5820267b3d2fab1a5f9aa8bd2b378a75f37ba",
-      "verified_at": "2026-12-03T18:36:48.975Z",
+      "content_hash": "af0a71ec95a32e7a643e2319c3014fa18fdae9d25141984fb10d9834b2b6cf98",
+      "verified_at": "2026-12-04T17:23:17.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:36:48.975Z"
+      "last_updated": "2026-12-04T17:23:17.619Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -11271,14 +11271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkwarden-linkwarden",
-      "content_hash": "5249e69eb1891369af3ef30fa1316ddf608de224d45852d794f81cf8f8cbf38f",
-      "verified_at": "2026-12-02T06:15:07.234Z",
+      "content_hash": "a46b4cdf7f08470007e56cc9facc017b53c86db9359ea47e92ce45711bef585b",
+      "verified_at": "2026-12-04T17:23:15.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:15:07.234Z"
+      "last_updated": "2026-12-04T17:23:15.164Z"
     },
     "databendlabs/databend": {
       "repository": "databendlabs/databend",
@@ -19371,14 +19371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4-flash",
-      "content_hash": "b51fa00e91144fefa1babedd1370bd97b692c7caff13a11543bd753a5168e1ba",
-      "verified_at": "2026-11-29T21:16:27.779Z",
+      "content_hash": "2feb0c7efbfe224c54aca36221953fdbb03ff2c9d010b562ea9f86c7dd4d100f",
+      "verified_at": "2026-12-04T17:23:06.741Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:16:27.779Z"
+      "last_updated": "2026-12-04T17:23:06.741Z"
     },
     "eclipse-theia/theia": {
       "repository": "eclipse-theia/theia",

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T17:11:43.645Z",
-  "total_cycles_completed": 15237,
-  "total_learnings_persisted": 15237,
-  "total_rules_promoted": 13276,
+  "last_updated": "2026-12-04T17:23:17.615Z",
+  "total_cycles_completed": 15240,
+  "total_learnings_persisted": 15240,
+  "total_rules_promoted": 13278,
   "history": [
-    {
-      "timestamp": "2026-12-03T23:29:47.415Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:29:52.196Z",
-      "repository": "software-mansion/react-native-reanimated",
-      "learningId": "learn-github-software-mansion-react-native-reanimated",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:29:54.620Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T23:29:59.293Z",
       "repository": "kividbio/kividb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T17:11:43.645Z",
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:23:06.737Z",
+      "repository": "tencent/Hy4-flash",
+      "learningId": "learn-huggingface-tencent-hy4-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:23:15.158Z",
+      "repository": "linkwarden/linkwarden",
+      "learningId": "learn-github-linkwarden-linkwarden",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:23:17.615Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
