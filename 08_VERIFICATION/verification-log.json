@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-UJJN",
-    "timestamp": "2026-12-02T20:27:21.587Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-8GLJ",
-    "timestamp": "2026-12-02T20:38:10.951Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-8OUQ",
     "timestamp": "2026-12-02T20:38:21.651Z",
     "repository": "apple/foundationdb",
@@ -7490,6 +7460,36 @@
     "repository": "giancarloerra/SocratiCode",
     "learningId": "learn-github-giancarloerra-socraticode",
     "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KORZ",
+    "timestamp": "2026-12-04T05:55:14.159Z",
+    "repository": "lingodotdev/lingo.dev",
+    "learningId": "learn-github-lingodotdev-lingo-dev",
+    "contentHash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KSPN",
+    "timestamp": "2026-12-04T05:55:19.259Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

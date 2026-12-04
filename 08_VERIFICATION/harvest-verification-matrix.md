@@ -15972,3 +15972,5 @@
 | `CYCLE-20261204-VG0P` | `2026-12-04T05:35:36.409Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12181` | Yes (`d3611a15...`) |
 | `CYCLE-20261204-7ONY` | `2026-12-04T05:45:07.486Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12182` | Yes (`0fabbbdb...`) |
 | `CYCLE-20261204-7XME` | `2026-12-04T05:45:19.094Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12183` | Yes (`71458f0e...`) |
+| `CYCLE-20261204-KORZ` | `2026-12-04T05:55:14.159Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12184` | Yes (`5b1a9016...`) |
+| `CYCLE-20261204-KSPN` | `2026-12-04T05:55:19.259Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12185` | Yes (`1887c77d...`) |

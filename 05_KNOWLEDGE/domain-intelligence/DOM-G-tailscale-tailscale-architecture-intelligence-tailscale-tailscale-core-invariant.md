@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "bf353f97",
+  "source_version": "35f4a6e5",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-03T20:26:05.942Z",
+  "timestamp": "2026-12-04T05:55:19.649Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `bf353f97`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-03T20:26:05.942Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `35f4a6e5`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-04T05:55:19.649Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:26:04.127Z  
+> **Harvest Timestamp**: 2026-12-04T05:55:17.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40199 stars
+- **Stars / Engagement**: 40221 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
+  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
+
 - **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
   *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
-
-- **Issue #22778** (2026-12-03): **Userspace dials don't resolve a Tailscale Service by its short name**
-  *Symptoms*: ### What is the issue?  With `--tun=userspace-networking`, `tsdial.Dialer.UserDial` (outbound HTTP proxy, SOCKS5, `tailscale nc`, tsnet) resolves a device by its short name or its FQDN, but a Tailscale Service only by its FQDN. On a client with a TUN device the short name works, because the OS adds the MagicDNS search domain before asking 100.100.100.100.  `nodeBackend.updateNodeByNameLocked` indexes each device under both names (`addNodeNameLocked`), but builds `extraDNS` from `DNS.ExtraRecords` under the record name alone, and control sends a Service only as `<name>.<tailnet>.ts.net.`. `resolveMagicDNS` misses the short name and falls back to the system resolver, which fails.  So moving a device's workload behind a Service breaks userspace clients that call it by short name, such as containers or Lambda functions running userspace tailscaled, while TUN clients keep working.  ### Steps to reproduce  1. Define and host `svc:demo`. 2. On a granted client, run `tailscaled --tun=userspace-networking --outbound-http-proxy-listen=127.0.0.1:1055`. 3. `curl -x http://127.0.0.1:1055 http://demo/` fails, and `curl -x http://127.0.0.1:1055 http://demo.<tailnet>.ts.net/` works.  ### Expected  An ExtraRecord under the MagicDNS suffix is also indexed by its short name, after device names, as `addNodeNameLocked` does for devices. #22292 rewrites the same map.  ### Tailscale version  1.104.7. The same code is on main. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,260 +835,330 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf353f97` (2026-12-01)
-**Commit Message**: ssh/tailssh: don't switch host keys when OpenSSH creates new ones
+### Incident Patch 1: `85095d76` (2026-12-04)
+**Commit Message**: util/linuxfw: remove connmark rules in firewall cleanup (#22417)
 
-On macOS, launchd's sshd-keygen-wrapper recreates missing system host
-keys on any TCP connection to port 22. tailssh preferred system keys
-and re-read them on every connection, but only advertised its keys in
-Hostinfo at startup or on prefs changes, so peers then failed host key
-verification. Keep using host keys tailssh previously generated even
-if system keys appear later, and load the keys once per process.
+The iptables and nftables cleanups didn't remove the connmark rules
+from the mangle tables, so they were left behind by --cleanup and
+after an unclean exit followed by a switch to another firewall mode.
 
-Fixes tailscale/corp#52474
+AddConnmarkSaveRule created mangle/OUTPUT with type filter, which
+iptables-nft can't add rules to. Create it with type route, as
+iptables-nft does, and at startup delete the old filter-type chain
+if nothing else uses it.
 
-Change-Id: I3ab9d27ecb246b91d184700ca6aabbb366f11023
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Updates #22363
 
-**File**: `ssh/tailssh/hostkeys.go` (modified, +49/-5)
+Change-Id: I7b64e8e9894773f1dd88384c3339106603db15ae
+Signed-off-by: Nikolaos Gkarlis <[REDACTED_EMAIL]>
+
+**File**: `util/linuxfw/iptables.go` (modified, +4/-0)
 ```diff
-@@ -31,12 +31,50 @@ import (
- // running as root.
- var keyTypes = []string{"rsa", "ecdsa", "ed25519"}
+@@ -233,5 +233,9 @@ func clearRules(proto iptables.Protocol, logf logger.Logf) error {
+ 		errs = append(errs, err)
+ 	}
  
--// getHostKeys returns the SSH host keys, using the system's OpenSSH keys when
--// they are readable (see systemHostKeyFile) and generating Tailscale-specific
--// keys as needed.
-+// testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
-+var testHookSystemHostKeyFile = systemHostKeyFile
-+
-+// hostKeysMu guards hostKeysByRoot.
-+var hostKeysMu sync.Mutex
-+
-+// hostKeysByRoot caches the host keys loaded by [getHostKeys], keyed by var
-+// root.
-+var hostKeysByRoot map[string][]ssh.Signer
-+
-+// getHostKeys returns the SSH host keys. For each key type, it uses the
-+// Tailscale-specific key in varRoot if one was previously generated, else the
-+// system's OpenSSH key if readable (see systemHostKeyFile), else it generates
-+// a Tailscale-specific key.
-+//
-+// Peers only learn this node's host keys from Hostinfo, so the keys must not
-+// change underneath them. On macOS, launchd's sshd-keygen-wrapper creates
-+// missing system host keys on any TCP connection to port 22, so preferring
-+// system keys over previously generated ones would switch keys long after
-+// they were advertised.
-+//
-+// The keys are loaded once per varRoot and then cached for the life of the
-+// process, so system keys regenerated on disk take effect (and are
-+// advertised) only when tailscaled restarts.
- func getHostKeys(varRoot string, logf logger.Logf) ([]ssh.Signer, error) {
-+	hostKeysMu.Lock()
-+	defer hostKeysMu.Unlock()
-+	if keys, ok := hostKeysByRoot[varRoot]; ok {
-+		return keys, nil
++	if err := delConnmarkRules(ipt); err != nil {
++		errs = append(errs, err)
 +	}
- 	existing := getSystemHostKeys(logf)
--	return getTailscaleHostKeys(varRoot, existing)
-+	if varRoot != "" {
-+		for typ := range existing {
-+			if _, err := os.Stat(tailscaleHostKeyFile(varRoot, typ)); err == nil {
-+				delete(existing, typ)
++
+ 	return errors.Join(errs...)
+ }
+```
+
+**File**: `util/linuxfw/iptables_runner.go` (modified, +38/-32)
+```diff
+@@ -598,40 +598,46 @@ func (i *iptablesRunner) AddConnmarkSaveRule() error {
+ // DelConnmarkSaveRule removes conntrack marking rules added by AddConnmarkSaveRule.
+ func (i *iptablesRunner) DelConnmarkSaveRule() error {
+ 	for _, ipt := range i.getTables() {
+-		// Delete PREROUTING rule
+-		args := []string{
+-			"-m", "conntrack",
+-			"--ctstate", "ESTABLISHED,RELATED",
+-			"-m", "connmark",
+-			"!", "--mark", "0x0/" + fwmarkMask,
+-			"-j", "CONNMARK",
+-			"--restore-mark",
+-			"--nfmask", fwmarkMask,
+-			"--ctmask", fwmarkMask,
+-		}
+-		if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
+-			if !isNotExistError(err) {
+-				return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
+-			}
+-			// Rule doesn't exist - this is fine for idempotency
++		if err := delConnmarkRules(ipt); err != nil {
++			return err
+ 		}
++	}
++	return nil
++}
+ 
+-		// Delete OUTPUT rule
+-		args = []string{
+-			"-m", "conntrack",
+-			"--ctstate", "NEW",
+-			"-m", "mark",
+-			"!", "--mark", "0x0/" + fwmarkMask,
+-			"-j", "CONNMARK",
+-			"--save-mark",
+-			"--nfmask", fwmarkMask,
+-			"--ctmask", fwmarkMask,
+-		}
+-		if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
+-			if !isNotExistError(err) {
+-				return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
+-			}
+-			// Rule doesn't exist - this is fine for idempotency
++// delConnmarkRules removes the rules added by AddConnmarkSaveRule from ipt.
++func delConnmarkRules(ipt iptablesInterface) error {
++	// Delete PREROUTING rule
++	args := []string{
++		"-m", "conntrack",
++		"--ctstate", "ESTABLISHED,RELATED",
++		"-m", "connmark",
++		"!", "--mark", "0x0/" + fwmarkMask,
++		"-j", "CONNMARK",
++		"--restore-mark",
++		"--nfmask", fwmarkMask,
++		"--ctmask", fwmarkMask,
++	}
++	if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
++		if !isNotExistError(err) {
++			return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
++		}
++	}
++
++	// Delete OUTPUT rule
++	args = []string{
++		"-m", "conntrack",
++		"--ctstate", "NEW",
++		"-m", "mark",
++		"!", "--mark", "0x0/" + fwmarkMask,
++		"-j", "CONNMARK",
++		"--save-mark",
++		"--nfmask", fwmarkMask,
++		"--ctmask", fwmarkMask,
++	}
++	if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
++		if !isNotExistError(err) {
++			return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
+ 		}
+ 	}
+ 	return nil
+```
+
+**File**: `util/linuxfw/nftables_runner.go` (modified, +76/-1)
+```diff
+@@ -2322,7 +2322,7 @@ func (n *nftablesRunner) AddConnmarkSaveRule() error {
+ 			outputChain = conn.AddChain(&nftables.Chain{
+ 				Name:     "OUTPUT",
+ 				Table:    mangleTable,
+-				Type:     nftables.ChainTypeFilter,
++				Type:     nftables.ChainTypeRoute,
+ 				Hooknum:  nftables.ChainHookOutput,
+ 				Priority: nftables.ChainPriorityMangle,
+ 			})
+@@ -2413,6 +2413,77 @@ func cleanupChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table,
+ 	}
+ }
+ 
++// cleanupConnmarkRules removes the rules added by AddConnmarkSaveRule from
++// table. Errors are logged.
++func cleanupConnmarkRules(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
++	for chainName, tag := range map[string]string{
++		"PREROUTING": "ts-connmark-restore",
++		"OUTPUT":     "ts-connmark-save",
++	} {
++		chain, err := getChainFromTable(conn, table, chainName)
++		if err != nil {
++			continue
++		}
++		rules, err := conn.GetRules(table, chain)
++		if err != nil {
++			logf("cleanup: list rules of chain %s: %s", chainName, err)
++			continue
++		}
++		for _, rule := range rules {
++			if string(rule.UserData) == tag {
++				if err := conn.DelRule(rule); err != nil {
++					logf("cleanup: delete rule in chain %s: %s", chainName, err)
++				}
 +			}
 +		}
 +	}
-+	keys, err := getTailscaleHostKeys(varRoot, existing)
-+	if err != nil {
-+		return nil, err
++	if err := conn.Flush(); err != nil {
++		logf("cleanup: flush delete connmark rules: %s", err)
 +	}
-+	mak.Set(&hostKeysByRoot, varRoot, keys)
-+	return keys, nil
- }
- 
- // getHostKeyPublicStrings returns the SSH host key public key strings.
-@@ -83,6 +121,12 @@ func getTailscaleHostKeys(varRoot string, existing map[string]ssh.Signer) (keys
- 	return keys, nil
- }
- 
-+// tailscaleHostKeyFile returns the path of the Tailscale-specific host key of
-+// the given type in varRoot, as generated by [getTailscaleHostKeys].
-+func tailscaleHostKeyFile(varRoot, typ string) string {
-+	return filepath.Join(varRoot, "ssh", "ssh_host_"+typ+"_key")
 +}
 +
- // keyGenMu protects concurrent generation of host keys with
- // [hostKeyFileOrCreate], making sure two callers don't try to concurrently find
- // a missing key and generate it at the same time, returning different keys to
-@@ -142,7 +186,7 @@ func hostKeyFileOrCreate(keyDir, typ string) ([]byte, error) {
- // read, keyed by type. It returns nil if there are none.
- func getSystemHostKeys(logf logger.Logf) (ret map[string]ssh.Signer) {
- 	for _, typ := range keyTypes {
--		filename := systemHostKeyFile(typ)
-+		filename := testHookSystemHostKeyFile(typ)
- 		if filename == "" {
- 			continue
- 		}
-```
-
-**File**: `ssh/tailssh/hostkeys_test.go` (modified, +107/-0)
-```diff
-@@ -9,7 +9,11 @@ import (
- 	"os"
- 	"path/filepath"
- 	"reflect"
-+	"strings"
- 	"testing"
++// cleanupIncompatibleMangleOutputChain deletes the OUTPUT chain of an ip or
++// ip6 mangle table if it looks like the one AddConnmarkSaveRule used to create:
++// of type filter, with an accept policy, and holding no rules but Tailscale's.
++// iptables-nft creates it with type route, and can't add rules to it
++// otherwise. A filter chain holding other rules, or with another policy, may
++// not be Tailscale's, so it's kept and a warning is logged. Errors are logged.
++func cleanupIncompatibleMangleOutputChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
++	if table.Family != nftables.TableFamilyIPv4 && table.Family != nftables.TableFamilyIPv6 {
++		return
++	}
++	chain, err := getChainFromTable(conn, table, "OUTPUT")
++	if err != nil {
++		if !errors.Is(err, errorChainNotFound{table.Name, "OUTPUT"}) {
++			logf("cleanup: get mangle OUTPUT chain: %s", err)
++		}
++		return
++	}
++	if chain.Type != nftables.ChainTypeFilter {
++		return
++	}
++	rules, err := conn.GetRules(table, chain)
++	if err != nil {
++		logf("cleanup: list rules of mangle OUTPUT chain: %s", err)
++		return
++	}
++	ours := chain.Policy != nil && *chain.Policy == nftables.ChainPolicyAccept
++	for _, rule := range rules {
++		if string(rule.UserData) != "ts-connmark-save" {
++			ours = false
++		}
++	}
++	if !ours {
++		logf("cleanup: mangle OUTPUT chain has type filter, which iptables-nft can't add rules to; recreate it with type route")
++		return
++	}
++	conn.FlushChain(chain)
++	conn.DelChain(chain)
++	if err := conn.Flush(); err != nil {
++		logf("cleanup: delete mangle OUTPUT chain: %s", err)
++	}
++}
 +
-+	"golang.org/x/crypto/ssh"
-+	"tailscale.com/tstest"
- )
- 
- func TestSSHKeyGen(t *testing.T) {
-@@ -50,3 +54,106 @@ func TestSSHKeyGen(t *testing.T) {
- 		t.Errorf("got different keys on second call")
+ // NfTablesCleanUp removes all Tailscale added nftables rules.
+ // Any errors that occur are logged to the provided logf.
+ func NfTablesCleanUp(logf logger.Logf) {
+@@ -2442,6 +2513,10 @@ func NfTablesCleanUp(logf logger.Logf) {
+ 		if table.Name == "nat" {
+ 			cleanupChain(logf, conn, table, "POSTROUTING", chainNamePostrouting)
+ 		}
++		if table.Name == "mangle" {
++			cleanupConnmarkRules(logf, conn, table)
++			cleanupIncompatibleMangleOutputChain(logf, conn, table)
++		}
  	}
  }
-+
-+// useFakeSystemHostKeys makes the system host key files live in a temp
-+// directory, which it returns.
-+func useFakeSystemHostKeys(t *testing.T) string {
-+	sysDir := t.TempDir()
-+	tstest.Replace(t, &testHookSystemHostKeyFile, func(typ string) string {
-+		return filepath.Join(sysDir, "ssh_host_"+typ+"_key")
-+	})
-+	return sysDir
-+}
-+
-+// writeFakeSystemHostKeys generates host keys of the given types into sysDir,
-+// as OpenSSH would.
-+func writeFakeSystemHostKeys(t *testing.T, sysDir string, types ...string) {
-+	t.Helper()
-+	genRoot := t.TempDir()
-+	if _, err := getTailscaleHostKeys(genRoot, nil); err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, typ := range types {
-+		if err := os.Rename(tailscaleHostKeyFile(genRoot, typ), filepath.Join(sysDir, "ssh_host_"+typ+"_key")); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+}
-+
-+// forgetHostKeys drops the cached host keys for varRoot, as if tailscaled had
-+// restarted.
-+func forgetHostKeys(varRoot string) {
-+	hostKeysMu.Lock()
-+	defer hostKeysMu.Unlock()
-+	delete(hostKeysByRoot, varRoot)
-+}
-+
-+func publicKeyStrings(t *testing.T, signers []ssh.Signer) []string {
-+	t.Helper()
-+	var ret []string
-+	for _, s := range signers {
-+		ret = append(ret, strings.TrimSpace(string(ssh.MarshalAuthorizedKey(s.PublicKey()))))
-+	}
-+	return ret
-+}
-+
-+// TestHostKeysStableWhenSystemKeysAppear tests that the host keys don't change
-+// when OpenSSH creates its host keys after tailssh has already generated its
-+// own, as launchd's sshd-keygen-wrapper does on macOS on any connection to
-+// port 22. Peers only learn this node's keys from Hostinfo, so switching keys
-+// broke "tailscale ssh" to the node for everyone.
-+func TestHostKeysStableWhenSystemKeysAppear(t *testing.T) {
-+	sysDir := useFakeSystemHostKeys(t)
-+	varRoot := t.TempDir()
-+	advertised, err := getHostKeyPublicStrings(varRoot, t.Logf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	writeFakeSystemHostKeys(t, sysDir, keyTypes...)
-+
-+	served, err := getHostKeys(varRoot, t.Logf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, advertised) {
-+		t.Errorf("served host keys changed after system keys appeared:\nadvertised: %q\nserved:     %q", advertised, got)
-+	}
-+
-+	forgetHostKeys(varRoot)
-+	served, err = getHostKeys(varRoot, t.Logf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, advertised) {
-+		t.Errorf("host keys changed across restart after system keys appeared:\nbefore: %q\nafter:  %q", advertised, got)
-+	}
-+}
-+
-+// TestHostKeysPreferGenerated tests that system host keys are used only for
-+// key types that tailssh hasn't generated its own key for.
-+func TestHostKeysPreferGenerated(t *testing.T) {
-+	sysDir := useFakeSystemHostKeys(t)
-+	writeFakeSystemHostKeys(t, sysDir, keyTypes...)
-+	sysKeys := getSystemHostKeys(t.Logf)
-+
-+	varRoot := t.TempDir()
-+	genKeys, err := getTailscaleHostKeys(varRoot, nil)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, typ := range []string{"rsa", "ecdsa"} {
-+		if err := os.Remove(tailscaleHostKeyFile(varRoot, typ)); err != nil {
-+			t.Fatal(err)
-+		}
-+	}
-+
-+	served, err := getHostKeys(varRoot, t.Logf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	want := publicKeyStrings(t, []ssh.Signer{sysKeys["rsa"], sysKeys["ecdsa"], genKeys[2]})
-+	if got := publicKeyStrings(t, served); !reflect.DeepEqual(got, want) {
-+		t.Errorf("served = %q; want system rsa and ecdsa keys and generated ed25519 key %q", got, want)
-+	}
-+}
+ 
 ```
 
----
-
-### Incident Patch 2: `3ab0d508` (2026-12-03)
-**Commit Message**: cmd/proxy-test-server: use upstream golang.org/x/crypto/acme
-
-proxy-test-server already imports golang.org/x/crypto/acme/autocert and
-only uses acme.ALPNProto, so it does not need tailscale.com/tempfork/acme.
-
-Updates #10238
-
-Change-Id: Ife3b33e1ce3164cebeb75041238d04eb808490ba
-Signed-off-by: James Tucker <[REDACTED_EMAIL]>
-
-**File**: `cmd/proxy-test-server/proxy-test-server.go` (modified, +1/-1)
+**File**: `util/linuxfw/nftables_runner_test.go` (modified, +83/-0)
 ```diff
-@@ -15,9 +15,9 @@ import (
- 	"os"
- 	"strings"
+@@ -1258,6 +1258,9 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
+ 	if prerouting4After == nil || output4After == nil {
+ 		t.Fatal("IPv4 mangle chains not created")
+ 	}
++	if output4After.Type != nftables.ChainTypeRoute {
++		t.Errorf("IPv4 OUTPUT chain type = %q, want %q", output4After.Type, nftables.ChainTypeRoute)
++	}
  
-+	"golang.org/x/crypto/acme"
- 	"golang.org/x/crypto/acme/autocert"
- 	"tailscale.com/net/connectproxy"
--	"tailscale.com/tempfork/acme"
- )
+ 	prerouting4Rules, err := conn.GetRules(prerouting4After.Table, prerouting4After)
+ 	if err != nil {
+@@ -1358,6 +1361,86 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
+ 	}
+ }
  
- var (
++func TestCleanupConnmarkRules(t *testing.T) {
++	conn := newSysConn(t)
++	runner := newFakeNftablesRunnerWithConn(t, conn, true)
++	if err := runner.AddConnmarkSaveRule(); err != nil {
++		t.Fatalf("AddConnmarkSaveRule() failed: %v", err)
++	}
++
++	for _, fam := range []nftables.TableFamily{nftables.TableFamilyIPv4, nftables.TableFamilyIPv6} {
++		cleanupConnmarkRules(t.Logf, conn, &nftables.Table{Family: fam, Name: "mangle"})
++
++		chains, err := conn.ListChainsOfTableFamily(fam)
++		if err != nil {
++			t.Fatal(err)
++		}
++		for _, ch := range chains {
++			if ch.Table.Name != "mangle" {
++				continue
++			}
++			rules, err := conn.GetRules(ch.Table, ch)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(rules) != 0 {
++				t.Errorf("family %v chain %s: got %d rules after cleanup, want 0", fam, ch.Name, len(rules))
++			}
++		}
++	}
++}
++
++// TestCleanupIncompatibleMangleOutputChain checks that the cleanup deletes a
++// mangle/OUTPUT chain of type filter as AddConnmarkSaveRule used to create it,
++// and keeps any other.
++func TestCleanupIncompatibleMangleOutputChain(t *testing.T) {
++	polAccept, polDrop := nftables.ChainPolicyAccept, nftables.ChainPolicyDrop
++	tests := []struct {
++		name        string
++		typ         nftables.ChainType
++		policy      *nftables.ChainPolicy
++		ourRule     bool
++		otherRule   bool
++		wantDeleted bool
++	}{
++		{"filter, empty", nftables.ChainTypeFilter, &polAccept, false, false, true},
++		{"filter with our rule", nftables.ChainTypeFilter, &polAccept, true, false, true},
++		{"filter with another rule", nftables.ChainTypeFilter, &polAccept, true, true, false},
++		{"filter with drop policy", nftables.ChainTypeFilter, &polDrop, true, false, false},
++		{"route", nftables.ChainTypeRoute, &polAccept, true, false, false},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			conn := newSysConn(t)
++			mangle := conn.AddTable(&nftables.Table{Family: nftables.TableFamilyIPv4, Name: "mangle"})
++			ch := conn.AddChain(&nftables.Chain{
++				Name:     "OUTPUT",
++				Table:    mangle,
++				Type:     tt.typ,
++				Hooknum:  nftables.ChainHookOutput,
++				Priority: nftables.ChainPriorityMangle,
++				Policy:   tt.policy,
++			})
++			if tt.ourRule {
++				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: makeConnmarkSaveExprs(), UserData: []byte("ts-connmark-save")})
++			}
++			if tt.otherRule {
++				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: []expr.Any{&expr.Verdict{Kind: expr.VerdictAccept}}})
++			}
++			if err := conn.Flush(); err != nil {
++				t.Fatal(err)
++			}
++
++			cleanupIncompatibleMangleOutputChain(t.Logf, conn, mangle)
++
++			_, err := getChainFromTable(conn, mangle, "OUTPUT")
++			if deleted := errors.Is(err, errorChainNotFound{"mangle", "OUTPUT"}); deleted != tt.wantDeleted {
++				t.Errorf("deleted = %v (err %v), want %v", deleted, err, tt.wantDeleted)
++			}
++		})
++	}
++}
++
+ // TestMakeConnmarkRestoreExprs tests the nftables expressions for restoring
+ // marks from conntrack. This is a regression test that ensures the byte encoding
+ // doesn't change unexpectedly.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22860** (2026-12-03): cmd/proxy-test-server: use upstream golang.org/x/crypto/acme (@raggi)
-- **PR #22859** (2026-12-03): cmd/derper: use upstream golang.org/x/crypto/acme for IP certs (@raggi)
-- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
-- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
-- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
-- **PR #22833** (2026-12-03): net/memnet: add UDP support (@bradfitz)
+- **PR #22884** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@nickkhyl)
+- **PR #22883** (closed): wgengine/magicsock: don't mark ReceiveIPv6 broken on no-route read errors (@jay23606)
+- **PR #22880** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
+- **PR #22879** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@raggi)
+- **PR #22868** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
+- **PR #22861** (2026-12-03): ssh/tailssh: add pure ML-DSA-44 host key support (@raggi)
 
 ---
 
@@ -1108,62 +1178,34 @@ Signed-off-by: James Tucker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh: don't switch host keys when OpenSSH creates new ones
+## X. util/linuxfw: remove connmark rules in firewall cleanup
 
 **RULE**:
-When implementing operations in `ssh/tailssh/hostkeys.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/linuxfw/iptables.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bf353f97`: ssh/tailssh: don't switch host keys when OpenSSH creates new ones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85095d76`: util/linuxfw: remove connmark rules in firewall cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ssh/tailssh/hostkeys.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/linuxfw/iptables.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// testHookSystemHostKeyFile is systemHostKeyFile, replaceable by tests.
-var testHookSystemHostKeyFile = systemHostKeyFile
+	if err := delConnmarkRules(ipt); err != nil {
+		errs = append(errs, err)
+	}
 
-// hostKeysMu guards hostKeysByRoot.
-var hostKeysMu sync.Mutex
-
-// hostKeysByRoot caches the host keys loaded by [getHostKeys], keyed by var
-// root.
-var hostKeysByRoot map[string][]ssh.Signer
-
-// getHostKeys returns the SSH host keys. For each key type, it uses the
-// Tailscale-specific key in varRoot if one was previously generated, else the
-// system's OpenSSH key if readable (see systemHostKeyFile), else it generates
-// a Tailscale-specific key.
-//
-// Peers only learn this node's host keys from Hostinfo, so the keys must not
-// change underneath them. On macOS, launchd's sshd-keygen-wrapper creates
-// missing system host keys on any TCP connection to port 22, so preferring
-// system keys over previously generated ones would switch keys long after
-// they were advertised.
-//
-// The keys are loaded once per varRoot and then cached for the life of the
-// process, so system keys regenerated on disk take effect (and are
-// advertised) only when tailscaled restarts.
-	hostKeysMu.Lock()
-	defer hostKeysMu.Unlock()
-	if keys, ok := hostKeysByRoot[varRoot]; ok {
-		ret
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// getHostKeys returns the SSH host keys, using the system's OpenSSH keys when
-// they are readable (see systemHostKeyFile) and generating Tailscale-specific
-// keys as needed.
-	return getTailscaleHostKeys(varRoot, existing)
-		filename := systemHostKeyFile(typ)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf353f97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85095d76` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

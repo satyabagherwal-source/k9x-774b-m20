@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T05:45:26.723Z",
+  "last_updated": "2026-12-04T05:55:27.551Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30214,
+  "total_items": 30219,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "bf353f97",
-      "content_hash": "993b78082858c02fedf767345cdb4349a1dc86ff0b68a2c98fe37087bd2dc1cd",
+      "source_version": "35f4a6e5",
+      "content_hash": "53c5aaebbd8d76e59be5e6bea1339b56a60df04f0b67a3e88b2811bb44c7d685",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:26:06.207Z"
+      "persisted_at": "2026-12-04T05:55:19.999Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "ec75c026",
-      "content_hash": "c6c5807cd7ecb116cf35f0692c3b4f49a12cf3418def0bad4cc71a005dfd9056",
+      "source_version": "35f4a6e5",
+      "content_hash": "f204ac2293b6dbe3aa52f05c467a2224d7872d141fa1125da745d3aeb69db8ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:18:26.819Z"
+      "persisted_at": "2026-12-04T05:55:20.308Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -226250,8 +226250,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "ec75c026",
-      "content_hash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
+      "source_version": "35f4a6e5",
+      "content_hash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -226514,6 +226514,11 @@
           "number": 12146,
           "title": "ssh/tailssh: add pure ML-DSA-44 host key support",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12185,
+          "title": "util/linuxfw: remove connmark rules in firewall cleanup",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226521,7 +226526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T01:18:25.739Z",
+      "verified_at": "2026-12-04T05:55:18.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226612,9 +226617,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b9d78146c157ae8ee8a5b7d7bd9df1f7150cbc81cc04a21145a815a0794ee34",
+      "content_hash": "0a237372c3d54547e33eb1b93d60681c1c360ed1c6962a2865dc7053bc6cf02d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T05:15:32.690Z"
+      "persisted_at": "2026-12-04T05:55:25.311Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226624,9 +226629,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "88329e058ff4281bcebb5d5cf78428557616ca8d836e5480bb8276ab0b8eb4c0",
+      "content_hash": "bc11ba8b41a492a24053385308a82d8ca752c5416bfe4027ea2f96ec05b0cf44",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T01:18:36.463Z"
+      "persisted_at": "2026-12-04T05:55:25.581Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -243086,9 +243091,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "99f20daf6006627c8c32fc05a013d4959d89e0bf6796875f6c8f8e3563aca792",
+      "content_hash": "ad8674172572854dd082f61faab0d9c96f71355044ed3c33e76129e22ee373a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:14:20.994Z"
+      "persisted_at": "2026-12-04T05:55:27.551Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -329627,14 +329632,19 @@
       "slug": "lingodotdev-lingo.dev",
       "platform": "github",
       "source_url": "https://github.com/lingodotdev/lingo.dev",
-      "source_version": "b6dc2a7c",
-      "content_hash": "f38cf139cf4387b8c09b22e89c8c7885237dbb3b270918c7b2a80c93ad3f8781",
+      "source_version": "d73fe31d",
+      "content_hash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
       "dossier_path": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "promoted_rules": [
         {
           "number": 9891,
           "title": "bump next and fast-xml-parser for security advisories",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12184,
+          "title": "bump glob, minimatch, ws, cross-spawn and terser for security advisories",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -329643,7 +329653,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:12:59.167Z",
+      "verified_at": "2026-12-04T05:55:13.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -329685,10 +329695,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lingodotdev-lingo-dev-technical-construction-intelligence-lingodotdev-lingo-dev-.md",
       "title": "Technical Construction Intelligence: lingodotdev/lingo.dev Core Invariants",
       "repository": "lingodotdev/lingo.dev",
-      "source_version": "b3fba7d0",
-      "content_hash": "c10623eff76aa4ab54840306ca6431527218bb4edb2546c0ea33a6b1df175164",
+      "source_version": "d73fe31d",
+      "content_hash": "db185472ca58e30a5eee85e401c2fee24789fdff04fde8532340f86ed0e764c2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T03:37:50.595Z"
+      "persisted_at": "2026-12-04T05:55:14.875Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev",
@@ -329697,10 +329707,10 @@
       "relative_path": "08_VERIFICATION/lingodotdev-lingo-dev-verification-protocol-empirical-defect-shield-for-lingodot.md",
       "title": "Verification Protocol: Empirical Defect Shield for lingodotdev/lingo.dev",
       "repository": "lingodotdev/lingo.dev",
-      "source_version": "b3fba7d0",
-      "content_hash": "d2f7f6075f806e4739a9629b81012191c1bc983a419753dd3b89f803f4bf84a4",
+      "source_version": "d73fe31d",
+      "content_hash": "bf5cb9453c13536b27e24cd8a0a1fe948b206b73cf330c744056e641ddf8475f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T03:37:50.769Z"
+      "persisted_at": "2026-12-04T05:55:15.134Z"
     },
     "candidate_directive-deps-bump-next-and-fast-xml-parser-for-security-advisories": {
       "item_id": "candidate_directive-deps-bump-next-and-fast-xml-parser-for-security-advisories",
@@ -329722,9 +329732,9 @@
       "title": "Technical Construction Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "repository": "lingodotdev-lingo.dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "81a33507aa3ef07ced7f79e648afbece0ea2711b429224b88b7839727d896bac",
+      "content_hash": "ca150ffe36e4034aa05e7b90042c43cc9046f7c01147d58068ab6b4fe55cba23",
       "domain_letter": "H",
-      "persisted_at": "2026-11-22T03:38:25.960Z"
+      "persisted_at": "2026-12-04T05:55:24.063Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lingodotdev-lingo-dev-learning",
@@ -329734,9 +329744,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lingodotdev-lingo.dev-learnings",
       "repository": "lingodotdev-lingo.dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "db91275f8bb8e3fd930a58fef7375250cdbadc3be42400a16ca1a3a3086bdd91",
+      "content_hash": "0e577ae13b57b4a7fd7ce33656504c879594cf2988abed4641148534b604ac0f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-22T03:38:26.152Z"
+      "persisted_at": "2026-12-04T05:55:24.320Z"
     },
     "candidate_directive-optimize-copy-slice": {
       "item_id": "candidate_directive-optimize-copy-slice",
@@ -418530,6 +418540,70 @@
       "content_hash": "9020d0d9f4d74a004567bbdcd6f6de6e269fafc76569d29b5d7e47e024ee0a1b",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T05:45:23.210Z"
+    },
+    "rule-12184": {
+      "learning_id": "rule-12184",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12184,
+      "title": "bump glob, minimatch, ws, cross-spawn and terser for security advisories",
+      "source_url": "https://github.com/lingodotdev/lingo.dev",
+      "source_version": "d73fe31d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:55:13.773Z"
+    },
+    "candidate_directive-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories": {
+      "item_id": "candidate_directive-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KP1S-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories.md",
+      "title": "bump glob, minimatch, ws, cross-spawn and terser for security advisories",
+      "repository": "lingodotdev/lingo.dev",
+      "source_version": "d73fe31d",
+      "content_hash": "e3447f0fb965adefdfc5294a89d6822262c7ceac4e76b1b20adb55c3ead8c60d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:55:14.513Z"
+    },
+    "rule-12185": {
+      "learning_id": "rule-12185",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12185,
+      "title": "util/linuxfw: remove connmark rules in firewall cleanup",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "35f4a6e5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T05:55:18.925Z"
+    },
+    "candidate_directive-util-linuxfw-remove-connmark-rules-in-firewall-cleanup": {
+      "item_id": "candidate_directive-util-linuxfw-remove-connmark-rules-in-firewall-cleanup",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KX5B-util-linuxfw-remove-connmark-rules-in-firewall-cleanup.md",
+      "title": "util/linuxfw: remove connmark rules in firewall cleanup",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "348aea988a602b1afaef5200982e3b625c55dba2195c6881e51c8e5fb901a6d4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T05:55:25.013Z"
+    },
+    "candidate_directive-deps-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories": {
+      "item_id": "candidate_directive-deps-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KW5V-deps-bump-glob-minimatch-ws-cross-spawn-and-terser-for-security-advisories.md",
+      "title": "deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories",
+      "repository": "lingodotdev-lingo.dev-learnings",
+      "source_version": "HEAD",
+      "content_hash": "48ad9c55d9ac7dba61eff439e947a5a1f76a088d1b5fadc467a7f3e4ab33b51e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T05:55:23.732Z"
     }
   },
   "ai-builder-brain": {

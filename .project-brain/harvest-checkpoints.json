@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T05:45:19.109Z",
+  "last_updated": "2026-12-04T05:55:19.323Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
-      "verified_at": "2026-12-04T01:18:26.049Z",
+      "content_hash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
+      "verified_at": "2026-12-04T05:55:19.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:18:26.049Z"
+      "last_updated": "2026-12-04T05:55:19.322Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -8616,14 +8616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingodotdev-lingo-dev",
-      "content_hash": "f38cf139cf4387b8c09b22e89c8c7885237dbb3b270918c7b2a80c93ad3f8781",
-      "verified_at": "2026-12-01T23:12:59.590Z",
+      "content_hash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
+      "verified_at": "2026-12-04T05:55:14.174Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:12:59.590Z"
+      "last_updated": "2026-12-04T05:55:14.174Z"
     },
     "StarTrail-org/LEANN": {
       "repository": "StarTrail-org/LEANN",

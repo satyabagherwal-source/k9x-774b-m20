@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "ec75c026",
+    "sourceVersion": "35f4a6e5",
     "license": "BSD-3-Clause",
-    "contentHash": "024d147be509550aaf958b66b08a5dd101299eb8351f51e6e10f77bfd2776b11",
-    "lastHarvestedAt": "2026-12-04T01:18:26.041Z",
+    "contentHash": "1887c77d11e61d138a1d1f320095471f9f2ec1fb79fe9b948aecfa7d8224c399",
+    "lastHarvestedAt": "2026-12-04T05:55:19.313Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5663,10 +5663,10 @@
     "repository": "lingodotdev/lingo.dev",
     "platform": "github",
     "sourceUrl": "https://github.com/lingodotdev/lingo.dev",
-    "sourceVersion": "b6dc2a7c",
+    "sourceVersion": "d73fe31d",
     "license": "Apache-2.0",
-    "contentHash": "f38cf139cf4387b8c09b22e89c8c7885237dbb3b270918c7b2a80c93ad3f8781",
-    "lastHarvestedAt": "2026-12-01T23:12:59.579Z",
+    "contentHash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
+    "lastHarvestedAt": "2026-12-04T05:55:14.164Z",
     "learningId": "learn-github-lingodotdev-lingo-dev"
   },
   "startrail-org-leann": {

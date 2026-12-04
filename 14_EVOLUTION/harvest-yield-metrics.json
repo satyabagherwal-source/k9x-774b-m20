@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T05:45:19.105Z",
-  "total_cycles_completed": 15138,
-  "total_learnings_persisted": 15138,
-  "total_rules_promoted": 13204,
+  "last_updated": "2026-12-04T05:55:19.319Z",
+  "total_cycles_completed": 15140,
+  "total_learnings_persisted": 15140,
+  "total_rules_promoted": 13206,
   "history": [
-    {
-      "timestamp": "2026-12-03T18:26:44.485Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:26:47.309Z",
-      "repository": "dkhamsing/open-source-ios-apps",
-      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T18:26:51.714Z",
       "repository": "opentofu/opentofu",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T05:45:19.105Z",
       "repository": "giancarloerra/SocratiCode",
       "learningId": "learn-github-giancarloerra-socraticode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T05:55:14.171Z",
+      "repository": "lingodotdev/lingo.dev",
+      "learningId": "learn-github-lingodotdev-lingo-dev",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T05:55:19.319Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

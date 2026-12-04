@@ -16005,3 +16005,5 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `b0d6caba` | Multi-dimensional audit evidence | 2026-12-04T05:35:36.414Z |
 | `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `152c3870` | Multi-dimensional audit evidence | 2026-12-04T05:45:07.492Z |
 | `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `9809e8de` | Multi-dimensional audit evidence | 2026-12-04T05:45:19.100Z |
+| `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `d73fe31d` | Multi-dimensional audit evidence | 2026-12-04T05:55:14.164Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `35f4a6e5` | Multi-dimensional audit evidence | 2026-12-04T05:55:19.313Z |

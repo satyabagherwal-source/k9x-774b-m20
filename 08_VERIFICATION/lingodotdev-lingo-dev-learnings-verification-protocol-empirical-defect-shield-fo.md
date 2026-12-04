@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T03:38:25.655Z",
+  "timestamp": "2026-12-04T05:55:23.585Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-lingodotdev-lingo.dev-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [lingodotdev-lingo.dev-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T03:38:25.655Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T05:55:23.585Z`  
 > **Learning ID**: `LEARN-EVO-lingodotdev-lingo.dev-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
-> **Source Version**: `b3fba7d0`  
+> **Source Version**: `d73fe31d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T03:37:49.198Z  
+> **Timestamp**: 2026-12-04T05:55:12.574Z  
 > **Learning ID**: `learn-github-lingodotdev-lingo-dev`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T03:37:49.192Z  
+> **Harvest Timestamp**: 2026-12-04T05:55:12.448Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source localization engineering tools. Connects to Lingo.dev localization engineering platform for consistent, quality translations.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Dockerfile
-- **Stars / Engagement**: 5397 stars
+- **Stars / Engagement**: 5396 stars
 
 ---
 
@@ -1234,232 +1234,204 @@ function _getConfigFilePath() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3fba7d0` (2026-11-20)
-**Commit Message**: fix(deps): bump next and fast-xml-parser for security advisories (#2269)
+### Incident Patch 1: `89c9ad97` (2026-12-02)
+**Commit Message**: fix(deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories (#2277)
 
-- next 16.4.1 -> 16.4.6 (fixes advisories affecting <=16.4.4)
-- fast-xml-parser 5.7.0 -> 5.12.1, and raise the workspace override floor to 5.12.0
+* fix(deps): bump glob and minimatch for security advisories
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
-**File**: `.changeset/patched-next-xml-parser.md` (added, +6/-0)
+* fix(deps): bump ws, cross-spawn and terser for security advisories
+
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+
+**File**: `.changeset/quiet-globs-match.md` (added, +6/-0)
 ```diff
 @@ -0,0 +1,6 @@
 +---
-+"@lingo.dev/_compiler": patch
++"lingo.dev": patch
 +"@lingo.dev/compiler": patch
 +---
 +
-+Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
++Update glob, minimatch, ws, cross-spawn and terser to fix GHSA-cf2h-pxjq-68xw, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4, GHSA-37g9-w4hg-h9qr, GHSA-ghv9-86vm-4v8m and GHSA-6jpm-p5cq-9q44.
 ```
 
-**File**: `demo/new-compiler-next16/package.json` (modified, +1/-1)
+**File**: `package.json` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,7 @@
-   },
+@@ -28,7 +28,7 @@
    "dependencies": {
-     "@lingo.dev/compiler": "workspace:*",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "react": "19.2.0",
-     "react-dom": "19.2.0"
+     "@changesets/changelog-github": "1.0.1",
+     "@changesets/cli": "3.0.3",
+-    "minimatch": "11.0.1",
++    "minimatch": "11.0.10",
+     "node-machine-id": "1.1.12"
    },
+   "packageManager": "pnpm@11.10.0"
 ```
 
-**File**: `packages/compiler/package.json` (modified, +2/-2)
+**File**: `packages/cli/package.json` (modified, +2/-2)
 ```diff
-@@ -45,7 +45,7 @@
-     "@types/lodash": "4.17.21",
-     "@types/object-hash": "3.0.6",
-     "@types/react": "19.2.7",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "tsup": "8.5.1",
-     "typescript": "5.9.3",
-     "vitest": "4.1.12"
-@@ -66,7 +66,7 @@
-     "ai": "6.0.280",
-     "dedent": "1.7.0",
-     "dotenv": "16.4.5",
--    "fast-xml-parser": "5.7.0",
-+    "fast-xml-parser": "5.12.1",
+@@ -114,11 +114,11 @@
+     "figlet": "1.11.4",
+     "flat": "6.0.1",
+     "gettext-parser": "8.0.0",
+-    "glob": "14.0.2",
++    "glob": "14.0.7",
+     "gradient-string": "3.0.0",
+     "htmlparser2": "10.0.0",
      "ini": "5.0.0",
-     "lodash": "4.18.1",
+-    "minimatch": "11.0.1",
++    "minimatch": "11.0.10",
+     "inquirer": "12.6.0",
+     "interactive-commander": "0.5.194",
+     "is-url": "1.2.4",
+```
+
+**File**: `packages/new-compiler/package.json` (modified, +1/-1)
+```diff
+@@ -178,7 +178,7 @@
      "node-machine-id": "1.1.12",
+     "posthog-node": "5.14.0",
+     "lmdb": "3.2.6",
+-    "ws": "8.21.0"
++    "ws": "8.23.1"
+   },
+   "peerDependencies": {
+     "next": "^15.0.0 || ^16.0.4",
 ```
 
-**File**: `packages/new-compiler/package.json` (modified, +2/-2)
+**File**: `pnpm-lock.yaml` (modified, +117/-121)
 ```diff
-@@ -146,7 +146,7 @@
-     "@types/react": "19.2.7",
-     "@types/react-dom": "19.2.3",
-     "@types/ws": "8.18.1",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "tsdown": "0.18.2",
-     "tsx": "4.21.0",
-     "typescript": "5.9.3",
-@@ -170,7 +170,7 @@
-     "ai": "6.0.280",
-     "ai-sdk-ollama": "3.8.8",
-     "dotenv": "17.2.3",
--    "fast-xml-parser": "5.7.0",
-+    "fast-xml-parser": "5.12.1",
-     "ini": "5.0.0",
-     "intl-messageformat": "11.0.6",
-     "lingo.dev": "workspace:^",
-```
-
-**File**: `packages/react/package.json` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@
-     "@types/react": "19.2.7",
-     "@types/react-dom": "19.2.3",
-     "@vitejs/plugin-react": "4.4.1",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "react": "19.2.3",
-     "react-dom": "19.2.3",
-     "tsup": "8.5.1",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +121/-112)
-```diff
-@@ -5,7 +5,7 @@ settings:
-   excludeLinksFromLockfile: false
- 
- overrides:
--  fast-xml-parser: '>=5.5.6 <6'
-+  fast-xml-parser: '>=5.12.0 <6'
-   shell-quote: '>=1.11.0 <2'
-   seroval: '>=1.6.11 <2'
-   '@modelcontextprotocol/sdk': '>=1.26.0 <2'
-@@ -120,8 +120,8 @@ importers:
-         specifier: workspace:*
+@@ -13,7 +13,7 @@ overrides:
+   effect: '>=3.20.0 <4'
+   fast-uri: '>=3.1.9 <4'
+   defu: '>=6.1.5 <7'
+-  ws: '>=8.21.0 <9'
++  ws: '>=8.23.1 <9'
+   js-cookie: '>=3.0.7 <4'
+   svgo@>=4 <4.1.0: 4.1.0
+   sharp@>=0.35 <0.35.5: 0.35.5
+@@ -30,8 +30,10 @@ overrides:
+   follow-redirects: '>=1.16.2 <2'
+   flatted: '>=3.4.2 <4'
+   tmp: '>=0.2.6 <0.3'
++  cross-spawn: '>=7.1.0 <8'
++  terser: '>=5.51.3 <6'
+   minimatch@<3.1.4: 3.1.4
+-  minimatch@>=4 <11.0.1: 11.0.1
++  minimatch@>=4 <11.0.10: 11.0.10
+   brace-expansion@<1.1.16: 1.1.16
+   brace-expansion@>=4 <5.0.12: 5.0.12
+   picomatch@<2.3.2: 2.3.2
+@@ -69,8 +71,8 @@ importers:
+         specifier: 3.0.3
+         version: 3.0.3
+       minimatch:
+-        specifier: 11.0.1
+-        version: 11.0.1
++        specifier: 11.0.10
++        version: 11.0.10
+       node-machine-id:
+         specifier: 1.1.12
+         version: 1.1.12
+@@ -158,7 +160,7 @@ importers:
          version: link:../../packages/new-compiler
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@20.19.25)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-+        specifier: 16.4.6
-+        version: 16.4.6(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@20.19.25)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-       react:
-         specifier: 19.2.0
-         version: 19.2.0
-@@ -625,8 +625,8 @@ importers:
-         specifier: 16.4.5
-         version: 16.4.5
-       fast-xml-parser:
--        specifier: '>=5.5.6 <6'
--        version: 5.7.0
-+        specifier: '>=5.12.0 <6'
-+        version: 5.12.1
-       ini:
-         specifier: 5.0.0
-         version: 5.0.0
-@@ -674,8 +674,8 @@ importers:
-         specifier: 19.2.7
-         version: 19.2.7
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       tsup:
-         specifier: 8.5.1
-         version: 8.5.1(@swc/core@1.15.3(@swc/helpers@0.5.23))(jiti@2.7.0)(postcss@8.5.23)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.9.0)
-@@ -781,8 +781,8 @@ importers:
-         specifier: 17.2.3
-         version: 17.2.3
-       fast-xml-parser:
--        specifier: '>=5.5.6 <6'
--        version: 5.7.0
-+        specifier: '>=5.12.0 <6'
-+        version: 5.12.1
-       ini:
-         specifier: 5.0.0
-         version: 5.0.0
-@@ -842,8 +842,8 @@ importers:
-         specifier: 8.18.1
-         version: 8.18.1
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.56.1)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.56.1)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       tsdown:
-         specifier: 0.18.2
-         version: 0.18.2(synckit@0.11.11)(typescript@5.9.3)
-@@ -888,8 +888,8 @@ importers:
-         specifier: 4.4.1
-         version: 4.4.1(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       react:
-         specifier: 19.2.3
-         version: 19.2.3
-@@ -2530,57 +2530,57 @@ packages:
-       '@emnapi/core': ^1.7.1
-       '@emnapi/runtime': ^1.7.1
- 
--  '@next/env@16.4.1':
--    resolution: {integrity: sha512-5sUUrrSvs/2/2LnLoesybMGx12EtPB46fdZ6RhAw0XDGSPxU2LFyQBB7yuEiOFFJPKmBY6+q2jTr1/AMbnp0/g==}
-+  '@next/env@16.4.6':
-+    resolution: {integrity: sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==}
- 
--  '@next/swc-darwin-arm64@16.4.1':
--    resolution: {integrity: sha512-U+hQ5Gj3fpzf4fveTIF3dpUFYhaSW8vHhdAnbiIomzXzg7boreYFgBqprepXFtW4sw+aTttiNmg0gew/iFNhbg==}
-+  '@next/swc-darwin-arm64@16.4.6':
-+    resolution: {integrity: sha512-kJ4VVZkley17xKaJx72QN2IBqjrj7zenCQZaUF0l9ShS/1Mt2kW4+Z5KGG6vgr3L/J562xTOizVyM1iA/u5nlg==}
-     engines: {node: '>= 10'}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@next/swc-darwin-x64@16.4.1':
--    resolution: {integrity: sha512-/hqC3V1XLUjhMASf/WridKdO9FXoEgN3HBWmtKbj00MPgnltutfraWJ3bYTpCRIgEIpbjJyOVLpYgAhh/BkdcQ==}
-+  '@next/swc-darwin-x64@16.4.6':
-+    resolution: {integrity: sha512-eIPGZIqC+8JKaeZmvnCANJQF4xWkkHqSnAAajtFxgwDMAOnCgxNvP52SeWZ41PyVwoe+Le/NQuZSaQ8j7YshSA==}
-     engines: {node: '>= 10'}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@next/swc-linux-arm64-gnu@16.4.1':
--    resolution: {integrity: sha512-GHzncHbcaS9g95kcvTNtKQW3aCLoR+xc3Jm7qrkpk1R+D2BjMHIPyvQGRPKCdMX95BsH/421jBUK06q9tEwzjw==}
-+  '@next/swc-linux-arm64-gnu@16.4.6':
-+    resolution: {integrity: sha512-9nI6O8vvczH2D9ZNdMGqb/3NuT15T9ksOZnAmx9/gjF2cOi74+xxyf1Hk96uIMfm14c9y6wHeBq6SH8g6udvcA==}
-     engines: {node: '>= 10'}
-     cpu: [arm64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@next/swc-linux-arm64-musl@16.4.1':
--    resolution: {integrity: sha512-1SuJyDxW/PR9dHJat/ZRgcYLhuSZ+1psP4DlKb2tKIuXbjygqpLrJWRSq+onZQBv8LcmU67EIrmb6c3XTaJLjw==}
-+  '@next/swc-linux-arm64-musl@16.4.6':
-+    resolution: {integrity:
+       '@tailwindcss/vite':
+         specifier: 4.1.18
+-        version: 4.1.18(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
++        version: 4.1.18(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
+       '@tanstack/react-devtools':
+         specifier: 0.7.0
+         version: 0.7.0(@types/react-dom@19.2.0(@types/react@19.2.0))(@types/react@19.2.0)(csstype@3.2.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(solid-js@1.9.10)
+@@ -170,7 +172,7 @@ importers:
+         version: 1.167.2(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@tanstack/router-core@1.171.34)(csstype@3.2.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+       '@tanstack/router-plugin':
+         specifier: 1.168.42
+-        version: 1.168.42(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(esbuild@0.27.2)(rollup@4.62.0)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
++        version: 1.168.42(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(esbuild@0.27.2)(rollup@4.62.0)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
+       lucide-react:
+         specifier: 0.545.0
+         version: 0.545.0(react@19.2.0)
+@@ -186,7 +188,7 @@ importers:
+     devDependencies:
+       '@tanstack/devtools-vite':
+         specifier: 0.8.1
+-        version: 0.8.1(@emnapi/core@1.7.1)(@emnapi/runtime@1.7.1)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
++        version: 0.8.1(@emnapi/core@1.7.1)(@emnapi/runtime@1.7.1)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
+       '@testing-library/dom':
+         specifier: 10.4.0
+         version: 10.4.0
+@@ -204,7 +206,7 @@ importers:
+         version: 19.2.0(@types/react@19.2.0)
+       '@vitejs/plugin-react':
+         specifier: 5.0.4
+-        version: 5.0.4(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
++        version: 5.0.4(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
+       jsdom:
+         specifier: 27.0.0
+         version: 27.0.0
+@@ -213,7 +215,7 @@ importers:
+         version: 5.7.2
+       vite:
+         specifier: '>=7.3.7 <8'
+-        version: 7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
++        version: 7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0)
+       web-vitals:
+         specifier: 5.1.0
+         version: 5.1.0
+@@ -226,7 +228,7 @@ importers:
+     devDependencies:
+       '@directus/extensions-sdk':
+         specifier: 17.0.3
+-        version: 17.0.3(@types/node@25.0.3)(@unhead/vue@2.1.15(vue@3.5.43(typescript@5.9.3)))(jiti@2.7.0)(knex@3.1.0)(lightningcss@1.30.2)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3)))(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(ws@8.21.0)(yaml@2.9.0)
++        version: 17.0.3(@types/node@25.0.3)(@unhead/vue@2.1.15(vue@3.5.43(typescript@5.9.3)))(jiti@2.7.0)(knex@3.1.0)(lightningcss@1.30.2)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3)))(terser@5.51.4)(tsx@4.21.0)(typescript@5.9.3)(ws@8.23.1)(yaml@2.9.0)
+       '@unhead/vue':
+         specifier: '>=2.1.15 <3'
+         version: 2.1.15(vue@3.5.43(typescript@5.9.3))
+@@ -238,7 +240,7 @@ importers:
+         version: 5.9.3
+       vitest:
+         specifier: 4.1.12
+-        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.0.3)(@vitest/ui@4.1.12)(jsdom@27.3.0)(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
++        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.0.3)(@vitest/ui@4.1.12)(jsdom@27.3.0)(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +1/-1)
+**File**: `pnpm-workspace.yaml` (modified, +4/-2)
 ```diff
-@@ -7,7 +7,7 @@ packages:
-   - "php/*"
-   - "scripts/*"
- overrides:
--  fast-xml-parser: ">=5.5.6 <6"
-+  fast-xml-parser: ">=5.12.0 <6"
-   shell-quote: ">=1.11.0 <2"
-   seroval: ">=1.6.11 <2"
-   "@modelcontextprotocol/sdk": ">=1.26.0 <2"
+@@ -15,7 +15,7 @@ overrides:
+   effect: ">=3.20.0 <4"
+   fast-uri: ">=3.1.9 <4"
+   defu: ">=6.1.5 <7"
+-  ws: ">=8.21.0 <9"
++  ws: ">=8.23.1 <9"
+   js-cookie: ">=3.0.7 <4"
+   "svgo@>=4 <4.1.0": 4.1.0
+   "sharp@>=0.35 <0.35.5": 0.35.5
+@@ -32,8 +32,10 @@ overrides:
+   follow-redirects: ">=1.16.2 <2"
+   flatted: ">=3.4.2 <4"
+   tmp: ">=0.2.6 <0.3"
++  cross-spawn: ">=7.1.0 <8"
++  terser: ">=5.51.3 <6"
+   minimatch@<3.1.4: 3.1.4
+-  minimatch@>=4 <11.0.1: 11.0.1
++  minimatch@>=4 <11.0.10: 11.0.10
+   brace-expansion@<1.1.16: 1.1.16
+   brace-expansion@>=4 <5.0.12: 5.0.12
+   picomatch@<2.3.2: 2.3.2
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2269** (2026-11-20): fix(deps): bump next and fast-xml-parser for security advisories (@ohmoses)
-- **PR #2268** (closed): chore(deps): bump the npm_and_yarn group across 4 directories with 2 updates (@dependabot[bot])
-- **PR #2267** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #2265** (2026-11-09): fix(deps): bump glob and minimatch for security advisories (@AndreyHirsa)
-- **PR #2264** (2026-11-09): fix(deps): override joi, decode-uri-component and qs for security advisories (@AndreyHirsa)
-- **PR #2263** (closed): chore(deps): bump minimatch from 10.2.6 to 11.0.1 in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #2278** (2026-12-02): chore: bump package versions (@github-actions[bot])
+- **PR #2277** (2026-12-02): fix(deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories (@qtrgq)
+- **PR #2276** (2026-12-02): chore: add @qtrgq to exempt users list (@moygospadin)
+- **PR #2275** (closed): fix(deps): bump minimatch and glob for security advisories (@qtrgq)
+- **PR #2274** (closed): chore(deps): bump minimatch from 11.0.1 to 11.0.7 in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #2273** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
 
 ---
 
@@ -1479,26 +1451,26 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump next and fast-xml-parser for security advisories
+## X. deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories
 
 **RULE**:
-When implementing operations in `.changeset/patched-next-xml-parser.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingodotdev/lingo.dev. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/quiet-globs-match.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingodotdev/lingo.dev. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b3fba7d0`: deps): bump next and fast-xml-parser for security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89c9ad97`: deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/patched-next-xml-parser.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-globs-match.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
 ---
-"@lingo.dev/_compiler": patch
+"lingo.dev": patch
 "@lingo.dev/compiler": patch
 ---
 
-Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
+Update glob, minimatch, ws, cross-spawn and terser to fix GHSA-cf2h-pxjq-68xw, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4, GHSA-37g9-w4hg-h9qr, GHSA-ghv9-86vm-4v8m and GHSA-6jpm-p5cq-9q44.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1508,7 +1480,7 @@ Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot secu
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3fba7d0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89c9ad97` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

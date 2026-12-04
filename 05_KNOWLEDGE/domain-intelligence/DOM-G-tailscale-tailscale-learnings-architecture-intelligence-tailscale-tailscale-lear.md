@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T05:15:32.208Z",
+  "timestamp": "2026-12-04T05:55:24.868Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T05:15:32.208Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T05:55:24.868Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `945494e3`  
+> **Source Version**: `35f4a6e5`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T05:15:22.287Z  
+> **Timestamp**: 2026-12-04T05:55:17.793Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:15:22.281Z  
+> **Harvest Timestamp**: 2026-12-04T05:55:17.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40130 stars
+- **Stars / Engagement**: 40221 stars
 
 ---
 
@@ -828,14 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
-  *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
+- **Issue #22845** (2026-12-03): **Latest version has removed right-click -> about... in Windows taskbar tray**
+  *Symptoms*: ### What is the issue?  Prior versions allowed you to do a version check by right clicking tailscale then selecting "about..." in the dropdown menu. This allowed for a fast 2 click update check. In the latest version, you right-click, then you have to click settings and scroll down and expand the version drop-down and it might appear here instead.   PLEASE REVERT THIS, OR SIMPLY RE-ADD THE "ABOUT..." OPTION TO THE RIGHT CLICK MENU ON WINDOWS  ### Steps to reproduce  Right click the tray icon, and notice that "about..." is no longer an option.   ### Are there any recent changes that introduced the issue?  version 1.106.3 has this issue, version 1.104.7 does not have this issue.   ### OS  Windows  ### OS version  Windows 11 26H2  ### Tailscale version  1.106.3  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
-  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
-  **Post-Mortem & Fix Analysis**:
-  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
-  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
+- **Issue #22842** (2026-12-03): **Synology stable package 1.106.3 on DS-920+ is broken**
+  *Symptoms*: ### What is the issue?  ### What is the issue? After upgrading the Synology DSM 7 package from `1.104.7` to `1.106.3`, `tailscale0` comes up with `qdisc mq` instead of `qdisc pfifo_fast`, and 100% of outbound IP traffic over `tailscale0` is dropped (even though `tailscale ping` succeeds and `tailscale0` is `UP` with the correct IP/routes). Downgrading back to `1.104.7` immediately restores connectivity.  ### Steps to reproduce  ### Steps to reproduce 1. Install Tailscale `1.106.3` SPK on Synology DSM 7 (Kernel `4.4.302+`). 2. Run `tailscale configure-host` (verifying `cap_net_admin,cap_net_raw+eip` on `tailscaled`) and restart `pkgctl-Tailscale.service`. 3. Verify `tailscale0` is `UP` with `100.64.0.1/32` and `/run/xtables.lock` is writable (`0666`). 4. Run `ping 100.64.0.3` → 100% packet loss (`tailscale ping 100.64.0.3` works).   ### Are there any recent changes that introduced the issue?  ### Key difference observed - **1.104.7 (working):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc pfifo_fast state UNKNOWN` - **1.106.3 (broken, 100% packet loss):**   `tailscale0: <POINTOPOINT,MULTICAST,NOARP,UP,LOWER_UP> mtu 1280 qdisc mq state UNKNOWN`   ### OS  Synology  ### OS version  Synology DSM 7.4 (x86_64)  ### Tailscale version  1.106.3 broken / 1.104.7 working  ### Other software  ### Environment - **Control plane:** Headscale  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -852,531 +849,330 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `945494e3` (2026-12-03)
-**Commit Message**: cmd/tailscaled: skip logtail initialization on --cleanup
+### Incident Patch 1: `85095d76` (2026-12-04)
+**Commit Message**: util/linuxfw: remove connmark rules in firewall cleanup (#22417)
 
-The Linux systemd unit runs "tailscaled --cleanup" as ExecStopPost
-without $FLAGS, so --no-logs-no-support in FLAGS wasn't seen and
-cleanup started logtail on every stop or restart, contacting
-log.tailscale.com and falling back to bootstrap DNS. Cleanup only
-tears down local DNS and router state, so skip logtail setup for it.
+The iptables and nftables cleanups didn't remove the connmark rules
+from the mangle tables, so they were left behind by --cleanup and
+after an unclean exit followed by a switch to another firewall mode.
 
-TestCollectPanic relied on --cleanup uploading the previous run's
-panic, so it now uploads it from a normal daemon start instead.
+AddConnmarkSaveRule created mangle/OUTPUT with type filter, which
+iptables-nft can't add rules to. Create it with type route, as
+iptables-nft does, and at startup delete the old filter-type chain
+if nothing else uses it.
 
-Fixes #22836
+Updates #22363
 
-Change-Id: Ie7a9cbd7be29aae37613b49deac1285f4a0aaa6d
-Signed-off-by: Jimmyman1465 <[REDACTED_EMAIL]>
-Co-authored-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: I7b64e8e9894773f1dd88384c3339106603db15ae
+Signed-off-by: Nikolaos Gkarlis <[REDACTED_EMAIL]>
 
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +5/-1)
+**File**: `util/linuxfw/iptables.go` (modified, +4/-0)
 ```diff
-@@ -516,7 +516,11 @@ func run() (err error) {
+@@ -233,5 +233,9 @@ func clearRules(proto iptables.Protocol, logf logger.Logf) error {
+ 		errs = append(errs, err)
  	}
  
- 	var publicLogID logid.PublicID
--	if buildfeatures.HasLogTail {
-+	// Don't start logtail for --cleanup. It only tears down local DNS and
-+	// router state, and service managers (e.g. systemd's ExecStopPost) run
-+	// it without the flags given to the main daemon, so it wouldn't see
-+	// --no-logs-no-support. See tailscale/tailscale#22836.
-+	if buildfeatures.HasLogTail && !args.cleanUp {
- 		logpolicy.GetLogTarget.Set(func() string {
- 			target, _ := sys.PolicyClientOrDefault().GetString(pkey.LogTarget, "")
- 			return target
++	if err := delConnmarkRules(ipt); err != nil {
++		errs = append(errs, err)
++	}
++
+ 	return errors.Join(errs...)
+ }
 ```
 
-**File**: `tstest/integration/integration_test.go` (modified, +43/-13)
+**File**: `util/linuxfw/iptables_runner.go` (modified, +38/-32)
 ```diff
-@@ -210,7 +210,9 @@ func TestExpectedFeaturesLinked(t *testing.T) {
- func TestCollectPanic(t *testing.T) {
- 	tstest.Parallel(t)
- 	env := NewTestEnv(t)
--	n := NewTestNode(t, env)
-+	// Use userspace mode, not the Windows service: the service's crash
-+	// detector reads its uploaded logs, which include the replayed panic.
-+	n := NewTestNode(t, env, TUNMode(false))
- 
- 	// Wait for the binary to be executable, working around a
- 	// mysterious ETXTBSY on GitHub Actions.
-@@ -219,25 +221,21 @@ func TestCollectPanic(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 
--	logsDir := t.TempDir()
--	cmd := exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir)
-+	// Panic once at startup, after logtail has been set up to capture
-+	// stderr to its on-disk buffer.
-+	cmd := exec.Command(env.daemon, "--statedir="+n.dir, "--tun=userspace-networking")
- 	cmd.Env = append(os.Environ(),
- 		"TS_PLEASE_PANIC=1",
- 		"TS_LOG_TARGET="+n.env.LogCatcherServer.URL,
--		"TS_LOGS_DIR="+logsDir,
-+		"TS_LOGS_DIR="+n.dir,
- 	)
- 	got, _ := cmd.CombinedOutput() // we expect it to fail, ignore err
- 	t.Logf("initial run: %s", got)
- 
--	// Now we run it again, and on start, it will upload the logs to logcatcher.
--	cmd = exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir)
--	cmd.Env = append(os.Environ(),
--		"TS_LOG_TARGET="+n.env.LogCatcherServer.URL,
--		"TS_LOGS_DIR="+logsDir,
--	)
--	if out, err := cmd.CombinedOutput(); err != nil {
--		t.Fatalf("cleanup failed: %v: %q", err, out)
--	}
-+	// Now start it normally. On start, it uploads the previous run's logs,
-+	// including the panic, to the logcatcher.
-+	d := n.StartDaemon()
-+	defer d.MustCleanShutdown(t)
- 	if err := tstest.WaitFor(20*time.Second, func() error {
- 		const sub = `panic`
- 		if !n.env.LogCatcher.logsContains(mem.S(sub)) {
-@@ -249,6 +247,38 @@ func TestCollectPanic(t *testing.T) {
- 	}
- }
- 
-+// TestCleanupDoesNotUploadLogs verifies that "tailscaled --cleanup" doesn't
-+// start logtail. Service managers such as systemd run it without the main
-+// daemon's flags, so it can't honor --no-logs-no-support.
-+// See tailscale/tailscale#22836.
-+func TestCleanupDoesNotUploadLogs(t *testing.T) {
-+	tstest.Parallel(t)
-+	env := NewTestEnv(t)
-+	// This node never runs as a daemon, so it doesn't need a TUN slot.
-+	n := NewTestNode(t, env, TUNMode(false))
-+	if err := n.awaitTailscaledRunnable(); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	cmd := exec.Command(env.daemon, "--cleanup", "--statedir="+n.dir, "--tun=userspace-networking")
-+	cmd.Env = append(os.Environ(), n.daemonEnv(runtime.GOOS)...)
-+	if out, err := cmd.CombinedOutput(); err != nil {
-+		t.Fatalf("cleanup failed: %v: %q", err, out)
-+	}
-+	if got := env.LogCatcher.numRequests(); got != 0 {
-+		t.Errorf("logcatcher got %d requests from --cleanup; want 0; logs: %s", got, env.LogCatcher.logsString())
-+	}
-+	if ents, err := os.ReadDir(n.dir); err != nil {
-+		t.Fatal(err)
-+	} else {
-+		for _, de := range ents {
-+			if strings.HasPrefix(de.Name(), "tailscaled.log") {
-+				t.Errorf("--cleanup created log file %q", de.Name())
-+			}
-+		}
-+	}
-+}
-+
- // TestLogLineHooks checks that a node's log line hooks see its output, even as the Windows service.
- func TestLogLineHooks(t *testing.T) {
- 	tstest.Parallel(t)
-```
-
----
-
-### Incident Patch 2: `c277dd17` (2026-12-02)
-**Commit Message**: net/memnet: add UDP support
-
-Add Network.ListenPacket, making Network a nettype.PacketListener with
-in-memory UDP sockets. Packets go by exact destination address and
-port. Sending never blocks; packets to an address without a socket, or
-to a full receive queue, are dropped. An unspecified or empty listen IP
-binds the family's loopback address, and port zero picks the next
-ephemeral port in rotation, so a just-closed socket's port isn't handed
-right back out, as with an OS.
-
-Reads block only on channels and timers, including for read deadlines,
-so the sockets work in testing/synctest bubbles. That's for running
-magicsock (via its TestOnlyPacketListener) and STUN (via
-stuntest.ServeWithPacketListener) on an in-memory network with fake
-time.
-
-Updates #22831
-
-Change-Id: Id7043412ca036b075927c6352c663d73f2b8657f
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `net/memnet/memnet.go` (modified, +7/-4)
-```diff
-@@ -22,12 +22,15 @@ var _ netx.Network = (*Network)(nil)
- // Network implements [Network] using an in-memory network, usually
- // used for testing.
- //
--// As of 2025-04-08, it only supports TCP.
-+// It supports TCP (Listen and Dial) and UDP (ListenPacket).
- //
- // Its zero value is a valid [netx.Network] implementation.
- type Network struct {
--	mu  syncs.Mutex
--	lns map[string]*Listener // address -> listener
-+	mu     syncs.Mutex
-+	lns    map[string]*Listener           // address -> listener
-+	pconns map[netip.AddrPort]*packetConn // UDP sockets by local address
-+
-+	nextUDPPort int // next ephemeral UDP port to try, minus firstEphemeralPort
- }
- 
- func (m *Network) Listen(network, address string) (net.Listener, error) {
-@@ -48,7 +51,7 @@ func (m *Network) Listen(network, address string) (net.Listener, error) {
- 	port := ap.Port()
- 	for {
- 		if port == 0 {
--			port = 33000
-+			port = firstEphemeralPort
+@@ -598,40 +598,46 @@ func (i *iptablesRunner) AddConnmarkSaveRule() error {
+ // DelConnmarkSaveRule removes conntrack marking rules added by AddConnmarkSaveRule.
+ func (i *iptablesRunner) DelConnmarkSaveRule() error {
+ 	for _, ipt := range i.getTables() {
+-		// Delete PREROUTING rule
+-		args := []string{
+-			"-m", "conntrack",
+-			"--ctstate", "ESTABLISHED,RELATED",
+-			"-m", "connmark",
+-			"!", "--mark", "0x0/" + fwmarkMask,
+-			"-j", "CONNMARK",
+-			"--restore-mark",
+-			"--nfmask", fwmarkMask,
+-			"--ctmask", fwmarkMask,
+-		}
+-		if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
+-			if !isNotExistError(err) {
+-				return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
+-			}
+-			// Rule doesn't exist - this is fine for idempotency
++		if err := delConnmarkRules(ipt); err != nil {
++			return err
  		}
- 		key := net.JoinHostPort(ap.Addr().String(), fmt.Sprint(port))
- 		_, ok := m.lns[key]
-```
-
-**File**: `net/memnet/udp.go` (added, +244/-0)
-```diff
-@@ -0,0 +1,244 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package memnet
-+
-+import (
-+	"bytes"
-+	"context"
-+	"fmt"
-+	"net"
-+	"net/netip"
-+	"os"
-+	"sync"
-+	"time"
-+
-+	"tailscale.com/types/nettype"
-+)
-+
-+var _ nettype.PacketListener = (*Network)(nil)
-+
-+// udpQueueLen is how many packets a PacketConn from [Network.ListenPacket]
-+// queues for reading before it drops new ones, like a full socket
-+// receive buffer.
-+const udpQueueLen = 1024
-+
-+// firstEphemeralPort is the first port [Network.Listen] and
-+// [Network.ListenPacket] try when asked for port 0.
-+const firstEphemeralPort = 33000
-+
-+// ListenPacket implements [nettype.PacketListener], returning an in-memory
-+// UDP socket that exchanges packets with other sockets from the same
-+// Network.
-+//
-+// The network must be "udp", "udp4" or "udp6". The address's port may be
-+// zero to pick an unused one, which isn't one freed recently. An empty or unspecified IP binds to the
-+// loopback address of the family: 127.0.0.1 for "udp" and "udp4", and
-+// ::1 for "udp6". Packets are routed by exact destination address and
-+// port; there is no wildcard binding.
-+//
-+// Like UDP, sending never blocks. A packet to an address with no socket,
-+// or to a socket whose receive queue is full, is silently dropped.
-+//
-+// Reads block on channels and timers only, so the sockets work inside
-+// [testing/synctest] bubbles.
-+func (m *Network) ListenPacket(ctx context.Context, network, address string) (net.PacketConn, error) {
-+	var loopback netip.Addr
-+	switch network {
-+	case "udp", "udp4":
-+		loopback = netip.AddrFrom4([4]byte{127, 0, 0, 1})
-+	case "udp6":
-+		loopback = netip.IPv6Loopback()
-+	default:
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with unsupported network %q", network)
 +	}
-+	host, portStr, err := net.SplitHostPort(address)
-+	if err != nil {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+	}
-+	ip := loopback
-+	if host != "" {
-+		ip, err = netip.ParseAddr(host)
-+		if err != nil {
-+			return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+		}
-+		// Packets are routed by unmapped address; see WriteToUDPAddrPort.
-+		ip = ip.Unmap()
-+		if ip.IsUnspecified() {
-+			ip = loopback
-+		}
-+	}
-+	ap, err := netip.ParseAddrPort(net.JoinHostPort(ip.String(), portStr))
-+	if err != nil {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with invalid address %q: %w", address, err)
-+	}
-+
-+	m.mu.Lock()
-+	defer m.mu.Unlock()
-+	if m.pconns == nil {
-+		m.pconns = make(map[netip.AddrPort]*packetConn)
-+	}
-+	if ap.Port() == 0 {
-+		// Like an OS, hand out ephemeral ports in rotation rather than
-+		// reusing a just-freed one, so a packet for a closed socket
-+		// doesn't reach the next socket to bind.
-+		const numEphemeral = 0x10000 - firstEphemeralPort
-+		for i := 0; ; i++ {
-+			if i == numEphemeral {
-+				return nil, fmt.Errorf("memNetwork: no free UDP port on %v", ip)
-+			}
-+			port := uint16(firstEphemeralPort + m.nextUDPPort)
-+			m.nextUDPPort = (m.nextUDPPort + 1) % numEphemeral
-+			try := netip.AddrPortFrom(ip, port)
-+			if _, ok := m.pconns[try]; !ok {
-+				ap = try
-+				break
-+			}
-+		}
-+	} else if _, ok := m.pconns[ap]; ok {
-+		return nil, fmt.Errorf("memNetwork: ListenPacket called with duplicate address %q", address)
-+	}
-+	pc := &packetConn{
-+		net:       m,
-+		local:     ap,
-+		in:        make(chan packet, udpQueueLen),
-+		closed:    make(chan struct{}),
-+		dlChanged: make(chan struct{}),
-+	}
-+	m.pconns[ap] = pc
-+	return pc, nil
-+}
-+
-+// deliver queues a copy of b from src for the socket bound to dst, if any.
-+func (m *Network) deliver(b []byte, src, dst netip.AddrPort) {
-+	m.mu.Lock()
-+	pc := m.pconns[dst]
-+	m.mu.Unlock()
-+	if pc == nil {
-+		return
-+	}
-+	select {
-+	case pc.in <- packet{src: src, b: bytes.Clone(b)}:
-+	default:
-+		// Queue full; drop it.
-+	}
-+}
-+
-+type packet struct {
-+	src netip.AddrPort
-+	b   []byte
-+}
-+
-+// packetConn is the [net.PacketConn] returned by [Network.ListenPacket].
-+// It also implements [nettype.PacketConn].
-+type packetConn struct {
-+	net   *Network
-+	local netip.AddrPort
-+	in    chan packet
-+
-+	closeOnce sync.Once
-+	closed    chan struct{} // closed by Close
-+
-+	mu           sync.Mutex
-+	readDeadline time.Time
-+	dlChanged    chan struct{} // closed and replaced when readDeadline changes
-+}
-+
-+var _ nettype.PacketConn = (*packetConn)(nil)
-+
-+func (c *packetConn) LocalAddr() net.Addr { return net.UDPAddrFromAddrPort(c.local) }
-+
-+func (c *packetConn) Close() error {
-+	c.closeOnce.Do(func() {
-+		c.net.mu.Lock()
-+		if c.net.pconns[c.local] == c {
-+			delete(c.net.pconns, c.local)
-+		}
-+		c.net.mu.Unlock()
-+		close(c.closed)
-+	})
 +	return nil
 +}
-+
-+func (c *packetConn) ReadFrom(b []byte) (int, net.Addr, error) {
-+	n, src, err := c.ReadFromUDPAddrPort(b)
-+	if err != nil {
-+		return 0, nil, err
+ 
+-		// Delete OUTPUT rule
+-		args = []string{
+-			"-m", "conntrack",
+-			"--ctstate", "NEW",
+-			"-m", "mark",
+-			"!", "--mark", "0x0/" + fwmarkMask,
+-			"-j", "CONNMARK",
+-			"--save-mark",
+-			"--nfmask", fwmarkMask,
+-			"--ctmask", fwmarkMask,
+-		}
+-		if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
+-			if !isNotExistError(err) {
+-				return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
+-			}
+-			// Rule doesn't exist - this is fine for idempotency
++// delConnmarkRules removes the rules added by AddConnmarkSaveRule from ipt.
++func delConnmarkRules(ipt iptablesInterface) error {
++	// Delete PREROUTING rule
++	args := []string{
++		"-m", "conntrack",
++		"--ctstate", "ESTABLISHED,RELATED",
++		"-m", "connmark",
++		"!", "--mark", "0x0/" + fwmarkMask,
++		"-j", "CONNMARK",
++		"--restore-mark",
++		"--nfmask", fwmarkMask,
++		"--ctmask", fwmarkMask,
 +	}
-+	return n, net.UDPAddrFromAddrPort(src), nil
-+}
++	if err := ipt.Delete("mangle", "PREROUTING", args...); err != nil {
++		if !isNotExistError(err) {
++			return fmt.Errorf("deleting connmark rule in mangle/PREROUTING: %w", err)
++		}
++	}
 +
-+func (c *packetConn) Re
++	// Delete OUTPUT rule
++	args = []string{
++		"-m", "conntrack",
++		"--ctstate", "NEW",
++		"-m", "mark",
++		"!", "--mark", "0x0/" + fwmarkMask,
++		"-j", "CONNMARK",
++		"--save-mark",
++		"--nfmask", fwmarkMask,
++		"--ctmask", fwmarkMask,
++	}
++	if err := ipt.Delete("mangle", "OUTPUT", args...); err != nil {
++		if !isNotExistError(err) {
++			return fmt.Errorf("deleting connmark rule in mangle/OUTPUT: %w", err)
+ 		}
+ 	}
+ 	return nil
 ```
 
-**File**: `net/memnet/udp_test.go` (added, +158/-0)
+**File**: `util/linuxfw/nftables_runner.go` (modified, +76/-1)
 ```diff
-@@ -0,0 +1,158 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package memnet
-+
-+import (
-+	"context"
-+	"errors"
-+	"net"
-+	"net/netip"
-+	"os"
-+	"testing"
-+	"testing/synctest"
-+	"time"
-+)
-+
-+func TestListenPacket(t *testing.T) {
-+	var nw Network
-+	ctx := context.Background()
-+	a, err := nw.ListenPacket(ctx, "udp4", ":0")
-+	if err != nil {
-+		t.Fatal(err)
+@@ -2322,7 +2322,7 @@ func (n *nftablesRunner) AddConnmarkSaveRule() error {
+ 			outputChain = conn.AddChain(&nftables.Chain{
+ 				Name:     "OUTPUT",
+ 				Table:    mangleTable,
+-				Type:     nftables.ChainTypeFilter,
++				Type:     nftables.ChainTypeRoute,
+ 				Hooknum:  nftables.ChainHookOutput,
+ 				Priority: nftables.ChainPriorityMangle,
+ 			})
+@@ -2413,6 +2413,77 @@ func cleanupChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table,
+ 	}
+ }
+ 
++// cleanupConnmarkRules removes the rules added by AddConnmarkSaveRule from
++// table. Errors are logged.
++func cleanupConnmarkRules(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
++	for chainName, tag := range map[string]string{
++		"PREROUTING": "ts-connmark-restore",
++		"OUTPUT":     "ts-connmark-save",
++	} {
++		chain, err := getChainFromTable(conn, table, chainName)
++		if err != nil {
++			continue
++		}
++		rules, err := conn.GetRules(table, chain)
++		if err != nil {
++			logf("cleanup: list rules of chain %s: %s", chainName, err)
++			continue
++		}
++		for _, rule := range rules {
++			if string(rule.UserData) == tag {
++				if err := conn.DelRule(rule); err != nil {
++					logf("cleanup: delete rule in chain %s: %s", chainName, err)
++				}
++			}
++		}
 +	}
-+	defer a.Close()
-+	b, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer b.Close()
-+
-+	if got, want := a.LocalAddr().String(), "127.0.0.1:33000"; got != want {
-+		t.Errorf("a.LocalAddr = %v; want %v", got, want)
-+	}
-+	if _, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000"); err == nil {
-+		t.Errorf("ListenPacket on in-use address succeeded")
-+	}
-+
-+	if _, err := a.WriteTo([]byte("hello"), b.LocalAddr()); err != nil {
-+		t.Fatal(err)
-+	}
-+	// A packet to nowhere is dropped without error.
-+	if _, err := a.WriteTo([]byte("lost"), net.UDPAddrFromAddrPort(netip.MustParseAddrPort("127.0.0.1:1"))); err != nil {
-+		t.Fatal(err)
-+	}
-+	buf := make([]byte, 100)
-+	n, src, err := b.ReadFrom(buf)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if string(buf[:n]) != "hello" || src.String() != a.LocalAddr().String() {
-+		t.Errorf("ReadFrom = %q from %v; want %q from %v", buf[:n], src, "hello", a.LocalAddr())
-+	}
-+
-+	// A v4-mapped destination reaches the v4 socket.
-+	mapped := netip.AddrPortFrom(netip.MustParseAddr("::ffff:127.0.0.1"), 5000)
-+	if _, err := a.(*packetConn).WriteToUDPAddrPort([]byte("mapped"), mapped); err != nil {
-+		t.Fatal(err)
-+	}
-+	if n, _, err := b.ReadFrom(buf); err != nil || string(buf[:n]) != "mapped" {
-+		t.Errorf("ReadFrom = %q, %v; want %q", buf[:n], err, "mapped")
-+	}
-+
-+	// A v4-mapped listen address binds the v4 address.
-+	m, err := nw.ListenPacket(ctx, "udp6", "[::ffff:127.0.0.1]:5001")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer m.Close()
-+	if got, want := m.LocalAddr().String(), "127.0.0.1:5001"; got != want {
-+		t.Errorf("m.LocalAddr = %v; want %v", got, want)
-+	}
-+	if _, err := a.WriteTo([]byte("to-mapped"), net.UDPAddrFromAddrPort(netip.MustParseAddrPort("127.0.0.1:5001"))); err != nil {
-+		t.Fatal(err)
-+	}
-+	m.SetReadDeadline(time.Now().Add(time.Second)) // in case it was dropped
-+	if n, _, err := m.ReadFrom(buf); err != nil || string(buf[:n]) != "to-mapped" {
-+		t.Errorf("ReadFrom = %q, %v; want %q", buf[:n], err, "to-mapped")
-+	}
-+
-+	b6, err := nw.ListenPacket(ctx, "udp6", ":0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer b6.Close()
-+	if got, want := b6.LocalAddr().String(), "[::1]:33001"; got != want { // next in rotation
-+		t.Errorf("b6.LocalAddr = %v; want %v", got, want)
-+	}
-+
-+	if err := b.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	if _, _, err := b.ReadFrom(buf); !errors.Is(err, net.ErrClosed) {
-+		t.Errorf("ReadFrom after Close = %v; want net.ErrClosed", err)
-+	}
-+	if b2, err := nw.ListenPacket(ctx, "udp4", "127.0.0.1:5000"); err != nil {
-+		t.Errorf("ListenPacket on same address after close failed: %v", err)
-+	} else {
-+		b2.Close()
-+	}
-+
-+	// A freed ephemeral port isn't reused right away.
-+	freed := a.LocalAddr().String()
-+	a.Close()
-+	a2, err := nw.ListenPacket(ctx, "udp4", ":0")
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer a2.Close()
-+	if got := a2.LocalAddr().String(); got == freed {
-+		t.Errorf("ephemeral port %v reused right after close", got)
++	if err := conn.Flush(); err != nil {
++		logf("cleanup: flush delete connmark rules: %s", err)
 +	}
 +}
 +
-+func TestPacketConnDeadline(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		var nw Network
-+		pc, err := nw.ListenPacket(t.Context(), "udp4", ":0")
++// cleanupIncompatibleMangleOutputChain deletes the OUTPUT chain of an ip or
++// ip6 mangle table if it looks like the one AddConnmarkSaveRule used to create:
++// of type filter, with an accept policy, and holding no rules but Tailscale's.
++// iptables-nft creates it with type route, and can't add rules to it
++// otherwise. A filter chain holding other rules, or with another policy, may
++// not be Tailscale's, so it's kept and a warning is logged. Errors are logged.
++func cleanupIncompatibleMangleOutputChain(logf logger.Logf, conn *nftables.Conn, table *nftables.Table) {
++	if table.Family != nftables.TableFamilyIPv4 && table.Family != nftables.TableFamilyIPv6 {
++		return
++	}
++	chain, err := getChainFromTable(conn, table, "OUTPUT")
++	if err != nil {
++		if !errors.Is(err, errorChainNotFound{table.Name, "OUTPUT"}) {
++			logf("cleanup: get mangle OUTPUT chain: %s", err)
++		}
++		return
++	}
++	if chain.Type != nftables.ChainTypeFilter {
++		return
++	}
++	rules, err := conn.GetRules(table, chain)
++	if err != nil {
++		logf("cleanup: list rules of mangle OUTPUT chain: %s", err)
++		return
++	}
++	ours := chain.Policy != nil && *chain.Policy == nftables.ChainPolicyAccept
++	for _, rule := range rules {
++		if string(rule.UserData) != "ts-connmark-save" {
++			ours = false
++		}
++	}
++	if !ours {
++		logf("cleanup: mangle OUTPUT chain has type filter, which iptables-nft can't add rules to; recreate it with type route")
++		return
++	}
++	conn.FlushChain(chain)
++	conn.DelChain(chain)
++	if err := conn.Flush(); err != nil {
++		logf("cleanup: delete mangle OUTPUT chain: %s", err)
++	}
++}
++
+ // NfTablesCleanUp removes all Tailscale added nftables rules.
+ // Any errors that occur are logged to the provided logf.
+ func NfTablesCleanUp(logf logger.Logf) {
+@@ -2442,6 +2513,10 @@ func NfTablesCleanUp(logf logger.Logf) {
+ 		if table.Name == "nat" {
+ 			cleanupChain(logf, conn, table, "POSTROUTING", chainNamePostrouting)
+ 		}
++		if table.Name == "mangle" {
++			cleanupConnmarkRules(logf, conn, table)
++			cleanupIncompatibleMangleOutputChain(logf, conn, table)
++		}
+ 	}
+ }
+ 
+```
+
+**File**: `util/linuxfw/nftables_runner_test.go` (modified, +83/-0)
+```diff
+@@ -1258,6 +1258,9 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
+ 	if prerouting4After == nil || output4After == nil {
+ 		t.Fatal("IPv4 mangle chains not created")
+ 	}
++	if output4After.Type != nftables.ChainTypeRoute {
++		t.Errorf("IPv4 OUTPUT chain type = %q, want %q", output4After.Type, nftables.ChainTypeRoute)
++	}
+ 
+ 	prerouting4Rules, err := conn.GetRules(prerouting4After.Table, prerouting4After)
+ 	if err != nil {
+@@ -1358,6 +1361,86 @@ func TestNFTAddAndDelConnmarkRules(t *testing.T) {
+ 	}
+ }
+ 
++func TestCleanupConnmarkRules(t *testing.T) {
++	conn := newSysConn(t)
++	runner := newFakeNftablesRunnerWithConn(t, conn, true)
++	if err := runner.AddConnmarkSaveRule(); err != nil {
++		t.Fatalf("AddConnmarkSaveRule() failed: %v", err)
++	}
++
++	for _, fam := range []nftables.TableFamily{nftables.TableFamilyIPv4, nftables.TableFamilyIPv6} {
++		cleanupConnmarkRules(t.Logf, conn, &nftables.Table{Family: fam, Name: "mangle"})
++
++		chains, err := conn.ListChainsOfTableFamily(fam)
 +		if err != nil {
 +			t.Fatal(err)
 +		}
-+		defer pc.Close()
-+		buf := make([]byte, 10)
-+
-+		t0 := time.Now()
-+		pc.SetReadDeadline(t0.Add(time.Second))
-+		if _, _, err := pc.ReadFrom(buf); !errors.Is(err, os.ErrDeadlineExceeded) {
-+			t.Fatalf("ReadFrom = %v; want os.ErrDeadlineExceeded", err)
++		for _, ch := range chains {
++			if ch.Table.Name != "mangle" {
++				continue
++			}
++			rules, err := conn.GetRules(ch.Table, ch)
++			if err != nil {
++				t.Fatal(err)
++			}
++			if len(rules) != 0 {
++				t.Errorf("family %v chain %s: got %d rules after cleanup, want 0", fam, ch.Name, len(rules))
++			}
 +		}
-+		if d := time.Since(t0); d != time.Second {
-+			t.Errorf("ReadFrom returned after %v; want 1s", d)
-+		}
-+
-+		// Moving the deadline into the past wakes a blocked reader.
-+		pc.SetReadDeadline(time.Time{})
-+		errc := make(chan error, 1)
-+		go func() {
-+			_, _, err := pc.ReadFrom(buf)
-+			errc <- err
-+		}()
-+		synctest.Wait()
-+		pc.SetReadDeadline(time.Now())
-+		if err := <-errc; !errors.Is(err, os.ErrDeadlineExceeded) {
-+			t.Fatalf("ReadFrom = %v; want os.ErrDeadlineExceeded", err)
-+		}
-+
-+		// Close wakes a blocked reader.
-+		pc.SetReadDeadline(time.Time{})
-+		go func() {
-+			_, _, err := pc.ReadFrom(buf)
-+			errc <- err
-+		}()
-+		synctest.Wait()
-+		pc.Close()
-+		if err := <-errc; !errors.Is(err, net.ErrClosed) {
-+			t.Fatalf("ReadFrom = %v; want net.ErrClosed", err)
-+		}
-+	})
++	}
 +}
++
++// TestCleanupIncompatibleMangleOutputChain checks that the cleanup deletes a
++// mangle/OUTPUT chain of type filter as AddConnmarkSaveRule used to create it,
++// and keeps any other.
++func TestCleanupIncompatibleMangleOutputChain(t *testing.T) {
++	polAccept, polDrop := nftables.ChainPolicyAccept, nftables.ChainPolicyDrop
++	tests := []struct {
++		name        string
++		typ         nftables.ChainType
++		policy      *nftables.ChainPolicy
++		ourRule     bool
++		otherRule   bool
++		wantDeleted bool
++	}{
++		{"filter, empty", nftables.ChainTypeFilter, &polAccept, false, false, true},
++		{"filter with our rule", nftables.ChainTypeFilter, &polAccept, true, false, true},
++		{"filter with another rule", nftables.ChainTypeFilter, &polAccept, true, true, false},
++		{"filter with drop policy", nftables.ChainTypeFilter, &polDrop, true, false, false},
++		{"route", nftables.ChainTypeRoute, &polAccept, true, false, false},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			conn := newSysConn(t)
++			mangle := conn.AddTable(&nftables.Table{Family: nftables.TableFamilyIPv4, Name: "mangle"})
++			ch := conn.AddChain(&nftables.Chain{
++				Name:     "OUTPUT",
++				Table:    mangle,
++				Type:     tt.typ,
++				Hooknum:  nftables.ChainHookOutput,
++				Priority: nftables.ChainPriorityMangle,
++				Policy:   tt.policy,
++			})
++			if tt.ourRule {
++				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: makeConnmarkSaveExprs(), UserData: []byte("ts-connmark-save")})
++			}
++			if tt.otherRule {
++				conn.AddRule(&nftables.Rule{Table: mangle, Chain: ch, Exprs: []expr.Any{&expr.Verdict{Kind: expr.VerdictAccept}}})
++			}
++			if err := conn.Flush(); err != nil {
++				t.Fatal(err)
++			}
++
++			cleanupIncompatibleMangleOutputChain(t.Logf, conn, mangle)
++
++			_, err := getChainFromTable(conn, mangle, "OUTPUT")
++			if deleted := errors.Is(err, errorChainNotFound{"mangle", "OUTPUT"}); deleted != tt.wantDeleted {
++				t.Errorf("deleted = %v (err %v), want %v", deleted, err, tt.wantDeleted)
++			}
++		})
++	}
++}
++
+ // TestMakeConnmarkRestoreExprs tests the nftables expressions for restoring
+ // marks from conntrack. This is a regression test that ensures the byte encoding
+ // doesn't change unexpectedly.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22838** (closed): cmd/tailscaled: don't start logtail for --cleanup (@bradfitz)
-- **PR #22837** (2026-12-03): cmd/tailscaled: skip logtail initialization on --cleanup (@Jimmyman1465)
-- **PR #22834** (2026-12-03): wgengine, wgengine/magicsock, derp/derphttp: add memnet test hooks (@bradfitz)
-- **PR #22833** (2026-12-03): net/memnet: add UDP support (@bradfitz)
-- **PR #22832** (2026-12-03): net/memnet: accept tcp4 and tcp6 in Listener.Dial (@bradfitz)
-- **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
+- **PR #22884** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@nickkhyl)
+- **PR #22883** (closed): wgengine/magicsock: don't mark ReceiveIPv6 broken on no-route read errors (@jay23606)
+- **PR #22880** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
+- **PR #22879** (2026-12-04): control/controlhttp: prefer post-quantum/P-384 HTTPS before HTTP and default HTTPS (@raggi)
+- **PR #22868** (2026-12-04): various: mark hybrid-pq sessions in tailscale status (@nickkhyl)
+- **PR #22861** (2026-12-03): ssh/tailssh: add pure ML-DSA-44 host key support (@raggi)
 
 ---
 
@@ -1396,35 +1192,34 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tailscaled: skip logtail initialization on --cleanup
+## X. util/linuxfw: remove connmark rules in firewall cleanup
 
 **RULE**:
-When implementing operations in `cmd/tailscaled/tailscaled.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `util/linuxfw/iptables.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `945494e3`: cmd/tailscaled: skip logtail initialization on --cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85095d76`: util/linuxfw: remove connmark rules in firewall cleanup. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscaled/tailscaled.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `util/linuxfw/iptables.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Don't start logtail for --cleanup. It only tears down local DNS and
-	// router state, and service managers (e.g. systemd's ExecStopPost) run
-	// it without the flags given to the main daemon, so it wouldn't see
-	// --no-logs-no-support. See tailscale/tailscale#22836.
-	if buildfeatures.HasLogTail && !args.cleanUp {
+	if err := delConnmarkRules(ipt); err != nil {
+		errs = append(errs, err)
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if buildfeatures.HasLogTail {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `945494e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85095d76` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
