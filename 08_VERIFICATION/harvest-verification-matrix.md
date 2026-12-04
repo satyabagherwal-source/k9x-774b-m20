@@ -15982,3 +15982,6 @@
 | `CYCLE-20261204-CGRI` | `2026-12-04T06:16:50.142Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12187` | Yes (`bcb4508a...`) |
 | `CYCLE-20261204-P5VD` | `2026-12-04T06:26:42.553Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`5e33d98a...`) |
 | `CYCLE-20261204-P7TA` | `2026-12-04T06:26:45.070Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12188` | Yes (`921eef99...`) |
+| `CYCLE-20261204-0EQ7` | `2026-12-04T06:35:27.247Z` | `Qwen/Qwen4-35B-A3B-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | Yes (`db5ccf7e...`) |
+| `CYCLE-20261204-0GII` | `2026-12-04T06:35:29.562Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`0864967f...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T06:36:09.801Z` | `hf-qwen-qwen4-35b-a3b-fp8` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6D928793` [Domain D] | Yes (`8d86b0a3...`) |

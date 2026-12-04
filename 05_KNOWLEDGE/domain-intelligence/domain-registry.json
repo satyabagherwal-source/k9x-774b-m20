@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T06:26:58.174Z",
-  "total_records": 3298,
+  "last_updated": "2026-12-04T06:36:11.895Z",
+  "total_records": 3301,
   "domains": {
     "A": {
       "total": 32,
@@ -91,7 +91,7 @@
       ]
     },
     "D": {
-      "total": 1192,
+      "total": 1195,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1284,7 +1284,10 @@
         "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",
         "DOM-D-38037C28",
         "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
-        "DOM-D-3F3E97F7"
+        "DOM-D-3F3E97F7",
+        "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8-core-invariants",
+        "DOM-D-6D928793",
+        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria"
       ]
     },
     "E": {
@@ -10031,8 +10034,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c5187360db5fb71a290d0f4ee2fe7c3178c45d0d4dec3aeb319c5f31a5c89ed1",
-      "created_at": "2026-12-04T06:05:02.986Z"
+      "content_hash": "23e8cf4ef05ecbbe6182bb55fd9a66a063090098b53da97416388fa10882973c",
+      "created_at": "2026-12-04T06:36:11.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19063,8 +19066,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "1b4548dadb817ccdab9eba7dd9f216344a6ae9bf60beea730e9a57c8ccb0d929",
-      "created_at": "2026-11-29T11:47:00.757Z"
+      "content_hash": "2a113cc9e2ce74ab48b442d6c6f8cbb2bc7f050e0f5da3055883dc7aa3b2f171",
+      "created_at": "2026-12-04T06:35:29.816Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -19132,8 +19135,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "97dca21751b9a007e6f4e555d5a4ef0a2e9481f5b885a71708342f21c0bb9195",
-      "created_at": "2026-11-29T11:47:13.792Z"
+      "content_hash": "e732aec3c27eba05fed089bd8bad9e618b3e37fd669e4903fc62f524f3d41883",
+      "created_at": "2026-12-04T06:36:10.881Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
@@ -56747,6 +56750,66 @@
       "repository": "pingcap/autoflow",
       "content_hash": "6ee876af7969850e60a09742747f3075eb9cb4a673878cf503e939b0467f59d1",
       "created_at": "2026-12-04T06:16:50.673Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B-FP8 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8.md",
+      "repository": "Qwen/Qwen4-35B-A3B-FP8",
+      "content_hash": "bd4589d81f9c1830973fa84c42f5230c986de084f34e5dbf74a4051ec854312b",
+      "created_at": "2026-12-04T06:35:27.505Z"
+    },
+    "DOM-D-6D928793": {
+      "record_id": "DOM-D-6D928793",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Qwen/Qwen4-35B-A3B-FP8",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8))  \n> **Source Version**: `hf-qwen-qwen`  \n> **License**: Open-Source  \n> **Synth",
+      "content_hash": "8d86b0a3b208196bfd772262984ec445cc39d42debde0f05d50cac58b740ec5f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md`  \n> **Source**: huggingface ([https://huggin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md`  \n> **Source**: huggingface ([https://huggin",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen4-35b-a3b-fp8/hf-qwen-qwen4-35b-a3b-fp8-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T06:35:41.497Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen4-35b-a3b-fp8)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-qwen-qwen4-35b-a3b-fp8"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T06:36:09.760Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-fp8-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-fp8-learnings-research-knowledge-intelligence-hf-qwen-qwen.md",
+      "repository": "hf-qwen-qwen4-35b-a3b-fp8-learnings",
+      "content_hash": "cd8a80e29ca5bdef8ed801f43e02b587eb74809127a8df71fc0683b8d7c11140",
+      "created_at": "2026-12-04T06:36:10.234Z"
     }
   }
 }

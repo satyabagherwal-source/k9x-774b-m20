@@ -16015,3 +16015,6 @@ Every entry in this ledger must capture:
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `1c5b0719` | Multi-dimensional audit evidence | 2026-12-04T06:16:50.147Z |
 | `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-04T06:26:42.559Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `b76d8a42` | Multi-dimensional audit evidence | 2026-12-04T06:26:45.076Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b-fp8` | `https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T06:35:27.250Z |
+| `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-04T06:35:29.566Z |
+| `learn-dom-d-6d928793` | `project://hf-qwen-qwen4-35b-a3b-fp8` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | 2026-12-04T06:36:09.801Z |

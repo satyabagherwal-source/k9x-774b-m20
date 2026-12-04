@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T06:26:45.085Z",
+  "last_updated": "2026-12-04T06:35:29.574Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18426,14 +18426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
-      "content_hash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
-      "verified_at": "2026-11-29T11:47:00.536Z",
+      "content_hash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+      "verified_at": "2026-12-04T06:35:29.573Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T11:47:00.536Z"
+      "last_updated": "2026-12-04T06:35:29.573Z"
     },
     "sceneview/sceneview": {
       "repository": "sceneview/sceneview",
@@ -21329,6 +21329,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T06:04:45.683Z"
+    },
+    "Qwen/Qwen4-35B-A3B-FP8": {
+      "repository": "Qwen/Qwen4-35B-A3B-FP8",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-qwen-qwen4-35b-a3b-fp8",
+      "content_hash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
+      "verified_at": "2026-12-04T06:35:27.257Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T06:35:27.257Z"
     }
   },
   "repos": {

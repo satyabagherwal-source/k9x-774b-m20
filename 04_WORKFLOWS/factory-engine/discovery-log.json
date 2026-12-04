@@ -23158,5 +23158,17 @@
     "qualityScore": 2250,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-04T06:01:24.271Z"
+  },
+  {
+    "name": "Qwen/Qwen4-35B-A3B-FP8",
+    "fullName": "Qwen/Qwen4-35B-A3B-FP8",
+    "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Qwen/Qwen4-35B-A3B-FP8 (126 likes, 10 downloads)",
+    "likes": 126,
+    "downloads": 10,
+    "qualityScore": 1270,
+    "discoveredAt": "2026-12-04T06:33:12.527Z"
   }
 ]

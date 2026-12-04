@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "ec149f5b97f06a30ad87069a3576cc7498eb2c99f7120120e8386b2a32717abe",
-    "lastHarvestedAt": "2026-11-29T11:47:00.529Z",
+    "contentHash": "0864967fd7eb9b7e8262272095af73874f4c63be92cc98b38da79536c261fab1",
+    "lastHarvestedAt": "2026-12-04T06:35:29.566Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {
@@ -14108,5 +14108,15 @@
     "contentHash": "7ae1233de697d9dca87c39ce5aa8b3386b8a9c066cf718b76e14cb609d7f5d6b",
     "lastHarvestedAt": "2026-12-04T06:04:45.673Z",
     "learningId": "learn-github-ink-q-agy-fast"
+  },
+  "hf-qwen-qwen4-35b-a3b-fp8": {
+    "repository": "Qwen/Qwen4-35B-A3B-FP8",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+    "sourceVersion": "hf-qwen-qwen4-35b-a3b-fp8",
+    "license": "Open-Source",
+    "contentHash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
+    "lastHarvestedAt": "2026-12-04T06:35:27.250Z",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:26:58.842Z",
+  "last_updated": "2026-12-04T06:36:12.396Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T06:05:02.354Z",
+      "processed_at": "2026-12-04T06:36:11.147Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2748,7 +2748,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md": {
-      "processed_at": "2026-11-29T11:47:13.549Z",
+      "processed_at": "2026-12-04T06:36:10.547Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4366,9 +4366,14 @@
       "processed_at": "2026-12-04T06:05:00.693Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-qwen-qwen4-35b-a3b-fp8-learnings.md": {
+      "processed_at": "2026-12-04T06:36:09.801Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7575,
-  "total_canonical_promoted": 708,
-  "total_staged_for_review": 5720
+  "total_dossiers_evaluated": 7578,
+  "total_canonical_promoted": 709,
+  "total_staged_for_review": 5721
 }
