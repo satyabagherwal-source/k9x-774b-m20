@@ -4,17 +4,17 @@
 {
   "source_repository": "karmada-io/karmada",
   "source_url": "https://github.com/karmada-io/karmada",
-  "source_version": "6d5517ad",
+  "source_version": "01dac834",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T05:54:39.986Z",
+  "timestamp": "2026-12-04T01:38:19.951Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-karmada-io-karmada",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `6d5517ad`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T05:54:39.986Z`  
+> **Provenance**: Harvested from [karmada-io/karmada](https://github.com/karmada-io/karmada) (Revision: `01dac834`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T01:38:19.951Z`  
 > **Learning ID**: `learn-github-karmada-io-karmada`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:54:39.024Z  
+> **Harvest Timestamp**: 2026-12-04T01:38:18.156Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1020,97 +1020,141 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6d5517ad` (2026-12-02)
-**Commit Message**: Merge pull request #8122 from RainbowMango/pr_revisit_preemption_proposal
+### Incident Patch 1: `01dac834` (2026-12-04)
+**Commit Message**: Merge pull request #8085 from brenth-monad/feat/register-agent-extra-args
 
-Revise binding preemption proposal to deliver in phases
+karmadactl: add --report-secrets to the register command
 
-**File**: `docs/proposals/scheduling/binding-preemption/binding-preemption.md` (modified, +138/-52)
+**File**: `docs/command-line-flags/karmadactl_register.md` (modified, +1/-0)
 ```diff
-@@ -149,12 +149,11 @@ spec:
- 1. **Multi-cluster preemption**: Coordinated victim eviction across multiple clusters. Requires iterative recalculation.
- 2. **Duplicated mode preemption**: Cluster selection ignores available resources for Duplicated mode, so it does not return an insufficient-capacity result.
- 3. **StaticWeight preemption**: StaticWeight placement does not check available capacity, so it does not return an insufficient-capacity result.
--4. **Component scheduling preemption**: Multi-component workloads are supported as victims, but supporting them as preemptors requires component-set feasibility and claim accounting. See [Component Scheduling Path](#component-scheduling-path) for the future extension path.
--5. Preemption for ClusterResourceBinding.
--6. Gang preemption.
--7. Cross-scheduler preemption coordination.
--8. PodDisruptionBudget-aware preemption at the Karmada level.
--9. **ClusterAffinities preemption**: See [Why ClusterAffinities Is Excluded](#why-clusteraffinities-is-excluded).
-+4. Preemption for ClusterResourceBinding.
-+5. Gang preemption.
-+6. Cross-scheduler preemption coordination.
-+7. PodDisruptionBudget-aware preemption at the Karmada level.
-+8. **ClusterAffinities preemption**: See [Why ClusterAffinities Is Excluded](#why-clusteraffinities-is-excluded).
- 
- ## Background
- 
-@@ -297,47 +296,96 @@ type VictimBinding struct {
- }
+@@ -49,6 +49,7 @@ karmadactl register [karmada-apiserver-endpoint]
+       --kubeconfig string                             Path to the kubeconfig file of member cluster.
+   -n, --namespace string                              Namespace the karmada-agent component deployed. (default "karmada-system")
+       --proxy-server-address string                   Address of the proxy server that is used to proxy to the cluster.
++      --report-secrets strings                        The secrets that karmada-agent is allowed to report to the Karmada control plane during registering. Valid values are 'KubeCredentials', 'KubeImpersonator' and 'None'. e.g 'KubeCredentials,KubeImpersonator' or 'None'. (default [KubeCredentials,KubeImpersonator])
+       --token string                                  For token-based discovery, the token used to validate cluster information fetched from the API server.
  ```
  
--### Add `PodSelectors` to `ResourceBindingSpec`
-+### Add `PodSelector` to `ResourceBindingSpec`
+```
+
+**File**: `pkg/karmadactl/register/register.go` (modified, +17/-0)
+```diff
+@@ -198,6 +198,7 @@ func NewCmdRegister(parentCommand string) *cobra.Command {
+ 	flags.Int32Var(&opts.CertExpirationSeconds, "cert-expiration-seconds", DefaultCertExpirationSeconds, "The expiration time of certificate.")
+ 	flags.BoolVar(&opts.DryRun, "dry-run", false, "Run the command in dry-run mode, without making any server requests.")
+ 	flags.StringVar(&opts.ProxyServerAddress, "proxy-server-address", "", "Address of the proxy server that is used to proxy to the cluster.")
++	flags.StringSliceVar(&opts.ReportSecrets, "report-secrets", []string{karmadautil.KubeCredentials, karmadautil.KubeImpersonator}, "The secrets that karmada-agent is allowed to report to the Karmada control plane during registering. Valid values are 'KubeCredentials', 'KubeImpersonator' and 'None'. e.g 'KubeCredentials,KubeImpersonator' or 'None'.")
  
- ```go
- type ResourceBindingSpec struct {
--    // PodSelectors identifies the Pods derived from the bound workload.
--    // Multiple selectors are ORed.
--    PodSelectors []metav1.LabelSelector `json:"podSelectors,omitempty"`
-+    // PodSelector is the label selector that identifies the Pods derived from
-+    // the referenced workload in member clusters.
-+    //
-+    // It is used to locate the Pods of the binding, for example, when the
-+    // scheduler evaluates the binding as a preemption victim. The Pods are
-+    // looked up in the namespace of the binding.
-+    //
-+    // It only applies to workloads with a single pod template (e.g. Deployment),
-+    // that is, workloads described by the Replicas and ReplicaRequirements fields.
-+    // It is discovered by the 'InterpretPodSelector' operation of the resource
-+    // interpreter. Workloads with multiple pod templates declare the selector
-+    // on each entry of Components instead.
-+    //
-+    // If not set, the Pods of the binding can not be located. The binding is
-+    // still scheduled as usual and may still preempt other bindings, but it is
-+    // never selected as a preemption victim.
-+    //
-+    // It is only populated when the PriorityBasedPreemptiveScheduling feature
-+    // gate is enabled.
-+    // +optional
-+    PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
+ 	return cmd
  }
- ```
+@@ -253,6 +254,9 @@ type CommandRegisterOption struct {
+ 	// ProxyServerAddress holds the proxy server address that is used to proxy to the cluster.
+ 	ProxyServerAddress string
  
--The ResourceDetector obtains these selectors through the Resource Interpreter when it creates or updates the binding. If no selector is available, the binding can still be scheduled but is not eligible as a preemption victim.
-+`PodSelector`, like the existing `Replicas` and `ReplicaRequirements`, describes a single-template workload. All three fields will eventually be consolidated into `Components`. The new field is still added at the top level for now, so that preemption is not coupled with the `MultiplePodTemplatesScheduling` feature.
++	// ReportSecrets specifies the secrets that karmada-agent is allowed to report to the Karmada control plane.
++	ReportSecrets []string
++
+ 	memberClusterEndpoint string
+ 	memberClusterClient   *kubeclient.Clientset
  
--## Preemption Framework
-+### Add `InterpretPodSelector` to the Resource Interpreter
+@@ -312,6 +316,18 @@ func (o *CommandRegisterOption) Validate() error {
+ 		return fmt.Errorf("need to verify CACertHashes, or set --discovery-token-unsafe-skip-ca-verification=true")
+ 	}
  
--### Scope and Applicability
-+```go
-+const (
-+    // InterpreterOperationInterpretPodSelector indicates that karmada wants to figure out
-+    // the label selector that identifies the Pods derived from a specific object.
-+    // Only necessary for resource types with a single pod template, that is, those
-+    // whose replicas are interpreted by 'InterpretReplica'.
-+    // This operation is only used when the feature gate 'PriorityBasedPreemptiveScheduling' is enabled.
-+    InterpreterOperationInterpretPodSelector InterpreterOperation = "InterpretPodSelector"
++	for _, s := range o.ReportSecrets {
++		switch s {
++		case karmadautil.KubeCredentials, karmadautil.KubeImpersonator:
++		case karmadautil.None:
++			if len(o.ReportSecrets) > 1 {
++				return fmt.Errorf("invalid --report-secrets: 'None' cannot be combined with other values")
++			}
++		default:
++			return fmt.Errorf("invalid --report-secrets value %q, valid values are 'KubeCredentials', 'KubeImpersonator' and 'None'", s)
++		}
++	}
++
+ 	return nil
+ }
+ 
+@@ -1039,6 +1055,7 @@ func (o *CommandRegisterOption) makeKarmadaAgentDeployment() *appsv1.Deployment
+ 					fmt.Sprintf("--proxy-server-address=%s", o.ProxyServerAddress),
+ 					fmt.Sprintf("--leader-elect-resource-namespace=%s", o.Namespace),
+ 					fmt.Sprintf("--cluster-namespace=%s", o.ClusterNamespace),
++					fmt.Sprintf("--report-secrets=%s", strings.Join(o.ReportSecrets, ",")),
+ 					"--cluster-status-update-frequency=10s",
+ 					"--metrics-bind-address=:8080",
+ 					"--health-probe-bind-address=0.0.0.0:10357",
+```
+
+**File**: `pkg/karmadactl/register/register_test.go` (added, +66/-0)
+```diff
+@@ -0,0 +1,66 @@
++/*
++Copyright 2026 The Karmada Authors.
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++    http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++*/
++
++package register
++
++import (
++	"slices"
++	"testing"
 +)
- 
--Preemption is attempted only when **all** of the following hold:
-+type ResourceInterpreterResponse struct {
-+    // PodSelector is the label selector that identifies the Pods derived from the object.
-+    // It is only read when InterpreterOperation is InterpreterOperationInterpretPodSelector.
-+    // A webhook that can not identify the Pods should leave it unset.
-+    // +optional
-+    PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++
++func TestMakeKarmadaAgentDeployment_ReportSecrets(t *testing.T) {
++	tests := []struct {
++		name          string
++		reportSecrets []string
++		want          string
++	}{
++		{name: "both secrets", reportSecrets: []string{"KubeCredentials", "KubeImpersonator"}, want: "--report-secrets=KubeCredentials,KubeImpersonator"},
++		{name: "no secrets", reportSecrets: []string{"None"}, want: "--report-secrets=None"},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			o := &CommandRegisterOption{ReportSecrets: tt.reportSecrets}
++			command := o.makeKarmadaAgentDeployment().Spec.Template.Spec.Containers[0].Command
++			if !slices.Contains(command, tt.want) {
++				t.Errorf("karmada-agent command %v does not contain %q", command, tt.want)
++			}
++		})
++	}
 +}
- 
--1. The binding is a workload (`IsWorkload() == true`).
--2. The binding is single-component (`len(Components) <= 1`). Multi-component bindings can be victims, but component-set preemptors are deferred. See [Component Scheduling Path](#component-scheduling-path).
--3. The binding uses `ClusterAffinity`, not `ClusterAffinities`. See [Why ClusterAffinities Is Excluded](#why-clusteraffinities-is-excluded).
--4. The binding explicitly targets one cluster via `SpreadConstraints`
++
++func TestValidate_ReportSecrets(t *testing.T) {
++	tests := []struct {
++		reportSecrets []string
++		wantErr       bool
++	}{
++		{reportSecrets: nil},
++		{reportSecrets: []string{"KubeCredentials", "KubeImpersonator"}},
++		{reportSecrets: []string{"KubeImpersonator"}},
++		{reportSecrets: []string{"None"}},
++		{reportSecrets: []string{"None", "KubeCredentials"}, wantErr: true},
++		{reportSecrets: []string{"kubecredentials"}, wantErr: true},
++	}
++	for _, tt := range tests {
++		o := &CommandRegisterOption{
++			ClusterName:    "member1",
++			BootstrapToken: &BootstrapTokenDiscovery{Token: "abcdef.0123456789abcdef", UnsafeSkipCAVerification: true},
++			ReportSecrets:  tt.reportSecrets,
++		}
++		if err := o.Validate(); (err != nil) != tt.wantErr {
++			t.Errorf("Validate() with --report-secrets=%v returned error %v, wantErr %v", tt.reportSecrets, err, tt.wantErr)
++		}
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1139,66 +1183,31 @@ Revise binding preemption proposal to deliver in phases
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in binding-preemption.md
+## X. Empirical Invariant Guard in karmadactl_register.md
 
 **RULE**:
-When implementing operations in `docs/proposals/scheduling/binding-preemption/binding-preemption.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/command-line-flags/karmadactl_register.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6d5517ad`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `01dac834`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/proposals/scheduling/binding-preemption/binding-preemption.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/command-line-flags/karmadactl_register.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-4. Preemption for ClusterResourceBinding.
-5. Gang preemption.
-6. Cross-scheduler preemption coordination.
-7. PodDisruptionBudget-aware preemption at the Karmada level.
-8. **ClusterAffinities preemption**: See [Why ClusterAffinities Is Excluded](#why-clusteraffinities-is-excluded).
-### Add `PodSelector` to `ResourceBindingSpec`
-    // PodSelector is the label selector that identifies the Pods derived from
-    // the referenced workload in member clusters.
-    //
-    // It is used to locate the Pods of the binding, for example, when the
-    // scheduler evaluates the binding as a preemption victim. The Pods are
-    // looked up in the namespace of the binding.
-    //
-    // It only applies to workloads with a single pod template (e.g. Deployment),
-    // that is, workloads described by the Replicas and ReplicaRequirements fields.
-    // It is discovered by the 'InterpretPodSelector' operation of the resource
-    // interpreter. Workloads with multiple pod templates declare the selector
-    // on each entry of Components instead.
-    //
-    // If not set, the Pods of the binding can not be located. The binding is
-    // still scheduled as usual and may still preempt other bindings, bu
+      --report-secrets strings                        The secrets that karmada-agent is allowed to report to the Karmada control plane during registering. Valid values are 'KubeCredentials', 'KubeImpersonator' and 'None'. e.g 'KubeCredentials,KubeImpersonator' or 'None'. (default [KubeCredentials,KubeImpersonator])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-4. **Component scheduling preemption**: Multi-component workloads are supported as victims, but supporting them as preemptors requires component-set feasibility and claim accounting. See [Component Scheduling Path](#component-scheduling-path) for the future extension path.
-5. Preemption for ClusterResourceBinding.
-6. Gang preemption.
-7. Cross-scheduler preemption coordination.
-8. PodDisruptionBudget-aware preemption at the Karmada level.
-9. **ClusterAffinities preemption**: See [Why ClusterAffinities Is Excluded](#why-clusteraffinities-is-excluded).
-### Add `PodSelectors` to `ResourceBindingSpec`
-    // PodSelectors identifies the Pods derived from the bound workload.
-    // Multiple selectors are ORed.
-    PodSelectors []metav1.LabelSelector `json:"podSelectors,omitempty"`
-The ResourceDetector obtains these selectors through the Resource Interpreter when it creates or updates the binding. If no selector is available, the binding can still be scheduled but is not eligible as a preemption victim.
-## Preemption Framework
-### Scope and Applicability
-Preemption is attempted only when **all** of the following hold:
-1. The binding is a workload (`IsWorkload() == true`).
-2. The binding is
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6d5517ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `01dac834` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

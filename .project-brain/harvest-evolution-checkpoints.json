@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:28:28.513Z",
+  "last_updated": "2026-12-04T01:38:30.043Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -148,9 +148,9 @@
       "staged_for_review": 0
     },
     "aleo-labs-protocol-snarkos-learnings.md": {
-      "processed_at": "2026-12-03T20:50:20.787Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-04T01:38:28.578Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "google-tcmalloc-learnings.md": {
       "processed_at": "2026-12-03T13:28:26.392Z",
@@ -1583,7 +1583,7 @@
       "staged_for_review": 1
     },
     "karmada-io-karmada-learnings.md": {
-      "processed_at": "2026-12-03T05:54:45.458Z",
+      "processed_at": "2026-12-04T01:38:26.126Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2948,7 +2948,7 @@
       "staged_for_review": 0
     },
     "hf-fusioncow-sulphur-3-learnings.md": {
-      "processed_at": "2026-11-29T04:52:57.267Z",
+      "processed_at": "2026-12-04T01:38:25.425Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7488,
+  "total_dossiers_evaluated": 7491,
   "total_canonical_promoted": 704,
-  "total_staged_for_review": 5660
+  "total_staged_for_review": 5662
 }

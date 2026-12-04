@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T01:28:28.120Z",
+  "last_updated": "2026-12-04T01:38:29.546Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -9382,10 +9382,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "aaa3eb245f39fc039c7a173af12fe251f1d833aba5d5cd6d0ea22719dcc8d590",
-      "created_at": "2026-12-03T23:08:13.980Z"
+      "content_hash": "8e44b503c7419d82184f070b844cfa1d24b4466c25b7f8dd7333d0e3caade4ff",
+      "created_at": "2026-12-04T01:38:22.139Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -22049,8 +22049,8 @@
       "title": "Research & Knowledge Intelligence: hf-fusioncow-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-learnings-research-knowledge-intelligence-hf-fusioncow-su.md",
       "repository": "hf-fusioncow-sulphur-3-learnings",
-      "content_hash": "381d6bf9e41e05d5791e2c1e37051d943cc8b466f155b75733ae27515d724a35",
-      "created_at": "2026-11-29T04:52:57.571Z"
+      "content_hash": "6df96171871c78fbb51678a7c529502272914df24c7cacec7cb9b183bb35b43d",
+      "created_at": "2026-12-04T01:38:25.780Z"
     },
     "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-databendlabs-databend-learnings-core-invaria",
@@ -24800,8 +24800,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "84ceb3a370ccec7ab6d60aea022e8e0ac863ba0b773c97097070508ec4457f99",
-      "created_at": "2026-12-03T20:50:22.385Z"
+      "content_hash": "2e01127660513e8a28dc2b579a8ffdd6273e0bdd83211642cb814defbe9d3016",
+      "created_at": "2026-12-04T01:38:29.546Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -26385,8 +26385,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "1eede9d6ed79c16bc8f458023aef2ed8fc14cb5d1878015031c1ca12d731177f",
-      "created_at": "2026-11-30T06:18:33.222Z"
+      "content_hash": "47cd3d5e3464594006756155c8e62b3d3490d88d77da93532e1a1898aa99449b",
+      "created_at": "2026-12-04T01:38:20.219Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -26394,8 +26394,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "d65aef7753516a3493759f57c0d074b2bf80576048558da5e0b9fae66100fc2f",
-      "created_at": "2026-11-30T06:18:40.890Z"
+      "content_hash": "40ae79f7783a155e90c337b510dc2f7c64b4609af36be2eb4d8f76c7fb627762",
+      "created_at": "2026-12-04T01:38:27.758Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",
@@ -39443,8 +39443,8 @@
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "4d0aca29efb778cac34f6e2ffde23fcfb3f551693e3768b80a397a89b0c5fb47",
-      "created_at": "2026-11-29T04:52:38.025Z"
+      "content_hash": "b1d3aff1ab127a6916716bc5f33ca214b5a573a9936004d015669afd56621064",
+      "created_at": "2026-12-04T01:38:10.841Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",

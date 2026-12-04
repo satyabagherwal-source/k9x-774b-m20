@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T01:28:22.318Z",
+  "last_updated": "2026-12-04T01:38:21.528Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "05f5893533f49c251e7266572ecb68cd8ac8f2baca4b5457d90fb0e89f313124",
-      "verified_at": "2026-12-03T23:08:13.473Z",
+      "content_hash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
+      "verified_at": "2026-12-04T01:38:21.527Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:08:13.473Z"
+      "last_updated": "2026-12-04T01:38:21.527Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
-      "verified_at": "2026-12-03T05:54:39.723Z",
+      "content_hash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
+      "verified_at": "2026-12-04T01:38:19.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T05:54:39.723Z"
+      "last_updated": "2026-12-04T01:38:19.640Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -19821,14 +19821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "32053a475cccbc4516257809cc13a820099204f88cc5bb26a7805d0e0a5bd2a8",
-      "verified_at": "2026-11-29T04:52:37.681Z",
+      "content_hash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
+      "verified_at": "2026-12-04T01:38:10.534Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:52:37.681Z"
+      "last_updated": "2026-12-04T01:38:10.534Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

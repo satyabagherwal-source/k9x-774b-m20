@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-QKS0",
-    "timestamp": "2026-12-02T13:24:22.320Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-QPL1",
-    "timestamp": "2026-12-02T13:24:28.549Z",
-    "repository": "dragonflyoss/dragonfly",
-    "learningId": "learn-github-dragonflyoss-dragonfly",
-    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-3F5B",
-    "timestamp": "2026-12-02T13:34:21.551Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "505649a3941b8d638f9dce3eb0dbc9fce7d9e2cdce3786824cc581d71203d113",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-FKXB",
     "timestamp": "2026-12-02T13:43:48.911Z",
     "repository": "sxyazi/yazi",
@@ -7490,6 +7445,51 @@
     "repository": "keybase/client",
     "learningId": "learn-github-keybase-client",
     "contentHash": "63d6b52d432cdc54b3bc5ffd2110844feba9bcf67d33a7b183443f654f0af8b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-E3TK",
+    "timestamp": "2026-12-04T01:38:10.520Z",
+    "repository": "SulphurAI/Sulphur-3",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-EAUI",
+    "timestamp": "2026-12-04T01:38:19.626Z",
+    "repository": "karmada-io/karmada",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ECAY",
+    "timestamp": "2026-12-04T01:38:21.514Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

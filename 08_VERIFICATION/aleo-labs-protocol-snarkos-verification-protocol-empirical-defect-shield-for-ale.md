@@ -4,22 +4,22 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "24b82809",
+  "source_version": "1c085398",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T20:49:30.486Z",
+  "timestamp": "2026-12-04T01:38:21.874Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `24b82809`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T20:49:30.486Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `1c085398`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T01:38:21.874Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `24b82809`)
+- **Target Repository**: `aleo-labs-protocol/snarkOS` (Commit: `1c085398`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:49:28.324Z  
+> **Harvest Timestamp**: 2026-12-04T01:38:20.441Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -446,6 +446,16 @@ pub enum QueueInsertion<ID> {
     Duplicate,
 }
 
+/// Runs once the BFT worker has checked a queued transaction and added it to its ready queue.
+pub type OnVerified = Box<dyn FnOnce() + Send + Sync>;
+
+/// A queued transaction, and the callback to run once the BFT worker verifies it.
+/// Evicting the entry drops the callback.
+pub struct Queued<N: Network> {
+    pub transaction: Transaction<N>,
+    pub on_verified: OnVerified,
+}
+
 pub struct TransactionsQueue<N: Network> {
     pub deployments: TransactionsQueueInner<N>,
     pub executions: TransactionsQueueInner<N>,
@@ -465,17 +475,27 @@ impl<N: Network> TransactionsQueue<N> {
         self.executions.contains(transaction_id) || self.deployments.contains(transaction_id)
     }
 
+    /// Returns `true` if [`Self::insert`] would now admit a new transaction of the given kind and priority
+    /// fee: the queue has room, or the priority fee is at least the lowest queued one, which it evicts.
+    pub fn would_admit(&self, is_execute: bool, priority_fee: U64<N>) -> bool {
+        match is_execute {
+            true => self.executions.would_admit(priority_fee),
+            false => self.deployments.would_admit(priority_fee),
+        }
+    }
+
     pub fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
+        on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID>> {
         let is_execute = transaction.is_execute();
         let result = if is_execute {
-            self.executions.insert(transaction_id, transaction, priority_fee)
+            self.executions.insert(transaction_id, transaction, priority_fee, on_verified)
         } else {
-            self.deployments.insert(transaction_id, transaction, priority_fee)
+            self.deployments.insert(transaction_id, transaction, priority_fee, on_verified)
         };
 
         #[cfg(feature = "metrics")]
@@ -494,20 +514,13 @@ impl<N: Network> TransactionsQueue<N> {
     }
 
     pub fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + use<N> {
-        self.deployments
-            .priority_queue
-            .transactions
-            .clone()
-            .into_iter()
-            .chain(self.deployments.fifo_queue.clone())
-            .chain(self.executions.priority_queue.transactions.clone())
-            .chain(self.executions.fifo_queue.clone())
+        self.deployments.transactions().chain(self.executions.transactions()).collect::<Vec<_>>().into_iter()
     }
 }
 
 pub struct TransactionsQueueInner<N: Network> {
     capacity: usize,
-    fifo_queue: LruCache<N::TransactionID, Transaction<N>>,
+    fifo_queue: LruCache<N::TransactionID, Queued<N>>,
     priority_queue: PriorityQueue<N>,
 }
 
@@ -540,12 +553,35 @@ impl<N: Network> TransactionsQueueInner<N> {
         self.fifo_queue.contains(transaction_id) || self.priority_queue.transactions.contains_key(transaction_id)
     }
 
+    /// Returns the queued transactions.
+    fn transactions(&self) -> impl Iterator<Item = (N::TransactionID, Transaction<N>)> + '_ {
+        self.priority_queue
+            .transactions
+            .iter()
+            .chain(self.fifo_queue.iter())
+            .map(|(id, queued)| (*id, queued.transaction.clone()))
+    }
+
+    /// Returns `true` if `insert` would admit a new transaction with the given priority fee.
+    fn would_admit(&self, priority_fee: U64<N>) -> bool {
+        if self.len() < self.capacity {
+            return true;
+        }
+        match (self.priority_queue.len() < self.capacity, *priority_fee) {
+            (_, 0) => false,
+            (true, _) => true,
+            (false, _) => self.priority_queue.would_admit(priority_fee),
+        }
+    }
+
     fn insert(
         &mut self,
         transaction_id: N::TransactionID,
         transaction: Transaction<N>,
         priority_fee: U64<N>,
+        on_verified: OnVerified,
     ) -> Result<QueueInsertion<N::TransactionID>> {
+        let queued = Queued { transaction, on_verified };
         // Duplicates are a no-op: they must not evict anything or refresh recency.
         // Note: the transaction ID is the root of the transaction tree, which includes a leaf for the fee
         // transition. A transaction with the same ID therefore always has the same priority fee, and a
@@ -557,9 +593,9 @@ impl<N: Network> TransactionsQueueInner<N> {
         // If the queue is not full, insert in the appropriate queue.
         if self.len() < self.capacity {
             if priority_fee.is_zero() {
-                self.fifo_queue.put(transaction_id, transaction);
+                self.fifo_queue.put(transaction_id, queued);
             } else {
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
             }
 
             debug_assert!(self.len() <= self.capacity, "The mempool exceeded its capacity");
@@ -588,7 +624,7 @@ impl<N: Network> TransactionsQueueInner<N> {
                     metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
                 }
 
-                self.priority_queue.insert(transaction_id, transaction, priority_fee);
+                self.priority_queue.insert(transaction_id, queued, priority_fee);
                 evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
             // Invariant: if the queue is at capacity but the priority queue is
@@ -599,7 +635,7 @@ impl<N: Network> TransactionsQueueInner<N> {
                     "The low-priority queue must be empty when the priority queue is full"
                 );
 
-                let evicted = self.priority_queue.compare_insert(transaction_id, transaction, priority_fee)?;
+                let evicted = self.priority_queue.compare_insert(transaction_id, queued, priority_fee)?;
                 evicted.map_or(QueueInsertion::Inserted, QueueInsertion::InsertedWithEviction)
             }
         };
@@ -608,59 +644,20 @@ impl<N: Network> TransactionsQueueInner<N> {
         Ok(insertion)
     }
 
-    pub fn pop(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+    pub fn pop(&mut self) -> Option<(N::TransactionID, Queued<N>)> {
         self.priority_queue.pop().or_else(|| self.fifo_queue.pop_lru())
+    }
+
+    /// Pops the next transaction, without its callback.
+    #[cfg(test)]
+    fn pop_transaction(&mut self) -> Option<(N::TransactionID, Transaction<N>)> {
+        self.pop().map(|(id, queued)| (id, queued.transaction))
     }
 }
 
 struct PriorityQueue<N: Network> {
     /// A counter to ensure fifo ordering for transmissions with the same fee.
-    counter: u64,
-    /// A map of transmissions ordered by fee and by fifo sequence.
-    transaction_ids: BTreeMap<(Reverse<U64<N>>, u64), N::TransactionID>,
-    /// A map of transmission IDs to transmissions.
-    transactions: HashMap<N::TransactionID, Transaction<N>>,
-}
-
-impl<N: Network> Default for PriorityQueue<N> {
-    /// Initializes a new instance of the priority queue.
-    fn default() -> Self {
-        Self { counter: Default::default(), transaction_ids: Default::default(), transactions: Default::default() }
-    }
-}
-
-impl<N: Network> PriorityQueue<N> {
-    fn len(&self) -> usize {
-        self.transactions.len()
-    }
-
-    fn insert(&mut self, transaction_id: N::TransactionID, transaction: Transaction<N>, fee: U64<N>) {
-        if let Entry::Vacant(entry) = self.transactions.entry(transaction_id) {
-            // Insert the transaction into the map.
-            entry.insert(transaction);
-            // Sort by fee (highest first) and counter (fifo).
-            self.transaction_ids.insert((Reverse(fee), self.counter), transaction_id);
-            // Increment the counter.
-            self.counter += 1;
-        }
-    }
-
-    fn compare_insert(
-        &mut self,
-        transaction_id: N::TransactionID,
-        transaction: Transaction<N>,
-        fee: U64<N>,
-    ) -> Result<Option<N::TransactionID>> {
-        // Make sure the collection isn't empty.
-        if self.transaction_ids.is_empty() {
-            return Ok(None);
-        }
-
-        // If the lowest fee in the collection is higher than the new fee, reject the new transaction.
-        //
-        // SAFETY: the empty check guarantees an item will be returned
-        let ((Reverse(lowest_fee), _), _) = self.transaction_ids.last_key_value().expect("item must be present");
-        if lowest_fe
+    counter:
 ```
 
 ### Core Architecture Module: `node/sync/src/block_sync/sync_state.rs`
@@ -1833,885 +1830,378 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1bba2cd` (2026-12-03)
-**Commit Message**: Merge pull request #4654 from exocognosis/fix/proposal-cache-crash-safe
+### Incident Patch 1: `d3fc7b09` (2026-12-03)
+**Commit Message**: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops
 
-fix(bft): make the proposal cache crash safe
+`add_unconfirmed_transaction` drained the memory pool after every
+admission, including a transaction seen recently or held back. A
+validator gets one copy of a transaction per relaying peer, and each
+copy took the queue lock and waited on the drain. The drain now runs
+only when the transaction entered the queue.
 
-**File**: `.ci/test_db_backup.sh` (modified, +2/-0)
+A transaction rejected because the pool is full is rejected before the
+queue's insert, which counts the drop, so it was missing from
+`snarkos_consensus_dropped_transactions`. The early return counts it.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+
+**File**: `node/consensus/src/lib.rs` (modified, +40/-12)
 ```diff
-@@ -167,6 +167,8 @@ while (( $(elapsed_since "$start") < 600 )); do  # 10 minutes max
-           snarkos clean "--network=$network_id" "--dev=$validator_index" --keep-node-data \
-               "--ledger-storage=$(checkpoint_dir "$suffix")"
-         fi
-+        # Rolling the whole network back discards the proposal cache along with the chain state it guards.
-+        rm -f "$tmp_dir/node_data_$validator_index/current-proposal-cache"
- 
-         # Restart using the checkpoint
-         suffix="${validator_index}_$((num_checkpoints-1))"
-```
-
-**File**: `node/bft/examples/simple_node.rs` (modified, +2/-2)
-```diff
-@@ -140,7 +140,7 @@ pub async fn start_bft(
-         Some(ip) => Some(*ip),
-         None => Some(SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), MEMORY_POOL_PORT + node_id)),
-     };
--    let node_data_dir = NodeDataDir::new_test(None);
-+    let node_data_dir = NodeDataDir::new_test(Some(node_id));
-     // Initialize the trusted validators.
-     let trusted_validators = trusted_validators(node_id, num_nodes, peers);
-     let trusted_peers_only = false;
-@@ -195,7 +195,7 @@ pub async fn start_primary(
-         Some(ip) => Some(*ip),
-         None => Some(SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), MEMORY_POOL_PORT + node_id)),
-     };
--    let node_data_dir = NodeDataDir::new_test(None);
-+    let node_data_dir = NodeDataDir::new_test(Some(node_id));
-     // Initialize the trusted validators.
-     let trusted_validators = trusted_validators(node_id, num_nodes, peers);
-     let trusted_peers_only = false;
-```
-
-**File**: `node/bft/src/helpers/proposal.rs` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ use std::collections::HashSet;
- /// Invariant: `batch_header.transmission_ids()` contains the same elements as `transmissions.keys()`.
- /// [`Proposal::new`] and [`Proposal::read_le`] establish the invariant, by checking the condition;
- /// none of the other functions modifies the batch header or the transmissions.
--#[derive(Debug, PartialEq, Eq)]
-+#[derive(Clone, Debug, PartialEq, Eq)]
- pub struct Proposal<N: Network> {
-     /// The proposed batch header.
-     batch_header: BatchHeader<N>,
-```
-
-**File**: `node/bft/src/helpers/proposal_cache.rs` (modified, +81/-5)
-```diff
-@@ -23,7 +23,7 @@ use snarkvm::{
- };
- 
- use indexmap::IndexSet;
--use std::fs;
-+use std::{fs, path::Path};
- 
- /// A helper type for the cache of proposal and signed proposals.
- #[derive(Debug, PartialEq, Eq)]
-@@ -92,13 +92,26 @@ impl<N: Network> ProposalCache<N> {
-     /// Store the proposal cache to the file system.
-     pub fn store(&self, node_data_dir: &NodeDataDir) -> Result<()> {
-         let path = node_data_dir.current_proposal_cache_path();
--        info!("Storing the proposal cache to {}...", path.display());
-+        debug!("Storing the proposal cache to {}...", path.display());
- 
-         // Serialize the proposal cache.
-         let bytes = self.to_bytes_le()?;
--        // Store the proposal cache to the file system.
--        fs::write(&path, bytes)
--            .map_err(|err| anyhow!("Couldn't write the proposal cache to {} - {err}", path.display()))?;
-+        // Store the proposal cache to a temporary file, sync it, and rename it over the cache path,
-+        // so that a crash mid-write never leaves a torn cache file.
-+        let tmp_path = path.with_extension("tmp");
-+        let write_tmp = || -> std::io::Result<()> {
-+            // Create the node data directory, if it does not exist yet.
-+            if let Some(parent) = path.parent() {
-+                fs::create_dir_all(parent)?;
+@@ -473,20 +473,27 @@ impl<N: Network> Consensus<N> {
+         transaction: Transaction<N>,
+         on_verified: impl FnOnce() + Send + Sync + 'static,
+     ) -> Result<()> {
+-        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
+-        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
+-        // the transactions taken from the queue, or their callbacks.
++        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
++        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
++        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
+         let consensus = self.clone();
+         tokio::spawn(async move {
+-            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+-            consensus.process_unconfirmed_transactions().await
++            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
++                true => consensus.process_unconfirmed_transactions().await,
++                false => Ok(()),
 +            }
-+            let mut file = fs::File::create(&tmp_path)?;
-+            file.write_all(&bytes)?;
-+            file.sync_all()?;
-+            fs::rename(&tmp_path, &path)?;
-+            // Sync the parent directory, so that the rename itself survives a crash.
-+            sync_parent_dir(&path)
-+        };
-+        write_tmp().map_err(|err| anyhow!("Couldn't write the proposal cache to {} - {err}", path.display()))?;
- 
-         Ok(())
+         })
+         .await?
      }
-@@ -109,6 +122,22 @@ impl<N: Network> ProposalCache<N> {
-     }
- }
  
-+/// Syncs the directory containing `path`, making a rename into it durable.
-+fn sync_parent_dir(path: &Path) -> std::io::Result<()> {
-+    #[cfg(test)]
-+    tests::DIR_SYNCS.with(|count| count.set(count.get() + 1));
-+    // Directories cannot be opened for syncing on Windows, where the rename is already durable.
-+    #[cfg(unix)]
-+    {
-+        let parent = match path.parent() {
-+            Some(parent) if !parent.as_os_str().is_empty() => parent,
-+            _ => Path::new("."),
-+        };
-+        fs::File::open(parent)?.sync_all()?;
-+    }
-+    Ok(())
-+}
-+
- impl<N: Network> ToBytes for ProposalCache<N> {
-     fn write_le<W: Write>(&self, mut writer: W) -> IoResult<()> {
-         // Serialize the `latest_round`.
-@@ -181,6 +210,11 @@ mod tests {
- 
-     const ITERATIONS: usize = 10;
- 
-+    thread_local! {
-+        /// The number of parent directory syncs on this thread.
-+        pub(super) static DIR_SYNCS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
-+    }
-+
-     pub(crate) fn sample_proposal_cache(
-         signer: &PrivateKey<CurrentNetwork>,
-         rng: &mut TestRng,
-@@ -205,4 +239,46 @@ mod tests {
-             assert_eq!(expected, ProposalCache::read_le(&expected_bytes[..]).unwrap());
-         }
-     }
-+
-+    #[test]
-+    fn test_store_is_complete_and_loads() {
-+        let rng = &mut TestRng::default();
-+        let signer = PrivateKey::<CurrentNetwork>::new(rng).unwrap();
-+        let dir = std::env::temp_dir().join(format!("snarkos-proposal-cache-store-{}", std::process::id()));
-+        fs::create_dir_all(&dir).unwrap();
-+        let node_data_dir = NodeDataDir::new(dir.clone());
-+        let path = node_data_dir.current_proposal_cache_path();
-+
-+        // After a store, the cache path holds the complete serialized cache and no temporary file remains.
-+        let expected = sample_proposal_cache(&signer, rng);
-+        expected.store(&node_data_dir).unwrap();
-+        assert_eq!(fs::read(&path).unwrap(), expected.to_bytes_le().unwrap());
-+        assert!(!path.with_extension("tmp").exists());
-+
-+        // A load after a store returns the same latest round, proposal, and signed proposals.
-+        let expected = ProposalCache::new(7, None, sample_signed_proposals(&signer, rng), Default::default());
-+        expected.store(&node_data_dir).unwrap();
-+        let address = Address::try_from(&signer).unwrap();
-+        assert_eq!(ProposalCache::load(address, &node_data_dir).unwrap(), expected);
-+
-+        fs::remove_dir_all(&dir).unwrap();
-+    }
-+
-+    #[test]
-+    fn test_store_syncs_parent_dir_after_replace() {
-+        let rng = &mut TestRng::default();
-+        let signer = PrivateKey::<CurrentNetwork>::new(rng).unwrap();
-+        let dir = std::env::temp_dir().join(format!("snarkos-proposal-cache-dir-sync-{}", std::process::id()));
-+        fs::create_dir_all(&dir).unwrap();
-+        let node_data_dir = NodeDataDir::new(dir.clone());
-+
-+        // Replace an existing cache file, and check that the parent directory is synced once per store.
-+        let cache = sample_proposal_cache(&signer, rng);
-+        cache.store(&node_data_dir).unwrap();
-+        l
-```
-
-**File**: `node/bft/src/primary.rs` (modified, +447/-27)
-```diff
-@@ -88,7 +88,12 @@ use std::{
-     future::Future,
-     net::SocketAddr,
-     pin::Pin,
--    sync::{Arc, OnceLock, Weak},
-+    sync::{
-+        Arc,
-+        OnceLock,
-+        Weak,
-+        atomic::{AtomicU64, Ordering},
-+    },
-     time::Instant,
- };
- use tokio::{sync::Notify, task::JoinHandle};
-@@ -195,6 +200,13 @@ pub struct Primary<N: Network> {
- 
-     /// The node configuration directory.
-     node_data_dir: NodeDataDir,
-+    /// Serializes stores of the proposal cache, so that an older snapshot never overwrites a newer one,
-+    /// and holds the latest round to record when there is no proposal, and the last stored generation.
-+    // `store_proposal_cache` needs `lock_owned`, which the locktick-backed facade Mutex lacks.
-+    #[allow(clippy::disallowed_types)]
-+    proposal_cache_lock: Arc<tokio::sync::Mutex<(u64, u64)>>,
-+    /// Bumped after every change to `signed_proposals` or the proposal.
-+    proposal_cache_generation: Arc<AtomicU64>,
- 
-     /// Manages proposal readiness state and drives the batch proposal loop.
-     proposal_task: ProposalTask<N>,
-@@ -248,6 +260,8 @@ impl<N: Network> Primary<N> {
-             storage,
-             ledger,
-             node_data_dir,
-+            proposal_cache_lock: Default::default(),
-+            proposal_cache_generation: Default::default(),
-             workers: Default::default(),
-             primary_callback: Default::default(),
-             proposed_batch: Default::default(),
-@@ -277,11 +291,13 @@ impl<N: Network> Primary<N> {
-                         proposal_cache.into();
- 
-                     *self.latest_proposal_timestamp.write().await = Some((latest_certificate_round, now()));
-+                    self.proposal_cache_lock.lock().await.0 = latest_certificate_round;
-                     *self.proposed_batch.write() = match proposed_batch {
-                         Some(p) => ProposedBatchState::Certifying(Box::new(p)),
-                         None => ProposedBatchState::None,
-                     };
-                     *self.signed_proposals.write() = signed_proposals;
-+                    self.proposal_cache_generation.fetch_add(1, Ordering::SeqCst);
- 
-                     // Update the storage with the pending certificates.
-                     for certificate in pending_certificates {
-@@ -297,6 +313,10 @@ impl<N: Network> Primary<N> {
-                             warn!("{}", &flatten_error(err));
-                         }
-                     }
-+                    // Store the cache once more, as loading the pending certificates may have cleared the proposal.
-+                    if let Err(err) = self.store_proposal_cache(None).await {
-+                        error!("{}", flatten_error(err));
-+                    }
-                     Ok(())
-                 }
-                 Err(err) => Err(err.context("Failed to read the signed proposals from the file system")),
-@@ -901,15 +921,29 @@ impl<N: Network> Primary<N> {
+     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
+-    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
+-    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
++    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
++    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
++    async fn admit_unconfirmed_transaction(
++        &self,
++        transaction: Transaction<N>,
++        on_verified: OnVerified,
++    ) -> Result<bool> {
+         // Calculate the transmission checksum.
+         let bytes = transaction.to_bytes_le()?;
+         let size = bytes.len();
+@@ -508,7 +515,7 @@ impl<N: Network> Consensus<N> {
+                 #[cfg(feature = "metrics")]
+                 metrics::record_mempool_transaction(kind, "recently_seen");
+                 // If the transaction was recently seen, return early.
+-                return Ok(());
++                return Ok(false);
              }
-         })?;
- 
-+        // Store the proposal in memory.
-+        *self.proposed_batch.write() = ProposedBatchState::Certifying(Box::new(proposal));
-+        self.proposal_cache_generation.fetch_add(1, Ordering::SeqCst);
-+        // Persist the proposal cache before the proposal is published.
-+        if let Err(err) = self.store_proposal_cache(None).await {
-+            // Withdraw the unpublished proposal, and reinsert its transmissions.
-+            // Note: The write guard is released here, as reinserting reads the proposed batch.
-+            let withdrawn = std::mem::take(&mut *self.proposed_batch.write());
-+            if let ProposedBatchState::Certifying(proposal) = withdrawn {
-+                self.proposal_cache_generation.fetch_add(1, Ordering::SeqCst);
-+                if let Err(err) = self.reinsert_transmissions_into_workers(proposal.into_transmissions()) {
-+                    error!("{}", flatten_error(err.context("Failed to reinsert transmissions")));
+             // Check if the transaction already exists in the ledger.
+             if self.ledger.contains_transmission(&TransmissionID::Transaction(transaction_id, checksum))? {
+@@ -528,7 +535,10 @@ impl<N: Network> Consensus<N> {
+             if !self.transactions_queue.read().would_admit(transaction.is_execute(), priority_fee) {
+                 self.seen_transactions.lock().pop(&transaction_id);
+                 #[cfg(feature = "metrics")]
+-                metrics::record_mempool_transaction(kind, "rejected_pool_full");
++                {
++                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
++                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
 +                }
-+            }
-+            return Err(err);
-+        }
-         // Broadcast the batch to all validators for signing, until the round is over.
-         // Note: `round` may be stale by now, as proposing awaits; peers still sign for the previous round,
-         // so the broadcast is scoped to the current round instead.
-         self.gateway.broadcast_until(
-             Event::BatchPropose(batch_header.into()),
-             self.storage.round_cancellation_token(self.current_round()),
-         );
--        // Store the proposal in memory.
--        *self.proposed_batch.write() = ProposedBatchState::Certifying(Box::new(proposal));
-         self.proposal_notify.notify_one();
-         // Record the wall-clock time at which the batch was proposed.
-         #[cfg(feature = "metrics")]
-@@ -985,9 +1019,11 @@ impl<N: Network> Primary<N> {
-         }
- 
-         // Retrieve the cached round and batch ID for this validator.
--        if let Some((signed_round, signed_batch_id, signature)) =
--            self.signed_proposals.read().get
-```
-
-**File**: `node/bft/tests/common/primary.rs` (modified, +4/-2)
-```diff
-@@ -147,6 +147,8 @@ impl TestNetwork {
-             balances.insert(account.address(), public_balance_per_validator);
-         }
- 
-+        // Give each network its own data directory, so that no two primaries share a proposal cache file.
-+        let node_data_root = tempfile::tempdir().unwrap().keep();
-         let mut validators = HashMap::with_capacity(config.num_nodes as usize);
-         for (id, account) in accounts.into_iter().enumerate() {
-             let gen_ledger =
-@@ -169,7 +171,7 @@ impl TestNetwork {
-                     Some(SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), MEMORY_POOL_PORT + id as u16)),
-                     &[],
-                     false,
--                    NodeDataDir::new_test(None),
-+                    NodeDataDir::new(node_data_root.join(format!("node-{id}"))),
-                     None,
-                     1,
-                 )
-@@ -184,7 +186,7 @@ impl TestNetwork {
-                     Some(SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), MEMORY_POOL_PORT + id as u16)),
-                     &[],
-                     false,
--                    NodeDataDir::new_test(None),
-+                    NodeDataDir::new(node_data_root.join(format!("node-{id}"))),
-                     None,
-                     1,
-                 )
-```
-
----
-
-### Incident Patch 2: `423a1167` (2026-12-03)
-**Commit Message**: fix(node): address checkpoint review feedback
-
-**File**: `node/src/checkpoints.rs` (modified, +29/-6)
-```diff
-@@ -62,8 +62,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
-         loop {
-             tokio::time::sleep(Duration::from_millis(500)).await;
- 
--            // Skip if we've already created a checkpoint during this run, and the
--            // number of blocks baked since then is lower than the configured threshold.
-+            // Skip while fewer than CHECKPOINT_BLOCK_FREQUENCY blocks have passed since the last known checkpoint.
-             let current_height = ledger.vm().block_store().current_block_height();
-             if last_checkpoint_height.is_some_and(|checkpoint_height| {
-                 current_height.saturating_sub(checkpoint_height) < CHECKPOINT_BLOCK_FREQUENCY
-@@ -95,7 +94,7 @@ pub(crate) fn spawn_auto_checkpoints<N: Network>(
-                 Ok(true) => last_checkpoint_height = Some(current_height),
-                 Ok(false) => (),
-                 Err(error) => {
--                    warn!("The automatic ledger checkpoint task failed: {error}");
-+                    error!("Automatic ledger checkpoints stopped: {error}. No further checkpoints will be taken");
-                     return;
-                 }
+                 bail!("The memory pool is full");
              }
-@@ -116,7 +115,6 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
-         }
-     };
-     for entry in checkpoint_dir {
--        // Handle possible IO errors.
-         let entry = match entry {
-             Ok(entry) => entry,
-             Err(e) => {
-@@ -125,14 +123,15 @@ fn prune_auto_checkpoints(auto_checkpoint_path: &Path) {
+             // Hold back a transaction whose global state root this node does not know yet: its fee check
+@@ -537,7 +547,7 @@ impl<N: Network> Consensus<N> {
+                 #[cfg(feature = "metrics")]
+                 metrics::record_mempool_transaction(kind, "awaiting_state_root");
+                 self.await_state_root(Queued { transaction, on_verified }, size);
+-                return Ok(());
++                return Ok(false);
              }
-         };
- 
--        // Skip non-directories.
-         let path = entry.path();
-         if !path.is_dir() {
-             continue;
+             // Reject the transaction if too many wait for a fee check. It is forgotten by the seen cache, so it can
+             // be resubmitted.
+@@ -592,10 +602,10 @@ impl<N: Network> Consensus<N> {
+                     metrics::TrackedId::Transaction(transaction_id),
+                 );
+             }
+-            insertion?;
++            let inserted = matches!(insertion?, QueueInsertion::Inserted | QueueInsertion::InsertedWithEviction(_));
+             trace!("Received unconfirmed transaction '{}' in the queue", fmt_id(transaction_id));
++            Ok(inserted)
          }
- 
-         // Recognize checkpoints by the "checkpoint_height" name.
--        let file_name = entry.file_name().into_string().unwrap(); // can't fail - we create Unicode filenames
-+        let Ok(file_name) = entry.file_name().into_string() else {
-+            continue;
-+        };
-         let mut name_iter = file_name.split("_");
-         if name_iter.next() != Some("checkpoint") {
-             continue;
-@@ -181,4 +180,28 @@ mod tests {
-         let seeded_height = existing_startup_checkpoint_height(base_dir.path(), startup_height);
-         assert_eq!(seeded_height, None);
+-        Ok(())
      }
-+
-+    #[test]
-+    fn pruning_skips_unrelated_directories_and_keeps_newest_checkpoints() {
-+        #[cfg(target_os = "linux")]
-+        use std::{ffi::OsString, os::unix::ffi::OsStringExt};
-+
-+        let base_dir = tempfile::tempdir().unwrap();
-+        #[cfg(target_os = "linux")]
-+        let unrelated_dir = base_dir.path().join(OsString::from_vec(vec![0xff]));
-+        #[cfg(not(target_os = "linux"))]
-+        let unrelated_dir = base_dir.path().join("unrelated");
-+        fs::create_dir(&unrelated_dir).unwrap();
-+        for height in 0..=super::MAX_AUTO_CHECKPOINTS {
-+            fs::create_dir(base_dir.path().join(format!("checkpoint_{height}"))).unwrap();
-+        }
-+
-+        super::prune_auto_checkpoints(base_dir.path());
-+
-+        assert!(unrelated_dir.is_dir());
-+        assert!(!base_dir.path().join("checkpoint_0").exists());
-+        for height in 1..=super::MAX_AUTO_CHECKPOINTS {
-+            assert!(base_dir.path().join(format!("checkpoint_{height}")).is_dir());
-+        }
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `74b636ab` (2026-12-03)
-**Commit Message**: fix(history): address query and startup review
-
-Use repeated query parameters for local history batches while preserving
-compatibility CSV queries. Save accepted history disablement so validator
-restarts do not require repeated consent.
-
-Log baseline preparation and document storage V2 rollback limits. Pin
-snarkVM to staging commit 1bbd01d30b076af58b705429f4b755d597fd22c1.
-
-**File**: `Cargo.lock` (modified, +78/-62)
-```diff
-@@ -344,6 +344,7 @@ dependencies = [
-  "axum",
-  "axum-core",
-  "bytes",
-+ "form_urlencoded",
-  "futures-core",
-  "futures-util",
-  "headers",
-@@ -353,7 +354,9 @@ dependencies = [
-  "mime",
-  "pin-project-lite",
-  "serde_core",
-+ "serde_html_form",
-  "serde_json",
-+ "serde_path_to_error",
-  "tower-layer",
-  "tower-service",
-  "tracing",
-@@ -5277,6 +5280,19 @@ dependencies = [
-  "syn 3.0.3",
- ]
  
-+[[package]]
-+name = "serde_html_form"
-+version = "0.2.8"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "b2f2d7ff8a2140333718bb329f5c40fc5f0865b84c426183ce14c97d2ab8154f"
-+dependencies = [
-+ "form_urlencoded",
-+ "indexmap 2.14.2",
-+ "itoa",
-+ "ryu",
-+ "serde_core",
-+]
-+
- [[package]]
- name = "serde_json"
- version = "1.0.151"
-@@ -6192,7 +6208,7 @@ dependencies = [
- [[package]]
- name = "snarkvm"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "anyhow",
-  "rand 0.10.3",
-@@ -6211,7 +6227,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "ahash",
-  "anyhow",
-@@ -6238,7 +6254,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-algorithms-cuda"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "blst",
-  "cc",
-@@ -6251,7 +6267,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "snarkvm-circuit-account",
-  "snarkvm-circuit-algorithms",
-@@ -6265,7 +6281,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-account"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "snarkvm-circuit-network",
-  "snarkvm-circuit-types",
-@@ -6275,7 +6291,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-algorithms"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "snarkvm-circuit-types",
-  "snarkvm-console-algorithms",
-@@ -6285,7 +6301,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-collections"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "snarkvm-circuit-algorithms",
-  "snarkvm-circuit-types",
-@@ -6295,7 +6311,7 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- dependencies = [
-  "anyhow",
-  "indexmap 2.14.2",
-@@ -6315,12 +6331,12 @@ dependencies = [
- [[package]]
- name = "snarkvm-circuit-environment-witness"
- version = "5.0.0"
--source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=ef177a792750a084894cc37f45904960a4b1af42#ef177a792750a084894cc37f45904960a4b1af42"
-+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=1bbd01d30b076af58b705429f4b755d597fd22c1#1bbd01d30b076af58b705429f4b755d597fd22c1"
- 
- [[package]]
- name = "snarkvm-circuit-network"
- version = "5.0.0"
--source = "git+h
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
- [workspace.dependencies.snarkvm]
- #path = "../snarkVM"
- git = "https://github.com/aleo-labs-protocol/snarkVM.git"
--rev = "ef177a792750a084894cc37f45904960a4b1af42" #staging
-+rev = "1bbd01d30b076af58b705429f4b755d597fd22c1" #staging
- #version = "=4.12.0"
- default-features = false
- 
-```
-
-**File**: `node/rest/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ workspace = true
- 
- [dependencies.axum-extra]
- workspace = true
--features = [ "erased-json", "typed-header" ]
-+features = [ "erased-json", "query", "typed-header" ]
- 
- [dependencies.http]
- workspace = true
-```
-
-**File**: `node/rest/README.md` (modified, +6/-2)
-```diff
-@@ -31,20 +31,24 @@ These modes are mutually exclusive. Both work without `--history-json` and can b
- Neither can be combined with `--history-compat-mode`.
- The ledger stores the recording mode and selected programs. You can add coverage on restart.
- To stop recording previously covered programs, restart with `--allow-history-change`.
--The same flag is required to start a validator on a ledger that has recorded mapping history.
-+The same flag is required for the first validator start on a ledger where history recording is enabled. Later validator restarts keep the accepted setting.
- The node rejects a coverage drop without that flag. It warns about changed settings and when new coverage begins.
- Existing ranges remain available. Missing blocks are not backfilled.
- 
- Key versions and deletion markers are stored in the ledger RocksDB database. At startup, the client copies current mapping state at the ledger tip in bounded batches before importing more blocks. Later blocks extend that coverage. Older blocks remain unavailable unless already recorded. To serve full history, replay from genesis or a checkpoint that already contains history.
- 
-+Enabling `--history-programs` or `--archival` raises the ledger storage schema to V2. Builds that do not support V2 cannot open that ledger. `snarkos clean --history` removes history data and recording metadata but keeps the schema version. Keep a backup from before enabling history if you need to return to an older build.
-+
- Read history through `/v2/mainnet`:
- 
- ```text
- GET /program/{program}/mapping/{mapping}/{key}/history/{height}
--GET /program/{program}/mapping/{mapping}/history/{height}?keys=key1,key2
-+GET /program/{program}/mapping/{mapping}/history/{height}?keys=key1&keys=key2
- GET /program/{program}/history/ranges
- ```
- 
-+For batch queries, repeat `keys` once per key and percent-encode each value. Commas inside array and struct keys are part of that key. History compatibility mode keeps its comma-separated key format.
-+
- A missing key in covered history returns `null`. Missing coverage or mapping returns `404`.
- The ranges route returns inclusive `[start, end]` pairs in height order, or `[]` when no history exists.
- For history recorded at blocks 1 through 10 and 500 through 1000, it returns `[[1,10],[500,1000]]`.
-```
-
-**File**: `node/rest/src/lib.rs` (modified, +22/-3)
-```diff
-@@ -460,7 +460,7 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
-         // Register the view-at-latest-height endpoint (always available, no history required).
-         let routes = routes.route("/program/{id}/view/{function}", post(Self::evaluate_view_latest));
- 
--        // The legacy credits JSON route and the per-key program history routes.
-+        // The legacy credits JSON route.
-         let routes = routes.route("/block/{height}/history/{mapping}", get(Self::get_block_history));
- 
-         // In history compatibility mode, serve the routes of the removed `history` feature from the
-@@ -472,6 +472,7 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
-                 .route("/program/{id}/view/{function}/{height}", post(Self::evaluate_view_at_height_compat))
-                 .route("/staking/rewards/{address}/{height}", get(Self::get_staking_reward_compat))
-         } else {
-+            // Local program history routes share paths with the upstream compatibility routes.
-             routes
-                 .route("/program/{id}/history/ranges", get(Self::get_program_history_ranges))
-                 .route("/program/{id}/mapping/{name}/{key}/history/{height}", get(Self::get_program_history))
-@@ -1626,13 +1627,31 @@ mod route_tests {
-         let rest = sample_rest().await;
-         let (status, body) = get(
-             &rest,
--            "/program/credits.aleo/mapping/bonded/history/0?keys=%5B1u8%2C%202u8%5D%2C%7Bfirst%3A%201u8%2C%20second%3A%202u8%7D",
-+            "/program/credits.aleo/mapping/bonded/history/0?keys=%5B1u8%2C%202u8%5D&keys=%7Bfirst%3A%201u8%2C%20second%3A%202u8%7D",
-         )
-         .await;
-         assert_eq!(status, StatusCode::NOT_FOUND, "{body}");
-         assert!(body.contains("No program history"), "{body}");
+     /// Processes unconfirmed transactions in the mempool, and passes them to the BFT layer
+@@ -1556,6 +1566,24 @@ mod tests {
+         assert_eq!(ready[0].transaction.id(), waiting.id());
      }
  
 +    #[tokio::test]
-+    async fn program_history_batch_validates_each_query_key() {
-+        let rest = sample_rest().await;
-+        for (query, expected) in [
-+            ("", "No keys provided"),
-+            ("?keys=", "Invalid key at index 0"),
-+            ("?keys=1u8&keys=2u8%5D", "Invalid key at index 1: 2u8]"),
-+        ] {
-+            let (status, body) = get(&rest, &format!("/program/credits.aleo/mapping/bonded/history/0{query}")).await;
-+            assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
-+            assert!(body.contains(expected), "{body}");
-+        }
-+        let query = std::iter::repeat_n("keys=1u8", 129).collect::<Vec<_>>().join("&");
-+        let (status, body) = get(&rest, &format!("/program/credits.aleo/mapping/bonded/history/0?{query}")).await;
-+        assert_eq!(status, StatusCode::UNPROCESSABLE_ENTITY, "{body}");
-+        assert!(body.contains("Too many keys provided"), "{body}");
-+    }
-+
-     #[tokio::test]
-     async fn program_history_routes_serve_recorded_values() {
-         use snarkvm::prelude::{Address, Identifier, Plaintext, ProgramID, Value};
-@@ -1699,7 +1718,7 @@ mod route_tests {
- 
-         // The batch route keeps the order and the spelling of the requested keys.
-         let (status, body) =
--            get(&rest, &format!("/program/credits.aleo/mapping/bonded/history/1?keys={absent},{key}")).await;
-+            get(&rest, &format!("/program/credits.aleo/mapping/bonded/history/1?keys={absent}&keys={key}")).await;
-         assert_eq!(status, StatusCode::OK, "{body}");
-         let expected = serde_json::json!([
-             { "key": absent.to_string(), "value": null },
++    async fn a_transaction_that_does_not_enter_the_queue_does_not_drain_it() {
++        let mut rng = TestRng::default();
++        let held_back = sample_execution_transaction(&mut rng);
++        let state_root = held_back.fee_transition().unwrap().global_state_root();
++        let ledger =
++            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
++        let consensus = sample_consensus(l
 ```
 
-**File**: `node/rest/src/routes.rs` (modified, +10/-44)
+---
+
+### Incident Patch 2: `072265b5` (2026-12-02)
+**Commit Message**: consensus: admit a transaction in its own task, and test the review fixes
+
+- add_unconfirmed_transaction runs the admission and the drain in a task of its own. The fee check waits after
+  the seen cache records the transaction, so a cancelled caller could otherwise leave it seen but not queued.
+- Tests: a caller cancelled during the fee check does not lose the transaction; a held-back transaction whose
+  root is known is taken without waiting for a block; held-back deployments drain one per pass.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+
+**File**: `node/consensus/src/lib.rs` (modified, +68/-5)
 ```diff
-@@ -172,47 +172,6 @@ where
-     Ok(if s.trim().is_empty() { Vec::new() } else { s.split(',').map(|x| x.trim().to_string()).collect() })
- }
- 
--/// Splits historical key lists at commas outside composite plaintext values.
--fn de_historical_keys<'de, D>(de: D) -> std::result::Result<Vec<String>, D::Error>
--where
--    D: serde::Deserializer<'de>,
--{
--    let input = String::deserialize(de)?;
--    if input.trim().is_empty() {
--        return Ok(Vec::new());
--    }
--
--    let mut keys = Vec::new();
--    let mut depth = 0isize;
--    let mut quoted = false;
--    let mut escaped = false;
--    let mut start = 0;
--    for (index, character) in input.char_indices() {
--        if quoted {
--            if escaped {
--                escaped = false;
--            } else if character == '\\' {
--                escaped = true;
--            } else if character == '"' {
--                quoted = false;
--            }
--            continue;
--        }
--        match character {
--            '"' => quoted = true,
--            '[' | '{' | '(' => depth += 1,
--            ']' | '}' | ')' => depth -= 1,
--            ',' if depth == 0 => {
--                keys.push(input[start..index].trim().to_string());
--                start = index + 1;
--            }
--            _ => {}
--        }
--    }
--    keys.push(input[start..].trim().to_string());
--    Ok(keys)
--}
--
- /// The query object for the routes serving a range of block heights.
- #[derive(Copy, Clone, Deserialize, Serialize)]
- pub(crate) struct BlockRange {
-@@ -359,7 +318,14 @@ fn history_compat_mapping<N: Network>(
- /// The query object for `get_history_batch_compat`.
- #[derive(Clone, Deserialize, Serialize)]
- pub(crate) struct HistoricalKeys {
--    #[serde(deserialize_with = "de_historical_keys")]
-+    #[serde(deserialize_with = "de_csv")]
-+    keys: Vec<String>,
-+}
-+
-+/// The query object for `get_program_history_batch`.
-+#[derive(Deserialize)]
-+pub(crate) struct ProgramHistoricalKeys {
-+    #[serde(default)]
-     keys: Vec<String>,
- }
- 
-@@ -1405,11 +1371,11 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
-         Ok(ErasedJson::new(value))
+@@ -468,11 +468,15 @@ impl<N: Network> Consensus<N> {
+         transaction: Transaction<N>,
+         on_verified: impl FnOnce() + Send + Sync + 'static,
+     ) -> Result<()> {
+-        self.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+-        // Try to process the unconfirmed transactions in the memory pool. A task of its own does this, so that a
+-        // caller that is cancelled cannot drop the transactions taken from the queue, or their callbacks.
++        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
++        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
++        // the transactions taken from the queue, or their callbacks.
+         let consensus = self.clone();
+-        tokio::spawn(async move { consensus.process_unconfirmed_transactions().await }).await?
++        tokio::spawn(async move {
++            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
++            consensus.process_unconfirmed_transactions().await
++        })
++        .await?
      }
  
--    /// GET /<network>/program/{id}/mapping/{name}/history/{height}?keys=key1,key2,...
-+    /// GET /<network>/program/{id}/mapping/{name}/history/{height}?keys=key1&keys=key2
-     pub(crate) async fn get_program_history_batch(
-         State(rest): State<Self>,
-         Path((program_id, mapping_name, height)): Path<HistoricalMappingRoute<N>>,
--        Query(historical_keys): Query<HistoricalKeys>,
-+        axum_extra::extract::Query(historical_keys): axum_extra::extract::Query<ProgramHistoricalKeys>,
-     ) -> Result<ErasedJson, RestError> {
-         let keys = parse_historical_mapping_keys::<N>(&historical_keys.keys)?;
-         let raw_keys = historical_keys.keys;
-```
-
-**File**: `node/src/client/mod.rs` (modified, +14/-3)
-```diff
-@@ -169,22 +169,33 @@ impl<N: Network, C: ConsensusStorage<N>> Client<N, C> {
-         let (warning, coverage_dropped) = ledger
-             .vm()
-             .finalize_store()
--            .configure_history(history_programs, archival)
-+            .configure_history(history_programs.clone(), archival)
-             .with_context(|| "Failed to configure program history")?;
-         ensure!(
-             !coverage_dropped || allow_history_change,
--            "{}. Restart with `--allow-history-change` to accept reduced coverage.",
--            warning.as_deref().unwrap_or("Program history coverage would shrink")
-+            "{} Restart with `--allow-history-change` to accept reduced coverage.",
-+            warning.as_deref().unwrap_or("Program history coverage would shrink.")
-         );
-         if let Some(warning) = warning {
-             warn!("{warning}");
-         }
-+        let history_coverage = if archival {
-+            "all programs".to_string()
-+        } else if history_programs.is_empty() {
-+            "off".to_string()
-+        } else {
-+            history_programs.iter().map(ToString::to_string).collect::<Vec<_>>().join(", ")
-+        };
-+        let height = ledger.latest_height();
-+        info!("Preparing program history at block {height} (coverage: {history_coverage})...");
-+        let started = Instant::now();
-         // The baseline copies every mapping value of each newly covered program.
-         {
-             let ledger = ledger.clone();
-             spawn_blocking!(ledger.vm().finalize_store().prepare_history_baseline(ledger.latest_height()))
-         }
-         .with_context(|| "Failed to prepare program history")?;
-+        info!("Program history prepared at block {height} in {:.2?}", started.elapsed());
+     /// Adds the given unconfirmed transaction to the memory pool, or holds it back until this node knows
+@@ -1182,6 +1186,7 @@ mod tests {
+         ledger::{committee::test_helpers::sample_committee, test_helpers::sample_execution_transaction_with_fee},
+         prelude::{MainnetV0, TestRng},
+     };
++    use std::time::Duration;
  
-         // Initialize the ledger service.
-         let ledger_service = Arc::new(CoreLedgerService::<N, C>::new(ledger.clone(), signal_handler.clone()));
-```
-
-**File**: `node/src/validator/mod.rs` (modified, +42/-30)
-```diff
-@@ -122,12 +122,17 @@ impl<N: Network, C: ConsensusStorage<N>> Validator<N, C> {
-             .with_context(|| "Failed to configure program history")?;
-         ensure!(
-             !coverage_dropped || allow_history_change,
--            "{}. Restart with `--allow-history-change` to accept reduced coverage.",
--            warning.as_deref().unwrap_or("Program history coverage would shrink")
-+            "{} Restart with `--allow-history-change` to accept reduced coverage.",
-+            warning.as_deref().unwrap_or("Program history coverage would shrink.")
-         );
-         if let Some(warning) = warning {
-             tracing::warn!("{warning}");
-         }
-+        {
-+            let ledger = ledger.clone();
-+            spawn_blocking!(ledger.vm().finalize_store().prepare_history_baseline(ledger.latest_height()))
-+        }
-+        .with_context(|| "Failed to save program history settings")?;
- 
-         // Later blocks finalized by this node are written as JSON beside the ledger.
-         if history_json {
-@@ -612,7 +617,7 @@ mod tests {
      type CurrentNetwork = MainnetV0;
  
-     #[tokio::test]
--    async fn test_validator_rejects_existing_history_without_override() -> Result<()> {
-+    async fn test_validator_history_change_requires_one_time_consent() -> Result<()> {
-         let genesis = Block::<CurrentNetwork>::from_bytes_le(CurrentNetwork::genesis_bytes())?;
-         let storage_mode = StorageMode::new_test(Some(Arc::new(tempfile::tempdir()?)));
-         tokio::task::spawn_blocking({
-@@ -629,33 +634,40 @@ mod tests {
- 
-         let account =
-             Account::<CurrentNetwork>::from_str("APrivateKey1zkp2oVPTci9kKcUprnbzMwq95Di1MQERpYBhEeqvkrDirK1")?;
--        let result = Validator::<CurrentNetwork, ConsensusDB<CurrentNetwork>>::new(
--            SocketAddr::from_str("127.0.0.1:0")?,
--            None,
--            None,
--            10,
--            RestVerificationLimits::max::<CurrentNetwork, ConsensusDB<CurrentNetwork>>(),
--            None,
--            false,
--            false,
--            Default::default(),
--            account,
--            &[],
--            &[],
--            genesis,
--            None,
--            storage_mode,
--            NodeDataDir::new_test(None),
--            false,
--            false,
--            None,
--            None,
--            1,
--            SignalHandler::new(None),
--        )
--        .await;
--        let Err(err) = result else { bail!("Validator accepted existing mapping history without an override") };
--        assert!(err.to_string().contains("--allow-history-change"), "{err}");
-+        for (allow_history_change, accepted) in [(false, false), (true, true), (false, true)] {
-+            let result = Validator::<CurrentNetwork, ConsensusDB<CurrentNetwork>>::new(
-+                SocketAddr::from_str("127.0.0.1:0")?,
-+                None,
-+                None,
-+                10,
-+                RestVerificationLimits::max::<CurrentNetwork, ConsensusDB<CurrentNetwork>>(),
-+                None,
-+                false,
-+                allow_history_change,
-+                Default::default(),
-+                account.clone(),
-+                &[],
-+                &[],
-+                genesis.clone(),
-+                None,
-+                storage_mode.clone(),
-+                NodeDataDir::new_test(None),
-+                false,
-+                false,
-+                None,
-+                None,
-+                1,
-+                SignalHandler::new(None),
-+            )
-+            .await;
-+            if accepted {
-+                let validator = result?;
-+                validator.shut_down().await;
-+            } else {
-+                let Err(err) = result else { bail!("Validator accepted existing mapping history without an override") };
-+                assert!(err.to_string().contains("--allow-history-change"), "{err}");
-+            }
+@@ -1427,7 +1432,65 @@ mod tests {
+         }
+         ledger.advance_height();
+         assert_eq!(consensus.take_awaited_transactions(10).len(), MAX_DEPLOYMENTS_PER_INTERVAL);
++        {
++            let awaiting = consensus.awaiting_state_root.lock();
++            assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
 +        }
-         Ok(())
++        // The next pass takes the remaining deployment without waiting for another block.
++        assert_eq!(consensus.take_awaited_transactions(10).len(), 1);
+         let awaiting = consensus.awaiting_state_root.lock();
+-        assert_eq!((awaiting.entries.len(), awaiting.resolved.len(), awaiting.num_entries), (0, 1, 1));
++        assert_eq!((awaiting.resolved.len(), awaiting.num_entries, awaiting.num_bytes), (0, 0, 0));
++    }
++
++    #[tokio::test]
++    async fn a_held_back_transaction_whose_root_is_known_is_taken_without_waiting_for_a_block() {
++        let mut rng = TestRng::default();
++        let waiting = sample_execution_transaction(&mut rng);
++        let state_root = waiting.fee_transition().unwrap().global_state_root();
++        let ledger =
++            Arc::new(MockLedgerService::new(sample_committee(&mut rng)).with_unknown_state_roots([state_root]));
++        let consensus = sample_consensus(ledger.clone(), &mut rng).await;
++
++        consensus.admit_unconfirmed_transaction(waiting.clone(), noop()).await.unwrap();
++        ledger.learn_state_root(&state_root);
++        ledger.advance_height();
++        // This pass finds the root, but there is no room.
++        assert!(consensus.take_awaited_transactions(0).is_empty());
++        // A later pass at the same height takes the transaction.
++        let ready = consensus.take_awaited_transactions(10);
++        assert_eq!(ready.len(), 1);
++        assert_eq!(ready[0].transaction.id(), waiting.id());
++    }
++
++    #[tokio::test]
++    async fn a_caller_cancelled_during_the_fee_check_does_not_lose_the_transaction() {
++        let mut rng = TestRng::default();
++        let transaction = sample_execution_transaction(&mut rng);
++        let consensus = sample_consensus(Arc::new(MockLedgerService::new(sample_committee(&mut rng))), &mut rng).await;
++
++        // Hold every fee check slot, so that the admission waits in the fee check.
++        let slots = consensus.fee_check_slots.acquire_many(MAX_PARALLEL_FEE_CHECKS as u32).await.unwrap();
++        let caller = {
++            let (consensus, transaction) = (consensus.clone(), transaction.clone());
++            tokio::spawn(async move { consensus.add_unconfirmed_transaction(transaction, || {}).await })
++        };
++        wait_until(|| is_seen(&consensus, &transaction.id())).await;
++        caller.abort();
++        assert!(caller.await.unwrap_err().is_cancelled());
++        drop(slots);
++        // The admission finishes, and the transaction reaches the memory pool. The drain that follows panics,
++        // because the primary does not run in this test.
++        wait_until(|| consensus.contains_transaction(&transaction.id())).await;
++    }
++
++    /// Waits up to 10 s for the condition to hold.
++    async fn wait_until(condition: impl Fn() -> bool) {
++        tokio::time::timeout(Duration::from_secs(10), async {
++            while !condition() {
++                tokio::time::sleep(Duration::from_millis(10)).await;
++            }
++        })
++        .await
++        .unwrap();
+     }
+ }
+```
+
+---
+
+### Incident Patch 3: `951a2ffe` (2026-12-03)
+**Commit Message**: Revert "consensus: a resubmission does not schedule another worker check of the same bytes"
+
+This reverts commit f14bbfdaa. The record is keyed by the transaction's
+bytes, and the execution proof can change without changing the ID or
+invalidating the fee, so each variant gets a check anyway at no cost to
+the sender. Keyed by ID alone, it would let anyone who sees a
+transaction submit its ID with a bad proof and have the valid bytes
+rejected. The REST lane and the per-IP rate limit bound these
+submissions, as for any new transaction.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmLVta1KocZKA6y6pSR
+
+**File**: `node/consensus/src/lib.rs` (modified, +1/-89)
+```diff
+@@ -89,8 +89,6 @@ const MAX_PARALLEL_FEE_CHECKS: usize = 16;
+ const MAX_PENDING_FEE_CHECKS: usize = 2 * MAX_PARALLEL_FEE_CHECKS;
+ /// The maximum number of transactions held back until this node learns their global state root.
+ const MAX_AWAITING_STATE_ROOT: usize = 1 << 10;
+-/// The number of transactions whose BFT worker check this node remembers while it runs or after it failed.
+-const MAX_WORKER_CHECKS_REMEMBERED: usize = 1 << 12;
+ /// The maximum total serialized size, in bytes, of the transactions held back until this node learns their
+ /// global state root.
+ const MAX_AWAITING_STATE_ROOT_BYTES: usize = 64 << 20;
+@@ -110,17 +108,6 @@ pub enum TransactionAdmission {
+     FeeTransaction,
+     /// The memory pool is full, and the transaction's priority fee is too low to evict another.
+     PoolFull,
+-    /// The BFT worker's check failed recently on a transaction with the same ID and bytes.
+-    FailedCheck,
+-}
+-
+-/// The state of a transaction's BFT worker check, as the memory pool last saw it.
+-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+-enum WorkerCheck {
+-    /// The transaction was handed to the BFT worker, and its check has not finished.
+-    Running,
+-    /// The BFT worker's check failed.
+-    Failed,
+ }
+ 
+ /// Where an unconfirmed transaction came from.
+@@ -200,8 +187,6 @@ pub struct Consensus<N: Network> {
+     fee_check_slots: Arc<Semaphore>,
+     /// Bounds the transactions that wait for a fee check or run one.
+     pending_fee_checks: Arc<Semaphore>,
+-    /// The BFT worker checks that run or failed recently, by transmission ID, which commits to a transaction's bytes.
+-    worker_checks: Arc<Mutex<LruCache<TransmissionID<N>, WorkerCheck>>>,
+     #[cfg(feature = "metrics")]
+     transmissions_tracker: Arc<Mutex<metrics::TransmissionTracker<N>>>,
+     /// The spawned handles.
+@@ -270,7 +255,6 @@ impl<N: Network> Consensus<N> {
+             awaiting_state_root: Default::default(),
+             fee_check_slots: Arc::new(Semaphore::new(MAX_PARALLEL_FEE_CHECKS)),
+             pending_fee_checks: Arc::new(Semaphore::new(MAX_PENDING_FEE_CHECKS)),
+-            worker_checks: Arc::new(Mutex::new(LruCache::new(NonZeroUsize::new(MAX_WORKER_CHECKS_REMEMBERED).unwrap()))),
+             #[cfg(feature = "metrics")]
+             // Cover the inbound queues plus transmissions already handed to the BFT: up to
+             // `MAX_TRANSMISSIONS_TOLERANCE` in the workers, and as many again in certificates awaiting commit.
+@@ -559,9 +543,6 @@ impl<N: Network> Consensus<N> {
+                 bail!("Transaction '{}' is a fee transaction (skipping)", fmt_id(transaction_id))
+             }
+             TransactionAdmission::PoolFull => bail!("The memory pool is full"),
+-            TransactionAdmission::FailedCheck => {
+-                bail!("Transaction '{}' failed the BFT worker's check (skipping)", fmt_id(transaction_id))
+-            }
+         }
      }
  
+@@ -641,23 +622,6 @@ impl<N: Network> Consensus<N> {
+             metrics::record_mempool_transaction(kind, "in_ledger");
+             return Ok(Some(TransactionAdmission::InLedger));
+         }
+-        // For a client, report a transaction whose BFT worker check runs as queued, and one whose check failed as
+-        // failed, so that resubmitting the same bytes does not schedule another check.
+-        if via == Via::Client {
+-            match self.worker_checks.lock().get(&transmission_id) {
+-                Some(WorkerCheck::Running) => {
+-                    #[cfg(feature = "metrics")]
+-                    metrics::record_mempool_transaction(kind, "already_queued");
+-                    return Ok(Some(TransactionAdmission::AlreadyQueued));
+-                }
+-                Some(WorkerCheck::Failed) => {
+-                    #[cfg(feature = "metrics")]
+-                    metrics::record_mempool_transaction(kind, "failed_check");
+-                    return Ok(Some(TransactionAdmission::FailedCheck));
+-                }
+-                None => {}
+-            }
+-        }
+         // Check that the transaction is not in the mempool, nor, for a client, already in the BFT.
+         if self.contains_transaction(&transaction_id)
+             || (via == Via::Client
+@@ -823,26 +787,9 @@ impl<N: Network> Consensus<N> {
+                 Transaction::Execute(..) => "execution",
+                 Transaction::Fee(..) => "fee",
+             };
+-            let transaction = Data::Object(transaction);
+-            // A transaction that cannot be serialized fails the worker's check, so it needs no record.
+-            let transmission_id = transaction
+-                .to_checksum::<N>()
+-                .ok()
+-                .map(|checksum| TransmissionID::Transaction(transaction_id, checksum));
+-            if let Some(transmission_id) = transmission_id {
+-                self.worker_checks.lock().put(transmission_id, WorkerCheck::Running);
+-            }
+             trace!("Adding unconfirmed {tx_type_str} transaction '{}' to the memory pool...", fmt_id(tra
+```
+
+**File**: `node/metrics/src/names.rs` (modified, +1/-2)
+```diff
+@@ -169,8 +169,7 @@ pub mod consensus {
+     pub const VALIDATOR_PARTICIPATION_DROPPED: &str = "snarkos_consensus_validator_participation_dropped_total";
+     /// The transactions offered to the memory pool, labeled by `kind` (`execute`, `deploy` or `fee`)
+     /// and `outcome`: `accepted`, `recently_seen` (returns `Ok` without queuing), `in_ledger`,
+-    /// `already_queued`, `failed_check` (a client resubmitted bytes whose worker check failed), `rejected_pool_full`,
+-    /// `rejected_fee_checks_busy`, `rejected_fee_transaction`,
++    /// `already_queued`, `rejected_pool_full`, `rejected_fee_checks_busy`, `rejected_fee_transaction`,
+     /// `rejected_invalid_fee`, or `awaiting_state_root` (held back until the node knows the transaction's
+     /// global state root).
+     pub const MEMPOOL_TRANSACTIONS: &str = "snarkos_consensus_mempool_transactions_total";
+```
+
+**File**: `node/rest/src/routes.rs` (modified, +0/-6)
+```diff
+@@ -1825,12 +1825,6 @@ impl<N: Network, C: ConsensusStorage<N>, R: Routing<N>> Rest<N, C, R> {
+                         .with_code(codes::POOL_FULL)
+                         .with_retry_after(POOL_FULL_RETRY_AFTER));
+                     }
+-                    TransactionAdmission::FailedCheck => {
+-                        return Err(RestError::unprocessable_entity(anyhow!(
+-                            "Transaction '{tx_id}' failed this node's full check recently"
+-                        ))
+-                        .with_code(codes::INVALID_TRANSACTION));
+-                    }
+                 }
+             }
+             // A client relays the transaction, and must write it to at least one peer. The same bytes, submitted
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4849** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@7ce7575c3 (@aleo-labs-merge-bot[bot])
 - **PR #4848** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@6a3bd2cac (@aleo-labs-merge-bot[bot])
 - **PR #4847** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b1d6c7433 (@aleo-labs-merge-bot[bot])
 - **PR #4844** (2026-12-03): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
 - **PR #4842** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@ef177a792 (@aleo-labs-merge-bot[bot])
 - **PR #4841** (2026-12-03): Bump snarkVM to aleo-labs-protocol/snarkVM@b87b4cc86 (@aleo-labs-merge-bot[bot])
-- **PR #4840** (2026-12-02): Log the CUDA MSM cutoff at startup and reject an invalid value (@cbeck88)
 
 ---
 
@@ -2731,32 +2221,62 @@ snarkVM to staging commit 1bbd01d30b076af58b705429f4b755d597fd22c1.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test_db_backup.sh
+## X. consensus: drain the memory pool only after a transaction enters it, and count p
 
 **RULE**:
-When implementing operations in `.ci/test_db_backup.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/consensus/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1bba2cd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3fc7b09`: consensus: drain the memory pool only after a transaction enters it, and count pool-full drops. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_db_backup.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/consensus/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        # Rolling the whole network back discards the proposal cache along with the chain state it guards.
-        rm -f "$tmp_dir/node_data_$validator_index/current-proposal-cache"
+        // Admit the transaction and, if it entered the queue, try to process the unconfirmed transactions in the
+        // memory pool. A task of its own does this, so that a caller that is cancelled cannot leave the transaction
+        // seen but not queued, or drop the transactions taken from the queue, or their callbacks.
+            match consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await? {
+                true => consensus.process_unconfirmed_transactions().await,
+                false => Ok(()),
+            }
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]). Returns `true` if the transaction
+    /// entered the queue, and `false` if it was seen recently, was already queued, or is held back.
+    async fn admit_unconfirmed_transaction(
+        &self,
+        transaction: Transaction<N>,
+        on_verified: OnVerified,
+    ) -> Result<bool> {
+                return Ok(false);
+                {
+                    metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                    metrics::increment_counter(metrics::consensus::DROPPED_TRANSACTIONS);
+                }
+                return Ok(false);
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        // Admit the transaction, then try to process the unconfirmed transactions in the memory pool. A task of its
+        // own does this, so that a caller that is cancelled cannot leave the transaction seen but not queued, or drop
+        // the transactions taken from the queue, or their callbacks.
+            consensus.admit_unconfirmed_transaction(transaction, Box::new(on_verified)).await?;
+            consensus.process_unconfirmed_transactions().await
+    /// its global state root (see [`Self::add_unconfirmed_transaction`]).
+    async fn admit_unconfirmed_transaction(&self, transaction: Transaction<N>, on_verified: OnVerified) -> Result<()> {
+                return Ok(());
+                metrics::record_mempool_transaction(kind, "rejected_pool_full");
+                return Ok(());
+            insertion?;
+        Ok(())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1bba2cd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3fc7b09` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

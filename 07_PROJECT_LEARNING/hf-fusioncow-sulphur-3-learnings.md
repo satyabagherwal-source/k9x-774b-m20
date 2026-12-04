@@ -3,7 +3,7 @@
 > **Source Version**: `hf-fusioncow`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T04:52:36.968Z  
+> **Timestamp**: 2026-12-04T01:38:09.745Z  
 > **Learning ID**: `learn-huggingface-fusioncow-sulphur-3`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/FusionCow/Sulphur-3](https://huggingface.co/FusionCow/Sulphur-3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:52:36.821Z  
+> **Harvest Timestamp**: 2026-12-04T01:38:09.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 759937 downloads | 1461 likes
+- **Stars / Engagement**: 1189108 downloads | 1391 likes
 
 ---
 

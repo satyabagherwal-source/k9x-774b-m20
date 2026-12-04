@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T01:28:25.774Z",
-    "lastVerified": "2026-12-04T01:28:25.774Z",
+    "lastChecked": "2026-12-04T01:38:25.236Z",
+    "lastVerified": "2026-12-04T01:38:25.236Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -298,12 +298,12 @@
     "lastVerified": "2026-12-04T00:18:01.507Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T00:55:19.849Z",
-    "lastVerified": "2026-12-04T00:55:19.849Z",
+    "lastChecked": "2026-12-04T01:38:22.041Z",
+    "lastVerified": "2026-12-04T01:38:22.041Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -312,7 +312,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "5cfd075e"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -808,9 +809,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-12-03T04:34:44.040Z",
+    "lastChecked": "2026-12-04T01:38:19.371Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-12-03T04:34:44.040Z"
+    "lastVerified": "2026-12-04T01:38:19.371Z"
   },
   "max-sixty-worktrunk": {
     "name": "max-sixty/worktrunk",
@@ -2238,12 +2239,12 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T20:49:28.324Z",
-    "lastVerified": "2026-12-03T20:49:28.324Z",
+    "lastChecked": "2026-12-04T01:38:20.441Z",
+    "lastVerified": "2026-12-04T01:38:20.441Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
+    "contentHash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -2660,13 +2661,13 @@
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T05:54:39.024Z",
-    "lastVerified": "2026-12-03T05:54:39.024Z",
+    "lastChecked": "2026-12-04T01:38:18.156Z",
+    "lastVerified": "2026-12-04T01:38:18.156Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
-    "promotedRulesCount": 0,
+    "contentHash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -3582,9 +3583,9 @@
   "ritz078-transform": {
     "name": "transform",
     "officialUrl": "https://github.com/ritz078/transform",
-    "lastChecked": "2026-12-01T19:02:53.701Z",
+    "lastChecked": "2026-12-04T01:38:12.040Z",
     "revisionIdentifier": "ff755793",
-    "lastVerified": "2026-12-01T19:02:53.701Z"
+    "lastVerified": "2026-12-04T01:38:12.040Z"
   },
   "dosco-graphjin": {
     "name": "dosco/deeporg",
@@ -3956,9 +3957,9 @@
   "mufeedvh-code2prompt": {
     "name": "code2prompt",
     "officialUrl": "https://github.com/mufeedvh/code2prompt",
-    "lastChecked": "2026-12-02T22:37:05.708Z",
+    "lastChecked": "2026-12-04T01:38:06.877Z",
     "revisionIdentifier": "d762d9bb",
-    "lastVerified": "2026-12-02T22:37:05.708Z"
+    "lastVerified": "2026-12-04T01:38:06.877Z"
   },
   "hf-compvis-stable-diffusion-v1-4": {
     "name": "CompVis/stable-diffusion-v1-4",
@@ -13193,6 +13194,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-liquidai-d1-2b",
     "contentHash": "772f86ba5c22aa16e8d1c28941c2c52632d2ee33e1a26ab0a14e80c2edc0ff82",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-fusioncow-sulphur-3": {
+    "name": "SulphurAI/Sulphur-3",
+    "officialUrl": "https://huggingface.co/FusionCow/Sulphur-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T01:38:09.633Z",
+    "lastVerified": "2026-12-04T01:38:09.633Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fusioncow-sulphur-3",
+    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

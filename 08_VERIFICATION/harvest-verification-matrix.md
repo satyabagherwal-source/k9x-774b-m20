@@ -15902,3 +15902,6 @@
 | `CYCLE-20261204-OT1S` | `2026-12-04T01:18:30.160Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`243118ca...`) |
 | `CYCLE-20261204-1BO6` | `2026-12-04T01:28:14.166Z` | `LiquidAI/d1-2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-d1-2b-learnings.md` | Yes (`772f86ba...`) |
 | `CYCLE-20261204-1HY8` | `2026-12-04T01:28:22.304Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12147` | Yes (`63d6b52d...`) |
+| `CYCLE-20261204-E3TK` | `2026-12-04T01:38:10.520Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fusioncow-sulphur-3-learnings.md` | Yes (`3d39eb44...`) |
+| `CYCLE-20261204-EAUI` | `2026-12-04T01:38:19.626Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12148` | Yes (`045315f8...`) |
+| `CYCLE-20261204-ECAY` | `2026-12-04T01:38:21.514Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12122` | Yes (`1a754a97...`) |

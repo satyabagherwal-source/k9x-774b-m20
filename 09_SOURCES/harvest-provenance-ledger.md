@@ -15935,3 +15935,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `c1e6fc95` | Multi-dimensional audit evidence | 2026-12-04T01:18:30.165Z |
 | `learn-huggingface-liquidai-d1-2b` | `https://huggingface.co/LiquidAI/d1-2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-04T01:28:14.172Z |
 | `learn-github-keybase-client` | `https://github.com/keybase/client` | `a3ae8c3c` | Multi-dimensional audit evidence | 2026-12-04T01:28:22.309Z |
+| `learn-huggingface-fusioncow-sulphur-3` | `https://huggingface.co/FusionCow/Sulphur-3` | `hf-fusionc` | Multi-dimensional audit evidence | 2026-12-04T01:38:10.525Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `01dac834` | Multi-dimensional audit evidence | 2026-12-04T01:38:19.631Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `1c085398` | Multi-dimensional audit evidence | 2026-12-04T01:38:21.518Z |

@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "24b82809",
+    "sourceVersion": "1c085398",
     "license": "Apache-2.0",
-    "contentHash": "1a3f7de6f7027341210333bb6aa7574d9ccbd3b944a92b06ed1d36dfc30e3e75",
-    "lastHarvestedAt": "2026-12-03T20:49:30.066Z",
+    "contentHash": "1a754a97216b349892499ba2340469a628cb9481729c785df8807a024257b1a8",
+    "lastHarvestedAt": "2026-12-04T01:38:21.518Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "6d5517ad",
+    "sourceVersion": "01dac834",
     "license": "Apache-2.0",
-    "contentHash": "7313f7cdcc082984b653f9ec58092ad9738ce945e0a56ad0195d5d51c6fd45f5",
-    "lastHarvestedAt": "2026-12-03T05:54:39.659Z",
+    "contentHash": "045315f8305e547cdc61ff5369dc0e2ba81efba1f2b6fd8b5dd0afbeba83e600",
+    "lastHarvestedAt": "2026-12-04T01:38:19.631Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -11715,8 +11715,8 @@
     "sourceUrl": "https://huggingface.co/FusionCow/Sulphur-3",
     "sourceVersion": "hf-fusioncow-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "32053a475cccbc4516257809cc13a820099204f88cc5bb26a7805d0e0a5bd2a8",
-    "lastHarvestedAt": "2026-11-29T04:52:37.669Z",
+    "contentHash": "3d39eb441889c1421ee0c288a45fcaf7c237c7bd68d9eeab8f7f44a9000fd801",
+    "lastHarvestedAt": "2026-12-04T01:38:10.525Z",
     "learningId": "learn-huggingface-fusioncow-sulphur-3"
   },
   "hf-xiaomi-research-xiaomi-ocr-0": {
