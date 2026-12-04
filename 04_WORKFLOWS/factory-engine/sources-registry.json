@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T14:34:30.915Z",
-    "lastVerified": "2026-12-04T14:34:30.915Z",
+    "lastChecked": "2026-12-04T14:50:54.339Z",
+    "lastVerified": "2026-12-04T14:50:54.339Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -187,9 +187,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-04T06:35:36.270Z",
+    "lastChecked": "2026-12-04T14:50:49.433Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-04T06:35:36.270Z"
+    "lastVerified": "2026-12-04T14:50:49.433Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -303,8 +303,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T13:35:59.555Z",
-    "lastVerified": "2026-12-04T13:35:59.555Z",
+    "lastChecked": "2026-12-04T14:50:54.331Z",
+    "lastVerified": "2026-12-04T14:50:54.331Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -4581,9 +4581,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-03T15:00:45.347Z",
+    "lastChecked": "2026-12-04T14:50:51.810Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-03T15:00:45.347Z"
+    "lastVerified": "2026-12-04T14:50:51.810Z"
   },
   "transact-rs-sqlx": {
     "name": "transact-rs/sqlx",
@@ -6115,9 +6115,9 @@
   "cycloidio-terracognita": {
     "name": "terracognita",
     "officialUrl": "https://github.com/cycloidio/terracognita",
-    "lastChecked": "2026-12-03T16:36:49.376Z",
+    "lastChecked": "2026-12-04T14:50:46.945Z",
     "revisionIdentifier": "802bd4b5",
-    "lastVerified": "2026-12-03T16:36:49.376Z"
+    "lastVerified": "2026-12-04T14:50:46.945Z"
   },
   "olric-data-olric": {
     "name": "olric",
@@ -7036,9 +7036,9 @@
   "hasaneyldrm-exercises-dataset": {
     "name": "exercises-dataset",
     "officialUrl": "https://github.com/hasaneyldrm/exercises-dataset",
-    "lastChecked": "2026-12-02T04:23:58.696Z",
+    "lastChecked": "2026-12-04T14:50:44.448Z",
     "revisionIdentifier": "7455efae",
-    "lastVerified": "2026-12-02T04:23:58.696Z"
+    "lastVerified": "2026-12-04T14:50:44.448Z"
   },
   "fabio-rovai-open-ontologies": {
     "name": "fabio-rovai/open-ontologies",
@@ -7425,14 +7425,14 @@
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:54:16.227Z",
-    "lastVerified": "2026-12-03T07:54:16.227Z",
+    "lastChecked": "2026-12-04T14:50:44.531Z",
+    "lastVerified": "2026-12-04T14:50:44.531Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
+    "contentHash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14257,6 +14257,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "contentHash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-n4ze3m-tiny-voca": {
+    "name": "n4ze3m/tiny-voca",
+    "officialUrl": "https://huggingface.co/n4ze3m/tiny-voca",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T14:50:42.133Z",
+    "lastVerified": "2026-12-04T14:50:42.133Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "f7db458b82f3917e0d530b7f8ffd7924f6c2767b9eb54210e6002ac73ce90eea",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

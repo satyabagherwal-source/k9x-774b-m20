@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T14:34:33.440Z",
+  "last_updated": "2026-12-04T14:50:58.605Z",
   "total_records": 3322,
   "domains": {
     "A": {
@@ -18972,8 +18972,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "cac68ee67c6a8795016500878328af44a7fbd9b3094e8790a3878972d2d04743",
-      "created_at": "2026-12-04T13:58:01.222Z"
+      "content_hash": "c2da6c04ce91e4685a5a7c8f78d9959b7b3db68e7e4e73630782dd702cfcb210",
+      "created_at": "2026-12-04T14:50:58.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -24484,8 +24484,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "f6379f5caaf451dffeeaf944bf723723f100b500f56dfd43cc4427556c1ea1c3",
-      "created_at": "2026-11-23T20:30:33.655Z"
+      "content_hash": "3c823244c3b8708223e55200cc809c6f26ac312946989f2de0f04241f128ece5",
+      "created_at": "2026-12-04T14:50:46.380Z"
     },
     "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -24493,8 +24493,8 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-learnings-research-knowledge-intelligence-zvec-ai-zvec-grep-le.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0dea89eea531f2f1c9337c4328285ee4419e7eb8b18da35d08f16eac6e1166f2",
-      "created_at": "2026-11-24T23:04:43.249Z"
+      "content_hash": "878d71291ab9d4a67c6062277e939b64a40aefd3e70be3f4d06be3be6950979d",
+      "created_at": "2026-12-04T14:50:56.065Z"
     },
     "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prof18-feed-flow-core-invariants",
@@ -25493,8 +25493,8 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invari.md",
       "repository": "n4ze3m/tiny-voca",
-      "content_hash": "1745abab48cc398223064bd570322aa493db50c1217fc979118b89dd372b0397",
-      "created_at": "2026-11-29T19:20:46.945Z"
+      "content_hash": "b02c8b3889a5ff0561a81eac6e80ca4fa715fe5c5e1513cc43a60939ea9ace73",
+      "created_at": "2026-12-04T14:50:43.179Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants",
@@ -25553,8 +25553,8 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-learnings-research-knowledge-intelligence-hf-n4ze3m-tiny-voc.md",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
-      "content_hash": "d11dbc27a84f7190325465b240013d4b4a05a94b03638badb57de9d613282d97",
-      "created_at": "2026-11-29T19:21:05.050Z"
+      "content_hash": "3e0f5febcd375c46c5519a62c93aad60f95c974ee62b8de4d92f4c295e78fee6",
+      "created_at": "2026-12-04T14:50:56.994Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",

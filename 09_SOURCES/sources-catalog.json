@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "ebe0f56f",
+    "sourceVersion": "ecd6fc9d",
     "license": "Apache-2.0",
-    "contentHash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
-    "lastHarvestedAt": "2026-12-03T07:54:17.588Z",
+    "contentHash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
+    "lastHarvestedAt": "2026-12-04T14:50:45.866Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -12715,8 +12715,8 @@
     "sourceUrl": "https://huggingface.co/n4ze3m/tiny-voca",
     "sourceVersion": "hf-n4ze3m-tiny-voca",
     "license": "Open-Source",
-    "contentHash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
-    "lastHarvestedAt": "2026-11-29T19:20:46.629Z",
+    "contentHash": "f7db458b82f3917e0d530b7f8ffd7924f6c2767b9eb54210e6002ac73ce90eea",
+    "lastHarvestedAt": "2026-12-04T14:50:42.907Z",
     "learningId": "learn-huggingface-n4ze3m-tiny-voca"
   },
   "yazinsai-openoats": {

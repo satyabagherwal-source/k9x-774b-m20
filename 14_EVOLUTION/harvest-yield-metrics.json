@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T14:34:27.374Z",
-  "total_cycles_completed": 15207,
-  "total_learnings_persisted": 15207,
-  "total_rules_promoted": 13255,
+  "last_updated": "2026-12-04T14:50:45.871Z",
+  "total_cycles_completed": 15209,
+  "total_learnings_persisted": 15209,
+  "total_rules_promoted": 13256,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:32:49.840Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:42:38.470Z",
-      "repository": "prithivMLmods/Gender-Classifier-Mini",
-      "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:42:54.608Z",
       "repository": "duckdb/duckdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T14:34:27.374Z",
       "repository": "kcl-lang/kcl",
       "learningId": "learn-github-kcl-lang-kcl",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:50:42.914Z",
+      "repository": "n4ze3m/tiny-voca",
+      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:50:45.871Z",
+      "repository": "zvec-ai/zvec-grep",
+      "learningId": "learn-github-zvec-ai-zvec-grep",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

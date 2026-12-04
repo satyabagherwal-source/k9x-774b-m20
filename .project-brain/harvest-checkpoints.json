@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T14:34:27.377Z",
+  "last_updated": "2026-12-04T14:50:45.874Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
-      "verified_at": "2026-12-03T07:54:17.596Z",
+      "content_hash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
+      "verified_at": "2026-12-04T14:50:45.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:54:17.596Z"
+      "last_updated": "2026-12-04T14:50:45.874Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -19161,14 +19161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-n4ze3m-tiny-voca",
-      "content_hash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
-      "verified_at": "2026-11-29T19:20:46.640Z",
+      "content_hash": "f7db458b82f3917e0d530b7f8ffd7924f6c2767b9eb54210e6002ac73ce90eea",
+      "verified_at": "2026-12-04T14:50:42.916Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:20:46.640Z"
+      "last_updated": "2026-12-04T14:50:42.916Z"
     },
     "yazinsai/OpenOats": {
       "repository": "yazinsai/OpenOats",

@@ -3,7 +3,7 @@
 > **Source Version**: `hf-n4ze3m-ti`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T19:20:45.838Z  
+> **Timestamp**: 2026-12-04T14:50:42.255Z  
 > **Learning ID**: `learn-huggingface-n4ze3m-tiny-voca`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/n4ze3m/tiny-voca](https://huggingface.co/n4ze3m/tiny-voca))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:20:45.708Z  
+> **Harvest Timestamp**: 2026-12-04T14:50:42.133Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 20093 downloads | 454 likes
+- **Stars / Engagement**: 26128 downloads | 313 likes
 
 ---
 

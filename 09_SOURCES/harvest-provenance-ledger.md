@@ -16088,3 +16088,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-c84739d7` | `project://dathere-qsv` | `8da0f732` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md` | 2026-12-04T14:19:32.705Z |
 | `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-04T14:34:16.733Z |
 | `learn-github-kcl-lang-kcl` | `https://github.com/kcl-lang/kcl` | `58ff2a43` | Multi-dimensional audit evidence | 2026-12-04T14:34:27.368Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-04T14:50:42.907Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `ecd6fc9d` | Multi-dimensional audit evidence | 2026-12-04T14:50:45.866Z |

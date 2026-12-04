@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T14:19:33.572Z",
+  "updated_at": "2026-12-04T14:50:55.521Z",
   "stats": {
-    "total_discovered": 14190,
-    "approved_pending_harvest": 13485,
+    "total_discovered": 14196,
+    "approved_pending_harvest": 13491,
     "harvested_count": 0,
     "rejected_count": 705,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13486,
+      "COMMUNITY_AND_EXPERT": 13492,
       "OFFICIAL_DOCUMENTATION": 407,
       "STANDARDS_AND_SPECIFICATIONS": 182,
       "ENGINEERING_BLOGS": 8,
@@ -307275,6 +307275,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dathere-qsv-learnings.md",
         "fileName": "dathere-qsv-learnings.md"
+      }
+    },
+    "SRC-70587830D4FB": {
+      "id": "SRC-70587830D4FB",
+      "url": "https://zvec.org/en/docs/zvec-grep",
+      "title": "https://zvec.org/en/docs/zvec-grep",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:54.935Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-EC3453473E46": {
+      "id": "SRC-EC3453473E46",
+      "url": "https://github.com/icip-cas/READoc/tree/afa047715184ac319046ce0230a6109cd270e6fc",
+      "title": "https://github.com/icip-cas/READoc/tree/afa047715184ac319046ce0230a6109cd270e6fc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:55.046Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-CC7BDB22E0FB": {
+      "id": "SRC-CC7BDB22E0FB",
+      "url": "https://huggingface.co/datasets/lazyc/READoc/tree/782bf954e4d9a31ae2bcfe14ff59f1f4b2467592",
+      "title": "https://huggingface.co/datasets/lazyc/READoc/tree/782bf954e4d9a31ae2bcfe14ff59f1f4b2467592",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:55.151Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-2A2DAEFF8CFC": {
+      "id": "SRC-2A2DAEFF8CFC",
+      "url": "https://github.com/firecrawl/opendataloader-bench/tree/340f25d70f5b2dbc4bc1cc6b154769f74b1fc745",
+      "title": "https://github.com/firecrawl/opendataloader-bench/tree/340f25d70f5b2dbc4bc1cc6b154769f74b1fc745",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:55.259Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-376063ACB0D5": {
+      "id": "SRC-376063ACB0D5",
+      "url": "https://github.com/firecrawl/opendataloader-bench.git",
+      "title": "https://github.com/firecrawl/opendataloader-bench.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:55.419Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-23B61AB48C54": {
+      "id": "SRC-23B61AB48C54",
+      "url": "https://huggingface.co/datasets/upstage/dp-bench",
+      "title": "https://huggingface.co/datasets/upstage/dp-bench",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T14:50:55.521Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
+        "fileName": "zvec-ai-zvec-grep-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T14:34:33.698Z",
+  "last_updated": "2026-12-04T14:50:58.605Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30367,
+  "total_items": 30370,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e95c44975f90ec7c8c1e5e4912cae94b6455d86df6896d7746dcb4607cf074a",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-04T12:13:10.196Z"
+      "content_hash": "4931b549648b9b4a5131fca06786797e8b5777853f522eb416d0f250930f59ae",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T14:50:56.303Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6b7f5ab37b893f68252d1de9d8789e92458fa77e821fcb0cadb2a3e3b25c27b",
+      "content_hash": "13e711d0c73ca7812aefb036e4c049291fe9b49023bc0be5ac272177ddc602ca",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T12:13:10.492Z"
+      "persisted_at": "2026-12-04T14:50:56.494Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -229762,8 +229762,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "ebe0f56f",
-      "content_hash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
+      "source_version": "ecd6fc9d",
+      "content_hash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -229821,6 +229821,11 @@
           "number": 11944,
           "title": "deduplicate nested code entities in ranked results",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12233,
+          "title": "drive embedding load with independent clients",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229828,7 +229833,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:54:17.334Z",
+      "verified_at": "2026-12-04T14:50:45.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229882,10 +229887,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ebe0f56f",
-      "content_hash": "8aa1e4967d38ea78dca9b1ca768618f79027995689cc719df2920ab8f9921ad7",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-03T07:54:18.348Z"
+      "source_version": "ecd6fc9d",
+      "content_hash": "7e4460f62620346f67fb3e1d06493d456e0571b5550cf9aa482ad80a0122c981",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T14:50:46.624Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -229894,10 +229899,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "ebe0f56f",
-      "content_hash": "4426054c2c4f864ec6b5d04eb989d88cf6bb78292477663a61a49ef168899a7f",
+      "source_version": "ecd6fc9d",
+      "content_hash": "d649b8d393a8989b03ab27dc2fe26b4d52179f5e68b934c6a3a4681a431258e2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:54:18.534Z"
+      "persisted_at": "2026-12-04T14:50:46.821Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -243263,9 +243268,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "cac68ee67c6a8795016500878328af44a7fbd9b3094e8790a3878972d2d04743",
+      "content_hash": "c2da6c04ce91e4685a5a7c8f78d9959b7b3db68e7e4e73630782dd702cfcb210",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T13:58:01.222Z"
+      "persisted_at": "2026-12-04T14:50:58.605Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -263136,10 +263141,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-zvec-ai-zvec-grep-research-knowledge-intelligence-zvec-ai-zvec-grep-core-invaria.md",
       "title": "Research & Knowledge Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "2f18f2d9",
-      "content_hash": "f6379f5caaf451dffeeaf944bf723723f100b500f56dfd43cc4427556c1ea1c3",
+      "source_version": "ecd6fc9d",
+      "content_hash": "3c823244c3b8708223e55200cc809c6f26ac312946989f2de0f04241f128ece5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-23T20:30:33.655Z"
+      "persisted_at": "2026-12-04T14:50:46.380Z"
     },
     "candidate_directive-engine-detect-uv-run-script-shebangs": {
       "item_id": "candidate_directive-engine-detect-uv-run-script-shebangs",
@@ -263161,9 +263166,9 @@
       "title": "Research & Knowledge Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dea89eea531f2f1c9337c4328285ee4419e7eb8b18da35d08f16eac6e1166f2",
+      "content_hash": "878d71291ab9d4a67c6062277e939b64a40aefd3e70be3f4d06be3be6950979d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-24T23:04:43.249Z"
+      "persisted_at": "2026-12-04T14:50:56.065Z"
     },
     "learn-github-prof18-feed-flow": {
       "learning_id": "learn-github-prof18-feed-flow",
@@ -268835,7 +268840,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
+      "content_hash": "f7db458b82f3917e0d530b7f8ffd7924f6c2767b9eb54210e6002ac73ce90eea",
       "dossier_path": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md",
       "promoted_rules": [],
@@ -268844,7 +268849,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T19:20:46.238Z",
+      "verified_at": "2026-12-04T14:50:42.602Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268861,9 +268866,9 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "repository": "n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "580cfac7bb751613872ee3bc6b1bee5fb05743018c3d5d52d2f757774bc4f792",
+      "content_hash": "b02c8b3889a5ff0561a81eac6e80ca4fa715fe5c5e1513cc43a60939ea9ace73",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T06:35:21.088Z"
+      "persisted_at": "2026-12-04T14:50:43.179Z"
     },
     "learn-github-yazinsai-openoats": {
       "learning_id": "learn-github-yazinsai-openoats",
@@ -269012,9 +269017,9 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
       "source_version": "HEAD",
-      "content_hash": "d11dbc27a84f7190325465b240013d4b4a05a94b03638badb57de9d613282d97",
+      "content_hash": "3e0f5febcd375c46c5519a62c93aad60f95c974ee62b8de4d92f4c295e78fee6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T19:21:05.050Z"
+      "persisted_at": "2026-12-04T14:50:56.994Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -420749,6 +420754,44 @@
       "content_hash": "d674e832410c11c67709fffbc545a2fbbe2f19705b7b27407c6480c0cf4a8125",
       "domain_letter": "I",
       "persisted_at": "2026-12-04T14:34:32.020Z"
+    },
+    "rule-12233": {
+      "learning_id": "rule-12233",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12233,
+      "title": "drive embedding load with independent clients",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "ecd6fc9d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T14:50:45.588Z"
+    },
+    "candidate_directive-drive-embedding-load-with-independent-clients": {
+      "item_id": "candidate_directive-drive-embedding-load-with-independent-clients",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PDZ5-drive-embedding-load-with-independent-clients.md",
+      "title": "drive embedding load with independent clients",
+      "repository": "zvec-ai/zvec-grep",
+      "source_version": "ecd6fc9d",
+      "content_hash": "b4d68a4be9dfe98b6f279a22494f45b610509f0cf87b699682df8290fb13241e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T14:50:46.149Z"
+    },
+    "candidate_directive-bench-drive-embedding-load-with-independent-clients": {
+      "item_id": "candidate_directive-bench-drive-embedding-load-with-independent-clients",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PLGA-bench-drive-embedding-load-with-independent-clients.md",
+      "title": "bench): drive embedding load with independent clients",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2e55228c8fcd9edb6c440cf679da4498105553161616171c5dc30c5488f3aff4",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T14:50:55.838Z"
     }
   },
   "ai-builder-brain": {

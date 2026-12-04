@@ -16055,3 +16055,5 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T14:19:32.705Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C84739D7` [Domain H] | Yes (`0677d05c...`) |
 | `CYCLE-20261204-46JB` | `2026-12-04T14:34:16.727Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`04ffc37f...`) |
 | `CYCLE-20261204-4EQR` | `2026-12-04T14:34:27.363Z` | `kcl-lang/kcl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12232` | Yes (`7e31a30c...`) |
+| `CYCLE-20261204-PBH2` | `2026-12-04T14:50:42.902Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`f7db458b...`) |
+| `CYCLE-20261204-PDR8` | `2026-12-04T14:50:45.860Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12233` | Yes (`afbcfc7e...`) |

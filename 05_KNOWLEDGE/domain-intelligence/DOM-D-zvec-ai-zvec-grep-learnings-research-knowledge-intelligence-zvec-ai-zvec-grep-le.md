@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T23:04:42.929Z",
+  "timestamp": "2026-12-04T14:50:55.691Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zvec-ai-zvec-grep-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zvec-ai-zvec-grep-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T23:04:42.929Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T14:50:55.691Z`  
 > **Learning ID**: `LEARN-EVO-zvec-ai-zvec-grep-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zvec-ai-zvec-grep-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source**: github ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
-> **Source Version**: `2f18f2d9`  
+> **Source Version**: `ecd6fc9d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T20:30:32.117Z  
+> **Timestamp**: 2026-12-04T14:50:44.537Z  
 > **Learning ID**: `learn-github-zvec-ai-zvec-grep`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T20:30:32.111Z  
+> **Harvest Timestamp**: 2026-12-04T14:50:44.531Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Local-first search across your workspace, built for humans and AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4374 stars
+- **Stars / Engagement**: 4399 stars
 
 ---
 
@@ -122,6 +122,7 @@ from zg_bench.settings import (
     OPENCODE_QWEN_ENABLE_THINKING,
     OPENCODE_QWEN_REASONING_EFFORT,
     OPENCODE_QWEN_TEMPERATURE,
+    SWE_QA_QWEN_MODELS,
 )
 
 SCORE_KEYS = ("correctness", "completeness", "relevance", "clarity", "coherence")
@@ -143,12 +144,15 @@ MODEL_REQUEST_SPECS = {
         reasoning_effort=OPENCODE_GLM_REASONING_EFFORT,
         max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
     ),
-    "qwen3.8-max": ModelRequestSpec(
-        temperature=OPENCODE_QWEN_TEMPERATURE,
-        enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
-        reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
-        max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
-    ),
+    **{
+        model: ModelRequestSpec(
+            temperature=OPENCODE_QWEN_TEMPERATURE,
+            enable_thinking=OPENCODE_QWEN_ENABLE_THINKING,
+            reasoning_effort=OPENCODE_QWEN_REASONING_EFFORT,
+            max_tokens=BENCHMARK_MAX_OUTPUT_TOKENS,
+        )
+        for model in SWE_QA_QWEN_MODELS
+    },
 }
 JUDGE_MODELS = tuple(MODEL_REQUEST_SPECS)
 
@@ -217,6 +221,7 @@ from zg_bench.metrics.usage import (
 )
 from zg_bench.settings import (
     BENCHMARK_SEED,
+    DEFAULT_SWE_QA_MODEL,
 )
 
 DEFAULT_JUDGE_CONCURRENCY = 3
@@ -235,14 +240,14 @@ def judge_temperature(model: str) -> float:
     return model_request_spec(model).temperature
 
 
-def judge_generation_metadata(model: str = "glm-5.2") -> dict[str, Any]:
+def judge_generation_metadata(model: str = DEFAULT_SWE_QA_MODEL) -> dict[str, Any]:
     spec = model_request_spec(model)
     return {
         "enable_thinking": spec.enable_thinking,
         "reasoning_effort": spec.reasoning_effort,
         "max_tokens": spec.max_tokens,
         # The rubric prompt requests JSON; no API-enforced format is enabled.
-        # Parsing and retries enforce valid scores for both supported models.
+        # Parsing and retries enforce valid scores for each supported model.
         "response_format": None,
     }
 
@@ -377,7 +382,7 @@ def judge_candidate(
     reference: str,
     candidate: str,
     attempts: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, Any]:
     generation = judge_generation_metadata(model)
     prompt = _judge_prompt(question=question, reference=reference, candidate=candidate)
@@ -430,7 +435,7 @@ def judge_task_trials(
     api_base: str,
     attempts: int,
     concurrency: int,
-    model: str = "glm-5.2",
+    model: str = DEFAULT_SWE_QA_MODEL,
 ) -> dict[str, list[dict[str, Any]]]:
     work_items = [
         (profile_name, trial)
@@ -481,8 +486,7 @@ def judge_task_trials(
                         key: trial[key]
                         for key in (
                             *SESSION_USAGE_METRICS,
-                            "session_usage",
-                            "usage_coll
+                          
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/engines/opencode/__init__.py`
@@ -607,9 +611,8 @@ from ..settings import (
     OPENCODE_CUSTOM_GLM_MODEL,
     OPENCODE_CUSTOM_GLM_MODEL_ID,
     OPENCODE_CUSTOM_QWEN_BASE_URL,
-    OPENCODE_CUSTOM_QWEN_MODEL,
-    OPENCODE_CUSTOM_QWEN_MODEL_ID,
     OPENCODE_DASHSCOPE_BASE_URL,
+    SWE_QA_QWEN_MODELS,
     ZVEC_GREP_API_KEY_ENV_VARS,
     ZVEC_GREP_EMBEDDING,
     ZVEC_GREP_EMBEDDING_ENDPOINT,
@@ -622,7 +625,6 @@ CLAUDE_CODE_CREDENTIAL_ENV_VARS = (
 )
 
 _GLM_REQUEST = model_request_spec("glm-5.2")
-_QWEN_REQUEST = model_request_spec("qwen3.8-max")
 
 
 @dataclass(frozen=True)
@@ -667,6 +669,27 @@ class ResolvedOpenCodeModel:
     configuration: OpenCodeModel
     credential_name: str | None
     api_key: str | None
+
+
+def _custom_qwen_model(model_id: str, display_name: str) -> AgentModelSupport:
+    request = model_request_spec(model_id)
+    return AgentModelSupport(
+        "opencode",
+        f"custom-openai/{model_id}",
+        opencode=OpenCodeModel(
+            provider="custom-openai",
+            model_id=model_id,
+            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
+            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
+            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
+            temperature=request.temperature,
+            enable_thinking=request.enable_thinking,
+            reasoning_effort=request.reasoning_effort,
+            output_limit=request.max_tokens,
+            display_name=display_name,
+            interleaved=True,
+        ),
+    )
 
 
 AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
@@ -722,22 +745,9 @@ AGENT_MODEL_SUPPORT: tuple[AgentModelSupport, ...] = (
             enable_thinking=False,
         ),
     ),
-    AgentModelSupport(
-        "opencode",
-        OPENCODE_CUSTOM_QWEN_MODEL,
-        opencode=OpenCodeModel(
-            provider="custom-openai",
-            model_id=OPENCODE_CUSTOM_QWEN_MODEL_ID,
-            base_url=OPENCODE_CUSTOM_QWEN_BASE_URL,
-            credential_env_vars=("GLM_API_KEY", "OPENAI_API_KEY"),
-            base_url_env_vars=("GLM_BASE_URL", "OPENAI_BASE_URL"),
-            temperature=_QWEN_REQUEST.temperature,
-            enable_thinking=_QWEN_REQUEST.enable_thinking,
-            reasoning_effort=_QWEN_REQUEST.reasoning_effort,
-            output_limit=_QWEN_REQUEST.max_tokens,
-            display_name="Qwen 3.8 Max",
-            interleaved=True,
-        ),
+    *(
+        _custom_qwen_model(model_id, display_name)
+        for model_id, display_name in SWE_QA_QWEN_MODELS.items()
     ),
 )
 
@@ -861,9 +871,7 @@ def execution_environment(*, agent: str, model: str) -> dict[str, str]:
         environment["OPENAI_BASE_URL"] = provider.base_url
         if provider.provider == "custom-openai":
             # Harbor only needs the normalized variable, not its source alias.
-            environment.pop("GLM_API_KEY", None)
-    return environment
-
+            environment.pop("G
 ```
 
 ### Core Architecture Module: `benchmarks/swe-qa-bench/zg_bench/reports/render.py`
@@ -1146,672 +1154,1308 @@ def render_report(report: dict[str, Any]) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f18f2d9` (2026-11-23)
-**Commit Message**: fix(rust): resolve python calls through annotated parameters and self members (#435)
+### Incident Patch 1: `ecd6fc9d` (2026-12-04)
+**Commit Message**: feat(bench): drive embedding load with independent clients (#492)
 
-* fix(rust): bind python annotated parameters and self members
-
-A Python parameter states its type on the annotation rather than on an
-assignment, and a class states its attributes by assigning them on `self`
-from inside a method. Neither reached the graph, so a call through the
-parameter's declared contract (`index.create_variables()`) stayed pending,
-and a member one method writes was unknown to the methods beside it.
-
-- Read a typed parameter's annotation as the type the name holds for the
-  whole body: through the `type` wrapper, string annotations, `A | None`,
-  `Optional[…]`/`Union[…]`/`Annotated[…]` and their module-qualified
-  spellings. A container annotation stays unbound, since the members a
-  call reads there are the container's own.
-- Record `self.<member> = <value>` on the class entity, so every method
-  and every subclass reads the same member. The value is read where it is
-  written: `self.x = param` takes the parameter's annotation and
-  `self.x = state.x` a `member_of:(<type>,<member>)` step. A nested class
-  states `self` for its own members, not for the class around it.
-
-* fix(
-
-**File**: `rust/crates/zg-engine/src/extraction/graph.rs` (modified, +43/-0)
+**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs` (modified, +1/-0)
 ```diff
-@@ -53,6 +53,27 @@ use crate::domain::{GraphEdgeKind, PreprocessorDirective};
- /// allocated by [`WalkContext::next_entity_index`].
- pub(crate) const FILE_SCOPE_INDEX: usize = usize::MAX;
- 
-+/// The bound type extraction records for a Python name a body rebinds to a
-+/// value the index cannot place (`client = clients[0]`, `self.client = client`).
-+///
-+/// The write shadows what an earlier declaration stated — a parameter's
-+/// annotation, a member's previous assignment — so the name holds no type from
-+/// that line on. The resolver reads the sentinel as "stated, but undecided":
-+/// the answer is not the type the name no longer holds, and a base class's
-+/// member is not the answer either.
-+pub(crate) const PYTHON_UNBOUND_TYPE: &str = "[[python_unbound]]";
-+
-+/// The bound type extraction records for a Python member a class writes as
-+/// `None` (`self.client = None`).
-+///
-+/// The write is a declaration of the member — the class chooses what the name
-+/// holds, so a base class's member of the same name is not the answer — but it
-+/// states no type. It differs from [`PYTHON_UNBOUND_TYPE`], which leaves the
-+/// member undecided even beside a write that does state a type: an optional
-+/// member (`__init__` writes `None`, another method stores the real value) is
-+/// still typed by the write that states one.
-+pub(crate) const PYTHON_NONE_TYPE: &str = "[[python_none]]";
-+
- /// An edge whose both endpoints are known at walk time. Only `contains`
- /// qualifies: the target entity is created during the same walk, so its index
- /// is available from the scope stack. Positions use one-based lines and
-@@ -527,6 +548,28 @@ impl WalkContext {
-         });
-     }
- 
-+    /// The type `owner_index` has stated for `name` at one point of its body:
-+    /// the last declaration written before the position, which is what a copy
-+    /// (`client = other`) takes with it.
-+    pub(crate) fn declared_type_at(
-+        &self,
-+        owner_index: usize,
-+        name: &str,
-+        line: usize,
-+        column: usize,
-+    ) -> Option<&str> {
-+        self.name_edges
-+            .iter()
-+            .rev()
-+            .find(|edge| {
-+                edge.ref_kind == GraphEdgeKind::Declares
-+                    && edge.owner_index == owner_index
-+                    && edge.ref_name == name
-+                    && (edge.line, edge.column) < (line, column)
-+            })
-+            .and_then(|edge| edge.bound_type.as_deref())
-+    }
-+
-     pub(crate) fn add_scoped_binding(
-         &mut self,
-         owner: usize,
+@@ -57,6 +57,7 @@ fn phase(name: &str, origin: Instant) {
+ #[derive(Clone, serde::Serialize)]
+ struct Row {
+     id: usize,
++    client: usize,
+     scheduled_ns: u64,
+     issued_ns: u64,
+     finished_ns: u64,
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/graph/collector.rs` (modified, +885/-1)
+**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench/fixed_shape.rs` (modified, +36/-43)
 ```diff
-@@ -5,6 +5,8 @@
- //! owning entity without a second full parse. Mirrors the TypeScript
- //! `src/engine/extraction/graph/edge-collector.ts` implementation.
+@@ -1,4 +1,4 @@
+-//! Fixed nominal input size and batch shape, using production CLI concurrency.
++//! Fixed nominal input size and batch shape, with independent callers sharing one resident model.
+ use std::sync::Mutex;
  
-+use std::collections::HashMap;
-+
- use tree_sitter::Node;
+ use futures_util::future::join_all;
+@@ -66,18 +66,22 @@ fn embedding_options() -> EmbeddingOptions {
+     }
+ }
  
- use crate::domain::{FileFormat, GraphEdgeKind};
-@@ -14,7 +16,7 @@ use super::vocabulary::{
-     CALLEE_FIELDS, COMMON_CALL_TYPES, HeritageVocabulary, heritage_vocabulary_for,
-     import_vocabulary_for,
+-async fn warmup(model: &ModelRuntimeLease, data: &Data, workers: usize) -> Value {
++async fn warmup(clients: &[Arc<ModelRuntimeLease>], data: &Data) -> Value {
+     let shapes = cycle_batches(data.inputs.len(), data.batch);
+     let waves = shapes.max(3);
+     for wave in 0..waves {
+         let input = batch(data, wave % shapes);
+-        let results =
+-            join_all((0..workers).map(|_| model.embed(&input, embedding_options(), None))).await;
++        let results = join_all(
++            clients
++                .iter()
++                .map(|model| model.embed(&input, embedding_options(), None)),
++        )
++        .await;
+         for result in results {
+             result.expect("embedding warmup");
+         }
+     }
+-    json!({"worker_waves":waves,"workers":workers,"batch_shapes":shapes})
++    json!({"worker_waves":waves,"workers":clients.len(),"batch_shapes":shapes})
+ }
+ 
+ #[derive(Default)]
+@@ -120,7 +124,13 @@ impl Schedule {
+     }
+ }
+ 
+-async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: usize) -> Row {
++async fn request(
++    model: &ModelRuntimeLease,
++    data: &Data,
++    origin: Instant,
++    id: usize,
++    client: usize,
++) -> Row {
+     let selected = indices(id, data);
+     let texts: Vec<_> = selected.iter().map(|&i| data.inputs[i].clone()).collect();
+     let options = embedding_options();
+@@ -134,6 +144,7 @@ async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: us
+     let vectors = output.map_or(0, |result| result.vectors.len());
+     Row {
+         id,
++        client,
+         scheduled_ns: nanos(started.duration_since(origin)),
+         issued_ns: nanos(started.duration_since(origin)),
+         finished_ns: nanos(finished.duration_since(origin)),
+@@ -144,9 +155,8 @@ async fn request(model: &ModelRuntimeLease, data: &Data, origin: Instant, id: us
+ }
+ 
+ async fn measure(
+-    model: &Arc<ModelRuntimeLease>,
++    clients: &[Arc<ModelRuntimeLease>],
+     data: &Arc<Data>,
+-    workers: usize,
+     origin: Instant,
+ ) -> (Vec<Row>, Value) {
+     let duration = seconds(number("ZG_MODEL_BENCH_SECONDS", 15));
+@@ -162,8 +172,7 @@ async fn measure(
+         ..Schedule::default()
+     }));
+     let started = Instant::now();
+-    let tasks = (0..workers).map(|_| {
+-        let model = Arc::clone(model);
++    let tasks = clients.iter().cloned().enumerate().map(|(client, model)| {
+         let data = Arc::clone(data);
+         let schedule = Arc::clone(&schedule);
+         tokio::spawn(async move {
+@@ -175,7 +184,7 @@ async fn measure(
+                     maximum,
+                 );
+                 let Some(id) = id else { break };
+-                let row = request(&model, &data, origin, id).await;
++                let row = request(&model, &data, origin, id, client).await;
+                 schedule
+                     .lock()
+                     .expect("shape schedule")
+@@ -226,32 +235,20 @@ async fn local_model_shape() {
+     let requested_batch = number("ZG_MODEL_BENCH_BATCH_SIZE", 1);
+     let mut provenance = support::verify_artifacts(config.entry, &config.cache).await;
+     let manager = ModelRuntimeManager::new();
+-    let server_concurrency =
+-        if std::env::var("ZG_MODEL_BENCH_RUNTIME_MODE").as_deref() == Ok("server") {
+-            manager.enable_server_mode().expect("server model pools");
+-            Some(
+-                std::env::var("ZVEC_GREP_EMBEDDING_CONCURRENCY")
+-                    .expect("server capacity")
+-                    .parse::<usize>()
+-                    .expect("positive server capacity"),
+-            )
+-        } else {
+-            None
+-        };
+-    let runtime_mode = if server_concurrency.is_some() {
+-        "server"
+-    } else {
+-        "direct"
+-    };
++    manager.enable_server_mode().expect("resident model pools");
++    let count = number("ZG_MODEL_BENCH_CLIENTS", 1);
+     let hardware_threads = std::thread::available_parallelism().map_or(1, usize::from);
+     let ort_thread_budget = crate::models::runtime::ort_config::thread_budget();
+     let origin = Instant::now();
+     phase("before_load", origin);
+     tokio::time::sleep(Duration::from_millis(150)).await;
+     phase("load", origin);
+     let load_started = Instant::now();
+-    let model = config.acquire(&manager);
+-    let workers = config.workers(&model);
++    let clients = config.clients(&manager, count);
++    let model = &clients[0];
++    let snapshot = manager.snapshot();
++    assert_eq!(snapshot.active_leases, count);
++    assert_eq!(snapshot.cached_runtimes, 1);
+     let acquire_ns = nanos(load_started.elapsed());
+     let prepare_started = Instant::now();
+     model
+@@ -271,41 +26
+```
+
+**File**: `rust/crates/zg-engine/src/models/tests/model_micro_bench/support.rs` (modified, +25/-82)
+```diff
+@@ -6,7 +6,6 @@ use crate::{
+         catalog::{
+             EmbeddingCatalogEntry, get_embedding_model_catalog_entry, list_embedding_models,
+         },
+-        runtime::resolve_index_concurrency,
+         spi::{EmbeddingPrepareOptions, ModelExecutionStats},
+     },
  };
--use super::{Constructs, FILE_SCOPE_INDEX, WalkContext};
-+use super::{Constructs, FILE_SCOPE_INDEX, PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE, WalkContext};
+@@ -24,8 +23,6 @@ pub(super) struct Config {
+     pub reference: String,
+     pub cache: PathBuf,
+     pub device: Device,
+-    pub requested: Option<usize>,
+-    pub index_limit: Option<usize>,
+     pub entry: EmbeddingCatalogEntry,
+ }
  
- const MAX_CALLEE_TEXT_CHARS: usize = 180;
- 
-@@ -578,6 +580,27 @@ pub(crate) fn scan_binding_declarations(
+@@ -37,12 +34,6 @@ impl Config {
+             !matches!(entry, EmbeddingCatalogEntry::Qwen(_)),
+             "remote models are not authorized"
          );
-     }
-     visit_for_bindings(entity_node, owner_index, source, format, context, boundary);
-+    // A decorated class reaches this scan as its wrapper, whose body is the
-+    // class's: a decorator that returns the class unchanged must not hide the
-+    // instance members its methods state.
-+    if format == FileFormat::Python
-+        && let Some(class) =
-+            python_inner_definition(entity_node).filter(|inner| inner.kind() == "class_definition")
-+    {
-+        collect_python_self_members(class, owner_index, source, context);
-+    }
-+}
-+
-+/// The definition a Python declaration states. A decorator wraps the class or
-+/// function it decorates, and the wrapper's own body is that definition's.
-+fn python_inner_definition(node: Node<'_>) -> Option<Node<'_>> {
-+    match node.kind() {
-+        "class_definition" | "function_definition" => Some(node),
-+        "decorated_definition" => named_children(node)
-+            .into_iter()
-+            .find(|child| matches!(child.kind(), "class_definition" | "function_definition")),
-+        _ => None,
-+    }
- }
- 
- fn visit_for_bindings(
-@@ -662,6 +685,45 @@ fn visit_for_bindings(
+-        let requested = match env::var("ZG_MODEL_BENCH_CONCURRENCY").as_deref() {
+-            Ok("default") | Err(_) => None,
+-            Ok(value) => Some(value.parse().expect("CLI positive concurrency")),
+-        };
+-        let index_limit =
+-            resolve_index_concurrency(&reference, requested).expect("CLI concurrency resolution");
+         let device = match env::var("ZG_MODEL_BENCH_DEVICE").as_deref() {
+             Ok("cpu") => Device::Cpu,
+             Ok("metal") => Device::Metal,
+@@ -55,8 +46,6 @@ impl Config {
+         Self {
+             reference,
+             entry,
+-            requested,
+-            index_limit,
+             device,
+             cache: PathBuf::from(env::var_os("ZG_MODEL_BENCH_CACHE").expect("explicit cache")),
          }
-         return;
+@@ -72,32 +61,18 @@ impl Config {
+                         device: Some(self.device),
+                         ..Default::default()
+                     },
+-                    self.index_limit,
++                    None,
+                 ))
+                 .expect("runtime acquisition"),
+         )
      }
-+    if format == FileFormat::Python
-+        && node.kind() == "assignment"
-+        && let Some(left) = node
-+            .child_by_field_name("left")
-+            .filter(|left| left.kind() == "identifier")
-+    {
-+        let name = node_text(left, source);
-+        // `client: Left = …` states the type beside the name, whatever value
-+        // the body stores in it.
-+        if let Some(bound) = node
-+            .child_by_field_name("type")
-+            .and_then(|ty| python_annotation_name(ty, source))
-+        {
-+            context.add_declare_binding(owner_index, name, &bound, line, column, None);
-+            return;
-+        }
-+        // `client = clients[0]` states that the name no longer holds what the
-+        // parameter declared. The index cannot place the value, so the name
-+        // holds no type from this line on rather than keeping the annotation
-+        // the parameter stated for the whole body.
-+        //
-+        // `client = other` is a copy of a name the body already types, and the
-+        // copy holds that type: a receiver reads `other`'s type from this line
-+        // on. A copy of a name the body states no type for leaves the name as
-+        // undecided as any other value the index cannot place — the annotation
-+        // described what the name held before the assignment, not after it.
-+        let copied = node
-+            .child_by_field_name("right")
-+            .filter(|right| right.kind() == "identifier")
-+            .and_then(|right| {
-+                context
-+                    .declared_type_at(owner_index, node_text(right, source), line, column)
-+                    .map(str::to_owned)
-+            })
-+            .filter(|bound| !matches!(bound.as_str(), PYTHON_UNBOUND_TYPE | PYTHON_NONE_TYPE));
-+        let bound = copied.as_deref().unwrap_or(PYTHON_UNBOUND_TYPE);
-+        context.add_declare_binding(owner_index, name, bound, line, column, None);
-+        return;
-+    }
-     for child in named_children(node) {
-         if boundary.is_some_and(|owns| owns(child)) {
-             continue;
-@@ -670,6 +732,361 @@ fn visit_for_bindings(
+ 
+-    pub fn workers(&self, model: &ModelRuntimeLease) -> usize {
+-        if let Ok(value) = env::var("ZG_MODEL_BENCH_CLIENTS") {
+-            let clients = value
+-                .parse::<usize>()
+-                .expect("positive benchmark client count");
+-            assert!(clients > 0, "positive benchmark client count");
+-            return clients;
+-        }
+-        // Same successful-work admission as indexing's resolve_index_batch_policy.
+-        model
+-            .index_batch_concurrency(self.index_limit)
+-            .unwrap_or(model.concurrency_defaults().initial)
+-    }
+-
+-    pub fn client_mode() -> &'static str {
+-        if env::var_os("ZG_MODEL_BENCH_CLIENTS").is_some() {
+-            "fixed"
+-        } else {
+-            "production"
+-        }
++    pub fn clients(
++        &self,
++        manager: &ModelRuntimeManager,
++        count: usize,
++    ) -> Vec<Arc<ModelRuntimeLease>> {
++        (0..count).map(|_| self.acquire(manager)).collect()
      }
  }
  
-+/// Records what a Python class's `self.<member> = <value>` assignments state
-+/// about the member.
-+///
-+/// A Python class body states its attributes by assigning them on `self` from
-+/// inside a method, so the member a call reads through `self` — the
-+/// `self.fontset.render_glyph(…)` of a sibling method — is only known by
-+/// walking the methods. The binding belongs to the class: every method of the
-+/// class and of a subclass that inherits it reads the same member. The value
-+/// is read where it is written, so `self.fontset = fontset` takes the
-+/// parameter's annotation and `self.fontset = state.fontset` steps through the
-+/// member the parameter's own type states.
-+fn collect_python_self_members(
-+    class_node: Node<'_>,
-+    owner_index: usize,
-+    source: &[u8],
-+    context: &mut WalkContext,
-+) {
-+    let class_name = class_node
-+        .child_by_field_name("name")
-+        .map(|name| node_text(name, source).to_owned());
-+    // The met
-```
-
-**File**: `rust/crates/zg-engine/src/extraction/graph/partition.rs` (modified, +30/-14)
-```diff
-@@ -17,7 +17,7 @@ use std::collections::{HashMap, HashSet};
- 
- use crate::domain::{EdgeProvenance, GraphEdgeKind, PreprocessorDirective};
- 
--use super::{Constructs, NameEdge, WalkContext, WalkEdge};
-+use super::{Constructs, NameEdge, PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE, WalkContext, WalkEdge};
- 
- /// A name reference resolved against this file's own symbol table.
- #[derive(Clone, Debug, Eq, PartialEq)]
-@@ -142,6 +142,12 @@ fn states_a_placeable_value(bound: &str) -> bool {
-     !(bound == "?" || bound.starts_with("typeof "))
+@@ -282,56 +257,24 @@ async fn verifies_gguf_in_modelscope_cache() {
  }
  
-+/// Whether a binding is the sentinel a Python body writes when it rebinds a
-+/// name to a value it cannot place or states only the name's absence.
-+fn is_python_rebound(bound: &str) -> bool {
-+    matches!(bound, PYTHON_UNBOUND_TYPE | PYTHON_NONE_TYPE)
-+}
-+
- /// The entity the file declares exactly once under `name`; two same-named
- /// declarations are not evidence for either.
- fn unique_symbol(symbols: &HashMap<String, Vec<usize>>, name: &str) -> Option<usize> {
-@@ -346,20 +352,30 @@ fn in_file_target(edge: &NameEdge, shadowed: bool, tables: InFileTables<'_>) ->
-         // naming `run` does not see `A::run` just because the file declares it
-         // once. Without better evidence the reference stays pending for the
-         // cross-file resolver, which also weighs imports.
--        GraphEdgeKind::Calls => match alias_at(aliases, edge) {
--            // The binding states no value this file can place, so the spelled
--            // name is not the answer: the resolver reads the declared binding
--            // at the call's position and can still tell a parameter, a nested
--            // definition or a later reassignment apart from the file's name.
--            Some(bound) if !states_a_placeable_value(bound) => None,
--            Some(bound) => unique_symbol(symbols, bound),
--            None => {
--                let value_alias = value_aliases
-+        GraphEdgeKind::Calls => {
-+            let value_alias = || {
-+                value_aliases
-                     .get(&(edge.owner_index, edge.ref_name.clone()))
-                     .or_else(|| {
-                         value_aliases.get(&(super::FILE_SCOPE_INDEX, edge.ref_name.clone()))
--                    });
--                match value_alias {
-+                    })
-+            };
-+            match alias_at(aliases, edge) {
-+                // A Python body that rebinds a name states it holds no type
-+                // the index can place (`client = clients[0]`), but a copy of
-+                // another name is evidence of its own: `alias = target` still
-+                // reaches `target` through the alias table.
-+                Some(bound) if is_python_rebound(bound) => {
-+                    value_alias().and_then(|bound| unique_symbol(symbols, bound))
-+                }
-+                // The binding states no value this file can place, so the
-+                // spelled name is not the answer: the resolver reads the
-+                // declared binding at the call's position and can still tell a
-+                // parameter, a nested definition or a later reassignment apart
-+                // from the file's name.
-+                Some(bound) if !states_a_placeable_value(bound) => None,
-+                Some(bound) => unique_symbol(symbols, bound),
-+                None => match value_alias() {
-                     // A pair the walk recorded without a position of its own
-                     // (`x = y` where the declaration states no type) is the
-                     // only evidence there is.
-@@ -373,9 +389,9 @@ fn in_file_target(edge: &NameEdge, shadowed: bool, tables: InFileTables<'_>) ->
-                                 .then(|| unique_symbol(file_symbols, &edge.ref_name))
-                                 .flatten()
-                         }),
--                }
-+                },
-             }
--        },
-+        }
-         GraphEdgeKind::Extends | GraphEdgeKind::Implements => {
-             unique_symbol(symbols, &edge.ref_name)
-         }
+ #[test]
+-fn production_batch_workers_follow_backend_admission() {
+-    for (reference, requested, expected) in [
+-        ("local/embeddinggemma-300m", None, 1),
+-        ("local/embeddinggemma-300m", Some(4), 1),
+-        ("local/qwen3-embedding-0.6b", Some(8), 1),
+-        ("local/potion-code-16m-v2", Some(24), 24),
+-        ("local/potion-code-16m-v2", None, 2),
+-    ] {
+-        let config = Config {
+-            reference: reference.into(),
+-            cache: PathBuf::from("/unused"),
+-            device: Device::Cpu,
+-            requested,
+-            index_limit: requested,
+-            entry: get_embedding_model_catalog_entry(reference).expect("model"),
+-        };
+-        let manager = ModelRuntimeManager::new();
+-        let model = config.acquire(&manager);
+-        assert_eq!(config.workers(&model), expected);
+-        drop(model);
+-        manager.close();
+-    }
+-}
+-
+-#[test]
+-fn transformer_workers_use_effective_runtime_admission() {
+-    for requested in [None, Some(1), Some(2), Some(usize::MAX)] {
+-        let reference = "local/all-minilm-l6-v2";
+-        let cache = tempfile::tempdir().expect("isolated cache");
+-        let config = Config {
+-            reference: reference.into(),
+-            cache: cache.path().into(),
+-            device: Device::Cpu,
+-            requested,
+-            index_limit: resolve_index_concurrency(reference, requested).expect("budget"),
+-            entry: get_embedding_model_catalog_entry(reference).expect("model"),
+-        };
+-        let manager = ModelRuntimeManager::new();
+-        let model = config.acquire(&manager);
+-        assert_eq!(config.workers(&model), model.admission_concurrency());
+-        assert!(model.execution_concurrency() >= 1);
+-        assert!(
+-            model.execution_concurrency()
+-                <= std::thread::available_parallelism()
+-                    .expect("available hardware threads")
+-                    .get()
+-        );
+-        drop(model);
+-        manager.close();
+-    }
++fn independent_clients_share_one_resident_model() {
++    let reference = "local/embeddinggemma-300m";
++    let cache = tempfile::tempdir().expect("isolated model cach
 ```
 
-**File**: `rust/crates/zg-engine/src/extraction/mod.rs` (modified, +1/-1)
+**File**: `rust/micro-bench/model/README.md` (modified, +47/-116)
 ```diff
-@@ -26,7 +26,7 @@ pub(crate) use spi::{ExtractedEntity, ExtractedEntityFragment, ExtractionOutput}
- #[cfg(test)]
- pub(crate) use graph::Constructs;
- #[allow(unused_imports)]
--pub(crate) use graph::{FILE_SCOPE_INDEX, PartitionedGraph};
-+pub(crate) use graph::{FILE_SCOPE_INDEX, PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE, PartitionedGraph};
- #[cfg(test)]
- pub(crate) use graph::{PendingNameRef, ResolvedNameEdge};
+@@ -1,7 +1,6 @@
+-# Model module micro-benchmark contract v5
++# Model module micro-benchmark contract v6
  
+-One case is **model × input length L in words × batch size B × CLI
+-embedding concurrency C × requested device**. One timed workload, `embedding`,
++One case is **model × input length L in words × batch size B × independent callers K × requested device**. One timed workload, `embedding`,
+ measures batch-call latency, throughput and external resource usage.
+ 
+ The measurement boundary is the existing private model module. It includes
+@@ -20,17 +19,16 @@ Defaults:
+ - All local catalog models; no remote or paid models.
+ - Input lengths L (whitespace-separated words): `32 256 1024`.
+ - Batch sizes B: `1 4 16`.
+-- CLI embedding concurrency C: `default 1 2 4 8`.
++- Independent callers K: `1 2 4 8`.
+ - Requested devices: `cpu metal`; CUDA is selectable with a CUDA build.
+ - One process round per executable case; use `--rounds` to request repeats.
+ 
+-Resolve each configured L to `min(L, model.max_input_tokens)` and B to
+-`min(B, model.max_batch_size)`, then deduplicate those values per model. This is
+-configuration resolution against catalog limits, not validation of tokenized
+-inputs. Store requested tiers and resolved cases in the manifest. Case paths are:
++Generate exactly L words per input. The model's tokenizer and truncation policy
++apply when the engine embeds the request. Record unsupported batch sizes
++above the catalog limit in the report. Case paths are:
+ 
+ ```text
+-MODEL/DEVICE/lL/bBATCH/cCONCURRENCY/r01/result.json
++MODEL/DEVICE/lL/bBATCH/kCLIENTS/r01/result.json
+ ```
+ 
+ Generate a deterministic pool of eight input variants, each containing L
+@@ -47,70 +45,35 @@ The raw field names `input_tokens` and
+ `nominal_tokens_per_second` are retained for compatibility. Identical L values
+ do not establish identical native token counts across models.
+ 
+-Timed workers draw batches from a deterministic shared queue. Keep B and C fixed
++Timed workers draw batches from a deterministic shared queue. Keep B and K fixed
+ within a case. A successful batch means that the embedding API returned `Ok`;
+ record the number of returned vectors without asserting its size or contents.
+ 
+ ## Concurrency and device configuration
+ 
+-Use production `resolve_index_concurrency` and
+-`model.index_batch_concurrency(index_limit)`, falling back to the model's initial
+-concurrency only when no explicit admission policy is provided. Clear inherited
+-indexing concurrency overrides so `default` uses the backend default:
+-
+-- llama.cpp uses C concurrent contexts on CPU, Metal and CUDA. Calls from one
+-  operation share its C allowance; Server requests are capped by the fixed startup
+-  context capacity. Each operation admits one batch at a time, independent of C;
+-  production indexing therefore uses one caller. CPU threads per context are
+-  configured independently.
+-- Transformers/ONNX uses C sessions in direct mode. Resident mode fixes pool
+-  capacity at server startup and caps request C to that capacity. All Sessions
+-  share the process-global intra-op pool configured by T. The runtime selects Q.
+-- model2vec uses its production default (currently two) or the explicit budget.
+-
+-Record requested C, resolved index budget, effective execution budget and actual
+-admission worker count. The benchmark starts exactly the production admission Q.
+-`default` remains a distinct case from an explicit value even if they resolve to
+-the same budget. Do not add extra batch workers on top of a native context budget.
+-
+-The first column records requested device and, when runtime diagnostics are
+-available, actual provider, effective C, Q, native session count, CPU threads and
+-mean native batch rows. An observed `METAL → cpu` is explicitly labeled CPU
+-fallback. The provider is the backend's observation, not inferred from CPU/GPU
+-activity; it does not assert that every graph node ran on an accelerator. Older
+-records without diagnostics retain their requested-device label without inventing
+-an actual provider. External GPU utilization is device-wide, including activity
+-from other applications even for a CPU-fallback case.
+-
+-The matrix uses production batching: every request keeps its input batch, with
+-no cross-request merging or batching delay. MiniLM's catalog limit remains four
+-texts per request. Native row diagnostics verify the observed batch shape.
+-The `fixed_batch: true` result/profile field records this behavior; it is not a
+-runtime control. Historical records with dynamic batching retain their original
+-metadata and must use separate output directories.
+-
+-`--server-concurrency C` selects resident runtime behavior and fixes the pool
+-capacity with `ZVEC_GREP_EMBEDDING_CONCURRENCY` for ORT and
+-`ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM` for llama.cpp. Omit it for direct mode, where
+-each measured C controls session/context count. `--ort-thread-budget T`
+-sets `ZVEC_GREP_ORT_THREAD_BUDGET`; omission uses the production automatic default.
+-A
 ```
 
-**File**: `rust/crates/zg-engine/src/pipelines/indexing/graph_resolver.rs` (modified, +355/-35)
+**File**: `rust/micro-bench/model/execution.py` (modified, +25/-5)
 ```diff
-@@ -36,6 +36,7 @@ use crate::domain::{
-     EdgeProvenance, FileFormat, GraphEdgeKind, SymbolType, formats_for_path,
-     reference_compatible_with,
- };
-+use crate::extraction::{PYTHON_NONE_TYPE, PYTHON_UNBOUND_TYPE};
- use crate::storage::graph::{
-     DeclaredBinding, ImportReference, NameIndexEntry, Resolution, StoredPendingRef,
- };
-@@ -2854,21 +2855,41 @@ fn receiver_path_type(
-         };
-         return Ok(step_type(marker, &inner_type));
-     }
--    if let Some(bound) = declared_receiver_type(store, snapshot, stored, receiver, caches)? {
--        // A loop or a placeholder declaration binds what the range or path it
--        // was taken from holds, which is only known once that is read.
--        if let Some((marker, inner)) = step_marker(&bound) {
--            let Some(inner_type) =
--                receiver_path_type(store, snapshot, stored, inner, caches, depth + 1)?
--            else {
--                return Ok(None);
--            };
--            return Ok(step_type(marker, &inner_type));
-+    match declared_receiver_type(store, snapshot, stored, receiver, caches)? {
-+        // The body rebound the name to a value it cannot type. The name holds
-+        // no type, and the scopes below must not claim it back: `self =
-+        // objects[0]` no longer names this class's instance.
-+        ReceiverBinding::Undecided => return Ok(None),
-+        ReceiverBinding::Known(bound) => {
-+            // A member read the extraction could not type states the type stating
-+            // it: `member_of:(ParserState,fontset)` is what `ParserState` says
-+            // `fontset` holds.
-+            if member_step(&bound).is_some() {
-+                return resolve_member_steps(store, snapshot, stored, bound, caches, depth);
-+            }
-+            // A loop or a placeholder declaration binds what the range or path it
-+            // was taken from holds, which is only known once that is read.
-+            if let Some((marker, inner)) = step_marker(&bound) {
-+                let Some(inner_type) =
-+                    receiver_path_type(store, snapshot, stored, inner, caches, depth + 1)?
-+                else {
-+                    return Ok(None);
-+                };
-+                return Ok(step_type(marker, &inner_type));
-+            }
-+            // The spelling keeps the declarator's decorations: a pointer answers a
-+            // subscript with what it points at, and the step that reads the value
-+            // decides what the name itself denotes.
-+            return Ok(Some(bound));
-         }
--        // The spelling keeps the declarator's decorations: a pointer answers a
--        // subscript with what it points at, and the step that reads the value
--        // decides what the name itself denotes.
--        return Ok(Some(bound));
-+        ReceiverBinding::Absent => {}
-+    }
-+    // `self` and `cls` hold the enclosing class: a member read through them is
-+    // a member that class or one of its bases states.
-+    if is_self_receiver(&stored.language, receiver) {
-+        return Ok(snapshot
-+            .entity_record(&stored.reference.owner_id)
-+            .and_then(|owner| enclosing_class_scope(snapshot, &owner.qualified_name)));
-     }
-     let Some((base, member)) = receiver.rsplit_once('.') else {
-         return Ok(None);
-@@ -2877,7 +2898,100 @@ fn receiver_path_type(
-     else {
-         return Ok(None);
-     };
--    member_of_type(store, snapshot, stored, &base_type, member, caches, depth)
-+    let Some(bound) = member_of_type(store, snapshot, stored, &base_type, member, caches, depth)?
-+    else {
-+        return Ok(None);
-+    };
-+    resolve_member_steps(store, snapshot, stored, bound, caches, depth)
-+}
+@@ -6,6 +6,16 @@
+ PEAKS = ("max_native_batch_rows", "max_padded_tokens", "native_inflight_peak")
+ 
+ 
++def validate_clients(benchmark, clients):
++    if benchmark is None:
++        return []
++    if (benchmark.get("schema_version") != 6 or benchmark.get("runtime_mode") != "server"
++            or benchmark.get("clients") != clients or benchmark.get("active_leases") != clients
++            or benchmark.get("cached_runtimes") != 1):
++        return ["expected K independent operation leases sharing one resident model"]
++    return []
 +
-+/// The type a member read denotes, one step at a time.
-+///
-+/// The extraction states a member read it cannot look up as
-+/// `member_of:(<type>,<member>)`; the member's own type may step again
-+/// (`self.fontset = self.state.fontset`), so the steps are read until the
-+/// type is one the member rule can search.
-+///
-+/// # Errors
-+/// Propagates graph storage failures of the member reads.
-+fn resolve_member_steps(
-+    store: &IndexStore,
-+    snapshot: &ResolutionSnapshot,
-+    stored: &StoredPendingRef,
-+    bound: String,
-+    caches: &mut RuleCaches,
-+    depth: usize,
-+) -> crate::EngineResult<Option<String>> {
-+    let mut bound = bound;
-+    let mut depth = depth;
-+    loop {
-+        let Some((base, member)) = member_step(&bound) else {
-+            return Ok(Some(bound));
-+        };
-+        if depth > MAX_TYPE_STEPS {
-+            return Ok(None);
-+        }
-+        // What the member is read from may state a step of its own
-+        // (`member_of:(member_of:(ParserState,state),fontset)`): the type the
-+        // outer member belongs to is only known once that step is read.
-+        let base = match member_step(base) {
-+            Some(_) => {
-+                let Some(resolved) = resolve_member_steps(
-+                    store,
-+                    snapsho
++
+ def validate_controls(benchmark, clients, server_concurrency=None, ort_thread_budget=None):
+     if not benchmark:
+         return []
+@@ -53,9 +63,19 @@ def validate_execution(benchmark):
+     if (execution.get("counter_scope") != "measured_embedding_phase"
+             or execution.get("peak_scope") != "runtime_including_warmup"):
+         errors.append("execution: missing counter or peak scope")
+-    for name in ("effective_execution_concurrency", "admission_concurrency", "index_inflight_batches"):
++    for name in ("effective_execution_concurrency", "admission_concurrency"):
+         if type(benchmark.get(name)) is not int or benchmark[name] < 1:
+             errors.append(f"execution: invalid {name}")
++    if benchmark.get("fixed_batch") and measured["max_native_batch_rows"] > benchmark["batch_size"]:
++        errors.append("execution: fixed-batch profile merged request batches")
++    if benchmark.get("schema_version") == 6:
++        if measured["session_initializations"] or measured["pool_fallbacks"]:
++            errors.append("execution: session pool was reloaded during measurement")
++        if measured["global_intra_threads"] != benchmark.get("ort_thread_budget"):
++            errors.append("execution: global thread configuration differs from benchmark provenance")
++        return errors
++    if type(benchmark.get("index_inflight_batches")) is not int or benchmark["index_inflight_batches"] < 1:
++        errors.append("execution: invalid index_inflight_batches")
+     if benchmark.get("client_mode") == "fixed":
+         if type(benchmark.get("clients")) is not int or benchmark["clients"] < 1 or benchmark["clients"] != benchmark.get("index_inflight_batches"):
+             errors.append("execution: invalid fixed client count")
+@@ -74,8 +94,6 @@ def validate_execution(benchmark):
+             errors.append("execution: global thread configuration differs from benchmark provenance")
+         if measured["session_initializations"] or measured["pool_fallbacks"]:
+             errors.append("execution: session pool was reloaded during measurement")
+-    if benchmark.get("fixed_batch") and measured["max_native_batch_rows"] > benchmark["batch_size"]:
+-        errors.append("execution: fixed-batch profile merged request batches")
+     return errors
+ 
+ 
+@@ -87,10 +105,11 @@ def execution_records(records):
+         if execution is None:
+             continue
+         measured = execution["measured"]
++        caller_key = "clients" if benchmark.get("schema_version") == 6 else "index_inflight_batches"
+         result.append(dict(measured,
+             effective_execution_concurrency=benchmark.get("effective_execution_concurrency"),
+             admission_concurrency=benchmark.get("admission_concurrency"),
+-            index_inflight_batches=benchmark.get("index_inflight_batches"),
++            **{caller_key:benchmark.get(caller_key)},
+             native_batch_rows_mean=(measured["native_rows"] / measured["native_runs"]
+                                     if measured["native_runs"] else None),
+             counter_scope=execution["counter_scope"], peak_scope=execution["peak_scope"]))
+@@ -103,7 +122,8 @@ def execution_label(records):
+     def values(name):
+         return "/".join(sorted({f"{r[name]:g}" if isinstance(r.get(name), (int, float))
+                                else str(r.get(name) or "N/A") for r in records}))
++    caller_key = "clients" if "clients" in records[0] else "index_inflight_batches"
+     return (f'actual={values("actual_provider")} · Ceff={values("effective_execution_concurrency")} '
+-            f'· K={values("index_inflight_batches")} · Q={values("admission_concurrency")} · sessions={values("session_count")} '
++            f'· K={values(caller_key)} · Q={values("admission_concurrency")} · sessions={values("session_count")} '
+             f'· global intra-op={values("global_intra_threads")} '
+             f'· native B={values("native_batch_rows_mean")}')
 ```
 
-**File**: `rust/crates/zg-engine/tests/call_resolution_regressions.rs` (modified, +288/-0)
+**File**: `rust/micro-bench/model/measurement.py` (modified, +42/-17)
 ```diff
-@@ -1228,3 +1228,291 @@ async fn rust_glob_imports_respect_local_types_and_explicit_imports() {
-         }).await;
-     }
- }
+@@ -7,14 +7,14 @@
+ from execution import validate_execution
+ 
+ PHASES = ("embedding",)
+-POLICY = dict(schema_version=5, cpu_window_seconds=1.0, maximum_sample_gap_seconds=0.25,
++POLICY = dict(schema_version=6, cpu_window_seconds=1.0, maximum_sample_gap_seconds=0.25,
+               background_threshold_cores=1.0, background_warning_fraction=0.1,
+               minimum_batches=100, minimum_warmup_worker_waves=3,
+               minimum_p95_samples=100, minimum_p99_samples=1000,
+               isolation="fresh process and runtime manager per round",
+               input_format="fixed Document template; nominal input size, no tokenizer or output correctness checks",
+               input_length_semantics="nominal",
+-              concurrency="production runtime execution budget and admission workers; batch size independent",
++              concurrency="K independent closed-loop callers sharing one resident model",
+               execution_diagnostics="optional backend-neutral snapshots; measured counter deltas; runtime peaks include warmup",
+               corpus_schedule="deterministic inputs with L whitespace-separated words; closed-loop shared work queue")
+ 
+@@ -27,26 +27,41 @@ def profile(smoke):
+                 minimum_batches=3 if smoke else POLICY["minimum_batches"])
+ 
+ 
+-def matrix_cases(models, devices, budgets, lengths, batch_sizes):
+-    """Resolve configured input scales and batch sizes from catalog limits."""
++def matrix_cases(models, devices, concurrency, lengths, batch_sizes, *, legacy=False):
++    """Keep requested v6 shapes exact. Archived v5 matrices used catalog-clamped tiers."""
+     if not lengths or not batch_sizes or any(n <= 0 for n in [*lengths,*batch_sizes]):
+         raise ValueError("nominal input lengths and batch sizes must be positive")
+     cases = []
+     for model in models:
+         token_limit, batch_limit = model["max_input_tokens"], model["max_batch_size"]
+         if token_limit <= 0 or batch_limit <= 0:
+             raise ValueError("catalog limits must be positive")
++        model_lengths = sorted({min(n, token_limit) for n in lengths}) if legacy else lengths
++        model_batches = sorted({min(n, batch_limit) for n in batch_sizes}) if legacy else batch_sizes
+         for device in devices:
+-            for length in sorted({min(n,token_limit) for n in lengths}):
+-                for batch in sorted({min(n,batch_limit) for n in batch_sizes}):
+-                    for budget in budgets:
+-                        cases.append(dict(model=model["model"],device=device,budget=str(budget),
+-                                          input_tokens=length,batch_size=batch))
++            for length in model_lengths:
++                for batch in model_batches:
++                    for value in concurrency:
++                        case = dict(model=model["model"], device=device, input_tokens=length, batch_size=batch)
++                        if legacy:
++                            case["budget"] = str(value)
++                        else:
++                            case["clients"] = value
++                        cases.append(case)
+     return cases
+ 
+ 
++def unsupported_reason(case, model):
++    if model["backend"] == "model2vec" and case["device"] != "cpu":
++        return "model2vec supports CPU execution only"
++    if "clients" in case and case["batch_size"] > model["max_batch_size"]:
++        return f"requested batch exceeds catalog maximum {model['max_batch_size']}"
++    return None
 +
-+// A decorated class reaches the binding scan as its decorator's wrapper, and a
-+// member one method writes is read by the methods beside it: the step is
-+// stated as `member_of:(<type>,<member>)` and the resolver walks it.
-+#[tokio::test]
-+async fn python_self_member_chain_reaches_the_decorated_class_member() {
-+    check_case(Case {
-+        name: "python_self_member_chain_reaches_the_decorated_class_member",
-+        files: vec![SourceFile {
-+            path: "shapes.py",
-+            source: "class Fonts:\n    def render_glyph(self):\n        return 1\n\n@dataclass\nclass ParserState:\n    def __init__(self, fontset: Fonts):\n        self.fontset = fontset\n\n@dataclass\nclass Char:\n    def __init__(self, state: ParserState):\n        self.inner = state.fontset\n\n    def render(self):\n        return self.inner.render_glyph()\n",
-+        }],
-+        queries: vec![
-+            Query {
-+                operation: "callees",
-+                symbol: "render",
-+                expected: json!([{"name": "Char::render", "edges": [
-+                    {"symbol": {"name": "Fonts::render_glyph"}, "line": 16}
-+                ]}]),
-+                ..Query::default()
-+            },
-+            Query {
-+                operation: "callers",
-+                symbol: "render_glyph",
-+                expected: json!([{"name": "Fonts::render_glyph", "edges": [
-+                    {"symbol": {"name": "Char::render"}}
-+                ]}]),
-+                ..Query::default()
-+            },
-+        ],
-+    })
-+    .await;
-+}
 +
-+// A bare name of a Python body is the parameter the body declares, not the
-+// class member another method stated under the same name.
-+#[tokio::test]
-+async fn python_bare_parameter_does_not_read_the_class_member() {
-+    check_case(Case {
-+        name: "python_bare_parameter_does_not_read_the_class_member",
-+        files: vec![SourceFile {
-+            path: "parser.py",
-+            source: "class Index:\n    def create_variables(self):\n        return 1\n\nclass Parser:\n    def __init__(self):\n        self.index = Index()\n\n    def run(self, index):\n        return index.create_variables()\n",
-+        }],
-+        queries: vec![Query {
-+            operation: "callees",
-+            symbol: "run",
-+            expected: json!([{"name": "Parser::run", "edges": []}]),
-+            ..Query::default()
-+        }],
-+    })
-+    .await;
-+}
+ def case_path(root, case, round_index=None):
+-    path = root/case["model"].split("/",1)[1]/case["device"]/f'l{case["input_tokens"]}'/f'b{case["batch_size"]}'/f'c{case["budget"]}'
++    workload = f'k{case["clients"]}' if "clients" in case else f'c{case["budget"]}'
++    path = root/case["model"].split("/",1)[1]/case["device"]/f'l{case["input_tokens"]}'/f'b{case["batch_size"]}'/workload
+     return path/f"r{round_index:02d}" if round_index is not None else path
+ 
+ 
+@@ -60,21 +75,19 @@ def fingerprint(value):
+ 
+ def experiment_config(args, info, models):
+     return dict(policy=POLICY, profile=profile(args.smoke), rounds=args.rounds, seed=args.seed,
+-                benchmark_controls=dict(clients=getattr(args,"clients",None),
+-                                        server_concurrency=getattr(args,"server_concurrency",None),
+-                                        ort_thread_budget=getattr(args,"ort_thread_budget",None)),
+                 cooldown_seconds=args.cooldown, timeout_seconds=args.timeout,
+-                budgets=args.embedding_concurrency, devices=args.devices, models=models,
++                clients=args.clients, devices=args.devices, models=models,
+                 lengths=args.lengths, batch_sizes=args.batch_sizes,
+-                cases=matrix_cases(models,args.devices,args.embedding_concurrency,args.lengths,args.batch_sizes),
++                cases=matrix_cases(models,args.devices,args.clients,args.lengths,args.batch_sizes),
+                 cache=str(args.cache.resolve()),
+   
+```
+
+**File**: `rust/micro-bench/model/report.py` (modified, +42/-19)
+```diff
+@@ -1,4 +1,4 @@
+-"""One fixed seven-column performance table."""
++"""Render measured performance and sample quality for each workload."""
+ import html
+ import json
+ import math
+@@ -11,10 +11,17 @@
+ from execution import execution_label, execution_records
+ 
+ REPORT_HASH = fingerprint([digest(Path(__file__)), digest(Path(__file__).with_name("execution.py"))])
+-HEADERS = ["模型 / L / B / C / 设备",
++V5_HEADERS = ["模型 / L / B / C / 设备",
+            "批延迟 p50 ms", "吞吐 vectors/s", "峰值 RSS MiB",
+            "进程显存峰值 MiB", "CPU 均值 / 1秒峰值 %", "GPU 全卡均值 / 峰值 %"]
+ 
++HEADERS = ["模型 / L / B / K / 设备", "批延迟 p50 ms", "批延迟 p95 ms", *V5_HEADERS[2:],
++           "完成请求", "失败请求（含超时）", "提示"]
 +
-+// A member a body writes with a value the index cannot place no longer holds
-+// what an earlier write stated, so the call through it stays undecided instead
-+// of answering with the type the constructor's first line named.
-+#[tokio::test]
-+async fn python_unknown_member_write_invalidates_the_earlier_type() {
-+    check_case(Case {
-+        name: "python_unknown_member_write_invalidates_the_earlier_type",
-+        files: vec![SourceFile {
-+            path: "use.py",
-+            source: "class Left:\n    def work(self):\n        return 'left'\n\nclass Right:\n    def work(self):\n        return 'right'\n\nclass Runner:\n    def __init__(self, client):\n        self.client = Left()\n        self.client = client\n\n    def run(self):\n        return self.client.work()\n",
-+        }],
-+        queries: vec![Query {
-+            operation: "callees",
-+            symbol: "Runner::run",
-+            expected: json!([{"name": "Runner::run", "edges": []}]),
-+            ..Query::default()
-+        }],
-+    })
-+    .await;
-+}
 +
-+// `client: Left` states the parameter, and `client = clients[0]` takes it back:
-+// the element a container holds is not the annotated type.
-+#[tokio::test]
-+async fn python_parameter_reassignment_invalidates_its_annotation() {
-+    check_case(Case {
-+        name: "python_parameter_reassignment_invalidates_its_annotation",
-+        files: vec![SourceFile {
-+            path: "use.py",
-+            source: "class Left:\n    def work(self):\n        return 'left'\n\nclass Right:\n    def work(self):\n        return 'right'\n\ndef run(client: Left, clients):\n    client = clients[0]\n    return client.work()\n",
-+        }],
-+        queries: vec![Query {
-+            operation: "callees",
-+            symbol: "run",
-+            expected: json!([{"name": "run", "edges": []}]),
-+            ..Query::default()
-+        }],
-+    })
-+    .await;
-+}
++def workload_label(case):
++    return f'K={case["clients"]}' if "clients" in case else f'C={case["budget"]}'
 +
-+// A union arm the reader cannot name (`right.Right` is a module) is no evidence
-+// that the arm it can name is the only shape the value takes.
-+#[tokio::test]
-+async fn python_union_with_an_unreadable_arm_stays_undecided() {
-+    check_case(Case {
-+        name: "python_union_with_an_unreadable_arm_stays_undecided",
-+        files: vec![
-+            SourceFile {
-+                path: "right.py",
-+                source: "class Right:\n    def send(self):\n        return 'right'\n",
-+            },
-+            SourceFile {
-+                path: 
+ 
+ def get(value, *path):
+     for key in path:
+@@ -37,12 +44,13 @@ def display(stats, digits=2, spread=True):
+ 
+ def case_label(case, execution=()):
+     label = (f'{case["model"].removeprefix("local/")} · L={case["input_tokens"]} '
+-             f'· B={case["batch_size"]} · C={case["budget"]} · {case["device"].upper()}')
++             f'· B={case["batch_size"]} · {workload_label(case)} · {case["device"].upper()}')
+     observed = execution_label(execution)
+     return label + (" · " + observed if observed else "")
+ 
+ 
+ def summarize_case(root, case, rounds, experiment):
++    version = 6 if "clients" in case else 5
+     folder = case_path(root,case)
+     paths = sorted(p for p in folder.glob("r*/result.json") if p.parent.name[1:].isdigit())
+     signatures = [(str(p.relative_to(root)),p.stat().st_size,p.stat().st_mtime_ns) for p in paths]
+@@ -59,7 +67,7 @@ def summarize_case(root, case, rounds, experiment):
+     cached = folder/"result.json"
+     if cached.exists():
+         previous = json.loads(cached.read_text())
+-        if (previous.get("schema_version") == 5 and previous.get("renderer_sha256") == REPORT_HASH
++        if (previous.get("schema_version") == version and previous.get("renderer_sha256") == REPORT_HASH
+                 and previous.get("case_key") == case and previous.get("experiment_fingerprint") == experiment
+                 and previous.get("signatures") == [list(s) for s in signatures]
+                 and previous.get("expected_rounds") == rounds):
+@@ -68,7 +76,7 @@ def summarize_case(root, case, rounds, experiment):
+     for path in paths:
+         index = int(path.parent.name[1:])
+         record = json.loads(path.read_text())
+-        if (record.get("schema_version") != 5 or not 1 <= index <= rounds
++        if (record.get("schema_version") != version or not 1 <= index <= rounds
+                 or record.get("experiment_fingerprint") != experiment
+                 or record.get("case_fingerprint") != case_identity(experiment,case,index)):
+             raise RuntimeError(f"Cannot summarize another experiment or schema: {path}")
+@@ -114,6 +122,9 @@ def metric(name,*path,digits=2,scale=1,spread=True):
+             quality_notes.append(f"进程硬超时 {hard_timeouts} 轮，批次计数可能不完整")
+         if sample_target_missed:
+             quality_notes.append(f"样本目标未达 {sample_target_missed} 轮")
++        if version == 6 and not sample_target_missed and any(
++                0 < (get(r,"benchmark","embedding","completed") or 0) < 100 for r in successful):
++            quality_notes.append("p95 样本不足（每轮至少 100 个成功请求）")
+         if background:
+             quality_notes.append(f"后台负载告警 {background} 轮")
+         if sampling_bad:
+@@ -122,11 +133,17 @@ def metric(name,*path,digits=2,scale=1,spread=True):
+             quality_notes.append(f"CPU 峰值不可用 {cpu_unavailable} 轮")
+     execution = execution_records(successful)
+     row = [case_label(case, execution),latencies["p50"],throughput,rss,vram,cpu,gpu]
++    if version == 6:
++        row.insert(2, latencies["p95"])
+     if (status or len(records) != rounds or failures or hard_timeouts
+             or counts["errors"] or counts["timeout"] or not accounting_complete):
+-        row[1:] = ["-"]*(len(HEADERS)-1)
+-    aggregate = dict(schema_version=5,case_key=case,experiment_fingerprint=experiment,
+-        model=case["model"],requested_device=case["device"],concurrency=case["budget"],
++        row[1:] = ["-"]*(len(row)-1)
++    if version == 6:
++        row.extend([counts["completed"] if accounting_complete else "N/A",
++                    counts["errors"] + counts["timeout"] if accounting_complete else "N/A",
++                    "，".join(quality_notes) or "—"])
++    aggregate = dict(schema_version=version,case_key=case,experiment_fingerprint=experiment,
++        model=case["model"],requested_device=case["device"],**({"clients":case["clients"]} if version == 6 else {"concurrency":case["budget"]}),
+         input_tokens=case["input_tokens"],batch_size=case["batch_size"],expected_rounds=rounds,
+         completed_rounds=len(records),protocol_pass_rounds=len(successful),failed_rounds=failures,
+         hard_timeout_rounds=hard_timeouts,smoke_rounds=smoke_rounds,sample_target_missed_rounds=sample_t
+```
+
+**File**: `rust/micro-bench/model/run.py` (modified, +9/-26)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ import psutil
+ from evidence import digest, publish_round, save
+-from execution import validate_controls
++from execution import validate_clients
+ from measurement import POLICY, PHASES, checked_accounting, background_summary, case_path, profile, resource_summary as summarize_resources, fingerprint
+ 
+ ROOT = Path(__file__).resolve().parents[2]
+@@ -226,35 +226,19 @@ class ApiBase(ctypes.Structure):
+     return env, info
+ 
+ 
+-def run(args, budget, env, info):
+-    key = dict(model=args.model,device=args.device,budget=str(budget),input_tokens=args.input_tokens,batch_size=args.batch_size)
++def run(args, env, info):
++    key = dict(model=args.model,device=args.device,clients=args.clients,input_tokens=args.input_tokens,batch_size=args.batch_size)
+     destination = case_path(args.output,key,getattr(args,"round_index",1))
+     if destination.exists() and any(destination.iterdir()):
+         destination.rename(destination.with_name(destination.name+f".incomplete-{time.time_ns()}"))
+     destination.mkdir(parents=True, exist_ok=True)
+-    env = dict(env, ZG_MODEL_BENCH_CACHE=str(args.cache.resolve()), ZG_MODEL_BENCH_CONCURRENCY=str(budget),
++    env = dict(env, ZG_MODEL_BENCH_CACHE=str(args.cache.resolve()), ZG_MODEL_BENCH_CLIENTS=str(args.clients),
+                ZG_MODEL_BENCH_MODEL=args.model, ZG_MODEL_BENCH_DEVICE=args.device)
+-    # Default means the actual backend default, not the interactive shell's index override.
+-    for key in ("ZVEC_GREP_EMBEDDING_CONCURRENCY", "ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM"):
+-        env.pop(key, None)
+     workload = profile(args.smoke)
+     env.update(ZG_MODEL_BENCH_TOKENS=str(args.input_tokens), ZG_MODEL_BENCH_BATCH_SIZE=str(args.batch_size),
+                ZG_MODEL_BENCH_SECONDS=str(workload["duration_seconds"]),
+                ZG_MODEL_BENCH_MAX_SECONDS=str(workload["maximum_duration_seconds"]),
+                ZG_MODEL_BENCH_MIN_BATCHES=str(workload["minimum_batches"]))
+-    clients = getattr(args, "clients", None)
+-    server_concurrency = getattr(args, "server_concurrency", None)
+-    ort_thread_budget = getattr(args, "ort_thread_budget", None)
+-    env["ZG_MODEL_BENCH_RUNTIME_MODE"] = "server" if server_concurrency is not None else "direct"
+-    if server_concurrency is not None:
+-        env["ZVEC_GREP_EMBEDDING_CONCURRENCY"] = str(server_concurrency)
+-        env["ZVEC_GREP_LLAMA_CONTEXT_PARALLELISM"] = str(server_concurrency)
+-    env.pop("ZVEC_GREP_ORT_THREAD_BUDGET", None)
+-    if ort_thread_budget is not None:
+-        env["ZVEC_GREP_ORT_THREAD_BUDGET"] = str(ort_thread_budget)
+-    env.pop("ZG_MODEL_BENCH_CLIENTS", None)
+-    if clients is not None:
+-        env["ZG_MODEL_BENCH_CLIENTS"] = str(clients)
+     state = dict(phase="startup", result=None)
+     events, samples, backgrounds, read_errors = [], [], [], []
+     requests = {}
+@@ -366,7 +350,7 @@ def stderr():
+         exclusion.append("smoke profile: insufficient duration/sample count")
+     result = state["result"]
+     accounting_errors = checked_accounting(result,requests,args.input_tokens,args.batch_size)
+-    accounting_errors.extend(validate_controls(result, clients, server_concurrency, ort_thread_budget))
++    accounting_errors.extend(validate_clients(result, args.clients))
+     if result and result.get("fixed_batch", False) is not True:
+         accounting_errors.append("recorded batching policy differs from requested profile")
+     passed = bool(child.returncode == 0 and not timed_out and not read_errors and not accounting_errors
+@@ -400,15 +384,14 @@ def stderr():
+         phase_quality[name] = dict(background=background_by_phase.get(name),
+             sampling_valid=len(phase_samples) >= 2 and max(phase_gaps, default=0) <= max_gap,
+             cpu_peak_valid=resources.get(name, {}).get("peak_cpu_percent_one_core") is not None)
+-    output = dict(schema_version=5, provenance=info,
++    output = dict(schema_version=6, provenance=info,
+                   experiment_fingerprint=getattr(args, "experiment_fingerprint", None),
+-                  case_fingerprint=getattr(args, "case_fingerprint", fingerprint(dict(binary=info["binary_sha256"], workload=workload, budget=budget))),
++                  case_fingerprint=getattr(args, "case_fingerprint", fingerprint(dict(binary=info["binary_sha256"], workload=workload, clients=args.clients))),
+                   round_index=getattr(args, "round_index", 1), phase_quality=phase_quality,
+-                  configuration=dict(embedding_concurrency=budget,
++                  configuration=dict(clients=args.clients,
+                   model=args.model, device=args.device, input_length_semantics="nominal",
+                   input_tokens=args.input_tokens,batch_size=args.batch_size,
+                   fixed_batch=True,
+-                  clients=clients, server_concurrency=server_concurrency, ort_thread_budget=ort_thread_budget,
+                   profile=workload["name"], cache=str(args.cache.resolve())),
+                   exit_code=child.ret
 ```
 
 ---
 
-### Incident Patch 2: `8415f1be` (2026-11-23)
-**Commit Message**: fix(ci): support Cargo 1.100 CUDA fallback metadata (#449)
+### Incident Patch 2: `fbf51e0f` (2026-12-04)
+**Commit Message**: ci: add manual PDF extraction quality benchmark (#479)
 
-**File**: `rust/scripts/cuda/build-fallback.py` (modified, +9/-3)
+**File**: `.github/workflows/pdf-quality.yml` (added, +138/-0)
 ```diff
-@@ -25,9 +25,15 @@ def source_build(messages):
-     if len(builds) != 1:
-         raise RuntimeError("Expected one active llama sys build script in the primary Cargo messages")
-     # Cargo retains build-script stdout beside this invocation's OUT_DIR, also
--    # on cache hits. The pinned sys crate records its verified source here;
--    # custom metadata is not included in Cargo's JSON build-script record.
--    output = Path(builds[0]["out_dir"]).parent / "output"
-+    # on cache hits: output before 1.100, run/stdout in the new build-dir layout.
-+    # The pinned sys crate records its verified source here; custom metadata is
-+    # not included in Cargo's JSON build-script record.
-+    directory = Path(builds[0]["out_dir"]).parent
-+    candidates = [directory / "output", directory / "run" / "stdout"]
-+    outputs = [path for path in candidates if path.is_file()]
-+    if len(outputs) != 1:
-+        raise RuntimeError(f"Missing or ambiguous build-script stdout for primary OUT_DIR: {candidates}")
-+    output = outputs[0]
-     lines = output.read_text(encoding="utf-8").splitlines()
-     metadata = {}
-     for key in ("source_dir", "source_revision"):
+@@ -0,0 +1,138 @@
++name: PDF extraction quality
++
++run-name: PDF extraction quality · candidate ${{ inputs.candidate_ref || github.sha }}
++
++on:
++  workflow_dispatch:
++    inputs:
++      candidate_ref:
++        description: Reviewed candidate branch, tag or commit (empty uses the selected workflow commit)
++        type: string
++        default: ""
++
++permissions:
++  contents: read
++
++concurrency:
++  group: pdf-quality-${{ github.ref }}-${{ inputs.candidate_ref || github.sha }}
++  cancel-in-progress: false
++
++env:
++  BASELINE_SHA: d7184bed79b54c2024a8c105ded04d643c508ae1
++  CARGO_TERM_COLOR: always
++  CARGO_INCREMENTAL: "0"
++  RUST_BACKTRACE: "1"
++
++jobs:
++  quality:
++    name: READoc and opendataloader-bench
++    runs-on: ubuntu-24.04
++    timeout-minutes: 240
++    steps:
++      - name: Check out the selected evaluation harness
++        uses: actions/checkout@v6
++        with:
++          persist-credentials: false
++      - name: Check out the frozen main baseline
++        uses: actions/checkout@v6
++        with:
++          ref: ${{ env.BASELINE_SHA }}
++          path: source-baseline
++          persist-credentials: false
++      - name: Check out the candidate
++        uses: actions/checkout@v6
++        with:
++          ref: ${{ inputs.candidate_ref || github.sha }}
++          path: source-candidate
++          persist-credentials: false
++      - uses: actions/setup-python@v6
++        with:
++          python-version: "3.14.2"
++          cache: pip
++          cache-dependency-path: rust/micro-bench/pdf-quality/requirements.lock.txt
++      - name: Install pinned scoring dependencies
++        run: python -m pip install -r rust/micro-bench/pdf-quality/requirements.lock.txt
++      - name: Check evaluation failure handling
++        run: python -m unittest discover -s rust/micro-bench/pdf-quality -p 'test_*.py'
++      - name: Install each source's pinned Rust toolchain
++        run: |
++          (cd source-baseline/rust && rustup show active-toolchain)
++          (cd source-candidate/rust && rustup show active-toolchain)
++      - name: Cache Rust dependencies and native SDKs
++        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6
++        with:
++          prefix-key: pdf-quality-v1
++          workspaces: |
++            source-baseline/rust -> target
++            source-candidate/rust -> target
++          cache-directories: |
++            ~/.cargo/llama-cpp-sources/
++            ~/.cargo/llama-cpp-runtimes/
++            ~/.cache/pdfium-rs/
++      - name: Cache pinned evaluation inputs and scorers
++        uses: actions/cache@v5
++        with:
++          path: ${{ runner.temp }}/pdf-quality-cache
++          key: pdf-quality-data-v1-${{ hashFiles('rust/micro-bench/pdf-quality/*manifest*.json', 'rust/micro-bench/pdf-quality/*lock*.json', 'rust/micro-bench/pdf-quality/requirements.lock.txt', 'rust/micro-bench/pdf-quality/readoc.py', 'rust/micro-bench/pdf-quality/opendataloader.py') }}
++      - name: Cache the verified layout model
++        uses: actions/cache@v5
++        with:
++          path: ${{ runner.temp }}/pdf-quality-models
++          key: pdf-quality-models-v1-${{ hashFiles('source-baseline/rust/crates/zg-engine/src/models/catalog/**', 'source-candidate/rust/crates/zg-engine/src/models/catalog/**') }}
++      - name: Prepare, build and compare PDF extraction quality
++        id: benchmark
++        continue-on-error: true
++        run: |
++          python rust/micro-bench/pdf-quality/benchmark.py \
++            --baseline source-baseline --candidate source-candidate \
++            --cache-dir "$RUNNER_TEMP/pdf-quality-cache" \
++            --model-cache "$RUNNER_TEMP/pdf-quality-models" \
++            --output-dir "$RUNNER_TEMP/pdf-quality-results" --skip-setup
++      - name: Upload scores, predictions, differences and logs
++        id: artifact
++        if: ${{ always() }}
++        uses: actions/upload-artifact@v7
++        with:
++          name: pdf-quality-${{ github.run_id }}-${{ github.run_attempt }}
++          path: ${{ runner.temp }}/pdf-quality-results/
++          if-no-files-found: warn
++          retention-days: 14
++      - name: Publish the comparison summary
++        if: ${{ always() }}
++        env:
++          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
++        run: |
++          python - <<'PY'
++          import os
++          from pathlib import Path
++          import re
++
++          report = Path(os.environ["RUNNER_TEMP"]) / "pdf-quality-results/comparison/report.md"
++          url = os.environ["ARTIFACT_URL"]
++          sections = []
++          if url:
++              sections.append(f"[Download scores, predictions, differences and logs]({url})")
++              sections.append("Open `comparison/report.md` in the downloaded artifact to follow its difference links.")
++          else:
++              sections.append("No downloadable artifact is available; inspect the upload step and evaluation logs.")
++          if report.is_file():
++              # Artifact-relative links
 ```
 
-**File**: `rust/scripts/npm-local.test.mjs` (modified, +47/-18)
+**File**: `.gitignore` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,7 @@
- import assert from "node:assert/strict";
- import { spawnSync } from "node:child_process";
- import test from "node:test";
--import { chmod, lstat, mkdtemp, mkdir, readFile, rm, symlink, truncate, writeFile } from "node:fs/promises";
-+import { chmod, copyFile, lstat, mkdtemp, mkdir, readFile, rm, symlink, truncate, writeFile } from "node:fs/promises";
- import { tmpdir } from "node:os";
- import { join } from "node:path";
- import { fileURLToPath } from "node:url";
-@@ -492,6 +492,8 @@ test("CUDA fallback uses the primary Cargo source record, including cached build
-     await writeFile(join(directory, "CMakeLists.txt"), "# source path fixture\n");
-   }
-   await mkdir(join(project, "src"));
-+  // This temporary project is outside the repository's toolchain scope.
-+  await copyFile(new URL("../rust-toolchain.toml", import.meta.url), join(project, "rust-toolchain.toml"));
-   await writeFile(join(project, "Cargo.toml"),
-     '[package]\nname = "llama-cpp-sys-2"\nversion = "0.0.0"\nedition = "2021"\nlinks = "llama"\n');
-   await writeFile(join(project, "Cargo.lock"),
-@@ -530,35 +532,62 @@ messages = pathlib.Path(sys.argv[2])
-     const records = result.stdout.trim().split(/\r?\n/).map((line) => JSON.parse(line));
-     if (index === 1) assert.ok(records.some((r) => r.reason === "compiler-artifact" && r.fresh));
-     inspect(String.raw`
--source, revision = fallback.source_build(messages)
--assert source == pathlib.Path(sys.argv[3]), (source, sys.argv[3])
--assert revision == sys.argv[4]
--command = fallback.configure(source, source / "build", source / "cuda", fallback.DEFAULT_ARCHITECTURES)
--assert command[command.index("-S") + 1] == str(source)
-+build = next(r for r in fallback.cargo_records(messages) if r.get("reason") == "build-script-executed")
-+directory = pathlib.Path(build["out_dir"]).parent
-+outputs = [directory / "output", directory / "run" / "stdout"]
-+actual = next(output for output in outputs if output.is_file())
-+# Replay the real metadata in both Cargo layouts, restoring it before the next
-+# build so Cargo's cache behavior is still exercised by Cargo itself.
-+for output in outputs:
-+    output.parent.mkdir(parents=True, exist_ok=True)
-+    if output != actual:
-+        actual.rename(output)
+@@ -27,6 +27,8 @@ __pycache__/
+ /benchmarks/browse-comp-plus/artifacts/
+ /benchmarks/swe-qa-bench/runs/
+ /benchmarks/coir-zg/work/
++/rust/micro-bench/pdf-quality/.cache/
++/rust/micro-bench/pdf-quality/runs/
+ 
+ # Environment files
+ .env
+```
+
+**File**: `rust/README.md` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ The [contributor guide](CONTRIBUTING.md) lists individual checks and conventions
+ | CI and real-runtime checks | [Validation](docs/development/validation.md) |
+ | Native packaging and publication | [Releasing](docs/development/releasing.md) |
+ | Compatibility fixtures | [Compatibility](compat/README.md) |
+-| Retrieval and model benchmarks | [Benchmarks](benchmarks/README.md), [model micro-benchmark](micro-bench/model/README.md) |
++| Retrieval and component benchmarks | [Benchmarks](benchmarks/README.md), [model micro-benchmark](micro-bench/model/README.md), [PDF extraction quality](micro-bench/pdf-quality/README.md) |
+ | Preparing to move Rust to the repository root | [Migration checklist](docs/migration.md) |
+ 
+ Keep detailed behavior and operational procedures in the topic guides. This
+```
+
+**File**: `rust/docs/README.md` (modified, +1/-0)
+```diff
+@@ -32,6 +32,7 @@ End-user tutorials live on [zvec.org](https://zvec.org/en/docs/zvec-grep/).
+ | [Standalone installers](../standalone/README.md) | Install, upgrade, uninstall and recovery |
+ | [Benchmarks](../benchmarks/README.md) | Retrieval evaluation protocols and recorded results |
+ | [Model micro-benchmark](../micro-bench/model/README.md) | Reproducible model performance measurement |
++| [PDF extraction quality](../micro-bench/pdf-quality/README.md) | Manual comparison of Rust PDF extraction using fixed corpora and official scores |
+ 
+ ## Scope and maintenance
+ 
+```
+
+**File**: `rust/micro-bench/pdf-quality/README.md` (added, +162/-0)
+```diff
+@@ -0,0 +1,162 @@
++# PDF extraction quality
++
++Extraction-only evaluation of the production Rust **LiteParse + PP-DocLayout-S**
++converter. This measures Markdown quality, not retrieval, indexing or OCR.
++The [PDF extraction quality workflow](../../../.github/workflows/pdf-quality.yml)
++has **only `workflow_dispatch`**. It is not part of default PR CI.
++
++## Run in Actions
++
++After the workflow is available on the repository's default branch, open
++**Actions → PDF extraction quality → Run workflow**. Select the harness revision
++and optionally set `candidate_ref` to a reviewed branch, tag or commit in this
++repository; empty uses the selected workflow commit. The baseline is frozen at
++main commit `d7184bed79b54c2024a8c105ded04d643c508ae1`, including PDF extraction
++and the PP-S ModelScope fallback. Each checkout's actual SHA is recorded.
++
++The same harness, corpus, scoring dependencies and production test entry point
++run against both checkouts. Results appear in the job summary and the downloadable
++`pdf-quality-<run-id>-<attempt>` artifact (14-day retention). It contains official
++scores, per-metric denominators, predictions, per-document logs/timings/source
++maps, build metadata, and `comparison/report.md` with Markdown diff links.
++No PR comments are posted. Execution has read-only repository permissions and
++receives no model/API secrets. A new workflow may be unavailable for dispatch
++before merge; local validation is not evidence of a completed Actions run.
++
++## Frozen inputs and official scoring
++
++| Suite | Corpus | Scorer/data revision | Official metrics |
++| --- | --- | --- | --- |
++| READoc | Historical fixed 40 documents: 20 arXiv + 20 GitHub; 458 pages | [Scorer `afa0477`](https://github.com/icip-cas/READoc/tree/afa047715184ac319046ce0230a6109cd270e6fc); [data `782bf95`](https://huggingface.co/datasets/lazyc/READoc/tree/782bf954e4d9a31ae2bcfe14ff59f1f4b2467592) | text EDS/F1, heading EDS/TEDS, inline/outline formula EDS, table EDS/TEDS, segment/word Kendall tau and Spearman |
++| opendataloader-bench | All 200 single-page documents | [Scorer + data `340f25d`](https://github.com/firecrawl/opendataloader-bench/tree/340f25d70f5b2dbc4bc1cc6b154769f74b1fc745) | overall, NID/NID-S, TEDS/TEDS-S, MHS/MHS-S |
++
++The manifests pin every PDF/reference SHA-256. READoc preserves the subset frozen
++on 2026-11-05: seeded SHA-256 ranking, first 20 per source, with four previously
++used arXiv IDs on an exclusion list (none matched the eligible universe);
++no length/native-text filtering or result-driven
++replacement. It is a regression subset, not a full READoc leaderboard run.
++opendataloader includes its entire pinned corpus. Reference answers are unchanged.
++
++The upstream evaluators are fetched and run unmodified. READoc's adapter records
++the official per-document return values and verifies all 12 aggregate values
++against `e2e_evaluate` output. opendataloader runs its official `evaluator.py` CLI.
++Null/inapplicable components and original per-metric denominators are retained.
++READoc averages applicable document scores. opendataloader's overall is the
++mean of each document's mean of non-null NID/TEDS/MHS, **not** the mean of three
++corpus means. No new quality threshold or composite score is introduced.
++
++Both sides retain all fixed documents. A timeout, warning/fallback, empty native
++extraction, or failed source-map/entity assertion fails the existing strict Rust
++driver. Its log is retained; its prediction stays missing. Official scorers read
++missing predictions as empty text and apply their original zero/null rules.
++These scores remain visible, but the run is marked incomplete and fails after
++report upload. Scorer errors/skipped documents likewise fail; unknown scores
++are never replaced with invented zeros. No retries, outlier removal or filtering
++of unsuccessful samples occurs in a measured run.
++
++## Execution and timing
++
++`build.py` uses `cargo test --locked --release -p zg-engine --lib --no-run` and
++selects the executable from that invocation's Cargo JSON output. Both versions
++call the existing ignored test
++`extraction::pdf::tests::pdf_native_layout_smoke`, which invokes
++`PdfExtractionService` directly and writes complete Markdown before indexing.
++No production extraction rules or public API are changed.
++
++There is one first-READoc-document warmup per version, retained but excluded
++from measurement. It populates the disk model cache. Each measured PDF then
++runs once in a fresh process, serially, with the production CPU backend and
++thread defaults. This is **not** a persistent-worker throughput measurement.
++Baseline runs first, then candidate; one pass is sufficient for quality replay,
++not a statistically controlled speed claim. Host load can affect wall time.
++
++- **Rust conversion seconds:** sum of successful `elapsed_ms`, covering file
++  read, model initialization, LiteParse, page rendering, PP-S and Markdown
++  assembly. Excludes process startup, entity extraction, output
+```
+
+**File**: `rust/micro-bench/pdf-quality/benchmark.py` (added, +207/-0)
+```diff
+@@ -0,0 +1,207 @@
++#!/usr/bin/env python3
++"""Prepare, build, extract, score and compare PDFs with one command."""
++
++import argparse
++from datetime import datetime
++import hashlib
++import importlib.metadata
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import time
++import traceback
++
++HERE = Path(__file__).resolve().parent
++REPOSITORY = HERE.parents[2]
++BASELINE = "d7184bed79b54c2024a8c105ded04d643c508ae1"
++PYTHON = "3.14.2"
++REQUIREMENTS = HERE / "requirements.lock.txt"
++
++
++def positive_int(value):
++    value = int(value)
++    if value < 1:
++        raise argparse.ArgumentTypeError("must be greater than zero")
++    return value
++
++
++def parse_args(argv=None):
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--candidate", type=Path, default=REPOSITORY,
++                        help="candidate repository root, including local edits (default: this checkout)")
++    baseline = parser.add_mutually_exclusive_group()
++    baseline.add_argument("--baseline-ref", help=f"Git ref to resolve in this checkout (default: {BASELINE})")
++    baseline.add_argument("--baseline", type=Path, help="use an existing baseline checkout without changing it")
++    parser.add_argument("--output-dir", type=Path, help="new results directory (default: runs/<timestamp>)")
++    parser.add_argument("--cache-dir", type=Path, default=HERE / ".cache", help="data, Python and baseline checkout cache")
++    parser.add_argument("--model-cache", type=Path, help="model cache (default: <cache-dir>/models)")
++    parser.add_argument("--timeout", type=positive_int, default=180, help="seconds per PDF (default: 180)")
++    parser.add_argument("--skip-setup", action="store_true",
++                        help="use the current Python environment after checking pinned versions (for CI)")
++    args = parser.parse_args(argv)
++    args.candidate = args.candidate.resolve()
++    args.cache_dir = args.cache_dir.resolve()
++    args.baseline = args.baseline.resolve() if args.baseline else None
++    args.baseline_ref = args.baseline_ref or BASELINE
++    args.model_cache = (args.model_cache or args.cache_dir / "models").resolve()
++    args.output_dir = (args.output_dir or HERE / "runs" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")).resolve()
++    if args.baseline_ref.startswith("-"):
++        parser.error("--baseline-ref must be a Git ref, not an option")
++    for name, source in (("candidate", args.candidate), ("baseline", args.baseline)):
++        if source is not None and not (source / "rust/Cargo.toml").is_file():
++            parser.error(f"{name} must be a repository root containing rust/Cargo.toml: {source}")
++    for cache in (args.cache_dir, args.model_cache):
++        if cache == args.output_dir or args.output_dir in cache.parents:
++            parser.error("caches must be outside the new results directory")
++    return args
++
++
++def git(repo, *arguments, quiet=False):
++    return subprocess.check_output(["git", "-C", str(repo), *arguments], text=True,
++                                   stderr=subprocess.DEVNULL if quiet else None).strip()
++
++
++def resolve_baseline(repo, ref, cache):
 +    try:
-+        source, revision = fallback.source_build(messages)
-+        assert source == pathlib.Path(sys.argv[3]), (source, sys.argv[3])
-+        assert revision == sys.argv[4]
-+        command = fallback.configure(source, source / "build", source / "cuda", fallback.DEFAULT_ARCHITECTURES)
-+        assert command[command.index("-S") + 1] == str(source)
-+    finally:
-+        if output != actual:
-+            output.rename(actual)
- `, source, revision);
-   }
-   inspect(String.raw`
- records = fallback.cargo_records(messages)
- build = next(r for r in records if r.get("reason") == "build-script-executed")
--output = pathlib.Path(build["out_dir"]).parent / "output"
--original = output.read_text(encoding="utf-8")
-+directory = pathlib.Path(build["out_dir"]).parent
-+outputs = [directory / "output", directory / "run" / "stdout"]
-+actual = next(output for output in outputs if output.is_file())
-+original = actual.read_text(encoding="utf-8")
- def reject(expected):
-     try:
-         fallback.source_build(messages)
-     except RuntimeError as error:
-         assert expected in str(error), str(error)
-     else:
-         raise AssertionError("invalid primary source accepted")
--for text, error in [
--    ("cargo:source_revision=" + "a" * 40, "source_dir"),
--    (original + "\ncargo:source_dir=/stale\n", "source_dir"),
--    (original.replace(sys.argv[3], "relative/source"), "source is unavailable"),
--    (original.replace(sys.argv[3], str(output.parent / "missing")), "source is unavailable"),
--    (original.replace(sys.argv[4], "not-a-revision"), "source_revision"),
--]:
--    output.write_text(text, encoding="utf-8")
--    reject(error)
--output.write_text(original, encoding="utf-8")
-+actual.unlink()
-+reject("Missing or ambiguous build-script stdout")
-+for output in outputs:
-+    output.parent.mkdir(parents=True, exist_ok=True)
-+    for text, error in [
-+        ("cargo:source_revision=" + "a" * 40, "source_dir"),
-+        (original + "\ncargo:source_dir=/stale\n", "source_dir"),
-+        (original + "\ncargo:source_revision=" + "a" * 40, "source_revision"),
-+        (original.replace(sys.argv[3], "relative/source"), "source is unavailable"),
-+        (original.replace(sys.argv[3], str(directory / "missing")), "source is unavailable"),
-+        (original.replace(sys.argv[4], "not-a-revision"), "source_revision"),
-+    ]:
-+        output.write_text(text, encoding="utf-8")
-+        reject(error)
-+    output.unlink()
-+for output in outputs:
-+    output.write_text(original, encoding="utf-8")
-+reject("Missing or ambiguous build-script stdout")
-+for output in outputs:
-+    output.unlink()
-+actual.write_text(original, encoding="utf-8")
- for changed, error in [
-     (records[:-1], "finish successfully"),
-     ([*records[:-1], {"r
++        commit = git(repo, "rev-parse", "--verify", "--end-of-options", ref + "^{commit}", quiet=True)
++    except subprocess.CalledProcessError:
++        # Fetch only when the requested ref is unavailable locally. Never switch
++        # the developer's checkout or advance a local branch.
++        subprocess.run(["git", "-C", str(repo), "fetch", "--no-tags", "--", "origin", ref], check=True)
++        commit = git(repo, "rev-parse", "--verify", "FETCH_HEAD^{commit}")
++    source = cache / "sources" / commit
++    if not source.exists():
++        source.parent.mkdir(parents=True, exist_ok=True)
++        subprocess.run(["git", "-C", str(repo), "worktree", "add", "--detach", str(source), commit], check=True)
++    if git(source, "rev-parse", "HEAD") != commit or git(source, "status", "--porcelain"):
++        raise ValueError(f"Cached baseline is changed; inspect it or choose another --cache-dir: {source}")
++    return source
++
++
++def validate_environment():
++    actual = ".".join(map(str, sys.version_info[:3]))
++    if actual != PYTHON:
++        raise ValueError(f"Scoring requires Python {PYTHON}, got {actual}; omit --skip-setup")
++    for line in REQUIREMENTS.read_text().splitlines():
++        if not line or line.startswith("#"):
++            continue
++        name, expected = line.split("==", 1)
++        try:
++            actual = importlib.metadata.version(name)
++        except importlib.metadata.PackageNotFoundError:
++            actual = "not installed"
++        if actual != expected:
++            raise ValueError(f"Expected {name}=={expected}, got {actual}; omit --skip-setup")
++
++
++def bootstrap(args, argv):
++    uv = shutil.which("uv")
++    if not uv:
++        raise ValueError("Install uv first (https://docs.astral.sh/uv/getting-started/installation/), then rerun this command")
+```
+
+**File**: `rust/micro-bench/pdf-quality/build.py` (added, +180/-0)
+```diff
+@@ -0,0 +1,180 @@
++#!/usr/bin/env python3
++"""Build the existing ignored PDF extraction driver from one source checkout."""
++
++import argparse
++import hashlib
++import io
++import json
++import os
++from pathlib import Path
++import platform
++import stat
++import subprocess
++import tarfile
++import time
++
++
++TEST_NAME = "extraction::pdf::tests::pdf_native_layout_smoke"
++
++
++def checked_output(command, cwd):
++    return subprocess.check_output(command, cwd=cwd, text=True).strip()
++
++
++def sha256(path):
++    digest = hashlib.sha256()
++    with path.open("rb") as stream:
++        for block in iter(lambda: stream.read(1024 * 1024), b""):
++            digest.update(block)
++    return digest.hexdigest()
++
++
++def source_snapshot(source):
++    untracked = subprocess.check_output(
++        ["git", "ls-files", "--others", "--exclude-standard", "-z", "--", "rust"], cwd=source,
++    )
++    entries = []
++    for name in sorted(os.fsdecode(value) for value in untracked.split(b"\0") if value):
++        path = source / name
++        mode = path.lstat().st_mode
++        entry = {"path": name, "mode": stat.S_IMODE(mode)}
++        if stat.S_ISLNK(mode):
++            target = os.readlink(path)
++            entry.update(kind="symlink", target=target, sha256=hashlib.sha256(os.fsencode(target)).hexdigest())
++        elif stat.S_ISREG(mode):
++            entry.update(kind="file", sha256=sha256(path))
++        else:
++            raise ValueError(f"Cannot record untracked source type: {path}")
++        entries.append(entry)
++    return {
++        "source_commit": checked_output(["git", "rev-parse", "HEAD"], source),
++        "source_diff": subprocess.check_output(
++            ["git", "diff", "--binary", "--no-ext-diff", "--no-textconv", "HEAD", "--", "rust"], cwd=source, text=True,
++        ),
++        "source_untracked": entries,
++    }
++
++
++def save_source_snapshot(source, output, snapshot):
++    patch = output / "source.patch"
++    patch.write_text(snapshot["source_diff"], encoding="utf-8")
++    archive = output / "source-untracked.tar"
++    # Git's exclude-standard selection keeps ignored runs/caches/build output out.
++    # Archive symlinks themselves, never follow them outside the source checkout.
++    with tarfile.open(archive, "w") as stream:
++        for entry in snapshot["source_untracked"]:
++            item = tarfile.TarInfo(entry["path"])
++            item.mode = entry["mode"]
++            if entry["kind"] == "symlink":
++                item.type = tarfile.SYMTYPE
++                item.linkname = entry["target"]
++                stream.addfile(item)
++            else:
++                data = (source / entry["path"]).read_bytes()
++                if hashlib.sha256(data).hexdigest() != entry["sha256"]:
++                    raise ValueError(f"Source changed while recording it: {entry['path']}")
++                item.size = len(data)
++                stream.addfile(item, io.BytesIO(data))
++    return {
++        **snapshot,
++        "source_patch": patch.name, "source_patch_sha256": sha256(patch),
++        "source_untracked_archive": archive.name,
++        "source_untracked_archive_sha256": sha256(archive),
++    }
++
++
++def build(source, output, target_dir=None):
++    source, output = source.resolve(), output.resolve()
++    workspace = source / "rust"
++    output.mkdir(parents=True, exist_ok=True)
++    snapshot = source_snapshot(source)
++    provenance = save_source_snapshot(source, output, snapshot)
++    (output / "source-provenance.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
++    build_env = dict(os.environ)
++    external_ort = None
++    external_ort_sha256 = None
++    if "ORT_DYLIB_PATH" in build_env:
++        if not build_env["ORT_DYLIB_PATH"]:
++            raise ValueError("ORT_DYLIB_PATH must name a runtime library file, or be unset")
++        external_ort = Path(build_env["ORT_DYLIB_PATH"]).resolve(strict=True)
++        if not external_ort.is_file():
++            raise ValueError(f"ORT_DYLIB_PATH must name a runtime library file: {external_ort}")
++        external_ort_sha256 = sha256(external_ort)
++        build_env["ORT_DYLIB_PATH"] = str(external_ort)
++    command = ["cargo", "test", "--locked", "--release", "-p", "zg-engine",
++               "--lib", "--no-run", "--message-format=json"]
++    if target_dir is not None:
++        command += ["--target-dir", str(target_dir.resolve())]
++    # Capture only the active Cargo invocation, never select a stale binary by glob.
++    started = time.monotonic()
++    with (output / "cargo.jsonl").open("w") as messages, (output / "build.log").open("w") as log:
++        subprocess.run(command, cwd=workspace, env=build_env, stdout=messages, stderr=log, check=True)
++    elapsed = time.monotonic() - started
++    records = [json.loads(line) for line in (output / "cargo.jsonl").read_text().splitlines()
++               if line.strip()]
++    binaries = [record["executable"] for record in records
++                if record.get("reason") == "compiler-artifact"
++    
+```
+
+**File**: `rust/micro-bench/pdf-quality/opendataloader-manifest.json` (added, +1621/-0)
+```diff
+@@ -0,0 +1,1621 @@
++{
++  "schema_version": 1,
++  "suite": "opendataloader",
++  "repository": "https://github.com/firecrawl/opendataloader-bench.git",
++  "commit": "340f25d70f5b2dbc4bc1cc6b154769f74b1fc745",
++  "selection": "All 200 PDFs and their checked-in Markdown references at the pinned commit; same corpus as the 2026-11-13 local PoC.",
++  "scorer_license": "Apache-2.0",
++  "dataset_source": "https://huggingface.co/datasets/upstage/dp-bench",
++  "dataset_license": "MIT (upstream DP-Bench dataset card)",
++  "scoring_sha256": {
++    "src/evaluator.py": "2f25d6075dc58c6ecc78b20e800cc3e369529543300340d92638440ef020ef5f",
++    "src/evaluator_reading_order.py": "9417db70bb475216d1b702e1e85f6e0af1ed113357aa8131f61fd2bcb3d21334",
++    "src/evaluator_table.py": "ace546919aef56d2c911daa8f42229b572d6e49c337a0a82497aa30ebb4df082",
++    "src/evaluator_heading_level.py": "839dd188a6f90eea30fd7e2f541e2431d51eb65a46500c9b1d08d619f2e1c173",
++    "src/converter_markdown_table.py": "48879a0a5033e26a0f59a34ebcaf29dc322f4947e019955767f38adfdf0b63c1"
++  },
++  "documents": 200,
++  "pages": 200,
++  "samples": [
++    {
++      "id": "01030000000001",
++      "pdf": "pdfs/01030000000001.pdf",
++      "pdf_sha256": "cd34bf0452e0bc9b7f26515c7426f9a197480478f52f464e67a0a5912221da69",
++      "ground_truth": "ground-truth/markdown/01030000000001.md",
++      "ground_truth_sha256": "9e72da44c4159cbfc20e37357cb73e89805cdf1bb6e2343ab00d46e958422f35",
++      "pages": 1
++    },
++    {
++      "id": "01030000000002",
++      "pdf": "pdfs/01030000000002.pdf",
++      "pdf_sha256": "5d089e42c7c614828adb0ec78abd0c87d078aa01b79789d79aecea6411ff53e8",
++      "ground_truth": "ground-truth/markdown/01030000000002.md",
++      "ground_truth_sha256": "2172c4d7c14a8d38d5b6be7675c15cb4bc0e0657cdebc95b7753297716d35402",
++      "pages": 1
++    },
++    {
++      "id": "01030000000003",
++      "pdf": "pdfs/01030000000003.pdf",
++      "pdf_sha256": "f23d48a7427bb9747681758df25281d6da6606363d6891058af006389747ee68",
++      "ground_truth": "ground-truth/markdown/01030000000003.md",
++      "ground_truth_sha256": "502daeec9543a420e6605f684c7221c5e250f5127946f190ae99452ca8f82e06",
++      "pages": 1
++    },
++    {
++      "id": "01030000000004",
++      "pdf": "pdfs/01030000000004.pdf",
++      "pdf_sha256": "0c00e243f924c0b33ccb0aede1a67b433927a1519cb33bfd704e23f6724dd560",
++      "ground_truth": "ground-truth/markdown/01030000000004.md",
++      "ground_truth_sha256": "0484029e0c9e66eea174a213594748cccf3bfeb0c900ef9107f67f4db18d49ff",
++      "pages": 1
++    },
++    {
++      "id": "01030000000005",
++      "pdf": "pdfs/01030000000005.pdf",
++      "pdf_sha256": "daa5167329cda28a8a3841b6d5b8a37ee30273285f174af98ce5c0e5c76c0976",
++      "ground_truth": "ground-truth/markdown/01030000000005.md",
++      "ground_truth_sha256": "a8ceae59dde6bacd42a71b311d4ce6b8d5613f5fc37569931a85b8d4f9164284",
++      "pages": 1
++    },
++    {
++      "id": "01030000000006",
++      "pdf": "pdfs/01030000000006.pdf",
++      "pdf_sha256": "9713894c940f2ad16f015d857757b003e4ecaaa1602afa72799c08526806f533",
++      "ground_truth": "ground-truth/markdown/01030000000006.md",
++      "ground_truth_sha256": "58156a2140dfa9310cd4030a000858f9314f80e2c878a14599e20c8416b5918b",
++      "pages": 1
++    },
++    {
++      "id": "01030000000007",
++      "pdf": "pdfs/01030000000007.pdf",
++      "pdf_sha256": "2fd524178510079b3618bd62ef2f0db3ff4e5f967afe578924c336d74e031f70",
++      "ground_truth": "ground-truth/markdown/01030000000007.md",
++      "ground_truth_sha256": "c3e24856057963eaa13468b90a5fe34b1c98538e1bc235d90600105d99588430",
++      "pages": 1
++    },
++    {
++      "id": "01030000000008",
++      "pdf": "pdfs/01030000000008.pdf",
++      "pdf_sha256": "906d54a21ef3c7bfac03f4bb613b0c79ef32fdf81b362450c79e98a96f88708a",
++      "ground_truth": "ground-truth/markdown/01030000000008.md",
++      "ground_truth_sha256": "bf3fbed65d87585f2b4d95381676f00d6ee4d471a3e7830eb048d46170eb0793",
++      "pages": 1
++    },
++    {
++      "id": "01030000000009",
++      "pdf": "pdfs/01030000000009.pdf",
++      "pdf_sha256": "9e22636736c43765307cbc5e876b0a18e340b52c909fc36043cefb38a7a11638",
++      "ground_truth": "ground-truth/markdown/01030000000009.md",
++      "ground_truth_sha256": "4bdf5e2995daccab8db1bca1da099751790caaaed54540b39a78634ddc68c925",
++      "pages": 1
++    },
++    {
++      "id": "01030000000010",
++      "pdf": "pdfs/01030000000010.pdf",
++      "pdf_sha256": "4d4bf58bf1563cdfb71b2e1272e95c33d01625a9627694fafdf0c69b50816ea5",
++      "ground_truth": "ground-truth/markdown/01030000000010.md",
++      "ground_truth_sha256": "b01befb4d0ac4ad3f8f6d11f9fd6fce4c43ec058a4159f498e103ff5090f64cd",
++      "pages": 1
++    },
++    {
++      "id": "01030000000011",
++      "pdf": "pdfs/01030000000011.pdf",
++      "pdf_sha256": "f3e3d62292122d9be48e262e7d8e1f9363bab000e26437ffb6f2f94afc3c2294",
++      "ground_truth": "ground-truth/markdown/01030000000011.md",
++      "ground_truth_sha256": "7edee42e869e5cf0a3de27430c099f0591014f619f11e7
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #449** (2026-11-23): fix(ci): support Cargo 1.100 CUDA fallback metadata (@feihongxu0824)
-- **PR #441** (2026-11-23): feat(rust): expose opt-in retrieval stage diagnostics (@Cuiyus)
-- **PR #437** (2026-11-18): fix(build): restore ONNX Runtime downloads via npmmirror (@feihongxu0824)
-- **PR #435** (2026-11-23): fix(rust): resolve python calls through annotated parameters and self members (@lnfjpt)
-- **PR #427** (2026-11-17): fix(rust): address the remaining issues in #418 (@lnfjpt)
-- **PR #424** (2026-11-17): fix(ort): release environment before CUDA provider destructors (@feihongxu0824)
+- **PR #493** (closed): feat(engine): resolve C# member calls across files (@liulx20)
+- **PR #492** (2026-12-04): feat(bench): drive embedding load with independent clients (@feihongxu0824)
+- **PR #483** (closed): Index nested code entities with source-mapped fragments and evidence-based deduplication (@egolearner)
+- **PR #479** (2026-12-04): ci: add manual PDF extraction quality benchmark (@feihongxu0824)
+- **PR #478** (2026-12-01): feat(models): add ModelScope fallback for PP-S (@feihongxu0824)
+- **PR #469** (2026-12-02): feat(benchmarks): add AACR code-review retrieval diagnostics (@zhanglei1949)
 
 ---
 
@@ -1831,42 +2475,21 @@ and a member one method writes was unknown to the methods beside it.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust): resolve python calls through annotated parameters and self members
+## X. bench): drive embedding load with independent clients
 
 **RULE**:
-When implementing operations in `rust/crates/zg-engine/src/extraction/graph.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zvec-ai/zvec-grep. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f18f2d9`: rust): resolve python calls through annotated parameters and self members. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ecd6fc9d`: bench): drive embedding load with independent clients. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/extraction/graph.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/crates/zg-engine/src/models/tests/model_micro_bench.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The bound type extraction records for a Python name a body rebinds to a
-/// value the index cannot place (`client = clients[0]`, `self.client = client`).
-///
-/// The write shadows what an earlier declaration stated — a parameter's
-/// annotation, a member's previous assignment — so the name holds no type from
-/// that line on. The resolver reads the sentinel as "stated, but undecided":
-/// the answer is not the type the name no longer holds, and a base class's
-/// member is not the answer either.
-pub(crate) const PYTHON_UNBOUND_TYPE: &str = "[[python_unbound]]";
-
-/// The bound type extraction records for a Python member a class writes as
-/// `None` (`self.client = None`).
-///
-/// The write is a declaration of the member — the class chooses what the name
-/// holds, so a base class's member of the same name is not the answer — but it
-/// states no type. It differs from [`PYTHON_UNBOUND_TYPE`], which leaves the
-/// member undecided even beside a write that does state a type: an optional
-/// member (`__init__` writes `None`, another method stores the real value) is
-/// still typed by the write that states one.
-pub(crate) const PYTHON_NONE_TYPE: &str = "[[python_none]]";
-
-    /// Th
+    client: usize,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1876,7 +2499,7 @@ pub(crate) const PYTHON_NONE_TYPE: &str = "[[python_none]]";
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f18f2d9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ecd6fc9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
