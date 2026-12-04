@@ -5713,10 +5713,10 @@
     "repository": "kcl-lang/kcl",
     "platform": "github",
     "sourceUrl": "https://github.com/kcl-lang/kcl",
-    "sourceVersion": "05194abb",
+    "sourceVersion": "58ff2a43",
     "license": "Apache-2.0",
-    "contentHash": "49fb6c8daa594de70b9c17e722656a78e53445d5178da462e3a2b3583e4786f0",
-    "lastHarvestedAt": "2026-11-24T09:57:13.332Z",
+    "contentHash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
+    "lastHarvestedAt": "2026-12-04T14:34:27.368Z",
     "learningId": "learn-github-kcl-lang-kcl"
   },
   "apache-incubator-pegasus": {
@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
-    "lastHarvestedAt": "2026-11-29T19:06:44.693Z",
+    "contentHash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
+    "lastHarvestedAt": "2026-12-04T14:34:16.733Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {

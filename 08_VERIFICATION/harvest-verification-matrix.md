@@ -16053,3 +16053,5 @@
 | `CYCLE-20261204-K3RB` | `2026-12-04T14:18:40.007Z` | `IFM/PAN2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ifm-pan2-learnings.md` | Yes (`2e4e0c02...`) |
 | `CYCLE-20261204-KGJS` | `2026-12-04T14:18:56.584Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12231` | Yes (`3d728dd3...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T14:19:32.705Z` | `dathere-qsv` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C84739D7` [Domain H] | Yes (`0677d05c...`) |
+| `CYCLE-20261204-46JB` | `2026-12-04T14:34:16.727Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md` | Yes (`04ffc37f...`) |
+| `CYCLE-20261204-4EQR` | `2026-12-04T14:34:27.363Z` | `kcl-lang/kcl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12232` | Yes (`7e31a30c...`) |

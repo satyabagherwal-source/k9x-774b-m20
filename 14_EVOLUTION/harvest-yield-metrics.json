@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T14:18:56.595Z",
-  "total_cycles_completed": 15205,
-  "total_learnings_persisted": 15205,
-  "total_rules_promoted": 13254,
+  "last_updated": "2026-12-04T14:34:27.374Z",
+  "total_cycles_completed": 15207,
+  "total_learnings_persisted": 15207,
+  "total_rules_promoted": 13255,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:22:38.113Z",
-      "repository": "RediSearch/RediSearch",
-      "learningId": "learn-github-redisearch-redisearch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:32:29.921Z",
-      "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-      "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:32:49.840Z",
       "repository": "dragonflydb/dragonfly",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T14:18:56.595Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:34:16.739Z",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T14:34:27.374Z",
+      "repository": "kcl-lang/kcl",
+      "learningId": "learn-github-kcl-lang-kcl",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

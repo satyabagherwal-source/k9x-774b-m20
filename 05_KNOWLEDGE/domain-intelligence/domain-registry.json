@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T14:19:35.755Z",
+  "last_updated": "2026-12-04T14:34:33.440Z",
   "total_records": 3322,
   "domains": {
     "A": {
@@ -10055,8 +10055,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "233760d0d77a0b99f5b509db9c9377b7fe42e3dbf7fa75ea78e7a1f74c4d2198",
-      "created_at": "2026-12-04T13:22:28.354Z"
+      "content_hash": "0493cf67b4027178d01b68c4485c995ce5c22a17c38684fccba2e3d619700fcd",
+      "created_at": "2026-12-04T14:34:33.440Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25403,8 +25403,8 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-research-knowled.md",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "content_hash": "6552142e3f2c3c0636d1bdf24c475b4c703fd72a450d8aaa747788421f102503",
-      "created_at": "2026-11-29T19:06:45.029Z"
+      "content_hash": "42b70692d1742a968da16428c6cac28ddb4c9f7fe1255b45d8146f946133099d",
+      "created_at": "2026-12-04T14:34:17.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -25412,8 +25412,8 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings-resear.md",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
-      "content_hash": "e5da3d9cc314932400a227b7296ca02700c8b90deea18ac357dc66ea7a56eda8",
-      "created_at": "2026-11-29T19:06:56.639Z"
+      "content_hash": "f97143aa8b9b232cad1a6ab9ed33c677760e0f323af48d8dc8fd185938175130",
+      "created_at": "2026-12-04T14:34:31.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -28864,8 +28864,8 @@
       "title": "Product Intelligence: kcl-lang/kcl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-kcl-lang-kcl-product-intelligence-kcl-lang-kcl-core-invariants.md",
       "repository": "kcl-lang/kcl",
-      "content_hash": "6c3f445784df837f2997313c60bab01e9b25bcaba03c8606f384a9cd054961bb",
-      "created_at": "2026-11-24T09:57:13.758Z"
+      "content_hash": "2b277449893782b57deebecc63f9232d9f1a876d3dd040ad4409a0e72a88ffb3",
+      "created_at": "2026-12-04T14:34:27.924Z"
     },
     "domain_intelligence-architecture-intelligence-redisearch-redisearch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-redisearch-redisearch-core-invariants",
@@ -36356,8 +36356,8 @@
       "title": "Product Intelligence: kcl-lang-kcl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-kcl-lang-kcl-learnings-product-intelligence-kcl-lang-kcl-learnings-core-invarian.md",
       "repository": "kcl-lang-kcl-learnings",
-      "content_hash": "2ae6b6c2e2d7445777eceb4ecefc730a2d2cfeefed6002905095f32faa8a775e",
-      "created_at": "2026-11-24T09:57:23.363Z"
+      "content_hash": "f2cb1eca47accd1090ffaf3cece7d610488a13c50b23330f56e44b8eb0ebc265",
+      "created_at": "2026-12-04T14:34:32.285Z"
     },
     "DOM-D-AF6D9DEB": {
       "record_id": "DOM-D-AF6D9DEB",

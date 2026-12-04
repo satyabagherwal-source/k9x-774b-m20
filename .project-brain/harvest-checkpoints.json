@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T14:18:56.599Z",
+  "last_updated": "2026-12-04T14:34:27.377Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8691,14 +8691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kcl-lang-kcl",
-      "content_hash": "49fb6c8daa594de70b9c17e722656a78e53445d5178da462e3a2b3583e4786f0",
-      "verified_at": "2026-11-24T09:57:13.349Z",
+      "content_hash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
+      "verified_at": "2026-12-04T14:34:27.376Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T09:57:13.349Z"
+      "last_updated": "2026-12-04T14:34:27.376Z"
     },
     "apache/incubator-pegasus": {
       "repository": "apache/incubator-pegasus",
@@ -19146,14 +19146,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
-      "verified_at": "2026-11-29T19:06:44.704Z",
+      "content_hash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
+      "verified_at": "2026-12-04T14:34:16.742Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:06:44.704Z"
+      "last_updated": "2026-12-04T14:34:16.742Z"
     },
     "n4ze3m/tiny-voca": {
       "repository": "n4ze3m/tiny-voca",

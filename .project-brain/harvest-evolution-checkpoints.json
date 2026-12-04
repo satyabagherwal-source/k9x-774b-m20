@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T14:19:36.269Z",
+  "last_updated": "2026-12-04T14:34:33.912Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T13:22:27.417Z",
+      "processed_at": "2026-12-04T14:34:32.766Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1198,7 +1198,7 @@
       "staged_for_review": 1
     },
     "kcl-lang-kcl-learnings.md": {
-      "processed_at": "2026-11-24T09:57:22.952Z",
+      "processed_at": "2026-12-04T14:34:31.702Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3188,7 +3188,7 @@
       "staged_for_review": 1
     },
     "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md": {
-      "processed_at": "2026-11-29T19:06:56.265Z",
+      "processed_at": "2026-12-04T14:34:31.116Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7653,
+  "total_dossiers_evaluated": 7656,
   "total_canonical_promoted": 722,
-  "total_staged_for_review": 5768
+  "total_staged_for_review": 5771
 }

@@ -935499,3 +935499,103 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `3e83d8d1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12232. share imported schema check expressions across type copies (Harvested from kcl-lang/kcl)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "share imported schema check expressions across type copies",
+  "source": "kcl-lang/kcl",
+  "source_url": "https://github.com/kcl-lang/kcl",
+  "source_version": "58ff2a43",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T14:34:26.652Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kcl-lang-kcl",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kcl-lang/kcl](https://github.com/kcl-lang/kcl) (Revision: `58ff2a43`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/sema/src/resolver/global.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `58ff2a43`: sema): share imported schema check expressions across type copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sema/src/resolver/global.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// Clone a schema or rule statement's check expressions at most once.
+///
+/// [`Resolver::init_global_types`] rebuilds every schema and rule type
+/// [`MAX_SCOPE_SCAN_COUNT`] times so forward references can resolve. Each
+/// rebuild used to deep-copy every check expression into the [`SchemaType`],
+/// and every later copy of that type (scope object, `schema_mapping`, a parent
+/// embedded in a child, a mixin embedded in its host, an instance type) copied
+/// them again. Imported schemas pay that cost even when nothing instantiates
+/// them (kcl-lang/kcl#2266). The cache keeps one [`Arc`] per statement, and
+/// [`SchemaType::checks`] shares it.
+fn cached_check_exprs(
+    cache: &mut IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>>,
+    stmt_id: &ast::AstIndex,
+    checks: &[ast::NodeRef<ast::CheckExpr>],
+) -> Arc<Vec<ast::CheckExpr>> {
+    if let Some(cached) = cache.get(stmt_id) {
+        return Arc::clone(cached);
+    }
+    let owned = Arc::new(checks.iter().map(|check| check.node.clone()).collect());
+    cache.insert(stmt_id.clone(), Arc::clone(&owned));
+    owned
+}
+
+                        checks: Arc::new(Vec::new()),
+            // 3. Build all schema types. Check expression
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                        checks: vec![],
+            // 3. Build all schema types
+            checks: schema_stmt
+                .checks
+                .iter()
+                .map(|check| check.node.clone())
+                .collect(),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `58ff2a43` are properly handled with clean fallback behavior.

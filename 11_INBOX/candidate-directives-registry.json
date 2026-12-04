@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T14:19:35.472Z",
+  "last_updated": "2026-12-04T14:34:33.190Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-JTVZ",
+      "id": "CD-4J8I",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JTVZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-4J8I-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -105825,6 +105825,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C999BB-bump-version-number.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-4EYY",
+      "directive_title": "share imported schema check expressions across type copies",
+      "source_repo": "kcl-lang/kcl",
+      "source_commit": "58ff2a43",
+      "staged_file": "11_INBOX/candidate-directives/CD-4EYY-share-imported-schema-check-expressions-across-type-copies.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-919E19",
+      "directive_title": "Forensic Learning Record (Deep Inspection): HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-919E19-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-4IC4",
+      "directive_title": "sema): share imported schema check expressions across type copies",
+      "source_repo": "kcl-lang-kcl-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4IC4-sema-share-imported-schema-check-expressions-across-type-copies.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-61366C",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-61366C-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-04"
     }
   ]

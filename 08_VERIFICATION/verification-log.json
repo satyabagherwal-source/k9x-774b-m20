@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-1JE0",
-    "timestamp": "2026-12-03T02:08:43.368Z",
-    "repository": "salvo-rs/salvo",
-    "learningId": "learn-github-salvo-rs-salvo",
-    "contentHash": "3df4f0265387852b29fa31959c1288f215ea5cd7b112e0bffc0053df806008cd",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-1OKW",
-    "timestamp": "2026-12-03T02:08:50.096Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "b233d5519c305086331b39416c86352272847dee2464826189149b2a0d3672e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-1TU0",
     "timestamp": "2026-12-03T02:08:56.904Z",
     "repository": "apache/pinot",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "3d728dd3b5f3e5005bc64e51ee0a1d241c8779080a336133ac975340b2bb5e05",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-46JB",
+    "timestamp": "2026-12-04T14:34:16.727Z",
+    "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+    "contentHash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-4EQR",
+    "timestamp": "2026-12-04T14:34:27.363Z",
+    "repository": "kcl-lang/kcl",
+    "learningId": "learn-github-kcl-lang-kcl",
+    "contentHash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

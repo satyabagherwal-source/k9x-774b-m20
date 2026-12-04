@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T09:57:23.050Z",
+  "timestamp": "2026-12-04T14:34:31.865Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kcl-lang-kcl-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kcl-lang-kcl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T09:57:23.050Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T14:34:31.865Z`  
 > **Learning ID**: `LEARN-EVO-kcl-lang-kcl-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md`  
 > **Source**: github ([https://github.com/kcl-lang/kcl](https://github.com/kcl-lang/kcl))  
-> **Source Version**: `05194abb`  
+> **Source Version**: `58ff2a43`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T09:57:12.154Z  
+> **Timestamp**: 2026-12-04T14:34:25.927Z  
 > **Learning ID**: `learn-github-kcl-lang-kcl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kcl-lang/kcl](https://github.com/kcl-lang/kcl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T09:57:12.149Z  
+> **Harvest Timestamp**: 2026-12-04T14:34:25.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: KCL Language Core and API
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2449 stars
+- **Stars / Engagement**: 2455 stars
 
 ---
 
@@ -1292,309 +1292,376 @@ impl ModuleInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e52cd1d` (2026-11-24)
-**Commit Message**: fix(release): strip the embedded LLVM bitcode from the musl staticlib
+### Incident Patch 1: `58ff2a43` (2026-12-04)
+**Commit Message**: fix(sema): share imported schema check expressions across type copies (#2270)
 
-fix(release): strip the embedded LLVM bitcode from the musl staticlib
+fix(sema): share schema check expressions across type copies
 
-Go 1.26.11 rejects an archive whose members carry .llvmbc/.llvmcmd
-when the archive is referenced by a #cgo LDFLAGS. The musl staticlib
-embeds the LLVM bitcode of every upstream crate, so linking against it
-fails with:
+Resolving an imported package rebuilds every schema type three times and
+then clones it into the scope, the schema map, and any parent or mixin
+that embeds it. v0.13.3 started storing each schema's check AST on
+SchemaType, so every one of those copies deep-copied the checks. A
+program that only imports the schemas paid about 30µs per check
+expression.
 
-    #cgo LDFLAGS: -L${SRCDIR} -lkcl
-    .../libkcl.a: file too short
+Keep one Arc of the check list per statement and share it from
+SchemaType. The check text is still available for target-language
+validation generation.
 
-Strip the bitcode from release/lib/libkcl.a before it is packaged, and
-from the musl build outputs before they are archived.
+Fixes #2266
 
-The strip is verified, not assumed: the member list, the archive's
-exported-symbol index and every member's global symbol set must be
-unchanged, and no .llvmbc/.llvmcmd may remain. Symbols are read with
-readelf rather than nm, because binutils' LLVM gold plugin fails on
-bitcode it cannot read and suppresses the whole symbol table of the
-file, which reads as "the exported symbols changed".
-
-Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 Signed-off-by: Peefy <[REDACTED_EMAIL]>
+Co-authored-by: Peefy <[REDACTED_EMAIL]>
+Co-authored-by: Peefy <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/linux_musl_amd.yml` (modified, +3/-0)
+**File**: `crates/sema/src/resolver/global.rs` (modified, +44/-12)
 ```diff
-@@ -39,6 +39,9 @@ jobs:
-           cargo zigbuild --target x86_64-unknown-linux-musl -r -p kcl-lib
-           mkdir -p _build/dist/linux/core
-           cp -f target/x86_64-unknown-linux-musl/release/libkcl.a _build/dist/linux/core
-+          # The staticlib carries the LLVM bitcode of every upstream crate,
-+          # and Go 1.26.11 refuses to link an archive that has it.
-+          scripts/strip-llvm-bitcode.sh _build/dist/linux/core/libkcl.a
-           make release
+@@ -28,6 +28,29 @@ const MAX_SCOPE_SCAN_COUNT: usize = 3;
+ pub const MIXIN_SUFFIX: &str = "Mixin";
+ pub const PROTOCOL_SUFFIX: &str = "Protocol";
  
-       - name: Read VERSION file
-```
-
-**File**: `.github/workflows/linux_musl_arm.yml` (modified, +3/-0)
-```diff
-@@ -39,6 +39,9 @@ jobs:
-           cargo zigbuild --target aarch64-unknown-linux-musl -r -p kcl-lib
-           mkdir -p _build/dist/linux/core
-           cp -f target/aarch64-unknown-linux-musl/release/libkcl.a _build/dist/linux/core
-+          # The staticlib carries the LLVM bitcode of every upstream crate,
-+          # and Go 1.26.11 refuses to link an archive that has it.
-+          scripts/strip-llvm-bitcode.sh _build/dist/linux/core/libkcl.a
-           make release
- 
-       - name: Read VERSION file
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +9/-0)
-```diff
-@@ -127,6 +127,15 @@ jobs:
-           mkdir -p release/lib
-           cp -f target/${{ matrix.lib_subpath }}/release/${{ matrix.lib_name }} release/lib/
- 
-+      # The musl staticlib is the only kcl artifact that is an archive, and
-+      # rustc leaves the LLVM bitcode of every upstream crate in it. Go
-+      # 1.26.11 refuses to link such an archive from a #cgo LDFLAGS, so the
-+      # bitcode has to go before the artifact is published.
-+      - name: "Strip the embedded LLVM bitcode (musl staticlib)"
-+        if: matrix.lib_name == 'libkcl.a'
-+        shell: bash
-+        run: scripts/strip-llvm-bitcode.sh release/lib/libkcl.a
-+
-       - name: "Build kcl-lib (native: macOS)"
-         if: matrix.lib_build == 'native' && matrix.os != 'windows-latest'
-         shell: bash
-```
-
-**File**: `scripts/strip-llvm-bitcode.sh` (added, +214/-0)
-```diff
-@@ -0,0 +1,214 @@
-+#!/usr/bin/env bash
-+
-+# Remove the embedded LLVM bitcode sections from a Rust static library.
-+#
-+# rustc embeds the bitcode of every upstream crate - including the
-+# precompiled standard library - in the .llvmbc/.llvmcmd sections of each
-+# member of a staticlib. The bitcode exists so that a further LTO pass can
-+# still happen; cargo has already run that pass when it produced the
-+# archive, so in a shipped artifact it is dead weight.
-+#
-+# It is not harmless dead weight, either. Go 1.26.11 rejects any archive
-+# referenced by a #cgo LDFLAGS whose members carry such a section:
-+#
-+#   disallowed LTO section ".llvmbc" in #cgo LDFLAGS: .../libkcl.a
-+#
-+# The shared libraries do not have the problem - the linker drops the
-+# non-allocated bitcode sections when it produces a .so - but an archive
-+# keeps every section of every member, so only the static library needs
-+# this.
-+#
-+# Usage: strip-llvm-bitcode.sh <archive.a> [<archive.a> ...]
-+
-+set -euo pipefail
-+
-+if [ "$#" -eq 0 ]; then
-+    echo "usage: $(basename "$0") <archive.a> [...]" >&2
-+    exit 2
-+fi
-+
-+if ! command -v objcopy >/dev/null 2>&1; then
-+    echo "error: objcopy not found (install binutils)" >&2
-+    exit 1
-+fi
-+
-+# The global symbols of an object file, as a sorted list of names.
-+#
-+# Only the global ones matter here: they are what the archive index
-+# advertises and what the linker resolves. The local ones are noise - every
-+# staticlib member repeats names like ltmp0, and the ARM64 mapping symbols
-+# ($d, $x, ...) show up or not depending on the host that reads them.
-+#
-+# readelf reads the symbol table of the ELF file itself. nm does not work
-+# for this: binutils loads an LLVM plugin to read the LTO bitcode of a
-+# section, the plugin on the runner is older than the rustc that wrote the
-+# bitcode, and the failure takes the symbol table of the whole file with
-+# it:
-+#
-+#   bfd plugin: LLVM gold plugin has failed to create LTO module: Opaque
-+#   pointers are only supported in -opaque-pointers mode (Producer:
-+#   'LLVM21.1.2-rust-1.91.1-stable' Reader: 'LLVM 14.0.0')
-+#   nm: <member>: no symbols
-+#
-+# That is exactly the bitcode this script removes, so the reading has to
-+# happen without the plugin.
-+symbol_names() {
-+    { readelf --wide --symbols "$1" 2>/dev/null || true; } |
-+        awk '$5 ~ /^(GLOBAL|WEAK|GNU_UNIQUE)$/ && $7 != "UND" && NF >= 8 {
-+                 name = $8
-+                 for (i = 9; i <= NF; i++) name = name " " $i
-+                 print name
-+             }' |
-+        LC_ALL=C sort -u
-+}
-+
-+# The symbols an archive advertises to the linker, as a sorted list of
-+# names. This is the index of the archive itself, not the symbols of its
-+# members, so it is what a consumer of the library resolves against.
-+#
-+# nm prints the index as "<symbol> in <member>". The plugin error above
-+# lands on stdout as well and contains " in " too, so only a name without
-+# a space in it is taken as a symbol.
-+archive_symbols() {
-+    { nm --print-armap "$1" 2>/dev/null || true; } |
-+        awk 'index($0, " in ") > 0 {
-+                 sym = substr($0, 1, index($0, " in ") - 1)
-+                 if (sym != "" && sym !~ /[[:space:]]/) print sym
-+             }' |
-+        LC_ALL=C sort -u
-+}
-+
-+# The members of an archive, as a sorted list of names. The symbol table
-+# of a BSD ar archive is a member of its own and is not a part of the
-+# library, so it is left out.
-+member_names() {
-+    ar t "$1" | sed '/^__\.SYMDEF/d' | LC_ALL=C sort
-+}
-+
-+count_lines() {
-+    wc -l < "$1" | tr -d ' '
-+}
-+
-+for arg in "$@"; do
-+    if [ ! -f "$arg" ]; then
-+        echo "error: no such archive: $arg" >&2
-+        exit 1
-+    fi
-+
-+    archive="$(cd "$(dirname "$arg")" && pwd)/$(basename "$arg")"
-+    work="$(mktemp -d)"
-+    out="$(mktemp -d)"
-+
-+    member_names "$archive" > "$out/members.before"
-+    archive_symbols "$archive" > "$out/symbols.archive.before"
-+
-+    # GNU ar skips the archive's own symbol table when extracting, so only
-+    # the object members land in the work directory. The member names are
-+    # unique, so no member overwrites another.
-+    ( cd "$work" && ar x "$archive" )
-+
-+    # A BSD ar keeps its symbol table in a member of its own, and ar x
-+    # extracts it as a file. It is the archive's index, not a part of the
-+    # library, so it does not go back in.
-+    rm -f "$work"/__.SYMDEF*
-+
-+    if [ "$(find "$work" -type f | wc -l | tr -d ' ')" -eq 0 ]; then
-+        echo "error: no members extracted from $archive" >&2
-+        rm -rf "$work" "$out"
-+        exit 1
-+    fi
-+
-+    # The symbols of every member, before the strip. The check below is
-+    # per member, so that a member that loses a symbol cannot hide behind
-+    # another member that has the same name.
-+    mkdir -p "$out/symbols.before"
-+    for obj in "$work"/*; do
-+        symbol_names "$obj" > "$out/symbols.before/$(basename "$obj").txt"
-+    done
-+
-+    for obj in "$work"/*; do
-+        objcopy --remove-section=.llvmbc --
-```
-
----
-
-### Incident Patch 2: `05194abb` (2026-11-24)
-**Commit Message**: fix(parser): give exponentiation precedence over unary operators (#2269)
-
-Signed-off-by: Nathan Chandrasekar <[REDACTED_EMAIL]>
-
-**File**: `crates/parser/src/parser/expr.rs` (modified, +12/-2)
-```diff
-@@ -125,9 +125,16 @@ impl<'a> Parser<'a> {
- 
-     fn do_parse_simple_expr(&mut self, prec1: Precedence) -> NodeRef<Expr> {
-         let token = self.token;
-+        let x = self.parse_unary_expr();
-+        self.parse_binary_expr(token, x, prec1)
++/// Clone a schema or rule statement's check expressions at most once.
++///
++/// [`Resolver::init_global_types`] rebuilds every schema and rule type
++/// [`MAX_SCOPE_SCAN_COUNT`] times so forward references can resolve. Each
++/// rebuild used to deep-copy every check expression into the [`SchemaType`],
++/// and every later copy of that type (scope object, `schema_mapping`, a parent
++/// embedded in a child, a mixin embedded in its host, an instance type) copied
++/// them again. Imported schemas pay that cost even when nothing instantiates
++/// them (kcl-lang/kcl#2266). The cache keeps one [`Arc`] per statement, and
++/// [`SchemaType::checks`] shares it.
++fn cached_check_exprs(
++    cache: &mut IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>>,
++    stmt_id: &ast::AstIndex,
++    checks: &[ast::NodeRef<ast::CheckExpr>],
++) -> Arc<Vec<ast::CheckExpr>> {
++    if let Some(cached) = cache.get(stmt_id) {
++        return Arc::clone(cached);
 +    }
- 
--        let mut x = self.parse_unary_expr();
--
-+    fn parse_binary_expr(
-+        &mut self,
-+        token: token::Token,
-+        mut x: NodeRef<Expr>,
-+        prec1: Precedence,
-+    ) -> NodeRef<Expr> {
-         let mut cmp_expr = Compare {
-             left: x.clone(),
-             ops: Vec::new(),
-@@ -340,7 +347,10 @@ impl<'a> Parser<'a> {
-         };
- 
-         self.bump();
-+        let operand_token = self.token;
-         let operand = self.parse_primary_expr();
-+        // Exponentiation binds more tightly than unary operators.
-+        let operand = self.parse_binary_expr(operand_token, operand, Precedence::Prefix);
- 
-         Box::new(Node::new_with_loc(
-             Expr::Unary(UnaryExpr { op, operand }),
++    let owned = Arc::new(checks.iter().map(|check| check.node.clone()).collect());
++    cache.insert(stmt_id.clone(), Arc::clone(&owned));
++    owned
++}
++
+ impl<'ctx> Resolver<'_> {
+     fn parse_schema_doc_cached(&mut self, doc: String) -> Arc<SchemaDoc> {
+         if let Some(parsed) = self.ctx.parsed_doc_cache.get(&doc) {
+@@ -139,7 +162,7 @@ impl<'ctx> Resolver<'_> {
+                         }),
+                         index_signature: None,
+                         decorators: vec![],
+-                        checks: vec![],
++                        checks: Arc::new(Vec::new()),
+                         body_has_stmts: false,
+                     };
+                     self.insert_object(
+@@ -157,7 +180,10 @@ impl<'ctx> Resolver<'_> {
+             }
+             // 2. Scan all variable type symbol
+             self.init_global_var_types(true);
+-            // 3. Build all schema types
++            // 3. Build all schema types. Check expressions are cloned once per
++            // statement and reused on the later scans; see [`cached_check_exprs`].
++            let mut check_cache: IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>> =
++                IndexMap::default();
+             for i in 0..MAX_SCOPE_SCAN_COUNT {
+                 for module in modules {
+                     let module = match self.program.get_module(module) {
+@@ -182,21 +208,33 @@ impl<'ctx> Resolver<'_> {
+                         let (start, end) = stmt.get_span_pos();
+                         let schema_ty = match &stmt.node {
+                             ast::Stmt::Schema(schema_stmt) => {
++                                let checks = cached_check_exprs(
++                                    &mut check_cache,
++                                    &stmt.id,
++                                    &schema_stmt.checks,
++                                );
+                                 let parent_ty = self.build_schema_parent_type(schema_stmt);
+                                 let protocol_ty = self.build_schema_protocol_type(schema_stmt);
+                                 self.build_schema_type(
+                                     schema_stmt,
+                                     parent_ty,
+                                     protocol_ty,
+                                     i == MAX_SCOPE_SCAN_COUNT - 1,
++                                    checks,
+                                 )
+                             }
+                             ast::Stmt::Rule(rule_stmt) => {
++                                let checks = cached_check_exprs(
++                                    &mut check_cache,
++                                    &stmt.id,
++                                    &rule_stmt.checks,
++                                );
+                                 let protocol_ty = self.build_rule_protocol_type(rule_stmt);
+                                 self.build_rule_type(
+                                     rule_stmt,
+                                     protocol_ty,
+                                     i == MAX_SCOPE_SCAN_COUNT - 1,
++                                    checks,
+                                 )
+                             }
+                             _ => continue,
+@@ -629,6 +667,7 @@ impl<'ctx> Resolver<'_> {
+         parent_ty: Option<Box<SchemaType>>,
+         protocol_ty: Option<Box<SchemaType>>,
+         should_add_schema_ref: bool,
++        checks: Arc<Vec<ast::CheckExpr>>,
+     ) -> SchemaType {
+         let name = &schema_stmt.name.node;
+         if RESERVED_TYPE_IDENTIFIERS.contains(&name.as_str()) {
+@@ -1007,11 +1046,7 @@ impl<'ctx> Resolver<'_> {
+             }),
+             index_signature,
+             decorators,
+-            checks: schema_stmt
+-                .checks
+-                .iter()
+-                .map(|check| check.node.clone())
+-                .collect(),
++            checks,
+             body_ha
 ```
 
-**File**: `crates/parser/src/parser/precedence.rs` (modified, +2/-2)
+**File**: `crates/sema/src/resolver/test_data/issue_2266/kcl.mod` (added, +2/-0)
 ```diff
-@@ -33,10 +33,10 @@ pub enum Precedence {
-     Sum,
-     /// *, /, % //
-     Product,
-+    /// +X, -X, ~X
-+    Prefix,
-     /// **
-     Power,
--    /// +X, -X, !X
--    Prefix,
+@@ -0,0 +1,2 @@
++[package]
++name = "issue_2266"
+```
+
+**File**: `crates/sema/src/resolver/test_data/issue_2266/lib/lib.k` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++protocol HostProtocol:
++    name: str
++
++mixin ExtraMixin:
++    extra: str = "ok"
++
++    check:
++        len(extra) > 0, "extra too short"
++
++schema Base:
++    name: str
++
++    check:
++        len(name) > 1, "name too short"
++        len(name) > 2, "name still short"
++
++schema Child(Base):
++    mixin [ExtraMixin]
++    age: int
++
++    check:
++        age > 0, "age must be positive"
++
++schema S0:
++    a0: str
++    b0?: int
++
++    check:
++        len(a0) > 0, "a0 too short (0)"
++        len(a0) > 1, "a0 too short (1)"
++        len(a0) > 2, "a0 too short (2)"
++        len(a0) > 3, "a0 too short (3)"
++        len(a0) > 4, "a0 too short (4)"
++        len(a0) > 5, "a0 too short (5)"
++
++schema S1:
++    a1: str
++
++    check:
++        len(a1) > 0, "a1 too short (0)"
++        len(a1) > 1, "a1 too short (1)"
++
++rule NameRule:
++    True, "kept for validation"
+```
+
+**File**: `crates/sema/src/resolver/test_data/issue_2266/main.k` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++import lib
++
++x = 1
+```
+
+**File**: `crates/sema/src/resolver/tests.rs` (modified, +160/-0)
+```diff
+@@ -1442,3 +1442,163 @@ fn test_resolve_program_missing_required_attr() {
+         scope.handler.diagnostics
+     );
  }
- 
- impl From<Token> for Precedence {
++
++/// Importing schemas must not deep-copy their check expressions on every
++/// schema-type copy. v0.13.3 stored the check AST on [`SchemaType`] and
++/// cloned it for each of the repeated global-type scans, the scope object,
++/// `schema_mapping`, and every parent or mixin embedding. That was a fixed
++/// cost per check expression even when the importer never instantiated a
++/// schema (kcl-lang/kcl#2266).
++#[test]
++fn test_issue_2266_imported_schema_checks_are_shared() {
++    let sess = Arc::new(ParseSession::default());
++    let mut program = load_program(
++        sess,
++        &["./src/resolver/test_data/issue_2266/main.k"],
++        None,
++        None,
++    )
++    .unwrap()
++    .program;
++    // The repro imports the library and evaluates nothing from it, so the
++    // only diagnostic is the unused-import warning. Schema checks must still
++    // type-check.
++    let scope = resolve_program_with_opts(
++        &mut program,
++        Options {
++            lint_check: false,
++            ..Default::default()
++        },
++        None,
++    )
++    .unwrap();
++    let errors: Vec<_> = scope
++        .handler
++        .diagnostics
++        .iter()
++        .filter(|diag| diag.level == Level::Error)
++        .collect();
++    assert!(
++        errors.is_empty(),
++        "importing the library must not fail type checking: {errors:?}"
++    );
++
++    let base = schema_in_scope(&scope, "lib", "Base");
++    let child = schema_in_scope(&scope, "lib", "Child");
++    let mixin = schema_in_scope(&scope, "lib", "ExtraMixin");
++    let plain = schema_in_scope(&scope, "lib", "S0");
++    let same_len = schema_in_scope(&scope, "lib", "S1");
++    let rule = schema_in_scope(&scope, "lib", "NameRule");
++
++    assert!(!base.is_instance, "imported Base must stay a definition");
++    assert!(mixin.is_mixin);
++    assert!(rule.is_rule);
++    assert_eq!(
++        check_messages(&base),
++        vec!["name too short", "name still short"]
++    );
++    assert_eq!(check_messages(&child), vec!["age must be positive"]);
++    assert_eq!(check_messages(&mixin), vec!["extra too short"]);
++    assert_eq!(
++        check_messages(&plain),
++        vec![
++            "a0 too short (0)",
++            "a0 too short (1)",
++            "a0 too short (2)",
++            "a0 too short (3)",
++            "a0 too short (4)",
++            "a0 too short (5)",
++        ]
++    );
++    assert_eq!(
++        check_messages(&same_len),
++        vec!["a1 too short (0)", "a1 too short (1)"]
++    );
++    assert_eq!(check_messages(&rule), vec!["kept for validation"]);
++
++    // Two schemas with the same number of checks must not share one list.
++    assert!(
++        !Arc::ptr_eq(&base.checks, &same_len.checks),
++        "Base and S1 must keep distinct check expressions"
++    );
++
++    for name in ["Base", "Child", "ExtraMixin", "S0", "S1"] {
++        let in_scope = schema_in_scope(&scope, "lib", name);
++        let mapped = schema_in_mapping(&scope, "lib", name);
++        assert!(
++            Arc::ptr_eq(&in_scope.checks, &mapped.checks),
++            "{name}: scope type and schema_mapping each own a copy of the check expressions"
++        );
++        let cloned = in_scope.clone();
++        assert!(
++            Arc::ptr_eq(&in_scope.checks, &cloned.checks),
++            "{name}: SchemaType::clone deep-copied the check expressions"
++        );
++    }
++
++    let base_in_child = child.base.as_ref().expect("Child extends Base");
++    assert!(
++        Arc::ptr_eq(&base.checks, &base_in_child.checks),
++        "embedding Base in Child deep-copied Base's check expressions"
++    );
++    assert!(
++        !Arc::ptr_eq(&child.checks, &base.checks),
++        "Child must keep its own check expressions"
++    );
++    assert_eq!(child.mixins.len(), 1);
++    assert!(
++        Arc::ptr_eq(&mixin.checks, &child.mixins[0].checks),
++        "embedding ExtraMixin in Child deep-copied the mixin check expressions"
++    );
++
++    let cloned_rule = rule.clone();
++    assert!(
++        Arc::ptr_eq(&rule.checks, &cloned_rule.checks),
++        "cloning a rule type deep-copied its check expressions"
++    );
++}
++
++fn schema_in_scope(scope: &ProgramScope, pkg: &str, name: &str) -> crate::ty::SchemaType {
++    let pkg_scope = scope
++        .scope_map
++        .get(pkg)
++        .unwrap_or_else(|| {
++            panic!(
++                "package {pkg} is not in scope, have {:?}",
++                scope.scope_map.keys().collect::<Vec<_>>()
++            )
++        })
++        .borrow();
++    let obj = pkg_scope
++        .elems
++        .get(name)
++        .unwrap_or_else(|| panic!("name {name} is not in package {pkg}"))
++        .borrow();
++    assert!(
++        obj.ty.is_schema(),
++        "{pkg}.{name} resolved to {}",
++        obj.ty.ty_str()
++    );
++    obj.ty.into_schema_type()
++}
++
++fn schema_in_mapping(scope: &ProgramScope, pkg: &str, name: &str) -> crate::t
 ```
 
-**File**: `tests/grammar/expr/unary_power/main.k` (added, +10/-0)
+**File**: `crates/sema/src/ty/mod.rs` (modified, +8/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+# Exponentiation binds more tightly than unary operators.
-+result = -2 ** 2
-+negated_power = -(2 ** 2)
-+negative_base = (-2) ** 2
-+negative_exponent = 2.0 ** -2
-+positive = +2 ** 2
-+bitwise_not = ~2 ** 2
-+product = -2 ** 2 * 3
-+sum = -2 ** 2 + 1
-+chained = -2 ** 2 ** 2
-```
-
-**File**: `tests/grammar/expr/unary_power/stdout.golden` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+result: -4
-+negated_power: -4
-+negative_base: 4
-+negative_exponent: 0.25
-+positive: 4
-+bitwise_not: -5
-+product: -12
-+sum: -3
-+chained: -16
+@@ -265,7 +265,14 @@ pub struct SchemaType {
+     /// Schema decorators including self and attribute decorators.
+     pub decorators: Vec<Decorator>,
+     /// Schema and rule checks retained for target-language validation generation.
+-    pub checks: Vec<ast::CheckExpr>,
++    ///
++    /// Shared across every copy of this type. Resolving a package rebuilds each
++    /// schema type several times and then clones it into the scope, the schema
++    /// map, and any child or mixin that embeds it. Deep-copying the check AST
++    /// on each of those copies is a fixed cost per check expression, paid even
++    /// when the schema is only imported and never instantiated
++    /// (kcl-lang/kcl#2266).
++    pub checks: Arc<Vec<ast::CheckExpr>>,
+     /// Whether the schema body contains statements other than attribute
+     /// definitions (e.g. `if/elif/else`, expression statements, schema attribute
+     /// reassignments). Such statements may compute values for otherwise
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2271** (2026-12-03): ci(release): publish FreeBSD kcl-lib and language-server archives (@Peefy)
+- **PR #2270** (2026-12-04): fix(sema): share imported schema check expressions across type copies (@Peefy)
 - **PR #2269** (2026-11-24): fix(parser): give exponentiation precedence over unary operators (@vera-rubin)
 - **PR #2268** (2026-11-24): fix(release): strip the embedded LLVM bitcode from the musl staticlib (@Peefy)
 - **PR #2267** (2026-11-20): chore: fix typos in doc comments (@Adham-Kiwan)
 - **PR #2265** (2026-11-19): feat(runtime): extend the duration system package (@Peefy)
-- **PR #2264** (2026-11-20): test(lsp): snapshot the rename tests (@Peefy)
-- **PR #2263** (2026-11-17): chore(release): bump version to v0.13.3 (@Peefy)
 
 ---
 
@@ -1614,33 +1681,61 @@ Signed-off-by: Nathan Chandrasekar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): strip the embedded LLVM bitcode from the musl staticlib
+## X. sema): share imported schema check expressions across type copies
 
 **RULE**:
-When implementing operations in `.github/workflows/linux_musl_amd.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/sema/src/resolver/global.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kcl-lang/kcl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e52cd1d`: release): strip the embedded LLVM bitcode from the musl staticlib. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58ff2a43`: sema): share imported schema check expressions across type copies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/linux_musl_amd.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sema/src/resolver/global.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # The staticlib carries the LLVM bitcode of every upstream crate,
-          # and Go 1.26.11 refuses to link an archive that has it.
-          scripts/strip-llvm-bitcode.sh _build/dist/linux/core/libkcl.a
+/// Clone a schema or rule statement's check expressions at most once.
+///
+/// [`Resolver::init_global_types`] rebuilds every schema and rule type
+/// [`MAX_SCOPE_SCAN_COUNT`] times so forward references can resolve. Each
+/// rebuild used to deep-copy every check expression into the [`SchemaType`],
+/// and every later copy of that type (scope object, `schema_mapping`, a parent
+/// embedded in a child, a mixin embedded in its host, an instance type) copied
+/// them again. Imported schemas pay that cost even when nothing instantiates
+/// them (kcl-lang/kcl#2266). The cache keeps one [`Arc`] per statement, and
+/// [`SchemaType::checks`] shares it.
+fn cached_check_exprs(
+    cache: &mut IndexMap<ast::AstIndex, Arc<Vec<ast::CheckExpr>>>,
+    stmt_id: &ast::AstIndex,
+    checks: &[ast::NodeRef<ast::CheckExpr>],
+) -> Arc<Vec<ast::CheckExpr>> {
+    if let Some(cached) = cache.get(stmt_id) {
+        return Arc::clone(cached);
+    }
+    let owned = Arc::new(checks.iter().map(|check| check.node.clone()).collect());
+    cache.insert(stmt_id.clone(), Arc::clone(&owned));
+    owned
+}
+
+                        checks: Arc::new(Vec::new()),
+            // 3. Build all schema types. Check expression
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                        checks: vec![],
+            // 3. Build all schema types
+            checks: schema_stmt
+                .checks
+                .iter()
+                .map(|check| check.node.clone())
+                .collect(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e52cd1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58ff2a43` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

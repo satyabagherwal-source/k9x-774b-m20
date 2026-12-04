@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T14:19:36.028Z",
+  "last_updated": "2026-12-04T14:34:33.698Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30364,
+  "total_items": 30367,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "233760d0d77a0b99f5b509db9c9377b7fe42e3dbf7fa75ea78e7a1f74c4d2198",
+      "content_hash": "0493cf67b4027178d01b68c4485c995ce5c22a17c38684fccba2e3d619700fcd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T13:22:28.354Z"
+      "persisted_at": "2026-12-04T14:34:33.440Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0727f3c18c78b827c9d87bec3c2030198e9235c02538d9f7c1f6f2f7329d90c3",
+      "content_hash": "cc8950c83211dc280b3fd9e18abaf53dbfde459befa82c002ff22a823688e8c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:22:28.657Z"
+      "persisted_at": "2026-12-04T14:34:33.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248437,8 +248437,8 @@
       "slug": "kcl-lang-kcl",
       "platform": "github",
       "source_url": "https://github.com/kcl-lang/kcl",
-      "source_version": "05194abb",
-      "content_hash": "49fb6c8daa594de70b9c17e722656a78e53445d5178da462e3a2b3583e4786f0",
+      "source_version": "58ff2a43",
+      "content_hash": "7e31a30c435ada1c078210936c0041e3fe9be14eb681df5a9333deea0c92bf67",
       "dossier_path": "07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kcl-lang-kcl-learnings.md",
       "promoted_rules": [
@@ -248461,6 +248461,11 @@
           "number": 10243,
           "title": "strip the embedded LLVM bitcode from the musl staticlib",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12232,
+          "title": "share imported schema check expressions across type copies",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248468,7 +248473,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T09:57:13.083Z",
+      "verified_at": "2026-12-04T14:34:27.062Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248522,10 +248527,10 @@
       "relative_path": "08_VERIFICATION/kcl-lang-kcl-verification-protocol-empirical-defect-shield-for-kcl-lang-kcl.md",
       "title": "Verification Protocol: Empirical Defect Shield for kcl-lang/kcl",
       "repository": "kcl-lang/kcl",
-      "source_version": "05194abb",
-      "content_hash": "9f90cd9d1726c351bd0a55178614ecf0b346cd8222b15fd34e6e138cfb54dd5d",
+      "source_version": "58ff2a43",
+      "content_hash": "897e64379c0edfc12869c219ee9b3166910b150f566a2979f86a8b84a1fffd57",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T09:57:13.938Z"
+      "persisted_at": "2026-12-04T14:34:28.163Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-drama-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fishaudio-drama-3-learnings-core-invariants",
@@ -248571,9 +248576,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kcl-lang-kcl-learnings",
       "repository": "kcl-lang-kcl-learnings",
       "source_version": "HEAD",
-      "content_hash": "aababcf76d6214a916e0399603729d7397b396b06d93cdf2b240c7ce79587a0f",
+      "content_hash": "1fc13ea8e796aee9ec39d90fa6ea12a433cb56a073c94eacc7cca9ea265a1abe",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T09:57:23.540Z"
+      "persisted_at": "2026-12-04T14:34:32.524Z"
     },
     "learn-github-metalbear-co-mirrord": {
       "learning_id": "learn-github-metalbear-co-mirrord",
@@ -268300,7 +268305,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "53a028bcc3e968dfdc7ef812bf432bf5bbfd2dbf76155354955f16b7f26e1552",
+      "content_hash": "04ffc37fc26503637c83b0c8634218c16f020144c248703dbabfa11fd1c1561d",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -268309,7 +268314,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T19:06:44.334Z",
+      "verified_at": "2026-12-04T14:34:16.400Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -268326,9 +268331,9 @@
       "title": "Research & Knowledge Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
       "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "6552142e3f2c3c0636d1bdf24c475b4c703fd72a450d8aaa747788421f102503",
+      "content_hash": "42b70692d1742a968da16428c6cac28ddb4c9f7fe1255b45d8146f946133099d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T19:06:45.029Z"
+      "persisted_at": "2026-12-04T14:34:17.024Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggr",
@@ -268338,9 +268343,9 @@
       "title": "Research & Knowledge Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
       "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5da3d9cc314932400a227b7296ca02700c8b90deea18ac357dc66ea7a56eda8",
+      "content_hash": "f97143aa8b9b232cad1a6ab9ed33c677760e0f323af48d8dc8fd185938175130",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T19:06:56.639Z"
+      "persisted_at": "2026-12-04T14:34:31.422Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-learnings-core-invariants",
@@ -284986,10 +284991,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-kcl-lang-kcl-product-intelligence-kcl-lang-kcl-core-invariants.md",
       "title": "Product Intelligence: kcl-lang/kcl Core Invariants",
       "repository": "kcl-lang/kcl",
-      "source_version": "05194abb",
-      "content_hash": "6c3f445784df837f2997313c60bab01e9b25bcaba03c8606f384a9cd054961bb",
+      "source_version": "58ff2a43",
+      "content_hash": "2b277449893782b57deebecc63f9232d9f1a876d3dd040ad4409a0e72a88ffb3",
       "domain_letter": "B",
-      "persisted_at": "2026-11-24T09:57:13.758Z"
+      "persisted_at": "2026-12-04T14:34:27.924Z"
     },
     "rule-8976": {
       "learning_id": "rule-8976",
@@ -313567,9 +313572,9 @@
       "title": "Product Intelligence: kcl-lang-kcl-learnings Core Invariants",
       "repository": "kcl-lang-kcl-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ae6b6c2e2d7445777eceb4ecefc730a2d2cfeefed6002905095f32faa8a775e",
+      "content_hash": "f2cb1eca47accd1090ffaf3cece7d610488a13c50b23330f56e44b8eb0ebc265",
       "domain_letter": "B",
-      "persisted_at": "2026-11-24T09:57:23.363Z"
+      "persisted_at": "2026-12-04T14:34:32.285Z"
     },
     "rule-9525": {
       "learning_id": "rule-9525",
@@ -367637,13 +367642,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JTVZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4J8I-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "394b2bf1d00451d8f5af13fbd8cd2909482181b8b832b191e3d574e5dbe3564d",
+      "content_hash": "38a7ad6754faea7da9225e4e66f38dda63a5b774e24e48471fff561d27969e14",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T13:22:27.996Z"
+      "persisted_at": "2026-12-04T14:34:33.190Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -420706,6 +420711,44 @@
       "content_hash": "96208f76c70ef4d8788f095411877b86d5008373ab2608d29419365dbd2d844c",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T14:19:34.018Z"
+    },
+    "rule-12232": {
+      "learning_id": "rule-12232",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12232,
+      "title": "share imported schema check expressions across type copies",
+      "source_url": "https://github.com/kcl-lang/kcl",
+      "source_version": "58ff2a43",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T14:34:27.062Z"
+    },
+    "candidate_directive-share-imported-schema-check-expressions-across-type-copies": {
+      "item_id": "candidate_directive-share-imported-schema-check-expressions-across-type-copies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4EYY-share-imported-schema-check-expressions-across-type-copies.md",
+      "title": "share imported schema check expressions across type copies",
+      "repository": "kcl-lang/kcl",
+      "source_version": "58ff2a43",
+      "content_hash": "50bca0761ad45a89d4dbc45fa657d8615f0410e00291f61a2853814782effc8a",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T14:34:27.659Z"
+    },
+    "candidate_directive-sema-share-imported-schema-check-expressions-across-type-copies": {
+      "item_id": "candidate_directive-sema-share-imported-schema-check-expressions-across-type-copies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4IC4-sema-share-imported-schema-check-expressions-across-type-copies.md",
+      "title": "sema): share imported schema check expressions across type copies",
+      "repository": "kcl-lang-kcl-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d674e832410c11c67709fffbc545a2fbbe2f19705b7b27407c6480c0cf4a8125",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T14:34:32.020Z"
     }
   },
   "ai-builder-brain": {
