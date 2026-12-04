@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:55:14.764Z",
+  "last_updated": "2026-12-04T04:05:08.895Z",
   "directives": [
     {
       "id": "CD-001",
@@ -104312,6 +104312,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-N2SL",
+      "directive_title": "grpc/client: Fix TLS/https prefix handling.",
+      "source_repo": "grpc-grpc-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N2SL-grpc-client-fix-tls-https-prefix-handling.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-N44F",
+      "directive_title": "[iOS] Never destroy the static `_managers` map",
+      "source_repo": "software-mansion-react-native-gesture-handler-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-N44F-ios-never-destroy-the-static-_managers-map.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-MY1J",
+      "directive_title": "coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "9ed58f07",
+      "staged_file": "11_INBOX/candidate-directives/CD-MY1J-coalesce-1-hz-telemetry-loops-batch-neighbor-hosting-broadcasts-and-dro.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-MZRF",
+      "directive_title": "bound reader buffering by bytes instead of batch count",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "dad023b8",
+      "staged_file": "11_INBOX/candidate-directives/CD-MZRF-bound-reader-buffering-by-bytes-instead-of-batch-count.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-201EEF",
+      "directive_title": "grpc/client: Fix TLS/https prefix handling.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "grpc-grpc-rust",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-201EEF-grpc-client-fix-tls-https-prefix-handlin.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-266E17",
+      "directive_title": "[iOS] Never destroy the static `_managers` map",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "software-mansion-react-native-gesture-handler",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-266E17--ios-never-destroy-the-static-managers-m.md",
+      "staged_date": "2026-12-04"
     }
   ]
 }

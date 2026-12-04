@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:55:14.978Z",
-  "total_records": 3291,
+  "last_updated": "2026-12-04T04:05:09.162Z",
+  "total_records": 3292,
   "domains": {
     "A": {
       "total": 31,
@@ -1988,7 +1988,7 @@
       ]
     },
     "H": {
-      "total": 800,
+      "total": 801,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2789,7 +2789,8 @@
         "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-core-invariants",
         "domain_intelligence-technical-construction-intelligence-datalevin-datalevin-learnings-core-invariant",
         "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-core-invar",
-        "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-"
+        "domain_intelligence-technical-construction-intelligence-dylanvann-react-native-fast-image-learnings-",
+        "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle"
       ]
     },
     "I": {
@@ -10657,8 +10658,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "508120ce3f6a0e98be2cbe89bb311b2daa7add1c6083a6f20e90fded9fd9aa93",
-      "created_at": "2026-12-03T23:19:51.146Z"
+      "content_hash": "6cab49bba0e9b8b170dd1e656536c1fe920a795954babd0f2adf5c1b6167dab2",
+      "created_at": "2026-12-04T04:05:01.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11041,8 +11042,8 @@
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "repository": "grpc/grpc-rust",
-      "content_hash": "bebe65d6c315abec20dec62181f33483a8c2fb36027820f67706d2e93f2fd4b4",
-      "created_at": "2026-12-03T00:54:32.719Z"
+      "content_hash": "9b78daa3748dfa710d7d1ae7ef14431845a29d30627188fbd94673a951cde95f",
+      "created_at": "2026-12-04T04:04:50.239Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-core-invariants",
@@ -11077,8 +11078,8 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-learnings-architecture-intelligence-grpc-grpc-rust-learnings-core.md",
       "repository": "grpc-grpc-rust-learnings",
-      "content_hash": "43fca485728cac460ac426a8fa3378588615edd62d43153bb6ca4b204486756c",
-      "created_at": "2026-12-03T00:54:53.647Z"
+      "content_hash": "9f39902866724a9cbe89c8fc1b378fe3018d4ba1ad76ab467d41bb4e2799492f",
+      "created_at": "2026-12-04T04:05:07.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -12184,8 +12185,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-research-knowledge-intelligence-nvidia-nvid.md",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
-      "content_hash": "d382b3de28c6f626e35a996bbbf8d9a8774b5d844e60877e9dd4df665db64482",
-      "created_at": "2026-11-29T07:17:51.623Z"
+      "content_hash": "936026975c05efa9fc9896ec173d26a0b74185a83fc42bbdba9a8c7f8437a024",
+      "created_at": "2026-12-04T04:04:48.614Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-core-invariants",
@@ -12244,8 +12245,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
-      "content_hash": "140bb35f4da4bd03025f35fe860612ca15b0bee1dd04e8c7226e2558d1701d19",
-      "created_at": "2026-11-29T07:18:03.179Z"
+      "content_hash": "df466f63ac40ee33d5a5b1157175eaf98667961af62397af7dd015cc85339cbc",
+      "created_at": "2026-12-04T04:05:08.250Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -21785,8 +21786,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "1bac5a2cd1e0352655865e4441228e80b3a39b0df0b8f4d4e2734686f52a2172",
-      "created_at": "2026-12-02T10:39:48.276Z"
+      "content_hash": "2c94d003828bb329bcdb2127891d35e19dbf40055f6166ef77545054e84ac65d",
+      "created_at": "2026-12-04T04:05:03.495Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -56644,6 +56645,15 @@
       "repository": "dragonflyoss-dragonfly-learnings",
       "content_hash": "307c2ed5763937de57746a7b695e029a41f4802de0f0076fd657aa505b2b8197",
       "created_at": "2026-12-04T03:45:20.807Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-gesture-handler-learnings-technical-construction-i.md",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "content_hash": "fe060f817977847f5128853302346ee4f79524508ca1e6355a3689849153b6aa",
+      "created_at": "2026-12-04T04:05:09.162Z"
     }
   }
 }

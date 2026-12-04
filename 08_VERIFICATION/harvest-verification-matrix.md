@@ -15941,3 +15941,8 @@
 | `CYCLE-20261204-A0GR` | `2026-12-04T03:54:57.627Z` | `transact-rs/sqlx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12164` | Yes (`2d70d45e...`) |
 | `CYCLE-20261204-A6ZF` | `2026-12-04T03:55:06.075Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12165` | Yes (`ff813d6e...`) |
 | `CYCLE-20261204-A9G1` | `2026-12-04T03:55:09.265Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12166` | Yes (`fea7dd66...`) |
+| `CYCLE-20261204-MO8F` | `2026-12-04T04:04:48.303Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md` | Yes (`f4080686...`) |
+| `CYCLE-20261204-MPA7` | `2026-12-04T04:04:49.663Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12167` | Yes (`37783890...`) |
+| `CYCLE-20261204-MT7S` | `2026-12-04T04:04:54.760Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12168` | Yes (`b9ff443a...`) |
+| `CYCLE-20261204-MXT7` | `2026-12-04T04:05:00.715Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12169` | Yes (`01f71fd8...`) |
+| `CYCLE-20261204-MZIU` | `2026-12-04T04:05:02.934Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12170` | Yes (`04193d28...`) |

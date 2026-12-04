@@ -929202,3 +929202,360 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `79fc54e7` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12167. grpc/client: Fix TLS/https prefix handling. (Harvested from grpc/grpc-rust)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "grpc/client: Fix TLS/https prefix handling.",
+  "source": "grpc/grpc-rust",
+  "source_url": "https://github.com/grpc/grpc-rust",
+  "source_version": "a27f5fc3",
+  "license": "MIT",
+  "extracted_at": "2026-12-04T04:04:48.939Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-grpc-grpc-rust",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `a27f5fc3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `grpc/src/client/transport/tonic/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `dd99133c`: grpc/client: Fix TLS/https prefix handling.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/transport/tonic/mod.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        // Only TLS connections use the "https" :scheme.
+        let scheme = if handshake_ouput.security_info.security_protocol() == "tls" {
+            "https"
+        } else {
+            "http"
+        };
+        let uri = Uri::from_maybe_shared(format!("{}://{}", scheme, authority))
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let uri = Uri::from_maybe_shared(format!("http://{}", authority))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `dd99133c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12168. [iOS] Never destroy the static `_managers` map (Harvested from software-mansion/react-native-gesture-handler)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "[iOS] Never destroy the static `_managers` map",
+  "source": "software-mansion/react-native-gesture-handler",
+  "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
+  "source_version": "56b85271",
+  "license": "MIT",
+  "extracted_at": "2026-12-04T04:04:54.043Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler) (Revision: `56b85271`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `56b85271`: [iOS] Never destroy the static `_managers` map. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+// Intentionally never destroyed. A static with a destructor is torn down by exit() (e.g. from
+// -[NSApplication terminate:]) while the mounting queue may still be in flushOperations, which
+// reads this map - a use-after-free at quit. The OS reclaims the memory at exit.
+static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+static std::unordered_map<int, RNGestureHandlerManager *> _managers;
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `56b85271` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12169. coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro (Harvested from freenet/freenet-core)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro",
+  "source": "freenet/freenet-core",
+  "source_url": "https://github.com/freenet/freenet-core",
+  "source_version": "9ed58f07",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-04T04:04:59.995Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-freenet-freenet-core",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9ed58f07`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9ed58f07`: node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+`node/p2p_impl.rs` runs a single coalesced 1 Hz task
+(`telemetry_and_bandwidth_sampler`, registered with `BackgroundTaskMonitor`)
+that always drives `transport/bandwidth_history.rs` (reading
+`TRANSPORT_METRICS.cumulative_bytes_sent/received` into a fixed-size,
+one-minute rate buffer for the local dashboard's Data Transfer chart) and
+feeds per-node persisted daily/monthly totals (`transport/transfer_totals.rs`,
+`SharedTransferTotals`) via a `Weak` handle so node teardown drops the store
+cleanly. When telemetry is enabled outside test environments, the same 1 Hz
+loop also ticks the three shadow telemetry aggregators (`RttAggregator`,
+`DemandAggregator`, `OutboundClassAggregator`). `SharedTransferTotals` skips
+`Local::now()` wall-clock lookups while counters are idle (except once per
+`PRUNE_INTERVAL`) and flushes atomically to `transfer_totals.json` in the
+node's data directory via `spawn_blocking` serialized by `io_lock` and tracked
+under `FlushSlot` so shutdown drains any in-flight flush without blocking
+Tokio workers. Neither the bandwidth history nor `SharedTransferTotals` emits
+telemetry or is read on the data path. The history (`BANDWIDTH_HISTORY`) is
+process-global like the cou
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+`transport/bandwidth_history.rs` runs one more always-on 1 Hz task
+(`bandwidth_history_sampler`), separate from the shadow telemetry
+above: it reads `TRANSPORT_METRICS.cumulative_bytes_sent/received` into
+a fixed-size, one-minute rate buffer that only the local dashboard's
+Data Transfer chart reads, and feeds per-node persisted daily/monthly
+totals (`transport/transfer_totals.rs`, `SharedTransferTotals`) via a
+`Weak` handle so node teardown drops the store cleanly. `SharedTransferTotals`
+flushes atomically to `transfer_totals.json` in the node's data directory via
+`spawn_blocking` serialized by `io_lock` and tracked under `FlushSlot` so
+shutdown drains any in-flight flush without blocking Tokio workers. Neither
+the sampler nor `SharedTransferTotals` emits telemetry or is read on the data
+path. The sampler is registered with `BackgroundTaskMonitor`, and the history
+(`BANDWIDTH_HISTORY`) is process-global like the counters, so several nodes in
+one test process share it: `MIN_SAMPLE_SPACING` and reading the counters under
+the history lock keep two samplers from double-counting or wiping the series.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9ed58f07` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12170. bound reader buffering by bytes instead of batch count (Harvested from lancedb/lancedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bound reader buffering by bytes instead of batch count",
+  "source": "lancedb/lancedb",
+  "source_url": "https://github.com/lancedb/lancedb",
+  "source_version": "dad023b8",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T04:05:02.204Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lancedb-lancedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `dad023b8`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust/lancedb/src/data/scannable.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c59441b1`: bound reader buffering by bytes instead of batch count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/data/scannable.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// Byte budget for the blocking-reader bridge.
+///
+/// Bounds the producer plus the channel queue by bytes, not just by batch
+/// count: two very large batches would otherwise pin an unbounded amount of
+/// memory. The budget is released when the consumer receives a batch, so one
+/// batch may be in flight downstream on top of this limit.
+const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
+
+struct ByteBudget {
+    limit: usize,
+    used: std::sync::Mutex<usize>,
+    available: std::sync::Condvar,
+}
+
+impl ByteBudget {
+    fn new(limit: usize) -> Arc<Self> {
+        Arc::new(Self {
+            limit: limit.max(1),
+            used: std::sync::Mutex::new(0),
+            available: std::sync::Condvar::new(),
+        })
+    }
+
+    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
+        let oversized = bytes >= self.limit;
+        let charge = if oversized { self.limit } else { bytes.max(1) };
+        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
+        if oversized {
+            // A batch larger than the whole budget cannot be admitted alongside
+            // anything else: wait for the bridge to drain, then let it through
+            // alone 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
+                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+                        return;
+                // A panic in the reader must not look like a clean EOF: the
+                // write path would otherwise commit a silently truncated input.
+                let _ = tx.blocking_send(Err(Error::Runtime {
+                    message: "RecordBatchReader panicked while producing a batch".to_string(),
+                }));
+                if let Some(item) = rx.recv().await {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c59441b1` are properly handled with clean fallback behavior.

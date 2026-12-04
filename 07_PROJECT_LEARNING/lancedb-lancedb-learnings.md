@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `00ead8d0`  
+> **Source Version**: `dad023b8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:55:37.010Z  
+> **Timestamp**: 2026-12-04T04:05:01.472Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:55:37.005Z  
+> **Harvest Timestamp**: 2026-12-04T04:05:01.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12027 stars
+- **Stars / Engagement**: 12039 stars
 
 ---
 
@@ -741,6 +741,7 @@ def check_reranker_result(result):
 import binascii
 import functools
 import importlib
+import json
 import math
 import os
 import pathlib
@@ -758,6 +759,7 @@ import pyarrow as pa
 import pyarrow.fs as pa_fs
 
 from ._lancedb import validate_table_name as native_validate_table_name
+from .dependencies import _check_for_pandas, pandas as pd
 
 
 def safe_import_adlfs():
@@ -1055,9 +1057,7 @@ def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
             return query.type.list_size
         if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
             first = query[0].as_py()
-            return len(first) if first is not None else None
-        return len(query)
-    if isinstance(query, (
+            return len(first) if first is n
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1265,11 +1265,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5370** (2026-12-02): **fix(ci): retry incomplete PyPI metadata after CLI uploads**
-  *Symptoms*: The [0.42.1 CLI publish run](https://github.com/lancedb/lancedb/actions/runs/46743361906/job/143030097235) uploaded all four distributions, then failed verification because the first PyPI metadata response listed only some of the files. The workflow fetched that response once and stopped at the first missing filename. This change gives PyPI time to list every expected file while still rejecting a published checksum mismatch immediately.  This was accomplished with the following changes:  - Fetch release metadata up to eight times, with a 15-second request timeout and 15 seconds between attempts. Report any filenames still missing when retries run out. - Compare every listed distribution against its local SHA-256 on each attempt, even when a different wheel or the source archive is missing.  ### Testing  Five regression tests passed, covering complete metadata, delayed files, persistent omissions, a mismatched digest in a partial listing, and a transient request error. The existing stable publishing checks also passed. 
+- **Issue #5414** (2026-12-03): **fix(python): skip null texts when reranking with AnswerDotAI/ColBERT**
+  *Symptoms*: ## Summary  A vector, full-text or hybrid search can return a row whose reranking text is null. `AnswerdotaiRerankers` passed that `None` straight to `rerankers.Reranker.rank`, and rerankers' `Document` rejects it:  ``` ValueError: text field is required when document_type is 'text' ```  so one row without text made the whole rerank call fail. `ColbertReranker` subclasses `AnswerdotaiRerankers` and failed the same way.  This applies the same fix as #5365 (cross encoder), #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), #5337 (watsonx.ai) and #5346 (AssetFeed): rows with a null `column` value are filtered out before ranking, so each score lines up with its row, and when every row is null an empty scored table comes back without calling the model. The class docstrings now say that such rows are left out.  ## Reproduction  ```python import tempfile, lancedb, pyarrow as pa from lancedb.rerankers import ColbertReranker  db = lancedb.connect(tempfile.mkdtemp()) tbl = db.create_table("t", pa.table({     "vector": [[1.0, 0.0], [0.9, 0.1], [0.0, 1.0]],     "text": ["cats are pets", None, "dogs bark"], })) r = ColbertReranker(model_name="answerdotai/answerai-colbert-small-v1") print(tbl.search([1.0, 0.0]).rerank(r, query_string="cats").to_pandas()) ```  On `main` this raises the `ValueError` above (rerankers 0.10.0 with the real model). With this change it returns the two rows that have text, scored.  ## Tests  `test_answerdotai_reranker_nullable_documents`, parametrized over `Answerdot
 
-- **Issue #5369** (2026-12-02): **fix(python): skip null and empty texts in Gemini text embeddings**
-  *Symptoms*: ## Summary  A table with a `gemini-text` embedding function can contain rows whose source text is null or empty. `GeminiText.generate_embeddings` built a `{"parts": [{"text": None}]}` content entry for each of them and sent it to `embed_content`, so a single missing text could fail the request for the whole batch.  Skip null and empty texts before building the request, as #5233 does for Ollama and #4919 for Bedrock. Embed only the remaining texts and put each embedding back at its original position, so a skipped row gets `None` while the other rows keep their vectors. When every text is null or empty, return `None` for each without calling the API. If the service returns a different number of embeddings than texts sent, raise a `ValueError` instead of misaligning rows.  The optional L2 normalization for truncated `gemini-embedding-001` vectors still runs on the returned embeddings only.  ## Verification  - Added `test_source_embeddings_skip_null_and_empty_texts` to `tests/test_gemini_text_embeddings.py`, using the file's existing `fake_genai` fixture:   - `["a", None, "", "b"]`: only `["a", "b"]` is sent, and the result is `[vec_a, None, None, vec_b]`;   - `[None, ""]`: no request is sent and the result is `[None, None]`. - With `main`'s `gemini_text.py`, the new test fails and the existing 8 tests pass; with this change, all 9 pass. I ran the file against LanceDB 0.42.1 with `main`'s and then the changed `gemini_text.py` copied over the installed module. I did not call the l
+- **Issue #5413** (2026-12-03): **fix(cli): preserve ring TLS with newer rustls**
+  *Symptoms*: Fresh dependency resolution selects rustls 0.23.48, which deprecated `ring::default_provider`. With `-D warnings`, `build-no-lock` fails in both the CLI binary and the Flight SQL TLS integration test. Allow this deprecation at the two provider initialization sites so the CLI keeps the same TLS defaults and the test server uses the same provider.  Confirmed both compiler errors on `9934f5364` with a freshly resolved workspace lockfile and `RUSTFLAGS="-D warnings"`. The same CLI check passes with this change and the same resolved dependencies. [CLI failure](https://github.com/lancedb/lancedb/actions/runs/47183042329/job/144527584521) · [Flight SQL TLS failure](https://github.com/lancedb/lancedb/actions/runs/47182610825/job/144525739964)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,373 +1286,833 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3031e7c2` (2026-12-03)
-**Commit Message**: fix(ci): restore PR metadata checks (#5374)
+### Incident Patch 1: `c59441b1` (2026-12-03)
+**Commit Message**: fix: bound reader buffering by bytes instead of batch count (#5383)
 
-GitHub's default Actions policy blocks `pull_request_target` in public
-repositories before any jobs start. The same annotation appears on a
-fork PR and a repository branch. [Fork
-run](https://github.com/lancedb/lancedb/actions/runs/47003484815) ·
-[Repository branch
-run](https://github.com/lancedb/lancedb/actions/runs/46997657674)
+## Problem
 
-`PR Checks` validates the squash-merge title and description on
-`pull_request` with an empty token permission set. Commitlint reports
-failures in the check log. The default-branch `PR Labels` workflow uses
-`pull-requests: write` to append release and language labels after it
-verifies the current open PR and reads its metadata and changed paths
-through the GitHub API. The TypeScript rule covers the current `nodejs/`
-directory.
+The blocking-reader bridge bounds the producer by **batch count** only:
 
-GitHub activates the `workflow_run` subscriber once the workflow file
-reaches the default branch. Local verification used GitHub data from
-#4918 to exercise fork lookup, label rules, and rejection of stale or
-ambiguous matches with the write stubbed.
-
-**File**: `.github/labeler.yml` (removed, +0/-33)
-```diff
-@@ -1,33 +0,0 @@
--version: 1
--appendOnly: true
--# Labels are applied based on conventional commits standard
--# https://www.conventionalcommits.org/en/v1.0.0/
--# These labels are later used in release notes. See .github/release.yml
--labels:
--# If the PR title has an ! before the : it will be considered a breaking change
--# For example, `feat!: add new feature` will be considered a breaking change
--- label: breaking-change
--  title: "^[^:]+!:.*"
--- label: breaking-change
--  body: "BREAKING CHANGE"
--- label: enhancement
--  title: "^feat(\\(.+\\))?!?:.*"
--- label: bug
--  title: "^fix(\\(.+\\))?!?:.*"
--- label: documentation
--  title: "^docs(\\(.+\\))?!?:.*"
--- label: performance
--  title: "^perf(\\(.+\\))?!?:.*"
--- label: ci
--  title: "^ci(\\(.+\\))?!?:.*"
--- label: chore
--  title: "^(chore|test|build|style)(\\(.+\\))?!?:.*"
--- label: Python
--  files:
--    - "^python\\/.*"
--- label: Rust
--  files:
--    - "^rust\\/.*"
--- label: typescript
--  files:
--    - "^node\\/.*"
-\ No newline at end of file
+```rust
+let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
 ```
 
-**File**: `.github/workflows/dev.yml` (modified, +10/-57)
+Two queued batches say nothing about memory: with wide batches the
+bridge can
+pin hundreds of MiB per writer, and one `add` per partition multiplies
+that by
+the partition count. The bound is effectively unbounded in bytes.
+
+## Fix
+
+Charge the bridge by bytes:
+
+- `READER_BUFFER_BYTES = 64 MiB`; a batch is charged
+  `get_array_memory_size()` until the consumer receives it.
+- The producer waits on a `Condvar` while the budget is exhausted, so it
+cannot
+  run ahead of the consumer.
+- A single batch larger than the whole budget waits for the bridge to
+drain and
+then passes alone, instead of deadlocking on a permit it can never
+obtain.
+
+Measured with 40 MiB batches and a slow consumer (12 batches): the
+producer
+never gets more than one batch ahead (`max_gap <= 2` including the batch
+being
+handed over). A count-only cap of 2 allows a gap of 3.
+
+## Tests
+
+`rust/lancedb/tests/reader_byte_budget.rs`:
+
+- `reader_buffer_is_bounded_by_bytes` — 12 × 40 MiB 
+
+**File**: `rust/lancedb/src/data/scannable.rs` (modified, +90/-11)
 ```diff
-@@ -1,29 +1,17 @@
- name: PR Checks
+@@ -126,6 +126,68 @@ impl Scannable for Vec<RecordBatch> {
+     }
+ }
  
- on:
--  pull_request_target:
-+  pull_request:
-     types: [opened, edited, synchronize, reopened]
++/// Byte budget for the blocking-reader bridge.
++///
++/// Bounds the producer plus the channel queue by bytes, not just by batch
++/// count: two very large batches would otherwise pin an unbounded amount of
++/// memory. The budget is released when the consumer receives a batch, so one
++/// batch may be in flight downstream on top of this limit.
++const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
++
++struct ByteBudget {
++    limit: usize,
++    used: std::sync::Mutex<usize>,
++    available: std::sync::Condvar,
++}
++
++impl ByteBudget {
++    fn new(limit: usize) -> Arc<Self> {
++        Arc::new(Self {
++            limit: limit.max(1),
++            used: std::sync::Mutex::new(0),
++            available: std::sync::Condvar::new(),
++        })
++    }
++
++    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
++        let oversized = bytes >= self.limit;
++        let charge = if oversized { self.limit } else { bytes.max(1) };
++        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
++        if oversized {
++            // A batch larger than the whole budget cannot be admitted alongside
++            // anything else: wait for the bridge to drain, then let it through
++            // alone instead of deadlocking on an impossible permit.
++            while *used > 0 {
++                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
++            }
++            *used = self.limit;
++        } else {
++            while *used + charge > self.limit {
++                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
++            }
++            *used += charge;
++        }
++        ByteBudgetGuard {
++            budget: self.clone(),
++            charge,
++        }
++    }
++}
++
++struct ByteBudgetGuard {
++    budget: Arc<ByteBudget>,
++    charge: usize,
++}
++
++impl Drop for ByteBudgetGuard {
++    fn drop(&mut self) {
++        let mut used = self.budget.used.lock().unwrap_or_else(|e| e.into_inner());
++        *used = used.saturating_sub(self.charge);
++        drop(used);
++        self.budget.available.notify_all();
++    }
++}
++
+ pub struct RecordBatchReaderScannable {
+     reader: Option<Box<dyn RecordBatchReader + Send>>,
+     schema: SchemaRef,
+@@ -160,31 +222,48 @@ impl Scannable for RecordBatchReaderScannable {
+         };
  
- concurrency:
-   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-   cancel-in-progress: true
- 
--permissions:
--  contents: read
-+permissions: {}
- 
- jobs:
--  labeler:
--    permissions:
--      pull-requests: write
--    name: Label PR
--    runs-on: ubuntu-latest
--    steps:
--      - uses: srvaroa/labeler@9c29ad1ef33d169f9ef33c52722faf47a566bcf3 # v1
--        env:
--          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-   commitlint:
--    permissions:
--      pull-requests: write
-     name: Verify PR title / description conforms to semantic-release
-     runs-on: ubuntu-latest
-     steps:
-@@ -45,46 +33,11 @@ jobs:
-               "body-leading-blank": [0, "always"]
+         // Bridge the blocking RecordBatchReader to an async stream via a channel.
+-        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
++        let (tx, rx) =
++            tokio::sync::mpsc::channel::<(crate::Result<RecordBatch>, Option<ByteBudgetGuard>)>(2);
++        let budget = ByteBudget::new(READER_BUFFER_BYTES);
+         let handle = tokio::task::spawn_blocking(move || {
+             let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                 for batch in reader {
+-                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+-                        return;
++                    match batch {
++                        Ok(batch) => {
++                            // Hold a byte permit until this batch leaves the
++                            // bridge, so the producer cannot run ahead.
++                            let permit = budget.acquire(batch.get_array_memory_size());
++                            if tx.blocking_send((Ok(batch), Some(permit))).is_err() {
++                                return;
++                            }
++                        }
++                        Err(err) => {
++                            if tx.blocking_send((Err(err.into()), None)).is_err() {
++                                return;
++                            }
++                        }
+                     }
+                 }
+             }))
+             .is_err();
+             if panicked {
+-                // A panic in the reader must not look like a clean EOF: the
+-                // write path would otherwise commit a silently truncated input.
+-                let _ = tx.blocking_send(Err(Error::Runtime {
+-                    message: "RecordBatchReader panicked while producing a batch".to_string(),
+-                }));
++                // A panic in the reader must not become a clean EOF: the write
++                // path would otherwise commit a silently truncated input.
++                let _ = tx.blocking_send((
++                    Err(Error::Runtime {
++                        message: "RecordBatchReader panicked while producing a batch".to_string(),
++                    }),
++                    None,
++                ));
              }
-           }' > .commitlintrc.js
--      - run: >
--          pnpm dlx
--          --package @commitlint/cli@21.2.2
--          --package @commitlint/config-conventional@21.2.2
--          commitlint --extends @commitlint/config-conventional --verbose <<< $COMMIT_MSG
--        env:
--          COMMIT_MSG: >
--            ${{ github.event.pull_request.title }}
--
--            ${{ github.event.pull_request.body }}
--      - if: failure()
--        uses: actions/github-script@v7
--        with:
--          script: |
--            const message = `**ACTION NEEDED**
--
--              Lance follows the [Conventional Commits specification](https://www.conventionalcommits.org/en/v1.0.0/) for release automation.
--
--              The PR title and description are used as the merge commit message.\
--              Please update your PR title and description to match the specification.
--
--              For details on the error please inspect the "PR Title Check" action.
--              `
--            // Get list of current comments
--            const comments = await github.paginate(github.rest.issues.listComments, {
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.issue.number
--            });
--            // Check if this job already commented
--            for (const comment of comments) {
--              if (comment.body === message) {
--                return // Already commented
--              }
--            }
--            // Post the comment about Conventional Commits
--            github.rest.issues.createComment({
--              owner: context.repo.owner,
--              repo: context.repo.repo,
--              issue_number: context.issue.number,
--              body: message
--            })
--            core.setFailed(message)
-+      - name: Check PR title and description
-+        shell: bash
-+        run: |
-+          jq -er '.pull_request | select(.title != null) | .title + "\n\n" + (.body // "")' "$GITHUB_EVENT_PATH" | \
-+            pnpm dlx \
-+              --package @commitlint/cli@21.2.2 \
-+              --package @commitlint/config-conventional@21.2.2 \
-+              commitlint --extends @commitlint/config-conventional --verbose
+         });
+         let stream =
+             futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
+-                if let Some(item) = rx.recv().await {
++                if let Some((item, permit)) = rx.recv().await {
++                    // Release the budget once the batch leaves the bridge.
++                    drop(p
 ```
 
-**File**: `.github/workflows/pr-labels.yml` (added, +94/-0)
+**File**: `rust/lancedb/tests/reader_byte_budget.rs` (added, +85/-0)
 ```diff
-@@ -0,0 +1,94 @@
-+name: PR Labels
+@@ -0,0 +1,85 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
 +
-+on:
-+  workflow_run:
-+    workflows: [PR Checks]
-+    types: [completed]
++//! The blocking-reader bridge must bound buffered bytes, not just the number of
++//! queued batches.
 +
-+permissions: {}
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::Duration;
 +
-+jobs:
-+  labeler:
-+    name: Label PR
-+    if: >-
-+      github.event.workflow_run.path == '.github/workflows/dev.yml' &&
-+      github.event.workflow_run.event == 'pull_request' &&
-+      github.event.workflow_run.repository.id == github.event.repository.id &&
-+      (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
-+    permissions:
-+      pull-requests: write
-+    runs-on: ubuntu-latest
-+    steps:
-+      # This workflow runs from the default branch. Read PR metadata only through the API.
-+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-+        with:
-+          script: |
-+            const run = context.payload.workflow_run;
-+            const repository = context.payload.repository;
-+            if (!run.head_repository || !run.head_branch || !run.head_sha) {
-+              core.info('The triggering run has no PR head.');
-+              return;
-+            }
++use arrow_array::{Float64Array, RecordBatch, RecordBatchReader};
++use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
++use futures::StreamExt;
++use lancedb::data::scannable::{RecordBatchReaderScannable, Scannable};
 +
-+            // GitHub can omit pull_requests from the run for fork PRs.
-+            const associated = new Set((run.pull_requests ?? []).map(pull => pull.number));
-+            const matchesRun = pull => pull.state === 'open' &&
-+              pull.base.repo.id === repository.id &&
-+              pull.head.repo?.id === run.head_repository.id &&
-+              pull.head.ref === run.head_branch &&
-+              pull.head.sha === run.head_sha &&
-+              (!associated.size || associated.has(pull.number));
-+            const pulls = await github.paginate(github.rest.pulls.list, {
-+              ...context.repo,
-+              state: 'open',
-+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
-+              per_page: 100,
-+            });
-+            const matches = pulls.filter(matchesRun);
-+            if (matches.length !== 1) {
-+              core.info('The triggering run does not identify a unique open PR at its current head.');
-+              return;
-+            }
++/// Yields the same (cheaply cloned) batch `remaining` times and counts how many
++/// it has produced.
++struct BigReader {
++    schema: SchemaRef,
++    remaining: usize,
++    produced: Arc<AtomicUsize>,
++    template: RecordBatch,
++}
 +
-+            const [pull] = matches;
-+            const params = { ...context.repo, pull_number: pull.number };
-+            const files = await github.paginate(github.rest.pulls.listFiles, { ...params, per_page: 100 });
-+            const { data: current } = await github.rest.pulls.get(params);
-+            if (!matchesRun(current) || current.base.ref !== pull.base.ref || current.base.sha !== pull.base.sha) {
-+              core.info('The PR head or base changed while reading its files.');
-+              return;
-+            }
++impl Iterator for BigReader {
++    type Item = Result<RecordBatch, ArrowError>;
 +
-+            const labels = new Set();
-+            for (const [label, pattern] of [
-+              ['breaking-change', /^[^:]+!:/],
-+              ['enhancement', /^feat(\(.+\))?!?:/],
-+              ['bug', /^fix(\(.+\))?!?:/],
-+              ['documentation', /^docs(\(.+\))?!?:/],
-+              ['performance', /^perf(\(.+\))?!?:/],
-+              ['ci', /^ci(\(.+\))?!?:/],
-+              ['chore', /^(chore|test|build|style)(\(.+\))?!?:/],
-+            ]) {
-+              if (pattern.test(current.title)) labels.add(label);
-+            }
-+            if (current.body?.includes('BREAKING CHANGE')) labels.add('breaking-change');
++    fn next(&mut self) -> Option<Self::Item> {
++        if self.remaining == 0 {
++            return None;
++        }
++        self.remaining -= 1;
++        self.produced.fetch_add(1, Ordering::SeqCst);
++        Some(Ok(self.template.clone()))
++    }
++}
 +
-+            for (const [label, pattern] of [
-+              ['Python', /^python\//],
-+              ['Rust', /^rust\//],
-+              ['typescript', /^node(?:js)?\//],
-+            ]) {
-+              if (files.some(file => pattern.test(file.filename) || pattern.test(file.previous_filename ?? ''))) {
-+                labels.add(label);
-+              }
-+            }
++impl RecordBatchReader for BigReader {
++    fn schema(&self) -> SchemaRef {
++        self.schema.clone()
++    }
++}
 +
-+            const existing = new Set(current.labels.map(label => label.name));
-+            const missing = [...labels].filter(label => !existing.has(label));
-+            if (missing.length) {
-+              await github.rest.issues.addLabels({
-+                ...context.repo,
-+                issue_number: current.number,
-+                labels: missing,
-+              });
-+            }
-```
-
----
-
-### Incident Patch 2: `03eeb6d1` (2026-12-02)
-**Commit Message**: test(rust): isolate deferred SQL read timeout from submission latency (#5372)
-
-The macOS 15 Rust job on `main` (`c3f005f7`) failed in
-`sql_read_timeout_is_per_query_and_cancels_deferred_execution`. The
-query's 100 ms read timeout expired during Flight submission with `SQL
-query submission timed out`, before result consumption began. [Failing
-job](https://github.com/lancedb/lancedb/actions/runs/46756444853/job/143033346699)
-
-Use a blocking task to keep paused Tokio time fixed while the real
-loopback submission completes. Resume the clock before reading results
-so the test still checks the 100 ms result timeout, deferred Flight
-cancellation, and a successful second query with the connection
-defaults. [Related reader
-fixture](https://github.com/lancedb/lancedb/pull/5000)
-
-On Linux, a temporary 300 ms wall-clock delay in the initial Flight
-`DoGet` reproduced the submission timeout on the original path. The
-repaired fixture passed the same result-read and cancellation assertions
-with the delay in place.
-
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +13/-1)
-```diff
-@@ -5668,7 +5668,19 @@ async fn sql_read_timeout_is_per_query_and_cancels_deferred_execution() {
-     let (client, _shutdown) = start_sql_service(service, ClientConfig::default()).await;
-     let mut request = ExecuteQueryRequest::new("SELECT slow get");
-     request.options.read_timeout = Some(Duration::from_millis(100));
--    let query = client.execute(request).await.unwrap();
-+
-+    // A blocking task keeps Tokio's paused clock from auto-advancing while
-+    // Flight submission waits on loopback I/O.
-+    tokio::time::pause();
-+    let submission_client = client.clone();
-+    let query = tokio::task::spawn_blocking(move || {
-+        tokio::runtime::Handle::current().block_on(submission_client.execute(request))
-+    })
-+    .await
-+    .unwrap()
++#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++async fn reader_buffer_is_bounded_by_bytes() {
++    // ~40 MiB per batch: two of them exceed the 64 MiB budget, so the byte
++    // budget (not the batch-count cap of 2) is what bounds the producer.
++    let rows = 5_000_000usize;
++    let schema = Arc::new(Schema::new(vec![Field::new("v", DataType::Float64, false)]));
++    let template = RecordBatch::try_new(
++        schema.clone(),
++        vec![Arc::new(Float64Array::from(vec![1.0; rows]))],
++    )
 +    .unwrap();
-+    tokio::time::resume();
 +
-     let error = collect_result(&query).await.unwrap_err();
-     assert!(
-         error.to_string().contains("SQL result read timed out"),
++    let produced = Arc::new(AtomicUsize::new(0));
++    let reader: Box<dyn RecordBatchReader + Send> = Box::new(BigReader {
++        schema,
++        remaining: 12,
++        produced: produced.clone(),
++        template,
++    });
++    let mut scannable = RecordBatchReaderScannable::new(reader);
++    let mut stream = scannable.scan_as_stream();
++
++    let mut consumed = 0usize;
++    let mut max_gap = 0usize;
++    while let Some(item) = stream.next().await {
++        item.unwrap();
++        consumed += 1;
++        max_gap = max_gap.max(produced.load(Ordering::SeqCst).saturating_sub(consumed));
++        // Slow consumer: give the producer a chance to run ahead.
++        tokio::time::sleep(Duration::from_millis(25)).await;
++    }
++
++    assert_eq!(consumed, 12, "every batch must be delivered");
++    assert_eq!(produced.load(Ordering::SeqCst), 12);
++    // With 40 MiB batches and a 64 MiB budget only one batch can sit in the
++    // bridge, so the producer may be at most one batch ahead of the consumer
++    // (plus the one it is handing over). A count-only cap of 2 allows 3.
++    assert!(
++        max_gap <= 2,
++        "the byte budget did not bound the producer: gap {max_gap}"
++    );
++}
 ```
 
 ---
 
-### Incident Patch 3: `62377738` (2026-12-02)
-**Commit Message**: fix(docs): unblock nightly eval preparation for Firecrawl (#5309)
+### Incident Patch 2: `42f8b2b9` (2026-12-03)
+**Commit Message**: fix(data): report reader panics instead of ending the stream (#5377)
 
-The nightly Agent Evals workflow stops during documentation preparation
-because the Firecrawl example names a fixed Enterprise edition. Use the
-unversioned integrations URL and regenerate the snippet so the
-development composer accepts the example.
+## Problem
 
-This fixes the preparation error in [run
-46482397051](https://github.com/lancedb/docs/actions/runs/46482397051).
-The public URL currently redirects to the same integrations page.
+`RecordBatchReaderScannable::scan_as_stream` bridges a blocking reader
+to an
+async channel inside `spawn_blocking` and then drops the `JoinHandle`:
 
-## Checks completed
-
-- Reproduced the composer failure with the exact three source revisions
-from the failed run.
-- Passed documentation assembly, development composition, and skill
-packaging after the change.
-- Passed Ruff formatting, Ruff lint, and `git diff --check`.
-- Confirmed that the public URL redirects and returns HTTP 200.
-
-The live Firecrawl example and full eval suite were not run. The
-Firecrawl example requires a personal API key and consumes service
-credits.
-
-## Clicktesting
-
-Required tools: Git, GitHub CLI, GNU Make, uv, Node.js 20 or later, and
-npm. Use your own GitHub account with read access to `lancedb/docs` and
-`lancedb/sophon`. No service secrets are required for these
-docu
-
-**File**: `docs/web-tests/py/test_firecrawl.py` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ def test_firecrawl_crawl_and_search() -> None:
-     firecrawl = Firecrawl(api_key=os.environ["FIRECRAWL_API_KEY"])
- 
-     crawl = firecrawl.crawl(
--        "https://docs.lancedb.com/enterprise/v1-14-0/integrations",
-+        "https://docs.lancedb.com/integrations",
-         limit=10,
-         scrape_options={"formats": ["markdown"], "only_main_content": True},
-         integration="_lancedb",
+```rust
+tokio::task::spawn_blocking(move || { ... });
+let stream = futures::stream::unfold(rx, |mut rx| async move {
+    rx.recv().await.map(|batch| (batch, rx))
+});
 ```
 
-**File**: `docs/web/snippets/firecrawl.mdx` (modified, +1/-1)
+If `RecordBatchReader::next` panics, the task unwinds, `tx` is dropped,
+the
+channel closes, and `rx.recv()` returns `None` — which the stream
+reports as a
+clean end of stream. `Table::add` then commits whatever was produced
+before the
+panic and returns `Ok`.
+
+A reader that fails halfway therefore produces a **successful, silently
+truncated write**:
+
+| | before | after |
+|---|---|---|
+| `add(...)` result | `Ok` | `Err` |
+| rows committed | 100 | 0 |
+| table version | 2 | 1 |
+
+## Fix
+
+- Wrap the reader loop in `catch_unwind` (`AssertUnwindSafe`, since a
+reader is
+not required to be unwind safe) and send an explicit `Err` item when it
+  panics, instead of letting the channel close silently.
+- Keep the `JoinHandle` and, when the channel closes, distinguish a
+clean exit
+  from a failed task. 
+
+**File**: `rust/lancedb/src/data/scannable.rs` (modified, +37/-8)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -161,17 +161,46 @@ impl Scannable for RecordBatchReaderScannable {
  
- export const PyFirecrawlChunk = "def chunk_markdown(markdown: str, max_chars: int = 1000) -> list[str]:\n    chunks, current = [], \"\"\n    for paragraph in markdown.split(\"\\n\\n\"):\n        if current and len(current) + len(paragraph) > max_chars:\n            chunks.append(current.strip())\n            current = \"\"\n        current += paragraph + \"\\n\\n\"\n    if current.strip():\n        chunks.append(current.strip())\n    return chunks\n";
+         // Bridge the blocking RecordBatchReader to an async stream via a channel.
+         let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
+-        tokio::task::spawn_blocking(move || {
+-            for batch in reader {
+-                if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+-                    break;
++        let handle = tokio::task::spawn_blocking(move || {
++            let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                for batch in reader {
++                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
++                        return;
++                    }
+                 }
++            }))
++            .is_err();
++            if panicked {
++                // A panic in the reader must not look like a clean EOF: the
++                // write path would otherwise commit a silently truncated input.
++                let _ = tx.blocking_send(Err(Error::Runtime {
++                    message: "RecordBatchReader panicked while producing a batch".to_string(),
++                }));
+             }
+         });
+-        let stream = futures::stream::unfold(rx, |mut rx| async move {
+-            rx.recv().await.map(|batch| (batch, rx))
+-        })
+-        .fuse();
++        let stream =
++            futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
++                if let Some(item) = rx.recv().await {
++                    return Some((item, (rx, handle)));
++                }
++                // The channel closed: only a clean exit of the reader task is
++                // an EOF. A failed task is an error, never a truncated stream.
++                match handle.take() {
++                    Some(handle) => match handle.await {
++                        Ok(()) => None,
++                        Err(join_error) => Some((
++                            Err(Error::Runtime {
++                                message: format!(
++                                    "RecordBatchReader blocking task failed: {join_error}"
++                                ),
++                            }),
++                            (rx, None),
++                        )),
++                    },
++                    None => None,
++                }
++            })
++            .fuse();
+         Box::pin(SimpleRecordBatchStream { schema, stream })
+     }
+ }
+```
+
+**File**: `rust/lancedb/tests/reader_panic.rs` (added, +106/-0)
+```diff
+@@ -0,0 +1,106 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++//! A panic inside a `RecordBatchReader` must fail the write instead of
++//! looking like a clean end of stream.
++
++use std::sync::Arc;
++
++use arrow_array::{Int64Array, RecordBatch, RecordBatchReader};
++use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
++use lancedb::connect;
++
++fn schema() -> SchemaRef {
++    Arc::new(Schema::new(vec![Field::new("id", DataType::Int64, false)]))
++}
++
++fn batch(start: i64, rows: i64) -> RecordBatch {
++    let ids: Vec<i64> = (start..start + rows).collect();
++    RecordBatch::try_new(schema(), vec![Arc::new(Int64Array::from(ids))]).unwrap()
++}
++
++fn empty_batch() -> RecordBatch {
++    RecordBatch::try_new(
++        schema(),
++        vec![Arc::new(Int64Array::from(Vec::<i64>::new()))],
++    )
++    .unwrap()
++}
++
++async fn fresh_table(name: &str) -> lancedb::Table {
++    let db = connect("memory://").execute().await.unwrap();
++    db.create_table(name, empty_batch())
++        .execute()
++        .await
++        .unwrap()
++}
++
++/// Yields one batch, then panics.
++struct PanicReader {
++    schema: SchemaRef,
++    first: Option<RecordBatch>,
++}
++
++impl Iterator for PanicReader {
++    type Item = Result<RecordBatch, ArrowError>;
++
++    fn next(&mut self) -> Option<Self::Item> {
++        match self.first.take() {
++            Some(batch) => Some(Ok(batch)),
++            None => panic!("intentional reader panic"),
++        }
++    }
++}
++
++impl RecordBatchReader for PanicReader {
++    fn schema(&self) -> SchemaRef {
++        self.schema.clone()
++    }
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn reader_panic_fails_the_write() {
++    let table = fresh_table("reader_panic").await;
++
++    let reader = PanicReader {
++        schema: schema(),
++        first: Some(batch(0, 100)),
++    };
++    let result = table
++        .add(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
++        .execute()
++        .await;
++
++    assert!(
++        result.is_err(),
++        "a panicking reader must not be reported as a successful write"
++    );
++    assert_eq!(
++        table.count_rows(None).await.unwrap(),
++        0,
++        "the partial input must not be committed"
++    );
++    assert_eq!(table.version().await.unwrap(), 1, "no new version expected");
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn reader_panic_fails_merge_insert() {
++    let table = fresh_table("reader_panic_merge").await;
++
++    let reader = PanicReader {
++        schema: schema(),
++        first: Some(batch(0, 100)),
++    };
++    let mut merge = table.merge_insert(&["id"]);
++    merge.when_not_matched_insert_all();
++    let result = merge
++        .execute(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
++        .await;
++
++    assert!(
++        result.is_err(),
++        "merge_insert shares the same reader bridge and must fail too"
++    );
++    assert_eq!(table.count_rows(None).await.unwrap(), 0);
++    assert_eq!(table.version().await.unwrap(), 1);
++}
+```
+
+---
+
+### Incident Patch 3: `2f725292` (2026-12-03)
+**Commit Message**: fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (#5407)
+
+## Overview
+
+- **Correct inverted `Splitter::orders_by_split_id()`**: `NoSplit`,
+`Sequential`, and `Random` emit monotonically non-decreasing
+`split_id`s, while `Hash` and `Calculated` do not. The inverted arms
+(except `Bootstrap`, which was later added as `true`) forced unnecessary
+DataFusion external sorts on already-ordered splits (including
+`StreamingDataset` epochs, causing default-budget OOMs at `>= 10 Mi`
+rows) and skipped required sorts on unshuffled `Hash` and `Calculated`
+splits.
+- **Skip post-shuffle `split_id` sorts for single-split permutations**:
+When only `split_id == 0` can exist, shuffling cannot disorder
+`split_id`, avoiding a redundant `SortExec` over an all-zero column and
+allowing the dead #5373 `ordered_single_batch` bypass to be removed.
+
+## Reasoning & Trade-offs
+
+- **Keep `Bootstrap` in the `true` arm and separate strategy-level
+ordering from single-split elision**:
+- `Bootstrap` already groups draws by `split_id` and preserves
+within-split draw order; inverting it would introduce a regression.
+- Keeping `orders_by_split_id()` strictly strategy-level (`true` for
+`NoSpl
+
+**File**: `python/python/tests/test_permutation.py` (modified, +25/-8)
+```diff
+@@ -636,6 +636,7 @@ def test_split_hash(mem_db):
+     data = permutation_tbl.search(None).to_arrow().to_pydict()
+     split_ids = data["split_id"]
+     assert set(split_ids) == {0, 1}
++    assert split_ids == sorted(split_ids)
  
--export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/enterprise/v1-14-0/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
-+export const PyFirecrawlCrawl = "import os\n\nfrom firecrawl import Firecrawl\n\nfirecrawl = Firecrawl(api_key=os.environ[\"FIRECRAWL_API_KEY\"])\n\ncrawl = firecrawl.crawl(\n    \"https://docs.lancedb.com/integrations\",\n    limit=10,\n    scrape_options={\"formats\": [\"markdown\"], \"only_main_content\": True},\n    integration=\"_lancedb\",\n)\npages = [page for page in crawl.data if page.markdown]\nprint(f\"Crawled {len(pages)} pages\")\n";
+     # Verify that each split has roughly 50 rows (allowing for hash variance)
+     split_0_count = split_ids.count(0)
+@@ -653,6 +654,9 @@ def test_split_hash(mem_db):
  
- export const PyFirecrawlQuery = "results = (\n    table.search(\"How do I query a LanceDB table with SQL?\")\n    .select([\"title\", \"source_url\", \"text\", \"_distance\"])\n    .limit(3)\n    .to_list()\n)\nfor row in results:\n    print(f\"{row['_distance']:.3f}\", row[\"source_url\"])\n";
+     data2 = perm2.search(None).to_arrow().to_pydict()
+     assert data["split_id"] == data2["split_id"]  # Should be identical
++    assert dict(zip(data["row_id"], data["split_id"])) == dict(
++        zip(data2["row_id"], data2["split_id"])
++    )
  
+ 
+ def test_split_hash_default_discard_weight_matches_zero(mem_db):
+@@ -753,6 +757,7 @@ def test_split_calculated(mem_db):
+     data = permutation_tbl.search(None).to_arrow().to_pydict()
+     row_ids = data["row_id"]
+     split_ids = data["split_id"]
++    assert split_ids == sorted(split_ids)
+ 
+     # Verify the calculation: each row's split_id should equal row_id % 3
+     for i, (row_id, split_id) in enumerate(zip(row_ids, split_ids)):
+@@ -1350,12 +1355,14 @@ def test_iter_skip_last_batch(some_permutation: Permutation):
+         assert len(batch) == batch_size
+ 
+ 
+-def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
++def test_iter_keeps_rows_from_short_reader_batches(
++    mem_db: DBConnection, some_table: Table
++):
+     """A filtered split read can yield short batches before the end."""
+-    perm_tbl = (
+-        permutation_builder(some_table)
+-        .split_hash(["id"], [1, 1], discard_weight=0)
+-        .execute()
++    row_ids = permutation_builder(some_table).execute().to_arrow()["row_id"]
++    split_ids = pa.array([i % 2 for i in range(len(row_ids))], type=pa.uint64())
++    perm_tbl = mem_db.create_table(
++        "interleaved_perm", pa.table({"row_id": row_ids, "split_id": split_ids})
+     )
+     permutation = Permutation.from_tables(some_table, perm_tbl, 0)
+     num_rows = permutation.num_rows
+@@ -1365,6 +1372,16 @@ def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
+     batch_size = 37
+     assert num_rows % batch_size != 0
+ 
++    async def read_raw_batch_sizes():
++        stream = await permutation.reader.read(
++            permutation.selection, batch_size=batch_size
++        )
++        return [batch.num_rows async for batch in stream]
++
++    raw_sizes = LOOP.run(read_raw_batch_sizes())
++    assert len(raw_sizes) > 1
++    assert any(0 < size < batch_size for size in raw_sizes[:-1])
++
+     batches = list(permutation.iter(batch_size, skip_last_batch=False))
+     assert [len(batch) for batch in batches[:-1]] == [batch_size] * (len(batches) - 1)
+     assert [row["id"] for batch in batches for row in batch] == expected_ids
+@@ -2127,8 +2144,8 @@ def test_permutation_is_stable_when_remote_scan_order_varies():
+ 
+     def split_of_each_row(permutation_tbl):
+         # Sequential splits are assigned by position, so a reversed scan would put
+-        # the last rows in split 0.  Compare the mapping rather than the table order,
+-        # which the split-id sort does not pin down.
++        # the last rows in split 0.  Compare the row_id -> split_id mapping across
++        # builds.
+         rows = permutation_tbl.search(None).to_arrow().to_pydict()
+         return dict(zip(rows["row_id"], rows["split_id"]))
+ 
+@@ -2158,7 +2175,7 @@ def test_permutation_over_remote_table():
+         permutation = Permutation.from_tables(table, permutation_tbl, 0)
+         assert permutation.num_rows == server.num_rows // 2
+ 
+-        # Compare against the permutation's own order; the split-id sort is not stable.
++        # Compare taken offsets against the permutation table's split-0 row order.
+         rows = permutation_tbl.search(None).to_arrow().to_pydict()
+         split0 = [
+             row_id
+```
+
+**File**: `rust/lancedb/src/dataloader/permutation/builder.rs` (modified, +484/-58)
+```diff
+@@ -6,10 +6,9 @@ use std::{collections::HashMap, sync::Arc};
+ use arrow_array::RecordBatch;
+ use datafusion::error::DataFusionError;
+ use datafusion::prelude::{SessionConfig, SessionContext};
+-use datafusion_common::utils::memory::get_record_batch_memory_size;
+ use datafusion_execution::{disk_manager::DiskManagerBuilder, runtime_env::RuntimeEnvBuilder};
+ use datafusion_expr::col;
+-use futures::{StreamExt, TryStreamExt, stream};
++use futures::TryStreamExt;
+ use lance_core::ROW_ID;
+ use lance_datafusion::exec::SessionContextExt;
+ 
+@@ -218,48 +217,12 @@ impl PermutationBuilder {
+ 
+     async fn sort_by_column(
+         &self,
+-        mut data: SendableRecordBatchStream,
++        data: SendableRecordBatchStream,
+         column: &str,
+         memory_limit: usize,
+-        ordered_single_batch: bool,
+     ) -> Result<SendableRecordBatchStream> {
+-        let config = SessionConfig::default();
+-        if ordered_single_batch && let Some(batch) = data.try_next().await? {
+-            let merge_reservation = match self.config.temp_dir {
+-                TemporaryDirectory::None => 0,
+-                _ => config.options().execution.sort_spill_reservation_bytes,
+-            };
+-            // This path only receives the two primitive columns from a single
+-            // random-split run. DataFusion charges both the retained buffers and
+-            // the size of the rows, even if a split count truncated the batch.
+-            let logical_size = batch.columns().iter().try_fold(0usize, |size, column| {
+-                Ok::<_, Error>(size.saturating_add(column.to_data().get_slice_memory_size()?))
+-            });
+-            let charge = get_record_batch_memory_size(&batch).saturating_add(logical_size?);
+-            let schema = data.schema();
+-            if charge > memory_limit.saturating_sub(merge_reservation) {
+-                // Split IDs were assigned in ascending order after the shuffle.
+-                // Write that order directly when an empty sorter cannot admit
+-                // the batch. The writer can consume zero-copy slices.
+-                let batch_size = config.batch_size();
+-                let batches = (0..batch.num_rows())
+-                    .step_by(batch_size)
+-                    .map(move |offset| {
+-                        Ok(batch.slice(offset, batch_size.min(batch.num_rows() - offset)))
+-                    });
+-                return Ok(Box::pin(SimpleRecordBatchStream::new(
+-                    stream::iter(batches).chain(data),
+-                    schema,
+-                )));
+-            }
+-            data = Box::pin(SimpleRecordBatchStream::new(
+-                stream::once(async move { Ok(batch) }).chain(data),
+-                schema,
+-            ));
+-        }
+-
+         let ctx = SessionContext::new_with_config_rt(
+-            config,
++            SessionConfig::default(),
+             RuntimeEnvBuilder::new()
+                 .with_memory_limit(memory_limit, 1.0)
+                 .with_disk_manager_builder(
+@@ -395,8 +358,6 @@ impl PermutationBuilder {
+             self.config.split_strategy.clone(),
+         );
+ 
+-        let mut needs_sort = !splitter.orders_by_split_id();
+-
+         // Might need to load additional columns to calculate splits (e.g. hash columns or calculated
+         // split id)
+         rows = splitter.project(rows);
+@@ -420,8 +381,7 @@ impl PermutationBuilder {
+         let rows = if self.base_table.base_table().scan_order_is_deterministic() {
+             rows
+         } else {
+-            self.sort_by_column(rows, ROW_ID, memory_limit, false)
+-                .await?
++            self.sort_by_column(rows, ROW_ID, memory_limit).await?
+         };
+         let split_data = splitter.apply(rows, num_rows).await?;
+ 
+@@ -439,22 +399,16 @@ impl PermutationBuilder {
+             }
+         };
+ 
+-        // We want the final permutation to be sorted by the split id.  If we shuffled or if
+-        // the split was not assigned sequentially then we need to sort the data.
+-        needs_sort |= !matches!(self.config.shuffle_strategy, ShuffleStrategy::None);
++        // We want the final permutation to be sorted by split_id. Sort only when there can be
++        // multiple splits and either the splitter did not already order by split_id or a
++        // subsequent shuffle mixed rows across splits.
++        let needs_sort = !splitter.has_single_split()
++            && (!splitter.orders_by_split_id()
++                || !matches!(self.config.shuffle_strategy, ShuffleStrategy::None));
+ 
+         let sorted = if needs_sort {
+-            let ordered_single_batch =
+-                matches!(self.config.split_strategy, SplitStrategy::Random { .. })
+-                    && matches!(self.config.shuffle_strategy, ShuffleStrategy::None)
+-                    && num_rows < PERMUTATION_SHUFFLE_RUN_ROWS;
+-            self.sort_by_column(
+-                shuffled,
+-                SPLIT_ID_COLUMN,
+-                memory_limit,
+-                ordered_sing
+```
+
+**File**: `rust/lancedb/src/dataloader/permutation/split.rs` (modified, +229/-7)
+```diff
+@@ -579,20 +579,41 @@ impl Splitter {
+         }
+     }
+ 
++    /// Returns `true` if this split strategy inherently emits rows in non-decreasing `split_id`
++    /// order from [`Self::apply`].
++    ///
++    /// This classifies the strategy itself (`NoSplit`, `Sequential`, `Random`, and `Bootstrap`
++    /// return `true`; `Hash` and `Calculated` return `false` regardless of weight count).
++    /// Single-split sort elision (including 1-weight `Hash` and single-split post-shuffle) is
++    /// handled separately by the permutation builder.
+     pub fn orders_by_split_id(&self) -> bool {
++        // Single-split sort elision is checked via `Self::has_single_split`.
+         match &self.strategy {
+-            // Bootstrap emits samples grouped split-by-split already (see apply_bootstrap),
++            // NoSplit and Sequential assign split IDs monotonically via `apply_sequential`.
++            // Random shuffles first and then assigns split IDs via `apply_sequential`, so its
++            // output is also ordered by split_id (for both single-run and multi-run shuffles).
++            // Bootstrap emits samples grouped split-by-split already (see `apply_bootstrap`),
+             // rather than relying on the shared pipeline's sort-by-split-id step: within-split
+             // draw order is meaningful to callers (e.g. a warmup/measured split within one
+             // split's stream), and sort stability for ties isn't documented behavior to lean on.
+-            SplitStrategy::Hash { .. }
+-            | SplitStrategy::Calculated { .. }
+-            | SplitStrategy::Bootstrap { .. } => true,
+             SplitStrategy::NoSplit
+             | SplitStrategy::Sequential { .. }
+-            // It may be strange but for random we shuffle and then assign splits so the result is
+-            // sorted by split id
+-            | SplitStrategy::Random { .. } => false,
++            | SplitStrategy::Random { .. }
++            | SplitStrategy::Bootstrap { .. } => true,
++            SplitStrategy::Hash { .. } | SplitStrategy::Calculated { .. } => false,
++        }
++    }
++
++    /// Returns `true` if every row emitted by [`Self::apply`] is guaranteed to have the same
++    /// `split_id` (`0`), so even a subsequent shuffle cannot disturb `split_id` ordering.
++    pub(crate) fn has_single_split(&self) -> bool {
++        match &self.strategy {
++            SplitStrategy::NoSplit => true,
++            SplitStrategy::Sequential { sizes }
++            | SplitStrategy::Random { sizes, .. }
++            | SplitStrategy::Bootstrap { sizes, .. } => sizes.is_single_split(),
++            SplitStrategy::Hash { split_weights, .. } => split_weights.len() <= 1,
++            SplitStrategy::Calculated { .. } => false,
+         }
+     }
+ 
+@@ -675,6 +696,14 @@ impl Default for SplitSizes {
+ }
+ 
+ impl SplitSizes {
++    pub(crate) fn is_single_split(&self) -> bool {
++        match self {
++            Self::Percentages(percentages) => percentages.len() <= 1,
++            Self::Counts(counts) => counts.len() <= 1,
++            Self::Fixed(num_splits) => *num_splits <= 1,
++        }
++    }
++
+     pub fn validate(&self, num_rows: u64) -> Result<()> {
+         match self {
+             Self::Percentages(percentages) => {
+@@ -1575,4 +1604,197 @@ mod tests {
+             Err(Error::InvalidInput { .. })
+         ));
+     }
++
++    #[test]
++    fn test_orders_by_split_id() {
++        let ordered_strategies = vec![
++            SplitStrategy::NoSplit,
++            SplitStrategy::Sequential {
++                sizes: SplitSizes::Fixed(2),
++            },
++            SplitStrategy::Random {
++                seed: Some(42),
++                sizes: SplitSizes::Fixed(2),
++                clump_size: None,
++            },
++            SplitStrategy::Bootstrap {
++                num_samples: 100,
++                sizes: SplitSizes::Fixed(2),
++                seed: Some(42),
++            },
++        ];
++        for strategy in ordered_strategies {
++            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
++            assert!(
++                splitter.orders_by_split_id(),
++                "expected orders_by_split_id() == true for {:?}",
++                splitter.strategy
++            );
++        }
++
++        let unordered_strategies = vec![
++            SplitStrategy::Hash {
++                columns: vec!["value".to_string()],
++                split_weights: vec![1],
++                discard_weight: 0,
++            },
++            SplitStrategy::Hash {
++                columns: vec!["value".to_string()],
++                split_weights: vec![1, 2],
++                discard_weight: 0,
++            },
++            SplitStrategy::Calculated {
++                calculation: "value % 3".to_string(),
++            },
++        ];
++        for strategy in unordered_strategies {
++            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
++            assert!(
++                !splitter.orders_by_split_id(),
++                "expected orde
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5375** (closed): Reject order_by on AsyncHybridQuery to match sync hybrid builder (@theluckystrike)
-- **PR #5374** (2026-12-03): fix(ci): restore PR metadata checks (@Xuanwo)
-- **PR #5373** (2026-12-03): fix(dataloader): skip oversized grouped split sorts (@BubbleCal)
-- **PR #5372** (2026-12-02): test(rust): isolate deferred SQL read timeout from submission latency (@Xuanwo)
-- **PR #5371** (2026-12-02): docs(python): show multiple embedding functions with Pydantic (@Rexon-Pambujya)
-- **PR #5370** (2026-12-02): fix(ci): retry incomplete PyPI metadata after CLI uploads (@ChilePiquin)
+- **PR #5420** (2026-12-04): ci(rust): cap Linux Cargo build jobs at two (@Xuanwo)
+- **PR #5414** (2026-12-03): fix(python): skip null texts when reranking with AnswerDotAI/ColBERT (@AsadullahMaliyawala)
+- **PR #5413** (2026-12-03): fix(cli): preserve ring TLS with newer rustls (@Xuanwo)
+- **PR #5408** (2026-12-03): fix(python): write pandas.NA as NULL in table.update (@AsadullahMaliyawala)
+- **PR #5407** (2026-12-03): fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (@aldarund)
+- **PR #5406** (2026-12-03): fix(python): retain refresh row counts in job previews (@jackye1995)
 
 ---
 
@@ -1666,3 +2126,72 @@ docu
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. bound reader buffering by bytes instead of batch count
+
+**RULE**:
+When implementing operations in `rust/lancedb/src/data/scannable.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c59441b1`: bound reader buffering by bytes instead of batch count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/data/scannable.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+/// Byte budget for the blocking-reader bridge.
+///
+/// Bounds the producer plus the channel queue by bytes, not just by batch
+/// count: two very large batches would otherwise pin an unbounded amount of
+/// memory. The budget is released when the consumer receives a batch, so one
+/// batch may be in flight downstream on top of this limit.
+const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
+
+struct ByteBudget {
+    limit: usize,
+    used: std::sync::Mutex<usize>,
+    available: std::sync::Condvar,
+}
+
+impl ByteBudget {
+    fn new(limit: usize) -> Arc<Self> {
+        Arc::new(Self {
+            limit: limit.max(1),
+            used: std::sync::Mutex::new(0),
+            available: std::sync::Condvar::new(),
+        })
+    }
+
+    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
+        let oversized = bytes >= self.limit;
+        let charge = if oversized { self.limit } else { bytes.max(1) };
+        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
+        if oversized {
+            // A batch larger than the whole budget cannot be admitted alongside
+            // anything else: wait for the bridge to drain, then let it through
+            // alone 
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
+                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+                        return;
+                // A panic in the reader must not look like a clean EOF: the
+                // write path would otherwise commit a silently truncated input.
+                let _ = tx.blocking_send(Err(Error::Runtime {
+                    message: "RecordBatchReader panicked while producing a batch".to_string(),
+                }));
+                if let Some(item) = rx.recv().await {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c59441b1` are properly handled with clean fallback behavior.

@@ -4,24 +4,24 @@
 {
   "source_repository": "lancedb/lancedb",
   "source_url": "https://github.com/lancedb/lancedb",
-  "source_version": "c9ef03c6",
+  "source_version": "dad023b8",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T10:39:48.058Z",
+  "timestamp": "2026-12-04T04:05:03.243Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lancedb-lancedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `c9ef03c6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T10:39:48.058Z`  
+> **Provenance**: Harvested from [lancedb/lancedb](https://github.com/lancedb/lancedb) (Revision: `dad023b8`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:05:03.243Z`  
 > **Learning ID**: `learn-github-lancedb-lancedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lancedb/lancedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T10:39:46.535Z  
+> **Harvest Timestamp**: 2026-12-04T04:05:01.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12025 stars
+- **Stars / Engagement**: 12039 stars
 
 ---
 
@@ -755,6 +755,7 @@ def check_reranker_result(result):
 import binascii
 import functools
 import importlib
+import json
 import math
 import os
 import pathlib
@@ -772,6 +773,7 @@ import pyarrow as pa
 import pyarrow.fs as pa_fs
 
 from ._lancedb import validate_table_name as native_validate_table_name
+from .dependencies import _check_for_pandas, pandas as pd
 
 
 def safe_import_adlfs():
@@ -1069,9 +1071,7 @@ def _query_vector_dim(query: Optional[Any]) -> Optional[int]:
             return query.type.list_size
         if pa.types.is_list(query.type) or pa.types.is_large_list(query.type):
             first = query[0].as_py()
-            return len(first) if first is not None else None
-        return len(query)
-    if isinstance(query, (
+            return len(first) if first is n
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1279,11 +1279,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5350** (2026-12-02): **fix: honor Enterprise query batch size limits**
-  *Symptoms*: Enterprise queries could return Arrow batches larger than the size explicitly requested by the caller. The SDK now slices oversized batches in the final query stream and keeps server-selected batch sizes when the caller omits the limit or passes zero.  The search guide shows how to stream a full table or filtered scan in one query using Python's `search().to_batches()`. It covers older deployments that return buffered Arrow IPC files or enforce a query row cap.  A local Enterprise 1.16.0 probe streamed all 131,073 rows from a pinned snapshot in one query, with batches of at most 37 rows and the first batch available before the Arrow end-of-stream marker. The probe ran with Plan Executor enabled and disabled.  Related to OSS-3133.
+- **Issue #5414** (2026-12-03): **fix(python): skip null texts when reranking with AnswerDotAI/ColBERT**
+  *Symptoms*: ## Summary  A vector, full-text or hybrid search can return a row whose reranking text is null. `AnswerdotaiRerankers` passed that `None` straight to `rerankers.Reranker.rank`, and rerankers' `Document` rejects it:  ``` ValueError: text field is required when document_type is 'text' ```  so one row without text made the whole rerank call fail. `ColbertReranker` subclasses `AnswerdotaiRerankers` and failed the same way.  This applies the same fix as #5365 (cross encoder), #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), #5337 (watsonx.ai) and #5346 (AssetFeed): rows with a null `column` value are filtered out before ranking, so each score lines up with its row, and when every row is null an empty scored table comes back without calling the model. The class docstrings now say that such rows are left out.  ## Reproduction  ```python import tempfile, lancedb, pyarrow as pa from lancedb.rerankers import ColbertReranker  db = lancedb.connect(tempfile.mkdtemp()) tbl = db.create_table("t", pa.table({     "vector": [[1.0, 0.0], [0.9, 0.1], [0.0, 1.0]],     "text": ["cats are pets", None, "dogs bark"], })) r = ColbertReranker(model_name="answerdotai/answerai-colbert-small-v1") print(tbl.search([1.0, 0.0]).rerank(r, query_string="cats").to_pandas()) ```  On `main` this raises the `ValueError` above (rerankers 0.10.0 with the real model). With this change it returns the two rows that have text, scored.  ## Tests  `test_answerdotai_reranker_nullable_documents`, parametrized over `Answerdot
 
-- **Issue #5346** (2026-12-02): **fix(python): skip null texts when reranking with AssetFeed**
-  *Symptoms*: ## Summary  A vector, full-text, or hybrid search can return rows whose reranking text column is  ull. AssetFeedReranker._rerank currently forwards None values inside the JSON documents list to the AssetFeed rerank API, which rejects or misaligns results when null texts are present, still makes an HTTP request when every candidate text is  ull, and counts null rows against MAX_DOCUMENTS = 100.  This aligns AssetFeedReranker with the existing null-filtering pattern in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337 (watsonx.ai):  - Filter out rows where esult_set[self.column] is null before self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so returned AssetFeed result indices select the exact matching rows and keep all original columns. - Return an empty loat32-scored result table without calling the AssetFeed API when all candidate rows have null text. - Document in AssetFeedReranker that rows with null values in column are omitted from the reranked results.  ## Verification  - Added unit tests in python/python/tests/test_assetfeed_reranker.py:   - 	est_nullable_documents (["first document", None, "last document"] and [None, None, None]): verifies only non-null strings are sent, row IDs/scores/_distance/loat32 _relevance_score align cleanly, and all-null inputs skip the HTTP request.   - 	est_null_documents_excluded_before_max_documents_check: verifies 100 valid documents plus 1 null row pass MAX_DOCUMENTS validation after null filtering. - Ran
+- **Issue #5413** (2026-12-03): **fix(cli): preserve ring TLS with newer rustls**
+  *Symptoms*: Fresh dependency resolution selects rustls 0.23.48, which deprecated `ring::default_provider`. With `-D warnings`, `build-no-lock` fails in both the CLI binary and the Flight SQL TLS integration test. Allow this deprecation at the two provider initialization sites so the CLI keeps the same TLS defaults and the test server uses the same provider.  Confirmed both compiler errors on `9934f5364` with a freshly resolved workspace lockfile and `RUSTFLAGS="-D warnings"`. The same CLI check passes with this change and the same resolved dependencies. [CLI failure](https://github.com/lancedb/lancedb/actions/runs/47183042329/job/144527584521) · [Flight SQL TLS failure](https://github.com/lancedb/lancedb/actions/runs/47182610825/job/144525739964)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1300,636 +1300,833 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5373da57` (2026-12-02)
-**Commit Message**: fix: explain Flight SQL endpoint errors during function registration (#5342)
+### Incident Patch 1: `c59441b1` (2026-12-03)
+**Commit Message**: fix: bound reader buffering by bytes instead of batch count (#5383)
 
-## Summary
+## Problem
 
-Function registration uses Flight SQL. If the SDK has no usable SQL URI
-or cannot establish a connection, it points to the cluster’s published
-Flight SQL URI and the Public SQL or PrivateLink SQL settings. The
-diagnostic retains the original exception type, cause text, and request
-ID when present.
+The blocking-reader bridge bounds the producer by **batch count** only:
 
-## Validation
-
-- Built main (`0abc7d48`) and the SDK change (`4bfdbb217`) in the same
-isolated Linux VM with the locked Python environment. The final commit
-updates only the test assertion for platform-dependent connection
-errors.
-- Compared 22 calls against a healthy HTTPS REST fixture and Flight
-endpoints. The expected five registration failures gained the hint.
-After accounting for request IDs, all original errors and successful
-results matched.
-- New regression tests on main had two expected failures and three
-passing controls. The SDK change passed 86 tests with 16 skipped across
-registration, Function catalog, SQL, and view creation. Rust formatting
-and Ruff passed.
-- All 50 GitHub checks passed on `7c2dad8bc`, including the [Python
-workflow](https://github.com/lancedb/lancedb/actions/runs/467
-
-**File**: `python/python/tests/test_function_registration_sql.py` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+# SPDX-License-Identifier: Apache-2.0
-+# SPDX-FileCopyrightText: Copyright The LanceDB Authors
-+
-+import socket
-+
-+import pytest
-+
-+import lancedb
-+from lancedb.functions import function
-+from lancedb.remote.errors import SqlError
-+
-+
-+@function
-+def identity(value: int) -> int:
-+    return value
-+
-+
-+@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-+def test_function_registration_sql_address(sql_host_override):
-+    db = lancedb.connect(
-+        "db://catalog",
-+        api_key="test-key",
-+        host_override="https://127.0.0.1",
-+        sql_host_override=sql_host_override,
-+    )
-+    with pytest.raises(ValueError) as query_error:
-+        db.execute_query("SELECT 1")
-+    with pytest.raises(ValueError) as registration_error:
-+        db.create_function(identity)
-+
-+    assert type(registration_error.value) is type(query_error.value)
-+    assert registration_error.value.__cause__ is query_error.value.__cause__
-+    assert "Public SQL" not in str(query_error.value)
-+    if sql_host_override is None:
-+        assert "sql_host_override is required" in str(query_error.value)
-+        assert str(registration_error.value).startswith(str(query_error.value))
-+        assert "Public SQL or PrivateLink SQL" in str(registration_error.value)
-+    else:
-+        assert str(registration_error.value) == str(query_error.value)
-+
-+
-+@pytest.mark.asyncio
-+async def test_function_registration_unreachable_sql():
-+    # Hold the port open without listening so another process cannot claim it.
-+    # Depending on the OS, connecting to this port is refused or times out.
-+    connect_error = (
-+        r"(?i)request_id=[0-9a-f-]{36}\): "
-+        r"(?:transport error: [^\n]*(?:refused|deadline has elapsed)"
-+        r"|SQL connection timed out)"
-+    )
-+    with socket.socket() as sql_socket:
-+        sql_socket.bind(("127.0.0.1", 0))
-+        db = await lancedb.connect_async(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{sql_socket.getsockname()[1]}",
-+            client_config={"timeout_config": {"connect_timeout": 5}},
-+        )
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.create_function_async(identity)
-+        assert type(exc.value) is RuntimeError
-+        assert exc.value.__cause__ is None
-+        assert "Public SQL or PrivateLink SQL" in str(exc.value)
-+        with pytest.raises(RuntimeError, match=connect_error) as exc:
-+            await db.execute_query("SELECT 1")
-+        assert "Public SQL" not in str(exc.value)
-+
-+
-+@pytest.mark.parametrize(
-+    ("exception_type", "grpc_code"),
-+    [("FlightUnauthenticatedError", 16), ("FlightUnavailableError", 14)],
-+)
-+def test_function_registration_preserves_flight_status(exception_type, grpc_code):
-+    flight = pytest.importorskip("pyarrow.flight")
-+    error = getattr(flight, exception_type)
-+
-+    class RejectRegistration(flight.FlightServerBase):
-+        def do_get(self, context, ticket):
-+            assert b'CREATE FUNCTION "identity" FROM' in ticket.ticket
-+            raise error("registration rejected by Flight server")
-+
-+    with RejectRegistration("grpc://127.0.0.1:0") as server:
-+        db = lancedb.connect(
-+            "db://catalog",
-+            api_key="test-key",
-+            host_override="https://127.0.0.1",
-+            sql_host_override=f"grpc://127.0.0.1:{server.port}",
-+        )
-+        with pytest.raises(SqlError) as exc:
-+            db.create_function(identity)
-+        assert exc.value.grpc_code == grpc_code
-+        assert "registration rejected by Flight server" in str(exc.value)
-+        assert "Public SQL" not in str(exc.value)
+```rust
+let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
 ```
 
-**File**: `rust/lancedb/src/remote/sql.rs` (modified, +45/-13)
+Two queued batches say nothing about memory: with wide batches the
+bridge can
+pin hundreds of MiB per writer, and one `add` per partition multiplies
+that by
+the partition count. The bound is effectively unbounded in bytes.
+
+## Fix
+
+Charge the bridge by bytes:
+
+- `READER_BUFFER_BYTES = 64 MiB`; a batch is charged
+  `get_array_memory_size()` until the consumer receives it.
+- The producer waits on a `Condvar` while the budget is exhausted, so it
+cannot
+  run ahead of the consumer.
+- A single batch larger than the whole budget waits for the bridge to
+drain and
+then passes alone, instead of deadlocking on a permit it can never
+obtain.
+
+Measured with 40 MiB batches and a slow consumer (12 batches): the
+producer
+never gets more than one batch ahead (`max_gap <= 2` including the batch
+being
+handed over). A count-only cap of 2 allows a gap of 3.
+
+## Tests
+
+`rust/lancedb/tests/reader_byte_budget.rs`:
+
+- `reader_buffer_is_bounded_by_bytes` — 12 × 40 MiB 
+
+**File**: `rust/lancedb/src/data/scannable.rs` (modified, +90/-11)
 ```diff
-@@ -61,16 +61,27 @@ const MAX_SQL_MESSAGE_SIZE: usize = 1024 * 1024 * 1024;
- const SQL_JOB_ID_METADATA_KEY: &str = "x-lancedb-sql-job-id";
- const TERMINAL_QUERY_RETENTION: Duration = Duration::from_secs(300);
- const ABANDONED_QUERY_RETENTION: Duration = Duration::from_secs(24 * 60 * 60);
-+const FUNCTION_SQL_ENDPOINT_HINT: &str = "\nFunction registration requires Flight SQL. \
-+    If your cluster publishes a Flight SQL endpoint, pass its URI as sql_host_override \
-+    and verify that your client can reach it. If no endpoint is published, check the \
-+    Public SQL or PrivateLink SQL setting for your network.";
- 
- #[derive(Clone)]
- pub(super) struct SqlClient {
-     inner: Arc<SqlClientInner>,
-     queries: Arc<QueryRegistry>,
+@@ -126,6 +126,68 @@ impl Scannable for Vec<RecordBatch> {
+     }
  }
  
--pub(super) struct SubmittedQuery {
--    pub(super) query: Query,
--    pub(super) materialized_view_job_handle_supported: bool,
-+struct SubmittedQuery {
-+    query: Query,
-+    materialized_view_job_handle_supported: bool,
++/// Byte budget for the blocking-reader bridge.
++///
++/// Bounds the producer plus the channel queue by bytes, not just by batch
++/// count: two very large batches would otherwise pin an unbounded amount of
++/// memory. The budget is released when the consumer receives a batch, so one
++/// batch may be in flight downstream on top of this limit.
++const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
++
++struct ByteBudget {
++    limit: usize,
++    used: std::sync::Mutex<usize>,
++    available: std::sync::Condvar,
 +}
 +
-+#[derive(Clone, Copy)]
-+enum SqlSubmission {
-+    Query,
-+    FunctionRegistration,
-+    MaterializedViewJob,
- }
- 
- #[derive(Clone)]
-@@ -84,6 +95,7 @@ struct SqlClientInner {
-     client: Arc<OnceCell<SqlConnection>>,
-     deadline: Option<tokio::time::Instant>,
-     cancel_on_drop: bool,
-+    endpoint_hint: &'static str,
- }
- 
- struct SqlConnection {
-@@ -222,6 +234,7 @@ impl SqlClient {
-                 client: Arc::new(OnceCell::new()),
-                 deadline: None,
-                 cancel_on_drop: false,
-+                endpoint_hint: "",
-             }),
-             queries: Arc::new(QueryRegistry::new()),
-         }
-@@ -278,17 +291,20 @@ impl SqlClient {
- 
-     pub(super) async fn execute(&self, request: ExecuteQueryRequest) -> Result<Query> {
-         Ok(self
--            .execute_with_materialized_view_job_handle(request, false)
-+            .execute_with_submission(request, SqlSubmission::Query)
-             .await?
-             .query)
-     }
- 
--    pub(super) async fn execute_with_materialized_view_job_handle(
-+    async fn execute_with_submission(
-         &self,
-         request: ExecuteQueryRequest,
--        materialized_view_job_handle: bool,
-+        submission: SqlSubmission,
-     ) -> Result<SubmittedQuery> {
-         let mut client = self.inner.as_ref().clone();
-+        if matches!(submission, SqlSubmission::FunctionRegistration) {
-+            client.endpoint_hint = FUNCTION_SQL_ENDPOINT_HINT;
-+        }
-         client.deadline = request
-             .options
-             .timeout
-@@ -319,7 +335,7 @@ impl SqlClient {
-                 &request.query,
-                 request.parameters,
-                 &request.default_namespace_path,
--                materialized_view_job_handle,
-+                matches!(submission, SqlSubmission::MaterializedViewJob),
-             )
-             .await?;
-             let stream::OpenedSubmission {
-@@ -717,8 +733,11 @@ impl SqlClientInner {
-                 let target = resolve_sql_host_override(
-                     self.host_override.as_deref(),
-                     self.sql_host_override.as_deref(),
-+                    self.endpoint_hint,
-                 )?;
--                let channel = connect_channel(&target, &self.client_config, request_id).await?;
-+                let channel =
-+                    connect_channel(&target, &self.client_config, request_id, self.endpoint_hint)
-+                        .await?;
-                 let client = FlightServiceClient::new(channel.clone())
-                     .max_decoding_message_size(MAX_SQL_MESSAGE_SIZE);
-                 Ok::<_, Error>(SqlConnection { channel, client })
-@@ -1728,27 +1747,33 @@ struct SqlTarget {
- fn resolve_sql_host_override(
-     host_override: Option<&str>,
-     sql_host_override: Option<&str>,
-+    endpoint_hint: &str,
- ) -> Result<SqlTarget> {
-     if let Some(uri) = sql_host_override {
-         return normalize_sql_host_override(uri);
-     }
-     let host_override = host_override.ok_or_else(|| Error::InvalidInput {
--        message: "sql_host_override is required when the SQL service endpoint cannot be derived from host_override".to_string(),
-+        message: format!(
-+            "sql_host_override is required when the SQL service endpoint cannot be derived from host_override{endpoint_hint}"
-+        ),
-     })?;
-     let parsed = url::Url::parse(host_override).map_err(|err| Error::InvalidInput {
-         message: format!("Invalid host_override: {err}"),
-     })?;
-     if parsed.scheme() != "http" {
-         return Err(Error::InvalidInput {
--            message: "sql_host_override is required for TLS or non-HTTP host overrides".to_string(),
-+            message: format!(
-+                "sql_host_override is required for TLS or non-HTTP host overrides{endpoint_hint}"
-+            ),
-         });
-     }
-     validate_endpoint_url(&parsed, "host_override")?;
-     let port = match parsed.port().or(explicit_port(host_override)) {
-         Some(u16::MAX) => {
-             return Err(Error::InvalidInput {
--              
-```
-
-**File**: `rust/lancedb/src/remote/sql/function.rs` (modified, +16/-14)
-```diff
-@@ -2,7 +2,7 @@
- // SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- use super::{
--    SqlClient,
-+    SqlClient, SqlSubmission,
-     materialized_view::quote_identifier,
-     objects::{definition, description, literal, string_lists, strings},
- };
-@@ -74,19 +74,21 @@ impl SqlClient {
-         })?;
-         body.as_object_mut().unwrap().remove("name");
-         body.as_object_mut().unwrap().remove("exist_ok");
--        self.object_job(
--            ExecuteQueryRequest {
--                query: format!(
--                    "CREATE FUNCTION{if_not_exists} {name} FROM {}",
--                    literal(&body.to_string())
--                ),
--                default_namespace_path: namespace.to_vec(),
--                parameters: None,
--                options: Default::default(),
--            },
--            definition,
--        )
--        .await
-+        let submitted = self
-+            .execute_with_submission(
-+                ExecuteQueryRequest {
-+                    query: format!(
-+                        "CREATE FUNCTION{if_not_exists} {name} FROM {}",
-+                        literal(&body.to_string())
-+                    ),
-+                    default_namespace_path: namespace.to_vec(),
-+                    parameters: None,
-+                    options: Default::default(),
-+                },
-+                SqlSubmission::FunctionRegistration,
-+            )
-+            .await?;
-+        Ok(Self::object_job_from_query(submitted.query, definition))
-     }
-     pub(in crate::remote) async fn describe_function(
-         &self,
-```
-
-**File**: `rust/lancedb/src/remote/sql/materialized_view.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use arrow_array::{Array, StringArray};
- use futures::TryStreamExt;
- 
- use super::receipt::ReceiptRow;
--use super::{SqlClient, objects::description};
-+use super::{SqlClient, SqlSubmission, objects::description};
- use crate::database::ExecuteQueryRequest;
- use crate::error::{Error, Result};
- use crate::listing::{ListingOptions, ListingPage};
-@@ -37,14 +37,14 @@ impl SqlClient {
-         namespace: Vec<String>,
-     ) -> Result<MaterializedViewJobSubmission> {
-         let submitted = self
--            .execute_with_materialized_view_job_handle(
-+            .execute_with_submission(
-                 ExecuteQueryRequest {
-                     query: statement,
-                     default_namespace_path: namespace,
-                     parameters: None,
-                     options: Default::default(),
-                 },
--                true,
-+                SqlSubmission::MaterializedViewJob,
-             )
-             .await?;
-         if !submitted.materialized_view_job_handle_supported {
-```
-
-**File**: `rust/lancedb/src/remote/sql/objects.rs` (modified, +14/-3)
-```diff
-@@ -210,17 +210,28 @@ impl SqlClient {
-         T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-         F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-     {
--        let query = Arc::new(self.execute(request).await?);
-+        Ok(Self::object_job_from_query(
-+            self.execute(request).await?,
-+            decode,
-+        ))
++impl ByteBudget {
++    fn new(limit: usize) -> Arc<Self> {
++        Arc::new(Self {
++            limit: limit.max(1),
++            used: std::sync::Mutex::new(0),
++            available: std::sync::Condvar::new(),
++        })
 +    }
 +
-+    pub(super) fn object_job_from_query<T, F>(query: crate::sql::Query, decode: F) -> Job<T>
-+    where
-+        T: Clone + Serialize + DeserializeOwned + Send + Sync + 'static,
-+        F: FnOnce(Vec<RecordBatch>) -> Result<T> + Send + 'static,
-+    {
-+        let query = Arc::new(query);
-         let id = query.id();
-         let execution = query.clone();
-         let task = tokio::spawn(async move {
-             let reader = execution.reader().await?;
-             decode(reader.try_collect().await?)
++    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
++        let oversized = bytes >= self.limit;
++        let charge = if oversized { self.limit } else { bytes.max(1) };
++        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
++        if oversized {
++            // A batch larger than the whole budget cannot be admitted alongside
++            // anything else: wait for the bridge to drain, then let it through
++            // alone instead of deadlocking on an impossible permit.
++            while *used > 0 {
++                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
++            }
++            *used = self.limit;
++        } else {
++            while *used + charge > self.limit {
++                used = self.available.wait(used).unwrap_or_else(|e| e.into_inner());
++            }
++            *used += charge;
++        }
++        ByteBudgetGuard {
++            budget: self.clone(),
++            charge,
++        }
++    }
++}
++
++struct ByteBudgetGuard {
++    budget: Arc<ByteBudget>,
++    charge: usize,
++}
++
++impl Drop for ByteBudgetGuard {
++    fn drop(&mut self) {
++        let mut used = self.budget.used.lock().unwrap_or_else(|e| e.into_inner());
++        *used = used.saturating_sub(self.charge);
++        drop(used);
++        self.budget.available.notify_all();
++    }
++}
++
+ pub struct RecordBatchReaderScannable {
+     reader: Option<Box<dyn RecordBatchReader + Send>>,
+     schema: SchemaRef,
+@@ -160,31 +222,48 @@ impl Scannable for RecordBatchReaderScannable {
+         };
+ 
+         // Bridge the blocking RecordBatchReader to an async stream via a channel.
+-        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
++        let (tx, rx) =
++            tokio::sync::mpsc::channel::<(crate::Result<RecordBatch>, Option<ByteBudgetGuard>)>(2);
++        let budget = ByteBudget::new(READER_BUFFER_BYTES);
+         let handle = tokio::task::spawn_blocking(move || {
+             let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                 for batch in reader {
+-                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+-                        return;
++                    match batch {
++                        Ok(batch) => {
++                            // Hold a byte permit until this batch leaves the
++                            // bridge, so the producer cannot run ahead.
++                            let permit = budget.acquire(batch.get_array_memory_size());
++                            if tx.blocking_send((Ok(batch), Some(permit))).is_err() {
++                                return;
++                            }
++                        }
++                        Err(err) => {
++                            if tx.blocking_send((Err(err.into()), None)).is_err() {
++                                return;
++                            }
++                        }
+                     }
+                 }
+             }))
+             .is_err();
+             if panicked {
+-                // A panic in the reader must not look like a clean EOF: the
+-                // write path would otherwise commit a silently truncated input.
+-                let _ = tx.blocking_send(Err(Error::Runtime {
+-                    message: "RecordBatchReader panicked while producing a batch".to_string(),
+-                }));
++                // A panic in the reader must not become a clean EOF: the write
++                // path would otherwise commit a silently truncated input.
++                let _ = tx.blocking_send((
++                    Err(Error::Runtime {
++                        message: "RecordBatchReader panicked while producing a batch".to_string(),
++                    }),
++                    None,
++                ));
+             }
          });
--        Ok(Job::from_query_task(id, task, move || {
-+        Job::from_query_task(id, task, move || {
-             let query = query.clone();
-             async move { query.cancel().await }
--        }))
-+        })
+         let stream =
+             futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
+-                if let Some(item) = rx.recv().await {
++                if let Some((item, permit)) = rx.recv().await {
++                    // Release the budget once the batch leaves the bridge.
++                    drop(p
+```
+
+**File**: `rust/lancedb/tests/reader_byte_budget.rs` (added, +85/-0)
+```diff
+@@ -0,0 +1,85 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++//! The blocking-reader bridge must bound buffered bytes, not just the number of
++//! queued batches.
++
++use std::sync::Arc;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::time::Duration;
++
++use arrow_array::{Float64Array, RecordBatch, RecordBatchReader};
++use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
++use futures::StreamExt;
++use lancedb::data::scannable::{RecordBatchReaderScannable, Scannable};
++
++/// Yields the same (cheaply cloned) batch `remaining` times and counts how many
++/// it has produced.
++struct BigReader {
++    schema: SchemaRef,
++    remaining: usize,
++    produced: Arc<AtomicUsize>,
++    template: RecordBatch,
++}
++
++impl Iterator for BigReader {
++    type Item = Result<RecordBatch, ArrowError>;
++
++    fn next(&mut self) -> Option<Self::Item> {
++        if self.remaining == 0 {
++            return None;
++        }
++        self.remaining -= 1;
++        self.produced.fetch_add(1, Ordering::SeqCst);
++        Some(Ok(self.template.clone()))
++    }
++}
++
++impl RecordBatchReader for BigReader {
++    fn schema(&self) -> SchemaRef {
++        self.schema.clone()
++    }
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
++async fn reader_buffer_is_bounded_by_bytes() {
++    // ~40 MiB per batch: two of them exceed the 64 MiB budget, so the byte
++    // budget (not the batch-count cap of 2) is what bounds the producer.
++    let rows = 5_000_000usize;
++    let schema = Arc::new(Schema::new(vec![Field::new("v", DataType::Float64, false)]));
++    let template = RecordBatch::try_new(
++        schema.clone(),
++        vec![Arc::new(Float64Array::from(vec![1.0; rows]))],
++    )
++    .unwrap();
++
++    let produced = Arc::new(AtomicUsize::new(0));
++    let reader: Box<dyn RecordBatchReader + Send> = Box::new(BigReader {
++        schema,
++        remaining: 12,
++        produced: produced.clone(),
++        template,
++    });
++    let mut scannable = RecordBatchReaderScannable::new(reader);
++    let mut stream = scannable.scan_as_stream();
++
++    let mut consumed = 0usize;
++    let mut max_gap = 0usize;
++    while let Some(item) = stream.next().await {
++        item.unwrap();
++        consumed += 1;
++        max_gap = max_gap.max(produced.load(Ordering::SeqCst).saturating_sub(consumed));
++        // Slow consumer: give the producer a chance to run ahead.
++        tokio::time::sleep(Duration::from_millis(25)).await;
++    }
++
++    assert_eq!(consumed, 12, "every batch must be delivered");
++    assert_eq!(produced.load(Ordering::SeqCst), 12);
++    // With 40 MiB batches and a 64 MiB budget only one batch can sit in the
++    // bridge, so the producer may be at most one batch ahead of the consumer
++    // (plus the one it is handing over). A count-only cap of 2 allows 3.
++    assert!(
++        max_gap <= 2,
++        "the byte budget did not bound the producer: gap {max_gap}"
++    );
++}
+```
+
+---
+
+### Incident Patch 2: `42f8b2b9` (2026-12-03)
+**Commit Message**: fix(data): report reader panics instead of ending the stream (#5377)
+
+## Problem
+
+`RecordBatchReaderScannable::scan_as_stream` bridges a blocking reader
+to an
+async channel inside `spawn_blocking` and then drops the `JoinHandle`:
+
+```rust
+tokio::task::spawn_blocking(move || { ... });
+let stream = futures::stream::unfold(rx, |mut rx| async move {
+    rx.recv().await.map(|batch| (batch, rx))
+});
+```
+
+If `RecordBatchReader::next` panics, the task unwinds, `tx` is dropped,
+the
+channel closes, and `rx.recv()` returns `None` — which the stream
+reports as a
+clean end of stream. `Table::add` then commits whatever was produced
+before the
+panic and returns `Ok`.
+
+A reader that fails halfway therefore produces a **successful, silently
+truncated write**:
+
+| | before | after |
+|---|---|---|
+| `add(...)` result | `Ok` | `Err` |
+| rows committed | 100 | 0 |
+| table version | 2 | 1 |
+
+## Fix
+
+- Wrap the reader loop in `catch_unwind` (`AssertUnwindSafe`, since a
+reader is
+not required to be unwind safe) and send an explicit `Err` item when it
+  panics, instead of letting the channel close silently.
+- Keep the `JoinHandle` and, when the channel closes, distinguish a
+clean exit
+  from a failed task. 
+
+**File**: `rust/lancedb/src/data/scannable.rs` (modified, +37/-8)
+```diff
+@@ -161,17 +161,46 @@ impl Scannable for RecordBatchReaderScannable {
+ 
+         // Bridge the blocking RecordBatchReader to an async stream via a channel.
+         let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
+-        tokio::task::spawn_blocking(move || {
+-            for batch in reader {
+-                if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+-                    break;
++        let handle = tokio::task::spawn_blocking(move || {
++            let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                for batch in reader {
++                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
++                        return;
++                    }
+                 }
++            }))
++            .is_err();
++            if panicked {
++                // A panic in the reader must not look like a clean EOF: the
++                // write path would otherwise commit a silently truncated input.
++                let _ = tx.blocking_send(Err(Error::Runtime {
++                    message: "RecordBatchReader panicked while producing a batch".to_string(),
++                }));
+             }
+         });
+-        let stream = futures::stream::unfold(rx, |mut rx| async move {
+-            rx.recv().await.map(|batch| (batch, rx))
+-        })
+-        .fuse();
++        let stream =
++            futures::stream::unfold((rx, Some(handle)), |(mut rx, mut handle)| async move {
++                if let Some(item) = rx.recv().await {
++                    return Some((item, (rx, handle)));
++                }
++                // The channel closed: only a clean exit of the reader task is
++                // an EOF. A failed task is an error, never a truncated stream.
++                match handle.take() {
++                    Some(handle) => match handle.await {
++                        Ok(()) => None,
++                        Err(join_error) => Some((
++                            Err(Error::Runtime {
++                                message: format!(
++                                    "RecordBatchReader blocking task failed: {join_error}"
++                                ),
++                            }),
++                            (rx, None),
++                        )),
++                    },
++                    None => None,
++                }
++            })
++            .fuse();
+         Box::pin(SimpleRecordBatchStream { schema, stream })
      }
  }
- 
 ```
 
-**File**: `rust/lancedb/src/remote/sql_test.rs` (modified, +3/-3)
+**File**: `rust/lancedb/tests/reader_panic.rs` (added, +106/-0)
 ```diff
-@@ -2655,14 +2655,14 @@ fn normalizes_supported_uris() {
- #[test]
- fn derives_plaintext_endpoint_from_host_override() {
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:10024"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:10024"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:10025".to_string(),
-             tls: false,
+@@ -0,0 +1,106 @@
++// SPDX-License-Identifier: Apache-2.0
++// SPDX-FileCopyrightText: Copyright The LanceDB Authors
++
++//! A panic inside a `RecordBatchReader` must fail the write instead of
++//! looking like a clean end of stream.
++
++use std::sync::Arc;
++
++use arrow_array::{Int64Array, RecordBatch, RecordBatchReader};
++use arrow_schema::{ArrowError, DataType, Field, Schema, SchemaRef};
++use lancedb::connect;
++
++fn schema() -> SchemaRef {
++    Arc::new(Schema::new(vec![Field::new("id", DataType::Int64, false)]))
++}
++
++fn batch(start: i64, rows: i64) -> RecordBatch {
++    let ids: Vec<i64> = (start..start + rows).collect();
++    RecordBatch::try_new(schema(), vec![Arc::new(Int64Array::from(ids))]).unwrap()
++}
++
++fn empty_batch() -> RecordBatch {
++    RecordBatch::try_new(
++        schema(),
++        vec![Arc::new(Int64Array::from(Vec::<i64>::new()))],
++    )
++    .unwrap()
++}
++
++async fn fresh_table(name: &str) -> lancedb::Table {
++    let db = connect("memory://").execute().await.unwrap();
++    db.create_table(name, empty_batch())
++        .execute()
++        .await
++        .unwrap()
++}
++
++/// Yields one batch, then panics.
++struct PanicReader {
++    schema: SchemaRef,
++    first: Option<RecordBatch>,
++}
++
++impl Iterator for PanicReader {
++    type Item = Result<RecordBatch, ArrowError>;
++
++    fn next(&mut self) -> Option<Self::Item> {
++        match self.first.take() {
++            Some(batch) => Some(Ok(batch)),
++            None => panic!("intentional reader panic"),
++        }
++    }
++}
++
++impl RecordBatchReader for PanicReader {
++    fn schema(&self) -> SchemaRef {
++        self.schema.clone()
++    }
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn reader_panic_fails_the_write() {
++    let table = fresh_table("reader_panic").await;
++
++    let reader = PanicReader {
++        schema: schema(),
++        first: Some(batch(0, 100)),
++    };
++    let result = table
++        .add(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
++        .execute()
++        .await;
++
++    assert!(
++        result.is_err(),
++        "a panicking reader must not be reported as a successful write"
++    );
++    assert_eq!(
++        table.count_rows(None).await.unwrap(),
++        0,
++        "the partial input must not be committed"
++    );
++    assert_eq!(table.version().await.unwrap(), 1, "no new version expected");
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn reader_panic_fails_merge_insert() {
++    let table = fresh_table("reader_panic_merge").await;
++
++    let reader = PanicReader {
++        schema: schema(),
++        first: Some(batch(0, 100)),
++    };
++    let mut merge = table.merge_insert(&["id"]);
++    merge.when_not_matched_insert_all();
++    let result = merge
++        .execute(Box::new(reader) as Box<dyn RecordBatchReader + Send>)
++        .await;
++
++    assert!(
++        result.is_err(),
++        "merge_insert shares the same reader bridge and must fail too"
++    );
++    assert_eq!(table.count_rows(None).await.unwrap(), 0);
++    assert_eq!(table.version().await.unwrap(), 1);
++}
+```
+
+---
+
+### Incident Patch 3: `2f725292` (2026-12-03)
+**Commit Message**: fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (#5407)
+
+## Overview
+
+- **Correct inverted `Splitter::orders_by_split_id()`**: `NoSplit`,
+`Sequential`, and `Random` emit monotonically non-decreasing
+`split_id`s, while `Hash` and `Calculated` do not. The inverted arms
+(except `Bootstrap`, which was later added as `true`) forced unnecessary
+DataFusion external sorts on already-ordered splits (including
+`StreamingDataset` epochs, causing default-budget OOMs at `>= 10 Mi`
+rows) and skipped required sorts on unshuffled `Hash` and `Calculated`
+splits.
+- **Skip post-shuffle `split_id` sorts for single-split permutations**:
+When only `split_id == 0` can exist, shuffling cannot disorder
+`split_id`, avoiding a redundant `SortExec` over an all-zero column and
+allowing the dead #5373 `ordered_single_batch` bypass to be removed.
+
+## Reasoning & Trade-offs
+
+- **Keep `Bootstrap` in the `true` arm and separate strategy-level
+ordering from single-split elision**:
+- `Bootstrap` already groups draws by `split_id` and preserves
+within-split draw order; inverting it would introduce a regression.
+- Keeping `orders_by_split_id()` strictly strategy-level (`true` for
+`NoSpl
+
+**File**: `python/python/tests/test_permutation.py` (modified, +25/-8)
+```diff
+@@ -636,6 +636,7 @@ def test_split_hash(mem_db):
+     data = permutation_tbl.search(None).to_arrow().to_pydict()
+     split_ids = data["split_id"]
+     assert set(split_ids) == {0, 1}
++    assert split_ids == sorted(split_ids)
+ 
+     # Verify that each split has roughly 50 rows (allowing for hash variance)
+     split_0_count = split_ids.count(0)
+@@ -653,6 +654,9 @@ def test_split_hash(mem_db):
+ 
+     data2 = perm2.search(None).to_arrow().to_pydict()
+     assert data["split_id"] == data2["split_id"]  # Should be identical
++    assert dict(zip(data["row_id"], data["split_id"])) == dict(
++        zip(data2["row_id"], data2["split_id"])
++    )
+ 
+ 
+ def test_split_hash_default_discard_weight_matches_zero(mem_db):
+@@ -753,6 +757,7 @@ def test_split_calculated(mem_db):
+     data = permutation_tbl.search(None).to_arrow().to_pydict()
+     row_ids = data["row_id"]
+     split_ids = data["split_id"]
++    assert split_ids == sorted(split_ids)
+ 
+     # Verify the calculation: each row's split_id should equal row_id % 3
+     for i, (row_id, split_id) in enumerate(zip(row_ids, split_ids)):
+@@ -1350,12 +1355,14 @@ def test_iter_skip_last_batch(some_permutation: Permutation):
+         assert len(batch) == batch_size
+ 
+ 
+-def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
++def test_iter_keeps_rows_from_short_reader_batches(
++    mem_db: DBConnection, some_table: Table
++):
+     """A filtered split read can yield short batches before the end."""
+-    perm_tbl = (
+-        permutation_builder(some_table)
+-        .split_hash(["id"], [1, 1], discard_weight=0)
+-        .execute()
++    row_ids = permutation_builder(some_table).execute().to_arrow()["row_id"]
++    split_ids = pa.array([i % 2 for i in range(len(row_ids))], type=pa.uint64())
++    perm_tbl = mem_db.create_table(
++        "interleaved_perm", pa.table({"row_id": row_ids, "split_id": split_ids})
+     )
+     permutation = Permutation.from_tables(some_table, perm_tbl, 0)
+     num_rows = permutation.num_rows
+@@ -1365,6 +1372,16 @@ def test_iter_keeps_rows_from_short_reader_batches(some_table: Table):
+     batch_size = 37
+     assert num_rows % batch_size != 0
+ 
++    async def read_raw_batch_sizes():
++        stream = await permutation.reader.read(
++            permutation.selection, batch_size=batch_size
++        )
++        return [batch.num_rows async for batch in stream]
++
++    raw_sizes = LOOP.run(read_raw_batch_sizes())
++    assert len(raw_sizes) > 1
++    assert any(0 < size < batch_size for size in raw_sizes[:-1])
++
+     batches = list(permutation.iter(batch_size, skip_last_batch=False))
+     assert [len(batch) for batch in batches[:-1]] == [batch_size] * (len(batches) - 1)
+     assert [row["id"] for batch in batches for row in batch] == expected_ids
+@@ -2127,8 +2144,8 @@ def test_permutation_is_stable_when_remote_scan_order_varies():
+ 
+     def split_of_each_row(permutation_tbl):
+         # Sequential splits are assigned by position, so a reversed scan would put
+-        # the last rows in split 0.  Compare the mapping rather than the table order,
+-        # which the split-id sort does not pin down.
++        # the last rows in split 0.  Compare the row_id -> split_id mapping across
++        # builds.
+         rows = permutation_tbl.search(None).to_arrow().to_pydict()
+         return dict(zip(rows["row_id"], rows["split_id"]))
+ 
+@@ -2158,7 +2175,7 @@ def test_permutation_over_remote_table():
+         permutation = Permutation.from_tables(table, permutation_tbl, 0)
+         assert permutation.num_rows == server.num_rows // 2
+ 
+-        # Compare against the permutation's own order; the split-id sort is not stable.
++        # Compare taken offsets against the permutation table's split-0 row order.
+         rows = permutation_tbl.search(None).to_arrow().to_pydict()
+         split0 = [
+             row_id
+```
+
+**File**: `rust/lancedb/src/dataloader/permutation/builder.rs` (modified, +484/-58)
+```diff
+@@ -6,10 +6,9 @@ use std::{collections::HashMap, sync::Arc};
+ use arrow_array::RecordBatch;
+ use datafusion::error::DataFusionError;
+ use datafusion::prelude::{SessionConfig, SessionContext};
+-use datafusion_common::utils::memory::get_record_batch_memory_size;
+ use datafusion_execution::{disk_manager::DiskManagerBuilder, runtime_env::RuntimeEnvBuilder};
+ use datafusion_expr::col;
+-use futures::{StreamExt, TryStreamExt, stream};
++use futures::TryStreamExt;
+ use lance_core::ROW_ID;
+ use lance_datafusion::exec::SessionContextExt;
+ 
+@@ -218,48 +217,12 @@ impl PermutationBuilder {
+ 
+     async fn sort_by_column(
+         &self,
+-        mut data: SendableRecordBatchStream,
++        data: SendableRecordBatchStream,
+         column: &str,
+         memory_limit: usize,
+-        ordered_single_batch: bool,
+     ) -> Result<SendableRecordBatchStream> {
+-        let config = SessionConfig::default();
+-        if ordered_single_batch && let Some(batch) = data.try_next().await? {
+-            let merge_reservation = match self.config.temp_dir {
+-                TemporaryDirectory::None => 0,
+-                _ => config.options().execution.sort_spill_reservation_bytes,
+-            };
+-            // This path only receives the two primitive columns from a single
+-            // random-split run. DataFusion charges both the retained buffers and
+-            // the size of the rows, even if a split count truncated the batch.
+-            let logical_size = batch.columns().iter().try_fold(0usize, |size, column| {
+-                Ok::<_, Error>(size.saturating_add(column.to_data().get_slice_memory_size()?))
+-            });
+-            let charge = get_record_batch_memory_size(&batch).saturating_add(logical_size?);
+-            let schema = data.schema();
+-            if charge > memory_limit.saturating_sub(merge_reservation) {
+-                // Split IDs were assigned in ascending order after the shuffle.
+-                // Write that order directly when an empty sorter cannot admit
+-                // the batch. The writer can consume zero-copy slices.
+-                let batch_size = config.batch_size();
+-                let batches = (0..batch.num_rows())
+-                    .step_by(batch_size)
+-                    .map(move |offset| {
+-                        Ok(batch.slice(offset, batch_size.min(batch.num_rows() - offset)))
+-                    });
+-                return Ok(Box::pin(SimpleRecordBatchStream::new(
+-                    stream::iter(batches).chain(data),
+-                    schema,
+-                )));
+-            }
+-            data = Box::pin(SimpleRecordBatchStream::new(
+-                stream::once(async move { Ok(batch) }).chain(data),
+-                schema,
+-            ));
+-        }
+-
+         let ctx = SessionContext::new_with_config_rt(
+-            config,
++            SessionConfig::default(),
+             RuntimeEnvBuilder::new()
+                 .with_memory_limit(memory_limit, 1.0)
+                 .with_disk_manager_builder(
+@@ -395,8 +358,6 @@ impl PermutationBuilder {
+             self.config.split_strategy.clone(),
+         );
+ 
+-        let mut needs_sort = !splitter.orders_by_split_id();
+-
+         // Might need to load additional columns to calculate splits (e.g. hash columns or calculated
+         // split id)
+         rows = splitter.project(rows);
+@@ -420,8 +381,7 @@ impl PermutationBuilder {
+         let rows = if self.base_table.base_table().scan_order_is_deterministic() {
+             rows
+         } else {
+-            self.sort_by_column(rows, ROW_ID, memory_limit, false)
+-                .await?
++            self.sort_by_column(rows, ROW_ID, memory_limit).await?
+         };
+         let split_data = splitter.apply(rows, num_rows).await?;
+ 
+@@ -439,22 +399,16 @@ impl PermutationBuilder {
+             }
+         };
+ 
+-        // We want the final permutation to be sorted by the split id.  If we shuffled or if
+-        // the split was not assigned sequentially then we need to sort the data.
+-        needs_sort |= !matches!(self.config.shuffle_strategy, ShuffleStrategy::None);
++        // We want the final permutation to be sorted by split_id. Sort only when there can be
++        // multiple splits and either the splitter did not already order by split_id or a
++        // subsequent shuffle mixed rows across splits.
++        let needs_sort = !splitter.has_single_split()
++            && (!splitter.orders_by_split_id()
++                || !matches!(self.config.shuffle_strategy, ShuffleStrategy::None));
+ 
+         let sorted = if needs_sort {
+-            let ordered_single_batch =
+-                matches!(self.config.split_strategy, SplitStrategy::Random { .. })
+-                    && matches!(self.config.shuffle_strategy, ShuffleStrategy::None)
+-                    && num_rows < PERMUTATION_SHUFFLE_RUN_ROWS;
+-            self.sort_by_column(
+-                shuffled,
+-                SPLIT_ID_COLUMN,
+-                memory_limit,
+-                ordered_sing
+```
+
+**File**: `rust/lancedb/src/dataloader/permutation/split.rs` (modified, +229/-7)
+```diff
+@@ -579,20 +579,41 @@ impl Splitter {
          }
-     );
-     assert_eq!(
--        resolve_sql_host_override(Some("http://localhost:80"), None).unwrap(),
-+        resolve_sql_host_override(Some("http://localhost:80"), None, "").unwrap(),
-         SqlTarget {
-             uri: "http://localhost:81".to_string(),
-             tls: false,
-@@ -2675,7 +2675,7 @@ fn rejects_unsafe_or_ambiguous_endpoints() {
-     assert!(normalize_sql_host_override("ftp://localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://user@localhost").is_err());
-     assert!(normalize_sql_host_override("grpc://localhost/path").is_err());
--    assert!(resolve_sql_host_override(Some("https://localhost"), None).is_err());
-+    assert!(resolve_sql_host_override(Some("https://localhost"), None, "").is_err());
+     }
+ 
++    /// Returns `true` if this split strategy inherently emits rows in non-decreasing `split_id`
++    /// order from [`Self::apply`].
++    ///
++    /// This classifies the strategy itself (`NoSplit`, `Sequential`, `Random`, and `Bootstrap`
++    /// return `true`; `Hash` and `Calculated` return `false` regardless of weight count).
++    /// Single-split sort elision (including 1-weight `Hash` and single-split post-shuffle) is
++    /// handled separately by the permutation builder.
+     pub fn orders_by_split_id(&self) -> bool {
++        // Single-split sort elision is checked via `Self::has_single_split`.
+         match &self.strategy {
+-            // Bootstrap emits samples grouped split-by-split already (see apply_bootstrap),
++            // NoSplit and Sequential assign split IDs monotonically via `apply_sequential`.
++            // Random shuffles first and then assigns split IDs via `apply_sequential`, so its
++            // output is also ordered by split_id (for both single-run and multi-run shuffles).
++            // Bootstrap emits samples grouped split-by-split already (see `apply_bootstrap`),
+             // rather than relying on the shared pipeline's sort-by-split-id step: within-split
+             // draw order is meaningful to callers (e.g. a warmup/measured split within one
+             // split's stream), and sort stability for ties isn't documented behavior to lean on.
+-            SplitStrategy::Hash { .. }
+-            | SplitStrategy::Calculated { .. }
+-            | SplitStrategy::Bootstrap { .. } => true,
+             SplitStrategy::NoSplit
+             | SplitStrategy::Sequential { .. }
+-            // It may be strange but for random we shuffle and then assign splits so the result is
+-            // sorted by split id
+-            | SplitStrategy::Random { .. } => false,
++            | SplitStrategy::Random { .. }
++            | SplitStrategy::Bootstrap { .. } => true,
++            SplitStrategy::Hash { .. } | SplitStrategy::Calculated { .. } => false,
++        }
++    }
++
++    /// Returns `true` if every row emitted by [`Self::apply`] is guaranteed to have the same
++    /// `split_id` (`0`), so even a subsequent shuffle cannot disturb `split_id` ordering.
++    pub(crate) fn has_single_split(&self) -> bool {
++        match &self.strategy {
++            SplitStrategy::NoSplit => true,
++            SplitStrategy::Sequential { sizes }
++            | SplitStrategy::Random { sizes, .. }
++            | SplitStrategy::Bootstrap { sizes, .. } => sizes.is_single_split(),
++            SplitStrategy::Hash { split_weights, .. } => split_weights.len() <= 1,
++            SplitStrategy::Calculated { .. } => false,
+         }
+     }
+ 
+@@ -675,6 +696,14 @@ impl Default for SplitSizes {
  }
  
- #[test]
-```
-
----
-
-### Incident Patch 2: `108e8183` (2026-12-01)
-**Commit Message**: fix(ci): increase swap for Linux ARM Python wheels (#5333)
-
-Both Linux aarch64 wheel variants intermittently lose the final
-`lancedb-python` rustc process during fat LTO. The affected runners
-reported 31 GiB of RAM and 16 GiB of configured swap, and the logged
-Docker invocation supplies no explicit memory cap. The same runner image
-has also completed wheel builds, so the historical logs leave the source
-of SIGKILL undetermined. [Standard wheel
-failure](https://github.com/lancedb/lancedb/actions/runs/46692473826/job/142804749599)
-· [Free-threaded release
-failure](https://github.com/lancedb/lancedb/actions/runs/46648917509/job/142722631114)
-
-Give the two native ARM wheel builds 32 GiB of swap through their shared
-composite action. This keeps fat LTO and one codegen unit, which
-preserve release wheel size headroom, and keeps the existing manylinux
-platform and ABI tags. Record the build container's memory and swap
-peaks and OOM counters on exit, with kernel and systemd-oomd logs on
-failed native ARM jobs.
-
-**File**: `.github/workflows/build_linux_wheel/action.yml` (modified, +19/-0)
-```diff
-@@ -74,6 +74,17 @@ runs:
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Add swap for native Arm wheel builds
-+      if: ${{ inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        # Give the final fat-LTO rustc process room to spill beyond host RAM.
-+        swap_file="$RUNNER_TEMP/lancedb-swap"
-+        sudo fallocate --length 32G "$swap_file"
-+        sudo chmod 600 "$swap_file"
-+        sudo mkswap "$swap_file"
-+        sudo swapon "$swap_file"
-+        free -h
-     - name: Build Arm Manylinux Wheel
-       if: ${{ inputs.arm-build == 'true' }}
-       uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-@@ -87,9 +98,17 @@ runs:
-         args: ${{ inputs.args }}
-         before-script-linux: |
-           set -e
-+          # Report peak usage and OOM counters before Docker removes the container.
-+          trap 'grep -H . /sys/fs/cgroup/memory.{max,peak,swap.max,swap.peak,events} 2>/dev/null || true' EXIT
-           yum install -y clang
-           curl -fsSL https://github.com/protocolbuffers/protobuf/releases/download/v${PROTOC_VERSION}/protoc-${PROTOC_VERSION}-linux-aarch_64.zip -o /tmp/protoc.zip
-           echo "${PROTOC_SHA256}  /tmp/protoc.zip" | sha256sum -c -
-           unzip /tmp/protoc.zip -d /usr/local
-           rm /tmp/protoc.zip
-           /usr/local/bin/protoc --version
-+    - name: Report host memory failures
-+      if: ${{ failure() && inputs.arm-build == 'true' && runner.arch == 'ARM64' }}
-+      shell: bash
-+      run: |
-+        sudo journalctl -k -b --no-pager --grep='oom-kill|Out of memory|Killed process' || true
-+        sudo journalctl -u systemd-oomd -b --no-pager --grep='Killed' || true
-```
-
-**File**: `.github/workflows/pypi-publish.yml` (modified, +0/-20)
-```diff
-@@ -79,16 +79,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.11"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 10
-@@ -194,16 +184,6 @@ jobs:
-         uses: actions/setup-python@v6
-         with:
-           python-version: "3.15t"
--      - name: Add swap for Arm fat LTO
--        if: matrix.config.platform == 'aarch64'
--        shell: bash
--        run: |
--          swap_file="$RUNNER_TEMP/lancedb-swap"
--          sudo fallocate --length 16G "$swap_file"
--          sudo chmod 600 "$swap_file"
--          sudo mkswap "$swap_file"
--          sudo swapon "$swap_file"
--          free -h
-       - uses: ./.github/workflows/build_linux_wheel
-         with:
-           python-minor-version: 15
-```
-
----
-
-### Incident Patch 3: `9b3398e3` (2026-12-02)
-**Commit Message**: fix(python): skip null texts when reranking with AssetFeed (#5346)
-
-## Summary
-
-A vector, full-text, or hybrid search can return rows whose reranking
-text column is
-ull. AssetFeedReranker._rerank currently forwards None values inside the
-JSON documents list to the AssetFeed rerank API, which rejects or
-misaligns results when null texts are present, still makes an HTTP
-request when every candidate text is
-ull, and counts null rows against MAX_DOCUMENTS = 100.
-
-This aligns AssetFeedReranker with the existing null-filtering pattern
-in #5283 (Cohere), #5296 (Jina), #5336 (VoyageAI), and #5337
-(watsonx.ai):
-
-- Filter out rows where esult_set[self.column] is null before
-self._handle_empty_results(result_set) and MAX_DOCUMENTS validation, so
-returned AssetFeed result indices select the exact matching rows and
-keep all original columns.
-- Return an empty loat32-scored result table without calling the
-AssetFeed API when all candidate rows have null text.
-- Document in AssetFeedReranker that rows with null values in column are
-omitted from the reranked results.
-
-## Verification
-
-- Added unit tests in python/python/tests/test_assetfeed_reranker.py:
-- est_nullable_documents (["first document",
-
-**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +5/-0)
-```diff
-@@ -19,6 +19,8 @@ class AssetFeedReranker(Reranker):
-     Reranks the results using the AssetFeed rerank API.
-     https://assetfeed.com/models/reranker
- 
-+    Rows with null values in ``column`` are omitted from the reranked results.
-+
-     Parameters
-     ----------
-     model_name : str, default "assetfeed/assetfeed-rerank-v1"
-@@ -68,6 +70,9 @@ def _client(self):
-         return session
- 
-     def _rerank(self, result_set: pa.Table, query: str):
-+        if len(result_set) > 0 and result_set[self.column].null_count:
-+            # AssetFeed result indices refer to the documents actually sent.
-+            result_set = result_set.filter(result_set[self.column].is_valid())
-         result_set = self._handle_empty_results(result_set)
-         if len(result_set) == 0:
-             return result_set
-```
-
-**File**: `python/python/tests/test_assetfeed_reranker.py` (modified, +60/-0)
-```diff
-@@ -179,3 +179,63 @@ def test_rerank_hybrid_return_score_all(api):
-     )
-     result = AssetFeedReranker(return_score="all").rerank_hybrid("query", vector, fts)
-     assert {"_distance", "_score", "_relevance_score"} <= set(result.column_names)
-+
-+
-+@pytest.mark.parametrize(
-+    ("texts", "expected_ids"),
-+    [
-+        (["first document", None, "last document"], [2, 0]),
-+        ([None, None, None], []),
-+    ],
-+)
-+def test_nullable_documents(api, texts, expected_ids):
-+    calls, reply = api
-+    reply["results"] = [
-+        {"index": 1, "relevance_score": 0.9},
-+        {"index": 0, "relevance_score": 0.4},
-+    ]
-+    table = pa.table(
-+        {
-+            "id": [0, 1, 2],
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0, 0.5, 1.0], type=pa.float32()),
+ impl SplitSizes {
++    pub(crate) fn is_single_split(&self) -> bool {
++        match self {
++            Self::Percentages(percentages) => percentages.len() <= 1,
++            Self::Counts(counts) => counts.len() <= 1,
++            Self::Fixed(num_splits) => *num_splits <= 1,
 +        }
-+    )
-+    result = AssetFeedReranker(top_n=2, return_score="all").rerank_vector(
-+        "Which document is last?", table
-+    )
++    }
 +
-+    assert result["id"].to_pylist() == expected_ids
-+    assert result.schema.field("_relevance_score").type == pa.float32()
-+    assert "_distance" in result.column_names
-+    if expected_ids:
-+        assert result["_relevance_score"].to_pylist() == pytest.approx([0.9, 0.4])
-+        assert calls == [
-+            (
-+                API_URL,
-+                {
-+                    "model": "assetfeed/assetfeed-rerank-v1",
-+                    "query": "Which document is last?",
-+                    "documents": ["first document", "last document"],
-+                    "top_n": 2,
-+                },
-+            )
-+        ]
-+    else:
-+        assert calls == []
+     pub fn validate(&self, num_rows: u64) -> Result<()> {
+         match self {
+             Self::Percentages(percentages) => {
+@@ -1575,4 +1604,197 @@ mod tests {
+             Err(Error::InvalidInput { .. })
+         ));
+     }
 +
-+
-+def test_null_documents_excluded_before_max_documents_check(api):
-+    calls, reply = api
-+    reply["results"] = [{"index": i, "relevance_score": 0.5} for i in range(100)]
-+    texts = [str(i) for i in range(100)] + [None]
-+    table = pa.table(
-+        {
-+            "text": pa.array(texts, type=pa.string()),
-+            "_distance": pa.array([0.0] * 101, type=pa.float32()),
++    #[test]
++    fn test_orders_by_split_id() {
++        let ordered_strategies = vec![
++            SplitStrategy::NoSplit,
++            SplitStrategy::Sequential {
++                sizes: SplitSizes::Fixed(2),
++            },
++            SplitStrategy::Random {
++                seed: Some(42),
++                sizes: SplitSizes::Fixed(2),
++                clump_size: None,
++            },
++            SplitStrategy::Bootstrap {
++                num_samples: 100,
++                sizes: SplitSizes::Fixed(2),
++                seed: Some(42),
++            },
++        ];
++        for strategy in ordered_strategies {
++            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
++            assert!(
++                splitter.orders_by_split_id(),
++                "expected orders_by_split_id() == true for {:?}",
++                splitter.strategy
++            );
 +        }
-+    )
-+    result = AssetFeedReranker().rerank_vector("query", table)
-+    assert len(result) == 100
-+    assert len(calls) == 1
-+    assert len(calls[0][1]["documents"]) == 100
++
++        let unordered_strategies = vec![
++            SplitStrategy::Hash {
++                columns: vec!["value".to_string()],
++                split_weights: vec![1],
++                discard_weight: 0,
++            },
++            SplitStrategy::Hash {
++                columns: vec!["value".to_string()],
++                split_weights: vec![1, 2],
++                discard_weight: 0,
++            },
++            SplitStrategy::Calculated {
++                calculation: "value % 3".to_string(),
++            },
++        ];
++        for strategy in unordered_strategies {
++            let splitter = Splitter::new(TemporaryDirectory::None, strategy);
++            assert!(
++                !splitter.orders_by_split_id(),
++                "expected orde
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5351** (2026-12-02): docs: group ordered takes for training batches (@Xuanwo)
-- **PR #5350** (2026-12-02): fix: honor Enterprise query batch size limits (@Xuanwo)
-- **PR #5349** (2026-12-02): docs(python): document single-commit RecordBatchReader appends (@Xuanwo)
-- **PR #5348** (2026-12-02): docs: clarify Enterprise migration writes and row caches (@Xuanwo)
-- **PR #5347** (2026-12-02): docs: expose checkpoint delta in the table guide (@Xuanwo)
-- **PR #5346** (2026-12-02): fix(python): skip null texts when reranking with AssetFeed (@buildwithpnj)
+- **PR #5420** (2026-12-04): ci(rust): cap Linux Cargo build jobs at two (@Xuanwo)
+- **PR #5414** (2026-12-03): fix(python): skip null texts when reranking with AnswerDotAI/ColBERT (@AsadullahMaliyawala)
+- **PR #5413** (2026-12-03): fix(cli): preserve ring TLS with newer rustls (@Xuanwo)
+- **PR #5408** (2026-12-03): fix(python): write pandas.NA as NULL in table.update (@AsadullahMaliyawala)
+- **PR #5407** (2026-12-03): fix(dataloader): correct inverted orders_by_split_id and skip single-split sorts (@aldarund)
+- **PR #5406** (2026-12-03): fix(python): retain refresh row counts in job previews (@jackye1995)
 
 ---
 
@@ -1949,67 +2146,69 @@ omitted from the reranked results.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. explain Flight SQL endpoint errors during function registration
+## X. bound reader buffering by bytes instead of batch count
 
 **RULE**:
-When implementing operations in `python/python/tests/test_function_registration_sql.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/lancedb/src/data/scannable.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5373da57`: explain Flight SQL endpoint errors during function registration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c59441b1`: bound reader buffering by bytes instead of batch count. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/tests/test_function_registration_sql.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/data/scannable.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# SPDX-License-Identifier: Apache-2.0
-# SPDX-FileCopyrightText: Copyright The LanceDB Authors
+/// Byte budget for the blocking-reader bridge.
+///
+/// Bounds the producer plus the channel queue by bytes, not just by batch
+/// count: two very large batches would otherwise pin an unbounded amount of
+/// memory. The budget is released when the consumer receives a batch, so one
+/// batch may be in flight downstream on top of this limit.
+const READER_BUFFER_BYTES: usize = 64 * 1024 * 1024;
 
-import socket
+struct ByteBudget {
+    limit: usize,
+    used: std::sync::Mutex<usize>,
+    available: std::sync::Condvar,
+}
 
-import pytest
+impl ByteBudget {
+    fn new(limit: usize) -> Arc<Self> {
+        Arc::new(Self {
+            limit: limit.max(1),
+            used: std::sync::Mutex::new(0),
+            available: std::sync::Condvar::new(),
+        })
+    }
 
-import lancedb
-from lancedb.functions import function
-from lancedb.remote.errors import SqlError
-
-
-@function
-def identity(value: int) -> int:
-    return value
-
-
-@pytest.mark.parametrize("sql_host_override", [None, "grpc://127.0.0.1/bad-path"])
-def test_function_registration_sql_address(sql_host_override):
-    db = lancedb.connect(
-        "db://catalog",
-        api_key="test-key",
-        host_override="https://127.0.0.1",
-        sql_host_override=sql_host_override,
-    )
-    with pytest.raises(ValueError) as query_error:
-        db.execute_query("SELECT 1")
-    with pytest.raises(ValueError) as registration_error:
-        db.create_function(identity)
-
-    assert type(registration_error.value) is type(query_error.value)
-    assert registration_error.value.__cause__ is query_error.value.__cause__
-    assert "Public SQL" not in str(query_error.value)
-    if sql_host_override is None:
-        assert "sql_host_override is required" in str(query_error.value)
-        assert str(registration_error.value).startswith(str(query_error.value))
-        assert "Public SQ
+    fn acquire(self: &Arc<Self>, bytes: usize) -> ByteBudgetGuard {
+        let oversized = bytes >= self.limit;
+        let charge = if oversized { self.limit } else { bytes.max(1) };
+        let mut used = self.used.lock().unwrap_or_else(|e| e.into_inner());
+        if oversized {
+            // A batch larger than the whole budget cannot be admitted alongside
+            // anything else: wait for the bridge to drain, then let it through
+            // alone 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let (tx, rx) = tokio::sync::mpsc::channel::<crate::Result<RecordBatch>>(2);
+                    if tx.blocking_send(batch.map_err(Into::into)).is_err() {
+                        return;
+                // A panic in the reader must not look like a clean EOF: the
+                // write path would otherwise commit a silently truncated input.
+                let _ = tx.blocking_send(Err(Error::Runtime {
+                    message: "RecordBatchReader panicked while producing a batch".to_string(),
+                }));
+                if let Some(item) = rx.recv().await {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5373da57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c59441b1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T03:55:09.278Z",
+  "last_updated": "2026-12-04T04:05:02.949Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
-      "verified_at": "2026-12-03T23:19:50.450Z",
+      "content_hash": "01f71fd829098a6fd597c7a5aae94e75aab06cb3460d6e2a584982302d096705",
+      "verified_at": "2026-12-04T04:05:00.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:19:50.450Z"
+      "last_updated": "2026-12-04T04:05:00.729Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7311,14 +7311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
-      "content_hash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
-      "verified_at": "2026-12-01T21:24:29.950Z",
+      "content_hash": "b9ff443a685b50744793a1b63546395b746d10be8f0c670ef49d461679771faa",
+      "verified_at": "2026-12-04T04:04:54.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T21:24:29.950Z"
+      "last_updated": "2026-12-04T04:04:54.776Z"
     },
     "aws/aws-cdk": {
       "repository": "aws/aws-cdk",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "da139faa25f7af8c27638cc7fbd22cb26cc25317081dbfa4f761a5f4e35794f4",
-      "verified_at": "2026-12-03T00:54:32.144Z",
+      "content_hash": "377838902e7a87e07e7fe7484c3a145afc835d7fb69a4da43b791c4999210207",
+      "verified_at": "2026-12-04T04:04:49.678Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T00:54:32.144Z"
+      "last_updated": "2026-12-04T04:04:49.678Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
-      "verified_at": "2026-12-03T06:55:37.894Z",
+      "content_hash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
+      "verified_at": "2026-12-04T04:05:02.948Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:55:37.894Z"
+      "last_updated": "2026-12-04T04:05:02.948Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -17976,14 +17976,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
-      "verified_at": "2026-11-29T07:17:51.382Z",
+      "content_hash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
+      "verified_at": "2026-12-04T04:04:48.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:17:51.382Z"
+      "last_updated": "2026-12-04T04:04:48.322Z"
     },
     "ricursiveAI/Ripple-65B-Preview": {
       "repository": "ricursiveAI/Ripple-65B-Preview",

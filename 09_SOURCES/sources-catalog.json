@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "f4016678",
+    "sourceVersion": "9ed58f07",
     "license": "NOASSERTION",
-    "contentHash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
-    "lastHarvestedAt": "2026-12-03T23:19:50.440Z",
+    "contentHash": "01f71fd829098a6fd597c7a5aae94e75aab06cb3460d6e2a584982302d096705",
+    "lastHarvestedAt": "2026-12-04T04:05:00.720Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4793,10 +4793,10 @@
     "repository": "software-mansion/react-native-gesture-handler",
     "platform": "github",
     "sourceUrl": "https://github.com/software-mansion/react-native-gesture-handler",
-    "sourceVersion": "8771eb9e",
+    "sourceVersion": "56b85271",
     "license": "MIT",
-    "contentHash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
-    "lastHarvestedAt": "2026-12-01T21:24:29.941Z",
+    "contentHash": "b9ff443a685b50744793a1b63546395b746d10be8f0c670ef49d461679771faa",
+    "lastHarvestedAt": "2026-12-04T04:04:54.767Z",
     "learningId": "learn-github-software-mansion-react-native-gesture-handler"
   },
   "aws-aws-cdk": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "91ab3464",
+    "sourceVersion": "a27f5fc3",
     "license": "MIT",
-    "contentHash": "da139faa25f7af8c27638cc7fbd22cb26cc25317081dbfa4f761a5f4e35794f4",
-    "lastHarvestedAt": "2026-12-03T00:54:32.135Z",
+    "contentHash": "377838902e7a87e07e7fe7484c3a145afc835d7fb69a4da43b791c4999210207",
+    "lastHarvestedAt": "2026-12-04T04:04:49.670Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "00ead8d0",
+    "sourceVersion": "dad023b8",
     "license": "Apache-2.0",
-    "contentHash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
-    "lastHarvestedAt": "2026-12-03T06:55:37.883Z",
+    "contentHash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
+    "lastHarvestedAt": "2026-12-04T04:05:02.939Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {
@@ -11945,8 +11945,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
     "sourceVersion": "hf-nvidia-nvidia-nemotronlabs-re-use",
     "license": "Open-Source",
-    "contentHash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
-    "lastHarvestedAt": "2026-11-29T07:17:51.373Z",
+    "contentHash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
+    "lastHarvestedAt": "2026-12-04T04:04:48.310Z",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use"
   },
   "hf-ricursiveai-ripple-65b-preview": {

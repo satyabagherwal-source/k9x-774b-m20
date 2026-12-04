@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:55:15.194Z",
+  "last_updated": "2026-12-04T04:05:09.404Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30169,
+  "total_items": 30178,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "f4016678",
-      "content_hash": "508120ce3f6a0e98be2cbe89bb311b2daa7add1c6083a6f20e90fded9fd9aa93",
+      "source_version": "9ed58f07",
+      "content_hash": "6cab49bba0e9b8b170dd1e656536c1fe920a795954babd0f2adf5c1b6167dab2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T23:19:51.146Z"
+      "persisted_at": "2026-12-04T04:05:01.293Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "f4016678",
-      "content_hash": "f9777366b94de1cc3ee191718d1241a41187858b06493b691fed1f2127214cba",
+      "source_version": "9ed58f07",
+      "content_hash": "964954c6108eddd6da432384fc9e2f0b324edfc8e5877edb70271c56d90659c5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:19:51.477Z"
+      "persisted_at": "2026-12-04T04:05:01.537Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -212634,8 +212634,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "91ab3464",
-      "content_hash": "da139faa25f7af8c27638cc7fbd22cb26cc25317081dbfa4f761a5f4e35794f4",
+      "source_version": "a27f5fc3",
+      "content_hash": "377838902e7a87e07e7fe7484c3a145afc835d7fb69a4da43b791c4999210207",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212683,6 +212683,11 @@
           "number": 11869,
           "title": "grpc/load_balancing: fix connection timer cancellation.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12167,
+          "title": "grpc/client: Fix TLS/https prefix handling.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212690,7 +212695,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T00:54:31.815Z",
+      "verified_at": "2026-12-04T04:04:49.359Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212732,10 +212737,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "91ab3464",
-      "content_hash": "bebe65d6c315abec20dec62181f33483a8c2fb36027820f67706d2e93f2fd4b4",
+      "source_version": "a27f5fc3",
+      "content_hash": "9b78daa3748dfa710d7d1ae7ef14431845a29d30627188fbd94673a951cde95f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:54:32.719Z"
+      "persisted_at": "2026-12-04T04:04:50.239Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212744,10 +212749,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "91ab3464",
-      "content_hash": "e97642e39f76c564599a569fc4b254c70311843fbaae17fe5596a3169dea1e9a",
+      "source_version": "a27f5fc3",
+      "content_hash": "1d948b7873efef798d51079a3c362d9d63805ef74f61b55b06482529d171bc37",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:54:33.114Z"
+      "persisted_at": "2026-12-04T04:04:50.481Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213208,9 +213213,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "43fca485728cac460ac426a8fa3378588615edd62d43153bb6ca4b204486756c",
+      "content_hash": "9f39902866724a9cbe89c8fc1b378fe3018d4ba1ad76ab467d41bb4e2799492f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T00:54:53.647Z"
+      "persisted_at": "2026-12-04T04:05:07.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213220,9 +213225,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "689d9716af88556efb514c932c27527f683d7b6d0e58fab9ab3ffb982be3ce28",
+      "content_hash": "e459c3a6417a91c13262a168c307a762cc9972a339f06fd33935111a7970e29b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:54:53.956Z"
+      "persisted_at": "2026-12-04T04:05:07.691Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -218156,8 +218161,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "00ead8d0",
-      "content_hash": "d71b127e2ffd100d1a6d5a221b8bd81d62e5c2007c7674339124995bb6e5b764",
+      "source_version": "dad023b8",
+      "content_hash": "04193d28c9ab69813576e58515f983eb93dec659cb38f2e8c83f36e833382237",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -218265,6 +218270,11 @@
           "number": 11760,
           "title": "explain Flight SQL endpoint errors during function registration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12170,
+          "title": "bound reader buffering by bytes instead of batch count",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218272,7 +218282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T06:55:37.471Z",
+      "verified_at": "2026-12-04T04:05:02.623Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218326,10 +218336,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "c9ef03c6",
-      "content_hash": "d191bf2774022f26e0862a6c563d0ee907bc5c2b32f5fde56fd1821b2f957199",
+      "source_version": "dad023b8",
+      "content_hash": "04aba9a88d33be56761e9fe7f0c659212596d52e6792bb493551b917f1ae7648",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:39:48.484Z"
+      "persisted_at": "2026-12-04T04:05:03.737Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -218467,7 +218477,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "8f90b351ebd8600044bca6bb3c84095430078c6efb8010e96778993087709b19",
+      "content_hash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "promoted_rules": [],
@@ -218476,7 +218486,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:17:51.083Z",
+      "verified_at": "2026-12-04T04:04:47.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218493,9 +218503,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "d382b3de28c6f626e35a996bbbf8d9a8774b5d844e60877e9dd4df665db64482",
+      "content_hash": "936026975c05efa9fc9896ec173d26a0b74185a83fc42bbdba9a8c7f8437a024",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:17:51.623Z"
+      "persisted_at": "2026-12-04T04:04:48.614Z"
     },
     "learn-github-streetwriters-notesnook": {
       "learning_id": "learn-github-streetwriters-notesnook",
@@ -218692,9 +218702,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
       "source_version": "HEAD",
-      "content_hash": "140bb35f4da4bd03025f35fe860612ca15b0bee1dd04e8c7226e2558d1701d19",
+      "content_hash": "df466f63ac40ee33d5a5b1157175eaf98667961af62397af7dd015cc85339cbc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:18:03.179Z"
+      "persisted_at": "2026-12-04T04:05:08.250Z"
     },
     "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-streetwriters-notesnook-learnings-core-invariants",
@@ -222511,8 +222521,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "f4016678",
-      "content_hash": "379af4682965b96346e7fe2178bc710a424ccc4069a5261bb956a46761dd1a73",
+      "source_version": "9ed58f07",
+      "content_hash": "01f71fd829098a6fd597c7a5aae94e75aab06cb3460d6e2a584982302d096705",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222850,6 +222860,11 @@
           "number": 12126,
           "title": "pair CONNECT ends in one address scope at a public relay",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12169,
+          "title": "coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222857,7 +222872,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:19:50.070Z",
+      "verified_at": "2026-12-04T04:05:00.412Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223733,13 +223748,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-gesture-handler-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-gesture-handler-learnings",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "2458db2f0cbb3f5f0bad8394ae22eba52940e509bada444779867c9a6b96873c",
+      "content_hash": "1c9e9483138b684c72a385aaa6136d66ec3a5d3571d92fca5ee8fae351e49432",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:30:05.703Z"
+      "persisted_at": "2026-12-04T04:05:09.404Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -232533,8 +232548,8 @@
       "slug": "software-mansion-react-native-gesture-handler",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
-      "source_version": "8771eb9e",
-      "content_hash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
+      "source_version": "56b85271",
+      "content_hash": "b9ff443a685b50744793a1b63546395b746d10be8f0c670ef49d461679771faa",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "promoted_rules": [
@@ -232557,6 +232572,11 @@
           "number": 11640,
           "title": "Warn when a `Native` gesture wraps RNGH component",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12168,
+          "title": "[iOS] Never destroy the static `_managers` map",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232564,7 +232584,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T21:24:29.656Z",
+      "verified_at": "2026-12-04T04:04:54.454Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -253519,10 +253539,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "c9ef03c6",
-      "content_hash": "1bac5a2cd1e0352655865e4441228e80b3a39b0df0b8f4d4e2734686f52a2172",
+      "source_version": "dad023b8",
+      "content_hash": "2c94d003828bb329bcdb2127891d35e19dbf40055f6166ef77545054e84ac65d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T10:39:48.276Z"
+      "persisted_at": "2026-12-04T04:05:03.495Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -417871,6 +417891,122 @@
       "content_hash": "21d4814ba64dfe3088f0530204aa1e098c7280dce7aef09f63036e99a2afb7e3",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T03:55:14.764Z"
+    },
+    "rule-12167": {
+      "learning_id": "rule-12167",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12167,
+      "title": "grpc/client: Fix TLS/https prefix handling.",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "a27f5fc3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:04:49.359Z"
+    },
+    "candidate_directive-grpc-client-fix-tls-https-prefix-handling": {
+      "item_id": "candidate_directive-grpc-client-fix-tls-https-prefix-handling",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N2SL-grpc-client-fix-tls-https-prefix-handling.md",
+      "title": "grpc/client: Fix TLS/https prefix handling.",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4dcf8c60a11215ca5f8788057e0f038281c707522ba0bef316dcb260562dcbfa",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T04:05:07.178Z"
+    },
+    "rule-12168": {
+      "learning_id": "rule-12168",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12168,
+      "title": "[iOS] Never destroy the static `_managers` map",
+      "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
+      "source_version": "56b85271",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:04:54.455Z"
+    },
+    "candidate_directive-ios-never-destroy-the-static-_managers-map": {
+      "item_id": "candidate_directive-ios-never-destroy-the-static-_managers-map",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-N44F-ios-never-destroy-the-static-_managers-map.md",
+      "title": "[iOS] Never destroy the static `_managers` map",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36f61a760d71e429687ae47a841a134b825e28b09fcd26ae03abbbc7f0bbeb8b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:05:08.895Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-software-mansion-react-native-gesture-handle",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-gesture-handler-learnings-technical-construction-i.md",
+      "title": "Technical Construction Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe060f817977847f5128853302346ee4f79524508ca1e6355a3689849153b6aa",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:05:09.162Z"
+    },
+    "rule-12169": {
+      "learning_id": "rule-12169",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12169,
+      "title": "coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "9ed58f07",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:05:00.412Z"
+    },
+    "candidate_directive-coalesce-1-hz-telemetry-loops-batch-neighbor-hosting-broadcasts-and-dro": {
+      "item_id": "candidate_directive-coalesce-1-hz-telemetry-loops-batch-neighbor-hosting-broadcasts-and-dro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MY1J-coalesce-1-hz-telemetry-loops-batch-neighbor-hosting-broadcasts-and-dro.md",
+      "title": "coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro",
+      "repository": "freenet/freenet-core",
+      "source_version": "9ed58f07",
+      "content_hash": "24e1f1e473f9f549fd8a9984ca6d9e6a0660422d42ec4237f1969c5ad42039ce",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-04T04:05:01.019Z"
+    },
+    "rule-12170": {
+      "learning_id": "rule-12170",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12170,
+      "title": "bound reader buffering by bytes instead of batch count",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "dad023b8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:05:02.623Z"
+    },
+    "candidate_directive-bound-reader-buffering-by-bytes-instead-of-batch-count": {
+      "item_id": "candidate_directive-bound-reader-buffering-by-bytes-instead-of-batch-count",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MZRF-bound-reader-buffering-by-bytes-instead-of-batch-count.md",
+      "title": "bound reader buffering by bytes instead of batch count",
+      "repository": "lancedb/lancedb",
+      "source_version": "dad023b8",
+      "content_hash": "7aaae82f75b273d5e2b454a507afbf48a667cb21035beb4192d0c3d0a5fa4851",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:05:03.247Z"
     }
   },
   "ai-builder-brain": {

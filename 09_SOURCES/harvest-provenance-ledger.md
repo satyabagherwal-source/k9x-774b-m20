@@ -15974,3 +15974,8 @@ Every entry in this ledger must capture:
 | `learn-github-transact-rs-sqlx` | `https://github.com/transact-rs/sqlx` | `4328d858` | Multi-dimensional audit evidence | 2026-12-04T03:54:57.632Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `a4119a35` | Multi-dimensional audit evidence | 2026-12-04T03:55:06.080Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `59332d73` | Multi-dimensional audit evidence | 2026-12-04T03:55:09.270Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-04T04:04:48.310Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `a27f5fc3` | Multi-dimensional audit evidence | 2026-12-04T04:04:49.670Z |
+| `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `56b85271` | Multi-dimensional audit evidence | 2026-12-04T04:04:54.767Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9ed58f07` | Multi-dimensional audit evidence | 2026-12-04T04:05:00.720Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `dad023b8` | Multi-dimensional audit evidence | 2026-12-04T04:05:02.939Z |

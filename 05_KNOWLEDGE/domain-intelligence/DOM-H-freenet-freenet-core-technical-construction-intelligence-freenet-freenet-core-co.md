@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "f4016678",
+  "source_version": "9ed58f07",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T23:19:50.820Z",
+  "timestamp": "2026-12-04T04:05:01.015Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `f4016678`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T23:19:50.820Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `9ed58f07`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T04:05:01.015Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T23:19:48.693Z  
+> **Harvest Timestamp**: 2026-12-04T04:04:59.251Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6569** (2026-12-03): **feat(server): raise web-container metadata limit to 64 KB for post-quantum signatures**
-  *Symptoms*: ## Problem The node refuses to unpack a web-container state whose metadata section is over 1 KB. Post-quantum and hybrid signatures do not fit: ML-DSA-65 is 3,309 B, ML-DSA-87 is 4,627 B, SLH-DSA-128s is 7,856 B, and a hybrid set carries several. A container signed with them could not be served by any node running current code.  ## Approach Raise `MAX_METADATA_SIZE` to 64 KiB. A bound is kept because the check limits allocation from untrusted state. The constant moves to module level with a doc comment giving the signature sizes, and the error message (which said "1kB") now states 64 KiB. Existing containers are unaffected, so this is backward compatible. It needs to reach most of the network before the container v2 rollout.  **Scope: the node side only.** This change lets a node unpack and serve a container with large metadata. It does not by itself make a post-quantum-signed container publishable: the website container contract in this repo (`crates/website-contract`, whose WASM is committed as `crates/fdev/resources/website_contract.wasm`) still caps metadata at 1 KB and its metadata type holds one Ed25519 signature, and River's web container has the same shape. Changing either changes the contract's code hash, so they are replaced in the container v2 work (#6568). This PR ships first so the larger limit has spread through auto-update before any v2 container publishes.  The pack side (`WebApp::from_data` / `from_compressed`, used by fdev) now refuses metadata over the same
+- **Issue #6584** (2026-12-04): **Streaming attempt cap (600 s) is too short for a 50 MiB state on slow links**
+  *Symptoms*: ## Problem  `STREAMING_ATTEMPT_TIMEOUT_CAP` (`crates/core/src/operations.rs`) caps a streaming attempt at 600 s. A 50 MiB state (`MAX_STATE_SIZE`) needs a sustained 87 KB/s to finish inside it. On a 64 KiB/s link it needs about 800 s, so the attempt fails while still making progress. The inactivity watchdog is separate.  This was found by a read-only audit following #6574. It is low priority: states this size on links this slow are rare, and the path has not been traced end to end.  ## Cheap test (no CI cost)  A `const` assertion or unit test comparing `MAX_STATE_SIZE / MIN_BANDWIDTH_LIMIT` with the cap. It at least documents the limit, and it fails if the two drift further apart.  [AI-assisted - Claude] 
+  **Post-Mortem & Fix Analysis**:
+  > Checked this against the code and against 24 h of production telemetry. The arithmetic in the issue is right, but it only fails for a combination of two worst-case inputs that do not occur together in practice. Closing as not planned; numbers below so it can be reopened if that changes.  ## What the cap actually bounds  - `STREAMING_ATTEMPT_TIMEOUT_CAP` = 600 s (`crates/core/src/operations.rs:983`). It is only used by client-originated **streaming PUTs** (`put/op_ctx_task.rs`, `streaming_attempt_plan`, which also makes it the whole PUT's budget across retries). GET, SUBSCRIBE and broadcast transfers do not use it. - The inactivity watchdog (`STREAM_OP_INACTIVITY_TIMEOUT`, 30 s, reset on every fragment, `op_ctx.rs::await_streaming_attempt`) does not kill a transfer that is progressing. The 600 s ceiling is a deliberate hard bound on top of it, so the issue's mechanism is real: a PUT that is still moving but slower than `size / 600 s` is cut off.  ## Inputs  | Input | Value | Source | La
 
-- **Issue #6563** (2026-12-03): **Post-quantum: raise the 1 KB web-container metadata limit in the node**
-  *Symptoms*: Part of freenet/freenet-core#6561 (phase 2). Small change with a long lead time.  ## Problem  The node refuses to unpack a web-container state whose metadata is over 1 KB:  ```rust // crates/core/src/server/app_packaging.rs (TryFrom<&[u8]> for WebApp) const MAX_METADATA_SIZE: u64 = 1024; ```  A post-quantum or hybrid signature does not fit. ML-DSA-65 is 3,309 B, ML-DSA-87 is 4,627 B and SLH-DSA-128s is 7,856 B, and a hybrid set carries more than one. A post-quantum-signed web container can therefore not be served by any node running current code, whatever the container contract itself allows.  ## Change  Raise the limit to 64 KB. Keep a bound, because the check exists to limit allocation from untrusted state. Add a unit test that a WebApp with 32 KB of metadata unpacks.  ## Why early  It is backward compatible: existing containers are unaffected. But it must reach most of the network a full upgrade cycle before the container v2 rollout (phase 4/5), so it should go out in the next convenient release.  [AI-assisted - Claude] 
+- **Issue #6581** (2026-12-04): **perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span**
+  *Symptoms*: ## Summary  Reduces background idle wakeups, redundant lock/date lookups, outbound neighbor-hosting retraction churn, and log noise on background desktop peers (Item #10 of the CPU/memory profiling series):  1. **Coalesce four separate 1 Hz tasks into one loop (`p2p_impl.rs`)**:    - Replaces the four independent 1 Hz tasks (`shadow_rtt_aggregator`, `bandwidth_history_sampler`, `shadow_demand_aggregator`, `shadow_outbound_class_aggregator`) with a single `telemetry_and_bandwidth_sampler` task registered with `BackgroundTaskMonitor` and tracked in `detached_task_aborts` for clean teardown.    - Gates the three shadow telemetry drivers and the 60-second OTLP-only `broadcast_payload_mix` and `outbound_message_mix` rollup tasks on `config.config.telemetry.enabled && !config.config.telemetry.is_test_environment` (both accumulators remain strictly bounded at `MAX_TRACKED_CONTRACTS = 256`).    - Reuses the single `SHADOW_RTT_REGISTRY` snapshot in `rolling_rtt_stats::sample_aggregate()` instead of snapshotting the registry a second time for median inflation.    - Adds an idle fast path in `transfer_totals::SharedTransferTotals` that skips `Local::now()` wall-clock lookups and `in_flight_flush` locking when counters are unchanged, no flush is due, and retention pruning ran within `PRUNE_INTERVAL` (1 hour).  2. **Leading-edge retraction coalescing for outbound `NEIGHBOR_HOSTING` broadcasts + log demotion**:    - Adds `HostingBroadcastCoalescer` in `p2p_protoc/hosting_coalescer.rs` wire
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,939 +1775,1585 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4016678` (2026-12-03)
-**Commit Message**: fix(connect): pair CONNECT ends in one address scope at a public relay (#6378) (#6554)
+### Incident Patch 1: `9ed58f07` (2026-12-04)
+**Commit Message**: perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span (#6581)
 
-**File**: `.claude/rules/ring.md` (modified, +16/-1)
+**File**: `.claude/rules/transport.md` (modified, +19/-15)
 ```diff
-@@ -683,11 +683,26 @@ desired_location, so the joiner's targeting takes effect:
-     peers precisely to force this)
-   - a relay that has already forwarded MUST NOT also accept at terminus
-     (the double-accept bug)
-+  - address scope (#6378, ScopeFilter), at a relay with a PUBLIC own address
-+    (is_non_global_observed_ip classifies): a public joiner is routed only
-+    to neighbours seen on public addresses; a joiner seen on a private
-+    address is NEVER forwarded (under hairpin NAT its address is the
-+    router's, with a port only this relay's flow maps); a private joiner
-+    address that an upstream seen on a PUBLIC address filled in is refused
-+    before routing. A rejected PRIVATE joiner carries
-+    RejectReason::JoinerOutOfScope; a public joiner keeps the topology reason.
-+    Exception to "terminus near the target": a PRIVATE joiner makes THIS
-+    relay its terminus (accept if should_accept allows, else reject with
-+    JoinerOutOfScope); a PUBLIC joiner whose only closer neighbours are
-+    private makes it the terminus too: accept if should_accept allows, else
-+    route uphill over in-scope neighbours (topology reasons on reject).
-+    A relay without a public own address (LAN, loopback, every simulation)
-+    applies no scope rule.
+@@ -175,21 +175,25 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Release cens
  
- WRONG: gateway/early relays accepting regardless of distance to the target.
- WHY:   the connection lands wherever the request passed through, so the
-        joiner's gap-targeted desired_location is ignored.
--See: RelayState::step in operations/connect.rs
-+See: RelayState::handle_request in operations/connect.rs
- ```
+ ### Dashboard bandwidth sampler (#5152)
  
- ## Common Patterns
+-`transport/bandwidth_history.rs` runs one more always-on 1 Hz task
+-(`bandwidth_history_sampler`), separate from the shadow telemetry
+-above: it reads `TRANSPORT_METRICS.cumulative_bytes_sent/received` into
+-a fixed-size, one-minute rate buffer that only the local dashboard's
+-Data Transfer chart reads, and feeds per-node persisted daily/monthly
+-totals (`transport/transfer_totals.rs`, `SharedTransferTotals`) via a
+-`Weak` handle so node teardown drops the store cleanly. `SharedTransferTotals`
+-flushes atomically to `transfer_totals.json` in the node's data directory via
+-`spawn_blocking` serialized by `io_lock` and tracked under `FlushSlot` so
+-shutdown drains any in-flight flush without blocking Tokio workers. Neither
+-the sampler nor `SharedTransferTotals` emits telemetry or is read on the data
+-path. The sampler is registered with `BackgroundTaskMonitor`, and the history
+-(`BANDWIDTH_HISTORY`) is process-global like the counters, so several nodes in
+-one test process share it: `MIN_SAMPLE_SPACING` and reading the counters under
+-the history lock keep two samplers from double-counting or wiping the series.
++`node/p2p_impl.rs` runs a single coalesced 1 Hz task
++(`telemetry_and_bandwidth_sampler`, registered with `BackgroundTaskMonitor`)
++that always drives `transport/bandwidth_history.rs` (reading
++`TRANSPORT_METRICS.cumulative_bytes_sent/received` into a fixed-size,
++one-minute rate buffer for the local dashboard's Data Transfer chart) and
++feeds per-node persisted daily/monthly totals (`transport/transfer_totals.rs`,
++`SharedTransferTotals`) via a `Weak` handle so node teardown drops the store
++cleanly. When telemetry is enabled outside test environments, the same 1 Hz
++loop also ticks the three shadow telemetry aggregators (`RttAggregator`,
++`DemandAggregator`, `OutboundClassAggregator`). `SharedTransferTotals` skips
++`Local::now()` wall-clock lookups while counters are idle (except once per
++`PRUNE_INTERVAL`) and flushes atomically to `transfer_totals.json` in the
++node's data directory via `spawn_blocking` serialized by `io_lock` and tracked
++under `FlushSlot` so shutdown drains any in-flight flush without blocking
++Tokio workers. Neither the bandwidth history nor `SharedTransferTotals` emits
++telemetry or is read on the data path. The history (`BANDWIDTH_HISTORY`) is
++process-global like the counters, so several nodes in one test process share
++it: `MIN_SAMPLE_SPACING` and reading the counters under the history lock keep
++two samplers from double-counting or wiping the series.
+ 
+ ### Shadow demand / queue / OS-counter / class telemetry (Phase 1.6)
+ 
 ```
 
-**File**: `crates/core/src/operations/connect.rs` (modified, +1046/-34)
+**File**: `crates/core/src/node/neighbor_hosting.rs` (modified, +11/-14)
 ```diff
-@@ -62,13 +62,30 @@
- //! request routes uphill, bounded by `uphill_budget`, and a peer farther from the target
- //! may accept instead.
- //!
--//! **Algorithm** (`RelayState::step`):
-+//! **Algorithm** (`RelayState::handle_request`):
- //! 1. First, check if we can forward to a closer peer via `select_next_hop()`
- //! 2. If we CAN forward: forward. If we are within `NEAR_TERMINUS_DISTANCE` of the target,
- //!    also accept with a probability that grows as we get closer, if `should_accept()` allows
- //! 3. If we CAN'T forward (terminus): accept if `should_accept()` allows, otherwise route
- //!    uphill. A relay that has already forwarded never also accepts at terminus.
- //!
-+//! Address scope (#6378, `ScopeFilter`), applied by every relay that has learned a public
-+//! address, home nodes included. A peer such a relay sees on a private address is behind
-+//! its own NAT and reaches it through hairpin NAT; the address works from this relay alone.
-+//! So the relay:
-+//! - forwards (and routes uphill) a public joiner only to neighbours it sees on public
-+//!   addresses (`crosses_address_scope`);
-+//! - never forwards a joiner it sees on a private address: it accepts it itself if
-+//!   `should_accept` allows, otherwise rejects with `JoinerOutOfScope`;
-+//! - refuses with `JoinerOutOfScope`, before routing, a private joiner address filled in
-+//!   by an upstream relay it sees on a public address (a host on that relay's LAN).
-+//!
-+//! `JoinerOutOfScope` marks a rejected private joiner only, so telemetry can count the
-+//! #6378 case. A public joiner whose only hops the rule removed gets the ordinary
-+//! topology reason. "Public address" is this relay's own socket address as the ring
-+//! knows it (observed, configured or the listener's), classified by
-+//! `is_non_global_observed_ip`.
-+//!
- //! `should_accept()` (`ConnectionManager::should_accept`) applies capacity limits and the
- //! Kleinberg gap score (see the `topology` module docs):
- //! - At max_connections → **reject** (except nearest-neighbor lattice edges)
-@@ -331,6 +348,113 @@ pub(crate) const MAX_RELAY_REJECT_RETRIES: usize = 2;
- /// naturally paced by the joiner's dial timeouts.
- pub(crate) const MAX_RELAY_CONNECT_FAILED_RETRIES: usize = DEFAULT_UPHILL_BUDGET as usize;
+@@ -402,7 +402,7 @@ impl NeighborHostingManager {
+         };
  
-+/// Whether forwarding a CONNECT for a joiner at `joiner` to `candidate` would
-+/// put the two in different address scopes, as seen by a relay at `own` (#6378).
-+///
-+/// A relay fills in the joiner's address from the packet source, and the
-+/// acceptor's address the same way on the way back, so the two ends learn each
-+/// other's addresses as the relays next to them see them. When a relay has a
-+/// public address but sees a peer on a non-global one (RFC 1918, loopback,
-+/// link-local, ULA, CGNAT; see [`crate::ring::is_non_global_observed_ip`]),
-+/// that peer sits behind the relay's own NAT and reaches it through hairpin
-+/// NAT, so the address works from the relay alone. A peer on the public
-+/// internet given it punches toward a private address of its own network and
-+/// the connection never forms: every handshake attempt goes unanswered
-+/// (`max connection attempts reached`, `failed_sends=0`). A peer behind the
-+/// same home router as a gateway could join through that gateway only by the
-+/// gateway accepting it itself, and the gateway could not offer it to anyone
-+/// as an acceptor.
-+///
-+/// So a relay with a public address pairs only same-scope ends: a public
-+/// joiner goes only to public neighbours. A non-global joiner is not
-+/// forwarded at all (see [`ScopeFilter`]), so this function decides only the
-+/// public-joiner case in practice. A relay whose own address is not public (an
-+/// all-LAN or loopback network, every simulation) applies no rule, and neither
-+/// does one missing any of the three addresses.
-+///
-+/// The rule applies to every hop, not only acceptors: a relay cannot tell
-+/// whether a neighbour will accept or forward, and a neighbour that accepts is
-+/// reported to the joiner at the address this relay sees it at. A neighbour
-+/// reachable only on a private address is therefore not used as a hop for a
-+/// public joiner even when it would have forwarded on to a public acceptor.
-+fn crosses_address_scope(
-+    own: Option<SocketAddr>,
-+    joiner: Option<SocketAddr>,
-+    candidate: Option<SocketAddr>,
-+) -> bool {
-+    use crate::ring::is_non_global_observed_ip;
-+    let (Some(own), Some(joiner), Some(candidate)) = (own, joiner, candidate) else {
-+        return false;
-+    };
-+    if is_non_global_observed_ip(&own.ip()) {
-+        return false;
+         if inserted {
+-            info!(
++            debug!(
+                 contract = %contract_key,
+                 "NEIGHBOR_HOSTING: Added contract to locally hosted"
+             );
+@@ -595,10 +595,10 @@ impl NeighborHostingManager {
+                 let mut newly_added: Vec<ContractInstanceId> = Vec::new();
+                 let mut actually_removed: Vec<ContractInstanceId> = Vec::new();
+                 let mut over_cap = 0usize;
+-                {
++                let neighbor_contracts: usize = {
+                     let removed_set: HashSet<ContractInstanceId> =
+                         removed.iter().copied().collect();
+-                    let mut apply = |view: &mut NeighborView| {
++                    let mut apply = |view: &mut NeighborView| -> usize {
+                         for id in &removed_set {
+                             if view.remove(id) {
+                                 actually_removed.push(*id);
+@@ -616,28 +616,25 @@ impl NeighborHostingManager {
+                             view.insert(*id);
+                             newly_added.push(*id);
+                         }
++                        view.contracts.len()
+                     };
+                     if let Some(mut entry) = self.neighbor_contracts.get_mut(from) {
+-                        apply(&mut entry);
++                        apply(&mut entry)
+                     } else if !added.is_empty() {
+                         apply(
+                             self.neighbor_contracts
+                                 .entry(from.clone())
+                                 .or_default()
+                                 .value_mut(),
+-                        );
++                        )
++                    } else {
++                        0
+                     }
+-                }
++                };
+                 self.note_over_cap(from, over_cap);
+                 crate::config::GlobalTestMetrics::record_neighbor_hosting_update();
+ 
+-                let neighbor_contracts: usize = self
+-                    .neighbor_contracts
+-                    .get(from)
+-                    .map(|entry| entry.value().contracts.len())
+-                    .unwrap_or(0);
+-
+-                info!(
++                debug!(
+                     peer = %from,
+                     total_contracts = neighbor_contracts,
+                     is_response = is_response,
+@@ -825,7 +822,7 @@ impl NeighborHostingManager {
+                     .filter(|id| !previously_known.contains(id)) // Only NEW from this peer
+                     .collect();
+ 
+-                info!(
++                debug!(
+                     peer = %from,
+                     contracts = count,
+                     overlapping = overlapping.len(),
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +4/-3)
+```diff
+@@ -1696,9 +1696,10 @@ fn rollup_window_secs(elapsed: Duration) -> u64 {
+ /// Spawn the `broadcast_payload_mix` aggregator and register it with the
+ /// [`BackgroundTaskMonitor`].
+ ///
+-/// Always-on and cheap: it takes one lock and drains a bounded map once per
+-/// [`ROLLUP_WINDOW`]. Observation only — nothing reads these counters to make
+-/// a decision, and nothing on the hot path ever reads them at all.
++/// Spawned when telemetry is enabled outside test environments (`p2p_impl.rs`):
++/// it takes one lock and drains a bounded map once per [`ROLLUP_WINDOW`].
++/// Observation only: nothing reads these counters to make a decision, and
++/// nothing on the hot path ever reads them at all.
+ pub(crate) fn spawn_payload_mix_aggregator(
+     mix: std::sync::Arc<PayloadMix>,
+     local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +101/-10)
+```diff
+@@ -55,6 +55,7 @@ mod broadcast_coalescer;
+ mod connection_lifecycle;
+ mod connection_map;
+ mod dispatch;
++mod hosting_coalescer;
+ mod identity;
+ #[cfg(all(test, not(feature = "simulation_tests")))]
+ mod large_state_fanout_tests;
+@@ -1745,8 +1746,9 @@ impl P2pConnManager {
+     /// Runs the event listener with `UdpTransportSocket` (production mode).
+     ///
+     /// This is a convenience wrapper around `run_event_listener_with_socket<UdpTransportSocket>`.
++    /// Note: intentionally not instrumented here because `run_event_listener_with_socket`
++    /// already attaches the `network_event_listener` span.
+     #[allow(clippy::too_many_arguments)]
+-    #[tracing::instrument(name = "network_event_listener", fields(peer = %self.bridge.op_manager.ring.connection_manager.pub_key), skip_all)]
+     pub async fn run_event_listener(
+         self,
+         op_manager: Arc<OpManager>,
+@@ -2017,6 +2019,7 @@ impl P2pConnManager {
+         const STATS_LOG_INTERVAL: Duration = Duration::from_secs(30);
+         let mut zombie_sweep_state = ZombieSweepState::new(Instant::now());
+         let mut broadcast_coalescer = broadcast_coalescer::BroadcastCoalescer::new();
++        let mut hosting_coalescer = hosting_coalescer::HostingBroadcastCoalescer::new();
+         const SLOW_EVENT_THRESHOLD: Duration = Duration::from_millis(100);
+ 
+         // Monitor both the event stream AND the UDP listen task.
+@@ -2034,8 +2037,8 @@ impl P2pConnManager {
+                 },
+ 
+                 // Also wakes for a zombie sweep backlog deadline, pending-claim
+-                // retry, held-native, and broadcast coalescer deadlines, so all
+-                // run on a quiet node (see `zombie_sweep::next_wake`).
++                // retry, held-native, broadcast coalescer, and hosting coalescer
++                // deadlines, so all run on a quiet node (see `zombie_sweep::next_wake`).
+                 wake = zombie_sweep::next_wake(
+                     &mut select_stream,
+                     zombie_sweep::earliest(
+@@ -2045,7 +2048,10 @@ impl P2pConnManager {
+                                 .deadline(ctx.addr_by_pub_key.may_have_pending_claims()),
+                             zombie_sweep::earliest(
+                                 ctx.held_native_deadline(),
+-                                broadcast_coalescer.next_deadline(),
++                                zombie_sweep::earliest(
++                                    broadcast_coalescer.next_deadline(),
++                                    hosting_coalescer.next_deadline(),
++                                ),
+                             ),
+                         ),
+                     ),
+@@ -2103,11 +2109,13 @@ impl P2pConnManager {
+                 pending_claim_retry.run_again_now(Instant::now());
+             }
+ 
+-            // Flush at most one due coalesced BroadcastStateChange per loop
+-            // iteration so inline simulation sends cannot saturate the cap-512
+-            // bridge channel; if more entries are due, `next_deadline()` stays
+-            // `<= now` and drains the next one after servicing `select_stream`.
+-            if let Some(pending) = broadcast_coalescer.drain_one_due(Instant::now()) {
++            // Flush at most one due coalesced broadcast per loop iteration so
++            // inline simulation sends cannot saturate the cap-512 bridge
++            // channel; drain hosting updates first (at most one batch per 200ms
++            // window) so they cannot starve behind continuous state broadcasts.
++            if let Some(hosting_msg) = hosting_coalescer.drain_due(Instant::now()) {
++                ctx.handle_hosting_broadcast(hosting_msg).await;
++            } else if let Some(pending) = broadcast_coalescer.drain_one_due(Instant::now()) {
+                 ctx.handle_broadcast_state_change(
+                     &op_manager,
+                     pending.key,
+@@ -2135,6 +2143,7 @@ impl P2pConnManager {
+                     coalescer_superseded_retries = broadcast_coalescer.superseded_retries(),
+                     coalescer_cap_bypasses = broadcast_coalescer.cap_bypass_flushes(),
+                     coalescer_last_flushed_evictions = broadcast_coalescer.last_flushed_evictions(),
++                    coalesced_hosting_broadcasts = hosting_coalescer.coalesced_events(),
+                     "Event loop stats"
+                 );
+                 if let Some(unexpected) = ring_transport_desync(
+@@ -3527,7 +3536,8 @@ impl P2pConnManager {
+                                 }
+                             }
+                             NodeEvent::BroadcastHostingUpdate { message } => {
+-                                ctx.handle_hosting_broadcast(message).await;
++                                let batch = hosting_coalescer.submit(message, Instant::now());
++                                ctx.handle_hosting_broadcast_batch(batch).await;
+                             }
+                             NodeEvent::BroadcastChangeInterests { added, removed } => {
+     
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +52/-10)
+```diff
+@@ -47,18 +47,60 @@ impl P2pConnManager {
+         &mut self,
+         message: crate::message::NeighborHostingMessage,
+     ) {
+-        tracing::debug!(
+-            message = ?message,
+-            peer_count = self.connections.len(),
+-            phase = "broadcast",
+-            "Broadcasting hosting update to connected peers"
+-        );
++        self.handle_hosting_broadcast_batch([Some(message), None])
++            .await;
 +    }
-+    is_non_global_observed_ip(&joiner.ip()) != is_non_global_observed_ip(&candidate.ip())
+ 
+-        let msg = crate::message::NetMessage::V1(crate::message::NetMessageV1::NeighborHosting {
+-            message: message.clone(),
+-        });
++    /// Broadcast up to two hosting update messages to all connected peers in
++    /// causal order (within a single spawned task in production so a flushed
++    /// pending announce always precedes a subsequent non-coalesceable message).
++    pub(super) async fn handle_hosting_broadcast_batch(
++        &mut self,
++        messages: [Option<crate::message::NeighborHostingMessage>; 2],
++    ) {
++        let net_msgs: Vec<crate::message::NetMessage> = messages
++            .into_iter()
++            .flatten()
++            .map(|message| {
++                tracing::debug!(
++                    message = ?message,
++                    peer_count = self.connections.len(),
++                    phase = "broadcast",
++                    "Broadcasting hosting update to connected peers"
++                );
++                crate::message::NetMessage::V1(crate::message::NetMessageV1::NeighborHosting {
++                    message,
++                })
++            })
++            .collect();
++        if net_msgs.is_empty() || self.connections.is_empty() {
++            return;
++        }
+         let peers: Vec<SocketAddr> = self.connections.keys().copied().collect();
+-        Self::broadcast_to_peers(&self.bridge, peers, msg).await;
++        let bridge = self.bridge.clone();
++        let send_all = async move {
++            for msg in net_msgs {
++                for &peer_addr in &peers {
++                    // channel-safety: ok -- in production this future is detached via
++                    // `tokio::spawn(send_all)` below, so the blocking bridge.send cannot
++                    // stall the event loop; it is only awaited inline under
++                    // `simulation_tests` (single-threaded deterministic ordering).
++                    if let Err(e) = bridge.send(peer_addr, msg.clone()).await {
++                        tracing::warn!(
++                            peer_addr = %peer_addr,
++                            error = %e,
++                            "Failed to send broadcast message to peer"
++                        );
++                    }
++                }
++            }
++        };
++
++        #[cfg(not(feature = "simulation_tests"))]
++        tokio::spawn(send_all);
++
++        #[cfg(feature = "simulation_tests")]
++        send_all.await;
+     }
+ 
+     /// Broadcast ChangeInterests message to all connected peers.
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/hosting_coalescer.rs` (added, +520/-0)
+```diff
+@@ -0,0 +1,520 @@
++//! Leading-edge coalescer for outbound `NodeEvent::BroadcastHostingUpdate`.
++//!
++//! Cache eviction sweeps (`RuntimePool::remove_contract` -> `emit_hosting_retraction`)
++//! can evict dozens of contracts back-to-back in microseconds, producing one
++//! `HostingAnnounce { added: [], removed: [id] }` per evicted contract. Fanning
++//! each individual retraction out across every connected neighbor multiplies
++//! serialization and packet overhead.
++//!
++//! Conversely, hosting additions (`HostingAnnounce { added: [..], .. }`) are
++//! latency-critical mesh-formation signals: delaying a newly hosted contract's
++//! announcement creates a blind window where neighbors miss UPDATE fan-out or
++//! later push stale state via overlap sync after newer updates have arrived.
++//!
++//! This coalescer runs synchronously inside `P2pConnManager`'s event loop and
++//! uses `tokio::time::Instant` via `zombie_sweep::next_wake` (zero extra tasks,
++//! deterministic under `tokio::time::pause()`):
++//!
++//! - **0 ms latency for additions (`added` non-empty)**: every non-response
++//!   announce carrying additions is emitted immediately, piggybacking any
++//!   pending retractions into the same wire message (with any ID present in
++//!   both `pending` and `added` resolved to `added`, and any ID present in
++//!   both `added` and `removed` of the incoming message resolved to `removed`
++//!   to match `NeighborHostingManager::handle_message_at`).
++//! - **Leading-edge 0 ms latency for isolated retractions**: a retraction-only
++//!   announce arriving when nothing is pending and at least
++//!   [`HOSTING_BROADCAST_COALESCE_WINDOW`] has elapsed since the last
++//!   retraction flush is emitted immediately.
++//! - **Fixed-window burst coalescing for retractions**: follow-up retractions
++//!   arriving within [`HOSTING_BROADCAST_COALESCE_WINDOW`] of the last
++//!   retraction flush are merged into a `BTreeSet<[u8; 32]>` until
++//!   `last_retraction_flushed + HOSTING_BROADCAST_COALESCE_WINDOW`. The
++//!   deadline is never extended on arrival, preventing starvation under
++//!   continuous eviction churn.
++//! - **Bounded buffer threshold & causal ordering**: reaching
++//!   [`HOSTING_BROADCAST_MAX_BATCH`] distinct buffered retractions flushes the
++//!   pending batch immediately (buffer flush threshold, not a wire ceiling for
++//!   an oversized single incoming message), and any non-coalesceable message
++//!   (`is_response: true`, `HostingStateRequest`, `HostingStateResponse`,
++//!   `HostingStateDigestRequest`, `HostingStateUnchanged`) flushes any pending
++//!   retractions first so neighbors observe updates in causal order.
++
++use std::collections::BTreeSet;
++
++use freenet_stdlib::prelude::ContractInstanceId;
++use tokio::time::{Duration, Instant};
++
++use crate::message::NeighborHostingMessage;
++
++/// Fixed coalescing window for rapid outbound retraction (`removed`-only) bursts.
++pub(super) const HOSTING_BROADCAST_COALESCE_WINDOW: Duration = Duration::from_millis(200);
++
++/// Maximum distinct buffered retractions before flushing the batch immediately.
++pub(super) const HOSTING_BROADCAST_MAX_BATCH: usize = 64;
++
++pub(super) struct HostingBroadcastCoalescer {
++    window: Duration,
++    max_batch: usize,
++    pending_removed: BTreeSet<[u8; 32]>,
++    deadline: Option<Instant>,
++    last_retraction_flushed: Option<Instant>,
++    coalesced_events: u64,
 +}
 +
-+/// The address-scope rule (#6378) for one relay decision, handed to hop
-+/// selection so that out-of-scope neighbours never enter the candidate pool
-+/// (and so never take part in scoring or the low-score filter).
-+pub(crate) struct ScopeFilter {
-+    own: Option<SocketAddr>,
-+    joiner:
++fn instance_id_bytes(id: ContractInstanceId) -> [u8; 32] {
++    let mut bytes = [0u8; 32];
++    bytes.copy_from_slice(id.as_bytes());
++    bytes
++}
++
++impl HostingBroadcastCoalescer {
++    pub(super) fn new() -> Self {
++        Self::with_limits(
++            HOSTING_BROADCAST_COALESCE_WINDOW,
++            HOSTING_BROADCAST_MAX_BATCH,
++        )
++    }
++
++    pub(super) fn with_limits(window: Duration, max_batch: usize) -> Self {
++        Self {
++            window,
++            max_batch: max_batch.max(1),
++            pending_removed: BTreeSet::new(),
++            deadline: None,
++            last_retraction_flushed: None,
++            coalesced_events: 0,
++        }
++    }
++
++    /// Total retraction broadcasts saved by merging into an already-pending batch
++    /// or piggybacking onto an immediate addition announce.
++    pub(super) fn coalesced_events(&self) -> u64 {
++        self.coalesced_events
++    }
++
++    /// Deadline for flushing the current pending retraction batch, if any. O(1).
++    pub(super) fn next_deadline(&self) -> Option<Instant> {
++        self.deadline
++    }
++
++    /// Submit an outbound `NeighborHostingMessage` at `now`.
++    ///
++    /// Returns up to two messages to broadcast immediately, in causal order.
++    pub(super) fn submit(
++        &mut self,
++        message: NeighborHostingMessage,
++        now: Instant,
++    ) -> [Option<NeighborHostingMessage>; 2] {
++        match message {
++            NeighborHostingMessage::HostingAnnounce {
++                added,
++                removed,
++                is_response: false,
++         
 ```
 
-**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +4/-3)
+**File**: `crates/core/src/node/p2p_impl.rs` (modified, +245/-59)
 ```diff
-@@ -1961,10 +1961,11 @@ async fn drive_relay_connect(
-         // Pass the SPECIFIC cause, never a constant: the rejection log lines
-         // are `debug!` (#5335) and `release_max_level_info` compiles them out
-         // of release builds, so this event's reason string is the only thing
--        // distinguishing the four causes in production: "no uphill peers
-+        // distinguishing the causes in production: "no uphill peers
-         // available" (connectivity), "uphill budget exhausted" (the uphill
--        // amplification bound), "TTL exhausted" (reach), and "relay retry limit
--        // reached" (the per-relay backtracking cap, #6512). See
-+        // amplification bound), "TTL exhausted" (reach), "relay retry limit
-+        // reached" (the per-relay backtracking cap, #6512), and "joiner
-+        // address out of relay scope" (the address-scope rule, #6378). See
-         // `RejectReason::as_event_reason`, which owns those strings.
-         if let Some(event) = NetEventLog::connect_rejected(
-             &incoming_tx,
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +1/-1)
-```diff
-@@ -2885,7 +2885,7 @@ async fn run_relay_put<CB>(
- /// authoritative replica) far from where greedy GETs will look.
- ///
- /// This is the PUT analogue of CONNECT's terminus acceptance
--/// (`RelayState::step` in `operations/connect.rs`): a node is the routing terminus once it
-+/// (`RelayState::handle_request` in `operations/connect.rs`): a node is the routing terminus once it
- /// cannot forward to a peer strictly closer to the target than itself.
- /// When that holds, finalize here — the closest-seen node along the
- /// chain — rather than push the request (and a worse-placed replica) to
-```
-
-**File**: `crates/core/src/ring.rs` (modified, +2/-0)
-```diff
-@@ -94,6 +94,8 @@ pub(crate) mod futile_repair;
- pub(crate) use connection_manager::{
-     ConnectionManager, ObservedAddrOutcome, TransientRefusal, TransientTtlOutcome,
- };
-+// Address-scope classifier, shared with the CONNECT relay's scope rule (#6378).
-+pub(crate) use connection_manager::is_non_global_observed_ip;
- // Nearest-neighbor ring lattice (successor+predecessor base edges).
- // `nn_lattice_active_for` is the full activation gate — the flag AND the
- // minimum-degree floor (`NN_LATTICE_MIN_MAX_CONNECTIONS`) — used by the
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +5/-3)
-```diff
-@@ -544,9 +544,11 @@ fn is_ipv4_cgnat(ip: &std::net::IpAddr) -> bool {
+@@ -1002,14 +1002,12 @@ impl NodeP2P {
+         // `ConnectionManager` learns the external address the id
+         // follows it.
+         //
+-        // Gate on telemetry being enabled AND reference-ping being
+-        // explicitly opted in: when telemetry is off
+-        // (`telemetry-enabled = false`) or in test environments
+-        // (detected by `--id` flag), `TelemetryReporter::new` returns
+-        // `None` and `send_standalone_event_with_peer_id` silently
+-        // drops events. The shadow aggregator is cheap to leave
+-        // running (no I/O), but reference-ping issues a real UDP DNS
+-        // query at 1Hz, so we must not fire that traffic by default.
++        // Gate shadow telemetry and OTLP rollup tasks on telemetry being
++        // enabled outside test environments (`telemetry-enabled = false` or
++        // `--id` causes `TelemetryReporter::new` to return `None` and
++        // `send_standalone_event_with_peer_id` to drop events). Reference-ping
++        // also requires explicit opt-in because it issues real UDP DNS queries
++        // at 1Hz.
+         //
+         // `reference_ping_enabled` defaults to `false`; production
+         // gateway configs set it to `true` via
+@@ -1020,16 +1018,15 @@ impl NodeP2P {
+         // accidentally firing DNS traffic and perturbing
+         // timing-sensitive multi-node tests. It also avoids
+         // surprising opt-out operators with default Cloudflare hits.
+-        let reference_ping_enabled = config.config.telemetry.enabled
+-            && !config.config.telemetry.is_test_environment
+-            && config.config.telemetry.reference_ping_enabled;
++        let shadow_telemetry_enabled =
++            config.config.telemetry.enabled && !config.config.telemetry.is_test_environment;
++        let reference_ping_enabled =
++            shadow_telemetry_enabled && config.config.telemetry.reference_ping_enabled;
+         // Phase 1.6 OS-interface-tx probe (#4074): same opt-in gating as
+         // reference-ping (telemetry on + not a test env + flag set). It
+         // reads /proc/net/dev at 1Hz, so it must not fire on dev machines
+         // or in CI by default.
+-        let iface_tx_enabled = config.config.telemetry.enabled
+-            && !config.config.telemetry.is_test_environment
+-            && config.config.telemetry.iface_tx_enabled;
++        let iface_tx_enabled = shadow_telemetry_enabled && config.config.telemetry.iface_tx_enabled;
+         // A handle, not a string: a non-gateway node learns its external
+         // address only after joining, and the long-running emitters below read
+         // the current id on every emission. The one-shot startup events
+@@ -1040,10 +1037,6 @@ impl NodeP2P {
+         // below, but the payload-mix aggregator is spawned later (it needs
+         // `op_manager`, which does not exist yet).
+         let payload_mix_peer_id = local_peer_id.clone();
+-        crate::transport::rolling_rtt_stats::spawn_aggregator(
+-            local_peer_id.clone(),
+-            &background_task_monitor,
+-        );
+         // Load per-node persisted daily/monthly transfer totals on a blocking
+         // thread before starting the 1 Hz bandwidth sampler that feeds them (#6375).
+         let transfer_totals = crate::transport::transfer_totals::SharedTransferTotals::load_async(
+@@ -1052,22 +1045,13 @@ impl NodeP2P {
+             crate::transport::TRANSPORT_METRICS.cumulative_bytes_received(),
+         )
+         .await;
+-        // Feeds the dashboard's bandwidth chart (#5152): two atomic loads
+-        // under an uncontended lock per second, into a fixed-size buffer.
+-        crate::transport::bandwidth_history::spawn_sampler(
+-            &background_task_monitor,
+-            Some(Arc::downgrade(&transfer_totals)),
+-        );
+-        // Phase 1.6 demand + outbound-class aggregators (#4074). Both are
+-        // always-on like the RTT aggregator: they only read atomics + the
+-        // bandwidth handle and emit one OTLP event per second each (no
+-        // I/O). Observation only.
+-        crate::transport::shadow_demand::spawn_demand_aggregator(
+-            local_peer_id.clone(),
+-            &background_task_monitor,
+-        );
+-        crate::transport::shadow_demand::spawn_outbound_class_aggregator(
++        // Single coalesced 1 Hz task driving dashboard bandwidth history,
++        // transfer totals, and (when telemetry is active) the three shadow
++        // telemetry aggregators (RTT, demand, outbound-class).
++        let telemetry_sampler_abort = spawn_telemetry_and_bandwidth_sampler(
+             local_peer_id.clone(),
++            shadow_telemetry_enabled,
++            Some(Arc::downgrade(&transfer_totals)),
+             &background_task_monitor,
+         );
+         if reference_ping_enabled {
+@@ -1095,31 +1079,23 @@ impl NodeP2P {
+         )?);
+         op_manager.ring.attach_op_manager(&op_manager);
  
- /// Non-global addresses for `ObservedAddress` tiering: RFC 1918 / loopback /
- /// link-local / ULA (`crate::server::is_private_ip`) plus RFC 6598 CGNAT
--/// (`100.64.0.0/10`). Kept local so `server::is_private_ip` (shared with the
--/// HTTP/WS API allowlist) is not widened.
--fn is_non_global_observed_ip(ip: &std::net::IpAddr) -> bool {
-+/// (`100.64.0.0/10`). Defined here rather than by widening
-+/// `server::is_private_ip`, which the HTTP/WS API allowlist shares. Used for
-+/// `ObservedAddress` tiering and by the CONNECT relay's address-scope rule
-+/// (`operations::connect::ScopeFilter`, #6378).
-+pub(crate) fn is_non_global_observed_ip(ip: &std::net::IpAddr) -> bool {
-     crate::server::is_private_ip(ip) || is_ipv4_cgnat(ip)
+-        // Fan-out payload-mix rollup (#3335): which arm of the payload
+-        // selection put byt
+```
+
+**File**: `crates/core/src/transport/bandwidth_history.rs` (modified, +24/-18)
+```diff
+@@ -32,7 +32,6 @@ use std::time::Duration;
+ use parking_lot::Mutex;
+ 
+ use super::metrics::TRANSPORT_METRICS;
+-use crate::node::background_task_monitor::BackgroundTaskMonitor;
+ use crate::simulation::{RealTime, TimeSource};
+ 
+ /// How far back the chart reaches.
+@@ -195,6 +194,13 @@ impl SharedBandwidthHistory {
+         }
+     }
+ 
++    /// Construct an isolated instance for paused-time unit tests so they never
++    /// mutate the process-wide `BANDWIDTH_HISTORY` static.
++    #[cfg(test)]
++    pub(crate) fn new_for_test() -> Self {
++        Self::new()
++    }
++
+     /// Read the transfer counters and record them.
+     ///
+     /// The counters and the clock are read while holding the lock, so when
+@@ -229,22 +235,25 @@ impl SharedBandwidthHistory {
+     }
  }
  
-```
-
-**File**: `docs/architecture/operations/README.md` (modified, +1/-0)
-```diff
-@@ -232,6 +232,7 @@ Joiner ← Gateway ← Relay ← ConnectResponse
- **Acceptance criteria:**
- 1. Can forward to closer peer? → Forward (a relay within 0.05 of the target may also accept probabilistically)
- 2. At terminus but `should_accept` declines → route uphill (bounded by `uphill_budget`)
-+3. Address scope (#6378): a relay with a public address routes a public joiner only to neighbours it sees on public addresses, never forwards a joiner it sees on a private address (it accepts or rejects it itself), and refuses a private joiner address filled in by an upstream it sees on a public address. A rejected private joiner carries `JoinerOutOfScope`; a public joiner whose only hops the rule removed gets the ordinary topology reason. Under hairpin NAT a relay sees a peer behind its own router at a LAN address that only it can reach.
+-/// Spawn the 1 Hz sampler and register it with the `BackgroundTaskMonitor`.
+-/// Each tick loads two atomics under an uncontended lock. Its exit would be
+-/// fatal to the node (the monitor treats any exit so), and it has no exit or
+-/// panic path.
+-pub(crate) fn spawn_sampler(
+-    monitor: &BackgroundTaskMonitor,
+-    transfer_totals: Option<std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
++/// Record one 1 Hz sample into `history` and the node's optional persisted
++/// transfer totals.
++///
++/// Driven by the coalesced 1 Hz `telemetry_and_bandwidth_sampler` task in
++/// `node/p2p_impl.rs` (with `&BANDWIDTH_HISTORY` in production, or a private
++/// [`SharedBandwidthHistory`] in paused-time unit tests).
++pub(crate) fn sample_once_into(
++    history: &SharedBandwidthHistory,
++    transfer_totals: Option<&std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
+ ) {
+-    let handle = tokio::spawn(run_sampler(&BANDWIDTH_HISTORY, transfer_totals));
+-    monitor.register("bandwidth_history_sampler", handle);
++    history.sample();
++    if let Some(totals) = transfer_totals.and_then(std::sync::Weak::upgrade) {
++        totals.record_sample_from_metrics();
++    }
+ }
  
- `should_accept`:
- 1. At max_connections → Reject (except nearest-neighbor lattice edges)
-```
-
-**File**: `docs/architecture/ring/README.md` (modified, +12/-1)
-```diff
-@@ -215,6 +215,17 @@ flowchart TD
-     style Accept fill:#d4edda,stroke:#28a745
- ```
- 
-+A relay with a public address also applies an address-scope rule (#6378). It routes a
-+public joiner only to neighbours it sees on public addresses. It never forwards a joiner it
-+sees on a private address: under hairpin NAT that address is the router's, with a port only
-+this relay's own flow maps, so the relay accepts the joiner itself if `should_accept`
-+allows, and otherwise rejects it (`JoinerOutOfScope`). A joiner treats that like any
-+relay `Rejected`: its gateway driver backs off the gateway, and it also backs off that
-+location (escalating at or above `min_connections`, short and non-escalating below). It also refuses outright a private
-+joiner address that a relay across the internet filled in. A private joiner, and a public
-+one whose only closer neighbours are private, are the cases where a relay far from the
-+target can be the terminus.
-+
- This ensures the new connection lands near the target the joiner chose, rather than at the
- gateway or an early relay. It does not by itself produce a small-world distribution: the
- distance distribution comes from target selection and the acceptance gap score above.
-@@ -230,7 +241,7 @@ Joiner (0.5) sends request toward location 0.3
- Result: Joiner connects to Node C, near its chosen target 0.3
- ```
- 
--**Code reference:** `crates/core/src/operations/connect.rs` (module docs, `RelayState::step`)
-+**Code reference:** `crates/core/src/operations/connect.rs` (module docs, `RelayState::handle_request`)
- 
- ## Bootstrap Process
+-/// Sample the transfer counters into `history` (and optional per-node
+-/// `transfer_totals`, held weakly so node teardown drops it cleanly) once per
+-/// [`SAMPLE_INTERVAL`], forever. Cancellation-safe: dropping it between ticks
+-/// loses nothing.
++/// Test-only standalone loop driving [`sample_once_into`] once per
++/// [`SAMPLE_INTERVAL`]. Production nodes run `p2p_impl::run_telemetry_and_bandwidth_sampler`.
++#[cfg(test)]
+ async fn run_sampler(
+     history: &SharedBandwidthHistory,
+     transfer_totals: Option<std::sync::Weak<super::transfer_totals::SharedTransferTotals>>,
+@@ -253,10 +262,7 @@ async fn run_sampler(
+     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+     loop {
+         ticker.tick().await;
+-        history.sample();
+-        if let Some(totals) = transfer_totals.as_ref().and_then(std::sync::Weak::upgrade) {
+-            totals.record_sample_from_metrics();
+-        }
++        sample_once_into(history, transfer_totals.as_ref());
+     }
+ }
  
 ```
 
 ---
 
-### Incident Patch 2: `470b3fda` (2026-12-03)
-**Commit Message**: perf(build): prune unused features and strip release debuginfo (#6560)
+### Incident Patch 2: `9a8cbf5c` (2026-12-04)
+**Commit Message**: fix: keep the shell's address bar in step with Back and Forward (#6570)
 
-**File**: `Cargo.lock` (modified, +0/-83)
+**File**: `crates/core/src/server/path_handlers.rs` (modified, +23/-7)
 ```diff
-@@ -1505,15 +1505,6 @@ version = "2.11.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "a4ae5f15dda3c708c0ade84bfee31ccab44a3da4f88015ed22f63732abe300c8"
+@@ -8859,7 +8859,7 @@ mod tests {
+     fn bridge_js_calls_the_freload_hygiene_helpers() {
+         assert!(
+             SHELL_BRIDGE_JS.contains("var newIframePath = sameContractFramePath(")
+-                && SHELL_BRIDGE_JS.contains("iframe.src = newIframePath;")
++                && SHELL_BRIDGE_JS.contains("navigateFrame(newIframePath);")
+                 && SHELL_BRIDGE_JS.contains("iframePath: newIframePath"),
+             "same-contract navigation must build the frame src and \
+              history.state.iframePath from sameContractFramePath (drops _freload)"
+@@ -11198,8 +11198,11 @@ mod tests {
+         // by shell_bridge_clean_urls.test.mjs.
+         let flat: String = SHELL_BRIDGE_JS.split_whitespace().collect();
+         assert!(
+-            flat.contains("addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+cappedHash"),
+-            "pushState URL must be the clean (non-sandbox) path"
++            flat.contains(
++                "addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+addressBarSearch(resolved.href)+cappedHash"
++            ),
++            "pushState URL must be the clean (non-sandbox) path plus the link's \
++             filtered query (#6550)"
+         );
+     }
  
--[[package]]
--name = "debugid"
--version = "0.8.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d"
--dependencies = [
-- "uuid",
--]
--
- [[package]]
- name = "defmt"
- version = "1.1.1"
-@@ -1855,15 +1846,6 @@ version = "1.0.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "34aa73646ffb006b8f5147f3dc182bd4bcb190227ce861fc4a4844bf8e3cb2c0"
+@@ -11220,8 +11223,18 @@ mod tests {
+             "popstate handler must validate the restored iframe path stays under the contract prefix"
+         );
+         assert!(
+-            SHELL_BRIDGE_JS.contains("iframe.src = state.iframePath"),
+-            "popstate handler must restore iframe.src from state"
++            SHELL_BRIDGE_JS.contains("navigateFrame(state.iframePath)"),
++            "popstate handler must restore the frame from state"
++        );
++        // Both the hop and the restore navigate the frame with
++        // `location.replace`: a push navigation of the frame adds a history
++        // entry of its own, so Back stepped only the frame and left the address
++        // bar on the later URL (#6550). Scope: a spelling pin; the behaviour is
++        // asserted in all three engines by shell.spec.ts ("browser Back
++        // restores the previous subpage") and custom-domain.spec.ts.
++        assert!(
++            SHELL_BRIDGE_JS.contains("iframe.contentWindow.location.replace(abs)"),
++            "navigateFrame must replace the frame's location, not push"
+         );
+     }
  
--[[package]]
--name = "encoding_rs"
--version = "0.8.35"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3"
--dependencies = [
-- "cfg-if",
--]
--
- [[package]]
- name = "env_filter"
- version = "1.0.1"
-@@ -2620,20 +2602,6 @@ dependencies = [
-  "slab",
+@@ -11276,9 +11289,12 @@ mod tests {
+     fn bridge_js_popstate_skips_reload_when_iframe_on_target() {
+         // bfcache restore can fire popstate while the iframe is already on
+         // the target path. Re-assigning iframe.src would tear down live
+-        // WebSockets for no reason.
++        // WebSockets for no reason. The frame's current URL is `iframeUrl`
++        // (hops navigate with `location.replace`, which leaves `iframe.src`
++        // at the first load, #6550).
++        let flat: String = SHELL_BRIDGE_JS.split_whitespace().collect();
+         assert!(
+-            SHELL_BRIDGE_JS.contains("iframe.src.indexOf(state.iframePath) === -1"),
++            flat.contains("(iframeUrl||iframe.src)!==newURL(state.iframePath,location.href).href"),
+             "popstate handler must skip reload when iframe is already on the target"
+         );
+     }
+```
+
+**File**: `crates/core/src/server/path_handlers/assets/shell_bridge.js` (modified, +82/-7)
+```diff
+@@ -15,6 +15,11 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+       : null;
+   var MAX_CONNECTIONS = 32;
+   var iframe = document.getElementById('app');
++  // The URL the shell last sent the app's frame to. `iframe.src` is set only
++  // for the first load: later hops navigate the frame with
++  // `location.replace` (see navigateFrame), which leaves the attribute as it
++  // was, so this is what relative links resolve against.
++  var iframeUrl = null;
+   var connections = new Map();
+   var lastClipboard = 0;
+   var lastDownload = 0;
+@@ -255,6 +260,7 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+       iframeSrc += location.hash.slice(0, 8192);
+     }
+     iframe.src = iframeSrc;
++    iframeUrl = iframe.src;
+     // Seed history state so that back-navigating to the initial entry still
+     // has an identifiable __freenet_nav__ record. Using replaceState avoids
+     // adding a new entry — we just tag the existing one.
+@@ -273,6 +279,33 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+     iframe.contentWindow.postMessage(msg, '*');
+   }
+ 
++  // Load `path` into the app's frame WITHOUT adding a session-history entry.
++  // Setting `iframe.src` on a frame that has already loaded is a push
++  // navigation of the frame, which adds a joint-history entry of its own
++  // with the top-level URL unchanged (#6550). A same-contract hop then made
++  // two entries (the shell's pushState plus the frame's own), so Back
++  // stepped only the frame back and the address bar kept the later URL; and
++  // the popstate restore's own `iframe.src` push cut off the Forward entry.
++  // The shell's pushState is the only history the hop should make, so the
++  // frame is navigated with `location.replace`, which a parent may call on a
++  // cross-origin (sandboxed, opaque-origin) child.
++  function navigateFrame(path) {
++    var abs = new URL(path, location.href).href;
++    iframeUrl = abs;
++    try {
++      iframe.contentWindow.location.replace(abs);
++    } catch (e) {
++      // Not expected in any engine we test. This fallback is a push, so it
++      // brings back the extra history entry #6550 removed: say so.
++      console.warn(
++        'freenet shell: location.replace on the app frame failed; ' +
++          'falling back to iframe.src, Back may step the frame only',
++        e,
++      );
++      iframe.src = abs;
++    }
++  }
++
+   // --- Browser notifications proxy ---------------------------------------
+   // The app runs in the sandboxed (opaque-origin) iframe and CANNOT use the
+   // Notifications API. The shell is same-origin with the node (a real origin)
+@@ -671,6 +704,32 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+     u.searchParams.delete('_freload');
+     return u.pathname + u.search + hash;
+   }
++
++  // The query the address bar shows for a SAME-CONTRACT navigation: the
++  // link's own query without the params the node treats as its own, which
++  // must not be reloaded from the address bar: `__sandbox*` and
++  // `authToken*` (prefix match, as `is_sensitive_query_param` in
++  // client_api.rs) and the shell's recovery stamp `_freload`. Names are
++  // compared percent-decoded. Filtered pair by pair, as dropFreloadPairs
++  // does, so the app's own pairs keep their exact bytes (`%20`, `~`, a bare
++  // `flag`). Returns `''` or a string starting with `?`.
++  function addressBarSearch(href) {
++    var s = new URL(href).search.slice(1);
++    if (!s) return '';
++    var kept = s.split('&').filter(function (p) {
++      if (!p) return false;
++      var name = '';
++      new URLSearchParams('?' + p).forEach(function (_v, k) {
++        name = k;
++      });
++      return !(
++        name.indexOf('__sandbox') === 0 ||
++        name.indexOf('authToken') === 0 ||
++        name === '_freload'
++      );
++    });
++    return kept.length ? '?' + kept.join('&') : '';
++  }
+   // reload-url-cap:END
+ 
+   // Whether a WebSocket close should trigger recovery: ONLY the node's trusted
+@@ -1193,6 +1252,14 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+             typeof curState.iframePath === 'string'
+           ) {
+             var basePath = curState.iframePath.split('#')[0];
++            // Keep iframeUrl in step: the frame is already on this fragment,
++            // so a later popstate onto this entry must not reload it.
++            if (
++              iframeUrl &&
++              iframeUrl.split('#')[0] === new URL(basePath, location.href).href
++            ) {
++              iframeUrl = new URL(basePath + h, location.href).href;
++            }
+             history.replaceState(
+               { __freenet_nav__: true, iframePath: basePath + h },
+               '',
+@@ -1356,7 +1423,7 @@ function freenetBridge(authToken, userToken, hostedMode, options) {
+         // one of two things:
+         //
+         //   1. SAME-CONTRACT hop (subpage inside the current contract's
+-        //      webapp): update iframe.sr
+```
+
+**File**: `crates/core/src/server/shell_bridge_clean_urls.test.mjs` (modified, +1/-1)
+```diff
+@@ -52,7 +52,7 @@ const flat = src.replace(/\s+/g, '');
+ check(
+   'same-contract pushState writes addressBarPath(...)',
+   flat.includes(
+-    "history.pushState({__freenet_nav__:true,iframePath:newIframePath},'',addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+cappedHash,);",
++    "history.pushState({__freenet_nav__:true,iframePath:newIframePath},'',addressBarPath(cleanPath,contractPrefix,CLEAN_URLS)+addressBarSearch(resolved.href)+cappedHash,);",
+   ),
+ );
+ check(
+```
+
+**File**: `crates/core/src/server/shell_bridge_reload.test.mjs` (modified, +36/-0)
+```diff
+@@ -346,6 +346,42 @@ const freloadStripDecision = new Function(
+   );
+ }
+ 
++// 9. The address bar after a same-contract navigation keeps the link's own
++//    query, but none of the params the node treats as its own: `__sandbox*`
++//    and `authToken*` (prefix, percent-decoded names) and `_freload` (#6550).
++{
++  const addressBarSearch = new Function(
++    `${extractFrom('reload-url-cap:BEGIN', 'reload-url-cap:END', 'function reloadUrlCapDecision(')}\nreturn addressBarSearch;`,
++  )();
++  const q = addressBarSearch(
++    'http://n.test/v1/contract/web/k/page?room=abc&__sandbox=1&__sandbox_x=2&authToken=t&auth%54oken=u&_freload=1-0&_fre%6Coad=2-1&n=2#h',
++  );
++  check(`the address-bar query keeps only the app's params (${q})`, q === '?room=abc&n=2');
++  check(
++    'a link with no query gives an empty address-bar query',
++    addressBarSearch('http://n.test/v1/contract/web/k/page#h') === '',
++  );
++  check(
++    'a link whose only params are the node\'s gives an empty address-bar query',
++    addressBarSearch('http://n.test/v1/contract/web/k/page?__sandbox=1') === '',
++  );
++  const raw = addressBarSearch(
++    'http://n.test/p?q=a%20b&t=x~y&flag&__sandbox=1&z=1+2&_freload=1-0',
++  );
++  check(
++    `the app's pairs keep their exact bytes when a reserved one is dropped (${raw})`,
++    raw === '?q=a%20b&t=x~y&flag&z=1+2',
++  );
++  check(
++    'empty pairs are dropped',
++    addressBarSearch('http://n.test/p?&a=1&&b=2&') === '?a=1&b=2',
++  );
++  check(
++    'an app param merely containing a reserved name is kept',
++    addressBarSearch('http://n.test/p?x__sandbox=1&myauthToken=2') === '?x__sandbox=1&myauthToken=2',
++  );
++}
++
+ if (failures > 0) {
+   console.error(`\nshell-bridge-reload: ${failures} check(s) FAILED`);
+   process.exit(1);
+```
+
+**File**: `crates/core/tests/playwright/tests/custom-domain.spec.ts` (modified, +88/-6)
+```diff
+@@ -92,13 +92,95 @@ test("@custom-domain an in-app link shows the clean path; reload and back/forwar
+     page.frameLocator("iframe#app").locator("#page2-title"),
+   ).toBeVisible();
+   await expect(page).toHaveURL(`${APP}/page2.html`);
+-  // As on the public host (shell.spec.ts, "browser Back restores the
+-  // previous subpage"), Back across an in-place hop is a popstate that swaps
+-  // the iframe; where the address bar lands is not part of the bridge's
+-  // contract, so only the prefix is ruled out.
+-  await page.evaluate(() => window.history.back());
++  // Back across an in-place hop is a popstate that swaps the iframe; the
++  // address bar must follow it (#6550), since on a custom domain it is the
++  // site's visible URL.
++  await page.goBack();
+   await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
+-  await expect(page).not.toHaveURL(/\/contract\/web\//);
++  await expect(page).toHaveURL(`${APP}/`);
++  await page.goForward();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html`);
++  await page.goBack();
++  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/`);
++});
++
++test("@custom-domain an in-app link with a query keeps it in the clean URL", async ({
++  page,
++}) => {
++  await page.goto(`${APP}/`);
++  const frame = await fixtureFrame(page);
++  await frame.locator("body").evaluate((body) => {
++    const a = document.createElement("a");
++    a.id = "query-link";
++    a.href = "/page2.html?room=abc&__sandbox=1&_freload=1#sec";
++    a.textContent = "page 2 with a query";
++    body.appendChild(a);
++  });
++  await frame.locator("#query-link").click();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
++  // Back and Forward across the hop: the popstate restore compares the frame
++  // URL with history.state.iframePath, query included.
++  await page.goBack();
++  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/`);
++  await page.goForward();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
++  await page.reload();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html?room=abc#sec`);
++});
++
++test("@custom-domain Back and Forward across two in-place hops keep the clean URL on the page shown", async ({
++  page,
++}) => {
++  await page.goto(`${APP}/`);
++  const frame = await fixtureFrame(page);
++  await frame.locator("#same-origin-link").click();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html`);
++  await page
++    .frameLocator("iframe#app")
++    .locator("body")
++    .evaluate((body) => {
++      const l = document.createElement("a");
++      l.id = "to-c";
++      l.href = "no-title.html";
++      l.textContent = "page 3";
++      body.appendChild(l);
++    });
++  await page.frameLocator("iframe#app").locator("#to-c").click();
++  await expect(
++    page.frameLocator("iframe#app").locator("#no-title-page"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/no-title.html`);
++
++  await page.goBack();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html`);
++  await page.goBack();
++  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/`);
++  await page.goForward();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(`${APP}/page2.html`);
+ });
+ 
+ test("@custom-domain a root-relative in-app link is a page of the app", async ({
+```
+
+**File**: `crates/core/tests/playwright/tests/shell.spec.ts` (modified, +205/-12)
+```diff
+@@ -758,32 +758,225 @@ test("browser Back restores the previous subpage via the popstate handler (#3839
+ }) => {
+   await page.goto(shellUrl!);
+   const frame = await fixtureFrame(page);
++  const startUrl = page.url();
+ 
+   // Navigate forward to page 2 (in-place hop, pushes a history entry).
+   await frame.locator("#same-origin-link").click();
+   await expect(
+     page.frameLocator("iframe#app").locator("#page2-title"),
+   ).toBeVisible();
+   await expect(page).toHaveURL(/page2\.html/);
++  // No assertion on history.length: Chromium updates it in the page
++  // asynchronously, so a read right after the hop can lag (seen once: 2
++  // before and 2 after). The Back/Forward assertions below are what fail
++  // when a hop adds a second entry for the frame (#6550).
+ 
+   // Browser Back must fire the bridge's popstate handler, which restores the
+   // iframe to the PREVIOUS subpage (index) rather than leaving it on page 2 or
+-  // blanking it. Restoring iframe.src is exactly the behaviour the popstate
+-  // handler owns (path_handlers.rs SHELL_BRIDGE_JS popstate listener), so we
+-  // assert on the iframe content — the observable effect of that handler.
+-  //
+-  // We deliberately do NOT assert on the top-level address-bar URL here: the
+-  // forward hop used history.pushState, so going back is a popstate event that
+-  // only swaps iframe.src and never triggers a document load. Whether/when the
+-  // browser's address bar reverts on a scripted history.back() is a browser
+-  // history detail, not part of the bridge's contract, and asserting it is
+-  // flaky under headless automation. The forward-navigate test above already
+-  // pins the address-bar behaviour for the push direction.
+-  await page.evaluate(() => window.history.back());
++  // blanking it, and the address bar must show the page the iframe shows
++  // (#6550): reloading or copying it after Back must give index, not page 2.
++  await page.goBack();
+   await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
+   await expect(
+     page.frameLocator("iframe#app").locator("#page2-title"),
+   ).toHaveCount(0);
++  await expect(page).toHaveURL(startUrl);
++
++  // Forward returns to page 2, in the iframe and in the address bar. A
++  // restore that navigated the iframe with a new history entry would have
++  // cut the forward entry off, so this also pins that the restore replaces.
++  await page.goForward();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(new URL("page2.html", startUrl).href);
++
++  // And Back once more lands on index again, not on a stale extra entry.
++  await page.goBack();
++  await expect(page.frameLocator("iframe#app").locator("#title")).toBeVisible();
++  await expect(page).toHaveURL(startUrl);
++});
++
++test("an in-place hop keeps the link's query in the address bar, without the shell's routing params (#6550)", async ({
++  page,
++}) => {
++  await page.goto(shellUrl!);
++  const frame = await fixtureFrame(page);
++  // A same-contract link carrying an app query, plus the routing params the
++  // node strips (`__sandbox`, `authToken`) and the shell's own recovery stamp
++  // (`_freload`), which must not reach the address bar either.
++  await frame.locator("body").evaluate((body) => {
++    const a = document.createElement("a");
++    a.id = "query-link";
++    a.href = "page2.html?room=abc&__sandbox=1&authToken=x&_freload=1&n=2#sec";
++    a.textContent = "page 2 with a query";
++    body.appendChild(a);
++  });
++  await frame.locator("#query-link").click();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(/\/page2\.html\?room=abc&n=2#sec$/);
++
++  // A reload of that address bar serves the same page with the same query.
++  await page.reload();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  await expect(page).toHaveURL(/\/page2\.html\?room=abc&n=2#sec$/);
++  const frameSearch = await page
++    .frameLocator("iframe#app")
++    .locator("body")
++    .evaluate(() => location.search);
++  expect(frameSearch).toContain("room=abc");
++  expect(frameSearch).toContain("n=2");
++
++  // Back and Forward across a hop whose entry carries a query: the popstate
++  // restore compares the frame URL with history.state.iframePath, query
++  // included, so this is the case that would reload the wrong page.
++  await page.goto(shellUrl!);
++  const frame2 = await fixtureFrame(page);
++  const indexUrl = page.url();
++  await frame2.locator("body").evaluate((body) => {
++    const a = document.createElement("a");
++    a.id = "query-link";
++    a.href = "page2.html?room=abc&n=2#sec";
++    a.textContent = "page 2 with a query";
++    body.appendChild(a);
++  });
++  await frame2.locator("#query-link").click();
++  await expect(
++    page.frameLocator("iframe#app").locator("#page2-title"),
++  ).toBeVisible();
++  const queryUrl = new URL("page2.ht
+```
+
+---
+
+### Incident Patch 3: `f9c53f03` (2026-12-03)
+**Commit Message**: perf(wasm): run wasmtime synchronously and disable JIT debug symbols (#6571)
+
+**File**: `.claude/rules/contracts.md` (modified, +1/-1)
+```diff
+@@ -327,7 +327,7 @@ Host functions (callable from WASM):
+   - Logic implementations: keep in native_api.rs as pub(super) helpers
+ 
+ CRITICAL — Memory pointer refresh (#3248):
+-  Every func_wrap / func_wrap_async registration in wasmtime_engine.rs
++  Every func_wrap registration in wasmtime_engine.rs
+   MUST call refresh_mem_addr_from_caller(&mut caller) BEFORE
+   delegating to native_api. WASM memory.grow can relocate linear memory,
+   invalidating the cached base pointer in MEM_ADDR. Without the refresh,
+```
+
+**File**: `Cargo.lock` (modified, +5/-85)
+```diff
+@@ -8042,18 +8042,6 @@ dependencies = [
+  "wasmparser 0.244.0",
  ]
  
 -[[package]]
--name = "fxprof-processed-profile"
--version = "0.8.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25234f20a3ec0a962a61770cfe39ecf03cb529a6e474ad8cff025ed497eda557"
--dependencies = [
-- "bitflags 2.11.1",
-- "debugid",
-- "rustc-hash",
-- "serde",
-- "serde_derive",
-- "serde_json",
--]
--
- [[package]]
- name = "gdk"
- version = "0.18.2"
-@@ -3712,26 +3680,6 @@ version = "1.0.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
- 
--[[package]]
--name = "ittapi"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6b996fe614c41395cdaedf3cf408a9534851090959d90d54a535f675550b64b1"
--dependencies = [
-- "anyhow",
-- "ittapi-sys",
-- "log",
--]
--
--[[package]]
--name = "ittapi-sys"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52f5385394064fa2c886205dba02598013ce83d3e92d33dbdc0c52fe0e7bf4fc"
--dependencies = [
-- "cc",
--]
--
- [[package]]
- name = "javascriptcore-rs"
- version = "1.1.2"
-@@ -5074,7 +5022,6 @@ version = "0.6.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "aab41826031698d6ffcd9cff78ef56ef998e39dc7e5067cdfebe373842d4723b"
- dependencies = [
-- "getrandom 0.4.2",
-  "phc",
- ]
- 
-@@ -5120,7 +5067,6 @@ checksum = "44dc769b75f93afdddd8c7fa12d685292ddeff1e66f7f0f3a234cf1818afe892"
- dependencies = [
-  "base64ct",
-  "ctutils",
-- "getrandom 0.4.2",
- ]
- 
- [[package]]
-@@ -8054,23 +8000,6 @@ dependencies = [
-  "unicode-ident",
- ]
- 
--[[package]]
--name = "wasm-compose"
+-name = "wasm-metadata"
 -version = "0.254.2"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4c0c1033c10d23d96f40e761ae66cc30c70cea3323a8edfe9159dac42108873f"
+-checksum = "5d1880dd9a848aa68f387966256c34ad49abb4607e3cfa35720d2723d0591cd3"
 -dependencies = [
 - "anyhow",
-- "heck 0.5.0",
 - "indexmap 2.14.0",
-- "log",
-- "petgraph",
-- "smallvec",
 - "wasm-encoder 0.254.2",
 - "wasmparser 0.254.2",
-- "wat",
 -]
 -
  [[package]]
- name = "wasm-encoder"
- version = "0.244.0"
-@@ -8196,11 +8125,7 @@ dependencies = [
-  "bitflags 2.11.1",
-  "bumpalo",
-  "cc",
-- "encoding_rs",
-  "futures 0.3.34",
-- "fxprof-processed-profile",
-- "gimli 0.33.0",
-- "ittapi",
-  "libc",
-  "log",
-  "mach2",
-@@ -8211,20 +8136,14 @@ dependencies = [
-  "pulley-interpreter",
-  "rayon",
-  "rustix",
-- "semver",
-  "serde",
-  "serde_derive",
-- "serde_json",
-  "smallvec",
-  "target-lexicon 0.13.5",
-- "tempfile",
-- "wasm-compose",
-- "wasm-encoder 0.254.2",
+ name = "wasm-streams"
+ version = "0.4.2"
+@@ -8143,7 +8131,6 @@ dependencies = [
   "wasmparser 0.254.2",
   "wasmtime-environ",
   "wasmtime-internal-cache",
-  "wasmtime-internal-component-macro",
-- "wasmtime-internal-component-util",
+- "wasmtime-internal-component-macro",
   "wasmtime-internal-core",
   "wasmtime-internal-cranelift",
   "wasmtime-internal-fiber",
-@@ -8366,8 +8285,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4e380afb5a32fdb509c2eecd8ab55e8203db6487770738ef96c216fef5ff76aa"
+@@ -8205,21 +8192,6 @@ dependencies = [
+  "zstd",
+ ]
+ 
+-[[package]]
+-name = "wasmtime-internal-component-macro"
+-version = "48.0.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8009a83c6e6f98392e288d5c4a45f85a71076f6ba34af70e3f23d79f2133c047"
+-dependencies = [
+- "anyhow",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.119",
+- "wasmtime-internal-component-util",
+- "wasmtime-internal-wit-bindgen",
+- "wit-parser 0.254.2",
+-]
+-
+ [[package]]
+ name = "wasmtime-internal-component-util"
+ version = "48.0.10"
+@@ -8322,20 +8294,6 @@ dependencies = [
+  "syn 2.0.119",
+ ]
+ 
+-[[package]]
+-name = "wasmtime-internal-wit-bindgen"
+-version = "48.0.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5bc8a4ec2e822054d35c7e5ec800c4a33a3d4199a682a5114ce71e6f63e0de45"
+-dependencies = [
+- "anyhow",
+- "bitflags 2.11.1",
+- "heck 0.5.0",
+- "indexmap 2.14.0",
+- "wit-component 0.254.2",
+- "wit-parser 0.254.2",
+-]
+-
+ [[package]]
+ name = "wast"
+ version = "263.0.0"
+@@ -9058,7 +9016,7 @@ checksum = "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
  dependencies = [
-  "cc",
-- "object 0.39.1",
-- "rustix",
-  "wasmtime-internal-versioned-export-macros",
+  "anyhow",
+  "heck 0.5.0",
+- "wit-parser 0.244.0",
++ "wit-parser",
  ]
  
-```
-
-**File**: `Cargo.toml` (modified, +26/-18)
-```diff
-@@ -103,13 +103,13 @@ rand_core10 = { package = "rand_core", version = "0.10" }
- 
- # Observability
- async-trait = "0.1"
--opentelemetry = "0.32"
-+opentelemetry = { version = "0.32", default-features = false, features = ["metrics"] }
- # Trait/types only (HttpClient for the per-request auth wrapper); its reqwest
- # integration targets reqwest 0.13 and the workspace is on 0.12, so no features.
- opentelemetry-http = "0.32"
- opentelemetry-jaeger = "0.22"
- opentelemetry-otlp = { version = "0.32.0", default-features = false }
--opentelemetry_sdk = { version = "0.32", features = ["rt-tokio"] }
-+opentelemetry_sdk = { version = "0.32", default-features = false, features = ["metrics", "rt-tokio"] }
- tracing = "0.1"
- # Bumping this? Re-read `rolling.rs`'s `impl io::Write for
- # RollingFileAppender` first. The log pruner's GC-exemption argument
-@@ -124,16 +124,16 @@ tracing-subscriber = "0.3"
- console-subscriber = "0.5.0"
- 
- # WASM
--# v43.0.1 has a linker error on macOS x86_64 cross-compilation due to the
--# stack-switching feature (undefined symbol wasmtime_continuation_start).
--# Disable default features and re-enable all defaults except stack-switching.
--# TODO: Re-enable default features once upstream fixes the linker regression.
-+# Minimal wasmtime feature set: excludes component-model, gc (and all GC
-+# collectors), threads, pooling-allocator, profiling,
-+# debug/coredump/addr2line/demangle, and stack-switching (which also avoids
-+# the macOS x86_64 cross-compile linker regression). Compiling these out drops
-+# unused transitive crates and runtime code; `wasmtime_engine` also disables
-+# `WasmFeatures::FUNCTION_REFERENCES` via `Config::wasm_features` (which is not
-+# `gc`-gated) to match `compile_limits::accepted_features` bit-for-bit.
- wasmtime = { version = "48", default-features = false, features = [
-     "anyhow", "async", "backtrace", "cache", "cranelift",
--    "compile-time-builtins", "component-model", "component-model-async",
--    "coredump", "debug", "debug-builtins", "demangle", "addr2line",
--    "gc", "gc-drc", "gc-null", "parallel-compilation", "pooling-allocator",
--    "profiling", "runtime", "std", "threads",
-+    "parallel-compilation", "runtime", "std",
- ] }
- # Lightweight WASM section parser used to reject debug-compiled contracts at
- # PUT time (crates/core/src/client_events.rs::contains_debug_sections) and to
-@@ -149,8 +149,8 @@ wasmtime = { version = "48", default-features = false, features = [
- # carries two different versions for the two consumers.
- wasmparser = "0.254"
- # Test-only WAT assembler, so a fixture module can state its imports in text
--# rather than as hand-encoded LEB128. Already in the lock file: wasmtime's
--# "wat" feature above pulls the same crate, so this adds no new build.
-+# rather than as hand-encoded LEB128. Kept in `[dev-dependencies]` so it stays
-+# out of shipped release binaries.
- wat = "1"
- # Bounded compile thread pool (crates/core/src/wasm_runtime/engine/wasmtime_engine.rs).
- rayon = "1"
-@@ -281,9 +281,17 @@ hkdf = "0.13"
- [profile.dev.package."*"]
- opt-level = 3
- 
--# [profile.release]
--# strip = true
--# opt-level = "z"
--# lto = true
--# codegen-units = 1
--# panic = "abort"
-+# `strip = "debuginfo"` drops DWARF sections from libstd and C dependencies
-+# (saving ~5 MiB on Linux ELF binaries) while preserving ELF `.symtab` and
-+# Mach-O `LC_SYMTAB`, so `scripts/check-x86-64-baseline.sh`, `RUST_BACKTRACE=1`
-+# on Linux/macOS, and profilers (`perf`, `jeprof`) keep function symbol names.
-+# On Windows MSVC this suppresses external `.pdb` emission (shipped release
-+# assets do not distribute `.pdb` files; pass `CARGO_PROFILE_RELEASE_STRIP=none`
-+# when local Windows release symbols are needed). Do NOT use `strip = "symbols"`
-+# / `strip = true` (breaks `check-x86-64-baseline.sh`) or `panic = "abort"`
-+# (breaks `catch_unwind` in the WASM runtime and worker panic capture).
-+# `lto = "thin"` at default `opt-level = 3` / 16 CGUs is intentionally omitted:
-+# A/B measurement showed it grew `.text` by +3.2 MiB (+5.7%) due to cross-crate
-+# inlining.
-+[profile.release]
-+strip = "debuginfo"
-```
-
-**File**: `apps/freenet-ping/Cargo.lock` (modified, +19/-211)
-```diff
-@@ -1206,15 +1206,6 @@ version = "2.10.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "d7a1e2f27636f116493b8b860f5546edb47c8d8f8ea73e1d2a20be88e28d1fea"
- 
--[[package]]
--name = "debugid"
--version = "0.8.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bef552e6f588e446098f6ba40d89ac146c8c7b64aade83c051ee00bb5d2bc18d"
--dependencies = [
-- "uuid",
--]
--
  [[package]]
- name = "delegate"
- version = "0.13.5"
-@@ -1501,15 +1492,6 @@ version = "0.6.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "edd0f118536f44f5ccd48bcb8b111bdc3de888b58c74639dfb034a357d0f206d"
- 
--[[package]]
--name = "encoding_rs"
--version = "0.8.35"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "75030f3c4f45dafd7586dd6780965a8c7e8e285a5ecb86713e63a79c5b2766f3"
--dependencies = [
-- "cfg-if",
--]
--
- [[package]]
- name = "env_filter"
- version = "1.0.1"
-@@ -1760,9 +1742,9 @@ dependencies = [
-  "keyring",
-  "libc",
-  "lru",
-+ "mimalloc",
-  "moka",
-  "muda",
-- "notify",
-  "opentelemetry",
-  "opentelemetry-http",
-  "opentelemetry-otlp",
-@@ -2059,15 +2041,6 @@ dependencies = [
-  "x25519-dalek 2.0.1",
+@@ -9072,9 +9030,9 @@ dependencies = [
+  "indexmap 2.14.0",
+  "prettyplease",
+  "syn 2.0.119",
+- "wasm-metadata 0.244.0",
++ "wasm-metadata",
+  "wit-bindgen-core",
+- "wit-component 0.244.0",
++ "wit-component",
  ]
  
--[[package]]
--name = "fsevent-sys"
--version = "4.1.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "76ee7a02da4d231650c7cea31349b889be2f45ddb3ef3032d2ec8185f6313fd2"
--dependencies = [
-- "libc",
+ [[package]]
+@@ -9106,28 +9064,9 @@ dependencies = [
+  "serde_derive",
+  "serde_json",
+  "wasm-encoder 0.244.0",
+- "wasm-metadata 0.244.0",
++ "wasm-metadata",
+  "wasmparser 0.244.0",
+- "wit-parser 0.244.0",
 -]
 -
- [[package]]
- name = "futures"
- version = "0.3.32"
-@@ -2156,20 +2129,6 @@ dependencies = [
-  "slab",
- ]
- 
 -[[package]]
--name = "fxprof-processed-profile"
--version = "0.8.1"
+-name = "wit-component"
+-version = "0.254.2"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "25234f20a3ec0a962a61770cfe39ecf03cb529a6e474ad8cff025ed497eda557"
+-checksum = "1c96b3cea6838dbea55173baa56991fcb087896c321b0a770db201e5a0bd3506"
 -dependencies = [
-- "bitflags 2.11.0",
-- "debugid",
-- "rustc-hash",
+- "anyhow",
+- "bitflags 2.11.1",
+- "indexmap 2.14.0",
+- "log",
 - "serde",
 - "serde_derive",
 - "serde_json",
--]
--
+- "wasm-encoder 0.254.2",
+- "wasm-metadata 0.254.2",
+- "wasmparser 0.254.2",
+- "wit-parser 0.254.2",
++ "wit-parser",
+ ]
+ 
  [[package]]
- name = "gdk"
- version = "0.18.2"
-@@ -2996,26 +2955,6 @@ dependencies = [
-  "serde_core",
+@@ -9148,25 +9087,6 @@ dependencies = [
+  "wasmparser 0.244.0",
  ]
  
 -[[package]]
--name = "inotify"
--version = "0.11.1"
+-name = "wit-parser"
+-version = "0.254.2"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bd5b3eaf1a28b758ac0faa5a4254e8ab2705605496f1b1f3fbbc3988ad73d199"
--dependencies = [
-- "bitflags 2.11.0",
-- "inotify-sys",
-- "libc",
--]
--
--[[package]]
--name = "inotify-sys"
--version = "0.1.5"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e05c02b5e89bff3b946cedeca278abc628fe811e604f027c45a8aa3cf793d0eb"
--dependencies = [
-- "libc",
--]
--
- [[package]]
- name = "inout"
- version = "0.1.4"
-@@ -3087,26 +3026,6 @@ version = "1.0.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
- 
--[[package]]
--name = "ittapi"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "6b996fe614c41395cdaedf3cf408a9534851090959d90d54a535f675550b64b1"
+-checksum = "22672d61bfb9df46a16b46ce38522293aee1cc4749fc84a3464ce4083b3d5fd6"
 -dependencies = [
 - "anyhow",
-- "ittapi-sys",
+- "hashbrown 0.17.1",
+- "id-arena",
+- "indexmap 2.14.0",
 - "log",
--]
--
--[[package]]
--name = "ittapi-sys"
--version = "0.4.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52f5385394064fa2c886205dba02598013ce83d3e92d33dbdc0c52fe0e7bf4fc"
--dependencies = [
-- "cc",
+- "semver",
+- "serde",
+- "serde_derive",
+- "serde_json",
+- "unicode-ident",
+- "wasmparser 0.254.2",
 -]
 -
  [[package]]
- name = "javascriptcore-rs"
- version = "1.1.2"
-@@ -3251,26 +3170,6 @@ dependencies = [
-  "zeroize",
+ name = "writeable"
+ version = "0.6.3"
+```
+
+**File**: `Cargo.toml` (modified, +9/-8)
+```diff
+@@ -124,15 +124,16 @@ tracing-subscriber = "0.3"
+ console-subscriber = "0.5.0"
+ 
+ # WASM
+-# Minimal wasmtime feature set: excludes component-model, gc (and all GC
+-# collectors), threads, pooling-allocator, profiling,
+-# debug/coredump/addr2line/demangle, and stack-switching (which also avoids
+-# the macOS x86_64 cross-compile linker regression). Compiling these out drops
+-# unused transitive crates and runtime code; `wasmtime_engine` also disables
+-# `WasmFeatures::FUNCTION_REFERENCES` via `Config::wasm_features` (which is not
+-# `gc`-gated) to match `compile_limits::accepted_features` bit-for-bit.
++# Minimal wasmtime feature set: excludes async (wasmtime-fiber and its 16 MiB
++# per-Store fiber stacks), component-model, gc (and all GC collectors), threads,
++# pooling-allocator, profiling, debug/coredump/addr2line/demangle, and
++# stack-switching (which also avoids the macOS x86_64 cross-compile linker
++# regression). Compiling these out drops unused transitive crates and runtime
++# code; `wasmtime_engine` also disables `WasmFeatures::FUNCTION_REFERENCES` via
++# `Config::wasm_features` (which is not `gc`-gated) to match
++# `compile_limits::accepted_features` bit-for-bit.
+ wasmtime = { version = "48", default-features = false, features = [
+-    "anyhow", "async", "backtrace", "cache", "cranelift",
++    "anyhow", "backtrace", "cache", "cranelift",
+     "parallel-compilation", "runtime", "std",
+ ] }
+ # Lightweight WASM section parser used to reject debug-compiled contracts at
+```
+
+**File**: `apps/freenet-ping/Cargo.lock` (modified, +5/-85)
+```diff
+@@ -6405,18 +6405,6 @@ dependencies = [
+  "wasmparser 0.244.0",
  ]
  
 -[[package]]
--name = "kqueue"
--version = "1.1.1"
+-name = "wasm-metadata"
+-version = "0.254.2"
 -source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "eac30106d7dce88daf4a3fcb4879ea939476d5074a9b7ddd0fb97fa4bed5596a"
+-checksum = "5d1880dd9a848aa68f387966256c34ad49abb4607e3cfa35720d2723d0591cd3"
 -dependencies = [
-- "kqueue-sys",
-- "libc",
--]
--
--[[package]]
--name = "kqueue-sys"
--version = "1.0.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ed9625ffda8729b85e45cf04090035ac368927b8cebc34898e7c120f52e4838b"
--dependencies = [
-- "bitflags 1.3.2",
-- "libc",
+- "anyhow",
+- "indexmap 2.14.0",
+- "wasm-encoder 0.254.2",
+- "wasmparser 0.254.2",
 -]
 -
  [[package]]
- name = "lazy_static"
- version = "1.5.0"
-@@ -3329,6 +3228,15 @@ version = "0.2.16"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
- 
-+[[package]]
-+name = "libmimalloc-sys"
-+version = "0.1.49"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "6a45a52f43e1c16f667ccfe4dd8c85b7f7c204fd5e3bf46c5b0db9a5c3c0b8e9"
-+dependencies = [
-+ "cc",
-+]
-+
- [[package]]
- name = "libredox"
- version = "0.1.16"
-@@ -3495,6 +3403,15 @@ dependencies = [
-  "autocfg",
+ name = "wasm-streams"
+ version = "0.4.2"
+@@ -6495,7 +6483,6 @@ dependencies = [
+  "wasmparser 0.254.2",
+  "wasmtime-environ",
+  "wasmtime-internal-cache",
+- "wasmtime-internal-component-macro",
+  "wasmtime-internal-core",
+  "wasmtime-internal-cranelift",
+  "wasmtime-internal-fiber",
+@@ -6557,21 +6544,6 @@ dependencies = [
+  "zstd",
  ]
  
-+[[package]]
-+name = "mimalloc"
-+version = "0.1.52"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "2d4139bb28d14ad1facf21d5eb8825051b326e172d216b39f6d31df53cc97862"
-+dependencies = [
-+ "libmimalloc-sys",
-+]
-+
+-[[package]]
+-name = "wasmtime-internal-component-macro"
+-version = "48.0.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8009a83c6e6f98392e288d5c4a45f85a71076f6ba34af70e3f23d79f2133c047"
+-dependencies = [
+- "anyhow",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+- "wasmtime-internal-component-util",
+- "wasmtime-internal-wit-bindgen",
+- "wit-parser 0.254.2",
+-]
+-
  [[package]]
- name = "mime"
- version = "0.3.17"
-@@ -3528,7 +3445,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "50b7e5b27aa02a74bac8c3f23f448f8d87ff11f92d3aac1a6ed369ee08cc56c1"
+ name = "wasmtime-internal-component-util"
+ version = "48.0.10"
+@@ -6674,20 +6646,6 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
+-[[package]]
+-name = "wasmtime-internal-wit-bindgen"
+-version = "48.0.10"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5bc8a4ec2e822054d35c7e5ec800c4a33a3d4199a682a5114ce71e6f63e0de45"
+-dependencies = [
+- "anyhow",
+- "bitflags 2.11.0",
+- "heck 0.5.0",
+- "indexmap 2.14.0",
+- "wit-component 0.254.2",
+- "wit-parser 0.254.2",
+-]
+-
+ [[package]]
+ name = "web-sys"
+ version = "0.3.95"
+@@ -7372,7 +7330,7 @@ checksum = "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
  dependencies = [
-  "libc",
-- "log",
-  "wasi",
-  "windows-sys 0.61.2",
+  "anyhow",
+  "heck 0.5.0",
+- "wit-parser 0.244.0",
++ "wit-parser",
  ]
-@@ -3631,33 +3547,6 @@ version = "0.5.5"
- source = "registry+https://github.co
+ 
+ [[package]]
+@@ -7386,9 +7344,9 @@ dependencies = [
+  "indexmap 2.14.0",
+  "prettyplease",
+  "syn 2.0.117",
+- "wasm-metadata 0.244.0",
++ "wasm-metadata",
+  "wit-bindgen-core",
+- "wit-component 0.244.0",
++ "wit-component",
+ ]
+ 
+ [[package]]
+@@ -7420,28 +7378,9 @@ dependencies = [
+  "serde_derive",
+  "serde_json",
+  "wasm-encoder 0.244.0",
+- "wasm-metadata 0.244.0",
++ "wasm-metadata",
+  "wasmparser 0.244.0",
+- "wit-parser 0.244.0",
+-]
+-
+-[[package]]
+-name = "wit-component"
+-version = "0.254.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1c96b3cea6838dbea55173baa56991fcb087896c321b0a770db201e5a0bd3506"
+-dependencies = [
+- "anyhow",
+- "bitflags 2.11.0",
+- "indexmap 2.14.0",
+- "log",
+- "serde",
+- "serde_derive",
+- "serde_json",
+- "wasm-encoder 0.254.2",
+- "wasm-metadata 0.254.2",
+- "wasmparser 0.254.2",
+- "wit-parser 0.254.2",
++ "wit-parser",
+ ]
+ 
+ [[package]]
+@@ -7462,25 +7401,6 @@ dependencies = [
+  "wasmparser 0.244.0",
+ ]
+ 
+-[[package]]
+-name = "wit-parser"
+-version = "0.254.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "22672d61bfb9df46a16b46ce38522293aee1cc4749fc84a3464ce4083b3d5fd6"
+-dependencies = [
+- "anyhow",
+- "hashbrown 0.17.0",
+- "id-arena",
+- "indexmap 2.14.0",
+- "log",
+- "semver",
+- "serde",
+- "serde_derive",
+- "serde_json",
+- "unicode-ident",
+- "wasmparser 0.254.2",
+-]
+-
+ [[package]]
+ name = "writeable"
+ version = "0.6.3"
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +9/-7)
+**File**: `crates/core/src/wasm_runtime/engine.rs` (modified, +5/-3)
 ```diff
-@@ -48,7 +48,7 @@ aes-gcm = { workspace = true }
- # (P3 of #4381). `zeroize` wipes the derived output buffer; we use the low-level
- # `Argon2::hash_password_into` API (not the PHC-string `password_hash` path) so
- # the feature set is minimal.
--argon2 = { version = "0.6", features = ["zeroize"] }
-+argon2 = { version = "0.6", default-features = false, features = ["alloc", "zeroize"] }
- axum = { default-features = false, features = ["http1", "matched-path", "query", "tower-log", "ws", "json"], workspace = true }
- bincode = { workspace = true }
- blake3 = { workspace = true }
-@@ -102,7 +102,7 @@ moka = { workspace = true }
- tar = { workspace = true }
- tempfile = { workspace = true }
- thiserror = { workspace = true }
--tokio = { workspace = true, features = ["fs", "macros", "rt-multi-thread", "signal", "sync", "process", "tracing", "time", "test-util"] }
-+tokio = { workspace = true, features = ["fs", "macros", "rt-multi-thread", "signal", "sync", "process", "time"] }
- tokio-tungstenite = { workspace = true }
- tokio-util = { workspace = true, features = ["rt"] }
- tower-http = { workspace = true }
-@@ -234,7 +234,7 @@ freenet-stdlib = { features = ["net"], workspace = true }
- console-subscriber = { workspace = true, optional = true }
- tokio-stream = { workspace = true, features = ["sync"] }
- freenet-test-network = { workspace = true, optional = true }
--turmoil = { workspace = true }  # Deterministic simulation scheduling (always enabled for SimNetwork)
-+turmoil = { workspace = true, optional = true }  # Deterministic simulation scheduling (tests/testing/simulation_tests only)
- lru = { workspace = true }
+@@ -15,8 +15,9 @@
+ //!
+ //! The engine provides two calling conventions, both synchronous at the trait level:
+ //!
+-//! - **Synchronous** (`call_3i64`): Used for delegate `process()` calls.
+-//!   Wasmtime internally uses `call_async()` via a `block_on_async` helper.
++//! - **Delegate execution** (`call_3i64`): Used for delegate `process()` calls.
++//!   Offloads synchronous Wasmtime `TypedFunc::call` onto a blocking thread with
++//!   the epoch deadline, wall-clock backstop, and panic capture.
+ //!
+ //! - **Blocking with timeout** (`call_2i64_blocking`, `call_3i64_blocking`): Offloads
+ //!   WASM to a blocking thread with timeout. Used for contract operations that may
+@@ -219,7 +220,8 @@ pub(crate) trait WasmEngine: Send {
+     // Used for delegate process() calls where thread-local state is needed.
  
- [target.'cfg(unix)'.dependencies]
-@@ -307,7 +307,9 @@ statrs = { workspace = true }
- tempfile = { workspace = true }
- test-log = { workspace = true }
- testresult = { workspace = true }
-+tokio = { workspace = true, features = ["test-util"] }
- tokio-tungstenite = { workspace = true }
-+turmoil = { workspace = true }
- # console-subscriber = { version = "0.4" }
- which = { workspace = true }
- wat = { workspace = true }
-@@ -363,15 +365,15 @@ winres = "0.1"
- default = ["redb", "trace", "websocket", "wasmtime-backend"]
- sqlite = ["sqlx"]
- trace = ["tracing-subscriber", "tracing-appender"]
--trace-ot = ["opentelemetry-jaeger", "trace", "tracing-opentelemetry"]
-+trace-ot = ["opentelemetry-jaeger", "opentelemetry/trace", "opentelemetry_sdk/trace", "trace", "tracing-opentelemetry"]
- websocket = ["axum/ws"]
--testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection"]
--console-subscriber = ["dep:console-subscriber"]
-+testing = ["freenet-stdlib/testing", "parking_lot/deadlock_detection", "dep:turmoil", "tokio/test-util"]
-+console-subscriber = ["dep:console-subscriber", "tokio/tracing"]
- test-network = ["dep:freenet-test-network"]
- bench = []  # Exposes internal test infrastructure for benchmarking
- bench_full = []  # Enables full benchmark suite (slow, ~78 min)
- # Feature to enable simulation integration tests (run separately with --test-threads=1)
--simulation_tests = []
-+simulation_tests = ["dep:turmoil", "tokio/test-util"]
- # Feature to enable nightly-only tests (long-running, resource-intensive)
- nightly_tests = []
- # jemalloc heap profiling (unix only). Adds profiling support on top of the always-enabled jemalloc allocator.
+     /// Call a WASM function `name() -> ()` synchronously (no args, no return).
+-    #[allow(dead_code)] // Used in tests via concrete Engine type
++    /// Test-only: production guest entries must go through `execute_wasm_blocking`.
++    #[cfg(test)]
+     fn call_void(&mut self, handle: &InstanceHandle, name: &str) -> Result<(), WasmError>;
+ 
+     /// Call a WASM function `name(a, b, c) -> i64` synchronously.
 ```
 
-**File**: `crates/core/src/bin/commands/rollback.rs` (modified, +5/-5)
+**File**: `crates/core/src/wasm_runtime/engine/wasmtime_engine.rs` (modified, +361/-185)
 ```diff
-@@ -826,8 +826,8 @@ pub fn commit_probation(current_version: &str) {
- /// error (EPIPE once the supervisor's reader is gone; a Windows child that
- /// inherited invalid standard handles), and [`commit_probation`] runs on a
- /// tokio worker. An observability line must never be able to take the process
--/// down: `panic = "abort"` sits commented out in `crates/core/Cargo.toml`, and
--/// under it an EPIPE at t=60s would abort the node, which exits non-zero, which
-+/// down: if someone ever enabled `panic = "abort"` in `[profile.release]`,
-+/// an EPIPE at t=60s would abort the node, which exits non-zero, which
- /// the post-stop handler scores as a probation CRASH. Three of those roll the
- /// node back, so the announcement of a successful commit would itself have
- /// caused the rollback it reports disarming.
-@@ -2215,9 +2215,9 @@ pub(crate) mod tests {
-     /// `commit_probation` runs on a tokio worker from `bin/freenet.rs`'s commit
-     /// timer, and the panicking form this replaced (`eprintln!`) would unwind it
-     /// on EPIPE — which happens once a supervisor's reader is gone, and on a
--    /// Windows child that inherited invalid standard handles. With
--    /// `panic = "abort"` (commented out one line away in `crates/core/
--    /// Cargo.toml`) that unwind becomes a process abort at t=60s: a non-zero
-+    /// Windows child that inherited invalid standard handles. If someone ever
-+    /// enabled `panic = "abort"` in `[profile.release]`, that unwind would
-+    /// become a process abort at t=60s: a non-zero
-     /// exit, scored by `handle_post_stop_at` as a probation crash, three of
-     /// which roll the node back. The line announcing a successful commit would
-     /// have caused the rollback it reports disarming.
-```
-
-**File**: `crates/core/src/lib.rs` (modified, +10/-7)
-```diff
-@@ -318,16 +318,19 @@ pub mod dev_tool {
-     pub use flatbuffers;
-     pub use message::Transaction;
-     pub use node::testing_impl::SimNat;
-+    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
-+    pub use node::testing_impl::{
-+        ControlledSimulationResult, TurmoilConfig, TurmoilResult, run_turmoil_simulation,
-+    };
-     pub use node::{
-         InitPeerNode, NetworkStats, NodeConfig, PeerId,
-         testing_impl::{
--            ChurnConfig, ContractDistribution, ControlledEventChain, ControlledSimulationResult,
--            ConvergedContract, ConvergenceResult, DivergedContract, EventChain, EventSummary,
--            FinalStateHandle, NetworkPeer, NodeLabel, OperationStats, OperationSummary,
--            PeerMessage, PeerStatus, PutOperationStats, RunningNode, ScheduledOperation,
--            SimNetwork, SimOperation, TurmoilConfig, TurmoilResult, UpdateOperationStats,
--            check_convergence_from_logs, check_convergence_from_logs_and_state,
--            run_turmoil_simulation,
-+            ChurnConfig, ContractDistribution, ControlledEventChain, ConvergedContract,
-+            ConvergenceResult, DivergedContract, EventChain, EventSummary, FinalStateHandle,
-+            NetworkPeer, NodeLabel, OperationStats, OperationSummary, PeerMessage, PeerStatus,
-+            PutOperationStats, RunningNode, ScheduledOperation, SimNetwork, SimOperation,
-+            UpdateOperationStats, check_convergence_from_logs,
-+            check_convergence_from_logs_and_state,
-         },
-     };
-     pub use ring::Location;
-```
-
-**File**: `crates/core/src/node/testing_impl.rs` (modified, +13/-6)
-```diff
-@@ -94,9 +94,11 @@ use crate::{
+@@ -117,37 +117,18 @@
+ //! - `test_module_drop_frees_memory` – Verifies memory is freed
+ //! - `test_memory_leak_comparison` – Manual observation test
+ //!
+-//! # Async Support
++//! # Synchronous Execution
+ //!
+-//! **CRITICAL: With `async_support(true)`, ALL function calls must use `call_async()`**
+-//!
+-//! We enable async support because the `create_delegate` host function is
+-//! registered with `func_wrap_async`:
+-//!
+-//! ```rust,ignore
+-//! wasmtime_config.async_support(true);
+-//! ```
+-//!
+-//! This changes wasmtime's Store type internally. Even for synchronous operations,
+-//! we must use the async calling convention:
+-//!
+-//! ```rust,ignore
+-//! // Correct (with async_support enabled):
+-//! block_on_async(func.call_async(&mut store, args))
+-//!
+-//! // Incorrect (will panic at runtime):
+-//! func.call(&mut store, args)
+-//! ```
+-//!
+-//! We wrap with `block_on_async()` to maintain a synchronous interface for callers.
+-//!
+-//! That `block_on_async` call runs inside a job passed to
++//! Wasmtime's `async` feature (`wasmtime-fiber`) is compiled out so Stores do
++//! not allocate 16 MiB fiber stacks or perform per-call fiber switches. All host
++//! functions are synchronous (`Linker::func_wrap`), and guest entries use
++//! synchronous `Linker::instantiate` and `TypedFunc::call` inside jobs passed to
+ //! `execute_wasm_blocking` / `execute_wasm_blocking_within`, not on the
+ //! caller's thread: every production guest entry (the typed calls through
+ //! `call_typed_blocking`, the allocator export, and instance setup in
+-//! `create_instance`) runs off the calling thread under the wall-clock
+-//! backstop, with a host-side panic returned as an error. `call_void`, used
+-//! only by tests, is the exception.
++//! `create_instance`) runs off the calling thread under the epoch deadline and
++//! wall-clock backstop, with a host-side panic returned as an error. `call_void`,
++//! used only by tests, is the exception.
  
- mod in_memory;
- mod network;
-+#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
- pub mod turmoil_runner;
- 
- pub use self::network::{NetworkPeer, PeerMessage, PeerStatus};
-+#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
- pub use self::turmoil_runner::{TurmoilConfig, TurmoilResult, run_turmoil_simulation};
- 
- pub(crate) type EventId = u32;
-@@ -474,6 +476,7 @@ impl ScheduledOperation {
- /// fault injector's time-based rules. Without this the clock stayed at zero for
- /// the whole run, so none of those timers ever fired and a rule starting after
- /// zero never applied.
-+#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
- pub(crate) fn run_turmoil_on_virtual_time(
-     sim: &mut turmoil::Sim<'_>,
-     time: &VirtualTime,
-@@ -584,6 +587,7 @@ fn fault_injection_delivery_decision(
- /// This struct captures the simulation result along with topology snapshots
- /// taken at the end of the simulation (before cleanup). This allows tests
- /// to validate subscription topology after the simulation completes.
-+#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
- pub struct ControlledSimulationResult {
-     /// The Turmoil simulation result
-     pub turmoil_result: turmoil::Result,
-@@ -644,6 +648,7 @@ pub struct ControlledSimulationResult {
- }
- 
- /// How a controlled simulation's join-convergence barrier ended.
-+#[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
- #[derive(Debug, Clone, Copy)]
- pub struct JoinConvergence {
-     /// Whether the target fraction of peers had joined before the cap.
-@@ -1639,7 +1644,7 @@ pub struct SimNetwork {
-     running_nodes: HashMap<NodeLabel, RunningNode>,
-     /// Map from label to socket address for quick lookup
-     node_addresses: HashMap<NodeLabel, SocketAddr>,
--    /// Each node's state store, registered by [`Self::run_simulation`] so a
-+    /// Each node's state store, registered by `Self::run_simulation` so a
-     /// convergence check can read what every node ACTUALLY holds at the end
-     /// of the run. See [`FinalStateHandle`].
-     final_states: FinalStateHandle,
-@@ -1674,7 +1679,7 @@ pub struct SimNetwork {
-     /// Optional churn (crash/restart) configuration for the chaos driver.
-     churn_config: Option<ChurnConfig>,
-     /// Optional pre-operation join-convergence barrier for
--    /// [`run_controlled_simulation`](Self::run_controlled_simulation). When
-+    /// `Self::run_controlled_simulation`. When
-     /// `Some((min_fraction, max_wait))`, the controlled-event client waits —
-     /// before firing any scheduled operation — until at least `min_fraction`
-     /// of the network's peers have completed their network join, or `max_wait`
-@@ -3181,7 +3186,7 @@ impl SimNetwork {
-     /// other sim is left untouched and cannot be perturbed by migration load.
-     /// Like `with_governance_config`, this patches the already-built node/gateway
-     /// configs (config_* ran during construction with the disabled default).
--    /// Make [`run_controlled_simulation`](Self::run_controlled_simulation) wait
-+    /// Make `Self::run_controlled_simulation` wait
-     /// for the ring to form before firing any scheduled operation: the
-     /// controlled-event client blocks until at least `min_fraction` of this
-     /// network's peers (gateways + nodes) have joined — registered a topology
-@@ -5177,8 +5182,8 @@ impl SimNetwork {
-     }
- 
-     /// Handle to every node's state store, populated by
--    /// [`Self::run_simulation`], [`Self::run_controlled_simulation`] and
--    /// [`Self::run_simulation_direct`]. Take it before the run (the run
-+    /// `Self::run_simulation`, `Self::run_controlled_simulation`, and
-+    /// `Self::run_simulation_direct`. Take it before the run (the run
-     /// consumes the network) and pass it to
-     /// [`check_convergence_from_logs_and_state`].
-     pub fn final_state_handle(&self) -> FinalStateHandle {
-@@ -5872,6 +5877,7 @@ impl SimNetwork {
-     /// - Reproducing bugs
-     /// - Property-based testing
-     /// - CI reliability
-+    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
-     pub fn run_simulation<R, F, Fut>(
-         mut self,
-         seed: u64,
-@@ -8247,7 +8253,7 @@ pub async fn check_convergence_from_logs(
+ use std::collections::HashMap;
+ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+@@ -676,8 +657,26 @@ fn compiled_module_size(module: &Module) -> usize {
      }
  }
  
--/// Every node's state store from a [`SimNetwork::run_simulation`] run, keyed
-+/// Every node's state store from a `SimNetwork::run_simulation` run, keyed
- /// by the node's address (the same address its event-log entries carry).
+-/// WASM stack size in bytes (8 MiB).
+-const WASM_STACK_SIZE: usize = 8 * 1024 * 1024;
++/// WASM native call stack limit in bytes (512 KiB, matching wasmtime's default).
++///
++/// With synchronous execution (`async` / `wasmtime-fiber` compiled out), guest
++/// code runs directly on the Tokio `spawn_blocking` OS thread stack (typically
++/// 2 MiB on Linux/macOS/Windows). Keeping `max_wasm_stack` at 512 KiB leaves
++/// at least 1.5 MiB headroom for host functions and Rust frames so infinitely
++/// recursive untrusted WASM hits Wasmtime's software stack check and produces a
++/// catchable `Trap::StackOverflow` instead of overflowing the OS guard page and
++/// aborting the node. WASM linear memory (heap/LLVM shadow stack) is bounded
++/// separately by `DEFAULT_MAX_MEMORY_PAGES` (256 MiB).
++const WASM_STACK_SIZE: usize = 512 * 1024;
++
++/// Minimum OS stack size (2 MiB) for dedicated synchronous WASM execution
++/// threads, leaving at least 1.5 MiB headroom above `WASM_STACK_SIZE` for host
++/// functions and Rust frames.
++const WASM_EXEC_THREAD_STACK_SIZE: usize = 2 * 1024 * 1024;
++const _: () = assert!(
++    WASM_STACK_SIZE * 4 <= WASM_EXEC_THREAD_STACK_SIZE,
++    "WASM_STACK_SIZE must leave at least 3x OS stack headroom on WASM execution threads"
++);
+ 
+ /// Refresh the Store after this many cumulative instance creations.
  ///
- /// Exists because the log alone cannot say what a node holds at the end. A
-@@ -8278,6 +8284,7 @@ impl FinalStateHandle {
-     /// Register a node's store under the address its event-log entries carry.
-     /// Callers index `node_addresses` directly, so a node with no address
-     /// panics instead of being silently left out of the state-based check.
-+    #[cfg(any(test, feature = "testing", feature = "simulation_tests"))]
-     fn register(&self
+@@ -2191,6 +2190,7 @@ impl WasmEngine for WasmtimeEngine {
+         )
+     }
+ 
++    #[cfg(test)]
+     fn call_void(&mut self, handle: &InstanceHandle, name: &str) -> Result<(), WasmError> {
+         let enabled_metering = self.enabled_metering;
+         let epoch_ticks = self.epoch_deadline_ticks;
+@@ -2206,8 +2206,7 @@ impl WasmEngine for WasmtimeEngine {
+             .get_typed_func::<(), ()>(&mut *store, name)
+             .map_err(|e| WasmError::Export(e.to_string()))?;
+         let _epoch_guard = arm_epoch_deadline(store, epoch_ticks, Some(handle.id));
+-        // Use call_async because async_support(true) is enabled in the engine Config
+-        block_on_async(func.call_async(&mut *store, ()))
++        func.call(&mut *store, ())
+             .map_err(|e| classify_runtime_error(enabled_metering, store, e))
+     }
+ 
+@@ -2356,9 +2355,9 @@ impl WasmtimeEngine {
+     /// (#4864) it does not fire at all.
+     ///
+     /// **Every entry point routes through here rather than hand-rolling a copy.**
+-    /// Delegate execution reaching `block_on_async` directly on the calling
+-    /// thread, with none of the three safeguards, is precisely the drift a fifth
+-    /// near-copy would reproduce (#5480), so
++    /// Before #5480, delegate execution ran inline directly on the calling
++    /// thread, with none of the three safeguards, which is precisely the drift
++    /// a fifth near-copy would reproduce, so
+     /// `blocking_paths_arm_epoch_inside_the_closure` pins that every entry point
+     /// delegates here
 ```
 
-**File**: `crates/core/src/node/testing_impl/turmoil_runner.rs` (modified, +2/-2)
+**File**: `docs/architecture/contracts/README.md` (modified, +4/-21)
 ```diff
-@@ -12,8 +12,8 @@
- //!
- //! # Usage
- //!
--//! Turmoil is always enabled for SimNetwork. Use `SimNetwork::run_simulation()`
--//! to execute a deterministic simulation:
-+//! Turmoil is enabled under `test`, `testing`, and `simulation_tests`. Use
-+//! `SimNetwork::run_simulation()` to execute a deterministic simulation:
- //!
- //! ```ignore
- //! use freenet::dev_tool::SimNetwork;
+@@ -334,30 +334,13 @@ state directly were removed in #5637: they bypassed the executor's state-store
+ chokepoints, so their side effects had to be copied by hand, and two copies
+ were missed in production (#4683, #5479).
+ 
+-## Async Execution
++## Synchronous Execution
+ 
+-### Wasmtime Async Support
++### Wasmtime Synchronous Configuration
+ 
+-**Configuration:**
+-```rust
+-wasmtime_config.async_support(true);  // Required by `func_wrap_async` host functions
+-```
+-
+-**Implication:**
+-With `async_support(true)`, **all** function calls must use `call_async()`:
+-
+-```rust
+-// Correct (with async_support enabled):
+-block_on_async(func.call_async(&mut store, args))
+-
+-// Incorrect (will panic):
+-func.call(&mut store, args)
+-```
++Wasmtime's `async` feature (`wasmtime-fiber`) is compiled out so Stores do not allocate 16 MiB fiber stacks or perform per-call fiber switches. All host functions use synchronous `Linker::func_wrap`, and guest entries use synchronous `Linker::instantiate` and `TypedFunc::call` directly inside `execute_wasm_blocking` / `execute_wasm_blocking_within`.
+ 
+-**Why:**
+-- Wasmtime's async support changes the Store type internally
+-- Even for synchronous operations, must use async calling convention
+-- We wrap with `block_on_async()` to maintain synchronous interface
++`WASM_STACK_SIZE` is set to `512 KiB` (Wasmtime's default), preserving at least `1.5 MiB` of native OS stack headroom on `2 MiB` `spawn_blocking` / `wasm-exec` threads so recursive untrusted WASM hits Wasmtime's software stack check (`Trap::StackOverflow`) instead of the OS guard page.
+ 
+ ### Blocking Execution
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6581** (2026-12-04): perf(node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span (@sanity)
+- **PR #6571** (2026-12-04): perf(wasm): run wasmtime synchronously and disable JIT debug symbols (@sanity)
+- **PR #6570** (2026-12-04): fix: keep the shell's address bar in step with Back and Forward (@sanity)
 - **PR #6569** (2026-12-03): feat(server): raise web-container metadata limit to 64 KB for post-quantum signatures (@sanity)
 - **PR #6560** (2026-12-03): perf(build): prune unused features and strip release debuginfo (@sanity)
 - **PR #6559** (closed): build(deps): bump the nix group with 3 updates (@dependabot[bot])
-- **PR #6558** (2026-12-03): feat: hand hosted identities to the proxy's new origins (@sanity)
-- **PR #6557** (2026-12-03): fix(server): admit web archives up to 16384 entries; fdev refuses over-limit sites (@sanity)
-- **PR #6556** (2026-12-03): chore: batch December Dependabot updates, drop unused notify dependency (@sanity)
 
 ---
 
@@ -2725,46 +3373,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connect): pair CONNECT ends in one address scope at a public relay
+## X. node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and dro
 
 **RULE**:
-When implementing operations in `.claude/rules/ring.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4016678`: connect): pair CONNECT ends in one address scope at a public relay. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ed58f07`: node): coalesce 1 Hz telemetry loops, batch neighbor hosting broadcasts, and drop duplicate listener span. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/ring.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  - address scope (#6378, ScopeFilter), at a relay with a PUBLIC own address
-    (is_non_global_observed_ip classifies): a public joiner is routed only
-    to neighbours seen on public addresses; a joiner seen on a private
-    address is NEVER forwarded (under hairpin NAT its address is the
-    router's, with a port only this relay's flow maps); a private joiner
-    address that an upstream seen on a PUBLIC address filled in is refused
-    before routing. A rejected PRIVATE joiner carries
-    RejectReason::JoinerOutOfScope; a public joiner keeps the topology reason.
-    Exception to "terminus near the target": a PRIVATE joiner makes THIS
-    relay its terminus (accept if should_accept allows, else reject with
-    JoinerOutOfScope); a PUBLIC joiner whose only closer neighbours are
-    private makes it the terminus too: accept if should_accept allows, else
-    route uphill over in-scope neighbours (topology reasons on reject).
-    A relay without a public own address (LAN, loopback, every simulation)
-    applies no scope rule.
-See: RelayState::handle_request in operations/connect.rs
+`node/p2p_impl.rs` runs a single coalesced 1 Hz task
+(`telemetry_and_bandwidth_sampler`, registered with `BackgroundTaskMonitor`)
+that always drives `transport/bandwidth_history.rs` (reading
+`TRANSPORT_METRICS.cumulative_bytes_sent/received` into a fixed-size,
+one-minute rate buffer for the local dashboard's Data Transfer chart) and
+feeds per-node persisted daily/monthly totals (`transport/transfer_totals.rs`,
+`SharedTransferTotals`) via a `Weak` handle so node teardown drops the store
+cleanly. When telemetry is enabled outside test environments, the same 1 Hz
+loop also ticks the three shadow telemetry aggregators (`RttAggregator`,
+`DemandAggregator`, `OutboundClassAggregator`). `SharedTransferTotals` skips
+`Local::now()` wall-clock lookups while counters are idle (except once per
+`PRUNE_INTERVAL`) and flushes atomically to `transfer_totals.json` in the
+node's data directory via `spawn_blocking` serialized by `io_lock` and tracked
+under `FlushSlot` so shutdown drains any in-flight flush without blocking
+Tokio workers. Neither the bandwidth history nor `SharedTransferTotals` emits
+telemetry or is read on the data path. The history (`BANDWIDTH_HISTORY`) is
+process-global like the cou
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-See: RelayState::step in operations/connect.rs
+`transport/bandwidth_history.rs` runs one more always-on 1 Hz task
+(`bandwidth_history_sampler`), separate from the shadow telemetry
+above: it reads `TRANSPORT_METRICS.cumulative_bytes_sent/received` into
+a fixed-size, one-minute rate buffer that only the local dashboard's
+Data Transfer chart reads, and feeds per-node persisted daily/monthly
+totals (`transport/transfer_totals.rs`, `SharedTransferTotals`) via a
+`Weak` handle so node teardown drops the store cleanly. `SharedTransferTotals`
+flushes atomically to `transfer_totals.json` in the node's data directory via
+`spawn_blocking` serialized by `io_lock` and tracked under `FlushSlot` so
+shutdown drains any in-flight flush without blocking Tokio workers. Neither
+the sampler nor `SharedTransferTotals` emits telemetry or is read on the data
+path. The sampler is registered with `BackgroundTaskMonitor`, and the history
+(`BANDWIDTH_HISTORY`) is process-global like the counters, so several nodes in
+one test process share it: `MIN_SAMPLE_SPACING` and reading the counters under
+the history lock keep two samplers from double-counting or wiping the series.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4016678` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ed58f07` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

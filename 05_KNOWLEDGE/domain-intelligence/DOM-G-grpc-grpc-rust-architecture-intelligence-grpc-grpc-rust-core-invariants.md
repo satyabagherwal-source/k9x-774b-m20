@@ -4,24 +4,24 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "91ab3464",
+  "source_version": "a27f5fc3",
   "license": "MIT",
-  "timestamp": "2026-12-03T00:54:32.456Z",
+  "timestamp": "2026-12-04T04:04:49.972Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `91ab3464`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T00:54:32.456Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `a27f5fc3`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T04:04:49.972Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from grpc/grpc-rust:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:54:30.475Z  
+> **Harvest Timestamp**: 2026-12-04T04:04:48.182Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12637 stars
+- **Stars / Engagement**: 12649 stars
 
 ---
 
@@ -2027,11 +2027,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3092** (2026-12-02): **feat(tonic-xds): support A48 least-request load balancing**
-  *Symptoms*: Contributes to: #2936  ## Motivation  CDS `LEAST_REQUEST` is accepted today but served by power-of-two-choices, and `choice_count` is ignored (gRFC A48).  ## Solution  Select a least-request picker for clusters whose CDS `lb_policy` is `LEAST_REQUEST`.  * `least_request_lb_config` is validated: `choice_count` defaults to 2, a value below 2 is NACKed and a value above 10 is clamped to 10. `active_request_bias` and `slow_start_config` are ignored, as A48 specifies. * `LeastRequestPicker` samples `choice_count` endpoints with replacement and keeps the one with the fewest in-flight requests; ties keep the earlier sample. * The connector publishes the cluster's `LbPolicy` over a `watch` channel once a CDS update is accepted (a rejected update keeps the previous policy). `LbPolicyPicker` reads it on every pick, so an update applies in place without rebuilding the channel. * Only `LbBackend::XdsLb` honours it. The default `TowerP2c` backend is not pluggable and keeps using P2C for every policy; the docs say so.  ## Known limitations  Both predate this PR and apply equally to the existing P2C path, so they are left as is.  * The in-flight count drops when the response future resolves, i.e. at response headers, not when a streaming response ends. A long-lived stream therefore stops counting as load once its headers have arrived. * Endpoints are balanced as one flat set. EDS locality and priority are parsed but not yet consumed (see the `priority LB` TODO in `xds/resource/mod.rs`), so 
+- **Issue #3103** (2026-12-03): **chore(deps): Switch to tls_aws_lc**
+  *Symptoms*: ## Motivation  Rustls pushed `v0.23.48` which broke our CICD due to deprecating `ring`. (It does not support post-quantum algorithms and is generally unmaintained.) @dfawley and @ejona86 can't get any work done unless I, specifically, fix this.  ## Solution  Swap out for `tls_aws_lc`, which is the only feasible library. For the most part this is only used in examples and tests. In a few places we set `allow(deprecated)`.   ## Notes  * In `tonix-xds` there are flags swapping between `tls_aws_lc` and `tls-ring`, so these are using the `allow(deprecated)`. Removing support for `ring` is left for a separate PR.
 
-- **Issue #3091** (2026-12-02): **grpc/load_balancing: fix connection timer cancellation.**
-  *Symptoms*: ## Motivation  Split from #3052.  The Connection Attempt Delay (CAD) timer in pick_first isn't up to spec.  ## Solution  Changes ensure that: * The CAD timer is cancelled when the current attempt fails, even if no subchannel is left to try. * No timer is started for the last subchannel.
+- **Issue #3101** (2026-12-03): **grpc: Have credential specify :scheme**
+  *Symptoms*: dd99133c1 fixed requests to no longer use the hard-coded "http" scheme. However, it encodes that as policy in the grpc crate. This commit instead has the credential specify the scheme directly, so the grpc crate doesn't have to guess.  -----  Anything setting the security level seems it should also be considering the scheme, so I forced callers to set both simultaneously. If that seems like a bad idea I can easily have two separate methods.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2048,190 +2048,135 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d242ad0` (2026-12-02)
-**Commit Message**: grpc/load_balancing: fix connection timer cancellation. (#3091)
+### Incident Patch 1: `dd99133c` (2026-12-03)
+**Commit Message**: grpc/client: Fix TLS/https prefix handling. (#3095)
 
 ## Motivation
 
-Split from #3052.
-
-The Connection Attempt Delay (CAD) timer in pick_first isn't up to spec.
+Interop tests break because the tonic transport hardcoded an `http://`
+origin, so every request carried `:scheme: http`, including requests on
+TLS connections. Servers that check `:scheme` reject these requests:
+ASP.NET Core's Kestrel resets the stream with `PROTOCOL_ERROR`, and
+Google's front end answers with a `302`. This breaks the Rust client in
+the `grpc_interop_tocloud` (aspnetcore server) and `grpc_interop_toprod`
+interop jobs.
 
 ## Solution
 
-Changes ensure that:
-* The CAD timer is cancelled when the current attempt fails, even if no
-subchannel is left to try.
-* No timer is started for the last subchannel.
+The transport now uses https when the handshake's security protocol is
+"tls", and http otherwise, matching grpc-go.
 
-**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +80/-10)
+**File**: `grpc/src/client/transport/tonic/mod.rs` (modified, +7/-1)
 ```diff
-@@ -345,9 +345,10 @@ impl PickFirstPolicy {
-         if let Some(attempting) = self.subchannels.get(self.frontier_index)
-             && attempting.address() == subchannel.address()
-             && state.connectivity_state == ConnectivityState::TransientFailure
--            && let Some(next_sc) = self.advance_frontier(false)
-         {
--            self.trigger_subchannel_connection(next_sc, channel_controller);
-+            // The current attempt failed: move on, cancelling its timer even if
-+            // no subchannel is left to attempt (gRFC A61).
-+            self.attempt_next(channel_controller);
-         }
- 
-         // Check if First Pass is fully exhausted (frontier exhausted AND zero connecting).
-@@ -434,6 +435,9 @@ impl PickFirstPolicy {
-     /// Triggers a connection on the subchannel, and starts the 250ms timer.
-     /// If no connection succeeds before the timer expires, the frontier will
-     /// advance to the next subchannel.
-+    ///
-+    /// `sc` must be the subchannel at the frontier. No timer is started if it
-+    /// is the last subchannel in the list (gRFC A61).
-     fn trigger_subchannel_connection(
-         &mut self,
-         sc: Arc<dyn Subchannel>,
-@@ -448,11 +452,26 @@ impl PickFirstPolicy {
-         );
-         sc.connect();
- 
--        // Start happy eyeballs timer; replacing any pre-existing timer.
--        self.timer = Some(Timer::start(
--            self.runtime.clone(),
--            self.work_scheduler.clone(),
--        ));
-+        // Start happy eyeballs timer unless sc is the last subchannel in the
-+        // list, replacing any pre-existing timer.
-+        let is_last = self.frontier_index + 1 >= self.subchannels.len();
-+        self.timer = if is_last {
-+            None
+@@ -494,7 +494,13 @@ impl Transport for TransportBuilder {
+             }
+         }));
+         let authority = &security_info.authority.host_port_string();
+-        let uri = Uri::from_maybe_shared(format!("http://{}", authority))
++        // Only TLS connections use the "https" :scheme.
++        let scheme = if handshake_ouput.security_info.security_protocol() == "tls" {
++            "https"
 +        } else {
-+            Some(Timer::start(
-+                self.runtime.clone(),
-+                self.work_scheduler.clone(),
-+            ))
++            "http"
 +        };
-+    }
-+
-+    /// Moves the pass on from the current attempt: cancels its timer and
-+    /// starts an attempt on the next viable subchannel, if any.
-+    fn attempt_next(&mut self, channel_controller: &mut dyn ChannelController) {
-+        self.timer = None;
-+        if let Some(next_sc) = self.advance_frontier(false) {
-+            self.trigger_subchannel_connection(next_sc, channel_controller);
-+        }
-     }
++        let uri = Uri::from_maybe_shared(format!("{}://{}", scheme, authority))
+             .map_err(|e| format!("failed to create URL with authority {}: {}", authority, e))?;
+         let grpc = Grpc::with_origin(TonicService { inner: sender }, uri);
  
-     // Converts the update endpoints to an address list.
-@@ -665,9 +684,7 @@ impl LbPolicy for PickFirstPolicy {
-             self.exit_idle(channel_controller);
-         } else if self.timer.as_ref().is_some_and(|t| t.expired()) {
-             // Advance frontier and trigger next connection.
--            if let Some(next_sc) = self.advance_frontier(false) {
--                self.trigger_subchannel_connection(next_sc, channel_controller);
--            }
-+            self.attempt_next(channel_controller);
-         }
-     }
- 
-@@ -1869,6 +1886,59 @@ mod test {
-         env.expect_no_events();
-     }
- 
-+    // When the current connection attempt fails and no subchannel is left to
-+    // attempt, the pass cancels the Connection Attempt Delay timer and waits
-+    // for the earlier attempts to finish (gRFC A61).
-+    #[tokio::test(start_paused = true)]
-+    async fn test_pick_first_attempt_failure_with_nothing_left_cancels_timer() {
-+        let mut env = new_env();
-+        let scs = env.simulate_connection(&["addr1", "addr2", "addr3"]);
-+
-+        env.fire_timer().await;
-+        env.expect_connect_to("addr2");
-+
-+        // addr3 fails before the pass reaches it, then addr2 fails while addr1
-+        // is still connecting.
-+        env.send_subchannel_update(&scs[2], &SubchannelState::transient_failure("addr3 failed"));
-+        env.send_subchannel_update(&scs[1], &SubchannelState::transient_failure("addr2 failed"));
-+        env.expect_no_events();
-+
-+        env.advance_past_timer().await;
-+        env.expect_no_events();
-+
-+        // addr1 fails, ending the pass.
-+        env.send_subchannel_update(&scs[0], &SubchannelState::transient_failure("addr1 failed"));
-+        env.expect_failing_picker("addr1 failed");
-+        env.expect_request_resolution();
-+        env.expect_no_events();
-+    }
-+
-+    // With a single address, the only connection attempt is on the last
-+    // subchannel, so no timer is started (gRFC A61).
-+    #[tokio::test(start_paused = true)]
-+    async fn test_pick_first_no_timer_for_single_address() {
-+        let mut env = new_env();
-+        env.simulate_connection(&["addr1"]);
-+
-+        env.advance_past_timer().await;
-+        env.expect_no_events();
-+    }
-+
-+    // When the pass reaches the last address of a multi-address list, no
-+    // timer is started for it (gRFC A61).
-+    #[tokio::test(start_paused = true)]
-+    async fn test_pick_first_no_timer_for_last_address() {
-+        let mut env = new_env();
-+        env.simulate_connection(&["addr1", "addr2"]);
-+
-+        // addr1's timer moves the pass on to addr2, the last address.
-+        env.fire_timer().await;
-+        env.expect_connect_to("a
 ```
 
----
-
-### Incident Patch 2: `1483752f` (2026-12-02)
-**Commit Message**: docs: point compile_protos at tonic-prost-build (#3078)
-
-## Motivation
-
-Related to #3065.
-`https://docs.rs/tonic-build/latest/tonic_build/fn.compile_protos.html`
-404s.
-
-In tonic-build 0.14 the crate only re-exports the protoc helpers from
-`tonic-prost-build`, so no `fn.compile_protos` page is generated for
-`tonic_build`.
-`https://docs.rs/tonic-prost-build/latest/tonic_prost_build/fn.compile_protos.html`
-returns 200. This points the link, and its label, at the crate that
-documents the function.
-
-Docs only, two lines.
-
-Signed-off-by: sapna singh <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +2/-2)
+**File**: `grpc/src/client/transport/tonic/test.rs` (modified, +77/-0)
 ```diff
-@@ -50,10 +50,10 @@ may be a good resource as it shows examples of many of the gRPC features.
- 
- ### Dependencies
- 
--[`tonic-build`] uses `protoc` [Protocol Buffers compiler] in some APIs which compile Protocol Buffers resource files such as [`tonic_build::compile_protos()`].
-+[`tonic-build`] uses `protoc` [Protocol Buffers compiler] in some APIs which compile Protocol Buffers resource files such as [`tonic_prost_build::compile_protos()`].
- 
- [Protocol Buffers compiler]: https://protobuf.dev/downloads/
--[`tonic_build::compile_protos()`]: https://docs.rs/tonic-build/latest/tonic_build/fn.compile_protos.html
-+[`tonic_prost_build::compile_protos()`]: https://docs.rs/tonic-prost-build/latest/tonic_prost_build/fn.compile_protos.html
- 
- ## Getting Help
- 
+@@ -1398,3 +1398,80 @@ async fn deadline_exceeded_during_send_resets_instead_of_half_closing() {
+         "expected the request stream to be cancelled, got {end:?}"
+     );
+ }
++
++// Verifies that RPCs on a TLS connection carry the "https" :scheme.  The
++// :scheme pseudo-header is the scheme of the request target (RFC 9113,
++// section 8.3.1), which is "https" for a TLS connection.
++#[tokio::test]
++async fn tonic_transport_uses_https_scheme_over_tls() {
++    super::reg();
++    let scheme = request_scheme(PassthroughChannelCredentials::new_arc("tls")).await;
++    assert_eq!(scheme.as_deref(), Some("https"));
++}
++
++// Verifies that RPCs on a connection without TLS carry the "http" :scheme.
++#[tokio::test]
++async fn tonic_transport_uses_http_scheme_without_tls() {
++    super::reg();
++    let scheme = request_scheme(LocalChannelCredentials::new_arc()).await;
++    assert_eq!(scheme.as_deref(), Some("http"));
++}
++
++// Returns the :scheme of an RPC sent on a channel that uses `credentials`.
++async fn request_scheme(credentials: Arc<dyn ChannelCredentials>) -> Option<String> {
++    let mut server = RawH2Server::start().await;
++    let target = format!("dns:///{}", server.addr);
++    let channel = Channel::builder(&target, credentials, test_runtime()).build();
++    warm_up(&channel).await;
++    let (_tx, _rx) = channel
++        .invoke(
++            RequestHeaders::new().with_method_name("/grpc.examples.echo.Echo/UnaryEcho"),
++            CallOptions::default(),
++        )
++        .await;
++    let (request, respond) = server.next_request().await;
++    respond_ok(respond);
++    // h2 exposes the :scheme pseudo-header as the request URI's scheme.
++    request.uri().scheme_str().map(str::to_owned)
++}
++
++// Channel credentials that perform no handshake and report
++// `security_protocol`, so that protocol-dependent behavior can be observed over
++// a plaintext connection.
++#[derive(Debug)]
++struct PassthroughChannelCredentials {
++    security_protocol: &'static str,
++}
++
++impl PassthroughChannelCredentials {
++    fn new_arc(security_protocol: &'static str) -> Arc<Self> {
++        Arc::new(Self { security_protocol })
++    }
++}
++
++#[async_trait]
++impl ChannelCredentials for PassthroughChannelCredentials {
++    async fn connect(
++        &self,
++        _authority: &Authority,
++        source: BoxEndpoint,
++        _info: &ClientHandshakeInfo,
++        _runtime: &GrpcRuntime,
++        _token: private::UnstableToken,
++    ) -> Result<HandshakeOutput, String> {
++        Ok(HandshakeOutput {
++            endpoint: source,
++            security_info: SecurityInfo::new(self.security_protocol),
++            authority_validator: Box::new(MockConnectionAuthorityValidator),
++        })
++    }
++
++    fn info(&self) -> &ProtocolInfo {
++        static INFO: ProtocolInfo = ProtocolInfo::new("passthrough");
++        &INFO
++    }
++
++    fn get_call_credentials(&self, _: private::UnstableToken) -> Option<&Arc<dyn CallCredentials>> {
++        None
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3103** (2026-12-03): chore(deps): Switch to tls_aws_lc (@nathanielford)
+- **PR #3101** (2026-12-03): grpc: Have credential specify :scheme (@ejona86)
+- **PR #3095** (2026-12-03): grpc/client: Fix TLS/https prefix handling. (@nathanielford)
+- **PR #3094** (2026-12-03): tonic: Fail with INTERNAL when request body ends partway. (@nathanielford)
 - **PR #3092** (2026-12-02): feat(tonic-xds): support A48 least-request load balancing (@LYZJU2019)
 - **PR #3091** (2026-12-02): grpc/load_balancing: fix connection timer cancellation. (@nathanielford)
-- **PR #3090** (2026-12-02): grpc/load_balancing: Handle stale timer In pick_first. (@nathanielford)
-- **PR #3089** (2026-12-02): grpc/load_balancing: Request re-resolution when the selected subchannel disconnects. (@nathanielford)
-- **PR #3088** (2026-12-02): grpc/load_balancing: Additional pick_first tests covering address lists. (@nathanielford)
-- **PR #3086** (2026-12-02): grpc/load_balancing: pick_first should only connect to IDLE channels. (@nathanielford)
 
 ---
 
@@ -2251,67 +2196,37 @@ Signed-off-by: sapna singh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grpc/load_balancing: fix connection timer cancellation.
+## X. grpc/client: Fix TLS/https prefix handling.
 
 **RULE**:
-When implementing operations in `grpc/src/client/load_balancing/pick_first.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `grpc/src/client/transport/tonic/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d242ad0`: grpc/load_balancing: fix connection timer cancellation.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd99133c`: grpc/client: Fix TLS/https prefix handling.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/load_balancing/pick_first.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `grpc/src/client/transport/tonic/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // The current attempt failed: move on, cancelling its timer even if
-            // no subchannel is left to attempt (gRFC A61).
-            self.attempt_next(channel_controller);
-    ///
-    /// `sc` must be the subchannel at the frontier. No timer is started if it
-    /// is the last subchannel in the list (gRFC A61).
-        // Start happy eyeballs timer unless sc is the last subchannel in the
-        // list, replacing any pre-existing timer.
-        let is_last = self.frontier_index + 1 >= self.subchannels.len();
-        self.timer = if is_last {
-            None
+        // Only TLS connections use the "https" :scheme.
+        let scheme = if handshake_ouput.security_info.security_protocol() == "tls" {
+            "https"
         } else {
-            Some(Timer::start(
-                self.runtime.clone(),
-                self.work_scheduler.clone(),
-            ))
+            "http"
         };
-    }
-
-    /// Moves the pass on from the current attempt: cancels its timer and
-    /// starts an attempt on the next viable subchannel, if any.
-    fn attempt_next(&mut self, channel_controller: &mut dyn ChannelController) {
-        self.timer = None;
-        if let Some(next_sc) = self.advance_frontier(false) {
-            self.trigger_subchannel_connection(next_sc, channel_controller);
-        }
-            self.attempt_next(channel_controller);
-  
+        let uri = Uri::from_maybe_shared(format!("{}://{}", scheme, authority))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            && let Some(next_sc) = self.advance_frontier(false)
-            self.trigger_subchannel_connection(next_sc, channel_controller);
-        // Start happy eyeballs timer; replacing any pre-existing timer.
-        self.timer = Some(Timer::start(
-            self.runtime.clone(),
-            self.work_scheduler.clone(),
-        ));
-            if let Some(next_sc) = self.advance_frontier(false) {
-                self.trigger_subchannel_connection(next_sc, channel_controller);
-            }
+        let uri = Uri::from_maybe_shared(format!("http://{}", authority))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d242ad0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd99133c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
