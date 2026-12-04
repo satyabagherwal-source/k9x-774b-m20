@@ -4,24 +4,24 @@
 {
   "source_repository": "react-native-webrtc/react-native-webrtc",
   "source_url": "https://github.com/react-native-webrtc/react-native-webrtc",
-  "source_version": "0e4f5be1",
+  "source_version": "bc3d2942",
   "license": "MIT",
-  "timestamp": "2026-11-27T03:43:55.288Z",
+  "timestamp": "2026-12-04T06:57:24.795Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) (Revision: `0e4f5be1`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T03:43:55.288Z`  
+> **Provenance**: Harvested from [react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc) (Revision: `bc3d2942`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T06:57:24.795Z`  
 > **Learning ID**: `learn-github-react-native-webrtc-react-native-webrtc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from react-native-webrtc/react-native-webrtc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react-native-webrtc/react-native-webrtc](https://github.com/react-native-webrtc/react-native-webrtc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T03:43:53.703Z  
+> **Harvest Timestamp**: 2026-12-04T06:57:22.464Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The WebRTC module for React Native
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4993 stars
+- **Stars / Engagement**: 4996 stars
 
 ---
 
@@ -528,25 +528,208 @@ typedef NS_ENUM(NSInteger, RTCVideoViewObjectFit) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0e4f5be1` (2026-11-25)
-**Commit Message**: android(consumer-rules): ignore missing org.webrtc classes in R8 (#1860)
+### Incident Patch 1: `bc3d2942` (2026-12-03)
+**Commit Message**: release: 155.0.2
 
-**File**: `android/consumer-rules.pro` (modified, +1/-0)
+dee03d2 android: release video frame processors when they are replaced (#1862)  ( Calinteodor 2026-12-03 15:54:10 +0200)
+0e4f5be android(consumer-rules): ignore missing org.webrtc classes in R8 (#1860)  ( Enes Kahraman 2026-11-25 22:10:34 +0300)
+7b9b451 fix(android): preserve data channel event ordering  ( Hanssen0 2026-09-15 09:10:28 +0800)
+21ee659 fix(ios): convert degradationPreference between its name and the enum  ( Sascha Kurth 2026-09-21 18:29:40 +0200)
+103af81    android: stop RTCView drawing the previous track after a stream switch (#1857)  ( shorifulmia85 2026-11-11 09:11:36 +0600)
+
+**File**: `package-lock.json` (modified, +2/-2)
 ```diff
-@@ -3,3 +3,4 @@
- -keep class org.jni_zero.** { *; }
- -keep class J.N { *; }
- -dontwarn org.jni_zero.**
-+-dontwarn org.webrtc.**
+@@ -1,12 +1,12 @@
+ {
+   "name": "react-native-webrtc",
+-  "version": "155.0.1",
++  "version": "155.0.2",
+   "lockfileVersion": 2,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "react-native-webrtc",
+-      "version": "155.0.1",
++      "version": "155.0.2",
+       "license": "MIT",
+       "dependencies": {
+         "base64-js": "1.5.1",
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "react-native-webrtc",
+-  "version": "155.0.1",
++  "version": "155.0.2",
+   "repository": {
+     "type": "git",
+     "url": "git+https://github.com/react-native-webrtc/react-native-webrtc.git"
+```
+
+---
+
+### Incident Patch 2: `dee03d23` (2026-12-03)
+**Commit Message**: android: release video frame processors when they are replaced (#1862)
+
+**File**: `android/src/main/java/com/oney/WebRTCModule/GetUserMediaImpl.java` (modified, +29/-6)
+```diff
+@@ -510,8 +510,8 @@ void setVideoEffects(String trackId, ReadableArray names) {
+         TrackPrivate track = tracks.get(trackId);
+ 
+         if (track != null && track.videoCaptureController instanceof CameraCaptureController) {
+-            VideoSource videoSource = (VideoSource) track.mediaSource;
+             SurfaceTextureHelper surfaceTextureHelper = track.surfaceTextureHelper;
++            VideoEffectProcessor videoEffectProcessor = null;
+ 
+             if (names != null) {
+                 List<VideoFrameProcessor> processors =
+@@ -529,12 +529,10 @@ void setVideoEffects(String trackId, ReadableArray names) {
+                                 .filter(Objects::nonNull)
+                                 .collect(Collectors.toList());
+ 
+-                VideoEffectProcessor videoEffectProcessor = new VideoEffectProcessor(processors, surfaceTextureHelper);
+-                videoSource.setVideoProcessor(videoEffectProcessor);
+-
+-            } else {
+-                videoSource.setVideoProcessor(null);
++                videoEffectProcessor = new VideoEffectProcessor(processors, surfaceTextureHelper);
+             }
++
++            track.setVideoEffectProcessor(videoEffectProcessor);
+         }
+     }
+ 
+@@ -558,6 +556,11 @@ private static class TrackPrivate {
+ 
+         private final SurfaceTextureHelper surfaceTextureHelper;
+ 
++        /**
++         * The processor chain that the video source uses, if any. Used only on the executor thread.
++         */
++        private VideoEffectProcessor videoEffectProcessor;
++
+         /**
+          * Whether this object has been disposed or not.
+          */
+@@ -582,6 +585,22 @@ public TrackPrivate(MediaStreamTrack track, MediaSource mediaSource,
+             this.disposed = false;
+         }
+ 
++        /**
++         * Sets the processor chain of the video source and releases the previous one.
++         */
++        public void setVideoEffectProcessor(VideoEffectProcessor newVideoEffectProcessor) {
++            // setVideoProcessor() holds the lock that frame delivery takes, so the previous chain
++            // gets no more frames after it returns.
++            ((VideoSource) mediaSource).setVideoProcessor(newVideoEffectProcessor);
++
++            VideoEffectProcessor previousVideoEffectProcessor = videoEffectProcessor;
++            videoEffectProcessor = newVideoEffectProcessor;
++
++            if (previousVideoEffectProcessor != null) {
++                previousVideoEffectProcessor.release();
++            }
++        }
++
+         public void dispose() {
+             if (!disposed) {
+                 if (videoCaptureController != null) {
+@@ -590,6 +609,10 @@ public void dispose() {
+                     }
+                 }
+ 
++                if (videoEffectProcessor != null) {
++                    setVideoEffectProcessor(null);
++                }
++
+                 /*
+                  * As per webrtc library documentation - The caller still has ownership of {@code
+                  * surfaceTextureHelper} and is responsible for making sure surfaceTextureHelper.dispose() is
+```
+
+**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoEffectProcessor.java` (modified, +21/-0)
+```diff
+@@ -1,6 +1,9 @@
+ package com.oney.WebRTCModule.videoEffects;
+ 
++import android.util.Log;
++
+ import org.webrtc.SurfaceTextureHelper;
++import org.webrtc.ThreadUtils;
+ import org.webrtc.VideoFrame;
+ import org.webrtc.VideoProcessor;
+ import org.webrtc.VideoSink;
+@@ -12,6 +15,8 @@
+  * them, and pass them on to another object.
+  */
+ public class VideoEffectProcessor implements VideoProcessor {
++    private static final String TAG = VideoEffectProcessor.class.getSimpleName();
++
+     private VideoSink mSink;
+     final private SurfaceTextureHelper textureHelper;
+     final private List<VideoFrameProcessor> videoFrameProcessors;
+@@ -56,4 +61,20 @@ public void onFrameCaptured(VideoFrame frame) {
+         mSink.onFrame(outputFrame);
+         outputFrame.release();
+     }
++
++    /**
++     * Releases the frame processors on the capture thread, where their GL context is current.
++     * Call it only after the video source stops sending frames here.
++     */
++    public void release() {
++        ThreadUtils.invokeAtFrontUninterruptibly(textureHelper.getHandler(), () -> {
++            for (VideoFrameProcessor processor : this.videoFrameProcessors) {
++                try {
++                    processor.release();
++                } catch (Throwable t) {
++                    Log.e(TAG, "Failed to release video frame processor " + processor.getClass().getName(), t);
++                }
++            }
++        });
++    }
+ }
+```
+
+**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoFrameProcessor.java` (modified, +6/-0)
+```diff
+@@ -16,4 +16,10 @@ public interface VideoFrameProcessor {
+      * @return processed videoframe which will rendered
+      */
+     public VideoFrame process(VideoFrame frame, SurfaceTextureHelper textureHelper);
++
++    /**
++     * Called once after the last process() call, on the same thread, when the effects of the track
++     * change or the track is disposed. Frames already returned can still be in use downstream.
++     */
++    default void release() {}
+ }
+```
+
+**File**: `android/src/main/java/com/oney/WebRTCModule/videoEffects/VideoFrameProcessorFactoryInterface.java` (modified, +2/-2)
+```diff
+@@ -5,8 +5,8 @@
+  */
+ public interface VideoFrameProcessorFactoryInterface {
+     /**
+-     * Dynamically allocates a VideoFrameProcessor instance and returns a pointer to it.
+-     * The caller takes ownership of the object.
++     * Returns a new VideoFrameProcessor on each call, not a shared one.
++     * The caller takes ownership and calls release() on it when the chain is replaced.
+      */
+     public VideoFrameProcessor build();
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1862** (2026-12-03): android: release video frame processors when they are replaced (@Calinteodor)
 - **PR #1860** (2026-11-25): android(consumer-rules): ignore missing org.webrtc classes in R8 (@phoique)
 - **PR #1857** (2026-11-11):    android: stop RTCView drawing the previous track after a stream switch (@shorifulmia85)
 - **PR #1855** (closed): Merge upstream react-native-webrtc@155.0.1 (@davidliu)
 - **PR #1854** (closed): Fix/leveller android 11 (@Arjit0762)
 - **PR #1853** (closed): Add patch queue, self-test app and skills for syncing with upstream (@filipi87)
-- **PR #1852** (2026-10-20): android: fix getDisplayMedia crash on API < 31 (@Calinteodor)
 
 ---
 
@@ -566,31 +749,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. android(consumer-rules): ignore missing org.webrtc classes in R8
+## X. release: 155.0.2
 
 **RULE**:
-When implementing operations in `android/consumer-rules.pro`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-webrtc/react-native-webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react-native-webrtc/react-native-webrtc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0e4f5be1`: android(consumer-rules): ignore missing org.webrtc classes in R8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc3d2942`: release: 155.0.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `android/consumer-rules.pro`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
--dontwarn org.webrtc.**
+  "version": "155.0.2",
+      "version": "155.0.2",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  "version": "155.0.1",
+      "version": "155.0.1",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0e4f5be1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc3d2942` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

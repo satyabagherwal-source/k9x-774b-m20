@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:45:54.776Z",
-  "total_cycles_completed": 15152,
-  "total_learnings_persisted": 15152,
-  "total_rules_promoted": 13210,
+  "last_updated": "2026-12-04T06:57:24.398Z",
+  "total_cycles_completed": 15154,
+  "total_learnings_persisted": 15154,
+  "total_rules_promoted": 13211,
   "history": [
-    {
-      "timestamp": "2026-12-03T18:57:25.957Z",
-      "repository": "cachix/devenv",
-      "learningId": "learn-github-cachix-devenv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:57:33.286Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T18:57:41.236Z",
       "repository": "GreptimeTeam/greptimedb",
@@ -1403,6 +1389,20 @@
       "repository": "Xudong-Huang/may",
       "learningId": "learn-github-xudong-huang-may",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:57:16.317Z",
+      "repository": "VideoRebirthAI/hyperflow-h3-flash",
+      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:57:24.398Z",
+      "repository": "react-native-webrtc/react-native-webrtc",
+      "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

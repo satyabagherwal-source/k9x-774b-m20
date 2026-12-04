@@ -16020,3 +16020,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-6d928793` | `project://hf-qwen-qwen4-35b-a3b-fp8` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md` | 2026-12-04T06:36:09.801Z |
 | `learn-huggingface-tencent-qwen3-8-27b-dspine-b16` | `https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-04T06:45:53.398Z |
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `a0525541` | Multi-dimensional audit evidence | 2026-12-04T06:45:54.713Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-04T06:57:16.309Z |
+| `learn-github-react-native-webrtc-react-native-webrtc` | `https://github.com/react-native-webrtc/react-native-webrtc` | `bc3d2942` | Multi-dimensional audit evidence | 2026-12-04T06:57:24.390Z |
+| `learn-dom-h-039105b2` | `project://react-native-webrtc-react-native-webrtc` | `bc3d2942` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md` | 2026-12-04T06:58:09.375Z |

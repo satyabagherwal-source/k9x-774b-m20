@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T06:45:54.779Z",
+  "last_updated": "2026-12-04T06:57:24.403Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9051,14 +9051,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
-      "content_hash": "dfa149b6104373b9a68ef9397c0bfccf9025250673f099c9e414c4d5e75b660d",
-      "verified_at": "2026-11-27T03:43:55.052Z",
+      "content_hash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
+      "verified_at": "2026-12-04T06:57:24.402Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:43:55.052Z"
+      "last_updated": "2026-12-04T06:57:24.402Z"
     },
     "rook/rook": {
       "repository": "rook/rook",
@@ -18471,14 +18471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
-      "verified_at": "2026-11-29T13:04:21.122Z",
+      "content_hash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
+      "verified_at": "2026-12-04T06:57:16.321Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T13:04:21.122Z"
+      "last_updated": "2026-12-04T06:57:16.321Z"
     },
     "Comfy-Org/MiniMax-H3-Image": {
       "repository": "Comfy-Org/MiniMax-H3-Image",

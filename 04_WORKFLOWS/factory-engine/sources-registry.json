@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T06:46:04.850Z",
-    "lastVerified": "2026-12-04T06:46:04.850Z",
+    "lastChecked": "2026-12-04T06:57:28.468Z",
+    "lastVerified": "2026-12-04T06:57:28.468Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T06:16:46.551Z",
+    "lastChecked": "2026-12-04T06:57:27.520Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T06:16:46.551Z"
+    "lastVerified": "2026-12-04T06:57:27.520Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -368,9 +368,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-04T02:22:56.895Z",
+    "lastChecked": "2026-12-04T06:57:22.410Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-04T02:22:56.895Z"
+    "lastVerified": "2026-12-04T06:57:22.410Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3104,12 +3104,12 @@
     "lastVerified": "2026-12-04T02:53:02.657Z"
   },
   "lioensky-vcptoolbox": {
-    "name": "lioensky/VCPToolBox",
+    "name": "VCPToolBox",
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-03T10:19:51.172Z",
-    "lastVerified": "2026-12-03T10:19:51.172Z",
+    "lastChecked": "2026-12-04T06:57:25.085Z",
+    "lastVerified": "2026-12-04T06:57:25.085Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
@@ -3118,7 +3118,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "834ab0d2"
   },
   "o2sh-onefetch": {
     "name": "onefetch",
@@ -4529,9 +4530,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-12-03T11:59:34.097Z",
+    "lastChecked": "2026-12-04T06:57:19.869Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-12-03T11:59:34.097Z"
+    "lastVerified": "2026-12-04T06:57:19.869Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -5460,11 +5461,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "react-native-webrtc-react-native-webrtc": {
-    "name": "react-native-webrtc",
+    "name": "react-native-webrtc/react-native-webrtc",
     "officialUrl": "https://github.com/react-native-webrtc/react-native-webrtc",
-    "lastChecked": "2026-12-02T00:16:12.154Z",
-    "revisionIdentifier": "0e4f5be1",
-    "lastVerified": "2026-12-02T00:16:12.154Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-04T06:57:22.464Z",
+    "lastVerified": "2026-12-04T06:57:22.464Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
+    "contentHash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "goss-org-goss": {
     "name": "goss",
@@ -5875,9 +5886,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-03T03:43:52.820Z",
+    "lastChecked": "2026-12-04T06:57:12.412Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-03T03:43:52.820Z"
+    "lastVerified": "2026-12-04T06:57:12.412Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -13795,6 +13806,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
     "contentHash": "7841ca1b3c8485d653a5f32364d3850bc289fc0641aec2e9ba5bc2d285429b90",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-videorebirthai-hyperflow-h3-flash": {
+    "name": "VideoRebirthAI/hyperflow-h3-flash",
+    "officialUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T06:57:15.160Z",
+    "lastVerified": "2026-12-04T06:57:15.160Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-GG1L",
-    "timestamp": "2026-12-02T21:40:22.713Z",
-    "repository": "argoproj/argo-workflows",
-    "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-SWQH",
-    "timestamp": "2026-12-02T21:50:04.217Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-T1ZO",
     "timestamp": "2026-12-02T21:50:11.028Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7492,6 +7462,36 @@
     "contentHash": "56b6afc81370ec7be2822d17ed9ae1e7c24b2859b9c91f7d4070c001e787f8f7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SGSU",
+    "timestamp": "2026-12-04T06:57:16.302Z",
+    "repository": "VideoRebirthAI/hyperflow-h3-flash",
+    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-SN1B",
+    "timestamp": "2026-12-04T06:57:24.383Z",
+    "repository": "react-native-webrtc/react-native-webrtc",
+    "learningId": "learn-github-react-native-webrtc-react-native-webrtc",
+    "contentHash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

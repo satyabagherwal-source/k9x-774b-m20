@@ -5953,10 +5953,10 @@
     "repository": "react-native-webrtc/react-native-webrtc",
     "platform": "github",
     "sourceUrl": "https://github.com/react-native-webrtc/react-native-webrtc",
-    "sourceVersion": "0e4f5be1",
+    "sourceVersion": "bc3d2942",
     "license": "MIT",
-    "contentHash": "dfa149b6104373b9a68ef9397c0bfccf9025250673f099c9e414c4d5e75b660d",
-    "lastHarvestedAt": "2026-11-27T03:43:55.038Z",
+    "contentHash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
+    "lastHarvestedAt": "2026-12-04T06:57:24.390Z",
     "learningId": "learn-github-react-native-webrtc-react-native-webrtc"
   },
   "rook-rook": {
@@ -12275,8 +12275,8 @@
     "sourceUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
     "sourceVersion": "hf-videorebirthai-hyperflow-h3-flash",
     "license": "Open-Source",
-    "contentHash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
-    "lastHarvestedAt": "2026-11-29T13:04:21.111Z",
+    "contentHash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
+    "lastHarvestedAt": "2026-12-04T06:57:16.309Z",
     "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash"
   },
   "hf-comfy-org-minimax-h3-image": {

@@ -15987,3 +15987,6 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T06:36:09.801Z` | `hf-qwen-qwen4-35b-a3b-fp8` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6D928793` [Domain D] | Yes (`8d86b0a3...`) |
 | `CYCLE-20261204-DTV5` | `2026-12-04T06:45:53.393Z` | `tencent/Qwen3.8-27B-DSpine-b16` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-qwen3.8-27b-dspine-b16-learnings.md` | Yes (`7841ca1b...`) |
 | `CYCLE-20261204-DUVN` | `2026-12-04T06:45:54.707Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/xudong-huang-may-learnings.md` | Yes (`56b6afc8...`) |
+| `CYCLE-20261204-SGSU` | `2026-12-04T06:57:16.302Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`18609d10...`) |
+| `CYCLE-20261204-SN1B` | `2026-12-04T06:57:24.383Z` | `react-native-webrtc/react-native-webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12189` | Yes (`888fc1c6...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T06:58:09.375Z` | `react-native-webrtc-react-native-webrtc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-039105B2` [Domain H] | Yes (`04dcaaf4...`) |

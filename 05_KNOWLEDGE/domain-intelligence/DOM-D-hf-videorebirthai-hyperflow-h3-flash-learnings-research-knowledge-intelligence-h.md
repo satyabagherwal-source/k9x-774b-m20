@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T13:04:39.697Z",
+  "timestamp": "2026-12-04T06:57:28.930Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-videorebirthai-hyperflow-h3-flash-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-videorebirthai-hyperflow-h3-flash-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T13:04:39.697Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T06:57:28.930Z`  
 > **Learning ID**: `LEARN-EVO-hf-videorebirthai-hyperflow-h3-flash-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-videorebi`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T13:04:20.325Z  
+> **Timestamp**: 2026-12-04T06:57:15.321Z  
 > **Learning ID**: `learn-huggingface-videorebirthai-hyperflow-h3-flash`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash](https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T13:04:20.207Z  
+> **Harvest Timestamp**: 2026-12-04T06:57:15.160Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1049856 downloads | 377 likes
+- **Stars / Engagement**: 1128085 downloads | 319 likes
 
 ---
 

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T06:36:09.855Z",
+  "updated_at": "2026-12-04T06:58:10.056Z",
   "stats": {
-    "total_discovered": 14161,
-    "approved_pending_harvest": 13457,
+    "total_discovered": 14162,
+    "approved_pending_harvest": 13458,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13461,
+      "COMMUNITY_AND_EXPERT": 13462,
       "OFFICIAL_DOCUMENTATION": 406,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -306644,6 +306644,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-fp8-learnings.md",
         "fileName": "hf-qwen-qwen4-35b-a3b-fp8-learnings.md"
+      }
+    },
+    "SRC-A29653E930DC": {
+      "id": "SRC-A29653E930DC",
+      "url": "https://github.com/react-native-webrtc/react-native-webrtc.git",
+      "title": "https://github.com/react-native-webrtc/react-native-webrtc.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:58:10.056Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
+        "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
       }
     }
   }

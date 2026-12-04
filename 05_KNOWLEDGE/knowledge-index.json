@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T06:46:07.491Z",
+  "last_updated": "2026-12-04T06:58:13.324Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30237,
+  "total_items": 30240,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6660598800829908ff1ba84d508d1196a54ea15cf4e87329da51e6c6ca89388e",
+      "content_hash": "6c573716ba5feff2f9c1d92e24b392b646372b7327c13acf0b832d9608964b74",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T06:46:07.251Z"
+      "persisted_at": "2026-12-04T06:58:12.940Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "af12599b4a68c910d160026be6b17bf1f21c34f72a6dcfc3d95d3d3e0a9e6600",
+      "content_hash": "a3d5bb1a94ca9bc6f77ba93ff849c838502ff980e3537ee3233b5d899173c13c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:46:07.491Z"
+      "persisted_at": "2026-12-04T06:58:13.324Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -238631,8 +238631,8 @@
       "slug": "react-native-webrtc-react-native-webrtc",
       "platform": "github",
       "source_url": "https://github.com/react-native-webrtc/react-native-webrtc",
-      "source_version": "0e4f5be1",
-      "content_hash": "dfa149b6104373b9a68ef9397c0bfccf9025250673f099c9e414c4d5e75b660d",
+      "source_version": "bc3d2942",
+      "content_hash": "888fc1c61f0f6afdc8c21d870425fa0e753459fc17b4610009fef32b788dd719",
       "dossier_path": "07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
       "promoted_rules": [
@@ -238645,6 +238645,11 @@
           "number": 10819,
           "title": "android(consumer-rules): ignore missing org.webrtc classes in R8",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12189,
+          "title": "155.0.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238652,7 +238657,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:43:54.726Z",
+      "verified_at": "2026-12-04T06:57:23.915Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238694,10 +238699,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-native-webrtc-react-native-webrtc-technical-construction-intelligence-reac.md",
       "title": "Technical Construction Intelligence: react-native-webrtc/react-native-webrtc Core Invariants",
       "repository": "react-native-webrtc/react-native-webrtc",
-      "source_version": "0e4f5be1",
-      "content_hash": "b7ed51318a74f7f164ea787c8e7c551731f2ebb451f5013bcdd1f9e1356a3f0f",
+      "source_version": "bc3d2942",
+      "content_hash": "6822325749d09763f08fd845877231164a0b736e9040a54f247feee2b9ff68c5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T03:43:55.507Z"
+      "persisted_at": "2026-12-04T06:57:25.195Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-native-webrtc-react-nati": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-native-webrtc-react-nati",
@@ -238707,9 +238712,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-native-webrtc-react-native-webrtc-learnings",
       "repository": "react-native-webrtc-react-native-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8b18828fa2aae476fce2e7ca78194b67f174fab3fb12030873ff073c546ccb9",
+      "content_hash": "a7088396c7504e29542f35ac6276346ad5f6d5ffe3921d6b01f5b31ffbafac70",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T03:44:39.968Z"
+      "persisted_at": "2026-12-04T06:58:11.444Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -238767,9 +238772,9 @@
       "title": "Technical Construction Intelligence: react-native-webrtc-react-native-webrtc-learnings Core Invariants",
       "repository": "react-native-webrtc-react-native-webrtc-learnings",
       "source_version": "HEAD",
-      "content_hash": "a0d1a00ddf672dd875747a5c3b7f1222c73e801de15fb52c915e6affc333d1a9",
+      "content_hash": "277ebef292747f591a7d3e9567ea894b3103dbb8a132b630d10fa2ee9d0f3bbb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T03:44:39.731Z"
+      "persisted_at": "2026-12-04T06:58:11.014Z"
     },
     "learn-github-tokio-rs-tokio": {
       "learning_id": "learn-github-tokio-rs-tokio",
@@ -258118,7 +258123,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
+      "content_hash": "18609d1067d29ed629b33016ce2bfd3d97856284adc4870c4ac89fe39a257a55",
       "dossier_path": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "promoted_rules": [],
@@ -258127,7 +258132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T13:04:20.749Z",
+      "verified_at": "2026-12-04T06:57:15.803Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258144,9 +258149,9 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "415f72eac9d30137ce3bd0b37920cb2b94eefd5f165878808b62aaa7a22a9211",
+      "content_hash": "c8a6be50668dba497b2c27fed2ad091af5298374a8ccaf3e87e9b988cf06f359",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T13:04:21.450Z"
+      "persisted_at": "2026-12-04T06:57:16.671Z"
     },
     "learn-github-nsh07-tomato": {
       "learning_id": "learn-github-nsh07-tomato",
@@ -258254,9 +258259,9 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2026723e2dfdaf9c160154ee4970a2a41ac2e1648f0dafa0d7c11f85fbaab5d",
+      "content_hash": "48989eb13c439b3a6bfa8de757c497905ad588e7a1a21a623cfaa9c05556522d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T13:04:39.846Z"
+      "persisted_at": "2026-12-04T06:57:29.117Z"
     },
     "candidate_directive-concurrency-remove-state-read-on-io-thread": {
       "item_id": "candidate_directive-concurrency-remove-state-read-on-io-thread",
@@ -367413,13 +367418,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E4DF-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TO6A-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "39f917e32a5b54ab22b44f9248b92b64ae803f05c5b44576f7c748cafb430ab0",
+      "content_hash": "935a23a14b977c7c295d49d4f21889803240ac334d12f0dbeb174ba789e4d500",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T06:46:07.015Z"
+      "persisted_at": "2026-12-04T06:58:12.527Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -418872,6 +418877,44 @@
       "content_hash": "02e5ceb974b409ce8816c0fb7b904fd694d0999328160d9067fab8ac209e43e0",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T06:46:05.352Z"
+    },
+    "rule-12189": {
+      "learning_id": "rule-12189",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12189,
+      "title": "155.0.2",
+      "source_url": "https://github.com/react-native-webrtc/react-native-webrtc",
+      "source_version": "bc3d2942",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T06:57:23.915Z"
+    },
+    "candidate_directive-155-0-2": {
+      "item_id": "candidate_directive-155-0-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SNCQ-155-0-2.md",
+      "title": "155.0.2",
+      "repository": "react-native-webrtc/react-native-webrtc",
+      "source_version": "bc3d2942",
+      "content_hash": "3dfcd5821787f2ff74720359caec6c329fcce3cdb83d324f095c027e4f662bf9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T06:57:24.795Z"
+    },
+    "candidate_directive-release-155-0-2": {
+      "item_id": "candidate_directive-release-155-0-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TMO6-release-155-0-2.md",
+      "title": "release: 155.0.2",
+      "repository": "react-native-webrtc-react-native-webrtc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1634b22466adb4640f9b21c8d80967c1775b9d3ffaa52d8e62697485450a3a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T06:58:10.567Z"
     }
   },
   "ai-builder-brain": {
