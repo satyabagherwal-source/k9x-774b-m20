@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:28:41.814Z",
-  "total_cycles_completed": 15225,
-  "total_learnings_persisted": 15225,
-  "total_rules_promoted": 13268,
+  "last_updated": "2026-12-04T16:37:44.206Z",
+  "total_cycles_completed": 15227,
+  "total_learnings_persisted": 15227,
+  "total_rules_promoted": 13269,
   "history": [
-    {
-      "timestamp": "2026-12-03T22:58:05.152Z",
-      "repository": "orf/gping",
-      "learningId": "learn-github-orf-gping",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T22:58:12.923Z",
-      "repository": "nats-io/nats-server",
-      "learningId": "learn-github-nats-io-nats-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T22:58:17.829Z",
       "repository": "volcengine/OpenViking",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T16:28:41.814Z",
       "repository": "DefGuard/defguard",
       "learningId": "learn-github-defguard-defguard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:37:33.372Z",
+      "repository": "sensenova/SenseNova-Loop-9B",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:37:44.206Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

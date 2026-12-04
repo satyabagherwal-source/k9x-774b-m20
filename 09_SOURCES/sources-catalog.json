@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "f00d3b0e",
+    "sourceVersion": "218979c7",
     "license": "Apache-2.0",
-    "contentHash": "b3a7efff124448a039f9cd6469d54fcfac0374eb3be0c2b88d9d9d81063d2cae",
-    "lastHarvestedAt": "2026-12-03T17:54:08.017Z",
+    "contentHash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
+    "lastHarvestedAt": "2026-12-04T16:37:44.201Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "d098aba28279d0a03f36761089c5bd24af6e5ebf7ef2cd6a4f47deb98ed9f3f3",
-    "lastHarvestedAt": "2026-11-29T20:37:37.822Z",
+    "contentHash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
+    "lastHarvestedAt": "2026-12-04T16:37:33.367Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

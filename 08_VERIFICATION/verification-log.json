@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-1XU5",
-    "timestamp": "2026-12-03T03:33:00.941Z",
-    "repository": "run-llama/llama_index",
-    "learningId": "learn-github-run-llama-llama_index",
-    "contentHash": "4a57b1706556b02704d809c999ee3b40db6f7d55168f37a21f092e0988a287f9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-203Z",
-    "timestamp": "2026-12-03T03:33:03.887Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "8e78c95ddfdb940f19263f8dcf211a529cad3b00f6e2dcfdd245ec27210cab76",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-G8JI",
     "timestamp": "2026-12-03T03:44:07.998Z",
     "repository": "loft-sh/vcluster",
@@ -7490,6 +7460,36 @@
     "repository": "DefGuard/defguard",
     "learningId": "learn-github-defguard-defguard",
     "contentHash": "38a89d010ccace5e187f441b1c07021b4fad5c0ee673cf983b393f7427815d47",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-IPTF",
+    "timestamp": "2026-12-04T16:37:33.363Z",
+    "repository": "sensenova/SenseNova-Loop-9B",
+    "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
+    "contentHash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-IY6D",
+    "timestamp": "2026-12-04T16:37:44.197Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

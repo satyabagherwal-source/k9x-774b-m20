@@ -16109,3 +16109,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-ed2f3e2f` | `project://rook-rook` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rook-rook-learnings.md` | 2026-12-04T16:18:37.897Z |
 | `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-04T16:28:29.752Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `eb8bbd61` | Multi-dimensional audit evidence | 2026-12-04T16:28:41.809Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-04T16:37:33.367Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `218979c7` | Multi-dimensional audit evidence | 2026-12-04T16:37:44.201Z |
