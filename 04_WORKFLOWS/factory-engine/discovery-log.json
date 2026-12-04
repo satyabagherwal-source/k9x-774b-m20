@@ -23131,5 +23131,17 @@
     "downloads": 12,
     "qualityScore": 2912,
     "discoveredAt": "2026-12-04T02:30:15.979Z"
+  },
+  {
+    "name": "unsloth/Qwen4-35B-A3B-GGUF",
+    "fullName": "unsloth/Qwen4-35B-A3B-GGUF",
+    "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: unsloth/Qwen4-35B-A3B-GGUF (159 likes, 0 downloads)",
+    "likes": 159,
+    "downloads": 0,
+    "qualityScore": 1590,
+    "discoveredAt": "2026-12-04T03:00:39.538Z"
   }
 ]

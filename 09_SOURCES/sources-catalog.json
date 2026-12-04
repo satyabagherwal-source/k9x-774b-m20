@@ -11855,8 +11855,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Mage-VL-Cowork",
     "sourceVersion": "hf-microsoft-mage-vl-cowork",
     "license": "Open-Source",
-    "contentHash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
-    "lastHarvestedAt": "2026-11-29T06:22:28.367Z",
+    "contentHash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
+    "lastHarvestedAt": "2026-12-04T03:02:57.279Z",
     "learningId": "learn-huggingface-microsoft-mage-vl-cowork"
   },
   "hf-qwen-qwen3-embedding-0.6b": {
@@ -14088,5 +14088,15 @@
     "contentHash": "a397edc8542f0476b21792f6b2d3fe8bbf7e6c962beff909a0791ae104425580",
     "lastHarvestedAt": "2026-12-04T02:32:30.315Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b"
+  },
+  "hf-unsloth-qwen4-35b-a3b-gguf": {
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+    "sourceVersion": "hf-unsloth-qwen4-35b-a3b-gguf",
+    "license": "Open-Source",
+    "contentHash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+    "lastHarvestedAt": "2026-12-04T03:02:54.667Z",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf"
   }
 }

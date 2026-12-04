@@ -15957,3 +15957,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-abenzerps-qwen-image-2-1-turbo-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Turbo-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-04T02:52:58.774Z |
 | `learn-github-dylanvann-react-native-fast-image` | `https://github.com/DylanVann/react-native-fast-image` | `fae02096` | Multi-dimensional audit evidence | 2026-12-04T02:53:07.445Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `2561a92e` | Multi-dimensional audit evidence | 2026-12-04T02:53:14.858Z |
+| `learn-huggingface-unsloth-qwen4-35b-a3b-gguf` | `https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T03:02:54.667Z |
+| `learn-huggingface-microsoft-mage-vl-cowork` | `https://huggingface.co/microsoft/Mage-VL-Cowork` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-04T03:02:57.279Z |
+| `learn-dom-d-38037c28` | `project://hf-unsloth-qwen4-35b-a3b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | 2026-12-04T03:03:40.871Z |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T02:53:19.611Z",
+  "updated_at": "2026-12-04T03:03:40.926Z",
   "stats": {
-    "total_discovered": 14096,
-    "approved_pending_harvest": 13393,
+    "total_discovered": 14097,
+    "approved_pending_harvest": 13394,
     "harvested_count": 0,
     "rejected_count": 703,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13410,
+      "COMMUNITY_AND_EXPERT": 13411,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305221,6 +305221,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dylanvann-react-native-fast-image-learnings.md",
         "fileName": "dylanvann-react-native-fast-image-learnings.md"
+      }
+    },
+    "SRC-1CEEC18528E4": {
+      "id": "SRC-1CEEC18528E4",
+      "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "title": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T03:03:40.926Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
+        "fileName": "hf-unsloth-qwen4-35b-a3b-gguf-learnings.md"
       }
     }
   }

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:53:14.865Z",
-  "total_cycles_completed": 15093,
-  "total_learnings_persisted": 15093,
+  "last_updated": "2026-12-04T03:02:57.285Z",
+  "total_cycles_completed": 15095,
+  "total_learnings_persisted": 15095,
   "total_rules_promoted": 13177,
   "history": [
-    {
-      "timestamp": "2026-12-03T15:46:56.038Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T15:47:02.355Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T15:56:55.954Z",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
@@ -1403,6 +1389,20 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:02:54.674Z",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:02:57.285Z",
+      "repository": "microsoft/Mage-VL-Cowork",
+      "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

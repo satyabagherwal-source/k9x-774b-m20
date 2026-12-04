@@ -5658,3 +5658,7 @@ https://huggingface.co/google/medgemma-2-26B-A4B-it
 # --- Automatically Discovered by AI Scout Engine [2026-12-04T02:32:23.952Z] ---
 # [HUGGINGFACE-AI-MODELS] Qwen/Qwen4-35B-A3B (2912 score) - Verified Hugging Face Model: Qwen/Qwen4-35B-A3B (290 likes, 12 downloads)
 https://huggingface.co/Qwen/Qwen4-35B-A3B
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T03:02:47.902Z] ---
+# [HUGGINGFACE-AI-MODELS] unsloth/Qwen4-35B-A3B-GGUF (1590 score) - Verified Hugging Face Model: unsloth/Qwen4-35B-A3B-GGUF (159 likes, 0 downloads)
+https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF

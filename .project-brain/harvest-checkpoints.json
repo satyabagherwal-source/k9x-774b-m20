@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T02:53:14.869Z",
+  "last_updated": "2026-12-04T03:02:57.289Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17841,14 +17841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-mage-vl-cowork",
-      "content_hash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
-      "verified_at": "2026-11-29T06:22:28.378Z",
+      "content_hash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
+      "verified_at": "2026-12-04T03:02:57.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:22:28.378Z"
+      "last_updated": "2026-12-04T03:02:57.288Z"
     },
     "Qwen/Qwen3-Embedding-0.6B": {
       "repository": "Qwen/Qwen3-Embedding-0.6B",
@@ -21299,6 +21299,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T02:32:30.324Z"
+    },
+    "unsloth/Qwen4-35B-A3B-GGUF": {
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+      "content_hash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+      "verified_at": "2026-12-04T03:02:54.677Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T03:02:54.677Z"
     }
   },
   "repos": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:53:21.685Z",
-  "total_records": 3283,
+  "last_updated": "2026-12-04T03:03:43.231Z",
+  "total_records": 3286,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1188,
+      "total": 1191,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1279,7 +1279,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i",
         "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants",
         "DOM-D-D09928D3",
-        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",
+        "DOM-D-38037C28",
+        "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv"
       ]
     },
     "E": {
@@ -16074,8 +16077,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "35a6f6a20fe58af4c80ca8757968a00aed62d41170a6a05c9da993c50391fd85",
-      "created_at": "2026-12-03T17:44:14.283Z"
+      "content_hash": "554ab7f76f2486cbb958d5c9318f92e68e2291a5458ad91f5ce99603a929760e",
+      "created_at": "2026-12-04T03:03:43.231Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26740,8 +26743,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-research-knowledge-intelligence-microsoft-mage-vl-co.md",
       "repository": "microsoft/Mage-VL-Cowork",
-      "content_hash": "3f37957672276666f6c4089b9f0c9e81c8fc9e2db8d1ad574726dfe424936481",
-      "created_at": "2026-11-29T06:22:28.702Z"
+      "content_hash": "38c888a5d19fa0a22e0ed6c2912bb01aaefb18397897ad73fa6cfcc7c729f126",
+      "created_at": "2026-12-04T03:02:57.549Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -26758,8 +26761,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-mage-vl-cowork-learnings-research-knowledge-intelligence-hf-microso.md",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
-      "content_hash": "2bcf7785e1c7a13a4bf6f4071100b8a2152c989f9d4effcd347202ec5866cc27",
-      "created_at": "2026-11-29T06:22:46.619Z"
+      "content_hash": "b40c8df483bed77796e7b7d1e9aec258b6da2efae11f4204c330e2c462c556c3",
+      "created_at": "2026-12-04T03:03:41.981Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -56498,6 +56501,66 @@
       "repository": "dylanvann-react-native-fast-image-learnings",
       "content_hash": "85beb7146020eae889ad50f980839a4b44bb6015390645100859f757de391336",
       "created_at": "2026-12-04T02:53:20.261Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-research-knowledge-intelligence-unsloth-qwen4-35b-.md",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "content_hash": "b93dedda3e03a3efa3540d6cdd49d8e91613930499f07332289d82314f931487",
+      "created_at": "2026-12-04T03:02:54.940Z"
+    },
+    "DOM-D-38037C28": {
+      "record_id": "DOM-D-38037C28",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): unsloth/Qwen4-35B-A3B-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF))  \n> **Source Version**: `hf-unsloth-q`  \n> **License**: Open-Source",
+      "content_hash": "07a22b58eaf792592c7fe26249f62550ff9746ad0c214604f6c18122a744eb4a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-unsloth-qwen4-35b-a3b-gguf/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T03:03:08.748Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-unsloth-qwen4-35b-a3b-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-unsloth-qwen4-35b-a3b-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T03:03:40.819Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-learnings-research-knowledge-intelligence-hf-unslo.md",
+      "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
+      "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
+      "created_at": "2026-12-04T03:03:41.325Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-GJWY",
-    "timestamp": "2026-12-02T15:08:33.106Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-TB56",
-    "timestamp": "2026-12-02T15:18:28.266Z",
-    "repository": "Agent-Field/agentfield",
-    "learningId": "learn-github-agent-field-agentfield",
-    "contentHash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-61XE",
     "timestamp": "2026-12-02T15:28:22.850Z",
     "repository": "sharkdp/bat",
@@ -7492,6 +7462,36 @@
     "contentHash": "a230872c6ca3fb55c94ed9380b36bf01d66da43c86c58d6c064e6698c699063f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-F2RQ",
+    "timestamp": "2026-12-04T03:02:54.662Z",
+    "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+    "contentHash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-F4SA",
+    "timestamp": "2026-12-04T03:02:57.274Z",
+    "repository": "microsoft/Mage-VL-Cowork",
+    "learningId": "learn-huggingface-microsoft-mage-vl-cowork",
+    "contentHash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

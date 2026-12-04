@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T02:53:21.948Z",
-  "total_verified_learnings": 9210,
+  "last_updated": "2026-12-04T03:03:43.505Z",
+  "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30144,
+  "total_items": 30147,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232361,9 +232361,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "35a6f6a20fe58af4c80ca8757968a00aed62d41170a6a05c9da993c50391fd85",
+      "content_hash": "554ab7f76f2486cbb958d5c9318f92e68e2291a5458ad91f5ce99603a929760e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:44:14.283Z"
+      "persisted_at": "2026-12-04T03:03:43.231Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -232373,9 +232373,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4866fbb5715424ea106abaf7ffbeeb2fb70690d8d71350bfdfa7938789db5aa0",
+      "content_hash": "c71294abceb82e13dc58b00eaee30741f3a0b206fbaa53a14d3c0d3811366821",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:44:14.511Z"
+      "persisted_at": "2026-12-04T03:03:43.505Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -275669,7 +275669,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "41a109a8fa965996a22339f35cac02b65c9ce8451320d630e20526687933e78b",
+      "content_hash": "3cbc8c049604423d916661ae2cbe50b452ec9ff03c3e686c7b30195606125abc",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-mage-vl-cowork-learnings.md",
       "promoted_rules": [],
@@ -275678,7 +275678,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:22:28.007Z",
+      "verified_at": "2026-12-04T03:02:56.948Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275695,9 +275695,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Mage-VL-Cowork Core Invariants",
       "repository": "microsoft/Mage-VL-Cowork",
       "source_version": "hf-microsoft-mage-vl-cowork",
-      "content_hash": "3f37957672276666f6c4089b9f0c9e81c8fc9e2db8d1ad574726dfe424936481",
+      "content_hash": "38c888a5d19fa0a22e0ed6c2912bb01aaefb18397897ad73fa6cfcc7c729f126",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:22:28.702Z"
+      "persisted_at": "2026-12-04T03:02:57.549Z"
     },
     "learn-github-sweetpad-dev-sweetpad": {
       "learning_id": "learn-github-sweetpad-dev-sweetpad",
@@ -275836,9 +275836,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-mage-vl-cowork-learnings Core Invariants",
       "repository": "hf-microsoft-mage-vl-cowork-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bcf7785e1c7a13a4bf6f4071100b8a2152c989f9d4effcd347202ec5866cc27",
+      "content_hash": "b40c8df483bed77796e7b7d1e9aec258b6da2efae11f4204c330e2c462c556c3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:22:46.619Z"
+      "persisted_at": "2026-12-04T03:03:41.981Z"
     },
     "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-sweetpad-dev-sweetpad-learnings-core-invariants",
@@ -356310,13 +356310,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J48D-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G40Z-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "29394b873a658f3cb199990b1c6133bcb009e428dbc9fabee7e43ac860abe01d",
+      "content_hash": "92ecf1a3cd5b86bea3ebf0c153c02b74ec5fe59f11b3b6fd85b9c04fd48d2ea8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T00:18:05.485Z"
+      "persisted_at": "2026-12-04T03:03:42.948Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -417500,6 +417500,57 @@
       "content_hash": "e1993e5f9f9c1e335ecb07b8f07fbebba8a0292d2878d470740586c184451b4e",
       "domain_letter": "I",
       "persisted_at": "2026-12-04T02:53:21.402Z"
+    },
+    "learn-huggingface-unsloth-qwen4-35b-a3b-gguf": {
+      "learning_id": "learn-huggingface-unsloth-qwen4-35b-a3b-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "unsloth/Qwen4-35B-A3B-GGUF",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "slug": "hf-unsloth-qwen4-35b-a3b-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
+      "content_hash": "28ac92d4cb97514106dea77bf306570c03ed18cae3032347bf58611af89f952d",
+      "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T03:02:54.341Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen4-35b-a3b-gguf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-research-knowledge-intelligence-unsloth-qwen4-35b-.md",
+      "title": "Research & Knowledge Intelligence: unsloth/Qwen4-35B-A3B-GGUF Core Invariants",
+      "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+      "source_version": "hf-unsloth-qwen4-35b-a3b-gguf",
+      "content_hash": "b93dedda3e03a3efa3540d6cdd49d8e91613930499f07332289d82314f931487",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T03:02:54.940Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen4-35b-a3b-gguf-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen4-35b-a3b-gguf-learnings-research-knowledge-intelligence-hf-unslo.md",
+      "title": "Research & Knowledge Intelligence: hf-unsloth-qwen4-35b-a3b-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T03:03:41.325Z"
     }
   },
   "ai-builder-brain": {

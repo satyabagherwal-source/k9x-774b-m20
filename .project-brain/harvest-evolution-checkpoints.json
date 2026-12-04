@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:53:22.184Z",
+  "last_updated": "2026-12-04T03:03:43.753Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-03T17:44:13.493Z",
+      "processed_at": "2026-12-04T03:03:42.294Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1053,7 +1053,7 @@
       "staged_for_review": 1
     },
     "hf-microsoft-mage-vl-cowork-learnings.md": {
-      "processed_at": "2026-11-29T06:22:46.253Z",
+      "processed_at": "2026-12-04T03:03:41.615Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4356,9 +4356,14 @@
       "processed_at": "2026-12-04T02:53:19.551Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-unsloth-qwen4-35b-a3b-gguf-learnings.md": {
+      "processed_at": "2026-12-04T03:03:40.871Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7512,
-  "total_canonical_promoted": 705,
-  "total_staged_for_review": 5676
+  "total_dossiers_evaluated": 7515,
+  "total_canonical_promoted": 706,
+  "total_staged_for_review": 5677
 }
