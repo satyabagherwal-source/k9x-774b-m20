@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T20:57:13.817Z",
+  "last_updated": "2026-12-04T21:09:15.828Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "5fef0dae5b8fecf3d9b6fb64c3bcddac4a3478ae7191fce87deff62c6b3159fc",
-      "verified_at": "2026-12-03T19:52:22.185Z",
+      "content_hash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
+      "verified_at": "2026-12-04T21:09:15.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:52:22.185Z"
+      "last_updated": "2026-12-04T21:09:15.827Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
-      "verified_at": "2026-12-03T21:22:31.800Z",
+      "content_hash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
+      "verified_at": "2026-12-04T21:09:09.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:22:31.800Z"
+      "last_updated": "2026-12-04T21:09:09.560Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "c2c4280560cbb903f28a4b4678e72035bdd8279128b22a1b1186c04b1d10ee42",
-      "verified_at": "2026-12-03T13:17:35.760Z",
+      "content_hash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
+      "verified_at": "2026-12-04T21:09:03.023Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:17:35.760Z"
+      "last_updated": "2026-12-04T21:09:03.023Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
@@ -19686,14 +19686,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentinel7-h3",
-      "content_hash": "f1eeecabf2d84e110225bf5994dc1e28f02c1f6a8125edbd51c608816a23d447",
-      "verified_at": "2026-11-27T23:39:11.060Z",
+      "content_hash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
+      "verified_at": "2026-12-04T21:08:57.827Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:39:11.060Z"
+      "last_updated": "2026-12-04T21:08:57.827Z"
     },
     "AngelSlim/Hy4-flash-GGUF": {
       "repository": "AngelSlim/Hy4-flash-GGUF",

@@ -16188,3 +16188,7 @@ Every entry in this ledger must capture:
 | `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `960f7d19` | Multi-dimensional audit evidence | 2026-12-04T20:57:11.079Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `ca441a45` | Multi-dimensional audit evidence | 2026-12-04T20:57:13.804Z |
 | `learn-dom-d-6c9d3464` | `project://simonschubert-linuxcommandlibrary` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | 2026-12-04T20:57:50.936Z |
+| `learn-huggingface-sentinel7-h3` | `https://huggingface.co/Sentinel7/h3` | `hf-sentine` | Multi-dimensional audit evidence | 2026-12-04T21:08:57.815Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `edf4ac3b` | Multi-dimensional audit evidence | 2026-12-04T21:09:03.011Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `a378fbb2` | Multi-dimensional audit evidence | 2026-12-04T21:09:09.549Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8d53005c` | Multi-dimensional audit evidence | 2026-12-04T21:09:15.816Z |

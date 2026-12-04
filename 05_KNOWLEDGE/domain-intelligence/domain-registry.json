@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T20:57:51.658Z",
+  "last_updated": "2026-12-04T21:09:24.849Z",
   "total_records": 3356,
   "domains": {
     "A": {
@@ -12945,8 +12945,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "9d91acc3a331585185c5de1096ca4d7fa15b2998451cb7ac1fe48f975a67323c",
-      "created_at": "2026-12-03T21:22:32.376Z"
+      "content_hash": "914450d4102e2c61f2a23c213877b8ea6feddffb0426e9cd1febc78fdac537f4",
+      "created_at": "2026-12-04T21:09:10.297Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -13040,8 +13040,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "8c2d5f7d164b46e3df63b1fe5ad3db569b4bef916e1a43693651af1c1c3853e9",
-      "created_at": "2026-12-03T21:22:46.181Z"
+      "content_hash": "c4d370acfd8a90c082389608a59897b16a84e4e1ef0c0b049e70f47bbd02141d",
+      "created_at": "2026-12-04T21:09:24.849Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -24615,8 +24615,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "1bc483152acfad3dcd11c3b6b08267df009e3525be091adc5c0157d60d5335da",
-      "created_at": "2026-12-02T22:57:06.518Z"
+      "content_hash": "b4bdd3a0cce6622d5fa24bc50a20912b08570c5bda4b795d274e961ed678cc74",
+      "created_at": "2026-12-04T21:09:16.532Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -34990,8 +34990,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "3612329ec651d387fb5573ca3fb40facc4539da282fcba3888d415a49de8ccde",
-      "created_at": "2026-12-02T10:18:18.613Z"
+      "content_hash": "a0e037ff4fc2db391395565742ea91dcc274d23d1f06b63bd127c15dd84ad836",
+      "created_at": "2026-12-04T21:09:03.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -35008,8 +35008,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "67e8057ce63639f6931d277b1afd096136a524b251fab7e13f1e2230f647789e",
-      "created_at": "2026-12-02T10:20:28.934Z"
+      "content_hash": "2f211a5a85a4fdf3b73cd35311535f663234899a5f9f6e6c948f1db2cea53fe5",
+      "created_at": "2026-12-04T21:09:21.040Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",
@@ -43495,8 +43495,8 @@
       "title": "Research & Knowledge Intelligence: Sentinel7/h3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-research-knowledge-intelligence-sentinel7-h3-core-invariants.md",
       "repository": "Sentinel7/h3",
-      "content_hash": "b4845b2dc585fb6fcb6c7d663e211a30e5393f4cfedd9d5d6ad3b8e36eabc0f9",
-      "created_at": "2026-11-27T23:39:11.299Z"
+      "content_hash": "83a4e5ca01e66b66df261007f5129ff4aa5442383c195d055d92c72271c10eb7",
+      "created_at": "2026-12-04T21:08:58.198Z"
     },
     "DOM-D-A5C5FED6": {
       "record_id": "DOM-D-A5C5FED6",
@@ -43546,8 +43546,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentinel7-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentinel7-h3-learnings-research-knowledge-intelligence-hf-sentinel7-h3-learni.md",
       "repository": "hf-sentinel7-h3-learnings",
-      "content_hash": "7ad6aed6ca3d9761dacdef28475dc5f824a9e06305b745d8947227f7427f29e8",
-      "created_at": "2026-11-27T23:39:24.326Z"
+      "content_hash": "449775058ba714ea7579d3b55a5b61822370fcd322c1c3c1d049d64c44821c76",
+      "created_at": "2026-12-04T21:09:22.079Z"
     },
     "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lxml-lxml-core-invariants",

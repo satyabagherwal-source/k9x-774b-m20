@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-PLXC",
-    "timestamp": "2026-12-03T09:27:20.640Z",
-    "repository": "TanStack/query",
-    "learningId": "learn-github-tanstack-query",
-    "contentHash": "c7cc459f46809695faf5403de8130718de043137ecef9b3380183fce6469c5fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-PUCH",
-    "timestamp": "2026-12-03T09:27:31.553Z",
-    "repository": "pingcap/autoflow",
-    "learningId": "learn-github-pingcap-autoflow",
-    "contentHash": "5d5771697eeea4869d628c2280b60ecb192704987cb8c4b4e3257ae008a5843f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-6U4F",
-    "timestamp": "2026-12-03T09:40:44.415Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-6VRT",
-    "timestamp": "2026-12-03T09:40:46.553Z",
-    "repository": "preactjs/preact",
-    "learningId": "learn-github-preactjs-preact",
-    "contentHash": "f1a1456f9f8e941a21fb0505543222d4c9114f0e3e6dee762314229d0306be82",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-72TQ",
     "timestamp": "2026-12-03T09:40:55.694Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7430,66 @@
     "repository": "kube-rs/kube",
     "learningId": "learn-github-kube-rs-kube",
     "contentHash": "fb8f9cb1f98d7cd13b291fa7d376c80f0770f8311d242c500a53a1fdda13395d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-7QZ6",
+    "timestamp": "2026-12-04T21:08:57.810Z",
+    "repository": "Sentinel7/h3",
+    "learningId": "learn-huggingface-sentinel7-h3",
+    "contentHash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-7UZI",
+    "timestamp": "2026-12-04T21:09:03.006Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-8013",
+    "timestamp": "2026-12-04T21:09:09.543Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-84V7",
+    "timestamp": "2026-12-04T21:09:15.811Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

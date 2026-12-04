@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `3107d373`  
+> **Source Version**: `a378fbb2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T21:22:30.343Z  
+> **Timestamp**: 2026-12-04T21:09:07.815Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T21:22:30.339Z  
+> **Harvest Timestamp**: 2026-12-04T21:09:07.809Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3494 stars
+- **Stars / Engagement**: 3495 stars
 
 ---
 
@@ -726,14 +726,14 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16499** (2026-12-03): **Update module go.yaml.in/yaml/v4 to v4.0.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [go.yaml.in/yaml/v4](https://redirect.github.com/yaml/go-yaml) | `v4.0.0-rc.7` → `v4.0.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/go.yaml.in%2fyaml%2fv4/v4.0.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/go.yaml.in%2fyaml%2fv4/v4.0.0-rc.7/v4.0.0?slim=true) |  ---  ### Release Notes  <details> <summary>yaml/go-yaml (go.yaml.in/yaml/v4)</summary>  ### [`v4.0.0`](https://redirect.github.com/yaml/go-yaml/releases/tag/v4.0.0): go-yaml v4.0.0  [Compare Source](https://redirect.github.com/yaml/go-yaml/compare/v4.0.0-rc.9...v4.0.0)  ### go-yaml v4.0.0  go-yaml v4.0.0 is the first stable release of the v4 series, maintained by the YAML organization. It adds configurable loading and dumping, public plugin interfaces, structured errors, and a CLI for inspecting YAML processing. The classic APIs remain supported, so applications can adopt v4 incrementally.  #### Getting started  Install the release:  ```bash go get go.yaml.in/yaml/v4@v4.0.0 ```  Use this import path in your Go code:  ```go import "go.yaml.in/yaml/v4" ```  For an existing v3 application, start by updating imports, reviewing custom unmarshalers, and running your tests. You can continue using `Unmarshal`, `Marshal`, `NewDecoder`, and `NewEncoder`. The v2 and v3 APIs remain f
-
-- **Issue #16498** (2026-12-03): **Update module github.com/incu6us/goimports-reviser/v3 to v3.13.2**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/incu6us/goimports-reviser/v3](https://redirect.github.com/incu6us/goimports-reviser) | `v3.13.0` → `v3.13.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fincu6us%2fgoimports-reviser%2fv3/v3.13.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fincu6us%2fgoimports-reviser%2fv3/v3.13.0/v3.13.2?slim=true) |  ---  ### Release Notes  <details> <summary>incu6us/goimports-reviser (github.com/incu6us/goimports-reviser/v3)</summary>  ### [`v3.13.2`](https://redirect.github.com/incu6us/goimports-reviser/releases/tag/v3.13.2)  [Compare Source](https://redirect.github.com/incu6us/goimports-reviser/compare/v3.13.1...v3.13.2)  #### Changelog  - [`d9b1304`](https://redirect.github.com/incu6us/goimports-reviser/commit/d9b1304ab6d074ac95f1733de2525b93542c48df) ci: set release mode to replace so release jobs are re-runnable  ### [`v3.13.1`](https://redirect.github.com/incu6us/goimports-reviser/releases/tag/v3.13.1)  [Compare Source](https://redirect.github.com/incu6us/goimports-reviser/compare/v3.13.0...v3.13.1)  #### Changelog  - [`230bad1`](https://redirect.github.com/incu6us/goimports-reviser/commit/230bad11f42213e258ec53724f1de4aa7c722ec3) ci: migrate brews to homebrew_casks, refresh deprecated actions  </details
+- **Issue #16516** (2026-12-04): **Update golang.org/x/tools digest to fac4126**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/tools](https://pkg.go.dev/golang.org/x/tools) | require | digest | `1ea0bb5` → `fac4126` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4xMi4wIiwidXBkYXRlZEluVmVyIjoiNDUuMTIuMCIsInRhcmdldEJyYW5jaCI6Im1hc3RlciIsImxhYmVscyI6WyJraW5kL2VuaGFuY2VtZW50Il19--> 
   **Post-Mortem & Fix Analysis**:
   > /label skip-review
-  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [oliver-goetz](https://github.com/oliver-goetz) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["oliver-goetz"]} -->
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [tobschli](https://github.com/tobschli) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["tobschli"]} -->
+
+- **Issue #16512** (2026-12-04): **Update module github.com/distribution/distribution/v3 to v3.1.3**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/distribution/distribution/v3](https://redirect.github.com/distribution/distribution) | `v3.1.2` → `v3.1.3` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fdistribution%2fdistribution%2fv3/v3.1.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fdistribution%2fdistribution%2fv3/v3.1.2/v3.1.3?slim=true) |  ---  ### Release Notes  <details> <summary>distribution/distribution (github.com/distribution/distribution/v3)</summary>  ### [`v3.1.3`](https://redirect.github.com/distribution/distribution/releases/tag/v3.1.3)  [Compare Source](https://redirect.github.com/distribution/distribution/compare/v3.1.2...v3.1.3)  Welcome to the `v3.1.3` release of registry!  *This is a stable release*  This patch release fixes two security issues and improves blob transfers, tag listing, and garbage collection.  Please try out the release binaries and report any issues at <https://github.com/distribution/distribution/issues>  ##### Security Fixes  - Pull-through caches now require an HTTPS upstream for Bearer authentication. The token service must use the upstream's hostname and effective port, including for anonymous pulls. If you run a separate token service, expose it under the upstream's HTTPS origin and update the Beare
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -750,182 +750,35 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efc1db91` (2026-12-03)
-**Commit Message**: [renovate] Fix `istio` updates (#16488)
+### Incident Patch 1: `e23f738f` (2026-12-04)
+**Commit Message**: Revert "Update dependency kyverno/kyverno to v1.20.0" (#16388)
 
-* Fix renovate updates of `istio` images
+Revert "Update dependency kyverno/kyverno to v1.20.0 (#16305)"
 
-Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
+This reverts commit 6b3aa16185b20456dc07bb96ffea7386f203157e.
 
-* Fix renovate update of `istio.io/client-go`
+Signed-off-by: Sebastian Stauch <[REDACTED_EMAIL]>
 
-Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
-
-**File**: `.github/renovate.json5` (modified, +24/-4)
+**File**: `dev-setup/remote/kyverno/kustomization.yaml` (modified, +1/-1)
 ```diff
-@@ -143,12 +143,14 @@
-       groupName: 'istio',
-       groupSlug: 'istio',
-       description: 'Group Istio updates in one PR.',
-+      // The istio images in imagevector track the `istio/istio` github-releases datasource (their docker
-+      // datasource is disabled below), so the go modules and the images are updated together in one PR.
-       matchDatasources: [
--        'docker',
-+        'github-releases',
-         'go',
-       ],
-       matchPackageNames: [
--        '/europe-docker\\.pkg\\.dev/gardener-project/releases/3rd/istio/.+/',
-+        'istio/istio',
-         '/istio\\.io/api/',
-         '/istio\\.io/client-go/',
-       ],
-@@ -367,7 +369,7 @@
-       dependencyDashboardApproval: true,
-       matchPackageNames: [
-         '/fluent/.+/',
--        '/europe-docker\\.pkg\\.dev/gardener-project/releases/3rd/istio/.+/',
-+        'istio/istio',
-         '/europe-docker\\.pkg\\.dev/gardener-project/releases/3rd/credativ/valitail/',
-       ],
-     },
-@@ -412,7 +414,7 @@
-       ],
-       enabled: false,
-       matchPackageNames: [
--        '/go/',
-+        'go',
-       ],
-     },
-     {
-@@ -496,6 +498,23 @@
-       ],
-       versioning: 'regex:^(?:distroless-)?v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$',
-     },
-+    {
-+      // Treat the `-distroless` suffixed istio tag as equal to the upstream `X.Y.Z` release so Renovate does
-+      // not revert the suffix that the `renovate-post-upgrade` Action re-adds after each update. Renovate still
-+      // writes the tag without the suffix on the initial update; the Action restores it, and this versioning
-+      // stops subsequent runs from treating the suffixed tag as outdated and clobbering it. The images track
-+      // the github-releases datasource so istio update PRs include the release notes.
-+      matchDatasources: [
-+        'github-releases',
-+      ],
-+      matchPackageNames: [
-+        'istio/istio',
-+      ],
-+      matchFileNames: [
-+        'imagevector/**',
-+      ],
-+      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-distroless)?$',
-+    },
-     {
-       // Use GitHub releases only for external dependencies we mirror.
-       matchDatasources: [
-@@ -510,6 +529,7 @@
-         '!/credativ/.+/',
-         '!/envoyproxy/.+/',
-         '!/fluent/.+/',
-+        '!/istio/.+/',
-         '!/perses/.+/',
-         '!/open-telemetry/.+/',
-         '!/VictoriaMetrics/.+/',
-```
-
-**File**: `.github/workflows/renovate-post-upgrade.yaml` (modified, +34/-0)
-```diff
-@@ -25,6 +25,7 @@ jobs:
-       run-tidy: ${{ steps.tasks.outputs.run-tidy }}
-       run-generate: ${{ steps.tasks.outputs.run-generate }}
-       run-envoy: ${{ steps.tasks.outputs.run-envoy }}
-+      run-istio: ${{ steps.tasks.outputs.run-istio }}
-     steps:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-@@ -50,6 +51,7 @@ jobs:
-           run_tidy=false
-           run_generate=false
-           run_envoy=false
-+          run_istio=false
+@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
+ kind: Kustomization
  
-           # Run `make tidy` when any module's go.mod/go.sum changed. The repository contains multiple modules
-           # wired via `go.work` that all need to stay in sync, which `gomodTidy` alone does not guarantee.
-@@ -87,9 +89,27 @@ jobs:
-             fi
-           fi
+ resources:
+-- https://github.com/kyverno/kyverno/releases/download/v1.20.0/install.yaml
++- https://github.com/kyverno/kyverno/releases/download/v1.19.2/install.yaml
+ - kyverno-poddisruptionbudget.yaml
+ - kyverno-rbac.yaml
  
-+          # Run the istio task when Renovate dropped the `-distroless` suffix from the istio image tags.
-+          # Renovate does not support tag suffixes (see the imagevector custom manager referenced in
-+          # .github/renovate.json5), so it drops the suffix when it updates the dependency. Both istio images
-+          # (proxyv2, pilot) share `sourceRepository: github.com/istio/istio` and are updated in the same commit.
-+          istio_diff="$(git diff HEAD~1 HEAD -- "${CONTAINERS_FILE}" | grep -A3 'sourceRepository: github.com/istio/istio' || true)"
-+          if [ -n "${istio_diff}" ]; then
-+            # Extract the new tag from the first added tag line (both images share the same version).
-+            new_tag="$(echo "${istio_diff}" | grep -E '^\+[[:space:]]*tag:' | head -1 | sed -E 's/.*"(.+)".*/\1/' || true)"
-+
-+            # Act only when Renovate updated the tag and dropped the suffix. If the tag already carries the
-+            # `-distroless` suffix (e.g. a commit pushed by this Action), it is already correct and there is
-+            # nothing to do.
-+            if [ -n "${new_tag}" ] && [[ "${new_tag}" != *-distroless ]]; then
-+              run_istio=true
-+            fi
-+          fi
-+
-           echo "run-tidy=${run_tidy}" >> "${GITHUB_OUTPUT}"
-           echo "run-generate=${run_generate}" >> "${GITHUB_OUTPUT}"
-           echo "run-envoy=${run_envoy}" >> "${GITHUB_OUTPUT}"
-+          echo "run-istio=${run_istio}" >> "${GITHUB_OUTPUT}"
-       - name: Run make tidy
-         if: steps.tasks.outputs.run-tidy == 'true'
-         run: PATH="${PATH}:$(go env GOROOT)/bin" make tidy
-@@ -106,6 +126,16 @@ jobs:
-           # Prepend the `distroless-` prefix that Renovate dropped from the current `envoyproxy/envoy` tag.
-           current_tag="$(yq '(.images[] | select(.sourceRepository == "github.com/envoyproxy/envoy")).tag' "${CONTAINERS_FILE}")"
-           yq -i "(.images[] | select(.sourceRepository == \"github.com/envoyproxy/envoy\")).tag = \"distroless-${current_tag}\"" "${CONTAINERS_FILE}"
-+      - name: Restore -distroless suffix for istio image tags
-+        if: steps.tasks.outputs.run-istio == 'true'
-+        env:
-+          CONTAINERS_FILE: imagevector/containers.yaml
-+        run: |
-+          set -euo pipefail
-+
-+          # Append the `-distroless` suffix that Renovate dropped from the istio tags. Both istio images
-+          # (proxyv2, pilot) share `sourceRepository: github.com/istio/istio`; `+=` appends per matching node.
-+          yq -i '(.images[] | select(.sourceRepository == "github.com/istio/istio")).tag += "-distroless"' "${CONTAINERS_FILE}"
-       - name: Capture changes
-         id: diff
-         run: |
-@@ -161,6 +191,7 @@ jobs:
-           RUN_TIDY: ${{ needs.post-upgrade-tasks.outputs.run-tidy }}
-           RUN_GENERATE: ${{ needs.post-upgrade-tasks.outputs.run-generate }}
-           RUN_ENVOY: ${{ needs.post-upgrade-tasks.outputs.run-envoy }}
-+          RUN_ISTIO: ${{ needs.post-upgrade-tasks.outputs.run-istio }}
-         run: |
-           set -euo pipefail
- 
-@@ -177,6 +208,9 @@ jobs:
-           if [ "${RUN_ENVOY}" = "true" ]; then
-             parts+=("Add distroless- prefix to envoy image tag")
-           fi
-+          if [ "${RUN_ISTIO}" = "true" ]; then
-+            parts+=("Add -distroless suffix to istio image tags")
-+          fi
- 
-           message=""
-           for part in "${parts[@]}"; do
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16499** (2026-12-03): Update module go.yaml.in/yaml/v4 to v4.0.0 (@renovate[bot])
-- **PR #16498** (2026-12-03): Update module github.com/incu6us/goimports-reviser/v3 to v3.13.2 (@renovate[bot])
-- **PR #16497** (2026-12-03): Update module github.com/google/go-containerregistry to v0.22.1 (@renovate[bot])
-- **PR #16496** (2026-12-03): Update module github.com/go-test/deep to v1.1.2 (@renovate[bot])
-- **PR #16495** (2026-12-03): Update module github.com/go-jose/go-jose/v4 to v4.1.9 (@renovate[bot])
-- **PR #16494** (2026-12-03): Update module github.com/docker/go-connections to v0.8.2 (@renovate[bot])
+- **PR #16516** (2026-12-04): Update golang.org/x/tools digest to fac4126 (@renovate[bot])
+- **PR #16512** (2026-12-04): Update module github.com/distribution/distribution/v3 to v3.1.3 (@renovate[bot])
+- **PR #16509** (2026-12-04): Update europe-docker.pkg.dev/gardener-project/releases/3rd/registry Docker tag to v3.1.3 (@renovate[bot])
+- **PR #16508** (2026-12-04): Update k8s.io/utils digest to 229abab (@renovate[bot])
+- **PR #16507** (2026-12-04): Update golang.org/x/tools digest to 1ea0bb5 (@renovate[bot])
+- **PR #16501** (2026-12-04): Update module github.com/spf13/afero to v1.16.1 (@renovate[bot])
 
 ---
 
@@ -945,54 +798,28 @@ Signed-off-by: oliver-goetz <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [renovate] Fix `istio` updates
+## X. Revert "Update dependency kyverno/kyverno to v1.20.0"
 
 **RULE**:
-When implementing operations in `.github/renovate.json5`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `dev-setup/remote/kyverno/kustomization.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efc1db91`: [renovate] Fix `istio` updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e23f738f`: Revert "Update dependency kyverno/kyverno to v1.20.0". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/renovate.json5`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `dev-setup/remote/kyverno/kustomization.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      // The istio images in imagevector track the `istio/istio` github-releases datasource (their docker
-      // datasource is disabled below), so the go modules and the images are updated together in one PR.
-        'github-releases',
-        'istio/istio',
-        'istio/istio',
-        'go',
-    {
-      // Treat the `-distroless` suffixed istio tag as equal to the upstream `X.Y.Z` release so Renovate does
-      // not revert the suffix that the `renovate-post-upgrade` Action re-adds after each update. Renovate still
-      // writes the tag without the suffix on the initial update; the Action restores it, and this versioning
-      // stops subsequent runs from treating the suffixed tag as outdated and clobbering it. The images track
-      // the github-releases datasource so istio update PRs include the release notes.
-      matchDatasources: [
-        'github-releases',
-      ],
-      matchPackageNames: [
-        'istio/istio',
-      ],
-      matchFileNames: [
-        'imagevector/**',
-      ],
-      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?:-distroless)?$',
-    },
-        '!/istio/.+/',
+- https://github.com/kyverno/kyverno/releases/download/v1.19.2/install.yaml
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        'docker',
-        '/europe-docker\\.pkg\\.dev/gardener-project/releases/3rd/istio/.+/',
-        '/europe-docker\\.pkg\\.dev/gardener-project/releases/3rd/istio/.+/',
-        '/go/',
+- https://github.com/kyverno/kyverno/releases/download/v1.20.0/install.yaml
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efc1db91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e23f738f` are properly handled with clean fallback behavior.

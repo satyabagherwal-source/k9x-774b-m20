@@ -16155,3 +16155,7 @@
 | `CYCLE-20261204-SLNL` | `2026-12-04T20:57:11.073Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | Yes (`8caa8ff1...`) |
 | `CYCLE-20261204-SNRA` | `2026-12-04T20:57:13.798Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12293` | Yes (`fb8f9cb1...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T20:57:50.936Z` | `simonschubert-linuxcommandlibrary` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-6C9D3464` [Domain D] | Yes (`f5ea3f21...`) |
+| `CYCLE-20261204-7QZ6` | `2026-12-04T21:08:57.810Z` | `Sentinel7/h3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentinel7-h3-learnings.md` | Yes (`17130e1f...`) |
+| `CYCLE-20261204-7UZI` | `2026-12-04T21:09:03.006Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12294` | Yes (`2d08ba34...`) |
+| `CYCLE-20261204-8013` | `2026-12-04T21:09:09.543Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12295` | Yes (`68e58292...`) |
+| `CYCLE-20261204-84V7` | `2026-12-04T21:09:15.811Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12296` | Yes (`ff25bb88...`) |

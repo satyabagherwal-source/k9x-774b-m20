@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "34fb513d",
+    "sourceVersion": "8d53005c",
     "license": "Apache-2.0",
-    "contentHash": "5fef0dae5b8fecf3d9b6fb64c3bcddac4a3478ae7191fce87deff62c6b3159fc",
-    "lastHarvestedAt": "2026-12-03T19:52:22.177Z",
+    "contentHash": "ff25bb88cbaf1480c56ce237de3f73e4abd827d02c3f781a457a26a3627c35ff",
+    "lastHarvestedAt": "2026-12-04T21:09:15.816Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "3107d373",
+    "sourceVersion": "a378fbb2",
     "license": "Apache-2.0",
-    "contentHash": "62bc946feb121f8a211980e441910a0434da13d3feebfcaa6abd4f94f40fefe1",
-    "lastHarvestedAt": "2026-12-03T21:22:31.792Z",
+    "contentHash": "68e5829245ba318315cac3461a2e3b065a3d8ff29438c6339f93bf27730ee75f",
+    "lastHarvestedAt": "2026-12-04T21:09:09.549Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "370337a8",
+    "sourceVersion": "edf4ac3b",
     "license": "Apache-2.0",
-    "contentHash": "c2c4280560cbb903f28a4b4678e72035bdd8279128b22a1b1186c04b1d10ee42",
-    "lastHarvestedAt": "2026-12-03T13:17:35.751Z",
+    "contentHash": "2d08ba34ebceb6a05b9b2ffe5cd20f6e665d0e267720d3b6236437647cd010b6",
+    "lastHarvestedAt": "2026-12-04T21:09:03.011Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -13065,8 +13065,8 @@
     "sourceUrl": "https://huggingface.co/Sentinel7/h3",
     "sourceVersion": "hf-sentinel7-h3",
     "license": "Open-Source",
-    "contentHash": "f1eeecabf2d84e110225bf5994dc1e28f02c1f6a8125edbd51c608816a23d447",
-    "lastHarvestedAt": "2026-11-27T23:39:11.050Z",
+    "contentHash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
+    "lastHarvestedAt": "2026-12-04T21:08:57.815Z",
     "learningId": "learn-huggingface-sentinel7-h3"
   },
   "hf-angelslim-hy4-flash-gguf": {

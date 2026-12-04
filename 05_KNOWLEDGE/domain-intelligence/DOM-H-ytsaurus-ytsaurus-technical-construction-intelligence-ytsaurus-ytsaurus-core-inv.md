@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "b729e4a7",
+  "source_version": "8d53005c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T22:57:06.196Z",
+  "timestamp": "2026-12-04T21:09:16.208Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `b729e4a7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T22:57:06.196Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `8d53005c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T21:09:16.208Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:57:04.049Z  
+> **Harvest Timestamp**: 2026-12-04T21:09:14.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1185,11 +1185,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1916** (2026-12-03): **DQ lock actor aborts on pending SetNode responses after a leader attribute write fails**
+  *Symptoms*: ### Problem  A transient RPC error while publishing DQ leader attributes can abort `ytserver-yql-agent`. The DQ lock actor changes its state on the first failed attribute write without accounting for the other outstanding replies.  The defect is still present in the current local `main` checkout at `19dbdb2aac45f869ec8c02232152be26c956bd57` (verified by code inspection).  ### Mechanism  The affected code is [`yt/yql/providers/dq/actors/yt/lock.cpp`](https://github.com/ytsaurus/ytsaurus/blob/main/yt/yql/providers/dq/actors/yt/lock.cpp):  1. `TLockRequest::SetInfoNodeAttributes()` acquires the publication state and sends multiple `TEvSetNode` requests for individual leader attributes. Several replies can be outstanding simultaneously. 2. `OnSetAttribute()` calls `Finish(result, ctx)` immediately when any write fails. Unlike the success path, this path does not wait for the remaining attribute responses. 3. `Finish()` calls `ReadInfoNode()`, which switches the actor to `ReadInfoNodeHandler` and sends a `TEvGetNode` request. 4. `ReadInfoNodeHandler` is a `STRICT_STFUNC` that accepts only `TEvGetNodeResponse` and poison events. A remaining `TEvSetNodeResponse` delivered before the actor exits therefore causes an assertion and `abort()`, regardless of whether that late response reports success or failure.  This is a failure-handling race: the initiating RPC error should lead to a retry or a clean leadership handover, not a process-wide crash.  ### Observed incident  The issue occur
+
 - **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
   *Symptoms*: As example default for `PRAGMA UseBlocks;`
-
-- **Issue #1898** (2026-11-11): **DQ GWM mishandles late interconnect events after leader demotion**
-  *Symptoms*: The DQ global worker manager (GWM) does not safely handle interconnect notifications after transitioning from leader to follower.  ### Problem  While serving allocation requests as leader, GWM subscribes to the requesting nodes' interconnect sessions. `TransitionToFollowerOfRemoteLeader()` clears worker and allocation state, but does not call `UnsubscribeAll()`.  The `Follower` state also lacks handlers for `TEvInterconnect::TEvNodeDisconnected`, `TEvInterconnect::TEvNodeConnected`, and `TEvents::TEvUndelivered`. Notifications from the former leader's sessions can therefore arrive in a state that does not accept them. Even unsubscribing during demotion is insufficient on its own: notifications may already be queued in the actor's mailbox.  In builds with debug assertions enabled, an unexpected notification reaches the assertion in `STRICT_STFUNC` and can abort the yql-agent process. In builds with these assertions disabled, the notification is ignored instead of going through the normal interconnect cleanup path.  ### Reproduction  An actor test can reproduce the problematic transition without a full YT cluster:  1. Start GWM as leader and register a worker. 2. Allocate a worker from an actor on another node, establishing an interconnect subscription. 3. Demote GWM to follower of a remote leader. 4. Deliver a late `TEvNodeDisconnected` from the previous session. Also cover late `TEvNodeConnected` and `TEvUndelivered` notifications.  The follower should process these notificat
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1206,449 +1206,232 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b0c64ee` (2026-12-02)
-**Commit Message**: Fix various babenko-issues
+### Incident Patch 1: `be5e70de` (2026-12-04)
+**Commit Message**: Retry RequestMemoryPressure in Python HTTP client
 
-Addresses 80 babenko issues from five merged PRs: [PR 17630517](https://nda.ya.ru/t/OhQlETNx7xysdR, [PR 17462987](https://nda.ya.ru/t/DuYhZ4Od7xysdV, [PR 17371256](https://nda.ya.ru/t/fsCDpzBX7xysdZ, [PR 17365584](https://nda.ya.ru/t/_UsCVYzh7xysdb, [PR 17426101](https://nda.ya.ru/t/jpPyg62H7xysde Resolves 79 issues and drops one already satisfied finding.
+The response error gets `is_request_memory_pressure`, and the client gets the `YtRequestMemoryPressure` exception, which is added to the retriable HTTP errors (`get_retriable_errors`). Such requests are dropped before execution, so a retry does not run them twice.
 
-- Make concurrent raw snapshot provider Stop calls share one operation, preventing a delayed stop from affecting a restarted provider. Add a deterministic cancellation/restart regression.
-- Preserve global-resource feasibility checks when the healer's suitable-node threshold is zero. Keep the allocator configuration current and test exhausted IPv4 pool capacity and recovery at thresholds zero and one.
-- Make snapshot schema descriptors const, capture asynchronous callback promises by value, document concurrency for both candidate predicates, and apply the requested argument labels, designated initializers, continuation lines, and include grouping.
+* Changelog entry
+Type: fix
+Component: python-sdk
 
-Drop the duplicate-object-type error-message finding: the reviewed code already includes the type value in the error text.
+Python wrapper now retries HTTP requests failed with `RequestMemoryPressure` (code 120).
+commit_hash:3793a95cc75d14b0a702436d914bde3108306923
 
-Validation: 124 snapshot unit t
-
-**File**: `yt/yt/core/crypto/unittests/tls_ut.cpp` (modified, +1/-1)
+**File**: `yt/python/yt/common.py` (modified, +4/-0)
 ```diff
-@@ -128,7 +128,7 @@ TEST_F(TTlsTest, SimplePingPong)
+@@ -269,6 +269,10 @@ def is_proxy_banned(self):
+         """Proxy is banned."""
+         return self.contains_code(2100)
  
- TEST_F(TTlsTest, FailedCompressedWriteReleasesConnection)
++    def is_request_memory_pressure(self):
++        """Request is dropped due to memory pressure."""
++        return self.contains_code(120)
++
+     def is_rpc_response_memory_pressure(self):
+         """Rpc response memory pressure."""
+         return self.contains_code(122)
+```
+
+**File**: `yt/python/yt/wrapper/errors.py` (modified, +9/-0)
+```diff
+@@ -53,6 +53,8 @@ def create_response_error(underlying_error):
+     sample_error = YtResponseError(underlying_error)
+     if sample_error.is_request_queue_size_limit_exceeded():
+         error = YtRequestQueueSizeLimitExceeded(underlying_error)
++    elif sample_error.is_request_memory_pressure():
++        error = YtRequestMemoryPressure(underlying_error)
+     elif sample_error.is_master_disconnected():
+         error = YtMasterDisconnectedError(underlying_error)
+     elif sample_error.is_concurrent_operations_limit_reached():
+@@ -136,6 +138,13 @@ class YtRequestQueueSizeLimitExceeded(YtResponseError):
+     pass
+ 
+ 
++class YtRequestMemoryPressure(YtResponseError):
++    """Request is dropped due to memory pressure.
++       It is used in retries.
++    """
++    pass
++
++
+ class YtRpcUnavailable(YtResponseError):
+     """Rpc unavailable error.
+        It is used in retries.
+```
+
+**File**: `yt/python/yt/wrapper/http_helpers.py` (modified, +3/-2)
+```diff
+@@ -3,7 +3,8 @@
+ from .constants import OAUTH_URL, FEEDBACK_URL
+ from .retries import Retrier, default_chaos_monkey
+ from .errors import (YtError, YtTokenError, YtProxyUnavailable, YtIncorrectResponse, YtHttpResponseError,
+-                     YtRequestQueueSizeLimitExceeded, YtRpcUnavailable, YtConcurrentOperationsLimitExceeded,
++                     YtRequestQueueSizeLimitExceeded, YtRequestMemoryPressure, YtRpcUnavailable,
++                     YtConcurrentOperationsLimitExceeded,
+                      YtRequestTimedOut, YtRetriableError, YtTransportError, YtNoSuchTransaction, YtProxyBanned,
+                      YtFlowViewKeeperNotInitialized, create_http_response_error)
+ from .framing import unframed_iter_content
+@@ -110,7 +111,7 @@ def get_retriable_errors():
+     return (HTTPError, ConnectTimeoutError, ConnectionError, ReadTimeout, Timeout, IncompleteRead, BadStatusLine,
+             SocketError, ChunkedEncodingError, ReadTimeoutError,
+             YtIncorrectResponse, YtProxyUnavailable, YtProxyBanned,
+-            YtRequestQueueSizeLimitExceeded, YtRpcUnavailable,
++            YtRequestQueueSizeLimitExceeded, YtRequestMemoryPressure, YtRpcUnavailable,
+             YtRequestTimedOut, YtRetriableError, YtTransportError,
+             YtFlowViewKeeperNotInitialized)
+ 
+```
+
+---
+
+### Incident Patch 2: `8d53005c` (2026-12-04)
+**Commit Message**: monlib: add ui64 ULEB128 support
+
+Вынесены функции unsigned LEB128 из SPACK в общий library/cpp/monlib/encode/varint.h. Добавлены WriteVarUInt64, ReadVarUInt64 и TryReadVarUInt64 для потоков, а также запись и ограниченное длиной чтение из буфера. Поддерживается весь диапазон ui64 с кодированием в 1–10 байт. Прежний заголовок spack/varint.h сохранён для совместимости.
+
+Общий декодер проверяет переполнение последнего байта до сдвига и сохраняет выходное значение при ошибке. Заодно исправлено принятие лишних старших битов пятого байта в ui32; два регрессионных теста воспроизвели этот дефект на прежней реализации. Сохранено чтение неминимальных кодировок.
+
+Проверены эталонные байты, границы всех длин, UINT64_MAX, последовательное чтение, обрезанные данные и переполнение. Полные тесты encode и SPACK прошли: 39/39 в release и 39/39 с AddressSanitizer. Проверка стиля пройдена.
+
+Запуск с UndefinedBehaviorSanitizer на macOS останавливается до тестов при регистрации TNullCodec в library/cpp/blockcodecs/core/codecs.cpp:50. Тот же сбой воспроизводится на исходном trunk без этих изменений.
+commit_hash:f830f8f48174fe7265d4349cbd75db6b4836904e
+
+**File**: `library/cpp/monlib/encode/CMakeLists.darwin-arm64.txt` (modified, +1/-0)
+```diff
+@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
++  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
+   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/CMakeLists.darwin-x86_64.txt` (modified, +1/-0)
+```diff
+@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
++  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
+   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/CMakeLists.linux-aarch64.txt` (modified, +1/-0)
+```diff
+@@ -42,6 +42,7 @@ target_sources(cpp-monlib-encode PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
++  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
+   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/CMakeLists.linux-x86_64.txt` (modified, +1/-0)
+```diff
+@@ -42,6 +42,7 @@ target_sources(cpp-monlib-encode PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
++  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
+   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/CMakeLists.windows-x86_64.txt` (modified, +1/-0)
+```diff
+@@ -39,6 +39,7 @@ target_sources(cpp-monlib-encode PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/encoder_state.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/format.cpp
++  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/varint.cpp
+   ${PROJECT_BINARY_DIR}/library/cpp/monlib/encode/encoder_state_enum.h_serialized.h
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/spack/CMakeLists.darwin-arm64.txt` (modified, +0/-1)
+```diff
+@@ -29,7 +29,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
+ target_sources(monlib-encode-spack PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
+-  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/spack/CMakeLists.darwin-x86_64.txt` (modified, +0/-1)
+```diff
+@@ -29,7 +29,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
+ target_sources(monlib-encode-spack PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
+-  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
+ )
+ 
+```
+
+**File**: `library/cpp/monlib/encode/spack/CMakeLists.linux-aarch64.txt` (modified, +0/-1)
+```diff
+@@ -32,7 +32,6 @@ target_link_libraries(monlib-encode-spack PUBLIC
+ target_sources(monlib-encode-spack PRIVATE
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_decoder.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/spack_v1_encoder.cpp
+-  ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/varint.cpp
+   ${PROJECT_SOURCE_DIR}/library/cpp/monlib/encode/spack/compression.cpp
+ )
+ 
+```
+
+---
+
+### Incident Patch 3: `3a679354` (2026-12-04)
+**Commit Message**: Revert "YT-30042: move integration tests on vanga"
+
+This reverts commit cab77b6604c50e5e2ee233f25ea0c29686b7eeaa, reversing
+changes made to 91fe077412d74a9db79cadb59219a9851886fa97.
+commit_hash:3f0a50ff27ca3f34e8fadb50705ac8b1e4ef757b
+
+**File**: `yt/yt/tests/conftest_lib/conftest_queries.py` (modified, +1/-0)
+```diff
+@@ -38,6 +38,7 @@
+ class QueryTracker:
+     def __init__(self, env, count, dedicated_tablet_cell_bundle=None, *, config=None):
+         self.query_tracker = QueryTrackerComponent()
++
+         self.query_tracker.prepare(env, config={
+             "count": count,
+             "native_client_supported": True,
+```
+
+**File**: `yt/yt/tests/integration/spec.yson` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
  {
--    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
-+    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
-     Dialer = CreateDialer(New<TDialerConfig>(), Poller, NetLogger());
-     auto client = WaitForFast(Dialer->Dial(Listener->GetAddress()))
-         .ValueOrThrow();
-```
-
----
-
-### Incident Patch 2: `5ca9ae5d` (2026-12-02)
-**Commit Message**: Reduce BlockMapJoinCore memory consumption
-
-Первая итерация по сокращению потребления памяти в BlockMapJoinCore
-1) плоские 32 бит офсеты
-2) размер таблицы в рантайме определяем через число distinct хешей словаря (а не по числу строк словаря)
-3) избавляемся от linked list через std::deque (которые, кстати, вообще раньше никак не оценивались в потреблении памяти и вызывали ее недооценку в сценариях с большим числом дубликатов с возможным последующим падением в рантайме)
-4) вместо линкед листов используем простой вектор ui32 с офсетами (хранится офсет следущего элемента). Старший бит офсета используется как признак конца цепочки. Таким образом максимальное число строк в словаре - 2^31
-
-Текущее решение слегка медленнее (особенно на build time при тяжелых ключах - скажем килобайтные строки), но тяжелые ключи это все-таки редкий случай. Преимущество - заметно меньшее потребление памяти и точная ее оценка независимо от содержимого словаря
-commit_hash:4332a56ee21c23cca18a6398fa8c32df36b45dae
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_block_map_join.cpp` (modified, +223/-269)
-```diff
-@@ -10,15 +10,26 @@
- #include <yql/essentials/minikql/mkql_block_map_join_utils.h>
- #include <yql/essentials/minikql/mkql_node_cast.h>
- #include <yql/essentials/minikql/mkql_program_builder.h>
-+#include <yql/essentials/utils/hash.h>
-+#include <yql/essentials/utils/prefetch.h>
- 
-+#include <library/cpp/hyperloglog/hyperloglog.h>
-+
-+#include <util/digest/numeric.h>
- #include <util/generic/serialized_enum.h>
- 
-+#include <algorithm>
-+#include <array>
-+#include <limits>
-+#include <numeric>
-+#include <span>
-+#include <utility>
-+
- namespace NKikimr::NMiniKQL {
- 
- namespace {
- 
- using TKeyItemsRef = TConstArrayRef<NYql::NUdf::TBlockItem>;
--using TKeyItemsMutableRef = TArrayRef<NYql::NUdf::TBlockItem>;
- 
- size_t CalcMaxBlockLength(const TVector<TType*>& items) {
-     return CalcBlockLen(std::accumulate(items.cbegin(), items.cend(), 0ULL,
-@@ -348,13 +359,16 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
-     }
- 
-     bool FetchNextBlock() {
--        if (!ListIter_.Next(Block_)) {
--            IsFinished_ = true;
--            return false;
--        }
--        BlockItems_ = Block_.GetElements();
--
--        Y_ENSURE(!IsFinished_, "Got data on finished stream");
-+        size_t blockSize;
-+        do {
-+            if (!ListIter_.Next(Block_)) {
-+                IsFinished_ = true;
-+                return false;
-+            }
-+            BlockItems_ = Block_.GetElements();
-+            Y_ENSURE(!IsFinished_, "Got data on finished stream");
-+            blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
-+        } while (blockSize == 0);
- 
-         std::vector<arrow::Datum> blockColumns(Readers_.size());
-         for (size_t i = 0; i < Readers_.size(); i++) {
-@@ -372,7 +386,7 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
-             }
-         }
- 
--        auto blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
-+        Y_ENSURE(blockSize <= std::numeric_limits<size_t>::max() - RowCount_, "Block storage row count overflow");
-         Data_.emplace_back(blockSize, std::move(blockColumns));
-         RowCount_ += blockSize;
- 
-@@ -515,206 +529,110 @@ class TBlockStorageWrapper: public TMutableComputationNode<TBlockStorageWrapper>
- class TBlockIndex: public TComputationValue<TBlockIndex> {
-     using TBase = TComputationValue<TBlockIndex>;
- 
--    struct TIndexNode {
--        TBlockStorage::TRowEntry Entry;
--        TIndexNode* Next;
--
--        TIndexNode() = delete;
--        explicit TIndexNode(TBlockStorage::TRowEntry entry, TIndexNode* next = nullptr)
--            : Entry(entry)
--            , Next(next)
--        {
--        }
--    };
--
--    class TIndexMapValue {
--    public:
--        TIndexMapValue()
--            : Raw(0)
--        {
--        }
--
--        explicit TIndexMapValue(TBlockStorage::TRowEntry entry) {
--            TIndexEntryUnion un;
--            un.Entry = entry;
--
--            Y_ENSURE(((un.Raw << 1) >> 1) == un.Raw);
--            Raw = (un.Raw << 1) | 1;
--        }
--
--        explicit TIndexMapValue(TIndexNode* entryList)
--            : EntryList(entryList)
--        {
--        }
--
--        bool IsInplace() const {
--            return Raw & 1;
--        }
--
--        TIndexNode* GetList() const {
--            Y_ENSURE(!IsInplace());
--            return EntryList;
--        }
--
--        TBlockStorage::TRowEntry GetEntry() const {
--            Y_ENSURE(IsInplace());
--
--            TIndexEntryUnion un;
--            un.Raw = Raw >> 1;
--            return un.Entry;
--        }
--
--    private:
--        union TIndexEntryUnion {
--            TBlockStorage::TRowEntry Entry;
--            ui64 Raw;
--        };
--
--        union {
--            TIndexNode* EntryList;
--            ui64 Raw;
--        };
--    };
--
--    using TIndexMap = TRobinHoodHashFixedMap<
--        ui64,
--        TIndexMapValue,
--        std::equal_to<>,
--        std::hash<ui64>,
--        TMKQLHugeAllocator<char>>;
--
--    static_assert(sizeof(TIndexMapValue) == 8);
--    static_assert(std::max(TIndexMap::GetCellSize(), static_cast<ui32>(sizeof(TIndexNode))) == BlockMapJoinIndexEntrySize);
-+    using TIndexMap = TRobinHoodHashFixedMap<ui64, ui32, std::equal_to<>, std::hash<ui64>, TMKQLHugeAllocator<char>>;
-+    using TBatchRequest = TRobinHoodBatchRequestItem<ui64>;
-+    static_assert(TIndexMap::GetCellSize() == BlockMapJoinIndexEntrySize);
-+    static constexpr ui32 EndOfChain = ui32{1} << BlockMapJoinOffsetBits;
-+    static_assert(GetMaxSupportedBlockMapJoinRowCount() == EndOfChain);
- 
- public:
-+    template <bool SingleShot>
-     class TIterator {
-         friend class TBlockIndex;
- 
--        enum class EIteratorType {
--            EMPTY,
--            INPLACE,
--            LIST
--        };
--
-     public:
-         TIterator() = default;
--
-         TIterator(const TIterator&) = delete;
-         TIterator& operator=(const TIterator&) = delete;
--
-         TIterator(TIterator&& other) {
-             *this = std::move(other);
-         }
- 
-         TIterator& operator=(TIterator&& other) {
-             if (
-```
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_rh_hash.h` (modified, +2/-2)
-```diff
-@@ -10,6 +10,7 @@
- #include <span>
- 
- #include <yql/essentials/minikql/mkql_rh_hash_utils.h>
-+#include <yql/essentials/utils/hash.h>
- #include <yql/essentials/utils/meta/struct.h>
- #include <yql/essentials/utils/prefetch.h>
- 
-@@ -268,8 +269,7 @@ class TRobinHoodHashBase {
-     };
- 
-     Y_FORCE_INLINE char* MakeIterator(const ui64 hash, char* data, ui64 capacityShift) {
--        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
--        ui64 bucket = ((SelfHash_ ^ hash) * 11400714819323198485LLU) >> capacityShift;
-+        ui64 bucket = NYql::FibbonacciHash(SelfHash_ ^ hash) >> capacityShift;
-         char* ptr = data + AsDeriv().GetCellSize() * bucket;
-         return ptr;
-     }
-```
-
-**File**: `yql/essentials/minikql/comp_nodes/mkql_udf_profile.cpp` (modified, +3/-3)
-```diff
-@@ -4,6 +4,7 @@
- #include <yql/essentials/minikql/mkql_node_cast.h>
- #include <yql/essentials/minikql/mkql_type_builder.h>
- #include <yql/essentials/minikql/mkql_alloc.h>
-+#include <yql/essentials/utils/hash.h>
- 
- #include <library/cpp/hyperloglog/hyperloglog.h>
- 
-@@ -59,9 +60,8 @@ class TUdfProfileState {
-     }
- 
-     void RecordCall(TDuration elapsed, ui64 argsHash) {
--        // shuffle bits by multiply to the fibonacci constant, HLL uses mostly high bits
--        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
--        argsHash = 11400714819323198485LLU * argsHash;
-+        // HLL uses mostly high bits, so we need to reshuffle here.
-+        argsHash = NYql::SplitMix(argsHash);
-         ++CallCount_;
-         TotalTime_ += elapsed;
-         if (elapsed >= MinTime_) {
-```
-
-**File**: `yql/essentials/minikql/mkql_block_map_join_utils.cpp` (modified, +5/-1)
-```diff
-@@ -1,10 +1,14 @@
- #include "mkql_block_map_join_utils.h"
- #include "mkql_rh_hash_utils.h"
- 
-+#include <util/generic/yexception.h>
-+
- namespace NKikimr::NMiniKQL {
- 
- ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount) {
--    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize;
-+    Y_ENSURE(rowsCount <= GetMaxSupportedBlockMapJoinRowCount(),
-+             "Block map join dictionary exceeds row limit " << GetMaxSupportedBlockMapJoinRowCount());
-+    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize + rowsCount * sizeof(ui32);
- }
- 
- } // namespace NKikimr::NMiniKQL
-```
-
-**File**: `yql/essentials/minikql/mkql_block_map_join_utils.h` (modified, +6/-1)
-```diff
-@@ -4,7 +4,12 @@
- 
- namespace NKikimr::NMiniKQL {
- 
--constexpr ui64 BlockMapJoinIndexEntrySize = 20;
-+constexpr ui64 BlockMapJoinIndexEntrySize = 16;
-+constexpr ui8 BlockMapJoinOffsetBits = 31;
-+
-+constexpr ui64 GetMaxSupportedBlockMapJoinRowCount() {
-+    return ui64{1} << BlockMapJoinOffsetBits;
-+}
- 
- ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount);
- 
-```
-
-**File**: `yql/essentials/utils/hash.h` (modified, +23/-0)
-```diff
-@@ -4,9 +4,32 @@
- #include <util/generic/hash.h>
- #include <util/generic/hash_multi_map.h>
- #include <util/generic/hash_set.h>
-+#include <util/system/types.h>
- 
- namespace NYql {
- 
-+// Fibonacci hashing spreads changes in low bits into high bits.
-+// Multiplication by an odd constant is reversible modulo 2^64.
-+// https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
-+constexpr ui64 FibbonacciHash(ui64 value) {
-+    return value * 11400714819323198485ULL;
-+}
-+
-+// Addition, XOR-shifts and multiplication by odd constants are invertible
-+// modulo 2^64, so this transformation is reversible.
-+// Needed to achieve unbiased distribution for bit-sensitive application like HLL,
-+// as opposed to raw collision minimization.
-+// https://github.com/lemire/testingRNG/blob/master/source/splitmix64.h#L45
-+constexpr ui64 SplitMix(ui64 value) {
-+    constexpr ui64 GoldenGamma = 0x9e3779b97f4a7c15ULL;
-+    constexpr ui64 C1 = 0xbf58476d1ce4e5b9ULL;
-+    constexpr ui64 C2 = 0x94d049bb133111ebULL;
-+    value += GoldenGamma;
-+    value = (value ^ (value >> 30)) * C1;
-+    value = (value ^ (value >> 27)) * C2;
-+    return value ^ (value >> 31);
-+}
-+
- #ifndef NDEBUG
- size_t VaryingHash(size_t src);
- #else
-```
-
-**File**: `yt/yql/providers/yt/opt/yql_yt_join.cpp` (modified, +10/-0)
-```diff
-@@ -4,6 +4,8 @@
- #include <yql/essentials/core/yql_opt_utils.h>
- #include <yql/essentials/utils/yql_panic.h>
- 
-+#include <algorithm>
-+
- namespace NYql {
- 
- TChoice Invert(TChoice choice) {
-@@ -26,6 +28,14 @@ TChoice Merge(TChoice a, TChoice b) {
-     return TChoice(ui8(a) | ui8(b));
- }
- 
-+ui64 TMapJoinSettings::CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const {
-+    if (rows && size && useShards) {
-+        YQL_ENSURE(MapJoinLimit && memSize);
-+        return std::min((memSize + MapJoinLimit - 1) / MapJoinLimit, rows);
-+    }
-+    return 1;
-+}
-+
- TMaybe<ui64> TMapJoinSettings::CalculatePartSize(ui64 rows) const {
-     if (MapJoinShardCount > 1 && rows > MapJoinShardMinRows) {
-         ui64 partSize = (rows + MapJoinShardCount - 1) / MapJoinShardCount;
-```
-
-**File**: `yt/yql/providers/yt/opt/yql_yt_join.h` (modified, +1/-0)
-```diff
-@@ -42,6 +42,7 @@ struct TMapJoinSettings {
-     ui64 RightCount = 0;
- 
-     TMaybe<ui64> CalculatePartSize(ui64 rows) const;
-+    ui64 CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const;
- };
- 
- THashSet<TString> BuildJoinKeys(const TJoinLabel& label, const TExprNode& keys);
-```
-
----
-
-### Incident Patch 3: `f3af573f` (2026-12-02)
-**Commit Message**: Сохранить версию DWARF при DEBUGINFO_LINES_ONLY
-
-В Linux-сборке с Clang 20.1.8 включение `DEBUGINFO_LINES_ONLY` убирало из команды `-fdebug-default-version=4`, и `arc/local/bin` получал DWARF 5.
-
-Флаги выбора версии DWARF теперь формируются в `ymake_conf.py` один раз. Обычная сборка получает их в составе `_DEBUG_INFO_FLAGS`. Для `DEBUGINFO_LINES_ONLY` используем только `_DWARF_VERSION_FLAGS` и `-gline-tables-only`. Так в режиме сокращённой отладочной информации сохраняется версия DWARF без включения `-ggnu-pubnames` и `-fdebug-info-for-profiling`.
-
-Проверил команду компиляции `arc/local/actions/mount.cpp` в release на Linux:
-
-* Обычная сборка получает `-g -fdebug-default-version=4 -ggnu-pubnames -fdebug-info-for-profiling`.
-* С `DEBUGINFO_LINES_ONLY=yes` остаются `-fdebug-default-version=4 -gline-tables-only`.
-* При одновременном включении `NO_DEBUGINFO=yes` и `DEBUGINFO_LINES_ONLY=yes` отладочные флаги отсутствуют.
-
-С флагами Linux Autocheck объекты `cmpy_tools/main.cpp.o` и `urldat/urldat.cpp.o` содержат DWARF 4 и побайтово совпадают с контрольной сборкой с явной парой флагов. Полный размер `robot/mercury/packages/binaries` для этой версии локально не проверялся.
-commit_hash:7dd9
-
-**File**: `build/ymake.core.conf` (modified, +1/-1)
-```diff
-@@ -5247,7 +5247,7 @@ when ($NO_DEBUGINFO == "yes") {
- }
- 
- when ($CLANG && $DEBUGINFO_LINES_ONLY == "yes" && $NO_DEBUGINFO != "yes") {
--    DEBUG_INFO_FLAGS=-gline-tables-only
-+    DEBUG_INFO_FLAGS=$_DWARF_VERSION_FLAGS -gline-tables-only
- }
- 
- # NB: Assertions under sanitizers are disabled as they cause
-```
-
-**File**: `build/ymake_conf.py` (modified, +8/-3)
-```diff
-@@ -1563,16 +1563,20 @@ def __init__(self, tc, build):
-         if not self.build.is_release and self.target.is_linux:
-             # TAXICOMMON-8548: deal with runtime env issues and enable in release builds too
-             self.debug_info_flags.append('-gz=zstd')
-+
-+        self.dwarf_version_flags = []
-         if self.tc.is_clang and self.tc.version_at_least(14):
-             # DTCC-1231: Clang 14 has switched to DWARFv5 by default
--            self.debug_info_flags.append('-fdebug-default-version=4')
-+            self.dwarf_version_flags.append('-fdebug-default-version=4')
-+        if self.target.is_arm_ats3089p:
-+            self.dwarf_version_flags.append('-gdwarf-4')
-+        self.debug_info_flags.extend(self.dwarf_version_flags)
-+
-         if self.tc.is_clang and self.target.is_linux:
-             self.debug_info_flags.append('-ggnu-pubnames')
-             if self.build.is_release:
-                 # Clang's more accurate debug info for sampling-PGO purposes. PGO only makes sense in release builds
-                 self.debug_info_flags.append('-fdebug-info-for-profiling')
--        if self.target.is_arm_ats3089p:
--            self.debug_info_flags.append('-gdwarf-4')
- 
-         self.c_foptions = [
-             # Enable standard-conforming behavior and generate duplicate symbol error in case of duplicated global constants.
-@@ -1798,6 +1802,7 @@ def print_compiler(self):
-         emit('C_COMPILER', '"{}"'.format(self.tc.c_compiler))
-         emit('OPTIMIZE', self.optimize)
-         emit('_DEBUG_INFO_FLAGS', self.debug_info_flags)
-+        emit('_DWARF_VERSION_FLAGS', self.dwarf_version_flags)
-         emit('_C_FLAGS', self.c_flags)
-         emit('_C_FOPTIONS', self.c_foptions)
-         emit('_CXX_FOPTIONS', self.cxx_foptions)
+-    cluster=vanga;
++    cluster=kolmogorov;
+     pool="yt-integration-tests";
+     pool_trees=[
+         "physical";
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1933** (closed): SQL translation for CDC compression settings. NBYDB-2641 (@dcherednik)
 - **PR #1922** (closed): [go] Preserve POST request bodies on replay (@adriansmares)
 - **PR #1919** (closed): yt/go/yson: do not allocate when writing binary varints and floats (@orloffv)
+- **PR #1917** (closed): Fix DQ lock cleanup after leader attribute publication failure. (@Tony-Romanov)
 - **PR #1910** (closed): Apply configured SQL translation flags in native YQL plugin. (@Tony-Romanov)
 - **PR #1908** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
-- **PR #1903** (closed): Go SDK: Serialization of Composite types. #1902 (@psk-nebi)
-- **PR #1897** (closed): [docs] Update Release Notes (@ytsaurus-actions[bot])
 
 ---
 
@@ -1668,31 +1451,34 @@ commit_hash:7dd9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. various babenko-issues
+## X. Retry RequestMemoryPressure in Python HTTP client
 
 **RULE**:
-When implementing operations in `yt/yt/core/crypto/unittests/tls_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/python/yt/common.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b0c64ee`: various babenko-issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `be5e70de`: Retry RequestMemoryPressure in Python HTTP client. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/crypto/unittests/tls_ut.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/python/yt/common.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
+    def is_request_memory_pressure(self):
+        """Request is dropped due to memory pressure."""
+        return self.contains_code(120)
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b0c64ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `be5e70de` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

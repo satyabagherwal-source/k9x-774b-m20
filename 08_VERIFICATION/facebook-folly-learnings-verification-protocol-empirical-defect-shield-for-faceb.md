@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T13:17:51.457Z",
+  "timestamp": "2026-12-04T21:09:20.513Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-facebook-folly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [facebook-folly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T13:17:51.457Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T21:09:20.513Z`  
 > **Learning ID**: `LEARN-EVO-facebook-folly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source**: github ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
-> **Source Version**: `370337a8`  
+> **Source Version**: `edf4ac3b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T13:17:34.327Z  
+> **Timestamp**: 2026-12-04T21:09:01.186Z  
 > **Learning ID**: `learn-github-meta-folly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T13:17:34.199Z  
+> **Harvest Timestamp**: 2026-12-04T21:09:01.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30577 stars
+- **Stars / Engagement**: 30579 stars
 
 ---
 
@@ -2411,753 +2411,747 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4a80c30` (2026-12-02)
-**Commit Message**: GILAwareManualExecutor crashes when drive() waits on a thread that does not hold the GIL
+### Incident Patch 1: `edf4ac3b` (2026-12-04)
+**Commit Message**: Remove wall-clock races from EventBase tests
 
 Summary:
-`GILAwareManualExecutor::drive()` releases the GIL while it waits by calling `PyEval_SaveThread()` unconditionally, and re-takes it in a destructor. A thread that does not hold the GIL (a C++ thread in an embedding process, a Cython `nogil` block destroying the executor with keep-alives outstanding, any process without libpython) aborts or segfaults once the queue is empty. On CPython 3.13 and older, a daemon thread woken in `drive()` after the interpreter began finalizing is ended by CPython with an unwind that destructor cannot pass, and the process aborts.
+Busy runners can deliver several timers in one loop turn. Check that timers do not fire early and fire in order, rather than imposing a small lateness budget. Measure each rearm from when it was scheduled, and cancel the third arm as soon as the second callback has armed it. Keep the callbacks under test for EventBase destruction pending until teardown.
 
-**Impact:** process crashes.
+Drive `ReadPersist` writes from completed reads and make `ReadWrite`'s peer drain happen after the one-shot read, so socket readiness order no longer depends on timer spacing. Keep the callback counts and byte-count checks.
 
-**Fix:** wait through `ScopedGILRelease`, which releases only a GIL this thread holds and parks a thread CPython would end; only the executor knows it is about to wait. On 3.11 and older `ScopedGILRelease` still accepts a thread that released the GIL once a subinterpreter has existed, so the executor also requires `attachedThreadState()`: there a thread holding the GIL through a thread state other than its `PyGILState` one now waits holding it, which no in-tree caller does, rather than crash in a `n
+___
 
-**File**: `folly/python/BUCK` (modified, +1/-0)
+landed-with-radar-review
+
+Differential Revision: D136321691
+
+fbshipit-source-id: 2475721c04ba45362aa476ce8261031a8fde18eb
+
+**File**: `folly/io/async/test/EventBaseTestLib.h` (modified, +88/-89)
 ```diff
-@@ -14,6 +14,7 @@ fb_dirsync_cpp_library(
-     use_raw_headers = True,
-     xplat_impl = folly_xplat_library,
-     deps = [
-+        ":scoped_gil_release",
-         ":weak",
-         "//folly:scope_guard",
-     ],
-```
-
-**File**: `folly/python/GILAwareManualExecutor.cpp` (modified, +28/-8)
-```diff
-@@ -16,6 +16,9 @@
+@@ -14,6 +14,7 @@
+  * limitations under the License.
+  */
  
- #include <folly/python/GILAwareManualExecutor.h>
++#include <array>
+ #include <atomic>
+ #include <iostream>
+ #include <memory>
+@@ -338,47 +339,41 @@ TYPED_TEST_P(EventBaseTest, ReadPersist) {
+   auto evbPtr = this->makeEventBase();
+   folly::EventBase& eb = *evbPtr;
+   SocketPair sp;
++  static constexpr std::array<size_t, 3> kReadSizes{1024, 2211, 4096};
++  static constexpr size_t kUnreadSize = 100;
  
-+#include <optional>
-+
-+#include <folly/python/ScopedGILRelease.h>
- #include <folly/python/Weak.h>
+-  // Register for read events
+-  TestHandler handler(&eb, sp[0]);
+-  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
++  class PersistentReader : public TestHandler {
++   public:
++    PersistentReader(EventBase* evb, int readFd, int writeFd)
++        : TestHandler(evb, readFd), writeFd_(writeFd) {}
  
- #include <folly/ScopeGuard.h>
-@@ -28,28 +31,36 @@ namespace folly {
- namespace python {
- namespace {
- 
--// Releases the GIL while the executor waits for work. Unlocks the caller's
--// lock before re-acquiring the GIL, to avoid deadlock if another GIL-owning
--// thread is calling add. No-op where there is no interpreter.
-+// Releases the GIL, if this thread holds it, while the executor waits for
-+// work. Unlocks the caller's lock before re-acquiring the GIL, to avoid
-+// deadlock if another GIL-owning thread is calling add. No-op where there is
-+// no interpreter.
- class ReleaseGILWhileWaiting {
-  public:
- #if defined(__APPLE__) && (TARGET_OS_SIMULATOR || TARGET_OS_IPHONE)
-   explicit ReleaseGILWhileWaiting(std::unique_lock<std::mutex>&) {}
- #else
-   explicit ReleaseGILWhileWaiting(std::unique_lock<std::mutex>& lock)
--      : lock_(lock), pyThreadState_(PyEval_SaveThread()) {}
--  ~ReleaseGILWhileWaiting() {
--    lock_.unlock();
--    PyEval_RestoreThread(pyThreadState_);
-+      : lock_(lock) {
-+    // On 3.11 and older, once a subinterpreter has existed, `ScopedGILRelease`
-+    // also accepts a thread that has released the GIL, such as one destroying
-+    // this executor in a Cython `nogil` block. Here waiting while holding the
-+    // GIL is the lesser risk, so require an attached thread state as well.
-+    if (attachedThreadState() != nullptr) {
-+      gilRelease_.emplace();
+-  // Register several timeouts to perform writes
+-  ScheduledEvent events[] = {
+-      {10, EventHandler::WRITE, 1024, 0},
+-      {20, EventHandler::WRITE, 2211, 0},
+-      {30, EventHandler::WRITE, 4096, 0},
+-      {100, EventHandler::WRITE, 100, 0},
+-      {0, 0, 0, 0},
+-  };
+-  TimePoint start;
+-  scheduleEvents(&eb, sp[1], events);
++    void handlerReady(uint16_t events) noexcept override {
++      TestHandler::handlerReady(events);
++      const auto reads = log.size();
++      if (reads < kReadSizes.size()) {
++        writeToFD(writeFd_, kReadSizes[reads]);
++      } else if (reads == kReadSizes.size()) {
++        unregisterHandler();
++        writeToFD(writeFd_, kUnreadSize);
++      }
 +    }
+ 
+-  // Schedule a timeout to unregister the handler after the third write
+-  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 85);
++   private:
++    int writeFd_;
++  };
+ 
+-  // Loop
++  PersistentReader handler(&eb, sp[0], sp[1]);
++  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
++  writeToFD(sp[1], kReadSizes.front());
+   eb.loop();
+-  TimePoint end;
+ 
+-  // The handler should have received the first 3 events,
+-  // then been unregistered after that.
+-  ASSERT_EQ(handler.log.size(), 3);
+-  for (int n = 0; n < 3; ++n) {
+-    ASSERT_EQ(handler.log[n].events, EventHandler::READ);
+-    T_CHECK_TIMEOUT(
+-        start,
+-        handler.log[n].timestamp,
+-        std::chrono::milliseconds(events[n].milliseconds));
+-    ASSERT_EQ(handler.log[n].bytesRead, events[n].length);
+-    ASSERT_EQ(handler.log[n].bytesWritten, 0);
++  ASSERT_EQ(handler.log.size(), kReadSizes.size());
++  for (size_t n = 0; n < kReadSizes.size(); ++n) {
++    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
++    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
++    EXPECT_EQ(handler.log[n].bytesWritten, 0);
    }
-+  ~ReleaseGILWhileWaiting() { lock_.unlock(); }
-   ReleaseGILWhileWaiting(const ReleaseGILWhileWaiting&) = delete;
-   ReleaseGILWhileWaiting& operator=(const ReleaseGILWhileWaiting&) = delete;
-   ReleaseGILWhileWaiting(ReleaseGILWhileWaiting&&) = delete;
-   ReleaseGILWhileWaiting& operator=(ReleaseGILWhileWaiting&&) = delete;
- 
-  private:
-   std::unique_lock<std::mutex>& lock_;
--  PyThreadState* pyThreadState_;
-+  // Destroyed after the destructor body, so the GIL is re-acquired only once
-+  // the caller's lock is released.
-+  std::optional<ScopedGILRelease> gilRelease_;
- #endif
- };
- 
-@@ -70,14 +81,23 @@ void GILAwareManualExecutor::add(Func callback) {
-   cv_.notify_one();
+-  T_CHECK_TIMEOUT(
+-      start, end, std::chrono::milliseconds(events[3].milliseconds));
+-
+-  // Make sure the data from the last write is still waiting to be read
+-  size_t bytesRemaining = readUntilEmpty(sp[0]);
+-  ASSERT_EQ(bytesRemaining, events[3].length);
++  EXPECT_EQ(readUntilEmpty(sp[0]), kUnreadSize);
  }
  
-+void GILAwareManualExecutor::waitForWaitingDrivers(size_t count) {
-+  std::unique_lock lock(lock_);
-+  waitingDriversCv_.wait(lock, [&] { return waitingDrivers_ == count; });
-+}
-+
- void GILAwareManualExecutor::waitBeforeDrive() {
-   std::unique_lock lock(lock_);
-   if (!funcs_.empty()) {
-     return;
-   }
+ /**
+@@ -588,33 +583,20 @@ TYPED_TEST_P(EventBaseTest, ReadWrite) {
+   TestHandler handler(&eb, sp[0]);
+   handler.registerHandler(EventHandler::READ_WRITE);
  
-   ReleaseGILWhileWaiting gilRelease(lock);
-+  ++waitingDrivers_;
-+  waitingDriversCv_.notify_all();
-   cv_.wait(lock, [&] { return !funcs_.empty(); });
-+  --waitingDrivers_;
-+  waitingDriversCv_.notify_all();
+-  // Register timeouts to perform a write then a read.
+-  ScheduledEvent events[] = {
+-      {10, EventHandler::WRITE, 2345, 0},
+-      {40, EventHandler::READ, 0, 0},
+-      {0, 0, 0, 0},
+-  };
+-  TimePoint start;
+-  scheduleEvents(&eb, sp[1], events);
+-
+-  // Loop
++  // Make the socket readable while it is not writable.
++  constexpr size_t kReadSize = 2345;
++  writeToFD(sp[1], kReadSize);
+   eb.loop();
+-  TimePoint end;
+ 
+-  // Since we didn't use the EventHandler::PERSIST flag, the handler should
+-  // have only noticed readability, then unregistered itself.  Check that only
+-  // one event was logged.
+   ASSERT_EQ(handler.log.size(), 1);
+-  ASSERT_EQ(handler.log[0].events, EventHandler::READ);
+-  T_CHECK_TIMEOUT(
+-      start,
+-      handler.log[0].timestamp,
+-      std::chrono::milliseconds(events[0].milliseconds));
+-  ASSERT_EQ(handler.log[0].bytesRead, events[0].length);
+-  ASSERT_EQ(handler.log[0].bytesWritten, 0);
+-  ASSERT_EQ(events[1].result, sock0WriteLength);
+-  T_CHECK_TIMEOUT(
+-      start, end, std::chrono::milliseconds(events[1].milliseconds));
++  EXPECT_EQ(handler.log[0].events, EventHandler::READ);
++  EXPECT_EQ(handler.log[0].bytesRead, kReadSize);
++  EXPECT_EQ(handler.log[0].bytesWritten, 0);
++
++  // Make the socket writable only after the one-shot read was dispatched.
++  EXPECT_EQ(readUntilEmpty(sp[1]), sock0WriteLength);
++  eb.loop();
++  EXPECT_EQ(handler.log.size(), 1);
  }
  
- void GILAwareManualExecutor::driveImpl() {
+ /**
+@@ -1109,17 +1091,23 @@ TYPED_TEST_P(EventBaseTest, RunAfterDelayDestruction) {
+     // Schedule a timeout to stop the event loop after 40ms
+     eb.tryRunAfterDelay(std::bind(&EventBase::terminateLoopSoon, &eb), 40);
+ 
+-    // Schedule 2 timeouts that would fire after the event loop stops
+-    eb.tryRunAfterDelay(std::bind(&TimePoint::reset, &timestamp3), 80);
+-    eb.tryRunAfterDelay(std::bind(&TimePoint::reset, &timestamp4), 160);
++    // Keep these pending for destruction, even if the loop wake
 ```
 
-**File**: `folly/python/GILAwareManualExecutor.h` (modified, +10/-0)
+---
+
+### Incident Patch 2: `bb765b55` (2026-12-04)
+**Commit Message**: Fix folly::result value checks folding to false in C++23
+
+Summary:
+Under C++23, `folly::result` copy and move assignment can silently skip copying the value: after `r = other;`, `r` reports a value but keeps its old one, or an uninitialized one if it held an error. It still compiles; only tests catch it. On the C++23 canary (D130974586) this fails `result_test` and two Cathode tests (`CapacityTrackerTest.RequestCapacity` segfaults, `I420GstSampleConverterTest.CheckDimensions` gets a null frame).
+
+**Cause.** The assignment operators start with `const bool this_v = this->eos_.is_result_has_value();`. A `const bool` local is a candidate for constant initialization, so clang first tries to evaluate the initializer at compile time, with `std::is_constant_evaluated()` true. C++23 (P2280) lets that attempt refer to `*this` of a runtime object, as long as it reads nothing from it. The packed `rich_exception_ptr` storage's `get_bits()` returns 0 during constant evaluation without reading `data_` (it can't inspect pointer bits there), so `has_sigil()` short-circuits to `false`, the attempt succeeds, and the "has value" checks are compiled as the constant `false`. The generated `result<int>::
+
+**File**: `folly/result/detail/rich_exception_ptr_storage.h` (modified, +6/-0)
 ```diff
-@@ -67,13 +67,23 @@ class GILAwareManualExecutor
-         std::memory_order_relaxed));
-   }
- 
-+  /**
-+   * Blocks until exactly `count` threads are waiting in drive() for work.
-+   * Lets a test know, without timing, that drive() found the queue empty or
-+   * that a driver it woke has stopped waiting.
-+   */
-+  void waitForWaitingDrivers(size_t count);
-+
-  private:
-   void waitBeforeDrive();
-   void driveImpl();
- 
-   std::mutex lock_;
-   std::queue<Func> funcs_;
-   std::condition_variable cv_;
-+  // Guarded by `lock_`.
-+  size_t waitingDrivers_{0};
-+  std::condition_variable waitingDriversCv_;
- 
-   std::atomic<size_t> keepAliveCount_{0};
- };
+@@ -332,6 +332,12 @@ class rich_exception_ptr_packed_storage
+       // Consteval code paths cannot get bit-level access to pointers, so we
+       // must assume 0.  `rich_exception_ptr_separate_storage::get_bits` and
+       // `rich_exception_ptr_packed_storage::apply_bits...` assert this.
++      //
++      // Still read the data (consteval states store `immortal_storage_`):
++      // since C++23 (P2280), a trial constant evaluation of a runtime object,
++      // like the initializer of `const bool b = res.has_value()`, can reach
++      // here without reading `*this`, and would wrongly fold to 0 bits.
++      [[maybe_unused]] const auto* storage = data_.immortal_storage_;
+       return static_cast<bits_t>(0);
+     }
+     return static_cast<bits_t>(data_.uintptr_ & 0x7);
 ```
 
-**File**: `folly/python/test/BUCK` (modified, +37/-0)
+**File**: `folly/result/test/BUCK` (modified, +18/-0)
 ```diff
-@@ -143,6 +143,43 @@ fb_dirsync_cpp_unittest(
+@@ -162,6 +162,24 @@ fb_dirsync_cpp_unittest(
      ],
  )
  
++# `result_test` built as C++23, whose constant evaluation rules (P2280) can
++# change runtime behavior that C++20 builds never see.
++# TODO(T301760058): Remove once fbcode builds as C++23 by default.
 +fb_dirsync_cpp_unittest(
-+    name = "gil_aware_manual_executor_test",
-+    srcs = [
-+        "GILAwareManualExecutorTest.cpp",
-+    ],
-+    supports_static_listing = False,
-+    target_compatible_with = ["fbcode//opensource/macros:broken-in-oss"],
-+    xplat_impl = folly_xplat_cxx_test,
++    name = "result_cxx23_test",
++    srcs = ["result_test.cpp"],
++    # @lint-ignore BUCKLINT[cxx_language_standard] Linux-only test of C++23 behavior.
++    compiler_flags = ["-std=gnu++23"],
 +    deps = [
-+        "fbsource//third-party/python:python",
-+        "fbsource//third-party/python:python-for-embedding",  # @manual
-+        "//folly/portability:gtest",
-+        "//folly/portability:sys_syscall",
-+        "//folly/portability:unistd",
-+        "//folly/python:gil_aware_manual_executor",
-+    ],
-+)
-+
-+fb_dirsync_cpp_unittest(
-+    name = "gil_aware_manual_executor_python312_test",
-+    srcs = [
-+        "GILAwareManualExecutorTest.cpp",
-+    ],
-+    modifiers = ["ovr_config//third-party/python/constraints:3.12"],
-+    supports_static_listing = False,
-+    target_compatible_with = ["fbcode//opensource/macros:broken-in-oss"],
-+    xplat_impl = folly_xplat_cxx_test,
-+    deps = [
-+        "fbsource//third-party/python:python",
-+        "fbsource//third-party/python:python-for-embedding",  # @manual
-+        "//folly/portability:gtest",
-+        "//folly/portability:sys_syscall",
-+        "//folly/portability:unistd",
-+        "//folly/python:gil_aware_manual_executor",
++        ":common",
++        "//folly/coro:gtest_helpers",
++        "//folly/coro:traits",
++        "//folly/coro/safe:now_task",
++        "//folly/result:gtest_helpers",
++        "//folly/result:or_unwind_epitaph",
 +    ],
 +)
 +
  fb_dirsync_cpp_unittest(
-     name = "IOBufExtTest",
-     srcs = [
+     name = "rich_error_code_bench",
+     srcs = ["rich_error_code_bench.cpp"],
 ```
 
-**File**: `folly/python/test/GILAwareManualExecutorTest.cpp` (added, +248/-0)
+---
+
+### Incident Patch 3: `3d304968` (2026-12-03)
+**Commit Message**: IOBuf free callback calls through a freed executor after its asyncio loop is gone
+
+Summary:
+An `IOBuf` wrapping a Python buffer keeps a raw `folly::Executor*` for its free
+callback, which schedules the decref there when the buffer is released on a
+thread that may not touch Python objects. For a buffer wrapped inside an asyncio
+loop that is the loop's executor, which is routinely destroyed first, so a later
+release makes a virtual call through freed memory.
+
+This is a use-after-free that crashes in the buffer's free callback.
+
+`AsyncioExecutor` now owns a small handle, shared with every buffer wrapped
+through it and cleared under a mutex before any of the executor is torn down;
+the callback uses the executor only while the handle still names it. Holding a
+reference to the executor instead was tried twice and reverted, because a
+teardown that waits on a buffer's lifetime can wait forever with the interpreter
+lock held. The new `iobuf_from_asyncio_memoryview` takes the handle, and
+`iobuf_from_memoryview` keeps its raw pointer with the contract, now stated,
+that its caller keeps the executor alive.
+
+Reviewed By: yfeldblum
+
+Differential Revision: D134644552
+
+fbshipit-source-id: 795455b6
+
+**File**: `folly/python/AsyncioExecutor.h` (modified, +62/-1)
 ```diff
-@@ -0,0 +1,248 @@
-+/*
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+@@ -25,22 +25,71 @@
+ #include <folly/portability/GFlags.h>
+ #include <folly/python/Weak.h>
+ 
++#include <memory>
++#include <mutex>
++
+ FOLLY_GFLAGS_DECLARE_uint32(folly_asyncio_executor_drive_time_slice_ms);
+ 
+ namespace folly {
+ namespace python {
+ 
++class AsyncioExecutor;
++
++/**
++ * A weak handle to an executor: it never keeps the executor alive, and it
++ * outlives it, so that a callback which may run after the loop is gone can
++ * discover that rather than call into freed memory. `executor` is null once the
++ * executor has been destroyed; it may only be read, and used, under `mutex`.
 + *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
++ * The lock is held for the duration of an enqueue and never for the lifetime of
++ * what was enqueued, so holding a handle does not delay the executor's
++ * destruction.
 + */
-+
-+#include <folly/python/GILAwareManualExecutor.h>
-+
-+#include <atomic>
-+#include <cstdio>
-+#include <cstdlib>
-+#include <thread>
-+
-+#include <Python.h>
-+
-+#include <folly/portability/GTest.h>
-+#include <folly/portability/SysSyscall.h>
-+#include <folly/portability/Unistd.h>
-+
-+#if defined(__linux__)
-+#include <fcntl.h>
-+#include <sys/prctl.h>
-+#endif
-+
-+namespace folly::python::test {
-+
-+class GILAwareManualExecutorTest : public testing::Test {
-+ protected:
-+  void SetUp() override { gstate_ = PyGILState_Ensure(); }
-+
-+  void TearDown() override { PyGILState_Release(gstate_); }
-+
-+ private:
-+  PyGILState_STATE gstate_{PyGILState_UNLOCKED};
++struct AsyncioExecutorWeakHandle {
++  std::mutex mutex;
++  AsyncioExecutor* executor{nullptr};
 +};
 +
-+TEST_F(GILAwareManualExecutorTest, DriveReleasesHeldGILWhileWaiting) {
-+  GILAwareManualExecutor executor;
-+  bool ran = false;
-+  std::thread producer([&] {
-+    // Can only acquire the GIL once `drive` has released it.
-+    auto gstate = PyGILState_Ensure();
-+    executor.add([&] { ran = true; });
-+    PyGILState_Release(gstate);
-+  });
+ class AsyncioExecutor : public DrivableExecutor {
+  public:
+-  ~AsyncioExecutor() override { DCHECK_EQ(keepAliveCounter_, 0); }
++  AsyncioExecutor() { weakHandle_->executor = this; }
 +
-+  executor.drive();
-+  producer.join();
-+
-+  EXPECT_TRUE(ran);
-+}
-+
-+TEST_F(GILAwareManualExecutorTest, DriveWaitsOnThreadWithoutGIL) {
-+  GILAwareManualExecutor executor;
-+  bool ran = false;
-+  std::thread driver([&] { executor.drive(); });
-+  executor.waitForWaitingDrivers(1);
-+
-+  executor.add([&] { ran = true; });
-+  driver.join();
-+
-+  EXPECT_TRUE(ran);
-+}
-+
-+TEST_F(GILAwareManualExecutorTest, DriveWaitsAfterThisThreadReleasedGIL) {
-+  GILAwareManualExecutor executor;
-+  bool ran = false;
-+  std::thread producer([&] {
-+    executor.waitForWaitingDrivers(1);
-+    executor.add([&] { ran = true; });
-+  });
-+
-+  // The shape of a Cython `nogil` block: this thread has a thread state but
-+  // has released the GIL.
-+  auto* savedState = PyEval_SaveThread();
-+  executor.drive();
-+  PyEval_RestoreThread(savedState);
-+  producer.join();
-+
-+  EXPECT_TRUE(ran);
-+}
-+
-+TEST_F(GILAwareManualExecutorTest, DriveReleasesLockBeforeReacquiringGIL) {
-+  GILAwareManualExecutor executor;
-+  int ran = 0;
-+  std::thread producer([&] {
-+    auto gstate = PyGILState_Ensure();
-+    executor.add([&] { ++ran; });
-+    // The woken driver now waits for the GIL this thread holds; it must not
-+    // hold the executor's lock while it does.
-+    executor.waitForWaitingDrivers(0);
-+    executor.add([&] { ++ran; });
-+    PyGILState_Release(gstate);
-+  });
-+
-+  executor.drive();
-+  producer.join();
-+
-+  EXPECT_EQ(ran, 2);
-+}
-+
-+// The thread is parked only where pthread_exit unwinds (glibc).
-+#if defined(__GLIBC__)
-+namespace {
-+
-+// A thread waits in `drive()` while the interpreter begins finalizing, then a
-+// task wakes it, so it re-takes the GIL during finalization.
-+std::atomic<long> driverThreadId{0};
-+std::atomic<bool> driveReturned{false};
-+GILAwareManualExecutor* finalizingExecutor = nullptr;
-+bool taskBeforeFinalization = false;
-+
-+void driveUntilTask() {
-+  driverThreadId = ::syscall(SYS_gettid);
-+  auto gstate = PyGILState_Ensure();
-+  finalizingExecutor->drive();
-+  driveReturned = true;
-+  PyGILState_Release(gstate);
-+}
-+
-+// The driver's /proc syscall file, opened before the child stops being
-+// dumpable, which makes its /proc files unreadable to a non-root user.
-+int driverSyscallFile = -1;
-+
-+// The syscall the driver is blocked in, or -1 while it runs.
-+long driverSyscall() {
-+  char line[64] = {};
-+  if (::pread(driverSyscallFile, line, sizeof(line) - 1, 0) <= 0) {
-+    return -1;
++  ~AsyncioExecutor() override {
++    // Backstop only. By the time a base destructor runs, a derived class's
++    // members are already gone, so a subclass that can be deleted directly
++    // must invalidate in its own destructor.
++    invalidateWeakHandle();
++    DCHECK_EQ(keepAliveCounter_, 0);
 +  }
-+  char* end = nullptr;
-+  const long number = std::strtol(line, &end, 10);
-+  return end == line ? -1 : number;
-+}
 +
-+// Whether the driver sits in the park, the wait CPython 3.14 and
-+// `ScopedGILRelease` both use for a thread CPython will not let run on.
-+bool driverParked() {
-+  // The `pause` syscall is x86-only; aarch64 and riscv64 pause() uses ppoll.
-+#if defined(SYS_pause)
-+  return driverSyscall() == SYS_pause;
-+#else
-+  return driverSyscall() == SYS_ppoll;
-+#endif
-+}
-+
-+// Nothing can wait for another thread to enter a syscall, so this polls the
-+// driver's syscall file, and `driveReturned` with it, until `done`; no outcome
-+// depends on how long it takes.
-+template <typename Done>
-+void pollDriverUntil(Done done) {
-+  while (!done()) {
-+    std::this_thread::yield();
++  /**
++   * A callback that may outlive the loop holds this instead of a raw pointer.
++   * Invalidated on every destruction route, so it also covers executors this
++   * class never owned and never calls drop() on, such as those installed by
++   * setExecutorForLoop.
++   */
++  const std::shared_ptr<AsyncioExecutorWeakHandle>& weakHandle() const {
++    return weakHandle_;
 +  }
+ 
+  protected:
++  /**
++   * Idempotent, and ordered before any member teardown by every caller: a
++   * callback that is inside the locked region blocks the invalidation until it
++   * has finished enqueuing, and a callback that arrives afterwards sees null.
++   */
++  void invalidateWeakHandle() noexcept {
++    std::lock_guard guard(weakHandle_->mutex);
++    weakHandle_->executor = nullptr;
++  }
++
+   /**
+    * This function must be called before the parent python loop is closed. It
+    * takes care of draining any pending callbacks and destroying the executor
+    * instance.
+    */
+   void drop() noexcept {
++    invalidateWeakHandle();
+     keepAliveRelease();
+ 
+     /**
+@@ -80,6 +129,8 @@ class AsyncioExecutor : public DrivableExecutor {
+ 
+  private:
+   std::atomic<size_t> keepAliveCounter_{1};
++  std::shared_ptr<AsyncioExecutorWeakHandle> weakHandle_{
++      std::make_shared<AsyncioExecutorWeakHandle>()};
+ };
+ 
+ // Helper to ensure that `drop` is called reliably
+@@ -111,6 +162,16 @@ class NotificationQueueAsyncioExecutor
+       std::chrono::milliseconds driveTimeSlice) noexcept
+       : driveTimeSlice_(driveTimeSlice) {}
+ 
++  // Ordered before `queue_` is destroyed, which a base destructor would not be.
++  ~NotificationQueueAsyncioExecutor() override { invalidateWeakHandle(); }
++  NotificationQueueAsyncioExecutor(const NotificationQueueAsyncioExecutor&) =
++      delete;
++  NotificationQueueAsyncioExecutor& operator=(
++      const NotificationQueueAsyncioExecutor&) = delete;
++  NotificationQueueAsyncioExecutor(NotificationQueueAsyncioExecutor&&) = delete;
++  NotificationQueueAsyncioExecutor& operator=(
++      NotificationQueueAsyncioExecutor&&) = delete;
++
+   struct Stats {
+     size_t driveCount{0};
+   };
+```
+
+**File**: `folly/python/BUCK` (modified, +4/-1)
+```diff
+@@ -287,7 +287,10 @@ fb_dirsync_cpp_library(
+     platforms = CYTHON_DEFAULT_PLATFORMS,
+     use_raw_headers = True,
+     xplat_impl = folly_xplat_library,
+-    deps = [":weak"],
++    deps = [
++        ":asyncio_executor",
++        ":weak",
++    ],
+     exported_deps = [
+         "fbsource//third-party/python:python",
+         "//folly:executor",
+```
+
+**File**: `folly/python/executor.h` (modified, +3/-1)
+```diff
+@@ -51,7 +51,9 @@ FOLLY_PYTHON_EXECUTOR_API folly::Executor* getExecutor();
+ 
+ // Returns -1 if an executor was already set for loop, 0 otherwise. A NULL
+ // executor clears the current executor (caller is responsible for freeing
+-// any existing executor).
++// any existing executor). Free an executor you installed only on the loop's
++// own thread or after the loop has stopped running, once you have cleared it
++// here; a buffer being wrapped on the loop's thread may still be reading it.
+ FOLLY_PYTHON_EXECUTOR_API int setExecutorForLoop(
+     PyObject* loop, AsyncioExecutor* executor);
+ 
+```
+
+**File**: `folly/python/iobuf.pyx` (modified, +6/-2)
+```diff
+@@ -14,7 +14,7 @@
+ 
+ import sys
+ from builtins import memoryview as py_memoryview
+-from folly.executor cimport get_running_executor
++from folly.executor cimport cAsyncioExecutor, get_running_executor
+ from cpython cimport Py_buffer
+ from cpython.bytes cimport PyBytes_AS_STRING, PyBytes_FromStringAndSize
+ from weakref import WeakValueDictionary
+@@ -30,6 +30,10 @@ cdef extern from "Python.h":
+     Py_ssize_t PY_SSIZE_T_MAX
+ 
+ 
++cdef extern from "folly/python/iobuf_ext.h" namespace "folly::python":
++    unique_ptr[cIOBuf] iobuf_from_asyncio_memoryview(cAsyncioExecutor*, PyObject*, void*, uint64_t)
++
++
+ cdef bytes iobuf_chain_to_bytes(cIOBuf* head):
+     if head == NULL:
+         raise ValueError("Cannot convert a null IOBuf")
+@@ -68,7 +72,7 @@ cdef unique_ptr[cIOBuf] from_python_buffer(memoryview view):
+     if not view.is_c_contig() and not view.is_f_contig():
+         raise ValueError("View must be contiguous")
+     return move(
+-        iobuf_from_memoryview(
++        iobuf_from_asyncio_memoryview(
+             get_running_executor(True),
+             <PyObject*>view,
+             view.view.buf,
+```
+
+**File**: `folly/python/iobuf_ext.cpp` (modified, +102/-63)
+```diff
+@@ -16,7 +16,10 @@
+ 
+ #include <cstdint>
+ #include <cstring>
++#include <memory>
++#include <mutex>
+ 
++#include <folly/python/AsyncioExecutor.h>
+ #include <folly/python/Weak.h>
+ #include <folly/python/iobuf_ext.h>
+ 
+@@ -34,8 +37,12 @@ namespace folly::python {
+ namespace {
+ 
+ struct PyBufferData {
+-  folly::Executor* executor;
+-  PyObject* py_object;
++  // At most one of these is set. `weakHandle` is the safe form: it survives its
++  // executor and reports that it has gone. `executor` is the raw form kept for
++  // callers that guarantee their executor outlives the buffer.
++  std::shared_ptr<AsyncioExecutorWeakHandle> weakHandle;
++  folly::Executor* executor{nullptr};
++  PyObject* py_object{nullptr};
+   // The interpreter the buffer was wrapped under, by ID rather than address:
+   // once an interpreter ends, a later one can be allocated where it was. A
+   // thread attached to a different one holds that interpreter's lock, not
+@@ -47,77 +54,109 @@ struct PyBufferData {
+   int64_t interpId{-1};
+ };
+ 
++// False when no executor is available any more, so the caller must fall back.
++bool scheduleDecref(const PyBufferData& py_data, PyObject* pyObject) {
++  auto decref = [pyObject]() {
++    if (!Py_IsFinalizing()) {
++      PyGILState_STATE gil_state = PyGILState_Ensure();
++      Py_DECREF(pyObject);
++      PyGILState_Release(gil_state);
++    }
++  };
++
++  if (py_data.weakHandle) {
++    std::lock_guard guard(py_data.weakHandle->mutex);
++    if (auto* executor = py_data.weakHandle->executor) {
++      executor->add(std::move(decref));
++      return true;
++    }
++    return false;
++  }
++
++  if (py_data.executor != nullptr) {
++    py_data.executor->add(std::move(decref));
++    return true;
++  }
++
++  return false;
 +}
 +
-+// Returns once the driver is parked or has run on; if it aborts instead, so
-+// does this process.
-+void waitForDriverOutcome
++void releasePyBuffer(void* /* buf */, void* userData) {
++  auto* py_data = (PyBufferData*)userData;
++  auto* pyObject = py_data->py_object;
++  // First of all make sure python is not finalizing, in that case don't
++  // bother taking care of memory the process is about to die anyway.
++  if (!Py_IsFinalizing()) {
++    // Only a thread attached to the interpreter that owns the object may
++    // decref it inline. `PyGILState_Check()` cannot tell: CPython stops
++    // checking once any subinterpreter has been created and then reports true
++    // on every thread.
++    if (isAttachedToInterpreter(py_data->interpId)) {
++      // if we have the GIL, we can just decref the object.
++      Py_DECREF(pyObject);
++    } else if (!scheduleDecref(*py_data, pyObject)) {
++      // The task must take the GIL itself: deallocating without it is
++      // undefined behavior (faults on Windows).
++      /*
++        This is the last ditch effort. We don't have the GIL and we have
++        no asyncio executor.  In this case we will attempt to use the
++        pendingCall interface to cpython.  This is likely to fail under
++        heavy load due to lock contention.
++      */
++      int ret = Py_AddPendingCall(
++          [](void* userData1) {
++            Py_DECREF((PyObject*)userData1);
++            return 0;
++          },
++          (void*)pyObject);
++      if (ret == -1) {
++        // That failed, we are out of options
++        // Grab the gil and decref the object
++        // This is better than leaking memory
++        PyGILState_STATE gil_state = PyGILState_Ensure();
++        Py_DECREF(pyObject);
++        PyGILState_Release(gil_state);
++      }
++    }
++  }
++  delete py_data;
++}
++
++std::unique_ptr<folly::IOBuf> takeOwnershipOfPyBuffer(
++    PyBufferData* py_data, PyObject* py_object, void* buf, uint64_t length) {
++  Py_INCREF(py_object);
++  py_data->py_object = py_object;
++  // -1 only if a caller ever wraps while unattached: no thread matches it, so
++  // the decref is never made inline.
++  PyThreadState* tstate = attachedThreadState();
++  py_data->interpId = tstate != nullptr
++      ? PyInterpreterState_GetID(PyThreadState_GetInterpreter(tstate))
++      : -1;
++  return folly::IOBuf::takeOwnership(buf, length, releasePyBuffer, py_data);
++}
++
+ } // namespace
+ 
+ std::unique_ptr<folly::IOBuf> iobuf_from_memoryview(
+     folly::Executor* executor,
+     PyObject* py_object,
+     void* buf,
+     uint64_t length) {
+-  Py_INCREF(py_object);
+   auto* pyUserData = new PyBufferData();
+   pyUserData->executor = executor;
+-  pyUserData->py_object = py_object;
+-  // -1 only if a caller ever wraps while unattached: no thread matches it, so
+-  // the decref is never made inline.
+-  PyThreadState* tstate = attachedThreadState();
+-  pyUserData->interpId = tstate != nullptr
+-      ? PyInterpreterState_GetID(PyThreadState_GetInterpreter(tstate))
+-      : -1;
++  return takeOwnershipOfPyBuffer(pyUserData, py_object, buf, length);
++}
+ 
+-  return folly::IOBuf::takeOwnership(
+-      buf,
+-      length,
+-      [](void* /* buf */, void* userData) {
+-        auto* py_data = (PyBufferData*)userData;
+-        auto* pyObject = py_data->py_object;
+-        // First of all make sure python is not finalizing, in that case don't
+-        // bother taking c
 ```
 
----
-
-### Incident Patch 2: `370337a8` (2026-12-03)
-**Commit Message**: fix(map-util): format enum keys as underlying value on fmt 9 too (#2763)
-
-Summary:
-Fixes https://github.com/meta/folly/issues/2761.
-
-This PR drops the `FMT_VERSION >= 100000` check from `detail::map_util_format_key_t` in `folly/container/MapUtil.h`.
-
-On stock fmt 9.1, `fmt::is_formattable<enum class>` is already `false`. With the check gone, `get_or_throw` formats such keys as their underlying value there too, instead of failing to compile. Formattable enums and fmt 10+ are unaffected.
-
-**Tested** on Ubuntu 24.04, GCC 13, system fmt 9.1.0, RelWithDebInfo + ASAN/UBSAN:
-
-- Before: `container_map_util_test` fails to compile.
-- After: all 27 cases pass, including `MapUtil.getOrThrowEnumKey`.
-
-Pull Request resolved: https://github.com/meta/folly/pull/2763
-
-Reviewed By: r-barnes
-
-Differential Revision: D135443459
-
-Pulled By: yfeldblum
-
-fbshipit-source-id: 229a91fa90363c3caea5c6a52630cf03db1daa10
-
-**File**: `folly/container/MapUtil.h` (modified, +1/-2)
+**File**: `folly/python/iobuf_ext.h` (modified, +14/-0)
 ```diff
-@@ -39,8 +39,7 @@ namespace detail {
+@@ -32,11 +32,25 @@
+ namespace folly::python {
  
- template <typename Key>
- using map_util_format_key_t = typename std::conditional_t<
--    FMT_VERSION >= 100000 && std::is_enum_v<Key> &&
--        !fmt::is_formattable<Key>::value,
-+    std::is_enum_v<Key> && !fmt::is_formattable<Key>::value,
-     std::underlying_type<Key>,
-     std::type_identity<const Key&>>::type;
+ #if !defined(__APPLE__) || !(TARGET_OS_SIMULATOR || TARGET_OS_IPHONE)
++class AsyncioExecutor;
++
+ // Returns a C++ IOBuf that shares ownership of the given Python memoryview
+ // object. The C++ IOBuf can then be exposed and used as a Python IOBuf object.
++//
++// The caller must guarantee that `executor` outlives every buffer wrapped
++// through it, including every clone: the release callback can run long after
++// this call, on a thread without the GIL, and will use `executor` then. An
++// executor bound to an asyncio loop cannot offer that guarantee -- use
++// iobuf_from_asyncio_memoryview for one.
+ std::unique_ptr<folly::IOBuf> iobuf_from_memoryview(
+     folly::Executor* executor, PyObject* py_object, void* buf, uint64_t length);
  
++// As above, but makes no demand on the executor's lifetime: it is tracked, and
++// a release that happens after the executor is gone falls back to the
++// interpreter's pending-call machinery instead of using freed memory.
++std::unique_ptr<folly::IOBuf> iobuf_from_asyncio_memoryview(
++    AsyncioExecutor* executor, PyObject* py_object, void* buf, uint64_t length);
++
+ #endif // Apple mobile OSes ship no Python interpreter
+ 
+ // Returns a C++ IOBuf that OWNS a copy of the data from buf. Unlike
 ```
 
----
-
-### Incident Patch 3: `05b5057a` (2026-12-02)
-**Commit Message**: Add facebook::di, and build clang-only projects on GitHub Actions
-
-Summary:
-📚 Context: `facebook::di` (`fbcode/common/di`) is being open-sourced with ShipIt. It needs clang >= 21, which neither the Ubuntu runners nor the getdeps Sandcastle jobs build with.
-
-📦 This diff
-- `[github.actions] clang_version` installs that clang in a Linux job from the apt.llvm.org repository, whose key file must hold exactly its published key (fingerprint `6084F3CF…AF4F7421`), and builds with it (`CC`/`CXX`). A version that isn't a plain major version, or a non-Linux workflow, fails the generation. Golden fixture `di_linux`.
-- `manifests/di`: folly and googletest, the ShipIt layout (`public_tld/` → root, `fbcode/common/di` → `di/`) with `rewrite_includes`, as the ShipIt config has it, and clang 22: apt.llvm.org serves only 22 and 23.
-- DI's generated Linux workflow, and its line in `update-all-github-actions.sh`.
-- Owner `di` (comms_platform_accounts) skips Sandcastle, with a test; the determinator test lists `di` as a folly dependent.
-
-Reviewed By: bigfootjon
-
-Differential Revision: D135664726
-
-fbshipit-source-id: 6df34eca11441635331653880a237d8e1cabec0d
-
-**File**: `tool/fbcode_builder/getdeps/manifest.py` (modified, +1/-0)
+**File**: `folly/python/test/BUCK` (modified, +1/-0)
 ```diff
-@@ -124,6 +124,7 @@
-             "build_type": OPTIONAL,
-             "sccache": OPTIONAL,
-             "timeout_minutes": OPTIONAL,
-+            "clang_version": OPTIONAL,
-         },
-     },
-     "crate.pathmap": {"optional_section": True},
+@@ -198,6 +198,7 @@ fb_dirsync_cpp_unittest(
+         "//folly:portability",
+         "//folly/executors:manual_executor",
+         "//folly/portability:gtest",
++        "//folly/python:asyncio_executor",
+         "//folly/python:iobuf_ext",
+     ],
+ )
 ```
 
-**File**: `tool/fbcode_builder/getdeps/templates/workflow.yml.j2` (modified, +14/-0)
+**File**: `folly/python/test/IOBufExtTest.cpp` (modified, +189/-20)
 ```diff
-@@ -82,6 +82,20 @@ jobs:
-       run: brew install llvm
- <% endif %>
+@@ -16,11 +16,17 @@
  
-+<% if clang_version %>
-+    - name: Install clang <<clang_version>>
-+      run: |
-+        wget -qO /tmp/llvm.asc https://apt.llvm.org/llvm-snapshot.gpg.key
-+        <# The file must hold exactly one key, apt.llvm.org's: apt trusts every key in it. #>
-+        keys=$(gpg --show-keys --with-colons /tmp/llvm.asc | awk -F: '$1 == "pub" { pub = 1 } $1 == "fpr" && pub { print $10; pub = 0 }')
-+        test "$keys" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
-+        sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg /tmp/llvm.asc
-+        codename=$(lsb_release -cs)
-+        echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/$codename/ llvm-toolchain-$codename-<<clang_version>> main" | sudo tee /etc/apt/sources.list.d/llvm.list
-+        sudo apt-get update
-+        sudo apt-get install -y clang-<<clang_version>>
-+<% endif %>
-+
- <% if free_up_disk and not is_windows %>
-     <# Pre-build disk cleanup (linux/darwin only) #>
-     - name: Show disk space at start
-```
-
-**File**: `tool/fbcode_builder/getdeps/test/fixtures/expected/di_linux/getdeps_linux.yml` (added, +158/-0)
-```diff
-@@ -0,0 +1,158 @@
-+# Copyright (c) Meta Platforms, Inc. and affiliates.
-+#
-+# This source code is licensed under the license found in the
-+# LICENSE file in the root directory of this source tree.
-+
-+# This file was @generated by getdeps.py
-+
-+name: linux
-+
-+on:
-+  push:
-+    branches:
-+    - main
-+  pull_request:
-+    branches:
-+    - main
-+
-+permissions:
-+  contents: read  #  to fetch code (actions/checkout)
-+  actions: read  #  to query GitHub Actions cache usage
-+
-+jobs:
-+  build:
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 90
-+    env:
-+      CC: clang-22
-+      CXX: clang++-22
-+      SCCACHE_GHA_ENABLED: "on"
-+    steps:
-+
-+    - name: Show runner info
-+      run: |
-+        echo "CPU cores: $(nproc)"
-+        cat /proc/cpuinfo | grep 'model name' | head -1
-+        free -h
-+
-+    - uses: actions/checkout@v6
-+
-+    - name: Set up sccache
-+      uses: mozilla-actions/sccache-action@v0.0.10
-+      with:
-+        version: "v0.14.0"
-+
-+    - name: Install clang 22
-+      run: |
-+        wget -qO /tmp/llvm.asc https://apt.llvm.org/llvm-snapshot.gpg.key
-+        keys=$(gpg --show-keys --with-colons /tmp/llvm.asc | awk -F: '$1 == "pub" { pub = 1 } $1 == "fpr" && pub { print $10; pub = 0 }')
-+        test "$keys" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
-+        sudo gpg --dearmor -o /usr/share/keyrings/llvm.gpg /tmp/llvm.asc
-+        codename=$(lsb_release -cs)
-+        echo "deb [signed-by=/usr/share/keyrings/llvm.gpg] http://apt.llvm.org/$codename/ llvm-toolchain-$codename-22 main" | sudo tee /etc/apt/sources.list.d/llvm.list
-+        sudo apt-get update
-+        sudo apt-get install -y clang-22
-+
-+    - name: Show disk space at start
-+      run: df -h
-+    - name: Free up disk space
-+      run: sudo rm -rf /usr/local/lib/android
-+    - name: Show disk space after freeing up
-+      run: df -h
-+
-+    - name: Update system package info
-+      run: sudo --preserve-env=http_proxy apt-get update
-+    - name: Install system deps
-+      run: sudo --preserve-env=http_proxy python3 tool/fbcode_builder/getdeps.py --allow-system-packages install-system-deps --recursive di && sudo --preserve-env=http_proxy python3 tool/fbcode_builder/getdeps.py --allow-system-packages install-system-deps --recursive patchelf
-+
-+    - id: paths
-+      name: Query paths
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages query-paths --recursive --src-dir=. di  >> "$GITHUB_OUTPUT"
-+
-+    - name: Fetch ninja
-+      if: ${{ steps.paths.outputs.ninja_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests ninja
-+    - name: Fetch cmake
-+      if: ${{ steps.paths.outputs.cmake_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests cmake
-+    - name: Fetch boost
-+      if: ${{ steps.paths.outputs.boost_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests boost
-+    - name: Fetch fast_float
-+      if: ${{ steps.paths.outputs.fast_float_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests fast_float
-+    - name: Fetch fmt
-+      if: ${{ steps.paths.outputs.fmt_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests fmt
-+    - name: Fetch gflags
-+      if: ${{ steps.paths.outputs.gflags_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests gflags
-+    - name: Fetch glog
-+      if: ${{ steps.paths.outputs.glog_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests glog
-+    - name: Fetch libatomic
-+      if: ${{ steps.paths.outputs.libatomic_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libatomic
-+    - name: Fetch libdwarf
-+      if: ${{ steps.paths.outputs.libdwarf_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libdwarf
-+    - name: Fetch libevent
-+      if: ${{ steps.paths.outputs.libevent_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests libevent
-+    - name: Fetch openssl
-+      if: ${{ steps.paths.outputs.openssl_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests openssl
-+    - name: Fetch zstd
-+      if: ${{ steps.paths.outputs.zstd_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests zstd
-+    - name: Fetch googletest
-+      if: ${{ steps.paths.outputs.googletest_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests googletest
-+    - name: Fetch zlib
-+      if: ${{ steps.paths.outputs.zlib_SOURCE }}
-+      run: python3 tool/fbcode_builder/getdeps.py --allow-system-packages fetch --no-tests zlib
-+    - name: Fetch autoconf
-+      if: ${{ steps.paths.outputs.autoconf_SOURCE }}
-+  
-```
-
-**File**: `tool/fbcode_builder/getdeps/test/workflow_generator_test.py` (modified, +31/-0)
-```diff
-@@ -160,6 +160,15 @@ def _run(args: argparse.Namespace) -> None:
-             "allow_system_packages": True,
-         },
-     ),
-+    (
-+        "di_linux",
-+        "di",
-+        {
-+            "os_types": ["linux"],
-+            "free_up_disk": True,
-+            "allow_system_packages": True,
-+        },
-+    ),
- ]
+ #include <Python.h>
  
++#include <atomic>
++#include <memory>
++#include <mutex>
++#include <string>
+ #include <thread>
++#include <vector>
  
-@@ -216,3 +225,25 @@ def test_openr(self) -> None:
+ #include <folly/Portability.h>
+ #include <folly/executors/ManualExecutor.h>
+ #include <folly/portability/GTest.h>
++#include <folly/python/AsyncioExecutor.h>
+ #include <folly/python/iobuf_ext.h>
  
-     def test_rebalancer_linux(self) -> None:
-         self._check_scenario(*_SCENARIOS[3])
-+
-+    def test_di_linux(self) -> None:
-+        self._check_scenario(*_SCENARIOS[4])
-+
-+    def test_clang_version_rejects_other_oses(self) -> None:
-+        with tempfile.TemporaryDirectory() as tmp:
-+            args = _make_args(
-+                "di",
-+                tmp,
-+                os_types=["darwin"],
-+                scratch_path=os.fspath(Path(tmp, "scratch")),
-+            )
-+            with self.assertRaisesRegex(SystemExit, "only applies to Linux"):
-+                _run(args)
-+
-+    def test_clang_version_is_a_major_version(self) -> None:
-+        self.assertEqual(
-+            workflow_generator._checked_clang_version("di", "21", True), "21"
-+        )
-+        for version in ["21.1", "021", "0", "\uff12\uff11"]:
-+            with self.assertRaisesRegex(SystemExit, "must be a major version"):
-+                workflow_generator._checked_clang_version("di", version, True)
-```
-
-**File**: `tool/fbcode_builder/getdeps/workflow_generator.py` (modified, +29/-0)
-```diff
-@@ -90,6 +90,9 @@ def gh(key):
-         rust_version = gh("rust_version") or "stable"
-         use_sccache = gh("sccache") != "off"
-         use_homebrew_llvm = build_opts.is_darwin()
-+        clang_version = _checked_clang_version(
-+            manifest.name, gh("clang_version"), build_opts.is_linux()
-+        )
-         override_build_type = args.build_type or gh("build_type")
-         timeout_minutes = gh("timeout_minutes") or "60"
-         if run_tests:
-@@ -131,6 +134,7 @@ def gh(key):
-             rust_version=rust_version,
-             use_sccache=use_sccache,
-             use_homebrew_llvm=use_homebrew_llvm,
-+            clang_version=clang_version,
-             override_build_type=override_build_type,
-             timeout_minutes=timeout_minutes,
-             tests_arg=tests_arg,
-@@ -156,6 +160,7 @@ def _build_render_context(  # noqa: C901
-         rust_version: str,
-         use_sccache: bool,
-         use_homebrew_llvm: bool,
-+        clang_version: str | None,
-         override_build_type,
-         timeout_minutes,
-         tests_arg: str,
-@@ -176,6 +181,9 @@ def _build_render_context(  # noqa: C901
-         if use_homebrew_llvm:
-             env_lines.append("CC: /opt/homebrew/opt/llvm/bin/clang")
-             env_lines.append("CXX: /opt/homebrew/opt/llvm/bin/clang++")
-+        if clang_version:
-+            env_lines.append(f"CC: clang-{clang_version}")
-+            env_lines.append(f"CXX: clang++-{clang_version}")
-         if use_sccache:
-             env_lines.append('SCCACHE_GHA_ENABLED: "on"')
+ namespace folly::python {
+@@ -38,49 +44,212 @@ struct IOBufExtTest : public testing::Test {
+   PyGILState_STATE gstate_{PyGILState_UNLOCKED};
+ };
  
-@@ -314,6 +322,7 @@ def cmake_arg_for(name):
-             "is_windows": build_opts.is_windows(),
-             "use_sccache": use_sccache,
-             "use_homebrew_llvm": use_homebrew_llvm,
-+            "clang_version": clang_version,
-             "free_up_disk": build_opts.free_up_disk,
-             "free_up_disk_before_build": args.free_up_disk_before_build,
-             "system_deps": system_deps,
-@@ -442,6 +451,26 @@ def _render_workflow(ctx: dict) -> str:
-     return re.sub(r"\n{3,}", "\n\n", rendered)
+-// Regression test: When the executor passed to
+-// iobuf_from_memoryview is destroyed before the IOBuf, the free callback
+-// dereferences a dangling Executor* pointer.
+-// DISABLED: This test crashes (ASAN heap-use-after-free) until the fix lands.
+-TEST_F(
+-    IOBufExtTest, DISABLED_testFreeCallbackShouldSurviveExecutorDestruction) {
+-  // Create a Python bytes object to serve as the backing buffer.
++// Regression: the free callback used to keep a raw Executor* and call add()
++// on it after the loop that owned the executor had gone.
++TEST_F(IOBufExtTest, testFreeCallbackShouldSurviveExecutorDestruction) {
+   PyObject* pyBytes = PyBytes_FromStringAndSize("hello", 5);
+   ASSERT_NE(pyBytes, nullptr);
+   auto initialRefcnt = Py_REFCNT(pyBytes);
  
+   std::unique_ptr<folly::IOBuf> iobuf;
+   {
+-    // Create an executor with a limited lifetime.
+-    auto executor = std::make_unique<folly::ManualExecutor>();
+-
+-    // Wrap the Python buffer in an IOBuf, passing the executor.
+-    // iobuf_from_memoryview does Py_INCREF internally.
+-    iobuf = iobuf_from_memoryview(
++    auto executor = NotificationQueueAsyncioExecutor::create();
++    iobuf = iobuf_from_asyncio_memoryview(
+         executor.get(),
+         pyBytes,
+         PyBytes_AS_STRING(pyBytes),
+         PyBytes_GET_SIZE(pyBytes));
+     ASSERT_NE(iobuf, nullptr);
+     EXPECT_EQ(Py_REFCNT(pyBytes), initialRefcnt + 1);
++    // drop() runs here, and with it delete this.
++  }
++
++  std::thread([&iobuf]() { iobuf.reset(); }).join();
++
++  Py_MakePendingCalls();
++
++  EXPECT_EQ(Py_REFCNT(pyBytes), initialRefcnt);
++  Py_DECREF(pyBytes);
++}
++
++// An executor installed by setExecutorForLoop is owned by its C++ caller, not
++// by the Python wrapper, so its drop() is driven from outside folly.
++TEST_F(IOBufExtTest, testFreeCallbackShouldSurviveExternallyOwnedExecutor) {
++  struct ExternalExecutor : public DroppableAsyncioExecutor<ExternalExecutor> {
++    void add(folly::Func) override {}
++    void drive() noexcept override {}
++  };
  
-+def _checked_clang_version(
-+    project: str, version: str | None, is_linux: bool
-+) -> str | None:
-+    """The apt.llvm.org major version a project that needs a newer clang than
-+    the runner's compiler, e.g. for C++26 features, builds with."""
-+    if version is None:
-+        return None
-+    if not re.fullmatch(r"[1-9][0-9]*", version):
-+        raise SystemExit(
-+            f"{project}: [github.actions] clang_version must be a major version "
-+            f"such as 21, not {version!r}"
-+        )
-+    if not is_linux:
-+        raise SystemExit(
-+            f"{project}: [github.actions] clang_version installs clang from "
-+            "apt.llvm.org, so it only applies to Linux workflows"
-+        )
-+    return version
+-    // Executor is destroyed here while IOBuf still holds a raw pointer to it.
++  PyObject* pyBytes = PyBytes_FromStringAndSize("extern", 6);
++  ASSERT_NE(pyBytes, nullptr);
++  auto initialRefcnt = Py_REFCNT(pyBytes);
 +
++  std::unique_ptr<folly::IOBuf> iobuf;
++  {
++    auto executor = ExternalExecutor::create();
++    iobuf = iobuf_from_asyncio_memoryview(
++        executor.get(),
++        pyBytes,
++        PyBytes_AS_STRING(pyBytes),
++        PyBytes_GET_SIZE(pyBytes));
++    ASSERT_NE(iobuf, nullptr);
++    EXPECT_EQ(Py_REFCNT(pyBytes), initialRefcnt + 1);
+   }
+ 
+-  // Destroy the IOBuf from a thread that has never held the GIL, just like
+-  // the ServiceRouter fiber thread in production. Before the fix, this
+-  // crashed (SIGSEGV) via executor->add() on the dangling pointer. After
+-  // the fix, it falls through to Py_AddPendingCall.
+   std::thread([&iobuf]() { iobuf.reset(); }).join();
+ 
+-  // Py_AddPendingCall queues the decref; flush it.
+   Py_MakePendingCalls();
+ 
+-  // The Python object's refcount should be back to the initial value.
+   EXPECT_EQ(Py_REFCNT(pyBytes), initialRefcnt);
+   Py_DECREF(pyBytes);
+ }
+ 
++// Releases that straddle the executor's destruction. The ordering and the
++// locking are both load-bearing: reading the pointer under the lock but
++// enqueuing after unlocking, or invalidating only in the base destructor,
++// are both wrong and are both invisible to a test that releases strictly
++// before or strictly after teardown.
++template <typename ExecutorT>
++void raceReleaseAgainstDrop(PyGILState_STATE& gstate) {
++  constexpr int kRounds = 200;
++  constexpr int kBuffers = 200;
 +
- def _parse_per_package_defines(values):
-     """Parse a list of `package=json` strings into a dict of dicts."""
-     result = {}
-```
-
-**File**: `tool/fbcode_builder/manifests/di` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+[manifest]
-+name = di
-+fbsource_path = fbcode/common/di
-+shipit_project = di
-+shipit_fbcode_builder = true
-+shipit_fbcode_builder_layout = tool
++  PyObject* pyBytes = PyBytes_FromStringAndSize("race", 4);
++  ASSERT_NE(pyBytes, nullptr);
++  auto initialRefcnt = Py_REFCNT(pyBytes);
 +
-+[git]
-+repo_url = https://github.com/meta/di.git
++  for (int round = 0; round < kRounds; ++round) {
++    auto executor = ExecutorT::create();
++    std::vector<std::unique_ptr<folly::IOBuf>> buffers;
++    buffers.reserve(kBuffers);
++    for (int i = 0; i < kBuffers; ++i) {
++      buffers.push_back(iobuf_from_asyncio_memoryview(
++          executor.get(),
++          pyBytes,
++          PyBytes_AS_STRING(pyBytes),
++          PyBytes_GET_SIZE(pyBytes)));
++    }
 +
-+[build]
-+builder = cmake
-+# ShipIt rewrites #include <common/di/...> to <di/...> on export.
-+rewrite_includes = true
-+
-+[dependencies]
-+folly
-+
-+[dependencies.test=on]
-+googletest
-+
-+[cmake.defines.test=on]
-+BUILD_TESTS=ON
-+
-+[cmake.defines.test=off]
-+BUILD_TESTS=OFF
-+
-+# The library needs clang >= 21: C++26 structured-binding packs. apt.llvm.org
-+# serves only its last two releases, 22 and 23.
-+[github.actions]
-+clang_version = 22
-+# folly and its dependencies build from source on a cold cache.
-+timeout_minutes = 90
-+
-+[shipit.pathmap]
-+fbcode/common/di/public_tld = .
-+fbcode/common/di = di
-+
-+[shipit.strip]
-+^fbcode/common/di/(.*/)?(BUCK|PACKAGE)$
++    std::atomic<int> released{0};
++    // The releasing thread needs the GIL for the fallback decref, and the
++    // pending-call queue is small, so this thread must not hold it while
++    // joining.
++    PyGILState_Release(gstate);
++    PyThreadState* saved = PyEval_SaveThread();
++    {
++      std
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2767** (closed): Add rseq-backed getcpu support to CacheLocality and AccessSpreader (@mapleFU)
 - **PR #2763** (closed): fix(map-util): format enum keys as underlying value on fmt 9 too (@sinhaparth5)
 - **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 - **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
 - **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
-- **PR #2743** (closed): Preserve aliased values in small_vector resize (@astunm)
 
 ---
 
@@ -3177,31 +3171,91 @@ fbshipit-source-id: 6df34eca11441635331653880a237d8e1cabec0d
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GILAwareManualExecutor crashes when drive() waits on a thread that does not hold
+## X. Remove wall-clock races from EventBase tests
 
 **RULE**:
-When implementing operations in `folly/python/BUCK`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/io/async/test/EventBaseTestLib.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4a80c30`: GILAwareManualExecutor crashes when drive() waits on a thread that does not hold the GIL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `edf4ac3b`: Remove wall-clock races from EventBase tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/python/BUCK`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/io/async/test/EventBaseTestLib.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        ":scoped_gil_release",
+#include <array>
+  static constexpr std::array<size_t, 3> kReadSizes{1024, 2211, 4096};
+  static constexpr size_t kUnreadSize = 100;
+  class PersistentReader : public TestHandler {
+   public:
+    PersistentReader(EventBase* evb, int readFd, int writeFd)
+        : TestHandler(evb, readFd), writeFd_(writeFd) {}
+    void handlerReady(uint16_t events) noexcept override {
+      TestHandler::handlerReady(events);
+      const auto reads = log.size();
+      if (reads < kReadSizes.size()) {
+        writeToFD(writeFd_, kReadSizes[reads]);
+      } else if (reads == kReadSizes.size()) {
+        unregisterHandler();
+        writeToFD(writeFd_, kUnreadSize);
+      }
+    }
+   private:
+    int writeFd_;
+  };
+  PersistentReader handler(&eb, sp[0], sp[1]);
+  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
+  writeToFD(sp[1], kReadSizes.front());
+  ASSERT_EQ(handler.log.size(), kReadSizes.size());
+  for (size_t n = 0; n < kReadSizes.size(); ++n) {
+    EXPECT_EQ(handler.log[n].events, EventHandler::READ);
+    EXPECT_EQ(handler.log[n].bytesRead, kReadSizes[n]);
+    EXPECT_EQ(handler.log[n].bytesWritten, 0);
+  EXPECT_EQ(readUntilEmpty(sp[0]), kUnreadSize);
+  // Make the socket readab
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  // Register for read events
+  TestHandler handler(&eb, sp[0]);
+  handler.registerHandler(EventHandler::READ | EventHandler::PERSIST);
+  // Register several timeouts to perform writes
+  ScheduledEvent events[] = {
+      {10, EventHandler::WRITE, 1024, 0},
+      {20, EventHandler::WRITE, 2211, 0},
+      {30, EventHandler::WRITE, 4096, 0},
+      {100, EventHandler::WRITE, 100, 0},
+      {0, 0, 0, 0},
+  };
+  TimePoint start;
+  scheduleEvents(&eb, sp[1], events);
+  // Schedule a timeout to unregister the handler after the third write
+  eb.tryRunAfterDelay(std::bind(&TestHandler::unregisterHandler, &handler), 85);
+  // Loop
+  TimePoint end;
+  // The handler should have received the first 3 events,
+  // then been unregistered after that.
+  ASSERT_EQ(handler.log.size(), 3);
+  for (int n = 0; n < 3; ++n) {
+    ASSERT_EQ(handler.log[n].events, EventHandler::READ);
+    T_CHECK_TIMEOUT(
+        start,
+        handler.log[n].timestamp,
+        std::chrono::milliseconds(events[n].milliseconds));
+    ASSERT_EQ(handler.log[n].bytesRead, events[n].length);
+    ASSERT_EQ(handler.log[n].bytesWritten, 0);
+  T_CHECK_TIMEOUT(
+      start, end, std::chrono::milliseconds(events[3].milliseconds));
+
+  // 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4a80c30` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `edf4ac3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
