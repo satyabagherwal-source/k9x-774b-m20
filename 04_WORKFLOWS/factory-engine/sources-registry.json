@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T02:04:30.110Z",
-    "lastVerified": "2026-12-04T02:04:30.110Z",
+    "lastChecked": "2026-12-04T02:14:17.492Z",
+    "lastVerified": "2026-12-04T02:14:17.492Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -211,9 +211,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T01:28:25.665Z",
+    "lastChecked": "2026-12-04T02:14:17.484Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T01:28:25.665Z"
+    "lastVerified": "2026-12-04T02:14:17.484Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -278,8 +278,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T21:22:27.041Z",
-    "lastVerified": "2026-12-03T21:22:27.041Z",
+    "lastChecked": "2026-12-04T02:14:12.484Z",
+    "lastVerified": "2026-12-04T02:14:12.484Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1017,9 +1017,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-03T05:03:48.766Z",
+    "lastChecked": "2026-12-04T02:14:15.317Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-03T05:03:48.766Z"
+    "lastVerified": "2026-12-04T02:14:15.317Z"
   },
   "sharkdp-bat": {
     "name": "sharkdp/bat",
@@ -2856,9 +2856,9 @@
   "openkruise-kruise": {
     "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
-    "lastChecked": "2026-12-03T06:24:24.319Z",
+    "lastChecked": "2026-12-04T02:14:10.005Z",
     "revisionIdentifier": "4a40f56a",
-    "lastVerified": "2026-12-03T06:24:24.319Z"
+    "lastVerified": "2026-12-04T02:14:10.005Z"
   },
   "pingcap-autoflow": {
     "name": "pingcap/autoflow",
@@ -3739,9 +3739,9 @@
   "founded-labs-react-native-reusables": {
     "name": "react-native-reusables",
     "officialUrl": "https://github.com/founded-labs/react-native-reusables",
-    "lastChecked": "2026-12-01T19:29:44.811Z",
+    "lastChecked": "2026-12-04T02:14:07.639Z",
     "revisionIdentifier": "7df9e76c",
-    "lastVerified": "2026-12-01T19:29:44.811Z"
+    "lastVerified": "2026-12-04T02:14:07.639Z"
   },
   "liftbridge-io-liftbridge": {
     "name": "liftbridge-io/liftbridge",
@@ -4113,9 +4113,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-02T23:08:06.989Z",
+    "lastChecked": "2026-12-04T02:14:02.469Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-02T23:08:06.990Z"
+    "lastVerified": "2026-12-04T02:14:02.469Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -13246,6 +13246,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
     "contentHash": "c646086a40938ba9dd07687ac28e20a13f4026c77e45590e9b0b7f3d9ff3040e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-pyannote-speaker-diarization-3.1": {
+    "name": "pyannote/speaker-diarization-3.1",
+    "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T02:14:05.388Z",
+    "lastVerified": "2026-12-04T02:14:05.388Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
+    "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

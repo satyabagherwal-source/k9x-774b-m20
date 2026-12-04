@@ -15944,3 +15944,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sensenova-sensenova-loop-9b-preview` | `https://huggingface.co/sensenova/SenseNova-Loop-9B-Preview` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-04T02:04:09.446Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `d452de6d` | Multi-dimensional audit evidence | 2026-12-04T02:04:17.240Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e56d9c0c` | Multi-dimensional audit evidence | 2026-12-04T02:04:26.632Z |
+| `learn-huggingface-pyannote-speaker-diarization-3-1` | `https://huggingface.co/pyannote/speaker-diarization-3.1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-04T02:14:06.123Z |

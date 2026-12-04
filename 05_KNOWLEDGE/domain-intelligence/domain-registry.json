@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:04:33.115Z",
+  "last_updated": "2026-12-04T02:14:20.994Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -9048,8 +9048,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "da9b2087cb6e6976b0df1772521d03a8847e3aea179bc28031e6d26d7019036e",
-      "created_at": "2026-12-03T23:58:19.852Z"
+      "content_hash": "d452e909c952f1fd8e98b0f8590997c9525862b11d1e748e57077910e1cd43fa",
+      "created_at": "2026-12-04T02:14:19.044Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18928,8 +18928,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e637de82884bf8c959d90de6102c7abd10aace96b8e9865f9cac4a3ce1630aea",
-      "created_at": "2026-12-04T00:08:12.733Z"
+      "content_hash": "99f20daf6006627c8c32fc05a013d4959d89e0bf6796875f6c8f8e3563aca792",
+      "created_at": "2026-12-04T02:14:20.994Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23127,8 +23127,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-3.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-research-knowledge-intelligence-pyannote-spe.md",
       "repository": "pyannote/speaker-diarization-3.1",
-      "content_hash": "919124a4c9b2f2cd56af1b77c59a7f2e29a1625a4fe71dcbf32c7dc86db13c47",
-      "created_at": "2026-11-29T05:19:28.605Z"
+      "content_hash": "7fadf42231b374f0aef716888080c545004ca8ec6390abaf2c3854eae9d1b53c",
+      "created_at": "2026-12-04T02:14:06.375Z"
     },
     "DOM-D-6A7F4F3B": {
       "record_id": "DOM-D-6A7F4F3B",
@@ -23178,8 +23178,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-3.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-3-1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-pyannote-speaker-diarization-3.1-learnings",
-      "content_hash": "7d72c1db7aeb0fdb339a1230c3e7f3f25baa89be115aecbee85e0f533928ed3c",
-      "created_at": "2026-11-29T05:19:48.364Z"
+      "content_hash": "12bed5196ac0a21456eee98770aed85b47c32f786de7fc367b51ea4f34f1a004",
+      "created_at": "2026-12-04T02:14:17.934Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-core-invariants",

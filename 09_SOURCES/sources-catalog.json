@@ -11755,8 +11755,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-3.1",
     "sourceVersion": "hf-pyannote-speaker-diarization-3.1",
     "license": "Open-Source",
-    "contentHash": "310e0daf11ce4ecc0edf9e2cd067683d7b6282921f0eb22ac9f9cc8ccad332d8",
-    "lastHarvestedAt": "2026-11-29T05:19:28.360Z",
+    "contentHash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
+    "lastHarvestedAt": "2026-12-04T02:14:06.123Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1"
   },
   "hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf": {

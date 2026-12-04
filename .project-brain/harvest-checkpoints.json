@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T02:04:26.640Z",
+  "last_updated": "2026-12-04T02:14:06.132Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -17691,14 +17691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pyannote-speaker-diarization-3-1",
-      "content_hash": "310e0daf11ce4ecc0edf9e2cd067683d7b6282921f0eb22ac9f9cc8ccad332d8",
-      "verified_at": "2026-11-29T05:19:28.369Z",
+      "content_hash": "18e6f45a16996d8927179ce135f675a3258bea65382705a87683fc8fe7c1dffd",
+      "verified_at": "2026-12-04T02:14:06.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:19:28.369Z"
+      "last_updated": "2026-12-04T02:14:06.131Z"
     },
     "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF": {
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
