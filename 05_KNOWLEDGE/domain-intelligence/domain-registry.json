@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T04:34:43.891Z",
+  "last_updated": "2026-12-04T04:44:39.273Z",
   "total_records": 3292,
   "domains": {
     "A": {
@@ -12386,8 +12386,8 @@
       "title": "Technical Construction Intelligence: paradedb/paradedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-paradedb-paradedb-technical-construction-intelligence-paradedb-paradedb-core-inv.md",
       "repository": "paradedb/paradedb",
-      "content_hash": "336990c6ecd4da59e9838adc5c692b699f3b7f369a72b358e76d9e5ca8595e47",
-      "created_at": "2026-11-24T23:51:04.026Z"
+      "content_hash": "564455cbc573a63ec8c127bd0ab339b8548d124a1ff75a2a37d997cdce0f80f8",
+      "created_at": "2026-12-04T04:44:32.117Z"
     },
     "domain_intelligence-research-knowledge-intelligence-amazon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-chronos-2-core-invariants",
@@ -16527,8 +16527,8 @@
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "4bca2fade3b6459e66d0fe9c96f2c281ffc9983712d503e6856d2263020b5a58",
-      "created_at": "2026-11-24T17:23:04.030Z"
+      "content_hash": "6837353083096ca111bc0cde3be68c47356943c068349ebd03531bca9e71cd8e",
+      "created_at": "2026-12-04T04:44:25.930Z"
     },
     "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-peerdb-io-peerdb-core-invariants",
@@ -16605,8 +16605,8 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-learnings-technical-construction-intelligence-czy0729-bangumi-le.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "36246cf4cc89ef3f9ca9889fe544e1f2210e5b98e698d5f98a5181cec75c13fe",
-      "created_at": "2026-11-24T17:23:16.278Z"
+      "content_hash": "0db4950fdc9e565bf2144c24af568ae8ee5a23096c6e6df9f8c608d701c58090",
+      "created_at": "2026-12-04T04:44:37.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-intfloat-multilingual-e5-small-core-invariants",
@@ -23917,8 +23917,8 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-research-knowledge-intelligence-webai-official-twil-8b.md",
       "repository": "webAI-Official/TwIL-8B",
-      "content_hash": "50da1941dc2e8b7742bbb405ce90d4f9211c8fa6f890aed9a8a2376472f04203",
-      "created_at": "2026-11-29T07:57:55.290Z"
+      "content_hash": "9954b85dd266c8abe5e724933f93293453e5e1d888d9e03dda1db0bfd1851913",
+      "created_at": "2026-12-04T04:44:17.406Z"
     },
     "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants",
@@ -23977,8 +23977,8 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-learnings-research-knowledge-intelligence-hf-webai-off.md",
       "repository": "hf-webai-official-twil-8b-learnings",
-      "content_hash": "e3d77d45486f726a030921d8a23184d15b89469aa1e1cf236c81fc77232071c5",
-      "created_at": "2026-11-29T07:58:06.931Z"
+      "content_hash": "0c92359bac4c1f39e3dd5d6ccbef97f8f222b8e2cf04dc61fcb1e7e2aada33dc",
+      "created_at": "2026-12-04T04:44:35.570Z"
     },
     "DOM-H-20A56733": {
       "record_id": "DOM-H-20A56733",
@@ -35004,8 +35004,8 @@
       "title": "Technical Construction Intelligence: paradedb-paradedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-paradedb-paradedb-learnings-technical-construction-intelligence-paradedb-paraded.md",
       "repository": "paradedb-paradedb-learnings",
-      "content_hash": "adfa7fe6698eb131ee7ff62f5625197ed082cf908c2539de729d277da1172309",
-      "created_at": "2026-11-24T23:51:10.410Z"
+      "content_hash": "f9484e92be3b6099f96be6b65fc64d247961a7fc7e196a05eb3db56721d59009",
+      "created_at": "2026-12-04T04:44:39.273Z"
     },
     "domain_intelligence-technical-construction-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-infiniflow-infinity-core-invariants",

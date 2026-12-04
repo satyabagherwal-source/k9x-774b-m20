@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T04:34:37.534Z",
+  "last_updated": "2026-12-04T04:44:31.593Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
-      "verified_at": "2026-12-01T22:01:42.935Z",
+      "content_hash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
+      "verified_at": "2026-12-04T04:44:25.375Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:01:42.935Z"
+      "last_updated": "2026-12-04T04:44:25.375Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",
@@ -11361,14 +11361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-paradedb-paradedb",
-      "content_hash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
-      "verified_at": "2026-12-03T07:36:50.108Z",
+      "content_hash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
+      "verified_at": "2026-12-04T04:44:31.592Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:36:50.108Z"
+      "last_updated": "2026-12-04T04:44:31.592Z"
     },
     "imsnif/diskonaut": {
       "repository": "imsnif/diskonaut",
@@ -18156,14 +18156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-webai-official-twil-8b",
-      "content_hash": "cfd4c727e3c59e75f4893bc89efb739170b93e56f2d4bce8da991aab22c89a21",
-      "verified_at": "2026-11-29T07:57:55.060Z",
+      "content_hash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
+      "verified_at": "2026-12-04T04:44:17.137Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:57:55.060Z"
+      "last_updated": "2026-12-04T04:44:17.137Z"
     },
     "unsloth/Qwen3.8-Flash-Next-GGUF": {
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",

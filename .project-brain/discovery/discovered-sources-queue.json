@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T04:34:42.087Z",
+  "updated_at": "2026-12-04T04:44:36.828Z",
   "stats": {
-    "total_discovered": 14106,
-    "approved_pending_harvest": 13402,
+    "total_discovered": 14115,
+    "approved_pending_harvest": 13411,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13420,
+      "COMMUNITY_AND_EXPERT": 13429,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305434,6 +305434,204 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
         "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-5689A817588F": {
+      "id": "SRC-5689A817588F",
+      "url": "https://github.com/user-attachments/assets/04da9903-006b-4275-9b8b-4004599b240e",
+      "title": "https://github.com/user-attachments/assets/04da9903-006b-4275-9b8b-4004599b240e",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:35.990Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-46B9AA4015CC": {
+      "id": "SRC-46B9AA4015CC",
+      "url": "https://github.com/user-attachments/assets/1676bf55-b8f9-4d5f-9168-ad025283fe92",
+      "title": "https://github.com/user-attachments/assets/1676bf55-b8f9-4d5f-9168-ad025283fe92",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.094Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-04EA03D57C13": {
+      "id": "SRC-04EA03D57C13",
+      "url": "https://raw.githubusercontent.com/czy0729/Bangumi/master/src/assets/images/foreground.png",
+      "title": "https://raw.githubusercontent.com/czy0729/Bangumi/master/src/assets/images/foreground.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-8035B8EBF28C": {
+      "id": "SRC-8035B8EBF28C",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.301Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-AC5A4904C5B7": {
+      "id": "SRC-AC5A4904C5B7",
+      "url": "https://github.com/czy0729/Bangumi/tree/8.42.4/n/nSource",
+      "title": "https://github.com/czy0729/Bangumi/tree/8.42.4/n/nSource",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.422Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-9224233FDC2A": {
+      "id": "SRC-9224233FDC2A",
+      "url": "https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip/n/nThe",
+      "title": "https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip/n/nThe",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.522Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-59B5986640BE": {
+      "id": "SRC-59B5986640BE",
+      "url": "https://github.com/czy0729/Bangumi/actions/runs/46973169488",
+      "title": "https://github.com/czy0729/Bangumi/actions/runs/46973169488",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-9D3D73BDD2C1": {
+      "id": "SRC-9D3D73BDD2C1",
+      "url": "https://repo1.maven.org/maven2",
+      "title": "https://repo1.maven.org/maven2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.729Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-5A49EBF76A3A": {
+      "id": "SRC-5A49EBF76A3A",
+      "url": "https://repo.reactnative.dev/maven2",
+      "title": "https://repo.reactnative.dev/maven2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T04:44:36.828Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
       }
     }
   }

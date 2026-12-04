@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "efb779c5",
+    "sourceVersion": "e2f40fe2",
     "license": "MIT",
-    "contentHash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
-    "lastHarvestedAt": "2026-12-01T22:01:42.926Z",
+    "contentHash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
+    "lastHarvestedAt": "2026-12-04T04:44:25.367Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "a937f5e9",
+    "sourceVersion": "645462bf",
     "license": "AGPL-3.0",
-    "contentHash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
-    "lastHarvestedAt": "2026-12-03T07:36:50.100Z",
+    "contentHash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
+    "lastHarvestedAt": "2026-12-04T04:44:31.583Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -12065,8 +12065,8 @@
     "sourceUrl": "https://huggingface.co/webAI-Official/TwIL-8B",
     "sourceVersion": "hf-webai-official-twil-8b",
     "license": "Open-Source",
-    "contentHash": "cfd4c727e3c59e75f4893bc89efb739170b93e56f2d4bce8da991aab22c89a21",
-    "lastHarvestedAt": "2026-11-29T07:57:55.052Z",
+    "contentHash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
+    "lastHarvestedAt": "2026-12-04T04:44:17.128Z",
     "learningId": "learn-huggingface-webai-official-twil-8b"
   },
   "hf-unsloth-qwen3.8-flash-next-gguf": {

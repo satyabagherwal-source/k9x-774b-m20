@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-8C83",
-    "timestamp": "2026-12-02T18:18:07.203Z",
-    "repository": "crossplane/crossplane",
-    "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "70adef4571837c50ff928f54260bc226885d19852b3890f8fe8adc72f9485d5c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-KZEW",
-    "timestamp": "2026-12-02T18:27:57.128Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "46c9610f1147f0b4b0e56005519e02e79291b82f3f701e0a9e714bade86a6a9c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-40YS",
-    "timestamp": "2026-12-02T18:42:45.604Z",
-    "repository": "bridgecrewio/checkov",
-    "learningId": "learn-github-bridgecrewio-checkov",
-    "contentHash": "aa4a8a7d0b18773979036b68e0be958553659233da8dbcee52f04831dd2cf11c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-G7QM",
     "timestamp": "2026-12-02T18:52:14.254Z",
     "repository": "microsoft/SkillOpt",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-1G0Y",
+    "timestamp": "2026-12-04T04:44:17.122Z",
+    "repository": "webAI-Official/TwIL-8B",
+    "learningId": "learn-huggingface-webai-official-twil-8b",
+    "contentHash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-1MDT",
+    "timestamp": "2026-12-04T04:44:25.361Z",
+    "repository": "czy0729/Bangumi",
+    "learningId": "learn-github-czy0729-bangumi",
+    "contentHash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-1R6I",
+    "timestamp": "2026-12-04T04:44:31.578Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

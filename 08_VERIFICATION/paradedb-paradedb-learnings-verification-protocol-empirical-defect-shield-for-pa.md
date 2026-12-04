@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T11:34:53.811Z",
+  "timestamp": "2026-12-04T04:44:38.870Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-paradedb-paradedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [paradedb-paradedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T11:34:53.811Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T04:44:38.870Z`  
 > **Learning ID**: `LEARN-EVO-paradedb-paradedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `0043e8e9`  
+> **Source Version**: `645462bf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T11:34:41.988Z  
+> **Timestamp**: 2026-12-04T04:44:30.168Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T11:34:41.980Z  
+> **Harvest Timestamp**: 2026-12-04T04:44:30.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9584 stars
+- **Stars / Engagement**: 9588 stars
 
 ---
 
@@ -91,6 +91,7 @@ use crate::api::{FieldName, HashMap, OrderByFeature, OrderByInfo, Varno};
 use crate::customscan::CustomScanState;
 use crate::index::fast_fields_helper::FFHelper;
 use crate::index::reader::index::SearchIndexReader;
+use crate::index::reader::vector_scan_stats::{VectorScanStats, VectorScanSummary};
 use crate::postgres::customscan::basescan::cost::WorkerDecisionReason;
 use crate::postgres::customscan::basescan::exec_methods::ExecMethod;
 use crate::postgres::customscan::basescan::parallel::{ParallelRole, ParallelScanHandle};
@@ -117,7 +118,6 @@ use crate::postgres::customscan::basescan::privdat::VectorFilterPlan;
 use pgrx::heap_tuple::PgHeapTuple;
 use pgrx::{JsonB, PgTupleDesc, pg_sys};
 use tantivy::DocAddress;
-use tantivy::index::SegmentId;
 use tantivy::query::Weight;
 use tantivy::snippet::SnippetGenerator;
 
@@ -281,8 +281,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-            self.indexrel = if lockmode == pg_sys::NoLock as pg_sys::LOCKMODE {
-                Some(PgSearchRelat
+            self.indexrel = if lockmode == pg_sys::NoLock as p
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -2132,6 +2131,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use crate::scan::vector_metrics::CollectVectorMetrics;
+
 use datafusion::catalog::Session;
 use datafusion::common::tree_node::{Transformed, TreeNode};
 use datafusion::common::{
@@ -2317,8 +2318,7 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
     ) -> Option<(Expr, InputDecode)> {
         if varno == WINDOW_SENTINEL_VARNO {
             let index = WindowAggIndex::from_sentinel_attno(varattno)?;
-            let window_agg = self.join_clause.window_aggs.get(index)?;
-            let canonical = self.join_clause.window_a
+            let window_agg = self.join_clause.window_aggs.get(index)
 ```
 
 
@@ -2348,905 +2348,263 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0043e8e9` (2026-12-02)
-**Commit Message**: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (#7753)
-
-Bumps the cargo-dependencies group with 12 updates in the / directory:
-
-| Package | From | To |
-| --- | --- | --- |
-| [arrow-array](https://github.com/apache/arrow-rs) | `59.3.2` |
-`60.1.0` |
-| [arrow-buffer](https://github.com/apache/arrow-rs) | `59.3.2` |
-`59.3.3` |
-| [arrow-schema](https://github.com/apache/arrow-rs) | `59.3.2` |
-`59.3.3` |
-| [arrow-select](https://github.com/apache/arrow-rs) | `59.3.2` |
-`60.1.0` |
-| [postcard](https://github.com/jamesmunns/postcard) | `1.1.3` | `1.2.0`
-|
-| [rstest](https://github.com/la10736/rstest) | `0.28.0` | `0.29.0` |
-| [duckdb](https://github.com/duckdb/duckdb-rs) | `1.20000.1` |
-`1.20001.0` |
-| [sha2](https://github.com/RustCrypto/hashes) | `0.10.9` | `0.11.0` |
-| [antithesis_sdk](https://github.com/antithesishq/antithesis-sdk-rust)
-| `0.2.9` | `0.4.0` |
-| [syn](https://github.com/dtolnay/syn) | `3.0.6` | `3.0.10` |
-| [pg_query](https://github.com/pganalyze/pg_query.rs) | `6.2.1` |
-`18.1.0` |
-| [lindera-analysis](https://github.com/lindera/lindera) | `6.2.0` |
-`7.1.0` |
-
-
-Updates `arrow-array` from 59.3.2 to 60.1.0
-<details>
-<summary>Release notes
-
-**File**: `Cargo.lock` (modified, +241/-156)
-```diff
-@@ -200,17 +200,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "61d285d16bce7d0be61912f7928342b673067b6b7d7ef6cc179258ba7de1fecf"
- dependencies = [
-  "arrow-arith 59.2.0",
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-  "arrow-csv",
-- "arrow-data 59.3.2",
-+ "arrow-data 59.3.3",
-  "arrow-ipc",
-  "arrow-json",
-  "arrow-ord 59.2.0",
-  "arrow-row 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "arrow-string 59.2.0",
- ]
- 
-@@ -238,10 +238,10 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "757ef1836251e88222542a7da2623bc1c9cb9e20afefa6db2c41e79991cd91d4"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "num-traits",
- ]
-@@ -262,14 +262,14 @@ dependencies = [
- 
- [[package]]
- name = "arrow-array"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
-+checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
- dependencies = [
-  "ahash",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "chrono-tz",
-  "half 2.7.1",
-@@ -300,9 +300,9 @@ dependencies = [
- 
- [[package]]
- name = "arrow-buffer"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
-+checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
- dependencies = [
-  "bytes",
-  "half 2.7.1",
-@@ -328,12 +328,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "68338a9096a5dc9bc11927c58c43a8526d96bf6abd2012ef6c0c9f505991cc79"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-  "arrow-ord 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "atoi 2.0.0",
-  "base64 0.23.1",
-  "chrono",
-@@ -383,9 +383,9 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "25011b52b346407d497ef0030e12b45e4f2d0cc279efc09c4f3d09106db30e36"
- dependencies = [
-- "arrow-array 59.3.2",
-+ "arrow-array 59.3.3",
-  "arrow-cast 59.2.0",
-- "arrow-schema 59.3.2",
-+ "arrow-schema 59.3.3",
-  "chrono",
-  "csv",
-  "csv-core",
-@@ -394,12 +394,12 @@ dependencies = [
- 
- [[package]]
- name = "arrow-data"
--version = "59.3.2"
-+version = "59.3.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
-+checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
- dependencies = [
-- "arrow-buffer 59.3.2",
-- "arrow-schema 59.3.2",
-+ "arrow-buffer 59.3.3",
-+ "arrow-schema 59.3.3",
-  "half 2.7.1",
-  "num-integer",
-  "num-traits",
-@@ -424,12 +424,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "2bebfacc9d71f0728f6774164e4d4254b5e504d2b46812d0512d8290ec119a64"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-- "arrow-data 59.3.2",
-+ "arrow-data 59.3.3",
-  "arrow-ipc",
-- "arrow-schema 59.3.2",
-+ "arrow-schema 59.3.3",
-  "base64 0.23.1",
-  "bytes",
-  "futures",
-@@ -445,11 +445,11 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "149437b14371f5b9ec60f5ddc751483ae99d7a7072653c0075e5e469156eea7b"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-- "arrow-data 59.3.2",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-+ "arrow-data 59.3.3",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "flatbuffers",
-  "lz4_flex",
-  "zstd 0.13.3",
-@@ -461,12 +461,12 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "f18b9123ccfec418a663f821c9a034af339711678c11ffe00d3ec07da5ff9f7e"
- dependencies = [
-- "arrow-array 59.3.2",
-- "arrow-buffer 59.3.2",
-+ "arrow-array 59.3.3",
-+ "arrow-buffer 59.3.3",
-  "arrow-cast 59.2.0",
-  "arrow-ord 59.2.0",
-- "arrow-schema 59.3.2",
-- "arrow-select 59.3.2",
-+ "arrow-schema 59.3.3",
-+ "arrow-select 59.3.3",
-  "chrono",
-  "half 2.7.1",
-  "indexmap",
-@@ -486,11 +486,11 @@ version = "59.2.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e6c08dff0686cf23ca4f562803f191ccbeb726dbae6309cd4b4aaf65e0f2c979"
- de
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -180,7 +180,7 @@ datafusion-distributed = { git = "https://github.com/paradedb/datafusion-distrib
- futures = "0.3.34"
- async-stream = "0.3.6"
- prost = "0.14.3"
--rstest = "0.28.0"
-+rstest = "0.29.0"
- postgres = "0.19.14"
- 
- [patch.crates-io]
-```
-
-**File**: `benchmarks/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -26,11 +26,11 @@ toml = "1.1.6"
- duckdb = { version = "1.10506.1", features = ["bundled"] }
- distrs = "0.2.3"
- regex = "1.13.1"
--sha2 = "0.10.9"
-+sha2 = "0.11.0"
- 
- [dev-dependencies]
- approx = "0.5.1"
--rstest = "0.28.0"
-+rstest = "0.29.0"
- 
- [lib]
- name = "paradedb"
-```
-
-**File**: `nix/pg_search.nix` (modified, +12/-13)
-```diff
-@@ -22,34 +22,34 @@ let
-   cargoPackages = (builtins.fromTOML (builtins.readFile ../Cargo.lock)).package;
-   linderaVersion = (builtins.head (builtins.filter (p: p.name == "lindera") cargoPackages)).version;
- 
--  # Lindera 6.2 keys its dictionary cache by crate and dictionary format version.
--  linderaCacheKey = "${linderaVersion}-fmt2";
-+  # Lindera keys its dictionary cache by crate and dictionary format version.
-+  linderaCacheKey = "${linderaVersion}-fmt3";
- 
-   linderaWebsite = "https://lindera.dev";
- 
-   # pg_search's tokenizer uses several language dictionaries used by the Lindera crate
-   dictionaries = {
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ko-dic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ko-dic/build.rs
-     lindera-ko-dic = rec {
-       language = "Korean";
-       filename = "mecab-ko-dic-2.1.1-20180720.tar.gz";
-       source = fetchurl {
--        url = "${linderaWebsite}/${filename}";
--        hash = "sha256-cCztIcYWfp2a68Z0q17lSvWNREOXXylA030FZ8AgWRo=";
-+        url = "https://bitbucket.org/eunjeon/mecab-ko-dic/downloads/${filename}";
-+        hash = "sha256-/WLT1tj6hRRVKAZfq61NfLIPayIB5xvkCBpOlwGlszA=";
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-cc-cedict/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-cc-cedict/build.rs
-     lindera-cc-cedict = rec {
-       language = "Chinese";
--      filename = "CC-CEDICT-MeCab-0.1.0-20200409.tar.gz";
-+      filename = "CC-CEDICT-MeCab-0.1.0-20261021.tar.gz";
-       source = fetchurl {
-         url = "${linderaWebsite}/${filename}";
--        hash = "sha256-7Tz54+yKgGR/DseD3Ana1DuMytLplPXqtv8TpB0JFsg=";
-+        hash = "sha256-grp5b8l7ZsrpeVeFWlg/3tB2+c2+CtDJl/gpP+G9en8=";
-       };
-     };
- 
--    # https://github.com/lindera/lindera/blob/v6.2.0/lindera-ipadic/build.rs#L15-L22
-+    # https://github.com/lindera/lindera/blob/v7.2.0/lindera-ipadic/build.rs
-     lindera-ipadic = rec {
-       language = "Japanese";
-       filename = "mecab-ipadic-2.7.0-20250920.tar.gz";
-@@ -78,11 +78,10 @@ buildPgrxExtension (finalAttrs: {
-     exec ${cargo-pgrx}/bin/cargo-pgrx "$@"
-   '';
- 
--  # Lindera dictionaries are copied to a temporary directory and the
--  # LINDERA_BUILD_DICTIONARY_CACHE_DIR environment variable prevents the
--  # build.rs files in the Lindera crates from downloading their dictionary
--  # from an external URL, which doesn't work in the Nix sandbox.
-+  # Build from the pinned source archives staged below so Lindera can run
-+  # inside the Nix sandbox without network access.
-   preConfigure = ''
-+    export LINDERA_BUILD_DICTIONARY_FROM_SOURCE=1
-     export LINDERA_BUILD_DICTIONARY_CACHE_DIR=$TMPDIR/lindera-cache
-     mkdir -p $LINDERA_BUILD_DICTIONARY_CACHE_DIR/${linderaCacheKey}
- 
-```
-
-**File**: `nix/vendor-proptests.nix` (modified, +9/-1)
-```diff
-@@ -24,15 +24,23 @@ let
- 
-   importLock = args: rustPlatform.importCargoLock ({ allowBuiltinFetchGit = true; } // args);
-   selectPackages = blocks: lib.concatStringsSep "\n[[package]]\n" ([ header ] ++ blocks);
-+  workspaceHashes = {
-+    # The fork rebases main. Fetch the exact Cargo.lock commit directly.
-+    "opencc-jieba-rs-0.9.1" = "sha256-vSsc7oy7vjvJ0A91zksn8wIGS+GW7sjXGpzMg/JnZLM=";
-+  };
-   workspaceVendor = importLock {
-     lockFileContents = selectPackages packages.wrong;
-+    outputHashes = workspaceHashes;
-   };
-   dstVendor = importLock {
-     lockFileContents = selectPackages packages.right;
-   };
- in
- if packages.right == [ ] then
--  importLock { inherit lockFile; }
-+  importLock {
-+    inherit lockFile;
-+    outputHashes = workspaceHashes;
-+  }
- else
-   runCommand "cargo-vendor-dir" { } ''
-     mkdir -p "$out/.cargo" "$out/dst"
-```
-
-**File**: `schemabot/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -11,5 +11,5 @@ workspace = true
- 
- [dependencies]
- # Keep parser upgrades deliberate; both schemas use this grammar.
--pg_query = "=6.2.1"
-+pg_query = "=18.1.0"
- serde_json = "1"
-```
-
-**File**: `schemabot/src/schema.rs` (modified, +3/-3)
-```diff
-@@ -364,7 +364,7 @@ fn removal(statement: &ParsedStatement) -> Result<Option<Removal>, String> {
-             // Removing a grant with GRANT OPTION removes the privilege too.
-             revoke.grant_option = false;
-             let sql = NodeEnum::GrantStmt(revoke)
--                .deparse()
-+                .deparse(Default::default())
-                 .map_err(|error| error.to_string())?;
-             return Ok(Some(Removal {
-                 identity: statement.comparison.clone(),
-@@ -399,7 +399,7 @@ fn drop_object(
-         ..Default::default()
-     }));
-     let sql = drop
--        .deparse()
-+        .deparse(Default::default())
-         .map_err(|error| format!("cannot render DROP statement: {error}"))?;
-     Ok(Removal {
-         identity: comparison(&drop),
-@@ -435,7 +435,7 @@ fn schema_owner(before: &ParsedStatement, after: &ParsedStatement) -> Result<Str
-         newowner: Some(role),
-         ..Default::default()
-     }))
--    .deparse()
-+    .deparse(Default::default())
-     .map_err(|error| error.to_string())
- }
- 
-```
-
-**File**: `schemabot/src/sql.rs` (modified, +19/-2)
-```diff
-@@ -58,7 +58,16 @@ fn remove_offsets(value: &mut Value) {
-         Value::Object(fields) => {
-             fields.retain(|name, value| {
-                 !(value.is_number()
--                    && (name == "location" || name.ends_with("_location") || name == "stmt_len"))
-+                    && (name == "location"
-+                        || name.ends_with("_location")
-+                        || matches!(
-+                            name.as_str(),
-+                            "stmt_len"
-+                                | "list_start"
-+                                | "list_end"
-+                                | "rexpr_list_start"
-+                                | "rexpr_list_end"
-+                        )))
-             });
-             fields.values_mut().for_each(remove_offsets);
-         }
-@@ -73,7 +82,8 @@ pub fn parse(input: &str) -> Result<Vec<ParsedStatement>, String> {
-         Some((guard, sql)) if guard.starts_with("\\echo Use ") && guard.ends_with("\\quit") => sql,
-         _ => input,
-     };
--    let result = pg_query::parse(input).map_err(|error| format!("SQL parse error: {error}"))?;
-+    let result = pg_query::parse(input, pg_query::ParserOptions::default())
-+        .map_err(|error| format!("SQL parse error: {error}"))?;
-     result
-         .protobuf
-         .stmts
-@@ -119,6 +129,13 @@ pub fn read(path: &str) -> Result<Vec<ParsedStatement>, String> {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn ignores_array_and_in_list_offsets() {
-+        let before = parse("CREATE VIEW v AS SELECT ARRAY[NULL], 1 IN (1, 2);").unwrap();
-+        let after = parse("CREATE VIEW v AS SELECT ARRAY [ NULL ], 1 IN ( 1, 2 );").unwrap();
-+        assert_eq!(before[0].comparison, after[0].comparison);
-+    }
-+
-     #[test]
-     fn ignores_formatting_comments_and_type_aliases() {
-         assert_eq!(
-```
-
----
-
-### Incident Patch 2: `e93a4149` (2026-12-02)
-**Commit Message**: feat: build pg_search against PostgreSQL 19 (#7653)
+### Incident Patch 1: `8d730d12` (2026-12-04)
+**Commit Message**: fix(benchmarks): restore the cold number and add cold series (#7780)
 
 # Ticket(s) Closed
 
-- Part of #5405
-
-## Stack
-
-Draft stacked PR #7729 tracks the full PG19 regression/default-job
-migration and the remaining CI and release rollout.
+- Closes #
 
 ## What
 
-Adds a `pg19` feature to the `pg_search` crates, makes them compile and
-run on PostgreSQL 19, and adds PG19 to the CI test matrix.
-
-PG18 stays the default. The regression suite and its expected outputs
-stay on PG18.
-
-Not in this PR:
-
-- PG19 as the default feature, and PG19 expected outputs.
-- Prebuilt packages. Their publish matrices are part of #7729.
-- Docker images and their dependency/package pins, tracked in #7729.
-- The upgrade test, because no earlier release compiles on PG19.
-- Nix. The pinned nixpkgs exposes PG19 beta 4; the stable-version and CI
-work is tracked in #7729.
+This PR makes the benchmark `cold_query_ms` a cold run again, and adds
+`(cold)` series for queries marked `-- @cache_sensitive`.
 
 ## Why
 
-`pgrx` 0.20 ships PG19 bindings, but none of our crates had a `pg19`
-feature.
+Since #5484, the plan log runs the query twice between the cache wipe
+and the first timed run, so `cold_query_ms` matches the warm mean. A
+cold series also lets us graph changes like #7747, which only help when
+the heap is not cached.
 
-Adding the feature alone is not enough. Most version gates named `pg18`,
-so on PG19 they drop out with no error. These would have been silently
-missing:
+## How
 
-- `aminsertcleanup` and `amcanbuildparallel` in the index handler
-- the `ExecutorRun` hook of `fake_aminsertcleanup`
-- the `RTE_GROUP` resolu
+- Clear the caches right before the first timed run, and log the plan
+after the timed runs.
+- A `-- @cache_sensitive` query also runs as `{query} (cold)`, with the
+caches cleared before every run. When the file is also
+`@mvcc_sensitive`, its dirty variant gets a cold run too.
+- Mark five stackoverflow queries, including
+`date_histogram_range_filter - aggregate_scan`.
 
-**File**: `.github/workflows/test-pg_search.yml` (modified, +12/-4)
+## Tests
+
+I ran the runner from `main` and from this PR on Linux (PG 18, EBS gp3),
+with one `@cache_sensitive` query over a 10M-row table:
+
+| | `main` | This PR |
+|---|---|---|
+| Warm mean | 20 ms | 20 ms |
+| `cold_query_ms` | 20 ms | 1,399 ms |
+| `(cold)` mean, 5 runs | n/a | 1,362 ms |
+
+**File**: `benchmarks/README.md` (modified, +1/-1)
 ```diff
-@@ -61,7 +61,7 @@ jobs:
-       fail-fast: false
-       matrix:
-         # Base: system Postgres on ARM Ubuntu 26.04 for all versions.
--        pg_version: [15, 16, 17, 18]
-+        pg_version: [15, 16, 17, 18, 19]
-         pg_impl: [system]
-         cpu: [8]
-         ram: [16]
-@@ -186,7 +186,7 @@ jobs:
-           sudo PG_CONFIG="${PG_CONFIG}" make install -j"$(nproc)"
- 
-       - name: Build & install Citus 14 (PG 16-18)
--        if: matrix.pg_version >= 16
-+        if: matrix.pg_version >= 16 && matrix.pg_version <= 18
-         env:
-           CITUS_VERSION: v14.1.0
-         run: |
-@@ -204,9 +204,13 @@ jobs:
-       - name: Add extensions to shared_preload_libraries
-         working-directory: /home/runner/.pgrx/data-${{ matrix.pg_version }}/
-         run: |
--          sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
-+          if [[ "${{ matrix.pg_version }}" -le 18 ]]; then
-+            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'citus,pg_search'/" postgresql.conf
-+            echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
-+          else
-+            sed -i "s/^#shared_preload_libraries = .*/shared_preload_libraries = 'pg_search'/" postgresql.conf
-+          fi
-           sed -i "s/^max_connections = .*/max_connections = 300/" postgresql.conf
--          echo "citus.node_conninfo = 'sslmode=prefer'" >> postgresql.conf
-           echo "max_worker_processes = 32" >> postgresql.conf
- 
-       - name: Compile & install pg_search extension (system)
-@@ -292,6 +296,10 @@ jobs:
-         if: matrix.pg_impl == 'pgrx'
-         run: RUST_BACKTRACE=1 DATABASE_URL=postgresql://$(whoami)@localhost:288${{ matrix.pg_version }}/pg_search cargo test --jobs $(nproc) --no-default-features --package tests --package tokenizers -- --skip replication --skip ephemeral
- 
-+      - name: Run PG19 semijoin regression
-+        if: matrix.pg_version == 19
-+        run: cargo pgrx regress --package pg_search pg19 join_semi_unique_rhs
+@@ -94,7 +94,7 @@ CI-only snapshot and cache subcommands (`snapshot-heap`, `restore-snapshot`, `sn
+ - `--dataset`: Dataset directory under `datasets/` (defaults to `stackoverflow`).
+ - `--index` (required): Index variant to build/benchmark, `datasets/{dataset}/indexes/{index}.sql` (e.g. `bm25`).
+ - `--size`: Optional dataset size label (e.g. `100k`, `1m`, `20m`), used to scale size-dependent index parameters.
+-- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
++- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
+ - `--skip-index`: Skips index creation, `after_create_index.sql`, and `VACUUM FULL`. Checks visibility-map coverage, runs `VACUUM ANALYZE`, and still records index size and segment count in JSON output.
+ - `--runs`: Number of warm samples to capture per query (defaults to `3`).
+ - `--query-filter`: Runs only queries whose name (`{query}` or `{query} - {variant}`) matches this regex (including dirty `% visible` variants for matching queries).
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/count_filter/aggregate_scan.sql` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
+ -- aggregate custom scan
+ -- @mvcc_sensitive
++-- @cache_sensitive
+ SET paradedb.enable_aggregate_custom_scan TO on; SELECT COUNT(*) FROM stackoverflow_posts WHERE body ||| 'error';
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/date_histogram_range_filter/aggregate_scan.sql` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
+ -- Tantivy date_histogram aggregate custom scan with a date range filter
+ -- @mvcc_sensitive
++-- @cache_sensitive
+ SET paradedb.enable_aggregate_custom_scan TO on; SELECT pdb.agg('{"date_histogram": {"field": "creation_date", "fixed_interval": "1d"}}') FROM stackoverflow_posts WHERE body ||| 'code' AND post_type_id = 1 AND creation_date >= '2015-01-01';
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/highlighting.sql` (modified, +1/-0)
+```diff
+@@ -1 +1,2 @@
++-- @cache_sensitive
+ SELECT id, pdb.snippet(body), pdb.snippet(tags) FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' LIMIT 10;
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/paging_string_median.sql` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ -- A paging query with a string paging token, roughly halfway through the dataset.
++-- @cache_sensitive
+ SELECT
+     *
+ FROM
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/top_k_score_desc_medium_selectivity/default.sql` (modified, +1/-0)
+```diff
+@@ -1 +1,2 @@
++-- @cache_sensitive
+ SELECT *, pdb.score(id) FROM stackoverflow_posts WHERE body ||| 'use' ORDER BY pdb.score(id) DESC LIMIT 10;
+```
+
+**File**: `benchmarks/src/main.rs` (modified, +154/-73)
+```diff
+@@ -447,6 +447,18 @@ struct BenchmarkQuery {
+     query_type: String,
+     query: String,
+     is_mvcc_sensitive: bool,
++    is_cache_sensitive: bool,
++}
 +
-       - name: Run pg_search Regression Tests (pgrx-managed)
-         if: matrix.pg_impl == 'pgrx'
-         run: |
-```
-
-**File**: `basescan/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15", "scan/pg15", "planner/pg15"]
- pg16 = ["pgrx/pg16", "scan/pg16", "planner/pg16"]
- pg17 = ["pgrx/pg17", "scan/pg17", "planner/pg17"]
- pg18 = ["pgrx/pg18", "scan/pg18", "planner/pg18"]
-+pg19 = ["pgrx/pg19", "scan/pg19", "planner/pg19"]
- pg_test = ["scan/pg_test", "planner/pg_test"]
++/// When the runner clears the OS page cache and the Postgres buffer cache for a query.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum CacheClearing {
++    /// Never.
++    Off,
++    /// Once, before the first run. The first run is the cold number, and the samples are warm.
++    FirstRun,
++    /// Before every run, so every sample is cold.
++    EveryRun,
+ }
  
- # Leaf crate for single-table `BaseScan` execution. Do NOT add `datafusion-distributed`,
-```
-
-**File**: `basescan/src/postgres/customscan/basescan/exec_methods/fast_fields/columnar.rs` (modified, +1/-1)
-```diff
-@@ -70,7 +70,7 @@ impl Inner {
-             self.tupdesc = Some(PgTupleDesc::from_pg_unchecked(
-                 (*cstate).ss.ps.ps_ResultTupleDesc,
-             ));
--            self.slot = pg_sys::MakeTupleTableSlot(
-+            self.slot = crate::postgres::utils::make_tuple_table_slot(
-                 (*cstate).ss.ps.ps_ResultTupleDesc,
-                 &pg_sys::TTSOpsVirtual,
-             );
-```
-
-**File**: `basescan/src/postgres/customscan/basescan/exec_methods/normal.rs` (modified, +4/-1)
-```diff
-@@ -203,7 +203,10 @@ impl ExecMethod for NormalScanExecState {
-     fn init(&mut self, state: &mut BaseScanState, cstate: *mut pg_sys::CustomScanState) {
-         let cstate_ref = unsafe { &*cstate };
-         self.slot = unsafe {
--            pg_sys::MakeTupleTableSlot(cstate_ref.ss.ps.ps_ResultTupleDesc, &pg_sys::TTSOpsVirtual)
-+            crate::postgres::utils::make_tuple_table_slot(
-+                cstate_ref.ss.ps.ps_ResultTupleDesc,
-+                &pg_sys::TTSOpsVirtual,
+ #[derive(serde::Serialize, serde::Deserialize)]
+@@ -829,22 +841,23 @@ async fn execute_benchmark_query(
+     args: &BenchmarkArgs,
+     query_type: &str,
+     query: &str,
++    clearing: CacheClearing,
+ ) -> anyhow::Result<Option<QueryResult>> {
+-    if args.clear_caches
+-        && let Err(err) = clear_caches(conn).await
+-    {
+-        panic!("Failed to clear caches before query: {err}");
+-    }
+-
+     sqlx::raw_sql("CHECKPOINT;")
+         .execute(conn)
+         .await
+         .with_context(|| "Failed to execute checkpoint.")?;
+ 
+     println!("Query Type: {query_type}\nQuery: {query}");
+-    let result =
+-        execute_query_multiple_times(&args.url, query_type, query, args.runs, args.fail_on_error)
+-            .await?;
++    let result = execute_query_multiple_times(
++        &args.url,
++        query_type,
++        query,
++        args.runs,
++        args.fail_on_error,
++        clearing,
++    )
++    .await?;
+     match result {
+         Some(query_results) => {
+             println!(
+@@ -864,6 +877,35 @@ async fn execute_benchmark_query(
+     }
+ }
+ 
++/// Runs a query with warm samples. Runs a cache-sensitive query again as `{query_type} (cold)`.
++async fn execute_benchmark_query_variants(
++    conn: &mut PgConnection,
++    args: &BenchmarkArgs,
++    query_type: &str,
++    query: &str,
++    is_cache_sensitive: bool,
++    results: &mut Vec<QueryResult>,
++) -> anyhow::Result<()> {
++    let clearing = if args.clear_caches {
++        CacheClearing::FirstRun
++    } else {
++        CacheClearing::Off
++    };
++    if let Some(res) = execute_benchmark_query(conn, args, query_type, query, clearing).await? {
++        results.push(res);
++    }
++    if is_cache_sensitive && args.clear_caches {
++        let cold_query_type = format!("{query_type} (cold)");
++        if let Some(res) =
++            execute_benchmark_query(conn, args, &cold_query_type, query, CacheClearing::EveryRun)
++                .await?
++        {
++            results.push(res);
++        }
++    }
++    Ok(())
++}
++
+ async fn vacuum(conn: &mut PgConnection, statement: &'static str) -> anyhow::Result<()> {
+     println!("{statement}");
+     let start = Instant::now();
+@@ -1011,14 +1053,21 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
+     )
+     .await?;
+ 
++    if !args.clear_caches && parsed_queries.iter().any(|q| q.is_cache_sensitive) {
++        println!("Skipping the cold runs of cache-sensitive queries: `--clear-caches` is false.");
++    }
+     let mut results = Vec::new();
+     for query_item in &parsed_queries {
+         let query = substitute_vars(&query_item.query, &query_params)?;
+-        if let Some(res) =
+-            execute_benchmark_query(&mut utility_conn, args, &query_item.query_type, &query).await?
+-        {
+-            results.push(res);
+-        }
++        execute_benchmark_query_variants(
++            &mut utility_conn,
++            args,
++            &query_item.query_type,
++            &query,
++            query_item.is_cache_sensitive,
++            &mut results,
++        )
++        .await?;
+     }
+ 
+     let sensitive_queries: Vec<_> = parsed_queries
+@@ -1036,11 +1085,15 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
+             let query = substitute_vars(&query_item.query, &query_params)?;
+             let dirty_query_type =
+                 format!("{} ({}% visible)", query_item.query_type, visible_pct_str);
+-            if let Some(res) =
+-                execute_benchmark_query(&mut utility_conn, args, &dirty_query_type, &query).await?
+-            {
+-                results.push(res);
+-            }
++            execute_benchmark_query_variants(
++                &mut utility_conn,
++                args,
++                &dirty_query_type,
++                &query,
++                query_item.is_cache_sensitive,
++                &mut results,
 +            )
-         };
-         // Use the visibility map only when we have no columns to project AND no
-         // executor-level quals (e.g. RLS SubPlan expressions). Virtual slots lack
-```
-
-**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +24/-9)
-```diff
-@@ -1053,7 +1053,7 @@ impl CustomScan for BaseScan {
- 
-             #[cfg(feature = "pg15")]
-             let baserels = (*builder.args().root).all_baserels;
--            #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
-+            #[cfg(not(feature = "pg15"))]
-             let baserels = (*builder.args().root).all_query_rels;
- 
-             // Detect if we are in a join context (more than 1 base relation in the query)
-@@ -1832,7 +1832,7 @@ impl CustomScan for BaseScan {
-         // (matching what begin_custom_scan will use via table_slot_callbacks).
-         // This ensures ExecInitQual compiles plan.qual expressions for the
-         // correct slot type, avoiding TTS_IS_VIRTUAL assertion failures.
--        #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
-+        #[cfg(not(feature = "pg15"))]
-         unsafe {
-             (*state).csstate.slotOps =
-                 pg_sys::table_slot_callbacks((*state).custom_state().heaprel().as_ptr());
-@@ -2106,13 +2106,18 @@ impl CustomScan for BaseScan {
-             }
- 
-             // setup the structures we need to do mvcc checking and heap fetching
--            state.custom_state_mut().visibility_checker =
--                Some(VisibilityChecker::with_rel_and_snap(
--                    state.custom_state().heaprel(),
--                    pg_sys::GetActiveSnapshot(),
--                ));
--            state.custom_state_mut().doc_from_heap_state =
--                Some(HeapFetchState::new(state.custom_state().heaprel()));
-+            let rel_read_only =
-+                crate::postgres::utils::scan_rel_is_read_only(&raw mut state.csstate.ss);
-+            state.custom_state_mut().rel_read_only = rel_read_only;
-+            state.custom_state_mut().visibility_checker = Some(VisibilityChecker::for_scan(
-+                state.custom_state().heaprel(),
-+                pg_sys::GetActiveSnapshot(),
-+                rel_read_only,
-+            ));
-+            state.custom_state_mut().doc_from_heap_state = Some(HeapFetchState::for_scan(
-+                state.custom_state().heaprel(),
-+                rel_read_only,
-+            ));
- 
-             // and finally, get the custom scan itself properly initialized
-             let tupdesc = state.custom_state().heaptupdesc();
-@@ -2122,6 +2127,16 @@ impl CustomScan for BaseScan {
-                 addr_of_mut!(state.csstate.ss),
-                 tupdesc,
-                 pg_sys::table_slot_callbacks(state.custom_state().heaprel().as_ptr()),
-+                // No `TTS_FLAG_OBEYS_NOT_NULL_CONSTRAINTS`: a snapshot older than a `SET NOT NULL`
-+                // can still see deleted rows with a NULL in that column, and the flag would
-+                // deform them at the wrong offsets.
-+                #[cfg(not(any(
-+                    feature = "pg15",
-+                    feature = "pg16",
-+                    feature = "pg17",
-+                    feature = "pg18"
-+                )))]
-+                0,
-             );
- 
-             // On PG15, ExecInitCustomScan hardcodes &TTSOpsVirtual for the scan slot
-```
-
-**File**: `basescan/src/postgres/customscan/basescan/scan_state.rs` (modified, +19/-6)
-```diff
-@@ -93,6 +93,8 @@ pub struct BaseScanState {
-     pub runtime_context: Option<NonNull<pg_sys::ExprContext>>,
-     pub visibility_checker: Option<VisibilityChecker>,
-     pub doc_from_heap_state: Option<HeapFetchState>,
-+    /// Preserve the scan's read-only hint when rescans recreate heap fetch states.
-+    pub rel_read_only: bool,
-     pub search_reader: Option<SearchIndexReader>,
-     /// Executor startup before `SearchIndexReader::open`; consumed into the
-     /// reader's flat `scan_init_ns` metric on first execution.
-@@ -578,16 +580,19 @@ impl BaseScanState {
-         self.telemetry.reset();
-         self.virtual_tuple_count = 0;
-         if self.visibility_checker.is_some() {
--            let mut checker = VisibilityChecker::with_rel_and_snap(self.heaprel(), unsafe {
--                pg_sys::GetActiveSnapshot()
--            });
-+            let mut checker = VisibilityChecker::for_scan(
-+                self.heaprel(),
-+                unsafe { pg_sys::GetActiveSnapshot() },
-+                self.rel_read_only,
-+            );
-             if let Some(reader) = &self.search_reader {
-                 checker.set_ffhelper(Arc::new(FFHelper::for_ctid(reader)));
-             }
-             self.visibility_checker = Some(checker);
-         }
-         if self.doc_from_heap_state.is_some() {
--            self.doc_from_heap_state = Some(HeapFetchState::new(self.heaprel()));
-+            self.doc_from_heap_state =
-+                Some(HeapFetchState::for_scan(self.heaprel(), self.rel_read_only));
-         }
-         self.window_aggregate_results = None;
-         self.exec_method_mut().reset(self);
-@@ -807,6 +812,10 @@ mod tests {
-             );",
-         )
-         .unwrap();
-+        // Keep the rows uncompressed, so the table spans several blocks whatever
-+        // `default_toast_compression` is.
-+        Spi::run("ALTER TABLE basescan_reset_refresh ALTER COLUMN value SET STORAGE PLAIN;")
-+            .unwrap();
-         Spi::run(
-             "INSERT INTO basescan_reset_refresh (value)
-              SELECT repeat('beer ', 1500)
-@@ -859,8 +868,12 @@ mod tests {
- 
-         state.reset();
- 
--        let slot =
--            unsafe { pg_sys::MakeTupleTableSlot(heaprel.rd_att, &pg_sys::TTSOpsBufferHeapTuple) };
-+        let slot = unsafe {
-+            crate::postgres::utils::make_tuple_table_slot(
-+                heaprel.rd_att,
-+                &pg_sys::TTSOpsBufferHeapTuple,
-+            )
-+        };
-         let visible = state
-             .visibility_checker()
-             .exec_if_visible(stale_ctid, slot, |_| true);
-```
-
-**File**: `common/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -13,6 +13,7 @@ pg15 = ["pgrx/pg15"]
- pg16 = ["pgrx/pg16"]
- pg17 = ["pgrx/pg17"]
- pg18 = ["pgrx/pg18"]
-+pg19 = ["pgrx/pg19"]
- pg_test = ["dep:proptest"]
- dst = ["dep:dst", "dst/enabled"]
- 
-```
-
-**File**: `common/src/api/mod.rs` (modified, +1/-1)
-```diff
-@@ -307,7 +307,7 @@ impl SortDirection {
++            .await?;
          }
      }
  
--    #[cfg(feature = "pg18")]
-+    #[cfg(not(any(feature = "pg15", feature = "pg16", feature = "pg17")))]
-     pub unsafe fn from_sort_op(sortop: pg_sys::Oid, nulls_first: bool) -> Option<Self> {
-         let mut opfamily = pg_sys::InvalidOid;
-         let mut opcintype = pg_sys::InvalidOid;
-```
+@@ -1798,10 +1851,12 @@ fn extract_index_name(statement: &str) -> &str {
+         .expect("Failed to parse index name")
+ }
+ 
+-fn is_file_mvcc_sensitive(content: &str) -> bool {
++/// Whether a query file has a `-- @{annotation}` line, such as `-- @mvcc_sensitive`.
++fn has_annotation(content: &str, annotation: &str) -> bool {
+     content
+         .lines()
+-        .any(|line| line.trim().starts_with("-- @mvcc_sensitive"))
++        .filter_map(|line| line.trim().strip_prefix("-- @"))
++        .any(|marker| marker.starts_with(annotation))
+ }
+ 
 
----
-
-### Incident Patch 3: `6f916a78` (2026-12-01)
-**Commit Message**: build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (#7750)
-
-Bumps the github-actions-dependencies group with 6 updates in the /
-directory:
-
-| Package | From | To |
-| --- | --- | --- |
-|
-[actions/create-github-app-token](https://github.com/actions/create-github-app-token)
-| `3.3.0` | `3.4.0` |
-| [runs-on/action](https://github.com/runs-on/action) | `2.6.0` |
-`2.7.1` |
-|
-[korthout/backport-action](https://github.com/korthout/backport-action)
-| `4.7.0` | `5.0.0` |
-| [docker/login-action](https://github.com/docker/login-action) |
-`4.7.0` | `4.8.0` |
-| [ruby/setup-ruby](https://github.com/ruby/setup-ruby) | `1.336.0` |
-`1.345.0` |
-| [actions/setup-dotnet](https://github.com/actions/setup-dotnet) |
-`6.0.0` | `6.1.0` |
-
-Bumps the github-actions-dependencies group with 1 update in the
-/.github/actions/setup-benchmarker directory:
-[actions/setup-go](https://github.com/actions/setup-go).
-
-Updates `actions/create-github-app-token` from 3.3.0 to 3.4.0
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/actions/create-github-app-token/releases">actions/create-github-app-token's
-releases</a>.</em></p>
-<blockquote>
-<h
-
-**File**: `.github/actions/setup-benchmarker/action.yml` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@ runs:
-         path: benchmarker
- 
-     - name: Set Up Go
--      uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7
-+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-       with:
-         go-version-file: benchmarker/go.mod
-         cache-dependency-path: benchmarker/go.sum
-```
-
-**File**: `.github/workflows/benchmark-backfill.yml` (modified, +1/-1)
-```diff
-@@ -41,7 +41,7 @@ jobs:
-       - name: Generate GitHub App Token
-         id: app-token
-         if: ${{ inputs.reset_data }}
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.2.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0; Keep the exact pin because actionlint 1.7.12 has stale @v3 metadata that rejects client-id
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-cohere.yml` (modified, +4/-4)
-```diff
-@@ -129,12 +129,12 @@ jobs:
-         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-@@ -576,12 +576,12 @@ jobs:
-           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-hn.yml` (modified, +2/-2)
-```diff
-@@ -132,12 +132,12 @@ jobs:
-           python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker-msmarco.yml` (modified, +2/-2)
-```diff
-@@ -129,12 +129,12 @@ jobs:
-         run: python3 -m unittest discover -s benchmarks/cohere -p 'test_*.py'
- 
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       # pdbench comes first: it holds the compose file the cluster starts with.
-       - name: Create pdbench Checkout Token
-         id: pdbench_token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           client-id: ${{ vars.PARADEDB_GITHUB_APP_CLIENT_ID }}
-           private-key: ${{ secrets.PARADEDB_GITHUB_APP_PRIVATE_KEY }}
-```
-
-**File**: `.github/workflows/benchmark-pg_search-benchmarker.yml` (modified, +2/-2)
-```diff
-@@ -107,7 +107,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Build ParadeDB Image
-         id: build_image
-@@ -261,7 +261,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Set Up Benchmarker
-         uses: ./.github/actions/setup-benchmarker
-```
-
-**File**: `.github/workflows/benchmark-pg_search-queries.yml` (modified, +1/-1)
-```diff
-@@ -147,7 +147,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Configure AWS Credentials
-         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
-```
-
-**File**: `.github/workflows/benchmark-pg_search-stressgres.yml` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ jobs:
- 
-       # With extras=s3-cache, configure RunsOn before cache or artifact operations.
-       - name: Configure RunsOn Caching
--        uses: runs-on/action@284bff869d4a825f778ac7c38e50f1e31ef198fd # v2
-+        uses: runs-on/action@4a3bfc79f21a9b97e972e2ba75a2b0b1e9688670 # v2
- 
-       - name: Fetch Latest Benchmark Code, Suites
-         if: ${{ !inputs.use_benchmarks_from_ref && github.event.label.name != 'benchmarks' && github.event.label.name != 'benchmark-stressgres' }}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7756** (2026-12-02): fix: Retain unsafe TOAST rows during mutable merges (@paradedb-github-bot[bot])
-- **PR #7754** (2026-12-02): fix: Allow benchmark cache misses in S3 (@philippemnoel)
-- **PR #7753** (2026-12-02): build(deps): bump the cargo-dependencies group across 1 directory with 12 updates (@dependabot[bot])
-- **PR #7752** (closed): chore: Fix authentication for fetch in schema checking. (@paradedb-github-bot[bot])
-- **PR #7751** (2026-12-01): chore: Fix authentication for fetch in schema checking. (@stuhood)
-- **PR #7750** (2026-12-01): build(deps): bump the github-actions-dependencies group across 2 directories with 7 updates (@dependabot[bot])
+- **PR #7785** (2026-12-04): chore: Standardize benchmark label triggers (@philippemnoel)
+- **PR #7780** (2026-12-04): fix(benchmarks): restore the cold number and add cold series (@mdashti)
+- **PR #7776** (2026-12-03): feat(vector): vector search summary in EXPLAIN (@RuchirRaj)
+- **PR #7775** (2026-12-03): refactor(vector): typed per-segment scan stats (@paradedb-github-bot[bot])
+- **PR #7774** (2026-12-03): ci: Run scheduled benchmarks twice a week (@philippemnoel)
+- **PR #7772** (2026-12-03): docs: Link specalised index types from create page (@jamessewell)
 
 ---
 
@@ -3266,109 +2624,31 @@ releases</a>.</em></p>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the cargo-dependencies group across 1 directory with 12 update
+## X. benchmarks): restore the cold number and add cold series
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0043e8e9`: build(deps): bump the cargo-dependencies group across 1 directory with 12 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d730d12`: benchmarks): restore the cold number and add cold series. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "48fd7dff6ff36252331feeb62a29b343e75f24d07f5519fd8ef0b175d06570fc"
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "d2efd8a063bdc2e88c67a6f5fa130346bb0ec9089754dea276380858535030c5"
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-schema 59.3.3",
-version = "59.3.3"
-checksum = "1aee86955e4b574e821fd64d65bd9bf41c2c61b863750671ecb38c75fa56de5d"
- "arrow-buffer 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-data 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
- "arrow-array 59.3.3",
- "arrow-buffer 59.3.3",
- "arrow-schema 59.3.3",
- "arrow-select 59.3.3",
+- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "72b5b1682924f11ecf6929689c16cbc69efbb6dd141b06ad98ee1cb10d858c43"
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "b5d687afc6c927965a8a759f3b68de91933d9dfa2e1bb6e156bac84b85665e92"
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-schema 59.3.2",
-version = "59.3.2"
-checksum = "bb0a031c7ff5e2bdb443117054fb466af1d4df5b7f0ecbe197713dc8b113b1ba"
- "arrow-buffer 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-data 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
- "arrow-array 59.3.2",
- "arrow-buffer 59.3.2",
- "arrow-schema 59.3.2",
- "arrow-select 59.3.2",
+- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0043e8e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d730d12` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

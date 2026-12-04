@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T04:34:44.126Z",
+  "last_updated": "2026-12-04T04:44:39.509Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30185,
+  "total_items": 30190,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219430,8 +219430,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "a937f5e9",
-      "content_hash": "160c65abfee1f71e4b51938cda53e9b4c3093b4da071ceda552a20f535ef0e16",
+      "source_version": "645462bf",
+      "content_hash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219514,6 +219514,11 @@
           "number": 11943,
           "title": "live status per worker and a summary at the end",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12174,
+          "title": "restore the cold number and add cold series",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219521,7 +219526,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:36:49.820Z",
+      "verified_at": "2026-12-04T04:44:31.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219563,10 +219568,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-paradedb-paradedb-technical-construction-intelligence-paradedb-paradedb-core-inv.md",
       "title": "Technical Construction Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "3db63451",
-      "content_hash": "336990c6ecd4da59e9838adc5c692b699f3b7f369a72b358e76d9e5ca8595e47",
+      "source_version": "645462bf",
+      "content_hash": "564455cbc573a63ec8c127bd0ab339b8548d124a1ff75a2a37d997cdce0f80f8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T23:51:04.026Z"
+      "persisted_at": "2026-12-04T04:44:32.117Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb",
@@ -219575,10 +219580,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "a937f5e9",
-      "content_hash": "dda161f93fdad35e39446bae335a366f4d0b55132b03388d63f95f738a73169f",
+      "source_version": "645462bf",
+      "content_hash": "67299344ae1aa1b653665fc28ef69afbef59ee73b4066980c65494199db41a9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:36:50.829Z"
+      "persisted_at": "2026-12-04T04:44:32.345Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -234370,8 +234375,8 @@
       "slug": "czy0729-bangumi",
       "platform": "github",
       "source_url": "https://github.com/czy0729/Bangumi",
-      "source_version": "efb779c5",
-      "content_hash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
+      "source_version": "e2f40fe2",
+      "content_hash": "020072e9c1209bf460f445cabc3c6086ca483cde9afe3d916ee78b8bd73ebe52",
       "dossier_path": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "promoted_rules": [
@@ -234394,6 +234399,11 @@
           "number": 11216,
           "title": "- 把 keyboard-spacer 与 render-html 相关组件改写为函数组件，同步整理了组件内部结构，行为与之前保持一致",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12173,
+          "title": "update AltStore source",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234401,7 +234411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T22:01:42.641Z",
+      "verified_at": "2026-12-04T04:44:25.067Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234443,10 +234453,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-czy0729-bangumi-technical-construction-intelligence-czy0729-bangumi-core-invaria.md",
       "title": "Technical Construction Intelligence: czy0729/Bangumi Core Invariants",
       "repository": "czy0729/Bangumi",
-      "source_version": "5fbbc77a",
-      "content_hash": "4bca2fade3b6459e66d0fe9c96f2c281ffc9983712d503e6856d2263020b5a58",
+      "source_version": "e2f40fe2",
+      "content_hash": "6837353083096ca111bc0cde3be68c47356943c068349ebd03531bca9e71cd8e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T17:23:04.030Z"
+      "persisted_at": "2026-12-04T04:44:25.930Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi",
@@ -234455,10 +234465,10 @@
       "relative_path": "08_VERIFICATION/czy0729-bangumi-verification-protocol-empirical-defect-shield-for-czy0729-bangum.md",
       "title": "Verification Protocol: Empirical Defect Shield for czy0729/Bangumi",
       "repository": "czy0729/Bangumi",
-      "source_version": "f393ce2b",
-      "content_hash": "be2e727069b4a66dba7d7b4729ca99397fb88cafd0a123f8284bc5d47c4fc4d7",
+      "source_version": "e2f40fe2",
+      "content_hash": "fd01046282300f0be4b9144ebd61f68826e21b4060175c598c9704cc5afb6484",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:04:28.893Z"
+      "persisted_at": "2026-12-04T04:44:26.162Z"
     },
     "learn-github-peerdb-io-peerdb": {
       "learning_id": "learn-github-peerdb-io-peerdb",
@@ -234689,9 +234699,9 @@
       "title": "Technical Construction Intelligence: czy0729-bangumi-learnings Core Invariants",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "36246cf4cc89ef3f9ca9889fe544e1f2210e5b98e698d5f98a5181cec75c13fe",
+      "content_hash": "0db4950fdc9e565bf2144c24af568ae8ee5a23096c6e6df9f8c608d701c58090",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T17:23:16.278Z"
+      "persisted_at": "2026-12-04T04:44:37.946Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-czy0729-bangumi-learnings",
@@ -234701,9 +234711,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for czy0729-bangumi-learnings",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "97dabda69e07dfae96c7663e0f5584fdbbc4dbc8cda596816fd7e828b79cadbf",
+      "content_hash": "93f098c271c012cbe066a060f7a3b15b693a607a5746a98092251058f20f7aaf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:04:34.182Z"
+      "persisted_at": "2026-12-04T04:44:38.185Z"
     },
     "learn-huggingface-intfloat-multilingual-e5-small": {
       "learning_id": "learn-huggingface-intfloat-multilingual-e5-small",
@@ -260331,7 +260341,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "cfd4c727e3c59e75f4893bc89efb739170b93e56f2d4bce8da991aab22c89a21",
+      "content_hash": "19bfcbe5ddce1e1ac61a9410f9060e0f2029dfc79a3e52243444cac03d92d408",
       "dossier_path": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "promoted_rules": [],
@@ -260340,7 +260350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:57:54.769Z",
+      "verified_at": "2026-12-04T04:44:16.808Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260357,9 +260367,9 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "repository": "webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "50da1941dc2e8b7742bbb405ce90d4f9211c8fa6f890aed9a8a2376472f04203",
+      "content_hash": "9954b85dd266c8abe5e724933f93293453e5e1d888d9e03dda1db0bfd1851913",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:57:55.290Z"
+      "persisted_at": "2026-12-04T04:44:17.406Z"
     },
     "rule-8669": {
       "learning_id": "rule-8669",
@@ -260519,9 +260529,9 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "repository": "hf-webai-official-twil-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3d77d45486f726a030921d8a23184d15b89469aa1e1cf236c81fc77232071c5",
+      "content_hash": "0c92359bac4c1f39e3dd5d6ccbef97f8f222b8e2cf04dc61fcb1e7e2aada33dc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:58:06.931Z"
+      "persisted_at": "2026-12-04T04:44:35.570Z"
     },
     "candidate_directive-python-preserve-stored-memory-json-value-types": {
       "item_id": "candidate_directive-python-preserve-stored-memory-json-value-types",
@@ -271116,9 +271126,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e717b9f35edcdca797571ed3736f008f259ae2544d845e0c3bb8966f1fb7f69",
+      "content_hash": "8b963ccec318b127da354c10ae1172d9ea84b5d5c4ffe25a411ec4848f3e864f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:34:54.636Z"
+      "persisted_at": "2026-12-04T04:44:39.509Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -308829,9 +308839,9 @@
       "title": "Technical Construction Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "adfa7fe6698eb131ee7ff62f5625197ed082cf908c2539de729d277da1172309",
+      "content_hash": "f9484e92be3b6099f96be6b65fc64d247961a7fc7e196a05eb3db56721d59009",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T23:51:10.410Z"
+      "persisted_at": "2026-12-04T04:44:39.273Z"
     },
     "rule-9422": {
       "learning_id": "rule-9422",
@@ -418105,6 +418115,70 @@
       "content_hash": "9ebdedc3aa58a9fce13c022d87bed424aaf29f863e074800ba9ffff51c68fef3",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T04:34:42.475Z"
+    },
+    "rule-12173": {
+      "learning_id": "rule-12173",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12173,
+      "title": "update AltStore source",
+      "source_url": "https://github.com/czy0729/Bangumi",
+      "source_version": "e2f40fe2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:44:25.067Z"
+    },
+    "candidate_directive-update-altstore-source": {
+      "item_id": "candidate_directive-update-altstore-source",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1VWJ-update-altstore-source.md",
+      "title": "update AltStore source",
+      "repository": "czy0729-bangumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "27f28b6c9d967886ec9f52a009b63c61f877ee4333a41aad434f374032af5a0e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T04:44:37.699Z"
+    },
+    "rule-12174": {
+      "learning_id": "rule-12174",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12174,
+      "title": "restore the cold number and add cold series",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "645462bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:44:31.287Z"
+    },
+    "candidate_directive-restore-the-cold-number-and-add-cold-series": {
+      "item_id": "candidate_directive-restore-the-cold-number-and-add-cold-series",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1REI-restore-the-cold-number-and-add-cold-series.md",
+      "title": "restore the cold number and add cold series",
+      "repository": "paradedb/paradedb",
+      "source_version": "645462bf",
+      "content_hash": "c875546d1ac30a295ea2655af32fc7951714d35a118f52e6e2ae865cfb23cd6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:44:31.870Z"
+    },
+    "candidate_directive-benchmarks-restore-the-cold-number-and-add-cold-series": {
+      "item_id": "candidate_directive-benchmarks-restore-the-cold-number-and-add-cold-series",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1WXI-benchmarks-restore-the-cold-number-and-add-cold-series.md",
+      "title": "benchmarks): restore the cold number and add cold series",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ccf8d812384ba26e0a286d0d966cc1d7517ffebb107ed68bed34298e1b64a62d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:44:39.030Z"
     }
   },
   "ai-builder-brain": {

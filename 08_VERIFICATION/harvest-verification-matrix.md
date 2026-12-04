@@ -15953,3 +15953,6 @@
 | `CYCLE-20261204-C9A1` | `2026-12-04T04:24:41.977Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`604cf6d0...`) |
 | `CYCLE-20261204-OOZI` | `2026-12-04T04:34:22.206Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`415c45f8...`) |
 | `CYCLE-20261204-P0SU` | `2026-12-04T04:34:37.518Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12172` | Yes (`c95909e1...`) |
+| `CYCLE-20261204-1G0Y` | `2026-12-04T04:44:17.122Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`19bfcbe5...`) |
+| `CYCLE-20261204-1MDT` | `2026-12-04T04:44:25.361Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12173` | Yes (`020072e9...`) |
+| `CYCLE-20261204-1R6I` | `2026-12-04T04:44:31.578Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12174` | Yes (`637489a8...`) |

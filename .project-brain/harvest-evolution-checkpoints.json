@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T04:34:44.331Z",
+  "last_updated": "2026-12-04T04:44:39.716Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -83,7 +83,7 @@
       "staged_for_review": 1
     },
     "hf-webai-official-twil-8b-learnings.md": {
-      "processed_at": "2026-11-29T07:58:06.665Z",
+      "processed_at": "2026-12-04T04:44:35.270Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -1298,7 +1298,7 @@
       "staged_for_review": 1
     },
     "paradedb-paradedb-learnings.md": {
-      "processed_at": "2026-12-02T11:34:50.081Z",
+      "processed_at": "2026-12-04T04:44:38.433Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2568,9 +2568,9 @@
       "staged_for_review": 0
     },
     "czy0729-bangumi-learnings.md": {
-      "processed_at": "2026-12-01T22:02:20.379Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-04T04:44:35.853Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-intfloat-multilingual-e5-small-learnings.md": {
       "processed_at": "2026-12-02T02:19:17.371Z",
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7542,
+  "total_dossiers_evaluated": 7545,
   "total_canonical_promoted": 707,
-  "total_staged_for_review": 5695
+  "total_staged_for_review": 5697
 }

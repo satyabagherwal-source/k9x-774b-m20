@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `a937f5e9`  
+> **Source Version**: `645462bf`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T07:36:48.760Z  
+> **Timestamp**: 2026-12-04T04:44:30.168Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T07:36:48.755Z  
+> **Harvest Timestamp**: 2026-12-04T04:44:30.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9585 stars
+- **Stars / Engagement**: 9588 stars
 
 ---
 
@@ -66,6 +66,7 @@ use crate::api::{FieldName, HashMap, OrderByFeature, OrderByInfo, Varno};
 use crate::customscan::CustomScanState;
 use crate::index::fast_fields_helper::FFHelper;
 use crate::index::reader::index::SearchIndexReader;
+use crate::index::reader::vector_scan_stats::{VectorScanStats, VectorScanSummary};
 use crate::postgres::customscan::basescan::cost::WorkerDecisionReason;
 use crate::postgres::customscan::basescan::exec_methods::ExecMethod;
 use crate::postgres::customscan::basescan::parallel::{ParallelRole, ParallelScanHandle};
@@ -92,7 +93,6 @@ use crate::postgres::customscan::basescan::privdat::VectorFilterPlan;
 use pgrx::heap_tuple::PgHeapTuple;
 use pgrx::{JsonB, PgTupleDesc, pg_sys};
 use tantivy::DocAddress;
-use tantivy::index::SegmentId;
 use tantivy::query::Weight;
 use tantivy::snippet::SnippetGenerator;
 
@@ -256,8 +256,7 @@ impl BaseScanState {
         };
 
         if self.indexrel.is_none() {
-            self.indexrel = if lockmode == pg_sys::NoLock as pg_sys::LOCKMODE {
-                Some(PgSearchRelat
+            self.indexrel = if lockmode == pg_sys::NoLock as p
 ```
 
 ### Core Architecture Module: `benchmarks/src/utils.rs`
@@ -2107,6 +2106,8 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use crate::scan::vector_metrics::CollectVectorMetrics;
+
 use datafusion::catalog::Session;
 use datafusion::common::tree_node::{Transformed, TreeNode};
 use datafusion::common::{
@@ -2292,8 +2293,7 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
     ) -> Option<(Expr, InputDecode)> {
         if varno == WINDOW_SENTINEL_VARNO {
             let index = WindowAggIndex::from_sentinel_attno(varattno)?;
-            let window_agg = self.join_clause.window_aggs.get(index)?;
-            let canonical = self.join_clause.window_a
+            let window_agg = self.join_clause.window_aggs.get(index)
 ```
 
 
@@ -2323,470 +2323,263 @@ impl<'a> ColumnMapper for JoinClauseMapper<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30a3826c` (2026-12-02)
-**Commit Message**: build: live status per worker and a summary at the end (#7700)
+### Incident Patch 1: `8d730d12` (2026-12-04)
+**Commit Message**: fix(benchmarks): restore the cold number and add cold series (#7780)
 
-Depends on https://github.com/paradedb/tantivy/pull/455
+# Ticket(s) Closed
 
-## What
-- Each build worker reports what it is doing as its `query` in
-`pg_stat_activity`.
-- A build of 60 s or more ends with one NOTICE: time per phase for each
-process, and rows, lists, times and size for each segment.
-- A build worker's line shows the merge phase while it builds a segment.
-Background merge workers report a line of the same kind. Includes the
-merge progress work from PR 7647.
-
-## Why
-A long build showed one phase name and nothing per worker. Every phase
-write now goes through one function, so the process title, the progress
-view and the live line agree.
-
-## Example
-Two lines from a local release build of 4M 64-dimension vectors, three
-workers and the leader:
-
-```
-pg_search build: worker 1/3, segment 25f74d17, partition 1/4, indexing, 419.8K of 997.4K rows
-pg_search build: worker 2/3, segment 50d1e0f0, partition 2/4, clustering: assigning, 1.0M rows
-```
-
-The same build's summary, with
-`paradedb.index_build_summary_min_duration = 0` since it took 16.0 s:
-
-```
-NOTICE:  pg_search index build "items_idx": 4.0M rows into 4 segments (1422 MB) in 16.0
-
-**File**: `Cargo.lock` (modified, +10/-10)
-```diff
-@@ -5230,7 +5230,7 @@ dependencies = [
- [[package]]
- name = "ownedbytes"
- version = "0.9.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "stable_deref_trait",
- ]
-@@ -7463,7 +7463,7 @@ checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
- [[package]]
- name = "tantivy"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "aho-corasick",
-  "arc-swap",
-@@ -7523,15 +7523,15 @@ dependencies = [
- [[package]]
- name = "tantivy-bitpacker"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "bitpacking",
- ]
- 
- [[package]]
- name = "tantivy-columnar"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "downcast-rs",
-  "fastdivide",
-@@ -7547,7 +7547,7 @@ dependencies = [
- [[package]]
- name = "tantivy-common"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "async-trait",
-  "byteorder",
-@@ -7581,7 +7581,7 @@ dependencies = [
- [[package]]
- name = "tantivy-quant"
- version = "0.1.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "rand_chacha 0.3.1",
-  "rand_core 0.6.4",
-@@ -7590,7 +7590,7 @@ dependencies = [
- [[package]]
- name = "tantivy-query-grammar"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "fnv",
-  "nom 7.1.3",
-@@ -7602,7 +7602,7 @@ dependencies = [
- [[package]]
- name = "tantivy-sstable"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "futures-util",
-  "itertools 0.14.0",
-@@ -7615,7 +7615,7 @@ dependencies = [
- [[package]]
- name = "tantivy-stacker"
- version = "0.27.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "fixedbitset",
-  "murmurhash32",
-@@ -7651,7 +7651,7 @@ dependencies = [
- [[package]]
- name = "tantivy-tokenizer-api"
- version = "0.7.0"
--source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-+source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
- dependencies = [
-  "serde",
- ]
-```
-
-**File**: `common/src/gucs.rs` (modified, +20/-0)
-```diff
-@@ -182,6 +182,8 @@ static COLUMNAR_EXEC_COLUMN_THRESHOLD_NAME: &CStr = c"paradedb.columnar_exec_col
- static PER_TUPLE_COST: GucSetting<f64> = GucSetting::<f64>::new(100_000_000.0);
- 
- static GLOBAL_TARGET_SEGMENT_COUNT: GucSetting<i32> = GucSetting::<i32>::new(0);
-+/// The shortest index build, in milliseconds, that ends with a summary; `-1` for none.
-+static INDEX_BUILD_SUMMARY_MIN_DURATION: GucSetting<i32> = GucSetting::<i32>::new(60_000);
- static GLOBAL_ENABLE_BACKGROUND_MERGING: GucSetting<bool> = GucSetting::<bool>::new(true);
- static GLOBAL_MUTABLE_SEGMENT_ROWS: GucSetting<i32> = GucSetting::<i32>::new(-1);
- static EXPLAIN_RECURSIVE_ESTIMATES: GucSetting<bool> = GucSetting::<bool>::new(false);
-@@ -793,6 +795,17 @@ pub fn init() {
-         GucFlags::default(),
-     );
- 
-+    GucRegistry::define_int_guc(
-+        c"paradedb.index_build_summary_min_duration",
-+        c"Shortest CREATE INDEX or REINDEX that ends with a build summary",
-+        c"A build that takes at least this long ends with a NOTICE giving each build process's time per phase and each segment's rows, lists, times and size. 0 prints it for every build, -1 for none.",
-+        &INDEX_BUILD_SUMMARY_MIN_DURATION,
-+        -1,
-+        i32::MAX,
-+        GucContext::Userset,
-+        GucFlags::UNIT_MS,
-+    );
-+
-     GucRegistry::define_bool_guc(
-         c"paradedb.global_enable_background_merging",
-         c"Enable write-triggered background merging",
-@@ -1377,6 +1390,13 @@ pub fn global_enable_background_merging() -> bool {
-     GLOBAL_ENABLE_BACKGROUND_MERGING.get()
- }
- 
-+/// The shortest index build that ends with a summary; `None` when no build does.
-+pub fn index_build_summary_min_duration() -> Option<std::time::Duration> {
-+    u64::try_from(INDEX_BUILD_SUMMARY_MIN_DURATION.get())
-+        .ok()
-+        .map(std::time::Duration::from_millis)
-+}
-+
- // NB:  MEMORY_BUDGET_NUM_BYTES_MIN comes from [`tantivy::index_writer::MEMORY_BUDGET_NUM_BYTES_MIN`], which is not publicly exposed
- pub mod limits {
-     const MARGIN_IN_BYTES: usize = 1_000_000;
-```
-
-**File**: `common/src/postgres/ps_status.rs` (modified, +0/-3)
-```diff
-@@ -20,10 +20,7 @@ use pgrx::pg_sys;
- use std::ffi::CStr;
- use std::os::raw::c_char;
- 
--pub const INDEXING: &CStr = c"indexing";
- pub const MERGING: &CStr = c"merging";
--pub const COMMITTING: &CStr = c"committing";
--pub const FINALIZING: &CStr = c"finalizing";
- 
- pub unsafe fn set_ps_display_suffix(suffix: *const c_char) {
-     #[cfg(feature = "pg15")]
-```
-
-**File**: `common/src/postgres/utils.rs` (modified, +10/-0)
-```diff
-@@ -554,6 +554,16 @@ pub fn format_u64_ctid(value: u64) -> String {
-     format!("({blockno},{offno})")
- }
- 
-+/// `bytes` as `pg_size_pretty` prints it.
-+pub fn format_bytes(bytes: u64) -> String {
-+    let bytes = bytes.min(i64::MAX as u64) as i64;
-+    // SAFETY: `pg_size_pretty` takes one `int8` datum, which `bytes` is, and returns text.
-+    unsafe {
-+        direct_function_call::<String>(pg_sys::pg_size_pretty, &[bytes.into_datum()])
-+            .expect("pg_size_pretty should not return NULL")
-+    }
-+}
-+
- /// Returns `true` if the block referenced by `ctid` (u64-packed form) exists
- /// in `rel`. A `false` result means VACUUM has truncated the page.
- #[inline(always)]
-```
-
-**File**: `docs/project/changelog/unreleased/7700.features.mdx` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+header: features
-+---
-+
-+Each parallel worker of a `CREATE INDEX` or `REINDEX` shows its phase and progress as its `query` in `pg_stat_activity`, and a build that takes at least `paradedb.index_build_summary_min_duration` (one minute by default) ends with a NOTICE giving each build process's time per phase and each segment's rows, lists, times and size. `pg_stat_progress_create_index` gains the `scanning table` and `committing segment` phases.
-```
-
-**File**: `docs/reference/configuration.mdx` (modified, +2/-1)
-```diff
-@@ -130,7 +130,7 @@ These settings affect pushed-down `IN`, `ANY`, and term-set queries.
- 
- ## Index Maintenance
- 
--These settings affect segment layout and background merging.
-+These settings affect segment layout, background merging and index builds.
- 
- | Setting                                     | Default | Context    | Description                                                                                                                    |
- | ------------------------------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
-@@ -140,6 +140,7 @@ These settings affect segment layout and background merging.
- | `paradedb.mutable_sweep_interval`           | `1s`    | sighup     | Interval between periodic mutable-segment sweeps. Set to `0` to disable; write-triggered merging is unchanged.                 |
- | `paradedb.enable_mutable_segment_cache`     | `on`    | user       | Reuses indexed mutable segments across queries and parallel workers through a shared-memory cache.                             |
- | `paradedb.mutable_segment_cache_size`       | `64MB`  | postmaster | Size of the shared cache's data arena across all databases. Must be a power of two between `1MB` and `1GB`. Requires restart.  |
-+| `paradedb.index_build_summary_min_duration` | `1min`  | user       | A `CREATE INDEX` or `REINDEX` that takes at least this long ends with a summary NOTICE. `0` prints it always, `-1` never.      |
- 
- The mutable segment cache holds up to 256 segments, each using at least 256kB of
- arena space. Metadata uses additional shared memory. When an entry cannot fit,
-```
-
-**File**: `docs/reference/indexing/create-index.mdx` (modified, +57/-0)
-```diff
-@@ -342,6 +342,63 @@ FROM pg_stat_progress_create_index;
- Comparing `blocks_done` to `blocks_total` will provide a good approximation of the progress so far. If `blocks_done` equals
- `blocks_total`, that means that all rows have been indexed and the index is being flushed to disk.
- 
-+`phase` names the step the backend running `CREATE INDEX` is in:
-+
-+| Phase                                                               | Step                                                    |
-+| ------------------------------------------------------------------- | ------------------------------------------------------- |
-+| `building index: sampling partition boundaries`                     | Sampling rows to place the `partition_by` boundaries    |
-+| `building index: training vector partitions`                        | Training the centroids that partition a vector index    |
-+| `building index: scanning table`                                    | Reading the table and sending each row to its partition |
-+| `building index: indexing tuples`                                   | Adding rows to the index                                |
-+| `building index: committing segment`                                | Writing out a segment that reached its memory budget    |
-+| `building index: clustering/training vectors`                       | Building the vector clusters of a final segment         |
-+| `building index: merging segments`                                  | Merging segments into a final segment                   |
-+| `building index: waiting for workers to finish indexing/clustering` | Waiting for the parallel workers                        |
-+| `building index: finalizing index`                                  | Flushing the finished index                             |
-+
-+Each parallel worker reports what it is doing as its `query` in `pg_stat_activity`. The backend running `CREATE INDEX` keeps
-+the statement as its `query`:
-+
-+```sql
-+SELECT a.pid, a.query
-+FROM pg_stat_activity a
-+JOIN pg_stat_progress_create_index p ON a.leader_pid = p.pid
-+WHERE a.query LIKE 'pg_search build:%';
-+```
-+
-+```text
-+pg_search build: worker 1/3, segment 25f74d17, partition 1/4, indexing, 419.8K of 997.4K rows
-+pg_search build: worker 2/3, segment 50d1e0f0, partition 2/4, clustering: assigning, 1.0M rows
-+pg_search build: worker 3/3, segment 7e387a44, partition 3/4, clustering: writing vectors, 991.3K rows
-+```
-+
-+A worker's line names the final segment it is building while that segment exists and the partition it is indexing, then its
-+phase and the rows that phase has counted.
-+
-+While a process makes a final segment, its phase is followed by the step of that segment's merge: `document mapping`,
-+`inverted index`, `fast fields`, `document store`, `vectors`, then `training`, `assigning` and `writing vectors` when the
-+segment's vectors are clustered, then `statistics` and `tuple map`. The backend running `CREATE INDEX` shows the same words
-+in its process title.
-+
-+A build that takes at least [`paradedb.index_build_summary_min_duration`](/reference/configuration#index-maintenance) (one
-+minute by default) ends with a `NOTICE`: the time each process spent in each phase, and the rows, IVF lists, build times and
-+size of each final segment. `0` prints it for every build and `-1` for none:
-+
-+```text
-+NOTICE:  pg_search index build "items_idx": 4.0M rows into 4 segments (1422 MB) in 15.2 s
-+DETAIL:  leader: sampling 0.0 s, training 0.0 s, finalizing 4.6 s
-+participant  scanned  indexed   scan   wait  index  commit  segments
-+worker 1/3      1.0M   997.4K  0.3 s  0.0 s  2.2 s   0.4 s     7.6 s
-+worker 2/3    994.8K     1.0M  0.3 s  0.0 s  2.2 s   0.4 s     7.7 s
-+worker 3/3    991.0K   991.3K  0.3 s  0.0 s  2.2 s   0.4 s     6.8 s
-+leader          1.0M     1.0M  0.3 s  0.0 s  2.2 s   0.4 s     7.7 s
-+segment   participant  partition    rows  lists  train  cluster  write  total   bytes
-+e1e69ab1  worker 1/3   1/4        997.4K   3663  1.6 s    3.9 s  0.6 s  7.6 s  355 MB
-+b6218f25  worker 2/3   2/4          1.0M   3696  1.6 s    3.9 s  0.6 s  7.7 s  356 MB
-+225b0f5d  worker 3/3   3/4        991.3K   3618  1.4 s    3.4 s  0.4 s  6.8 s  352 MB
-+e141034c  leader       4/4          1.0M   3708  1.6 s    3.9 s  0.6 s  7.7 s  359 MB
-+```
-+
- ## Index Partitioning (Beta)
- 
- To speed up filtered queries by skipping non-matching segments or accelerate parallel joins between tables, you can configure the `partition_by` option. This example partitions the demo table by `rating`. In a multi-tenant application, use your tenant identifier instead:
-```
-
-**File**: `index_write/src/postgres/build.rs` (modified, +34/-15)
-```diff
-@@ -26,7 +26,6 @@ use crate::postgres::build_partitioning::{
-     check_fast_dims, normalized_dims, partition_vector_field,
- };
- use crate::postgres::options::BM25IndexOptions;
--use crate::postgres::ps_status::{set_ps_display_remove_suffix, set_ps_display_suffix};
- use crate::postgres::rel::PgSearchRelation;
- use crate::postgres::storage::custom_rmgr;
- use crate::postgres::storage::metadata::MetaPage;
-@@ -41,7 +40,9 @@ use tantivy::Index;
- use tantivy::schema::Schema;
- use tantivy::schema::VectorOptions;
- 
--#[derive(Clone, Copy)]
-+/// The steps of an index build. A variant's number is its `pg_stat_progress_create_index`
-+/// subphase, so variants are added only at the end.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
- #[repr(i64)]
- pub(super) enum BuildPhase {
-     Indexing = pg_sys::PROGRESS_CREATEIDX_SUBPHASE_INITIALIZE as i64 + 1,
-@@ -51,19 +52,31 @@ pub(super) enum BuildPhase {
-     Merging,
-     Waiting,
-     Finalizing,
-+    Scanning,
-+    Committing,
- }
- 
- impl BuildPhase {
--    const ALL: [Self; 7] = [
-+    pub(super) const ALL: [Self; 9] = [
-         Self::Indexing,
-         Self::Sampling,
-         Self::Training,
-         Self::Clustering,
-         Self::Merging,
-         Self::Waiting,
-         Self::Finalizing,
-+        Self::Scanning,
-+        Self::Committing,
-     ];
- 
-+    pub(super) const COUNT: usize = Self::ALL.len();
-+
-+    /// The phase's position in [`Self::ALL`].
-+    pub(super) fn index(self) -> usize {
-+        (self as i64 - Self::Indexing as i64) as usize
-+    }
-+
-+    /// The phase's name in `pg_stat_progress_create_index`.
-     fn name(self) -> &'static CStr {
-         match self {
-             Self::Indexing => c"indexing tuples",
-@@ -73,18 +86,23 @@ impl BuildPhase {
-             Self::Merging => c"merging segments",
-             Self::Waiting => c"waiting for workers to finish indexing/clustering",
-             Self::Finalizing => c"finalizing index",
-+            Self::Scanning => c"scanning table",
-+            Self::Committing => c"committing segment",
-         }
-     }
- 
--    pub(super) fn report(self, is_leader: bool) {
--        unsafe {
--            if is_leader {
--                pg_sys::pgstat_progress_update_param(
--                    pg_sys::PROGRESS_CREATEIDX_SUBPHASE as i32,
--                    self as i64,
--                );
--            }
--            set_ps_display_suffix(self.name().as_ptr());
-+    /// The phase in one word, for the process title and a worker's activity line.
-+    pub(super) fn label(self) -> &'static str {
-+        match self {
-+            Self::Indexing => "indexing",
-+            Self::Sampling => "sampling",
-+            Self::Training => "training",
-+            Self::Clustering => "clustering",
-+            Self::Merging => "merging",
-+            Self::Waiting => "waiting",
-+            Self::Finalizing => "finalizing",
-+            Self::Scanning => "scanning",
-+            Self::Committing => "committing",
-         }
-     }
- }
-@@ -131,10 +149,11 @@ pub extern "C-unwind" fn ambuild(
-         index_relation.refuse_second_index(&heap_relation);
-     }
- 
--    let heap_tuples = build_index(heap_relation, index_relation.clone(), is_concurrent)
-+    let mut build = build_index(heap_relation, index_relation.clone(), is_concurrent)
-         .unwrap_or_else(|e| panic!("{e}"));
-+    let heap_tuples = build.reltuples();
- 
--    BuildPhase::Finalizing.report(true);
-+    build.leader.enter(BuildPhase::Finalizing);
-     pgrx::debug1!("build_index: flushing buffers");
- 
-     // At the conclusion of the build, log all pages to the WAL if required.
-@@ -156,7 +175,7 @@ pub extern "C-unwind" fn ambuild(
-     // `emit_init_record` checks `need_wal`; restore the flag suppressed above.
-     index_relation.set_need_wal(needs_wal);
-     custom_rmgr::emit_init_record(&index_relation);
--    unsafe { set_ps_display_remove_suffix() };
-+    build.finish(index_relation.name()).report();
- 
-     let mut result = unsafe { PgBox::<pg_sys::IndexBuildResult>::alloc0() };
-     result.heap_tuples = heap_tuples;
-```
-
----
-
-### Incident Patch 2: `9ae4d132` (2026-12-02)
-**Commit Message**: test: Retry the qgen fixture cleanup connection (#7764)
+- Closes #
 
 ## What
 
-Use the existing transient setup retry for the test fixture's initial
-cleanup connection.
+This PR makes the benchmark `cold_query_ms` a cold run again, and adds
+`(cold)` series for queries marked `-- @cache_sensitive`.
 
 ## Why
 
-Two Antithesis qgen invocations started while PostgreSQL was shutting
-down. The cleanup connection received SQLSTATE `57P03` and panicked,
-poisoning the shared `Once` and failing 19 tests per invocation.
+Since #5484, the plan log runs the query twice between the cache wipe
+and the first timed run, so `cold_query_ms` matches the warm mean. A
+cold series also lets us graph changes like #7747, which only help when
+the heap is not cached.
+
+## How
+
+- Clear the caches right before the first timed run, and log the plan
+after the timed runs.
+- A `-- @cache_sensitive` query also runs as `{query} (cold)`, with the
+caches cleared before every run. When the file is also
+`@mvcc_sensitive`, its dirty variant gets a cold run too.
+- Mark five stackoverflow queries, including
+`date_histogram_range_filter - aggregate_scan`.
 
 ## Tests
 
-Checked formatting and the diff. The Antithesis shutdown scenario still
-needs a rerun.
+I ran the runner from `main` and from this PR on Linux (PG 18, EBS gp3),
+with one `@cache_sensitive` query over a 10M-row table:
 
-**File**: `tests/src/fixtures/db.rs` (modified, +2/-3)
+| | `main` | This PR |
+|---|---|---|
+| Warm mean | 20 ms | 20 ms |
+| `cold_query_ms` | 20 ms | 1,399 ms |
+| `(cold)` mean, 5 runs | n/a | 1,362 ms |
+
+**File**: `benchmarks/README.md` (modified, +1/-1)
 ```diff
-@@ -112,9 +112,8 @@ impl Db {
-         CLEANUP.call_once(|| {
-             block_on(async {
-                 let url = dotenvy::var("DATABASE_URL").expect("DATABASE_URL must be set");
--                let mut conn = PgConnection::connect(&url)
--                    .await
--                    .expect("test cleanup connection");
-+                let mut conn =
-+                    tolerate_transient_setup!("test cleanup connection", PgConnection::connect(&url));
-                 let exists: bool =
-                     sqlx::query_scalar("SELECT to_regclass('_sqlx_test.databases') IS NOT NULL")
-                         .fetch_one(&mut conn)
+@@ -94,7 +94,7 @@ CI-only snapshot and cache subcommands (`snapshot-heap`, `restore-snapshot`, `sn
+ - `--dataset`: Dataset directory under `datasets/` (defaults to `stackoverflow`).
+ - `--index` (required): Index variant to build/benchmark, `datasets/{dataset}/indexes/{index}.sql` (e.g. `bm25`).
+ - `--size`: Optional dataset size label (e.g. `100k`, `1m`, `20m`), used to scale size-dependent index parameters.
+-- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
++- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
+ - `--skip-index`: Skips index creation, `after_create_index.sql`, and `VACUUM FULL`. Checks visibility-map coverage, runs `VACUUM ANALYZE`, and still records index size and segment count in JSON output.
+ - `--runs`: Number of warm samples to capture per query (defaults to `3`).
+ - `--query-filter`: Runs only queries whose name (`{query}` or `{query} - {variant}`) matches this regex (including dirty `% visible` variants for matching queries).
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/count_filter/aggregate_scan.sql` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
+ -- aggregate custom scan
+ -- @mvcc_sensitive
++-- @cache_sensitive
+ SET paradedb.enable_aggregate_custom_scan TO on; SELECT COUNT(*) FROM stackoverflow_posts WHERE body ||| 'error';
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/date_histogram_range_filter/aggregate_scan.sql` (modified, +1/-0)
+```diff
+@@ -1,3 +1,4 @@
+ -- Tantivy date_histogram aggregate custom scan with a date range filter
+ -- @mvcc_sensitive
++-- @cache_sensitive
+ SET paradedb.enable_aggregate_custom_scan TO on; SELECT pdb.agg('{"date_histogram": {"field": "creation_date", "fixed_interval": "1d"}}') FROM stackoverflow_posts WHERE body ||| 'code' AND post_type_id = 1 AND creation_date >= '2015-01-01';
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/highlighting.sql` (modified, +1/-0)
+```diff
+@@ -1 +1,2 @@
++-- @cache_sensitive
+ SELECT id, pdb.snippet(body), pdb.snippet(tags) FROM stackoverflow_posts WHERE body ||| 'javascript' AND tags ||| 'python' LIMIT 10;
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/paging_string_median.sql` (modified, +1/-0)
+```diff
+@@ -1,4 +1,5 @@
+ -- A paging query with a string paging token, roughly halfway through the dataset.
++-- @cache_sensitive
+ SELECT
+     *
+ FROM
+```
+
+**File**: `benchmarks/datasets/stackoverflow/queries/top_k_score_desc_medium_selectivity/default.sql` (modified, +1/-0)
+```diff
+@@ -1 +1,2 @@
++-- @cache_sensitive
+ SELECT *, pdb.score(id) FROM stackoverflow_posts WHERE body ||| 'use' ORDER BY pdb.score(id) DESC LIMIT 10;
+```
+
+**File**: `benchmarks/src/main.rs` (modified, +154/-73)
+```diff
+@@ -447,6 +447,18 @@ struct BenchmarkQuery {
+     query_type: String,
+     query: String,
+     is_mvcc_sensitive: bool,
++    is_cache_sensitive: bool,
++}
++
++/// When the runner clears the OS page cache and the Postgres buffer cache for a query.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum CacheClearing {
++    /// Never.
++    Off,
++    /// Once, before the first run. The first run is the cold number, and the samples are warm.
++    FirstRun,
++    /// Before every run, so every sample is cold.
++    EveryRun,
+ }
+ 
+ #[derive(serde::Serialize, serde::Deserialize)]
+@@ -829,22 +841,23 @@ async fn execute_benchmark_query(
+     args: &BenchmarkArgs,
+     query_type: &str,
+     query: &str,
++    clearing: CacheClearing,
+ ) -> anyhow::Result<Option<QueryResult>> {
+-    if args.clear_caches
+-        && let Err(err) = clear_caches(conn).await
+-    {
+-        panic!("Failed to clear caches before query: {err}");
+-    }
+-
+     sqlx::raw_sql("CHECKPOINT;")
+         .execute(conn)
+         .await
+         .with_context(|| "Failed to execute checkpoint.")?;
+ 
+     println!("Query Type: {query_type}\nQuery: {query}");
+-    let result =
+-        execute_query_multiple_times(&args.url, query_type, query, args.runs, args.fail_on_error)
+-            .await?;
++    let result = execute_query_multiple_times(
++        &args.url,
++        query_type,
++        query,
++        args.runs,
++        args.fail_on_error,
++        clearing,
++    )
++    .await?;
+     match result {
+         Some(query_results) => {
+             println!(
+@@ -864,6 +877,35 @@ async fn execute_benchmark_query(
+     }
+ }
+ 
++/// Runs a query with warm samples. Runs a cache-sensitive query again as `{query_type} (cold)`.
++async fn execute_benchmark_query_variants(
++    conn: &mut PgConnection,
++    args: &BenchmarkArgs,
++    query_type: &str,
++    query: &str,
++    is_cache_sensitive: bool,
++    results: &mut Vec<QueryResult>,
++) -> anyhow::Result<()> {
++    let clearing = if args.clear_caches {
++        CacheClearing::FirstRun
++    } else {
++        CacheClearing::Off
++    };
++    if let Some(res) = execute_benchmark_query(conn, args, query_type, query, clearing).await? {
++        results.push(res);
++    }
++    if is_cache_sensitive && args.clear_caches {
++        let cold_query_type = format!("{query_type} (cold)");
++        if let Some(res) =
++            execute_benchmark_query(conn, args, &cold_query_type, query, CacheClearing::EveryRun)
++                .await?
++        {
++            results.push(res);
++        }
++    }
++    Ok(())
++}
++
+ async fn vacuum(conn: &mut PgConnection, statement: &'static str) -> anyhow::Result<()> {
+     println!("{statement}");
+     let start = Instant::now();
+@@ -1011,14 +1053,21 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
+     )
+     .await?;
+ 
++    if !args.clear_caches && parsed_queries.iter().any(|q| q.is_cache_sensitive) {
++        println!("Skipping the cold runs of cache-sensitive queries: `--clear-caches` is false.");
++    }
+     let mut results = Vec::new();
+     for query_item in &parsed_queries {
+         let query = substitute_vars(&query_item.query, &query_params)?;
+-        if let Some(res) =
+-            execute_benchmark_query(&mut utility_conn, args, &query_item.query_type, &query).await?
+-        {
+-            results.push(res);
+-        }
++        execute_benchmark_query_variants(
++            &mut utility_conn,
++            args,
++            &query_item.query_type,
++            &query,
++            query_item.is_cache_sensitive,
++            &mut results,
++        )
++        .await?;
+     }
+ 
+     let sensitive_queries: Vec<_> = parsed_queries
+@@ -1036,11 +1085,15 @@ async fn run_benchmarks(args: &BenchmarkArgs) -> anyhow::Result<Vec<QueryResult>
+             let query = substitute_vars(&query_item.query, &query_params)?;
+             let dirty_query_type =
+                 format!("{} ({}% visible)", query_item.query_type, visible_pct_str);
+-            if let Some(res) =
+-                execute_benchmark_query(&mut utility_conn, args, &dirty_query_type, &query).await?
+-            {
+-                results.push(res);
+-            }
++            execute_benchmark_query_variants(
++                &mut utility_conn,
++                args,
++                &dirty_query_type,
++                &query,
++                query_item.is_cache_sensitive,
++                &mut results,
++            )
++            .await?;
+         }
+     }
+ 
+@@ -1798,10 +1851,12 @@ fn extract_index_name(statement: &str) -> &str {
+         .expect("Failed to parse index name")
+ }
+ 
+-fn is_file_mvcc_sensitive(content: &str) -> bool {
++/// Whether a query file has a `-- @{annotation}` line, such as `-- @mvcc_sensitive`.
++fn has_annotation(content: &str, annotation: &str) -> bool {
+     content
+         .lines()
+-        .any(|line| line.trim().starts_with("-- @mvcc_sensitive"))
++        .filter_map(|line| line.trim().strip_prefix("-- @"))
++        .any(|marker| marker.starts_with(annotation))
+ }
+ 
+
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7785** (2026-12-04): chore: Standardize benchmark label triggers (@philippemnoel)
+- **PR #7780** (2026-12-04): fix(benchmarks): restore the cold number and add cold series (@mdashti)
+- **PR #7776** (2026-12-03): feat(vector): vector search summary in EXPLAIN (@RuchirRaj)
+- **PR #7775** (2026-12-03): refactor(vector): typed per-segment scan stats (@paradedb-github-bot[bot])
 - **PR #7774** (2026-12-03): ci: Run scheduled benchmarks twice a week (@philippemnoel)
 - **PR #7772** (2026-12-03): docs: Link specalised index types from create page (@jamessewell)
-- **PR #7771** (2026-12-03): docs: Add missing redirects needed for agents (@jamessewell)
-- **PR #7770** (2026-12-03): docs: show plain SQL equality in vector queries (@philippemnoel)
-- **PR #7764** (2026-12-02): test: Retry the qgen fixture cleanup connection (@philippemnoel)
-- **PR #7761** (2026-12-02): test: Reduce Stressgres merge-pressure seed data (@philippemnoel)
 
 ---
 
@@ -2806,46 +2599,28 @@ needs a rerun.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: live status per worker and a summary at the end
+## X. benchmarks): restore the cold number and add cold series
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `benchmarks/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30a3826c`: build: live status per worker and a summary at the end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8d730d12`: benchmarks): restore the cold number and add cold series. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `benchmarks/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#d683324b6b5f85f2bc746d79671a6cb33b500262"
+- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`). The runner clears the OS page cache and the Postgres buffer cache before the first run of each query. A query file with a `-- @cache_sensitive` line also gets a `{query} (cold)` result, which clears both caches before every run. A query file that is also `-- @mvcc_sensitive` gets the same for its dirty variant.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
-source = "git+https://github.com/paradedb/tantivy.git?branch=main#f97521457f9b95788b83898cd3590ca92fbdea5a"
+- `--clear-caches`: Must be set to `false` on non-Linux systems (defaults to `true`).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30a3826c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8d730d12` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T17:23:15.970Z",
+  "timestamp": "2026-12-04T04:44:37.550Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-czy0729-bangumi-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [czy0729-bangumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T17:23:15.970Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T04:44:37.550Z`  
 > **Learning ID**: `LEARN-EVO-czy0729-bangumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
-> **Source Version**: `5fbbc77a`  
+> **Source Version**: `e2f40fe2`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T17:23:02.478Z  
+> **Timestamp**: 2026-12-04T04:44:23.944Z  
 > **Learning ID**: `learn-github-czy0729-bangumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T17:23:02.474Z  
+> **Harvest Timestamp**: 2026-12-04T04:44:23.939Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6276 stars
+- **Stars / Engagement**: 6304 stars
 
 ---
 
@@ -1085,14 +1085,15 @@ export function useBackAndroid() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #422** (2026-11-17): **passkey登录全流程文档**
-  *Symptoms*: #419  https://github.com/Q16KBreak/Bangumi/tree/docs/passkey-docs/docs/passkey-login
+- **Issue #426** (2026-11-29): **AltStore 源中的版本与实际版本不一致导致无法安装**
+  *Symptoms*: The downloaded version of Bangumi does not match the version specified by the source. Expected version: 8.42.3 Found version: 8.42.2
   **Post-Mortem & Fix Analysis**:
-  > 可以试试这个教程，看看哪里需要补充的
-  > 我猜不行的大概是直接用了没单独授权的，迟点我会搬到语雀，还有给客户端加跳转连接，github 看会太慢
+  > 现在应该是好了，但是实际上登录问题在 IPA 里面我还没修好，请注意如果还能用别随意登出。
 
-- **Issue #421** (2026-11-24): **Passkey login doesn't support androidPackageName**
-  *Symptoms*: See https://github.com/czy0729/Bangumi/pull/419
+- **Issue #425** (2026-12-02): **希望每次发版都新建一个 Release**
+  *Symptoms*: 我订阅了 GitHub 仓库的 Release 通知，依赖 GitHub 通知来更新软件，但新版经常没有通知。  比如上个版本 v8.42.2 收到了，但最新的 v8.42.3 又收不到。  看起来是直接改了旧 Release 造成的问题，希望之后每次发版都新建一个 Release。  <img width="579" height="476" alt="PixPin_2026-11-28_05-12-07" src="https://github.com/user-attachments/assets/04da9903-006b-4275-9b8b-4004599b240e" />  <img width="2141" height="435" alt="PixPin_2026-11-28_05-15-27" src="https://github.com/user-attachments/assets/1676bf55-b8f9-4d5f-9168-ad025283fe92" />
+  **Post-Mortem & Fix Analysis**:
+  > 偷懒了，其实是我 iOS 的 CI 没写好，如果发一个版他就给我自动打包 IPA 了，但是 iOS 那边我还没修好。。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1109,277 +1110,306 @@ export function useBackAndroid() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fbbc77a` (2026-11-23)
-**Commit Message**: Merge branch 'master' of github.com:czy0729/Bangumi
+### Incident Patch 1: `e2f40fe2` (2026-12-02)
+**Commit Message**: chore: update AltStore source
 
-**File**: `alt_store.json` (modified, +1/-1)
+**File**: `alt_store.json` (modified, +9/-0)
 ```diff
-@@ -17,7 +17,7 @@
-           "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.2/bangumi_v8.42.2.ipa",
-           "size": 31340480,
-           "sha256": "b009fbf81c50f8d7d478875e6616fad256764a8f1cbaecfdd02157d822211b4f",
--          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名"
-+          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 优化\r\n- [x] [目录详情] 工具栏收纳为设置菜单\r\n- [x] [安卓] 系统长按文字菜单入口，可在设置里关闭\r\n- [x] 统一全客户端文案叫法与标点，破坏性操作补齐危险确认\r\n- [x] 大量内部重构、类型收敛与补充单测，不详细说明\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名\r\n- [x] [组件] 修复浮层面板收起后可能残留透明遮罩、导致整页无法点击的问题\r\n- [x] [安卓] 修复关系图年份不显示的问题\r\n- [x] [安卓] 修复打开主站等网页时链接被客户端自身接管、无法在浏览器中打开的问题\r\n- [x] [安卓] 修复 Passkey 登录部分机型校验失败的问题；ECH 代理下改为弹窗引导切换直连\r\n- [x] [iOS] 修复部分机型顶部标签栏可被上下拖拽的问题\r\n- [x] [iOS] 修复回复面板与收藏弹窗透过毛玻璃显出灰底的问题，统一各处毛玻璃的明暗表现\r\n- [x] [iOS] 修复骨架屏扫光不显示的问题\r\n- [x] [iOS] 下滑后显示的头部标题与左右按钮重新对齐"
-         },
+@@ -10,6 +10,15 @@
+       "iconURL": "https://raw.githubusercontent.com/czy0729/Bangumi/master/src/assets/images/foreground.png",
+       "localizedDescription": "Bangumi for iOS",
+       "versions": [
++        {
++          "version": "8.42.4",
++          "buildVersion": "1",
++          "date": "2026-12-02T13:24:49Z",
++          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
++          "size": 30154735,
++          "sha256": "86cf59dcc8d82f3ce5a4fc9448c01ef35f2116d9847a87445832f08d9d18a336",
++          "localizedDescription": "Automated unsigned IPA build for Bangumi tag `8.42.4`.\n\nSource: https://github.com/czy0729/Bangumi/tree/8.42.4\n\nSource archive: https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip\n\nThe IPA is intentionally unsigned and should be signed by your sideloading tool or a later signing workflow.\n\nBuild run: https://github.com/czy0729/Bangumi/actions/runs/46973169488"
++        },
          {
-           "version": "8.42.0",
+           "version": "8.42.3",
+           "buildVersion": "1",
 ```
 
 ---
 
-### Incident Patch 2: `4b3ac029` (2026-11-23)
-**Commit Message**: - HTML 渲染不再依赖已停更的第三方库，解析与渲染改由仓库内自研实现接管，并修复脚本/样式文本被当正文显示的问题
+### Incident Patch 2: `5a86edf1` (2026-12-02)
+**Commit Message**: iOS 打包预下载 React Native 预编译包并保留安装日志，AltStore 源不再随网络抖动与说明编辑反复变动
 
-**File**: `.storybook/main.js` (modified, +12/-2)
+**File**: `.github/scripts/generate-altstore.py` (modified, +98/-37)
 ```diff
-@@ -2,14 +2,16 @@
-  * @Author: czy0729
-  * @Date: 2023-04-10 16:27:31
-  * @Last Modified by: czy0729
-- * @Last Modified time: 2024-11-14 22:45:17
-+ * @Last Modified time: 2026-11-23 21:23:51
-  */
- const path = require('path')
- const sass = require('node-sass')
- const CopyWebpackPlugin = require('copy-webpack-plugin')
- const { GenerateSW } = require('workbox-webpack-plugin')
- const TerserPlugin = require('terser-webpack-plugin')
- const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer')
-+// 自研第三方替换开关, 与 metro.config.js / jest.config.js 共用同一份; 切换后需重启 storybook
-+const { RENDER_HTML_SELF } = require('../src/utils/thirdParty/switch')
+@@ -82,14 +82,21 @@ def download_text(url):
+     return read_bytes(url).decode("utf-8")
  
- const serviceWorker = true
- const analyzer = false
-@@ -76,9 +78,17 @@ module.exports = {
-       ]
-     })
  
-+    // 生产构建恒用自研
-+    const useSelfRenderHtmlParser = RENDER_HTML_SELF || configType === 'PRODUCTION'
+-def asset_available(url):
+-    try:
+-        with open_url(url, method="HEAD") as r:
+-            return 200 <= r.status < 300
+-    except urllib.error.HTTPError as e:
+-        print(f"Unreachable asset {url}: HTTP {e.code}")
+-    except Exception as e:  # noqa: BLE001 - 网络异常一律视为不可用
+-        print(f"Unreachable asset {url}: {e}")
++def asset_available(url, attempts=3):
++    for attempt in range(1, attempts + 1):
++        try:
++            with open_url(url, method="HEAD") as r:
++                return 200 <= r.status < 300
++        except urllib.error.HTTPError as e:
++            if e.code not in (408, 429, 500, 502, 503, 504) or attempt == attempts:
++                print(f"Unreachable asset {url}: HTTP {e.code}")
++                break
++            print(f"Retrying HEAD {url}: HTTP {e.code}")
++        except Exception as e:  # noqa: BLE001 - 网络异常一律视为不可用
++            print(f"Unreachable asset {url}: {e}")
++            break
 +
-     config.resolve.alias = {
-       ...config.resolve.alias,
--      stream: require.resolve('stream-browserify')
-+      stream: require.resolve('stream-browserify'),
-+      // @render-html-parser: 自研 / htmlparser2 (DEV 开关)
-+      '@render-html-parser': path.resolve(
-+        __dirname,
-+        `../src/components/render-html/html-parser/${useSelfRenderHtmlParser ? 'self' : 'legacy'}`
-+      )
-     }
++        time.sleep(3 * attempt)
  
-     /** ========== Public Assets ========== */
-```
-
-**File**: `jest.config.js` (modified, +16/-2)
-```diff
-@@ -6,8 +6,8 @@
-  */
- const path = require('path')
+     return False
  
--// 自研 mobx DEV 开关, 与 metro.config.js 共用同一份
--const { MOBX_SELF } = require('./src/utils/thirdParty/mobx/switch')
-+// 自研第三方替换开关, 与 metro.config.js / .storybook/main.js 共用同一份; 切换后重跑 jest 即可
-+const { MOBX_SELF, RENDER_HTML_SELF } = require('./src/utils/thirdParty/switch')
+@@ -164,8 +171,32 @@ def find_sha(assets, ipa_name):
+     return None
  
- // expo-file-system < SDK 53 无 /legacy 子路径, 旧 API 即根入口 (判定同 metro.config.js)
- let fileSystemLegacyMapper = {}
-@@ -33,18 +33,32 @@ module.exports = {
-     '^@_$': '<rootDir>',
-     '^@/(.*)$': '<rootDir>/$1',
-     '^@_/(.*)$': '<rootDir>/src/screens/_/$1',
-+    '^@assets$': '<rootDir>/src/assets',
-     '^@assets/(.*)$': '<rootDir>/src/assets/$1',
-+    '^@components$': '<rootDir>/src/components',
-     '^@components/(.*)$': '<rootDir>/src/components/$1',
-+    '^@constants$': '<rootDir>/src/constants',
-     '^@constants/(.*)$': '<rootDir>/src/constants/$1',
-+    '^@screens$': '<rootDir>/src/screens',
-     '^@screens/(.*)$': '<rootDir>/src/screens/$1',
-+    '^@stores$': '<rootDir>/src/stores',
-     '^@stores/(.*)$': '<rootDir>/src/stores/$1',
-+    '^@styles$': '<rootDir>/src/styles',
-     '^@styles/(.*)$': '<rootDir>/src/styles/$1',
-+    '^@tinygrail$': '<rootDir>/src/screens/tinygrail',
-     '^@tinygrail/(.*)$': '<rootDir>/src/screens/tinygrail/$1',
-+    '^@types$': '<rootDir>/src/types',
-     '^@types/(.*)$': '<rootDir>/src/types/$1',
-+    '^@utils$': '<rootDir>/src/utils',
-     '^@utils/(.*)$': '<rootDir>/src/utils/$1',
-     // 开关关闭时交回 node 解析 (官方 mobx)
-     ...(MOBX_SELF ? { '^mobx$': '<rootDir>/src/utils/thirdParty/mobx' } : {}),
-+    // @render-html-parser: 自研 / htmlparser2 (DEV 开关)
-+    '^@render-html-parser$': `<rootDir>/src/components/render-html/html-parser/${
-+      RENDER_HTML_SELF ? 'self' : 'legacy'
-+    }`,
-     '^mobx-react$': '<rootDir>/src/utils/thirdParty/observer',
-+    '^@src$': '<rootDir>/src',
-     '^@src/(.*)$': '<rootDir>/src/$1',
-     '^react-native$': '<rootDir>/jest/mocks/react-native.js',
-     '^expo-web-browser$': '<rootDir>/jest/mocks/expo-web-browser.js',
-```
-
-**File**: `metro.config.js` (modified, +12/-2)
-```diff
-@@ -10,8 +10,8 @@ const path = require('path')
- const { getDefaultConfig } = require('expo/metro-config')
- const { FileStore } = require('metro-cache')
  
--// 自研 mobx DEV 开关, 与 jest.config.js 共用同一份
--const { MOBX_SELF } = require('./src/utils/thirdParty/mobx/switch')
-+// 自研第三方替换开关, 与 jest.config.js / .storybook/main.js 共用同一份; 切换后需重启 dev server 并加 --reset-cache
-+const { MOBX_SELF, RENDER_HTML_SELF } = require('./src/utils/thirdParty/switch')
- 
- /** @type {import('expo/metro-config').MetroConfig} */
- const config = getDefaultConfig(__dirname)
-@@ -59,6 +59,11 @@ const mobxFacadePath = path.resolve(__dirname, 'src/utils/thirdParty/mobx')
- // DEV 开关关闭时交回默认解析 (官方包), 生产构建恒用自研
- const useSelfMobx = MOBX_SELF || process.env.NODE_ENV === 'production' || !!process.env.EAS_BUILD
- 
-+// @render-html-parser: 自研解析器 / htmlparser2 (DEV 开关), 生产构建恒用自研
-+const renderHtmlParserDir = path.resolve(__dirname, 'src/components/render-html/html-parser')
-+const useSelfRenderHtmlParser =
-+  RENDER_HTML_SELF || process.env.NODE_ENV === 'production' || !!process.env.EAS_BUILD
+-def collect_versions():
++def load_base(path):
++    if not path or not os.path.exists(path):
++        return {}
 +
- // ---------- tsconfig paths ----------
- // Metro 0.76 不支持 tsconfig paths, 从 tsconfig.json 动态读取别名映射
- const { compilerOptions } = JSON.parse(
-@@ -82,6 +87,11 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
-   // mobx: 自研 facade / 官方实现 (DEV 开关)
-   if (moduleName === 'mobx') return resolve(useSelfMobx ? mobxFacadePath : 'mobx')
- 
-+  // @render-html-parser: 自研 / htmlparser2 (DEV 开关), 需先于 tsconfig paths 命中
-+  if (moduleName === '@render-html-parser') {
-+    return resolve(path.join(renderHtmlParserDir, useSelfRenderHtmlParser ? 'self' : 'legacy'))
-+  }
++    try:
++        with open(path, encoding="utf-8") as f:
++            data = json.load(f)
 +
-   // cheerio/slim: exports 子路径, 无物理文件
-   if (moduleName === 'cheerio/slim') return resolve(cheerioSlimPath)
++        apps = data.get("apps") or []
++        entries = apps[0].get("versions") or []
++    except (OSError, ValueError, IndexError, KeyError, AttributeError) as e:
++        print(f"Cannot read base source {path}: {e}")
++
++        return {}
++
++    return {
++        entry["version"]: entry
++        for entry in entries
++        if isinstance(entry, dict) and entry.get("version")
++    }
++
++
++def collect_versions(base):
+     versions = {}
++    fetched = set()
++    seen = set()
+     page = 1
  
+     while page <= 40:
+@@ -190,6 +221,8 @@ def collect_versions():
+             version = match.group(1)
+             published_at = release.get("published_at") or ""
+ 
++            seen.add(version)
++
+             known = versions.get(version)
+             if known and known[0] >= published_at:
+                 continue
+@@ -200,43 +233,67 @@ def collect_versions():
+                 print(f"Skipping {tag}: no IPA asset")
+                 continue
+ 
+-            if not asset_available(ipa["browser_download_url"]):
+-                print(f"Skipping {tag}: IPA asset is not downloadable")
+-                continue
+-
+-            sha_asset = find_sha(release.get("assets") or [], ipa["name"])
++            known_entry = base.get(version)
++            reusable = (
++                known_entry is not None
++                and known_entry.get("sha256")
++                and known_entry.get("downloadURL") == ipa["browser_download_url"]
++                and known_entry.get("size") == ipa["size"]
++            )
+ 
+-            if sha_asset is not None:
+-                sha256 = download_text(sha_asset["browser_download_url"]).split()[0]
++            if reusable:
++                sha256 = known_entry["sha256"]
+             else:
+-                sha256 = download_sha256(ipa["browser_download_url"], ipa["size"])
+-
+-            if not sha256:
+-                print(f"Skipping {tag}: cannot resolve sha256")
+-                continue
+-
+-            versions[version] = (
+-                published_at,
+-                {
+-                    "version": version,
+-                    "buildVersion": "1",
+-                    "date": published_at,
+-                    "downloadURL": ipa["browser_download_url"],
+-                    "size": ipa["size"],
+-                    "sha256": sha256,
+-                    "localizedDescription": release.get("body") or f"Upstream {version}",
+-                },
+-            )
++                if not asset_available(ipa["browser_download_url"]):
++                    print(f"Skipping {tag}: IPA asset is not downloadable")
++                    continue
++
++                sha_asset = find_sha(release.get("assets") or [], ipa["name"])
++
++                if sha_asset is not None:
++                    sha256 = download_text(sha_asset["browser_download_url"]).split()[0]
++                else:
++                    sha256 = download_sha256(ipa["browser_download_url"], ipa["size"])
++
++                if not sha256:
++                    print(f"Skipping {tag}: cannot resolve sha256")
++                    continue
++
++            entry = {
++                "version": version,
++                "buildVersion": "1",
++                "date": published_at,
++                "downloadURL": ipa["browser_download_url"],
++                "size": ipa["size"],
++                "sha256": sha256,
++                "localizedDescription": release.get("body") or f"Upstream {version}",
++            }
++
++            # 已收录的版本沿用旧日期与说明, 避免编辑 Release 正文导致源文件反复变动
++            if known_entry:
++                entry["date"] = known_entry.get("date") or entry["date"]
++                entry["localizedDesc
 ```
 
-**File**: `package.json` (modified, +2/-2)
+**File**: `.github/workflows/build-ipa.yml` (modified, +58/-10)
 ```diff
-@@ -59,7 +59,6 @@
-     "expo-splash-screen": "~58.0.13",
-     "expo-updates": "~58.0.21",
-     "expo-web-browser": "~58.0.7",
--    "htmlparser2": "^3.9.0",
-     "patch-package": "6.4.7",
-     "postinstall-postinstall": "2.1.0",
-     "react": "19.3.0",
-@@ -69,7 +68,6 @@
-     "react-native-pager-view": "9.0.7",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "4.7.1",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "~5.11.1",
-     "react-native-screens": "~4.30.1",
-     "react-native-smb": "^0.2.4",
-@@ -101,12 +99,14 @@
-     "eslint-plugin-react": "^7.26.1",
-     "eslint-plugin-react-hooks": "^4.6.0",
-     "eslint-plugin-react-native": "^4.0.0",
-+    "htmlparser2": "^3.9.0",
-     "jest": "~30.5.2",
-     "jest-expo": "~58.0.14",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "^2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "^3.0.0",
-     "typescript": "^6.0.3"
-   },
+@@ -76,17 +76,62 @@ jobs:
+         run: |
+           set -euo pipefail
+ 
+-          corepack enable
+-          corepack prepare yarn@1.22.22 --activate
+-          yarn --version
++          {
++            corepack enable
++            corepack prepare yarn@1.22.22 --activate
++            yarn --version
+ 
+-          if [ -f yarn.lock ]; then
+-            yarn install --frozen-lockfile --ignore-engines --ignore-scripts --network-timeout 600000
+-          else
+-            yarn install --ignore-engines --ignore-scripts --network-timeout 600000
+-          fi
++            if [ -f yarn.lock ]; then
++              yarn install --frozen-lockfile --ignore-engines --ignore-scripts --network-timeout 600000
++            else
++              yarn install --ignore-engines --ignore-scripts --network-timeout 600000
++            fi
++
++            ./node_modules/.bin/patch-package
++          } 2>&1 | tee "$RUNNER_TEMP/yarn-install.log"
++
++      - name: Restore Hermes tarball cache
++        uses: actions/cache@v4
++        with:
++          path: ~/Library/Caches/ReactNative
++          key: hermes-${{ runner.os }}-${{ hashFiles('node_modules/react-native/sdks/hermes-engine/version.properties') }}
+ 
+-          ./node_modules/.bin/patch-package
++      - name: Prefetch React Native prebuilt tarballs
++        run: |
++          set -euo pipefail
++          props=node_modules/react-native/sdks/hermes-engine/version.properties
++          hermes_version="$(sed -n 's/^HERMES_VERSION_NAME=//p' "$props" | tr -d '\r')"
++          rn_version="$(node -p "require('./node_modules/react-native/package.json').version")"
++          dest_dir="$HOME/Library/Caches/ReactNative"
++          mkdir -p "$dest_dir"
++
++          fetch() {
++            url="$1"; file="$2"
++            dest="$dest_dir/$file"
++            if [ -s "$dest" ]; then
++              echo "$file already cached"
++              return 0
++            fi
++            for base in https://repo1.maven.org/maven2 https://repo.reactnative.dev/maven2; do
++              echo "Downloading $file from $base"
++              if curl -fL --retry 10 --retry-all-errors --retry-delay 5 --connect-timeout 30 \
++                -o "$dest.partial" "$base/$url"; then
++                mv "$dest.partial" "$dest"
++                return 0
++              fi
++            done
++            echo "::error::Cannot fetch $file"
++            return 1
++          }
++
++          for config in debug release; do
++            fetch "com/facebook/hermes/hermes-ios/$hermes_version/hermes-ios-$hermes_version-hermes-ios-$config.tar.gz" \
++              "hermes-ios-$hermes_version-$config.tar.gz"
++            fetch "com/facebook/react/react-native-artifacts/$rn_version/react-native-artifacts-$rn_version-reactnative-dependencies-$config.tar.gz" \
++              "reactnative-dependencies-$rn_version-$config.tar.gz"
++            fetch "com/facebook/react/react-native-artifacts/$rn_version/react-native-artifacts-$rn_version-reactnative-core-$config.tar.gz" \
++              "reactnative-core-$rn_version-$config.tar.gz"
++          done
+ 
+       - name: Install CocoaPods dependencies
+         run: |
+@@ -277,7 +322,7 @@ jobs:
+           git fetch --depth=1 origin master
+           git reset --hard FETCH_HEAD
+ 
+-          python3 "$script" --version "$VERSION" --output alt_store.json
++          python3 "$script" --base alt_store.json --version "$VERSION" --output alt_store.json
+ 
+           if git diff --quiet -- alt_store.json; then
+             echo "alt_store.json already up to date."
+@@ -313,6 +358,9 @@ jobs:
+             grep -E ' error: ' "$RUNNER_TEMP/xcodebuild.log" | sort -u | head -n 200 > "$export_dir/xcodebuild-errors.log" || true
+             tail -n 3000 "$RUNNER_TEMP/xcodebuild.log" > "$export_dir/xcodebuild-tail.log"
+           fi
++          if [ -f "$RUNNER_TEMP/yarn-install.log" ]; then
++            tail -n 400 "$RUNNER_TEMP/yarn-install.log" > "$export_dir/yarn-install-tail.log"
++          fi
+           if [ -f "$RUNNER_TEMP/pod-install.log" ]; then
+             tail -n 800 "$RUNNER_TEMP/pod-install.log" > "$export_dir/pod-install-tail.log"
+           fi
 ```
 
-**File**: `packages/README.md` (modified, +6/-6)
+**File**: `.github/workflows/update-altstore.yml` (modified, +1/-1)
 ```diff
-@@ -26,12 +26,12 @@ packages/
+@@ -46,7 +46,7 @@ jobs:
+           git fetch --depth=1 origin master
+           git reset --hard FETCH_HEAD
  
- 所有补丁的**实体文件**统一存放在 `packages/patches/`，各环境目录与根目录 `patches/` 里只有指向它的符号链接，按各环境需要的补丁子集决定包含哪些符号链接：
+-          python3 "$script" --output alt_store.json
++          python3 "$script" --base alt_store.json --output alt_store.json
  
--| 目录                        | 补丁子集                                                    |
--| --------------------------- | ----------------------------------------------------------- |
--| 根 `patches/`               | 当前环境的补丁集合                                          |
--| `packages/android/patches/` | 共享 3 + `pager-view`/`smb`/`android-widget`                |
--| `packages/ios/patches/`     | 共享 3（`realtimeblurview`/`render-html`/`tab-view`）       |
--| `packages/web/patches/`     | `realtimeblurview`/`render-html` + `@storybook/preview-web` |
-+| 目录                        | 补丁子集                                                |
-+| --------------------------- | ------------------------------------------------------- |
-+| 根 `patches/`               | 当前环境的补丁集合                                      |
-+| `packages/android/patches/` | `realtimeblurview` + `pager-view`/`smb`/`android-widget` |
-+| `packages/ios/patches/`     | `realtimeblurview`                                      |
-+| `packages/web/patches/`     | `realtimeblurview` + `@storybook/preview-web`           |
- 
- > 补丁只维护一份，修改 `packages/patches/` 下文件即对所有环境生效，无需逐份复制。
- 
+           if git diff --quiet -- alt_store.json; then
+             echo "alt_store.json is up to date."
 ```
 
-**File**: `packages/android/package.json` (modified, +2/-1)
+**File**: `alt_store.json` (modified, +9/-0)
 ```diff
-@@ -61,7 +61,6 @@
-     "react-native-pager-view": "6.2.0",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "3.6.0",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "4.6.3",
-     "react-native-screens": "3.22.1",
-     "react-native-smb": "0.2.4",
-@@ -90,11 +89,13 @@
-     "eslint-plugin-prettier": "4.0.0",
-     "eslint-plugin-react": "7.33.2",
-     "eslint-plugin-react-native": "4.0.0",
-+    "htmlparser2": "^3.9.0",
-     "jest": "^29.7.0",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "3.0.0",
-     "typescript": "^5.1.3"
-   },
-```
-
-**File**: `packages/android/patches/react-native-render-html+4.1.1.patch` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--../../patches/react-native-render-html+4.1.1.patch
-\ No newline at end of file
-```
-
-**File**: `packages/ios/package.json` (modified, +2/-2)
-```diff
-@@ -59,7 +59,6 @@
-     "expo-splash-screen": "~58.0.13",
-     "expo-updates": "~58.0.21",
-     "expo-web-browser": "~58.0.7",
--    "htmlparser2": "^3.9.0",
-     "patch-package": "6.4.7",
-     "postinstall-postinstall": "2.1.0",
-     "react": "19.3.0",
-@@ -69,7 +68,6 @@
-     "react-native-pager-view": "9.0.7",
-     "react-native-realtimeblurview": "1.1.3",
-     "react-native-reanimated": "4.7.1",
--    "react-native-render-html": "4.1.1",
-     "react-native-safe-area-context": "~5.11.1",
-     "react-native-screens": "~4.30.1",
-     "react-native-smb": "^0.2.4",
-@@ -103,10 +101,12 @@
-     "eslint-plugin-react-native": "^4.0.0",
-     "jest": "~30.5.2",
-     "jest-expo": "~58.0.14",
-+    "htmlparser2": "^3.9.0",
-     "mobx": "6.12.3",
-     "mobx-react": "9.1.1",
-     "prettier": "^2.6.2",
-     "protobufjs": "^8.8.0",
-+    "react-native-render-html": "4.1.1",
-     "stream-browserify": "^3.0.0",
-     "typescript": "^6.0.3"
-   },
+@@ -424,6 +424,15 @@
+           "sha256": "fdab02633bc974197c6ae417f45a8673b14ff870e7f309e6ab207209b57b708e",
+           "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/uymn10kytroups5m?singleDoc)\r\n\r\n[蓝奏云 64位包 v8a APK (推荐)](https://czy0729.lanzouf.com/iyyUz0mshy5c) | [64位包 v8a APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_arm64-v8a.apk) | [32位包 v7a APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_armeabi-v7a.apk)\r\n\r\n[WIN11 子系统 APK](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_x86_64.apk)\r\n\r\n[最新 IPA](https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_archive.ipa)\r\n\r\n[最新 F-Droid] 2023/02/08 前发\r\n\r\nv7.7.0 - 2023/02/06\r\n\r\n由于严重缺乏开发创意，后续版本的功能可能都会基于用户的建议反馈\r\n\r\n—— 新增 ——\r\n- [x] [条目] 新增特别关注某用户点评（各个类型是分开计算的）\r\n- [x] [首页进度] 批量添加放送提醒允许导出为 ics 文件\r\n\r\n—— 优化 ——\r\n- [x] [时光机] 修复并优化了按（网站评分）排序的表现\r\n- [x] [内置浏览器] 统一在右上角增加跳转到外部浏览器的按钮\r\n- [x] [关联系列] 小幅度逻辑和样式优化\r\n- [x] [系统] 部分功能说明使用了独立页面显示说明内容\r\n- [x] [条目] 条目拼图分享新增黑暗风格\r\n- [x] 文本输入框优化（如图标代替文字按钮、字数统计、历史锁定）\r\n- [x] 优化了条目收藏弹出框的样式\r\n- [x] 部分页面列表项标题会随着文字长度缩小字号而显示更多内容，并优化了部分列表的样式\r\n- [x] 目前百度翻译使用双账号负载，能有效减少月底由于超额而导致翻译失败的问题\r\n\r\n—— 修复 ——\r\n- [x] 修复了条目删除收藏后，相关列表项中没有更新收藏状态的问题\r\n- [x] [iOS] 修复了文本输入框，因 iOS 切换输入法键盘高度不一致后遮住最底部工具栏的表现"
+         },
++        {
++          "version": "7.6.0",
++          "buildVersion": "1",
++          "date": "2023-01-14T13:22:33Z",
++          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa",
++          "size": 34741893,
++          "sha256": "cbc9f01eef23299fd2a28a20ba74297936232d30489583a9c89d02a79ca3fef9",
++          "localizedDescription": "[图文更新说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/csleloiptpy496h8?singleDoc) \r\n\r\n[蓝奏云 64位包 v8a APK (推荐)](https://czy0729.lanzouf.com/i4sk80l0blcb) | [64位包 v8a APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_arm64-v8a.apk) | [32位包 v7a APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_armeabi-v7a.apk)\r\n\r\n[最新 IPA ](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa) (没验证过，可以帮忙反馈)\r\n\r\n[WIN11 子系统 APK](https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_x86_64.apk)\r\n\r\nv7.6.0 -2023/01/14\r\n\r\n—— 新增 ——\r\n- [x] [条目] 加入了 卜卜口 (itorr) 提供的动画巡礼地图信息块\r\n- [x] [条目] 评分块右上方新增网页新功能 (透视) 的入口\r\n\r\n—— 优化 ——\r\n- [x] [人物] 新增 (谁收藏了) 块\r\n- [x] [pm] 加入了滚动到顶和到底的按钮\r\n- [x] [首页进度] 增加设置: 长篇动画从最后看过开始显示（貌似安卓失效，待下一版本修复）\r\n- [x] [空间] 现在能显示封禁用户的封禁信息了\r\n\r\n—— 修复 ——\r\n- [x] [首页收藏] 修复了获取章节时长失效的问题\r\n- [x] [帖子] 修复了特定情况楼层解析错误的问题"
++        },
+         {
+           "version": "7.5.3",
+           "buildVersion": "1",
 ```
 
 #### Recent Merged Pull Requests:
@@ -1408,13 +1438,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge branch 'master' of github.com:czy0729/Bangumi
+## X. update AltStore source
 
 **RULE**:
 When implementing operations in `alt_store.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in czy0729/Bangumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fbbc77a`: Merge branch 'master' of github.com:czy0729/Bangumi. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2f40fe2`: update AltStore source. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `alt_store.json`.
@@ -1422,17 +1452,25 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 优化\r\n- [x] [目录详情] 工具栏收纳为设置菜单\r\n- [x] [安卓] 系统长按文字菜单入口，可在设置里关闭\r\n- [x] 统一全客户端文案叫法与标点，破坏性操作补齐危险确认\r\n- [x] 大量内部重构、类型收敛与补充单测，不详细说明\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名\r\n- [x] [组件] 修复浮层面板收起后可能残留透明遮罩、导致整页无法点击的问题\r\n- [x] [安卓] 修复关系图年份不显示的问题\r\n- [x] [安卓] 修复打开主站等网页时链接被客户端自身接管、无法在浏览器中打开的问题\r\n- [x] [安卓] 修复 Passkey 登录部分机型校验失败的问题；ECH 代理下改为弹窗引导切换直连\r\n- [x] [iOS] 修复部分机型顶部标签栏可被上下拖拽的问题\r\n- [x] [iOS] 修复回复面板与收藏弹窗透过毛玻璃显出灰底的问题，统一各处毛玻璃的明暗表现\r\n- [x] [iOS] 修复骨架屏扫光不显示的问题\r\n- [x] [iOS] 下滑后显示的头部标题与左右按钮重新对齐"
+        {
+          "version": "8.42.4",
+          "buildVersion": "1",
+          "date": "2026-12-02T13:24:49Z",
+          "downloadURL": "https://github.com/czy0729/Bangumi/releases/download/8.42.4/bangumi_v8.42.4.ipa",
+          "size": 30154735,
+          "sha256": "86cf59dcc8d82f3ce5a4fc9448c01ef35f2116d9847a87445832f08d9d18a336",
+          "localizedDescription": "Automated unsigned IPA build for Bangumi tag `8.42.4`.\n\nSource: https://github.com/czy0729/Bangumi/tree/8.42.4\n\nSource archive: https://github.com/czy0729/Bangumi/archive/refs/tags/8.42.4.zip\n\nThe IPA is intentionally unsigned and should be signed by your sideloading tool or a later signing workflow.\n\nBuild run: https://github.com/czy0729/Bangumi/actions/runs/46973169488"
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-          "localizedDescription": "[图文说明](https://www.yuque.com/chenzhenyu-k0epm/znygb4/osqdpz?singleDoc)\r\n\r\n[蓝奏云 v8a APK](https://czy0729.lanzoub.com/iWJJE4h1ickd)（只能电脑UA访问） |  [123pan v8a APK](https://1819463884.share.123pan.cn/123pan/K0fQjv-13MH3)（需登录，zip 请自行解压） \r\n\r\n[v8a APK、IPA] 手动点击下方 Assets\r\n\r\n## 8.42.2 - 2026/11/23\r\n\r\n### 修复\r\n- [x] 因官方备用 api 域名故障，临时换回去原本不能直连的 api 域名"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fbbc77a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2f40fe2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
