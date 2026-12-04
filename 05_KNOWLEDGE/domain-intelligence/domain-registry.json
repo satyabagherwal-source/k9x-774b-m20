@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T22:54:57.820Z",
+  "last_updated": "2026-12-04T23:04:51.255Z",
   "total_records": 3363,
   "domains": {
     "A": {
@@ -9259,8 +9259,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "0c1502608effa7b060c3fa7bf38d1434ae5ce15cb0af6474dfc005602c9b8c04",
-      "created_at": "2026-12-03T21:42:55.129Z"
+      "content_hash": "eecf2e7f4485a8d79a5b9c5a1c2a734851ea05070b9447ca02b43e69e7509dca",
+      "created_at": "2026-12-04T23:04:43.121Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -24831,8 +24831,8 @@
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "repository": "Folkbench/folkbench",
-      "content_hash": "30a61a33a3c1f5f79556eeeb833b5ccc2a2de36af64369e7e8706adc188dff21",
-      "created_at": "2026-12-02T12:10:52.549Z"
+      "content_hash": "1b59ebe3d32539c1274fe6c4228859ad6cf7f1616ec8984f94406ca0d37c98b9",
+      "created_at": "2026-12-04T23:04:29.520Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants",
@@ -24849,8 +24849,8 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-learnings-technical-construction-intelligence-folkbench-folk.md",
       "repository": "folkbench-folkbench-learnings",
-      "content_hash": "48dd2f7ba068e9715e20f45d155b4e9cd08f486e15f5cce091d58324f006a34f",
-      "created_at": "2026-12-02T12:11:01.684Z"
+      "content_hash": "e9619205a7bb193f3c30fe0c70c7168ce85dd89c3a6686c4e688f4b3bad3147e",
+      "created_at": "2026-12-04T23:04:49.077Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",
@@ -25621,8 +25621,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "f8720d3c368e1f7c9c78a25b9e38e97f3fcb6576a88b57afd5aa424ef138b038",
-      "created_at": "2026-12-04T16:57:41.412Z"
+      "content_hash": "acecb0240ece31b970b150cbb8492d0a01721021af2b7f6502a30b83dc28628f",
+      "created_at": "2026-12-04T23:04:39.779Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25639,8 +25639,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "c13da8f3d5f010aebad01ebc57182e8214eaae19ddd466c82d7631ecc1aa38f6",
-      "created_at": "2026-12-04T16:57:48.436Z"
+      "content_hash": "22683537f5818042f87c3c8e996c840d7eb675b5b91f0caf2c2c7e43d64c8650",
+      "created_at": "2026-12-04T23:04:51.255Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -41376,8 +41376,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B-Instruct-2507 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-research-knowledge-intelligence-qwen-qwen3-4b-ins.md",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "content_hash": "61d1caf4a190f23168be65a8cb5bf051c5ed0a6664786981ea101f3df37b2bce",
-      "created_at": "2026-11-26T22:02:06.089Z"
+      "content_hash": "9f4454df7150bc62afe32ff085f3abd8d14d5cc60ccafe3d32c6fab7d9658ac9",
+      "created_at": "2026-12-04T23:04:27.540Z"
     },
     "DOM-D-CBA8A85D": {
       "record_id": "DOM-D-CBA8A85D",
@@ -41427,8 +41427,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-instruct-2507-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-learnings-research-knowledge-intelligence-hf-qwen.md",
       "repository": "hf-qwen-qwen3-4b-instruct-2507-learnings",
-      "content_hash": "e1be3246f484fbf6d589b8aa6017fdf6df03161b026d7bbe7dc4582aff324b76",
-      "created_at": "2026-11-26T22:02:17.639Z"
+      "content_hash": "0a5af9f0aacd0d0c4968c50b96f31fa15071bb48c643c9dce1d741d1d48d141b",
+      "created_at": "2026-12-04T23:04:49.802Z"
     },
     "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants",

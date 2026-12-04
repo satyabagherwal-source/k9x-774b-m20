@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "110253bf",
+    "sourceVersion": "1a35084b",
     "license": "NOASSERTION",
-    "contentHash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
-    "lastHarvestedAt": "2026-12-04T16:57:40.897Z",
+    "contentHash": "a948a509794608b0f659c3225d445a51f263d98ba16221223ab960ee2e72dc84",
+    "lastHarvestedAt": "2026-12-04T23:04:39.267Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "f77eea91",
+    "sourceVersion": "68f07121",
     "license": "MIT",
-    "contentHash": "01cbe76b693d50f7a3d8879d7907680148426c4c5ea518ea60d4ac0479aec6ea",
-    "lastHarvestedAt": "2026-12-03T21:42:54.603Z",
+    "contentHash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
+    "lastHarvestedAt": "2026-12-04T23:04:42.610Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -12683,10 +12683,10 @@
     "repository": "Folkbench/folkbench",
     "platform": "github",
     "sourceUrl": "https://github.com/Folkbench/folkbench",
-    "sourceVersion": "9c959a13",
+    "sourceVersion": "9a3aed47",
     "license": "NOASSERTION",
-    "contentHash": "f688cac65638002f803052daa44fb2e2f1b504bb6b574c243cee1a0028097e98",
-    "lastHarvestedAt": "2026-12-02T12:10:51.881Z",
+    "contentHash": "0e349bae391920426380d6d5c5e92a3d794d150b791611f3b6a1b49cb73c114f",
+    "lastHarvestedAt": "2026-12-04T23:04:28.998Z",
     "learningId": "learn-github-folkbench-folkbench"
   },
   "hf-ifm-pan2": {
@@ -13225,8 +13225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
     "sourceVersion": "hf-qwen-qwen3-4b-instruct-2507",
     "license": "Open-Source",
-    "contentHash": "9b2fca95dd76708b8c1725cbf89b2820141ecfc6bb4b28387d83fdd65f7130bd",
-    "lastHarvestedAt": "2026-11-26T22:02:05.758Z",
+    "contentHash": "4511740c16226d6a93643dd2e64b5bdd19ca9f975f8c80834f142a941335a1f7",
+    "lastHarvestedAt": "2026-12-04T23:04:27.269Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507"
   },
   "el4cteo-fast-anything": {

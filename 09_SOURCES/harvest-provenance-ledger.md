@@ -16216,3 +16216,7 @@ Every entry in this ledger must capture:
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `fc56fd29` | Multi-dimensional audit evidence | 2026-12-04T22:54:40.862Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `e3ade0ac` | Multi-dimensional audit evidence | 2026-12-04T22:54:46.280Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `8f07d06f` | Multi-dimensional audit evidence | 2026-12-04T22:54:51.319Z |
+| `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T23:04:27.269Z |
+| `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `9a3aed47` | Multi-dimensional audit evidence | 2026-12-04T23:04:28.998Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `1a35084b` | Multi-dimensional audit evidence | 2026-12-04T23:04:39.267Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `68f07121` | Multi-dimensional audit evidence | 2026-12-04T23:04:42.610Z |

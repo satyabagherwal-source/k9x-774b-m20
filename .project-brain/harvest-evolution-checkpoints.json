@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T22:54:58.240Z",
+  "last_updated": "2026-12-04T23:04:51.671Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -163,7 +163,7 @@
       "staged_for_review": 1
     },
     "rustls-rustls-learnings.md": {
-      "processed_at": "2026-12-04T16:57:46.464Z",
+      "processed_at": "2026-12-04T23:04:50.068Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3153,7 +3153,7 @@
       "staged_for_review": 0
     },
     "folkbench-folkbench-learnings.md": {
-      "processed_at": "2026-12-02T12:11:00.138Z",
+      "processed_at": "2026-12-04T23:04:46.267Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3743,7 +3743,7 @@
       "staged_for_review": 1
     },
     "hf-qwen-qwen3-4b-instruct-2507-learnings.md": {
-      "processed_at": "2026-11-26T22:02:17.278Z",
+      "processed_at": "2026-12-04T23:04:49.515Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4408,7 +4408,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7764,
+  "total_dossiers_evaluated": 7767,
   "total_canonical_promoted": 732,
-  "total_staged_for_review": 5838
+  "total_staged_for_review": 5840
 }

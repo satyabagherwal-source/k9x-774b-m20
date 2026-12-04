@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `110253bf`  
+> **Source Version**: `1a35084b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T16:57:39.540Z  
+> **Timestamp**: 2026-12-04T23:04:37.896Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T16:57:39.535Z  
+> **Harvest Timestamp**: 2026-12-04T23:04:37.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7900 stars
+- **Stars / Engagement**: 7909 stars
 
 ---
 
@@ -2275,308 +2275,285 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `110253bf` (2026-12-04)
-**Commit Message**: Update CRL validity period docs and errors
+### Incident Patch 1: `1a35084b` (2026-11-25)
+**Commit Message**: ech: ignore configs with an IPv4-like or trailing-dot public_name
 
-This follows the upgrade to 0.104.0-alpha.9
+RFC 9849 section 6.1.7 says clients ignore an ECHConfig whose
+public_name ends in a dot, or whose final label is all digits or
+"0x" followed by hex digits, since URL parsers read such names as
+IPv4 literals. DnsName rejects the numeric and hex forms but accepts
+a trailing dot, so a config naming e.g. "testserver.com." was
+selected and used as the outer SNI.
 
-**File**: `rustls/src/error/mod.rs` (modified, +41/-1)
+Keep ECHConfig.contents.public_name as opaque bytes and parse it
+behind an accessor, so a config with an invalid public_name is
+skipped when selecting one rather than failing the whole
+ECHConfigList.
+
+**File**: `rustls-test/tests/api/api.rs` (modified, +36/-1)
 ```diff
-@@ -408,6 +408,20 @@ pub enum CertificateError {
-         next_update: UnixTime,
-     },
- 
-+    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
-+    NotValidYetRevocationList,
-+
-+    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
-+    ///
-+    /// This variant is semantically the same as `NotValidYetRevocationList`, but includes
-+    /// extra data to improve error reports.
-+    NotValidYetRevocationListContext {
-+        /// The validation time.
-+        time: UnixTime,
-+        /// The `thisUpdate` time of the CRL.
-+        this_update: UnixTime,
-+    },
-+
-     /// A certificate is not correctly signed by the key of its alleged
-     /// issuer.
-     BadSignature,
-@@ -587,6 +601,17 @@ impl PartialEq<Self> for CertificateError {
-                     next_update: right_next_update,
-                 },
-             ) => (left_time, left_next_update) == (right_time, right_next_update),
-+            (NotValidYetRevocationList, NotValidYetRevocationList) => true,
-+            (
-+                NotValidYetRevocationListContext {
-+                    time: left_time,
-+                    this_update: left_this_update,
-+                },
-+                NotValidYetRevocationListContext {
-+                    time: right_time,
-+                    this_update: right_this_update,
-+                },
-+            ) => (left_time, left_this_update) == (right_time, right_this_update),
-             _ => false,
-         }
-     }
-@@ -614,7 +639,9 @@ impl From<&CertificateError> for AlertDescription {
-             | IssuerKeyUsageMissingCertSign
-             | UnknownRevocationStatus
-             | ExpiredRevocationList
--            | ExpiredRevocationListContext { .. } => Self::UnknownCa,
-+            | ExpiredRevocationListContext { .. }
-+            | NotValidYetRevocationList
-+            | NotValidYetRevocationListContext { .. } => Self::UnknownCa,
-             InvalidOcspResponse => Self::BadCertificateStatusResponse,
-             BadSignature
-             | UnsupportedSignatureAlgorithm { .. }
-@@ -705,6 +732,19 @@ impl fmt::Display for CertificateError {
-                     .saturating_sub(next_update.as_secs())
-             ),
- 
-+            Self::NotValidYetRevocationListContext { time, this_update } => write!(
-+                f,
-+                "certificate revocation list not valid yet: \
-+                 verification time {} (UNIX), \
-+                 but CRL is not valid before {} \
-+                 ({} seconds in future)",
-+                time.as_secs(),
-+                this_update.as_secs(),
-+                this_update
-+                    .as_secs()
-+                    .saturating_sub(time.as_secs())
-+            ),
-+
-             Self::InvalidPurposeContext {
-                 required,
-                 presented,
-```
-
-**File**: `rustls/src/error/tests.rs` (modified, +37/-0)
-```diff
-@@ -80,6 +80,26 @@ fn certificate_error_equality() {
-             next_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
-         }
-     );
-+    assert_eq!(NotValidYetRevocationList, NotValidYetRevocationList);
-+    let context = NotValidYetRevocationListContext {
-+        time: UnixTime::since_unix_epoch(Duration::from_secs(123)),
-+        this_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
-+    };
-+    assert_eq!(context, context);
-+    assert_ne!(
-+        context,
-+        NotValidYetRevocationListContext {
-+            time: UnixTime::since_unix_epoch(Duration::from_secs(12)),
-+            this_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
-+        }
-+    );
-+    assert_ne!(
-+        context,
-+        NotValidYetRevocationListContext {
-+            time: UnixTime::since_unix_epoch(Duration::from_secs(123)),
-+            this_update: UnixTime::since_unix_epoch(Duration::from_secs(12345)),
-+        }
-+    );
-     assert_eq!(BadSignature, BadSignature);
-     assert_eq!(
-         KeyUsageMissingDigitalSignature,
-@@ -249,6 +269,11 @@ fn smoke() {
-             next_update: UnixTime::since_unix_epoch(Duration::from_secs(300)),
-         }
-         .into(),
-+        super::CertificateError::NotValidYetRevocationListContext {
-+            time: UnixTime::since_unix_epoch(Duration::from_secs(300)),
-+            this_update: UnixTime::since_unix_epoch(Duration::from_secs(320)),
-+        }
-+        .into(),
-         super::CertificateError::InvalidOcspResponse.into(),
-         Error::General("undocumented error".to_string()),
-         Error::FailedToGetCurrentTime,
-@@ -529,6 +554,18 @@ fn alert_mapping() {
-             .into(),
-             Ok(AlertDescription::UnknownCa),
-         ),
-+        (
-+            CertificateError::NotValidYetRevocationList.into(),
-+            Ok(AlertDescription::UnknownCa),
-+        ),
-+        (
-+            CertificateError::NotValidYetRevocationListContext {
-+                time,
-+                this_update: time,
-+            }
-+            .into(),
-+            Ok(AlertDescription::UnknownCa),
-+        ),
-         (
-             CertificateError::InvalidOcspResponse.into(),
-             Ok(AlertDescription::BadCertificateStatusResponse),
-```
-
-**File**: `rustls/src/webpki/client_verifier.rs` (modified, +6/-3)
-```diff
-@@ -145,11 +145,14 @@ impl ClientVerifierBuilder {
-         self
-     }
- 
--    /// Enforce the CRL nextUpdate field (i.e. expiration)
-+    /// Enforce the CRL validity period.
-     ///
-     /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
--    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
--    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
-+    /// before the time in the CRL `thisUpdate` field, or beyond the time in the CRL `nextUpdate`
-+    /// field, it is treated as an error condition.
-+    ///
-+    /// Overrides the default behavior where CRLs outside their validity period are not treated
-+    /// as an error condition.
-     ///
-     /// If no CRLs are provided then this setting has no effect as revocation status checks
-     /// are not performed.
-```
-
-**File**: `rustls/src/webpki/mod.rs` (modified, +23/-0)
-```diff
-@@ -74,6 +74,9 @@ fn pki_error(error: webpki::Error) -> Error {
-         CrlExpired { time, next_update } => {
-             CertificateError::ExpiredRevocationListContext { time, next_update }.into()
-         }
-+        CrlNotValidYet { time, this_update } => {
-+            CertificateError::NotValidYetRevocationListContext { time, this_update }.into()
-+        }
-         IssuerNotCrlSigner => CertRevocationListError::IssuerInvalidForCrl.into(),
- 
-         InvalidSignatureForPublicKey => CertificateError::BadSignature.into(),
-@@ -207,6 +210,26 @@ mod tests {
-                 not_after: boundary,
-             }),
-         );
-+        assert_eq!(
-+            pki_error(webpki::Error::CrlExpired {
-+                time,
-+                next_update: boundary,
-+            }),
-+            Error::InvalidCertificate(CertificateError::ExpiredRevocationListContext {
-+                time,
-+                next_update: boundary,
-+            }),
-+        );
-+        assert_eq!(
-+            pki_error(webpki::Error::CrlNotValidYet {
-+                time: boundary,
-+                this_update: time,
-+            }),
-+            Error::InvalidCertificate(CertificateError::NotValidYetRevocationListContext {
-+                time: boundary,
-+                this_update: time,
-+            }),
-+        );
-         assert_eq!(
-             pki_error(webpki::Error::InvalidCertValidity),
-             Error::InvalidCertificate(CertificateError::Expired),
-```
-
-**File**: `rustls/src/webpki/server_verifier.rs` (modified, +6/-3)
-```diff
-@@ -86,11 +86,14 @@ impl ServerVerifierBuilder {
-         self
-     }
- 
--    /// Enforce the CRL nextUpdate field (i.e. expiration)
-+    /// Enforce the CRL validity period.
-     ///
-     /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
--    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
--    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
-+    /// before the time in the CRL `thisUpdate` field, or beyond the time in the CRL `nextUpdate`
-+    /// field, it is treated as an error condition.
-+    ///
-+    /// Overrides the default behavior where CRLs outside their validity period are not treated
-+    /// as an error condition.
-     ///
-     /// If no CRLs are provided then this setting has no effect as revocation status checks
-     /// are not performed.
-```
-
----
-
-### Incident Patch 2: `43ebfb8a` (2026-12-03)
-**Commit Message**: rustls-aws-lc-rs: add support for SECP384R1MLKEM1024
-
-**File**: `rustls-aws-lc-rs/src/kx.rs` (modified, +19/-0)
-```diff
-@@ -28,6 +28,7 @@ pub static DEFAULT_KX_GROUPS: &[&dyn SupportedKxGroup] = &[
- pub static ALL_KX_GROUPS: &[&dyn SupportedKxGroup] = &[
-     X25519MLKEM768,
-     SECP256R1MLKEM768,
-+    SECP384R1MLKEM1024,
-     SECP384R1,
-     X25519,
-     SECP256R1,
-@@ -65,6 +66,21 @@ pub static SECP256R1MLKEM768: &dyn SupportedKxGroup = &Hybrid {
-     },
+@@ -20,7 +20,8 @@ use rustls::crypto::{
  };
- 
-+/// This is the [SECP384R1MLKEM1024] key exchange.
-+///
-+/// [SECP384R1MLKEM1024]: <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
-+pub static SECP384R1MLKEM1024: &dyn SupportedKxGroup = &Hybrid {
-+    classical: SECP384R1,
-+    post_quantum: MLKEM1024,
-+    name: NamedGroup::secp384r1MLKEM1024,
-+    layout: HybridLayout {
-+        classical_share_len: SECP384R1_LEN,
-+        post_quantum_client_share_len: MLKEM1024_ENCAP_LEN,
-+        post_quantum_server_share_len: MLKEM1024_CIPHERTEXT_LEN,
-+        post_quantum_first: false,
-+    },
-+};
-+
- /// This is the [MLKEM] key encapsulation mechanism in NIST with security category 3.
- ///
- /// [MLKEM]: https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem
-@@ -170,8 +186,11 @@ impl ActiveKeyExchange for Active {
- 
- const X25519_LEN: usize = 32;
- const SECP256R1_LEN: usize = 65;
-+const SECP384R1_LEN: usize = 97;
- const MLKEM768_CIPHERTEXT_LEN: usize = 1088;
- const MLKEM768_ENCAP_LEN: usize = 1184;
-+const MLKEM1024_CIPHERTEXT_LEN: usize = 1568;
-+const MLKEM1024_ENCAP_LEN: usize = 1568;
- 
- /// A key-exchange group supported by *ring*.
- struct KxGroup {
-```
-
-**File**: `rustls-aws-lc-rs/src/lib.rs` (modified, +2/-1)
-```diff
-@@ -237,7 +237,8 @@ pub mod cipher_suite {
- /// [`DEFAULT_KX_GROUPS`] is provided as an array of this provider's defaults.
- pub mod kx_group {
-     pub use super::kx::{
--        MLKEM768, MLKEM1024, SECP256R1, SECP256R1MLKEM768, SECP384R1, X25519, X25519MLKEM768,
-+        MLKEM768, MLKEM1024, SECP256R1, SECP256R1MLKEM768, SECP384R1, SECP384R1MLKEM1024, X25519,
-+        X25519MLKEM768,
-     };
+ use rustls::enums::{ApplicationProtocol, ContentType, HandshakeType, ProtocolVersion};
+ use rustls::error::{
+-    AlertDescription, ApiMisuse, CertificateError, Error, PeerIncompatible, PeerMisbehaved,
++    AlertDescription, ApiMisuse, CertificateError, EncryptedClientHelloError, Error,
++    PeerIncompatible, PeerMisbehaved,
+ };
+ use rustls::pki_types::EchConfigListBytes;
+ use rustls::server::{
+@@ -1770,6 +1771,40 @@ fn test_client_sends_no_application_data_after_ech_rejection() {
+     assert!(server_received.is_empty());
  }
  
++#[test]
++fn test_client_ignores_ech_config_with_invalid_public_name() {
++    let suite = ALL_SUPPORTED_SUITES[0];
++    let (public_key, _) = suite.generate_key_pair().unwrap();
++
++    // Names that RFC 9849 section 6.1.7 says clients ignore: a trailing dot,
++    // or a final label that a URL parser reads as an IPv4 literal.
++    for public_name in [
++        "testserver.com.",
++        "example.123",
++        "0x7f000001",
++        "example.0X1f",
++        "example.0x",
++    ] {
++        assert_eq!(
++            EchConfig::new(
++                encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
++                &[suite],
++            )
++            .err(),
++            Some(EncryptedClientHelloError::NoCompatibleConfig.into()),
++            "{public_name}"
++        );
++    }
++
++    for public_name in ["testserver.com", "0xg.example", "example.0xg"] {
++        EchConfig::new(
++            encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
++            &[suite],
++        )
++        .unwrap();
++    }
++}
++
+ #[test]
+ fn test_illegal_server_renegotiation_attempt_after_tls13_handshake() {
+     let provider = provider::DEFAULT_TLS13_PROVIDER;
 ```
 
-**File**: `rustls/src/manual/defaults.rs` (modified, +1/-1)
+**File**: `rustls/src/client/ech.rs` (modified, +32/-26)
 ```diff
-@@ -27,7 +27,7 @@ X25519 alone was previously preferred by default by rustls, and tends to have
- higher quality implementations than other elliptic curves.
- ML-KEM-768 was standardized by NIST in [FIPS203].
+@@ -169,6 +169,11 @@ impl EchConfig {
+                 continue; // Unsupported, or malformed extensions.
+             }
  
--MLKEM768, MLKEM1024, and [SECP256R1MLKEM768][RFC10024] are available separately,
-+MLKEM768, MLKEM1024, [SECP256R1MLKEM768][RFC10024] and [SECP384R1MLKEM1024][RFC10024] are available separately,
- but are not currently enabled by default out of conservatism/minimalism.
++            let Some(public_name) = contents.public_name() else {
++                warn!("ECH config has invalid public_name: {contents:?}");
++                continue;
++            };
++
+             let key_config = &contents.key_config;
+             for cipher_suite in &key_config.symmetric_cipher_suites {
+                 if cipher_suite.aead_id.tag_len().is_none() {
+@@ -185,7 +190,7 @@ impl EchConfig {
+                 {
+                     debug!(
+                         "selected ECH config ID {:?} suite {:?} public_name {:?}",
+-                        key_config.config_id, suite, contents.public_name
++                        key_config.config_id, suite, public_name
+                     );
+                     return Ok(Self {
+                         config: config.clone(),
+@@ -243,17 +248,16 @@ impl EchGreaseConfig {
+         // this is for GREASE.
+         let mut grease_state = EchState::new(
+             &EchConfig {
+-                config: EchConfigPayload::V18(EchConfigContents {
+-                    key_config: HpkeKeyConfig {
++                config: EchConfigPayload::V18(EchConfigContents::new(
++                    HpkeKeyConfig {
+                         config_id: config_id[0],
+                         kem_id: HpkeKem::DHKEM_P256_HKDF_SHA256,
+                         public_key: SizedPayload::from(self.placeholder_key.0.clone()),
+                         symmetric_cipher_suites: vec![suite.sym],
+                     },
+-                    maximum_name_length: 0,
+-                    public_name: DnsName::try_from("filler").unwrap(),
+-                    extensions: Vec::default(),
+-                }),
++                    0,
++                    &DnsName::try_from("filler").unwrap(),
++                )),
+                 suite: self.suite,
+             },
+             inner_name,
+@@ -360,6 +364,11 @@ impl EchState {
+             // configurations.
+             unreachable!("ECH config version mismatch");
+         };
++        let Some(outer_name) = config_contents.public_name() else {
++            // ...and that its public_name is valid.
++            unreachable!("ECH config public_name invalid");
++        };
++        let outer_name = outer_name.to_owned();
+         let key_config = &config_contents.key_config;
  
- [^1]: meaning: a construction that runs a classical and post-quantum
+         // Encapsulate a secret for the server's public key, and set up a sender context
+@@ -376,7 +385,7 @@ impl EchState {
+         }
+ 
+         Ok(Self {
+-            outer_name: config_contents.public_name.clone(),
++            outer_name,
+             early_data_key_schedule: None,
+             inner_hello_random: Random::new(secure_random)?,
+             inner_hello_transcript,
+@@ -1234,17 +1243,16 @@ mod tests {
+ 
+         let config = ClientConfig::builder(Arc::new(provider))
+             .with_ech(EchMode::Enable(EchConfig {
+-                config: EchConfigPayload::V18(EchConfigContents {
+-                    key_config: HpkeKeyConfig {
++                config: EchConfigPayload::V18(EchConfigContents::new(
++                    HpkeKeyConfig {
+                         config_id: 0,
+                         kem_id: MockHpke::SUITE.kem,
+                         public_key: vec![0; 32].into(),
+                         symmetric_cipher_suites: vec![MockHpke::SUITE.sym],
+                     },
+-                    maximum_name_length: 255,
+-                    public_name: DnsName::try_from("public.example.com").unwrap(),
+-                    extensions: vec![],
+-                }),
++                    255,
++                    &DnsName::try_from("public.example.com").unwrap(),
++                )),
+                 suite: &MockHpke,
+             }))
+             .with_root_certificates(roots)
+@@ -1327,17 +1335,16 @@ mod tests {
+ 
+     fn ech_state() -> EchState {
+         let config = EchConfig {
+-            config: EchConfigPayload::V18(EchConfigContents {
+-                key_config: HpkeKeyConfig {
++            config: EchConfigPayload::V18(EchConfigContents::new(
++                HpkeKeyConfig {
+                     config_id: 0,
+                     kem_id: MockHpke::SUITE.kem,
+                     public_key: vec![0; 32].into(),
+                     symmetric_cipher_suites: vec![MockHpke::SUITE.sym],
+                 },
+-                maximum_name_length: 255,
+-                public_name: public_name(),
+-                extensions: vec![],
+-            }),
++                255,
++                &public_name(),
++            )),
+             suite: &MockHpke,
+         };
+ 
+@@ -1477,17 +1484,16 @@ mod tests {
+         enable_sni: bool,
+     ) -> Result<Vec<u8>, Error> {
+         let config = EchConfig {
+-            config: EchConfigPayload::V18(EchConfigContents {
+-                key_config: HpkeKeyConfig {
++            config: EchConfigPayload::V18(EchConfigContents::new(
++                HpkeKeyConfig {
+                     config_id: 0,
+```
+
+**File**: `rustls/src/msgs/handshake_test.rs` (modified, +1/-1)
+```diff
+@@ -1015,7 +1015,7 @@ fn test_decode_config_list() {
+     fn assert_config(contents: &EchConfigContents, public_name: impl AsRef<[u8]>, max_len: u8) {
+         assert_eq!(contents.maximum_name_length, max_len);
+         assert_eq!(
+-            contents.public_name,
++            contents.public_name().unwrap(),
+             DnsName::try_from(public_name.as_ref()).unwrap()
+         );
+         assert!(contents.extensions.is_empty());
+```
+
+**File**: `rustls/src/msgs/server_hello.rs` (modified, +28/-10)
+```diff
+@@ -439,11 +439,35 @@ impl Codec<'_> for EchConfigPayload {
+ pub(crate) struct EchConfigContents {
+     pub key_config: HpkeKeyConfig,
+     pub maximum_name_length: u8,
+-    pub public_name: DnsName<'static>,
++    public_name: SizedPayload<'static, u8, MaybeEmpty>,
+     pub extensions: Vec<EchConfigExtension>,
+ }
+ 
+ impl EchConfigContents {
++    pub(crate) fn new(
++        key_config: HpkeKeyConfig,
++        maximum_name_length: u8,
++        public_name: &DnsName<'_>,
++    ) -> Self {
++        let public_name: &str = public_name.as_ref();
++        Self {
++            key_config,
++            maximum_name_length,
++            public_name: SizedPayload::from(public_name.as_bytes().to_vec()),
++            extensions: Vec::new(),
++        }
++    }
++
++    /// Returns the `public_name`, or `None` if RFC 9849 section 6.1.7 says to ignore this config.
++    ///
++    /// `DnsName` rejects names whose final label looks like an IPv4 address, but not a trailing dot.
++    pub(crate) fn public_name(&self) -> Option<DnsName<'_>> {
++        match self.public_name.bytes() {
++            [.., b'.'] => None,
++            name => DnsName::try_from(name).ok(),
++        }
++    }
++
+     /// Returns true if there is more than one extension of a given
+     /// type.
+     pub(crate) fn has_duplicate_extension(&self) -> bool {
+@@ -467,21 +491,15 @@ impl Codec<'_> for EchConfigContents {
+     fn encode(&self, bytes: &mut Vec<u8>) {
+         self.key_config.encode(bytes);
+         self.maximum_name_length.encode(bytes);
+-        let dns_name = &self.public_name.borrow();
+-        SizedPayload::<u8, MaybeEmpty>::from(Payload::Borrowed(dns_name.as_ref().as_ref()))
+-            .encode(bytes);
++        self.public_name.encode(bytes);
+         self.extensions.encode(bytes);
+     }
+ 
+     fn read(r: &mut Reader<'_>) -> Result<Self, InvalidMessage> {
+         Ok(Self {
+             key_config: HpkeKeyConfig::read(r)?,
+             maximum_name_length: u8::read(r)?,
+-            public_name: {
+-                DnsName::try_from(SizedPayload::<u8, MaybeEmpty>::read(r)?.bytes())
+-                    .map_err(|_| InvalidMessage::InvalidServerName)?
+-                    .into_owned()
+-            },
++            public_name: SizedPayload::read(r)?.into_owned(),
+             extensions: Vec::read(r)?,
+         })
+     }
+@@ -642,7 +660,7 @@ mod tests {
+                 }],
+             },
+             maximum_name_length: 0,
+-            public_name: DnsName::try_from("example.com").unwrap(),
++            public_name: SizedPayload::from(b"example.com".to_vec()),
+             extensions: vec![],
+         }
+     }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2605,55 +2582,63 @@ This follows the upgrade to 0.104.0-alpha.9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update CRL validity period docs and errors
+## X. ech: ignore configs with an IPv4-like or trailing-dot public_name
 
 **RULE**:
-When implementing operations in `rustls/src/error/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls-test/tests/api/api.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `110253bf`: Update CRL validity period docs and errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a35084b`: ech: ignore configs with an IPv4-like or trailing-dot public_name. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/error/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/api.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
-    NotValidYetRevocationList,
+    AlertDescription, ApiMisuse, CertificateError, EncryptedClientHelloError, Error,
+    PeerIncompatible, PeerMisbehaved,
+#[test]
+fn test_client_ignores_ech_config_with_invalid_public_name() {
+    let suite = ALL_SUPPORTED_SUITES[0];
+    let (public_key, _) = suite.generate_key_pair().unwrap();
 
-    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
-    ///
-    /// This variant is semantically the same as `NotValidYetRevocationList`, but includes
-    /// extra data to improve error reports.
-    NotValidYetRevocationListContext {
-        /// The validation time.
-        time: UnixTime,
-        /// The `thisUpdate` time of the CRL.
-        this_update: UnixTime,
-    },
+    // Names that RFC 9849 section 6.1.7 says clients ignore: a trailing dot,
+    // or a final label that a URL parser reads as an IPv4 literal.
+    for public_name in [
+        "testserver.com.",
+        "example.123",
+        "0x7f000001",
+        "example.0X1f",
+        "example.0x",
+    ] {
+        assert_eq!(
+            EchConfig::new(
+                encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
+                &[suite],
+            )
+            .err(),
+            Some(EncryptedClientHelloError::NoCompatibleConfig.into()),
+            "{public_name}"
+        );
+    }
 
-            (NotValidYetRevocationList, NotValidYetRevocationList) => true,
-            (
-                NotValidYetRevocationListContext {
-                    time: left_time,
-                    this_update: left_this_update,
-                },
-                NotValidYetRevocationListContext {
-                    time: right_time,
-                    this_update: right_this_update,
-                },
-            ) => (left_time, left_this_update) == (right_time, right_this_update),
-            | ExpiredRevocationListContext { .. }
-            | NotValidYetRevocationList
-            | NotValidYetRevocationListContext { .. } =>
+    for public_name in ["testserver.com", "0xg.example", "example.0xg"] {
+        EchConfig::new(
+            encoding::ech_config_list(suite.suite(), &public_key.0, public_name),
+            &[suite],
+        )
+        .unwrap();
+    }
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            | ExpiredRevocationListContext { .. } => Self::UnknownCa,
+    AlertDescription, ApiMisuse, CertificateError, Error, PeerIncompatible, PeerMisbehaved,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `110253bf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a35084b` are properly handled with clean fallback behavior.

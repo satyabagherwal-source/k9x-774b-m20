@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T22:54:51.328Z",
+  "last_updated": "2026-12-04T23:04:42.619Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
-      "verified_at": "2026-12-04T16:57:40.906Z",
+      "content_hash": "a948a509794608b0f659c3225d445a51f263d98ba16221223ab960ee2e72dc84",
+      "verified_at": "2026-12-04T23:04:39.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T16:57:40.906Z"
+      "last_updated": "2026-12-04T23:04:39.275Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "01cbe76b693d50f7a3d8879d7907680148426c4c5ea518ea60d4ac0479aec6ea",
-      "verified_at": "2026-12-03T21:42:54.611Z",
+      "content_hash": "eba01274b9262e93b18064780e4de45feed7bb2ac1217b67fcd227eae1cbcb4d",
+      "verified_at": "2026-12-04T23:04:42.618Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T21:42:54.611Z"
+      "last_updated": "2026-12-04T23:04:42.618Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -19116,14 +19116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-folkbench-folkbench",
-      "content_hash": "f688cac65638002f803052daa44fb2e2f1b504bb6b574c243cee1a0028097e98",
-      "verified_at": "2026-12-02T12:10:51.891Z",
+      "content_hash": "0e349bae391920426380d6d5c5e92a3d794d150b791611f3b6a1b49cb73c114f",
+      "verified_at": "2026-12-04T23:04:29.007Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T12:10:51.891Z"
+      "last_updated": "2026-12-04T23:04:29.007Z"
     },
     "IFM/PAN2": {
       "repository": "IFM/PAN2",
@@ -19956,14 +19956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "9b2fca95dd76708b8c1725cbf89b2820141ecfc6bb4b28387d83fdd65f7130bd",
-      "verified_at": "2026-11-26T22:02:05.777Z",
+      "content_hash": "4511740c16226d6a93643dd2e64b5bdd19ca9f975f8c80834f142a941335a1f7",
+      "verified_at": "2026-12-04T23:04:27.278Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:02:05.777Z"
+      "last_updated": "2026-12-04T23:04:27.278Z"
     },
     "EL4CTEO/fast-anything": {
       "repository": "EL4CTEO/fast-anything",

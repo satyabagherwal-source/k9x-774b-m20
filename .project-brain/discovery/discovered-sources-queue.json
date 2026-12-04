@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T22:54:55.191Z",
+  "updated_at": "2026-12-04T23:04:50.689Z",
   "stats": {
-    "total_discovered": 14322,
-    "approved_pending_harvest": 13611,
+    "total_discovered": 14335,
+    "approved_pending_harvest": 13624,
     "harvested_count": 0,
     "rejected_count": 711,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13610,
+      "COMMUNITY_AND_EXPERT": 13622,
       "OFFICIAL_DOCUMENTATION": 412,
-      "STANDARDS_AND_SPECIFICATIONS": 183,
+      "STANDARDS_AND_SPECIFICATIONS": 184,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 93,
       "LEGAL_AND_REGULATORY": 3,
@@ -310137,6 +310137,292 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
         "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-CD75B27B4496": {
+      "id": "SRC-CD75B27B4496",
+      "url": "https://folkbench.com)ai/",
+      "title": "https://folkbench.com)ai/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:46.390Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-E24DE3D1FD66": {
+      "id": "SRC-E24DE3D1FD66",
+      "url": "https://folkbench.com/services/fantasy",
+      "title": "https://folkbench.com/services/fantasy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.112Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-5DCDB5CE1E10": {
+      "id": "SRC-5DCDB5CE1E10",
+      "url": "https://folkbench.com/services/sidrune-ai",
+      "title": "https://folkbench.com/services/sidrune-ai",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.307Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-E9D954D826CB": {
+      "id": "SRC-E9D954D826CB",
+      "url": "https://folkbench.xn--com,,-1n3hy7wc5a123hbad53iu1aea7187bxjffwmxv5csd4a6dc1zpr25e5of/",
+      "title": "https://folkbench.xn--com,,-1n3hy7wc5a123hbad53iu1aea7187bxjffwmxv5csd4a6dc1zpr25e5of/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-DDB9F9ED76DD": {
+      "id": "SRC-DDB9F9ED76DD",
+      "url": "https://ru.folkbench.com/%E3%80%82%E5%BE%BD%E7%AB%A0%E3%80%81%E5%8A%9F%E8%83%BD%E5%85%A5%E5%8F%A3%E3%80%81%E6%AF%8F%E6%97%A5%E5%BF%AB%E7%85%A7%E5%92%8C%E5%85%B6%E4%BD%99%E7%AB%99%E5%86%85%E9%93%BE%E6%8E%A5%E7%9A%84",
+      "title": "https://ru.folkbench.com/%E3%80%82%E5%BE%BD%E7%AB%A0%E3%80%81%E5%8A%9F%E8%83%BD%E5%85%A5%E5%8F%A3%E3%80%81%E6%AF%8F%E6%97%A5%E5%BF%AB%E7%85%A7%E5%92%8C%E5%85%B6%E4%BD%99%E7%AB%99%E5%86%85%E9%93%BE%E6%8E%A5%E7%9A%84",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.569Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-9EA1C102B527": {
+      "id": "SRC-9EA1C102B527",
+      "url": "https://folkbench.xn--com,-yn6f05i/",
+      "title": "https://folkbench.xn--com,-yn6f05i/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.671Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-215800ACD39B": {
+      "id": "SRC-215800ACD39B",
+      "url": "https://folkbench.com/vendor/login",
+      "title": "https://folkbench.com/vendor/login",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-2E3A8B60C463": {
+      "id": "SRC-2E3A8B60C463",
+      "url": "https://folkbench.com/en/rankings?amp%3Butm_campaign=readme_en",
+      "title": "https://folkbench.com/en/rankings?amp%3Butm_campaign=readme_en",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:47.935Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-C7DBE8930DE0": {
+      "id": "SRC-C7DBE8930DE0",
+      "url": "https://folkbench.com/es/rankings?amp%3Butm_campaign=readme_es",
+      "title": "https://folkbench.com/es/rankings?amp%3Butm_campaign=readme_es",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:48.079Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-E7B6F336F137": {
+      "id": "SRC-E7B6F336F137",
+      "url": "https://folkbench.com/ja/rankings?amp%3Butm_campaign=readme_ja",
+      "title": "https://folkbench.com/ja/rankings?amp%3Butm_campaign=readme_ja",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:48.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-E45E83F6B0EC": {
+      "id": "SRC-E45E83F6B0EC",
+      "url": "https://folkbench.com/rankings?amp%3Butm_medium=readme&amp%3Butm_campaign=main-repo&amp%3Butm_content=entry-rankings-4",
+      "title": "https://folkbench.com/rankings?amp%3Butm_medium=readme&amp%3Butm_campaign=main-repo&amp%3Butm_content=entry-rankings-4",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:48.356Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-DAE87B181807": {
+      "id": "SRC-DAE87B181807",
+      "url": "https://folkbench.com/services/fantasy?utm_mediu=",
+      "title": "https://folkbench.com/services/fantasy?utm_mediu=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:48.532Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
+        "fileName": "folkbench-folkbench-learnings.md"
+      }
+    },
+    "SRC-03A215CF5E36": {
+      "id": "SRC-03A215CF5E36",
+      "url": "https://www.rfc-editor.org/rfc/rfc9849",
+      "title": "IETF RFC 9849",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T23:04:50.689Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
       }
     }
   }
