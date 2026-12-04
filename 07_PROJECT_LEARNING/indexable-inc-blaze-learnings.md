@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `15664af6`  
+> **Source Version**: `67998a57`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T15:46:47.373Z  
+> **Timestamp**: 2026-12-04T23:54:53.410Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:46:47.366Z  
+> **Harvest Timestamp**: 2026-12-04T23:54:53.403Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3106 stars
+- **Stars / Engagement**: 3133 stars
 
 ---
 
@@ -537,7 +537,7 @@ type LaidVec<A> = Vec<Laid<A>, A>;
 type PieceVec<A> = Vec<(u64, Vec<u8>), A>;
 type ReusedVec<A> = Vec<(u64, ContentId), A>;
 type EntryVec<'a, A> = Vec<Entry, &'a A>;
-type SegDoneVec<A> = Vec<(Segment, FileName), A>;
+type SegDoneVec<A> = Vec<ReadySegment, A>;
 type RootEditVec<A> = Vec<RootEdit, A>;
 use blaze_hash::{BuildKeyHasher, Map, MapOpts, hash_map::Entry as HashEntry};
 use blaze_ids::{ContentId, crc32c};
@@ -684,7 +684,7 @@ pub const TOUCH_NS: u64 = DAY_NS;
 const DAY_NS: u64 = 24 * 60 * 60 * 1_000_000_000;
 
 /// Default maximum byte budget for a developer's global store (12 GiB).
-pub const DEFAULT_M
+pub const DEFAULT_MAX_STOR
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core/probe.rs`
@@ -917,7 +917,7 @@ impl<A: Allocator + Clone> Plain<A> {
 //!   `SharedTyping` + `reader_persisting`, `BZIR01` fast path, `BLZLIR02` side-car capture,
 //!   deferred `Maker::verify`, worker-side BLAKE3 hashing, `ActiveWorkerSlots`, and warm-epoch
 //!   panic isolation (Rule 20).
-//! - [`run_tier_up_worker_loop`]: persistent per-epoch Tier-1 SOTA worker reusing one `Frame` +
+//! - [`run_tier_up_worker_loop`]: persistent per-epoch Tier-1 opt worker reusing one `Frame` +
 //!   `NamesRecords` + `Maker` across all `LowerAndOptimize` jobs within an epoch (fixing the
 //!   58× per-job `Maker` rebuild bug), with lazy initialization so `FromCachedLir`-only runs
 //!   allocate zero front-end state.
@@ -929,7 +929,7 @@ impl<A: Allocator + Clone> Plain<A> {
 use core::alloc::Allocator;
 use core::cell::Cell;
 use core::fmt::{self, Write as _};
-use core::sync::atomic::{AtomicU64, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use core::time::Duration;
 
 use blaze_code::record::Symbol as CodeSymbol;
@@ -978,7 +978,7 @@ use super::permit::PoolGrant;
 use super::procs::{PROCS_WAIT, PoolClock, ProcsSide, WorkerProcsClient, WorkerProcsRelay};
 use super::unified::{
     BlzlirBodyCache, DepBodyIrPool, DepBodyIrRecord, MAX_DEP_BZIR_ATTEMPTED, UnifiedMakeOutcome,
-    UnifiedScratch, capture_built_lir_in, compile_blzlir_to_sota_with_cache_in,
+    UnifiedScratch, capture_built_lir_in, compile_blzlir_to_opt_with_cache_in,
     maybe_encode_dep_body_ir, reset_and_trim_scratch, try_make_unified,
 };
 
@@ -994,11 +994,11 @@ const SUITE_FRAME_HARD_RESET_AT: usize = 3 << 30;
 /// Warm bytes kept across multi-suite worker frame resets (16 MiB).
 const SUITE_FRAME_KEEP: usize = 16 << 20;
 
-/// Virtual reservation for a Tier-1 worker's resettable per-function LIR/SOTA scratch frame.
-/// Untouched virtual pages cost zero RSS; 2 GiB matches `build/lto.rs::EXPORT_LTO_WORKER_FRAME`
+/// Virtual reservation for a Tier-1 worker's resettable per-function LIR/opt scratch frame.
+/// Untouched virtual pages cost zero RSS; 8 GiB matches `build/lto.rs::EXPORT_LTO_WORKER_FRAME`
 /// so large functions never exhaust bump space, while committed pages above `SCRATCH_TRIM_ABOVE`
 /// are trimmed back to `SCRATCH_TRIM_KEEP` after each function.
-const TIER1_LIR_SCRATCH_RESERVE: usize = 2 << 30;
+const TIER1_LIR_SCRATCH_RESERVE: usize = 8 << 30;
 
 // ---------------------------------------------------------------------------
 // THE ONE `Maker::of_start` site in `blaze-cli` (sealed via `PoolGrant`)
@@ -1006,7 +1006,7 @@ const TIER1_LIR_SCRATCH_RESERVE: usize = 2 << 30;
 
 /// THE ONE canonical [`Maker`] constructor in `blaze-cli`, gated by [`PoolGrant`].
 ///
-/// Every worker pool (walk, Tier-0 JIT, Tier-1 SOTA, multi-suite test/bins, native self-compile)
+/// Every worker pool (walk, Tier-0 JIT, Tier-1 opt, multi-suite test/bins, native self-compile)
 /// and every coordinator [`SerialMaker`] flows through this single site.
 #[expect(
     clippy::too_many_arguments,
@@ -1169,7 +1169,7 @@ where
         grant: &G,
         tabled: ItemKey,
         name: &[u8],
-        declared: Option<&mut DeclaredLis
+        declared: Option<&mut Dec
 ```
 
 ### Core Architecture Module: `crates/blaze-cli/src/engine_answer.rs`
@@ -2127,1347 +2127,1316 @@ pub(crate) enum Decision {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2d6503ab` (2026-12-03)
-**Commit Message**: Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, const-check, Docker/touch, root cleanup, bstd::actors, slice frames, high-perf lints, lock-free rt/proc-macro & sharded locks (#2983)
+### Incident Patch 1: `8e1779db` (2026-12-04)
+**Commit Message**: fix(blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin (#3051)
 
-* manifest,unit-graph: parse -Z bindeps with narrow refusal (#601) and profile opt-level/overrides (#635)
+## Summary
+Fixes two bugs in `crates/blaze-shell` that caused orphaned instances to
+exhaust macOS's system-wide `IOSurfaceSharedEvent` table (`65,535`
+global limit) and spin CPU while hidden/off-screen:
 
-* feat(docker,blaze-site): multi-stage Docker + seccomp profile (#2514) and iOS touch scroll/selection (#2973)
+1. **Autoreleasepool leak around Metal draws
+(`crates/blaze-shell/src/render.rs`,
+`crates/blaze-shell/src/main.rs`):**
+- `macos_app::run()` drives a custom `loop` whose `autoreleasepool`
+previously closed right after event pumping (`updateWindows`), leaving
+`renderer.draw(&layer, &frame)` and all post-event Cocoa calls outside
+any draining pool.
+- Every frame allocated autoreleased `CAMetalDrawable` (each holding an
+`IOSurfaceSharedEvent` Mach port), `MTLCommandBuffer`, and
+`MTLRenderCommandEncoder` (`AGXG17XFamilyRenderContext`) objects on the
+root pool. One live instance accumulated `513,460` `CAMetalDrawable`s
+and `64,080` `IOSurfaceSharedEvent` ports, saturating the kernel's
+16-bit table and breaking `MTLDevice.makeSharedEvent()` and
+Chromium/VideoToolbox hardware video decode system-wide.
+- Wrapped `Renderer::draw` and `Renderer::render_png` directly in
+`objc2::rc::autoreleasepool`, a
 
-Fixes #2514:
-- Add minimal Docker seccomp profile (`examples/docker/seccomp-blaze.json`)
-  extending Docker default Linux x86-64/ARM64 allowlist with `io_uring_*`
-  and `landlock_*` syscalls so Blaze runs sandboxed without `--privileged`
-  or `--security-opt seccomp=unconfined`.
-- Add reproducible multi-stage BuildKit Dockerfile (`examples/docker/Dockerfile`)
-  with `/opt/blaze` install prefix, persistent `--mount=type=cache,target=/root/.blaze`,
-  `blaze build --aot-experimental -o /out/app`, and minimal distroless runtime.
-- Add `docs/docker.md` (indexed in `docs/README.md`) and cross-link from
-  `docs/install.md` and `site/content/install.flecs`.
-
-Fixes #2973 (ported from PR #2442 with Codex review fixes):
-- Add `#![no_std]` sans-IO inertial touch scroll w
-
-**File**: `.agents/skills/runtime-code/SKILL.md` (modified, +24/-1)
+**File**: `crates/blaze-shell/src/main.rs` (modified, +61/-13)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- name: runtime-code
--description: "How code inside blaze is written: no fallbacks or unbuilt trap stubs (refused by default everywhere), the one standard data structure per need (locks, maps, queues, channels, waits), functional-first 85/15 sans-IO cores (pure transforms over Soa+Idx with mutation confined to stateful seams and thin drivers), <T> layout/comptime generics vs using/&dyn runtime capabilities, all OS syscalls and kernel FFI in blaze-sys, named and bounded waits, hangs turned into typed failures by the watchdog, errors that name the thing, panics that fail one job, nothing thread-bound across a `Need` park. Allocation by lifetime, what is persisted and why no state lives between requests are the `memory-and-data` skill. Load before writing or reviewing Rust in blaze's crates, especially OS/syscall FFI, the scheduler, the request loop, a build's helper process, the store or anything concurrent."
-+description: "How code inside blaze is written: no fallbacks or unbuilt trap stubs (refused by default everywhere), the one standard data structure per need (locks, maps, queues, channels, waits), functional-first 85/15 sans-IO cores (pure transforms over Soa+Idx with mutation confined to stateful seams and thin drivers), 3 orthogonal direct-style actor primitives in `bstd::actors` — (1) straight-line `.do` in parameterless `fn main() using ...` (exclusive `TenantMemorySlice` & `BlockVolume` flat slabs), (2) share-nothing `actors.spawn` + `tcp.rebind` (zero TOML/threads/`Arc<Mutex>`/shared global `BTreeMap` hot caches), (3) `Inbox<M>` + passive non-cancelling `wait_any` (NEVER destructive future-cancelling `select!`) + loop-top `#[blaze::hot_loop]` safepoints — <T> layout/comptime generics vs using/&dyn runtime capabilities, all OS syscalls and kernel FFI in blaze-sys, named and bounded waits, hangs turned into typed failures by the watchdog, errors that name the thing, panics that fail one job, nothing thread-bound across a `Need` park. Allocation by lifetime, what is persisted and why no state lives between requests are the `memory-and-data` skill. Load before writing or reviewing Rust in blaze's crates, especially OS/syscall FFI, actors/services, the scheduler, the request loop, a build's helper process, the store or anything concurrent."
- ---
+@@ -2,6 +2,35 @@
+ //! & glyph shaders + CoreText, driven by `blaze-sh`'s sans-IO structured pipeline engine,
+ //! O(1) CoW session forks, `blaze-vt` PTY terminal blocks, and live Rust cells via `blaze run`.
  
- # Writing blaze's runtime code
-@@ -372,4 +372,27 @@ proof/typestate types (`type-then-lint-then-rule`, `verify-once`, `rename-surpri
- every future reader understands the module in a fraction of the time and cannot express the wrong
- order.
- 
-+## direct-style-actors (rule 98)
-+
-+Write concurrent, networked, and serverless services (game/world shards, RPC gateways, stateful
-+workers) with **share-nothing ownership** over Blaze's **3 minimal, orthogonal PL primitives** in
-+`bstd::actors` — explicitly **forbidding destructive future-cancelling `select!`**: (1)
-+**Straight-line `.do` for linear phases (free typestate):** write parameterless `fn main() using
-+...` (`using tcp: TcpListen<25565>, actors: Actors`, zero `state: &mut S`, zero TOML actor wiring,
-+zero callback-trait boilerplate) so normal locals (`let mut world = World::new();`) hoist
-+automatically into `main`'s `.do` coroutine frame and pack into an exclusive relocatable
-+`TenantMemorySlice` alongside an exclusive `BlockVolume` of flat bounded slabs/arrays. (2)
-+**`actors.spawn` for independent concurrent lifecycles (share-nothing zero-sharing):** never reach
-+for `Arc<Mutex<...>>`, raw OS threads, or shared global `BTreeMap` caches on hot paths; communicate
-+across actors solely via typed `ActorRef<M>` messages or lock-free rings, transfer live TCP sockets
-+via `tcp.rebind(conn, actor)`, and move entities linearly across shards with zero duplicates and
-+zero disconnects. (3) **`Inbox<M>` + passive non-cancelling `wait_any` (`wait_any2`/`wait_any3`) +
-+loop-top `#[blaze::hot_loop]` / `hot_safepoint()`:** for non-linear multi-input actors, match
-+exhaustively on `inbox.recv().do` or wait passively on `Waitable` handles (`TcpListen<PORT>`,
-+`ConnHandle`, `Inbox<M>`, `Timer`) without ever starting or cancelling an in-flight computation
-+(eliminating Tokio cancellation-safety bugs and keeping linear `io_uring` buffers, `blaze-sim` DST,
-+and zero-disconnect live machine-code hot-reload 100% sound). Reserve pure data-parallel `par_map` /
-+`GpuDispatch` only for rare un-splittable compute hotspots where actor sharding cannot partition the
-+work.
-+
- <!-- End of the generated rules. Hand-written notes follow. -->
-```
-
-**File**: `.clippy.toml` (removed, +0/-323)
-```diff
-@@ -1,323 +0,0 @@
--# The hot crates (blaze-cas, blaze-ids, blaze-reclaim, intern, blaze-graph, blaze-hashcons,
--# blaze-mem) have a `clippy.toml` of their own, which clippy reads
--# instead of this one: these rules and a ban on locks (docs/plan/design/end-state.md, D179). A
--# change here is made in theirs too.
--
--# The modules that read the process's environment (`blaze::env_read`, a lint to rebuild):
--# each a module path from its crate's name, allowed itself and not the modules below it. The
--# hot crates' own clippy.toml has none, so they read none.
--env-read-allowed = ["base_db::settings", "blaze_core::home", "blaze_std::rt"]
--
--# The single-record reads with a batched form (`blaze::one_at_a_time`, a lint to rebuild):
--# a call of one once per item of a `for` loop or an iterator adaptor's closure names `batched`.
--# A read with no batched form is not listed (`ImageStore::get`, `Entries::entry` have none
--# yet). Kept equal in the hot crates' clippy.toml.
--one-at-a-time = [
--    { path = "blaze_cargo::serve::direct::read", batched = "read_many" },
--]
--
--disallowed-types = [
--    # The watch table of directories outside a checkout, removed 2026-11-14 (outside-verdict-1114 Lane 1).
--    { path = "blaze_vfs::outside::Dirs", reason = "nothing outside a checkout is watched (2026-11-14, agents/annoyances/outside-watch-gone.json): an outside read is a leaf with its lstat stamp, checked by `blaze_vfs::outside::holds`", allow-invalid = true },
--    { path = "blaze_vfs::outside::Dir", reason = "nothing outside a checkout is watched (2026-11-14, agents/annoyances/outside-watch-gone.json): an outside read is a leaf with its lstat stamp, checked by `blaze_vfs::outside::holds`", allow-invalid = true },
--    { path = "blaze_vfs::outside::Cover", reason = "nothing outside a checkout is watched (2026-11-14, agents/annoyances/outside-watch-gone.json): an outside read is a leaf with its lstat stamp, checked by `blaze_vfs::outside::holds`", allow-invalid = true },
--    { path = "blaze_vfs::outside::Outside", reason = "nothing outside a checkout is watched (2026-11-14, agents/annoyances/outside-watch-gone.json): an outside read is a leaf with its lstat stamp, checked by `blaze_vfs::outside::holds`", allow-invalid = true },
--    # The memory control stack, removed 2026-11-13 (audit-1113 verdicts (c), (e); AGENTS.md rule end-state-not-hill-climb).
--    { path = "blaze_mem::gate::Gate", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::gate::Ranked", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::gate::HeldBack", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::gate::Held", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::gate::WaitSpans", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::gate::InstallError", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::budget::Budget", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-stack-gone.json): the system's malloc behind a counting wrapper, frames by lifetime, a task starts when a worker is free, and the kernel's limit is the ceiling; shrink what holds memory instead of gating it", allow-invalid = true },
--    { path = "blaze_mem::budget::Config", reason = "the memory control stack is gone (2026-11-13, agents/annoyances/control-sta
-```
-
-**File**: `.github/actions/script/bins.sh` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ case "$job" in
-     bins="lean_gate"
-     ;;
-   release)
--    bins="toolchain_cut"
-+    bins=$(printf '%s\n' library_archive toolchain_cut)
-     ;;
-   scripts)
-     [ -f tools/gate.txt ] || die "no tools/gate.txt in $(pwd -P): run from the checkout's top"
-```
-
-**File**: `.github/actions/script/local.sh` (modified, +1/-1)
-```diff
-@@ -23,5 +23,5 @@ echo "size $(du -sh "$dir" | cut -f1) in $dir"
- case "$job" in
-   scripts) "$dir/changed" selftest ;;
-   lean) "$dir/lean_gate" selftest ;;
--  release) [ -x "$dir/toolchain_cut" ] ;;
-+  release) "$dir/library_archive" selftest && [ -x "$dir/toolchain_cut" ] ;;
- esac
-```
-
-**File**: `.github/workflows/blaze.yaml` (modified, +1/-1)
-```diff
-@@ -44,7 +44,7 @@ jobs:
-             exit 0
-           fi
-           files=$(gh api "repos/$GITHUB_REPOSITORY/compare/$BASE...$HEAD" --jq '.files[].filename' 2>/dev/null || echo "__code__")
--          if printf '%s\n' "$files" | grep -qE '^(__code__|crates/|apps/|vendor/|library/|pins/|scripts/|tools/astlog/|\.cargo/|\.github/|Cargo\.toml$|Cargo\.lock$|\.rustfmt\.toml$|\.clippy\.toml$)'; then
-+          if printf '%s\n' "$files" | grep -qE '^(__code__|crates/|apps/|vendor/|library/|pins/|scripts/|tools/astlog/|\.cargo/|\.github/|Cargo\.toml$|Cargo\.lock$|\.rustfmt\.toml$)'; then
-             echo "tier=$EVENT_TIER" >> "$GITHUB_OUTPUT"
-           else
-             echo "tier=none" >> "$GITHUB_OUTPUT"
-```
-
-**File**: `.github/workflows/release.yaml` (modified, +11/-29)
-```diff
-@@ -81,21 +81,18 @@ jobs:
-           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-           echo "version=$VER" >> "$GITHUB_OUTPUT"
-           echo "promote_stable=$PROMOTE" >> "$GITHUB_OUTPUT"
--      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      - uses: ./.github/actions/script
-         with:
--          version: '0.13.5'
--          checksum: 4bb69cf95ed13f23713bb7bc09f241896ea0c75b7c557e615a20604b82f9c403
--          enable-cache: false
--      - run: |
--          uv run --frozen python harness/library.py archive "{\"out\": \"$RUNNER_TEMP/library\"}"
-+          job: release
-+      - name: Archive standard library tree
-+        run: |
-+          set -euo pipefail
-+          timeout -k 30 300 "$BLAZE_SCRIPTS/library_archive" "{\"command\": \"archive\", \"out\": \"$RUNNER_TEMP/library\"}"
-       - uses: actions/upload-artifact@v7
-         with:
-           name: library
-           path: ${{ runner.temp }}/library/library-*.tar.xz
-           if-no-files-found: error
--      - uses: ./.github/actions/script
--        with:
--          job: release
-       - name: Cut pinned v2 toolchain shelf
-         run: |
-           set -euo pipefail
-@@ -223,7 +220,7 @@ jobs:
-   publish:
-     name: publish release and channels
-     needs: [prepare, build]
--    runs-on: ubuntu-24.04
-+    runs-on: ubuntu-24.04-arm
-     timeout-minutes: 20
-     permissions:
-       contents: write
-@@ -233,10 +230,9 @@ jobs:
-       PROMOTE_STABLE: ${{ needs.prepare.outputs.promote_stable }}
-     steps:
-       - uses: actions/checkout@v7
--      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-+      - uses: ./.github/actions/script
-         with:
--          version: '0.13.5'
--          enable-cache: false
-+          job: release
-       - uses: actions/download-artifact@v8
-         with:
-           pattern: blaze-*
-@@ -248,22 +244,8 @@ jobs:
-           path: out
-       - name: Generate SHA256SUMS and B3SUMS
-         run: |
--          uv run --frozen python - <<'EOF'
--          import hashlib, pathlib, blake3
--          out = pathlib.Path("out")
--          archives = sorted(
--              p for p in out.iterdir()
--              if p.is_file() and p.name.startswith("blaze-") and (p.name.endswith(".tar.gz") or p.name.endswith(".tar.xz"))
--          )
--          sha_lines = []
--          b3_lines = []
--          for p in archives:
--              data = p.read_bytes()
--              sha_lines.append(f"{hashlib.sha256(data).hexdigest()}  {p.name}\n")
--              b3_lines.append(f"{blake3.blake3(data).hexdigest()}  {p.name}\n")
--          (out / "SHA256SUMS").write_text("".join(sha_lines))
--          (out / "B3SUMS").write_text("".join(b3_lines))
--          EOF
-+          set -euo pipefail
-+          timeout -k 30 120 "$BLAZE_SCRIPTS/library_archive" '{"command": "sums", "dir": "out"}'
-           cat out/SHA256SUMS
-           cat out/B3SUMS
-       - name: Upload release assets to R2
-```
-
-**File**: `.python-version` (removed, +0/-1)
-```diff
-@@ -1 +0,0 @@
--3.13
-```
-
-**File**: `AGENTS.md` (modified, +9/-2)
-```diff
-@@ -39,12 +39,18 @@ and execution at the hardware's floor.
- - **Verification (3-tier):** 99% Blaze types (`Soa`, `region`, `using`, Views, `&out`, `Pod`,
-   `GhostCell`, `Neon`, `Gpu`); 1% `requires`/`ensures` + `blaze-verify` (`Op::Assume`); 0.01% Lean 4
-   ONLY for 0-TCB checkers (`BinaryVerifier`) & Lean->Rust tables (no pass mirrors; `blaze-sim`).
-+- **Direct-style actors (`bstd::actors`):** 3 orthogonal primitives — (1) straight-line `.do` in
-+  parameterless `fn main() using ...` (free typestate; exclusive relocatable `TenantMemorySlice` &
-+  `BlockVolume` flat slabs), (2) `actors.spawn` + `tcp.rebind` (share-nothing; zero TOML/OS
-+  threads/`Arc<Mutex>`/shared global `BTreeMap` hot caches), (3) `Inbox<M>` + passive non-cancelling
-+  `wait_any` (NEVER destructive `select!`) & `#[blaze::hot_loop]` safepoints; reserve
-+  `par_map`/`GpuDispatch` for rare un-splittable hotspots.
- 
- ## Core Rules
- 
--The 30 rules below apply to every task. All 84 rules, in full, are in the skill each heading names
-+The 31 rules below apply to every task. All 85 rules, in full, are in the skill each heading names
- (`.agents/skills/<skill>/SKILL.md`), plus `.agents/skills/releasing/SKILL.md` for release
--versioning. Rule numbers are stable ids: they run to 97, and each of the 13 merged numbers points at
-+versioning. Rule numbers are stable ids: they run to 98, and each of the 13 merged numbers points at
- the rule that absorbed it. To change a rule, edit `scripts/src/bin/rules.rs` and run `write`.
- 
- ### Memory and data (skill `memory-and-data`)
-@@ -62,6 +68,7 @@ the rule that absorbed it. To change a rule, edit `scripts/src/bin/rules.rs` and
- - **3. no-fallback**: No fallback, legacy module, retry, or stub: always refuse unbuilt stubs; error naming what/where.
- - **14. sans-io-cores**: Functional-first #![blaze::sans_io] cores (Soa/transforms, using {}); mut only at stateful seams.
- - **75. nothing-ambient**: Pass in and name the allocator, clock, environment, randomness, hash seed and IO; no hidden default.
-+- **98. direct-style-actors**: 3 primitives: .do + actors.spawn + Inbox/passive wait_any (NO select!) + hot_loop; zero Arc<Mutex>.
- 
- ### Testing and proof (skill `testing`)
- - **23. test-the-cause**: Test causal & cache claims directly (assert fast-path hits > 0, never just output equality).
-```
-
----
-
-### Incident Patch 2: `729f6387` (2026-12-02)
-**Commit Message**: train(batch-6): P0 SOTA unroll/export-LTO, live test TUI, FixBox, foreign-code/HomeCodeStore, DRY Ctrl-C, Wave 0A+0B, Rule-20 fix, BZBI01 warm-boot & atomic::as_ptr (#2965)
-
-* fix(lir,cli): preserve SSA dominance in unroll_scalar_loops and pin pre-LTO BLZLIR02 across export_walk
-
-Fixes two P0 --aot-experimental bugs:
-
-1. blaze-lir unroll_scalar_loops SSA dominance violation (Op::Assume and
-   any body op reading omitted loop-body/header values):
-   - Replace ad-hoc uses_iv_next check with a structural avail_in_u_loop
-     closure over all body_insts and non-serial reduction elem_vals so
-     operands inside u_loop can never fall through to outer_fixups pointing
-     at the post-dominated scalar tail block.
-   - Map HeaderBody branch cond_val to a provably-true i1 1 constant in
-     u_pre (since iv + u < u_end <= bound), allowing loops with
-     Op::Assume(cond) to unroll safely; decline SingleBlock cond_val uses.
-   - Prevent AssocInt/StrictFadd accumulator splitting when another body
-     instruction (such as Op::Assume) reads red.update_inst.
-   - Fix SingleBlock header-param escape check (u_red bypasses
-     orig_header_new to orig_exit_new), reject non-duplicable side-effect
-  
-
-**File**: `crates/blaze-body-build/src/tests.rs` (modified, +2/-0)
-```diff
-@@ -1132,6 +1132,7 @@ fn synthetic_drop_glue_and_shims_build_and_verify() {
-             using_params: &[],
-             explicit_empty_using: false,
-             return_region: None,
-+            return_regions: &[],
-             param_regions: &[],
-             param_views: &[],
-             inputs,
-@@ -1564,6 +1565,7 @@ fn builtin_clone_from_and_test_report_shims_build_and_verify() {
-                 using_params: &[],
-                 explicit_empty_using: false,
-                 return_region: None,
-+                return_regions: &[],
-                 param_regions: &[],
-                 param_views: &[],
-                 inputs,
-```
-
-**File**: `crates/blaze-body-drops/src/elaborate.rs` (modified, +546/-68)
-```diff
-@@ -34,7 +34,7 @@ use blaze_own::Vec;
- use core::alloc::Allocator;
- use core::cmp::Ordering;
- 
--use blaze_body::body::{ExprId, ItemKey, Mutbl, NONE, PNode, PTy, Role};
-+use blaze_body::body::{ExprId, ItemKey, Mutbl, NONE, PNode, PTy, PTys, Role};
- use blaze_body::{
-     AsmOpInput, AsmPiece, AsmPieceInput, BadRow, Block, BlockKind, Body, BodyBuilder, BorrowKind,
-     BuildError, Callee, CalleeId, Const, ConstDecl, ConstKind, Loan, Local, LocalDecl, LocalKind,
-@@ -44,7 +44,7 @@ use blaze_body::{
- 
- use crate::facts::{
-     DropFacts, DropState, DropWithCallee, DropWithContextPass, DropWithCtxTy, DropWithPlan, Field,
--    NeedsDrop, Part, PartState,
-+    NeedsDrop, Part, PartState, StructuralDropNode, StructuralDropTree, StructuralProj,
- };
- 
- /// Why a body could not be elaborated, naming the row.
-@@ -118,6 +118,9 @@ pub fn elaborate_planted<F: DropFacts, A: Allocator + Copy>(
-         drop_with_callees: Vec::new_in(alloc),
-         ctx_ref_temps: Vec::new_in(alloc),
-         ret_temps: Vec::new_in(alloc),
-+        struct_nodes: Vec::new_in(alloc),
-+        struct_seq: Vec::new_in(alloc),
-+        struct_arms: Vec::new_in(alloc),
-         pending: Vec::new_in(alloc),
-         deferred_drop_with: Vec::new_in(alloc),
-         emitted_input_loans: 0,
-@@ -188,6 +191,17 @@ struct DropWithSpec {
-     ret_place: Place,
- }
- 
-+/// Compiled structural teardown node inside `Elab` (all places, specs, flags, and discr temps
-+/// already allocated during `plan`).
-+#[derive(Clone, Copy)]
-+enum CompiledNode {
-+    Elide,
-+    NormalDrop { place: Place, flag: Option<u32> },
-+    DropWith { place: Place, spec: u32, flag: Option<u32> },
-+    Seq { start: u32, end: u32 },
-+    Enum { place: Place, discr: Place, start: u32, end: u32 },
-+}
-+
- /// What a statement row becomes.
- #[derive(Clone, Copy)]
- enum Plan {
-@@ -202,6 +216,8 @@ enum Plan {
-     Enum { discr: Place, start: u32, end: u32 },
-     /// Contextual `DropWith<C>` teardown (`drop_withs[spec]`), optionally guarded by `flag`.
-     DropWith { spec: u32, flag: Option<u32> },
-+    /// Compiler-synthesized structural teardown (`struct_nodes[root]`), optionally guarded by `flag`.
-+    Structural { root: u32, flag: Option<u32> },
- }
- 
- /// A block made by the pass, filled after the input block that made it.
-@@ -226,6 +242,25 @@ enum Pending {
-         kind: BlockKind,
-         span: Span,
-     },
-+    /// A deferred compiler-synthesized structural teardown block (`struct_nodes[root]`).
-+    Structural {
-+        block: Block,
-+        root: u32,
-+        target: Block,
-+        unwind: Unwind,
-+        kind: BlockKind,
-+        span: Span,
-+    },
-+    /// The guarded side of a flag test for a structural teardown: clear the flag, then tear down.
-+    GuardedStructural {
-+        block: Block,
-+        flag: u32,
-+        root: u32,
-+        target: Block,
-+        unwind: Unwind,
-+        kind: BlockKind,
-+        span: Span,
-+    },
-     /// A call's return edge: sets flags covered by `dest` and any `&out` argument targets, then jumps to `target`.
-     CallReturn { block: Block, dest: Option<Place>, in_args: Ops, target: Block, span: Span },
-     /// A `Do` resume edge: sets flags covered by `dest`, then jumps to `target`.
-@@ -255,6 +290,10 @@ struct Elab<'v, 'f, F: DropFacts, A: Allocator + Copy> {
-     ctx_ref_temps: Vec<(PTy, Local, Place), A>,
-     /// Reusable unit return temporaries for `DropWith<C>` calls, keyed by `unit_ty`.
-     ret_temps: Vec<(PTy, Place), A>,
-+    /// Compiled structural teardown tree nodes, child sequences, and enum arms.
-+    struct_nodes: Vec<CompiledNode, A>,
-+    struct_seq: Vec<u32, A>,
-+    struct_arms: Vec<(u128, u32), A>,
-     pending: Vec<Pending, A>,
-     /// `DropWith` blocks deferred until all input blocks (and their original loans) have been copied.
-     deferred_drop_with: Vec<Pending, A>,
-@@ -534,6 +573,23 @@ impl<F: DropFacts, A: Allocator + Copy> Elab<'_, '_, F, A> {
-                     }
-                 };
-             }
-+            DropWithPlan::Elide => {
-+                return Ok(Plan::Remove);
-+            }
-+            DropWithPlan::Structural { root } => {
-+                let flag = match self.facts.at(stmt) {
-+                    DropState::Uninit => return Ok(Plan::Remove),
-+                    DropState::Init => None,
-+                    DropState::Maybe => Some(self.flag_for(place)?),
-+                    DropState::Partial(_) | DropState::Enum { .. } => None,
-+                };
-+                let tree = self.facts.structural_drops();
-+                let compiled_root = self.compile_structural_node(stmt, place, tree, root, None, 0)?;
-+                if matches!(self.struct_nodes.get(compiled_root as usize), Some(CompiledNode::Elide)) {
-+                    return Ok(Plan::Remove);
-+                }
-+                return Ok(Plan::Structural { root: compiled_root, flag });
-+            }
-             DropWithPlan::Elaborate {
-                 callee,
-                 context_local,
-@@ -548,72 +604,7 @@ imp
-```
-
-**File**: `crates/blaze-body-drops/src/facts.rs` (modified, +83/-0)
-```diff
-@@ -119,6 +119,73 @@ pub enum DropWithContextPass {
-     CopyLocal,
- }
- 
-+/// How a field or array element is projected inside a [`StructuralDropNode::Fields`] sequence.
-+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-+pub enum StructuralProj {
-+    /// Struct, tuple, or downcast-variant field `.index` whose type `ty` lives in
-+    /// [`StructuralDropTree::types`] (when `Some`) or the body's type table.
-+    Field { index: u32, ty: PTy },
-+    /// Fixed-size array element `[offset]` (`from_end = false`).
-+    ConstIndex { offset: u32, min_length: u32 },
-+}
-+
-+/// One child field edge in a [`StructuralDropNode::Fields`] sequence.
-+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-+pub struct StructuralField {
-+    pub proj: StructuralProj,
-+    /// Index into [`StructuralDropTree::nodes`].
-+    pub node: u32,
-+    /// If true, guard this field's drop with its own drop flag (partially/conditionally moved).
-+    pub maybe_flag: bool,
-+}
-+
-+/// One variant arm in a [`StructuralDropNode::Enum`] switch.
-+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-+pub struct StructuralArm {
-+    pub variant: u32,
-+    pub discr: u128,
-+    /// Index into [`StructuralDropTree::nodes`] (evaluated on `Proj::Downcast(variant)`).
-+    pub node: u32,
-+}
-+
-+/// One node in a compiler-synthesized structural teardown tree for a composite
-+/// (`struct`, `enum`, tuple, array) containing `DropWith<C>` fields (and optionally
-+/// standard `Drop` fields).
-+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
-+pub enum StructuralDropNode {
-+    /// Standard `Drop` of this sub-place (`StmtKind::Drop`).
-+    NormalDrop,
-+    /// Contextual `DropWith<C>` call on this sub-place.
-+    /// Any `PTy` inside `callee` (`self_ty`, `ctx_ty`) lives in [`StructuralDropTree::types`]
-+    /// when `Some`, otherwise in the body's type table.
-+    DropWith {
-+        callee: DropWithCallee,
-+        context_local: Local,
-+        pass: DropWithContextPass,
-+        unit_ty: Option<PTy>,
-+    },
-+    /// Elided `DropWith<C>` (e.g. `#[blaze::bump_alloc]` POD payload) — 0 instructions.
-+    Elide,
-+    /// Drop a sequence of projected child fields (in the order listed, e.g. reverse
-+    /// declaration order): `fields[start..end]`.
-+    Fields { start: u32, end: u32 },
-+    /// Switch on `Value::Discriminant(place)` (stored in a temp of `discr_ty`, which lives in
-+    /// [`StructuralDropTree::types`] when `Some`) and run the matching variant arm in
-+    /// `arms[start..end]`.
-+    Enum { discr_ty: PTy, start: u32, end: u32 },
-+}
-+
-+/// Flat arena of structural teardown nodes for a body's [`DropWithPlan::Structural`] plans.
-+#[derive(Clone, Copy, Debug, Default)]
-+pub struct StructuralDropTree<'f> {
-+    pub nodes: &'f [StructuralDropNode],
-+    pub fields: &'f [StructuralField],
-+    pub arms: &'f [StructuralArm],
-+    /// Optional type table holding all `PTy`s referenced by `StructuralProj::Field::ty`,
-+    /// `StructuralDropNode::DropWith`, and `StructuralDropNode::Enum::discr_ty`.
-+    pub types: Option<PTys<'f>>,
-+}
-+
- /// How a `Drop` row for a `#[blaze::linear]` `DropWith<C>` place is elaborated.
- #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
- pub enum DropWithPlan {
-@@ -132,6 +199,12 @@ pub enum DropWithPlan {
-         /// Unit return type `()`, or `None` to intern `()` in the output body's type overlay.
-         unit_ty: Option<PTy>,
-     },
-+    /// 0-instruction elision: `DropWith<C>` resolved to a `#[blaze::bump_alloc]` / `BumpAlloc`
-+    /// region and the dropped payload needs no drop (`!needs_drop`).
-+    Elide,
-+    /// Compiler-synthesized structural field-by-field teardown rooted at `nodes[root]` in
-+    /// [`DropFacts::structural_drops`].
-+    Structural { root: u32 },
-     /// Required `DropWith<C>` context has 0 live matching bindings in scope (compile error).
-     MissingContext { required_ty: PTy },
-     /// Required `DropWith<C>` context matches 2+ live bindings in scope (compile error).
-@@ -163,6 +236,10 @@ pub trait DropFacts {
-     fn drop_with(&self, _drop: Stmt) -> DropWithPlan {
-         DropWithPlan::Normal
-     }
-+    /// Flat structural teardown arena for any [`DropWithPlan::Structural`] plans in this body.
-+    fn structural_drops(&self) -> StructuralDropTree<'_> {
-+        StructuralDropTree::default()
++/// Runloop wait timeout for the custom macOS event loop.
++/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
++/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
++#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
++const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
++    if is_not_shown {
++        0.1
++    } else if dirty {
++        0.0
++    } else {
++        0.008
 +    }
-     /// Whether `ty` is an `&out T` reference whose dereferenced pointee `(*arg)` starts
-     /// uninitialized at function entry (so its drop flag initializes to `false`, not `true`).
-     fn is_out_ref(&self, _ty: PTy) -> bool {
-@@ -198,6 +275,8 @@ pub struct InitsDropFacts<'a, N, P, D = fn(Stmt) -> DropWithPlan> {
-     pub project_ty: P,
-     /// Per-statement `DropWith<C>` elaboration plan resolver.
-     pub drop_with: D,
-+    /// Optional structural teardown arena for [`DropWithPlan::Structural`] plans.
-+    pub structural: StructuralDropTree<'a>,
- }
- 
- impl<N, P, D> DropFacts for InitsDropFacts<'_, N, P, D>
-@@ -238,4 +317,8 @@ where
-     fn drop_with(&self, drop: Stmt) -> DropWithPlan {
-         (
-```
-
-**File**: `crates/blaze-body-drops/src/lib.rs` (modified, +13/-2)
-```diff
-@@ -34,7 +34,8 @@ mod tests;
- pub use elaborate::{ElabError, Plant, elaborate, elaborate_planted};
- pub use facts::{
-     DropFacts, DropState, DropWithCallee, DropWithContextPass, DropWithCtxTy, DropWithPlan, Field,
--    InitsDropFacts, MoveInitState, NeedsDrop, Part, PartState, VariantDrop,
-+    InitsDropFacts, MoveInitState, NeedsDrop, Part, PartState, StructuralArm, StructuralDropNode,
-+    StructuralDropTree, StructuralField, StructuralProj, VariantDrop,
- };
- 
- fn no_drop_with(_: blaze_body::Stmt) -> DropWithPlan {
-@@ -62,6 +63,7 @@ where
-         needs_drop,
-         project_ty,
-         drop_with: no_drop_with as fn(blaze_body::Stmt) -> DropWithPlan,
-+        structural: StructuralDropTree::default(),
++}
++
++#[cfg(test)]
++mod event_loop_tests {
++    use super::event_poll_timeout_secs;
++
++    #[test]
++    fn dirty_hidden_window_does_not_busy_spin() {
++        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
++        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
++        assert!(event_poll_timeout_secs(true, true) > 0.0);
++        assert!(event_poll_timeout_secs(false, true) > 0.0);
++        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
++        assert!(event_poll_timeout_secs(false, false) > 0.0);
++    }
++}
++
+ #[cfg(target_os = "macos")]
+ fn main() {
+     let args: Vec<String> = std::env::args().collect();
+@@ -100,8 +129,8 @@ mod macos_app {
+     use objc2_app_kit::{
+         NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions, NSBackingStoreType,
+         NSCursor, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType, NSMenu, NSMenuItem,
+-        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
+-        NSWindowTitleVisibility,
++        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
++        NSWindowStyleMask, NSWindowTitleVisibility,
      };
-     elaborate(body, &facts, alloc)
- }
-@@ -76,13 +78,22 @@ pub fn elaborate_with_inits_drop_with<A: core::alloc::Allocator + Copy, N, P, D>
-     needs_drop: N,
-     project_ty: P,
-     drop_with: D,
-+    structural: StructuralDropTree<'_>,
-     alloc: A,
- ) -> Result<blaze_body::Body<A>, ElabError>
- where
-     N: Fn(blaze_body::body::PTy) -> NeedsDrop,
-     P: Fn(blaze_body::body::PTy, blaze_body::Proj) -> Option<blaze_body::body::PTy>,
-     D: Fn(blaze_body::Stmt) -> DropWithPlan,
- {
--    let facts = InitsDropFacts { states, bool_ty, tys: Some(tys), needs_drop, project_ty, drop_with };
-+    let facts = InitsDropFacts {
-+        states,
-+        bool_ty,
-+        tys: Some(tys),
-+        needs_drop,
-+        project_ty,
-+        drop_with,
-+        structural,
-+    };
-     elaborate(body, &facts, alloc)
- }
-```
-
-**File**: `crates/blaze-body-drops/src/tests.rs` (modified, +172/-0)
-```diff
-@@ -1452,6 +1452,7 @@ fn drop_with_method_callee_interns_overlay_types_and_deduplicates() {
-         |_| NeedsDrop::No,
-         |_, _| None,
-         |s| if s == d1 || s == d2 { plan } else { DropWithPlan::Normal },
-+        crate::StructuralDropTree::default(),
-         a,
-     )
-     .expect("elaborate_with_inits_drop_with succeeds");
-@@ -1542,6 +1543,7 @@ fn drop_with_copy_local_and_reborrow_pass_modes() {
-             |_| NeedsDrop::No,
-             |_, _| None,
-             |s| if s == drop_s { plan } else { DropWithPlan::Normal },
-+            crate::StructuralDropTree::default(),
-             a,
-         )
-         .expect("CopyLocal elaboration succeeds");
-@@ -1600,6 +1602,7 @@ fn drop_with_copy_local_and_reborrow_pass_modes() {
-             |_| NeedsDrop::No,
-             |_, _| None,
-             |s| if s == drop_s { plan } else { DropWithPlan::Normal },
-+            crate::StructuralDropTree::default(),
-             a,
-         )
-         .expect("Reborrow elaboration succeeds");
-@@ -1825,3 +1828,172 @@ fn out_ref_drop_elaboration_callee_and_caller() {
-         assert!(sets_true, "normal return trampoline of `init(&out x)` must set `x`'s drop flag to `true`");
-     }
- }
-+
-+#[test]
-+fn drop_with_elide_emits_zero_calls_and_goto() {
-+    use blaze_body::body::{PNode, PTys};
-+    use crate::{MoveInitState, StructuralDropTree, elaborate_with_inits_drop_with};
-+
-+    let a = Global;
-+    let nodes = [
-+        PNode::Tuple(List::EMPTY),
-+        PNode::Bool,
-+        PNode::Adt(ItemKey(0xb0), List::EMPTY),
-+    ];
-+    let ptys = PTys::flat(&nodes, &[]);
-+    let unit_ty = PTy(0);
-+    let bool_ty = PTy(1);
-+    let lin_ty = PTy(2);
-+
-+    let mut b = BodyBuilder::new_in(a);
-+    let _ret = b.new_local(LocalDecl { ty: unit_ty, kind: LocalKind::Return, mutbl: Mutbl::Mut });
-+    let lin = b.new_local(LocalDecl { ty: lin_ty, kind: LocalKind::Binding(PatId(0)), mutbl: Mutbl::Mut });
-+    let lin_p = b.local_place(lin);
-+    let f_make = b.callee(Callee::FnItem { key: ItemKey(0x1), args: List::EMPTY });
-+    let bb0 = b.new_block(BlockKind::Normal);
-+    let bb1 = b.new_block(BlockKind::Normal);
-+    let bb2 = b.new_block(BlockKind::Normal);
-+    b.start(bb0);
-+    b.push(StmtKind::StorageLive(lin), Span::default());
-+    let no_args = b.operands(&[]);
-+    b.terminate(
-+        StmtKind::Call { callee: f_make, args: no_args, dest: Some(lin_p), target: Some(bb1), unwind: Unwind::Continue },
-+        Span::default(),
-+    );
-+    b.start(bb1);
-+    let drop_s = b.terminate(StmtKind::Drop { place: lin_p, target: bb2, unwind: Unwind::Continue }, Span::default());
-+    b.start(bb2);
-+    b.push(StmtKind::StorageDead(lin), Span::default());
-+    b.terminate(StmtKind::Return, Span::default());
-+
-+    let input = b.finish().expect("build body");
-+    let v = verify(&input).expect("verify");
-+    let out = elaborate_with_inits_drop_with(
-+        v,
-+        &[(drop_s, MoveInitState::Init)],
-+        bool_ty,
-+        ptys,
-+        |_| NeedsDrop::Yes,
-+        |_, _| None,
-+        |s| if s == drop_s { DropWithPlan::Elide } else { DropWithPlan::Normal },
-+        StructuralDropTree::default(),
-+        a,
-+    )
-+    .expect("Elide elaboration succeeds");
-+    let ov = verify(&out).expect("Elide body verifies");
-+    assert!(matches!(ov.stmt(ov.terminator(bb1)).kind, StmtKind::Goto(t) if t == bb2));
-+    for s in 0..ov.stmts() {
-+        assert!(!matches!(ov.stmt(Stmt(s)).kind, StmtKind::Drop { .. }), "no Drop rows should remain");
-+    }
-+}
-+
-+#[test]
-+fn drop_with_structural_3_field_struct_reverse_order_with_unwind_ladder() {
-+    use blaze_body::body::{PNode, PTys};
-+    use crate::{
-+        DropWithCtxTy, MoveInitState, StructuralDropNode, StructuralDropTree, StructuralField,
-+        StructuralProj, elaborate_with_inits_drop_with,
-+    };
-+
-+    let a = Global;
-+    let nodes = [
-+        PNode::Tuple(List::EMPTY),
-+        PNode::Bool,
-+        PNode::Adt(ItemKey(0xc1), List::EMPTY), // Ctx
-+        PNode::Ref(Mutbl::Not, PTy(2)),         // &Ctx
-+        PNode::Adt(ItemKey(0xb1), List::EMPTY), // Buf
-+        PNode::Adt(ItemKey(0xa1), List::EMPTY), // Ast { a: Buf, b: Buf, c: Buf }
-+    ];
-+    let ptys = PTys::flat(&nodes, &[]);
-+    let unit_ty = PTy(0);
-+    let bool_ty = PTy(1);
-+    let ctx_ref_ty = PTy(3);
-+    let buf_ty = PTy(4);
-+    let ast_ty = PTy(5);
-+
-+    let mut b = BodyBuilder::new_in(a);
-+    let _ret = b.new_local(LocalDecl { ty: unit_ty, kind: LocalKind::Return, mutbl: Mutbl::Mut });
-+    let ctx = b.new_local(LocalDecl { ty: ctx_ref_ty, kind: LocalKind::Arg(0), mutbl: Mutbl::Not });
-+    let ast = b.new_local(LocalDecl { ty: ast_ty, kind: LocalKind::Binding(PatId(0)), mutbl: Mutbl::Mut });
-+    let ast_p = b.local_place(ast);
-+    let f_make = b.callee(Callee::FnItem { key: ItemKey(0x2), args: List::EMPTY });
-+    let bb0 = b.new_block(BlockKind::Normal);
-+    let bb1 = b.new_block(BlockKind::Normal);
-+    let bb2 = b.new_block(BlockKind::Normal);
-+    b.start(bb0);
-+    b.push(StmtK
-```
-
-**File**: `crates/blaze-body-flow/src/tests.rs` (modified, +1/-0)
-```diff
-@@ -819,6 +819,7 @@ mod d119_oracle_parity {
-             using_params: &[],
-             explicit_empty_using: false,
-             return_region: None,
-+            return_regions: &[],
-             param_regions: &[],
-             param_views: &[],
-         }
-```
-
-**File**: `crates/blaze-body-lower/src/expr.rs` (modified, +34/-0)
-```diff
-@@ -1266,6 +1266,40 @@ impl<'b, 'v, 'c, F: BodyFacts, A: Allocator + Copy> Lower<'b, 'v, 'c, F, A> {
-                         Mutbl::Mut => Operand::Move(t),
-                     });
-                 }
-+                UsingPassMode::Convert { fn_key, reborrow } => {
-+                    let (provider_place, provider_ty) = if reborrow {
-+                        let inner_ty = match self.node(binding_ty, at)? {
-+                            PNode::Ref(_, inner) => inner,
-+                            _ => return self.refuse(Construct::Malformed, e),
-+                        };
-+                        (self.deref(place, binding_ty, at)?, inner_ty)
-+                    } else {
-+                        (place, binding_ty)
-+                    };
-+                    let ref_ty = self.find_ty(PNode::Ref(Mutbl::Not, provider_ty), at)?;
-+                    let ref_t = self.temp(e, ref_ty, Role::Borrow)?;
-+                    let o = self.b.origin(false);
-+                    self.b.borrow(ref_t, BorrowKind::Shared, provider_place, o, span);
-+                    let Ok(args_list) = self.b.intern_list(&[provider_ty, arg.target_ty]) else {
-+                        return self.refuse(Construct::Malformed, e);
-+                    };
-+                    let out_t = self.temp(e, arg.target_ty, Role::Value)?;
-+                    let act = self.activate.len();
-+                    self.emit_call_ty(
-+                        Callee::Method { key: fn_key, args: args_list },
-+                        &[Operand::Copy(ref_t)],
-+                        out_t,
-+                        arg.target_ty,
-+                        e,
-+                        act,
-+                    )?;
-+                    let op = if self.is_copy(arg.target_ty, at)? {
-+                        Operand::Copy(out_t)
-+                    } else {
-+                        Operand::Move(out_t)
-+                    };
-+                    ops.push(op);
+     use objc2_core_graphics::CGColor;
+     use objc2_foundation::{
+@@ -3347,14 +3376,17 @@ mod macos_app {
+                 dirty = true;
+             }
+             let lights = chrome.traffic_lights_visible();
+-            if traffic_lights_shown != Some(lights) {
+-                set_traffic_lights_visible(&window, lights);
+-                traffic_lights_shown = Some(lights);
+-            }
+             autoreleasepool(|_| {
++                if traffic_lights_shown != Some(lights) {
++                    set_traffic_lights_visible(&window, lights);
++                    traffic_lights_shown = Some(lights);
 +                }
+                 // SAFETY: `NSDefaultRunLoopMode` is a valid Foundation static string.
+                 let mode = unsafe { NSDefaultRunLoopMode };
+-                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
++                let until = NSDate::dateWithTimeIntervalSinceNow(crate::event_poll_timeout_secs(
++                    dirty,
++                    was_hidden,
++                ));
+                 let mut events: Vec<Retained<NSEvent>> = Vec::with_capacity(8);
+                 {
+                     let mut on_resize = |rev: ResizeEvent| {
+@@ -6690,6 +6722,10 @@ mod macos_app {
+                 });
+             });
+ 
++            // Run the post-event update and render phase inside its own `autoreleasepool` so
++            // AppKit/Foundation temporaries (`window.setTitle`, `NSString`, `NSCursor`, Metal
++            // calls) drain every iteration instead of accumulating on the main thread's root pool.
++            let should_quit = autoreleasepool(|_| -> bool {
+             // Distinguish user-closed window from `Cmd+H` (app hidden) or `Cmd+M` (minimized to Dock)
+             // so hiding/minimizing keeps the shell alive and repaints cleanly on unhide.
+             let is_hidden_or_min = app.isHidden() || window.isMiniaturized();
+@@ -6700,9 +6736,15 @@ mod macos_app {
+                         ap.pty.hangup();
+                     }
+                 }
+-                break;
++                return true;
              }
-         }
-         Ok(())
+-            if is_hidden_or_min {
++            // Occluded windows (another Space or fully covered) cannot be seen; skip drawing and
++            // background folder polling until macOS restores `Visible` so idle instances do not spin.
++            let is_occluded = !window
++                .occlusionState()
++                .contains(NSWindowOcclusionState::Visible);
++            let is_not_shown = is_hidden_or_min || is_occluded;
++            if is_not_shown {
+                 was_hidden = true;
+             } else if was_hidden {
+                 was_hidden = false;
+@@ -6784,8 +6826,9 @@ mod macos_app {
+                 }
+             }
+             let cur_fp_rev = blaze_shell::sysmon_driver::folder_proc_revision();
+-            if cur_fp_rev != last_folder_proc_rev
+-                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
++            if !is_not_shown
++              
 ```
 
-**File**: `crates/blaze-borrow/src/relate.rs` (modified, +3/-1)
+**File**: `crates/blaze-shell/src/render.rs` (modified, +106/-97)
 ```diff
-@@ -571,7 +571,9 @@ impl<'w, 'c, A: Allocator + Copy> Walk<'w, 'c, A> {
-             }
-             (RegAt::Unbound { param, .. }, RegAt::Unbound { .. }) => return Err(self.malformed(node, Bad::Unconstrained { index: param })),
-         };
--        if !self.no_bound_pair
-+        let allow_bound_pair = !self.no_bound_pair
-+            || matches!(self.binder_v, BinderCtx::FnPtr(Variance::In) | BinderCtx::Dynamic(Variance::In));
-+        if allow_bound_pair
-             && let (Reg::Bound { binder: x, var: y }, Reg::Bound { binder: p, var: q }) = (a, b)
-         {
-             let ka = BoundAt { env: ea, binder: x, var: y };
+@@ -6,7 +6,7 @@ use core::ffi::c_void;
+ use core::ptr::NonNull;
+ 
+ use blaze_ui::shaders::{ClipRectGpu, GlyphInst, RectInst, ViewportUniform};
+-use objc2::rc::Retained;
++use objc2::rc::{Retained, autoreleasepool};
+ use objc2::runtime::ProtocolObject;
+ use objc2_foundation::NSString;
+ use objc2_metal::{
+@@ -309,111 +309,120 @@ impl Renderer {
+     }
+ 
+     pub fn draw(&self, layer: &CAMetalLayer, frame: &FrameDraw<'_>) {
+-        let Some(drawable) = layer.nextDrawable() else {
+-            return;
+-        };
+-        let rpd = MTLRenderPassDescriptor::new();
+-        // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
+-        let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
+-        att.setTexture(Some(&drawable.texture()));
+-        att.setLoadAction(MTLLoadAction::Clear);
+-        att.setStoreAction(MTLStoreAction::Store);
+-        // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
+-        // the margin around the content card) stays transparent so the blur behind shows. The
+-        // blend writes premultiplied alpha, which CoreAnimation composites as-is.
+-        att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
+-        let Some(cb) = self.queue.commandBuffer() else {
+-            return;
+-        };
+-        let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
+-            return;
+-        };
+-        self.encode_frame(&enc, frame);
+-        enc.endEncoding();
+-        if layer.presentsWithTransaction() {
+-            // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
+-            // scheduled, and present inside the active CoreAnimation transaction so the window
+-            // border and reflowed pixels move atomically with zero stretching or black gaps.
+-            cb.commit();
+-            cb.waitUntilScheduled();
+-            drawable.present();
+-        } else {
+-            cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
+-            cb.commit();
+-        }
++        // Drain autoreleased `CAMetalDrawable` (which holds an `IOSurfaceSharedEvent` Mach port),
++        // `MTLCommandBuffer`, and render encoder on every frame so callers outside an AppKit
++        // runloop pool never accumulate drawables or exhaust macOS's 65,535 shared-event table.
++        autoreleasepool(|_| {
++            let Some(drawable) = layer.nextDrawable() else {
++                return;
++            };
++            let rpd = MTLRenderPassDescriptor::new();
++            // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
++            let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
++            att.setTexture(Some(&drawable.texture()));
++            att.setLoadAction(MTLLoadAction::Clear);
++            att.setStoreAction(MTLStoreAction::Store);
++            // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
++            // the margin around the content card) stays transparent so the blur behind shows. The
++            // blend writes premultiplied alpha, which CoreAnimation composites as-is.
++            att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
++            let Some(cb) = self.queue.commandBuffer() else {
++                return;
++            };
++            let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
++                return;
++            };
++            self.encode_frame(&enc, frame);
++            enc.endEncoding();
++            if layer.presentsWithTransaction() {
++                // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
++                // scheduled, and present inside the active CoreAnimation transaction so the window
++                // border and reflowed pixels move atomically with zero stretching or black gaps.
++                cb.commit();
++                cb.waitUntilScheduled();
++                drawable.present();
++            } else {
++                cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
++                cb.commit();
++            }
++        });
+     }
+ 
+     /// Render a frame directly into an offscreen CPU-readable Metal texture and return it
+     /// encoded as PNG (deterministic, zero Screen Recording permissions required). Writing the
+     /// file is the caller's: the renderer does no file IO.
+     pub fn render_png(&self, width_px: usize, height_px: usize, frame: &FrameDraw<'_>) -> Result<Vec<u8>, RenderError> {
+-        let w = width_px.max(1);
+-        let h = height_px.max(1);
+-        // SAFETY: valid 2D BGRA8Unorm descriptor of positive dimensions.
+-        let td = unsafe {
+-            MTLTextureDescriptor::texture2DDescriptorWithPixelFormat_width_height_mipmapped(
+-                PIXEL_FORMAT,
+-                w,
+-                h,
+-                false,
+-            )
+-        };
+-        td.setUsage(MTLTexture
 ```
 
 ---
 
-### Incident Patch 3: `2da4696f` (2026-12-03)
-**Commit Message**: Merge-Train Batch #13: bstd::storage CoW BlockVol, AOT/LIR 4-bug optimizer fix, inline for/reflect/soa, using-alloc Wave 1 & row polymorphism (#2984)
+### Incident Patch 2: `c00349bc` (2026-12-04)
+**Commit Message**: fix(blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin
 
-* feat(bstd): add sans-IO ping-pong CoW BlockVol storage substrate and 256-seed crash/torn-write DST
+Renderer::draw and Renderer::render_png allocate autoreleased CAMetalDrawable (each holding an IOSurfaceSharedEvent Mach port), MTLCommandBuffer, and render encoders. In macos_app::run, the per-iteration autoreleasepool ended right after event pumping, leaving renderer.draw and all post-event Cocoa calls outside any pool. Over time one blaze-shell instance leaked 64,080 IOSurfaceSharedEvent ports and hit macOS's 65,535 system-wide limit, breaking Metal shared events and hardware video decode across other apps.
 
-* perf(aot,lir): fix partial-PGO/cold leaf inlining, float fold+LICM, and RangeInclusive IV lowering
+Also fix a related hidden/occluded loop bug: when is_hidden_or_min was true while dirty stayed set, nextEventMatchingMask waited 0.0s in a 100%-CPU spin, and occluded windows kept polling folder_procs every 1.2s.
 
-- blaze-ladder (export_lto_all.rs): treat missing/zero PGO weight (pgo_w == 0)
-  as unprofiled under PgoGated so static loops and #[inline(always)] bodies still
-  promote under partial PGO; add ColdFast trivial leaf inlining (<= 16 insts /
-  tiny #[inline(always)]) + linear simplify_linear before InlineBody persistence
-  and Fast emission; bump EXPORT_LTO_SCC_KEY_DOMAIN to v5.
-- blaze-lir (inline.rs): raise enqueue_sites hard callee cap from
-  max_callee_insts to max_callee_insts * hot_multiplier so hot loops can inline
-  medium Inline::Hint callees; exempt tiny #[inline(always)] leaves (<= 32 insts)
-  from policy.max_growth.
-- blaze-lir (arith.rs, eval/floats.rs, simplify/{egraph.rs, prop.rs}): centralize
-  bit-exact IEEE-754 float folding and conversions (UitoFp/SitoFp/Fpext/Fptrunc/
-  FptoUi/FptoSi/Bitcast) matching blaze_lir::eva
+- Wrap Renderer::draw and Renderer::render_png in objc2::rc::autoreleasepool.
+- Wrap the post-event update and render phase of macos_app::run in an autoreleasepool.
+- Gate drawing, animations, and 1.2s folder_procs polling on NSWindowOcclusionState::Visible in addition to isHidden/isMiniaturized.
+- Add event_poll_timeout_secs (and unit test) so hidden, minimized, or occluded windo
 
-**File**: `agents/kb/facts.jsonl` (modified, +1/-1)
+**File**: `crates/blaze-shell/src/main.rs` (modified, +61/-13)
 ```diff
-@@ -1,7 +1,7 @@
- {"crates":["blaze-emit","blaze-tier"],"detail":"All backends consume LIR through one Tier seam (blaze-tier). Reference (blaze-emit) is the oracle; Fast is the template composer; Sota (blaze-emit/src/sota) is the default non-LLVM optimizing tier on AArch64/x86-64 with no silent fallback on selector refusal (EmitError::Selector). LLVM IR helper is planned one-way from LIR.","id":"backend-tier-architecture","kind":"invariant","path_hashes":{"crates/blaze-emit/src/sota/mod.rs":"f47289142d8e9044e9f0fcca4fb5c8b62fb402cd708274f06d0425225d99f260","crates/blaze-tier/src/route.rs":"c11998f675d38a65f5e36f52ad952af27daffebc9462e80468c900f0bf91ef4e","docs/plan/design/backend-next.md":"9a14d2696f2aea8ad861607a61b83285390970a3a2aad03046d15cb861967c02"},"paths":["crates/blaze-emit/src/sota/mod.rs","crates/blaze-tier/src/route.rs","docs/plan/design/backend-next.md"],"summary":"Codegen runs Reference/Fast baseline + native non-LLVM Sota optimizing tier today; LLVM tier is planned one-way from LIR.","symbols":["TierName::Fast","TierName::Reference","TierName::Sota","first_tier","optimizing_tier"],"verified_commit":"729f63879e","verified_date":"2026-12-02"}
- {"crates":["blaze-cas"],"detail":"Plain store state transitions emit Effect values into EffectList and accept Completion callbacks so Sim tests the exact core. Keep using EffectList, LaidVec, PieceVec, ReusedVec, and EntryVec aliases in signatures; raw Vec<Effect>/Vec<Box<...>> trips the allocs/ambient CI ratchets.","id":"blaze-cas-plain-core-sansio","kind":"invariant","path_hashes":{"crates/blaze-cas/src/plain/core.rs":"b9686d4181bf4380d059d70d93641b63d67354cf98c51c9e118f771b1f596ee5"},"paths":["crates/blaze-cas/src/plain/core.rs"],"summary":"blaze-cas plain/core.rs is #![blaze::sans_io] with bounded 9 MiB merge memory and type aliases for ratchet compliance.","symbols":["EffectList","Plain::stream_segment","Tiers"],"verified_commit":"4b9c2b0a2e","verified_date":"2026-12-02"}
- {"crates":["blaze-cli"],"detail":"Always target `--bin blaze` (never `--lib`) when running unit tests in `blaze-cli`. Note `blaze-fact-shim` is also built alongside `blaze` when the `sandbox` feature is enabled.","id":"blaze-cli-bin-only-no-lib","kind":"gotcha","path_hashes":{"crates/blaze-cli/Cargo.toml":"7e1f442aa64e658a0e100a25e599fabcf5e1355c5165aa2cf3b731c0e15f5ed1"},"paths":["crates/blaze-cli/Cargo.toml"],"summary":"blaze-cli defines [[bin]] targets (blaze, blaze-fact-shim) and has no --lib target.","symbols":["blaze","blaze-fact-shim"],"verified_commit":"729f63879e","verified_date":"2026-12-02"}
--{"crates":["blaze-ecs"],"detail":"Provides 64-bit generational Entity handles, unified Id relations/pairs (ChildOf/IsA/Prefab/Wildcard), contiguous SoA Table columns over blaze_own::Vec, CachedQuery, bounded observers, conflict-free Pipeline batches, bstd::data reflection, and a sans-IO Flecs Explorer HTTP/JSON/TAB API. Keep all allocations explicit and never add std or unsafe code.","id":"blaze-ecs-sansio-archetype","kind":"invariant","path_hashes":{"crates/blaze-ecs/src/lib.rs":"8c1a7d70bdfcaa86f2e76b1718913971f0a59dfe4219460b1caafcba82ee9611"},"paths":["crates/blaze-ecs/src/lib.rs"],"summary":"blaze-ecs is a #![no_std], #![forbid(unsafe_code)], #![blaze::sans_io] Flecs 4.2-equivalent archetype ECS crate.","symbols":["CachedQuery","Entity","Pipeline","Table","World"],"verified_commit":"a03b51a777","verified_date":"2026-12-01"}
-+{"crates":["blaze-ecs"],"detail":"Provides 64-bit generational Entity handles, unified Id relations/pairs (ChildOf/IsA/Prefab/Wildcard), contiguous SoA Table columns over blaze_own::Vec, CachedQuery, bounded observers, conflict-free Pipeline batches, bstd::data reflection, and a sans-IO Flecs Explorer HTTP/JSON/TAB API. Keep all allocations explicit and never add std or unsafe code.","id":"blaze-ecs-sansio-archetype","kind":"invariant","path_hashes":{"crates/blaze-ecs/src/lib.rs":"04fbf21c1d303309e6da1e2541a1db5ecde055334933ff207f99e43e183495f8"},"paths":["crates/blaze-ecs/src/lib.rs"],"summary":"blaze-ecs is a #![no_std], #![forbid(unsafe_code)], #![blaze::sans_io] Flecs 4.2-equivalent archetype ECS crate.","symbols":["CachedQuery","Entity","Pipeline","Table","World"],"verified_commit":"6eca055639","verified_date":"2026-12-03"}
- {"crates":["blaze-effects"],"detail":"Every function in blaze-effects is #![no_std], #![forbid(unsafe_code)], and sans-IO with explicit Alloc. state is decided by one primitive (shared-to-mut pointer cast / UnsafeCell::get / static mut / TLS / int-to-ptr), not type names; Allocator internal Cell bump pointers do not taint callers.","id":"blaze-effects-five-word-summary","kind":"invariant","path_hashes":{"crates/blaze-effects/src/lib.rs":"b8dc4c6c16bd795216717558838b7963138da6bac3aa17a2ed5df5d58006f75f","docs/plan/design/effect-check.md":"b5bb2a4961d2636334bba91cbc8e3c4da3d07bb63a5c4ab829277c678a8f8f6d"},"paths":["crates/blaze-effects/src/lib.rs","docs/plan/design/effect-check.md"],"summary":"blaze-effects tracks five effect words (p
+@@ -2,6 +2,35 @@
+ //! & glyph shaders + CoreText, driven by `blaze-sh`'s sans-IO structured pipeline engine,
+ //! O(1) CoW session forks, `blaze-vt` PTY terminal blocks, and live Rust cells via `blaze run`.
+ 
++/// Runloop wait timeout for the custom macOS event loop.
++/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
++/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
++#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
++const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
++    if is_not_shown {
++        0.1
++    } else if dirty {
++        0.0
++    } else {
++        0.008
++    }
++}
++
++#[cfg(test)]
++mod event_loop_tests {
++    use super::event_poll_timeout_secs;
++
++    #[test]
++    fn dirty_hidden_window_does_not_busy_spin() {
++        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
++        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
++        assert!(event_poll_timeout_secs(true, true) > 0.0);
++        assert!(event_poll_timeout_secs(false, true) > 0.0);
++        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
++        assert!(event_poll_timeout_secs(false, false) > 0.0);
++    }
++}
++
+ #[cfg(target_os = "macos")]
+ fn main() {
+     let args: Vec<String> = std::env::args().collect();
+@@ -100,8 +129,8 @@ mod macos_app {
+     use objc2_app_kit::{
+         NSApplication, NSApplicationActivationPolicy, NSAutoresizingMaskOptions, NSBackingStoreType,
+         NSCursor, NSEvent, NSEventMask, NSEventModifierFlags, NSEventType, NSMenu, NSMenuItem,
+-        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
+-        NSWindowTitleVisibility,
++        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
++        NSWindowStyleMask, NSWindowTitleVisibility,
+     };
+     use objc2_core_graphics::CGColor;
+     use objc2_foundation::{
+@@ -3347,14 +3376,17 @@ mod macos_app {
+                 dirty = true;
+             }
+             let lights = chrome.traffic_lights_visible();
+-            if traffic_lights_shown != Some(lights) {
+-                set_traffic_lights_visible(&window, lights);
+-                traffic_lights_shown = Some(lights);
+-            }
+             autoreleasepool(|_| {
++                if traffic_lights_shown != Some(lights) {
++                    set_traffic_lights_visible(&window, lights);
++                    traffic_lights_shown = Some(lights);
++                }
+                 // SAFETY: `NSDefaultRunLoopMode` is a valid Foundation static string.
+                 let mode = unsafe { NSDefaultRunLoopMode };
+-                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
++                let until = NSDate::dateWithTimeIntervalSinceNow(crate::event_poll_timeout_secs(
++                    dirty,
++                    was_hidden,
++                ));
+                 let mut events: Vec<Retained<NSEvent>> = Vec::with_capacity(8);
+                 {
+                     let mut on_resize = |rev: ResizeEvent| {
+@@ -6690,6 +6722,10 @@ mod macos_app {
+                 });
+             });
+ 
++            // Run the post-event update and render phase inside its own `autoreleasepool` so
++            // AppKit/Foundation temporaries (`window.setTitle`, `NSString`, `NSCursor`, Metal
++            // calls) drain every iteration instead of accumulating on the main thread's root pool.
++            let should_quit = autoreleasepool(|_| -> bool {
+             // Distinguish user-closed window from `Cmd+H` (app hidden) or `Cmd+M` (minimized to Dock)
+             // so hiding/minimizing keeps the shell alive and repaints cleanly on unhide.
+             let is_hidden_or_min = app.isHidden() || window.isMiniaturized();
+@@ -6700,9 +6736,15 @@ mod macos_app {
+                         ap.pty.hangup();
+                     }
+                 }
+-                break;
++                return true;
+             }
+-            if is_hidden_or_min {
++            // Occluded windows (another Space or fully covered) cannot be seen; skip drawing and
++            // background folder polling until macOS restores `Visible` so idle instances do not spin.
++            let is_occluded = !window
++                .occlusionState()
++                .contains(NSWindowOcclusionState::Visible);
++            let is_not_shown = is_hidden_or_min || is_occluded;
++            if is_not_shown {
+                 was_hidden = true;
+             } else if was_hidden {
+                 was_hidden = false;
+@@ -6784,8 +6826,9 @@ mod macos_app {
+                 }
+             }
+             let cur_fp_rev = blaze_shell::sysmon_driver::folder_proc_revision();
+-            if cur_fp_rev != last_folder_proc_rev
+-                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
++            if !is_not_shown
++              
 ```
 
-**File**: `crates/blaze-body-build/src/frame.rs` (modified, +36/-4)
+**File**: `crates/blaze-shell/src/render.rs` (modified, +106/-97)
 ```diff
-@@ -1,7 +1,7 @@
- //! The frame: which locals are values and which are memory, the function's signature, its entry
- //! block and the parameters of every body block (lib.rs, "The frame" and "Block parameters").
+@@ -6,7 +6,7 @@ use core::ffi::c_void;
+ use core::ptr::NonNull;
  
--use blaze_own::Vec;
-+use blaze_own::{Int, Vec};
- use core::alloc::Allocator;
+ use blaze_ui::shaders::{ClipRectGpu, GlyphInst, RectInst, ViewportUniform};
+-use objc2::rc::Retained;
++use objc2::rc::{Retained, autoreleasepool};
+ use objc2::runtime::ProtocolObject;
+ use objc2_foundation::NSString;
+ use objc2_metal::{
+@@ -309,111 +309,120 @@ impl Renderer {
+     }
  
- use blaze_body::{Block as BodyBlock, BlockKind as BodyKind, Local, LocalKind, Operand, Place, Proj, StmtKind, Value as BodyValue};
-@@ -583,17 +583,49 @@ impl<A: Allocator + Copy> Cx<'_, '_, '_, A> {
-             let va_ptr = self.b.target_intrinsic(va_intr, &[]);
-             self.put(va_local, V::One(va_ptr), va_lay)?;
-         }
--        // The body's blocks; a cleanup block only when panics unwind.
-+        // Compute reachability from entry block (ignoring `Edge::Unwind` under `Panic::Abort`) so
-+        // orphaned dead/cleanup blocks left by drop elaboration are never emitted into LIR with
-+        // 0-predecessor `Op::Param`s.
-+        let n_blocks = self.v.blocks().widen_to::<usize>();
-+        let mut reachable: Vec<bool, A> = Vec::with_capacity_in(n_blocks, self.alloc);
-+        reachable.resize(n_blocks, false);
-+        let first = self.v.block_of(self.v.entry());
-+        if let Some(slot) = reachable.get_mut(first.index()) {
-+            *slot = true;
-+            let mut work: Vec<BodyBlock, A> = Vec::with_capacity_in(n_blocks.min(128), self.alloc);
-+            work.push(first);
-+            while let Some(b) = work.pop() {
-+                let term = self.v.terminator(b);
-+                let kind = self.v.stmt(term).kind;
-+                let allow_unwind = self.panic == Panic::Unwind;
-+                self.v.for_each_edge(&kind, |to, edge| {
-+                    if edge == blaze_body::Edge::Unwind && !allow_unwind {
-+                        return;
-+                    }
-+                    if let Some(seen) = reachable.get_mut(to.index())
-+                        && !*seen
-+                    {
-+                        *seen = true;
-+                        work.push(to);
-+                    }
-+                });
+     pub fn draw(&self, layer: &CAMetalLayer, frame: &FrameDraw<'_>) {
+-        let Some(drawable) = layer.nextDrawable() else {
+-            return;
+-        };
+-        let rpd = MTLRenderPassDescriptor::new();
+-        // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
+-        let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
+-        att.setTexture(Some(&drawable.texture()));
+-        att.setLoadAction(MTLLoadAction::Clear);
+-        att.setStoreAction(MTLStoreAction::Store);
+-        // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
+-        // the margin around the content card) stays transparent so the blur behind shows. The
+-        // blend writes premultiplied alpha, which CoreAnimation composites as-is.
+-        att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
+-        let Some(cb) = self.queue.commandBuffer() else {
+-            return;
+-        };
+-        let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
+-            return;
+-        };
+-        self.encode_frame(&enc, frame);
+-        enc.endEncoding();
+-        if layer.presentsWithTransaction() {
+-            // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
+-            // scheduled, and present inside the active CoreAnimation transaction so the window
+-            // border and reflowed pixels move atomically with zero stretching or black gaps.
+-            cb.commit();
+-            cb.waitUntilScheduled();
+-            drawable.present();
+-        } else {
+-            cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
+-            cb.commit();
+-        }
++        // Drain autoreleased `CAMetalDrawable` (which holds an `IOSurfaceSharedEvent` Mach port),
++        // `MTLCommandBuffer`, and render encoder on every frame so callers outside an AppKit
++        // runloop pool never accumulate drawables or exhaust macOS's 65,535 shared-event table.
++        autoreleasepool(|_| {
++            let Some(drawable) = layer.nextDrawable() else {
++                return;
++            };
++            let rpd = MTLRenderPassDescriptor::new();
++            // SAFETY: color attachment 0 always exists on a freshly allocated descriptor.
++            let att = unsafe { rpd.colorAttachments().objectAtIndexedSubscript(0) };
++            att.setTexture(Some(&drawable.texture()));
++            att.setLoadAction(MTLLoadAction::Clear);
++            att.setStoreAction(MTLStoreAction::Store);
++            // The window is see-through: what the scene leaves undrawn (the sidebar's backdrop and
++            // the margin around the content card) stays transparent so the blur behind shows. The
++            // blend writes premultiplied alpha, which CoreAnimation composites as-is.
++            att.setClearColor(MTLClearColor { red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0 });
++            let Some(cb) = self.queue.commandBuffer() else {
++                return;
++            };
++            let Some(enc) = cb.renderCommandEncoderWithDescriptor(&rpd) else {
++                return;
++            };
++            self.encode_frame(&enc, frame);
++            enc.endEncoding();
++            if layer.presentsWithTransaction() {
++                // Apple Metal / `den-native` synchronized resize protocol: commit, wait until
++                // scheduled, and present inside the active CoreAnimation transaction so the window
++                // border and reflowed pixels move atomically with zero stretching or black gaps.
++                cb.commit();
++                cb.waitUntilScheduled();
++                drawable.present();
++            } else {
++                cb.presentDrawable(ProtocolObject::from_ref(&*drawable));
++                cb.commit();
 +            }
++        });
+     }
+ 
+     /// Render a frame directly into an offscreen CPU-readable Metal texture and return it
+     /// encoded as PNG (deterministic, zero Screen Recording permissions required). Writing the
+     /// file is the caller's: the renderer does no file IO.
+     pub fn render_png(&self, width_px: usize, height_px: usize, frame: &FrameDraw<'_>) -> Result<Vec<u8>, RenderError> {
+-        let w = width_px.max(1);
+-        let h = height_px.max(1);
+-        // SAFETY: valid 2D BGRA8Unorm descriptor of positive dimensions.
+-        let td = unsafe {
+-            MTLTextureDescriptor::texture2DDescriptorWithPixelFormat_width_height_mipmapped(
+-                PIXEL_FORMAT,
+-                w,
+-                h,
+-                false,
+-            )
+-        };
+-        td.setUsage(MTLTexture
+```
+
+---
+
+### Incident Patch 3: `28e0ea2a` (2026-12-04)
+**Commit Message**: feat(gpu): first-class GPU compute IR, safe shared-memory/enum emitter, MTLBinaryArchive cache, typed render graph, and NORTH SEA v4 (#3053)
+
+## Summary
+Makes GPU computing, differentiation, shared-memory algorithms, and
+typed render graphs first-class across blaze's compiler & silicon stack
+(Wave 1), and dogfoods every pillar live in **NORTH SEA v4**
+(`crates/gpu/examples/storm_vessel_120hz.rs`, Wave 2):
+
+1. **First-Class Compute Syntax & Structured `blaze-cir`
+(`crates/parser`, `crates/blaze-cir`):**
+- Added first-class `grad[x](...)`, `vjp[x](...)`, `jvp[x](...)`,
+`stencil [x: W, z: H] { ... }`, and multi-index receiver syntax under
+`Extensions::COMPUTE` / `Extensions::BLAZE_2027`
+(`crates/parser/src/grammar/expressions/{mod.rs,atom.rs}`,
+`crates/parser/src/tests/compute.rs`).
+- Added structured `ComputeOp::{Fft2d, Stencil2d, FusedMapStencil}` and
+`BoundaryMode::{Clamp, Wrap, Neumann}` across `ir.rs`, `egraph.rs` (Rule
+1b map→stencil fusion), `eval.rs` (`#![no_std]` CPU oracle), `diff.rs`
+(exact VJP/JVP rules), `frontend.rs` (`fft2d`, `ifft2d`, `stencil2d`,
+`grad`), `lower_ane.rs`, `lower_gpu.rs` (on-chip `threadgroup` SRAM
+Radix-2 FFT + halo-cached tiled stencil MSL & WGSL), `l
+
+**File**: `crates/blaze-cir/src/diff.rs` (modified, +180/-2)
+```diff
+@@ -17,8 +17,8 @@ use blaze_own::{AVec, Alloc};
+ 
+ use crate::eval::{EvalError, EvalOutputs, eval_f32_verified};
+ use crate::ir::{
+-    CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy,
+-    ScalarTy, Shape, VerifiedGraph,
++    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId,
++    NumericPolicy, ScalarTy, Shape, VerifiedGraph,
+ };
+ 
+ /// Symbolic differentiation direction on [`ComputeGraph`].
+@@ -809,6 +809,43 @@ fn clone_primal_node(
+             let mi = remap(initial)?;
+             Ok((builder.graph.worklist(mi, max_waves, capacity, node.policy), None))
+         }
++        ComputeOp::Fft2d { input, width, height, inverse } => {
++            let mi = remap(input)?;
++            let id = builder.graph.push_node(ComputeNode {
++                op: ComputeOp::Fft2d { input: mi, width, height, inverse },
++                shape: node.shape,
++                ty: node.ty,
++                policy: node.policy,
++            });
++            Ok((id, None))
 +        }
-+        // The body's reachable blocks; a cleanup block only when panics unwind.
-         for bi in 0..self.v.blocks() {
--            let row = self.v.block(BodyBlock(bi));
-+            let bb = BodyBlock(bi);
-+            if !reachable.get(bb.index()).copied().unwrap_or(false) {
-+                self.blocks.push(None);
++        ComputeOp::Stencil2d { input, width, height, radius, boundary } => {
++            let mi = remap(input)?;
++            let id = builder.graph.push_node(ComputeNode {
++                op: ComputeOp::Stencil2d { input: mi, width, height, radius, boundary },
++                shape: node.shape,
++                ty: node.ty,
++                policy: node.policy,
++            });
++            Ok((id, None))
++        }
++        ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
++            let mi = remap(input)?;
++            let id = builder.graph.push_node(ComputeNode {
++                op: ComputeOp::FusedMapStencil {
++                    input: mi,
++                    map_op,
++                    width,
++                    height,
++                    radius,
++                    boundary,
++                },
++                shape: node.shape,
++                ty: node.ty,
++                policy: node.policy,
++            });
++            Ok((id, None))
++        }
+     }
+ }
+ 
+@@ -1193,6 +1230,75 @@ pub fn differentiate_reverse<'a>(
+             ComputeOp::Worklist { .. } => {
+                 return Err(DiffError::NonDifferentiableOp);
+             }
++            ComputeOp::Fft2d { input, width, height, inverse } => {
++                // Exact real-inner-product adjoint of the 2D DFT:
++                //   F^T(dy) = (W * H) * F^{-1}(dy)
++                //   (F^{-1})^T(dy) = (1 / (W * H)) * F(dy)
++                let ndy = builder.materialize(dy, cloned_y);
++                let adj_fft = builder.graph.fft2d(ndy, !inverse, policy);
++                let n_elems = (width as f32) * (height as f32);
++                let scale = if inverse { 1.0_f32 / n_elems } else { n_elems };
++                let contrib = builder.scale(SymVal::Node(adj_fft), scale, policy);
++                adjoints[input.index()] = builder.add(adjoints[input.index()], contrib, policy);
++            }
++            ComputeOp::Stencil2d { input, radius, boundary, .. } => {
++                // Symmetric linear stencil operator: adjoint S^T = S.
++                let contrib = match dy {
++                    SymVal::Uniform { .. }
++                        if matches!(boundary, BoundaryMode::Wrap | BoundaryMode::Neumann)
++                            || radius == 1 =>
++                    {
++                        builder.simplifications += 1;
++                        dy
++                    }
++                    _ => {
++                        let ndy = builder.materialize(dy, cloned_y);
++                        SymVal::Node(builder.graph.stencil2d(ndy, radius, boundary, policy))
++                    }
++                };
++                adjoints[input.index()] = builder.add(adjoints[input.index()], contrib, policy);
++            }
++            ComputeOp::FusedMapStencil { input, map_op, radius, boundary, .. } => {
++                let in_node = graph.nodes()[input.index()];
++                let px = primal_map[input.index()].ok_or(DiffError::InvalidNode)?;
++                let d_mapped = match dy {
++                    SymVal::Uniform { .. }
++                        if matches!(boundary, BoundaryMode::Wrap | BoundaryMode::Neumann)
++                            || radius == 1 =>
++                    {
++                        builder.simplifications += 1;
++                        dy
++                    }
++                    _ => {
++                        let ndy = builder.materialize(dy, cloned_y);
++                        SymVal::Node(builder.graph.stencil2d(ndy, radius, boundary, policy))
++                    }
++                };
++                let contrib = match map_op {
++                    ElemOp::Add => builder.scale(d_mapped, 2.0, policy),
++                    ElemOp::Sub => SymVal::zero(in_node.shape, in_node.ty, policy),
++                    ElemOp::Mul => {
++                        let x_dm = builder.mul(SymVal::Node(px), d_mapped, policy);
++              
+```
+
+**File**: `crates/blaze-cir/src/egraph.rs` (modified, +59/-0)
+```diff
+@@ -27,6 +27,8 @@ pub struct EClassId(pub u32);
+ pub struct RewriteStats {
+     /// Number of `Map -> Reduce` pairs fused into [`ComputeOp::FusedMapReduce`].
+     pub map_reduce_fused: u32,
++    /// Number of `Map -> Stencil2d` pairs fused into [`ComputeOp::FusedMapStencil`].
++    pub map_stencil_fused: u32,
+     /// Number of attention chains fused into [`ComputeOp::FusedFlashAttention`].
+     pub flash_attention_fused: u32,
+     /// Number of candidate online-softmax fusions rejected due to [`crate::ir::NumericPolicy`].
+@@ -192,6 +194,27 @@ pub fn optimize_graph(graph: &mut ComputeGraph<'_>) -> RewriteStats {
+             }
+         }
+ 
++        // Rule 1b: Map-Stencil Fusion (`Stencil2d(Map(x, op)) -> FusedMapStencil(x, op, ...)`).
++        for idx in 0..n {
++            let id = NodeId(idx as u32);
++            if graph.is_dead(id) {
 +                continue;
 +            }
-+            let row = self.v.block(bb);
-             let block = match (row.kind, self.panic) {
-                 (BodyKind::Cleanup, Panic::Abort) => None,
-                 (BodyKind::Cleanup, Panic::Unwind) => Some(self.b.create_block(BlockKind::Cold)),
-                 (BodyKind::Normal, _) => Some(self.b.create_block(BlockKind::Normal)),
-             };
-             self.blocks.push(block);
++            if let Some((fused, unfused_hbm, fused_hbm)) = match_map_stencil(graph, id) {
++                let class = EClassId(id.0);
++                let root = egraph.find(class);
++                if unfused_hbm > egraph.best_cost[root.0 as usize] {
++                    egraph.best_cost[root.0 as usize] = unfused_hbm;
++                }
++                if egraph.offer_equivalent(class, fused, fused_hbm) {
++                    let best = egraph.best_for(class);
++                    graph.replace_node(id, best);
++                    stats.map_stencil_fused += 1;
++                    changed = true;
++                }
++            }
++        }
++
+         if !changed {
+             break;
          }
--        let first = self.v.block_of(self.v.entry());
-         let to = self.lir_block(first)?;
-         let args = self.args_for(first)?;
-         self.b.jump((to, &args));
-```
-
-**File**: `crates/blaze-data/src/lib.rs` (modified, +2/-0)
-```diff
-@@ -62,6 +62,7 @@ mod map;
- mod path;
- mod plant;
- pub mod pointer;
-+pub mod reflect;
- mod traits;
- #[cfg(feature = "std")]
- #[allow(blaze::std_use, reason = "the `std` feature alone: impls for std's `String`, `Vec` and `PathBuf`")]
-@@ -89,6 +90,7 @@ pub use lossy::{
- pub use map::{Map, Taken};
- pub use plant::DataPlant;
- pub use path::{At, Cursor, Extra, Fields, Shape, ShapeError, Step, write_step};
-+pub use reflect::{FieldDesc, ReflectType, TypeReflect, TypeTag};
- pub use traits::{FromValue, ToValue};
- pub use value::{Int, Kind, Value};
- pub use walk::{Build, Order, Visit, Walk};
-```
-
-**File**: `crates/blaze-data/src/reflect.rs` (added, +501/-0)
-```diff
-@@ -0,0 +1,501 @@
-+//! Single home for deterministic compile-time field & type reflection metadata (`TypeTag`,
-+//! `FieldDesc`, `TypeReflect`, `ReflectType`).
-+//!
-+//! Shared across `bstd::reflect`, `bstd::ecs::reflect`, and zero-copy V1 -> V2 schema derivation
-+//! (`blaze-state`) so field offsets, sizes, alignments, and type tags have one canonical
-+//! representation (Rule 30).
-+
-+#![blaze::sans_io]
-+
-+use core::alloc::Allocator;
-+
-+use blaze_own::{AllocFailure, String as OwnString, Vec as OwnVec};
-+
-+use crate::{Int, Map, Value};
-+
-+/// Deterministic canonical type tag emitted by Blaze comptime reflection (`inline for f in
-+/// fields_of::<T>()`) and stored in [`FieldDesc::type_tag`].
-+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-+#[repr(u8)]
-+pub enum TypeTag {
-+    Bool = 0,
-+    I8 = 1,
-+    I16 = 2,
-+    I32 = 3,
-+    I64 = 4,
-+    I128 = 5,
-+    Isize = 6,
-+    U8 = 7,
-+    U16 = 8,
-+    U32 = 9,
-+    U64 = 10,
-+    U128 = 11,
-+    Usize = 12,
-+    F16 = 13,
-+    F32 = 14,
-+    F64 = 15,
-+    F128 = 16,
-+    Char = 17,
-+    Str = 18,
-+    Slice = 19,
-+    Array = 20,
-+    Tuple = 21,
-+    Struct = 22,
-+    Enum = 23,
-+    Union = 24,
-+    Record = 25,
-+    Ref = 26,
-+    Ptr = 27,
-+    Fn = 28,
-+    Never = 29,
-+    Opaque = 30,
-+}
-+
-+/// Const byte-slice equality (zero indexing, `#![no_std]`).
-+#[inline]
-+const fn str_eq(a: &str, b: &str) -> bool {
-+    let mut ab = a.as_bytes();
-+    let mut bb = b.as_bytes();
-+    if ab.len() != bb.len() {
-+        return false;
-+    }
-+    while let (Some((&a0, ar)), Some((&b0, br))) = (ab.split_first(), bb.split_first()) {
-+        if a0 != b0 {
-+            return false;
-+        }
-+        ab = ar;
-+        bb = br;
-+    }
-+    true
-+}
-+
-+impl TypeTag {
-+    /// Canonical lowercase wire string for this type tag (matching `inline for f in fields_of::<T>()`).
-+    #[inline]
-+    pub const fn as_str(self) -> &'static str {
-+        match self {
-+            Self::Bool => "bool",
-+            Self::I8 => "i8",
-+            Self::I16 => "i16",
-+            Self::I32 => "i32",
-+            Self::I64 => "i64",
-+            Self::I128 => "i128",
-+            Self::Isize => "isize",
-+            Self::U8 => "u8",
-+            Self::U16 => "u16",
-+            Self::U32 => "u32",
-+            Self::U64 => "u64",
-+            Self::U128 => "u128",
-+            Self::Usize => "usize",
-+            Self::F16 => "f16",
-+            Self::F32 => "f32",
-+            Self::F64 => "f64",
-+            Self::F128 => "f128",
-+            Self::Char => "char",
-+            Self::Str => "str",
-+            Self::Slice => "slice",
-+            Self::Array => "array",
-+            Self::Tuple => "tuple",
-+            Self::Struct => "struct",
-+            Self::Enum => "enum",
-+            Self::Union => "union",
-+            Self::Record => "record",
-+            Self::Ref => "ref",
-+            Self::Ptr => "ptr",
-+            Self::Fn => "fn",
-+            Self::Never => "never",
-+            Self::Opaque => "opaque",
-+        }
-+    }
-+
-+    /// Parses a canonical tag string emitted by `inline for f in fields_of::<T>()` into a [`TypeTag`].
-+    pub const fn from_tag_str(s: &str) -> Self {
-+        if str_eq(s, "bool") {
-+            Self::Bool
-+        } else if str_eq(s, "i8") {
-+            Self::I8
-+        } else if str_eq(s, "i16") {
-+            Self::I16
-+        } else if str_eq(s, "i32") {
-+            Self::I32
-+        } else if str_eq(s, "i64") {
-+            Self::I64
-+        } else if str_eq(s, "i128") {
-+            Self::I128
-+        } else if str_eq(s, "isize") {
-+            Self::Isize
-+        } else if str_eq(s, "u8") {
-+            Self::U8
-+        } else if str_eq(s, "u16") {
-+            Self::U16
-+        } else if str_eq(s, "u32") {
-+            Self::U32
-+        } else if str_eq(s, "u64") {
-+            Self::U64
-+        } else if str_eq(s, "u128") {
-+            Self::U128
-+        } else if str_eq(s, "usize") {
-+            Self::Usize
-+        } else if str_eq(s, "f16") {
-+            Self::F16
-+        } else if str_eq(s, "f32") {
-+            Self::F32
-+        } else if str_eq(s, "f64") {
-+            Self::F64
-+        } else if str_eq(s, "f128") {
-+            Self::F128
-+        } else if str_eq(s, "char") {
-+            Self::Char
-+        } else if str_eq(s, "str") {
-+            Self::Str
-+        } else if str_eq(s, "slice") {
-+            Self::Slice
-+        } else if str_eq(s, "array") {
-+            Self::Array
-+        } else if str_eq(s, "tuple") {
-+            Self::Tuple
-+        } else if str_eq(s, "struct") {
-+            Self::Struct
-+        } else if str_eq(s, "enum") {
-+            Self::Enum
-+        } else if str_eq(s, "union") {
-+            Self::Union
-+        } else if str_eq(s, "record") {
-+            Self::Record
-+        } else if str_eq(s, "ref") {
-+            Self::Ref
-+        } else if str_eq(s, "ptr") {
-+            Self::Ptr
-+        } else if str_eq(s, "fn") {
-+            Self::Fn
-+   
-```
-
-**File**: `crates/blaze-ecs/src/column.rs` (modified, +4/-1)
-```diff
-@@ -12,7 +12,7 @@ use blaze_data::Value;
- 
- use super::error::EcsError;
- use super::id::{ComponentId, TableId};
--use super::reflect::{ReflectComponent, ReflectError};
-+use super::reflect::{ReflectComponent, ReflectError, TypeReflect};
- 
- /// Optional safe reflection vtable stored per reflected [`TypedColumn`].
- pub(crate) struct ReflectVtable<T: 'static, A: Allocator + Copy> {
-@@ -528,6 +528,9 @@ pub struct ComponentMeta<A: Allocator + Copy> {
-     pub can_copy: bool,
-     /// Whether live `bstd::data` reflection is enabled for this component.
-     pub reflected: bool,
-+    /// Optional deterministic comptime [`TypeReflect`] metadata (field names, offsets, sizes,
-+    /// alignments, and canonical type tags).
-+    pub type_reflect: Option<&'static TypeReflect>,
-     pub(crate) schema_fn: Option<fn(A) -> Result<Value<A>, AllocFailure>>,
-     pub(crate) validate_value_fn: Option<fn(&Value<A>, A) -> Result<(), ReflectError>>,
- }
-```
-
-**File**: `crates/blaze-ecs/src/lib.rs` (modified, +4/-2)
-```diff
-@@ -22,7 +22,7 @@
- //! - [`world`]: Core [`World`] API with prefab inheritance (`IsA`), hierarchy cascade (`ChildOf`),
- //!   arbitrary relations, and deterministic [`World::snapshot_tab`] summaries.
- //! - [`reflect`]: Live `bstd::data`-backed component reflection ([`ReflectComponent`],
--//!   [`ReflectError`], and [`reflect_struct!`]).
-+//!   [`ReflectError`], [`TypeReflect`], [`FieldDesc`], [`TypeTag`], and `inline for` reflection).
- //! - [`explorer`]: Pure sans-IO Flecs Explorer HTTP/JSON/TAB API ([`handle_request`],
- //!   [`handle_http_request`], [`ExplorerResponse`]) and embedded Web UI ([`EXPLORER_HTML`]).
- 
-@@ -47,6 +47,8 @@ pub mod query;
- pub mod query_macro;
- pub mod reactive;
- pub mod reflect;
-+#[cfg(blaze)]
-+pub mod reflect_extended;
- #[macro_use]
- pub mod scene_macro;
- pub mod table;
-@@ -70,7 +72,7 @@ pub use query::{CachedQuery, QuerySpec, QueryTerm};
- pub use reactive::{
-     EffectId, IncrementalCount, IncrementalFilter, Memo, NodeId, ReactiveGraph, ReadCx, Signal,
- };
--pub use reflect::{ReflectComponent, ReflectError};
-+pub use reflect::{FieldDesc, ReflectComponent, ReflectError, ReflectType, TypeReflect, TypeTag};
- pub use table::Table;
- pub use typed::{
-     Bundle, ChildOf, CopyBundle, EntityMut, IsA, NoParent, Prefab, PrefabInit, PrefabParent,
-```
-
-**File**: `crates/blaze-ecs/src/reflect.rs` (modified, +32/-3)
-```diff
-@@ -2,9 +2,11 @@
- //!
- //! - [`ReflectError`]: typed reflection, decoding, and lookup error enum.
- //! - [`ReflectComponent`]: reflection trait bridging Rust component types with
--//!   [`blaze_data::Value`], schema inspection, full decoding, and partial-map in-place patching.
--//! - [`reflect_struct!`]: zero-boilerplate declarative macro implementing [`blaze_data::ToValue`],
--//!   [`blaze_data::FromValue`], and [`ReflectComponent`] for any plain Rust struct.
-+//!   [`blaze_data::Value`], [`TypeReflect`] layout descriptors, schema inspection, full decoding,
-+//!   and partial-map in-place patching.
-+//! - Zero-proc-macro `#[blaze::reflect]` + `inline for` helpers (under `cfg(blaze)` in
-+//!   `reflect_extended`): [`reflect_fields_in`], [`reflect_struct_to_value`],
-+//!   [`reflect_struct_patch`], and [`reflect_struct_schema`].
- 
- use core::alloc::Allocator;
- use core::fmt::{self, Write as _};
-@@ -13,6 +15,14 @@ use blaze_own::{AllocFailure, FixedString, String as OwnString};
- 
- use blaze_data::{Cursor, FromValue, Kind, Map, Shape, ShapeError, ToValue, Value};
- 
-+pub use blaze_data::reflect::{FieldDesc, ReflectType, TypeReflect, TypeTag};
-+
-+#[cfg(blaze)]
-+pub use super::reflect_extended::{
-+    FieldsOf, fields_of, reflect_fields_in, reflect_struct_patch, reflect_struct_schema,
-+    reflect_struct_to_value,
-+};
-+
- use super::error::EcsError;
- use super::id::{ComponentId, Entity};
- 
-@@ -118,6 +128,14 @@ pub trait ReflectComponent: 'static {
-     /// - Structs: `{"kind": "struct", "name": "Pos", "fields": [{"name": "x", "type": "f32"}, ...]}`
-     fn schema<A: Allocator + Copy>(alloc: A) -> Result<Value<A>, AllocFailure>;
- 
-+    /// Optional static [`TypeReflect`] metadata (field names, offsets, sizes, alignments, and
-+    /// canonical [`TypeTag`]s) for automatic Flecs Explorer inspection and zero-copy V1 -> V2
-+    /// schema derivation.
-+    #[inline]
-+    fn type_reflect() -> Option<&'static TypeReflect> {
-+        None
-+    }
-+
-     /// Construct a fresh value from a [`Value`] (used by `POST /api/entity` and component attach).
-     fn from_patch_value<A: Allocator + Copy>(
-         val: &Value<A>,
-@@ -376,6 +394,17 @@ pub fn struct_schema<A: Allocator + Copy>(
-     Ok(Value::Map(root))
+@@ -398,6 +421,42 @@ fn match_map_reduce(graph: &ComputeGraph<'_>, red_id: NodeId) -> Option<(Compute
+     Some((fused, unfused_hbm, fused_hbm))
  }
  
-+/// Build a canonical struct schema [`Value`] directly from a deterministic [`TypeReflect`]
-+/// descriptor (preserving `"name"`/`"type"` for Flecs Explorer alongside `"tag"`, `"index"`,
-+/// `"offset"`, `"size"`, and `"align"`).
-+#[inline]
-+pub fn struct_schema_from_reflect<A: Allocator + Copy>(
-+    reflect: &TypeReflect,
-+    alloc: A,
-+) -> Result<Value<A>, AllocFailure> {
-+    reflect.to_schema_value(alloc)
-+}
++/// Matches `Stencil2d(Map(x, map_op), w, h, r, bc)` for unary or self-binary maps,
++/// eliminating the intermediate DRAM spill into [`ComputeOp::FusedMapStencil`].
++fn match_map_stencil(graph: &ComputeGraph<'_>, st_id: NodeId) -> Option<(ComputeNode, u64, u64)> {
++    let nodes = graph.nodes();
++    let st_node = nodes[st_id.index()];
 +
- /// Build a canonical single-field newtype struct schema:
- /// `{"kind": "newtype", "name": "<Name>", "type": "<Inner>"}`.
- pub fn newtype_schema<A: Allocator + Copy>(
-```
-
-**File**: `crates/blaze-ecs/src/reflect_extended.rs` (added, +154/-0)
-```diff
-@@ -0,0 +1,154 @@
-+//! Zero-proc-macro `inline for` ECS component reflection (`cfg(blaze)` only).
-+//!
-+//! Uses Blaze's single `inline for` comptime unrolling keyword (`inline for (name, field) in v`
-+//! and `inline for f in fields_of::<T>()`) so any `#[blaze::reflect]` struct reflects its fields,
-+//! offsets, sizes, alignments, type tags, values, patches, and Flecs Explorer schemas with zero
-+//! proc macros and zero hand-written per-struct boilerplate (Rule 56).
-+
-+use core::alloc::Allocator;
-+use core::marker::PhantomData;
-+
-+use blaze_data::{Int, Map, Value};
-+use blaze_own::{AllocFailure, String as OwnString, Vec as OwnVec};
-+
-+use super::reflect::{FieldDesc, ReflectComponent, ReflectError};
-+
-+/// Zero-sized compile-time field iterable marker for `inline for f in fields_of::<T>()`.
-+pub struct FieldsOf<T: ?Sized>(PhantomData<fn(T) -> T>);
-+
-+impl<T: ?Sized> Clone for FieldsOf<T> {
-+    fn clone(&self) -> Self {
-+        *self
-+    }
-+}
-+
-+impl<T: ?Sized> Copy for FieldsOf<T> {}
-+
-+/// Returns the compile-time field iterable marker consumed by `inline for f in fields_of::<T>()`.
-+#[inline(always)]
-+pub const fn fields_of<T: ?Sized>() -> FieldsOf<T> {
-+    FieldsOf(PhantomData)
-+}
-+
-+/// Collects deterministic [`FieldDesc`] metadata (`name`, `index`, `offset`, `size`, `align`,
-+/// `ty_name`, `type_tag`) for every field of `T` via `inline for f in fields_of::<T>()`.
-+pub fn reflect_fields_in<T: 'static, A: Allocator + Copy>(
-+    alloc: A,
-+) -> Result<OwnVec<FieldDesc, A>, AllocFailure> {
-+    let mut out = OwnVec::new_in(alloc);
-+    inline for f in fields_of::<T>() {
-+        out.try_push(FieldDesc::from_raw(
-+            f.name,
-+            f.index,
-+            f.offset,
-+            f.size,
-+            f.align,
-+            f.ty_name,
-+            f.type_tag,
-+        ))
-+        .map_err(|r| r.why)?;
-+    }
-+    Ok(out)
-+}
-+
-+/// Serializes any struct `T` whose fields implement [`ReflectComponent`] into a format-neutral
-+/// [`Value::Map`] via `inline for (name, field) in value` with zero proc macros.
-+pub fn reflect_struct_to_value<T, A: Allocator + Copy>(
-+    value: &T,
-+    alloc: A,
-+) -> Result<Value<A>, ReflectError>
-+where
-+    for<F in fields(T)> F: ReflectComponent,
-+{
-+    let mut map = Map::new_in(alloc);
-+    inline for (name, field) in value {
-+        let key = OwnString::try_from_str_in(name, alloc)?;
-+        let encoded = field.reflect_to_value(alloc)?;
-+        map.insert(key, encoded);
-+    }
-+    Ok(Value::Map(map))
-+}
-+
-+/// Patches any struct `T` in place from a full or partial [`Value::Map`] via
-+/// `inline for (name, field) in dst` with zero proc macros.
-+pub fn reflect_struct_patch<T, A: Allocator + Copy>(
-+    dst: &mut T,
-+    patch: &Value<A>,
-+    alloc: A,
-+) -> Result<(), ReflectError>
-+where
-+    for<F in fields(T)> F: ReflectComponent,
-+{
-+    let Some(patch_map) = patch.as_map() else {
-+        return Err(ReflectError::Shape(blaze_data::Shape::Expected {
-+            expected: blaze_data::Kind::Map,
-+            found: patch.kind(),
-+        }));
++    let ComputeOp::Stencil2d { input: map_id, width, height, radius, boundary } = st_node.op else {
++        return None;
 +    };
-+    inline for (name, field) in dst {
-+        if let Some(sub) = patch_map.get(name) {
-+            field.patch_value(sub, alloc)?;
-+        }
++    let map_node = nodes.get(map_id.index()).copied()?;
++    if map_node.ty != st_node.ty {
++        return None;
 +    }
-+    Ok(())
++
++    let ComputeOp::Map { inputs: [x_id, y_id], arity, kind: map_op, .. } = map_node.op else {
++        return None;
++    };
++    let single_source = arity == 1 || (arity == 2 && x_id == y_id);
++    if !single_source {
++        return None;
++    }
++
++    let unfused_hbm = graph
++        .node_hbm_bytes(&map_node)
++        .saturating_add(graph.node_hbm_bytes(&st_node));
++    let fused = ComputeNode {
++        op: ComputeOp::FusedMapStencil { input: x_id, map_op, width, height, radius, boundary },
++        shape: st_node.shape,
++        ty: st_node.ty,
++        policy: st_node.policy,
++    };
++    let fused_hbm = graph.node_hbm_bytes(&fused);
++
++    Some((fused, unfused_hbm, fused_hbm))
 +}
 +
-+/// Builds a canonical Flecs Explorer & zero-copy storage schema [`Value`] directly from
-+/// `inline for f in fields_of::<T>()` (`name`, `type`, `tag`, `index`, `offset`, `size`, `align`).
-+pub fn reflect_struct_schema<T: 'static, A: Allocator + Copy>(
-+    name: &str,
-+    alloc: A,
-+) -> Result<Value<A>, AllocFailure> {
-+    let mut root = Map::new_in(alloc);
-+    root.insert(
-+        OwnString::try_from_str_in("kind", alloc)?,
-+        Value::Text(OwnString::try_from_str_in("struct", alloc)?),
-+    );
-+    root.insert(
-+        OwnString::try_from_str_in("name", alloc)?,
-+        Value::Text(OwnString::try_from_str_in(name, alloc)?),
-+    );
-+    root.insert(
-+        OwnString::try_from_str_in("size", alloc)?,
-+        Value::Int(Int::from(blaze_int::Cast::<usize, u64>::widen(core::mem::size_of::<T>()))),
-+    );
-+    root.insert(
-+        OwnString::try_from_str_in("align", alloc)?,
-+        Value::Int(Int::from(blaze_int::Cast::<usize, u64>::widen(core::mem::align_of::<T>()))),
-+    );
-+    let mut list = OwnVec::new_in(alloc);
-+    inline for f in fields_of::<T>() {
-+        let mut fobj = Map::new_in(alloc);
-+        fobj.insert(
-+            OwnString::try_from_str_in("name", alloc)?,
-+            Value::Text(OwnString::try_from_str_in(f.name, alloc)?),
-+        );
-+        fobj.insert(
-+            OwnString::try_from_str_in("type", alloc)?,
-+            Value::Text(OwnString::try_from_str_in(f.ty_name, alloc)?),
-+        );
-+        fobj.insert(
-+            OwnString::try_from_str_in("tag", alloc)?,
-+            Value::Text(OwnString::try_from_str_in(f.type_tag, alloc)?),
-+        );
-+        fobj.insert(
-+            OwnString::try_from_str_in("index", alloc)?,
-+            Value::Int(Int::from(blaze_int::Cast::<usize, u64>:
+ /// Marks every node not reachable from [`ComputeGraph::outputs`] as dead.
+ fn eliminate_dead_intermediates(graph: &mut ComputeGraph<'_>) {
+     let alloc = graph.allocator();
+```
+
+**File**: `crates/blaze-cir/src/eval.rs` (modified, +242/-1)
+```diff
+@@ -9,7 +9,10 @@ use core::fmt;
+ 
+ use blaze_own::{AVec, Alloc};
+ 
+-use crate::ir::{CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, ScalarTy, VerifiedGraph};
++use crate::ir::{
++    BoundaryMode, CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, ScalarTy,
++    VerifiedGraph,
++};
+ 
+ /// Typed error returned by [`eval_f32`] and [`eval_f32_verified`].
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -174,6 +177,34 @@ pub fn eval_f32_verified<'a>(
+             ComputeOp::Worklist { initial, .. } => {
+                 AVec::from_slice_in(values[initial.index()].as_slice(), alloc)
+             }
++            ComputeOp::Fft2d { input, width, height, inverse } => eval_fft2d(
++                values[input.index()].as_slice(),
++                node.shape,
++                width as usize,
++                height as usize,
++                inverse,
++                alloc,
++            ),
++            ComputeOp::Stencil2d { input, width, height, radius, boundary } => eval_stencil2d(
++                values[input.index()].as_slice(),
++                width as usize,
++                height as usize,
++                radius,
++                boundary,
++                None,
++                alloc,
++            ),
++            ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
++                eval_stencil2d(
++                    values[input.index()].as_slice(),
++                    width as usize,
++                    height as usize,
++                    radius,
++                    boundary,
++                    Some((map_op, node.ty)),
++                    alloc,
++                )
++            }
+         };
+ 
+         values.push(buf);
+@@ -559,3 +590,213 @@ pub fn exp_f32(x: f32) -> f32 {
+     let pow2 = f64::from_bits(((i64::from(k) + 1023) as u64) << 52);
+     (p * pow2) as f32
+ }
++
++/// Pure `#![no_std]` deterministic `(sin(theta), cos(theta))` in `f64` via quadrant reduction
++/// and degree-13/14 Taylor polynomials (`< 1e-12` error across all angles, zero `libm`).
++#[inline]
++fn sin_cos_f64(theta: f64) -> (f64, f64) {
++    const HALF_PI: f64 = 1.570_796_326_794_896_619_231_321_691_639_8;
++    const INV_HALF_PI: f64 = 0.636_619_772_367_581_343_075_535_053_490_06;
++
++    let q_float = theta * INV_HALF_PI;
++    let q_i64 = if q_float >= 0.0 {
++        (q_float + 0.5) as i64
++    } else {
++        (q_float - 0.5) as i64
++    };
++    let r = theta - (q_i64 as f64) * HALF_PI;
++
++    let r2 = r * r;
++    let s = r
++        * (1.0
++            + r2 * (-1.0 / 6.0
++                + r2 * (1.0 / 120.0
++                    + r2 * (-1.0 / 5_040.0
++                        + r2 * (1.0 / 362_880.0
++                            + r2 * (-1.0 / 39_916_800.0 + r2 * (1.0 / 6_227_020_800.0)))))));
++    let c = 1.0
++        + r2 * (-0.5
++            + r2 * (1.0 / 24.0
++                + r2 * (-1.0 / 720.0
++                    + r2 * (1.0 / 40_320.0
++                        + r2 * (-1.0 / 3_628_800.0 + r2 * (1.0 / 479_001_600.0))))));
++
++    match q_i64.rem_euclid(4) {
++        0 => (s, c),
++        1 => (c, -s),
++        2 => (-s, -c),
++        _ => (-c, s),
++    }
++}
++
++/// In-place Radix-2 Cooley-Tukey 1D FFT in `f64` (power-of-two `re.len() == im.len()`).
++fn fft_1d_inplace(re: &mut [f64], im: &mut [f64], inverse: bool) {
++    let n = re.len();
++    if n <= 1 {
++        return;
++    }
++    let log2_n = n.trailing_zeros();
++    for i in 0..n {
++        let j = i.reverse_bits() >> (usize::BITS - log2_n);
++        if i < j {
++            re.swap(i, j);
++            im.swap(i, j);
++        }
++    }
++
++    let sign = if inverse { 1.0_f64 } else { -1.0_f64 };
++    let mut len = 2usize;
++    while len <= n {
++        let half = len >> 1;
++        let angle_step = sign * core::f64::consts::TAU / (len as f64);
++        let mut base = 0usize;
++        while base < n {
++            for k in 0..half {
++                let (ws, wc) = sin_cos_f64(angle_step * (k as f64));
++                let idx0 = base + k;
++                let idx1 = idx0 + half;
++                let u_re = re[idx0];
++                let u_im = im[idx0];
++                let v_re = re[idx1] * wc - im[idx1] * ws;
++                let v_im = re[idx1] * ws + im[idx1] * wc;
++                re[idx0] = u_re + v_re;
++                im[idx0] = u_im + v_im;
++                re[idx1] = u_re - v_re;
++                im[idx1] = u_im - v_im;
++            }
++            base += len;
++        }
++        len <<= 1;
++    }
++
++    if inverse {
++        let inv_n = 1.0_f64 / (n as f64);
++        for (r, i) in re.iter_mut().zip(im.iter_mut()) {
++            *r *= inv_n;
++            *i *= inv_n;
++        }
++    }
++}
++
++/// Deterministic `#![no_std]` 2D Radix-2 FFT reference oracle over `[height, width]` (real) or
++/// `[height, width, 2]` (interleaved complex `(re, im)`).
++fn eval_fft2d<'a>(
++    input: &[f32],
++    shape: crate::ir::Shape,
++    width: usize,
++    height: usize,
++    inverse: bool,
++    alloc: Alloc<'a>,
++) -> AVec<'a, f32> 
+```
+
+**File**: `crates/blaze-cir/src/frontend.rs` (modified, +191/-2)
+```diff
+@@ -7,11 +7,13 @@ use core::fmt;
+ use blaze_hw_probe::{
+     HardwareProfile, ProblemSpec, SynthError, SynthGoal, SynthesizedSchedule, synthesize_schedule,
+ };
+-use blaze_own::Alloc;
++use blaze_own::{AVec, Alloc};
+ 
++use crate::diff::{CotangentSeed, DiffError, differentiate_reverse};
+ use crate::egraph::{RewriteStats, optimize_graph};
+ use crate::ir::{
+-    CirError, ComputeGraph, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy, ScalarTy, Shape,
++    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId,
++    NumericPolicy, ScalarTy, Shape,
+ };
+ use crate::placement::{DeviceCostModel, Placement, PlacementDecision, choose_placement};
+ 
+@@ -54,6 +56,8 @@ pub enum FrontendError {
+     EmptyKernel,
+     /// Lowered graph failed CIR verification.
+     InvalidGraph(CirError),
++    /// Symbolic autodiff lowering (`grad(out, inp)`) failed at `line`.
++    DiffFailed { line: usize, error: DiffError },
+ }
+ 
+ impl fmt::Display for FrontendError {
+@@ -85,6 +89,9 @@ impl fmt::Display for FrontendError {
+             }
+             Self::EmptyKernel => f.write_str("compute frontend error: kernel produced no output"),
+             Self::InvalidGraph(err) => write!(f, "compute frontend graph verification failed: {err}"),
++            Self::DiffFailed { line, error } => {
++                write!(f, "compute frontend `grad(...)` failed on line {line}: {error}")
++            }
+         }
+     }
+ }
+@@ -196,6 +203,24 @@ fn problem_spec_for_node(graph: &ComputeGraph<'_>, id: NodeId) -> Option<Problem
+             let n = if node.shape.rank >= 2 { node.shape.dims[1].max(1) } else { 1 };
+             Some(ProblemSpec { m, n, k: 1, elem_bytes, goal: SynthGoal::MaxThroughput })
+         }
++        ComputeOp::Fft2d { width, height, .. } => Some(ProblemSpec {
++            m: height.max(1),
++            n: width.max(1),
++            k: width.max(height).max(1),
++            elem_bytes,
++            goal: SynthGoal::MaxThroughput,
++        }),
++        ComputeOp::Stencil2d { width, height, radius, .. }
++        | ComputeOp::FusedMapStencil { width, height, radius, .. } => {
++            let diam = u32::from(radius) * 2 + 1;
++            Some(ProblemSpec {
++                m: height.max(1),
++                n: width.max(1),
++                k: diam * diam,
++                elem_bytes,
++                goal: SynthGoal::MaxThroughput,
++            })
++        }
+         ComputeOp::Input { .. } | ComputeOp::Worklist { .. } => None,
+     }
+ }
+@@ -896,10 +921,174 @@ fn parse_builtin_call<'src>(
+             p.expect_byte(b')', "`)`")?;
+             Ok(ctx.graph.reduce(arg, monoid, axis, policy))
+         }
++        "fft2d" | "ifft2d" => {
++            let arg = parse_arg_node(p, ctx)?;
++            p.expect_byte(b')', "`)`")?;
++            Ok(ctx.graph.fft2d(arg, name == "ifft2d", policy))
++        }
++        "stencil2d" => {
++            let arg = parse_arg_node(p, ctx)?;
++            let mut radius: u8 = 1;
++            let mut boundary = BoundaryMode::Neumann;
++            let mut pos_idx = 0u8;
++            while p.eat_byte(b',') {
++                p.skip_ws();
++                if p.peek() == Some(b')') {
++                    break;
++                }
++                if p.eat_kw("radius") {
++                    p.expect_byte(b'=', "`=`")?;
++                    let r = p.parse_u32()?;
++                    radius = r.min(u32::from(u8::MAX)) as u8;
++                } else if p.eat_kw("boundary") {
++                    p.expect_byte(b'=', "`=`")?;
++                    boundary = parse_boundary_mode(p)?;
++                } else if pos_idx == 0 && p.peek_number_start() {
++                    let r = p.parse_u32()?;
++                    radius = r.min(u32::from(u8::MAX)) as u8;
++                } else {
++                    boundary = parse_boundary_mode(p)?;
++                }
++                pos_idx = pos_idx.saturating_add(1);
++            }
++            p.expect_byte(b')', "`)`")?;
++            Ok(ctx.graph.stencil2d(arg, radius, boundary, policy))
++        }
++        "grad" => {
++            let out_id = parse_arg_node(p, ctx)?;
++            p.expect_byte(b',', "`,`")?;
++            let inp_id = parse_arg_node(p, ctx)?;
++            p.expect_byte(b')', "`)`")?;
++            lower_grad_builtin(ctx, out_id, inp_id, line)
++        }
+         _ => Err(FrontendError::UnknownIdentifier { line }),
+     }
+ }
+ 
++fn parse_boundary_mode(p: &mut Parser<'_>) -> Result<BoundaryMode, FrontendError> {
++    let line = p.line;
++    match p.parse_ident()? {
++        "clamp" => Ok(BoundaryMode::Clamp),
++        "wrap" => Ok(BoundaryMode::Wrap),
++        "neumann" => Ok(BoundaryMode::Neumann),
++        _ => Err(FrontendError::UnexpectedToken { line, expected: "`clamp`, `wrap`, or `neumann`" }),
++    }
++}
++
++fn remap_compute_op(op: ComputeOp, remap: &[NodeId]) -> ComputeOp {
++    let r = |id: NodeId| remap[id.index()];
++    match op {
++        ComputeOp::Input { .. } => op,
++        ComputeOp::Map { inputs: [a, b], arity, kin
+```
+
+**File**: `crates/blaze-cir/src/ir.rs` (modified, +190/-3)
+```diff
+@@ -431,6 +431,49 @@ impl ElemOp {
+     }
+ }
+ 
++/// Boundary condition for 2D structured stencil operations ([`ComputeOp::Stencil2d`] and
++/// [`ComputeOp::FusedMapStencil`]).
++#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
++#[repr(u8)]
++pub enum BoundaryMode {
++    /// Clamp out-of-bounds indices to the nearest edge cell (`[0, extent - 1]`).
++    Clamp = 0,
++    /// Periodic wrap-around (`rem_euclid(extent)`), exact for spectral/toroidal domains.
++    Wrap = 1,
++    /// Zero-derivative half-sample reflection across the domain boundary (`-1 -> 0`, `-2 -> 1`,
++    /// `n -> n - 1`), preserving exact symmetric operator adjointness `S^T = S` for all radii.
++    Neumann = 2,
++}
++
++impl BoundaryMode {
++    /// Resolves a signed 1D stencil coordinate `idx` into `[0, extent)` according to `self`.
++    #[inline]
++    pub const fn resolve_index(self, idx: i32, extent: u32) -> usize {
++        let n = extent as i32;
++        if n <= 1 {
++            return 0;
++        }
++        match self {
++            Self::Clamp => {
++                if idx < 0 {
++                    0
++                } else if idx >= n {
++                    (n - 1) as usize
++                } else {
++                    idx as usize
++                }
++            }
++            Self::Wrap => idx.rem_euclid(n) as usize,
++            Self::Neumann => {
++                let period = 2 * n;
++                let m = idx.rem_euclid(period);
++                let reflected = if m < n { m } else { period - 1 - m };
++                reflected as usize
++            }
++        }
++    }
++}
++
+ /// Structured high-level compute operations preserved above flat LIR.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+ pub enum ComputeOp {
+@@ -463,6 +506,22 @@ pub enum ComputeOp {
+     FusedMapReduce { input: NodeId, map_op: ElemOp, reduce_op: MonoidOp, axis: u8 },
+     /// Bounded wave-front / worklist expansion kernel (e.g. sparse BFS / BVH traversal).
+     Worklist { initial: NodeId, max_waves: u32, capacity: u32 },
++    /// Power-of-two 2D complex/real spectral transform over `[height, width]` or
++    /// `[height, width, 2]` (`width, height <= 1024`, both powers of two).
++    Fft2d { input: NodeId, width: u32, height: u32, inverse: bool },
++    /// Symmetric 2D `(2*radius + 1) x (2*radius + 1)` structured stencil (`radius in 1..=4`)
++    /// over `[height, width]` with explicit [`BoundaryMode`].
++    Stencil2d { input: NodeId, width: u32, height: u32, radius: u8, boundary: BoundaryMode },
++    /// Fused elementwise map streamed directly into a halo-cached 2D stencil with zero
++    /// intermediate DRAM spill (produced by e-graph rewriting of `Stencil2d(Map(x, op))`).
++    FusedMapStencil {
++        input: NodeId,
++        map_op: ElemOp,
++        width: u32,
++        height: u32,
++        radius: u8,
++        boundary: BoundaryMode,
++    },
+ }
+ 
+ impl ComputeOp {
+@@ -485,7 +544,10 @@ impl ComputeOp {
+             }
+             Self::Softmax { input, .. }
+             | Self::Reduce { input, .. }
+-            | Self::FusedMapReduce { input, .. } => {
++            | Self::FusedMapReduce { input, .. }
++            | Self::Fft2d { input, .. }
++            | Self::Stencil2d { input, .. }
++            | Self::FusedMapStencil { input, .. } => {
+                 f(input);
+             }
+             Self::FusedFlashAttention { q, k, v, .. } => {
+@@ -550,6 +612,25 @@ impl ComputeOp {
+                     .update(&max_waves.to_le_bytes())
+                     .update(&capacity.to_le_bytes());
+             }
++            Self::Fft2d { input, width, height, inverse } => {
++                h.update(&[8, u8::from(inverse)])
++                    .update(&input.0.to_le_bytes())
++                    .update(&width.to_le_bytes())
++                    .update(&height.to_le_bytes());
++            }
++            Self::Stencil2d { input, width, height, radius, boundary } => {
++                h.update(&[9, radius, boundary as u8])
++                    .update(&input.0.to_le_bytes())
++                    .update(&width.to_le_bytes())
++                    .update(&height.to_le_bytes());
++            }
++            Self::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
++                h.update(&[10, radius, boundary as u8])
++                    .update(&input.0.to_le_bytes())
++                    .update(&width.to_le_bytes())
++                    .update(&height.to_le_bytes());
++                map_op.hash_into(h);
++            }
+         }
+     }
+ }
+@@ -613,7 +694,7 @@ impl fmt::Display for CirError {
+                 write!(f, "CIR node {node:?} violates its NumericPolicy contract")
+             }
+             Self::InvalidBound { node } => {
+-                write!(f, "CIR node {node:?} has zero tile or worklist bound")
++                write!(f, "CIR node {node:?} has invalid tile, worklist, FFT, or stencil bound")
+             }
+             Self::EmptyOutputs => f.write_str("CIR graph has no outputs"),
+         }
+@@ -873,6 +954,
+```
+
+**File**: `crates/blaze-cir/src/lib.rs` (modified, +2/-2)
+```diff
+@@ -41,8 +41,8 @@ pub use frontend::{
+     parse_and_lower_compute, problem_spec_for_graph, synthesize_graph_schedule,
+ };
+ pub use ir::{
+-    CirError, ComputeGraph, ComputeNode, ComputeOp, DeviceCap, ElemOp, IndexSpace, MonoidOp,
+-    NodeId, NumericPolicy, ScalarTy, Shape, VerifiedGraph,
++    BoundaryMode, CirError, ComputeGraph, ComputeNode, ComputeOp, DeviceCap, ElemOp, IndexSpace,
++    MonoidOp, NodeId, NumericPolicy, ScalarTy, Shape, VerifiedGraph,
+ };
+ pub use lower_ane::{
+     ANE_IOSURFACE_ROW_ALIGN, AneEmitError, IoSurfaceSpec, NpuIneligibleReason, NpuProof,
+```
+
+**File**: `crates/blaze-cir/src/lower_ane.rs` (modified, +34/-0)
+```diff
+@@ -38,6 +38,9 @@ pub enum NpuIneligibleReason {
+     ExceedsSramBudget { required: u64, available: u64 },
+     /// Graph contains a scalar type (such as `f64`) unsupported by Apple Neural Engine hardware.
+     UnsupportedScalarTy { node: NodeId, ty: ScalarTy },
++    /// Graph contains a spectral or stencil op (`Fft2d`, `Stencil2d`, `FusedMapStencil`)
++    /// unsupported on static Apple Neural Engine MIL graphs.
++    UnsupportedOp { node: NodeId, op: &'static str },
+     /// Graph has no live nodes or no declared outputs.
+     EmptyGraph,
+     /// Graph failed structural, shape, or numeric-contract verification.
+@@ -63,6 +66,10 @@ impl fmt::Display for NpuIneligibleReason {
+                 f,
+                 "NPU ineligible: node {node:?} uses scalar type {ty:?} unsupported on ANE"
+             ),
++            Self::UnsupportedOp { node, op } => write!(
++                f,
++                "NPU ineligible: node {node:?} op `{op}` is unsupported on static ANE graphs"
++            ),
+             Self::EmptyGraph => f.write_str("NPU ineligible: graph has no live nodes or outputs"),
+             Self::UnverifiedGraph => {
+                 f.write_str("NPU ineligible: graph failed CIR structural verification")
+@@ -226,6 +233,15 @@ pub fn check_npu_eligible(
+             } => {
+                 return Err(NpuIneligibleReason::UnsupportedDynamicIndexSpace { node: id, space });
+             }
++            ComputeOp::Fft2d { .. } => {
++                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "Fft2d" });
++            }
++            ComputeOp::Stencil2d { .. } => {
++                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "Stencil2d" });
++            }
++            ComputeOp::FusedMapStencil { .. } => {
++                return Err(NpuIneligibleReason::UnsupportedOp { node: id, op: "FusedMapStencil" });
++            }
+             ComputeOp::Input { .. }
+             | ComputeOp::Map { space: IndexSpace::Dense { .. }, .. }
+             | ComputeOp::MatMul { .. }
+@@ -628,6 +644,24 @@ fn emit_mil_node<W: Write>(
+         ComputeOp::Worklist { .. } => {
+             Err(AneEmitError::Ineligible(NpuIneligibleReason::ContainsDynamicWorklist { node: id }))
+         }
++        ComputeOp::Fft2d { .. } => {
++            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
++                node: id,
++                op: "Fft2d",
++            }))
++        }
++        ComputeOp::Stencil2d { .. } => {
++            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
++                node: id,
++                op: "Stencil2d",
++            }))
++        }
++        ComputeOp::FusedMapStencil { .. } => {
++            Err(AneEmitError::Ineligible(NpuIneligibleReason::UnsupportedOp {
++                node: id,
++                op: "FusedMapStencil",
++            }))
++        }
+     }
+ }
+ 
+```
+
+**File**: `crates/blaze-cir/src/lower_gpu.rs` (modified, +748/-1)
+```diff
+@@ -13,7 +13,8 @@ use core::fmt::{self, Write};
+ use blaze_hw_probe::SynthesizedSchedule;
+ 
+ use crate::ir::{
+-    ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy, ScalarTy,
++    BoundaryMode, ComputeGraph, ComputeNode, ComputeOp, ElemOp, MonoidOp, NodeId, NumericPolicy,
++    ScalarTy,
+ };
+ 
+ /// Zero-alloc PascalCase adapter turning snake_case kernel names (`flash_attn`) into struct
+@@ -109,6 +110,13 @@ impl GpuTileConfig {
+             ComputeOp::MatMul { m, n, k, .. } => {
+                 (m.clamp(1, 16), n.clamp(1, 16), k.clamp(1, 16))
+             }
++            ComputeOp::Fft2d { width, height, .. } => {
++                (height.clamp(1, 32), width.clamp(1, 32), 1)
++            }
++            ComputeOp::Stencil2d { width, height, radius, .. }
++            | ComputeOp::FusedMapStencil { width, height, radius, .. } => {
++                (height.clamp(1, 16), width.clamp(1, 16), u32::from(radius) * 2 + 1)
++            }
+             ComputeOp::Input { .. }
+             | ComputeOp::Map { .. }
+             | ComputeOp::Softmax { .. }
+@@ -454,6 +462,18 @@ pub fn msl_dispatch_grid_for_target(
+             let elems = usize::try_from(out_node.shape.elem_count()).unwrap_or(usize::MAX);
+             ([elems.div_ceil(64), 1, 1], [64, 1, 1])
+         }
++        ComputeOp::Fft2d { width, height, .. } => {
++            let tg_threads = width.max(height).clamp(1, 256) as usize;
++            if width.saturating_mul(height) <= 2048 {
++                ([1, 1, 1], [tg_threads, 1, 1])
++            } else {
++                ([height.max(width) as usize, 1, 1], [tg_threads, 1, 1])
++            }
++        }
++        ComputeOp::Stencil2d { width, height, .. }
++        | ComputeOp::FusedMapStencil { width, height, .. } => {
++            ([(width as usize).div_ceil(16), (height as usize).div_ceil(16), 1], [16, 16, 1])
++        }
+     }
+ }
+ 
+@@ -1490,6 +1510,39 @@ fn emit_cir_msl24<W: Write>(
+         ComputeOp::Worklist { initial, .. } => {
+             emit_msl_copy(out, input_slot_of(graph, initial), out_node.shape.elem_count())?;
+         }
++        ComputeOp::Fft2d { input, width, height, inverse } => {
++            let is_complex = out_node.shape.rank == 3 && out_node.shape.dims[2] == 2;
++            emit_msl_fft2d(
++                out,
++                input_slot_of(graph, input),
++                width,
++                height,
++                inverse,
++                is_complex,
++            )?;
++        }
++        ComputeOp::Stencil2d { input, width, height, radius, boundary } => {
++            emit_msl_stencil2d(
++                out,
++                input_slot_of(graph, input),
++                width,
++                height,
++                radius,
++                boundary,
++                None,
++            )?;
++        }
++        ComputeOp::FusedMapStencil { input, map_op, width, height, radius, boundary } => {
++            emit_msl_stencil2d(
++                out,
++                input_slot_of(graph, input),
++                width,
++                height,
++                radius,
++                boundary,
++                Some(map_op),
++            )?;
++        }
+     }
+ 
+     writeln!(out, "}}")
+@@ -1503,6 +1556,338 @@ fn emit_msl_copy<W: Write>(out: &mut W, slot: usize, elems: u64) -> fmt::Result
+     writeln!(out, "    (void)tg_id; (void)tid; (void)tpg_size; (void)sg_id; (void)lane_id;")
+ }
+ 
++/// Emits a real on-chip `threadgroup float2` SRAM Radix-2 Cooley-Tukey 2D FFT kernel in MSL.
++///
++/// - When `width * height <= 2048` (<= 16 KiB SRAM), stages the entire 2D grid in `s_buf[H * W]`
++///   and runs both row and column Radix-2 butterfly passes completely in on-chip SRAM.
++/// - When `width * height > 2048`, stages one 1D line of length `N = max(W, H)` (<= 8 KiB SRAM)
++///   per threadgroup, executing row pass (`root->dim2 == 0u`) or column pass (`root->dim2 == 1u`).
++fn emit_msl_fft2d<W: Write>(
++    out: &mut W,
++    in_slot: usize,
++    width: u32,
++    height: u32,
++    inverse: bool,
++    is_complex: bool,
++) -> fmt::Result {
++    let sign_lit = if inverse { "1.0f" } else { "-1.0f" };
++    let total = width.saturating_mul(height);
++    let log2_w = width.trailing_zeros();
++    let log2_h = height.trailing_zeros();
++
++    writeln!(
++        out,
++        "    // On-chip threadgroup SRAM Radix-2 Cooley-Tukey 2D FFT (width={width}, height={height}, inverse={inverse}, complex={is_complex})"
++    )?;
++    writeln!(out, "    const uint W = {width}u;")?;
++    writeln!(out, "    const uint H = {height}u;")?;
++    writeln!(out, "    const float SIGN = {sign_lit};")?;
++    writeln!(out, "    const float TWO_PI = 6.2831853071795864f;")?;
++    writeln!(out, "    uint tg_threads = max(tpg_size.x, 1u);")?;
++
++    if total <= 2048 {
++        let inv_total = 1.0_f32 / (total.max(1) as f32);
++        writeln!(out, "    threadgroup float2 s_buf[{total}];")?;
++        writeln!(out, "    for (uint i = tid.x; i < {total}u; i += tg_threads) {{")?;
++        if is_complex {
++        
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2985** (2026-12-03): fix(linux-ci): clear 18 Linux blaze-sys effect errors and link libgcc_s.so.1 in ELF export (@andrewgazelka)
-- **PR #2984** (2026-12-03): Merge-Train Batch #13: bstd::storage CoW BlockVol, AOT/LIR 4-bug optimizer fix, inline for/reflect/soa, using-alloc Wave 1 & row polymorphism (@andrewgazelka)
-- **PR #2983** (2026-12-03): Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, const-check, Docker/touch, root cleanup, bstd::actors, slice frames, high-perf lints, lock-free rt/proc-macro & sharded locks (@andrewgazelka)
-- **PR #2982** (2026-12-03): chore(ci): bump .github/blaze-cli-version to 0.20261202.0 and remove one-time bootstrap_stage0 (@andrewgazelka)
-- **PR #2981** (2026-12-03): fix(sys): import CWD/OpenFlags/openat/read from public crate::linux in per_core and refresh PINNED (@andrewgazelka)
-- **PR #2980** (2026-12-03): chore(toolchain): refresh crates/blaze-toolchain/PINNED after per_core fix (@andrewgazelka)
+- **PR #3064** (2026-12-04): docs(agents): zero-cost multi-hardware cores & FPGA/SmartNIC/ASIC scale callouts (@andrewgazelka)
+- **PR #3063** (2026-12-04): Merge-Train P0 8.56x AOT Speedup + 2040 Philosophy & Attested .blzpgo (2/2 cars) (@andrewgazelka)
+- **PR #3062** (2026-12-04): docs(agents): target literal silicon & speed-of-light floor + call out niche HW (140/140) (@andrewgazelka)
+- **PR #3061** (2026-12-04): docs(agents): tighten bootstrap-hop intro bullet to 2 lines (140/140) (@andrewgazelka)
+- **PR #3060** (2026-12-04): docs(agents): clarify narrow bootstrap-hop-only shortcut boundary (@andrewgazelka)
+- **PR #3059** (2026-12-04): docs(rules): add Rule 102 failing-e2e-first for cross-layer work (@andrewgazelka)
 
 ---
 
@@ -3487,28 +3456,68 @@ Fixes two P0 --aot-experimental bugs:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con
+## X. blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin
 
 **RULE**:
-When implementing operations in `.agents/skills/runtime-code/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/blaze-shell/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2d6503ab`: Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, const-check, Docker/touch, root cleanup, bstd::actors, slice frames, high-perf lints, lock-free rt/proc-macro & sharded locks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8e1779db`: blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/runtime-code/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-shell/src/main.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-description: "How code inside blaze is written: no fallbacks or unbuilt trap stubs (refused by default everywhere), the one standard data structure per need (locks, maps, queues, channels, waits), functional-first 85/15 sans-IO cores (pure transforms over Soa+Idx with mutation confined to stateful seams and thin drivers), 3 orthogonal direct-style actor primitives in `bstd::actors` — (1) straight-line `.do` in parameterless `fn main() using ...` (exclusive `TenantMemorySlice` & `BlockVolume` flat slabs), (2) share-nothing `actors.spawn` + `tcp.rebind` (zero TOML/threads/`Arc<Mutex>`/shared global `BTreeMap` hot caches), (3) `Inbox<M>` + passive non-cancelling `wait_any` (NEVER destructive future-cancelling `select!`) + loop-top `#[blaze::hot_loop]` safepoints — <T> layout/comptime generics vs using/&dyn runtime capabilities, all OS syscalls and kernel FFI in blaze-sys, named and bounded waits, hangs turned into typed failures by the watchdog, errors that name the thing, panics that fail one job, nothing thread-bound across a `Need` park. Allocation by lifetime, what is persisted and why no state lives between requests are the `memory-and-data` skill. Load before writing or reviewin
+/// Runloop wait timeout for the custom macOS event loop.
+/// Hidden, minimized, or occluded windows never spin at `0.0` even while `dirty` is set, because
+/// painting is skipped until the window is shown again (`0.0` while hidden caused a 100%-CPU spin).
+#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+const fn event_poll_timeout_secs(dirty: bool, is_not_shown: bool) -> f64 {
+    if is_not_shown {
+        0.1
+    } else if dirty {
+        0.0
+    } else {
+        0.008
+    }
+}
+
+#[cfg(test)]
+mod event_loop_tests {
+    use super::event_poll_timeout_secs;
+
+    #[test]
+    fn dirty_hidden_window_does_not_busy_spin() {
+        // When the window is hidden, minimized, or occluded, painting is skipped so `dirty` stays
+        // true; returning `0.0` would spin `nextEventMatchingMask` at 100% CPU.
+        assert!(event_poll_timeout_secs(true, true) > 0.0);
+        assert!(event_poll_timeout_secs(false, true) > 0.0);
+        assert_eq!(event_poll_timeout_secs(true, false), 0.0);
+        assert!(event_poll_timeout_secs(false, false) > 0.0);
+    }
+}
+
+        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowOcclusionState,
+        NSWindowStyleMask, NSWind
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-description: "How code inside blaze is written: no fallbacks or unbuilt trap stubs (refused by default everywhere), the one standard data structure per need (locks, maps, queues, channels, waits), functional-first 85/15 sans-IO cores (pure transforms over Soa+Idx with mutation confined to stateful seams and thin drivers), <T> layout/comptime generics vs using/&dyn runtime capabilities, all OS syscalls and kernel FFI in blaze-sys, named and bounded waits, hangs turned into typed failures by the watchdog, errors that name the thing, panics that fail one job, nothing thread-bound across a `Need` park. Allocation by lifetime, what is persisted and why no state lives between requests are the `memory-and-data` skill. Load before writing or reviewing Rust in blaze's crates, especially OS/syscall FFI, the scheduler, the request loop, a build's helper process, the store or anything concurrent."
+        NSPasteboard, NSPasteboardTypeString, NSResponder, NSView, NSWindow, NSWindowStyleMask,
+        NSWindowTitleVisibility,
+            if traffic_lights_shown != Some(lights) {
+                set_traffic_lights_visible(&window, lights);
+                traffic_lights_shown = Some(lights);
+            }
+                let until = NSDate::dateWithTimeIntervalSinceNow(if dirty { 0.0 } else { 0.008 });
+                break;
+            if is_hidden_or_min {
+            if cur_fp_rev != last_folder_proc_rev
+                || last_folder_poll.elapsed() >= core::time::Duration::from_millis(1200)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2d6503ab` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8e1779db` are properly handled with clean fallback behavior.

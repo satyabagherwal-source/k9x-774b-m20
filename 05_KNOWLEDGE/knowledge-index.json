@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T23:45:15.881Z",
+  "last_updated": "2026-12-04T23:55:44.605Z",
   "total_verified_learnings": 9221,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30622,
+  "total_items": 30626,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -256087,8 +256087,8 @@
       "slug": "momenbasel-puremac",
       "platform": "github",
       "source_url": "https://github.com/momenbasel/PureMac",
-      "source_version": "faba1cdb",
-      "content_hash": "5e57aee25038e211288d7fa15930d9fbf0320be9308f28db67559d1d10d1fd00",
+      "source_version": "cbc62b7b",
+      "content_hash": "562ec4b514a362b539c1deb037255960279a56a22426dbc0c6865ee7807155f3",
       "dossier_path": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/momenbasel-puremac-learnings.md",
       "promoted_rules": [
@@ -256103,7 +256103,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T11:55:19.412Z",
+      "verified_at": "2026-12-04T23:54:57.976Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286242,8 +286242,8 @@
       "slug": "tickernelz-opencode-mem",
       "platform": "github",
       "source_url": "https://github.com/tickernelz/opencode-mem",
-      "source_version": "d37f14f7",
-      "content_hash": "b7f8019095b2d4af7d97c2cf7a2d309987193b2446b825a1287b31c21dba7d4c",
+      "source_version": "28d743b4",
+      "content_hash": "257c05442562d78c849c899cf0cded71c6a1c453a15748d1889e9bfa027ff1a6",
       "dossier_path": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tickernelz-opencode-mem-learnings.md",
       "promoted_rules": [
@@ -286273,7 +286273,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:14:31.212Z",
+      "verified_at": "2026-12-04T23:55:05.518Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -286315,10 +286315,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tickernelz-opencode-mem-technical-construction-intelligence-tickernelz-opencode-.md",
       "title": "Technical Construction Intelligence: tickernelz/opencode-mem Core Invariants",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "d37f14f7",
-      "content_hash": "0bde3d4838641cad33f8ac957549c7f13b4af8673016022afcd2583ae52f8ed5",
+      "source_version": "28d743b4",
+      "content_hash": "8676aafa47d9963e8b379d17d94efbf4ac3c91ac772edbf89d367d2f19450d60",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T20:14:32.318Z"
+      "persisted_at": "2026-12-04T23:55:06.453Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tickernelz-opencode-mem",
@@ -286327,10 +286327,10 @@
       "relative_path": "08_VERIFICATION/tickernelz-opencode-mem-verification-protocol-empirical-defect-shield-for-ticker.md",
       "title": "Verification Protocol: Empirical Defect Shield for tickernelz/opencode-mem",
       "repository": "tickernelz/opencode-mem",
-      "source_version": "d37f14f7",
-      "content_hash": "458bb1e47676c08f921c730d3280bd221f3a6895fc3d059b15f1c14e7764e69a",
+      "source_version": "28d743b4",
+      "content_hash": "26e3ef6ea85842347709a0b9bf09942468285acfcb31eecf137bb05dc841482d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:14:32.668Z"
+      "persisted_at": "2026-12-04T23:55:06.718Z"
     },
     "candidate_directive-add-min-count-privacy-threshold-default-5": {
       "item_id": "candidate_directive-add-min-count-privacy-threshold-default-5",
@@ -345409,7 +345409,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/llamaindex/OCRia-nano-1",
       "source_version": "hf-llamaindex-ocria-nano-1",
-      "content_hash": "4bb0fa810d7209dd8ce40a0f3bc8c44bd9db0c3fae130a7a9434d9cdfeb4a6fe",
+      "content_hash": "8f9da83abc6af18d4a9db98a46ecabfc2cc44fc07dbb4d2e33f274d30803a4f4",
       "dossier_path": "07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md",
       "promoted_rules": [],
@@ -345418,7 +345418,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T19:35:33.976Z",
+      "verified_at": "2026-12-04T23:54:51.998Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345435,9 +345435,9 @@
       "title": "Research & Knowledge Intelligence: llamaindex/OCRia-nano-1 Core Invariants",
       "repository": "llamaindex/OCRia-nano-1",
       "source_version": "hf-llamaindex-ocria-nano-1",
-      "content_hash": "7563817e3defea48bd406ab7051f56170c3bcdabd29926e7f6a0ef5ed7f4219d",
+      "content_hash": "ea95a9ae902627a51304005d82083f5a49c5e97c695b1184677aad0012212f36",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T19:35:34.494Z"
+      "persisted_at": "2026-12-04T23:54:52.632Z"
     },
     "rule-10248": {
       "learning_id": "rule-10248",
@@ -345511,9 +345511,9 @@
       "title": "Research & Knowledge Intelligence: hf-llamaindex-ocria-nano-1-learnings Core Invariants",
       "repository": "hf-llamaindex-ocria-nano-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "c643eaa841e80f68b7d59a0fea9aaef6aadc4bbb06afee499a46468b60806c6f",
+      "content_hash": "1926fd1342b60eddfa1d5a7c79d701857bdb719360b6ef7702875818c09f17db",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T19:35:46.441Z"
+      "persisted_at": "2026-12-04T23:55:11.406Z"
     },
     "candidate_directive-helm-fix-purge-osd-clusterrole-helm-ownership-conflict": {
       "item_id": "candidate_directive-helm-fix-purge-osd-clusterrole-helm-ownership-conflict",
@@ -347706,8 +347706,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "15664af6",
-      "content_hash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
+      "source_version": "67998a57",
+      "content_hash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -347750,6 +347750,11 @@
           "number": 12040,
           "title": "Merge-Train Batch #12: Linux CI fixes, private registries, bindeps/profiles, con",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12324,
+          "title": "drain autoreleasepool around Metal draws and stop hidden busy-spin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -347757,7 +347762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:46:48.503Z",
+      "verified_at": "2026-12-04T23:54:54.573Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -347799,10 +347804,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "15664af6",
-      "content_hash": "ee09771d1ab3a6d8635128250abf479d7419a4033148d7fd095e2e6fb0eec9e3",
+      "source_version": "67998a57",
+      "content_hash": "e86cdff599cd7c8d7d693325cfec70be0ffef491a67144dd3a23c2752b2ea08b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:46:49.536Z"
+      "persisted_at": "2026-12-04T23:54:55.466Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -347811,10 +347816,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "15664af6",
-      "content_hash": "2a13892b1211e49065617750e709d9776582a80a22b85a438fa3ef3ee0242b72",
+      "source_version": "67998a57",
+      "content_hash": "e384f7bbaff0374c75ae8d97bdc473df7d87cf07d088a485f1403512a646b67f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:46:49.898Z"
+      "persisted_at": "2026-12-04T23:54:55.705Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -347823,10 +347828,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "6e984161",
-      "content_hash": "8b3b4ac3a38a8a869766f608d05fe91435b52ea3fa932dd1d280382aa90d5e5c",
+      "source_version": "67998a57",
+      "content_hash": "237f781fda268f2e6c768b7fd92c63c2d8e24ea5859e7a9815267d323853f1dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:23.239Z"
+      "persisted_at": "2026-12-04T23:54:55.919Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -347862,9 +347867,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "c34e752504240f401e6d4f0be54e994f40f7bb065af6f2c790e98b81a8a79351",
+      "content_hash": "ba253f1891c07d9edd56b2e2a88bf10816440a0d812e3f4f8292ca0207f585cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:47:07.201Z"
+      "persisted_at": "2026-12-04T23:55:10.365Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -347874,9 +347879,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "593f212da2cdadb0ad554801d4f33c5c6b5fa5e1a9e9278b33014c96ff520f97",
+      "content_hash": "89c9f401ddb9e7f14de650743423e56e6bacb560bdae79809984c49981e7a60d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:47:07.511Z"
+      "persisted_at": "2026-12-04T23:55:10.615Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -347886,9 +347891,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "4665c2755417f53a50b34a79ea96972535fc6760da6e3ecc3086cdb53d4e8fdb",
+      "content_hash": "11a2b53dc6d6676eddf19d1797895a4824e7368dde72682b98fb39b106e29fc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:47:07.741Z"
+      "persisted_at": "2026-12-04T23:55:10.837Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -393335,10 +393340,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "repository": "momenbasel/PureMac",
-      "source_version": "faba1cdb",
-      "content_hash": "1495059ceb79a0a41a7d5f608507c04d3c78a61e725f3b1d348a9f16226766f5",
+      "source_version": "cbc62b7b",
+      "content_hash": "1707f0b9b9fa18faa4daa7e6e482dbbf07d46c823a22775cdf5794bf3ecb2f23",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:55:20.009Z"
+      "persisted_at": "2026-12-04T23:54:58.570Z"
     },
     "rule-11489": {
       "learning_id": "rule-11489",
@@ -393374,9 +393379,9 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "repository": "momenbasel-puremac-learnings",
       "source_version": "HEAD",
-      "content_hash": "29367f4c527b1ae6b60cfa21bfe118eb2ac780bfbf2c35fe84b96de6e252f67e",
+      "content_hash": "78e5e6afde70bb192469e7d2c49f6fd89d0746ff220fc16f03ab33190a00a149",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:56:05.881Z"
+      "persisted_at": "2026-12-04T23:55:44.605Z"
     },
     "rule-11490": {
       "learning_id": "rule-11490",
@@ -424568,6 +424573,56 @@
       "content_hash": "39457712449d42c1a71aae9fb86179df61709a3d68eb7d6c733512b23292db86",
       "domain_letter": "J",
       "persisted_at": "2026-12-04T23:45:15.329Z"
+    },
+    "rule-12324": {
+      "learning_id": "rule-12324",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12324,
+      "title": "drain autoreleasepool around Metal draws and stop hidden busy-spin",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "67998a57",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:54:54.573Z"
+    },
+    "candidate_directive-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin": {
+      "item_id": "candidate_directive-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5657-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin.md",
+      "title": "drain autoreleasepool around Metal draws and stop hidden busy-spin",
+      "repository": "indexable-inc/blaze",
+      "source_version": "67998a57",
+      "content_hash": "8dd174968e550e49182a2c4a5145c8825183ab138c2a9902686f5f27ad994f2c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T23:54:55.200Z"
+    },
+    "candidate_directive-keep-empty-body-posts-alive-and-detect-embedding-config-mismatches": {
+      "item_id": "candidate_directive-keep-empty-body-posts-alive-and-detect-embedding-config-mismatches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5EML-keep-empty-body-posts-alive-and-detect-embedding-config-mismatches.md",
+      "title": "keep empty-body POSTs alive and detect embedding config mismatches",
+      "repository": "tickernelz/opencode-mem",
+      "source_version": "28d743b4",
+      "content_hash": "beb9217cb694437f53ed69803fd47bcee9cb753ae5eb97c485f4b0487d268703",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:55:06.193Z"
+    },
+    "candidate_directive-blaze-shell-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin": {
+      "item_id": "candidate_directive-blaze-shell-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5HN1-blaze-shell-drain-autoreleasepool-around-metal-draws-and-stop-hidden-busy-spin.md",
+      "title": "blaze-shell): drain autoreleasepool around Metal draws and stop hidden busy-spin",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bae0d4301fc34074baf0fbcdd078db960ed865daf514738b292377d1b3fa41f5",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T23:55:10.098Z"
     }
   },
   "ai-builder-brain": {

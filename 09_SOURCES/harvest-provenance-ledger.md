@@ -16234,3 +16234,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-04T23:44:52.070Z |
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `029942b8` | Multi-dimensional audit evidence | 2026-12-04T23:44:54.166Z |
 | `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `536960f7` | Multi-dimensional audit evidence | 2026-12-04T23:45:07.057Z |
+| `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-04T23:54:52.351Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `67998a57` | Multi-dimensional audit evidence | 2026-12-04T23:54:54.885Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `cbc62b7b` | Multi-dimensional audit evidence | 2026-12-04T23:54:58.277Z |
+| `learn-github-tickernelz-opencode-mem` | `https://github.com/tickernelz/opencode-mem` | `28d743b4` | Multi-dimensional audit evidence | 2026-12-04T23:55:05.827Z |
+| `learn-dom-d-23c3cbb9` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-04T23:55:44.136Z |

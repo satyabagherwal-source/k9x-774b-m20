@@ -1413,10 +1413,10 @@
     "repository": "tickernelz/opencode-mem",
     "platform": "github",
     "sourceUrl": "https://github.com/tickernelz/opencode-mem",
-    "sourceVersion": "d37f14f7",
+    "sourceVersion": "28d743b4",
     "license": "MIT",
-    "contentHash": "b7f8019095b2d4af7d97c2cf7a2d309987193b2446b825a1287b31c21dba7d4c",
-    "lastHarvestedAt": "2026-11-30T20:14:31.619Z",
+    "contentHash": "257c05442562d78c849c899cf0cded71c6a1c453a15748d1889e9bfa027ff1a6",
+    "lastHarvestedAt": "2026-12-04T23:55:05.827Z",
     "learningId": "learn-github-tickernelz-opencode-mem"
   },
   "hf-autotrust-jev-35b-nvfp4": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "faba1cdb",
+    "sourceVersion": "cbc62b7b",
     "license": "MIT",
-    "contentHash": "5e57aee25038e211288d7fa15930d9fbf0320be9308f28db67559d1d10d1fd00",
-    "lastHarvestedAt": "2026-12-02T11:55:19.731Z",
+    "contentHash": "562ec4b514a362b539c1deb037255960279a56a22426dbc0c6865ee7807155f3",
+    "lastHarvestedAt": "2026-12-04T23:54:58.277Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -13325,8 +13325,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
     "sourceVersion": "hf-llamaindex-ocria-nano-1",
     "license": "Open-Source",
-    "contentHash": "4bb0fa810d7209dd8ce40a0f3bc8c44bd9db0c3fae130a7a9434d9cdfeb4a6fe",
-    "lastHarvestedAt": "2026-11-27T19:35:34.258Z",
+    "contentHash": "8f9da83abc6af18d4a9db98a46ecabfc2cc44fc07dbb4d2e33f274d30803a4f4",
+    "lastHarvestedAt": "2026-12-04T23:54:52.351Z",
     "learningId": "learn-huggingface-llamaindex-ocria-nano-1"
   },
   "hf-nari-labs-qwen3.8-27b-nariq-gguf": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "15664af6",
+    "sourceVersion": "67998a57",
     "license": "Apache-2.0",
-    "contentHash": "d8e0c2b6c85181d777551e626dd37b861fdf46198e1380fa7fd7a6ffdbca786e",
-    "lastHarvestedAt": "2026-12-03T15:46:48.838Z",
+    "contentHash": "ff9b77b3d437211aa527bbe451a7927ff4455ac36f092ab1f6d662088eec02e1",
+    "lastHarvestedAt": "2026-12-04T23:54:54.885Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {
