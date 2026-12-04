@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:47:48.358Z",
+  "last_updated": "2026-12-04T16:57:48.186Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106224,6 +106224,46 @@
       "source_repo": "tw93-mole",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F7A63A-docs-incidents-record-i-142-for-80-colum.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-8PBK",
+      "directive_title": "optimize local discovery and cleanup. Fixed typo and updated comments.",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8PBK-optimize-local-discovery-and-cleanup-fixed-typo-and-updated-comments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-8R6H",
+      "directive_title": "Update CRL validity period docs and errors",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8R6H-update-crl-validity-period-docs-and-errors.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-B1A654",
+      "directive_title": "optimize local discovery and cleanup. Fixed typo and updated comments.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "linkerd-linkerd2",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B1A654-optimize-local-discovery-and-cleanup-fix.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-E92DDA",
+      "directive_title": "Update CRL validity period docs and errors",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rustls-rustls",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E92DDA-update-crl-validity-period-docs-and-erro.md",
       "staged_date": "2026-12-04"
     }
   ]

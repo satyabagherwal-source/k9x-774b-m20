@@ -16114,3 +16114,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-04T16:47:34.579Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `fed658aa` | Multi-dimensional audit evidence | 2026-12-04T16:47:37.272Z |
 | `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `6b804213` | Multi-dimensional audit evidence | 2026-12-04T16:47:42.241Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-04T16:57:27.873Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `3c13004c` | Multi-dimensional audit evidence | 2026-12-04T16:57:37.657Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `110253bf` | Multi-dimensional audit evidence | 2026-12-04T16:57:40.897Z |

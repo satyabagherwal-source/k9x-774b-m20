@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T16:17:56.176Z",
+    "lastChecked": "2026-12-04T16:57:39.362Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T16:17:56.176Z"
+    "lastVerified": "2026-12-04T16:57:39.362Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T16:47:46.076Z",
-    "lastVerified": "2026-12-04T16:47:46.076Z",
+    "lastChecked": "2026-12-04T16:57:44.374Z",
+    "lastVerified": "2026-12-04T16:57:44.374Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -946,22 +946,21 @@
     "lastVerified": "2026-12-03T21:42:42.452Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T08:21:34.763Z",
-    "lastVerified": "2026-12-04T08:21:34.763Z",
+    "lastChecked": "2026-12-04T16:57:39.535Z",
+    "lastVerified": "2026-12-04T16:57:39.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "2ed5f3c8d6f673baeaa134249de3a6b65b437c7bf8938066b972fc1a7259ade3",
+    "contentHash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "02d17331"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -5173,8 +5172,8 @@
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T16:48:29.845Z",
-    "lastVerified": "2026-12-03T16:48:29.845Z",
+    "lastChecked": "2026-12-04T16:57:36.721Z",
+    "lastVerified": "2026-12-04T16:57:36.721Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
@@ -6653,14 +6652,14 @@
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T18:14:14.487Z",
-    "lastVerified": "2026-12-03T18:14:14.487Z",
+    "lastChecked": "2026-12-04T16:57:36.297Z",
+    "lastVerified": "2026-12-04T16:57:36.297Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
+    "contentHash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7595,9 +7594,9 @@
   "jordanbaird-ice": {
     "name": "Ice",
     "officialUrl": "https://github.com/jordanbaird/Ice",
-    "lastChecked": "2026-12-02T05:54:43.151Z",
+    "lastChecked": "2026-12-04T16:57:29.331Z",
     "revisionIdentifier": "11edd391",
-    "lastVerified": "2026-12-02T05:54:43.151Z"
+    "lastVerified": "2026-12-04T16:57:29.331Z"
   },
   "str4d-rage": {
     "name": "rage",
@@ -7900,9 +7899,9 @@
   "pamburus-hl": {
     "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
-    "lastChecked": "2026-12-03T10:07:22.919Z",
+    "lastChecked": "2026-12-04T16:57:24.264Z",
     "revisionIdentifier": "3aae7bc7",
-    "lastVerified": "2026-12-03T10:07:22.919Z"
+    "lastVerified": "2026-12-04T16:57:24.264Z"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
     "name": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
@@ -14442,6 +14441,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
     "contentHash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-qwen3.8-27b-pi-adapted": {
+    "name": "harness-hub/Qwen3.8-27B-pi-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T16:57:27.060Z",
+    "lastVerified": "2026-12-04T16:57:27.060Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+    "contentHash": "80aa2ca0762aa17efb3553e380acab6344a091ed0d65ca7c8f40bd4a94faf14c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T16:47:42.250Z",
+  "last_updated": "2026-12-04T16:57:40.906Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "2ed5f3c8d6f673baeaa134249de3a6b65b437c7bf8938066b972fc1a7259ade3",
-      "verified_at": "2026-12-03T17:54:13.553Z",
+      "content_hash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
+      "verified_at": "2026-12-04T16:57:40.906Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:54:13.553Z"
+      "last_updated": "2026-12-04T16:57:40.906Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -9441,14 +9441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-linkerd-linkerd2",
-      "content_hash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
-      "verified_at": "2026-12-03T18:14:15.763Z",
+      "content_hash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
+      "verified_at": "2026-12-04T16:57:37.666Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:14:15.763Z"
+      "last_updated": "2026-12-04T16:57:37.666Z"
     },
     "tursodatabase/libsql": {
       "repository": "tursodatabase/libsql",
@@ -19326,14 +19326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
-      "content_hash": "4ce3b14a759c63f836baf0352dd9a944b2f9504e4ff22a452b06d9b0e33174d3",
-      "verified_at": "2026-11-29T20:57:35.457Z",
+      "content_hash": "80aa2ca0762aa17efb3553e380acab6344a091ed0d65ca7c8f40bd4a94faf14c",
+      "verified_at": "2026-12-04T16:57:27.881Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:57:35.457Z"
+      "last_updated": "2026-12-04T16:57:27.881Z"
     },
     "apple/FastFrames-L": {
       "repository": "apple/FastFrames-L",

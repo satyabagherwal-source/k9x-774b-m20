@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:47:42.247Z",
-  "total_cycles_completed": 15230,
-  "total_learnings_persisted": 15230,
-  "total_rules_promoted": 13271,
+  "last_updated": "2026-12-04T16:57:40.903Z",
+  "total_cycles_completed": 15233,
+  "total_learnings_persisted": 15233,
+  "total_rules_promoted": 13273,
   "history": [
-    {
-      "timestamp": "2026-12-03T23:08:15.407Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:19:37.128Z",
-      "repository": "Pika-Labs/Pika-H3-Flex",
-      "learningId": "learn-huggingface-pika-labs-pika-h3-flex",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:19:39.937Z",
-      "repository": "datalevin/datalevin",
-      "learningId": "learn-github-datalevin-datalevin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T23:19:47.638Z",
       "repository": "loft-sh/vcluster",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T16:47:42.247Z",
       "repository": "tw93/Mole",
       "learningId": "learn-github-tw93-mole",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:57:27.879Z",
+      "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:57:37.663Z",
+      "repository": "linkerd/linkerd2",
+      "learningId": "learn-github-linkerd-linkerd2",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:57:40.903Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

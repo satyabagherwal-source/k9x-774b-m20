@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T16:47:48.604Z",
+  "last_updated": "2026-12-04T16:57:48.436Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -11497,8 +11497,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "d0de39dc562c8a65aad5b33bf73dac498b109a0454807f731ebef1ebcc0a9ee5",
-      "created_at": "2026-12-03T18:14:16.229Z"
+      "content_hash": "65a14cffa08104fc277310aa5871f3837c092ec7a237d2817728788ce9bec96f",
+      "created_at": "2026-12-04T16:57:38.164Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -11557,8 +11557,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "52385f1bcb3df69cbcd0827ecc4610c578775cbf2598ff75a0de9e88d33033b5",
-      "created_at": "2026-12-02T22:46:02.446Z"
+      "content_hash": "34c19bb1f65f9120433557ae6954b885e3b6e7d9ef0a61447a5c719c9e324bf8",
+      "created_at": "2026-12-04T16:57:46.013Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -25591,8 +25591,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "fc2cff6ae656f4dde1bd8899142dfad8a5cbaab2273f4c113313078f46866f53",
-      "created_at": "2026-12-03T17:54:14.255Z"
+      "content_hash": "f8720d3c368e1f7c9c78a25b9e38e97f3fcb6576a88b57afd5aa424ef138b038",
+      "created_at": "2026-12-04T16:57:41.412Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25609,8 +25609,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "94dabf47b9c6d71ef07108a0188dbabf4397f1008b96250115d765e4e4fb71af",
-      "created_at": "2026-12-03T12:57:36.911Z"
+      "content_hash": "c13da8f3d5f010aebad01ebc57182e8214eaae19ddd466c82d7631ecc1aa38f6",
+      "created_at": "2026-12-04T16:57:48.436Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -30223,8 +30223,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-pi-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-research-knowledge-intelligence-harness-hu.md",
       "repository": "harness-hub/Qwen3.8-27B-pi-adapted",
-      "content_hash": "34a612ffd8508296ef731458a8b6ca8bd00fcf6a110a013e914e6556e51bdb46",
-      "created_at": "2026-11-29T20:57:35.781Z"
+      "content_hash": "527255f774a336f939ea0140464a7ca2c98aef17a3eaacb37251f0f8519e5f92",
+      "created_at": "2026-12-04T16:57:28.139Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-simulmt-30b-a3b-fp8-core-invariants",
@@ -30283,8 +30283,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-pi-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-pi-adapted-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-harness-hub-qwen3.8-27b-pi-adapted-learnings",
-      "content_hash": "4be3cf9cdbb126357834749546ab87e38ca6eb2ec2829794ca0ee897c4a4b1b9",
-      "created_at": "2026-11-29T20:57:47.364Z"
+      "content_hash": "814f5db0011f2d21e6b019ad58551a97db32bdf7c9c2f50c68f7d15420094920",
+      "created_at": "2026-12-04T16:57:44.858Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy-simulmt-30b-a3b-fp8-learnings-core",

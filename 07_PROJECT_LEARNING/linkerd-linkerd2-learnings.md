@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source**: github ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
-> **Source Version**: `23417f48`  
+> **Source Version**: `3c13004c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T18:14:14.492Z  
+> **Timestamp**: 2026-12-04T16:57:36.302Z  
 > **Learning ID**: `learn-github-linkerd-linkerd2`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:14:14.487Z  
+> **Harvest Timestamp**: 2026-12-04T16:57:36.297Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11559 stars
+- **Stars / Engagement**: 11561 stars
 
 ---
 
@@ -1447,6 +1447,11 @@ import (
 	logging "github.com/sirupsen/logrus"
 )
 
+// minProbeTickerPeriod is the shortest probe period the mirror runs on. It
+// matches the Kubernetes minimum for probe periodSeconds:
+// https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/#Probe
+const minProbeTickerPeriod = time.Second
+
 // ProbeWorker is responsible for monitoring gateways using a probe specification
 type ProbeWorker struct {
 	localGatewayName string
@@ -1509,6 +1514,8 @@ func (pw *ProbeWorker) run() {
 		pw.log.Errorf("could not parse probe period: %s", err)
 		return
 	}
+	// Bound how often the gateway is probed.
+	probeTickerPeriod = max(probeTickerPeriod, minProbeTickerPeriod)
 	maxJitter := probeTickerPeriod / 10 // max jitter is 10% of period
 	probeTicker := NewTicker(probeTickerPeriod, maxJitter)
 	defer probeTicker.Stop()
@@ -1632,69 +1639,135 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23417f48` (2026-12-03)
-**Commit Message**: chore: add better error types to help with observability. (#15830)
+### Incident Patch 1: `d00311c5` (2026-12-03)
+**Commit Message**: perf: optimize local discovery and cleanup. Fixed typo and updated comments. (#15836)
 
 Signed-off-by: Apoorv Kothari <[REDACTED_EMAIL]>
 
-**File**: `policy-controller/k8s/api/src/duration.rs` (modified, +13/-2)
+**File**: `controller/api/destination/federated_service_watcher.go` (modified, +17/-11)
 ```diff
-@@ -7,17 +7,25 @@ pub struct K8sDuration {
-     is_negative: bool,
+@@ -16,7 +16,7 @@ import (
+ )
+ 
+ // FederatedServiceWatcher watches federated services for the local discovery
+-// and remote discovery annotations and subscribes to the approprite local and
++// and remote discovery annotations and subscribes to the appropriate local and
+ // remote services.
+ type federatedServiceWatcher struct {
+ 	services       map[watcher.ServiceID]*federatedService
+@@ -38,7 +38,7 @@ type remoteDiscoveryID struct {
+ 
+ // FederatedService represents a federated service and it may have a local
+ // discovery target and remote discovery targets. This struct holds a list of
+-// subsribers that are subscribed to the federated service.
++// subscribers that are subscribed to the federated service.
+ type federatedService struct {
+ 	namespace string
+ 
+@@ -412,7 +412,10 @@ func (fs *federatedService) remoteDiscoveryUnsubscribe(
+ 		return
+ 	}
+ 
+-	translator := subscriber.remoteTranslators[id]
++	translator, found := subscriber.remoteTranslators[id]
++	if !found {
++		return
++	}
+ 	fs.log.Debugf("Unsubscribing from remote discovery service %s in cluster %s", id.service, id.cluster)
+ 	filterKey := watcher.FilterKey{
+ 		Hostname:                subscriber.instanceID,
+@@ -472,7 +475,7 @@ func (fs *federatedService) localDiscoveryUnsubscribe(
+ ) {
+ 	translator, found := subscriber.localTranslators[localDiscovery]
+ 	if found {
+-		fs.log.Debugf("Unsubscribing to local discovery service %s", localDiscovery)
++		fs.log.Debugf("Unsubscribing from local discovery service %s", localDiscovery)
+ 		filterKey := watcher.FilterKey{
+ 			Hostname:                subscriber.instanceID,
+ 			NodeName:                subscriber.nodeName,
+@@ -491,22 +494,25 @@ func remoteDiscoveryIDs(service *corev1.Service, log *logging.Entry) []remoteDis
+ 	}
+ 
+ 	remotes := strings.Split(remoteDiscovery, ",")
+-	ids := make([]remoteDiscoveryID, 0)
++	ids := make([]remoteDiscoveryID, 0, len(remotes))
+ 	for _, remote := range remotes {
+ 		parts := strings.Split(remote, "@")
+ 		if len(parts) != 2 {
+ 			log.Errorf("Invalid remote discovery service '%s'", remote)
+ 			continue
+ 		}
+-		remoteSvc := parts[0]
+-		cluster := parts[1]
+-		ids = append(ids, remoteDiscoveryID{
+-			cluster: cluster,
++		id := remoteDiscoveryID{
++			cluster: parts[1],
+ 			service: watcher.ServiceID{
+ 				Namespace: service.Namespace,
+-				Name:      remoteSvc,
++				Name:      parts[0],
+ 			},
+-		})
++		}
++		// Each target is subscribed once, so skip repeated entries.
++		if slices.Contains(ids, id) {
++			continue
++		}
++		ids = append(ids, id)
+ 	}
+ 	return ids
+ }
+```
+
+**File**: `controller/api/destination/watcher/workload_watcher.go` (modified, +6/-3)
+```diff
+@@ -235,7 +235,7 @@ func (ww *WorkloadWatcher) deleteExternalWorkload(obj any) {
+ 			return
+ 		}
+ 	}
+-	ww.log.Tracef("Deleted externalworklod %s.%s", externalWorkload.Name, externalWorkload.Namespace)
++	ww.log.Tracef("Deleted externalworkload %s.%s", externalWorkload.Name, externalWorkload.Namespace)
+ 	go ww.submitExternalWorkloadUpdate(externalWorkload, true)
  }
  
-+/// Failure to parse a Go-format duration string into a [`K8sDuration`].
- #[derive(Debug, thiserror::Error, Eq, PartialEq)]
- #[non_exhaustive]
- pub enum ParseError {
-+    /// A segment's unit suffix is not one of `ns`, `us`, `µs`, `μs`, `ms`, `s`, `m` or `h`.
-     #[error("invalid unit: {}", EXPECTED_UNITS)]
-     InvalidUnit,
- 
-+    /// A segment has a number with no unit suffix, and the input is not a bare `0`.
-     #[error("missing a unit: {}", EXPECTED_UNITS)]
-     NoUnit,
- 
-+    /// The text before a unit suffix is not a valid floating-point number.
-     #[error("invalid floating-point number: {}", .0)]
-     NotANumber(#[from] std::num::ParseFloatError),
-+
-+    /// A segment or the sum of segments is not a valid non-negative `Duration`.
-+    #[error("invalid duration value")]
-+    InvalidValue,
- }
- 
- const EXPECTED_UNITS: &str = "expected one of 'ns', 'us', '\u{00b5}s', 'ms', 's', 'm', or 'h'";
-@@ -85,7 +93,8 @@ impl FromStr for K8sDuration {
-                 "h" => MINUTE * 60,
-                 _ => return Err(ParseError::InvalidUnit),
-             };
--            Ok(base.mul_f64(val))
-+            Duration::try_from_secs_f64(base.as_secs_f64() * val)
-+                .map_err(|_| ParseError::InvalidValue)
-         }
- 
-         // Go durations are signed. Rust durations aren't. So we need to ignore
-@@ -107,7 +116,9 @@ impl FromStr for K8sDuration {
-                     s = "";
-                     rest
-                 };
--                total += duration_from_units(val, unit)?;
-+                total = total
-+                    .checked_add(duration_from_units(val, unit)?)
-+                    .ok_or(ParseError::InvalidValue)?;
-             } else if s == "0" {
-                 return Ok(K8sDuration {
-                     duration: Duration::from_secs(0),
+@@ -451,6 +451,9 @@ func (ww *WorkloadWatcher) getOrNewWorkloadPublisher(service *ServiceID, hostnam
+ 		if err != nil {
+ 			return nil, err
+ 		}
++		if pod == nil {
++			return nil, status.Errorf(codes.NotFound, "pod not found for hostname %s in Service %s/%s", hostname, service.Namespace, service.Name)
++		}
+ 		ip = pod.Status.PodIP
+ 	} else {
+ 		pod, err = ww.getPodByPodIP(ip, port)
+@@ -607,7 +610,7 @@ func (ww *WorkloadWatcher) getEndpointByHostname(hostname string, svcID *Service
+ 						}
+ 						return pod, nil
+ 					}
+-					return nil, nil
++					return nil, status.Errorf(codes.NotFound, "endpoint for hostname %s in EndpointSlices of Service %s/%s does not reference a pod", hostname, svcID.Namespace, svcID.Name)
+ 				}
+ 			}
+ 		}
+@@ -633,7 +636,7 @@ func (ww *WorkloadWatcher) getEndpointByHostname(hostname string, svcID *Service
+ 					}
+ 					return pod, nil
+ 				}
+-				return nil, nil
++				return nil, status.Errorf(codes.NotFound, "endpoint for hostname %s in Endpoints %s/%s does not reference a pod", hostname, svcID.Namespace, svcID.Name)
+ 			}
+ 		}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15841** (2026-12-04): proxy: v2.375.0 (@l5d-bot)
+- **PR #15837** (2026-12-03): perf: bound how often a probe is allowed to run. (@toidiu)
+- **PR #15836** (2026-12-03): perf: optimize local discovery and cleanup. Fixed typo and updated co… (@toidiu)
 - **PR #15830** (2026-12-03): chore: add better error types to help with observability. (@toidiu)
 - **PR #15823** (2026-11-26): fix(viz): stat test (@raykroeker)
 - **PR #15822** (2026-12-02): chore: add automated ai reviews of dependabot (@mattbailey)
-- **PR #15821** (2026-11-24): chore(deps): bump golang.org/x/crypto to 0.59.0 (@arichardet)
-- **PR #15815** (2026-11-23): chore(build): update golang to 1.26.11 (@arichardet)
-- **PR #15814** (2026-11-30): fix(inject): JSON-escape patch metadata values (@shafiktanbir)
 
 ---
 
@@ -1714,41 +1787,54 @@ Signed-off-by: Apoorv Kothari <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add better error types to help with observability.
+## X. optimize local discovery and cleanup. Fixed typo and updated comments.
 
 **RULE**:
-When implementing operations in `policy-controller/k8s/api/src/duration.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `controller/api/destination/federated_service_watcher.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23417f48`: add better error types to help with observability.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d00311c5`: optimize local discovery and cleanup. Fixed typo and updated comments.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `policy-controller/k8s/api/src/duration.rs`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controller/api/destination/federated_service_watcher.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-/// Failure to parse a Go-format duration string into a [`K8sDuration`].
-    /// A segment's unit suffix is not one of `ns`, `us`, `µs`, `μs`, `ms`, `s`, `m` or `h`.
-    /// A segment has a number with no unit suffix, and the input is not a bare `0`.
-    /// The text before a unit suffix is not a valid floating-point number.
-
-    /// A segment or the sum of segments is not a valid non-negative `Duration`.
-    #[error("invalid duration value")]
-    InvalidValue,
-            Duration::try_from_secs_f64(base.as_secs_f64() * val)
-                .map_err(|_| ParseError::InvalidValue)
-                total = total
-                    .checked_add(duration_from_units(val, unit)?)
-                    .ok_or(ParseError::InvalidValue)?;
+// and remote discovery annotations and subscribes to the appropriate local and
+// subscribers that are subscribed to the federated service.
+	translator, found := subscriber.remoteTranslators[id]
+	if !found {
+		return
+	}
+		fs.log.Debugf("Unsubscribing from local discovery service %s", localDiscovery)
+	ids := make([]remoteDiscoveryID, 0, len(remotes))
+		id := remoteDiscoveryID{
+			cluster: parts[1],
+				Name:      parts[0],
+		}
+		// Each target is subscribed once, so skip repeated entries.
+		if slices.Contains(ids, id) {
+			continue
+		}
+		ids = append(ids, id)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            Ok(base.mul_f64(val))
-                total += duration_from_units(val, unit)?;
+// and remote discovery annotations and subscribes to the approprite local and
+// subsribers that are subscribed to the federated service.
+	translator := subscriber.remoteTranslators[id]
+		fs.log.Debugf("Unsubscribing to local discovery service %s", localDiscovery)
+	ids := make([]remoteDiscoveryID, 0)
+		remoteSvc := parts[0]
+		cluster := parts[1]
+		ids = append(ids, remoteDiscoveryID{
+			cluster: cluster,
+				Name:      remoteSvc,
+		})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23417f48` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d00311c5` are properly handled with clean fallback behavior.

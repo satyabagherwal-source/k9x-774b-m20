@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "02d17331",
+    "sourceVersion": "110253bf",
     "license": "NOASSERTION",
-    "contentHash": "2ed5f3c8d6f673baeaa134249de3a6b65b437c7bf8938066b972fc1a7259ade3",
-    "lastHarvestedAt": "2026-12-03T17:54:13.544Z",
+    "contentHash": "6c1e49d6e03f844632fc71e7a8a77632bdf0b3448a477552288c37a2a9f37f9f",
+    "lastHarvestedAt": "2026-12-04T16:57:40.897Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "23417f48",
+    "sourceVersion": "3c13004c",
     "license": "Apache-2.0",
-    "contentHash": "ac02fbbb6dcf0611512f73bde85c6faafe545d27883363dfefab3ab1d9c05f90",
-    "lastHarvestedAt": "2026-12-03T18:14:15.753Z",
+    "contentHash": "63f63a5bd31388d8a1a8940211d2659a3db6172b56cb405805aff2a7e9b7d116",
+    "lastHarvestedAt": "2026-12-04T16:57:37.657Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {
@@ -12825,8 +12825,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-pi-adapted",
     "license": "Open-Source",
-    "contentHash": "4ce3b14a759c63f836baf0352dd9a944b2f9504e4ff22a452b06d9b0e33174d3",
-    "lastHarvestedAt": "2026-11-29T20:57:35.447Z",
+    "contentHash": "80aa2ca0762aa17efb3553e380acab6344a091ed0d65ca7c8f40bd4a94faf14c",
+    "lastHarvestedAt": "2026-12-04T16:57:27.873Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted"
   },
   "hf-apple-fastframes-l": {

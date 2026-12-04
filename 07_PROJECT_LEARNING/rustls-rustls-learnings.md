@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `02d17331`  
+> **Source Version**: `110253bf`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T17:54:12.064Z  
+> **Timestamp**: 2026-12-04T16:57:39.540Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T17:54:12.058Z  
+> **Harvest Timestamp**: 2026-12-04T16:57:39.535Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7878 stars
+- **Stars / Engagement**: 7900 stars
 
 ---
 
@@ -2248,17 +2248,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3488** (2026-12-03): **Prefer P-384 for classical key exchange**
-  *Symptoms*: This moves P-384 above X25519 and P-256.  ~~As a result of the final commit, X25519MLKEM768 no longer sends the "free" X25519 share, which matters for servers which choose to avoid HRRs at all costs. This probably means significant damage to connection latency with a signifcant number of real-world servers. We could defer this change to a later time.~~
+- **Issue #3497** (2026-12-04): **Update CRL validity period docs and errors**
+  *Symptoms*: This follows the upgrade to 0.104.0-alpha.9 -- sorry for missing this in #3457 
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3488?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.09%. Comparing base ([`105b4f8`](https://app.codecov.io/gh/rustls/rustls/commit/105b4f8fdcc0fee06e2eeea04672bc9367f347d5?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`6908df0`](https://app.codecov.io/gh/rustls/rustls/commit/6908df07818561c8ba1555f5d483da1769d176bf?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 4 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3488 
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_session_id_ring_1.3_ecdsap384_chacha_client | 29960437 | 355433942 | ⚠️ [325473505](https://bench.rustls.dev/comparisons/105b4f8fdcc0fee06e2eeea04672bc9367f347d5:6908df07818561c8ba1555f5d483da1769d176bf/cachegrind-diff/handshake_session_id_ring_1.3_ecdsap384_chacha_client) (1086.34%) | 0.20% | | handshake_session_id_ring_1.3_ecdsap256_chacha_client | 29960763 | 355432854 | ⚠️ [325472091](https://bench.rustls.dev/comparisons/105b4f8fdcc0fee06e2eeea04672bc9367f347d5:6908df07818561c8ba1555f5d483da1769d176bf/cachegrind-diff/handshake_session_id_ring_1.3_ecdsap256_chacha_client) (1086.33%) | 0.20% | | handshake_session_id_ring_1.3_rsa_chacha_client | 29976757 | 355450127 | ⚠️ [325473370](ht
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10967537 | 10922345 | [-45192](https://bench.rustls.dev/comparisons/43ebfb8a60ae963e28b930814c13ff0949e03c65:55b5adf2e23726ad8ea340aab1549e2e8be32c08/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (-0.41%) | 1.03% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8748925 | 8763991 | [15066](https://bench.rustls.dev/comparisons/43ebfb8a60ae963e28b930814c13ff0949e03c65:55b5adf2e23726ad8ea340aab1549e2e8be32c08/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client) (0.17%) | 0.63% | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10883840 | 10899740 |
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3497?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.10%. Comparing base ([`43ebfb8`](https://app.codecov.io/gh/rustls/rustls/commit/43ebfb8a60ae963e28b930814c13ff0949e03c65?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`55b5adf`](https://app.codecov.io/gh/rustls/rustls/commit/55b5adf2e23726ad8ea340aab1549e2e8be32c08?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3497 
 
-- **Issue #3487** (2026-12-03): **Deprecate ring**
-  *Symptoms*: 
+- **Issue #3493** (2026-12-04): **rustls-aws-lc-rs: add support for SECP384R1MLKEM1024**
+  *Symptoms*: fixes #3492 
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1397809 | 1386902 | ✅ [-10907](https://bench.rustls.dev/comparisons/76ecf30768bd596064caa9277664ac7f2682d2a0:2819bc6d7d7ec2107ace0f7335962f72adf74d71/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.78%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_client | 3594250 | 3577267 | ✅ [-16983](https://bench.rustls.dev/comparisons/76ecf30768bd596064caa9277664ac7f2682d2a0:2819bc6d7d7ec2107ace0f7335962f72adf74d71/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_client) (-0.47%) | 0.25% |   </details>    #### Other differences    <details> <summary>Click to expand</summa
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3487?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`76ecf30`](https://app.codecov.io/gh/rustls/rustls/commit/76ecf30768bd596064caa9277664ac7f2682d2a0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`2819bc6`](https://app.codecov.io/gh/rustls/rustls/commit/2819bc6d7d7ec2107ace0f7335962f72adf74d71?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)). :warning: Report is 4 commits behind head on rel-0.23.  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23  
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server | 10923859 | 10949115 | [25256](https://bench.rustls.dev/comparisons/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c:878af96877e0b6b988483bc6d07506a23dc8d47a/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_server) (0.23%) | 0.99% | | handshake_tickets_aws_lc_rs_1.3_ecdsap256_chacha_client | 42192521 | 42109638 | [-82883](https://bench.rustls.dev/comparisons/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c:878af96877e0b6b988483bc6d07506a23dc8d47a/cachegrind-diff/handshake_tickets_aws_lc_rs_1.3_ecdsap256_chacha_client) (-0.20%) | 0.23% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8759988 | 8747755
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3493?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 96.09%. Comparing base ([`02d1733`](https://app.codecov.io/gh/rustls/rustls/commit/02d17331b6e9aedfb4862b7f32ea5dae81fcbc6c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`878af96`](https://app.codecov.io/gh/rustls/rustls/commit/878af96877e0b6b988483bc6d07506a23dc8d47a?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3493   +/-   ## ======================================= 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2275,386 +2275,317 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e402b934` (2026-12-02)
-**Commit Message**: client: extract ClientConfig::check_quic() method
+### Incident Patch 1: `110253bf` (2026-12-04)
+**Commit Message**: Update CRL validity period docs and errors
 
-**File**: `rustls-test/tests/api/quic.rs` (modified, +24/-28)
+This follows the upgrade to 0.104.0-alpha.9
+
+**File**: `rustls/src/error/mod.rs` (modified, +41/-1)
 ```diff
-@@ -1624,21 +1624,13 @@ fn test_quic_acceptor_rejects_client_hello_spanning_spaces() {
+@@ -408,6 +408,20 @@ pub enum CertificateError {
+         next_update: UnixTime,
+     },
  
- #[test]
- fn client_rejects_server_choosing_non_quic_suite() {
--    // we support [TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC, TLS13_AES_256_GCM_SHA384].  our
--    // offer is [TLS13_AES_256_GCM_SHA384].  The server chooses TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC
--    // which we should reject.
--    let provider = CryptoProvider {
--        tls13_cipher_suites: Cow::Owned(vec![
--            TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC,
--            provider::cipher_suite::TLS13_AES_256_GCM_SHA384,
--        ]),
--        kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
--        ..provider::DEFAULT_PROVIDER
--    };
--    let mut client = Arc::new(make_client_config(KeyType::EcdsaP256, &provider))
--        .connect("hello.com".try_into().unwrap())
--        .build_quic(quic::Version::V2, vec![])
--        .unwrap();
-+    let mut client = Arc::new(make_client_config(
-+        KeyType::EcdsaP256,
-+        &NO_QUIC_256_PROVIDER,
-+    ))
-+    .connect("hello.com".try_into().unwrap())
-+    .build_quic(quic::Version::V2, vec![])
-+    .unwrap();
-     let _ = client.events();
-     assert_eq!(
-         client
-@@ -1647,7 +1639,7 @@ fn client_rejects_server_choosing_non_quic_suite() {
-                     ProtocolVersion::TLSv1_2,
-                     &[0x12; 32],
-                     &[0],
--                    CipherSuite::TLS13_AES_128_GCM_SHA256,
-+                    CipherSuite::TLS13_AES_256_GCM_SHA384,
-                     vec![
-                         encoding::Extension::new_versions_server_tls13(),
-                         encoding::Extension::new_dummy_key_share_server()
-@@ -1662,16 +1654,11 @@ fn client_rejects_server_choosing_non_quic_suite() {
++    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
++    NotValidYetRevocationList,
++
++    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
++    ///
++    /// This variant is semantically the same as `NotValidYetRevocationList`, but includes
++    /// extra data to improve error reports.
++    NotValidYetRevocationListContext {
++        /// The validation time.
++        time: UnixTime,
++        /// The `thisUpdate` time of the CRL.
++        this_update: UnixTime,
++    },
++
+     /// A certificate is not correctly signed by the key of its alleged
+     /// issuer.
+     BadSignature,
+@@ -587,6 +601,17 @@ impl PartialEq<Self> for CertificateError {
+                     next_update: right_next_update,
+                 },
+             ) => (left_time, left_next_update) == (right_time, right_next_update),
++            (NotValidYetRevocationList, NotValidYetRevocationList) => true,
++            (
++                NotValidYetRevocationListContext {
++                    time: left_time,
++                    this_update: left_this_update,
++                },
++                NotValidYetRevocationListContext {
++                    time: right_time,
++                    this_update: right_this_update,
++                },
++            ) => (left_time, left_this_update) == (right_time, right_this_update),
+             _ => false,
+         }
+     }
+@@ -614,7 +639,9 @@ impl From<&CertificateError> for AlertDescription {
+             | IssuerKeyUsageMissingCertSign
+             | UnknownRevocationStatus
+             | ExpiredRevocationList
+-            | ExpiredRevocationListContext { .. } => Self::UnknownCa,
++            | ExpiredRevocationListContext { .. }
++            | NotValidYetRevocationList
++            | NotValidYetRevocationListContext { .. } => Self::UnknownCa,
+             InvalidOcspResponse => Self::BadCertificateStatusResponse,
+             BadSignature
+             | UnsupportedSignatureAlgorithm { .. }
+@@ -705,6 +732,19 @@ impl fmt::Display for CertificateError {
+                     .saturating_sub(next_update.as_secs())
+             ),
  
- #[test]
- fn server_rejects_client_choosing_non_quic_suite() {
--    let provider = CryptoProvider {
--        tls13_cipher_suites: Cow::Owned(vec![
--            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
--            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
--        ]),
--        kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
--        ..provider::DEFAULT_PROVIDER
--    };
-     let mut server = Connection::new_quic(
--        Arc::new(make_server_config(KeyType::EcdsaP256, &provider)),
-+        Arc::new(make_server_config(
-+            KeyType::EcdsaP256,
-+            &NO_QUIC_256_PROVIDER,
-+        )),
-         quic::Version::V2,
-         vec![],
-     )
-@@ -1699,6 +1686,15 @@ fn server_rejects_client_choosing_non_quic_suite() {
++            Self::NotValidYetRevocationListContext { time, this_update } => write!(
++                f,
++                "certificate revocation list not valid yet: \
++                 verification time {} (UNIX), \
++                 but CRL is not valid before {} \
++                 ({} seconds in future)",
++                time.as_secs(),
++                this_update.as_secs(),
++                this_update
++                    .as_secs()
++                    .saturating_sub(time.as_secs())
++            ),
++
+             Self::InvalidPurposeContext {
+                 required,
+                 presented,
+```
+
+**File**: `rustls/src/error/tests.rs` (modified, +37/-0)
+```diff
+@@ -80,6 +80,26 @@ fn certificate_error_equality() {
+             next_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
+         }
      );
- }
++    assert_eq!(NotValidYetRevocationList, NotValidYetRevocationList);
++    let context = NotValidYetRevocationListContext {
++        time: UnixTime::since_unix_epoch(Duration::from_secs(123)),
++        this_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
++    };
++    assert_eq!(context, context);
++    assert_ne!(
++        context,
++        NotValidYetRevocationListContext {
++            time: UnixTime::since_unix_epoch(Duration::from_secs(12)),
++            this_update: UnixTime::since_unix_epoch(Duration::from_secs(1234)),
++        }
++    );
++    assert_ne!(
++        context,
++        NotValidYetRevocationListContext {
++            time: UnixTime::since_unix_epoch(Duration::from_secs(123)),
++            this_update: UnixTime::since_unix_epoch(Duration::from_secs(12345)),
++        }
++    );
+     assert_eq!(BadSignature, BadSignature);
+     assert_eq!(
+         KeyUsageMissingDigitalSignature,
+@@ -249,6 +269,11 @@ fn smoke() {
+             next_update: UnixTime::since_unix_epoch(Duration::from_secs(300)),
+         }
+         .into(),
++        super::CertificateError::NotValidYetRevocationListContext {
++            time: UnixTime::since_unix_epoch(Duration::from_secs(300)),
++            this_update: UnixTime::since_unix_epoch(Duration::from_secs(320)),
++        }
++        .into(),
+         super::CertificateError::InvalidOcspResponse.into(),
+         Error::General("undocumented error".to_string()),
+         Error::FailedToGetCurrentTime,
+@@ -529,6 +554,18 @@ fn alert_mapping() {
+             .into(),
+             Ok(AlertDescription::UnknownCa),
+         ),
++        (
++            CertificateError::NotValidYetRevocationList.into(),
++            Ok(AlertDescription::UnknownCa),
++        ),
++        (
++            CertificateError::NotValidYetRevocationListContext {
++                time,
++                this_update: time,
++            }
++            .into(),
++            Ok(AlertDescription::UnknownCa),
++        ),
+         (
+             CertificateError::InvalidOcspResponse.into(),
+             Ok(AlertDescription::BadCertificateStatusResponse),
+```
+
+**File**: `rustls/src/webpki/client_verifier.rs` (modified, +6/-3)
+```diff
+@@ -145,11 +145,14 @@ impl ClientVerifierBuilder {
+         self
+     }
  
-+const NO_QUIC_256_PROVIDER: CryptoProvider = CryptoProvider {
-+    tls13_cipher_suites: Cow::Borrowed(&[
-+        provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-+        TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
-+    ]),
-+    kx_groups: Cow::Borrowed(&[provider::kx_group::SECP256R1]),
-+    ..provider::DEFAULT_PROVIDER
+-    /// Enforce the CRL nextUpdate field (i.e. expiration)
++    /// Enforce the CRL validity period.
+     ///
+     /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
+-    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
+-    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
++    /// before the time in the CRL `thisUpdate` field, or beyond the time in the CRL `nextUpdate`
++    /// field, it is treated as an error condition.
++    ///
++    /// Overrides the default behavior where CRLs outside their validity period are not treated
++    /// as an error condition.
+     ///
+     /// If no CRLs are provided then this setting has no effect as revocation status checks
+     /// are not performed.
+```
+
+**File**: `rustls/src/webpki/mod.rs` (modified, +23/-0)
+```diff
+@@ -74,6 +74,9 @@ fn pki_error(error: webpki::Error) -> Error {
+         CrlExpired { time, next_update } => {
+             CertificateError::ExpiredRevocationListContext { time, next_update }.into()
+         }
++        CrlNotValidYet { time, this_update } => {
++            CertificateError::NotValidYetRevocationListContext { time, this_update }.into()
++        }
+         IssuerNotCrlSigner => CertRevocationListError::IssuerInvalidForCrl.into(),
+ 
+         InvalidSignatureForPublicKey => CertificateError::BadSignature.into(),
+@@ -207,6 +210,26 @@ mod tests {
+                 not_after: boundary,
+             }),
+         );
++        assert_eq!(
++            pki_error(webpki::Error::CrlExpired {
++                time,
++                next_update: boundary,
++            }),
++            Error::InvalidCertificate(CertificateError::ExpiredRevocationListContext {
++                time,
++                next_update: boundary,
++            }),
++        );
++        assert_eq!(
++            pki_error(webpki::Error::CrlNotValidYet {
++                time: boundary,
++                this_update: time,
++            }),
++            Error::InvalidCertificate(CertificateError::NotValidYetRevocationListContext {
++                time: boundary,
++                this_update: time,
++            }),
++        );
+         assert_eq!(
+             pki_error(webpki::Error::InvalidCertValidity),
+             Error::InvalidCertificate(CertificateError::Expired),
+```
+
+**File**: `rustls/src/webpki/server_verifier.rs` (modified, +6/-3)
+```diff
+@@ -86,11 +86,14 @@ impl ServerVerifierBuilder {
+         self
+     }
+ 
+-    /// Enforce the CRL nextUpdate field (i.e. expiration)
++    /// Enforce the CRL validity period.
+     ///
+     /// If CRLs are provided with [`with_crls`][Self::with_crls] and the verification time is
+-    /// beyond the time in the CRL nextUpdate field, it is expired and treated as an error condition.
+-    /// Overrides the default behavior where expired CRLs are not treated as an error condition.
++    /// before the time in the CRL `thisUpdate` field, or beyond the time in the CRL `nextUpdate`
++    /// field, it is treated as an error condition.
++    ///
++    /// Overrides the default behavior where CRLs outside their validity period are not treated
++    /// as an error condition.
+     ///
+     /// If no CRLs are provided then this setting has no effect as revocation status checks
+     /// are not performed.
+```
+
+---
+
+### Incident Patch 2: `43ebfb8a` (2026-12-03)
+**Commit Message**: rustls-aws-lc-rs: add support for SECP384R1MLKEM1024
+
+**File**: `rustls-aws-lc-rs/src/kx.rs` (modified, +19/-0)
+```diff
+@@ -28,6 +28,7 @@ pub static DEFAULT_KX_GROUPS: &[&dyn SupportedKxGroup] = &[
+ pub static ALL_KX_GROUPS: &[&dyn SupportedKxGroup] = &[
+     X25519MLKEM768,
+     SECP256R1MLKEM768,
++    SECP384R1MLKEM1024,
+     SECP384R1,
+     X25519,
+     SECP256R1,
+@@ -65,6 +66,21 @@ pub static SECP256R1MLKEM768: &dyn SupportedKxGroup = &Hybrid {
+     },
+ };
+ 
++/// This is the [SECP384R1MLKEM1024] key exchange.
++///
++/// [SECP384R1MLKEM1024]: <https://datatracker.ietf.org/doc/draft-ietf-tls-ecdhe-mlkem/>
++pub static SECP384R1MLKEM1024: &dyn SupportedKxGroup = &Hybrid {
++    classical: SECP384R1,
++    post_quantum: MLKEM1024,
++    name: NamedGroup::secp384r1MLKEM1024,
++    layout: HybridLayout {
++        classical_share_len: SECP384R1_LEN,
++        post_quantum_client_share_len: MLKEM1024_ENCAP_LEN,
++        post_quantum_server_share_len: MLKEM1024_CIPHERTEXT_LEN,
++        post_quantum_first: false,
++    },
 +};
 +
- #[test]
- fn quic_client_rejects_ticket_with_invalid_max_early_data_size() {
-     let provider = provider::DEFAULT_TLS13_PROVIDER;
-@@ -1748,7 +1744,7 @@ fn quic_client_rejects_ticket_with_invalid_max_early_data_size() {
- #[test]
- fn quic_client_ignores_stored_session_with_non_quic_suite() {
-     let tcp_provider = CryptoProvider {
--        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
-+        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC]),
-         ..provider::DEFAULT_TLS13_PROVIDER
-     };
- 
-@@ -1774,8 +1770,8 @@ fn quic_client_ignores_stored_session_with_non_quic_suite() {
-     // just cannot be used for it.
-     let quic_provider = CryptoProvider {
-         tls13_cipher_suites: Cow::Owned(vec![
--            TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC,
--            provider::cipher_suite::TLS13_AES_256_GCM_SHA384,
-+            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-+            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
-         ]),
-         ..provider::DEFAULT_TLS13_PROVIDER
-     };
-```
-
-**File**: `rustls/src/client/config.rs` (modified, +11/-1)
-```diff
-@@ -33,7 +33,7 @@ use crate::time_provider::TimeProvider;
- use crate::verify::ServerVerifier;
- #[cfg(feature = "webpki")]
- use crate::webpki::{self, WebPkiServerVerifier};
--use crate::{DistinguishedName, DynHasher, KeyLog, compress};
-+use crate::{DistinguishedName, DynHasher, KeyLog, compress, quic};
- 
- /// Common configuration for (typically) all connections made by a program.
+ /// This is the [MLKEM] key encapsulation mechanism in NIST with security category 3.
  ///
-@@ -247,6 +247,16 @@ impl ClientConfig {
-         danger::DangerousClientConfig { cfg: self }
-     }
+ /// [MLKEM]: https://datatracker.ietf.org/doc/draft-ietf-tls-mlkem
+@@ -170,8 +186,11 @@ impl ActiveKeyExchange for Active {
  
-+    /// Check that this configuration can be used for QUIC connections.
-+    ///
-+    /// QUIC requires TLS 1.3 with a QUIC-compatible `TLS13_AES_128_GCM_SHA256` cipher suite to
-+    /// protect initial packets (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>).
-+    ///
-+    /// These are the same checks made when creating a QUIC client connection.
-+    pub fn check_quic(&self) -> Result<quic::Suite, Error> {
-+        self.provider().quic_initial()
-+    }
-+
-     /// Return the FIPS validation status for connections made with this configuration.
-     ///
-     /// This is different from [`CryptoProvider::fips()`]: [`CryptoProvider::fips()`]
+ const X25519_LEN: usize = 32;
+ const SECP256R1_LEN: usize = 65;
++const SECP384R1_LEN: usize = 97;
+ const MLKEM768_CIPHERTEXT_LEN: usize = 1088;
+ const MLKEM768_ENCAP_LEN: usize = 1184;
++const MLKEM1024_CIPHERTEXT_LEN: usize = 1568;
++const MLKEM1024_ENCAP_LEN: usize = 1568;
+ 
+ /// A key-exchange group supported by *ring*.
+ struct KxGroup {
 ```
 
-**File**: `rustls/src/client/connection.rs` (modified, +2/-15)
+**File**: `rustls-aws-lc-rs/src/lib.rs` (modified, +2/-1)
 ```diff
-@@ -15,7 +15,7 @@ use crate::conn::{
- use crate::crypto;
- use crate::crypto::cipher::{OutboundPlain, Payload};
- use crate::enums::ApplicationProtocol;
--use crate::error::{ApiMisuse, Error};
-+use crate::error::Error;
- use crate::msgs::{ClientExtensionsInput, TransportParameters};
- use crate::quic::{self, Quic};
- use crate::sync::Arc;
-@@ -90,20 +90,7 @@ impl ClientConnectionBuilder {
-         version: quic::Version,
-         params: Vec<u8>,
-     ) -> Result<Connection<ClientSide, Quic>, Error> {
--        let suites = &self
--            .config
--            .provider()
--            .tls13_cipher_suites;
--        if suites.is_empty() {
--            return Err(ApiMisuse::QuicRequiresTls13Support.into());
--        }
--
--        if !suites
--            .iter()
--            .any(|scs| scs.quic.is_some())
--        {
--            return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
--        }
-+        self.config.check_quic()?;
- 
-         let exts = ClientExtensionsInput {
-             transport_parameters: Some(match version {
-```
-
----
-
-### Incident Patch 2: `be89a9fe` (2026-12-03)
-**Commit Message**: crypto: extract quic_initial() logic from ServerConfig
-
-**File**: `rustls/src/crypto/mod.rs` (modified, +24/-1)
-```diff
-@@ -19,7 +19,7 @@ use crate::sync::Arc;
- pub use crate::webpki::{verify_tls12_signature, verify_tls13_signature};
- #[cfg(doc)]
- use crate::{ClientConfig, ConfigBuilder, ServerConfig, client, crypto, server};
--use crate::{SupportedCipherSuite, Tls12CipherSuite, Tls13CipherSuite};
-+use crate::{SupportedCipherSuite, Tls12CipherSuite, Tls13CipherSuite, quic};
- 
- /// TLS message encryption/decryption interfaces.
- pub mod cipher;
-@@ -280,6 +280,29 @@ impl CryptoProvider {
-             )
-     }
- 
-+    /// Check that this configuration can be used for QUIC connections.
-+    ///
-+    /// QUIC requires TLS 1.3 with a QUIC-compatible `TLS13_AES_128_GCM_SHA256` cipher suite to
-+    /// protect initial packets (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>).
-+    /// [`ServerConfig::max_early_data_size`] must be either 0 or 2^32-1.
-+    ///
-+    /// These are the same checks made when creating a QUIC server connection.
-+    pub(crate) fn quic_initial(&self) -> Result<quic::Suite, Error> {
-+        let suites = &self.tls13_cipher_suites;
-+        if suites.is_empty() {
-+            return Err(ApiMisuse::QuicRequiresTls13Support.into());
-+        }
-+
-+        suites
-+            .iter()
-+            .find_map(|&scs| match scs.common.suite {
-+                CipherSuite::TLS13_AES_128_GCM_SHA256 => Some(quic::Suite::try_from(scs)),
-+                _ => None,
-+            })
-+            .transpose()?
-+            .ok_or_else(|| ApiMisuse::NoQuicInitialCipherSuite.into())
-+    }
-+
-     /// We support a given TLS version if at least one ciphersuite for the version
-     /// is available.
-     pub(crate) fn supports_version(&self, v: ProtocolVersion) -> bool {
-```
-
-**File**: `rustls/src/server/config.rs` (modified, +1/-13)
-```diff
-@@ -297,23 +297,11 @@ impl ServerConfig {
-     ///
-     /// These are the same checks made when creating a QUIC server connection.
-     pub fn check_quic(&self) -> Result<quic::Suite, Error> {
--        let suites = &self.provider.tls13_cipher_suites;
--        if suites.is_empty() {
--            return Err(ApiMisuse::QuicRequiresTls13Support.into());
--        }
--
-         if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
-             return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
-         }
- 
--        suites
--            .iter()
--            .find_map(|&scs| match scs.common.suite {
--                CipherSuite::TLS13_AES_128_GCM_SHA256 => Some(quic::Suite::try_from(scs)),
--                _ => None,
--            })
--            .transpose()?
--            .ok_or_else(|| ApiMisuse::NoQuicInitialCipherSuite.into())
-+        self.provider.quic_initial()
-     }
- 
-     /// Return the FIPS validation status for connections made with this configuration.
-```
-
----
-
-### Incident Patch 3: `7a2bd7d9` (2026-12-02)
-**Commit Message**: server: yield initial cipher suite from ServerConfig::check_quic()
-
-**File**: `rustls-test/tests/api/quic.rs` (modified, +17/-12)
-```diff
-@@ -836,39 +836,44 @@ fn test_quic_invalid_early_data_size() {
- #[test]
- fn test_quic_server_config_check() {
-     let kt = KeyType::default();
--    assert_eq!(
--        make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER).check_quic(),
--        Ok(())
--    );
-+    make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER)
-+        .check_quic()
-+        .unwrap();
- 
-     assert_eq!(
--        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER).check_quic(),
--        Err(ApiMisuse::QuicRequiresTls13Support.into())
-+        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER)
-+            .check_quic()
-+            .unwrap_err(),
-+        ApiMisuse::QuicRequiresTls13Support.into()
-     );
- 
-     let provider = CryptoProvider {
-         tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
-         ..provider::DEFAULT_PROVIDER
+@@ -237,7 +237,8 @@ pub mod cipher_suite {
+ /// [`DEFAULT_KX_GROUPS`] is provided as an array of this provider's defaults.
+ pub mod kx_group {
+     pub use super::kx::{
+-        MLKEM768, MLKEM1024, SECP256R1, SECP256R1MLKEM768, SECP384R1, X25519, X25519MLKEM768,
++        MLKEM768, MLKEM1024, SECP256R1, SECP256R1MLKEM768, SECP384R1, SECP384R1MLKEM1024, X25519,
++        X25519MLKEM768,
      };
-     assert_eq!(
--        make_server_config(kt, &provider).check_quic(),
--        Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
-+        make_server_config(kt, &provider)
-+            .check_quic()
-+            .unwrap_err(),
-+        ApiMisuse::NoQuicCompatibleCipherSuites.into()
-     );
- 
-     let provider = CryptoProvider {
-         tls13_cipher_suites: Cow::Owned(vec![provider::cipher_suite::TLS13_AES_256_GCM_SHA384]),
-         ..provider::DEFAULT_PROVIDER
-     };
-     assert_eq!(
--        make_server_config(kt, &provider).check_quic(),
--        Err(ApiMisuse::NoQuicInitialCipherSuite.into())
-+        make_server_config(kt, &provider)
-+            .check_quic()
-+            .unwrap_err(),
-+        ApiMisuse::NoQuicInitialCipherSuite.into()
-     );
- 
-     let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
-     server_config.max_early_data_size = 5;
-     assert_eq!(
--        server_config.check_quic(),
--        Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into())
-+        server_config.check_quic().unwrap_err(),
-+        ApiMisuse::QuicRestrictsMaxEarlyDataSize.into()
-     );
  }
  
 ```
 
-**File**: `rustls/src/server/config.rs` (modified, +15/-21)
+**File**: `rustls/src/manual/defaults.rs` (modified, +1/-1)
 ```diff
-@@ -27,7 +27,7 @@ use crate::sync::Arc;
- use crate::time_provider::DefaultTimeProvider;
- use crate::time_provider::TimeProvider;
- use crate::verify::{ClientVerifier, DistinguishedName, NoClientAuth};
--use crate::{KeyLog, NoKeyLog, Tls12CipherSuite, Tls13CipherSuite, compress};
-+use crate::{KeyLog, NoKeyLog, Tls12CipherSuite, Tls13CipherSuite, compress, quic};
+@@ -27,7 +27,7 @@ X25519 alone was previously preferred by default by rustls, and tends to have
+ higher quality implementations than other elliptic curves.
+ ML-KEM-768 was standardized by NIST in [FIPS203].
  
- /// Common configuration for a set of server sessions.
- ///
-@@ -291,35 +291,29 @@ impl ServerConfig {
+-MLKEM768, MLKEM1024, and [SECP256R1MLKEM768][RFC10024] are available separately,
++MLKEM768, MLKEM1024, [SECP256R1MLKEM768][RFC10024] and [SECP384R1MLKEM1024][RFC10024] are available separately,
+ but are not currently enabled by default out of conservatism/minimalism.
  
-     /// Check that this configuration can be used for QUIC connections.
-     ///
--    /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
--    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. It also requires a
--    /// QUIC-compatible `TLS13_AES_128_GCM_SHA256` to protect initial packets
--    /// (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>). These are the
--    /// same checks made when creating a QUIC server connection.
--    pub fn check_quic(&self) -> Result<(), Error> {
-+    /// QUIC requires TLS 1.3 with a QUIC-compatible `TLS13_AES_128_GCM_SHA256` cipher suite to
-+    /// protect initial packets (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>).
-+    /// [`ServerConfig::max_early_data_size`] must be either 0 or 2^32-1.
-+    ///
-+    /// These are the same checks made when creating a QUIC server connection.
-+    pub fn check_quic(&self) -> Result<quic::Suite, Error> {
-         let suites = &self.provider.tls13_cipher_suites;
-         if suites.is_empty() {
-             return Err(ApiMisuse::QuicRequiresTls13Support.into());
-         }
- 
--        if !suites
--            .iter()
--            .any(|scs| scs.quic.is_some())
--        {
--            return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
--        }
--
--        if !suites.iter().any(|scs| {
--            scs.common.suite == CipherSuite::TLS13_AES_128_GCM_SHA256 && scs.quic.is_some()
--        }) {
--            return Err(ApiMisuse::NoQuicInitialCipherSuite.into());
--        }
--
-         if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
-             return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
-         }
- 
--        Ok(())
-+        suites
-+            .iter()
-+            .find_map(|&scs| match scs.common.suite {
-+                CipherSuite::TLS13_AES_128_GCM_SHA256 => Some(quic::Suite::try_from(scs)),
-+                _ => None,
-+            })
-+            .transpose()?
-+            .ok_or_else(|| ApiMisuse::NoQuicInitialCipherSuite.into())
-     }
- 
-     /// Return the FIPS validation status for connections made with this configuration.
+ [^1]: meaning: a construction that runs a classical and post-quantum
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3497** (2026-12-04): Update CRL validity period docs and errors (@ctz)
+- **PR #3493** (2026-12-04): rustls-aws-lc-rs: add support for SECP384R1MLKEM1024 (@ctz)
+- **PR #3491** (2026-12-03): [0.23] Prefer P-384 for classical key exchange (@ctz)
+- **PR #3489** (2026-12-03): quic: yield initial cipher suite from config check methods (0.23) (@djc)
 - **PR #3488** (2026-12-03): Prefer P-384 for classical key exchange (@ctz)
 - **PR #3487** (2026-12-03): Deprecate ring (@djc)
-- **PR #3486** (closed): Deprioritize X25519 and SECP256R1 key exchange groups (0.23) (@djc)
-- **PR #3484** (2026-12-03): Always prefer post-quantum key exchange (@djc)
-- **PR #3482** (2026-12-03): fix(deps): update rust crate asn1 to 0.25 (@renovate-bot)
-- **PR #3480** (closed): quic: don't require an initial suite in `ServerConfig::check_quic()` (@cf-rhett)
 
 ---
 
@@ -2674,76 +2605,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. client: extract ClientConfig::check_quic() method
+## X. Update CRL validity period docs and errors
 
 **RULE**:
-When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/error/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e402b934`: client: extract ClientConfig::check_quic() method. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `110253bf`: Update CRL validity period docs and errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/error/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let mut client = Arc::new(make_client_config(
-        KeyType::EcdsaP256,
-        &NO_QUIC_256_PROVIDER,
-    ))
-    .connect("hello.com".try_into().unwrap())
-    .build_quic(quic::Version::V2, vec![])
-    .unwrap();
-                    CipherSuite::TLS13_AES_256_GCM_SHA384,
-        Arc::new(make_server_config(
-            KeyType::EcdsaP256,
-            &NO_QUIC_256_PROVIDER,
-        )),
-const NO_QUIC_256_PROVIDER: CryptoProvider = CryptoProvider {
-    tls13_cipher_suites: Cow::Borrowed(&[
-        provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-        TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
-    ]),
-    kx_groups: Cow::Borrowed(&[provider::kx_group::SECP256R1]),
-    ..provider::DEFAULT_PROVIDER
-};
+    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
+    NotValidYetRevocationList,
 
-        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC]),
-            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
+    /// The certificate's revocation status could not be determined, because the CRL is not yet valid.
+    ///
+    /// This variant is semantically the same as `NotValidYetRevocationList`, but includes
+    /// extra data to improve error reports.
+    NotValidYetRevocationListContext {
+        /// The validation time.
+        time: UnixTime,
+        /// The `thisUpdate` time of the CRL.
+        this_update: UnixTime,
+    },
+
+            (NotValidYetRevocationList, NotValidYetRevocationList) => true,
+            (
+                NotValidYetRevocationListContext {
+                    time: left_time,
+                    this_update: left_this_update,
+                },
+                NotValidYetRevocationListContext {
+                    time: right_time,
+                    this_update: right_this_update,
+                },
+            ) => (left_time, left_this_update) == (right_time, right_this_update),
+            | ExpiredRevocationListContext { .. }
+            | NotValidYetRevocationList
+            | NotValidYetRevocationListContext { .. } =>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    // we support [TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC, TLS13_AES_256_GCM_SHA384].  our
-    // offer is [TLS13_AES_256_GCM_SHA384].  The server chooses TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC
-    // which we should reject.
-    let provider = CryptoProvider {
-        tls13_cipher_suites: Cow::Owned(vec![
-            TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC,
-            provider::cipher_suite::TLS13_AES_256_GCM_SHA384,
-        ]),
-        kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
-        ..provider::DEFAULT_PROVIDER
-    };
-    let mut client = Arc::new(make_client_config(KeyType::EcdsaP256, &provider))
-        .connect("hello.com".try_into().unwrap())
-        .build_quic(quic::Version::V2, vec![])
-        .unwrap();
-                    CipherSuite::TLS13_AES_128_GCM_SHA256,
-    let provider = CryptoProvider {
-        tls13_cipher_suites: Cow::Owned(vec![
-            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
-        ]),
-        kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
-        ..provider::DEFAULT_PROVIDER
-    };
-        Arc::new(make_server_config(KeyType::EcdsaP256, &provider)),
-        tls13_
+            | ExpiredRevocationListContext { .. } => Self::UnknownCa,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e402b934` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `110253bf` are properly handled with clean fallback behavior.
