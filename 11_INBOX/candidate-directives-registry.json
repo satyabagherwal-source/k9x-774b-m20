@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:23:38.761Z",
+  "last_updated": "2026-12-04T03:33:30.852Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-OKW9",
+      "id": "CD-IFKX",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OKW9-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-IFKX-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -104187,6 +104187,37 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DEFF71-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-IB4I",
+      "directive_title": "revert turbo rabitq quantizer integration",
+      "source_repo": "alibaba/zvec",
+      "source_commit": "feb863d8",
+      "staged_file": "11_INBOX/candidate-directives/CD-IB4I-revert-turbo-rabitq-quantizer-integration.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-IEHF",
+      "directive_title": "revert: revert turbo rabitq quantizer integration",
+      "source_repo": "alibaba-zvec-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IEHF-revert-revert-turbo-rabitq-quantizer-integration.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-5B4DF6",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5B4DF6-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-04"
     }
   ]

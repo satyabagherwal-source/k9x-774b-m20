@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T03:23:36.141Z",
-    "lastVerified": "2026-12-04T03:23:36.141Z",
+    "lastChecked": "2026-12-04T03:33:28.306Z",
+    "lastVerified": "2026-12-04T03:33:28.306Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T02:53:10.301Z",
+    "lastChecked": "2026-12-04T03:33:21.599Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T02:53:10.301Z"
+    "lastVerified": "2026-12-04T03:33:21.599Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -940,8 +940,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T22:47:28.399Z",
-    "lastVerified": "2026-12-03T22:47:28.399Z",
+    "lastChecked": "2026-12-04T03:33:16.535Z",
+    "lastVerified": "2026-12-04T03:33:16.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -1681,14 +1681,14 @@
     "officialUrl": "https://github.com/alibaba/zvec",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T06:24:32.225Z",
-    "lastVerified": "2026-12-03T06:24:32.225Z",
+    "lastChecked": "2026-12-04T03:33:23.361Z",
+    "lastVerified": "2026-12-04T03:33:23.361Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
+    "contentHash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3320,8 +3320,8 @@
     "officialUrl": "https://github.com/okteto/okteto",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T07:45:29.748Z",
-    "lastVerified": "2026-12-03T07:45:29.748Z",
+    "lastChecked": "2026-12-04T03:33:14.057Z",
+    "lastVerified": "2026-12-04T03:33:14.057Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-okteto-okteto",
@@ -4214,9 +4214,9 @@
   "wix-react-native-ui-lib": {
     "name": "react-native-ui-lib",
     "officialUrl": "https://github.com/wix/react-native-ui-lib",
-    "lastChecked": "2026-12-01T20:53:59.074Z",
+    "lastChecked": "2026-12-04T03:33:11.793Z",
     "revisionIdentifier": "d9ab2e6a",
-    "lastVerified": "2026-12-01T20:53:59.074Z"
+    "lastVerified": "2026-12-04T03:33:11.793Z"
   },
   "sealerio-sealer": {
     "name": "sealer",
@@ -4474,12 +4474,12 @@
     "lastVerified": "2026-12-03T14:40:55.670Z"
   },
   "actix-actix-web": {
-    "name": "actix/actix-web",
+    "name": "actix-web",
     "officialUrl": "https://github.com/actix/actix-web",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T00:08:46.641Z",
-    "lastVerified": "2026-12-03T00:08:46.641Z",
+    "lastChecked": "2026-12-04T03:33:06.582Z",
+    "lastVerified": "2026-12-04T03:33:06.582Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actix-actix-web",
@@ -4488,7 +4488,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "3f7ceee9"
   },
   "hf-openai-gpt-oss-120b": {
     "name": "openai/gpt-oss-120b",
@@ -13438,6 +13439,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro",
     "contentHash": "9b6369e0b0d3b6831eafac62ce8270698eea4b57eceb2a29b4f8bf9227d36270",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4": {
+    "name": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "officialUrl": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T03:33:09.380Z",
+    "lastVerified": "2026-12-04T03:33:09.380Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
+    "contentHash": "f7885b1ea76dc65a8363ebd31b37432f14dbf128dbd46dc03423109d25fca89d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

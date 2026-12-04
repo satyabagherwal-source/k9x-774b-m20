@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:23:39.001Z",
-  "total_records": 3286,
+  "last_updated": "2026-12-04T03:33:31.086Z",
+  "total_records": 3288,
   "domains": {
     "A": {
       "total": 31,
@@ -3065,7 +3065,7 @@
       ]
     },
     "K": {
-      "total": 235,
+      "total": 237,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3301,7 +3301,9 @@
         "DOM-K-879496B6",
         "domain_intelligence-quality-verification-intelligence-redisearch-redisearch-core-invariants",
         "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants"
       ]
     },
     "L": {
@@ -9056,8 +9058,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d452e909c952f1fd8e98b0f8590997c9525862b11d1e748e57077910e1cd43fa",
-      "created_at": "2026-12-04T02:14:19.044Z"
+      "content_hash": "f5fe5317f216b01b9b92059168f7c0390e772ccd04fc4a0bebba8906641b0300",
+      "created_at": "2026-12-04T03:33:31.086Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -29032,8 +29034,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-research-knowledge-intelligence-nvidia-.md",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
-      "content_hash": "bbcacf770ad4b803b2a041829970d77aefbb88b80a1a32937eeb781b5ad42509",
-      "created_at": "2026-11-29T06:50:19.887Z"
+      "content_hash": "66c435532b4208a9bb5d3b5913422539b8bceedb4f55963a644d223d408b8cbd",
+      "created_at": "2026-12-04T03:33:10.466Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnin",
@@ -29041,8 +29043,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-deepseek-v4-1-flash-1017-nvfp4-learnings-research-knowledge-intelligen.md",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
-      "content_hash": "b997310b8d0ba356f8239b51949e386f64d1d2d4a06fc94a861de0e9c8e602dd",
-      "created_at": "2026-11-29T06:50:32.967Z"
+      "content_hash": "154d161fa79be0271d82d569b66d780ab0059bf2a128a27c3208107e7638961f",
+      "created_at": "2026-12-04T03:33:28.784Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-nvfp4-core",
@@ -56561,6 +56563,24 @@
       "repository": "hf-unsloth-qwen4-35b-a3b-gguf-learnings",
       "content_hash": "6c9ef496c11e2f056112ab0d703a6b40dfccc5d0a6641864385d88ff84c7456e",
       "created_at": "2026-12-04T03:03:41.325Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: alibaba/zvec Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-alibaba-zvec-quality-verification-intelligence-alibaba-zvec-core-invariants.md",
+      "repository": "alibaba/zvec",
+      "content_hash": "46df5878072b3c66801169b21b4f3136c0816b2813ff1834c50192c049313d8a",
+      "created_at": "2026-12-04T03:33:25.347Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: alibaba-zvec-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-alibaba-zvec-learnings-quality-verification-intelligence-alibaba-zvec-learnings-.md",
+      "repository": "alibaba-zvec-learnings",
+      "content_hash": "9b51227eb1f37e40bf76a2fbb42f03ef8b4de00adb336508348525b7c82dd8c4",
+      "created_at": "2026-12-04T03:33:29.703Z"
     }
   }
 }

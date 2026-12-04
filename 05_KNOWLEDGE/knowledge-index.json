@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:23:39.256Z",
+  "last_updated": "2026-12-04T03:33:31.539Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30151,
+  "total_items": 30156,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d452e909c952f1fd8e98b0f8590997c9525862b11d1e748e57077910e1cd43fa",
+      "content_hash": "f5fe5317f216b01b9b92059168f7c0390e772ccd04fc4a0bebba8906641b0300",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:14:19.044Z"
+      "persisted_at": "2026-12-04T03:33:31.086Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d7adda4f42059a4bbed2749e6c9fe20f2c80096f4327de4638924e59b7364ea8",
+      "content_hash": "e4be68f49b8fe91bc7cf4d04f00683472ca5173a768876d02e9df54f5ab4897a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:14:19.273Z"
+      "persisted_at": "2026-12-04T03:33:31.331Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "53c6031bf64114d37abeaa209ffb1910bd44a0f8f8634e8a372817391f6069f0",
+      "content_hash": "8aa5162b30759a8996c0b022fdb5b5acb3a976e44e2f5c5de9f405fb95f16896",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:14:19.452Z"
+      "persisted_at": "2026-12-04T03:33:31.539Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -216366,8 +216366,8 @@
       "slug": "alibaba-zvec",
       "platform": "github",
       "source_url": "https://github.com/alibaba/zvec",
-      "source_version": "dafc8db7",
-      "content_hash": "fa8ca2c3e2b8755186360405f8e020e5e38dc1eee1f430d51d709f5837f1ac25",
+      "source_version": "feb863d8",
+      "content_hash": "a5e3bdd739e350db240642fa2156b1e2bd3f52df3afc7b99c66d522440559ae8",
       "dossier_path": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/alibaba-zvec-learnings.md",
       "promoted_rules": [
@@ -216420,6 +216420,11 @@
           "number": 11928,
           "title": "preserve cross-platform index layouts and IVF query parameters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12161,
+          "title": "revert turbo rabitq quantizer integration",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216427,7 +216432,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T06:24:33.316Z",
+      "verified_at": "2026-12-04T03:33:24.480Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216481,10 +216486,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "dafc8db7",
-      "content_hash": "dc19b78c1ade7d512b9776e0b66d3e3603859513b31e25c852b4b9994f94bad4",
+      "source_version": "feb863d8",
+      "content_hash": "c4070c90c96b34e5ab1cbccc824cfdd9610d0bc8af25868db68c11af6f2378f6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T06:24:34.355Z"
+      "persisted_at": "2026-12-04T03:33:25.581Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -216554,9 +216559,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for alibaba-zvec-learnings",
       "repository": "alibaba-zvec-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e84bfccadaba0f0947b18f2227eefa1c5221dd8f2f8fe4e4fce1016fce8f3b8",
+      "content_hash": "bd8a751cc1923aa834c0170f8ba1a929929fb16f203a07646de3f4adc06bb617",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T06:24:42.225Z"
+      "persisted_at": "2026-12-04T03:33:29.930Z"
     },
     "learn-huggingface-google-electra-base-discriminator": {
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
@@ -285428,7 +285433,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
       "source_version": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
-      "content_hash": "a484a374f4af9a0e3d8cccd48736c48f2f9d4987028e4340fc43c727af3e5da7",
+      "content_hash": "f7885b1ea76dc65a8363ebd31b37432f14dbf128dbd46dc03423109d25fca89d",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -285437,7 +285442,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:50:19.354Z",
+      "verified_at": "2026-12-04T03:33:09.866Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285454,9 +285459,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/DeepSeek-V4.1-Flash-1017-NVFP4 Core Invariants",
       "repository": "nvidia/DeepSeek-V4.1-Flash-1017-NVFP4",
       "source_version": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4",
-      "content_hash": "bbcacf770ad4b803b2a041829970d77aefbb88b80a1a32937eeb781b5ad42509",
+      "content_hash": "66c435532b4208a9bb5d3b5913422539b8bceedb4f55963a644d223d408b8cbd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:50:19.887Z"
+      "persisted_at": "2026-12-04T03:33:10.466Z"
     },
     "rule-8986": {
       "learning_id": "rule-8986",
@@ -285492,9 +285497,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings Core Invariants",
       "repository": "hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "b997310b8d0ba356f8239b51949e386f64d1d2d4a06fc94a861de0e9c8e602dd",
+      "content_hash": "154d161fa79be0271d82d569b66d780ab0059bf2a128a27c3208107e7638961f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:50:32.967Z"
+      "persisted_at": "2026-12-04T03:33:28.784Z"
     },
     "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4": {
       "learning_id": "learn-huggingface-meta-models-muse-spark-open-816b-a42b-nvfp4",
@@ -409802,13 +409807,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OKW9-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IFKX-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "5825946febd251abf8a3a3c0edaca4e3efffb778e1834c0d2ec6dcf3b2be2d1a",
+      "content_hash": "09cd41f204e56b514009417d2ff7ce867075effb866016de9c412ed4a0e092e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T02:14:18.828Z"
+      "persisted_at": "2026-12-04T03:33:30.852Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
@@ -417613,6 +417618,68 @@
       "content_hash": "faea41ac4e9e751025f416d109f22f6896c5d14afd27d6567eabaa94c1cb20a8",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T03:23:37.380Z"
+    },
+    "rule-12161": {
+      "learning_id": "rule-12161",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12161,
+      "title": "revert turbo rabitq quantizer integration",
+      "source_url": "https://github.com/alibaba/zvec",
+      "source_version": "feb863d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:33:24.480Z"
+    },
+    "candidate_directive-revert-turbo-rabitq-quantizer-integration": {
+      "item_id": "candidate_directive-revert-turbo-rabitq-quantizer-integration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IB4I-revert-turbo-rabitq-quantizer-integration.md",
+      "title": "revert turbo rabitq quantizer integration",
+      "repository": "alibaba/zvec",
+      "source_version": "feb863d8",
+      "content_hash": "70cfa07a83c7fedb71cab7dfeab5062ebc2b6dccbe9b9d0648f278a94698b5aa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T03:33:25.079Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-alibaba-zvec-quality-verification-intelligence-alibaba-zvec-core-invariants.md",
+      "title": "Quality & Verification Intelligence: alibaba/zvec Core Invariants",
+      "repository": "alibaba/zvec",
+      "source_version": "feb863d8",
+      "content_hash": "46df5878072b3c66801169b21b4f3136c0816b2813ff1834c50192c049313d8a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T03:33:25.347Z"
+    },
+    "candidate_directive-revert-revert-turbo-rabitq-quantizer-integration": {
+      "item_id": "candidate_directive-revert-revert-turbo-rabitq-quantizer-integration",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IEHF-revert-revert-turbo-rabitq-quantizer-integration.md",
+      "title": "revert: revert turbo rabitq quantizer integration",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "daa9c5ffc9808a781719058b65b86e7013ffb1f63f193058069b63509a0c7a0f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T03:33:29.431Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-alibaba-zvec-learnings-quality-verification-intelligence-alibaba-zvec-learnings-.md",
+      "title": "Quality & Verification Intelligence: alibaba-zvec-learnings Core Invariants",
+      "repository": "alibaba-zvec-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9b51227eb1f37e40bf76a2fbb42f03ef8b4de00adb336508348525b7c82dd8c4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T03:33:29.703Z"
     }
   },
   "ai-builder-brain": {

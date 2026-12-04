@@ -15931,3 +15931,5 @@
 | `CYCLE-20261204-SUBH` | `2026-12-04T03:13:36.893Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12159` | Yes (`77afd258...`) |
 | `CYCLE-20261204-5E0K` | `2026-12-04T03:23:22.292Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`9b6369e0...`) |
 | `CYCLE-20261204-5LS7` | `2026-12-04T03:23:32.359Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12160` | Yes (`2530c17d...`) |
+| `CYCLE-20261204-HZN2` | `2026-12-04T03:33:10.190Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`f7885b1e...`) |
+| `CYCLE-20261204-IAWB` | `2026-12-04T03:33:24.779Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12161` | Yes (`a5e3bdd7...`) |

@@ -15964,3 +15964,5 @@ Every entry in this ledger must capture:
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `0458f849` | Multi-dimensional audit evidence | 2026-12-04T03:13:36.899Z |
 | `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-04T03:23:22.298Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `17bceb9e` | Multi-dimensional audit evidence | 2026-12-04T03:23:32.364Z |
+| `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-04T03:33:10.195Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `feb863d8` | Multi-dimensional audit evidence | 2026-12-04T03:33:24.785Z |

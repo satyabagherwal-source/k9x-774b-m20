@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source**: github ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
-> **Source Version**: `dafc8db7`  
+> **Source Version**: `feb863d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:24:32.230Z  
+> **Timestamp**: 2026-12-04T03:33:23.367Z  
 > **Learning ID**: `learn-github-alibaba-zvec`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:24:32.225Z  
+> **Harvest Timestamp**: 2026-12-04T03:33:23.361Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16319 stars
+- **Stars / Engagement**: 16321 stars
 
 ---
 
@@ -1096,733 +1096,1450 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed158e2b` (2026-12-03)
-**Commit Message**: fix: preserve cross-platform index layouts and IVF query parameters (#827)
+### Incident Patch 1: `feb863d8` (2026-12-04)
+**Commit Message**: revert: revert turbo rabitq quantizer integration (#843) (#958)
 
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +204/-116)
+**File**: `.github/workflows/04-android-build.yml` (modified, +2/-2)
 ```diff
-@@ -93,6 +93,26 @@ const size_t kVectorPageSize = MemoryHelper::PageSize();
- namespace {
- constexpr size_t kBlockingAioBatchSize = VecBufferPool::kWritebackBatchPages;
+@@ -456,10 +456,10 @@ jobs:
+               : # The required DiskAnn suite ran exactly N/N tests successfully.
+             elif grep -Eq '^\[==========\][[:space:]]+[1-9][0-9]* tests?[[:space:]]+from[[:space:]]+[1-9][0-9]* test (suites?|cases?)[[:space:]]+ran\.' <<< "$OUTPUT"; then
+               : # A non-empty GTest suite completed without failures; skips are valid.
+-            elif { [ "$test_name" = "c_api_test" ] || [ "$test_name" = "c_api_rabitq_test" ]; } && \
++            elif [ "$test_name" = "c_api_test" ] && \
+                  grep -Eq '^Passed: [1-9][0-9]*[[:space:]]*$' <<< "$OUTPUT" && \
+                  grep -Eq '^Failed: 0[[:space:]]*$' <<< "$OUTPUT"; then
+-              : # C API tests use custom summaries rather than GTest.
++              : # c_api_test uses a custom test framework.
+             else
+               echo "  >>> FAILED (no recognisable non-empty passing test summary)"
+               TEST_PASSED=0
+```
+
+**File**: `.github/workflows/06-ios-build.yml` (modified, +3/-4)
+```diff
+@@ -203,8 +203,7 @@ jobs:
+               SUMMARY_FOUND=0
+               if grep -Eq '^\[==========\][[:space:]]+[0-9]+ tests?[[:space:]]+from[[:space:]]+[0-9]+ test (suites?|cases?)[[:space:]]+ran\.' "$LOG_FILE"; then
+                 SUMMARY_FOUND=1
+-              elif { [ "$TEST_NAME" = "c_api_test" ] || [ "$TEST_NAME" = "c_api_rabitq_test" ]; } && \
+-                   grep -Eq '^Failed: [0-9]+[[:space:]]*$' "$LOG_FILE"; then
++              elif [ "$TEST_NAME" = "c_api_test" ] && grep -Eq '^Failed: [0-9]+[[:space:]]*$' "$LOG_FILE"; then
+                 SUMMARY_FOUND=1
+               fi
  
-+size_t CachePageCount(size_t end) {
-+  return end == 0 ? 0 : 1 + (end - 1) / kVectorPageSize;
+@@ -272,10 +271,10 @@ jobs:
+               elif [ "$TEST_NAME" = "diskann_mobile_collection_test" ]; then
+                 DISKANN_COLLECTION_PASSED=1
+               fi
+-            elif { [ "$TEST_NAME" = "c_api_test" ] || [ "$TEST_NAME" = "c_api_rabitq_test" ]; } && \
++            elif [ "$TEST_NAME" = "c_api_test" ] && \
+                  grep -Eq '^Passed: [1-9][0-9]*[[:space:]]*$' "$LOG_FILE" && \
+                  grep -Eq '^Failed: 0[[:space:]]*$' "$LOG_FILE"; then
+-              # C API tests use custom summaries rather than GTest.
++              # c_api_test uses a custom test framework (not GTest)
+               PASSED=$((PASSED + 1))
+             else
+               echo "::error::${TEST_NAME} produced no recognisable passing test summary"
+```
+
+**File**: `python/tests/conftest.py` (modified, +0/-35)
+```diff
+@@ -28,38 +28,3 @@ def require_diskann():
+         or platform.machine().lower() not in ("x86_64", "amd64", "aarch64", "arm64")
+     ):
+         pytest.skip("DiskAnn is supported on 64-bit Linux/macOS/Windows (x86_64/ARM64)")
+-
+-
+-@pytest.fixture(scope="session")
+-def require_rabitq(tmp_path_factory):
+-    import zvec
+-
+-    schema = zvec.CollectionSchema(
+-        name="rabitq_probe",
+-        vectors=[
+-            zvec.VectorSchema(
+-                "vec",
+-                zvec.DataType.VECTOR_FP32,
+-                64,
+-                index_param=zvec.IVFIndexParam(
+-                    quantize_type=zvec.QuantizeType.RABITQ, n_list=1
+-                ),
+-            )
+-        ],
+-    )
+-    try:
+-        collection = zvec.create_and_open(
+-            path=str(tmp_path_factory.mktemp("rabitq_probe") / "collection"),
+-            schema=schema,
+-        )
+-    except RuntimeError as exc:
+-        if any(
+-            reason in str(exc)
+-            for reason in (
+-                "RaBitQ is not supported on this platform",
+-                "RabitQ requires AVX2/FMA, AVX512F/BW/DQ, or NEON to be supported",
+-            )
+-        ):
+-            pytest.skip(str(exc))
+-        raise
+-    collection.close()
+```
+
+**File**: `python/tests/test_collection_ivf_quantized_rabitq.py` (removed, +0/-138)
+```diff
+@@ -1,138 +0,0 @@
+-# Copyright 2025-present the zvec project
+-# Licensed under the Apache License, Version 2.0.
+-"""RaBitQ through the ordinary IVF public API, including collection rebuilds."""
+-
+-import pytest
+-import zvec
+-
+-pytestmark = pytest.mark.usefixtures("require_rabitq")
+-
+-
+-@pytest.mark.parametrize(
+-    "metric", [zvec.MetricType.L2, zvec.MetricType.IP, zvec.MetricType.COSINE]
+-)
+-@pytest.mark.parametrize("integrated", [True, False], ids=["ivf", "legacy"])
+-def test_ivf_rabitq_optimize_reopen_and_filter(tmp_path, metric, integrated):
+-    import random
+-    import math
+-
+-    rng = random.Random(8121)
+-    vectors = [[rng.gauss(0, 1) for _ in range(128)] for _ in range(1200)]
+-    for v in vectors:
+-        norm = math.sqrt(sum(x * x for x in v))
+-        v[:] = [x / norm for x in v]
+-    path = str(tmp_path / "ivf_rabitq")
+-    index_param = (
+-        zvec.IVFIndexParam(
+-            metric_type=metric,
+-            n_list=16,
+-            n_iters=20,
+-            quantize_type=zvec.QuantizeType.RABITQ,
+-            quantizer_param=zvec.QuantizerParam(total_bits=7, sample_count=512),
+-        )
+-        if integrated
+-        else zvec.IvfRabitqIndexParam(
+-            metric_type=metric,
+-            nlist=16,
+-            total_bits=7,
+-            sample_count=512,
+-        )
+-    )
+-    query_cls = zvec.IVFQueryParam if integrated else zvec.IvfRabitqQueryParam
+-    schema = zvec.CollectionSchema(
+-        name="ivf_quantized",
+-        fields=[
+-            zvec.FieldSchema("ordinal", zvec.DataType.INT64),
+-            zvec.FieldSchema("group_id", zvec.DataType.INT64),
+-        ],
+-        vectors=[
+-            zvec.VectorSchema(
+-                "embedding",
+-                zvec.DataType.VECTOR_FP32,
+-                dimension=128,
+-                index_param=index_param,
+-            )
+-        ],
+-    )
+-    coll = zvec.create_and_open(path=path, schema=schema)
+-    try:
+-        for start in range(0, len(vectors), 200):
+-            statuses = coll.insert(
+-                [
+-                    zvec.Doc(
+-                        id=str(i),
+-                        fields={"ordinal": i, "group_id": i % 4},
+-                        vectors={"embedding": vectors[i]},
+-                    )
+-                    for i in range(start, min(start + 200, len(vectors)))
+-                ]
+-            )
+-            assert all(status.ok() for status in statuses)
+-        # Validate even while queries still use the raw Flat fallback.
+-        for nprobe in (-1, 0):
+-            invalid = zvec.Query(
+-                field_name="embedding",
+-                vector=vectors[17],
+-                param=query_cls(nprobe=nprobe),
+-            )
+-            with pytest.raises(Exception, match="nprobe"):
+-                coll.query(queries=invalid, topk=5)
+-        coll.optimize()
+-        assert coll.stats.index_completeness["embedding"] == 1
+-        query = zvec.Query(
+-            field_name="embedding", vector=vectors[17], param=query_cls(nprobe=16)
+-        )
+-        before = coll.query(queries=query, topk=5)
+-        assert before[0].id == "17"
+-        filtered = coll.query(queries=query, topk=5, filter="ordinal >= 600")
+-        assert filtered and all(int(doc.id) >= 600 for doc in filtered)
+-
+-        def check_group_and_refiner():
+-            groups = coll.group_by_query(
+-                query,
+-                group_by_field_name="group_id",
+-                group_count=4,
+-                topk_per_group=2,
+-                filter="ordinal >= 600",
+-                include_vector=True,
+-            )
+-            assert {int(g.group_by_value) for g in groups} == set(range(4))
+-            for group in groups:
+-                assert len(group.docs) == 2
+-                for doc in group.docs:
+-                    assert int(doc.id) >= 600
+-                    assert doc.field("group_id") == int(group.group_by_value)
+-                    assert doc.vector("embedding") == pytest.approx(
+-                        vectors[int(doc.id)]
+-                    )
+-            refined = coll.query(
+-                queries=zvec.Query(
+-                    field_name="embedding",
+-                    vector=vectors[17],
+-                    param=query_cls(nprobe=16, is_using_refiner=True, scale_factor=4),
+-                ),
+-                topk=5,
+-                include_vector=True,
+-            )
+-            assert refined[0].id == "17"
+-            assert refined[0].vector("embedding") == pytest.approx(vectors[17])
+-            # Group state must not leak into the following ordinary query.
+-            actual_ids = [d.id for d in coll.query(queries=query, topk=5)]
+-            assert actual_ids == [d.id for d in before]
+-
+-        check_group_and_refiner()
+-        coll.close()
+-        coll = zvec.open(path=path)
+-        params = coll.schema.vector("embedding").index_param
+-        assert params.type == (
+-            zvec.IndexType.IVF if integrated else zvec.IndexType.IVF_RABITQ
+-    
+```
+
+**File**: `python/tests/test_collection_turbo_rabitq.py` (removed, +0/-268)
+```diff
+@@ -1,268 +0,0 @@
+-# Copyright 2025-present the zvec project
+-# Licensed under the Apache License, Version 2.0.
+-"""Public HNSW/IVF/DiskANN + Turbo RaBitQ: settings, training, mutations, and reopen."""
+-
+-import math
+-import pickle
+-import random
+-
+-import pytest
+-import zvec
+-
+-
+-def make_params(kind, metric, bits):
+-    q = zvec.QuantizerParam(
+-        total_bits=bits, num_clusters=4, sample_count=128, n_iters=6
+-    )
+-    if kind == "hnsw":
+-        return zvec.HnswIndexParam(
+-            metric_type=metric,
+-            m=16,
+-            ef_construction=100,
+-            quantize_type=zvec.QuantizeType.RABITQ,
+-            quantizer_param=q,
+-        )
+-    if kind == "diskann":
+-        return zvec.DiskAnnIndexParam(
+-            metric_type=metric,
+-            max_degree=16,
+-            list_size=100,
+-            quantize_type=zvec.QuantizeType.RABITQ,
+-            quantizer_param=q,
+-        )
+-    return zvec.IVFIndexParam(
+-        metric_type=metric,
+-        n_list=8,
+-        n_iters=10,
+-        quantize_type=zvec.QuantizeType.RABITQ,
+-        quantizer_param=q,
+-    )
+-
+-
+-@pytest.mark.parametrize("kind", ["hnsw", "ivf", "diskann"])
+-def test_rabitq_parameter_pickle(kind):
+-    params = make_params(kind, zvec.MetricType.L2, 3)
+-    restored = pickle.loads(pickle.dumps(params))
+-    assert restored.to_dict() == params.to_dict()
+-    assert restored.quantizer_param == params.quantizer_param
+-    assert restored.quantizer_param.to_dict() == {
+-        "enable_rotate": False,
+-        "total_bits": 3,
+-        "num_clusters": 4,
+-        "sample_count": 128,
+-        "n_iters": 6,
+-        "num_chunk": 8,
+-        "num_bits": 8,
+-        "fast_scan": False,
+-        "opq_iter": 5,
+-        "opq_pq_iter": 4,
+-    }
+-
+-
+-@pytest.mark.usefixtures("require_rabitq")
+-@pytest.mark.parametrize("kind", ["hnsw", "ivf", "diskann"])
+-@pytest.mark.parametrize("bits", [3, 9])
+-@pytest.mark.parametrize(
+-    "metric", [zvec.MetricType.L2, zvec.MetricType.IP, zvec.MetricType.COSINE]
+-)
+-def test_turbo_rabitq_collection(tmp_path, kind, bits, metric):
+-    rng = random.Random(8121)
+-    vectors = [[rng.gauss(0, 1) for _ in range(128)] for _ in range(320)]
+-    for vector in vectors:
+-        norm = math.sqrt(sum(x * x for x in vector))
+-        vector[:] = [x / norm for x in vector]
+-    params = make_params(kind, metric, bits)
+-    schema = zvec.CollectionSchema(
+-        name="turbo_rabitq",
+-        fields=[zvec.FieldSchema("ordinal", zvec.DataType.INT64)],
+-        vectors=[
+-            zvec.VectorSchema(
+-                "embedding",
+-                zvec.DataType.VECTOR_FP32,
+-                dimension=128,
+-                index_param=params,
+-            )
+-        ],
+-    )
+-    path = str(tmp_path / "collection")
+-    coll = zvec.create_and_open(path=path, schema=schema)
+-
+-    def docs(start, end):
+-        return [
+-            zvec.Doc(
+-                id=str(i), fields={"ordinal": i}, vectors={"embedding": vectors[i]}
+-            )
+-            for i in range(start, end)
+-        ]
+-
+-    def query(i, **kwargs):
+-        qp = (
+-            zvec.HnswQueryParam(ef=320, is_using_refiner=True)
+-            if kind == "hnsw"
+-            else zvec.DiskAnnQueryParam(list_size=320)
+-            if kind == "diskann"
+-            else zvec.IVFQueryParam(nprobe=8, is_using_refiner=True)
+-        )
+-        return coll.query(
+-            queries=zvec.Query(field_name="embedding", vector=vectors[i], param=qp),
+-            topk=5,
+-            **kwargs,
+-        )
+-
+-    def check_settings():
+-        actual = coll.schema.vector("embedding").index_param
+-        assert actual.type == params.type
+-        assert actual.quantize_type == zvec.QuantizeType.RABITQ
+-        assert actual.quantizer_param == params.quantizer_param
+-        if kind == "ivf":
+-            assert actual.n_list == 8 and actual.n_iters == 10
+-            assert actual.quantizer_param.total_bits == bits
+-            assert actual.quantizer_param.sample_count == 128
+-
+-    try:
+-        assert all(s.ok() for s in coll.insert(docs(0, 256)))
+-        coll.optimize()
+-        assert coll.stats.index_completeness["embedding"] == 1
+-        check_settings()
+-        before = query(17, include_vector=True)
+-        assert before[0].id == "17"
+-        assert before[0].vector("embedding") == pytest.approx(vectors[17])
+-        filtered = query(17, filter="ordinal >= 128")
+-        assert filtered and all(int(d.id) >= 128 for d in filtered)
+-        coll.close()
+-        coll = zvec.open(path=path)
+-        check_settings()
+-        assert [d.id for d in query(17)] == [d.id for d in before]
+-        assert [d.id for d in query(17, filter="ordinal >= 128")] == [
+-            d.id for d in filtered
+-        ]
+-        # Force another training/build pass with new vectors after reopen.
+-        assert all(s.ok() for s in coll.insert(docs(256, 320)))
+-        assert all(s.ok() for s in coll.delete(["17"]))
+-        vectors[18] = [-x for x in ve
+```
+
+**File**: `python/tests/test_ivf_pq.py` (modified, +0/-32)
+```diff
+@@ -69,15 +69,6 @@ def test_legacy_quantizer_and_ivf_pickle():
+         assert param.quantizer_param.enable_rotate == (len(state) == 6)
+         assert param.quantizer_param.num_bits == 8
+ 
+-    # Upstream PQ pickles nested a six-field quantizer in a seven-field IVF.
+-    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
+-    qp.__setstate__((True, 16, 4, True, 9, 2))
+-    param = zvec.IVFIndexParam.__new__(zvec.IVFIndexParam)
+-    param.__setstate__(
+-        (zvec.MetricType.L2, 4, 3, False, zvec.QuantizeType.PQ, True, qp)
+-    )
+-    assert param.quantizer_param == zvec.QuantizerParam(True, 16, 4, True, 9, 2)
+-
+ 
+ @pytest.mark.parametrize(
+     "kind,bits,fast_scan",
+@@ -339,29 +330,6 @@ def test_hnsw_pq_rejects_invalid_configuration(tmp_path, kwargs, error):
+         coll.close()
+ 
+ 
+-def test_quantizer_pickle_rejects_unreleased_five_field_state():
+-    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
+-    with pytest.raises(RuntimeError, match="Invalid state for QuantizerParam"):
+-        qp.__setstate__((False, 3, 4, 128, 6))
+-
+-
+-def test_legacy_pq_quantizer_pickle_round_trip():
+-    qp = zvec.QuantizerParam.__new__(zvec.QuantizerParam)
+-    qp.__setstate__((True, 4, 4, True, 2, 3))
+-    assert qp == zvec.QuantizerParam(
+-        enable_rotate=True,
+-        num_chunk=4,
+-        num_bits=4,
+-        fast_scan=True,
+-        opq_iter=2,
+-        opq_pq_iter=3,
+-    )
+-    assert pickle.loads(pickle.dumps(qp)) == qp
+-    for kind in ("ivf", "hnsw"):
+-        param = index_param(kind, quantizer_param=qp)
+-        assert pickle.loads(pickle.dumps(param)).quantizer_param == qp
+-
+-
+ def test_quantizer_validates_unused_configuration(tmp_path):
+     qp = zvec.QuantizerParam(num_chunk=0)
+     assert not qp.enable_rotate
+```
+
+**File**: `python/tests/test_params.py` (modified, +0/-53)
+```diff
+@@ -209,24 +209,6 @@ def test_readonly_attributes(self, attr):
+ # Ivf Index Param Test Case
+ # ----------------------------
+ class TestIVFIndexParam:
+-    def test_rabitq_round_trip(self):
+-        import pickle
+-
+-        param = IVFIndexParam(
+-            metric_type=MetricType.COSINE,
+-            n_list=32,
+-            n_iters=7,
+-            quantize_type=QuantizeType.RABITQ,
+-            quantizer_param=QuantizerParam(
+-                total_bits=9, sample_count=1024, num_clusters=4, n_iters=6
+-            ),
+-        )
+-        restored = pickle.loads(pickle.dumps(param))
+-        assert restored.to_dict() == param.to_dict()
+-        assert restored.type == IndexType.IVF
+-        assert restored.quantizer_param.total_bits == 9
+-        assert restored.quantizer_param.sample_count == 1024
+-
+     def test_default(self):
+         param = IVFIndexParam()
+         assert param.metric_type == MetricType.IP
+@@ -655,41 +637,6 @@ def test_isinstance_compatibility(self):
+ 
+ 
+ class TestQuantizerParam:
+-    @pytest.mark.parametrize(
+-        "args, kwargs",
+-        [
+-            ((False, 4, 4), {"enable_rotate": False, "num_chunk": 4, "num_bits": 4}),
+-            (
+-                (True, 4, 4, True, 2, 3),
+-                {
+-                    "enable_rotate": True,
+-                    "num_chunk": 4,
+-                    "num_bits": 4,
+-                    "fast_scan": True,
+-                    "opq_iter": 2,
+-                    "opq_pq_iter": 3,
+-                },
+-            ),
+-        ],
+-    )
+-    def test_pq_positional_compatibility(self, args, kwargs):
+-        qp = QuantizerParam(*args)
+-        assert qp == QuantizerParam(**kwargs)
+-        assert qp.total_bits == 7
+-        assert qp.num_clusters == 16
+-        assert pickle.loads(pickle.dumps(qp)) == qp
+-
+-    def test_rabitq_keyword_parameters(self):
+-        qp = QuantizerParam(total_bits=3, num_clusters=4, sample_count=128, n_iters=6)
+-        assert (qp.total_bits, qp.num_clusters, qp.sample_count, qp.n_iters) == (
+-            3,
+-            4,
+-            128,
+-            6,
+-        )
+-        assert (qp.num_chunk, qp.num_bits, qp.fast_scan) == (8, 8, False)
+-        assert pickle.loads(pickle.dumps(qp)) == qp
+-
+     def test_default(self):
+         qp = QuantizerParam()
+         assert qp.enable_rotate is False
+```
+
+**File**: `python/zvec/model/param/__init__.pyi` (modified, +0/-16)
+```diff
+@@ -1448,18 +1448,10 @@ class QuantizerParam:
+         fast_scan: bool = False,
+         opq_iter: int = 5,
+         opq_pq_iter: int = 4,
+-        *,
+-        total_bits: int = 7,
+-        num_clusters: int = 16,
+-        sample_count: int = 0,
+-        n_iters: int = 20,
+     ) -> None:
+         """
+         Constructs a QuantizerParam instance.
+ 
+-        PQ parameters accept positional arguments. RaBitQ training parameters
+-        (total_bits, num_clusters, sample_count, n_iters) are keyword-only.
+-
+         Args:
+             num_chunk (int): Positive number of PQ subquantizers; default 8.
+                 For PQ, must not exceed dimension. PQ4 also requires dimension
+@@ -1474,14 +1466,6 @@ class QuantizerParam:
+                 before INT8/INT4 quantization, or learned OPQ for PQ. Defaults to False.
+         """
+ 
+-    @property
+-    def total_bits(self) -> int: ...
+-    @property
+-    def num_clusters(self) -> int: ...
+-    @property
+-    def sample_count(self) -> int: ...
+-    @property
+-    def n_iters(self) -> int: ...
+     def __repr__(self) -> str: ...
+     def __setstate__(self, arg0: tuple) -> None: ...
+     def __eq__(self, arg0: typing.Any) -> bool: ...
+```
+
+---
+
+### Incident Patch 2: `108125d3` (2026-12-03)
+**Commit Message**: perf(index): accelerate sealed range queries with cached prefixes and posting merges (#938)
+
+**File**: `src/db/index/column/inverted_column/inverted_codec.h` (modified, +2/-2)
+```diff
+@@ -239,7 +239,7 @@ class InvertedIndexCodec {
+ 
+ 
+   static Status merge_or(const char *data, size_t size, bool lazy,
+-                         roaring_bitmap_t *bitmap) {
++                         roaring_bitmap_t *bitmap, bool promote_arrays = true) {
+     if (!data || size == 0) {
+       LOG_ERROR("Input data is invalid");
+       return Status::InvalidArgument();
+@@ -258,7 +258,7 @@ class InvertedIndexCodec {
+         return Status::InternalError();
+       }
+       if (lazy) {
+-        roaring_bitmap_lazy_or_inplace(bitmap, bitmap_other, true);
++        roaring_bitmap_lazy_or_inplace(bitmap, bitmap_other, promote_arrays);
+       } else {
+         roaring_bitmap_or_inplace(bitmap, bitmap_other);
+       }
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_column_indexer.h` (modified, +26/-8)
+```diff
+@@ -22,6 +22,7 @@
+ #include "db/common/rocksdb_context.h"
+ #include "inverted_codec.h"
+ #include "inverted_doc_range.h"
++#include "inverted_range_cache.h"
+ #include "inverted_search_result.h"
+ 
+ 
+@@ -204,7 +205,7 @@ class InvertedColumnIndexer {
+    * \return True if the index is sealed, false otherwise
+    */
+   inline bool is_sealed() const {
+-    return sealed_;
++    return sealed_.load(std::memory_order_acquire);
+   }
+ 
+ 
+@@ -231,6 +232,8 @@ class InvertedColumnIndexer {
+ 
+ 
+  private:
++  friend class InvertedRangeCacheTest;
++
+   using Slice = rocksdb::Slice;
+   using PinnableSlice = rocksdb::PinnableSlice;
+ 
+@@ -318,11 +321,25 @@ class InvertedColumnIndexer {
+   Result<roaring_bitmap_t *> get_bitmap_not_contain(
+       const std::vector<std::string> &terms, bool is_any) const;
+ 
+-  Result<roaring_bitmap_t *> get_bitmap_lt(const std::string &term,
+-                                           bool include_eq) const;
++  const InvertedRangeCache *range_cache() const {
++    return is_sealed() ? range_cache_.get() : nullptr;
++  }
++
++  Result<roaring_bitmap_t *> search_range(const std::string &term,
++                                          CompareOp op) const;
++
++  RangeQueryPlan plan_range(const std::string &term, CompareOp op,
++                            const InvertedRangeCache *cache) const;
++
++  Result<roaring_bitmap_t *> execute_range_plan(
++      const std::string &term, const RangeQueryPlan &plan,
++      const InvertedRangeCache *cache) const;
++
++  Result<roaring_bitmap_t *> scan_bitmap_lt(const std::string &term,
++                                            bool include_eq) const;
+ 
+-  Result<roaring_bitmap_t *> get_bitmap_gt(const std::string &term,
+-                                           bool include_eq) const;
++  Result<roaring_bitmap_t *> scan_bitmap_gt(const std::string &term,
++                                            bool include_eq) const;
+ 
+   Result<roaring_bitmap_t *> get_bitmap_array_len_eq(uint32_t len) const;
+ 
+@@ -405,11 +422,11 @@ class InvertedColumnIndexer {
+   // 2. cf_reversed_terms_:     Inverted index for reversed terms
+   // 3. cf_array_len_:          Inverted index for array length
+   // 4. cf_ranges_:             Range index
+-  // 5. cf_cdf_:                Cumulative distribution function
++  // 5. cf_cdf_:                CDF statistics and range prefixes
+   // 6. default cf:             Stores special values
+   //                              - null-value bitmap
+   //                              - max id
+-  //                              - is_sealed
++  //                              - seal marker
+   //
+   // Some column families are optional and may be nullptr.
+   // For example, cf_ranges_ is nullptr when the indexer is not sealed (range
+@@ -423,12 +440,13 @@ class InvertedColumnIndexer {
+ 
+ 
+   bool read_only_{false};
+-  bool sealed_{false};
++  std::atomic<bool> sealed_{false};
+   bool enable_range_optimization_{false};
+   bool enable_extended_wildcard_{false};
+   std::atomic<uint32_t> max_id_{0};
+   ConcurrentRoaringBitmap32 null_bitmap_{};
+   SegmentDocRangeStat::Ptr doc_range_stat_{nullptr};
++  std::unique_ptr<InvertedRangeCache> range_cache_;
+ };
+ 
+ 
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_column_indexer_search.cc` (modified, +429/-54)
+```diff
+@@ -13,11 +13,15 @@
+ // limitations under the License.
+ 
+ 
++#include <algorithm>
++#include <memory>
+ #include <optional>
+ #include <ailego/pattern/defer.h>
+ #include <zvec/ailego/pattern/expected.hpp>
+ #include "inverted_codec.h"
+ #include "inverted_column_indexer.h"
++#include "inverted_prefix_correction.h"
++#include "inverted_range_posting_reader.h"
+ 
+ 
+ namespace zvec {
+@@ -130,7 +134,7 @@ Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_contain(
+ 
+ Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_ne(
+     const std::string &term) const {
+-  if (sealed_) {
++  if (is_sealed()) {
+     auto ret = get_bitmap_eq(term);
+     if (ret) {
+       ret = flip_bitmap(ret.value());
+@@ -206,31 +210,402 @@ Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_not_contain(
+ }
+ 
+ 
+-Result<roaring_bitmap_t *> InvertedColumnIndexer::get_bitmap_lt(
+-    const std::string &term, bool include_eq) const {
++Result<roaring_bitmap_t *> InvertedColumnIndexer::search_range(
++    const std::string &term, CompareOp op) const {
+   if (field_.element_data_type() == DataType::BOOL) {
+     LOG_ERROR("Bool type is not supported for range query");
+     return tl::make_unexpected(Status::InternalError());
+   }
++  const auto *cache = range_cache();
++  const auto plan = plan_range(term, op, cache);
++  return execute_range_plan(term, plan, cache);
++}
+ 
+-  // For range queries that match most values, it's more efficient to compute
+-  // the result by getting the complement and flipping bits.
+-  if (range_covers_most_values(term, CompareOp::LT)) {
+-    auto ret = get_bitmap_gt(term, !include_eq);
+-    if (ret) {
+-      ret = flip_bitmap(ret.value());
++
++RangeQueryPlan InvertedColumnIndexer::plan_range(
++    const std::string &term, CompareOp op,
++    const InvertedRangeCache *index) const {
++  const bool query_left = op == CompareOp::LT || op == CompareOp::LE;
++  const bool include_eq = op == CompareOp::LE || op == CompareOp::GE;
++  RangeQueryPlan plan;
++  // Every candidate builds either L or its complement R. GT is the complement
++  // of LE, and GE is the complement of LT, including at a repeated value.
++  plan.left_inclusive = query_left ? include_eq : !include_eq;
++  if (!index) {
++    const bool complement = range_covers_most_values(
++        term, query_left ? CompareOp::LT : CompareOp::GT);
++    const bool build_left = query_left != complement;
++    plan.path =
++        build_left ? RangeQueryPath::ScanLeft : RangeQueryPath::ScanRight;
++    plan.flip = complement;
++    return plan;
++  }
++
++  const auto &buckets = index->buckets;
++  const auto matches_left = [&](const std::string &value) {
++    return cmp_lt(value.data(), value.size(), term.data(), term.size(),
++                  plan.left_inclusive);
++  };
++  // [0,left_end) consists of complete left buckets; [right_begin,n) of
++  // complete right buckets. At most one bucket needs exact term processing.
++  const size_t left_end =
++      std::partition_point(buckets.begin(), buckets.end(),
++                           [&](const InvertedRangeCache::Bucket &bucket) {
++                             return matches_left(bucket.end);
++                           }) -
++      buckets.begin();
++  const size_t right_begin =
++      std::partition_point(buckets.begin(), buckets.end(),
++                           [&](const InvertedRangeCache::Bucket &bucket) {
++                             return matches_left(bucket.begin);
++                           }) -
++      buckets.begin();
++  const size_t boundary = left_end < right_begin ? left_end : SIZE_MAX;
++  // A range bitmap does not tell us how many distinct point postings lie on
++  // either side of a boundary. Even a small change in the number of complete
++  // buckets can otherwise select thousands more point seeks/merges. Preserve
++  // the existing physical boundary side for the fallback plan, except at exact
++  // endpoints below.
++  const bool legacy_build_left =
++      query_left != range_covers_most_values(
++                        term, query_left ? CompareOp::LT : CompareOp::GT);
++  const bool single_left = boundary != SIZE_MAX && plan.left_inclusive &&
++                           term == buckets[boundary].begin;
++  const bool single_right = boundary != SIZE_MAX && !plan.left_inclusive &&
++                            term == buckets[boundary].end;
++  const auto boundary_side_allowed = [&](const RangeQueryPlan &candidate) {
++    const bool builds_left_boundary =
++        candidate.path == RangeQueryPath::ScanLeft ||
++        candidate.path == RangeQueryPath::PrefixAdd;
++    return boundary == SIZE_MAX || builds_left_boundary == legacy_build_left ||
++           (builds_left_boundary ? single_left : single_right);
++  };
++  const auto sum_work = [&](size_t begin, size_t end) {
++    return (end ? buckets[end - 1].cumulative_decode_work : 0) -
++           (begin ? buckets[begin - 1].cumulative_decode_work : 0);
++  };
++  // This is a deterministic byte-work proxy, not a calibrated latency model.
++  // A boundary is conserv
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_column_indexer_util.cc` (modified, +62/-54)
+```diff
+@@ -53,30 +53,6 @@ Status InvertedColumnIndexer::open() {
+     }
+   }
+ 
+-  if (enable_range_optimization_) {
+-    cf_ranges_ = ctx_.get_cf(cf_name_ranges());
+-    if (!cf_ranges_) {
+-      LOG_ERROR("Failed to get cf_ranges for %s", id().c_str());
+-      return Status::InternalError();
+-    }
+-    cf_cdf_ = ctx_.get_cf(cf_name_cdf());
+-    if (!cf_cdf_) {
+-      LOG_ERROR("Failed to get cf_cdf for %s", id().c_str());
+-      return Status::InternalError();
+-    }
+-    s = ctx_.db_->Get(ctx_.read_opts_, cf_cdf_, field_.name(), &value);
+-    if (s.ok()) {
+-      doc_range_stat_ = SegmentDocRangeStat::Create(value);
+-      if (!doc_range_stat_) {
+-        LOG_ERROR("Failed to create doc range stats from %s", id().c_str());
+-        return Status::InternalError();
+-      }
+-    } else if (s.code() != rocksdb::Status::kNotFound) {
+-      LOG_ERROR("Failed to retrieve cdf from %s", id().c_str());
+-      return Status::InternalError();
+-    }
+-  }
+-
+   if (enable_extended_wildcard_) {
+     cf_reversed_terms_ = ctx_.get_cf(cf_name_reversed_terms());
+     if (!cf_reversed_terms_) {
+@@ -114,16 +90,51 @@ Status InvertedColumnIndexer::open() {
+ 
+   // Get indexer state
+   s = ctx_.db_->Get(ctx_.read_opts_, key_sealed(), &value);
+-  if (s.ok()) {
+-    sealed_ = true;
+-    read_only_ = true;
+-  } else if (s.code() == rocksdb::Status::kNotFound) {
+-    sealed_ = false;
+-  } else {
++  const bool has_seal_marker = s.ok();
++  if (!has_seal_marker && !s.IsNotFound()) {
+     LOG_ERROR("Failed to retrieve indexer state from %s", id().c_str());
+     return Status::InternalError();
+   }
+ 
++  if (enable_range_optimization_) {
++    cf_ranges_ = ctx_.get_cf(cf_name_ranges());
++    if (!cf_ranges_) {
++      LOG_ERROR("Failed to get cf_ranges for %s", id().c_str());
++      return Status::InternalError();
++    }
++    cf_cdf_ = ctx_.get_cf(cf_name_cdf());
++    if (!cf_cdf_) {
++      LOG_ERROR("Failed to get cf_cdf for %s", id().c_str());
++      return Status::InternalError();
++    }
++    s = ctx_.db_->Get(ctx_.read_opts_, cf_cdf_, field_.name(), &value);
++    if (s.ok()) {
++      doc_range_stat_ = SegmentDocRangeStat::Create(value);
++      if (!doc_range_stat_) {
++        LOG_ERROR("Failed to create doc range stats from %s", id().c_str());
++        return Status::InternalError();
++      }
++    } else if (!s.IsNotFound()) {
++      LOG_ERROR("Failed to retrieve cdf from %s", id().c_str());
++      return Status::InternalError();
++    }
++    if (has_seal_marker) {
++      auto status =
++          InvertedRangeCache::Load(ctx_, cf_cdf_, field_.name(), max_id_.load(),
++                                   null_bitmap_.bitmap(), &range_cache_);
++      if (!status.ok()) {
++        LOG_ERROR("Failed to load stored range prefixes for %s: %s",
++                  id().c_str(), status.c_str());
++        return status;
++      }
++    }
++  }
++
++  if (has_seal_marker) {
++    read_only_ = true;
++    sealed_.store(true, std::memory_order_release);
++  }
++
+   LOG_INFO("Opened %s", id().c_str());
+   return Status::OK();
+ }
+@@ -145,12 +156,11 @@ InvertedColumnIndexer::Ptr InvertedColumnIndexer::CreateAndOpen(
+ 
+ Status InvertedColumnIndexer::drop_storage() {
+   Status s = Status::OK();
+-  rocksdb::Status rs;
+   AILEGO_DEFER([&]() {
+     if (s.ok()) {
+       LOG_INFO("Dropped storage of %s", id().c_str());
+     } else {
+-      LOG_ERROR("Failed to drop storage of %s", id().c_str());
++      LOG_ERROR("Failed to drop storage of %s: %s", id().c_str(), s.c_str());
+     }
+   });
+ 
+@@ -162,14 +172,20 @@ Status InvertedColumnIndexer::drop_storage() {
+       return s;
+     }
+   }
++  rocksdb::WriteBatch batch;
+   if (enable_range_optimization_) {
+     if (s = ctx_.drop_cf(cf_name_ranges()); !s.ok()) {
+       return s;
+     }
+-    rs = ctx_.db_->Delete(ctx_.write_opts_, cf_cdf_, field_.name());
+-    if (!rs.ok()) {
+-      LOG_ERROR("Failed to delete cdf of %s", id().c_str());
+-      s = Status::InternalError();
++    if (auto rs = batch.Delete(cf_cdf_, field_.name()); !rs.ok()) {
++      s = Status::InternalError("Failed to queue deletion of CDF stats: ",
++                                rs.ToString());
++      return s;
++    }
++    if (auto rs = InvertedRangeCache::Delete(batch, cf_cdf_, field_.name());
++        !rs.ok()) {
++      s = Status::InternalError("Failed to queue deletion of range prefixes: ",
++                                rs.ToString());
+       return s;
+     }
+   }
+@@ -179,29 +195,21 @@ Status InvertedColumnIndexer::drop_storage() {
+     }
+   }
+ 
+-  rs = ctx_.db_->Delete(ctx_.write_opts_, key_max_id());
+-  if (!rs.ok()) {
+-    LOG_ERROR("Failed to delete max_id of %s", id().c_str());
+-    s = Status::InternalError();
+-    return s;
+-  }
+-
+-  rs = ctx_.db_->Delete(ctx_.write_opts_, key_null());
+-  if (!rs.ok()) {
+-    LOG_ERROR("Failed to delete null bitmap of %s", id().c_str());
+-    s = Status::InternalError();
+-    return s;
++  for (const auto &key : {key_max_id(), key_null(), key_sealed()}) {
++    if (auto rs = batch.Delete(key); !rs.ok()) {
++      s = Statu
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_column_indexer_write.cc` (modified, +56/-25)
+```diff
+@@ -247,10 +247,9 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     return Status::PermissionDenied();
+   }
+ 
+-  if (!ctx_.reset_cf(cf_name_ranges()).ok()) {
+-    // Reset the range index in case it is corrupted
+-    LOG_ERROR("Failed to reset range index");
+-    return Status::InternalError();
++  if (auto status = ctx_.reset_cf(cf_name_ranges()); !status.ok()) {
++    LOG_ERROR("Failed to reset range index: %s", status.c_str());
++    return status;
+   }
+   cf_ranges_ = ctx_.get_cf(cf_name_ranges());
+   if (!cf_ranges_) {
+@@ -296,13 +295,14 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     s = InvertedIndexCodec::Serialize(bitmap_range, &range_value_str);
+     if (!s.ok()) {
+       LOG_ERROR("Failed to serialize bitmap");
+-      return Status::InternalError();
++      return s;
+     }
+     rs =
+         ctx_.db_->Put(ctx_.write_opts_, cf_ranges_, range_key, range_value_str);
+     if (!rs.ok()) {
+       LOG_ERROR("Failed to put range slot: %s", rs.ToString().c_str());
+-      return Status::InternalError();
++      return Status::InternalError("Failed to write range bucket: ",
++                                   rs.ToString());
+     }
+     num_range_slot_created++;
+     return Status::OK();
+@@ -341,7 +341,7 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     if (!s.ok()) {
+       LOG_ERROR("Failed to deserialize bitmap for term[%s] from %s",
+                 iter_term->key().ToString().c_str(), id().c_str());
+-      return Status::InternalError();
++      return s;
+     }
+     // The count of documents for the current term
+     auto term_doc_count = roaring_bitmap_get_cardinality(bitmap_cur);
+@@ -358,11 +358,10 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     range_slot_doc_count += term_doc_count;
+     roaring_bitmap_or_inplace(bitmap_range, bitmap_cur);
+     if (range_slot_doc_count >= num_doc_per_range_slot) {
+-      if (create_range_slot().ok()) {
+-        range_slot_initialized = false;
+-      } else {
+-        return Status::InternalError();
++      if (auto status = create_range_slot(); !status.ok()) {
++        return status;
+       }
++      range_slot_initialized = false;
+     }
+ 
+     // CDF
+@@ -381,20 +380,24 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     iter_term->Next();
+   }
+ 
++  if (auto read_status = iter_term->status(); !read_status.ok()) {
++    return Status::InternalError("Failed to read terms while sealing: ",
++                                 read_status.ToString());
++  }
+ 
+   // Finalize
+   if (range_slot_initialized) {
+-    if (!create_range_slot().ok()) {
+-      return Status::InternalError();
++    if (auto status = create_range_slot(); !status.ok()) {
++      return status;
+     }
+   }
+   if (num_range_slot_created >= term_count) {
+     LOG_DEBUG(
+         "Drop range index in %s, range_slot_count[%ld] vs term_count[%ld].",
+         id().c_str(), num_range_slot_created, term_count);
+-    if (!ctx_.reset_cf(cf_name_ranges()).ok()) {
+-      LOG_ERROR("Failed to drop range index");
+-      return Status::InternalError();
++    if (auto status = ctx_.reset_cf(cf_name_ranges()); !status.ok()) {
++      LOG_ERROR("Failed to drop range index: %s", status.c_str());
++      return status;
+     }
+     cf_ranges_ = ctx_.get_cf(cf_name_ranges());
+     if (!cf_ranges_) {
+@@ -405,6 +408,12 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+ 
+   if (cdf_slot_initialized) {
+     iter_term->SeekToLast();
++    if (!iter_term->Valid()) {
++      const auto read_status = iter_term->status();
++      return Status::InternalError(
++          "Failed to read the last term for CDF: ",
++          read_status.ok() ? "term is missing" : read_status.ToString());
++    }
+     create_cdf_slot();
+   }
+   ailego::JsonObject cdf_json_obj;
+@@ -417,7 +426,8 @@ Status InvertedColumnIndexer::generate_statistical_indexes() {
+     LOG_ERROR("Failed to insert CDF of field[%s] to %s, code[%d], reason[%s]",
+               field_.name().c_str(), id().c_str(), rs.code(),
+               rs.ToString().c_str());
+-    return Status::InternalError();
++    return Status::InternalError("Failed to write the field CDF: ",
++                                 rs.ToString());
+   }
+ 
+   doc_range_stat_ =
+@@ -443,23 +453,44 @@ Status InvertedColumnIndexer::seal() {
+     return status;
+   }
+ 
++  rocksdb::WriteBatch batch;
++  std::unique_ptr<InvertedRangeCache> cache;
+   if (enable_range_optimization_) {
+     status = generate_statistical_indexes();
+     if (!status.ok()) {
+       LOG_ERROR("Failed to generate statistical indexes in %s", id().c_str());
+       return status;
+     }
++    status = InvertedRangeCache::Build(ctx_, cf_ranges_, max_id_.load(),
++                                       null_bitmap_.bitmap(), &cache);
++    if (!status.ok()) {
++      LOG_ERROR("Failed to build range prefixes for %s: %s", id().c_str(),
++                status.c_str());
++      return status;
++    }
++    auto rs = cache ? cache->store(batch, cf_cdf_, fi
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_prefix_correction.cc` (added, +360/-0)
+```diff
+@@ -0,0 +1,360 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include "inverted_prefix_correction.h"
++#include <algorithm>
++#include <array>
++#include <cstring>
++#include <type_traits>
++#include "db/common/constants.h"
++
++// Match the C++ container declarations in the pinned CRoaring amalgamation.
++namespace roaring::internal {
++using container_t = api::container_s;
++
++// NOLINTNEXTLINE(readability-identifier-naming)
++struct array_container_s : public container_t {
++  int32_t cardinality;
++  int32_t capacity;
++  uint16_t *array;
++};
++
++// NOLINTNEXTLINE(readability-identifier-naming)
++struct bitset_container_s : public container_t {
++  int32_t cardinality;
++  uint64_t *words;
++};
++
++static_assert(std::is_empty_v<container_t>);
++static_assert(std::is_standard_layout_v<array_container_s>);
++static_assert(std::is_standard_layout_v<bitset_container_s>);
++}  // namespace roaring::internal
++
++using roaring::internal::array_container_s;
++using roaring::internal::bitset_container_s;
++
++extern "C" {
++int bitset_container_compute_cardinality(const bitset_container_s *);
++
++void bitset_container_free(bitset_container_s *);
++
++array_container_s *array_container_create_given_capacity(int32_t);
++
++void array_container_free(array_container_s *);
++
++size_t bitset_extract_setbits_uint16(const uint64_t *, size_t, uint16_t *,
++                                     uint16_t);
 +}
 +
-+size_t CacheReadBytes(size_t end, size_t offset, size_t capacity) {
-+  return offset < end ? std::min(capacity, end - offset) : 0;
++namespace zvec {
++
++namespace {
++
++constexpr size_t kBitsetWords = 1024;
++constexpr uint8_t kBitsetContainer = 1;
++constexpr uint8_t kArrayContainer = 2;
++constexpr uint32_t kPortableCookie = 12346;
++constexpr uint32_t kArrayCapacity = 4096;
++
++template <typename T>
++T read_number(const char *bytes) {
++  T value;
++  std::memcpy(&value, bytes, sizeof(value));
++  return value;
 +}
 +
-+bool CompleteCacheRead(char *buffer, size_t capacity, size_t required,
-+                       ssize_t received) {
-+  if (required == 0 || received < 0 ||
-+      static_cast<size_t>(received) < required) {
++
++void update_word(uint64_t *words, uint16_t value, bool subtract) {
++  const uint64_t mask = UINT64_C(1) << (value % 64);
++  auto &word = words[value / 64];
++  word = subtract ? word & ~mask : word | mask;
++}
++
++
++void merge_words(uint64_t *words, const char *bytes, bool subtract) {
++  if (subtract) {
++    for (size_t j = 0; j < kBitsetWords; ++j) {
++      words[j] &= ~read_number<uint64_t>(bytes + j * sizeof(uint64_t));
++    }
++  } else {
++    for (size_t j = 0; j < kBitsetWords; ++j) {
++      words[j] |= read_number<uint64_t>(bytes + j * sizeof(uint64_t));
++    }
++  }
++}
++}  // namespace
++
++
++InvertedPrefixCorrection::~InvertedPrefixCorrection() {
++  if (array_words_) {
++    roaring_aligned_free(array_words_);
++  }
++}
++
++
++bool InvertedPrefixCorrection::merge(const char *data, size_t size,
++                                     bool subtract) {
++  if (!data || size == 0) {
 +    return false;
 +  }
-+  if (required < capacity) {
-+    std::memset(buffer + required, 0, capacity - required);
++  return data[0] == 0 ? merge_portable(data + 1, size - 1, subtract)
++                      : merge_docids(data, size, subtract);
++}
++
++
++bool InvertedPrefixCorrection::merge_portable(const char *data, size_t size,
++                                              bool subtract) {
++  if (size < 8 || read_number<uint32_t>(data) != kPortableCookie) {
++    return false;
 +  }
++  roaring_array_t *array = &bitmap_->high_low_container;
++  const uint32_t count = read_number<uint32_t>(data + 4);
++  if (!count || count > static_cast<uint32_t>(array->size) ||
++      (array->flags & (ROARING_FLAG_COW | ROARING_FLAG_FROZEN))) {
++    return false;
++  }
++
++  const size_t payload_begin = 8 + static_cast<size_t>(count) * 8;
++  if (payload_begin > size) {
++    return false;
++  }
++  size_t position = payload_begin;
++  size_t array_count = 0;
++  if (!active_) {
++    for (int32_t i = 0; i < array->size; ++i) {
++      const uint8_t type = array->typecodes[i];
++      if (type == kArrayContainer) {
++        ++array_count;
++      } else {
++        if (type != kBitsetContainer) {
++          return false;
++        }
++        auto *target =
++            static_cast<const bitset_container_s *>(array->containers[i]);
++        if (target->cardinality < 0) {
++          return false;
++        }
++      }
++    }
++  }
++  // TERM postings may cover only a subset of the prefix's container keys.
++  // Validate the entire source before updating any destination or scratch.
++  int32_t destination = 0;
++  for (uint32_t i = 0; i < count; ++i) {
++    const uint16_t key = read_number<uint16_t>(data + 8 + i * 4);
++    while (destination < array->size && array->keys[destination] < key) {
++      ++destination;
++    }
++    if (destination == array->size || array->keys[des
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_prefix_correction.h` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++// http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#pragma once
++
++
++#include <cstddef>
++#include <cstdint>
++#include <roaring/roaring.h>
++#include <zvec/db/status.h>
++
++
++namespace zvec {
++
++
++// Batches corrections on a query-owned prefix. Additions restore postings
++// from an already removed bucket and must be subsets of the original prefix.
++class InvertedPrefixCorrection {
++ public:
++  static constexpr size_t kMaxArrayContainers = 256;
++
++  explicit InvertedPrefixCorrection(roaring_bitmap_t *bitmap)
++      : bitmap_(bitmap) {}
++
++
++  ~InvertedPrefixCorrection();
++
++
++  InvertedPrefixCorrection(const InvertedPrefixCorrection &) = delete;
++  InvertedPrefixCorrection &operator=(const InvertedPrefixCorrection &) =
++      delete;
++
++
++  // A false return leaves this posting unapplied. Finish prior corrections
++  // before switching to ordinary Roaring operations.
++  bool merge(const char *data, size_t size, bool subtract);
++
++
++  Status finish();
++
++ private:
++  bool merge_portable(const char *data, size_t size, bool subtract);
++
++  bool merge_docids(const char *data, size_t size, bool subtract);
++
++  roaring_bitmap_t *bitmap_;
++  uint64_t *array_words_{nullptr};
++  bool active_{false};
++};
++
++
++}  // namespace zvec
+```
+
+**File**: `src/db/index/column/inverted_column/inverted_range_cache.cc` (added, +448/-0)
+```diff
+@@ -0,0 +1,448 @@
++// Copyright 2025-present the zvec project
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#include "inverted_range_cache.h"
++#include <cstring>
++#include <string_view>
++#include "inverted_codec.h"
++#include "inverted_prefix_correction.h"
++#include "inverted_range_posting_reader.h"
++
++
++namespace zvec {
++
++namespace {
++
++constexpr std::string_view kMetadataVersion = "zvec-range-prefix-v1";
++// Schema field names cannot contain '$', so these keys cannot shadow CDF stats.
++constexpr char kPrefixNamespace[] = "$PREFIX$";
++constexpr char kMetadataSuffix[] = "meta";
++
++// Type codes from the pinned CRoaring amalgamation.
++constexpr uint8_t kArrayContainer = 2;
++constexpr uint8_t kRunContainer = 3;
++constexpr uint8_t kSharedContainer = 4;
++
++std::string prefix_key(const std::string &key_prefix, size_t index) {
++  return key_prefix + static_cast<char>('a' + index);
++}
++
++
++template <class T>
++void append_number(std::string &out, T number) {
++  for (size_t i = 0; i < sizeof(T); ++i) {
++    out.push_back(static_cast<char>(number & 0xff));
++    number >>= 8;
++  }
++}
++
++
++void append_key(std::string &out, const std::string &key) {
++  append_number(out, uint64_t(key.size()));
++  out.append(key);
++}
++
++
++template <class T>
++bool take_number(std::string_view &input, T &number) {
++  if (input.size() < sizeof(T)) {
++    return false;
++  }
++  number = 0;
++  for (size_t i = 0; i < sizeof(T); ++i) {
++    number |= T(static_cast<unsigned char>(input[i])) << (8 * i);
++  }
++  input.remove_prefix(sizeof(T));
 +  return true;
 +}
 +
- // Writable metadata owns anonymous mappings, not malloc storage that can
- // remain resident after free. Refund only backing that was actually unmapped.
- void ReleaseWritableMapping(void *data, size_t bytes,
-@@ -1212,8 +1232,8 @@ VecBufferPool::VecBufferPool(const std::string &filename, bool writable,
-     throw std::runtime_error("Backing file changed while opening: " + filename);
-   }
- #endif
--  file_size_ = st.st_size;
--  initial_file_size_ = file_size_;
-+  initial_file_size_.store(st.st_size, std::memory_order_relaxed);
-+  file_size_.store(st.st_size, std::memory_order_release);
- #if defined(__linux__) && !defined(__ANDROID__)
-   // Select the process-wide backend; thread-local contexts are created lazily.
-   io_backend_type_ = direct_io_enabled_ ? IOBackend::Instance().available()
-@@ -1268,8 +1288,8 @@ int VecBufferPool::init() {
-     }
-   }
- 
--  const size_t block_num =
--      file_size_ == 0 ? 0 : (file_size_ - 1) / kVectorPageSize + 1;
-+  const size_t physical_end = file_size();
-+  const size_t block_num = CachePageCount(physical_end);
-   if (block_num > VectorPageTable::kMaxEntries) {
-     LOG_ERROR(
-         "VecBufferPool::init: file[%s] needs %zu entries, exceeding "
-@@ -1349,7 +1369,7 @@ int VecBufferPool::init() {
-     LOG_ERROR(
-         "VecBufferPool::init: page_table_ init failed for file[%s], "
-         "file_size=%zu, block_num=%zu, required_metadata=%zu",
--        file_name_.c_str(), file_size_, block_num,
-+        file_name_.c_str(), physical_end, block_num,
-         metadata_bytes_for_page_count(block_num, writable_));
-     return -1;
-   }
-@@ -1380,7 +1400,7 @@ int VecBufferPool::init() {
-   }
- #endif
-   LOG_DEBUG("entry num: %zu, file_size: %zu", page_table_.entry_num(),
--            file_size_);
-+            physical_end);
- 
-   initialized_ = true;
-   if (writable_) {
-@@ -1568,7 +1588,7 @@ char *VecBufferPool::acquire_writeback_block(block_id_t page_id, bool *failed) {
- }
- 
- void VecBufferPool::register_metadata_range(size_t offset, size_t length) {
--  assert(length > 0 && offset <= file_size_ && length <= file_size_ - offset);
-+  assert(length > 0 && CacheReadBytes(file_size(), offset, length) == length);
-   const size_t end = offset + length;
-   if (offset % kVectorPageSize == 0 && end % kVectorPageSize == 0) {
-     return;
-@@ -1629,7 +1649,9 @@ int VecBufferPool::writeback_page(size_t offset, size_t length,
-   // Never grow the physical file past its recorded size: an index written
-   // with a smaller format page size ends inside the final host page, and a
-   // full-page writeback must not push the physical EOF beyond it.
--  const size_t end = std::min(offset + length, file_size_);
-+  const size_t physical_end = std::min(offset + length, file_size());
-+  const size_t end =
-+      std::min(physical_end, committed_end_.load(std::memory_order_acquire));
-   const auto write = [&](int fd, size_t begin, size_t limit) {
-     if (begin >= limit) return 0;
-     const size_t size = limit - begin;
-@@ -1664,7 +1686,9 @@ int VecBufferPool::writeback_page(size_t offset, size_t length,
-       }
-     }
-   }
--  return write(fd_, offset, end);
-+  // A directory can end inside a host page even though the backing file
-+  // was rounded up. Use buffered I/O for the partial write.
-+  return write(end < physical_end ? meta_fd_ : fd_, offset, end);
- }
- 
- bool VecBufferPool::flush_shared_page(block_id_t page_id) {
-@@ -1699,14 +1723,22 @@ bool VecBufferPool::flush_writeback_batch(std::vector<block_id_t> &page_ids,
-   std::sort(page_ids.begin(), page_ids.end());
-   page_ids.erase(std::unique(page_ids.begin(), page_ids.end()), page_ids.end());
- 
--  if (!has_unaligned_metadata_.load(std::memory_order_acquire)) {
-+  const size_t writeback_end = committed_end_.load(std::memory_order_acquire);
-+  const size_t physical_end = file_size();
-+  if (writeback_end >= physical_end &&
-+      !has_unaligned_metadata_.load(std::memory_order_acquire)) {
-     return flush_whole_pages(page_ids.data(), page_ids.size(), staging);
-   }
--  // Keep shared pages out of both contiguous pwrite runs and io_uring batches.
-+  // Keep pages shared with metadata or the uncommitted tail out of whole-page
-+  // writes, including contiguous runs and io_uring batches.
-   bool all_ok = true;
-   siz
-```
-
-**File**: `src/ailego/io/file.cc` (modified, +96/-30)
-```diff
-@@ -35,13 +35,32 @@ namespace ailego {
- 
- namespace {
- 
-+size_t FileMappingOffsetAlignment() {
-+#if defined(_WIN32)
-+  static const size_t granularity = [] {
-+    SYSTEM_INFO info{};
-+    ::GetSystemInfo(&info);
-+    return info.dwAllocationGranularity;
-+  }();
-+  return granularity;
-+#else
-+  return MemoryLimitPool::page_buffer_size();
-+#endif
-+}
 +
-+size_t MappedPageBytes(size_t bytes, size_t prefix) {
-+  const size_t page = MemoryLimitPool::page_buffer_size();
-+  if (!bytes ||
-+      bytes > (std::numeric_limits<size_t>::max)() - prefix - (page - 1)) {
-+    return 0;
-+  }
-+  return ((prefix + bytes + page - 1) / page) * page;
-+}
-+
- size_t ReserveMappedPages(size_t bytes, size_t page_offset = 0) {
--  if (bytes == 0) return 0;
-+  const size_t rounded = MappedPageBytes(bytes, page_offset);
-+  if (!rounded) return 0;
-   auto &pool = MemoryLimitPool::get_instance();
--  const size_t page = pool.page_buffer_size();
--  if (bytes > (std::numeric_limits<size_t>::max)() - page_offset - (page - 1))
--    return 0;
--  const size_t rounded = ((page_offset + bytes + page - 1) / page) * page;
-   return pool.try_reserve_materialization(rounded) ? rounded : 0;
- }
- 
-@@ -67,6 +86,21 @@ void FinishMappedPages(size_t bytes, bool materialized) {
- 
- }  // namespace
- 
-+size_t File::MemoryMapFootprint(size_t offset, size_t len) {
-+  return MappedPageBytes(len, offset % FileMappingOffsetAlignment());
-+}
-+
-+bool File::TryMemoryUnmapFile(void *addr, size_t len, size_t offset) {
-+  const size_t alignment = FileMappingOffsetAlignment();
-+  const size_t excess = offset % alignment;
-+  if (!addr || !len ||
-+      reinterpret_cast<uintptr_t>(addr) % alignment != excess ||
-+      len > (std::numeric_limits<size_t>::max)() - excess) {
++bool take_key(std::string_view &input, std::string_view &key) {
++  uint64_t size;
++  if (!take_number(input, size) || size > input.size()) {
 +    return false;
 +  }
-+  return TryMemoryUnmap(static_cast<char *>(addr) - excess, len + excess);
++  key = input.substr(0, size);
++  input.remove_prefix(size);
++  return true;
 +}
 +
- #if !defined(_WIN64) && !defined(_WIN32)
- 
- File::Identity File::Identify(NativeHandle handle) {
-@@ -380,6 +414,18 @@ ssize_t File::offset() const {
- }
- 
- void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
-+  if (off < 0 || len == 0) {
-+    errno = EINVAL;
-+    return nullptr;
++
++bool before(std::string_view a, std::string_view b) {
++  return InvertedIndexCodec::CMP(a.data(), a.size(), b.data(), b.size()) < 0;
++}
++
++
++bool decode_bucket(std::string_view key, InvertedRangeCache::Bucket &bucket) {
++  if (key.size() < 9) {
++    return false;
 +  }
-+  // A file can have been written on a machine with a smaller page size.
-+  // Keep the logical offset independent of the OS mapping boundary.
-+  const size_t excess = static_cast<size_t>(off) % FileMappingOffsetAlignment();
-+  if (len > std::numeric_limits<size_t>::max() - excess ||
-+      ((opts & File::MMAP_HUGE_PAGE) && excess != 0)) {
-+    errno = EINVAL;
-+    return nullptr;
++  uint64_t size = 0;
++  std::memcpy(&size, key.data() + key.size() - 8, 8);
++  if (size > key.size() - 9 || key[size] != '\0') {
++    return false;
 +  }
-   int prot =
-       ((opts & File::MMAP_READONLY) ? PROT_READ : PROT_READ | PROT_WRITE);
-   int flags = (opts & File::MMAP_SHARED) ? MAP_SHARED : MAP_PRIVATE;
-@@ -388,7 +434,7 @@ void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
-   // Populating the mapping is optional. Keep lazy access available when
-   // process pressure leaves no room to fault in the whole extent.
-   const size_t populate =
--      (opts & File::MMAP_POPULATE) ? ReserveMappedPages(len) : 0;
-+      (opts & File::MMAP_POPULATE) ? ReserveMappedPages(len + excess) : 0;
-   if (populate) {
-     flags |= MAP_POPULATE;
-   }
-@@ -400,11 +446,12 @@ void *File::MemoryMap(NativeHandle handle, ssize_t off, size_t len, int opts) {
-   }
- #endif
- 
--  void *addr = mmap(nullptr, len, prot, flags, handle, off);
-+  void *base = mmap(nullptr, len + excess, prot, flags, handle, off - excess);
- #if defined(MAP_POPULATE)
--  FinishMappedPages(populate, addr != MAP_FAILED);
-+  FinishMappedPages(populate, base != MAP_FAILED);
- #endif
--  ailego_null_if_false(addr != MAP_FAILED);
-+  ailego_null_if_false(base != MAP_FAILED);
-+  void *addr = static_cast<char *>(base) + excess;
- 
-   const bool locked = (opts & File::MMAP_LOCKED) && MemoryLock(addr, len);
-   if (!locked && (opts & File::MMAP_WARMUP)) {
-@@ -450,12 +497,33 @@ void *File::MemoryMap(size_t len, int opts) {
- 
- void *File::MemoryRemap(void *oldptr, size_t oldsize, void *newptr,
-                         size_t newsize) {
-+#if defined(__linux__) || defined(__linux) || defined(__NetBSD__)
-+  const size_t page_size = getpagesize();
-+  const size_t excess = reinterpret_cast<uintptr_t>(oldptr) % page_size;
-+  if (!oldptr || oldsize == 0 || newsize == 0 ||
-+      oldsize > std::numeric_limits<size_t>::max() - excess ||
-+      newsize > std::numeric_limits<size_t>::max() - excess ||
-+      (newptr && reinterpret_cast<uintptr_t>(newptr) % page_size != excess)) {
-+    errno = EINVAL;
-+    return nullptr;
-+  }
-+  void *oldbase = static_cast<char *>(oldptr) - excess;
-+  void *newbase = newptr ? static_cast<char *>(newptr) - excess : nullptr;
-+  void *base;
- #if defined(__linux) || defined(__linux__)
--  return newptr ? mremap(oldptr, oldsize, newsize, MREMAP_FIXED, newptr)
--                : mremap(oldptr, oldsize, newsize, MREMAP_MAYMOVE);
-+  if (newbase == oldbase) {
-+    base = mremap(oldbase, oldsize + excess, newsize + excess, 0);
-+  } else if (newbase) {
-+    base = mremap(oldbase, oldsize + excess
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_algorithm.cc` (modified, +286/-93)
-```diff
-@@ -54,20 +54,39 @@ int HnswAlgorithm<EntityType>::add_node(node_id_t id, level_t level,
-                      ctx);
-   }
- 
--  // add neighbors from down level to top level, to avoid upper level visible
--  // to knn_search but the under layer level not ready
--  for (cur_level = 0; cur_level <= level; ++cur_level) {
--    add_neighbors(id, cur_level, ctx->level_topk(cur_level), ctx);
--    ctx->level_topk(cur_level).clear();
-+  // Keep the selected candidates until every reverse link is handled. The
-+  // queue node is reserved before the vector/key becomes visible.
-+  auto &slot = ctx->insertion_slot();
-+  if (slot.empty()) {
-+    const int ready = ctx->prepare_insertion(level, true);
-+    if (ready != 0) return ready;
-+  } else {
-+    ctx->level_topk(level);
-   }
--
--  if (ailego_unlikely(level > cur_max_level)) {
--    spin_lock_.lock();
--    entity_.update_ep_and_level(id, level);
--    spin_lock_.unlock();
-+  auto &insertion = slot.front();
-+  insertion.id = id;
-+  insertion.level = 0;
-+  insertion.max_level = level;
-+  insertion.may_promote = level > cur_max_level;
-+  insertion.forward_done = false;
-+  insertion.reverse_index = 0;
-+  ctx->swap_build_candidates(insertion.candidates);
-+  AILEGO_DEFER([&] {
-+    if (!slot.empty()) {
-+      for (auto &heap : insertion.candidates) heap.clear();
-+      ctx->swap_build_candidates(insertion.candidates);
++  bucket.key = key;
++  bucket.begin.assign(key.data(), size);
++  bucket.end.assign(key.data() + size + 1, key.size() - size - 9);
++  return true;
++}
++
++}  // namespace
++
++
++void InvertedRangeCache::Prefix::prepare_layout() {
++  const auto &containers = bitmap->high_low_container;
++  container_count = containers.size;
++  uint32_t run_count = 0;
++  uint32_t array_count = 0;
++  for (int32_t i = 0; i < containers.size; ++i) {
++    const uint8_t type = containers.typecodes[i];
++    // Prefixes own their containers. Use CRoaring to unwrap shared containers
++    // if a copy-on-write bitmap is supplied.
++    if (type == kSharedContainer) {
++      roaring_statistics_t statistics;
++      roaring_bitmap_statistics(bitmap.get(), &statistics);
++      run_count = statistics.n_run_containers;
++      array_count = statistics.n_array_containers;
++      break;
 +    }
-+  });
-+  const int ret =
-+      ctx->error() ? IndexError_Runtime : finish_insertion(insertion, ctx);
-+  if (insertion.replayable &&
-+      (ret == IndexError_NoMemory || ret == IndexError_ReadData)) {
-+    std::lock_guard<std::mutex> lock(pending_mutex_);
-+    pending_insertions_.splice(pending_insertions_.end(), slot);
-+    pending_neighbors_.store(true, std::memory_order_release);
-+    return 0;
-   }
--
--  return 0;
-+  return ret;
- }
- 
- template <typename EntityType>
-@@ -213,27 +232,50 @@ void HnswAlgorithm<EntityType>::select_entry_point(level_t level,
- }
- 
- template <typename EntityType>
--void HnswAlgorithm<EntityType>::add_neighbors(node_id_t id, level_t level,
--                                              TopkHeap &topk_heap,
--                                              HnswContext *ctx) {
--  if (ailego_unlikely(topk_heap.size() == 0)) {
--    return;
--  }
--
--  HnswDistCalculator &dc = ctx->dist_calculator();
--
--  {
--    std::lock_guard<std::mutex> node_lock(lock_pool_[id & kLockMask]);
--    update_neighbors(dc, id, level, topk_heap, ctx);
-+int HnswAlgorithm<EntityType>::finish_insertion(
-+    HnswContext::PendingInsertion &insertion, HnswContext *ctx) {
-+  auto &dc = ctx->dist_calculator();
-+  const auto id = insertion.id;
-+  // Publish each lower level before working on the level above it.
-+  for (; insertion.level <= insertion.max_level; ++insertion.level) {
-+    const auto level = insertion.level;
-+    auto &heap = insertion.candidates[level];
-+    if (heap.empty()) continue;
-+    if (!insertion.forward_done) {
-+      std::lock_guard<std::mutex> node_lock(lock_pool_[id & kLockMask]);
-+      try {
-+        const int ret = update_neighbors(dc, id, level, heap, ctx);
-+        if (ret != 0) return ret;
-+      } catch (const std::bad_alloc &) {
-+        return IndexError_NoMemory;
-+      }
-+      insertion.forward_done = true;
-+    }
-+    while (insertion.reverse_index < heap.size()) {
-+      const auto &edge = heap[insertion.reverse_index];
-+      ctx->update_heap().clear();
-+      int ret;
-+      try {
-+        ret = reverse_update_neighbors(dc, edge.first, level, id, edge.second,
-+                                       ctx->update_heap(), ctx);
-+      } catch (const std::bad_alloc &) {
-+        // The candidate pair is still owned by this insertion.
-+        return IndexError_NoMemory;
-+      }
-+      if (ret != 0) return ret;
-+      ++insertion.reverse_index;
-+    }
-+    insertion.forward_done = false;
-+    insertion.reverse_index = 0;
-   }
- 
--  // reverse update neighbors
--  for (size_t i = 0; i < topk_heap.size(); ++i) {
--    reverse_update_neighbors(dc, topk_heap[i].first, level, id,
--                             topk_heap[i].second, ctx->update_heap(), ctx);
-+  if (insertion.may_promote) {
-+    std::lock_guard<ailego::SpinMutex> lock(spin_lock_);
-+    if (insertion.max_level > entity_.cur_max_level()) {
-+      entity_.update_ep_and_level(id, insertion.max_level);
-+    }
-   }
--
--  return;
-+  return 0;
- }
- 
- // ============================================================================
-@@ -258,7 +300,8 @@ void fast_search_neighbors(const EntityType &entity, HeapType &pool,
-                            Visit visit, HnswDistCalculator &dc,
-                            HnswContext *ctx, node_id_t entry_point,
-                            dist_t entry_dist, uint32_t prefetch_lines,
--                           uint32_t prefetch_offset) {
-+                           uint32_t prefetch_offset, std::mutex *node_locks,
-+                           uint32_t lock_mask) {
-   const uint32_t max_deg = entity.max_degree(0);  // level 0 only
- 
-   visit.set_visited(
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_algorithm.h` (modified, +34/-9)
-```diff
-@@ -14,6 +14,7 @@
- #pragma once
- 
- #include <stdint.h>
-+#include <atomic>
- #include <chrono>
- #include <type_traits>
- #include <vector>
-@@ -33,11 +34,20 @@ class HnswAlgorithmBase {
- 
-   virtual ~HnswAlgorithmBase() = default;
- 
-+  bool has_pending_neighbors() const {
-+    return pending_neighbors_.load(std::memory_order_acquire);
++    run_count += type == kRunContainer;
++    array_count += type == kArrayContainer;
 +  }
++  runs_only = container_count != 0 && run_count == container_count;
++  batch_subtractable =
++      run_count == 0 &&
++      array_count <= InvertedPrefixCorrection::kMaxArrayContainers;
++}
 +
-+  using MakeBuildContext = std::function<IndexContext::Pointer()>;
-+  virtual int flush_neighbors(const MakeBuildContext &make_context) = 0;
-   virtual int cleanup() = 0;
-   virtual int add_node(node_id_t id, level_t level, HnswContext *ctx) = 0;
-   virtual int search(HnswContext *ctx) const = 0;
-   virtual int init() = 0;
-   virtual uint32_t get_random_level() const = 0;
 +
-+ protected:
-+  std::atomic<bool> pending_neighbors_{false};
- };
- 
- //! hnsw graph algorithm implement, templated on EntityType
-@@ -47,8 +57,9 @@ class HnswAlgorithm : public HnswAlgorithmBase {
-   using MemBlockType = typename EntityType::MemoryBlock;
- 
-   //! Constructor
--  explicit HnswAlgorithm(EntityType &entity)
-+  explicit HnswAlgorithm(EntityType &entity, bool read_only = false)
-       : entity_(entity),
-+        read_only_(read_only),
-         mt_(std::chrono::system_clock::now().time_since_epoch().count()),
-         lock_pool_(kLockCnt) {}
- 
-@@ -66,6 +77,8 @@ class HnswAlgorithm : public HnswAlgorithmBase {
-   //! return 0 on success, or errCode in failure
-   int add_node(node_id_t id, level_t level, HnswContext *ctx) override;
- 
-+  int flush_neighbors(const MakeBuildContext &make_context) override;
-+
-   //! do knn search in graph
-   //! return 0 on success, or errCode in failure. results saved in ctx
-   int search(HnswContext *ctx) const override;
-@@ -109,9 +122,8 @@ class HnswAlgorithm : public HnswAlgorithmBase {
-   void select_entry_point(level_t level, node_id_t *entry_point, dist_t *dist,
-                           HnswContext *ctx) const;
- 
--  //! update node id neighbors from topkHeap, and reverse link is also updated
--  void add_neighbors(node_id_t id, level_t level, TopkHeap &topk_heap,
--                     HnswContext *ctx);
-+  int finish_insertion(HnswContext::PendingInsertion &insertion,
-+                       HnswContext *ctx);
- 
-   //! Dispatch the prepared level-0 pool and visit-filter view to the concrete
-   //! mmap/contiguous or page-pinned BufferStorage search kernel.
-@@ -124,16 +136,22 @@ class HnswAlgorithm : public HnswAlgorithmBase {
-   void search_neighbors(level_t level, node_id_t *entry_point, dist_t *dist,
-                         TopkHeap &topk, HnswContext *ctx) const;
- 
-+  using NeighborList = HnswContext::NeighborList;
-+  using NeighborKey = HnswContext::NeighborKey;
-+  int write_neighbors(level_t level, node_id_t id, const NeighborList &list,
-+                      HnswContext *ctx);
-+  void retain_neighbors(NeighborKey key, HnswContext *ctx);
-+
-   //! Update the node's neighbors
--  void update_neighbors(HnswDistCalculator &dc, node_id_t id, level_t level,
--                        TopkHeap &topk_heap, HnswContext *ctx);
-+  int update_neighbors(HnswDistCalculator &dc, node_id_t id, level_t level,
-+                       TopkHeap &topk_heap, HnswContext *ctx);
- 
-   //! Checking linkId could be id's new neighbor, and add as neighbor if true
-   //! @dc         distance calculator
-   //! @updateHeap temporary heap in updating neighbors
--  void reverse_update_neighbors(HnswDistCalculator &dc, node_id_t id,
--                                level_t level, node_id_t link_id, dist_t dist,
--                                TopkHeap &update_heap, HnswContext *ctx);
-+  int reverse_update_neighbors(HnswDistCalculator &dc, node_id_t id,
-+                               level_t level, node_id_t link_id, dist_t dist,
-+                               TopkHeap &update_heap, HnswContext *ctx);
- 
-   //! expand neighbors until group nums are reached
-   void expand_neighbors_by_group(HnswContext *ctx) const;
-@@ -151,7 +169,14 @@ class HnswAlgorithm : public HnswAlgorithmBase {
-                                                                : 1U << 8};
-   static constexpr uint32_t kLockMask{kLockCnt - 1U};
- 
-+  // A failed adjacency write follows publication of the node and key. Keep
-+  // the complete desired list so later pruning and writeback see that update.
-+  std::mutex pending_mutex_;
-+  HnswContext::PendingNeighbors pending_lists_;
-+  std::list<HnswContext::PendingInsertion> pending_insertions_;
-+
-   EntityType &entity_;
-+  const bool read_only_;
-   mutable std::mt19937 mt_{};
-   std::vector<double> level_probas_{};
- 
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_build_dumper.cc` (modified, +20/-13)
-```diff
-@@ -35,6 +35,7 @@ int HnswBuildDumper::cleanup() {
- }
- 
- int HnswBuildDumper::create(const std::string &path) {
-+  if (file_lock_) return IndexError_Duplicate;
-   // HnswT<type>S<sequence> uses at most 27 bytes plus its terminator, even
-   // with a uint64_t sequence. IndexVersion and IndexMeta are shorter.
-   constexpr size_t entry_size = sizeof(IndexFormat::SegmentMeta) + 32;
-@@ -46,10 +47,15 @@ int HnswBuildDumper::create(const std::string &path) {
-   if (segment_count_ == 0) return IndexError_InvalidArgument;
-   if (segment_count_ > max_capacity / entry_size) return IndexError_Overflow;
-   metadata_remaining_ = segment_count_ * entry_size;
--  opened_ = true;
--  int ret = mapping_.create(path, metadata_remaining_);
-+  int ret = mapping_.create_exclusive(path, metadata_remaining_);
-   if (ret != 0) return ret;
--  if (!file_.open(path.c_str(), false, false)) return IndexError_OpenFile;
-+  file_lock_.emplace(mapping_.file_.native_handle());
-+  ret = file_lock_->try_lock();
-+  if (ret != 0) {
-+    file_lock_.reset();
-+    mapping_.close();
-+    return ret;
++Status InvertedRangeCache::Build(RocksdbContext &context,
++                                 rocksdb::ColumnFamilyHandle *ranges,
++                                 uint32_t max_id,
++                                 const roaring_bitmap_t *null_bitmap,
++                                 std::unique_ptr<InvertedRangeCache> *out) {
++  if (!ranges) {
++    return Status::InvalidArgument("Range column family handle is null");
 +  }
-   const char *version = IndexVersion::Details();
-   const size_t bytes = std::strlen(version);
-   if (write(version, bytes) != bytes) return IndexError_WriteData;
-@@ -58,30 +64,31 @@ int HnswBuildDumper::create(const std::string &path) {
- }
- 
- int HnswBuildDumper::close() {
--  int ret = 0;
--  if (opened_) {
--    mapping_.refresh(0);
--    ret = mapping_.flush();
--    mapping_.close();
--    file_.close();
--    opened_ = false;
--  }
-+  if (!file_lock_) return 0;
-+  mapping_.refresh(0);
-+  const int ret = mapping_.flush_locked();
-+  file_lock_.reset();
-+  mapping_.close();
-+  pending_ = 0;
-   return ret;
- }
- 
- size_t HnswBuildDumper::write(const void *data, size_t bytes) {
-+  if (!file_lock_) return 0;
-   const size_t result =
--      file_.write(mapping_.index_size() + pending_, data, bytes);
-+      mapping_.file_.write(mapping_.index_size() + pending_, data, bytes);
-   pending_ += result;
-   return result;
- }
- 
- int HnswBuildDumper::append(const std::string &id, size_t data_size,
-                             size_t padding_size, uint32_t crc) {
-+  if (!file_lock_) return IndexError_Uninitialized;
-   if (pending_ != data_size + padding_size) return IndexError_InvalidFormat;
-   const size_t metadata_size = sizeof(IndexFormat::SegmentMeta) + id.size() + 1;
-   if (metadata_size > metadata_remaining_) return IndexError_IndexFull;
--  int ret = mapping_.append(id, pending_);
-+  // The file lock covers the streamed payload and its directory publication.
-+  int ret = mapping_.append_impl(id, pending_, /*holds_file_lock=*/true);
-   if (ret != 0) return ret;
-   metadata_remaining_ -= metadata_size;
-   auto segment = mapping_.map(id, false, false);
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_build_dumper.h` (modified, +3/-3)
-```diff
-@@ -13,9 +13,10 @@
- // limitations under the License.
- #pragma once
- 
--#include <zvec/ailego/io/file.h>
-+#include <optional>
- #include <zvec/core/framework/index_dumper.h>
- #include <zvec/core/framework/index_mapping.h>
-+#include "core/framework/index_file_write_lock.h"
- 
- namespace zvec::core {
- 
-@@ -39,11 +40,10 @@ class HnswBuildDumper final : public IndexDumper {
- 
-  private:
-   IndexMapping mapping_;
--  ailego::File file_;
-+  std::optional<IndexFileWriteLock> file_lock_;
-   const size_t segment_count_;
-   size_t metadata_remaining_{0};
-   size_t pending_{0};
--  bool opened_{false};
- };
- 
- }  // namespace zvec::core
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_chunk.cc` (modified, +31/-10)
-```diff
-@@ -20,6 +20,7 @@
- #include <zvec/core/framework/index_error.h>
- #include <zvec/core/framework/index_helper.h>
- #include <zvec/core/framework/index_streamer.h>
-+#include "../streamer_layout.h"
- 
- namespace zvec {
- namespace core {
-@@ -56,6 +57,7 @@ int ChunkBroker::dump_meta(const IndexDumper::Pointer &dumper,
- 
- int ChunkBroker::init_storage(uint32_t chunk_size) {
-   chunk_meta_.clear();
-+  StoreStreamerLayout(page_mask_ + 1, chunk_meta_.reserved);
-   chunk_meta_.chunk_size = chunk_size;
-   chunk_meta_.create_time = ailego::Realtime::Seconds();
-   stats_.set_create_time(chunk_meta_.create_time);
-@@ -101,6 +103,11 @@ int ChunkBroker::load_storage(uint32_t &chunk_size) {
-     return IndexError_InvalidFormat;
-   }
-   std::memcpy(static_cast<void *>(&chunk_meta_), data_block.data(), size);
-+  if (!LoadStreamerLayout(chunk_meta_.reserved, chunk_meta_segment_->capacity(),
-+                          &page_mask_)) {
-+    LOG_ERROR("Invalid or unsupported streamer layout");
-+    return IndexError_InvalidFormat;
++  if (!out) {
++    return Status::InvalidArgument("Range cache output is null");
 +  }
-   if (chunk_meta_.chunk_size != chunk_size) {
-     LOG_WARN(
-         "chunk_size mismatch: config=%u, index=%zu. "
-@@ -149,29 +156,42 @@ int ChunkBroker::open(IndexStorage::Pointer stg, uint32_t &chunk_size,
- 
-   const std::string segment_id =
-       make_segment_id(CHUNK_TYPE_META, kDefaultChunkSeqId);
--  chunk_meta_segment_ = stg_->get(segment_id);
--  if (!chunk_meta_segment_) {
--    LOG_DEBUG("Create new index");
--    return init_storage(chunk_size);
-+  int ret;
-+  if (!stg_->has(segment_id)) {
-+    ret = init_storage(chunk_size);
-+  } else {
-+    chunk_meta_segment_ = stg_->get(segment_id);
-+    ret = chunk_meta_segment_ ? load_storage(chunk_size) : IndexError_ReadData;
-   }
--
--  return load_storage(chunk_size);
-+  if (ret != 0) {
-+    // An existing but unreadable segment is not an empty index. In particular,
-+    // do not create it again, or flush incomplete state during error cleanup.
-+    chunk_meta_segment_.reset();
-+    stg_.reset();
-+    chunk_meta_.clear();
++  const uint64_t domain = uint64_t(max_id) + 1;
++  const uint64_t null_count =
++      null_bitmap ? roaring_bitmap_get_cardinality(null_bitmap) : 0;
++  if (null_count > domain ||
++      (null_count && roaring_bitmap_maximum(null_bitmap) > max_id)) {
++    return Status::InternalError("NULL DocIDs exceed the range cache domain");
 +  }
-+  return ret;
- }
- 
- int ChunkBroker::close() {
-   // A loaded, unmodified index must not acquire a new timestamp on close.
-   // Storage can still be dirty for a newly created index with no vectors.
--  int ret = stg_ && (dirty_ || stg_->is_dirty()) ? flush(0UL) : 0;
--
-+  const int ret = stg_ && chunk_meta_segment_ && (dirty_ || stg_->is_dirty())
-+                      ? flush(0UL)
-+                      : 0;
-+  if (ret != 0) return ret;
-+  chunk_meta_segment_.reset();
-   stg_.reset();
-   check_crc_ = false;
-   dirty_ = false;
- 
--  return ret;
-+  return 0;
- }
- 
- int ChunkBroker::flush(uint64_t checkpoint) {
--  ailego_assert_with(chunk_meta_segment_, "invalid meta segment");
-+  if (!stg_ || !chunk_meta_segment_) {
-+    return IndexError_Uninitialized;
-+  }
- 
-   chunk_meta_.update_time = ailego::Realtime::Seconds();
-   stats_.set_update_time(chunk_meta_.update_time);
-@@ -180,6 +200,7 @@ int ChunkBroker::flush(uint64_t checkpoint) {
-       chunk_meta_segment_->write(0UL, &chunk_meta_, sizeof(HnswChunkMeta));
-   if (ailego_unlikely(size != sizeof(HnswChunkMeta))) {
-     LOG_ERROR("Storage write data failed, wsize=%zu", size);
-+    return IndexError_WriteData;
-   }
- 
-   stg_->refresh(checkpoint);
-```
-
-**File**: `src/core/algorithm/hnsw/hnsw_chunk.h` (modified, +10/-1)
-```diff
-@@ -56,6 +56,15 @@ class ChunkBroker {
- 
-   int flush(uint64_t checkpoint);
- 
-+  // Use the writer's alignment for logical chunk addressing and growth.
-+  size_t align_size(size_t size) const {
-+    return (size + page_mask_) & ~page_mask_;
-+  }
-+
-+  size_t layout_page_size() const {
-+    return page_mask_ + 1;
-+  }
-+
-   int dump_meta(const IndexDumper::Pointer &dumper, size_t node_chunks,
-                 size_t node_chunk_size, size_t max_index_size) const;
- 
-@@ -103,7 +112,7 @@ class ChunkBroker {
-   //!
-   //! Typical call sequence:
-   //!   1. open(stg, chunk_size, check_crc)
--  //!   2. init_chunk_params(max_index_size, huge_page)
-+  //!   2. init_chunk_params(max_index_size)
-   //!   3. set_max_chunks_size(max_index_size_)           // <- must be here
-   //!   4. alloc_chunk(...)
-   void set_max_chunks_size(size_t max_chunks_size) {
++  auto cache = std::make_unique<InvertedRangeCache>();
++  rocksdb::ReadOptions options = context.read_opts_;
++  options.fill_cache = false;
++  std::unique_ptr<rocksdb::Iterator> iter(
++      context.db_->NewIterator(options, ranges));
++  uint64_t
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #958** (2026-12-04): revert: revert turbo rabitq quantizer integration (#843) (@richyreachy)
 - **PR #956** (closed): ci(release): use Trusted Publishing for PyPI and TestPyPI wheels (@Cuiyus)
 - **PR #955** (closed): perf(index): share sealed IS NULL bitmaps (@iaojnh)
 - **PR #953** (closed): perf(index): merge inverted postings from serialized bytes (@iaojnh)
 - **PR #951** (2026-12-03): perf(turbo): share optimized AVX-512 FHT rotation with RaBitQ (@luoxiaojian)
 - **PR #947** (2026-12-02): fix(core): fix invalid centroids in rotated INT8 IVF training (@JalinWang)
-- **PR #945** (2026-12-03): perf(db): compact small RocksDB files and resolve merges on seal (@zhourrr)
 
 ---
 
@@ -1842,69 +2559,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve cross-platform index layouts and IVF query parameters
+## X. revert: revert turbo rabitq quantizer integration
 
 **RULE**:
-When implementing operations in `src/ailego/buffer/vector_page_table.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/04-android-build.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed158e2b`: preserve cross-platform index layouts and IVF query parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `feb863d8`: revert: revert turbo rabitq quantizer integration. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/vector_page_table.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/04-android-build.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-size_t CachePageCount(size_t end) {
-  return end == 0 ? 0 : 1 + (end - 1) / kVectorPageSize;
-}
-
-size_t CacheReadBytes(size_t end, size_t offset, size_t capacity) {
-  return offset < end ? std::min(capacity, end - offset) : 0;
-}
-
-bool CompleteCacheRead(char *buffer, size_t capacity, size_t required,
-                       ssize_t received) {
-  if (required == 0 || received < 0 ||
-      static_cast<size_t>(received) < required) {
-    return false;
-  }
-  if (required < capacity) {
-    std::memset(buffer + required, 0, capacity - required);
-  }
-  return true;
-}
-
-  initial_file_size_.store(st.st_size, std::memory_order_relaxed);
-  file_size_.store(st.st_size, std::memory_order_release);
-  const size_t physical_end = file_size();
-  const size_t block_num = CachePageCount(physical_end);
-        file_name_.c_str(), physical_end, block_num,
-            physical_end);
-  assert(length > 0 && CacheReadBytes(file_size(), offset, length) == length);
-  const size_t physical_end = std::min(offset + length, file_size());
-  const size_t end =
-      std::min(physical_end, committed_end_.load(std::memory_order_acquire));
-  // A directory can end inside a host page even though the backing file
-  // was
+            elif [ "$test_name" = "c_api_test" ] && \
+              : # c_api_test uses a custom test framework.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  file_size_ = st.st_size;
-  initial_file_size_ = file_size_;
-  const size_t block_num =
-      file_size_ == 0 ? 0 : (file_size_ - 1) / kVectorPageSize + 1;
-        file_name_.c_str(), file_size_, block_num,
-            file_size_);
-  assert(length > 0 && offset <= file_size_ && length <= file_size_ - offset);
-  const size_t end = std::min(offset + length, file_size_);
-  return write(fd_, offset, end);
-  if (!has_unaligned_metadata_.load(std::memory_order_acquire)) {
-  // Keep shared pages out of both contiguous pwrite runs and io_uring batches.
+            elif { [ "$test_name" = "c_api_test" ] || [ "$test_name" = "c_api_rabitq_test" ]; } && \
+              : # C API tests use custom summaries rather than GTest.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed158e2b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `feb863d8` are properly handled with clean fallback behavior.
