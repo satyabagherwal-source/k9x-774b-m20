@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T05:35:36.423Z",
+  "last_updated": "2026-12-04T05:45:19.109Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3756,14 +3756,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-giancarloerra-socraticode",
-      "content_hash": "9121c377013b07a6e1eacf3790bf2f862b783e928edfbdeb3681354baefb290a",
-      "verified_at": "2026-11-27T15:54:29.115Z",
+      "content_hash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
+      "verified_at": "2026-12-04T05:45:19.108Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T15:54:29.115Z"
+      "last_updated": "2026-12-04T05:45:19.108Z"
     },
     "jaredpalmer/formik": {
       "repository": "jaredpalmer/formik",
@@ -8781,14 +8781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nvidia-cuda-rust",
-      "content_hash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
-      "verified_at": "2026-12-02T00:16:12.581Z",
+      "content_hash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
+      "verified_at": "2026-12-04T05:45:07.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:16:12.581Z"
+      "last_updated": "2026-12-04T05:45:07.501Z"
     },
     "typestack/routing-controllers": {
       "repository": "typestack/routing-controllers",

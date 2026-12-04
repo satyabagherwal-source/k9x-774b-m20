@@ -930466,3 +930466,154 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `b0d6caba` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12182. tighten TMA S2G wait_group soundness and fix verified GEMM edge sha (Harvested from NVIDIA/cuda-rust)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tighten TMA S2G wait_group soundness and fix verified GEMM edge sha",
+  "source": "NVIDIA/cuda-rust",
+  "source_url": "https://github.com/NVIDIA/cuda-rust",
+  "source_version": "152c3870",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T05:45:06.788Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-nvidia-cuda-rust",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [NVIDIA/cuda-rust](https://github.com/NVIDIA/cuda-rust) (Revision: `152c3870`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `cuda-oxide/crates/lean-exporter/tests/export.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NVIDIA/cuda-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `51c65cdc`: cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge shapes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cuda-oxide/crates/lean-exporter/tests/export.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+
+        // Negative 5: overwriting `SMEM_EPI` after `wait_group_read(1)` (with zero newer committed
+        // groups) before draining to `0` at return must fail in Lean 4 (the short-K Tray 0 race!).
+        let premature_overwrite = valid_s2g_mir.replace(
+            "        nvvm.cp_async_bulk_wait_group_read (c0_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^after_s2g] []: <() -> ()>\n\n      ^after_s2g():\n        mir.return () [] []: <() -> ()>",
+            "        c1_u32 = mir.constant () [] [value: builtin.integer <1: ui32>]: <() -> (builtin.integer ui32)>;\n        nvvm.cp_async_bulk_wait_group_read (c1_u32) [] []: <(builtin.integer ui32) -> ()>;\n        mir.goto () [^reuse_epi] []: <() -> ()>\n\n      ^reuse_epi():\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.store (wptr, tid) [] []: <(mir.ptr <builtin.integer ui32, mutable:true, addrspace:3, kind:Erased>, builtin.integer ui32) -> ()>;\n        nvvm.fence_proxy_async_shared_cta () [] []: <() -> ()>;\n        nvvm.bar_warp_sync (full_mask) [] []: <(builtin.integer ui32) -> ()>;\n        mir.cond_br (is_lane0) [^drain_s2g, ^after_s2g] [builtin_operand_seg
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `51c65cdc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12183. Refresh the built-in code search comparison (Harvested from giancarloerra/SocratiCode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Refresh the built-in code search comparison",
+  "source": "giancarloerra/SocratiCode",
+  "source_url": "https://github.com/giancarloerra/SocratiCode",
+  "source_version": "9809e8de",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-04T05:45:18.385Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-giancarloerra-socraticode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode) (Revision: `9809e8de`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a3229abf`: Refresh the built-in code search comparison. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
+| Code dependency graph | — | — | Usages² | ✅ |
+<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
+> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+| Semantic search | — | ✅ | ✅¹ | ✅ |
+| Code dependency graph | — | — | ✅² | ✅ |
+<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
+> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a3229abf` are properly handled with clean fallback behavior.

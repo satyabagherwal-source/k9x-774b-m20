@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T05:35:42.586Z",
+  "last_updated": "2026-12-04T05:45:26.474Z",
   "total_records": 3295,
   "domains": {
     "A": {
@@ -10028,8 +10028,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7348f13fcb7ff6a29845aaff0a8f45ec103c7a35b3795e134904a369d36aa519",
-      "created_at": "2026-12-04T05:15:57.079Z"
+      "content_hash": "99d3ee5517f44c8ee2ca487cada2b19ec6fa585dd951aa71adfa96e5b8b8ec1d",
+      "created_at": "2026-12-04T05:45:26.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12023,8 +12023,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "5b6bb6bb4fd196432c478cc8138220a9700b174a7826a76145036b71aa308ef3",
-      "created_at": "2026-12-02T00:16:13.234Z"
+      "content_hash": "0d7d7ec3b1ed38e05dd0f4a9d7e2bfaf06908e1c03fe642aaa78fc1fe29c4dbe",
+      "created_at": "2026-12-04T05:45:08.046Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -12059,8 +12059,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "bccf3d7da1f648297fe94f86e1e9261a8c8a6000cd1406ff820a012d361cabc7",
-      "created_at": "2026-12-02T00:16:30.415Z"
+      "content_hash": "86e0408fb0e47a2a1a90e62dca6dd545c27d51a47104894ee72811769597ccc8",
+      "created_at": "2026-12-04T05:45:23.466Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -40078,8 +40078,8 @@
       "title": "Technical Construction Intelligence: giancarloerra/SocratiCode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-technical-construction-intelligence-giancarloerra-socr.md",
       "repository": "giancarloerra/SocratiCode",
-      "content_hash": "5c7c1ef9b3ac2e12112e9846f2571240935b46b45fe5c9b173b5dbe2fde3cde4",
-      "created_at": "2026-11-27T15:54:29.537Z"
+      "content_hash": "9cb4f8587c33948aa061e73dbdc8b02fb42317df5221873e0af2262f985864c6",
+      "created_at": "2026-12-04T05:45:19.639Z"
     },
     "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-giancarloerra-socraticode-learnings-core-inv",
@@ -40087,8 +40087,8 @@
       "title": "Technical Construction Intelligence: giancarloerra-socraticode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-giancarloerra-socraticode-learnings-technical-construction-intelligence-giancarl.md",
       "repository": "giancarloerra-socraticode-learnings",
-      "content_hash": "ecae3dca0df889da778a0a608445580437865d7ad65041e457a343e2c6f3320e",
-      "created_at": "2026-11-27T15:54:34.393Z"
+      "content_hash": "5bfed1f5d14c23f76f4691ab6fc69f984ba9ef615885becff1d24e73986d418e",
+      "created_at": "2026-12-04T05:45:25.308Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingodotdev-lingo-dev-core-invariants",

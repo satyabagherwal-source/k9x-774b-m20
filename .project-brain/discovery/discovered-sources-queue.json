@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T05:25:47.057Z",
+  "updated_at": "2026-12-04T05:45:24.715Z",
   "stats": {
-    "total_discovered": 14120,
-    "approved_pending_harvest": 13416,
+    "total_discovered": 14127,
+    "approved_pending_harvest": 13423,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13434,
-      "OFFICIAL_DOCUMENTATION": 392,
+      "COMMUNITY_AND_EXPERT": 13439,
+      "OFFICIAL_DOCUMENTATION": 394,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -305742,6 +305742,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
         "fileName": "react-metro-learnings.md"
+      }
+    },
+    "SRC-D7674A4DC366": {
+      "id": "SRC-D7674A4DC366",
+      "url": "https://docs.cursor.com/context/codebase-indexing",
+      "title": "https://docs.cursor.com/context/codebase-indexing",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-9A532B2B74E5": {
+      "id": "SRC-9A532B2B74E5",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "title": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.171Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-5243BB6EDA2A": {
+      "id": "SRC-5243BB6EDA2A",
+      "url": "https://code.visualstudio.com/docs/copilot/chat/codebase-context",
+      "title": "https://code.visualstudio.com/docs/copilot/chat/codebase-context",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.284Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-92DF26203A7B": {
+      "id": "SRC-92DF26203A7B",
+      "url": "https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5",
+      "title": "https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.395Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-E5DBEEB81092": {
+      "id": "SRC-E5DBEEB81092",
+      "url": "https://cursor.com/data-use",
+      "title": "https://cursor.com/data-use",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.501Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-C23F3E7CBB0E": {
+      "id": "SRC-C23F3E7CBB0E",
+      "url": "https://code.claude.com/docs/en/overview",
+      "title": "https://code.claude.com/docs/en/overview",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.608Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
+      }
+    },
+    "SRC-F2953602632B": {
+      "id": "SRC-F2953602632B",
+      "url": "https://code.visualstudio.com/docs/agents/reference/workspace-context",
+      "title": "https://code.visualstudio.com/docs/agents/reference/workspace-context",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T05:45:24.715Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md",
+        "fileName": "giancarloerra-socraticode-learnings.md"
       }
     }
   }

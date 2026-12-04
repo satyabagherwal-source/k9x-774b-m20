@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T05:35:39.939Z",
-    "lastVerified": "2026-12-04T05:35:39.939Z",
+    "lastChecked": "2026-12-04T05:45:22.634Z",
+    "lastVerified": "2026-12-04T05:45:22.634Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -304,8 +304,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T05:05:30.290Z",
-    "lastVerified": "2026-12-04T05:05:30.290Z",
+    "lastChecked": "2026-12-04T05:45:17.303Z",
+    "lastVerified": "2026-12-04T05:45:17.303Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2021,12 +2021,12 @@
     "lastVerified": "2026-12-03T23:58:10.865Z"
   },
   "trufflesecurity-trufflehog": {
-    "name": "trufflesecurity/trufflehog",
+    "name": "trufflehog",
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T01:06:53.543Z",
-    "lastVerified": "2026-12-04T01:06:53.543Z",
+    "lastChecked": "2026-12-04T05:45:12.354Z",
+    "lastVerified": "2026-12-04T05:45:12.354Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
@@ -2035,7 +2035,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "85e30590"
   },
   "oramasearch-orama": {
     "name": "orama",
@@ -2687,11 +2688,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
-    "name": "SocratiCode",
+    "name": "giancarloerra/SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
-    "lastChecked": "2026-12-03T08:54:48.469Z",
-    "revisionIdentifier": "0afa01aa",
-    "lastVerified": "2026-12-03T08:54:48.469Z"
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-04T05:45:17.677Z",
+    "lastVerified": "2026-12-04T05:45:17.677Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-giancarloerra-socraticode",
+    "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -4121,9 +4132,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-03T10:29:58.376Z",
+    "lastChecked": "2026-12-04T05:45:09.961Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-03T10:29:58.376Z"
+    "lastVerified": "2026-12-04T05:45:09.961Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -4992,9 +5003,9 @@
   "flipkart-recyclerlistview": {
     "name": "recyclerlistview",
     "officialUrl": "https://github.com/Flipkart/recyclerlistview",
-    "lastChecked": "2026-12-01T23:03:10.641Z",
+    "lastChecked": "2026-12-04T05:45:07.352Z",
     "revisionIdentifier": "3485036e",
-    "lastVerified": "2026-12-01T23:03:10.641Z"
+    "lastVerified": "2026-12-04T05:45:07.352Z"
   },
   "encoredev-encore": {
     "name": "encore",
@@ -5415,22 +5426,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "nvidia-cuda-rust": {
-    "name": "cuda-rust",
+    "name": "NVIDIA/cuda-rust",
     "officialUrl": "https://github.com/NVIDIA/cuda-rust",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T02:51:14.649Z",
-    "lastVerified": "2026-12-03T02:51:14.649Z",
+    "lastChecked": "2026-12-04T05:45:05.969Z",
+    "lastVerified": "2026-12-04T05:45:05.969Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nvidia-cuda-rust",
-    "contentHash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
+    "contentHash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "32b93c10"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
     "name": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -13665,5 +13675,12 @@
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-viggle-viggle-remake": {
+    "name": "Viggle-Remake",
+    "officialUrl": "https://huggingface.co/Viggle/Viggle-Remake",
+    "lastChecked": "2026-12-04T05:45:04.738Z",
+    "revisionIdentifier": "hf-viggle-vi",
+    "lastVerified": "2026-12-04T05:45:04.738Z"
   }
 }

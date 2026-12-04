@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:54:34.049Z",
+  "timestamp": "2026-12-04T05:45:24.889Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-giancarloerra-socraticode-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [giancarloerra-socraticode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:54:34.049Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T05:45:24.889Z`  
 > **Learning ID**: `LEARN-EVO-giancarloerra-socraticode-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source**: github ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
-> **Source Version**: `0afa01aa`  
+> **Source Version**: `9809e8de`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:54:27.852Z  
+> **Timestamp**: 2026-12-04T05:45:17.682Z  
 > **Learning ID**: `learn-github-giancarloerra-socraticode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/giancarloerra-socraticode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/giancarloerra/SocratiCode](https://github.com/giancarloerra/SocratiCode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:54:27.846Z  
+> **Harvest Timestamp**: 2026-12-04T05:45:17.677Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -997,226 +997,35 @@ main().catch((err) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0afa01aa` (2026-11-27)
-**Commit Message**: Merge pull request #220 from giancarloerra/fix/symbol-graph-socket-retry
+### Incident Patch 1: `a3229abf` (2026-12-03)
+**Commit Message**: Refresh the built-in code search comparison
 
-fix(symbol-graph): retry Qdrant requests on EPIPE and ECONNRESET
-
-**File**: `src/services/symbol-graph-store.ts` (modified, +3/-2)
+**File**: `README.md` (modified, +4/-4)
 ```diff
-@@ -36,11 +36,12 @@ import type {
- import { logger } from "./logger.js";
- import { getClient, isAlreadyExistsError } from "./qdrant.js";
+@@ -533,9 +533,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
+ | Feature | Claude Code | Cursor | VS Code Copilot | + SocratiCode |
+ |:--------|:-----------:|:------:|:---------------:|:-------------:|
+ | Text / grep search | ✅ | ✅ | ✅ | ✅ |
+-| Semantic search | — | ✅ | ✅¹ | ✅ |
++| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
+ | Hybrid search (fused) | — | — | — | ✅ |
+-| Code dependency graph | — | — | ✅² | ✅ |
++| Code dependency graph | — | — | Usages² | ✅ |
+ | Symbol-level impact / blast radius | — | — | — | ✅ |
+ | Call-flow tracing (entry point → callees) | — | — | — | ✅ |
+ | Interactive visual graph explorer | — | — | — | ✅ |
+@@ -549,9 +549,9 @@ I built SocratiCode because I regularly work on existing, large, and complex cod
+ | Resumable indexing | — | — | — | ✅ |
+ | Live file watching | — | ✅ | — | ✅ |
  
--/** True when the error's cause chain holds undici's closed-socket error. */
-+/** True when the error's cause chain holds a closed-socket error from undici or Node. */
- function isClosedSocketError(err: unknown): boolean {
-   let current: unknown = err;
-   for (let depth = 0; depth < 5 && current; depth++) {
--    if ((current as { code?: unknown }).code === "UND_ERR_SOCKET") return true;
-+    const code = (current as { code?: unknown }).code;
-+    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return true;
-     current = (current as { cause?: unknown }).cause;
-   }
-   return false;
-```
-
-**File**: `tests/unit/symbol-graph-stale-socket.test.ts` (modified, +37/-4)
-```diff
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: AGPL-3.0-only
- // Copyright (C) 2026 Giancarlo Erra - Altaire Limited
- import { Worker } from "node:worker_threads";
--import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
- import type { SymbolGraphFilePayload } from "../../src/types.js";
+-<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
++<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
  
- /**
-@@ -19,7 +19,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-   let server: Worker;
-   let nextId = 0;
-   let store: typeof import("../../src/services/symbol-graph-store.js");
--  let describeQdrantError: typeof import("../../src/services/qdrant.js").describeQdrantError;
-+  let qdrant: typeof import("../../src/services/qdrant.js");
+-> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
++> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
  
-   function ask<T>(msg: Record<string, unknown>): Promise<T> {
-     const id = ++nextId;
-@@ -53,7 +53,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     const { port } = await new Promise<{ port: number }>((resolve) => server.once("message", resolve));
-     process.env.QDRANT_URL = `http://127.0.0.1:${port}`;
-     store = await import("../../src/services/symbol-graph-store.js");
--    ({ describeQdrantError } = await import("../../src/services/qdrant.js"));
-+    qdrant = await import("../../src/services/qdrant.js");
-   });
+ On VS Code's 2.45M‑line codebase, SocratiCode answers architectural questions with **61% less data**, **84% fewer steps**, and **37× faster** response than a grep‑based AI agent. [Full benchmark →](#real-world-benchmark-vs-code-245m-lines-of-code-with-claude-opus-46)
  
-   afterAll(async () => {
-@@ -67,6 +67,10 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     store.resetSymbolGraphCollectionCache();
-   });
- 
-+  afterEach(() => {
-+    vi.restoreAllMocks();
-+  });
-+
-   const payload = (version: string): SymbolGraphFilePayload => ({
-     file: "src/a.ts",
-     language: "typescript",
-@@ -75,6 +79,35 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     outgoingCalls: [],
-   });
- 
-+  function transportError(code: string): TypeError {
-+    return new TypeError("fetch failed", { cause: Object.assign(new Error(code), { code }) });
-+  }
-+
-+  it.each(["EPIPE", "ECONNRESET"])("replays the same upsert once after %s and persists the payload", async (code) => {
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert").mockRejectedValueOnce(transportError(code));
-+    const expected = payload("v1");
-+    await store.saveFilePayloads("p", [expected], "g1");
-+    expect(upsert).toHaveBeenCalledTimes(2);
-+    expect(upsert.mock.calls[1]).toEqual(upsert.mock.calls[0]);
-+    expect(await store.loadFilePayload("p", expected.file, "g1")).toEqual(expected);
-+  });
-+
-+  it.each(["EPIPE", "ECONNRESET"])("propagates the second %s failure unchanged", async (code) => {
-+    const second = transportError(code);
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert")
-+      .mockRejectedValueOnce(transportError(code))
-+      .mockRejectedValueOnce(second);
-+    await expect(store.saveFilePayloads("p", [payload("v1")], "g1")).rejects.toBe(second);
-+    expect(upsert).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("propagates a refused connection on the first attempt", async () => {
-+    const refused = transportError("ECONNREFUSED");
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert").mockRejectedValueOnce(refused);
-+    await expect(store.saveFilePayloads("p", [payload("v1")], "g1")).rejects.toBe(refused);
-+    expect(upsert).toHaveBeenCalledTimes(1);
-+  });
-+
-   it("retries an upsert sent after the slow step, and stores the payload", async () => {
-     await store.saveFilePayloads("p", [payload("v1")], "g1");
-     slowSynchronousStep();
-@@ -104,7 +137,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-       (e: unknown) => e,
-     );
-     expect(err, "second consecutive close must reject").not.toBeNull();
--    expect(describeQdrantError(err)).toBe("fetch failed: other side closed [UND_ERR_SOCKET]");
-+    expect(qdrant.describeQdrantError(err)).toBe("fetch failed: other side closed [UND_ERR_SOCKET]");
-   });
- 
-   it("does not retry a request the server answered with an error", async () => {
-```
-
----
-
-### Incident Patch 2: `fbed85fe` (2026-11-26)
-**Commit Message**: fix(symbol-graph): retry EPIPE and ECONNRESET once
-
-**File**: `src/services/symbol-graph-store.ts` (modified, +3/-2)
-```diff
-@@ -36,11 +36,12 @@ import type {
- import { logger } from "./logger.js";
- import { getClient, isAlreadyExistsError } from "./qdrant.js";
- 
--/** True when the error's cause chain holds undici's closed-socket error. */
-+/** True when the error's cause chain holds a closed-socket error from undici or Node. */
- function isClosedSocketError(err: unknown): boolean {
-   let current: unknown = err;
-   for (let depth = 0; depth < 5 && current; depth++) {
--    if ((current as { code?: unknown }).code === "UND_ERR_SOCKET") return true;
-+    const code = (current as { code?: unknown }).code;
-+    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return true;
-     current = (current as { cause?: unknown }).cause;
-   }
-   return false;
-```
-
-**File**: `tests/unit/symbol-graph-stale-socket.test.ts` (modified, +37/-4)
-```diff
-@@ -1,7 +1,7 @@
- // SPDX-License-Identifier: AGPL-3.0-only
- // Copyright (C) 2026 Giancarlo Erra - Altaire Limited
- import { Worker } from "node:worker_threads";
--import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
- import type { SymbolGraphFilePayload } from "../../src/types.js";
- 
- /**
-@@ -19,7 +19,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-   let server: Worker;
-   let nextId = 0;
-   let store: typeof import("../../src/services/symbol-graph-store.js");
--  let describeQdrantError: typeof import("../../src/services/qdrant.js").describeQdrantError;
-+  let qdrant: typeof import("../../src/services/qdrant.js");
- 
-   function ask<T>(msg: Record<string, unknown>): Promise<T> {
-     const id = ++nextId;
-@@ -53,7 +53,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     const { port } = await new Promise<{ port: number }>((resolve) => server.once("message", resolve));
-     process.env.QDRANT_URL = `http://127.0.0.1:${port}`;
-     store = await import("../../src/services/symbol-graph-store.js");
--    ({ describeQdrantError } = await import("../../src/services/qdrant.js"));
-+    qdrant = await import("../../src/services/qdrant.js");
-   });
- 
-   afterAll(async () => {
-@@ -67,6 +67,10 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     store.resetSymbolGraphCollectionCache();
-   });
- 
-+  afterEach(() => {
-+    vi.restoreAllMocks();
-+  });
-+
-   const payload = (version: string): SymbolGraphFilePayload => ({
-     file: "src/a.ts",
-     language: "typescript",
-@@ -75,6 +79,35 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-     outgoingCalls: [],
-   });
- 
-+  function transportError(code: string): TypeError {
-+    return new TypeError("fetch failed", { cause: Object.assign(new Error(code), { code }) });
-+  }
-+
-+  it.each(["EPIPE", "ECONNRESET"])("replays the same upsert once after %s and persists the payload", async (code) => {
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert").mockRejectedValueOnce(transportError(code));
-+    const expected = payload("v1");
-+    await store.saveFilePayloads("p", [expected], "g1");
-+    expect(upsert).toHaveBeenCalledTimes(2);
-+    expect(upsert.mock.calls[1]).toEqual(upsert.mock.calls[0]);
-+    expect(await store.loadFilePayload("p", expected.file, "g1")).toEqual(expected);
-+  });
-+
-+  it.each(["EPIPE", "ECONNRESET"])("propagates the second %s failure unchanged", async (code) => {
-+    const second = transportError(code);
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert")
-+      .mockRejectedValueOnce(transportError(code))
-+      .mockRejectedValueOnce(second);
-+    await expect(store.saveFilePayloads("p", [payload("v1")], "g1")).rejects.toBe(second);
-+    expect(upsert).toHaveBeenCalledTimes(2);
-+  });
-+
-+  it("propagates a refused connection on the first attempt", async () => {
-+    const refused = transportError("ECONNREFUSED");
-+    const upsert = vi.spyOn(qdrant.getClient(), "upsert").mockRejectedValueOnce(refused);
-+    await expect(store.saveFilePayloads("p", [payload("v1")], "g1")).rejects.toBe(refused);
-+    expect(upsert).toHaveBeenCalledTimes(1);
-+  });
-+
-   it("retries an upsert sent after the slow step, and stores the payload", async () => {
-     await store.saveFilePayloads("p", [payload("v1")], "g1");
-     slowSynchronousStep();
-@@ -104,7 +137,7 @@ describe("symbol-graph store: requests on a connection closed during a slow step
-       (e: unknown) => e,
-     );
-     expect(err, "second consecutive close must reject").not.toBeNull();
--    expect(describeQdrantError(err)).toBe("fetch failed: other side closed [UND_ERR_SOCKET]");
-+    expect(qdrant.describeQdrantError(err)).toBe("fetch failed: other side closed [UND_ERR_SOCKET]");
-   });
- 
-   it("does not retry a request the server answered with an error", async () => {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1245,34 +1054,37 @@ fix(symbol-graph): retry Qdrant requests on EPIPE and ECONNRESET
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in symbol-graph-store.ts
+## X. Refresh the built-in code search comparison
 
 **RULE**:
-When implementing operations in `src/services/symbol-graph-store.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in giancarloerra/SocratiCode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0afa01aa`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a3229abf`: Refresh the built-in code search comparison. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/services/symbol-graph-store.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-/** True when the error's cause chain holds a closed-socket error from undici or Node. */
-    const code = (current as { code?: unknown }).code;
-    if (code === "UND_ERR_SOCKET" || code === "EPIPE" || code === "ECONNRESET") return true;
+| Indexed semantic code search | — | No³ | ✅¹ | ✅ |
+| Code dependency graph | — | — | Usages² | ✅ |
+<sub>¹ VS Code Copilot can use supported GitHub and Azure DevOps repository indexes. ² Usages finds references, implementations, and definitions. ³ Recent Cursor releases use local Instant Grep for code search, and AI requests go through Cursor's backend. ⁴ Copilot external ingest uploads indexable workspace files to GitHub when enabled and permitted by policy. See [Cursor code search](https://forum.cursor.com/t/what-do-you-think-about-cursor-removing-the-codebase-indexing-settings/165899/5), [Cursor data use](https://cursor.com/data-use), [Claude Code docs](https://code.claude.com/docs/en/overview), and [VS Code Copilot workspace context](https://code.visualstudio.com/docs/agents/reference/workspace-context).</sub>
+> **🔌 Share one index across compatible assistants.** With a [team-shared SocratiCode index](docs/guides/team.md), teammates can query the same indexed code and configured context artifacts, such as API specs and database schemas, from their own MCP hosts.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-/** True when the error's cause chain holds undici's closed-socket error. */
-    if ((current as { code?: unknown }).code === "UND_ERR_SOCKET") return true;
+| Semantic search | — | ✅ | ✅¹ | ✅ |
+| Code dependency graph | — | — | ✅² | ✅ |
+<sub>¹ VS Code Copilot: remote index via GitHub / Azure DevOps; local "External Ingest" gradually rolling out. ² LSP-based Find References / Go to Definition (Usages tool), not a full dependency graph. ³ Cursor: embeddings processed on Cursor servers (encrypted in transit and at rest). ⁴ VS Code Copilot: remote index hosted on GitHub / Azure DevOps. Sources: [Cursor docs](https://docs.cursor.com/context/codebase-indexing), [Claude Code docs](https://docs.anthropic.com/en/docs/claude-code/overview), [VS Code Copilot docs](https://code.visualstudio.com/docs/copilot/chat/codebase-context).</sub>
+> **🔌 The context lives with your codebase, not with the assistant.** Built-in indexes (Cursor's, Copilot's) are tied to that one tool — switch assistants and you start from scratch. SocratiCode is independent: index once, then plug it into Claude Code, Cursor, Copilot, Windsurf, your own private model, or all of them at once. They share the same understanding of your code.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0afa01aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a3229abf` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

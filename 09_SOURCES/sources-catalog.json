@@ -2413,10 +2413,10 @@
     "repository": "giancarloerra/SocratiCode",
     "platform": "github",
     "sourceUrl": "https://github.com/giancarloerra/SocratiCode",
-    "sourceVersion": "0afa01aa",
+    "sourceVersion": "9809e8de",
     "license": "AGPL-3.0",
-    "contentHash": "9121c377013b07a6e1eacf3790bf2f862b783e928edfbdeb3681354baefb290a",
-    "lastHarvestedAt": "2026-11-27T15:54:29.102Z",
+    "contentHash": "71458f0e1b61c9d2de86296f2f8149dc2cabf4efb223485d4303d0b411f1c5ff",
+    "lastHarvestedAt": "2026-12-04T05:45:19.100Z",
     "learningId": "learn-github-giancarloerra-socraticode"
   },
   "jaredpalmer-formik": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "32b93c10",
+    "sourceVersion": "152c3870",
     "license": "Apache-2.0",
-    "contentHash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
-    "lastHarvestedAt": "2026-12-02T00:16:12.571Z",
+    "contentHash": "0fabbbdb1373fcec64678186927e39064d3563891dee0aef0b973cf0524e2e9f",
+    "lastHarvestedAt": "2026-12-04T05:45:07.492Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {

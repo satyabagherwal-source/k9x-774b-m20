@@ -16003,3 +16003,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-prunaai-p-h3-image` | `https://huggingface.co/PrunaAI/P-H3-Image` | `hf-prunaai` | Multi-dimensional audit evidence | 2026-12-04T05:35:22.768Z |
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `f8508a21` | Multi-dimensional audit evidence | 2026-12-04T05:35:31.173Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `b0d6caba` | Multi-dimensional audit evidence | 2026-12-04T05:35:36.414Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `152c3870` | Multi-dimensional audit evidence | 2026-12-04T05:45:07.492Z |
+| `learn-github-giancarloerra-socraticode` | `https://github.com/giancarloerra/SocratiCode` | `9809e8de` | Multi-dimensional audit evidence | 2026-12-04T05:45:19.100Z |

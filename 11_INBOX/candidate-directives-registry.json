@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T05:35:42.319Z",
+  "last_updated": "2026-12-04T05:45:26.228Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-65UA",
+      "id": "CD-834G",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-65UA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-834G-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -104679,6 +104679,57 @@
       "source_repo": "ontos-ai-knowhere",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-134AD8-empirical-invariant-guard-in-document-in.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-7OWL",
+      "directive_title": "tighten TMA S2G wait_group soundness and fix verified GEMM edge sha",
+      "source_repo": "NVIDIA/cuda-rust",
+      "source_commit": "152c3870",
+      "staged_file": "11_INBOX/candidate-directives/CD-7OWL-tighten-tma-s2g-wait_group-soundness-and-fix-verified-gemm-edge-sha.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-827Q",
+      "directive_title": "Refresh the built-in code search comparison",
+      "source_repo": "giancarloerra-socraticode-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-827Q-refresh-the-built-in-code-search-comparison.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-80SL",
+      "directive_title": "cuda-oxide): tighten TMA S2G wait_group soundness and fix verified GEMM edge sha",
+      "source_repo": "nvidia-cuda-rust-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-80SL-cuda-oxide-tighten-tma-s2g-wait_group-soundness-and-fix-verified-gemm-edge-sha.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-138195",
+      "directive_title": "Refresh the built-in code search comparison",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "giancarloerra-socraticode",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-138195-refresh-the-built-in-code-search-compari.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-CDA5E3",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CDA5E3-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-04"
     }
   ]

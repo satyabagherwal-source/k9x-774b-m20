@@ -15970,3 +15970,5 @@
 | `CYCLE-20261204-V5HM` | `2026-12-04T05:35:22.762Z` | `PrunaAI/P-Image-OSS` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prunaai-p-h3-image-learnings.md` | Yes (`e2ca89e6...`) |
 | `CYCLE-20261204-VBZ4` | `2026-12-04T05:35:31.168Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12180` | Yes (`937b2237...`) |
 | `CYCLE-20261204-VG0P` | `2026-12-04T05:35:36.409Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12181` | Yes (`d3611a15...`) |
+| `CYCLE-20261204-7ONY` | `2026-12-04T05:45:07.486Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12182` | Yes (`0fabbbdb...`) |
+| `CYCLE-20261204-7XME` | `2026-12-04T05:45:19.094Z` | `giancarloerra/SocratiCode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12183` | Yes (`71458f0e...`) |
