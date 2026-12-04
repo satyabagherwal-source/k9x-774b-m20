@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T09:39:59.171Z",
-    "lastVerified": "2026-12-04T09:39:59.171Z",
+    "lastChecked": "2026-12-04T10:01:31.589Z",
+    "lastVerified": "2026-12-04T10:01:31.589Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,8 +123,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T08:21:39.754Z",
-    "lastVerified": "2026-12-04T08:21:39.754Z",
+    "lastChecked": "2026-12-04T10:01:31.577Z",
+    "lastVerified": "2026-12-04T10:01:31.577Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1279,9 +1279,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-04T04:14:48.288Z",
+    "lastChecked": "2026-12-04T10:01:26.435Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-04T04:14:48.288Z"
+    "lastVerified": "2026-12-04T10:01:26.435Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3789,9 +3789,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-03T12:29:36.454Z",
+    "lastChecked": "2026-12-04T10:01:28.964Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-03T12:29:36.454Z"
+    "lastVerified": "2026-12-04T10:01:28.964Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -5223,8 +5223,8 @@
     "officialUrl": "https://github.com/bridgecrewio/checkov",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T13:59:47.167Z",
-    "lastVerified": "2026-12-03T13:59:47.167Z",
+    "lastChecked": "2026-12-04T10:01:24.104Z",
+    "lastVerified": "2026-12-04T10:01:24.104Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bridgecrewio-checkov",
@@ -6154,9 +6154,9 @@
   "resocoder-flutter-tdd-clean-architecture-course": {
     "name": "flutter-tdd-clean-architecture-course",
     "officialUrl": "https://github.com/ResoCoder/flutter-tdd-clean-architecture-course",
-    "lastChecked": "2026-12-02T02:09:21.940Z",
+    "lastChecked": "2026-12-04T10:01:21.562Z",
     "revisionIdentifier": "6c515614",
-    "lastVerified": "2026-12-02T02:09:21.940Z"
+    "lastVerified": "2026-12-04T10:01:21.562Z"
   },
   "someengineering-fixinventory": {
     "name": "fixinventory",
@@ -6545,9 +6545,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-03T05:33:51.232Z",
+    "lastChecked": "2026-12-04T10:01:16.519Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-03T05:33:51.232Z"
+    "lastVerified": "2026-12-04T10:01:16.519Z"
   },
   "hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
     "name": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -13997,6 +13997,23 @@
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
     "contentHash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-inkling-2-small": {
+    "name": "thinkingmachines/Inkling-2-Small",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T10:01:19.226Z",
+    "lastVerified": "2026-12-04T10:01:19.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

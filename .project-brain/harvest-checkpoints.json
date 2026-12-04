@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T09:39:55.269Z",
+  "last_updated": "2026-12-04T10:01:20.071Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18726,14 +18726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "content_hash": "c5ba0664d0c3149d5604c6bbfe9ed10db27c548d482ad47e9a86357b75cf200c",
-      "verified_at": "2026-11-29T16:37:01.742Z",
+      "content_hash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+      "verified_at": "2026-12-04T10:01:20.070Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T16:37:01.742Z"
+      "last_updated": "2026-12-04T10:01:20.070Z"
     },
     "tuist/tuist": {
       "repository": "tuist/tuist",

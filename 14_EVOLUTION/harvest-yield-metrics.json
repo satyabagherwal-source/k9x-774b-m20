@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T09:39:55.266Z",
-  "total_cycles_completed": 15176,
-  "total_learnings_persisted": 15176,
+  "last_updated": "2026-12-04T10:01:20.068Z",
+  "total_cycles_completed": 15177,
+  "total_learnings_persisted": 15177,
   "total_rules_promoted": 13225,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:12:58.396Z",
-      "repository": "briaai/Fibo-2.0-dev",
-      "learningId": "learn-huggingface-briaai-fibo-2-0-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:13:09.802Z",
       "repository": "trufflesecurity/trufflehog",
@@ -1403,6 +1396,13 @@
       "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
       "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T10:01:20.068Z",
+      "repository": "thinkingmachines/Inkling-2-Small",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

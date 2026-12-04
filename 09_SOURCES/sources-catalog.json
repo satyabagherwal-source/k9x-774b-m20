@@ -12445,8 +12445,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "sourceVersion": "hf-thinkingmachines-inkling-2-small",
     "license": "Open-Source",
-    "contentHash": "c5ba0664d0c3149d5604c6bbfe9ed10db27c548d482ad47e9a86357b75cf200c",
-    "lastHarvestedAt": "2026-11-29T16:37:01.728Z",
+    "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+    "lastHarvestedAt": "2026-12-04T10:01:20.062Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small"
   },
   "tuist-tuist": {

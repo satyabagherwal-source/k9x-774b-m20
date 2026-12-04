@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-RBRR",
-    "timestamp": "2026-12-03T00:08:48.471Z",
-    "repository": "actix/actix-web",
-    "learningId": "learn-github-actix-actix-web",
-    "contentHash": "2083ecfa604d3a3044cf96ba0f46f570a370878bb309efeb0dd60cc364d24465",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-RHJL",
     "timestamp": "2026-12-03T00:08:55.953Z",
     "repository": "dosco/deeporg",
@@ -7492,6 +7477,21 @@
     "contentHash": "976940b6d5843e449447796e569e9846787ff21890c154c58407458cf390fe41",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-D67U",
+    "timestamp": "2026-12-04T10:01:20.058Z",
+    "repository": "thinkingmachines/Inkling-2-Small",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "dee19fb1e440f46223c534c237b99964de49417af0a66a06eb26775fbb4fcddb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -16013,3 +16013,4 @@
 | `CYCLE-20261204-G8IE` | `2026-12-04T09:35:43.382Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12200` | Yes (`52a06b15...`) |
 | `CYCLE-20261204-LMUW` | `2026-12-04T09:39:55.256Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12201, Rule 12202, Rule 12203` | Yes (`976940b6...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T09:40:26.828Z` | `hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D3B6077B` [Domain F] | Yes (`11f60478...`) |
+| `CYCLE-20261204-D67U` | `2026-12-04T10:01:20.058Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`dee19fb1...`) |
