@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T17:52:26.212Z",
+  "last_updated": "2026-12-04T18:11:29.111Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7641,14 +7641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-arangodb-arangodb",
-      "content_hash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
-      "verified_at": "2026-12-03T17:44:07.545Z",
+      "content_hash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
+      "verified_at": "2026-12-04T18:11:29.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:44:07.545Z"
+      "last_updated": "2026-12-04T18:11:29.110Z"
     },
     "chakra-ui/ark": {
       "repository": "chakra-ui/ark",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
-      "verified_at": "2026-12-03T19:07:44.586Z",
+      "content_hash": "75be61748ca87cbdbf12ed9ce626493bebf1960dd223df55ae7654815dbcd431",
+      "verified_at": "2026-12-04T18:11:24.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T19:07:44.586Z"
+      "last_updated": "2026-12-04T18:11:24.484Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
-      "verified_at": "2026-12-02T06:44:44.866Z",
+      "content_hash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
+      "verified_at": "2026-12-04T18:11:21.227Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T06:44:44.866Z"
+      "last_updated": "2026-12-04T18:11:21.227Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
@@ -19446,14 +19446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "3a7c856e576c15556295caeae206d606e29a2c5648ebea527e92bb15e10a4e42",
-      "verified_at": "2026-11-26T16:49:13.768Z",
+      "content_hash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
+      "verified_at": "2026-12-04T18:11:12.537Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:49:13.768Z"
+      "last_updated": "2026-12-04T18:11:12.537Z"
     },
     "erkamyaman/rust-anything": {
       "repository": "erkamyaman/rust-anything",
@@ -21344,6 +21344,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T06:35:27.257Z"
+    },
+    "rosenpass/rosenpass": {
+      "repository": "rosenpass/rosenpass",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-rosenpass-rosenpass",
+      "content_hash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
+      "verified_at": "2026-12-04T18:11:15.130Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T18:11:15.130Z"
     }
   },
   "repos": {

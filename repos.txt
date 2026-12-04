@@ -5670,3 +5670,7 @@ https://github.com/INK-Q/agy-fast
 # --- Automatically Discovered by AI Scout Engine [2026-12-04T06:35:20.654Z] ---
 # [HUGGINGFACE-AI-MODELS] Qwen/Qwen4-35B-A3B-FP8 (1270 score) - Verified Hugging Face Model: Qwen/Qwen4-35B-A3B-FP8 (126 likes, 10 downloads)
 https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T18:11:02.783Z] ---
+# [CYBERSECURITY-DEFENSES] rosenpass/rosenpass (1242 score) - Rosenpass is a post-quantum-secure VPN that uses WireGuard to transport the actu
+https://github.com/rosenpass/rosenpass

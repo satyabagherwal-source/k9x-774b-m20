@@ -16100,3 +16100,8 @@
 | `CYCLE-20261204-6VCN` | `2026-12-04T17:52:19.511Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12260` | Yes (`e5d933f3...`) |
 | `CYCLE-20261204-6WV0` | `2026-12-04T17:52:21.468Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12261` | Yes (`f163dcbc...`) |
 | `CYCLE-20261204-70IE` | `2026-12-04T17:52:26.198Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12262` | Yes (`a661229a...`) |
+| `CYCLE-20261204-V5L5` | `2026-12-04T18:11:12.521Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`8cc513b2...`) |
+| `CYCLE-20261204-V7L6` | `2026-12-04T18:11:15.114Z` | `rosenpass/rosenpass` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12263` | Yes (`f4545998...`) |
+| `CYCLE-20261204-VCAI` | `2026-12-04T18:11:21.210Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12264` | Yes (`7d911878...`) |
+| `CYCLE-20261204-VET0` | `2026-12-04T18:11:24.468Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12265` | Yes (`75be6174...`) |
+| `CYCLE-20261204-VIDI` | `2026-12-04T18:11:29.094Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12266` | Yes (`440c3b27...`) |

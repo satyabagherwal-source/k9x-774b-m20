@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-DMVT",
-    "timestamp": "2026-12-03T05:34:05.081Z",
-    "repository": "Permify/permify",
-    "learningId": "learn-github-permify-permify",
-    "contentHash": "d929a92c2a19ac559147ff03dab5aa1d72bb69ec10b7838fc3d243dea32b0a18",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DNYZ",
-    "timestamp": "2026-12-03T05:34:06.491Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "a8ab84d363ae9ce5c0e86d86eeabe09ee61d13f7b024060cfa342727dc780120",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RDHH",
-    "timestamp": "2026-12-03T05:44:46.085Z",
-    "repository": "rdfjs/N3.js",
-    "learningId": "learn-github-rdfjs-n3-js",
-    "contentHash": "eabc2959c003709d129ac58e8fa25637bc950f3dec7cc72285bb89a9170d1000",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-RL96",
-    "timestamp": "2026-12-03T05:44:56.154Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "d1fa81f3b548ff363a6317bab6bfc92b3f2156c43effcd4845c5e8f1f04238ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-3Z8B",
-    "timestamp": "2026-12-03T05:54:34.139Z",
-    "repository": "RDFLib/rdflib",
-    "learningId": "learn-github-rdflib-rdflib",
-    "contentHash": "b8747437831a8dd33b54bbe1e57d75c58561076370f43cc9fcb57304b96bbb60",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-43HI",
     "timestamp": "2026-12-03T05:54:39.654Z",
     "repository": "karmada-io/karmada",
@@ -7490,6 +7415,81 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "a661229a20383e43a827930b361da8dce9f44825615f08e4f3cf42cb7863ac59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-V5L5",
+    "timestamp": "2026-12-04T18:11:12.521Z",
+    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+    "contentHash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-V7L6",
+    "timestamp": "2026-12-04T18:11:15.114Z",
+    "repository": "rosenpass/rosenpass",
+    "learningId": "learn-github-rosenpass-rosenpass",
+    "contentHash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VCAI",
+    "timestamp": "2026-12-04T18:11:21.210Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VET0",
+    "timestamp": "2026-12-04T18:11:24.468Z",
+    "repository": "prometheus/prometheus",
+    "learningId": "learn-github-prometheus-prometheus",
+    "contentHash": "75be61748ca87cbdbf12ed9ce626493bebf1960dd223df55ae7654815dbcd431",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VIDI",
+    "timestamp": "2026-12-04T18:11:29.094Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

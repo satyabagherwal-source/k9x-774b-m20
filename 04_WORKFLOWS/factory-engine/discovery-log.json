@@ -23170,5 +23170,20 @@
     "downloads": 10,
     "qualityScore": 1270,
     "discoveredAt": "2026-12-04T06:33:12.527Z"
+  },
+  {
+    "name": "rosenpass",
+    "fullName": "rosenpass/rosenpass",
+    "url": "https://github.com/rosenpass/rosenpass",
+    "type": "github",
+    "domain": "cybersecurity-defenses",
+    "description": "Rosenpass is a post-quantum-secure VPN that uses WireGuard to transport the actual data. ",
+    "stars": 1502,
+    "forks": 138,
+    "openIssues": 321,
+    "language": "Rust",
+    "qualityScore": 1242,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-04T18:10:00.832Z"
   }
 ]

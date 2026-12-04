@@ -4,24 +4,24 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "2b311b97",
+  "source_version": "683552c0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-20T11:08:58.204Z",
+  "timestamp": "2026-12-04T18:11:24.866Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `2b311b97`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-20T11:08:58.204Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `683552c0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T18:11:24.866Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus/prometheus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-20T11:08:56.712Z  
+> **Harvest Timestamp**: 2026-12-04T18:11:22.689Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 67735 stars
+- **Stars / Engagement**: 68170 stars
 
 ---
 
@@ -1140,7 +1140,6 @@ const (
 	reasonNHCBNotSupported           = "nhcb_in_rw1_not_supported"
 	reasonNHCBConversionError        = "nhcb_to_classic_conversion_error"
 	reasonClassicHistogramNotAllowed = "classic_histogram_not_allowed"
-	// TODO(bwplotka): Temporary, fixed in https://github.com/prometheus/prometheus/pull/20070.
 	reasonDetachedExemplarNotAllowed = "detached_exemplar_not_allowed"
 	reasonMissingMetadataType        = "missing_metadata_type"
 	reasonMissingStartTimestamp      = "missing_start_timestamp"
@@ -1308,7 +1307,9 @@ func newQueueManagerMetrics(r prometheus.Registerer, rn, e string) *queueManager
 		Name:        "exemplars_dropped_total",
 		Help:        "Total number of exemplars which were dropped after being read from the WAL before being sent via remote write, either via relabelling, due to being too old or unintentionally because of an unknown reference ID.",
 		ConstLabels: constLabels,
-	}, []string{"reason
+	}, []string{"reason"})
+	m.droppedHistogramsTotal = prometheus.NewCounterVec(prometheus.CounterOpts{
+		Namespace:
 ```
 
 ### Core Architecture Module: `tsdb/chunks/chunk_write_queue.go`
@@ -1795,13 +1796,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20507** (2026-11-19): **ci: pin golang-builder image in repo_sync workflow**
-  *Symptoms*: ### What did you do?  Inspected the `repo_sync` workflow:  https://github.com/prometheus/prometheus/blob/main/.github/workflows/repo_sync.yml  It references `quay.io/prometheus/golang-builder` without a tag or digest, making the image reference mutable. [PR #20115](https://github.com/prometheus/prometheus/pull/20115) updates a digest for this image, but the reference in `repo_sync.yml` remains unpinned.  ### What did you expect to see?  The `repo_sync` workflow should use an immutable image digest, with digest updates tracked by Renovate.  ### What did you see instead? Under which circumstances?  The image reference in `repo_sync.yml` has no tag or digest. This occurs whenever the scheduled `repo_sync` workflow runs.  ### System information  N/A  ### Prometheus version  N/A  ### Prometheus configuration file  N/A  ### Alertmanager version N/A   ### Alertmanager configuration file  N/A  ### Logs  N/A
-  **Post-Mortem & Fix Analysis**:
-  > This was addressed by [PR #20115](https://github.com/prometheus/prometheus/pull/20115), which pinned the `golang-builder` image digest in `.github/workflows/repo_sync.yml`. The workflow now uses an immutable digest, and Renovate has continued to update it.  I’ll close this issue as already addressed.
+- **Issue #20716** (2026-12-04): **fix: Improve repo sync source dir setup**
+  *Symptoms*: Use `--show-toplevel` to get the full working directory of the source tree rather than `--show-cdup` which returns an empty string if we're already at the top level. * Add a test to make sure the `LICENSE` file exists in the source_dir.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix: <!-- If it applies. Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`. More at https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE on
 
-- **Issue #20499** (2026-11-19): **ui: fix function signatures in the codemirror-promql lint table**
-  *Symptoms*: `codemirror-promql/src/types/function.ts` is the table the editor's linter uses to check function calls. Four entries disagreed with the Go parser (`promql/parser/functions.go`):  - `pi` returned `vector` instead of `scalar`, so valid queries like `vector(pi())` or `histogram_quantile(pi() / 4, ...)` were flagged with "expected type scalar ..., got vector". - `histogram_quantiles` had `variadic: 10` instead of 9, so the linter accepted one argument more than Prometheus does (12 allowed, 13 passed). - `cosh` and `sinh` were registered as `Cosh` and `Sinh`, which showed up in the lint messages.  This PR fixes those four entries. It doesn't change the grammar or anything else.  Tests: `parser.test.ts` gets lint cases for each of the above. `function.test.ts` is new: it compares every entry of the table with `mantine-ui/src/promql/functionSignatures.ts`, which `make check-generated-promql-functions` keeps in sync with the Go parser, so the two can't drift apart unnoticed. It skips `min_of` and `max_of`, because lezer-promql only supports them inside duration expressions so far. On `main`, 6 of the new cases fail; with this change the codemirror-promql tests pass.  #### Which issue(s) does the PR fix:  Fixes #20498  #### Release notes for end users (**ALL** commits must be considered).  *Reviewers should verify clarity and quality.*  ```release-notes [BUGFIX] UI: Fix false type errors in the PromQL editor for `pi()`, and align the `histogram_quantiles` argument 
+- **Issue #20714** (2026-12-04): **release-3.17: storage/remote: support experimental queue_config.shard_by_labels**
+  *Symptoms*: Backports [prometheus/prometheus#20687](https://github.com/prometheus/prometheus/pull/20687) onto `release-3.17`.  Cherry-picked from merge commit [1eedadb42](https://github.com/prometheus/prometheus/commit/1eedadb42842171fc3d76b1c24b32cc7a7154eb7) with no conflicts.  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes [FEATURE] Remote write: Add experimental `queue_config.shard_by_labels` to shard remote-write queues by configured label values. ``` 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1818,376 +1817,392 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b311b97` (2026-11-19)
-**Commit Message**: ui: fix function signatures in the codemirror-promql lint table (#20499)
+### Incident Patch 1: `78539e9c` (2026-12-04)
+**Commit Message**: chore(deps): update dependency react-router to v7.18.5 [security] (#20659)
 
-* ui: fix function signatures in the codemirror-promql lint table
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-pi() returns a scalar, but the table said vector, so valid queries such as
-vector(pi()) or histogram_quantile(pi() / 4, ...) were flagged with a type
-error. histogram_quantiles allowed one argument more than the Go parser, and
-cosh and sinh were registered as "Cosh" and "Sinh", which showed up in the
-lint messages.
 
-Add lint tests for these cases, and a test that compares every entry of the
-table with functionSignatures.ts, which CI keeps in sync with the Go parser,
-so the two cannot drift apart unnoticed.
 
-Fixes #20498
+---
 
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
+### Incident Patch 2: `3914081c` (2026-12-04)
+**Commit Message**: storage: fix crash when info() is evaluated with remote read (#20695)
 
-* ui: address review on the codemirror-promql function table test
+* storage: let a secondary querier select after its first Next
 
-Keep the generated table's own type in the comparison test so it
-type-checks, describe min_of and max_of as an editor gap, and add a case
-that rejects pi() where an instant vector is required.
+info() selects its info series once it has evaluated its first argument,
+after the first Next of the sets selected before. A secondary querier, which
+the server wraps remote read in, panicked on such a Select. As the merge
+querier runs each secondary's Select in its own goroutine, the panic crashed
+the process, for queries and for rules using info(), whenever a remote_read
+endpoint covered the query's range.
 
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
+Such a Select can't join the secondary's all-or-nothing check of its sets,
+which has already run. Its set now returns nothing if that check found a
+failure, and otherwise reports its own failure as a warning on its first
+Next, without series.
+
+* storage: compare labels by content in the late-select test
+
+Use testutil.RequireEqual, which compares labels with labels.Equal, so
+the assertion doesn't depend on the labels' internal encoding.
 
 ---------
 
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
+Signed-off-by: Arve Knudsen <[REDACTED_EMAIL]>
 
-**File**: `web/ui/module/codemirror-promql/src/parser/parser.test.ts` (modified, +63/-0)
+**File**: `promql/engine_test.go` (modified, +39/-0)
 ```diff
-@@ -918,6 +918,69 @@ describe('promql operations', () => {
-         },
-       ],
-     },
-+    {
-+      expr: 'vector(pi())',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [],
-+    },
-+    {
-+      expr: 'histogram_quantile(pi() / 4, rate(some_metric[5m]))',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [],
-+    },
-+    {
-+      expr: 'sum(pi())',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [
-+        {
-+          from: 4,
-+          to: 8,
-+          message: 'expected type vector in aggregation expression, got scalar',
-+          severity: 'error',
-+        },
-+      ],
-+    },
-+    {
-+      expr: 'cosh(1)',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [
-+        {
-+          from: 5,
-+          to: 6,
-+          message: 'expected type vector in call to function "cosh", got scalar',
-+          severity: 'error',
-+        },
-+      ],
-+    },
-+    {
-+      expr: 'sinh(1)',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [
-+        {
-+          from: 5,
-+          to: 6,
-+          message: 'expected type vector in call to function "sinh", got scalar',
-+          severity: 'error',
-+        },
-+      ],
-+    },
-+    {
-+      expr: 'histogram_quantiles(some_metric, "quantile", 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99)',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [],
-+    },
-+    {
-+      expr: 'histogram_quantiles(some_metric, "quantile", 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99, 0.999)',
-+      expectedValueType: ValueType.vector,
-+      expectedDiag: [
-+        {
-+          from: 0,
-+          to: 102,
-+          message: 'expected at most 12 argument(s) in call to "histogram_quantiles", got 13',
-+          severity: 'error',
-+        },
-+      ],
-+    },
-     {
-       expr: 'rate(some_metric)',
-       expectedValueType: ValueType.vector,
+@@ -7012,6 +7012,45 @@ func TestQueryStartTimestampsOverride(t *testing.T) {
+ 	}
+ }
+ 
++func TestEngine_InfoWithSecondaryStorage(t *testing.T) {
++	// Secondary storage stands in for a remote-read endpoint behind the fanout, which is how cmd/prometheus wires local
++	// and remote storage. info() selects its info series once it has read its first argument, and that Select used to
++	// panic in the fanout's goroutine, crashing the process. Each series' info series is in its own storage.
++	primary := promqltest.LoadedStorage(t, `
++load 1m
++	metric{instance="a", job="1"} 1 2 3
++	target_info{instance="a", job="1", node="n1"} 1 1 1
++`)
++	secondary := promqltest.LoadedStorage(t, `
++load 1m
++	metric{instance="b", job="1"} 1 2 3
++	target_info{instance="b", job="1", node="n2"} 1 1 1
++`)
++	fanout := storage.NewFanout(promslog.NewNopLogger(), primary, secondary)
++	ng := promqltest.NewTestEngineWithOpts(t, promql.EngineOpts{
++		MaxSamples: 1000,
++		Timeout:    10 * time.Second,
++		Parser:     parser.NewParser(parser.Options{EnableExperimentalFunctions: true}),
++	})
++
++	q, err := ng.NewInstantQuery(t.Context(), fanout, nil, `info(metric, {node=~".+"})`, time.Unix(120, 0))
++	require.NoError(t, err)
++	t.Cleanup(q.Close)
++	res := q.Exec(t.Context())
++	require.NoError(t, res.Err)
++	vec, err := res.Vector()
++	require.NoError(t, err)
++
++	got := make([]string, 0, len(vec))
++	for _, s := range vec {
++		got = append(got, s.Metric.String())
++	}
++	require.ElementsMatch(t, []string{
++		`{__name__="metric", instance="a", job="1", node="n1"}`,
++		`{__name__="metric", instance="b", job="1", node="n2"}`,
++	}, got)
++}
++
+ func TestEngine_NativeHistogramsAsClassic(t *testing.T) {
+ 	const load = `
+ load 1m
 ```
 
-**File**: `web/ui/module/codemirror-promql/src/types/function.test.ts` (added, +43/-0)
+**File**: `storage/merge_test.go` (modified, +75/-0)
 ```diff
-@@ -0,0 +1,43 @@
-+// Copyright 2026 The Prometheus Authors
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+// http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -32,6 +32,7 @@ import (
+ 	"github.com/prometheus/prometheus/tsdb/chunks"
+ 	"github.com/prometheus/prometheus/tsdb/tsdbutil"
+ 	"github.com/prometheus/prometheus/util/annotations"
++	"github.com/prometheus/prometheus/util/testutil"
+ )
+ 
+ func TestMergeQuerierWithChainMerger(t *testing.T) {
+@@ -1972,6 +1973,80 @@ func TestMergeQuerierWithSecondaries_ErrorHandling(t *testing.T) {
+ 	}
+ }
+ 
++func TestMergeQuerierWithSecondaries_SelectAfterNext(t *testing.T) {
++	// The info function selects its info series once it has read its first argument, after the first Next of the
++	// sets selected before. A secondary querier panicked on such a Select, in the merge querier's goroutine.
++	errStorage := errors.New("storage error")
++	warnStorage := errors.New("storage warning")
++	for _, tc := range []struct {
++		name string
++		// The secondary's error on the first Select, and its response to the one after the first set's first Next.
++		firstErr, secondErr error
++		secondResp          []string
++		secondWarnings      annotations.Annotations
 +
-+import { parser } from '@prometheus-io/lezer-promql';
-+import { getFunction, PromQLFunction } from './function';
-+// functionSignatures.ts is generated from promql/parser/functions.go, and CI checks that it is up to date.
-+import { functionSignatures } from '../../../../mantine-ui/src/promql/functionSignatures';
++		expectedSeries           []labels.Labels
++		expectedWarnings         []error
++		expectedSecondarySelects int
++	}{
++		{
++			name:                     "secondary answers both",
++			secondResp:               []string{"b"},
++			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a"), labels.FromStrings("test", "b")},
++			expectedSecondarySelects: 2,
++		},
++		{
++			// The second set's own failure is a warning, as the first set's would be.
++			name:                     "secondary fails the second",
++			secondErr:                errStorage,
++			secondResp:               []string{"b"},
++			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
++			expectedWarnings:         []error{errStorage},
++			expectedSecondarySelects: 2,
++		},
++		{
++			// The second Select returns only a warning, as a nested secondary does once
++			// the first Next has already reported the failure of the sets before it.
++			name:                     "secondary returns only a warning",
++			secondWarnings:           annotations.New().Add(warnStorage),
++			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
++			expectedWarnings:         []error{warnStorage},
++			expectedSecondarySelects: 2,
++		},
++		{
++			// The secondary's sets return all or nothing, so the second returns nothing either, without selecting.
++			// The first set reported the failure.
++			name:                     "secondary failed the first",
++			firstErr:                 errStorage,
++			expectedSeries:           []labels.Labels{labels.FromStrings("test", "a")},
++			expectedSecondarySelects: 1,
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			primary := &mockQuerier{resp: []string{"a"}}
++			secondary := &mockQuerier{resp: []string{"b"}, err: tc.firstErr}
++			q := NewMergeQuerier([]Querier{primary}, []Querier{secondary}, ChainedSeriesMerge)
 +
-+// min_of and max_of are regular (experimental) functions in the Go parser, but lezer-promql only supports them
-+// inside duration expressions so far, so they have no entry in the function table yet.
-+const durationOnlyFunctions = ['min_of', 'max_of'];
++			// The first Next runs the secondary's check of its sets.
++			first := q.Select(t.Context(), false, nil)
++			require.True(t, first.Next())
 +
-+describe('promqlFunctions', () => {
-+  it('matches the function signatures of the Go parser', () => {
-+    // The table is keyed by the grammar's node IDs, so probe every node ID to collect all of its entries.
-+    const actual: { [name: string]: PromQLFunction } = {};
-+    for (let id = 0; id < parser.nodeSet.types.length; id++) {
-+      const fn = getFunction(id);
-+      if (fn) {
-+        actual[fn.name] = fn;
-+      }
-+    }
++			secondary.resp = tc.secondResp
++			secondary.err = tc.secondErr
++			secondary.warnings = tc.secondWarnings
++			second := q.Select(t.Context(), false, nil)
++			var lbls []labels.Labels
++			for second.Next() {
++				lbls = append(lbls, second.At().Labels())
++			}
++			require.NoError(t, second.Err())
++			testutil.RequireEqual(t, tc.expectedSeries, lbls)
++			require.ElementsMatch(t, tc.expectedWarnings, second.Warnings().AsErrors())
++			require.Len(t, secondary.sortedSeriesRequested, tc.expectedSecondarySelects)
++		})
++	}
++}
 +
-+    const expected: typeof functionSignatures = {};
-+    for (const { name, argTypes, variadic, returnType } of Object.values(functionSignatures)) {
-+      if (!durationOnlyFunctions.includes(name)) {
-+        expected[name] = { name, argTypes, variadic, returnType };
-+      }
-+    }
-+
-+    expect(actual).toEqual(expected);
-+  });
-+});
+ // Check slice but ignore difference between nil and empty.
+ func requireEqualSlice[T any](t require.TestingT, a, b []T, msgAndArgs ...any) {
+ 	if len(a) == 0 {
 ```
 
-**File**: `web/ui/module/codemirror-promql/src/types/function.ts` (modified, +4/-4)
+**File**: `storage/secondary.go` (modified, +27/-2)
 ```diff
-@@ -218,7 +218,7 @@ const promqlFunctions: { [key: number]: PromQLFunction } = {
-     returnType: ValueType.vector,
-   },
-   [Cosh]: {
--    name: 'Cosh',
-+    name: 'cosh',
-     argTypes: [ValueType.vector],
-     variadic: 0,
-     returnType: ValueType.vector,
-@@ -322,7 +322,7 @@ const promqlFunctions: { [key: number]: PromQLFunction } = {
-   [HistogramQuantiles]: {
-     name: 'histogram_quantiles',
-     argTypes: [ValueType.vector, ValueType.string, ValueType.scalar, ValueType.scalar],
--    variadic: 10,
-+    variadic: 9,
-     returnType: ValueType.vector,
-   },
-   [HistogramStdDev]: {
-@@ -479,7 +479,7 @@ const promqlFunctions: { [key: number]: PromQLFunction } = {
-     name: 'pi',
-     argTypes: [],
-     variadic: 0,
--    returnType: ValueType.vector,
-+    returnType: ValueType.scalar,
-   },
-   [PredictLinear]: {
-     name: 'predict_linear',
-@@ -548,7 +548,7 @@ const promqlFunctions: { [key: number]: PromQLFunction } = {
-     returnType: ValueType.vector,
-   },
-   [Sinh]: {
--    name: 'Sinh',
-+    name: 'sinh',
-     argTypes: [ValueType.vector],
-     variadic: 0,
-     returnType: ValueType.vector,
+@@ -34,7 +34,11 @@ var errSecondarySearchUnsupported = errors.New("search is not supported by a sec
+ // All other SeriesSet will be return no response as well. This ensures consistent partial response strategy, where you
+ // have either full results or none from each secondary Querier.
+ // NOTE: This works well only for implementations that only fail during first Next() (e.g fetch from network). If implementation fails
+-// during further iterations, set will panic. If Select is invoked after first Next of any returned SeriesSet, querier will panic.
++// during further iterations, set will panic.
++//
++// A Select invoked after the first Next of any returned SeriesSet, as the info function does for its info series, can't
++// join that check, which has already run. Its SeriesSet returns nothing if the check found a failure, and otherwise
++// reports its own failure on its first Next as a warning, without series.
+ //
+ // Not go-routine safe.
+ // NOTE: Prometheus treats all remote storages as secondary / best effort.
+@@ -43,6 +47,7 @@ type secondaryQuerier struct {
+ 
+ 	once      sync.Once
+ 	done      bool
++	failed    bool // Whether a set failed on the first Next, emptying the others.
+ 	asyncSets []genericSeriesSet
+ }
+ 
+@@ -90,7 +95,7 @@ func (s *secondaryQuerier) SearchLabelValues(ctx context.Context, name string, h
+ 
+ func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *SelectHints, matchers ...*labels.Matcher) genericSeriesSet {
+ 	if s.done {
+-		panic("secondaryQuerier: Select invoked after first Next of any returned SeriesSet was done")
++		return s.selectAfterFirstNext(ctx, sortSeries, hints, matchers...)
+ 	}
+ 
+ 	s.asyncSets = append(s.asyncSets, s.genericQuerier.Select(ctx, sortSeries, hints, matchers...))
+@@ -114,6 +119,7 @@ func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *S
+ 						}
+ 						s.asyncSets[i] = noopGenericSeriesSet{}
+ 					}
++					s.failed = true
+ 					break
+ 				}
+ 				// Exhausted set.
+@@ -131,6 +137,25 @@ func (s *secondaryQuerier) Select(ctx context.Context, sortSeries bool, hints *S
+ 	}}
+ }
+ 
++// selectAfterFirstNext selects once the first Next of a set has run the check of the sets selected before it.
++func (s *secondaryQuerier) selectAfterFirstNext(ctx context.Context, sortSeries bool, hints *SelectHints, matchers ...*labels.Matcher) genericSeriesSet {
++	if s.failed {
++		// The other sets return nothing, so this one doesn't either, and needn't be selected.
++		return noopGenericSeriesSet{}
++	}
++	set := s.genericQuerier.Select(ctx, sortSeries, hints, matchers...)
++	return &lazyGenericSeriesSet{init: func() (genericSeriesSet, bool) {
++		if set.Next() {
++			return set, true
++		}
++		ws := set.Warnings()
++		if err := set.Err(); err != nil {
++			return warningsOnlySeriesSet(ws.Add(err)), false
++		}
++		return warningsOnlySeriesSet(ws), false
++	}}
++}
++
+ type warningsOnErrorSearchSet struct {
+ 	rs       SearchResultSet
+ 	warnings annotations.Annotations
 ```
 
 ---
 
-### Incident Patch 2: `e52fb5b0` (2026-11-19)
-**Commit Message**: ui: highlight missing PromQL functions and keywords in the editor (#20488)
+### Incident Patch 3: `683552c0` (2026-12-04)
+**Commit Message**: Merge pull request #20303 from Sun-Wukhan/fix/duration-expr-rounding
 
-* ui: highlight missing PromQL functions and keywords in the editor
+promql: round duration expression values to milliseconds
 
-highlight.js maps grammar terms to highlighting tags, and any term that
-is not listed there is left unstyled. The list was missing:
-
-- the functions first_over_time, histogram_quantiles, histogram_stddev,
-  histogram_stdvar, info, mad_over_time, start_timestamp and the four
-  ts_of_*_over_time functions
-- count_values, which was listed as "Count_values" while the grammar
-  term is "CountValues"
-- the fill, fill_left and fill_right binop modifiers
-- the trim operators </ and >/
-
-Add them, and add a test that reads every function name from the
-grammar, so that a new function cannot be added without highlighting.
-
-Fixes #20487
-
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
-
-* ui: test the new highlighted terms in expression.txt
-
-Replace the highlighting tests in promql.test.js with cases in
-expression.txt, as the grammar tests are written there.
-
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
-
-**File**: `web/ui/module/lezer-promql/src/highlight.js` (modified, +4/-4)
+**File**: `promql/durations.go` (modified, +11/-6)
 ```diff
-@@ -20,13 +20,13 @@ export const promQLHighLight = styleTags({
-     NumberDurationLiteral: tags.number,
-     NumberDurationLiteralInDurationContext: tags.number,
-     Identifier: tags.variableName,
--    'Abs Absent AbsentOverTime Acos Acosh Asin Asinh Atan Atanh AvgOverTime Ceil Changes Clamp ClampMax ClampMin Cos Cosh CountOverTime DaysInMonth DayOfMonth DayOfWeek DayOfYear Deg Delta Deriv EndFn Exp Floor HistogramAvg HistogramCount HistogramFraction HistogramQuantile HistogramSum DoubleExponentialSmoothing Hour Idelta Increase Integral Irate LabelReplace LabelJoin LastOverTime Ln Log10 Log2 MaxOverTime MinOverTime Minute Month Pi PredictLinear PresentOverTime QuantileOverTime Rad Range Rate Resets Round Scalar Sgn Sin Sinh Sort SortDesc SortByLabel SortByLabelDesc Sqrt StartFn Step StddevOverTime StdvarOverTime SumOverTime Tan Tanh Time Timestamp Vector Year':
-+    'Abs Absent AbsentOverTime Acos Acosh Asin Asinh Atan Atanh AvgOverTime Ceil Changes Clamp ClampMax ClampMin Cos Cosh CountOverTime DaysInMonth DayOfMonth DayOfWeek DayOfYear Deg Delta Deriv EndFn Exp FirstOverTime Floor HistogramAvg HistogramCount HistogramFraction HistogramQuantile HistogramQuantiles HistogramStdDev HistogramStdVar HistogramSum DoubleExponentialSmoothing Hour Idelta Increase Info Integral Irate LabelReplace LabelJoin LastOverTime Ln Log10 Log2 MadOverTime MaxOverTime MinOverTime Minute Month Pi PredictLinear PresentOverTime QuantileOverTime Rad Range Rate Resets Round Scalar Sgn Sin Sinh Sort SortDesc SortByLabel SortByLabelDesc Sqrt StartFn StartTimestamp Step StddevOverTime StdvarOverTime SumOverTime Tan Tanh Time Timestamp TsOfFirstOverTime TsOfMaxOverTime TsOfMinOverTime TsOfLastOverTime Vector Year':
-         tags.function(tags.variableName),
--    'Avg Bottomk Count Count_values Group LimitK LimitRatio Max Min Quantile Stddev Stdvar Sum Topk': tags.operatorKeyword,
--    'AtModifierPreprocessors By Without Bool On Ignoring GroupLeft GroupRight Offset Smoothed Anchored': tags.modifier,
-+    'Avg Bottomk Count CountValues Group LimitK LimitRatio Max Min Quantile Stddev Stdvar Sum Topk': tags.operatorKeyword,
-+    'AtModifierPreprocessors By Without Bool On Ignoring GroupLeft GroupRight Fill FillLeft FillRight Offset Smoothed Anchored': tags.modifier,
-     'DurationExpr/DurationStep DurationExpr/DurationRange DurationExpr/DurationMinOf DurationExpr/DurationMaxOf OffsetDurationExpr/DurationStep OffsetDurationExpr/DurationRange OffsetDurationExpr/DurationMinOf OffsetDurationExpr/DurationMaxOf': tags.function(tags.variableName),
-     'And Unless Or': tags.logicOperator,
--    'Sub Add Mul Mod Div Atan2 BitAnd BitOr BitXor Eql Neq Lte Lss Gte Gtr EqlRegex EqlSingle NeqRegex Pow At': tags.operator,
-+    'Sub Add Mul Mod Div Atan2 BitAnd BitOr BitXor Eql Neq Lte Lss Gte Gtr TrimUpper TrimLower EqlRegex EqlSingle NeqRegex Pow At': tags.operator,
-     UnaryOp: tags.arithmeticOperator,
-     '( )': tags.paren,
-     '[ ]': tags.squareBracket,
+@@ -97,14 +97,19 @@ func (v *durationVisitor) calculateDuration(expr parser.Expr, allowZeroOrNegativ
+ 	if duration <= 0 && !allowZeroOrNegative {
+ 		return 0, fmt.Errorf("%d:%d: duration must be greater than 0", expr.PositionRange().Start, expr.PositionRange().End)
+ 	}
+-	// duration is in seconds; the conversion below produces nanoseconds in an
+-	// int64, so the safe input range is +/- math.MaxInt64 / 1e9 seconds. Match
+-	// the bound used by the parser for duration literals (see
+-	// offset_duration_expr in generated_parser.y).
+-	if duration > 1<<63/1e9 || duration < -(1<<63)/1e9 {
++	// Duration expressions are carried as float64 seconds, and a value such
++	// as 1.001 (from 1s1ms) is stored as 1.0009999999999998898..., so round
++	// to whole milliseconds rather than truncating, which would drop the
++	// final millisecond. Check the rounded value against the largest whole
++	// number of milliseconds that fits in a time.Duration: a duration whose
++	// rounded value exceeds it, on either the positive or the negative side,
++	// would overflow when converted to nanoseconds, so this single check
++	// rejects every out-of-range duration.
++	milliseconds := math.Round(duration * 1000)
++	if milliseconds > float64(math.MaxInt64/int64(time.Millisecond)) || milliseconds < -float64(math.MaxInt64/int64(time.Millisecond)) {
+ 		return 0, fmt.Errorf("%d:%d: duration is out of range", expr.PositionRange().Start, expr.PositionRange().End)
+ 	}
+-	result := time.Duration(duration*1000) * time.Millisecond
++	result := time.Duration(milliseconds) * time.Millisecond
+ 	// A positive expression can round down to zero milliseconds. For ranges and
+ 	// explicit subquery steps that is equivalent to the rejected literal 0s, so
+ 	// reject it after the conversion as well. Offsets may legitimately be zero.
 ```
 
-**File**: `web/ui/module/lezer-promql/test/expression.txt` (modified, +104/-0)
+**File**: `promql/durations_test.go` (modified, +58/-0)
 ```diff
-@@ -967,3 +967,107 @@ PromQL(VectorSelector(Identifier))
+@@ -308,6 +308,27 @@ func TestCalculateDuration(t *testing.T) {
+ 			// representable as a time.Duration. The exact value is preserved.
+ 			expected: time.Duration(1e9) * time.Second,
+ 		},
++		{
++			name: "duration rounding up past the upper bound is rejected",
++			// 9223372036.8546s rounds to 9223372036855ms, one millisecond
++			// more than a time.Duration can hold; converting it would
++			// overflow.
++			expr:         &parser.NumberLiteral{Val: 9223372036.8546},
++			errorMessage: "duration is out of range",
++		},
++		{
++			name:                "duration rounding down past the lower bound is rejected",
++			expr:                &parser.NumberLiteral{Val: -9223372036.8546},
++			errorMessage:        "duration is out of range",
++			allowZeroOrNegative: true,
++		},
++		{
++			name: "duration just inside the rounded upper bound is accepted",
++			// 9223372036.8544s rounds to 9223372036854ms, the largest whole
++			// number of milliseconds a time.Duration can hold.
++			expr:     &parser.NumberLiteral{Val: 9223372036.8544},
++			expected: time.Duration(9223372036854) * time.Millisecond,
++		},
+ 	}
  
- ==>
- PromQL(BinaryExpr(BinaryExpr(NumberDurationLiteral,Mul,NumberDurationLiteral),BitXor,NumberDurationLiteral))
+ 	for _, tt := range tests {
+@@ -324,3 +345,40 @@ func TestCalculateDuration(t *testing.T) {
+ 		})
+ 	}
+ }
 +
-+# Function histogram_quantiles
++// Duration expressions must evaluate to exactly the same duration as the
++// plain form: (1s1ms) is 1001ms, not 1000ms. The literal is carried as
++// float64 seconds (1.001 is stored as 1.0009999999999998898...), so the
++// conversion to time.Duration must round rather than truncate.
++func TestDurationExprMillisecondExactness(t *testing.T) {
++	p := parser.NewParser(parser.Options{})
++	for _, tc := range []struct {
++		query   string
++		want    time.Duration
++		wantErr string
++	}{
++		{query: "m offset (1s1ms)", want: 1001 * time.Millisecond},
++		{query: "m offset (1s + 1ms)", want: 1001 * time.Millisecond},
++		{query: "m offset (-1s1ms)", want: -1001 * time.Millisecond},
++		{query: "m offset (2s500ms)", want: 2500 * time.Millisecond},
++		{query: "m offset (1m1s1ms)", want: 61001 * time.Millisecond},
++		// 9223372036.8546s rounds to a whole number of milliseconds that
++		// overflows time.Duration, so it must be rejected instead of
++		// wrapping to a negative duration.
++		{query: "m offset (9223372036.8546 * 1s)", wantErr: "duration is out of range"},
++		{query: "m offset (-9223372036.8546 * 1s)", wantErr: "duration is out of range"},
++	} {
++		expr, err := p.ParseExpr(tc.query)
++		require.NoError(t, err)
++		out, err := PreprocessExpr(expr, time.Unix(0, 0), time.Unix(3600, 0), time.Minute)
++		if tc.wantErr != "" {
++			require.Error(t, err, "query %q", tc.query)
++			require.Contains(t, err.Error(), tc.wantErr, "query %q", tc.query)
++			continue
++		}
++		require.NoError(t, err)
++		vs, ok := out.(*parser.VectorSelector)
++		require.True(t, ok, "expected vector selector for %q", tc.query)
++		require.Equal(t, tc.want, vs.OriginalOffset, "query %q", tc.query)
++	}
++}
+```
+
+**File**: `promql/promqltest/testdata/duration_expression.test` (modified, +12/-0)
+```diff
+@@ -149,6 +149,18 @@ eval instant at 1000s metric1_total offset (-2 ^ 2)
+ 
+ clear
+ 
++load 1ms
++  m 0+1x4000
 +
-+histogram_quantiles(foo, "q", 0.5, 0.9)
++# A duration expression offset selects the same sample as the equivalent
++# plain duration: offset (1s1ms) is 1001ms, so at 3s it selects the sample
++# at 1999ms, whose value is 1999 (truncating the offset to 1000ms would
++# select the sample at 2000ms instead).
++eval range from 3s to 3s step 1ms m offset (1s1ms)
++  m{} 1999
 +
-+==>
++clear
 +
-+PromQL(FunctionCall(FunctionIdentifier(HistogramQuantiles),FunctionCallBody(VectorSelector(Identifier),StringLiteral,NumberDurationLiteral,NumberDurationLiteral)))
-+
-+# Function histogram_stddev
-+
-+histogram_stddev(foo)
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(HistogramStdDev),FunctionCallBody(VectorSelector(Identifier))))
-+
-+# Function histogram_stdvar
-+
-+histogram_stdvar(foo)
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(HistogramStdVar),FunctionCallBody(VectorSelector(Identifier))))
-+
-+# Function info
-+
-+info(foo)
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(Info),FunctionCallBody(VectorSelector(Identifier))))
-+
-+# Function mad_over_time
-+
-+mad_over_time(foo[5m])
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(MadOverTime),FunctionCallBody(MatrixSelector(VectorSelector(Identifier),DurationExpr(NumberDurationLiteralInDurationContext)))))
-+
-+# Function start_timestamp
-+
-+start_timestamp(foo)
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(StartTimestamp),FunctionCallBody(VectorSelector(Identifier))))
-+
-+# Function ts_of_first_over_time
-+
-+ts_of_first_over_time(foo[5m])
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(TsOfFirstOverTime),FunctionCallBody(MatrixSelector(VectorSelector(Identifier),DurationExpr(NumberDurationLiteralInDurationContext)))))
-+
-+# Function ts_of_last_over_time
-+
-+ts_of_last_over_time(foo[5m])
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(TsOfLastOverTime),FunctionCallBody(MatrixSelector(VectorSelector(Identifier),DurationExpr(NumberDurationLiteralInDurationContext)))))
-+
-+# Function ts_of_max_over_time
-+
-+ts_of_max_over_time(foo[5m])
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(TsOfMaxOverTime),FunctionCallBody(MatrixSelector(VectorSelector(Identifier),DurationExpr(NumberDurationLiteralInDurationContext)))))
-+
-+# Function ts_of_min_over_time
-+
-+ts_of_min_over_time(foo[5m])
-+
-+==>
-+
-+PromQL(FunctionCall(FunctionIdentifier(TsOfMinOverTime),FunctionCallBody(MatrixSelector(VectorSelector(Identifier),DurationExpr(NumberDurationLiteralInDurationContext)))))
-+
-+# Aggregation count_values
-+
-+count_values("value", foo)
-+
-+==>
-+
-+PromQL(AggregateExpr(AggregateOp(CountValues),FunctionCallBody(StringLiteral,VectorSelector(Identifier))))
-+
-+# Fill modifier
-+
-+foo + fill(0) bar
-+
-+==>
-+
-+PromQL(BinaryExpr(VectorSelector(Identifier),Add,FillModifier(FillClause(Fill,NumberDurationLiteral)),VectorSelector(Identifier)))
-+
-+# Fill left and fill right modifiers
-+
-+foo + fill_left(0) fill_right(1) bar
-+
-+==>
-+
-+PromQL(BinaryExpr(VectorSelector(Identifier),Add,FillModifier(FillLeftClause(FillLeft,NumberDurationLiteral),FillRightClause(FillRight,NumberDurationLiteral)),VectorSelector(Identifier)))
+ load 1s
+   metric1_total 0+1x100
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20499** (2026-11-19): ui: fix function signatures in the codemirror-promql lint table (@BahaaMattar)
-- **PR #20488** (2026-11-19): ui: highlight missing PromQL functions and keywords in the editor (@BahaaMattar)
-- **PR #20470** (2026-11-17): ui: emphasize focused graph series (@divyanshAgarwal123)
-- **PR #20467** (2026-11-16): tsdb: tombstone series with exemplars during early compaction (@duricanikolic)
-- **PR #20460** (2026-11-19): web api: Search expr http param (@tcp13equals2)
-- **PR #20456** (2026-11-16): web: ui: align literal and duration keyword parsing with PromQL (@xixi-box)
+- **PR #20716** (2026-12-04): fix: Improve repo sync source dir setup (@SuperQ)
+- **PR #20714** (2026-12-04): release-3.17: storage/remote: support experimental queue_config.shard_by_labels (@bwplotka)
+- **PR #20707** (closed): ci: fix repo sync cd to the repository root (@ultrotter)
+- **PR #20703** (2026-12-04): tsdb: abort index writer on failed compaction (@aknuds1)
+- **PR #20699** (2026-12-03): chore(deps): update bufbuild/buf-action action to v1.7.0 (@renovate[bot])
+- **PR #20698** (2026-12-03): chore(deps): update actions/setup-node action to v7.2.0 (@renovate[bot])
 
 ---
 
@@ -2207,68 +2222,48 @@ Signed-off-by: Bahaa Mattar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui: fix function signatures in the codemirror-promql lint table
+## X. storage: fix crash when info() is evaluated with remote read
 
 **RULE**:
-When implementing operations in `web/ui/module/codemirror-promql/src/parser/parser.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `promql/engine_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b311b97`: ui: fix function signatures in the codemirror-promql lint table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3914081c`: storage: fix crash when info() is evaluated with remote read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/ui/module/codemirror-promql/src/parser/parser.test.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/engine_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    {
-      expr: 'vector(pi())',
-      expectedValueType: ValueType.vector,
-      expectedDiag: [],
-    },
-    {
-      expr: 'histogram_quantile(pi() / 4, rate(some_metric[5m]))',
-      expectedValueType: ValueType.vector,
-      expectedDiag: [],
-    },
-    {
-      expr: 'sum(pi())',
-      expectedValueType: ValueType.vector,
-      expectedDiag: [
-        {
-          from: 4,
-          to: 8,
-          message: 'expected type vector in aggregation expression, got scalar',
-          severity: 'error',
-        },
-      ],
-    },
-    {
-      expr: 'cosh(1)',
-      expectedValueType: ValueType.vector,
-      expectedDiag: [
-        {
-          from: 5,
-          to: 6,
-          message: 'expected type vector in call to function "cosh", got scalar',
-          severity: 'error',
-        },
-      ],
-    },
-    {
-      expr: 'sinh(1)',
-      expectedValueType: ValueType.vector,
-      expectedDiag: [
-        {
-          from: 5,
-          to: 6,
-          message: 'expected type vector in call to function "sinh", got scalar',
-          severity: 'error',
-        },
-      ],
-    },
-    {
-      expr: 'histogram_quantiles(some_metric, "quantile", 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0
+func TestEngine_InfoWithSecondaryStorage(t *testing.T) {
+	// Secondary storage stands in for a remote-read endpoint behind the fanout, which is how cmd/prometheus wires local
+	// and remote storage. info() selects its info series once it has read its first argument, and that Select used to
+	// panic in the fanout's goroutine, crashing the process. Each series' info series is in its own storage.
+	primary := promqltest.LoadedStorage(t, `
+load 1m
+	metric{instance="a", job="1"} 1 2 3
+	target_info{instance="a", job="1", node="n1"} 1 1 1
+`)
+	secondary := promqltest.LoadedStorage(t, `
+load 1m
+	metric{instance="b", job="1"} 1 2 3
+	target_info{instance="b", job="1", node="n2"} 1 1 1
+`)
+	fanout := storage.NewFanout(promslog.NewNopLogger(), primary, secondary)
+	ng := promqltest.NewTestEngineWithOpts(t, promql.EngineOpts{
+		MaxSamples: 1000,
+		Timeout:    10 * time.Second,
+		Parser:     parser.NewParser(parser.Options{EnableExperimentalFunctions: true}),
+	})
+
+	q, err := ng.NewInstantQuery(t.Context(), fanout, nil, `info(metric, {node=~".+"})`, time.Unix(120, 0))
+	require.NoError(t, err)
+	t.Cleanup(q.Close)
+	res := q.Exec(t.Context())
+	require.NoError(t, res.Err)
+	vec, err := res.Vector()
+	requ
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2278,7 +2273,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b311b97` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3914081c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

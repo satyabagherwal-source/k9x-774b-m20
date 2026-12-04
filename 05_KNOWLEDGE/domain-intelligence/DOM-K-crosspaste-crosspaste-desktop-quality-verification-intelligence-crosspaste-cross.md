@@ -4,24 +4,24 @@
 {
   "source_repository": "CrossPaste/crosspaste-desktop",
   "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-  "source_version": "9498f76d",
+  "source_version": "75656821",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-25T02:02:04.235Z",
+  "timestamp": "2026-12-04T18:11:21.640Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crosspaste-crosspaste-desktop",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `9498f76d`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-25T02:02:04.235Z`  
+> **Provenance**: Harvested from [CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop) (Revision: `75656821`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-04T18:11:21.640Z`  
 > **Learning ID**: `learn-github-crosspaste-crosspaste-desktop`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from CrossPaste/crosspaste-desktop:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CrossPaste/crosspaste-desktop](https://github.com/CrossPaste/crosspaste-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T02:02:02.355Z  
+> **Harvest Timestamp**: 2026-12-04T18:11:19.483Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cross-device clipboard sync for macOS, Windows & Linux — end-to-end encrypted, LAN-only, no cloud. OCR, CLI and MCP server built in.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2733 stars
+- **Stars / Engagement**: 2760 stars
 
 ---
 
@@ -782,1248 +782,1530 @@ private val MIN_CONNECTING_VISIBLE = 1.seconds
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9498f76d` (2026-11-23)
-**Commit Message**: :bug: Add WS pause gating, inbound business queue budget, and extension heartbeat_ack support (#5346)
+### Incident Patch 1: `fe20bcad` (2026-12-04)
+**Commit Message**: :bug: preserve earlier poll deadline and retry promptly on fastReconnect failure (#5369)
 
-Follow-up to #5345 improving WebSocket lifecycle and backpressure stability:
+Preserve any already-scheduled earlier (or already-due) polling deadline during `GeneralSyncHandler.fastReconnect()` and fall back to the first short retry step when the immediate `ForceResolve` still lands in `DISCONNECTED`.
 
-- Add pause/resume gating to WsSessionManager, WsClientConnector, and WsRouting so pausing atomically rejects new sessions/handshakes, cancels in-flight dials, and closes active sessions.
-- Enforce per-session inbound business queue limits (128 MiB payload bytes / 256 messages) in dispatchWsSessionMessages, closing overflowing sessions with TRY_AGAIN_LATER (1013) so peers fall back to retry/HTTP without unbounded memory growth.
-- Advertise heartbeat_ack capability in the browser extension and echo requestId in HEARTBEAT_ACK responses while remaining backwards-compatible with legacy heartbeats.
+- Add `resetBackoffPreservingEarlierDeadline()` and `failPreservingEarlierDeadline()` to `SyncPollingManager`, preserving any scheduled deadline (`existing > 0L`) that is earlier than the new deadline while leaving `reset()` / `fail()` unchanged.
+- Add trailing defaulted `onReconnectFailure` to `ResolveCallback`, invoked by `SyncResolver` when `SyncEvent.ForceResolve` ends in `DISCONNECTED`, without changing `markPollFailure` behavior for manual `forceResolve()` refreshes.
+- Wire `GeneralSyncHandler.fastReconnect()` to use `resetBackoffPreservingEarlierDeadline()` and `failPreservingEarlierDeadline()`.
+- Add virtual-clock and callback regression tests in `SyncPollingManagerTest`, `GeneralSyncHandlerTest`, and `SyncResolverTest`.
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/WsRouting.kt` (modified, +9/-1)
+**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/GeneralSyncHandler.kt` (modified, +20/-7)
 ```diff
-@@ -56,6 +56,12 @@ fun Routing.wsRouting(
-             return@webSocket
-         }
- 
-+        if (!wsSessionManager.isAcceptingSessions()) {
-+            logger.info { "WS connection rejected: $appInstanceId while session manager paused" }
-+            close(CloseReason(CloseReason.Codes.GOING_AWAY, "Session manager paused"))
-+            return@webSocket
-+        }
-+
-         val authenticationRequested =
-             call.request.queryParameters["authVersion"] == WsAuthenticationCodec.VERSION.toString()
-         val serverAuthentication =
-@@ -90,7 +96,9 @@ fun Routing.wsRouting(
-                     SyncApi.supportsPairingV3(serverAuthentication?.remotePairingVersion),
-                 peerCapabilities = serverAuthentication?.remoteCapabilities.orEmpty(),
-             )
--        wsSessionManager.registerSession(appInstanceId, wsSession)
-+        if (!wsSessionManager.registerSession(appInstanceId, wsSession)) {
-+            return@webSocket
-+        }
- 
-         dispatchWsSessionMessages(
-             appInstanceId = appInstanceId,
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsClientConnector.kt` (modified, +40/-7)
-```diff
-@@ -36,6 +36,26 @@ class WsClientConnector(
-     private val inFlightLock = SynchronizedObject()
-     private val inFlightHandshakes = HashMap<String, InFlightHandshake>()
- 
-+    init {
-+        wsSessionManager.addOnPausedListener {
-+            cancelInFlightHandshakes()
-+        }
-+    }
-+
-+    fun cancelInFlightHandshakes() {
-+        val jobsToCancel =
-+            synchronized(inFlightLock) {
-+                if (inFlightHandshakes.isEmpty()) {
-+                    emptyList()
-+                } else {
-+                    val jobs = inFlightHandshakes.values.map { it.job }
-+                    inFlightHandshakes.clear()
-+                    jobs
-+                }
-+            }
-+        jobsToCancel.forEach { it.cancel() }
-+    }
-+
-     /**
-      * Attempt to open a WebSocket connection to a remote peer.
-      * This is called opportunistically after HTTP CONNECTED state is reached.
-@@ -54,11 +74,16 @@ class WsClientConnector(
-         onHandshakeFinished: () -> Unit = {},
-     ): Boolean =
-         runCatching {
-+            if (!wsSessionManager.isAcceptingSessions()) {
-+                logger.debug { "WebSocket connect skipped for $targetAppInstanceId at $host:$port (paused)" }
-+                return false
-+            }
-             val path =
-                 "/ws/sync?appInstanceId=${appInfo.appInstanceId}" +
-                     "&targetAppInstanceId=$targetAppInstanceId" +
-                     "&authVersion=${WsAuthenticationCodec.VERSION}"
- 
-+            var sessionRegistered = false
-             client.webSocket(host = host, port = port, path = path) {
-                 val rawSession = WsSession(this, targetAppInstanceId)
-                 val receivedChallenge =
-@@ -124,8 +149,12 @@ class WsClientConnector(
-                         peerSupportsChunkedPayload = SyncApi.supportsPairingV3(challenge.pairingVersion),
-                         peerCapabilities = challenge.capabilities,
-                     )
--                wsSessionManager.registerSession(targetAppInstanceId, wsSession)
-+                val registered = wsSessionManager.registerSession(targetAppInstanceId, wsSession)
-                 onHandshakeFinished()
-+                if (!registered) {
-+                    return@webSocket
-+                }
-+                sessionRegistered = true
- 
-                 dispatchWsSessionMessages(
-                     appInstanceId = targetAppInstanceId,
-@@ -149,7 +178,7 @@ class WsClientConnector(
-                     }
-                 }
+@@ -60,11 +60,15 @@ class GeneralSyncHandler(
              }
--            true
-+            sessionRegistered
-         }.onFailure { e ->
-             logger.debug(e) { "WebSocket connection to $targetAppInstanceId at $host:$port failed (fallback to HTTP)" }
-         }.getOrDefault(false)
-@@ -188,13 +217,17 @@ class WsClientConnector(
-         var previousJobToCancel: Job? = null
-         val shouldStart =
-             synchronized(inFlightLock) {
--                val existing = inFlightHandshakes[targetAppInstanceId]
--                if (existing != null && existing.host == host && existing.port == port) {
-+                if (!wsSessionManager.isAcceptingSessions()) {
-                     false
-                 } else {
--                    previousJobToCancel = existing?.job
--                    inFlightHandshakes[targetAppInstanceId] = candidate
--                    true
-+                    val existing = inFlightHandshakes[targetAppInstanceId]
-+                    if (existing != null && existing.host == host && existing.port == port) {
-+                        false
-+                    } else {
-+                        previousJobToCancel = existing?.job
-+                        inFlightHandshakes[targetAppInstanceId] = candidate
-+                        true
-+                    }
-                 }
-             }
- 
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsMessage.kt` (modified, +11/-0)
-```diff
-@@ -38,6 +38,17 @@ const val WS_MAX_PAYLOAD_SIZE: Long = 128L * 1024 * 1024
- /** Maximum accepted [WsEnvelopeHeader.payloadChunkCount], derived from the two limits above. */
- const val WS_MAX_PAYLOAD_CHUNK_COUNT: Int = (WS_MAX_PAYLOAD_SIZE / WS_PAYLOAD_CHUNK_SIZE).toInt()
- 
-+/**
-+ * Per-session memory budget for queued (not yet processed) inbound business payloads.
-+ * Sized to [WS_MAX_PAYLOAD_SIZE] so a single max-size paste is always accepted when
-+ * the queue is empty, while preventing unbounded memory growth if a peer pushes large
-+ * messages faster than decryption and DB ingestion can drain them.
-+ */
-+const val WS_MAX_PENDING_PAYLOAD_BYTES: Long = WS_MAX_PAYLOAD_SIZE
-+
-+/** Per-session upper bound on queued inbound business messages (guards against zero-byte floods). */
-+const val WS_MAX_PENDING_MESSAGES: Int = 256
-+
- /**
-  * Wire header sent as a Text frame (JSON).
-  * When [hasPayload] is true, the next [payloadChunkCount] frames MUST be Binary
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsMessageHandler.kt` (modified, +74/-1)
-```diff
-@@ -15,9 +15,15 @@ import com.crosspaste.secure.SecureStore
- import com.crosspaste.utils.getFileUtils
- import com.crosspaste.utils.getJsonUtils
- import io.github.oshai.kotlinlogging.KotlinLogging
-+import io.ktor.websocket.CloseReason
-+import kotlinx.atomicfu.locks.SynchronizedObject
-+import kotlinx.atomicfu.locks.synchronized
- import kotlinx.coroutines.channels.Channel
- import kotlinx.coroutines.coroutineScope
-+import kotlinx.coroutines.currentCoroutineContext
-+import kotlinx.coroutines.ensureActive
- import kotlinx.coroutines.launch
-+import kotlinx.coroutines.withTimeoutOrNull
- import kotlin.coroutines.cancellation.CancellationException
- 
- class WsMessageHandler(
-@@ -384,29 +390,68 @@ class WsMessageHandler(
      }
- }
  
-+private class WsInboundQueueOverflowException : Exception()
-+
-+private const val OVERFLOW_CLOSE_TIMEOUT_MS = 1_000L
-+
- /**
-  * Runs a WebSocket session's receive loop while decoupling lightweight control/response
-  * frames from slower business messages. Control and response frames run inline on the
-  * receive loop; business messages run serially in FIFO order on a per-session worker so
-  * paste ordering is preserved without blocking heartbeats or ACKs.
-+ *
-+ * Enforces a per-session byte budget ([maxPendingPayloadBytes]) and message count cap
-+ * ([maxPendingMessages]) on queued business messages. If a peer pushes faster than the
-+ * worker drains and exceeds the budget, the session is closed with
-+ * [CloseReason.Codes.TRY_AGAIN_LATER] so the sender falls back to its existing retry/HTTP
-+ * path instead of accumulating unbounded payload buffers in memory.
-  */
- internal suspend fun dispatchWsSessionMessages(
-     appInstanceId: String,
-     wsSession: WsSession,
-     wsMessageHandler: WsMessageHandler,
-     onReadLoopFinished: () -> Unit,
-+    maxPendingPayloadBytes: Long = WS_MAX_PENDING_PAYLOAD_BYTES,
-+    maxPendingMessages: Int = WS_MAX_PENDING_MESSAGES,
-     readLoop: suspend (dispatch: suspend (WsEnvelope) -> Unit) -> Unit,
- ) = coroutineScope {
-     val logger = KotlinLogging.logger("WsSessionDispatcher")
-     val workChannel = Channel<WsEnvelope>(Channel.UNLIMITED)
-+    val budgetLock = SynchronizedObject()
-+    var pendingBytes = 0L
-+    var pendingMessages = 0
-+
-+    fun tryReserve(payloadBytes: Long): Boolean =
-+        synchronized(budgetLock) {
-+            if (pendingMessages >= maxPendingMessages ||
-+                pendingBytes + payloadBytes > maxPendingPayloadBytes
-+            ) {
-+                false
-+            } else {
-+                pendingBytes += payloadBytes
-+                pendingMessages += 1
-+                true
-+            }
-+        }
-+
-+    fun release(payloadBytes: Long) {
-+        synchronized(budgetLock) {
-+            pendingBytes = (pendingBytes - payloadBytes).coerceAtLeast(0L)
-+            pendingMessages = (pendingMessages - 1).coerceAtLeast(0)
-+        }
-+    }
-+
-     launch {
-         for (envelope in workChannel) {
-+            val payloadBytes = envelope.payload.size.toLong()
-             try {
-                 wsMessageHandler.handleMessage(appInstanceId, envelope)
-             } catch (e: CancellationException) {
-                 throw e
-             } catch (e: Exception) {
-                 logger.error(e) { "Unhandled error processing WS ${envelope.type} from $appInstanceId" }
-+            } finally {
-+                release(payloadBytes)
-             }
+-    private fun createCallback(onComplete: () -> Unit = {}): ResolveCallback =
++    private fun createCallback(
++        onComplete: () -> Unit = {},
++        onReconnectFailure: suspend () -> Unit = {},
++    ): ResolveCallback =
+         ResolveCallback(
+             updateVersionRelation = ::updateVersionRelation,
+             markPollFailure = {},
+             onComplete = onComplete,
++            onReconnectFailure = onReconnectFailure,
+         )
+ 
+     // @VisibleForTesting
+@@ -183,12 +187,21 @@ class GeneralSyncHandler(
+     }
+ 
+     override suspend fun fastReconnect() {
+-        // A paired-but-DISCONNECTED peer just proved reachable via mDNS serviceResolved.
+-        // Treat that reachability edge as a fresh start: clear the connection-failure
+-        // backoff so the polling fallback retries promptly if this immediate attempt
+-        // races the peer's server coming up, then drive an immediate reconnect.
+-        syncPollingManager.reset()
+-        forceResolve()
++        // A paired-but-DISCONNECTED peer just proved reachable via mDNS serviceResolved
++        // or a user-initiated reconnect (QR scan / manual IP entry). Clear the failure
++        // backoff without pushing any already-scheduled earlier poll further out, and
++        // if this immediate attempt still lands in DISCONNECTED (e.g. racing the peer's
++        // server coming up), fall back to the first short retry step while preserving
++        // any earlier scheduled deadline.
++        syncPollingManager.resetBackoffPreservingEarlierDeadline()
++        emitEvent(
++            SyncEvent.ForceResolve(
++                currentSyncRuntimeInfo,
++                createCallback(
++                    onReconnectFailure = { syncPollingManager.failPreservingEarlierDeadline() },
++                ),
++            ),
++        )
+     }
+ 
+     override suspend fun updateAllowSend(allowSend: Boolean) {
+```
+
+**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/ResolveCallback.kt` (modified, +1/-0)
+```diff
+@@ -6,4 +6,5 @@ data class ResolveCallback(
+     val updateVersionRelation: (VersionRelation) -> Unit,
+     val markPollFailure: suspend () -> Unit = {},
+     val onComplete: () -> Unit = {},
++    val onReconnectFailure: suspend () -> Unit = {},
+ )
+```
+
+**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/SyncPollingManager.kt` (modified, +36/-3)
+```diff
+@@ -50,6 +50,18 @@ class SyncPollingManager(
          }
      }
-@@ -416,9 +461,37 @@ internal suspend fun dispatchWsSessionMessages(
-             if (WsMessageHandler.isControlOrResponse(envelope.type)) {
-                 wsMessageHandler.handleMessage(appInstanceId, envelope)
-             } else {
--                workChannel.send(envelope)
-+                val payloadBytes = envelope.payload.size.toLong()
-+                if (!tryReserve(payloadBytes)) {
-+                    logger.warn {
-+                        "WS inbound business queue budget exceeded for $appInstanceId " +
-+                            "(incomingBytes=$payloadBytes, maxBytes=$maxPendingPayloadBytes, " +
-+                            "maxMessages=$maxPendingMessages); closing session"
-+                    }
-+                    try {
-+                        withTimeoutOrNull(OVERFLOW_CLOSE_TIMEOUT_MS) {
-+                            wsSession.close(
-+                                reason = "Inbound business queue budget exceeded",
-+                                code = CloseReason.Codes.TRY_AGAIN_LATER,
-+                            )
-+                        }
-+                    } catch (e: CancellationException) {
-+                        currentCoroutineContext().ensureActive()
-+                    } catch (e: Exception) {
-+                        logger.debug(e) { "Error closing overflowed WS session for $appInstanceId" }
-+                    }
-+                    throw WsInboundQueueOverflowException()
-+                }
-+                try {
-+                    workChannel.send(envelope)
-+                } catch (e: Throwable) {
-+              
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsSession.kt` (modified, +5/-2)
-```diff
-@@ -124,8 +124,11 @@ class WsSession(
-             }
-         } ?: false
  
--    suspend fun close(reason: String = "Normal closure") {
--        session.close(CloseReason(CloseReason.Codes.NORMAL, reason))
-+    suspend fun close(
-+        reason: String = "Normal closure",
-+        code: CloseReason.Codes = CloseReason.Codes.NORMAL,
-+    ) {
-+        session.close(CloseReason(code, reason))
-     }
- 
-     companion object {
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsSessionManager.kt` (modified, +58/-2)
-```diff
-@@ -2,6 +2,8 @@ package com.crosspaste.net.ws
- 
- import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.util.collections.*
-+import kotlinx.atomicfu.locks.SynchronizedObject
-+import kotlinx.atomicfu.locks.synchronized
- import kotlinx.coroutines.TimeoutCancellationException
- import kotlinx.coroutines.currentCoroutineContext
- import kotlinx.coroutines.ensureActive
-@@ -14,6 +16,9 @@ class WsSessionManager {
-     private val pendingRequests = WsPendingRequests()
- 
-     private val sessions: ConcurrentMap<String, WsSession> = ConcurrentMap()
-+    private val lifecycleLock = SynchronizedObject()
-+    private var acceptingSessions = true
-+    private val onPausedListeners = mutableListOf<() -> Unit>()
- 
-     private var onSessionClosed: ((String) -> Unit)? = null
- 
-@@ -27,11 +32,61 @@ class WsSessionManager {
-         onSessionOpened = callback
-     }
- 
-+    fun addOnPausedListener(listener: () -> Unit) {
-+        synchronized(lifecycleLock) {
-+            onPausedListeners.add(listener)
-+        }
-+    }
-+
-+    fun isAcceptingSessions(): Boolean = synchronized(lifecycleLock) { acceptingSessions }
-+
 +    /**
-+     * Stops accepting new sessions or handshakes, cancels any in-flight handshakes
-+     * registered via [addOnPausedListener], and closes all active sessions.
-+     * Call [resume] when background pause ends.
++     * Clears the failure count for a fast-reconnect attempt without pushing an
++     * already-scheduled earlier poll further into the future.
 +     */
-+    suspend fun pause() {
-+        val listeners =
-+            synchronized(lifecycleLock) {
-+                acceptingSessions = false
-+                onPausedListeners.toList()
-+            }
-+        listeners.forEach { listener ->
-+            try {
-+                listener()
-+            } catch (e: Exception) {
-+                logger.warn(e) { "Error in WsSessionManager onPaused listener" }
-+            }
-+        }
-+        closeAll()
-+    }
-+
-+    /** Re-enables accepting WebSocket handshakes and session registrations after [pause]. */
-+    fun resume() {
-+        synchronized(lifecycleLock) {
-+            acceptingSessions = true
++    suspend fun resetBackoffPreservingEarlierDeadline() {
++        stateMutex.withLock {
++            failTimeRef.value = 0
++            stateVersionRef.update { it + 1 }
++            updateNextExecutionTimeInternal(preserveEarlierDeadline = true)
 +        }
 +    }
 +
-     suspend fun registerSession(
-         appInstanceId: String,
-         session: WsSession,
--    ) {
--        val existing = sessions.put(appInstanceId, session)
-+    ): Boolean {
-+        var rejected = false
-+        val existing =
-+            synchronized(lifecycleLock) {
-+                if (!acceptingSessions) {
-+                    rejected = true
-+                    null
-+                } else {
-+                    sessions.put(appInstanceId, session)
-+                }
-+            }
-+        if (rejected) {
-+            logger.info { "Rejected WebSocket session registration for $appInstanceId while paused" }
-+            closeSessionSafely(appInstanceId, session, "Session manager paused")
-+            return false
-+        }
-         if (existing != null) {
-             logger.info { "Replaced existing WebSocket session for $appInstanceId" }
-             pendingRequests.failForSession(existing, "WebSocket session replaced for $appInstanceId")
-@@ -40,6 +95,7 @@ class WsSessionManager {
-             logger.info { "Registered WebSocket session for $appInstanceId" }
+     suspend fun fail() {
+         stateMutex.withLock {
+             failTimeRef.update { it + 1 }
+@@ -59,7 +71,20 @@ class SyncPollingManager(
          }
-         onSessionOpened?.invoke(appInstanceId)
-+        return true
      }
  
-     fun unregisterSession(appInstanceId: String) {
+-    private fun updateNextExecutionTimeInternal() {
++    /**
++     * Advances to the next backoff step after a failed fast-reconnect attempt,
++     * keeping whichever is earlier between the newly computed backoff deadline
++     * and any already-scheduled future poll.
++     */
++    suspend fun failPreservingEarlierDeadline() {
++        stateMutex.withLock {
++            failTimeRef.update { it + 1 }
++            stateVersionRef.update { it + 1 }
++            updateNextExecutionTimeInternal(preserveEarlierDeadline = true)
++        }
++    }
++
++    private fun updateNextExecutionTimeInternal(preserveEarlierDeadline: Boolean = false) {
+         val currentFailTime = failTimeRef.value
+         val delayTime =
+             if (currentFailTime > 0) {
+@@ -69,8 +94,16 @@ class SyncPollingManager(
+                 DEFAULT_POLL_INTERVAL
+             }
+ 
+-        val newTime = now() + delayTime
+-        nextExecutionTime.value = newTime
++        val currentNow = now()
++        val newTime = currentNow + delayTime
++        val existing = nextExecutionTime.value
++        val updatedTime =
++            if (preserveEarlierDeadline && existing > 0L) {
++                min(existing, newTime)
++            } else {
++                newTime
++            }
++        nextExecutionTime.value = updatedTime
+     }
+ 
+     fun startPollingResolve(action: suspend () -> Unit): Job =
 ```
 
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/net/ws/WsClientConnectorTest.kt` (modified, +65/-0)
+**File**: `app/src/commonMain/kotlin/com/crosspaste/sync/SyncResolver.kt` (modified, +5/-3)
 ```diff
-@@ -138,4 +138,69 @@ class WsClientConnectorTest {
-                 client.close()
-             }
+@@ -118,7 +118,9 @@ class SyncResolver(
+                     }
+ 
+                     is SyncEvent.ForceResolve -> {
+-                        syncRuntimeInfo.forceResolve(event.callback)
++                        if (syncRuntimeInfo.forceResolve(event.callback) == SyncState.DISCONNECTED) {
++                            event.callback.onReconnectFailure()
++                        }
+                     }
+ 
+                     is SyncEvent.TrustByBearerToken -> {
+@@ -508,15 +510,15 @@ class SyncResolver(
+         } ?: discoverAndConnect(callback)
+     }
+ 
+-    private suspend fun SyncRuntimeInfo.forceResolve(callback: ResolveCallback) {
++    private suspend fun SyncRuntimeInfo.forceResolve(callback: ResolveCallback): Int {
+         logger.info { "Force resolve $appInstanceId" }
+         // Invalidate the heartbeat advertisement cache so explicit refreshes, fast reconnects,
+         // and WebSocket drop recoveries re-send one authenticated SyncInfo heartbeat (allowing
+         // cross-subnet/VPN peers to learn a changed source IP even when the subnet-matched list
+         // stays empty).
+         lastHeartbeatAdvertised.remove(appInstanceId)
+         refreshSyncInfo(appInstanceId, hostInfoList)
+-        resolve(callback)
++        return resolve(callback)
+     }
+ 
+     /**
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/sync/GeneralSyncHandlerTest.kt` (modified, +49/-0)
+```diff
+@@ -624,4 +624,53 @@ class GeneralSyncHandlerTest {
+             assertEquals(before, after)
+             childScope.cancel()
          }
 +
 +    @Test
-+    fun pause_cancelsInFlightHandshakeAndBlocksNewDialsUntilResume() =
-+        runBlocking {
-+            val attempts = AtomicInteger(0)
-+            val firstStarted = CompletableDeferred<Unit>()
-+            val firstCancelled = CompletableDeferred<Unit>()
-+            val resumedDialStarted = CompletableDeferred<Unit>()
++    fun fastReconnectCallback_onReconnectFailure_incrementsFailCount() =
++        runTest {
++            val emitter = TestEmitter()
++            val childScope = CoroutineScope(coroutineContext + Job())
++            val syncRuntimeInfo = createSyncRuntimeInfo(connectState = SyncState.DISCONNECTED)
 +
-+            val client =
-+                HttpClient(
-+                    MockEngine {
-+                        val attempt = attempts.incrementAndGet()
-+                        if (attempt == 1) {
-+                            firstStarted.complete(Unit)
-+                            try {
-+                                kotlinx.coroutines.awaitCancellation()
-+                            } finally {
-+                                firstCancelled.complete(Unit)
-+                            }
-+                        } else {
-+                            resumedDialStarted.complete(Unit)
-+                            respondError(HttpStatusCode.ServiceUnavailable)
-+                        }
-+                    },
-+                ) {
-+                    install(WebSockets)
-+                }
++            val handler = GeneralSyncHandler(syncRuntimeInfo, emitter.emitEvent, childScope)
++            advanceTimeBy(SMALL_ADVANCE_MS)
 +
-+            val appInfo: AppInfo =
-+                mockk(relaxed = true) {
-+                    every { appInstanceId } returns "local-peer"
-+                }
-+            val wsSessionManager = WsSessionManager()
-+            val connector =
-+                WsClientConnector(
-+                    appInfo = appInfo,
-+                    client = client,
-+                    secureStore = mockk<SecureStore>(relaxed = true),
-+                    wsSessionManager = wsSessionManager,
-+                    wsMessageHandler = mockk<WsMessageHandler>(relaxed = true),
-+                )
++            repeat(3) { handler.createPollingCallback().markPollFailure() }
++            emitter.events.clear()
 +
-+            try {
-+                connector.connectAsync("127.0.0.1", 8080, "remote-peer")
-+                withTimeout(5.seconds) { firstStarted.await() }
++            handler.fastReconnect()
++            advanceTimeBy(SMALL_ADVANCE_MS)
 +
-+                // Pause must cancel the in-flight handshake and reject new dials.
-+                wsSessionManager.pause()
-+                withTimeout(5.seconds) { firstCancelled.await() }
++            assertEquals(0, handler.syncPollingManager.currentFailCount)
++            val forceEvent = emitter.events.filterIsInstance<SyncEvent.ForceResolve>().single()
 +
-+                connector.connectAsync("127.0.0.1", 8080, "remote-peer")
-+                assertEquals(1, attempts.get())
-+                assertEquals(false, connector.connect("127.0.0.1", 8080, "remote-peer"))
-+                assertEquals(1, attempts.get())
++            // Ordinary poll-failure hook stays a no-op; fast-reconnect failure hook advances to step 1.
++            forceEvent.callback.markPollFailure()
++            assertEquals(0, handler.syncPollingManager.currentFailCount)
 +
-+                // Resume re-enables outbound handshakes.
-+                wsSessionManager.resume()
-+                connector.connectAsync("127.0.0.1", 8080, "remote-peer")
-+                withTimeout(5.seconds) { resumedDialStarted.await() }
-+                assertEquals(2, attempts.get())
-+            } finally {
-+                client.close()
-+            }
++            forceEvent.callback.onReconnectFailure()
++            assertEquals(1, handler.syncPollingManager.currentFailCount)
++            childScope.cancel()
++        }
++
++    @Test
++    fun forceResolveCallback_onReconnectFailure_isNoOp() =
++        runTest {
++            val emitter = TestEmitter()
++            val childScope = CoroutineScope(coroutineContext + Job())
++            val syncRuntimeInfo = createConnectedSyncRuntimeInfo()
++
++            val handler = GeneralSyncHandler(syncRuntimeInfo, emitter.emitEvent, childScope)
++            advanceTimeBy(SMALL_ADVANCE_MS)
++
++            handler.forceResolve()
++            advanceTimeBy(SMALL_ADVANCE_MS)
++
++            val forceEvent = emitter.events.filterIsInstance<SyncEvent.ForceResolve>().single()
++            val before = handler.syncPollingManager.currentFailCount
++            forceEvent.callback.onReconnectFailure()
++
++            assertEquals(before, handler.syncPollingManager.currentFailCount)
++            childScope.cancel()
 +        }
  }
 ```
 
-**File**: `app/src/desktopTest/kotlin/com/crosspaste/net/ws/WsMessageHandlerTest.kt` (modified, +99/-0)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/sync/SyncPollingManagerTest.kt` (modified, +107/-0)
 ```diff
-@@ -13,11 +13,16 @@ import com.crosspaste.secure.SecureStore
- import com.crosspaste.sync.SyncHandler
- import com.crosspaste.sync.SyncTestFixtures.createConnectedSyncRuntimeInfo
- import com.crosspaste.utils.getJsonUtils
-+import io.ktor.websocket.CloseReason
-+import io.ktor.websocket.Frame
-+import io.ktor.websocket.WebSocketSession
-+import io.ktor.websocket.readReason
- import io.mockk.coEvery
- import io.mockk.coVerify
- import io.mockk.coVerifyOrder
- import io.mockk.every
- import io.mockk.mockk
-+import kotlinx.coroutines.launch
- import kotlinx.coroutines.test.runTest
- import kotlin.test.Test
- import kotlin.test.assertEquals
-@@ -248,4 +253,98 @@ class WsMessageHandlerTest {
-                 )
-             }
+@@ -206,4 +206,111 @@ class SyncPollingManagerTest {
+             assertEquals(1, h.actionCount, "Action must not run again after cancellation")
+             h.scope.cancel()
          }
 +
 +    @Test
-+    fun dispatchWsSessionMessages_closesSessionWhenPendingPayloadBudgetExceeded() =
++    fun resetBackoffPreservingEarlierDeadline_keepsEarlierScheduledPoll() =
 +        runTest {
-+            val authenticatedPeer = "authenticated-peer"
-+            val firstStarted = kotlinx.coroutines.CompletableDeferred<Unit>()
-+            val releaseFirst = kotlinx.coroutines.CompletableDeferred<Unit>()
-+            val handledRequestIds = mutableListOf<String?>()
-+            val wsMessageHandler = mockk<WsMessageHandler>()
-+            coEvery { wsMessageHandler.handleMessage(authenticatedPeer, any()) } coAnswers {
-+                val env = secondArg<WsEnvelope>()
-+                handledRequestIds.add(env.requestId)
-+                if (env.requestId == "p-1") {
-+                    firstStarted.complete(Unit)
-+                    releaseFirst.await()
-+                }
-+            }
-+            val innerSession = mockk<WebSocketSession>(relaxed = true)
-+            val session =
-+                WsSession(
-+                    session = innerSession,
-+                    remoteAppInstanceId = authenticatedPeer,
-+                )
-+            var readLoopFinished = false
++            val h = Harness(this)
++            repeat(7) { h.manager.fail() }
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++            // 60.5s backoff active; advance until 5s remain before the next poll.
++            advanceTimeBy(55_500)
++            runCurrent()
 +
-+            val dispatcherJob =
-+                launch {
-+                    dispatchWsSessionMessages(
-+                        appInstanceId = authenticatedPeer,
-+                        wsSession = session,
-+                        wsMessageHandler = wsMessageHandler,
-+                        onReadLoopFinished = { readLoopFinished = true },
-+                        maxPendingPayloadBytes = 100L,
-+                    ) { dispatch ->
-+                        dispatch(WsEnvelope(WsMessageType.PASTE_PUSH, payload = ByteArray(60), requestId = "p-1"))
-+                        firstStarted.await()
-+                        // Second payload would push queued bytes to 120 > 100; must close session and not enqueue.
-+                        dispatch(WsEnvelope(WsMessageType.PASTE_PUSH, payload = ByteArray(60), requestId = "p-2"))
-+                    }
-+                }
++            h.manager.resetBackoffPreservingEarlierDeadline()
 +
-+            firstStarted.await()
-+            releaseFirst.complete(Unit)
-+            dispatcherJob.join()
-+
-+            assertTrue(readLoopFinished)
-+            assertEquals(listOf<String?>("p-1"), handledRequestIds)
-+            coVerify(exactly = 1) {
-+                innerSession.send(
-+                    match<Frame.Close> { frame ->
-+                        frame.readReason()?.knownReason == CloseReason.Codes.TRY_AGAIN_LATER
-+                    },
-+                )
-+            }
++            assertEquals(0, h.manager.currentFailCount)
++            assertFiresAt(h, 5_000)
++            h.scope.cancel()
 +        }
 +
 +    @Test
-+    fun dispatchWsSessionMessages_releasesBudgetAfterProcessingMessage() =
++    fun resetBackoffPreservingEarlierDeadline_capsLongerBackoffToDefaultInterval() =
 +        runTest {
-+            val authenticatedPeer = "authenticated-peer"
-+            val firstDone = kotlinx.coroutines.CompletableDeferred<Unit>()
-+            val handledRequestIds = mutableListOf<String?>()
-+            val wsMessageHandler = mockk<WsMessageHandler>()
-+            coEvery { wsMessageHandler.handleMessage(authenticatedPeer, any()) } coAnswers {
-+                val env = secondArg<WsEnvelope>()
-+                handledRequestIds.add(env.requestId)
-+                if (env.requestId == "p-1") {
-+                    firstDone.complete(Unit)
-+                }
-+            }
-+            val innerSession = mockk<io.ktor.websocket.WebSocketSession>(relaxed = true)
-+            val session =
-+                WsSession(
-+                    session = innerSession,
-+                    remoteAppInstanceId = authenticatedPeer,
++            val h = Harness(this)
++            repeat(7) { h.manager.fail() }
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++
++            // Existing deadline is 60.5s out; resetting caps it to the 60s default.
++            h.manager.resetBackoffPreservingEarlierDeadline()
++
++            assertEquals(0, h.manager.currentFailCount)
++            assertFiresAt(h, 60_000)
++            h.scope.cancel()
++        }
++
++    @Test
++    fun failPreservingEarlierDeadline_pullsFarDeadlineForwardToFirstBackoff() =
++        runTest {
++            val h = Harness(this)
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++            advanceTimeBy(10_000)
++            runCurrent()
++
++            // 50s left on default schedule; a failed fast reconnect pulls retry forward to 1.5s.
++            h.manager.failPreservingEarlierDeadline()
++
++            assertEquals(1, h.manager.currentFailCount)
++            assertFiresAt(h, 1_500)
++            h.scope.cancel()
++        }
++
++    @Test
++    fun failPreservingEarlierDeadline_keepsEvenEarlierScheduledPoll() =
++        runTest {
++            val h = Harness(this)
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++            // Only 500ms remain before the next poll.
++            advanceTimeBy(59_500)
++            runCurrent()
++
++            h.manager.failPreservingEarlierDeadline()
++
++            assertEquals(1, h.manager.currentFailCount)
++            assertFiresAt(h, 500)
++            h.scope.cancel()
++        }
++
++    @Test
++    fun resetBackoffPreservingEarlierDeadline_whenPollAlreadyDue_stillExecutesImmediately() =
++        runTest {
++            val h = Harness(this)
++            repeat(3) { h.manager.fail() }
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++            // Advance exactly to the 4.5s due timestamp without resuming the task scheduled at 4.5s.
++            advanceTimeBy(4_500)
++            assertEquals(0, h.actionCount)
++
++            h.manager.resetBackoffPreservingEarlierDeadline()
++            runCurrent()
++
++            assertEquals(0, h.manager.currentFailCount)
++            assertEquals(1, h.actionCount, "Due poll must not be deferred by fast-reconnect reset")
++            assertFiresAt(h, 60_000)
++            h.scope.cancel()
++        }
++
++    @Test
++    fun failPreservingEarlierDeadline_whenPollAlreadyDue_stillExecutesImmediately() =
++        runTest {
++            val h = Harness(this)
++            h.manager.startPollingResolve { h.actionCount++ }
++            runCurrent()
++            // Advance exactly to the 60s due timestamp without resuming the task scheduled at 60s.
++            advanceTimeBy(60_000)
++            assertEquals(0, h.actionCount)
++
++            h.manager.failPreservingEarlierDeadline()
++            runCurrent()
++
++            assertEquals(1, h.manager.currentFailCount)
++            assertEquals(1, h.actionCount, "Due poll must not be deferred by fast-reconnect failure")
++            assertFiresAt(h, 1_500)
++            h.scope.cancel()
++        }
+ }
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/sync/SyncResolverTest.kt` (modified, +48/-0)
+```diff
+@@ -2060,6 +2060,54 @@ class SyncResolverTest {
+             assertEquals(0, counter.calls)
+         }
+ 
++    @Test
++    fun forceResolve_unreachable_invokesOnReconnectFailureWithoutMarkingPollFailure() =
++        runTest {
++            val deps = TestDeps()
++            val resolver = deps.createResolver()
++            val syncRuntimeInfo = createSyncRuntimeInfo()
++            deps.stubDbRead(syncRuntimeInfo)
++            deps.stubUnreachable()
++
++            var pollFailures = 0
++            var reconnectFailures = 0
++            val callback =
++                ResolveCallback(
++                    updateVersionRelation = {},
++                    markPollFailure = { pollFailures++ },
++                    onReconnectFailure = { reconnectFailures++ },
 +                )
++            resolver.emitEvent(SyncEvent.ForceResolve(syncRuntimeInfo, callback))
 +
-+            dispatchWsSessionMessages(
-+                appInstanceId = authenticatedPeer,
-+                wsSession = session,
-+                wsMessageHandler = wsMessageHandler,
-+                onReadLoopFinished = {},
-+                maxPendingPayloadBytes = 100L,
-+            ) { dispatch ->
-+                dispatch(WsEnvelope(WsMessageType.PASTE_PUSH, payload = ByteArray(80), requestId = "p-1"))
-+                firstDone.await()
-+                // Yield so worker's finally block releases the 80 bytes before next message arrives.
-+                kotlinx.coroutines.yield()
-+                dispatch(WsEnvelope(WsMessageType.PASTE_PUSH, payload = ByteArray(80), requestId = "p-2"))
-+            }
++            assertEquals(0, pollFailures)
++            assertEquals(1, reconnectFailures)
++        }
 +
-+            assertEquals(listOf<String?>("p-1", "p-2"), handledRequestIds)
++    @Test
++    fun forceResolve_reconnects_doesNotInvokeOnReconnectFailure() =
++        runTest {
++            val deps = TestDeps()
++            val resolver = deps.createResolver()
++            val syncRuntimeInfo = createSyncRuntimeInfo()
++            deps.stubDbRead(syncRuntimeInfo)
++            coEvery { deps.telnetHelper.telnet(any(), any(), any()) } returns null
++            coEvery { deps.telnetHelper.switchHost(any(), any(), any(), any()) } returns
++                Pair(HostInfo(24, "192.168.1.100"), TelnetResult(VersionRelation.EQUAL_TO, null))
++            coEvery { deps.secureStore.existCryptPublicKey(any()) } returns true
++            coEvery { deps.syncClientApi.heartbeat(any(), any(), any()) } returns
++                SuccessResult(VersionRelation.EQUAL_TO)
 +
++            var reconnectFailures = 0
++            val callback =
++                ResolveCallback(
++                    updateVersionRelation = {},
++                    onReconnectFailure = { reconnectFailures++ },
++                )
++            resolver.emitEvent(SyncEvent.ForceResolve(syncRuntimeInfo, callback))
++
++            assertEquals(0, reconnectFailures)
++        }
++
+     // ========== F. resolveExtension ==========
+ 
+     @Test
 ```
 
 ---
 
-### Incident Patch 2: `a90af100` (2026-11-22)
-**Commit Message**: :bug: Fix WebSocket reconnect upgrade, pending request fast-fail, cancellation handling, and heartbeat probe (#5345)
+### Incident Patch 2: `3dd79bf1` (2026-12-03)
+**Commit Message**: fix(macos): preserve full HiDPI screenshot resolution when reading clipboard (#5367)
 
-Improve WebSocket reconnection and transport stability across shared commonMain code:
+Fixes #5366
 
-- Trigger opportunistic WebSocket upgrade in SyncResolver.verifyConnection() and trust paths, with endpoint-aware in-flight handshake deduplication and immediate replacement on peer host/port change in WsClientConnector.
-- Bind WsPendingRequests slots to (appInstanceId, session) and fast-fail in-flight waiters on session close, replacement, unregister, and closeAll(), removing the session before failing waiters to avoid concurrent races.
-- Distinguish caller coroutine cancellation from underlying Ktor channel cancellation via currentCoroutineContext().ensureActive() in WsSessionManager send/close paths so caller cancellation does not tear down healthy sessions while closed channels still fall back cleanly.
-- Add correlated HEARTBEAT/HEARTBEAT_ACK capability negotiation and half-open probe support in verifyConnection() with session closure on failure, decoupling control/response frames from per-session business message handling and tracking inbound frame progress (including chunked
+Read raw image bytes directly from macOS NSPasteboard instead of relying on
+OpenJDK/JBR AWT's CImage conversion, which decodes 144 DPI HiDPI screenshots
+at their logical point size (half width and height).
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/routing/WsRouting.kt` (modified, +20/-8)
+- Add native getPasteboardData(expectedChangeCount, typeName) bridge in
+  MacosApi.swift, MacosApi.kt, and MacAppUtils.kt with before/after changeCount
+  verification.
+- Wrap macOS image clipboard snapshots in MacosPasteboardService with a native
+  InputStream flavor ahead of DataFlavor.imageFlavor under the same
+  "image/x-java-image" identity, preserving other flavors and falling back to
+  AWT on decode failure.
+- Normalize embedded ICC profiles (including PNG iCCP chunks such as Display P3)
+  to sRGB and apply EXIF orientation in DesktopImageHandler while leaving
+  untagged grayscale PNGs untouched.
+- Add unit and macOS integration tests covering HiDPI PNG/TIFF capture,
+  Display P3 color conversion, EXIF rotation, and untagged 8/16-bit grayscale.
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/image/DesktopImageHandler.kt` (modified, +229/-3)
 ```diff
-@@ -14,6 +14,7 @@ import com.crosspaste.net.ws.WsMessageType
- import com.crosspaste.net.ws.WsServerAuthentication
- import com.crosspaste.net.ws.WsSession
- import com.crosspaste.net.ws.WsSessionManager
-+import com.crosspaste.net.ws.dispatchWsSessionMessages
- import com.crosspaste.net.ws.receiveWsEnvelope
- import com.crosspaste.secure.SecureStore
- import com.crosspaste.utils.getCodecsUtils
-@@ -91,11 +92,21 @@ fun Routing.wsRouting(
-             )
-         wsSessionManager.registerSession(appInstanceId, wsSession)
+@@ -19,8 +19,22 @@ import io.ktor.utils.io.jvm.javaio.toInputStream
+ import kotlinx.io.Source
+ import kotlinx.io.asInputStream
+ import okio.Path
++import org.w3c.dom.Node
++import java.awt.Transparency
++import java.awt.color.ColorSpace
++import java.awt.color.ICC_ColorSpace
++import java.awt.color.ICC_Profile
++import java.awt.geom.AffineTransform
+ import java.awt.image.BufferedImage
++import java.awt.image.ColorConvertOp
++import java.awt.image.ComponentColorModel
++import java.awt.image.DataBuffer
++import java.io.ByteArrayInputStream
++import java.io.ByteArrayOutputStream
++import java.util.zip.Inflater
+ import javax.imageio.ImageIO
++import javax.imageio.metadata.IIOMetadata
++import javax.imageio.metadata.IIOMetadataNode
  
--        try {
--            receiveWebSocketMessages(appInstanceId, authenticationContext, wsMessageHandler)
--        } finally {
--            logger.info { "WebSocket disconnected: $appInstanceId" }
--            wsSessionManager.notifySessionClosed(appInstanceId, wsSession)
-+        dispatchWsSessionMessages(
-+            appInstanceId = appInstanceId,
-+            wsSession = wsSession,
-+            wsMessageHandler = wsMessageHandler,
-+            onReadLoopFinished = {
-+                logger.info { "WebSocket disconnected: $appInstanceId" }
-+                wsSessionManager.notifySessionClosed(appInstanceId, wsSession)
-+            },
-+        ) { dispatch ->
-+            receiveWebSocketMessages(
-+                appInstanceId = appInstanceId,
-+                authenticationContext = authenticationContext,
-+                onFrameReceived = wsSession::recordInboundActivity,
-+                dispatch = dispatch,
-+            )
-         }
-     }
- }
-@@ -173,11 +184,12 @@ private suspend fun DefaultWebSocketServerSession.authenticateWebSocketPeer(
- private suspend fun DefaultWebSocketServerSession.receiveWebSocketMessages(
-     appInstanceId: String,
-     authenticationContext: WsAuthenticationContext?,
--    wsMessageHandler: WsMessageHandler,
-+    onFrameReceived: () -> Unit,
-+    dispatch: suspend (WsEnvelope) -> Unit,
- ) {
-     val logger = KotlinLogging.logger {}
-     while (true) {
--        val receivedResult = runCatching { receiveWsEnvelope(incoming) }
-+        val receivedResult = runCatching { receiveWsEnvelope(incoming, onFrameReceived = onFrameReceived) }
-         val receiveFailure = receivedResult.exceptionOrNull()
-         if (receiveFailure != null) {
-             if (receiveFailure is CancellationException) throw receiveFailure
-@@ -197,7 +209,7 @@ private suspend fun DefaultWebSocketServerSession.receiveWebSocketMessages(
-             close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "Invalid message authentication"))
-             break
-         }
--        wsMessageHandler.handleMessage(appInstanceId, received.envelope)
-+        dispatch(received.envelope)
-     }
- }
+ private typealias SizeExtractor = (Metadata) -> IntSize?
  
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/ReceivedWsEnvelope.kt` (modified, +8/-2)
-```diff
-@@ -12,15 +12,19 @@ data class ReceivedWsEnvelope(
-     val envelope: WsEnvelope,
- )
+@@ -116,19 +130,231 @@ object DesktopImageHandler : ImageHandler<BufferedImage> {
  
--suspend fun receiveWsEnvelope(incoming: ReceiveChannel<Frame>): ReceivedWsEnvelope? {
-+suspend fun receiveWsEnvelope(
-+    incoming: ReceiveChannel<Frame>,
-+    onFrameReceived: () -> Unit = {},
-+): ReceivedWsEnvelope? {
-     val json = getJsonUtils().JSON
-     while (true) {
-         when (val frame = incoming.receiveCatching().getOrNull() ?: return null) {
-             is Frame.Text -> {
-                 val header = json.decodeFromString<WsEnvelopeHeader>(frame.readText())
-+                onFrameReceived()
-                 val payload =
-                     if (header.hasPayload) {
--                        receiveChunkedPayload(incoming, header.payloadChunkCount)
-+                        receiveChunkedPayload(incoming, header.payloadChunkCount, onFrameReceived)
-                     } else {
-                         byteArrayOf()
-                     }
-@@ -46,6 +50,7 @@ suspend fun receiveWsEnvelope(incoming: ReceiveChannel<Frame>): ReceivedWsEnvelo
- private suspend fun receiveChunkedPayload(
-     incoming: ReceiveChannel<Frame>,
-     chunkCount: Int,
-+    onFrameReceived: () -> Unit,
- ): ByteArray {
-     require(chunkCount in 1..WS_MAX_PAYLOAD_CHUNK_COUNT) {
-         "Invalid WebSocket payload chunk count: $chunkCount"
-@@ -60,6 +65,7 @@ private suspend fun receiveChunkedPayload(
-         require(totalSize <= WS_MAX_PAYLOAD_SIZE) {
-             "WebSocket payload exceeds $WS_MAX_PAYLOAD_SIZE bytes"
-         }
-+        onFrameReceived()
-         chunks.add(bytes)
-     }
-     if (chunks.size == 1) return chunks[0]
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsAuthentication.kt` (modified, +2/-1)
-```diff
-@@ -43,8 +43,9 @@ data class WsServerAuthentication(
- object WsCapability {
- 
-     const val PASTE_PUSH_ACK = "paste_push_ack"
-+    const val HEARTBEAT_ACK = "heartbeat_ack"
- 
--    val supported: Set<String> = setOf(PASTE_PUSH_ACK)
-+    val supported: Set<String> = setOf(PASTE_PUSH_ACK, HEARTBEAT_ACK)
- }
- 
- class WsAuthenticationContext(
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsClientConnector.kt` (modified, +83/-9)
-```diff
-@@ -10,6 +10,10 @@ import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.client.*
- import io.ktor.client.plugins.websocket.*
- import io.ktor.websocket.*
-+import kotlinx.atomicfu.locks.SynchronizedObject
-+import kotlinx.atomicfu.locks.synchronized
-+import kotlinx.coroutines.CoroutineStart
-+import kotlinx.coroutines.Job
- import kotlinx.coroutines.launch
- import kotlinx.coroutines.withTimeoutOrNull
- 
-@@ -20,9 +24,17 @@ class WsClientConnector(
-     private val wsSessionManager: WsSessionManager,
-     private val wsMessageHandler: WsMessageHandler,
- ) {
-+    private class InFlightHandshake(
-+        val host: String,
-+        val port: Int,
-+        val job: Job,
-+    )
-+
-     private val logger = KotlinLogging.logger {}
-     private val json = getJsonUtils().JSON
-     private val connectScope = namedScope(ioDispatcher, "WsClientConnector")
-+    private val inFlightLock = SynchronizedObject()
-+    private val inFlightHandshakes = HashMap<String, InFlightHandshake>()
- 
-     /**
-      * Attempt to open a WebSocket connection to a remote peer.
-@@ -33,6 +45,13 @@ class WsClientConnector(
-         host: String,
-         port: Int,
-         targetAppInstanceId: String,
-+    ): Boolean = connectInternal(host, port, targetAppInstanceId)
-+
-+    private suspend fun connectInternal(
-+        host: String,
-+        port: Int,
-+        targetAppInstanceId: String,
-+        onHandshakeFinished: () -> Unit = {},
-     ): Boolean =
+     override suspend fun readImage(imagePath: Path): BufferedImage? =
          runCatching {
-             val path =
-@@ -106,20 +125,28 @@ class WsClientConnector(
-                         peerCapabilities = challenge.capabilities,
-                     )
-                 wsSessionManager.registerSession(targetAppInstanceId, wsSession)
-+                onHandshakeFinished()
+-            ImageIO.read(imagePath.toFile())
++            decodeNormalizedImage(imagePath.toFile().readBytes())
+         }.getOrNull()
  
--                try {
-+                dispatchWsSessionMessages(
-+                    appInstanceId = targetAppInstanceId,
-+                    wsSession = wsSession,
-+                    wsMessageHandler = wsMessageHandler,
-+                    onReadLoopFinished = {
-+                        logger.info { "WebSocket client disconnected from $targetAppInstanceId" }
-+                        wsSessionManager.notifySessionClosed(targetAppInstanceId, wsSession)
-+                    },
-+                ) { dispatch ->
-                     while (true) {
--                        val received = receiveWsEnvelope(incoming) ?: break
-+                        val received =
-+                            receiveWsEnvelope(incoming, onFrameReceived = wsSession::recordInboundActivity)
-+                                ?: break
-                         if (!authenticationContext.verify(received.header, received.envelope.payload)) {
-                             logger.warn { "Rejected unauthenticated WS message from $targetAppInstanceId" }
-                             close(CloseReason(CloseReason.Codes.VIOLATED_POLICY, "Invalid message authentication"))
-                             break
-                         }
--                        wsMessageHandler.handleMessage(targetAppInstanceId, received.envelope)
-+                        dispatch(received.envelope)
-                     }
--                } finally {
--                    logger.info { "WebSocket client disconnected from $targetAppInstanceId" }
--                    wsSessionManager.notifySessionClosed(targetAppInstanceId, wsSession)
+     override suspend fun readImage(source: Source): BufferedImage? =
+         runCatching {
+-            ImageIO.read(source.asInputStream())
++            decodeNormalizedImage(source.asInputStream().readBytes())
+         }.getOrNull()
+ 
+     override suspend fun readImage(byteReadChannel: ByteReadChannel): BufferedImage? =
+         runCatching {
+-            ImageIO.read(byteReadChannel.toInputStream())
++            decodeNormalizedImage(byteReadChannel.toInputStream().readBytes())
+         }.getOrNull()
+ 
++    private const val PNG_METADATA_FORMAT = "javax_imageio_png_1.0"
++    private const val MAX_ICC_PROFILE_BYTES = 8 * 1024 * 1024
++
++    /**
++     * Decodes [bytes] via ImageIO while preserving visual fidelity across formats
++     * whose metadata (embedded ICC profiles such as Display P3, and EXIF orientation)
++     * would otherwise be lost when re-encoding via [writeImage].
++     */
++    internal fun decodeNormalizedImage(bytes: ByteArray): BufferedImage? {
++        if (bytes.isEmpty()) return null
++        val (decoded, embeddedPngIcc) = readWithOptionalPngIcc(bytes) ?: return null
++        val srgb = convertToSrgb(decoded, embeddedPngIcc)
++        val orientation = readExifOrientation(bytes)
++        return applyExifOrientation(srgb, orientation)
++    }
++
++    private fun readWithOptionalPngIcc(bytes: ByteArray): Pair<BufferedImage, ColorSpace?>? {
++        ImageIO.createImageInputStream(ByteArrayInputStream(bytes))?.use { iis ->
++            val readers = ImageIO.getImageReaders(iis)
++            if (!readers.hasNext()) return null
++            val reader = readers.next()
++            return try {
++                reader.setInput(iis, true, false)
++                val image = reader.read(0) ?: return null
++                // JDK's PNGImageReader ignores the PNG iCCP chunk and tags the
++                // resulting BufferedImage with a default color space (CS_sRGB or CS_GRAY),
++                // so recover the embedded ICC profile from PNG metadata when present.
++                val embeddedPngIcc =
++                    if (image.colorModel.colorSpace.isDefaultUntaggedColorSpace()) {
++                        runCatching {
++                            extractPngIccProfile(reader.getImageMetadata(0))?.let { iccBytes ->
++                                ICC_ColorSpace(ICC_Profile.getInstance(iccBytes))
++                            }
++                        }.getOrNull()
++                    } else {
++                        null
++                    }
++                image to embeddedPngIcc
++            } finally {
++                reader.dispose()
++            }
++        }
++        return null
++    }
++
++    private fun extractPngIccProfile(metadata: IIOMetadata?): ByteArray? {
++        if (metadata == null || PNG_METADATA_FORMAT !in metadata.metadataFormatNames) return null
++        val root = metadata.getAsTree(PNG_METADATA_FORMAT)
++        val iccpNode = findMetadataNode(root, "iCCP") ?: return null
++        val compressed = iccpNode.userObject as? ByteArray ?: return null
++        return inflateBounded(compressed, MAX_ICC_PROFILE_BYTES)
++    }
++
++    private fun findMetadataNode(
++        node: Node,
++        targetName: String,
++    ): IIOMetadataNode? {
++        if (node.nodeName == targetName && node is IIOMetadataNode) {
++            return node
++        }
++        val children = node.childNodes
++        for (i in 0 until children.length) {
++            findMetadataNode(children.item(i), targetName)?.let { return it }
++        }
++        return null
++    }
++
++    private fun inflateBounded(
++        compressed: ByteArray,
++        maxBytes: Int,
++    ): ByteArray? {
++        val inflater = Inflater()
++        return try {
++            inflater.setInput(compressed)
++            val out = ByteArrayOutputStream()
++            val buffer = ByteArray(4096)
++            while (!inflater.finished()) {
++              
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/MacosPasteboardService.kt` (modified, +112/-6)
+```diff
+@@ -5,6 +5,7 @@ import com.crosspaste.app.DesktopAppWindowManager
+ import com.crosspaste.config.CommonConfigManager
+ import com.crosspaste.notification.NotificationManager
+ import com.crosspaste.paste.item.PasteItem
++import com.crosspaste.paste.plugin.type.DesktopImageTypePlugin
+ import com.crosspaste.platform.macos.MacAppUtils
+ import com.crosspaste.sound.SoundService
+ import com.crosspaste.utils.getControlUtils
+@@ -20,6 +21,7 @@ import java.awt.Toolkit
+ import java.awt.datatransfer.Clipboard
+ import java.awt.datatransfer.DataFlavor
+ import java.awt.datatransfer.Transferable
++import java.io.ByteArrayInputStream
+ import java.io.File
+ import java.net.URL
+ import kotlin.time.Duration.Companion.milliseconds
+@@ -134,12 +136,23 @@ class MacosPasteboardService(
+ 
+         val contents =
+             readUnchangedSnapshot(expectedChangeCount, MacAppUtils::getPasteboardChangeCount, logger) {
+-                controlUtils.exponentialBackoffUntilValid(
+-                    initTime = 20L,
+-                    maxTime = 1000L,
+-                    isValidResult = ::isValidContents,
+-                ) {
+-                    getPasteboardContentsBySafe()
++                val awtContents =
++                    controlUtils.exponentialBackoffUntilValid(
++                        initTime = 20L,
++                        maxTime = 1000L,
++                        isValidResult = ::isValidContents,
++                    ) {
++                        getPasteboardContentsBySafe()
++                    } ?: return@readUnchangedSnapshot null
++                if (awtContents == ownerTransferable) {
++                    return@readUnchangedSnapshot awtContents
++                }
++                wrapWithNativeImage(awtContents, types) { typeName ->
++                    runCatching {
++                        MacAppUtils.getPasteboardData(expectedChangeCount, typeName)
++                    }.onFailure { e ->
++                        logger.warn(e) { "Failed to read native macOS pasteboard data for type $typeName" }
++                    }.getOrNull()
                  }
              }
-             true
-@@ -129,15 +156,62 @@ class WsClientConnector(
+         if (contents == null || contents == ownerTransferable) return
+@@ -210,6 +223,56 @@ class MacosPasteboardService(
+     }
  
-     /**
-      * Attempt WebSocket connection in the background.
--     * Does not block — failures are silently handled.
-+     * Coalesces concurrent handshake attempts to the same peer and endpoint, replaces
-+     * an in-flight handshake immediately when the peer's host/port changes, and silently
-+     * handles failures.
-      */
-     fun connectAsync(
-         host: String,
-         port: Int,
-         targetAppInstanceId: String,
-     ) {
--        connectScope.launch {
--            connect(host, port, targetAppInstanceId)
-+        var entry: InFlightHandshake? = null
-+        val release = {
-+            synchronized(inFlightLock) {
-+                val current = entry
-+                if (current != null && inFlightHandshakes[targetAppInstanceId] === current) {
-+                    inFlightHandshakes.remove(targetAppInstanceId)
-+                }
-+            }
-+        }
-+        val job =
-+            connectScope.launch(start = CoroutineStart.LAZY) {
-+                try {
-+                    connectInternal(host, port, targetAppInstanceId, onHandshakeFinished = release)
-+                } finally {
-+                    release()
-+                }
-+            }
-+        val candidate = InFlightHandshake(host, port, job)
-+        entry = candidate
+     companion object {
++        private const val MACOS_FILE_URL_TYPE = "public.file-url"
 +
-+        var previousJobToCancel: Job? = null
-+        val shouldStart =
-+            synchronized(inFlightLock) {
-+                val existing = inFlightHandshakes[targetAppInstanceId]
-+                if (existing != null && existing.host == host && exis
++        // Use DesktopImageTypePlugin.X_JAVA_IMAGE ("image/x-java-image") rather than
++        // DataFlavor.imageFlavor.humanPresentableName (which is "Image" with a capital I,
++        // whereas macOS CClipboard reports "image/x-java-image"). Sharing the same
++        // humanPresentableName groups the native InputStream flavor and the AWT Image
++        // fallback under one itemIndex so only a single ImagesPasteItem is created.
++        private fun nativeImageFlavor(mimeType: String): DataFlavor =
++            DataFlavor("$mimeType;class=java.io.InputStream", DesktopImageTypePlugin.X_JAVA_IMAGE)
++
++        // Ordered best-first: prefer lossless compressed PNG, then JPEG, then
++        // uncompressed/multi-format TIFF.
++        internal val NATIVE_IMAGE_TYPES: List<Pair<String, DataFlavor>> =
++            listOf(
++                "public.png" to nativeImageFlavor("image/png"),
++                "Apple PNG pasteboard type" to nativeImageFlavor("image/png"),
++                "public.jpeg" to nativeImageFlavor("image/jpeg"),
++                "public.tiff" to nativeImageFlavor("image/tiff"),
++                "NeXT TIFF v4.0 pasteboard type" to nativeImageFlavor("image/tiff"),
++            )
++
++        /**
++         * Wraps [awtContents] with raw image bytes read directly from `NSPasteboard`
++         * ahead of [DataFlavor.imageFlavor]. On macOS, OpenJDK/JBR's `CImage` decodes
++         * 144 DPI HiDPI screenshots at their logical point size (half width and height),
++         * whereas feeding the raw PNG/JPEG/TIFF bytes through `ImageIO` preserves the
++         * full physical pixel dimensions. If decoding the raw bytes ever fails, the
++         * consumer falls back to the original AWT [DataFlavor.imageFlavor].
++         */
++        internal fun wrapWithNativeImage(
++            awtContents: Transferable,
++            types: Set<String>,
++            readPasteboardData: (String) -> ByteArray?,
++        ): Transferable {
++            if (MACOS_FILE_URL_TYPE in types || awtContents.isDataFlavorSupported(DataFlavor.javaFileListFlavor)) {
++                return awtContents
++            }
++            if (!awtContents.isDataFlavorSupported(DataFlavor.imageFlavor)) {
++                return awtContents
++            }
++            for ((typeName, flavor) in NATIVE_IMAGE_TYPES) {
++                if (typeName !in types) continue
++                val bytes = readPasteboardData(typeName)
++                if (bytes != null && bytes.isNotEmpty()) {
++                    return MacosNativeImageTransferable(awtContents, flavor, bytes)
++                }
++            }
++            return awtContents
++        }
++
+         internal data class NativeFi
 ```
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsMessageHandler.kt` (modified, +69/-1)
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/platform/macos/MacAppUtils.kt` (modified, +14/-0)
 ```diff
-@@ -15,6 +15,9 @@ import com.crosspaste.secure.SecureStore
- import com.crosspaste.utils.getFileUtils
- import com.crosspaste.utils.getJsonUtils
- import io.github.oshai.kotlinlogging.KotlinLogging
-+import kotlinx.coroutines.channels.Channel
-+import kotlinx.coroutines.coroutineScope
-+import kotlinx.coroutines.launch
- import kotlin.coroutines.cancellation.CancellationException
+@@ -3,6 +3,7 @@ package com.crosspaste.platform.macos
+ import com.crosspaste.platform.macos.api.MacosApi
+ import com.crosspaste.platform.macos.api.MacosApi.Companion.INSTANCE
+ import com.sun.jna.Pointer
++import com.sun.jna.ptr.IntByReference
+ import java.awt.Rectangle
  
- class WsMessageHandler(
-@@ -46,13 +49,19 @@ class WsMessageHandler(
-             WsMessageType.HEARTBEAT -> {
-                 wsSessionManager.send(
-                     appInstanceId,
--                    WsEnvelope(type = WsMessageType.HEARTBEAT_ACK),
-+                    WsEnvelope(
-+                        type = WsMessageType.HEARTBEAT_ACK,
-+                        requestId = envelope.requestId,
-+                    ),
-                 )
-             }
- 
-             WsMessageType.HEARTBEAT_ACK -> {
-                 // Peer acknowledged our heartbeat — connection is alive
-                 logger.debug { "Heartbeat ACK from $appInstanceId" }
-+                envelope.requestId?.let { requestId ->
-+                    wsSessionManager.completePendingRequest(requestId, envelope)
-+                }
-             }
- 
-             WsMessageType.PASTE_PUSH -> {
-@@ -355,6 +364,65 @@ class WsMessageHandler(
-             )
-         wsSessionManager.send(appInstanceId, errorEnvelope)
+ object MacAppUtils {
+@@ -82,6 +83,19 @@ object MacAppUtils {
+         return raw.split('\n').filterTo(LinkedHashSet()) { it.isNotEmpty() }
      }
-+
-+    companion object {
-+        /**
-+         * Control and response frames are lightweight and must be handled inline on the
-+         * receive loop so slow business handlers (e.g. large paste ingestion or file I/O)
-+         * cannot head-of-line block heartbeats or in-flight request ACKs.
-+         */
-+        internal fun isControlOrResponse(type: String): Boolean =
-+            when (type) {
-+                WsMessageType.HEARTBEAT,
-+                WsMessageType.HEARTBEAT_ACK,
-+                WsMessageType.PASTE_PUSH_ACK,
-+                WsMessageType.FILE_PULL_RESPONSE,
-+                WsMessageType.ERROR,
-+                -> true
-+                else -> false
-+            }
+ 
++    /**
++     * Reads raw bytes for [typeName] from the general pasteboard when its change
++     * count still equals [expectedChangeCount], or null when unavailable or moved.
++     */
++    fun getPasteboardData(
++        expectedChangeCount: Int,
++        typeName: String,
++    ): ByteArray? {
++        val length = IntByReference()
++        val ptr = INSTANCE.getPasteboardData(expectedChangeCount, typeName, length)
++        return MacosApi.getByteArray(ptr, length.value)
 +    }
++
+     fun getPasteboardSourceAppInfo(expectedChangeCount: Int): String? =
+         MacosApi.getString(INSTANCE.getPasteboardSourceAppInfo(expectedChangeCount))
+ 
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/platform/macos/api/MacosApi.kt` (modified, +19/-0)
+```diff
+@@ -4,13 +4,20 @@ import com.sun.jna.Callback
+ import com.sun.jna.Library
+ import com.sun.jna.Native
+ import com.sun.jna.Pointer
++import com.sun.jna.ptr.IntByReference
+ 
+ interface MacosApi : Library {
+ 
+     fun getPasteboardChangeCount(): Int
+ 
+     fun getPasteboardTypes(expectedChangeCount: Int): Pointer?
+ 
++    fun getPasteboardData(
++        expectedChangeCount: Int,
++        typeName: String,
++        outLength: IntByReference,
++    ): Pointer?
++
+     fun getPasteboardSourceAppInfo(expectedChangeCount: Int): Pointer?
+ 
+     fun writeFilesToPasteboard(
+@@ -149,6 +156,18 @@ interface MacosApi : Library {
+                 Native.free(Pointer.nativeValue(pointer))
+             }
+         }
++
++        fun getByteArray(
++            ptr: Pointer?,
++            length: Int,
++        ): ByteArray? {
++            val pointer = ptr ?: return null
++            return try {
++                if (length <= 0) null else pointer.getByteArray(0, length)
++            } finally {
++                Native.free(Pointer.nativeValue(pointer))
++            }
++        }
+     }
+ }
+ 
+```
+
+**File**: `app/src/desktopMain/swift/MacosApi.swift` (modified, +24/-0)
+```diff
+@@ -36,6 +36,30 @@ public func getPasteboardTypes(expectedChangeCount: Int) -> UnsafePointer<CChar>
+     return UnsafePointer<CChar>(strdup(types.joined(separator: "\n")))
+ }
+ 
++// Reads raw bytes for the requested NSPasteboard type while verifying that
++// the pasteboard changeCount matches expectedChangeCount both before and
++// after reading. Returns a malloc'd buffer (caller frees via free) and writes
++// its byte length to outLength, or returns nil when unavailable.
++@_cdecl("getPasteboardData")
++public func getPasteboardData(
++    expectedChangeCount: Int32,
++    typeName: UnsafePointer<CChar>,
++    outLength: UnsafeMutablePointer<Int32>
++) -> UnsafeMutableRawPointer? {
++    outLength.pointee = 0
++    let pasteboard = NSPasteboard.general
++    let expected = Int(expectedChangeCount)
++    guard pasteboard.changeCount == expected else { return nil }
++    let pbType = NSPasteboard.PasteboardType(String(cString: typeName))
++    guard let data = pasteboard.data(forType: pbType) else { return nil }
++    guard pasteboard.changeCount == expected else { return nil }
++    guard !data.isEmpty, data.count <= Int(Int32.max) else { return nil }
++    guard let buffer = malloc(data.count) else { return nil }
++    data.copyBytes(to: buffer.assumingMemoryBound(to: UInt8.self), count: data.count)
++    outLength.pointee = Int32(data.count)
++    return buffer
 +}
 +
-+/**
-+ * Runs a WebSocket session's receive loop while decoupling lightweight control/response
-+ * frames from slower business messages. Control and response frames run inline on the
-+ * receive loop; business messages run serially in FIFO order on a per-session worker so
-+ * paste ordering is preserved without blocking heartbeats or ACKs.
-+ */
-+internal suspend fun dispatchWsSessionMessages(
-+    appInstanceId: String,
-+    wsSession: WsSession,
-+    wsMessageHandler: WsMessageHandler,
-+    onReadLoopFinished: () -> Unit,
-+    readLoop: suspend (dispatch: suspend (WsEnvelope) -> Unit) -> Unit,
-+) = coroutineScope {
-+    val logger = KotlinLogging.logger("WsSessionDispatcher")
-+    val workChannel = Channel<WsEnvelope>(Channel.UNLIMITED)
-+    launch {
-+        for (envelope in workChannel) {
-+            try {
-+                wsMessageHandler.handleMessage(appInstanceId, envelope)
-+            } catch (e: CancellationException) {
-+                throw e
-+            } catch (e: Exception) {
-+                logger.error(e) { "Unhandled error processing WS ${envelope.type} from $appInstanceId" }
-+            }
-+        }
-+    }
-+    try {
-+        readLoop { envelope ->
-+            wsSession.recordInboundActivity()
-+            if (WsMessageHandler.isControlOrResponse(envelope.type)) {
-+                wsMessageHandler.handleMessage(appInstanceId, envelope)
-+            } else {
-+                workChannel.send(envelope)
-+            }
-+        }
-+    } finally {
-+        workChannel.close()
-+        onReadLoopFinished()
-+    }
- }
+ // MARK: - Lazy file pasteboard support (NSPasteboardItemDataProvider)
  
- internal data class WholeFileCandidate(
+ private var provideDataCallCount: Int32 = 0
 ```
 
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsPendingRequests.kt` (modified, +101/-14)
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/MacosNativePasteboardTest.kt` (modified, +238/-0)
 ```diff
-@@ -1,25 +1,38 @@
- package com.crosspaste.net.ws
+@@ -1,22 +1,35 @@
+ package com.crosspaste.paste
  
- import io.github.oshai.kotlinlogging.KotlinLogging
--import io.ktor.util.collections.*
-+import kotlinx.atomicfu.locks.SynchronizedObject
-+import kotlinx.atomicfu.locks.synchronized
- import kotlinx.coroutines.CompletableDeferred
- import kotlinx.coroutines.withTimeout
- import kotlin.uuid.ExperimentalUuidApi
- import kotlin.uuid.Uuid
- 
-+internal class WsSessionClosedException(
-+    message: String,
-+) : IllegalStateException(message)
-+
- /**
-  * Manages in-flight WebSocket request-response correlations.
-  *
-- * A requester [open]s a [Pending] slot, sends an envelope stamped with its
-- * [Pending.requestId], then [Pending.await]s the correlated response that the
-- * receive loop delivers through [complete]. [request] bundles those steps for
-- * callers that only need a boolean send outcome.
-+ * A requester [open]s a [Pending] slot bound to a peer ([appInstanceId]) and
-+ * optional [WsSession], sends an envelope stamped with its [Pending.requestId],
-+ * then [Pending.await]s the correlated response that the receive loop delivers
-+ * through [complete]. When a session closes or is replaced, [failForSession],
-+ * [failForPeer], or [failAll] immediately fails matching in-flight waiters
-+ * instead of letting them hang until timeout.
-  */
- internal class WsPendingRequests {
- 
--    private val logger = KotlinLogging.logger {}
-+    private class PendingEntry(
-+        val appInstanceId: String,
-+        val session: WsSession?,
-+        val deferred: CompletableDeferred<WsEnvelope>,
-+    )
- 
--    private val pending: MutableMap<String, CompletableDeferred<WsEnvelope>> = ConcurrentMap()
-+    private val logger = KotlinLogging.logger {}
-+    private val lock = SynchronizedObject()
-+    private val pending: MutableMap<String, PendingEntry> = HashMap()
- 
-     companion object {
-         const val DEFAULT_TIMEOUT_MS = 30_000L
-@@ -37,15 +50,22 @@ internal class WsPendingRequests {
-             }
- 
-         fun close() {
--            pending.remove(requestId)
-+            synchronized(lock) {
-+                pending.remove(requestId)
-+            }
++import com.crosspaste.image.DesktopImageHandler
++import com.crosspaste.paste.plugin.type.DesktopImageTypePlugin
+ import com.crosspaste.platform.macos.MacAppUtils
+ import com.crosspaste.platform.macos.api.FileResolverCallback
+ import com.crosspaste.platform.macos.api.MacosApi
+ import com.crosspaste.test.IntegrationTest
+ import com.sun.jna.Pointer
++import kotlinx.coroutines.runBlocking
++import kotlinx.io.asSource
++import kotlinx.io.buffered
++import okio.Path.Companion.toOkioPath
+ import org.junit.jupiter.api.AfterAll
+ import org.junit.jupiter.api.BeforeAll
+ import org.junit.jupiter.api.condition.EnabledIf
+ import org.junit.jupiter.api.condition.EnabledOnOs
+ import org.junit.jupiter.api.condition.OS
++import java.awt.Color
+ import java.awt.GraphicsEnvironment
++import java.awt.Image
+ import java.awt.Toolkit
+ import java.awt.datatransfer.DataFlavor
+ import java.awt.datatransfer.StringSelection
++import java.awt.image.BufferedImage
+ import java.io.File
++import java.io.InputStream
++import javax.imageio.ImageIO
+ import javax.swing.SwingUtilities
++import kotlin.math.abs
+ import kotlin.test.Test
++import kotlin.test.assertContentEquals
+ import kotlin.test.assertEquals
+ import kotlin.test.assertFalse
+ import kotlin.test.assertNotNull
+@@ -585,4 +598,229 @@ class MacosNativePasteboardTest {
+             cleanupClipboard()
          }
      }
- 
-     @OptIn(ExperimentalUuidApi::class)
--    fun open(): Pending {
-+    fun open(
-+        appInstanceId: String,
-+        session: WsSession? = null,
-+    ): Pending {
-         val requestId = Uuid.random().toString()
-         val deferred = CompletableDeferred<WsEnvelope>()
--        pending[requestId] = deferred
-+        synchronized(lock) {
-+            pending[requestId] = PendingEntry(appInstanceId, session, deferred)
-+        }
-         return Pending(requestId, deferred)
-     }
- 
-@@ -56,11 +76,13 @@ internal class WsPendingRequests {
-      * [send] returning false is reported as an [IllegalStateException].
-      */
-     suspend fun request(
-+        appInstanceId: String,
-+        session: WsSession? = null,
-         envelope: WsEnvelope,
-         timeoutMs: Long = DEFAULT_TIMEOUT_MS,
-         send: suspend (WsEnvelope) -> Boolean,
-     ): WsEnvelope {
--        val slot = open()
-+        val slot = open(appInstanceId, session)
-         try {
-             if (!send(envelope.copy(requestId = slot.requestId))) {
-                 throw IllegalStateException("WebSocket request send failed")
-@@ -80,12 +102,77 @@ internal class WsPendingRequests {
-         requestId: String,
-         response: WsEnvelope,
-     ): Boolean {
--        val deferred = pending.remove(requestId)
--        if (deferred != null) {
--            deferred.complete(response)
-+        val entry = synchronized(lock) { pending.remove(requestId) }
-+        if (entry != null) {
-+            entry.deferred.complete(response)
-             return true
-         }
-         logger.debug { "No pending request for requestId=$requestId" }
-         return false
-     }
 +
-+    /**
-+     * Returns true if at least one in-flight request (optionally excluding [excludeRequestId])
-+     * is currently bound to [session].
-+     */
-+    fun hasInFlightForSession(
-+        session: WsSession,
-+        excludeRequestId: String? = null,
-+    ): Boolean =
-+        synchronized(lock) {
-+            pending.entries.any { (requestId, entry) ->
-+                entry.session === session && requestId != excludeRequestId
-+            }
-+        }
-+
-+    /**
-+     * Fail all in-flight requests bound to [appInstanceId].
-+     *
-+     * @return number of pending requests failed.
-+     */
-+    fun failForPeer(
-+        appInstanceId: String,
-+        reason: String,
-+    ): Int = failMatching(reason) { it.appInstanceId == appInstanceId }
-+
-+    /**
-+     * Fail all in-flight requests bound to [session].
-+     *
-+     * @return number of pending requests failed.
-+     */
-+    fun failForSession(
-+        session: WsSession,
-+        reason: String,
-+    ): Int = failMatching(reason) { it.session === session }
-+
-+    /**
-+     * Fail all in-flight requests across all peers.
-+     *
-+     * @return number of pending requests failed.
-+     */
-+    fun failAll(reason: String): Int = f
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsSession.kt` (modified, +9/-1)
-```diff
-@@ -2,6 +2,7 @@ package com.crosspaste.net.ws
- 
- import com.crosspaste.utils.getJsonUtils
- import io.ktor.websocket.*
-+import kotlinx.atomicfu.atomic
- import kotlinx.coroutines.isActive
- import kotlinx.coroutines.sync.Mutex
- import kotlinx.coroutines.sync.withLock
-@@ -49,10 +50,17 @@ class WsSession(
- ) {
-     private val json = getJsonUtils().JSON
-     private val sendMutex = Mutex()
-+    private val inboundActivityCount = atomic(0L)
- 
-     val isActive: Boolean
-         get() = session.isActive
- 
-+    internal fun recordInboundActivity() {
-+        inboundActivityCount.incrementAndGet()
-+    }
-+
-+    internal fun inboundActivitySnapshot(): Long = inboundActivityCount.value
-+
-     suspend fun sendEnvelope(envelope: WsEnvelope) {
-         sendMutex.withLock {
-             sendEnvelopeLocked(envelope)
-@@ -122,6 +130,6 @@ class WsSession(
- 
-     companion object {
-         private val PING_PAYLOAD = "cp".encodeToByteArray()
--        private const val PING_TIMEOUT_MS = 3_000L
-+        internal const val PING_TIMEOUT_MS = 3_000L
-     }
- }
-```
-
-**File**: `app/src/commonMain/kotlin/com/crosspaste/net/ws/WsSessionManager.kt` (modified, +154/-25)
-```diff
-@@ -3,6 +3,9 @@ package com.crosspaste.net.ws
- import io.github.oshai.kotlinlogging.KotlinLogging
- import io.ktor.util.collections.*
- import kotlinx.coroutines.TimeoutCancellationException
-+import kotlinx.coroutines.currentCoroutineContext
-+import kotlinx.coroutines.ensureActive
-+import kotlinx.coroutines.withTimeoutOrNull
- import kotlin.coroutines.cancellation.CancellationException
- 
- class WsSessionManager {
-@@ -31,8 +34,8 @@ class WsSessionManager {
-         val existing = sessions.put(appInstanceId, session)
-         if (existing != null) {
-             logger.info { "Replaced existing WebSocket session for $appInstanceId" }
--            runCatching { existing.close("Replaced by new session") }
--                .onFailure { e -> logger.warn(e) { "Error closing old WS session for $appInstanceId" } }
-+            pendingRequests.failForSession(existing, "WebSocket session replaced for $appInstanceId")
-+            closeSessionSafely(appInstanceId, existing, "Replaced by new session")
-         } else {
-             logger.info { "Registered WebSocket session for $appInstanceId" }
-         }
-@@ -43,13 +46,16 @@ class WsSessionManager {
-         sessions.remove(appInstanceId)?.let {
-             logger.info { "Unregistered WebSocket session for $appInstanceId" }
-         }
-+        pendingRequests.failForPeer(appInstanceId, "WebSocket session unregistered for $appInstanceId")
-     }
- 
-     fun notifySessionClosed(
-         appInstanceId: String,
-         session: WsSession,
-     ) {
--        if (sessions.remove(appInstanceId, session)) {
-+        val removed = sessions.remove(appInstanceId, session)
-+        pendingRequests.failForSession(session, "WebSocket session closed for $appInstanceId")
-+        if (removed) {
-             logger.info { "Unregistered WebSocket session for $appInstanceId" }
-             onSessionClosed?.invoke(appInstanceId)
-         }
-@@ -62,35 +68,126 @@ class WsSessionManager {
-     fun supportsChunkedPayload(appInstanceId: String): Boolean =
-         sessions[appInstanceId]?.peerSupportsChunkedPayload == true
- 
--    suspend fun probe(appInstanceId: String): Boolean {
-+    fun supportsHeartbeatAck(appInstanceId: String): Boolean =
-+        sessions[appInstanceId]?.let { WsCapability.HEARTBEAT_ACK in it.peerCapabilities } == true
-+
-+    suspend fun probe(
-+        appInstanceId: String,
-+        timeoutMs: Long = WsSession.PING_TIMEOUT_MS,
-+    ): Boolean {
-         val session = sessions[appInstanceId] ?: return false
-         if (!session.isActive) {
-             notifySessionClosed(appInstanceId, session)
-             return false
-         }
--        val success = session.ping()
-+        val success =
-+            if (WsCapability.HEARTBEAT_ACK in session.peerCapabilities) {
-+                if (pendingRequests.hasInFlightForSession(session)) {
-+                    logger.debug { "Skipping WebSocket heartbeat probe for busy session $appInstanceId" }
-+                    return true
-+                }
-+                probeHeartbeat(appInstanceId, session, timeoutMs)
-+            } else {
-+                session.ping()
-+            }
-         if (!success) {
-             notifySessionClosed(appInstanceId, session)
-+            closeSessionSafely(
-+                appInstanceId = appInstanceId,
-+                session = session,
-+                reason = "Heartbeat probe failed",
-+                timeoutMs = PROBE_CLOSE_TIMEOUT_MS,
-+            )
-         }
-         return success
-     }
- 
-+    private suspend fun probeHeartbeat(
-+        appInstanceId: String,
-+        session: WsSession,
-+        timeoutMs: Long,
-+    ): Boolean {
-+        val inboundBefore = session.inboundActivitySnapshot()
-+        val pending = pendingRequests.open(appInstanceId, session)
++    @Test
++    fun `getPasteboardData preserves full physical resolution for 144 DPI HiDPI PNG on NSPasteboard`() {
++        val tempPng = File.createTempFile("native-pb-hidpi-", ".png")
 +        try {
-+            if (sessions[appInstanceId] !== session) return false
-+            val sent =
-+                sendToSession(
-+                    appInstanceId,
-+                    session,
-+                    WsEnvelope(type = WsMessageType.HEARTBEAT, requestId = pending.requestId),
-+                )
-+            if (!sent) return false
++            val source = BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB)
++            assertTrue(ImageIO.write(source, "png", tempPng))
++            assertEquals(
++                0,
++                ProcessBuilder("sips", "-s", "dpiWidth", "144", "-s", "dpiHeight", "144", tempPng.absolutePath)
++                    .start()
++                    .waitFor(),
++                "sips should tag PNG as 144 DPI",
++            )
++            val expectedBytes = tempPng.readBytes()
 +
-+            val response =
-+                try {
-+                    pending.await(timeoutMs)
-+                } catch (_: TimeoutCancellationException) {
-+                    if (session.inboundActivitySnapshot() != inboundBefore ||
-+                        pendingRequests.hasInFlightForSession(session, excludeRequestId = pending.requestId)
-+                    ) {
-+                        logger.debug {
-+                            "WebSocket heartbeat probe timed out while session $appInstanceId showed active traffic; keeping session"
-+                        }
-+                        return true
-+                    }
-+                    logger.warn { "WebSocket heartbeat probe timed out for $appInstanceId" }
-+                    return false
-+                } catch (e: CancellationException) {
-+                    throw e
-+                } catch (e: Exception) 
++            val writeProcess =
++                ProcessBuilder(
++                    "osascript",
++                    "-l",
++                    "JavaScript",
++                    "-e",
++                    """
++                    ObjC.import("AppKit");
++                    var data = $.NSData.dataWithContentsOfFile(${jsQuoted(tempPng.absolutePath)});
++                    var pb = $.NSPasteboard.generalPasteboard;
++                    pb.clearContents;
++                    pb.setDataForType(data, $("public.png"));
++                    """.trimIndent(),
++                ).start()
++            assertEquals(0, writeProcess.waitFor(), "osascript should write 144 DPI PNG to NSPasteboard")
++
++            val changeCount = MacAppUtils.getPasteboardChangeCount()
++            val types = assertNotNull(MacAppUtils.getPasteboardTypes(changeCount))
++            assertTrue("public.png" in types)
++
++            // Confirm stale changeCount returns null and matching changeCount returns exact bytes
++            assertNull(MacAppUtils.getPasteboardData(changeCount - 1, "public.png"))
++            val rawBytes = assertNotNull(MacAppUtils.getPasteboardData(changeCount, "public.png"))
++            assertContentEquals(expectedBytes, rawBytes)
++
++            val awtContents = assertNotNull(systemClipboard.getContents(null))
++            val awtImage = awtContents.getTransferData(DataFlavor.imageFlavor) as Image
++            assertEquals(200, awtImage.getWidth(null), "AWT CImage downscales 144 DPI PNG to logical width")
++            assertEquals(100, awtImage.getHeight(null), "AWT CImage downscales 144 DPI PNG to logical height")
++
++            val wrapped =
++                MacosPasteboardService.wrapWithNativeImage(awtContents, types) { typeName ->
++                    MacAppUtils.getPasteboardData(changeCount, typeName)
++                }
++            val nativeFlavor = wrapped.transferDataFlavors.first { it.isRepresentationClassInputStream }
++            val awtFlavor = wrapped.transferDataFlavors.first { it == DataFlavor.imageFlavor }
++            assertEquals(DesktopImageTypePlugin.X_JAVA_IMAGE, nativeFlavor.humanPresentableName)
++            assertEquals(awtFlavor.humanPresentableName, nativeFlavor.humanPresentableName)
++            val decoded = ImageIO.read(wrapped.getTransferData(nativeFlavor) as InputStream)
++            assertEquals(400, decoded.width)
++            assertEquals(200, decoded.height)
++        } finally {
++            tempPng.delete()
++            cleanupClipboard()
++        }
++    }
++
++    @Test
++    fun `getPasteboardData preserves full physical resolution for 144 DPI HiDPI TIFF on NSPasteboard`() {
++        val tempPng = File.createTempFile("native-pb-hidpi-tiff-", ".png")
++        try {
++            val source = BufferedImage(400, 200, BufferedImage.TYPE_INT_ARGB)
++            assertTrue(ImageIO.write(source, "png", tempPng))
++            assertEqual
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/MacosPasteboardNativeImageTest.kt` (added, +611/-0)
+```diff
+@@ -0,0 +1,611 @@
++package com.crosspaste.paste
++
++import com.crosspaste.app.AppFileType
++import com.crosspaste.app.AppInfo
++import com.crosspaste.db.paste.PasteDao
++import com.crosspaste.image.DesktopImageHandler
++import com.crosspaste.paste.item.ImagesPasteItem
++import com.crosspaste.paste.item.PasteItem
++import com.crosspaste.paste.item.getFilePaths
++import com.crosspaste.paste.plugin.type.DesktopImageTypePlugin
++import com.crosspaste.path.UserDataPathProvider
++import com.crosspaste.platform.Platform
++import com.crosspaste.utils.getJsonUtils
++import io.mockk.coEvery
++import io.mockk.every
++import io.mockk.mockk
++import kotlinx.coroutines.test.runTest
++import okio.Path.Companion.toOkioPath
++import java.awt.Color
++import java.awt.color.ColorSpace
++import java.awt.color.ICC_Profile
++import java.awt.datatransfer.DataFlavor
++import java.awt.datatransfer.Transferable
++import java.awt.datatransfer.UnsupportedFlavorException
++import java.awt.image.BufferedImage
++import java.io.ByteArrayOutputStream
++import java.io.File
++import java.io.InputStream
++import java.util.zip.Deflater
++import javax.imageio.IIOImage
++import javax.imageio.ImageIO
++import javax.imageio.ImageTypeSpecifier
++import javax.imageio.metadata.IIOMetadataNode
++import kotlin.io.path.createTempDirectory
++import kotlin.math.abs
++import kotlin.test.Test
++import kotlin.test.assertContentEquals
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertSame
++import kotlin.test.assertTrue
++
++class MacosPasteboardNativeImageTest {
++
++    // Guard against PasteItem/JsonUtils circular class initialization
++    private val jsonUtils = getJsonUtils()
++
++    // Matches the DataFlavor macOS CClipboard exposes: equals DataFlavor.imageFlavor
++    // (same MIME + representationClass) while reporting humanPresentableName = "image/x-java-image".
++    private val macosAwtImageFlavor =
++        DataFlavor("image/x-java-image;class=java.awt.Image", DesktopImageTypePlugin.X_JAVA_IMAGE)
++
++    private fun simpleTransferable(vararg entries: Pair<DataFlavor, Any>): Transferable {
++        val map = linkedMapOf(*entries)
++        val flavors = map.keys.toTypedArray()
++        return object : Transferable {
++            override fun getTransferDataFlavors(): Array<DataFlavor> = flavors.clone()
++
++            override fun isDataFlavorSupported(flavor: DataFlavor): Boolean = map.containsKey(flavor)
++
++            override fun getTransferData(flavor: DataFlavor): Any =
++                map[flavor] ?: throw UnsupportedFlavorException(flavor)
++        }
++    }
++
++    private fun encodePng(
++        width: Int,
++        height: Int,
++    ): ByteArray {
++        val image = BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB)
++        val out = ByteArrayOutputStream()
++        assertTrue(ImageIO.write(image, "png", out))
++        return out.toByteArray()
++    }
++
++    @Test
++    fun `prefers public png ahead of awt image flavor while keeping single image identity and other flavors`() {
++        val htmlFlavor = DataFlavor("text/html;class=java.lang.String", "text/html")
++        val pngBytes = encodePng(400, 200)
++        val awtImage = BufferedImage(200, 100, BufferedImage.TYPE_INT_ARGB)
++        val delegate =
++            simpleTransferable(
++                htmlFlavor to "<img src=\"https://example.com/shot.png\">",
++                macosAwtImageFlavor to awtImage,
++            )
++        val queried = mutableListOf<String>()
++
++        val wrapped =
++            MacosPasteboardService.wrapWithNativeImage(
++                awtContents = delegate,
++                types = setOf("public.html", "public.tiff", "public.png"),
++            ) { typeName ->
++                queried.add(typeName)
++                if (typeName == "public.png") pngBytes else byteArrayOf(1, 2, 3)
++            }
++
++        assertEquals(listOf("public.png"), queried)
++
++        val flavors = wrapped.transferDataFlavors
++        assertEquals(3, flavors.size)
++        assertEquals(htmlFlavor, flavors[0])
++        assertEquals(DesktopImageTypePlugin.X_JAVA_IMAGE, flavors[1].humanPresentableName)
++        assertTrue(flavors[1].isRepresentationClassInputStream)
++        assertEquals(DataFlavor.imageFlavor, flavors[2])
++        assertEquals(DesktopImageTypePlugin.X_JAVA_IMAGE, flavors[2].humanPresentableName)
++
++        // Native stream flavor can be read repeatedly
++        val read1 = (wrapped.getTransferData(flavors[1]) as InputStream).readBytes()
++        val read2 = (wrapped.getTransferData(flavors[1]) as InputStream).readBytes()
++        assertContentEquals(pngBytes, read1)
++        assertContentEquals(pngBytes, read2)
++        assertSame(awtImage, wrapped.getTransferData(DataFlavor.imageFlavor))
++    }
++
++    @Test
++    fun `falls back to public tiff when public png is absent or unreadable`() {
++        val tiffBytes = byteArrayOf(0x4D, 0x4D, 0x00, 0x2A)
++        val delegate = simpleTransferable(DataFlavor.imageFlavor to BufferedImage(10, 10, BufferedImage.TYPE_INT_ARG
+```
+
+---
+
+### Incident Patch 3: `24fcd680` (2026-12-02)
+**Commit Message**: :bug: write macOS file pastes directly via native NSPasteboard (#5361)
+
+Write pure file-list pastes on macOS directly via NSPasteboard.clearContents() + writeObjects(_:) instead of AWT's CClipboard.setContentsNative, avoiding the legacy declareTypes + writeObjects mismatch that left an empty pasteboardItems[0] without public.file-url and a declared-but-empty text/uri-list type.
+
+Serialize native file writes and AWT writes/fallbacks with a shared lock in MacosPasteboardService and NSLock in MacosApi.swift so concurrent writes cannot interleave and merge separate file payloads.
+
+Fixes #5360
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/paste/MacosPasteboardService.kt` (modified, +110/-0)
+```diff
+@@ -4,6 +4,7 @@ import com.crosspaste.app.AppName
+ import com.crosspaste.app.DesktopAppWindowManager
+ import com.crosspaste.config.CommonConfigManager
+ import com.crosspaste.notification.NotificationManager
++import com.crosspaste.paste.item.PasteItem
+ import com.crosspaste.platform.macos.MacAppUtils
+ import com.crosspaste.sound.SoundService
+ import com.crosspaste.utils.getControlUtils
+@@ -17,7 +18,10 @@ import kotlinx.coroutines.isActive
+ import kotlinx.coroutines.launch
+ import java.awt.Toolkit
+ import java.awt.datatransfer.Clipboard
++import java.awt.datatransfer.DataFlavor
+ import java.awt.datatransfer.Transferable
++import java.io.File
++import java.net.URL
+ import kotlin.time.Duration.Companion.milliseconds
+ 
+ class MacosPasteboardService(
+@@ -47,6 +51,11 @@ class MacosPasteboardService(
+ 
+     private var job: Job? = null
+ 
++    // Serializes in-process writes across both the native NSPasteboard path and
++    // AWT's Clipboard.setContents so clearContents() + writeObjects() cannot
++    // interleave and merge two separate pastes onto the clipboard.
++    private val writeLock = Any()
++
+     init {
+         startRemotePasteboardListener()
+     }
+@@ -156,6 +165,30 @@ class MacosPasteboardService(
+         return if (firstChange && source == AppName) null else source
+     }
+ 
++    override fun writePasteboard(
++        pasteItem: PasteItem,
++        transferable: DesktopWriteTransferable,
++    ) {
++        write(transferable)
++    }
++
++    override fun writePasteboard(
++        pasteData: PasteData,
++        transferable: DesktopWriteTransferable,
++    ) {
++        write(transferable)
++    }
++
++    private fun write(transferable: DesktopWriteTransferable) {
++        writeSerialized(
++            lock = writeLock,
++            transferable = transferable,
++            logger = logger,
++            writeNativeFiles = MacAppUtils::writeFilePathsToPasteboard,
++            writeAwt = { systemClipboard.setContents(it, this) },
++        )
++    }
++
+     override fun lostOwnership(
+         clipboard: Clipboard?,
+         contents: Transferable?,
+@@ -177,6 +210,83 @@ class MacosPasteboardService(
+     }
+ 
+     companion object {
++        internal data class NativeFileWriteRequest(
++            val paths: List<String>,
++            val plainText: String?,
++        )
++
++        private val NATIVE_FILE_WRITE_ALLOWED_FLAVORS: Set<DataFlavor> =
++            setOf(
++                DataFlavor.javaFileListFlavor,
++                DataFlavor.stringFlavor,
++                PasteDataFlavors.URI_LIST_FLAVOR,
++                PasteDataFlavors.URL_FLAVOR,
++                LocalOnlyFlavor,
++            )
++
++        /**
++         * Returns a native macOS `NSPasteboard` file-write request when [transferable]
++         * carries a non-empty file list and no rich non-file flavors (such as images,
++         * HTML, or RTF). Writing pure file pastes natively avoids OpenJDK/JBR
++         * `CClipboard`'s `declareTypes` + `writeObjects` mismatch, which leaves a
++         * ghost `pasteboardItems[0]` without `public.file-url` and an empty
++         * `text/uri-list` declaration that apps like Codex reject on `Cmd+V`.
++         */
++        internal fun extractNativeFileWriteRequest(transferable: DesktopWriteTransferable): NativeFileWriteRequest? {
++            val flavors = transferable.transferDataFlavors
++            if (DataFlavor.javaFileListFlavor !in flavors) return null
++            if (flavors.any { it !in NATIVE_FILE_WRITE_ALLOWED_FLAVORS }) return null
++            if (PasteDataFlavors.URL_FLAVOR in flavors) {
++                val url = transferable.getTransferData(PasteDataFlavors.URL_FLAVOR) as? URL
++                if (url != null && !url.protocol.equals("file", ignoreCase = true)) return null
++            }
++
++            val files =
++                (transferable.getTransferData(DataFlavor.javaFileListFlavor) as? List<*>)
++                    ?.filterIsInstance<File>()
++                    ?: return null
++            if (files.isEmpty()) return null
++
++            val plainText =
++                if (DataFlavor.stringFlavor in flavors) {
++                    transferable.getTransferData(DataFlavor.stringFlavor) as? String
++                } else {
++                    null
++                }
++
++            return NativeFileWriteRequest(
++                paths = files.map { it.absolutePath },
++                plainText = plainText,
++            )
++        }
++
++        internal fun writeSerialized(
++            lock: Any,
++            transferable: DesktopWriteTransferable,
++            logger: KLogger,
++            writeNativeFiles: (paths: List<String>, plainText: String?) -> Int,
++            writeAwt: (Transferable) -> Unit,
++        ) {
++            synchronized(lock) {
++                val fileRequest = extractNativeFileWriteRequest(transferable)
++                if (fileRequest != null) {
++                    val writeChangeCount =
++                        runCatching {
++                            writeNativeFiles(file
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/platform/macos/MacAppUtils.kt` (modified, +14/-0)
+```diff
+@@ -85,6 +85,20 @@ object MacAppUtils {
+     fun getPasteboardSourceAppInfo(expectedChangeCount: Int): String? =
+         MacosApi.getString(INSTANCE.getPasteboardSourceAppInfo(expectedChangeCount))
+ 
++    /**
++     * Writes [paths] directly to `NSPasteboard.general` as clean `NSPasteboardItem`
++     * entries carrying `public.file-url` (and optional `public.utf8-plain-text` on
++     * the first item) plus the `com.crosspaste` self-origin marker. Returns the new
++     * pasteboard change count on success, or -1 on failure.
++     */
++    fun writeFilePathsToPasteboard(
++        paths: List<String>,
++        plainText: String? = null,
++    ): Int {
++        if (paths.isEmpty()) return -1
++        return INSTANCE.writeFilePathsToPasteboard(paths.toTypedArray(), paths.size, plainText)
++    }
++
+     fun isApplicationActive(): Boolean = INSTANCE.isApplicationActive() != 0
+ 
+     fun isPointerOnStatusItem(): Boolean = INSTANCE.isPointerOnStatusItem() != 0
+```
+
+**File**: `app/src/desktopMain/kotlin/com/crosspaste/platform/macos/api/MacosApi.kt` (modified, +6/-0)
+```diff
+@@ -18,6 +18,12 @@ interface MacosApi : Library {
+         resolver: FileResolverCallback,
+     ): Int
+ 
++    fun writeFilePathsToPasteboard(
++        paths: Array<String>,
++        count: Int,
++        plainText: String?,
++    ): Int
++
+     fun getProvideDataCallCount(): Int
+ 
+     fun resetProvideDataCallCount()
+```
+
+**File**: `app/src/desktopMain/swift/MacosApi.swift` (modified, +51/-0)
+```diff
+@@ -40,6 +40,7 @@ public func getPasteboardTypes(expectedChangeCount: Int) -> UnsafePointer<CChar>
+ 
+ private var provideDataCallCount: Int32 = 0
+ private var activeProviders: [LazyFilePasteboardProvider] = []
++private let pasteboardWriteLock = NSLock()
+ 
+ class LazyFilePasteboardProvider: NSObject, NSPasteboardItemDataProvider {
+     private let pathProvider: () -> String?
+@@ -69,6 +70,9 @@ public func writeFilesToPasteboard(
+     guard count > 0 else { return -1 }
+ 
+     let pasteboard = NSPasteboard.general
++    pasteboardWriteLock.lock()
++    defer { pasteboardWriteLock.unlock() }
++
+     pasteboard.clearContents()
+ 
+     activeProviders.removeAll()
+@@ -99,6 +103,53 @@ public func writeFilesToPasteboard(
+     return success ? pasteboard.changeCount : -1
+ }
+ 
++// Writes file paths directly via NSPasteboard.clearContents() + writeObjects(_:)
++// so each file is a clean NSPasteboardItem with public.file-url on item[0..n-1].
++// Avoids OpenJDK/JBR CClipboard's declareTypes + writeObjects mix, which leaves
++// an empty legacy item[0] (without public.file-url) and a declared-but-empty
++// text/uri-list type ahead of the actual file URL item.
++@_cdecl("writeFilePathsToPasteboard")
++public func writeFilePathsToPasteboard(
++    paths: UnsafePointer<UnsafePointer<CChar>?>?,
++    count: Int32,
++    plainText: UnsafePointer<CChar>?
++) -> Int {
++    guard let paths = paths, count > 0 else { return -1 }
++
++    let crosspasteType = NSPasteboard.PasteboardType("com.crosspaste")
++    let text = plainText.map { String(cString: $0) }
++
++    var items: [NSPasteboardItem] = []
++    items.reserveCapacity(Int(count))
++
++    for i in 0..<Int(count) {
++        guard let cPath = paths[i] else { continue }
++        let path = String(cString: cPath)
++        guard !path.isEmpty else { continue }
++
++        let url = URL(fileURLWithPath: path)
++        let item = NSPasteboardItem()
++        item.setString(url.absoluteString, forType: .fileURL)
++        if items.isEmpty, let text = text {
++            item.setString(text, forType: .string)
++        }
++        item.setData(Data(), forType: crosspasteType)
++        items.append(item)
++    }
++
++    guard !items.isEmpty else { return -1 }
++
++    let pasteboard = NSPasteboard.general
++    pasteboardWriteLock.lock()
++    defer { pasteboardWriteLock.unlock() }
++
++    pasteboard.clearContents()
++    activeProviders.removeAll()
++
++    let success = pasteboard.writeObjects(items)
++    return success ? pasteboard.changeCount : -1
++}
++
+ @_cdecl("getProvideDataCallCount")
+ public func getProvideDataCallCount() -> Int32 {
+     return provideDataCallCount
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/MacosNativePasteboardTest.kt` (modified, +157/-0)
+```diff
+@@ -229,6 +229,163 @@ class MacosNativePasteboardTest {
+         }
+     }
+ 
++    @Test
++    fun `writeFilePathsToPasteboard writes single clean NSPasteboardItem with fileURL on item 0`() {
++        val tempDir =
++            kotlin.io.path
++                .createTempDirectory("native-pb file 测试")
++                .toFile()
++        val tempFile = File(tempDir, "sample archive (1).zip")
++        try {
++            tempFile.writeText("zip-bytes")
++            val changeCount = MacAppUtils.writeFilePathsToPasteboard(listOf(tempFile.absolutePath))
++            assertTrue(changeCount >= 0, "Expected valid changeCount, got $changeCount")
++
++            val types = assertNotNull(MacAppUtils.getPasteboardTypes(changeCount))
++            assertTrue(ClipboardConflictRules.MACOS_CROSSPASTE_TYPE in types)
++            assertTrue("public.file-url" in types)
++            assertFalse("text/uri-list" in types, "Must not declare an empty text/uri-list type")
++            assertFalse("public.utf8-plain-text" in types, "Must not invent plain text when omitted")
++
++            val inspectProcess =
++                ProcessBuilder(
++                    "osascript",
++                    "-l",
++                    "JavaScript",
++                    "-e",
++                    """
++                    ObjC.import("AppKit");
++                    var pb = $.NSPasteboard.generalPasteboard;
++                    var items = pb.pasteboardItems;
++                    var count = items.count;
++                    var firstUrl = count > 0 ? ObjC.unwrap(items.objectAtIndex(0).stringForType($("public.file-url"))) : "";
++                    count + "\n" + (firstUrl || "");
++                    """.trimIndent(),
++                ).start()
++            val inspectOutput =
++                inspectProcess.inputStream
++                    .bufferedReader()
++                    .readText()
++                    .trim()
++            assertEquals(0, inspectProcess.waitFor())
++            val lines = inspectOutput.lines()
++            assertEquals("1", lines[0], "Expected exactly 1 NSPasteboardItem, got: $inspectOutput")
++            assertTrue(
++                lines[1].startsWith("file:///") && lines[1].endsWith(".zip"),
++                "Expected item[0] to carry public.file-url directly, got: ${lines[1]}",
++            )
++
++            val contents = systemClipboard.getContents(null)
++            assertNotNull(contents)
++            assertTrue(contents.isDataFlavorSupported(DataFlavor.javaFileListFlavor))
++            @Suppress("UNCHECKED_CAST")
++            val files = contents.getTransferData(DataFlavor.javaFileListFlavor) as List<File>
++            assertEquals(1, files.size)
++            assertEquals(tempFile.canonicalPath, files[0].canonicalPath)
++        } finally {
++            tempFile.delete()
++            tempDir.delete()
++            cleanupClipboard()
++        }
++    }
++
++    @Test
++    fun `writeFilePathsToPasteboard writes multiple files and optional plain text`() {
++        val tempFiles =
++            listOf(
++                File.createTempFile("native-pb-multi-1", ".txt"),
++                File.createTempFile("native-pb-multi-2", ".pdf"),
++                File.createTempFile("native-pb-multi-3", ".zip"),
++            )
++        try {
++            tempFiles.forEach { it.writeText("content") }
++            val expectedText = tempFiles.joinToString("\n") { it.name }
++            val changeCount =
++                MacAppUtils.writeFilePathsToPasteboard(
++                    paths = tempFiles.map { it.absolutePath },
++                    plainText = expectedText,
++                )
++            assertTrue(changeCount >= 0)
++
++            val types = assertNotNull(MacAppUtils.getPasteboardTypes(changeCount))
++            assertTrue(ClipboardConflictRules.MACOS_CROSSPASTE_TYPE in types)
++            assertTrue("public.file-url" in types)
++            assertTrue("public.utf8-plain-text" in types)
++
++            val contents = systemClipboard.getContents(null)
++            assertNotNull(contents)
++            @Suppress("UNCHECKED_CAST")
++            val files = contents.getTransferData(DataFlavor.javaFileListFlavor) as List<File>
++            assertEquals(tempFiles.size, files.size)
++            tempFiles.forEachIndexed { i, expected ->
++                assertEquals(expected.canonicalPath, files[i].canonicalPath)
++            }
++            assertEquals(expectedText, contents.getTransferData(DataFlavor.stringFlavor))
++        } finally {
++            tempFiles.forEach { it.delete() }
++            cleanupClipboard()
++        }
++    }
++
++    @Test
++    fun `writeFilePathsToPasteboard returns -1 for empty list`() {
++        assertEquals(-1, MacAppUtils.writeFilePathsToPasteboard(emptyList()))
++    }
++
++    @Test
++    fun `concurrent writeFilePathsToPasteboard calls leave a single complete payload on NSPasteboard`() {
++        val fileA = File.createTempFile("native-pb-concurrent-a", ".zip")
++        val fileB = File.createTempFile("native-pb-co
+```
+
+**File**: `app/src/desktopTest/kotlin/com/crosspaste/paste/MacosPasteboardFileWriteTest.kt` (added, +310/-0)
+```diff
+@@ -0,0 +1,310 @@
++package com.crosspaste.paste
++
++import com.crosspaste.paste.MacosPasteboardService.Companion.extractNativeFileWriteRequest
++import com.crosspaste.paste.MacosPasteboardService.Companion.writeSerialized
++import io.github.oshai.kotlinlogging.KotlinLogging
++import java.awt.datatransfer.DataFlavor
++import java.awt.image.BufferedImage
++import java.io.ByteArrayInputStream
++import java.io.File
++import java.util.concurrent.CopyOnWriteArrayList
++import java.util.concurrent.CountDownLatch
++import java.util.concurrent.TimeUnit
++import java.util.concurrent.atomic.AtomicInteger
++import java.util.concurrent.atomic.AtomicReference
++import kotlin.concurrent.thread
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertNotNull
++import kotlin.test.assertNull
++import kotlin.test.assertTrue
++
++class MacosPasteboardFileWriteTest {
++
++    @Test
++    fun `extracts native file write request for primary-category file transferable`() {
++        val file = File("/tmp/archive.zip")
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.javaFileListFlavor to listOf(file),
++                    LocalOnlyFlavor to true,
++                ),
++            )
++
++        val request = assertNotNull(extractNativeFileWriteRequest(transferable))
++        assertEquals(listOf(file.absolutePath), request.paths)
++        assertNull(request.plainText)
++    }
++
++    @Test
++    fun `extracts native file write request with plain text for ALL-scope file transferable`() {
++        val file = File("/tmp/report.pdf")
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.javaFileListFlavor to listOf(file),
++                    PasteDataFlavors.URI_LIST_FLAVOR to ByteArrayInputStream(file.absolutePath.encodeToByteArray()),
++                    DataFlavor.stringFlavor to file.name,
++                    PasteDataFlavors.URL_FLAVOR to file.toURI().toURL(),
++                    LocalOnlyFlavor to true,
++                ),
++            )
++
++        val request = assertNotNull(extractNativeFileWriteRequest(transferable))
++        assertEquals(listOf(file.absolutePath), request.paths)
++        assertEquals("report.pdf", request.plainText)
++    }
++
++    @Test
++    fun `extracts multiple file paths in order`() {
++        val files = listOf(File("/tmp/a.txt"), File("/tmp/b.pdf"), File("/tmp/c.zip"))
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.javaFileListFlavor to files,
++                ),
++            )
++
++        val request = assertNotNull(extractNativeFileWriteRequest(transferable))
++        assertEquals(files.map { it.absolutePath }, request.paths)
++        assertNull(request.plainText)
++    }
++
++    @Test
++    fun `returns null when image flavor is also present`() {
++        val file = File("/tmp/photo.png")
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.imageFlavor to BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB),
++                    DataFlavor.javaFileListFlavor to listOf(file),
++                    LocalOnlyFlavor to true,
++                ),
++            )
++
++        assertNull(extractNativeFileWriteRequest(transferable))
++    }
++
++    @Test
++    fun `returns null when html flavor is also present`() {
++        val file = File("/tmp/doc.txt")
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.allHtmlFlavor to "<p>doc</p>",
++                    DataFlavor.javaFileListFlavor to listOf(file),
++                ),
++            )
++
++        assertNull(extractNativeFileWriteRequest(transferable))
++    }
++
++    @Test
++    fun `returns null when non-file URL flavor is present`() {
++        val file = File("/tmp/doc.txt")
++        val transferable =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.javaFileListFlavor to listOf(file),
++                    PasteDataFlavors.URL_FLAVOR to java.net.URI("https://example.com").toURL(),
++                    DataFlavor.stringFlavor to "https://example.com",
++                ),
++            )
++
++        assertNull(extractNativeFileWriteRequest(transferable))
++    }
++
++    @Test
++    fun `returns null for empty file list or non-file transferable`() {
++        val emptyFiles =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.javaFileListFlavor to emptyList<File>(),
++                ),
++            )
++        val textOnly =
++            DesktopWriteTransferable(
++                linkedMapOf(
++                    DataFlavor.stringFlavor to "hello",
++                ),
++            )
++
++        assertNull(extractNativeFileWriteRequest(emptyFiles))
++        assertNull(extractNativeFileWriteRequest(t
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5346** (2026-11-23): :bug: Add WS pause gating, inbound business queue budget, and extension heartbeat_ack support (@guiyanakuang)
-- **PR #5345** (2026-11-22): :bug: Fix WebSocket reconnect upgrade, pending request fast-fail, send cancellation, and heartbeat probe (@guiyanakuang)
-- **PR #5344** (2026-11-19): ⬆️ Bump gradle-wrapper from 9.9.0 to 9.9.1 (@dependabot[bot])
-- **PR #5343** (2026-11-17): :hammer: defer the launch state in GuidePasteDataService (@guiyanakuang)
-- **PR #5342** (2026-11-14): :lipstick: Refresh iPhone and iPad device icons and add iPhone Duo (@guiyanakuang)
-- **PR #5340** (2026-11-12): ⬆️ Bump com.helger:ph-css from 8.2.3 to 8.4.0 (@dependabot[bot])
+- **PR #5377** (2026-12-04): :arrow_up: bump nucleus.tray to 3.0.2 and filekit to 0.17.1 (@guiyanakuang)
+- **PR #5376** (2026-12-04): :zap: avoid duplicate cross-border OSS upload and tune ossutil concurrency (@guiyanakuang)
+- **PR #5373** (2026-12-04): ⬆️ Bump ktor from 3.6.1 to 3.6.2 (@dependabot[bot])
+- **PR #5372** (2026-12-04): :memo: update 2.3.2 changelog and whats-new with latest fixes (@guiyanakuang)
+- **PR #5371** (2026-12-04): :bug: avoid removed v2 SAS negotiation and keep peer unverified on showToken 404 (@guiyanakuang)
+- **PR #5369** (2026-12-04): :bug: preserve earlier poll deadline and retry promptly on fastReconnect failure (@guiyanakuang)
 
 ---
 
@@ -2043,39 +2325,56 @@ Improve WebSocket reconnection and transport stability across shared commonMain 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. :bug: Add WS pause gating, inbound business queue budget, and extension heartbea
+## X. :bug: preserve earlier poll deadline and retry promptly on fastReconnect failure
 
 **RULE**:
-When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/net/routing/WsRouting.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `app/src/commonMain/kotlin/com/crosspaste/sync/GeneralSyncHandler.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CrossPaste/crosspaste-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9498f76d`: :bug: Add WS pause gating, inbound business queue budget, and extension heartbeat_ack support. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe20bcad`: :bug: preserve earlier poll deadline and retry promptly on fastReconnect failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/net/routing/WsRouting.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `app/src/commonMain/kotlin/com/crosspaste/sync/GeneralSyncHandler.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        if (!wsSessionManager.isAcceptingSessions()) {
-            logger.info { "WS connection rejected: $appInstanceId while session manager paused" }
-            close(CloseReason(CloseReason.Codes.GOING_AWAY, "Session manager paused"))
-            return@webSocket
-        }
-
-        if (!wsSessionManager.registerSession(appInstanceId, wsSession)) {
-            return@webSocket
-        }
+    private fun createCallback(
+        onComplete: () -> Unit = {},
+        onReconnectFailure: suspend () -> Unit = {},
+    ): ResolveCallback =
+            onReconnectFailure = onReconnectFailure,
+        // A paired-but-DISCONNECTED peer just proved reachable via mDNS serviceResolved
+        // or a user-initiated reconnect (QR scan / manual IP entry). Clear the failure
+        // backoff without pushing any already-scheduled earlier poll further out, and
+        // if this immediate attempt still lands in DISCONNECTED (e.g. racing the peer's
+        // server coming up), fall back to the first short retry step while preserving
+        // any earlier scheduled deadline.
+        syncPollingManager.resetBackoffPreservingEarlierDeadline()
+        emitEvent(
+            SyncEvent.ForceResolve(
+                currentSyncRuntimeInfo,
+                createCallback(
+                    onReconnectFailure = { syncPollingManager.failPreservingEarlierDeadline() },
+                ),
+            ),
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        wsSessionManager.registerSession(appInstanceId, wsSession)
+    private fun createCallback(onComplete: () -> Unit = {}): ResolveCallback =
+        // A paired-but-DISCONNECTED peer just proved reachable via mDNS serviceResolved.
+        // Treat that reachability edge as a fresh start: clear the connection-failure
+        // backoff so the polling fallback retries promptly if this immediate attempt
+        // races the peer's server coming up, then drive an immediate reconnect.
+        syncPollingManager.reset()
+        forceResolve()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9498f76d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe20bcad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

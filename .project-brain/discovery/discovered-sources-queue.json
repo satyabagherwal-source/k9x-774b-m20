@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T17:52:34.097Z",
+  "updated_at": "2026-12-04T18:11:35.898Z",
   "stats": {
-    "total_discovered": 14268,
-    "approved_pending_harvest": 13561,
+    "total_discovered": 14272,
+    "approved_pending_harvest": 13565,
     "harvested_count": 0,
     "rejected_count": 707,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13556,
+      "COMMUNITY_AND_EXPERT": 13560,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -308977,6 +308977,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
         "fileName": "microsoft-react-native-windows-learnings.md"
+      }
+    },
+    "SRC-B232E7D98AF0": {
+      "id": "SRC-B232E7D98AF0",
+      "url": "https://github.com/rosenpass/rosenpass",
+      "title": "https://github.com/rosenpass/rosenpass",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T18:11:33.310Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rosenpass-rosenpass-learnings.md",
+        "fileName": "rosenpass-rosenpass-learnings.md"
+      }
+    },
+    "SRC-F2CFA9ADC2CE": {
+      "id": "SRC-F2CFA9ADC2CE",
+      "url": "https://github.com/rosenpass/rosenpass-website/issues/304",
+      "title": "https://github.com/rosenpass/rosenpass-website/issues/304",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T18:11:33.460Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rosenpass-rosenpass-learnings.md",
+        "fileName": "rosenpass-rosenpass-learnings.md"
+      }
+    },
+    "SRC-5091958A360C": {
+      "id": "SRC-5091958A360C",
+      "url": "https://rosenpass.eu/docs/rosenpass-project/whitepaper",
+      "title": "https://rosenpass.eu/docs/rosenpass-project/whitepaper",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T18:11:33.612Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rosenpass-rosenpass-learnings.md",
+        "fileName": "rosenpass-rosenpass-learnings.md"
+      }
+    },
+    "SRC-46CC80519963": {
+      "id": "SRC-46CC80519963",
+      "url": "https://example.com/shot.png",
+      "title": "https://example.com/shot.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T18:11:35.898Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
+        "fileName": "crosspaste-crosspaste-desktop-learnings.md"
       }
     }
   }

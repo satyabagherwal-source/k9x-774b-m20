@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T17:52:34.887Z",
-  "total_verified_learnings": 9213,
+  "last_updated": "2026-12-04T18:11:37.058Z",
+  "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30446,
+  "total_items": 30459,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218063,8 +218063,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "c003f226",
-      "content_hash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
+      "source_version": "683552c0",
+      "content_hash": "75be61748ca87cbdbf12ed9ce626493bebf1960dd223df55ae7654815dbcd431",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -218152,6 +218152,11 @@
           "number": 12079,
           "title": "Empirical Invariant Guard in tombstones.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12265,
+          "title": "fix crash when info() is evaluated with remote read",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218159,7 +218164,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T19:07:44.261Z",
+      "verified_at": "2026-12-04T18:11:24.104Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218213,10 +218218,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "c003f226",
-      "content_hash": "1f4123dc3f024a1cb1217a95862d03eb4c9b65d6fca460d9e1ea1cfd5e871f04",
+      "source_version": "683552c0",
+      "content_hash": "afb8ef0617f72eb25535bd4b6c086cdc05cbcb9435fe01be4f6a54d5c7740f29",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T19:07:45.608Z"
+      "persisted_at": "2026-12-04T18:11:25.572Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -237626,8 +237631,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "b716f09c",
-      "content_hash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
+      "source_version": "1d820f24",
+      "content_hash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -237715,6 +237720,11 @@
           "number": 12059,
           "title": "[COR-1113] Fix a fullCount hang for object iteration over ENTRIES()",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12266,
+          "title": "Empirical Invariant Guard in RestAdminLogHandler.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237722,7 +237732,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:44:07.241Z",
+      "verified_at": "2026-12-04T18:11:28.725Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237764,10 +237774,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "b716f09c",
-      "content_hash": "baf9c53a5864dfdb914971224e14143bcb760ff914d88c8ac3c42d9cce0df673",
+      "source_version": "1d820f24",
+      "content_hash": "60a858c36e497dfa85df72ab4e388cace25c6b702f5f60cf60a2dad15c084de2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T17:44:08.062Z"
+      "persisted_at": "2026-12-04T18:11:29.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -237776,10 +237786,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "b716f09c",
-      "content_hash": "57dd49eb52fc97d3bec0e031f14befbff3017a9844e848a2ac5d7f13d2a7a413",
+      "source_version": "1d820f24",
+      "content_hash": "e5365a967deada34b98c979c9246b923dd2960e64d939bf8eff54cf942fb317d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:44:08.297Z"
+      "persisted_at": "2026-12-04T18:11:30.117Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -251279,8 +251289,8 @@
       "slug": "crosspaste-crosspaste-desktop",
       "platform": "github",
       "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
-      "source_version": "cb332596",
-      "content_hash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
+      "source_version": "75656821",
+      "content_hash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
       "dossier_path": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md",
       "promoted_rules": [
@@ -251323,6 +251333,11 @@
           "number": 11723,
           "title": ":bug: fix Windows multi-monitor display detection, focus contention, and search",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12264,
+          "title": ":bug: preserve earlier poll deadline and retry promptly on fastReconnect failure",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251330,7 +251345,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T06:44:44.588Z",
+      "verified_at": "2026-12-04T18:11:20.846Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251396,10 +251411,10 @@
       "relative_path": "08_VERIFICATION/crosspaste-crosspaste-desktop-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrossPaste/crosspaste-desktop",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "cb332596",
-      "content_hash": "fe332fff1080f88c8b47e167293269e86880461e88fed745cd9744e127533d3a",
+      "source_version": "75656821",
+      "content_hash": "e2d36de9e77a35fcafedbd3a7c227524800f6a0b1a5392491cfa23308b42cdfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:44:45.564Z"
+      "persisted_at": "2026-12-04T18:11:22.340Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-base-learnings-core-",
@@ -251445,9 +251460,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crosspaste-crosspaste-desktop-learnings",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8b2b639ddfa6834aa11b5d523d94abc03a5192d29c2b4137192a9f741ade7d2",
+      "content_hash": "f4e331de7f983caf781b9ace2f7a37a2a6bc3b192f132759c9a2d403df60b9e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T06:44:58.894Z"
+      "persisted_at": "2026-12-04T18:11:37.058Z"
     },
     "learn-github-1jehuang-jcode": {
       "learning_id": "learn-github-1jehuang-jcode",
@@ -302084,7 +302099,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "3a7c856e576c15556295caeae206d606e29a2c5648ebea527e92bb15e10a4e42",
+      "content_hash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "promoted_rules": [],
@@ -302093,7 +302108,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:49:13.524Z",
+      "verified_at": "2026-12-04T18:11:12.135Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -302110,9 +302125,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "bfc83839bfc18b78af6debfe145152a5b414d8827dba7cd09076d344338b5cb7",
+      "content_hash": "77f41f436dd363eb3d095fef79a6b864a10abb85e3c078ed9f987e652a68664a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:49:13.972Z"
+      "persisted_at": "2026-12-04T18:11:12.909Z"
     },
     "rule-9257": {
       "learning_id": "rule-9257",
@@ -302148,9 +302163,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "aebfe6c44bea3251ea2c1a0365761e104fcf12537562b34e9ef372e8fedd753c",
+      "content_hash": "51847f11281cfdb27c48bb31143d234b4070ce6154c52fc933b0ce182d8cf465",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T16:49:25.782Z"
+      "persisted_at": "2026-12-04T18:11:35.416Z"
     },
     "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed": {
       "item_id": "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed",
@@ -306046,10 +306061,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "2b311b97",
-      "content_hash": "740aad3a5b4c8d3bf3f3d8685a7bdec4d18426349e4196105d70f01e9d5165d7",
+      "source_version": "683552c0",
+      "content_hash": "e295b94f453d54d3b2e3e1988217417c5446d0ddbb06043702b3ae2d6d927768",
       "domain_letter": "H",
-      "persisted_at": "2026-11-20T11:08:58.400Z"
+      "persisted_at": "2026-12-04T18:11:25.266Z"
     },
     "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant": {
       "item_id": "candidate_directive-hybrid-linear-quadratic-attention-state-retention-invariant",
@@ -352474,10 +352489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crosspaste-crosspaste-desktop-quality-verification-intelligence-crosspaste-cross.md",
       "title": "Quality & Verification Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "repository": "CrossPaste/crosspaste-desktop",
-      "source_version": "9498f76d",
-      "content_hash": "28356f263eba756a93b15c0f3afc78c1f8bab7726ac6c47485e7547910e9c626",
+      "source_version": "75656821",
+      "content_hash": "f490ae216ab30f5a7adb1331f796483e0a155bdf54ec3c318a053a0f59ab2565",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T02:02:04.488Z"
+      "persisted_at": "2026-12-04T18:11:22.023Z"
     },
     "rule-10427": {
       "learning_id": "rule-10427",
@@ -352525,9 +352540,9 @@
       "title": "Quality & Verification Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "repository": "crosspaste-crosspaste-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a01f88d34940cef4cd7f6c2ba0efa2505d7c9c3b863a4e4226578a7b6f696ae",
+      "content_hash": "40a1e67a7b7c8732c1566f078656d4dd0d9f0bae020fdfafe4661ef9dc1a90d7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T02:02:14.314Z"
+      "persisted_at": "2026-12-04T18:11:36.751Z"
     },
     "rule-10428": {
       "learning_id": "rule-10428",
@@ -421908,6 +421923,191 @@
       "content_hash": "3a84290f1097d2b755e00ede3f868acdbf6e9282f3491b5b7ed0ebaf3f5835de",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T17:52:30.941Z"
+    },
+    "learn-github-rosenpass-rosenpass": {
+      "learning_id": "learn-github-rosenpass-rosenpass",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "rosenpass/rosenpass",
+      "repository": "rosenpass/rosenpass",
+      "slug": "rosenpass-rosenpass",
+      "platform": "github",
+      "source_url": "https://github.com/rosenpass/rosenpass",
+      "source_version": "e8356f65",
+      "content_hash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
+      "dossier_path": "07_PROJECT_LEARNING/rosenpass-rosenpass-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/rosenpass-rosenpass-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 12263,
+          "title": "api/mio): close API connections at end of stream",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T18:11:14.746Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-12263": {
+      "learning_id": "rule-12263",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12263,
+      "title": "api/mio): close API connections at end of stream",
+      "source_url": "https://github.com/rosenpass/rosenpass",
+      "source_version": "e8356f65",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:11:14.746Z"
+    },
+    "candidate_directive-api-mio-close-api-connections-at-end-of-stream": {
+      "item_id": "candidate_directive-api-mio-close-api-connections-at-end-of-stream",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VM89-api-mio-close-api-connections-at-end-of-stream.md",
+      "title": "api/mio): close API connections at end of stream",
+      "repository": "rosenpass-rosenpass-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3c04710f6c0f56e868783f9cfe9293a30ba4fefcfcbf75b767db47b70d2f083f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:11:34.090Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rosenpass-rosenpass-technical-construction-intelligence-rosenpass-rosenpass-core.md",
+      "title": "Technical Construction Intelligence: rosenpass/rosenpass Core Invariants",
+      "repository": "rosenpass/rosenpass",
+      "source_version": "e8356f65",
+      "content_hash": "a9e6c6113723dfb71db7ebbc184978e17801d2daefb7aa68e72ca9c4fba4e740",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:11:15.919Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rosenpass-rosenpass": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rosenpass-rosenpass",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rosenpass-rosenpass-verification-protocol-empirical-defect-shield-for-rosenpass-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rosenpass/rosenpass",
+      "repository": "rosenpass/rosenpass",
+      "source_version": "e8356f65",
+      "content_hash": "8f989ca2b8edf42cbfa243dce09c9887f1e7d27e8f9008711eebb4235d5b2bba",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:11:16.225Z"
+    },
+    "rule-12264": {
+      "learning_id": "rule-12264",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12264,
+      "title": ":bug: preserve earlier poll deadline and retry promptly on fastReconnect failure",
+      "source_url": "https://github.com/CrossPaste/crosspaste-desktop",
+      "source_version": "75656821",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:11:20.846Z"
+    },
+    "candidate_directive-bug-preserve-earlier-poll-deadline-and-retry-promptly-on-fastreconnect-failure": {
+      "item_id": "candidate_directive-bug-preserve-earlier-poll-deadline-and-retry-promptly-on-fastreconnect-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VO00-bug-preserve-earlier-poll-deadline-and-retry-promptly-on-fastreconnect-failure.md",
+      "title": ":bug: preserve earlier poll deadline and retry promptly on fastReconnect failure",
+      "repository": "crosspaste-crosspaste-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25f52a4e8d671f595f95baacb4618c67e27f166789522e6af05830e1273a0198",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:11:36.391Z"
+    },
+    "rule-12265": {
+      "learning_id": "rule-12265",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12265,
+      "title": "fix crash when info() is evaluated with remote read",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "683552c0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:11:24.104Z"
+    },
+    "candidate_directive-fix-crash-when-info-is-evaluated-with-remote-read": {
+      "item_id": "candidate_directive-fix-crash-when-info-is-evaluated-with-remote-read",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VF41-fix-crash-when-info-is-evaluated-with-remote-read.md",
+      "title": "fix crash when info() is evaluated with remote read",
+      "repository": "prometheus/prometheus",
+      "source_version": "683552c0",
+      "content_hash": "3ceca6ce452ba08899745c1929a1c08962053c5c57c62276e451aff2c5cb8f6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:11:24.872Z"
+    },
+    "rule-12266": {
+      "learning_id": "rule-12266",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12266,
+      "title": "Empirical Invariant Guard in RestAdminLogHandler.cpp",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "1d820f24",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:11:28.725Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-restadminloghandler-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-restadminloghandler-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VIOD-empirical-invariant-guard-in-restadminloghandler-cpp.md",
+      "title": "Empirical Invariant Guard in RestAdminLogHandler.cpp",
+      "repository": "arangodb/arangodb",
+      "source_version": "1d820f24",
+      "content_hash": "49e27594b11ebc414178671d61669c89ce254682b265debc3b017609c868ff2d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T18:11:29.492Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rosenpass-rosenpass-learnings-technical-construction-intelligence-rosenpass-rose.md",
+      "title": "Technical Construction Intelligence: rosenpass-rosenpass-learnings Core Invariants",
+      "repository": "rosenpass-rosenpass-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7288dbd2f1396c06fbe8df9075ee47738106417db578366d8d32104be89c5396",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:11:34.405Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-rosenpass-rosenpass-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rosenpass-rosenpass-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/rosenpass-rosenpass-learnings-verification-protocol-empirical-defect-shield-for-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for rosenpass-rosenpass-learnings",
+      "repository": "rosenpass-rosenpass-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06fb83610d22632d7629cb781379562fe158c4d06c93655510320f3da7246a83",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T18:11:34.711Z"
     }
   },
   "ai-builder-brain": {

@@ -16133,3 +16133,8 @@ Every entry in this ledger must capture:
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `a2a56f05` | Multi-dimensional audit evidence | 2026-12-04T17:52:19.517Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `85fd9255` | Multi-dimensional audit evidence | 2026-12-04T17:52:21.473Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `99201952` | Multi-dimensional audit evidence | 2026-12-04T17:52:26.204Z |
+| `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-04T18:11:12.526Z |
+| `learn-github-rosenpass-rosenpass` | `https://github.com/rosenpass/rosenpass` | `e8356f65` | Multi-dimensional audit evidence | 2026-12-04T18:11:15.119Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `75656821` | Multi-dimensional audit evidence | 2026-12-04T18:11:21.216Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `683552c0` | Multi-dimensional audit evidence | 2026-12-04T18:11:24.473Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `1d820f24` | Multi-dimensional audit evidence | 2026-12-04T18:11:29.099Z |

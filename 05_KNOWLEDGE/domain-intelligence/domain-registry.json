@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T17:52:34.658Z",
-  "total_records": 3333,
+  "last_updated": "2026-12-04T18:11:36.751Z",
+  "total_records": 3335,
   "domains": {
     "A": {
       "total": 32,
@@ -2003,7 +2003,7 @@
       ]
     },
     "H": {
-      "total": 817,
+      "total": 819,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2821,7 +2821,9 @@
         "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-core-invariants",
         "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva",
         "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian",
-        "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-"
+        "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-",
+        "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant"
       ]
     },
     "I": {
@@ -17486,8 +17488,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "baf9c53a5864dfdb914971224e14143bcb760ff914d88c8ac3c42d9cce0df673",
-      "created_at": "2026-12-03T17:44:08.062Z"
+      "content_hash": "60a858c36e497dfa85df72ab4e388cace25c6b702f5f60cf60a2dad15c084de2",
+      "created_at": "2026-12-04T18:11:29.807Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -32915,8 +32917,8 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-research-knowledge-intelligence-hu.md",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
-      "content_hash": "bfc83839bfc18b78af6debfe145152a5b414d8827dba7cd09076d344338b5cb7",
-      "created_at": "2026-11-26T16:49:13.972Z"
+      "content_hash": "77f41f436dd363eb3d095fef79a6b864a10abb85e3c078ed9f987e652a68664a",
+      "created_at": "2026-12-04T18:11:12.909Z"
     },
     "DOM-D-9D26CBBB": {
       "record_id": "DOM-D-9D26CBBB",
@@ -32966,8 +32968,8 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings-research-knowledge-intel.md",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
-      "content_hash": "aebfe6c44bea3251ea2c1a0365761e104fcf12537562b34e9ef372e8fedd753c",
-      "created_at": "2026-11-26T16:49:25.782Z"
+      "content_hash": "51847f11281cfdb27c48bb31143d234b4070ce6154c52fc933b0ce182d8cf465",
+      "created_at": "2026-12-04T18:11:35.416Z"
     },
     "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tailscale-tailscale-core-invariants",
@@ -34067,8 +34069,8 @@
       "title": "Technical Construction Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-prometheus-prometheus-technical-construction-intelligence-prometheus-prometheus-.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "740aad3a5b4c8d3bf3f3d8685a7bdec4d18426349e4196105d70f01e9d5165d7",
-      "created_at": "2026-11-20T11:08:58.400Z"
+      "content_hash": "e295b94f453d54d3b2e3e1988217417c5446d0ddbb06043702b3ae2d6d927768",
+      "created_at": "2026-12-04T18:11:25.266Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-jev-27b-vl-learnings-core-invar",
@@ -44643,8 +44645,8 @@
       "title": "Quality & Verification Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crosspaste-crosspaste-desktop-quality-verification-intelligence-crosspaste-cross.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "28356f263eba756a93b15c0f3afc78c1f8bab7726ac6c47485e7547910e9c626",
-      "created_at": "2026-11-25T02:02:04.488Z"
+      "content_hash": "f490ae216ab30f5a7adb1331f796483e0a155bdf54ec3c318a053a0f59ab2565",
+      "created_at": "2026-12-04T18:11:22.023Z"
     },
     "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-learnings-core-i": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crosspaste-crosspaste-desktop-learnings-core-i",
@@ -44652,8 +44654,8 @@
       "title": "Quality & Verification Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crosspaste-crosspaste-desktop-learnings-quality-verification-intelligence-crossp.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "0a01f88d34940cef4cd7f6c2ba0efa2505d7c9c3b863a4e4226578a7b6f696ae",
-      "created_at": "2026-11-25T02:02:14.314Z"
+      "content_hash": "40a1e67a7b7c8732c1566f078656d4dd0d9f0bae020fdfafe4661ef9dc1a90d7",
+      "created_at": "2026-12-04T18:11:36.751Z"
     },
     "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rmax-scrapy-redis-core-invariants",
@@ -57562,6 +57564,24 @@
       "repository": "rook-rook-learnings",
       "content_hash": "496c6078e8c7fe183a13de7e8c868cf56c80ee9b836cd329b8ace50c65d66f83",
       "created_at": "2026-12-04T16:18:39.833Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rosenpass/rosenpass Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rosenpass-rosenpass-technical-construction-intelligence-rosenpass-rosenpass-core.md",
+      "repository": "rosenpass/rosenpass",
+      "content_hash": "a9e6c6113723dfb71db7ebbc184978e17801d2daefb7aa68e72ca9c4fba4e740",
+      "created_at": "2026-12-04T18:11:15.919Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-rosenpass-rosenpass-learnings-core-invariant",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: rosenpass-rosenpass-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rosenpass-rosenpass-learnings-technical-construction-intelligence-rosenpass-rose.md",
+      "repository": "rosenpass-rosenpass-learnings",
+      "content_hash": "7288dbd2f1396c06fbe8df9075ee47738106417db578366d8d32104be89c5396",
+      "created_at": "2026-12-04T18:11:34.405Z"
     }
   }
 }

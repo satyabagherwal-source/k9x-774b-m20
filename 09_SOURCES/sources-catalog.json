@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "b716f09c",
+    "sourceVersion": "1d820f24",
     "license": "NOASSERTION",
-    "contentHash": "0a357e01576c405fc37a5ded8df2ff2cb1173c1adc61927abd4adb8d0f026691",
-    "lastHarvestedAt": "2026-12-03T17:44:07.537Z",
+    "contentHash": "440c3b272c5dec2017fb455358d9362c7d3169b267c7063dc3d847afde16ab7c",
+    "lastHarvestedAt": "2026-12-04T18:11:29.099Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "c003f226",
+    "sourceVersion": "683552c0",
     "license": "Apache-2.0",
-    "contentHash": "2670fa0980697dec0cce4004f97f79a6b4cc65ab05eb69b33630342d3bc2ce86",
-    "lastHarvestedAt": "2026-12-03T19:07:44.576Z",
+    "contentHash": "75be61748ca87cbdbf12ed9ce626493bebf1960dd223df55ae7654815dbcd431",
+    "lastHarvestedAt": "2026-12-04T18:11:24.473Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "cb332596",
+    "sourceVersion": "75656821",
     "license": "AGPL-3.0",
-    "contentHash": "894781fd5699514f3a1552f7d58de56379e17cb53c1307ac715c6e13c17785b1",
-    "lastHarvestedAt": "2026-12-02T06:44:44.857Z",
+    "contentHash": "7d911878b871e783265fb08610363da70a441d0f2382157ee244d83b488555c5",
+    "lastHarvestedAt": "2026-12-04T18:11:21.216Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {
@@ -12905,8 +12905,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
     "sourceVersion": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
     "license": "Open-Source",
-    "contentHash": "3a7c856e576c15556295caeae206d606e29a2c5648ebea527e92bb15e10a4e42",
-    "lastHarvestedAt": "2026-11-26T16:49:13.754Z",
+    "contentHash": "8cc513b27e0d212bcf88d09d9ec70db92a53f4a37c0029396520ab957acf85ae",
+    "lastHarvestedAt": "2026-12-04T18:11:12.526Z",
     "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct"
   },
   "erkamyaman-rust-anything": {
@@ -14118,5 +14118,15 @@
     "contentHash": "db5ccf7ef007a32874865eebf31c0ad79577e1ce52c6f53261ab21c21a47849c",
     "lastHarvestedAt": "2026-12-04T06:35:27.250Z",
     "learningId": "learn-huggingface-qwen-qwen4-35b-a3b-fp8"
+  },
+  "rosenpass-rosenpass": {
+    "repository": "rosenpass/rosenpass",
+    "platform": "github",
+    "sourceUrl": "https://github.com/rosenpass/rosenpass",
+    "sourceVersion": "e8356f65",
+    "license": "Apache-2.0",
+    "contentHash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
+    "lastHarvestedAt": "2026-12-04T18:11:15.119Z",
+    "learningId": "learn-github-rosenpass-rosenpass"
   }
 }
