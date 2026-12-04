@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T06:57:24.403Z",
+  "last_updated": "2026-12-04T07:08:02.746Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -18531,14 +18531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image",
-      "content_hash": "0643b5f301e3ff32169a4ee47acc8a64cb48e5456bed99961015501f655cfa05",
-      "verified_at": "2026-11-29T13:24:55.487Z",
+      "content_hash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
+      "verified_at": "2026-12-04T07:08:02.746Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T13:24:55.487Z"
+      "last_updated": "2026-12-04T07:08:02.746Z"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "repository": "Marker-Inc-Korea/AutoRAG",

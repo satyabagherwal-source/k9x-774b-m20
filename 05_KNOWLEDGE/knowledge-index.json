@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T06:58:13.324Z",
+  "last_updated": "2026-12-04T07:08:18.360Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0733d7af66e714f6a82638df68f162d10012e287bb6216fc3e7bb0e7954d5190",
+      "content_hash": "7e769b06686efec744c356df2336aeeacb6ef7b3f4ea8fb1b52dfa44e08646bf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T06:26:58.174Z"
+      "persisted_at": "2026-12-04T07:08:15.924Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "58c2b693f88f0c3488e09573a2f44193e111e2f27d904604f8edb0bfcfcb9e6b",
+      "content_hash": "66eb410208d3e423f2ab51350c2bc13b0b50a38da141d9a69079d6cf4c0e982d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T06:26:58.410Z"
+      "persisted_at": "2026-12-04T07:08:16.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "87e2eb2ce08c997d269805d1bf6ef044773bf816c62f5a6739b3edcd00f7f685",
+      "content_hash": "41e2441490a5d1f6308c81ef7edab63fbebcf9c3514ed5b543ae5b5e599791cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T06:26:58.615Z"
+      "persisted_at": "2026-12-04T07:08:16.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -243101,9 +243101,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad8674172572854dd082f61faab0d9c96f71355044ed3c33e76129e22ee373a9",
+      "content_hash": "c56e52584b9d05a46b36b32f75ce618c46dea4f3e8c9c15983f57a7dc7dfcaf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T05:55:27.551Z"
+      "persisted_at": "2026-12-04T07:08:18.360Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -258749,7 +258749,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "0643b5f301e3ff32169a4ee47acc8a64cb48e5456bed99961015501f655cfa05",
+      "content_hash": "dfbc638998013810b982499a5f2a1303db3764638039ba7b8a299611b1c39e6f",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "promoted_rules": [],
@@ -258758,7 +258758,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T13:24:55.160Z",
+      "verified_at": "2026-12-04T07:08:02.381Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258775,9 +258775,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "5f18c872b948b686f31b74deb2c05667aed9ca2a4b0a10ee64150f6e32130cdf",
+      "content_hash": "46659bd6a12d54c78b4ddbea86f73b0bf28cc964788703ce0da4ebe16a78367a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T13:24:55.721Z"
+      "persisted_at": "2026-12-04T07:08:03.055Z"
     },
     "rule-8652": {
       "learning_id": "rule-8652",
@@ -258964,9 +258964,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed2fab9a76a5db9d99038d9ba556d489696a1a198dcad98f0661baa8555f0c0c",
+      "content_hash": "557e97a23a342ff77e4f1ddbe47b3232da7427afc3d78d6849fcbd0204d1293e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T13:24:58.878Z"
+      "persisted_at": "2026-12-04T07:08:14.461Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -409942,13 +409942,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PHQ5-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6LIQ-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "96f7f721ec1694cfe8f44403eaf81b5894d918e15dc51ea40343b15c8f9b2390",
+      "content_hash": "1db255f43fcb8d8c479cf469ed2405b5fe58b61156ccbdd000a1a532577ad6b5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T06:26:57.918Z"
+      "persisted_at": "2026-12-04T07:08:15.608Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",

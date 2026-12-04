@@ -15990,3 +15990,4 @@
 | `CYCLE-20261204-SGSU` | `2026-12-04T06:57:16.302Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`18609d10...`) |
 | `CYCLE-20261204-SN1B` | `2026-12-04T06:57:24.383Z` | `react-native-webrtc/react-native-webrtc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12189` | Yes (`888fc1c6...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T06:58:09.375Z` | `react-native-webrtc-react-native-webrtc` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-039105B2` [Domain H] | Yes (`04dcaaf4...`) |
+| `CYCLE-20261204-6BL8` | `2026-12-04T07:08:02.732Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`dfbc6389...`) |
