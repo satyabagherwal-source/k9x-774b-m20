@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:37:51.952Z",
+  "last_updated": "2026-12-04T16:47:48.358Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106173,6 +106173,57 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D46C58-bump-version-number.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-VO0O",
+      "directive_title": "keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "fed658aa",
+      "staged_file": "11_INBOX/candidate-directives/CD-VO0O-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-VWCI",
+      "directive_title": "docs(incidents): record I-142 for 80-column analyze overflow",
+      "source_repo": "tw93-mole-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VWCI-docs-incidents-record-i-142-for-80-column-analyze-overflow.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-VUZG",
+      "directive_title": "web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-VUZG-web-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-EAEF59",
+      "directive_title": "Forensic Learning Record (Deep Inspection): MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EAEF59-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-F7A63A",
+      "directive_title": "docs(incidents): record I-142 for 80-column analyze overflow",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tw93-mole",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F7A63A-docs-incidents-record-i-142-for-80-colum.md",
       "staged_date": "2026-12-04"
     }
   ]

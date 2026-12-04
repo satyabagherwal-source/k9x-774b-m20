@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "37861845",
+    "sourceVersion": "6b804213",
     "license": "GPL-3.0",
-    "contentHash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
-    "lastHarvestedAt": "2026-12-02T05:44:09.538Z",
+    "contentHash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
+    "lastHarvestedAt": "2026-12-04T16:47:42.241Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "92f5506f",
+    "sourceVersion": "fed658aa",
     "license": "MIT",
-    "contentHash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
-    "lastHarvestedAt": "2026-12-03T09:40:44.420Z",
+    "contentHash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
+    "lastHarvestedAt": "2026-12-04T16:47:37.272Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "95ab0852b1e8752c2bf1948258fa7aad49c6b4882ffcf81366f10ca77a7c2e7c",
-    "lastHarvestedAt": "2026-11-29T20:46:38.272Z",
+    "contentHash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
+    "lastHarvestedAt": "2026-12-04T16:47:34.579Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

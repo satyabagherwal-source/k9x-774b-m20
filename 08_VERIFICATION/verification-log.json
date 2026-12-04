@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-G8JI",
-    "timestamp": "2026-12-03T03:44:07.998Z",
-    "repository": "loft-sh/vcluster",
-    "learningId": "learn-github-loft-sh-vcluster",
-    "contentHash": "0b07541b8de51b6d01611c1c3950a652abe9a1e38119cec488c9c2db2905fe47",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-GET2",
-    "timestamp": "2026-12-03T03:44:16.118Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "ec7340cbdc944467799471400aff2e5da72d70bcad76baad8019481ba8470e0b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-UGS3",
-    "timestamp": "2026-12-03T03:55:11.859Z",
-    "repository": "siderolabs/talos",
-    "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "3ade3ba3576424d4c33c489cf44294406538d75162d53ed52daa7b4122129b9f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-86BZ",
     "timestamp": "2026-12-03T04:05:51.503Z",
     "repository": "u-root/u-root",
@@ -7490,6 +7445,51 @@
     "repository": "open-policy-agent/opa",
     "learningId": "learn-github-open-policy-agent-opa",
     "contentHash": "5ca2b8985b688b7612bd740d72822c7ca33c2e8935a666af93228c25abdab041",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VLPQ",
+    "timestamp": "2026-12-04T16:47:34.574Z",
+    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+    "contentHash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VNSJ",
+    "timestamp": "2026-12-04T16:47:37.267Z",
+    "repository": "agent-of-empires/agent-of-empires",
+    "learningId": "learn-github-agent-of-empires-agent-of-empires",
+    "contentHash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VRMK",
+    "timestamp": "2026-12-04T16:47:42.236Z",
+    "repository": "tw93/Mole",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

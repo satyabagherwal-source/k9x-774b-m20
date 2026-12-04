@@ -16111,3 +16111,6 @@ Every entry in this ledger must capture:
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `eb8bbd61` | Multi-dimensional audit evidence | 2026-12-04T16:28:41.809Z |
 | `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-04T16:37:33.367Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `218979c7` | Multi-dimensional audit evidence | 2026-12-04T16:37:44.201Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-04T16:47:34.579Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `fed658aa` | Multi-dimensional audit evidence | 2026-12-04T16:47:37.272Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `6b804213` | Multi-dimensional audit evidence | 2026-12-04T16:47:42.241Z |

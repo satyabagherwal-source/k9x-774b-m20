@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T16:37:44.206Z",
-  "total_cycles_completed": 15227,
-  "total_learnings_persisted": 15227,
-  "total_rules_promoted": 13269,
+  "last_updated": "2026-12-04T16:47:42.247Z",
+  "total_cycles_completed": 15230,
+  "total_learnings_persisted": 15230,
+  "total_rules_promoted": 13271,
   "history": [
-    {
-      "timestamp": "2026-12-03T22:58:17.829Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:07:59.048Z",
-      "repository": "LiconStudio/Minimax-H3-VBVR",
-      "learningId": "learn-huggingface-liconstudio-minimax-h3-vbvr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:08:13.470Z",
-      "repository": "aleo-labs-protocol/snarkOS",
-      "learningId": "learn-github-aleo-labs-protocol-snarkos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T23:08:15.407Z",
       "repository": "apache/pinot",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T16:37:44.206Z",
       "repository": "open-policy-agent/opa",
       "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:47:34.585Z",
+      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:47:37.278Z",
+      "repository": "agent-of-empires/agent-of-empires",
+      "learningId": "learn-github-agent-of-empires-agent-of-empires",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T16:47:42.247Z",
+      "repository": "tw93/Mole",
+      "learningId": "learn-github-tw93-mole",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

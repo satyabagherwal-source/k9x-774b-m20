@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T09:40:59.901Z",
+  "timestamp": "2026-12-04T16:47:46.425Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-agent-of-empires-agent-of-empires-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [agent-of-empires-agent-of-empires-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T09:40:59.901Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T16:47:46.425Z`  
 > **Learning ID**: `LEARN-EVO-agent-of-empires-agent-of-empires-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source**: github ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
-> **Source Version**: `92f5506f`  
+> **Source Version**: `fed658aa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T09:40:42.932Z  
+> **Timestamp**: 2026-12-04T16:47:35.848Z  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T09:40:42.758Z  
+> **Harvest Timestamp**: 2026-12-04T16:47:35.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5289 stars
+- **Stars / Engagement**: 5287 stars
 
 ---
 
@@ -1774,13 +1774,11 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6441** (2026-12-02): **Cleartext passphrase exposure through command-line arguments**
-  *Symptoms*: ### What happened?  ### Description  The --passphrase option allows users to provide the authentication passphrase for the remote web dashboard directly through command-line arguments.  However, providing sensitive information through command-line arguments may expose the passphrase in cleartext through shell history and process inspection mechanisms.  ### Steps to reproduce  Start the remote daemon with a passphrase:  `aoe serve --remote --daemon --passphrase 'ExamplePassword123!'`  Inspect the Bash history:  `history | grep -- '--passphrase'`  When shell history is enabled, the command may be retrieved with the passphrase in cleartext.  Depending on the operating system, process lifetime and permissions, the passphrase may also be exposed through process inspection mechanisms such as ps or /proc/<PID>/cmdline.  ### Security impact  An attacker with sufficient access to the shell history or process information could potentially recover the authentication passphrase used to protect the remote AoE dashboard. If the other required authentication material is also obtained, this could allow unauthorized access to agent sessions and their associated terminals, source code and execution environments.  ### Existing alternative  AoE already supports the AOE_SERVE_PASSPHRASE environment variable. While this avoids passing the secret directly as a command-line argument, environment variables are not inherently secure and may still be exposed through shell history or process environment
+- **Issue #6508** (2026-12-03): **Update status: report a command that updates AoE while update checks are off**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## What happens  With `update_check_mode = "off"`, `GET /api/system/update-status` reports `install_method: "unknown"` and `update_command: "aoe update"`. But with checks off, `aoe update` reports "You're on vX (latest). Nothing to do." and exits 0, so the command the Daemon names does nothing.  No banner shows while checks are off, so the Update banner never offers that command. The Structured view's startup error screen does: a newer adapter's only fix is updating AoE (#6320). #6320 works around it in the dashboard by listing every install method's command when the status says checks are off. The Daemon knows the install method and could name the one command that works.  ## Why  Line numbers are on main at 63113186d.  - `get_update_status` (`src/server/api/system.rs`) returns early while checks are off and skips `install_kind()` on purpose ("No banner shows, so don't shell out to `brew`"). So it reports `InstallKind::Unknown`, whose `update_command()` is `aoe update` (`src/update/install.rs:590`). - `aoe update` with no flags runs `check_for_update_with_nightly`. With checks off, `check()` (`src/update/mod.rs:140`) returns `available: false`, and `run` (`src/cli/update.rs`) prints "Nothing to do". - An explicit channel skips the check: `aoe update --channel stable` resolves the release with `resolve_target` (`src/update/mod.rs:298`), which never reads the mode. That only works for install-script (tarball) insta
 
-- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
-  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
+- **Issue #6469** (2026-12-03): **fix(web): bound session-list refreshes and keep a late failure from marking the Daemon unreachable**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ### What problem does this solve?  `useSessions` polls `GET /api/sessions` every 3 s. The poller: - gives each request a deadline and an `AbortController`; - tags each request with a generation, so a request that lost to a newer one is dropped (`web/src/hooks/useSessions.ts:427-460`).  `refresh()` doesn't do any of that (`useSessions.ts:465-468`):  ```ts const refresh = useCallback(() => {   void fetchSessions().then(applyResult); ```  So: 1. **Refreshes pile up.** Each call starts another request with no deadline, so when list responses stall, they all stay outstanding. 2. **A late failure overrides newer evidence.** `applyResult(null)` sets `serverDown(true)`. A refresh that fails after a newer poll succeeded marks the Daemon unreachable, which shows the red banner, even though the API is answering.  Callers include the status stream's `ready` and `resync` frames, and (from #6443) the header's Reconnect.  Reported by the Tessl reviewer on #6443 (comment 4762972917) as pre-existing; #6443 didn't change it.  ### Proposal  Route `refresh()` through the poller's request path: - the same deadline and abort; - a generation check, so an older failure can't override a newer success; - at most one refresh in flight, with a refresh asked for while one runs starting one more after it, rather than piling up.  ### Tests  - Vitest:   - a refresh that fails after a newer poll succeeded leaves `serverDown` false;   - repeated 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1797,855 +1795,1199 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e3210d2` (2026-12-02)
-**Commit Message**: fix(ci): keep the self-merge guard current and pass it outside the self-merge lane (#6455)
+### Incident Patch 1: `7bf130a4` (2026-12-03)
+**Commit Message**: fix(web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests (#6482)
 
-* fix(ci): re-run the self-merge guard when an approval or CI result lands
+* test(web): cover token capture, WS protocol lists and live terminal resume
 
-Review events run workflows from the PR's test merge commit, so PRs whose
-merge commit predates the relay fired no relay run and kept no current guard
-result. The rerun workflow now also wakes on CI completion and on a 20-minute
-sweep of open PRs, re-runs the trusted guard job when a review is newer than
-it, posts a trusted result for heads with no guard job, and waits out a newer
-attempt instead of failing on it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(ci): serialize self-merge guard reruns and stamp posted start time
-
-Addresses review on #6455.
+Refs #6349
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): count only trusted guard results as current
+* fix(web): keep ?session= on plugin pages when the legacy redirect runs
 
-Addresses review on #6455.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(ci): post a guard result when GitHub refuses a re-run for good
-
-Addresses review on #6455.
+Refs #6349
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(ci): skip posting a guard result when the head moved during the reads
+* test(web): fail live tests on a CSP violation
 
-Addresses review on #6455.
+Refs #6349
 
-Co-Authore
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/scripts/self-merge-guard.cjs` (modified, +232/-44)
+* test(web): cover the orphan sweep failed-read window and all sweeps
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): route randomUUID through a guarded helper and lint bare calls
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): assert the create-session request body
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): take the session list error in useOrphanSweep so the guard is tested
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): keep CSP violations across navigations and prove the fixture fails
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): pr
+
+**File**: `web/eslint.config.js` (modified, +5/-0)
 ```diff
-@@ -1,6 +1,11 @@
- // Required check for every PR. The `main: review` ruleset lets SELF_MERGER
--// skip approval as the merging user, whoever wrote the PR, so this check
--// demands a code-owner approval unless the PR qualifies for the lane.
-+// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-+// with a fix, test or docs title) needs this check to stand in for review.
-+// Outside the lane the check passes and the ordinary code-owner review rule
-+// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-+// guard, or its file list is truncated: the merge_group run executes the PR's
-+// own workflow files and the bypass would let it merge unapproved, so the
-+// approval is required. Inside the lane, the check lists what is missing.
- const fs = require('node:fs');
- 
- const SELF_MERGER = 'Seluj78';
-@@ -14,6 +19,10 @@ const LANE_EXCLUDED_TEAMS = ['@agent-of-empires/protected', '@agent-of-empires/r
- // configs decide what the required bot reviews look at.
- const GUARDED_PATHS = ['.github/workflows/self-merge-guard', '.github/scripts/self-merge-guard',
-   '.github/rulesets/', '.github/CODEOWNERS', '.coderabbit.yaml', '.tessl-code-review.yml'];
-+const RELAY_NAME = 'Self-merge guard relay';
-+const ACTIONS_APP_ID = 15368;
-+// Marks results the rerun workflow posts for heads without a guard job.
-+const POSTED_ID = 'self-merge-guard-posted';
- const RERUN_DEADLINE_MS = 4 * 60 * 1000;
- const RERUN_POLL_MS = 10 * 1000;
- const DECISIONS = ['APPROVED', 'CHANGES_REQUESTED', 'DISMISSED'];
-@@ -50,9 +59,17 @@ function ownersOf(codeowners, path) {
-   return owners;
- }
- 
-+const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
-+
- // Pure decision over gathered facts; returns the failed conditions.
- function evaluate({ author, title, headSha, reviews, writers, reviewDecision, unresolvedThreads, files, listedFiles,
--  changedFiles, codeowners }) {
-+  changedFiles, codeowners, enqueuer }) {
-+  const lane = inLane(author, title);
-+  // The files API stops at 3000 entries; an unseen path could be protected.
-+  const truncated = listedFiles < changedFiles;
-+  const gatePath = lane ? undefined : files.find(p =>
-+    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-+  if (!lane && enqueuer !== SELF_MERGER && !gatePath && !truncated) return [];
-   const decisions = latestBy(reviews, r => DECISIONS.includes(r.state) && r.user?.type === 'User');
-   const failures = decisions
-     .filter(r => r.state === 'CHANGES_REQUESTED')
-@@ -61,13 +78,13 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-     r.state === 'APPROVED' && r.commit_id === headSha && r.user.login !== author &&
-     writers.has(r.user.login));
-   if (approved) return failures;
--
--  if (author !== SELF_MERGER) {
--    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
--  }
--  if (!LANE_TITLE.test(title)) {
--    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-+  if (!lane) {
-+    return [...failures,
-+      ...gatePath ? [`${gatePath} changes CI or the guard and needs a code-owner approval`] : [],
-+      ...truncated ? [`only ${listedFiles} of ${changedFiles} changed files could be listed`] : [],
-+      `needs a code-owner approval from a writer on head ${headSha}`];
-   }
-+
-   for (const bot of BOT_REVIEWERS) {
-     const [latest] = latestBy(reviews, r => r.user?.login === bot && r.commit_id === headSha);
-     if (!['COMMENTED', 'APPROVED'].includes(latest?.state)) {
-@@ -77,8 +94,7 @@ function evaluate({ author, title, headSha, reviews, writers, reviewDecision, un
-   if (unresolvedThreads > 0) {
-     failures.push(`${unresolvedThreads} review thread(s) unresolved`);
-   }
--  // The files API stops at 3000 entries; an unseen path could be protected.
--  if (listedFiles < changedFiles) {
-+  if (truncated) {
-     failures.push(`only ${listedFiles} of ${changedFiles} changed files could be listed`);
-   }
-   for (const path of files) {
-@@ -121,16 +137,8 @@ async function reviewState(github, context, number) {
-   return { reviewDecision, unresolvedThreads };
- }
- 
--// `codeowners` defaults to the trusted base checkout's copy.
--async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
--  const number = context.eventName === 'merge_group'
--    ? queuedPr(context.payload.merge_group.head_ref)
--    : context.payload.pull_request.number;
--  if (number === null) {
--    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
--    return;
--  }
--  // Read live state: a re-run reuses the original event payload.
-+// Evaluates PR `number` from live state; a re-run reuses the original payload.
-+async function check(github, context, number, codeowners, enqueuer) {
-   const params = { ...context.repo, pull_number: number, per_page: 100 };
-   const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_numbe
-```
-
-**File**: `.github/scripts/self-merge-guard.test.cjs` (modified, +206/-49)
-```diff
-@@ -43,12 +43,17 @@ test('evaluate', () => {
-     { name: 'scoped test passes', facts: { title: 'test(e2e): x' }, failures: 0 },
-     { name: 'docs passes', facts: { title: 'docs: x' }, failures: 0 },
-     { name: 'scoped docs passes', facts: { title: 'docs(cli): x' }, failures: 0 },
--    { name: 'breaking fix fails', facts: { title: 'fix!: x' }, failures: 1 },
--    { name: 'breaking scoped test fails', facts: { title: 'test(e2e)!: x' }, failures: 1 },
--    { name: 'breaking docs fails', facts: { title: 'docs!: x' }, failures: 1 },
--    { name: 'non-lane type fails', facts: { title: 'feat: x' }, failures: 1 },
--    { name: 'prefix lookalike fails', facts: { title: 'fixup: x' }, failures: 1 },
--    { name: 'other lookalikes fail', facts: { title: 'tests: x' }, failures: 1 },
-+    { name: 'breaking fix is outside the lane', facts: { title: 'fix!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking scoped test is outside the lane', facts: { title: 'test(e2e)!: x', reviews: [] }, failures: 0 },
-+    { name: 'breaking docs is outside the lane', facts: { title: 'docs!: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane type passes', facts: { title: 'feat: x', reviews: [] }, failures: 0 },
-+    { name: 'prefix lookalike passes', facts: { title: 'fixup: x', reviews: [] }, failures: 0 },
-+    { name: 'other lookalikes pass', facts: { title: 'tests: x', reviews: [] }, failures: 0 },
-+    { name: 'non-lane with changes requested and no approval passes',
-+      facts: { title: 'feat: x', reviews: [review('carol', 'CHANGES_REQUESTED')], unresolvedThreads: 2, files: ['Cargo.toml'] },
-+      failures: 0 },
-+    { name: 'lane PR missing a bot review fails with the bot named',
-+      facts: { reviews: [bots[0]] }, failures: 1, message: /tessl-reviewer\[bot\] has no standing review/ },
-     { name: 'stale bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'COMMENTED', old)] }, failures: 1 },
-     { name: 'dismissed bot review fails', facts: { reviews: [bots[0], review('tessl-reviewer[bot]', 'DISMISSED')] }, failures: 1 },
-     { name: 'bot changes requested fails', facts: { reviews: [bots[0], bots[1], review('tessl-reviewer[bot]', 'CHANGES_REQUESTED')] }, failures: 1 },
-@@ -63,29 +68,54 @@ test('evaluate', () => {
-     { name: 'truncated file list fails', facts: { listedFiles: 3000, changedFiles: 3001 }, failures: 1 },
-     { name: 'approval passes a truncated file list',
-       facts: { ...approval, listedFiles: 3000, changedFiles: 3001 }, failures: 0 },
--    { name: 'approval passes non-lane title, threads and protected paths',
--      facts: { ...approval, title: 'feat: x', unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
--    { name: 'approval needs the ruleset decision', facts: { ...approval, title: 'feat: x', reviewDecision: 'REVIEW_REQUIRED' }, failures: 3 },
-+    { name: 'approval passes threads and protected paths',
-+      facts: { ...approval, unresolvedThreads: 3, files: ['Cargo.toml'] }, failures: 0 },
-+    { name: 'approval needs the ruleset decision', facts: { ...approval, reviewDecision: 'REVIEW_REQUIRED' }, failures: 2 },
-     { name: 'approval on old head does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('alice', 'APPROVED', old)] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('alice', 'APPROVED', old)] }, failures: 2 },
-     { name: 'approval without write does not count',
--      facts: { title: 'feat: x', reviewDecision: 'APPROVED', reviews: [...bots, review('bob', 'APPROVED')] }, failures: 1 },
-+      facts: { reviewDecision: 'APPROVED', reviews: [review('bob', 'APPROVED')] }, failures: 2 },
-     { name: 'later changes requested overrides approval',
--      facts: { title: 'feat: x', reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 2 },
-+      facts: { reviews: [...bots, review('alice', 'APPROVED'), review('alice', 'CHANGES_REQUESTED')] }, failures: 1 },
-     { name: 'later comment keeps approval',
--      facts: { ...approval, title: 'feat: x', reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-+      facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('alice', 'COMMENTED')] }, failures: 0 },
-     { name: 'approval still fails on another changes request',
-       facts: { ...approval, reviews: [review('alice', 'APPROVED'), review('carol', 'CHANGES_REQUESTED')] }, failures: 1 },
--    { name: 'other author needs approval even on a lane PR', facts: { author: 'dave' }, failures: 1 },
-+    { name: 'other author passes without approval', facts: { author: 'dave', reviews: [] }, failures: 0 },
-     { name: 'other author passes with approval', facts: { ...approval, author: 'dave' }, failures: 0 },
-+    { name: 'self-merger enqueuing a non-lane PR needs approval',
-+      facts: { author: 'dave', reviews: [], enqueuer: 'Seluj78' }, failures: 1, message: /code-owner approval/ },
-+    {
-```
-
-**File**: `.github/workflows/self-merge-guard-relay.yml` (modified, +4/-2)
-```diff
-@@ -1,7 +1,9 @@
- name: Self-merge guard relay
- 
--# Review events run the PR's own workflow files, so this job does nothing.
--# Its completion wakes self-merge-guard-rerun.yml on the default branch.
-+# Review events run the workflow files of the PR's test merge commit, so this
-+# job does nothing. Its completion wakes self-merge-guard-rerun.yml on the
-+# default branch. A merge commit older than this file fires no relay; the
-+# rerun workflow's sweep covers that.
- 
- on:
-   pull_request_review:
-```
-
-**File**: `.github/workflows/self-merge-guard-rerun.yml` (modified, +25/-4)
-```diff
-@@ -1,26 +1,47 @@
- name: Self-merge guard rerun
- 
-+# Keeps a current Self-merge guard result on every open PR head; see rerun()
-+# in .github/scripts/self-merge-guard.cjs. The sweep covers events that never
-+# reach the relay, such as reviews on a PR whose test merge commit predates
-+# the relay workflow.
-+
- on:
-   # Default-branch code only; reads no artifacts or PR code.
-   workflow_run: # zizmor: ignore[dangerous-triggers]
--    workflows: [Self-merge guard relay]
-+    workflows: [Self-merge guard relay, CI]
-     types: [completed]
-+  schedule:
-+    - cron: '*/20 * * * *'
- 
- permissions:
-   contents: read
-   actions: write
--  checks: read
-+  checks: write
-+  pull-requests: read
- 
- jobs:
-   rerun:
-     name: Re-run self-merge guard
-+    if: >-
-+      github.event_name == 'schedule' ||
-+      github.event.workflow_run.event == 'pull_request' ||
-+      github.event.workflow_run.event == 'pull_request_review'
-+    # One run at a time, so two posts or re-runs cannot race. Job level, so
-+    # runs that skip the job never cancel a pending one. The queue keeps one
-+    # pending run; the next sweep recovers a dropped one's head.
-+    concurrency:
-+      group: self-merge-guard-rerun
-+      cancel-in-progress: false
-     runs-on: ubuntu-latest
--    timeout-minutes: 5
-+    timeout-minutes: 10
-     steps:
-       - uses: actions/checkout@v7.0.1
-         with:
-           persist-credentials: false
--          sparse-checkout: .github/scripts
-+          sparse-checkout-cone-mode: false
-+          sparse-checkout: |
-+            /.github/scripts/
-+            /.github/CODEOWNERS
-       - uses: actions/github-script@v9.0.0
-         with:
-           script: |
-```
-
-**File**: `.github/workflows/self-merge-guard.yml` (modified, +6/-10)
-```diff
-@@ -1,14 +1,8 @@
- name: Self-merge guard
- 
--# Required check; see .github/scripts/self-merge-guard.cjs. Review changes reach
--# it through self-merge-guard-relay.yml and self-merge-guard-rerun.yml.
--# Resolving or reopening a review thread fires no event: re-run this check
--# after resolving the last one. A queued entry keeps its pass if a thread is
--# reopened after it entered the queue.
--#
--# pull_request_target runs base-branch code, which reads the PR only through
--# the API. merge_group runs the queued workflow file but loads the script and
--# CODEOWNERS from the base; a PR touching either already fails at PR level.
-+# Required check; rules are in .github/scripts/self-merge-guard.cjs. merge_group
-+# runs the queued workflow file but loads the script and CODEOWNERS from the base.
-+# Resolving a review thread fires no event: edit the PR or submit a review.
- 
- on:
-   pull_request_target: # zizmor: ignore[dangerous-triggers]
-@@ -19,9 +13,11 @@ permissions:
-   contents: read
-   pull-requests: read
- 
-+# A re-run joins this group, so only a first attempt may cancel others;
-+# otherwise re-runs of two runs on one head cancel each other.
- concurrency:
-   group: self-merge-guard-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha }}
--  cancel-in-progress: true
-+  cancel-in-progress: ${{ github.run_attempt == 1 }}
- 
- jobs:
-   guard:
-```
-
-**File**: `MAINTAINERS.md` (modified, +8/-2)
-```diff
-@@ -26,8 +26,14 @@ code-owner review. The author or the approver squash-merges it. No PR needs
- never with `!`) without approval once the `Self-merge guard` check passes:
- CodeRabbit and Tessl have reviewed the head, no review thread is open, no human
- has requested changes, and no changed path belongs to the `protected` or
--`release` team or configures CodeRabbit. Every other PR needs a code-owner approval on its head,
--whoever merges it. Re-run the check after resolving the last thread. The
-+`release` team or configures CodeRabbit. For a PR in that lane the check lists
-+what is missing. For every other PR the check passes and says nothing about
-+review: the code-owner rule above applies, whoever merges it. Two exceptions
-+fail the check at PR level until a code owner approves: a PR that changes
-+workflows or the guard (the merge queue runs the PR's own workflow files), and
-+a PR whose changed-file list is truncated. A non-lane PR that @Seluj78 enqueues
-+passes at PR level, and the merge queue rejects it without that approval. Resolving a thread fires no event, so after resolving the
-+last one, edit the PR or submit a review to refresh the check. The
- rulesets are versioned in [`.github/rulesets/`](.github/rulesets/). Required
- checks live in `main-ci-and-queue.json` because @Seluj78 bypasses
- `main-review.json`, so checks there would be bypassed too.
-```
-
----
-
-### Incident Patch 2: `27630916` (2026-12-02)
-**Commit Message**: fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence (#6079)
-
-* fix(web): keep streaming code blocks out of highlight cache and document pending-prompt persistence
-
-Partial code blocks streamed through Markdown previously inserted every chunk into the 64-entry highlightSnippet LRU, evicting cached history blocks.
-
-- Add an opt-out cache flag to highlightSnippet and pass cache: false from ShikiSyntaxHighlighter while Markdown is streaming (smooth=true), caching once complete.
-- Keep ShikiSyntaxHighlighter and HighlightedBlock fallback state in sync with cache hits so switching A (hit) -> B (hit) -> C (miss) renders B rather than stale A while C loads.
-- Call clearAcpCache() on logout and document the aoe:acp-pending:v1 / aoe:acp-pending-done:v1 localStorage persistence and cross-tab adoption in docs/development/internals/structured-view.md.
-
-Change-Id: Ib65b8f2b40eb2b0391775a97641013e4d11a678d
-
-* test(web): keep code unchanged across smooth=true->false transition
-
-Change-Id: I48cf63b5cad92f2773ac8b5f828a256b708daeec
-
-* test(web): cover cached tool themes and sign-out cleanup
-
-Exercise the last cached theme while a third theme is loading
-
-**File**: `docs/development/internals/structured-view.md` (modified, +3/-1)
-```diff
-@@ -155,7 +155,9 @@ cursor includes the maximum stored signed sequence rather than dropping it.
- 
- ## Persistence and the context primer
- 
--Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
-+Transcripts persist in a SQLite event log. The web client mirrors each session's reduced state into `localStorage` (`aoe:acp-state:v1:<sessionId>`, 7-day expiry, full replay past the origin quota) so a reload hydrates instantly and fetches only the seq delta.
-+
-+Unconfirmed queued prompts without attachments are persisted separately per row under `aoe:acp-pending:v1:<sessionId>:<rowId>` (7-day expiry; attachment rows are excluded to protect origin quota), while confirmed or removed rows write a terminal tombstone under `aoe:acp-pending-done:v1:<sessionId>:<rowId>` before deleting the pending entry. When a tab reloads or opens a session, `withStoredPendingRows` and `adoptPendingRows` merge active pending entries from other tabs and drop any legacy transcript copy that another tab already marked done, so edits never resurrect a confirmed or cancelled prompt. `clearAcpCache` removes all three key families (per session on session delete, and globally on logout).
- 
- Native ACP HTTP history decodes each existing JSON replay page incrementally, with a fixed-size read buffer and no copy of the entire encoded body. Replay pages and individual events or rows may exceed 16 MiB; the generic daemon response decoder remains size-bounded. The native history decoder retains the 15-second body-read deadline, requires a complete valid document through EOF, and cancels a pending body read if its caller is dropped. Count-based paging and raw/rows cursor metadata are unchanged. This does not change the pre-existing WebSocket message limits.
- 
-```
-
-**File**: `web/src/App.tsx` (modified, +1/-0)
-```diff
-@@ -437,6 +437,7 @@ export default function App() {
- 
-   const handleLogout = async () => {
-     await logout();
-+    clearAcpCache();
-     setLoginAuthenticated(false);
-   };
- 
-```
-
-**File**: `web/src/components/acp/Markdown.test.tsx` (modified, +67/-4)
-```diff
-@@ -11,8 +11,9 @@ import remarkGfm from "remark-gfm";
- 
- import type { FileRefSession } from "../../lib/fileRef";
- 
--const { shikiThemeRef } = vi.hoisted(() => ({
-+const { shikiThemeRef, renderCodeInPrimitive } = vi.hoisted(() => ({
-   shikiThemeRef: { current: { theme: "vitesse-dark", appearance: "dark" } },
-+  renderCodeInPrimitive: { current: null as { language: string; code: string } | null },
- }));
- 
- vi.mock("../../hooks/useShikiTheme", () => ({
-@@ -48,11 +49,16 @@ vi.mock("@assistant-ui/react-markdown", () => ({
-       remarkPlugins: props.remarkPlugins ?? [],
-       components: props.components ?? {},
-     });
-+    const SyntaxHighlighter = props.components?.SyntaxHighlighter;
-     return (
-       <div data-testid="markdown-primitive" className={props.className}>
--        <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
--          {text}
--        </ReactMarkdown>
-+        {renderCodeInPrimitive.current && SyntaxHighlighter ? (
-+          <SyntaxHighlighter {...renderCodeInPrimitive.current} />
-+        ) : (
-+          <ReactMarkdown remarkPlugins={props.remarkPlugins as never} components={props.components as never}>
-+            {text}
-+          </ReactMarkdown>
-+        )}
-       </div>
-     );
+@@ -78,6 +78,11 @@ export default defineConfig([
+             "CallExpression[callee.object.object.name='window'][callee.object.property.name='localStorage'][callee.property.name='setItem']",
+           message: "Use safeSetItem from src/lib/safeStorage.ts instead of bare window.localStorage.setItem.",
+         },
++        {
++          selector: "CallExpression[callee.property.name='randomUUID'], CallExpression[callee.name='randomUUID']",
++          message:
++            "crypto.randomUUID throws on plain-HTTP LAN dashboards (non-secure context). Use newRandomId from src/lib/randomId.ts.",
++        },
+       ],
+     },
    },
-@@ -319,6 +325,7 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     vi.mocked(peekHighlight).mockReset();
-     vi.mocked(peekHighlight).mockReturnValue(undefined);
-     shikiThemeRef.current = { theme: "vitesse-dark", appearance: "dark" };
-+    renderCodeInPrimitive.current = null;
-   });
- 
-   it("keeps a mount-time cache hit while an uncached theme is pending", async () => {
-@@ -348,6 +355,62 @@ describe("ShikiSyntaxHighlighter stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
-   });
- 
-+  it("keeps the most recent cached theme (not an older mount-time theme) while a third theme is pending", async () => {
-+    vi.mocked(peekHighlight).mockImplementation((_code, opts) => {
-+      if (opts?.theme === "vitesse-dark") return '<pre class="shiki">theme A</pre>';
-+      if (opts?.theme === "github-dark") return '<pre class="shiki">theme B</pre>';
-+      return undefined;
-+    });
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
-+    });
-+    const Comp = getSyntaxHighlighter();
-+
-+    const { container, rerender } = render(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme A");
-+
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    expect(container.textContent).toContain("theme B");
-+
-+    shikiThemeRef.current = { theme: "vitesse-light", appearance: "light" };
-+    rerender(<Comp language="rust" code="fn main() {}" />);
-+    await started.promise;
-+    expect(container.textContent).toContain("theme B");
-+    expect(container.textContent).not.toContain("theme A");
-+
-+    pending.resolve('<pre class="shiki">theme C</pre>');
-+    await waitFor(() => {
-+      expect(container.textContent).toContain("theme C");
-+    });
-+  });
-+
-+  it("skips cache insertion while streaming (smooth=true) and caches once complete", async () => {
-+    renderCodeInPrimitive.current = { language: "rust", code: "fn main() {}" };
-+    const { rerender } = render(<Markdown text="streaming" smooth />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+        cache: false,
-+      });
-+    });
-+
-+    vi.mocked(highlightSnippet).mockClear();
-+    rerender(<Markdown text="done" smooth={false} />);
-+    await waitFor(() => {
-+      expect(highlightSnippet).toHaveBeenCalledWith("fn main() {}", {
-+        langHint: "rust",
-+        theme: "vitesse-dark",
-+        appearance: "dark",
-+      });
-+    });
-+  });
-+
-   it("clears highlighted output when a reused block transitions to unfenced text", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
-     const Comp = getSyntaxHighlighter();
 ```
 
-**File**: `web/src/components/acp/Markdown.tsx` (modified, +7/-2)
+**File**: `web/src/App.tsx` (modified, +1/-1)
 ```diff
-@@ -171,6 +171,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-   // git treat the file as binary) so field concatenations cannot collide.
-   const inputKey = `${language ?? ""}\u0000${code}`;
-   const shiki = useShikiTheme();
-+  const complete = useContext(TableSourceContext)?.complete ?? true;
-   // A cache hit renders highlighted on first paint, so a remounted block never flashes plain text.
-   const cached = useMemo(
-     () =>
-@@ -179,10 +180,13 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-         : undefined,
-     [language, code, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
-   const [wrapped, toggleWrap] = useWrapState();
+@@ -681,7 +681,7 @@ function AppContent({
+     loadTrash,
+   });
  
-   useEffect(() => {
-@@ -195,6 +199,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-           langHint: language,
-           theme: shiki.theme,
-           appearance: shiki.appearance,
-+          ...(complete ? {} : { cache: false }),
-         });
-         if (cancelled || !out) return;
-         setResult({ key: inputKey, html: out });
-@@ -205,7 +210,7 @@ function ShikiSyntaxHighlighter({ language, code }: SyntaxHighlighterProps) {
-     return () => {
-       cancelled = true;
+-  useOrphanSweep(sessions, sessionsLoaded && !error, trashedCount);
++  useOrphanSweep(sessions, sessionsLoaded, error, trashedCount);
+ 
+   const pluginUiEntries = usePluginUiEntries();
+   const pluginPages = usePluginPages();
+```
+
+**File**: `web/src/components/session-wizard/SessionWizard.tsx` (modified, +2/-2)
+```diff
+@@ -44,14 +44,14 @@ import {
+   claimPendingCreate,
+   isPendingCreateExpired,
+   PENDING_CREATE_EXPIRED_MESSAGE,
+-  newIdempotencyKey,
+   peekPendingCreate,
+   registerPendingCreate,
+   releasePendingCreate,
+   resolvePendingCreate,
+   retryBody,
+   type PendingCreate,
+ } from "../../lib/pendingCreates";
++import { newRandomId } from "../../lib/randomId";
+ import { useFocusTrap } from "../../hooks/useFocusTrap";
+ import { hasFinePointer } from "../../lib/platform";
+ import { useServerDown } from "../../lib/connectionState";
+@@ -933,7 +933,7 @@ export function SessionWizard({
+         },
+       ),
+       suggestion: prefill?.suggestion ?? restore?.suggestion,
+-      idempotency_key: newIdempotencyKey(),
++      idempotency_key: newRandomId(),
      };
--  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached]);
-+  }, [language, code, inputKey, shiki.theme, shiki.appearance, cached, complete]);
- 
-   const html = cached ?? (result && result.key === inputKey ? result.html : null);
- 
+     // A failed preview counts as nothing to confirm, so it never blocks creation.
+     if (d.sandboxEnabled && !d.scratch && d.path) {
 ```
 
-**File**: `web/src/components/acp/ToolCardChrome.tsx` (modified, +4/-1)
+**File**: `web/src/components/session-wizard/createRequest.test.ts` (modified, +93/-1)
 ```diff
-@@ -346,10 +346,13 @@ export function HighlightedBlock({
-         : undefined,
-     [ansi, effectiveLang, shown, shiki.theme, shiki.appearance],
-   );
--  // Seeded from a mount-time cache hit so a later theme switch keeps that palette.
-+  // Kept in sync with cache hits so a later theme switch shows the latest rendered palette.
-   const [result, setResult] = useState<{ key: string; html: string } | null>(() =>
-     cached !== undefined ? { key: inputKey, html: cached } : null,
-   );
-+  if (cached !== undefined && (result?.key !== inputKey || result.html !== cached)) {
-+    setResult({ key: inputKey, html: cached });
-+  }
- 
-   useEffect(() => {
-     if (ansi) return;
-```
-
-**File**: `web/src/components/acp/ToolCards.render.test.tsx` (modified, +38/-0)
-```diff
-@@ -1387,6 +1387,44 @@ describe("HighlightedBlock stale-content transitions (#3974)", () => {
-     expect(container.textContent).not.toContain("theme A");
+@@ -28,7 +28,9 @@ describe("buildCreateRequest pull_latest_image", () => {
+       [sandbox, false, true, undefined],
+     ];
+     for (const [over, acpCapable, pull, want] of cases) {
+-      const body = buildCreateRequest({ ...initialData, ...over }, acpCapable, { pullLatest: pull });
++      const body = buildCreateRequest({ ...initialData, ...over }, acpCapable, {
++        pullLatest: pull,
++      });
+       expect(body.pull_latest_image, JSON.stringify({ over, acpCapable, pull })).toBe(want);
+     }
    });
- 
-+  it("keeps the second cached highlight while a third theme is pending", async () => {
-+    const code = "fn main() {}";
-+    const highlighted = (theme: string) => `<pre class="shiki" data-theme="${theme}">${code}</pre>`;
-+    const cached = new Map([
-+      ["dark-plus", highlighted("dark-plus")],
-+      ["light-plus", highlighted("light-plus")],
-+    ]);
-+    vi.mocked(peekHighlight).mockImplementation((_code, { theme }) => cached.get(theme));
+@@ -48,3 +50,93 @@ describe("buildCreateRequest issue_text", () => {
+     }
+   });
+ });
 +
-+    const { container, rerender } = render(readCard("/tmp/a.rs", code));
-+    fireEvent.click(container.querySelector("button")!);
-+    const renderedTheme = () => container.querySelector("pre.shiki")?.getAttribute("data-theme");
-+    expect(renderedTheme()).toBe("dark-plus");
++describe("buildCreateRequest body", () => {
++  const worktreeSandbox: Partial<WizardData> = {
++    path: "/repo",
++    title: "T",
++    group: "g",
++    yoloMode: true,
++    useWorktree: true,
++    worktreeBranch: " feat/x ",
++    worktreeBranchDirty: true,
++    baseBranch: " main ",
++    sandboxEnabled: true,
++    sandboxImage: "img:1",
++    extraEnv: ["A=1", ""],
++    hookEnv: ["", "H=2"],
++    extraRepoPaths: ["/a", "/b"],
++    repoBases: { "/a": " dev ", "/b": " " },
++    commandOverride: "cmd",
++    agentModel: "m",
++    agentEffort: "high",
++    profile: "p",
++  };
 +
-+    shikiThemeRef.current = { theme: "light-plus", appearance: "light" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    const pending = Promise.withResolvers<string | null>();
-+    const started = Promise.withResolvers<void>();
-+    vi.mocked(highlightSnippet).mockImplementationOnce(() => {
-+      started.resolve();
-+      return pending.promise;
++  it("builds the full body for a structured new-worktree create", () => {
++    expect(
++      buildCreateRequest({ ...initialData, ...worktreeSandbox }, true, {
++        pullLatest: true,
++      }),
++    ).toEqual({
++      path: "/repo",
++      tool: "claude",
++      title: "T",
++      group: "g",
++      yolo_mode: true,
++      worktree_enabled: true,
++      worktree_branch: "feat/x",
++      create_new_branch: true,
++      workspace: undefined,
++      base_branch: "main",
++      sandbox: true,
++      sandbox_image: "img:1",
++      pull_latest_image: true,
++      extra_env: ["A=1"],
++      hook_env: ["H=2"],
++      extra_repo_paths: ["/a", "/b"],
++      repo_bases: [{ repo: "/a", base_branch: "dev" }],
++      extra_args: undefined,
++      command_override: "cmd",
++      custom_instruction: undefined,
++      initial_prompt: undefined,
++      issue_text: undefined,
++      profile: "p",
++      view: "structured",
++      agent_model: "m",
++      agent_effort: "high",
++      scratch: undefined,
++      skip_on_create: undefined,
++      import_acp_session_id: undefined,
 +    });
-+    shikiThemeRef.current = { theme: "github-dark", appearance: "dark" };
-+    rerender(readCard("/tmp/a.rs", code));
-+    await started.promise;
-+    expect(highlightSnippet).toHaveBeenLastCalledWith(code, {
-+      langHint: "rs",
-+      theme: "github-dark",
-+      appearance: "dark",
-+    });
-+    expect(renderedTheme()).toBe("light-plus");
-+
-+    pending.resolve(highlighted("github-dark"));
-+    await waitFor(() => expect(renderedTheme()).toBe("github-dark"));
 +  });
 +
-   it("clears highlighted output when a reused read card's file becomes extensionless", async () => {
-     vi.mocked(highlightSnippet).mockResolvedValueOnce('<pre class="shiki">highlighted rust</pre>');
- 
-```
-
-**File**: `web/src/lib/snippetHighlighter.test.ts` (modified, +11/-0)
-```diff
-@@ -167,4 +167,15 @@ describe("highlight cache", () => {
-     expect(peekHighlight("fill0", opts)).toBeUndefined();
-     expect(peekHighlight("overflow", opts)).toBeDefined();
-   });
-+
-+  it("does not insert or evict entries when cache is false (streaming chunks)", async () => {
-+    await highlightSnippet("history-block", opts);
-+    for (let i = 0; i < 80; i++) {
-+      const partial = `const chunk = ${i};`;
-+      const html = await highlightSnippet(partial, { ...opts, cache: false });
-+      expect(html).toContain(partial);
-+      expect(peekHighlight(partial, opts)).toBeUndefined();
++  it("omits fields the mode or inputs make meaningless", () => {
++    const base = { ...initialData, ...worktreeSandbox };
++    const cases: [string, Partial<WizardData>, boolean, (keyof ReturnType<typeof buildCreateRequest>)[]][] = [
++      [
++        "scratch drops path and extra repos",
++        { scratch: true },
++        true,
++        ["worktree_branch", "base_branch", "extra_repo_paths", "repo_bases"],
++      ],
++      [
++        "attach-existing drops worktree keys",
++        { attachExisting: true, useWorkspace: true },
++        true,
++        ["base_branch", "workspace", "repo_bases"],
++      ],
++      ["empty hook_env", { hookEnv: ["", ""] }, true, ["hook_env"]],
++      ["no sandbox drops sandbox keys", { sandboxEnabled: false }, true, ["sandbox_image", "extra_env", "hook_env"]],
++      ["agent model and effort need structured", {}, false, ["agent_model", "agent_effort"]],
++    ];
++    for (const [name, over, acp, omitted] of cases) {
++      const body = buildCreateRequest({ ...base, ...over }, acp);
++      for (const k of omitted) expect(body[k], `${name}: ${k}`).toBeUndefined();
 +    }
-+    expect(peekHighlight("history-block", opts)).toBeDefined();
++    expect(buildCreateRequest({ ...base, scratch: true }, true).path).toBe("");
++    expect(buildCreateRequest({ ...base, attachExisting: true }, true).create_new_branch).toBe(false);
++    expect(buildCreateRequest({ ...base, repoBases: { "/a": " ", "/b": "" } }, true).repo_bases).toEqual([]);
++    expect(buildCreateRequest({ ...base, hookEnv: [] }, false).view).toBe("terminal");
 +  });
++});
+```
+
+**File**: `web/src/components/settings/StructuredWidgets.tsx` (modified, +2/-8)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ import { useEffect, useRef, useState } from "react";
+ import { resolvePluginOptions } from "../../lib/api";
++import { newRandomId } from "../../lib/randomId";
+ import type { SettingsObjectField, SettingsOptionSource } from "../../lib/types";
+ import { BUTTON_DANGER_GHOST_SM, BUTTON_GHOST_SM, FIELD_DESCRIPTION, FIELD_LABEL, INSET } from "../../lib/surfaces";
+ import { PanelMessage } from "../panelParts";
+@@ -16,13 +17,6 @@ type Item = Record<string, unknown>;
+ const str = (v: unknown) => (typeof v === "string" ? v : "");
+ const strings = (obj: Record<string, unknown>, keys: string[]) => keys.map((k) => str(obj[k]));
+ 
+-/** A stable item id; the host only needs a unique non-empty string. */
+-function newItemId(): string {
+-  const c = globalThis.crypto;
+-  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+-  return `id-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
+-}
+-
+ /** Host-resolved options, refetched when dependency values change; stale responses are dropped. */
+ function useResolvedOptions(section: string, source: SettingsOptionSource, depends: string[]): Option[] {
+   const [options, setOptions] = useState<Option[]>([]);
+@@ -276,7 +270,7 @@ export function ObjectListField({
+     if (next.every(itemValid)) onChange(next);
+   };
+   const addItem = () => {
+-    const item: Item = { [idField]: newItemId() };
++    const item: Item = { [idField]: newRandomId() };
+     for (const f of fields) {
+       if (f.default !== undefined) item[f.field] = f.default;
+     }
+```
+
+**File**: `web/src/hooks/__tests__/useOrphanSweep.test.tsx` (modified, +33/-6)
+```diff
+@@ -6,10 +6,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
+ vi.mock("../../lib/api", () => ({ fetchAllSessions: vi.fn() }));
+ vi.mock("../../lib/acpDrafts", () => ({ sweepOrphanDrafts: vi.fn() }));
+ vi.mock("../../components/diff/comments/storage", () => ({ sweepOrphanComments: vi.fn() }));
++vi.mock("../../lib/paneLayout", () => ({ sweepOrphanPaneLayouts: vi.fn() }));
++vi.mock("../../lib/diffScope", () => ({ sweepOrphanDiffScopes: vi.fn() }));
+ 
+ import { fetchAllSessions, type SessionsEnvelope } from "../../lib/api";
+ import { sweepOrphanDrafts } from "../../lib/acpDrafts";
+ import { sweepOrphanComments } from "../../components/diff/comments/storage";
++import { sweepOrphanPaneLayouts } from "../../lib/paneLayout";
++import { sweepOrphanDiffScopes } from "../../lib/diffScope";
+ import type { SessionResponse } from "../../lib/types";
+ import { useOrphanSweep } from "../useOrphanSweep";
+ 
+@@ -25,21 +29,40 @@ beforeEach(() => vi.clearAllMocks());
+ 
+ describe("useOrphanSweep", () => {
+   it("sweeps with the live ids alone when the trash is empty", () => {
+-    renderHook(() => useOrphanSweep(rows("a", "b"), true, 0));
++    renderHook(() => useOrphanSweep(rows("a", "b"), true, false, 0));
+     expect(swept()).toEqual(["a", "b"]);
+-    expect(sweepOrphanComments).toHaveBeenCalledWith(new Set(["a", "b"]));
++    for (const sweep of [sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).toHaveBeenCalledWith(new Set(["a", "b"]));
++    }
+     expect(fetchAllSessions).not.toHaveBeenCalled();
+   });
+ 
+   it("waits for the first list", () => {
+-    renderHook(() => useOrphanSweep([], false, 0));
++    renderHook(() => useOrphanSweep([], false, false, 0));
+     expect(sweepOrphanDrafts).not.toHaveBeenCalled();
+   });
+ 
++  it("does not sweep after a failed first read, then sweeps once with the first good list", () => {
++    // A failed read settles as loaded with no sessions and must not wipe state.
++    const { rerender } = renderHook(({ error, sessions }) => useOrphanSweep(sessions, true, error, 0), {
++      initialProps: { error: true, sessions: [] as SessionResponse[] },
++    });
++    for (const sweep of [sweepOrphanDrafts, sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).not.toHaveBeenCalled();
++    }
++
++    rerender({ error: false, sessions: rows("a", "b") });
++    expect(sweepOrphanDrafts).toHaveBeenCalledTimes(1);
++    expect(swept()).toEqual(["a", "b"]);
++    for (const sweep of [sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).toHaveBeenCalledTimes(1);
++    }
++  });
++
+   it("takes the whole inventory from one snapshot, plus sessions created while it was in flight", async () => {
+     let resolve: (value: SessionsEnvelope | null) => void = () => {};
+     vi.mocked(fetchAllSessions).mockReturnValue(new Promise((r) => (resolve = r)));
+-    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, 1), {
++    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, false, 1), {
+       initialProps: { sessions: rows("a") },
+     });
+     expect(sweepOrphanDrafts).not.toHaveBeenCalled();
+@@ -52,18 +75,22 @@ describe("useOrphanSweep", () => {
+     expect(vi.mocked(sweepOrphanComments).mock.calls[0]![0]).toEqual(
+       new Set(["a", "created-meanwhile", "restored", "t"]),
+     );
++    expect(sweepOrphanPaneLayouts).toHaveBeenCalledWith(new Set(["a", "created-meanwhile", "restored", "t"]));
++    expect(sweepOrphanDiffScopes).toHaveBeenCalledWith(new Set(["a", "created-meanwhile", "restored", "t"]));
+     expect(fetchAllSessions).toHaveBeenCalledTimes(1);
+   });
+ 
+   it("skips the sweep when the inventory cannot be read, and sweeps only once", async () => {
+     vi.mocked(fetchAllSessions).mockResolvedValue(null);
+-    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, 1), {
++    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, false, 1), {
+       initialProps: { sessions: rows("a") },
+     });
+     await act(async () => {});
+     rerender({ sessions: rows("a", "b") });
+     await act(async () => {});
+-    expect(sweepOrphanDrafts).not.toHaveBeenCalled();
++    for (const sweep of [sweepOrphanDrafts, sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).not.toHaveBeenCalled();
++    }
+     expect(fetchAllSessions).toHaveBeenCalledTimes(1);
+   });
  });
 ```
 
-**File**: `web/src/lib/snippetHighlighter.ts` (modified, +6/-2)
+**File**: `web/src/hooks/acpSession/useAcpConnection.test.ts` (added, +28/-0)
 ```diff
-@@ -92,6 +92,8 @@ interface SnippetHighlightOpts {
-   langHint: string;
-   theme: string;
-   appearance?: "dark" | "light";
-+  /** Insert the result into the shared LRU cache (default true). Pass false for partial streaming chunks. */
-+  cache?: boolean;
- }
+@@ -0,0 +1,28 @@
++// @vitest-environment jsdom
++import { beforeEach, expect, it, vi } from "vitest";
++
++const auth = vi.hoisted(() => ({ token: null as string | null, secret: "sec" as string | null }));
++vi.mock("../../lib/token", () => ({ getToken: () => auth.token }));
++vi.mock("../../lib/deviceBinding", () => ({
++  getOrCreateDeviceBindingSecret: () => {
++    if (auth.secret === null) throw new Error("no storage");
++    return auth.secret;
++  },
++}));
++
++import { acpSocketProtocols } from "./useAcpConnection";
++
++beforeEach(() => {
++  auth.token = null;
++  auth.secret = "sec";
++});
++
++it.each<[string, string | null, string | null, string[]]>([
++  ["token and secret", "tok", "sec", ["aoe-auth", "tok", "aoe-device.sec"]],
++  ["no token", null, "sec", ["aoe-auth", "aoe-device.sec"]],
++  ["device binding unavailable", "tok", null, ["aoe-auth", "tok"]],
++])("acpSocketProtocols with %s", (_label, token, secret, expected) => {
++  auth.token = token;
++  auth.secret = secret;
++  expect(acpSocketProtocols()).toEqual(expected);
++});
+```
+
+**File**: `web/src/hooks/useAcpSession.ts` (modified, +2/-13)
+```diff
+@@ -30,6 +30,7 @@ import { classifyResolveResponse, reducer, type Action } from "./acpSession/redu
+ import { ACP_MAX_RETRIES, useAcpConnection } from "./acpSession/useAcpConnection";
+ import { cacheGet, cacheSet, flushPersist, sweepExpiredStorage } from "./acpSession/stateCache";
+ import { setLiveQueueCount } from "../lib/acpStateStorage";
++import { newRandomId } from "../lib/randomId";
+ import { useLatestRef } from "./useLatestRef";
  
- interface ResolvedSnippetHighlighter {
-@@ -144,8 +146,10 @@ export async function highlightSnippet(code: string, opts: SnippetHighlightOpts)
-   if (hit !== undefined) return hit;
-   const highlighter = await getSharedHighlighter({ themes: [resolved.theme], langs: [resolved.langId] });
-   const html = highlighter.codeToHtml(code, { lang: resolved.langId, theme: resolved.theme });
--  highlightCache.set(resolved.key, html);
--  if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  if (opts.cache !== false) {
-+    highlightCache.set(resolved.key, html);
-+    if (highlightCache.size > HIGHLIGHT_CACHE_CAP) highlightCache.delete(highlightCache.keys().next().value!);
-+  }
-   return html;
- }
+ export { reducer, transcriptDeltaAction, type Action } from "./acpSession/reducer";
+@@ -279,18 +280,6 @@ function trackQueueWrite(sessionId: string, write: Promise<unknown>): void {
+ /** Waits before re-listing after a failed queue list; then the next poll change or turn retries. */
+ const QUEUE_LIST_RETRY_MS = [2000, 5000, 15000];
  
+-// A UUID v4 even on plain-HTTP LAN hosts, where `crypto.randomUUID` is unavailable.
+-function optimisticPromptId(): string {
+-  const c = globalThis.crypto;
+-  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+-  if (c && typeof c.getRandomValues === "function") {
+-    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (digit) =>
+-      (Number(digit) ^ (c.getRandomValues(new Uint8Array(1))[0]! & (15 >> (Number(digit) / 4)))).toString(16),
+-    );
+-  }
+-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+-}
+-
+ export function useAcpSession(
+   sessionId: string | null,
+   /** Queued prompts can be sent immediately only while the worker is running. */
+@@ -386,7 +375,7 @@ export function useAcpSession(
+         size: Math.floor((a.dataB64.length * 3) / 4),
+         url: `data:${a.mimeType};base64,${a.dataB64}`,
+       }));
+-      const promptId = optimisticPromptId();
++      const promptId = newRandomId();
+       dispatch({ kind: "user_prompt", id: promptId, text, attachments: previews.length > 0 ? previews : undefined });
+       lastActivityRef.current = Date.now();
+       try {
 ```
 
 ---
 
-### Incident Patch 3: `59fc4bd9` (2026-12-02)
-**Commit Message**: security(serve): read the serve passphrase from stdin (#6461)
+### Incident Patch 2: `80a0001f` (2026-12-04)
+**Commit Message**: fix(tui): show when a structured session is working (#6553)
 
-* fix(serve): add --passphrase-stdin and warn on argv passphrase
+* feat(tui): show when a structured session is working
 
-Fixes #6441
+The status banner's dot never moved and the view only repainted on events, so
+a turn that streamed nothing for a while looked finished. Tick the glyph, wake
+on its frame, and say in the composer that Enter still steers or queues.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
 
-* docs(serve): regenerate CLI reference for --passphrase-stdin
+* fix(tui): hold the working frame and scope the steer hint
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+A pass that paints nothing handed on a fresh deadline, so pointer motion over
+an unchanged target could keep the spinner frozen. The composer hint also
+promised steering with only a sub-agent running, where Enter starts a turn.
 
-* fix(serve): read passphrase stdin and warn at the CLI edge, before the lifecycle lock
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
 
-resolve_launch ran under the daemon lifecycle lock, so an idle stdin blocked
-every lifecycle transition, and it is also reached by the TUI, where the argv
-warning was false. Move both into ServeArgs::take_cli_secrets, called once
-from main before lock_for_startup.
+* fix(tui): schedule the working frame on a fixed boundary
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Storing a pending deadline meant every housekeeping tick that painted nothing
+cleared or replaced it, so the spinner could stall. Count frames from one
+origin instead: the boundary is a pure function of the clock, so passes that
+paint nothing hand on the same instant.
 
-* fix(serve): refuse a terminal stdin for --passphrase-stdin and strip one line ending
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* fix(tui): stop the working animatio
 
-* docs(serve): regenerate CLI reference for piped-only --passphrase-stdin
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(serve): keep a bare trailing CR in the stdin passphrase
-
-Only strip CR when it follows the LF line terminator, so a passphrase that
-ends in CR with no newline is read as given.
-
-Co-Authored-By: Claude
-
-**File**: `docs/cli/reference.md` (modified, +2/-1)
+**File**: `src/acp/client/ws.rs` (modified, +15/-0)
 ```diff
-@@ -1861,8 +1861,9 @@ Start the aoe daemon: REST/WebSocket API, plus the web dashboard in builds that
- * `--stop` — Stop a running daemon
- * `--status` — Print the local daemon's PID, mode, URLs, and log path. With `AOE_DAEMON_URL` set, report the remote daemon's reachability and token state instead. Exits non-zero when no daemon is running. Useful for shell scripts that want to know whether a daemon is up without parsing `ps`.
+@@ -116,6 +116,21 @@ pub struct WsHandle {
+ const SHUTDOWN_GRACE: Duration = Duration::from_millis(200);
  
--   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
-+   `--status` is read-only and incompatible with every flag that would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or the bind config of a fresh daemon (`--no-auth`, `--auth`, `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`, `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`, `--allowed-host`, `--allowed-origin`). Clap reports the misuse instead of silently ignoring the extras.
- * `--passphrase <PASSPHRASE>` — Require a passphrase for login (second-factor auth). Can also be set via AOE_SERVE_PASSPHRASE environment variable
-+* `--passphrase-stdin` — Read the passphrase from one line of piped stdin; a terminal is refused. Recommended over --passphrase, which is visible in shell history and process listings
- * `--open` — Open the dashboard URL in the default browser during Daemon startup. Ignored in a build with no dashboard bundle, under --daemon or --remote, and whenever no browser the user could see is reachable: over SSH without a forwarded display, or on Linux/BSD with no display server. `BROWSER` overrides the check on platforms whose launcher reads it, which excludes macOS
- * `--restart` — Restart the running managed daemon with its recorded policy. Missing credentials are rejected before stopping it
- * `--rollback` — Restore the retained managed launch, including a core replaced by the dashboard
-```
-
-**File**: `docs/guides/web-dashboard.md` (modified, +5/-4)
-```diff
-@@ -121,7 +121,8 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--port` | 8080 | Port to listen on |
- | `--host` | 127.0.0.1 | Bind address; `0.0.0.0` for LAN/VPN access |
- | `--auth` | `token` | `token` (URL token), `passphrase` (login wall only), `none` (requires `--behind-proxy` or `--tailnet`). `--no-auth` is an alias for `none` |
--| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase` |
-+| `--passphrase` | | Passphrase for the login wall, also read from `AOE_SERVE_PASSPHRASE`. Valid with `--auth=token` and `--auth=passphrase`. Visible in shell history and process listings; prefer `--passphrase-stdin` |
-+| `--passphrase-stdin` | | Read the passphrase from one line of piped stdin; a terminal is refused. Conflicts with `--passphrase` |
- | `--behind-proxy` | off | An external proxy terminates TLS: sets `; Secure` cookies and trusts `X-Forwarded-For` and `X-Forwarded-Proto` only from loopback peers. Spawns no tunnel and requires at least one `--allowed-host` |
- | `--dangerously-allow-plaintext-remote` | off | Accept plain HTTP from non-loopback peers instead of answering `426`; see [Security](#security) |
- | `--allowed-host` | | Extra `Host` the [DNS-rebinding gate](#dns-rebinding) accepts (repeatable) |
-@@ -133,7 +134,7 @@ In `--remote` and `--tailnet` modes the token rotates every four hours. Use `aoe
- | `--read-only` | off | View terminals but send no keystrokes |
- | `--daemon` / `--stop` | off | Fork to the background, or stop a running daemon |
- 
--`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase` or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
-+`--auth=none` always requires `--behind-proxy` or `--tailnet`: a loopback TCP peer can be a sandbox container (Docker Desktop, OrbStack and Podman machine forward `host.docker.internal` to host `127.0.0.1`) or another local user, so it cannot be trusted as the owner. `--auth=passphrase` on a non-loopback bind requires `--behind-proxy` or `--tailnet`. Passphrase mode requires `--passphrase`, `--passphrase-stdin`, or `AOE_SERVE_PASSPHRASE`; combining a passphrase with `--auth=none` is refused. Public `--remote` tunnels require both token auth and a passphrase and refuse reduced-auth modes. See [Authentication](#authentication).
- 
- ### CityHall client mode
- 
-@@ -185,9 +186,9 @@ AoE refuses to start when port 443 has any Serve or Funnel config, or `tailscale
- When TLS is terminated by an external proxy (Traefik, nginx, Caddy) forwarding to `aoe serve` on loopback (often through an SSH reverse tunnel), use `--behind-proxy` so cookies carry `; Secure` and the rate limiter keys by the real client IP:
- 
- ```bash
--aoe serve \
-+printf '%s\n' "$AOE_PASSPHRASE" | aoe serve \
-   --host 127.0.0.1 --port 42041 \
--  --auth=passphrase --passphrase "$AOE_PASSPHRASE" \
-+  --auth=passphrase --passphrase-stdin \
-   --behind-proxy \
-   --allowed-host aoe.example.com
- ```
-```
-
-**File**: `src/cli/serve.rs` (modified, +125/-7)
-```diff
-@@ -3,6 +3,7 @@
- use anyhow::{bail, Context, Result};
- use clap::{Args, ValueEnum};
- use std::future::Future;
-+use std::io::IsTerminal;
- use std::path::PathBuf;
- use std::sync::Mutex;
- 
-@@ -39,7 +40,7 @@ impl AuthMode {
- #[derive(Args)]
- pub struct ServeArgs {
-     /// Serve the private local API without opening TCP or a dashboard.
--    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "allowed_host", "allowed_origin"])]
-+    #[arg(long, conflicts_with_all = ["remote", "tailnet", "behind_proxy", "port", "host", "auth", "no_auth", "open", "passphrase", "passphrase_stdin", "allowed_host", "allowed_origin"])]
-     pub core_only: bool,
- 
-     /// Port to listen on. Falls back to the `AOE_SERVE_PORT` environment
-@@ -173,7 +174,7 @@ pub struct ServeArgs {
-     /// `--status` is read-only and incompatible with every flag that
-     /// would change daemon state (`--stop`, `--daemon`, `--remote`, `--tailnet`) or
-     /// the bind config of a fresh daemon (`--no-auth`, `--auth`,
--    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--port`,
-+    /// `--behind-proxy`, `--read-only`, `--passphrase`, `--passphrase-stdin`, `--port`,
-     /// `--tunnel-name`, `--no-tailscale`, `--tunnel-url`, `--funnel-port`, `--open`,
-     /// `--allowed-host`, `--allowed-origin`).
-     /// Clap reports the misuse instead of silently ignoring the extras.
-@@ -182,7 +183,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "daemon", "remote", "tailnet", "restart",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -194,6 +195,12 @@ pub struct ServeArgs {
-     #[arg(long)]
-     pub passphrase: Option<String>,
- 
-+    /// Read the passphrase from one line of piped stdin; a terminal is refused.
-+    /// Recommended over --passphrase, which is visible in shell history and
-+    /// process listings.
-+    #[arg(long, conflicts_with = "passphrase")]
-+    pub passphrase_stdin: bool,
+ impl WsHandle {
++    /// A handle that never yields a frame, for views that only need a live
++    /// connection to exist.
++    #[cfg(test)]
++    pub(crate) fn for_test() -> Self {
++        let (_frame_tx, frame_rx) = mpsc::channel(1);
++        let shutdown = tokio_util::sync::CancellationToken::new();
++        let _drop_guard = shutdown.clone().drop_guard();
++        Self {
++            rx: frame_rx,
++            task: tokio::spawn(std::future::pending()),
++            shutdown,
++            _drop_guard,
++        }
++    }
 +
-     /// Open the dashboard URL in the default browser during Daemon startup.
-     /// Ignored in a build with no dashboard bundle, under --daemon or --remote,
-     /// and whenever no browser the user could see is reachable: over SSH
-@@ -218,7 +225,7 @@ pub struct ServeArgs {
-         conflicts_with_all = [
-             "stop", "status", "daemon", "daemon_child", "core_only", "remote", "tailnet", "rollback",
-             "no_auth", "auth", "behind_proxy", "dangerously_allow_plaintext_remote",
--            "read_only", "cityhall", "passphrase", "port", "host",
-+            "read_only", "cityhall", "passphrase", "passphrase_stdin", "port", "host",
-             "tunnel_name", "no_tailscale", "tunnel_url", "funnel_port", "open",
-             "allowed_host", "allowed_origin",
-         ],
-@@ -229,7 +236,7 @@ pub struct ServeArgs {
-     #[arg(long, conflicts_with_all = [
-         "stop", "status", "restart", "daemon", "daemon_child", "core_only",
-         "remote", "tailnet", "no_auth", "auth", "behind_proxy", "read_only", "cityhall",
--        "passphrase", "port", "host", "tunnel_name", "no_tailscale",
-+        "passphrase", "passphrase_stdin", "port", "host", "tunnel_name", "no_tailscale",
-         "tunnel_url", "funnel_port", "open", "allowed_host", "allowed_origin",
-     ])]
-     pub rollback: bool,
-@@ -242,6 +249,33 @@ enum LaunchMode {
+     pub async fn recv(&mut self) -> Option<Result<WsMessage, WsError>> {
+         self.rx.recv().await
+     }
+```
+
+**File**: `src/tui/structured_view/embedded.rs` (modified, +2/-1)
+```diff
+@@ -645,7 +645,8 @@ impl EmbeddedView {
+         self.active && super::handle_hover(&mut self.state, col, row)
+     }
+ 
+-    /// When the view next changes without an event (toast or notice expiry).
++    /// When the view next changes without an event (toast or notice expiry, or
++    /// the next working frame).
+     pub fn next_deadline(&self) -> Option<std::time::Instant> {
+         super::next_wake(&self.state, self.toast_deadline).map(Instant::into_std)
+     }
+```
+
+**File**: `src/tui/structured_view/mod.rs` (modified, +90/-3)
+```diff
+@@ -14,6 +14,7 @@ pub mod slash;
+ pub mod state;
+ 
+ use std::io::Stdout;
++use std::sync::LazyLock;
+ use std::time::Duration;
+ 
+ use anyhow::{Context, Result};
+@@ -1113,13 +1114,37 @@ pub(super) fn handle_hover(state: &mut StructuredViewState, col: u16, row: u16)
+     changed
  }
  
- impl ServeArgs {
-+    /// Consume CLI-only secret inputs before any daemon lock is taken.
-+    pub fn take_cli_secrets(&mut self) -> Result<()> {
-+        if self.passphrase_stdin && std::io::stdin().is_terminal() {
-+            bail!(
-+                "--passphrase-stdin needs piped input (stdin is a terminal, so the passphrase \
-+                 would be echoed); pipe it, e.g. `pass show aoe | aoe serve --passphrase-stdin`, \
-+                 or set AOE_SERVE_PASSPHRASE"
-+            );
++/// Repaint interval while the working banner animates. Shorter than the frame
++/// itself, so no frame is skipped; the home list's spinners tick at the same
++/// cadence.
++pub(crate) const WORKING_FRAME: Duration = Duration::from_millis(120);
++
++/// Frame boundaries are counted from one origin so a pass that paints nothing,
++/// such as pointer motion over an unchanged target, hands on the boundary it
++/// found instead of scheduling one further out.
++static FRAME_ORIGIN: LazyLock<Instant> = LazyLock::new(Instant::now);
++
++/// The next working frame after `now`.
++fn next_working_frame(now: Instant) -> Instant {
++    let windows =
++        now.saturating_duration_since(*FRAME_ORIGIN).as_millis() / WORKING_FRAME.as_millis();
++    let frames = u32::try_from(windows).unwrap_or(u32::MAX);
++    *FRAME_ORIGIN + WORKING_FRAME.saturating_mul(frames) + WORKING_FRAME
++}
++
+ /// The earliest instant the view changes without an event: the toast clearing,
+-/// a notice timing out, or the wakeup badge changing. Shared with the embedded
+-/// variant.
++/// a notice timing out, a wakeup badge changing, or the next working frame.
++/// Shared with the embedded variant.
+ fn next_wake(state: &StructuredViewState, toast_deadline: Option<Instant>) -> Option<Instant> {
+     let notice = state.next_notice_deadline().map(Instant::from_std);
+     let wakeup = state.next_wakeup_deadline().map(Instant::from_std);
+-    [toast_deadline, notice, wakeup].into_iter().flatten().min()
++    let working = state
++        .is_working()
++        .then(|| next_working_frame(Instant::now()));
++    [toast_deadline, notice, wakeup, working]
++        .into_iter()
++        .flatten()
++        .min()
+ }
+ 
+ /// Clear an elapsed toast, then let the next buffered plugin notification take
+@@ -2178,6 +2203,68 @@ mod tests {
+         assert_eq!(deadline, None);
+     }
+ 
++    /// A state with a live socket, which the working animation requires.
++    fn live_state() -> StructuredViewState {
++        let mut state = test_state();
++        state.ws = Some(crate::acp::client::WsHandle::for_test());
++        state
++    }
++
++    #[tokio::test]
++    async fn working_view_wakes_on_the_spinner_frame() {
++        let mut state = live_state();
++        assert_eq!(next_wake(&state, None), None, "an idle view never wakes");
++
++        state.transcript.turn_active = true;
++        let wake = next_wake(&state, None).expect("a working view repaints");
++        assert!(
++            wake.saturating_duration_since(Instant::now()) <= WORKING_FRAME,
++            "the spinner frame is due within one interval"
++        );
++
++        state.transcript.turn_active = false;
++        state.transcript.background_agent_active = true;
++        assert!(
++            next_wake(&state, None).is_some(),
++            "a background sub-agent animates too"
++        );
++    }
++
++    /// A disconnect leaves the transcript's turn flags set; the view must still
++    /// stop repainting for an animation with nothing live behind it.
++    #[tokio::test]
++    async fn a_disconnect_stops_the_working_animation() {
++        let mut state = live_state();
++        state.transcript.turn_active = true;
++        assert!(next_wake(&state, None).is_some(), "a live turn animates");
++
++        state.ws = None;
++        assert_eq!(
++            next_wake(&state, None),
++            None,
++            "a dropped socket holds no frame"
++        );
++    }
++
++    /// A pass that paints nothing must hand on the boundary it found. Parking
++    /// the frame on `now` would let a stream of such passes starve the spinner.
++    #[test]
++    fn the_working_frame_stays_on_its_boundary() {
++        let origin = *FRAME_ORIGIN;
++        let boundary = origin + WORKING_FRAME * 10;
++        assert_eq!(next_working_frame(boundary), origin + WORKING_FRAME * 11);
++        assert_eq!(
++            next_working_frame(boundary + Duration::from_millis(119)),
++            origin + WORKING_FRAME * 11,
++            "a pass inside the window keeps the boundary"
++        );
++        assert_eq!(
++            next_working_frame(boundary + WORKING_FRAME),
++            origin + WORKING_FRAME * 12,
++            "an elapsed window moves to the next boundary"
++        );
++    }
++
+     #[test]
+     fn repaint_due_only_when_the_previous_deadline_elapsed() {
+         let now = Instant::now();
+```
+
+**File**: `src/tui/structured_view/render.rs` (modified, +97/-5)
+```diff
+@@ -2,6 +2,7 @@
+ //! status line, with pickers floating above the composer.
+ 
+ use std::collections::{HashMap, HashSet};
++use std::time::Duration;
+ 
+ use ratatui::layout::{Constraint, Direction, Layout, Rect};
+ use ratatui::style::{Color, Modifier, Style};
+@@ -13,6 +14,7 @@ use similar::{ChangeTag, TextDiff};
+ use aoe_plugin_api::UiSlot;
+ 
+ use ansi_to_tui::IntoText;
++use rattles::presets::prelude as spinners;
+ 
+ use super::input::{Focus, Intent};
+ use super::reducer::{
+@@ -1887,10 +1889,10 @@ fn render_status(
+             Style::default().fg(color),
+         ));
+     }
+-    if state.transcript.turn_active || state.transcript.background_agent_active {
++    if state.is_working() {
+         let banner = state.transcript.status_text.as_deref().unwrap_or("working");
+         spans.push(Span::styled(
+-            format!("· ● {banner} "),
++            format!("· {} {banner} ", working_glyph()),
+             Style::default().fg(theme.running),
+         ));
+     } else if state.ws.is_none() {
+@@ -2009,6 +2011,20 @@ fn render_status(
+     frame.render_widget(para, left_area);
+ }
+ 
++/// The banner's frame cadence, as on the home list's running spinner.
++const WORKING_GLYPH: Duration = Duration::from_millis(220);
++
++/// Columns the prefixed working hint needs. The chrome row neither wraps nor
++/// scrolls, so a narrower composer keeps the half that acts on Enter.
++const HINT_WIDTH: u16 = 32;
++
++/// A ticking frame rather than a static dot, so a turn that streams nothing for
++/// a while still reads as running. The view repaints while working (see
++/// `next_wake`).
++fn working_glyph() -> &'static str {
++    spinners::dots().set_interval(WORKING_GLYPH).current_frame()
++}
++
+ const USAGE_WARN_PERCENT: u64 = 90;
+ 
+ /// Rounded context-fill percentage, capped at 100 since agents can report
+@@ -2079,6 +2095,18 @@ fn render_composer(
+         format!(
+             "Editing queued message {pos} of {total} (Enter=save, Esc=restore draft, ↑/↓=browse)"
+         )
++    } else if active && state.is_working() && state.transcript.turn_active {
++        // Steering and queueing both stay available mid-turn; say so where the
++        // user is typing instead of leaving the composer looking inert. Only a
++        // main turn steers or queues: with a background sub-agent alone Enter
++        // starts a new turn. The chrome row neither wraps nor scrolls, so a
++        // narrower composer keeps the half that names Enter.
++        if area.width >= HINT_WIDTH {
++            "Working · Enter steers or queues"
++        } else {
++            "Enter steers or queues"
 +        }
-+        if self.take_cli_secrets_from(std::io::stdin().lock())? {
-+            eprintln!(
-+                "Warning: --passphrase is visible in shell history and process listings. \
-+                 Use --passphrase-stdin or AOE_SERVE_PASSPHRASE instead."
-+            );
++        .to_string()
+     } else if active {
+         String::new()
+     } else {
+@@ -3039,6 +3067,14 @@ mod tests {
+         StructuredViewState::new("s-1".into(), endpoint, http, None)
+     }
+ 
++    /// A state with a live socket, which the working banner and the steering
++    /// hint both require.
++    fn live_state() -> StructuredViewState {
++        let mut state = test_state();
++        state.ws = Some(crate::acp::client::WsHandle::for_test());
++        state
++    }
++
+     /// #4242: the strip is the TUI's only dismissible advisory surface, and the
+     /// transcript row must outlive a dismissal so the history stays complete.
+     #[test]
+@@ -5035,15 +5071,27 @@ mod tests {
+ 
+     /// #4001: the banner lights up for a background sub-agent even while the
+     /// main turn is idle.
+-    #[test]
+-    fn status_line_shows_working_banner_for_a_background_agent_alone() {
+-        let mut state = test_state();
++    #[tokio::test]
++    async fn status_line_shows_working_banner_for_a_background_agent_alone() {
++        let mut state = live_state();
+         state.transcript.turn_active = false;
+         state.transcript.background_agent_active = true;
+         let dump = render_dump(&state, 80, 24);
+         assert!(dump.contains("working"), "{dump}");
+     }
+ 
++    /// A dropped socket keeps the turn flags, but nothing is live: the status
++    /// line says so and the composer stops promising steering.
++    #[test]
++    fn status_line_says_disconnected_when_the_socket_drops_mid_turn() {
++        let mut state = test_state();
++        state.transcript.turn_active = true;
++        let dump = render_dump(&state, 80, 24);
++        assert!(dump.contains("Disconnected"), "{dump}");
++        assert!(!dump.contains("working"), "{dump}");
++        assert!(!dump.contains("steers or queues"), "{dump}");
++    }
++
+     #[test]
+     fn status_line_shows_lifecycle_badges_and_drops_ended_ones() {
+         use crate::acp::state::{
+@@ -5091,6 +5139,50 @@ mod tests {
+         }
+     }
+ 
++    /// Steering and queueing stay open mid-turn; the composer says so instead of
++    /// looking inert while the agent works.
++    #[tokio::test]
++    async fn composer_hints_that_enter_steers_or_queues_while_working() {
++        let mut state = live_state();
++        assert!(
++            !render_dump(&state, 80, 24).contains("steers or queues"),
++            "an idle composer keeps the row clea
+```
+
+**File**: `src/tui/structured_view/state.rs` (modified, +9/-0)
+```diff
+@@ -544,6 +544,15 @@ impl StructuredViewState {
+         self.transcript.turn_active || self.in_flight || self.ws.is_none()
+     }
+ 
++    /// Whether the status line shows the working banner: a turn in progress, or
++    /// a background sub-agent still running after the turn ended (#4001). A
++    /// dropped socket keeps those transcript flags, so it reports nothing live:
++    /// Disconnected wins the status line and the banner stops animating.
++    pub fn is_working(&self) -> bool {
++        self.ws.is_some()
++            && (self.transcript.turn_active || self.transcript.background_agent_active)
++    }
++
+     /// Drain the composer's current text and clear it so the user can
+     /// start the next prompt.
+     pub fn take_composer_text(&mut self) -> String {
+```
+
+---
+
+### Incident Patch 3: `0a3c587b` (2026-12-04)
+**Commit Message**: fix(acp): check a stored resume and start the sandbox before a Terminal switch (#5713, #5673) (#6307)
+
+* fix(acp): report a stored resume for an agent whose ACP transcript is not resumable
+
+The terminal check treated an agent whose ACP transcript the CLI cannot resume
+as starting fresh, even when the row's terminal launch resumes a stored
+conversation. A switch with no body then retired it with session/delete.
+Ask the stored-conversation rule before the agent rule, as the no-ACP-id
+branch already did.
+
+Refs #5713
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): start a sandboxed session's container before a switch to Terminal view reserves
+
+The container came up only at the last stage of the handoff, after the
+structured runner was retired and the view committed, so a failed start
+left the user in Terminal view with the error only in the startup banner.
+Ensure the container while the session is still in Structured view and
+refuse the switch with sandbox_start_failed when it does not start.
+
+Refs #5673
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(acp): scope the sandbox_start_failed refusal to the terminal switch
+
+Co-Authored-By: Claude Sonnet 5.5 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +13/-2)
+```diff
+@@ -469,10 +469,15 @@ pub enum TerminalSwitchReason {
+     /// With `blocked`: the command's native session selector and AoE's own conversation
+     /// would both reach the launch, which refuses them together.
+     CommandSelectorConflict,
++    /// Refusal only: a sandboxed Session's container did not start, so the switch never began.
++    SandboxStartFailed,
++    /// With `starts_fresh`: the Session stores a conversation that Terminal view would resume,
++    /// but its launch cannot attest it, so only a `fresh` switch replaces it.
++    ResumeUnverifiable,
+ }
+ 
+ impl TerminalSwitchReason {
+-    pub const ALL: [Self; 13] = [
++    pub const ALL: [Self; 15] = [
+         Self::AgentNotResumable,
+         Self::NoConversationYet,
+         Self::EarlierConversation,
+@@ -486,6 +491,8 @@ impl TerminalSwitchReason {
+         Self::NotStructured,
+         Self::CommandSelectsConversation,
+         Self::CommandSelectorConflict,
++        Self::SandboxStartFailed,
++        Self::ResumeUnverifiable,
+     ];
+ 
+     pub const fn as_str(self) -> &'static str {
+@@ -503,6 +510,8 @@ impl TerminalSwitchReason {
+             Self::NotStructured => "not_structured",
+             Self::CommandSelectsConversation => "command_selects_conversation",
+             Self::CommandSelectorConflict => "command_selector_conflict",
++            Self::SandboxStartFailed => "sandbox_start_failed",
++            Self::ResumeUnverifiable => "resume_unverifiable",
+         }
+     }
+ }
+@@ -750,6 +759,8 @@ mod tests {
+                     ("command_selects_conversation", StatusCode::CONFLICT)
+                 }
+                 CommandSelectorConflict => ("command_selector_conflict", StatusCode::CONFLICT),
++                SandboxStartFailed => ("sandbox_start_failed", StatusCode::CONFLICT),
++                ResumeUnverifiable => ("resume_unverifiable", StatusCode::CONFLICT),
+             };
+             assert_eq!(reason.as_str(), wire);
+             let code = ApiErrorCode::TerminalSwitchRefused(reason);
+@@ -910,9 +921,9 @@ mod tests {
+             ProviderRejected,
+             ProviderQueueFull,
+             WorktreeRestoreFailed,
+-            InvalidSnoozeDuration,
+             HostOnlyAgentInSandbox,
+             HostOnlyAgentWorkerStopped,
++            InvalidSnoozeDuration,
+         ];
+         all.extend(TerminalSwitchReason::ALL.map(TerminalSwitchRefused));
+         let source = include_str!("error.rs");
+```
+
+**File**: `docs/structured-view.md` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ It exits 1 if Node is missing, 2 if some agents are unreachable, else 0. Pass `-
+ 
+ - **Web wizard and TUI dialog:** `acp.structured_view = "auto"` defaults to structured in the web wizard and terminal in the TUI. Set it to `terminal` or `structured` to preselect that view in both, or `off` to hide the option. The per-session choice wins.
+ - **CLI:** defaults to the terminal view; opt in with `--structured-view` or `--agent`.
+-- Either way, an existing active session can switch views: the web sidebar's right-click menu (**Switch to terminal** / **Switch to structured view**) or the TUI's right-click context menu (requires a healthy runtime; archived, trashed, and still-creating rows are excluded until they leave that state). Both surfaces confirm first. The worktree, open files, and commits are always preserved. For a **claude** session, the conversation is kept in both directions only when AoE can resolve a shared native store. A terminal switch whose store cannot be resolved, or which the structured worker does not share, is refused with HTTP 409 and `set-session-id --store` recovery guidance. A switch that chooses `conversation: fresh` (the web dialog's start-fresh choice) starts a new conversation instead. A switch that sends the plan the dialog showed (`expected`) is refused with 409 `plan_changed` when the plan has changed since, so the dialog asks again. Every other agent starts fresh on the target surface, but a sandboxed session whose container is stopped cannot switch to Terminal view: any fresh start is refused with 409 `sandboxed`, so start the container first, then switch. A session whose command or arguments carry the agent's own session flag (`--resume <id>`, for example) lets that flag pick the conversation. A switch that also chooses a conversation is refused with 409 `command_selects_conversation`, and one where AoE also holds a conversation for the session with 409 `command_selector_conflict`; remove the flag to switch. A switch owed from before that refusal ends in Terminal view with the session in Error: restart it with the flag removed, or run `aoe session set-session-id <session> ""` and restart it to run its command as written.
++- Either way, an existing active session can switch views: the web sidebar's right-click menu (**Switch to terminal** / **Switch to structured view**) or the TUI's right-click context menu (requires a healthy runtime; archived, trashed, and still-creating rows are excluded until they leave that state). Both surfaces confirm first. The worktree, open files, and commits are always preserved. For a **claude** session, the conversation is kept in both directions only when AoE can resolve a shared native store. A terminal switch whose store cannot be resolved, or which the structured worker does not share, is refused with HTTP 409 and `set-session-id --store` recovery guidance. A switch that chooses `conversation: fresh` (the web dialog's start-fresh choice) starts a new conversation instead. A switch that sends the plan the dialog showed (`expected`) is refused with 409 `plan_changed` when the plan has changed since, so the dialog asks again. Every other agent starts fresh on the target surface, unless the session already has a stored conversation that Terminal view can resume: it resumes that one, and the check reports it as `earlier_conversation`. A stored conversation the Terminal launch cannot resume (a sandboxed copilot session, for example) starts fresh, and the check reports `agent_not_resumable`. A stored conversation the launch cannot attest (a Codex thread with no verifiable rollout, for example) refuses a switch without `conversation: fresh` with 409 `resume_unverifiable` while the session stays in structured view; restore the agent's store, or run `aoe session set-session-id <session> ""` to start fresh. The web dialog offers the start-fresh choice, and a switch with `conversation: fresh` starts a new conversation. A session whose command or arguments carry the agent's own session flag (`--resume <id>`, for example) lets that flag pick the conversation. A switch that also chooses a conversation is refused with 409 `command_selects_conversation`, and one where AoE also holds a conversation for the session with 409 `command_selector_conflict`; remove the flag to switch. A switch owed from before that refusal ends in Terminal view with the session in Error: restart it with the flag removed, or run `aoe session set-session-id <session> ""` and restart it to run its command as written. A switch to terminal view of a sandboxed session whose container cannot start is refused with 409 `sandbox_start_failed` and the session stays in structured view; sandbox login, hook and lifecycle failures keep their own codes. A fresh start against a stopped sandbox is refused with 409 `sandboxed`: start the container first, then switch. A switch that adopts a terminal pane that is already live launches nothing, so no container is set up. When a pending 
+```
+
+**File**: `src/server/api/acp/view.rs` (modified, +722/-25)
+```diff
+@@ -8,7 +8,9 @@ use crate::acp::protocol::{
+ };
+ use crate::acp::state::StartupCause;
+ use crate::server::api::{find_instance, instance_exists};
+-use crate::session::{Held, Instance, ResumeIntent, SessionStore, Status, Unserved, View};
++use crate::session::{
++    Held, Instance, ResumeIntent, SessionStore, Status, TerminalContextResume, Unserved, View,
++};
+ 
+ use super::*;
+ 
+@@ -658,13 +660,40 @@ fn terminal_refusal(reason: TerminalSwitchReason, agent: &str) -> Response {
+             "This Session's command picks its own conversation; switch without a choice, or remove the session flag from its command".into()
+         }
+         CommandSelectorConflict => COMMAND_SELECTOR_CONFLICT.into(),
++        SandboxStartFailed => "This Session's sandbox container did not start".into(),
++        ResumeUnverifiable => "Terminal view cannot verify this Session's earlier conversation; restore its agent store, or clear it with `aoe session set-session-id <session> \"\"`".into(),
+     };
+     crate::server::api::text_error_with_code_header(
+         crate::daemon::ApiErrorCode::TerminalSwitchRefused(reason),
+         message,
+     )
+ }
+ 
++/// The refusal for a sandbox container that did not come up before a switch to Terminal view
++/// reserved anything. Errors with their own coded response keep it.
++fn sandbox_preflight_refusal(error: &anyhow::Error) -> Response {
++    use crate::session::{
++        BeforeStartHookError, LifecycleReservationError, NativeStoreUnavailable,
++        SandboxLoginRequired, SandboxLoginUnsupported, SessionGone,
++    };
++    if error.is::<SandboxLoginRequired>()
++        || error.is::<SandboxLoginUnsupported>()
++        || error.is::<BeforeStartHookError>()
++        || error.is::<SessionGone>()
++        || error.is::<LifecycleReservationError>()
++        || error.is::<NativeStoreUnavailable>()
++    {
++        return launch_error_response("sandbox container for Terminal view", error);
++    }
++    tracing::warn!(target: "acp.switch", %error, "sandbox container did not start before the switch");
++    crate::server::api::text_error_with_code_header(
++        crate::daemon::ApiErrorCode::TerminalSwitchRefused(
++            TerminalSwitchReason::SandboxStartFailed,
++        ),
++        format!("The sandbox container did not start: {error:#}"),
++    )
++}
++
+ /// What a switch to Terminal view would do with the conversation. The check and
+ /// the switch both read this, so the dialog never promises what the switch refuses.
+ #[derive(Debug)]
+@@ -713,7 +742,8 @@ fn handoff_context(
+         (
+             TerminalPlan::StartsFresh(
+                 reason @ (TerminalSwitchReason::ConversationNotBound
+-                | TerminalSwitchReason::Sandboxed),
++                | TerminalSwitchReason::Sandboxed
++                | TerminalSwitchReason::ResumeUnverifiable),
+             ),
+             None,
+         ) => Err(reason),
+@@ -792,6 +822,42 @@ async fn terminal_plan(
+                 TerminalPlan::CommandDecides(Box::new(plan))
+             }
+         }
++        // The launch refuses an earlier conversation it cannot attest, after retirement, unless
++        // it adopts a live pane first.
++        TerminalPlan::ResumesEarlier => {
++            let mut instance = instance.clone();
++            let launchable = tokio::task::spawn_blocking(move || {
++                if instance
++                    .tmux_session()
++                    .is_ok_and(|session| session.exists_live() && !session.is_pane_dead())
++                {
++                    return true;
++                }
++                // A row that owes no launch has nothing to attest.
++                if instance.ensure_startable().is_err() {
++                    return true;
++                }
++                if instance.is_sandboxed() {
++                    // A stopped container's store is unreadable until it starts, so the switch
++                    // attests it after the pre-flight.
++                    if !crate::containers::DockerContainer::from_session_id(&instance.id)
++                        .is_running()
++                        .unwrap_or(false)
++                    {
++                        return true;
++                    }
++                    instance.adopt_live_container_workdir();
++                }
++                instance.terminal_resume_attested()
++            })
++            .await
++            .unwrap_or(false);
++            if launchable {
++                plan
++            } else {
++                TerminalPlan::StartsFresh(TerminalSwitchReason::ResumeUnverifiable)
++            }
 +        }
+         plan => plan,
+     })
+ }
+@@ -814,6 +880,7 @@ async fn agent_terminal_plan(
+     source_event_seq: u64,
+ ) -> anyhow::Result<TerminalPlan> {
+     use TerminalSwitchReason::*;
++    let mut resolved = None;
+     if instance.terminal_rebind_pending {
+         return Ok(
+             if crate::agents::terminal_tool_for_acp_agent(agent).is_none() {
+@@ -823,11 +890,28 @@ async fn agent_terminal_plan(
+             },
+         );
+ 
+```
+
+**File**: `src/server/reload.rs` (modified, +11/-0)
+```diff
+@@ -3387,6 +3387,17 @@ mod tests {
+         assert_eq!(fresh.acp_load_session_capable, Some(true));
+     }
+ 
++    #[test]
++    fn merge_runtime_fields_does_not_carry_the_terminal_pre_flight_into_the_stored_row() {
++        let mut prior = Instance::new("seed", "/tmp/seed");
++        prior.terminal_destination_preflight = true;
++
++        let mut fresh = Instance::new("seed", "/tmp/seed");
++        merge_runtime_fields(prior, &mut fresh);
++
++        assert!(!fresh.terminal_destination_preflight);
++    }
++
+     /// `plugin_revival_pending` is `#[serde(skip)]`, so every 2s status-poll tick's fresh
+     /// disk load defaults it to `false`; without carrying it here, a revival slower than one
+     /// tick would silently stop counting toward its plugin's concurrency cap.
+```
+
+**File**: `src/session/instance/accessors.rs` (modified, +1/-0)
+```diff
+@@ -110,6 +110,7 @@ impl Instance {
+             pending_host_env: Vec::new(),
+             launch_admission: None,
+             before_start_minted_for_launch: false,
++            terminal_destination_preflight: false,
+             capture_started_at: None,
+             launch_executable: None,
+             pi_extension_launched: false,
+```
+
+**File**: `src/session/instance/container.rs` (modified, +14/-0)
+```diff
+@@ -157,6 +157,12 @@ fn drop_if_stale(state: &mut Option<ResolvedBeforeStart>, fingerprint: u64) {
+     }
+ }
+ 
++/// A switch's pre-flight found a running container built for another tool: the live
++/// Structured runner's. The destination's replaces it only after retirement.
++#[derive(Debug, thiserror::Error)]
++#[error("the sandbox container of the running agent cannot be replaced before the switch")]
++pub(crate) struct DestinationContainerDeferred;
++
+ /// What the sandbox login admission of a launch ran with, kept on the row for the come-up
+ /// of that launch. The request's environment may hold a key: it is never printed.
+ #[derive(Clone)]
+@@ -526,6 +532,9 @@ impl Instance {
+                     session = %self.id,
+                     "removing sandbox container built for another tool; it will be recreated"
+                 );
++                if self.terminal_destination_preflight && container.is_running()? {
++                    return Err(DestinationContainerDeferred.into());
++                }
+                 checkpoint()?;
+                 container.remove(true)?;
+             } else if let Err(error) = reloaded {
+@@ -1450,6 +1459,11 @@ impl Instance {
+         }
+     }
+ 
++    /// Adopts the workdir of this session's live container without persisting it.
++    pub(crate) fn adopt_live_container_workdir(&mut self) {
++        self.reconcile_container_workdir(&containers::DockerContainer::from_session_id(&self.id));
++    }
++
+     /// Get the container working directory for this instance.
+     /// The working directory a `docker exec` into this session's sandbox must
+     /// chdir to. Pinned to what the container was actually created with
+```
+
+**File**: `src/session/instance/launch_command.rs` (modified, +63/-5)
+```diff
+@@ -1027,6 +1027,32 @@ impl Instance {
+             .map(|(execution, _)| execution)
+     }
+ 
++    /// Whether a Terminal launch can attest the conversation this row stores. The launch
++    /// refuses to replace one it cannot, so a switch checks this before it retires anything.
++    pub(crate) fn terminal_resume_attested(&self) -> bool {
++        let Ok((execution, _)) = self.resolve_launch_routing() else {
++            return false;
++        };
++        match execution {
++            Some(execution) if self.launch_validates_target() => self
++                .validate_conversation_target(
++                    &execution.binding,
++                    execution.target_session_id.as_deref(),
++                )
++                .is_ok(),
++            _ => true,
++        }
++    }
++
++    /// Whether the launch checks the stored conversation's binding against its execution.
++    fn launch_validates_target(&self) -> bool {
++        !matches!(self.resume_intent, ResumeIntent::Default)
++            || self
++                .conversation_target()
++                .and_then(|(_, binding, _)| binding)
++                .is_some_and(ConversationBinding::is_known)
++    }
++
+     /// The unpinned routing a verified rollout admits despite `error`, if any.
+     fn verified_codex_resume_routing(
+         &self,
+@@ -1134,11 +1160,7 @@ impl Instance {
+                     self.apply_conversation_observation(&observation);
+                 }
+             }
+-            let validate_target = !matches!(self.resume_intent, ResumeIntent::Default)
+-                || self
+-                    .conversation_target()
+-                    .and_then(|(_, binding, _)| binding)
+-                    .is_some_and(ConversationBinding::is_known);
++            let validate_target = self.launch_validates_target();
+             let managed = !matches!(self.resume_intent, ResumeIntent::Cleared)
+                 && (self.agent_session_id.is_some()
+                     || matches!(
+@@ -3673,6 +3695,42 @@ sandbox = "unsupported"
+         );
+     }
+ 
++    #[test]
++    #[serial_test::serial]
++    fn terminal_resume_needs_the_stored_binding_to_match_the_launch() {
++        let root = tempfile::tempdir().unwrap();
++        let _app = crate::session::test_support::isolate_app_dir_at(root.path());
++        let _config = crate::session::test_support::EnvGuard::unset(&["CLAUDE_CONFIG_DIR"]);
++        let _agent = crate::session::test_support::install_login_shell_path_command(
++            root.path(),
++            "claude",
++            "#!/bin/sh\nexit 0\n",
++        );
++        let project = root.path().join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sid = "11111111-2222-4333-8444-555555555555";
++        let mut inst = tool_instance("claude", project.to_str().unwrap());
++        let execution = inst.resolve_native_execution(None).unwrap().binding;
++        let bound = |execution: ExecutionBinding| ConversationBinding {
++            session_id: sid.into(),
++            execution: Some(execution),
++            provenance: ConversationProvenance::Observed,
++            transcript_path: None,
++        };
++
++        inst.set_agent_conversation(Some(sid.into()), Some(bound(execution.clone())), None);
++        assert!(inst.terminal_resume_attested());
++
++        let mut moved = execution;
++        moved.cwd_filesystem = "elsewhere".into();
++        inst.set_agent_conversation(Some(sid.into()), Some(bound(moved)), None);
++        assert!(
++            inst.resolve_launch_routing().is_ok(),
++            "routing alone still resolves"
++        );
++        assert!(!inst.terminal_resume_attested());
++    }
++
+     #[test]
+     #[serial_test::serial]
+     fn managed_resume_refuses_unattestable_execution_without_changing_identity() {
+```
+
+**File**: `src/session/instance/merge.rs` (modified, +24/-0)
+```diff
+@@ -239,6 +239,30 @@ impl Instance {
+         self.terminal_rebind_pending = false;
+     }
+ 
++    /// Rebind a row with a pending agent switch to its destination Terminal tool and launch
++    /// configuration, as retirement does.
++    pub(crate) fn rebind_for_terminal_launch(&mut self) -> Result<(), LifecycleReservationError> {
++        let tool = self
++            .agent_name
++            .as_deref()
++            .and_then(crate::agents::terminal_tool_for_acp_agent)
++            .ok_or(LifecycleReservationError::Superseded)?;
++        self.rebind_terminal_tool_fresh(tool);
++        let config = crate::session::config::repo_config::resolve_config_with_repo_or_warn(
++            &self.source_profile,
++            self.repo_config_path(),
++        );
++        let yolo = self.yolo_mode;
++        crate::session::builder::apply_agent_launch_config(
++            self,
++            &config.session,
++            "",
++            "",
++            Some(yolo),
++        );
 +        Ok(())
 +    }
 +
-+    /// Returns whether the passphrase came from argv and deserves a warning.
-+    fn take_cli_secrets_from(&mut self, input: impl std::io::BufRead) -> Result<bool> {
-+        let from_argv = self.passphrase.is_some();
-+        if std::mem::take(&mut self.passphrase_stdin) {
-+            self.passphrase = Some(read_passphrase_line(input)?);
-+        }
-+        Ok(from_argv)
-+    }
-+
-     /// Fresh acquisition uses global service opt-ins; explicit serve and replay retain their mode.
-     fn resolve_launch(&mu
-```
-
-**File**: `src/main.rs` (modified, +4/-1)
-```diff
-@@ -425,7 +425,10 @@ async fn run(
-     let profile = cli.profile.unwrap_or_default();
- 
-     let serve_lock = match &mut cli.command {
--        Some(Commands::Serve(args)) => cli::serve::lock_for_startup(&profile, args, true).await?,
-+        Some(Commands::Serve(args)) => {
-+            args.take_cli_secrets()?;
-+            cli::serve::lock_for_startup(&profile, args, true).await?
-+        }
-         _ => None,
-     };
- 
+     /// Switch tools, parking completed conversations per tool.
+     /// Pending forks retain their target for launch-time namespace validation.
+     pub(crate) fn swap_tool(&mut self, new_tool: &str) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6513** (closed): feat: add full ssh remote interface with local clipboard support (@tidley)
-- **PR #6509** (closed): fix(nix): include linux clipboard runtime helpers (@tidley)
-- **PR #6506** (2026-12-02): fix(web): say how to edit a queued message; 32px queued-row controls (@klubrake)
-- **PR #6503** (2026-12-02): test(server): bound sandboxed create test by events, not a 30 s timeout (@njbrake)
-- **PR #6492** (2026-12-02): test(tmux): compare readiness capture deadlines by instant, not wall clock (@njbrake)
-- **PR #6491** (closed): feat(acp): add Antigravity CLI structured view via native agy acp (@AngerHuman)
+- **PR #6558** (2026-12-04): feat(web): open compose from the phone typing bar, not the key row (@njbrake)
+- **PR #6554** (2026-12-04): fix(ci): name approval-only guard failures "Waiting for code-owner approval" (@njbrake)
+- **PR #6553** (2026-12-04): fix(tui): show when a structured session is working (@athal7)
+- **PR #6552** (2026-12-04): feat(web): a sidebar Filter menu for Status, Agent and Project (@klubrake)
+- **PR #6550** (closed): fix(daemon): project pending approvals while a worker is resuming (@athal7)
+- **PR #6547** (2026-12-03): test(daemon-client): list the host-only agent codes in the round-trip test (@Seluj78)
 
 ---
 
@@ -2665,70 +3007,35 @@ Co-Authored-By: Claude
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): keep the self-merge guard current and pass it outside the self-merge lane
+## X. web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests
 
 **RULE**:
-When implementing operations in `.github/scripts/self-merge-guard.cjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/eslint.config.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e3210d2`: ci): keep the self-merge guard current and pass it outside the self-merge lane. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bf130a4`: web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/self-merge-guard.cjs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/eslint.config.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// skip approval as the merging user, so the self-merge lane (a SELF_MERGER PR
-// with a fix, test or docs title) needs this check to stand in for review.
-// Outside the lane the check passes and the ordinary code-owner review rule
-// applies, except when SELF_MERGER enqueues the PR, the PR changes CI or the
-// guard, or its file list is truncated: the merge_group run executes the PR's
-// own workflow files and the bypass would let it merge unapproved, so the
-// approval is required. Inside the lane, the check lists what is missing.
-const RELAY_NAME = 'Self-merge guard relay';
-const ACTIONS_APP_ID = 15368;
-// Marks results the rerun workflow posts for heads without a guard job.
-const POSTED_ID = 'self-merge-guard-posted';
-const inLane = (author, title) => author === SELF_MERGER && LANE_TITLE.test(title);
-
-  changedFiles, codeowners, enqueuer }) {
-  const lane = inLane(author, title);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  const truncated = listedFiles < changedFiles;
-  const gatePath = lane ? undefined : files.find(p =>
-    p.startsWith('.github/workflows/') || GUARDED_PATHS.some(g => p.startsWith(g)));
-  if (!lane && enqueuer !== SELF_MERGER
+        {
+          selector: "CallExpression[callee.property.name='randomUUID'], CallExpression[callee.name='randomUUID']",
+          message:
+            "crypto.randomUUID throws on plain-HTTP LAN dashboards (non-secure context). Use newRandomId from src/lib/randomId.ts.",
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// skip approval as the merging user, whoever wrote the PR, so this check
-// demands a code-owner approval unless the PR qualifies for the lane.
-  changedFiles, codeowners }) {
-
-  if (author !== SELF_MERGER) {
-    return [...failures, `needs a code-owner approval from a writer on head ${headSha}`];
-  }
-  if (!LANE_TITLE.test(title)) {
-    failures.push(`title "${title}" is not a fix, test or docs conventional title`);
-  // The files API stops at 3000 entries; an unseen path could be protected.
-  if (listedFiles < changedFiles) {
-// `codeowners` defaults to the trusted base checkout's copy.
-async function run({ github, context, core, codeowners = fs.readFileSync('.github/CODEOWNERS', 'utf8') }) {
-  const number = context.eventName === 'merge_group'
-    ? queuedPr(context.payload.merge_group.head_ref)
-    : context.payload.pull_request.number;
-  if (number === null) {
-    core.setFailed(`Unrecognized merge group ref ${context.payload.merge_group.head_ref}`);
-    return;
-  }
-  // Read live state: a re-run reuses the original event payload.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e3210d2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bf130a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T16:37:52.454Z",
+  "last_updated": "2026-12-04T16:47:49.074Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30410,
+  "total_items": 30415,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -234969,8 +234969,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "92f5506f",
-      "content_hash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
+      "source_version": "fed658aa",
+      "content_hash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -235043,6 +235043,11 @@
           "number": 11961,
           "title": "keep the self-merge guard current and pass it outside the self-merge lane",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12247,
+          "title": "keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235050,7 +235055,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T09:40:44.056Z",
+      "verified_at": "2026-12-04T16:47:36.972Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235092,10 +235097,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "repository": "agent-of-empires/agent-of-empires",
-      "source_version": "8c0587a8",
-      "content_hash": "11fdde2e0da2186720fdc4f1e229d50df14e895f12f26b862caac182714020fd",
+      "source_version": "fed658aa",
+      "content_hash": "2d45c22842cea87a5d6c5d9511822046141350a1379e333a1aa3339cbcb14393",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:03:32.049Z"
+      "persisted_at": "2026-12-04T16:47:37.800Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-of-empires-agent-of-empi",
@@ -235105,9 +235110,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "28a75383ae39f54bc2b31385a197b8a43ccc2f4bd1e6640219d0caf7ef319fdc",
+      "content_hash": "67bce2a6563c058e74d1a9564acdb25b7bbc3448638db3f3d3a4be2a7b6d71c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T09:41:01.003Z"
+      "persisted_at": "2026-12-04T16:47:47.098Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -235492,9 +235497,9 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "86663b5106546879ad4eaec4650b5ecf684647f154179307f538b9b369596bbe",
+      "content_hash": "be518a4eb94c80364488bc72807e100506bcad0f107e274968766b9d50f19389",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:03:43.775Z"
+      "persisted_at": "2026-12-04T16:47:46.839Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-intfloat-multilingual-e5-small-learnings-core",
@@ -249530,8 +249535,8 @@
       "slug": "tw93-mole",
       "platform": "github",
       "source_url": "https://github.com/tw93/Mole",
-      "source_version": "37861845",
-      "content_hash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
+      "source_version": "6b804213",
+      "content_hash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
       "dossier_path": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-mole-learnings.md",
       "promoted_rules": [
@@ -249579,6 +249584,11 @@
           "number": 11712,
           "title": "size the go clean budget to the cache it resets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12248,
+          "title": "docs(incidents): record I-142 for 80-column analyze overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249586,7 +249596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:44:09.229Z",
+      "verified_at": "2026-12-04T16:47:41.948Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249628,10 +249638,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "repository": "tw93/Mole",
-      "source_version": "37861845",
-      "content_hash": "94c27d905f19d621b3ff0917be0a42f587e433eb891f91f91cd54352aae5dfac",
+      "source_version": "6b804213",
+      "content_hash": "99b3d082f8da4ba9d3931ae69973c15ec4969f479ea8782e9d1b058c507c189c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:44:10.204Z"
+      "persisted_at": "2026-12-04T16:47:42.764Z"
     },
     "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-autonomous-specialist-persona",
@@ -249640,10 +249650,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/tw93-mole-agent-contract-tw93-mole-autonomous-specialist-persona.md",
       "title": "Agent Contract: tw93/Mole Autonomous Specialist Persona",
       "repository": "tw93/Mole",
-      "source_version": "37861845",
-      "content_hash": "2159d2f9709051da012b8d15ea0a108d85a2c72edb411871f4a8822b52b2e923",
+      "source_version": "6b804213",
+      "content_hash": "d0621a05e34196ec74df01451a6da5043f0d0f838fca686b4536eac88fa235e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:44:10.460Z"
+      "persisted_at": "2026-12-04T16:47:42.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole",
@@ -249652,10 +249662,10 @@
       "relative_path": "08_VERIFICATION/tw93-mole-verification-protocol-empirical-defect-shield-for-tw93-mole.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Mole",
       "repository": "tw93/Mole",
-      "source_version": "37861845",
-      "content_hash": "060b8563d66a51d4c89fb36b407d94758266014840a457a0b6b996e65156eea9",
+      "source_version": "6b804213",
+      "content_hash": "539fd4c0630f60e02ae3f98c7a84350e1d00120cd8baa3a645ea5e1620c6c299",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:44:10.691Z"
+      "persisted_at": "2026-12-04T16:47:43.231Z"
     },
     "rule-8569": {
       "learning_id": "rule-8569",
@@ -249863,9 +249873,9 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b1493cc7f09dbd52afbc6bb62476906be5b8dee0060194c1a21aba5ac6d0618",
+      "content_hash": "eb05811f4feaa3ed6acd41083f5bdf23a780e0dc6babaf27829682b962a80a35",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:44:23.531Z"
+      "persisted_at": "2026-12-04T16:47:48.604Z"
     },
     "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-tw93-mole-learnings-autonomous-specialist-persona",
@@ -249875,9 +249885,9 @@
       "title": "Agent Contract: tw93-mole-learnings Autonomous Specialist Persona",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "d036b7312112bfaa1c2179b8615d4a12476b395d495d11a491b80787d9292943",
+      "content_hash": "0a31b4dca8e07521ae46dbd10f1b19c5f2cd47cee79ec2051e60875c959d548b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:44:23.820Z"
+      "persisted_at": "2026-12-04T16:47:48.859Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-mole-learnings",
@@ -249887,9 +249897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-mole-learnings",
       "repository": "tw93-mole-learnings",
       "source_version": "HEAD",
-      "content_hash": "fffb6ab0d59079cf645e3304e9e76e955210b39bb7a4b08b7dc3624c25d5767a",
+      "content_hash": "32ca2e247f056ce757fbc1c512139f7b48e67cf8334e76bd24478b1c9f869e51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:44:24.084Z"
+      "persisted_at": "2026-12-04T16:47:49.074Z"
     },
     "candidate_directive-ci-retry-transient-package-download-failures": {
       "item_id": "candidate_directive-ci-retry-transient-package-download-failures",
@@ -288978,7 +288988,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "95ab0852b1e8752c2bf1948258fa7aad49c6b4882ffcf81366f10ca77a7c2e7c",
+      "content_hash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "promoted_rules": [],
@@ -288987,7 +288997,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:46:38.000Z",
+      "verified_at": "2026-12-04T16:47:34.261Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289004,9 +289014,9 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "1693e37f5e0103cde514f67520bd8438260fc029a74bca6b275811930f5e8e31",
+      "content_hash": "259f832eb8774dab8ee1b40cc6d8e4782783ce78cb0d5ba057c94fe3d7376c8a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:46:38.518Z"
+      "persisted_at": "2026-12-04T16:47:34.862Z"
     },
     "learn-huggingface-huggingfacebio-carbon-x": {
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
@@ -289067,9 +289077,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "9faaae4c695072d5aaa9104a043df5efe992a7bc5da9912c9289a123926cb447",
+      "content_hash": "e3377f3c4e1c63a91364108ffcb3a2ec148398bff627b7e9f59ce469c062baad",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T20:46:55.326Z"
+      "persisted_at": "2026-12-04T16:47:47.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -421364,6 +421374,70 @@
       "content_hash": "e1e10a929609fb8625709d63ea8c0f2a26f2c33a6344ed05095c7b03f34a0aa7",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T16:37:50.742Z"
+    },
+    "rule-12247": {
+      "learning_id": "rule-12247",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12247,
+      "title": "keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "fed658aa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T16:47:36.972Z"
+    },
+    "candidate_directive-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests": {
+      "item_id": "candidate_directive-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VO0O-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests.md",
+      "title": "keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "fed658aa",
+      "content_hash": "d423c5da09b2030e80a1e3aee443932896e795c491a06284a9335f85b3a75850",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-04T16:47:37.565Z"
+    },
+    "rule-12248": {
+      "learning_id": "rule-12248",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12248,
+      "title": "docs(incidents): record I-142 for 80-column analyze overflow",
+      "source_url": "https://github.com/tw93/Mole",
+      "source_version": "6b804213",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T16:47:41.948Z"
+    },
+    "candidate_directive-docs-incidents-record-i-142-for-80-column-analyze-overflow": {
+      "item_id": "candidate_directive-docs-incidents-record-i-142-for-80-column-analyze-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VWCI-docs-incidents-record-i-142-for-80-column-analyze-overflow.md",
+      "title": "docs(incidents): record I-142 for 80-column analyze overflow",
+      "repository": "tw93-mole-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7870ca3fdf5b7567ada7c2e712b640cc53851616e447bfaa7b182352b3d8eeff",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T16:47:48.358Z"
+    },
+    "candidate_directive-web-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests": {
+      "item_id": "candidate_directive-web-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VUZG-web-keep-session-on-plugin-pages-guard-randomuuid-and-add-write-path-tests.md",
+      "title": "web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5125c5eb3853c2f92663f0f678fe7bc19bc82649dd39b005f7c68222420bd3a4",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-04T16:47:46.593Z"
     }
   },
   "ai-builder-brain": {

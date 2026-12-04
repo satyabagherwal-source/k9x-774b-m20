@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T16:37:47.741Z",
-    "lastVerified": "2026-12-04T16:37:47.741Z",
+    "lastChecked": "2026-12-04T16:47:46.076Z",
+    "lastVerified": "2026-12-04T16:47:46.076Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -300,12 +300,12 @@
     "lastVerified": "2026-12-04T00:18:01.507Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T16:06:41.475Z",
-    "lastVerified": "2026-12-04T16:06:41.475Z",
+    "lastChecked": "2026-12-04T16:47:46.068Z",
+    "lastVerified": "2026-12-04T16:47:46.068Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -314,7 +314,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4aa81721"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -875,9 +876,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-04T07:59:55.157Z",
+    "lastChecked": "2026-12-04T16:47:40.941Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-04T07:59:55.157Z"
+    "lastVerified": "2026-12-04T16:47:40.941Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -5105,9 +5106,9 @@
   "sfu-db-connector-x": {
     "name": "connector-x",
     "officialUrl": "https://github.com/sfu-db/connector-x",
-    "lastChecked": "2026-12-03T16:36:54.395Z",
+    "lastChecked": "2026-12-04T16:47:43.619Z",
     "revisionIdentifier": "df5ccf38",
-    "lastVerified": "2026-12-03T16:36:54.395Z"
+    "lastVerified": "2026-12-04T16:47:43.619Z"
   },
   "hf-google-cellgemma-e4b": {
     "name": "google/cellgemma-e4b",
@@ -6605,9 +6606,9 @@
   "kubeshark-kubeshark": {
     "name": "kubeshark",
     "officialUrl": "https://github.com/kubeshark/kubeshark",
-    "lastChecked": "2026-12-03T18:05:06.582Z",
+    "lastChecked": "2026-12-04T16:47:38.920Z",
     "revisionIdentifier": "b79aa01a",
-    "lastVerified": "2026-12-03T18:05:06.582Z"
+    "lastVerified": "2026-12-04T16:47:38.920Z"
   },
   "postgresml-postgresml": {
     "name": "postgresml",
@@ -7537,14 +7538,14 @@
     "officialUrl": "https://github.com/tw93/Mole",
     "sourceType": "github",
     "technology": "Shell",
-    "lastChecked": "2026-12-02T05:44:08.114Z",
-    "lastVerified": "2026-12-02T05:44:08.114Z",
+    "lastChecked": "2026-12-04T16:47:40.833Z",
+    "lastVerified": "2026-12-04T16:47:40.833Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-mole",
-    "contentHash": "c3f0dcce53850a3eb9c77211222f2a1f5c351f939b8e87a26396884432b75b66",
+    "contentHash": "7f75a88a66841c1bbe08cb432d2503d97425b9ddcef7379e02bb065e2b091aab",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7860,14 +7861,14 @@
     "officialUrl": "https://github.com/agent-of-empires/agent-of-empires",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T09:40:42.758Z",
-    "lastVerified": "2026-12-03T09:40:42.758Z",
+    "lastChecked": "2026-12-04T16:47:35.843Z",
+    "lastVerified": "2026-12-04T16:47:35.843Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "9ddf997866abcbf3c798fdf8cbe74a7c95d028397b34fbae40f5a6e57e809d91",
+    "contentHash": "91a99cc2d3933a06a18e74b044fd697077fef3b941247068133f05cc5c46a1c5",
     "promotedRulesCount": 1,
-    "recentFixesCount": 14,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14424,6 +14425,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
     "contentHash": "d0f3931b56ca11e5cf4520596eda27d915354a65bbb7c698e8cf8dc59c860602",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {
+    "name": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "officialUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T16:47:33.776Z",
+    "lastVerified": "2026-12-04T16:47:33.776Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+    "contentHash": "9e1064c299c706db742a1a6538a30237c734a1fb0fa0ffeda1da0c3ce371dcfc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

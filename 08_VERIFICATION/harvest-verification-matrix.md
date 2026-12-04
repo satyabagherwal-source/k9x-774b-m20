@@ -16078,3 +16078,6 @@
 | `CYCLE-20261204-7BNW` | `2026-12-04T16:28:41.804Z` | `DefGuard/defguard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12245` | Yes (`38a89d01...`) |
 | `CYCLE-20261204-IPTF` | `2026-12-04T16:37:33.363Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`d0f3931b...`) |
 | `CYCLE-20261204-IY6D` | `2026-12-04T16:37:44.197Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12246` | Yes (`5ca2b898...`) |
+| `CYCLE-20261204-VLPQ` | `2026-12-04T16:47:34.574Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`9e1064c2...`) |
+| `CYCLE-20261204-VNSJ` | `2026-12-04T16:47:37.267Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12247` | Yes (`91a99cc2...`) |
+| `CYCLE-20261204-VRMK` | `2026-12-04T16:47:42.236Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12248` | Yes (`7f75a88a...`) |

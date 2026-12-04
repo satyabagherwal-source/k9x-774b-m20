@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T16:37:52.248Z",
+  "last_updated": "2026-12-04T16:47:48.604Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -16664,8 +16664,8 @@
       "title": "Architecture Intelligence: agent-of-empires/agent-of-empires Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-architecture-intelligence-agent-of-empires-age.md",
       "repository": "agent-of-empires/agent-of-empires",
-      "content_hash": "11fdde2e0da2186720fdc4f1e229d50df14e895f12f26b862caac182714020fd",
-      "created_at": "2026-12-02T07:03:32.049Z"
+      "content_hash": "2d45c22842cea87a5d6c5d9511822046141350a1379e333a1aa3339cbcb14393",
+      "created_at": "2026-12-04T16:47:37.800Z"
     },
     "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-koderover-zadig-core-invariants",
@@ -16691,8 +16691,8 @@
       "title": "Architecture Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-agent-of-empires-agent-of-empires-learnings-architecture-intelligence-agent-of-e.md",
       "repository": "agent-of-empires-agent-of-empires-learnings",
-      "content_hash": "86663b5106546879ad4eaec4650b5ecf684647f154179307f538b9b369596bbe",
-      "created_at": "2026-12-02T07:03:43.775Z"
+      "content_hash": "be518a4eb94c80364488bc72807e100506bcad0f107e274968766b9d50f19389",
+      "created_at": "2026-12-04T16:47:46.839Z"
     },
     "DOM-D-C580DAE3": {
       "record_id": "DOM-D-C580DAE3",
@@ -20514,8 +20514,8 @@
       "title": "Architecture Intelligence: tw93/Mole Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-architecture-intelligence-tw93-mole-core-invariants.md",
       "repository": "tw93/Mole",
-      "content_hash": "94c27d905f19d621b3ff0917be0a42f587e433eb891f91f91cd54352aae5dfac",
-      "created_at": "2026-12-02T05:44:10.204Z"
+      "content_hash": "99b3d082f8da4ba9d3931ae69973c15ec4969f479ea8782e9d1b058c507c189c",
+      "created_at": "2026-12-04T16:47:42.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-core-invariants",
@@ -20583,8 +20583,8 @@
       "title": "Architecture Intelligence: tw93-mole-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tw93-mole-learnings-architecture-intelligence-tw93-mole-learnings-core-invariant.md",
       "repository": "tw93-mole-learnings",
-      "content_hash": "9b1493cc7f09dbd52afbc6bb62476906be5b8dee0060194c1a21aba5ac6d0618",
-      "created_at": "2026-12-02T05:44:23.531Z"
+      "content_hash": "eb05811f4feaa3ed6acd41083f5bdf23a780e0dc6babaf27829682b962a80a35",
+      "created_at": "2026-12-04T16:47:48.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pyannote-speaker-diarization-community-1-core-in",
@@ -29679,8 +29679,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "1693e37f5e0103cde514f67520bd8438260fc029a74bca6b275811930f5e8e31",
-      "created_at": "2026-11-29T20:46:38.518Z"
+      "content_hash": "259f832eb8774dab8ee1b40cc6d8e4782783ce78cb0d5ba057c94fe3d7376c8a",
+      "created_at": "2026-12-04T16:47:34.862Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -29706,8 +29706,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "9faaae4c695072d5aaa9104a043df5efe992a7bc5da9912c9289a123926cb447",
-      "created_at": "2026-11-29T20:46:55.326Z"
+      "content_hash": "e3377f3c4e1c63a91364108ffcb3a2ec148398bff627b7e9f59ce469c062baad",
+      "created_at": "2026-12-04T16:47:47.653Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",

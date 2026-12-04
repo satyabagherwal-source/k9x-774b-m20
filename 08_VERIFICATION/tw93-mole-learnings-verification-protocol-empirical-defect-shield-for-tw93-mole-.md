@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T05:44:23.060Z",
+  "timestamp": "2026-12-04T16:47:48.196Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T05:44:23.060Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T16:47:48.196Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `37861845`  
+> **Source Version**: `6b804213`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T05:44:08.120Z  
+> **Timestamp**: 2026-12-04T16:47:40.839Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T05:44:08.114Z  
+> **Harvest Timestamp**: 2026-12-04T16:47:40.833Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 76849 stars
+- **Stars / Engagement**: 77151 stars
 
 ---
 
@@ -104,7 +104,8 @@ import (
 // v12: traversal stops at mount points, so v11 totals can include mounted volumes.
 // v13: the Home and old-Downloads overview totals stop at mount points too.
 // v14: Home totals deduplicate hardlinks across immediate children.
-const cacheSchemaVersion = 14
+// v15: directory entries containing shared file identities are not reused.
+const cacheSchemaVersion = 15
 
 type overviewSizeSnapshot struct {
 	Size          int64     `json:"size"`
@@ -368,7 +369,7 @@ func loadOverviewCachedMeasurement(path string) (int64, scanState, error) {
 	if err != nil {
 		return 0, scanComplete, err
 	}
-	_ = storeOverviewMeasurement(path, cacheEntry.TotalSize, cacheEntry.State != scanComplet
+	_ = storeOve
 ```
 
 ### Core Architecture Module: `cmd/analyze/cleanable.go`
@@ -910,7 +911,7 @@ var spinnerFrames = []string{"⠖", "⠲", "⠴", "⠦"}
 const (
 	colorPurple     = "\033[0;35m"
 	colorPurpleBold = "\033[1;35m"
-	colorGray       = "\033[0;38;5;244m"
+	colorGray       = "\033[0;2m"
 	colorRed        = "\033[0;31m"
 	colorYellow     = "\033[0;33m"
 	colorGreen      = "\033[0;32m"
@@ -1359,9 +1360,12 @@ func formatPercent(percent float64, known bool) string {
 	return fmt.Sprintf("%*s", width, label)
 }
 
-func coloredProgressBar(value, maxValue int64, percent float64) string {
+func coloredProgressBar(value, maxValue int64, percent float64, width int) string {
+	if width <= 0 {
+		return ""
+	}
 	if value <= 0 || maxValue <= 0 {
-		return strings.Repeat(" ", barWidth)
+		return strings.Repeat(" ", width)
 	}
 
 	var barColor string
@@ -1381,14 +1385,14 @@ func coloredProgressBar(value, maxValue int64, percent float64) string {
 	// two glyph families encode magnitude differently.
 	//
 	// The ratio is taken in float64 rather than scaling the byte count first:
-	// value * barWidth * 8 overflows int64 at 42.7 PB and wraps negative, which
+	// value * width * 8 overflows int64 at 42.7 PB and wraps negative, which
 	// reaches strings.Repeat with a negative count and panics. float64 carries
 	// far more precision than 192 distinct lengths need.
-	eighths := max(int64(math.Round(float64(value)/float64(maxValue)*float64(barWidth)*8)), 0)
+	eighths := max(int64(math.Round(float64(value)/float64(maxValue)*float64(width)*8)), 0)
 	full := int(eighths / 8)
 	remainder := int(eighths % 8)
-	if full >= barWidth {
-		return barColor + strings.Repeat("█", barWidth) + colorReset
+	if full >= width {
+		return barColor + strings.Repeat("█", width) + colorReset
 	}
 
 	if full == 0 && remainder == 0 {
@@ -1398,7 +1402,7 @@ func coloredProgressBar(value, maxValue int64, percent float64) string {
 		// the bars above it, which is what the old colored sliver did: stacked
 		// down a long tail it formed a bright vertical rule over the least
 		// significant rows.
-		return colorGray + subCellBlocks[1] + strings.Repeat(" ", barWidth-1) + colorReset
+		return colorGray + subCellBlocks[1] + strings.Repeat(" ", width-1) + colorReset
 	}
 
 	var bar strings.Builder
@@ -1409,7 +1413,7 @@ func coloredProgressBar(value, maxValue int64, percent float64) string {
 		bar.WriteString(subCellBlocks[remainder])
 		drawn++
 	}
-	bar.WriteString(strings.Repeat(" ", barWidth-drawn))
+	bar.WriteString(strings.Repeat(" ", width-drawn))
 	bar.WriteString(colorReset)
 	return bar.String()
 }
@@ -1418,18 +1422,23 @@ func coloredProgressBar(value, maxValue int64, percent float64) string {
 // combining accents, halfwidth kana, CJK punctuation and joined emoji.
 func displayWidth(s string) int { return ansi.StringWidth(s) }
 
+// Shrink the bar before the name column when a terminal is narrower than the
+// full 24-cell bar layout, keeping 80-column terminals aligned without clipping
+// size units while preserving the 24-cell bar on wider terminals.
+func calculateBarWidth(termWidth int) int {
+	if termWidth <= 0 {
+		termWidth = 85
+	}
+	return min(barWidth, max(0, termWidth-61))
+}
+
 // calculateNameWidth computes name column width from terminal width.
 func calculateNameWidth(termWidth int) int {
-	const fixedWidth = 61
-	available := termWidth - fixedWidth
-
-	if available < 24 {
-		return 24
+	if termWidth <= 0 {
+		termWidth = 85
 	}
-	if available > 60 {
-		return 60
-	}
-	return available
+	const fixedWithoutBar = 37
+	return min(60, max(1, termWidth-fixedWithoutBar-calculateBarWidth(termWidth)))
 }
 
 func padName(name string, targetWidth int) string {
@@ -1980,11 +1989,11 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2176** (2026-12-01): **[Mac App Bug] 风扇与充电助手安装失败**
-  *Symptoms*: ### Mole Mac app version  1.21.0 (392)  ### macOS version  15.2.0 (Sequoia)  ### Mac model  Mac15,12 (Apple M3)  ### Affected area  Other  ### What happened?  风扇与充电助手，点击安装按钮，提示：“失败：助手安装没能成功” 电池充电保护打开，提示“需要管理员确认”  ### Steps to reproduce  1、设置-工具-风扇与充电助手 2、点击安装按钮 3、输入密码 4、提示：“失败：助手安装没能成功”  ### Expected behavior  电池充电保护能够正常使用，充电上限可设置为80%  ### Screenshots or safe logs  _No response_  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2232** (2026-12-04): **[BUG] Adapt to standard 80 wide terminal + Polish presentation**
+  *Symptoms*: ## Before submitting  - [X] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Output currently requires an 82 minimum wide terminal, causing size units to be cropped in a standard 80 wide terminal.  ``` # 234567890123456789012345678901234567890123456789012345678901234567890123456789  ▶ ○  1. ████████████████████████   --    |  📁 Containers                  3.5G    ○  2. ████████▉                  --    |  📁 Application Support         1.3G    ○  3. ████████▊                  --    |  📁 Caches                      1.3G ```  ## Steps to reproduce  ``` printf "\033[8;50;80t" mo analyze ```  ## Expected behavior  1. Always use 80 wide as a template for all output. 2. Going over 80 should reveal longer filenames (and non-essential help) 3. Going under 80 is less of a priority IMO, but do ask if so.  ## Additional context  As part of perfecting the presentation, add the following touches:  1. Set ANSI faint on    1. Separator char `|`    1. All lines containing less than **1%** or **10MB** (insignificant space gain) 1. Round all    1. Percentages    1. Sizes less than GB 3. Use ANSI yellow for medium elements (traffic sign logic) -- blue doesn't make sense 4. Use + for folders and space for files (emojis draw too much attention, and ruined by AI overuse as feature list bullets) 
 
-- **Issue #2174** (2026-12-01): **[Mac App Bug]「整個磁碟」文件合計 238.33 GB，磁碟已用 428 GB，差額在圖中無法辨識**
-  *Symptoms*: ### Mole Mac app version  1.22.0 (410)  ### macOS version  27.0.1  ### Mac model  Mac13,1 (Apple M1 Max)  ### Affected area  Analyze  ### What happened?  同一畫面的右上角顯示「文件合计 238.33 GB · 已用 428 / 494 GB」，相差約 189.67 GB。左側只有 5 項，最大的 Users 顯示「≥ 157.48 GB · 66%」。因此很難從面積圖判斷其餘約 190 GB 在哪裡，或哪些目錄還能繼續分析。  退出並重新開啟 Mole，再按「整個磁碟」右上角的刷新後，仍看到「文件合计 236.09 GB · 已用 428 / 494 GB」，Users、Library 與 tmp 帶有 ≥。另一次相近時間的 diskutil 取樣顯示，內建 APFS 容器總容量 494.38 GB，已配置約 429.10 GB。  工具提示有說明，受保護或還在計算的項目可能未列入。目前無法從主畫面分辨這次差額有多少來自未掃完的目錄、被略過的路徑或其他 APFS 卷宗。  版本補充：本機已啟用測試版更新，實測版本為 1.22.0 (410)。回報時官方穩定版更新來源列出的最新版為 1.21.0 (392)，低於已安裝版本，所以重啟和重掃是在 1.22.0 上驗證。  ### Steps to reproduce  1. 在內建 APFS 磁碟的 Mac 上退出並重新開啟 Mole。 2. 前往「分析」→「整个磁盘」，按右上角的刷新。 3. 比對「文件合计」、同列的「已用」與左側各目錄的佔比；留意帶 ≥ 的目錄。  ### Expected behavior  希望能在整個磁碟的總覽直接看到已列出檔案涵蓋多少已用空間，以及還有多少容量未涵蓋。若目錄仍在估算，請將合計標示為下限，並指出可以繼續掃描的目錄；若差額由系統卷宗、權限或統計口徑造成，也希望能從同一畫面查看說明。請協助確認本例的差距是否符合預期。  ### Screenshots or safe logs  <img width="1253" height="848" alt="mole-analyze-whole-disk" src="https://github.com/user-attachments/assets/ff456d78-0cf6-47c9-a774-851793869221" />  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2220** (2026-12-04): **[PERFORMANCE] Make directory traversal at least as fast as find**
+  *Symptoms*: ## Before submitting  - [X] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  Traversing directory trees appears some 3x slower than native counterparts.  Not sure what the bottleneck could be. Constant recalculation of stats and updating of display?  ## Steps to reproduce  ```sh $ mo analyze ~/Library # ~ 3s $ find ~/Library` # ~ 0.8s ```  ## Expected behavior  Traversal should be just as fast.  ## Environment  ```text Mole version: 1.75.0 macOS: 27.0.1 Architecture: arm64 Install: Homebrew ```  ## Additional context  I also have a trick to make directory traversal ridiculously fast (eg.the same `~/Library` in 0.3s) . Available on request. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2001,795 +2010,297 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70538d85` (2026-12-01)
-**Commit Message**: fix(clean): size the go clean budget to the cache it resets (#2180)
+### Incident Patch 1: `6b804213` (2026-12-04)
+**Commit Message**: docs(incidents): record I-142 for 80-column analyze overflow (#2232)
 
-* fix(clean): size the go clean budget to the cache it resets
-
-`go clean -modcache` unlinks every file in the module cache, so the time
-it needs grows with the cache, but Mole gave it the flat 20 s package
-cleanup budget. On an Intel Mac (macOS 12.7.6) a 2.86 GB module cache
-with 96,649 files took 31.1 s, and a user's 2.3 GB cache ended every
-`mo clean` as "Go module cache · stopped (timed out)": part of it was
-removed, none of that was counted, and the next run started over.
-
-Both Go rows now give `go clean` 30 MB/s of the size they already
-measure before running it, under a third of the measured rate, and never
-less than MOLE_TIMEOUT_PKG_CLEANUP_SEC. A dry run and an unmeasured size
-keep the flat budget.
-
-Same Mac, same 2.7 GB cache, real `go`: origin/main stopped at 20 s with
-2,808 of 96,649 files left and nothing counted; this change cleaned it
-in 27 s and reported 2.94 GB.
-
-* fix(clean): cap scaled go clean budget at 300s
-
----------
-
-Co-authored-by: Tw93 <[REDACTED_EMAIL]>
-
-**File**: `.claude/rules/clean-dev.md` (modified, +1/-0)
+**File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -45,6 +45,7 @@ General clean target policy, including the owner-command rule, is in `.claude/ru
- - Jupyter runtime connection files are live session state. Keep `~/.jupyter/runtime` out of the Python cleanup producer and protect its root and children at the shared clean boundary; explicit uninstall retains its separate policy. Locked by the two `Jupyter runtime` cases in `tests/clean_developer_state.bats`.
- 
- - **Classify cleanup by recovery contract, not by directory name or download cost.** Re-downloading is a real cost but not an automatic veto when the user explicitly runs `clean`: Go's module cache is owner-documented, machine-resolvable, and independently whitelistable, so it is reset through `go clean -modcache`. Every `go clean` call runs with `GOFLAGS=-modcacherw`: Go applies GOFLAGS to it, so a `-modcache` or `-fuzzcache` exported or kept with `go env -w` would empty a cache whose root was never checked or listed, and an empty value does not override a saved one, which is why a harmless flag is pinned. Locked by `clean_dev_go pins GOFLAGS so a saved flag cannot widen go clean` (real `go`) and the command strings in `clean_dev_go uses owner dry-run for the same cache roots`.
-+- **`go clean` gets a budget sized to the root it resets** (`_owner_clean_budget_sec`): 30 MB/s of the size the row measured first, never below `MOLE_TIMEOUT_PKG_CLEANUP_SEC` and capped at 300 s; an unmeasured size and a dry run keep that flat budget. A reset unlinks every file, so its time grows with the cache: on an Intel Mac (macOS 12.7.6) a 2.86 GB, 96,649-file module cache took 31.1 s right after the row's size walk, and the flat 20 s stopped a user's 2.3 GB cache on every run, leaving part of it and counting none of what went. No kill point tried (4, 5, 5.5, 6, 8 and 20 s into `go clean -modcache`) left a module Go trusts while files are missing: APFS orders `cache/` (the `.ziphash` records) ahead of the large hosts, so Go re-extracts what remains; a kill inside a host listed before `cache/` could still leave one, which is why the budget follows the work instead of cutting it short. Locked by `clean_dev_go sizes the go clean budget to the cache it measured` and `owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases` in `tests/clean_dev_caches.bats`.
- - Directly consumed or mixed-state stores still stay: `registry/src`, Cargo `git`, `$DENO_DIR`, `~/.ivy2/cache`, `~/.m2/repository`, `~/.nuget/packages`, `~/.cabal/packages`, and `~/.cpan/sources`. Cargo's compressed `registry/cache` is redundant with extracted sources, while Cargo 1.88+ owns age-aware GC for sources and git dependencies.
- - Downloaded model and experiment roots (`~/.cache/huggingface`, `~/.cache/torch`, `~/.cache/tensorflow`, `~/.cache/wandb`) and toolchain payloads (`~/.sbt/boot`, `~/.sbt/launchers`, `~/.stack/programs`) stay off the blanket delete path. `DENO_DIR` is review-only because the owner command removes the entire root, including origin storage and downloaded runtime payloads.
- - A default whitelist row is not protection once the user saves a custom file, so fix the delete path itself and remove whitelist inventory entries for targets Mole no longer deletes. Each inventory row names a path a cleanup actually consults, and `package-manager whitelist rows protect the paths their cleaners delete` and `whitelist inventory has no row for a path no cleanup consults` in `tests/manage_whitelist.bats` run the real `clean_dev_*` cleaners for pip, Yarn, RubyGems and Podman against their rows. The Ollama default lives only in `DEFAULT_WHITELIST_PATTERNS`, and a saved line for a dropped or respelled row stays as a custom pattern (`saved lines for dropped whitelist rows survive a menu save and keep protecting`).
-```
-
-**File**: `lib/clean/dev.sh` (modified, +38/-3)
-```diff
-@@ -48,6 +48,37 @@ _owner_cache_size_kb() {
-     echo "$size_kb"
- }
- 
-+# Seconds an owner command may take to reset a cache it just measured. A reset
-+# unlinks every file, so the time it needs grows with the cache: on an Intel Mac
-+# (macOS 12.7.6) `go clean -modcache` took 31.1s for 2.86GB in 96,649 files,
-+# right after a size walk like the one this row runs first, while the flat 20s
-+# budget stopped a user's 2.3GB module cache about halfway on every run. The
-+# budget allows 30MB/s, under a third of that measured rate, bounded between
-+# MOLE_TIMEOUT_PKG_CLEANUP_SEC and 300s so a very large or wedged cache still
-+# cannot hang unbounded; an unmeasured size ($1 empty) keeps that flat budget.
-+_owner_clean_budget_sec() {
-+    local size_kb="${1:-}"
-+    local floor="$MOLE_TIMEOUT_PKG_CLEANUP_SEC"
-+    local min_kb_per_sec=30720
-+    local max_sec=300
-+    if [[ ! "$size_kb" =~ ^[0-9]+$ ]]; then
-+        printf '%s\n' "$floor"
-+        return 0
-+    fi
-+    local scaled=$(((size_kb + min_kb_per_sec - 1) / min_kb_per_sec))
-+    if [[ $scaled -gt $max_sec ]]; then
-+        scaled=$max_sec
-+    fi
-+    # The floor may be fractional when overridden; compare whole seconds.
-+    local floor_whole="${floor%%.*}"
-+    [[ "$floor_whole" =~ ^[0-9]+$ ]] || floor_whole=0
-+    if [[ $scaled -gt $((10#$floor_whole)) ]]; then
-+        printf '%s\n' "$scaled"
-+    else
-+        printf '%s\n' "$floor"
-+    fi
-+}
-+
- clean_tool_cache() {
-     local description="$1"
-     local cache_path="$2"
-@@ -1141,6 +1172,7 @@ _run_go_cache_clean_bound() {
-     local cache_kind="$9"
-     local clean_flag="${10}"
-     local owner_dry_run="${11}"
-+    local clean_budget="${12:-$MOLE_TIMEOUT_PKG_CLEANUP_SEC}"
- 
-     _MOLE_GO_CACHE_BOUND_REASON=""
- 
-@@ -1181,7 +1213,7 @@ _run_go_cache_clean_bound() {
-         command_args+=(-n)
-     fi
-     command_args+=("$clean_flag")
--    run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" "${command_args[@]}" > /dev/null 2>&1
-+    run_with_timeout "$clean_budget" "${command_args[@]}" > /dev/null 2>&1
- }
- 
- clean_go_cache_root() {
-@@ -1263,11 +1295,14 @@ clean_go_cache_root() {
-         fi
-         [[ $size_rc -eq 0 ]] || size_before_kb=""
-     fi
-+    # A dry run's `go clean -n` deletes nothing and keeps the flat budget.
-+    local clean_budget=""
-+    clean_budget=$(_owner_clean_budget_sec "$size_before_kb")
-     _run_go_cache_clean_bound \
-         "$cache_root" "$physical_root" \
-         "$lexical_parent" "$lexical_parent_id" "$lexical_target_id" \
-         "$physical_parent" "$physical_parent_id" "$physical_target_id" \
--        "$cache_kind" "$clean_flag" "$DRY_RUN" || command_status=$?
-+        "$cache_kind" "$clean_flag" "$DRY_RUN" "$clean_budget" || command_status=$?
-     # Record the completed cleanup before measuring the remaining cache.
-     if [[ "$DRY_RUN" != "true" && $command_status -eq 0 ]]; then
-         log_operation "${MOLE_CURRENT_COMMAND:-clean}" "REMOVED" "$cache_root" "owner command: $display_name"
-@@ -1309,7 +1344,7 @@ clean_go_cache_root() {
-         # Go may already have removed part of the root, so say it stopped.
-         echo -e "  ${GRAY}${ICON_WARNING}${NC} ${display_name} · stopped (timed out)"
-         note_activity
--        log_warning_to_file "$display_name timed out after ${MOLE_TIMEOUT_PKG_CLEANUP_SEC}s and was skipped: go clean $clean_flag $physical_root"
-+        log_warning_to_file "$display_name timed out after ${clean_budget}s and was skipped: go clean $clean_flag $physical_root"
-         return 0
-     fi
-     if mole_rc_signal "$command_status"; then
-```
-
-**File**: `tests/clean_dev_caches.bats` (modified, +95/-0)
-```diff
-@@ -3866,6 +3866,101 @@ EOF
-     rm -rf "$module_root" "$build_root"
- }
- 
-+@test "clean_dev_go sizes the go clean budget to the cache it measured" {
-+    # A 2.86GB module cache needed 31.1s to reset on an Intel Mac, so the flat
-+    # 20s budget stopped it halfway on every run. The budget now allows 30MB/s
-+    # of the size the row measured first, never under the flat 20s; a dry run
-+    # measures nothing and keeps 20s.
-+    local module_root="$HOME/go-module-budget"
-+    local build_root="$HOME/go-build-budget"
-+    local trace="$HOME/go-clean-budget.trace"
-+    mkdir -p "$module_root" "$build_root"
-+
-+    local mode
-+    for mode in false true; do
-+        rm -f "$trace"
-+        run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" TEST_DRY_RUN="$mode" \
-+            GO_MODULE_ROOT="$module_root" GO_BUILD_ROOT="$build_root" GO_TRACE="$trace" \
-+            /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+DRY_RUN="$TEST_DRY_RUN"
-+MOLE_CURRENT_COMMAND=clean
-+go() { :; }
-+run_with_timeout() {
-+    local budget="$1"
-+    shift
-+    if [[ "$1" == "go" && "$2" == "env" ]]; then
-+        if [[ "$3" == "GOMODCACHE" ]]; then
-+            printf '%s\n' "$GO_MODULE_ROOT"
-+        else
-+            printf '%s\n' "$GO_BUILD_ROOT"
-+        fi
-+        return 0
-+    fi
-+    printf '%s %s\n' "$budget" "$*" >> "$GO_TRACE"
-+}
-+# 2,858,708KB is the module cache that took 31.1s; 4,096KB is a small build cache.
-+_owner_cache_size_kb() {
-+    case "$1" in
-+        "$GO_MODULE_ROOT") printf '2858708\n' ;;
-+        *) printf '4096\n' ;;
-+    esac
-+}
-+is_path_whitelisted() { return 1; }
-+should_protect_path() { return 1; }
-+go_cache_process_state() { return 1; }
-+note_activity() { :; }
-+clean_dev_go
-+EOF
-+        [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+        if [[ "$mode" == false ]]; then
-+            grep -qFx "94 env GOFLAGS=-modcacherw GOMODCACHE=$module_root go clean -modcache" "$trace" || { cat "$trace"; return 1; }
-+            grep -qFx "20 env GOFLAGS=-modcacherw GOCACHE=$build_root go clean -cache" "$trace" || { cat "$trace"; return 1; }
-+        else
-+            grep -qFx "20 env GOFLAGS=-modcacherw GOMODCACHE=$module_root go clean -n -modcache" "$trace" || { cat "$trace"; return 1; }
-+            grep -qFx "20 env GOFLAGS=-modcacherw GOCACHE=$build_root go clean -n -cache" "$trace" || { cat "$trace"; return 1; }
-+        fi
-+    done
-+    rm -f "$trace"
-+    rm -rf "$module_root" "$build_root"
-+}
-+
-+@test "owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases" {
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+for size in "" abc 0 614400 614401 2858708 20971520; do
-+    printf '%s=%s\n' "${size:-empty}" "$(_owner_clean_budget_sec "$size")"
-+done
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [[ "$output" == $'empty=20\nabc=20\n0=20\n614400=20\n614401=21\n2858708=94\n20971520=300' ]] || { echo "$output"; return 1; }
-+
-+    # An overridden floor below one second still yields whole scaled seconds.
-+    run env PROJECT_ROOT="$PROJECT_ROOT" MOLE_TIMEOUT_PKG_CLEANUP_SEC=0.5 /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+printf '%s %s\n' "$(_owner_clean_budget_sec "")" "$(_owner_clean_budget_sec 100)"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "$output" = "0.5 1" ] || { echo "$output"; return 1; }
-+
-+    # A malformed override never reaches shell arithmetic; a measured cache
-+    # still gets its scaled seconds.
-+    run env PROJECT_ROOT="$PROJECT_ROOT" MOLE_TIMEOUT_PKG_CLEANUP_SEC=abc /bin/bash --noprofile --norc <<'EOF'
-+set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+printf '%s\n' "$(_owner_clean_budget_sec 100)"
-+EOF
-+    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
-+    [ "$output" = "1" ]
-+}
-+
- @test "clean_dev_go treats an errno-derived go clean exit as a failure, not an interrupt" {
-     # An owner command can exit above 127 without a signal (npm's 243 is an
-     # errno), which is an ordinary failure: only a status that names a signal
+@@ -176,3 +176,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-139 | 2026-12-03 | `mo installer` skipped supported installer filenames with uppercase or mixed-case extensions even when the same file with a lowercase extension was listed | unknown | 5848d4f2 | unit | `scan_installers_in_path recognizes mixed-case installer suffixes` |
+ | I-140 | 2026-12-03 | Fixed 256-color gray made subtle terminal elements hard to read on some terminal themes (#2215) | unknown | 3cb437b7 | unit | `colorize_human_size colors dry-run size units by suffix`, `muted text uses ANSI faint instead of a fixed 256-color gray` |
+ | I-141 | 2026-12-03 | `mo analyze --json` reported a shared inode twice in an unchanged tree after the first scan warmed its subtree cache | unknown | e20f61f6 | unit | `TestDirectoryJSONDeduplicatesHardlinksAcrossRepeatedScans` |
++| I-142 | 2026-12-04 | `mo analyze` overflowed an 80-column terminal and cropped trailing size units because the 24-cell progress bar and 24-column minimum name floor summed past 80 columns (#2232) | unknown | 78b8b998 | unit | `TestAnalyzeViewFits80ColumnTerminal` |
 ```
 
 ---
 
-### Incident Patch 2: `b64160f2` (2026-12-01)
-**Commit Message**: Bound project cache scans and fix owner review hints (#2167)
+### Incident Patch 2: `0a15b40a` (2026-12-04)
+**Commit Message**: fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup (#2234)
 
-* Bound configured project cache scans and fix owner review hints
+* fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup
 
-* Record cache and owner-review regression coverage
+The User app cache sweep removes each folder under ~/Library/Caches as
+a whole, and nothing kept ~/Library/Caches/Coursier. On macOS that
+folder holds Coursier's artifact cache (v1), where sbt 1.3 and later
+resolves dependencies by default, and its archive cache (arc), where
+cs setup installs a JDK when it finds none and points JAVA_HOME at it
+in the shell profile files. After mo clean, JAVA_HOME named a folder
+that no longer existed until cs setup ran again, and the next sbt build
+downloaded every dependency again, while clean_dev_jvm leaves sbt's
+older stores (~/.ivy2/cache, ~/.sbt/boot) alone on purpose.
 
-* Make split-scan test assertions fail on Bash 3.2
+should_protect_path now keeps the folder next to the other tools that
+run from ~/Library/Caches (Playwright, Camoufox, Cypress, Puppeteer).
+No setting or whitelist row.
 
-* Use the shared classifier for project scan timeouts
+Refs #2233
 
-* fix(clean): tighten fallback timeout status, simctl hint, and symlink checks
+* test(clean): cover the Coursier folder in the user cache sweep
 
----------
+The high-risk denylist case now requires should_protect_path to keep
+~/Library/Caches/Coursier, a JDK under arc and a jar under v1. A new
+clean_user_essentials case drives the real
 
-Co-authored-by: Tw93 <[REDACTED_EMAIL]>
-
-**File**: `lib/clean/caches.sh` (modified, +206/-81)
+**File**: `lib/core/app_protection.sh` (modified, +3/-0)
 ```diff
-@@ -273,77 +273,85 @@ discover_project_cache_roots() {
-     local -a seen_identities=()
-     local root
- 
--    for root in "${MOLE_PURGE_DEFAULT_SEARCH_PATHS[@]}"; do
--        [[ -d "$root" ]] && roots+=("$root")
--    done
--
-+    # Match purge and the artifact hint: a nonempty explicit scope replaces
-+    # default and auto-discovered roots, even when a listed root is offline.
-+    local configured=false
-     while IFS= read -r root; do
-+        [[ -n "$root" ]] || continue
-+        configured=true
-         [[ -d "$root" ]] && roots+=("$root")
-     done < <(mole_purge_read_paths_config "$HOME/.config/mole/purge_paths" 2> /dev/null)
- 
--    local _indicator_tmp
--    _indicator_tmp=$(create_temp_file)
--    local -a _indicator_pids=()
--    local _max_jobs
--    _max_jobs=$(get_optimal_parallel_jobs scan)
--    if ! [[ "$_max_jobs" =~ ^[0-9]+$ ]] || [[ "$_max_jobs" -lt 1 ]]; then
--        _max_jobs=1
--    elif [[ "$_max_jobs" -gt 8 ]]; then
--        _max_jobs=8
--    fi
-+    if [[ "$configured" == "false" ]]; then
-+        for root in "${MOLE_PURGE_DEFAULT_SEARCH_PATHS[@]}"; do
-+            [[ -d "$root" ]] && roots+=("$root")
-+        done
- 
--    local dir
--    local base
--    for dir in "$HOME"/*/; do
--        [[ -d "$dir" ]] || continue
--        dir="${dir%/}"
--        base="${dir##*/}"
-+        local _indicator_tmp
-+        _indicator_tmp=$(create_temp_file)
-+        local -a _indicator_pids=()
-+        local _max_jobs
-+        _max_jobs=$(get_optimal_parallel_jobs scan)
-+        if ! [[ "$_max_jobs" =~ ^[0-9]+$ ]] || [[ "$_max_jobs" -lt 1 ]]; then
-+            _max_jobs=1
-+        elif [[ "$_max_jobs" -gt 8 ]]; then
-+            _max_jobs=8
-+        fi
- 
--        case "$base" in
--            .* | Library | Applications | Movies | Music | Pictures | Public)
--                continue
--                ;;
--        esac
-+        local dir
-+        local base
-+        for dir in "$HOME"/*/; do
-+            [[ -d "$dir" ]] || continue
-+            dir="${dir%/}"
-+            base="${dir##*/}"
- 
--        (project_cache_has_indicators "$dir" 5 && echo "$dir" >> "$_indicator_tmp") < /dev/null &
--        _indicator_pids+=($!)
-+            case "$base" in
-+                .* | Library | Applications | Movies | Music | Pictures | Public)
-+                    continue
-+                    ;;
-+            esac
- 
--        if [[ ${#_indicator_pids[@]} -ge $_max_jobs ]]; then
--            local completed_pid="" indicator_slot wait_rc=0
--            mole_wait_for_any_worker completed_pid "${_indicator_pids[@]}" || wait_rc=$?
--            if [[ $wait_rc -ge 128 ]]; then
--                for _pid in "${_indicator_pids[@]}"; do
--                    kill "$_pid" 2> /dev/null || true
--                done
--                for _pid in "${_indicator_pids[@]}"; do
--                    wait "$_pid" 2> /dev/null || true
-+            (project_cache_has_indicators "$dir" 5 && echo "$dir" >> "$_indicator_tmp") < /dev/null &
-+            _indicator_pids+=($!)
-+
-+            if [[ ${#_indicator_pids[@]} -ge $_max_jobs ]]; then
-+                local completed_pid="" indicator_slot wait_rc=0
-+                mole_wait_for_any_worker completed_pid "${_indicator_pids[@]}" || wait_rc=$?
-+                if [[ $wait_rc -ge 128 ]]; then
-+                    for _pid in "${_indicator_pids[@]}"; do
-+                        kill "$_pid" 2> /dev/null || true
-+                    done
-+                    for _pid in "${_indicator_pids[@]}"; do
-+                        wait "$_pid" 2> /dev/null || true
-+                    done
-+                    rm -f "$_indicator_tmp"
-+                    return "$wait_rc"
-+                fi
-+                for indicator_slot in "${!_indicator_pids[@]}"; do
-+                    if [[ "${_indicator_pids[$indicator_slot]}" == "$completed_pid" ]]; then
-+                        unset '_indicator_pids[indicator_slot]'
-+                        break
-+                    fi
-                 done
--                rm -f "$_indicator_tmp"
--                return "$wait_rc"
-             fi
--            for indicator_slot in "${!_indicator_pids[@]}"; do
--                if [[ "${_indicator_pids[$indicator_slot]}" == "$completed_pid" ]]; then
--                    unset '_indicator_pids[indicator_slot]'
--                    break
--                fi
-+        done
-+        # bash 3.2 under nounset treats "${arr[@]}" on an empty array as unbound, and
-+        # the loop above leaves the array empty whenever $HOME has no scannable
-+        # project dir (every test home, and any real home whose top level is all
-+        # Library/Applications/dot dirs).
-+        if [[ ${#_indicator_pids[@]} -gt 0 ]]; then
-+            for _pid in "${_indicator_pids[@]}"; do
-+                wait "$_pid" 2> /dev/null || true
-             done
-         fi
--    done
--    # bash 3.2 under nounset treats "${arr[@]}" on an empty array as unbound, and
--    # the loop above leaves the array empty whenever $HOME has no scannable
--    # project dir (every te
+@@ -671,10 +671,13 @@ should_protect_path() {
+             ;;
+         # Browser builds (ms-playwright) and the playwright-go driver
+         # (ms-playwright-go) are what Playwright launches, not caches.
++        # Coursier keeps sbt's dependency store (v1) and the JDK that
++        # `cs setup` points JAVA_HOME at (arc; jvm before Coursier 2.1).
+         */Library/Caches/ms-playwright* | \
+             */Library/Caches/camoufox | */Library/Caches/camoufox/* | \
+             */Library/Caches/Cypress | */Library/Caches/Cypress/* | \
+             */.cache/puppeteer | */.cache/puppeteer/* | \
++            */Library/Caches/Coursier | */Library/Caches/Coursier/* | \
+             */Library/Caches/app.cotypist.Cotypist | */Library/Caches/app.cotypist.Cotypist/* | \
+             */Library/Caches/com.displaylink.DisplayLinkUserAgent | */Library/Caches/com.displaylink.DisplayLinkUserAgent/* | \
+             */Library/Caches/com.lasersoft-imaging.SilverFast9 | */Library/Caches/com.lasersoft-imaging.SilverFast9/* | \
 ```
 
-**File**: `lib/clean/dev.sh` (modified, +22/-19)
+**File**: `tests/clean_user_core.bats` (modified, +37/-0)
 ```diff
-@@ -202,7 +202,7 @@ clean_corepack_cache() {
-     # and the command looks frozen until the timeout fires (seen on a Node setup
-     # where corepack is installed; machines without corepack take the else
-     # branch and never hit this).
--    if command -v corepack > /dev/null 2>&1 && COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout "$MOLE_TIMEOUT_QUICK_DETECT_SEC" corepack --version > /dev/null 2>&1; then
-+    if command -v corepack > /dev/null 2>&1 && COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout "$MOLE_TIMEOUT_QUICK_DETECT_SEC" corepack --version > /dev/null 2>&1; then
-         COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "Corepack cache" "$corepack_home" run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" corepack cache clean || return $?
-     else
-         safe_clean "$corepack_home"/* "Corepack cache"
-@@ -670,12 +670,15 @@ list_installed_pnpm_binaries() {
-     fi
+@@ -592,6 +592,43 @@ EOF
+     rm -rf "$test_home"
  }
  
-+_MOLE_PNPM_STORE_PATHS=()
++@test "clean_user_essentials keeps Coursier's JDK and sbt dependency cache (#2233)" {
++    # cs setup installs a JDK under Coursier/arc and points JAVA_HOME at it,
++    # and sbt 1.3+ resolves dependencies into Coursier/v1. Drive the real
++    # safe_clean_guarded path so should_protect_path decides the batch.
++    local test_home="$HOME/coursier-home"
++    local caches="$test_home/Library/Caches"
++    local java="$caches/Coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%252B9/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13_9.tar.gz/jdk-21.0.13+9/Contents/Home/bin/java"
++    local jar="$caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar"
++    mkdir -p "${java%/*}" "${jar%/*}" "$caches/ordinary-app"
++    printf 'java\n' > "$java"
++    printf 'jar\n' > "$jar"
++    printf 'junk\n' > "$caches/ordinary-app/junk"
 +
- # Prune every distinct pnpm store generation reachable through an already
- # installed matching pnpm binary. Owner command only (plain `store prune`,
- # no --force, no raw directory delete). Dedupes by store path so two
- # binaries that resolve to the same generation run once (issue #1370).
- # shellcheck disable=SC2329
- clean_pnpm_stores() {
-+    _MOLE_PNPM_STORE_PATHS=()
-     local pnpm_default_store="$HOME/Library/pnpm/store"
- 
-     if pnpm_process_blocks_prune; then
-@@ -701,17 +704,17 @@ clean_pnpm_stores() {
- 
-     local -a seen_stores=()
-     local pruned_any=false
--    local pnpm_bin store_path store_seen store_entry
-+    local pnpm_bin store_path store_identity
-     for pnpm_bin in "${pnpm_bins[@]}"; do
--        # Usable binary only; never prompt Corepack to download another major.
--        if ! COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
-+        # Corepack may download without prompting. Allow installed versions only.
-+        if ! COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
-             "$MOLE_TIMEOUT_QUICK_DETECT_SEC" "$pnpm_bin" --version > /dev/null 2>&1; then
-             debug_log "Skipping unusable pnpm binary: $pnpm_bin"
-             continue
-         fi
- 
-         start_section_spinner "Checking pnpm store path..."
--        store_path=$(COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
-+        store_path=$(COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 run_with_timeout \
-             "$MOLE_TIMEOUT_QUICK_DETECT_SEC" "$pnpm_bin" store path 2> /dev/null) || store_path=""
-         stop_section_spinner
- 
-@@ -721,22 +724,15 @@ clean_pnpm_stores() {
-         fi
-         store_path="${store_path%/}"
- 
--        store_seen=false
--        for store_entry in "${seen_stores[@]+"${seen_stores[@]}"}"; do
--            if [[ "$store_entry" == "$store_path" ]]; then
--                store_seen=true
--                break
--            fi
--        done
--        if [[ "$store_seen" == "true" ]]; then
-+        store_identity=$(mole_path_identity "$store_path")
-+        if [[ ${#seen_stores[@]} -gt 0 ]] && mole_identity_in_list "$store_identity" "${seen_stores[@]}"; then
-             debug_log "pnpm store already scheduled: $store_path"
-             continue
-         fi
--        seen_stores+=("$store_path")
-+        seen_stores+=("$store_identity")
-+        _MOLE_PNPM_STORE_PATHS+=("$store_path")
- 
--        COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "pnpm cache" "$store_path" \
--            run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" \
--            env COREPACK_ENABLE_DOWNLOAD_PROMPT=0 "$pnpm_bin" store prune || return $?
-+        COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 clean_tool_cache "pnpm cache" "$store_path" run_with_timeout "$MOLE_TIMEOUT_PKG_CLEANUP_SEC" env COREPACK_ENABLE_NETWORK=0 COREPACK_ENABLE_DOWNLOAD_PROMPT=0 "$pnpm_bin" store prune || return $?
-         pruned_any=true
-     done
- 
-@@ -2946,6 +2942,7 @@ _simctl_accept_developer_dir() {
- # silently switch the caller to a different Xcode installation.
- _resolve_simctl_developer_dir() {
-     _MOLE_SIMCTL_DEVELOPER_DIR=""
-+    _MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=false
-     _MOLE_SIMCTL_RESOLUTION_STATUS="unavailable"
- 
-     if [[ -n "${DEVELOPER_DIR:-}" ]]; then
-@@ -3010,6 +3007,7 @@ _resolve_simctl_developer_dir() {
- 
-     if [[ ${#candidates[@]} -eq 1 ]]; then
-         _simctl_accept_developer_dir "${candidates[0]}" || return 1
-+        _MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=true
-         debug_log "Using detected Xcode for simctl: ${candidates[0]%/Contents/Developer}"
-         return 0
-     fi
-@@ -3182,15 +3180,20 @@ check_orphaned_simulator_runtimes() {
-     # only absence of evidence.
-     [[ "$device_json" == *'"devices"'* ]] || return 0
- 
--    local id platform version build size_bytes size_note build_note
-+    local id platform version build size_bytes size_note build_note command_hint
-     # Rows print below the caller's spinner line, so clear it first.
-     stop_section_spinner
-     while IFS=$'\t' read -r id platform vers
-```
-
-**File**: `lib/clean/user.sh` (modified, +22/-2)
-```diff
-@@ -3691,6 +3691,23 @@ docker_df_review_segment() {
- # instead of adding up; rows still print one by one in their usual order.
- # The report takes a row's result from here when it was queued and measures
- # inline otherwise, so a row missing from this list is only slower.
-+# Include old generations alongside the owner-resolved store. The Library
-+# default can exist without any installed binary resolving to it.
-+_mole_pnpm_review_paths() {
-+    local path identity
-+    local -a seen=()
-+    for path in "$HOME/Library/pnpm/store" "${_MOLE_PNPM_STORE_PATHS[@]+"${_MOLE_PNPM_STORE_PATHS[@]}"}"; do
-+        [[ "${path##*/}" =~ ^v[0-9]+$ ]] && path="${path%/*}"
-+        [[ "$path" != "/" && -d "$path" && ! -L "$path" ]] || continue
-+        identity=$(mole_path_identity "$path")
-+        if [[ ${#seen[@]} -gt 0 ]] && mole_identity_in_list "$identity" "${seen[@]}"; then
-+            continue
-+        fi
-+        seen+=("$identity")
-+        printf '%s\n' "$path"
-+    done
-+}
-+
- _large_prefetch_queue_rows() {
-     local android_avd_root="$HOME/.android/avd"
-     [[ "${ANDROID_AVD_HOME:-}" == /* ]] && android_avd_root="$ANDROID_AVD_HOME"
-@@ -3729,7 +3746,6 @@ _large_prefetch_queue_rows() {
-         "$HOME/.ivy2/cache" \
-         "$HOME/.nuget/packages" \
-         "$deno_module_cache" \
--        "$HOME/Library/pnpm/store" \
-         "$HOME/.conda/pkgs" \
-         "$HOME/anaconda3/pkgs" \
-         "$HOME/.gradle/caches" \
-@@ -3741,6 +3757,7 @@ _large_prefetch_queue_rows() {
-         [[ -d "$path" && ! -L "$path" ]] || continue
-         printf '%s\n' "$path"
-     done
-+    _mole_pnpm_review_paths
- }
- 
- # Measure the queued rows before the report runs, at most four at a time,
-@@ -4245,7 +4262,10 @@ _check_large_file_candidates_body() {
-     if deno_module_cache=$(mole_deno_cache_root 2> /dev/null); then
-         _report_large_or_stop "Deno module cache" "$deno_module_cache" || return $?
-     fi
--    _report_large_or_stop "pnpm store" "$HOME/Library/pnpm/store" "" stores || return $?
-+    local pnpm_store
-+    while IFS= read -r pnpm_store; do
-+        _report_large_or_stop "pnpm store" "$pnpm_store" "" stores || return $?
-+    done < <(_mole_pnpm_review_paths)
-     _report_large_or_stop "Conda packages" "$HOME/.conda/pkgs" || return $?
-     _report_large_or_stop "Anaconda packages" "$HOME/anaconda3/pkgs" || return $?
-     # ~/.gradle/caches holds modules-2, the dependency store builds resolve
-```
-
-**File**: `tests/clean_dev_caches.bats` (modified, +1/-0)
-```diff
-@@ -599,6 +599,7 @@ EOF
-     mkdir -p "$HOME/bin"
-     cat > "$HOME/bin/pnpm" <<'SCRIPT'
- #!/bin/bash
-+[[ "${COREPACK_ENABLE_NETWORK:-}" == 0 ]] || exit 44
- case "${1:-}" in
-     --version) echo "11.0.0"; exit 0 ;;
-     store)
-```
-
-**File**: `tests/clean_orphaned_runtimes.bats` (modified, +26/-2)
-```diff
-@@ -17,7 +17,7 @@ set -euo pipefail
- source "$PROJECT_ROOT/lib/core/common.sh"
- source "$PROJECT_ROOT/lib/clean/dev.sh"
- _MOLE_SIMCTL_RESOLUTION_STATUS=ready
--_MOLE_SIMCTL_DEVELOPER_DIR=/fake
-+_MOLE_SIMCTL_DEVELOPER_DIR="/fake Xcode"
- note_activity() { :; }
- run_with_timeout() {
-     shift
-@@ -77,11 +77,35 @@ DEVICES='{
-     [[ "$output" == *"Orphaned simulator runtime"* ]] || { echo "$output"; return 1; }
-     [[ "$output" == *"iOS 18.4 (22E238)"* ]] || { echo "$output"; return 1; }
-     [[ "$output" == *"8.80GB"* ]] || { echo "$output"; return 1; }
--    [[ "$output" == *"xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" == *"remove with "*"xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
-+    [[ "$output" != *"DEVELOPER_DIR="* ]] || { echo "$output"; return 1; }
-     # The in-use runtime must never appear.
-     [[ "$output" != *"26.5"* ]] || { echo "$output"; return 1; }
- }
- 
-+@test "prefixes DEVELOPER_DIR when Xcode was discovered outside xcode-select" {
-+    run env PROJECT_ROOT="$PROJECT_ROOT" RT_OUT="$RUNTIMES" DEV_OUT="$DEVICES" \
-+        /bin/bash --noprofile --norc <<'EOF'
++    run env HOME="$test_home" PROJECT_ROOT="$PROJECT_ROOT" \
++        MOLE_TEST_MODE=1 MOLE_TEST_NO_AUTH=1 \
++        /bin/bash --noprofile --norc << 'EOF'
 +set -euo pipefail
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/dev.sh"
-+_MOLE_SIMCTL_RESOLUTION_STATUS=ready
-+_MOLE_SIMCTL_DEVELOPER_DIR="/fake Xcode"
-+_MOLE_SIMCTL_NEEDS_DEVELOPER_DIR=true
-+note_activity() { :; }
-+run_with_timeout() {
-+    shift
-+    case "$*" in
-+        *"runtime list"*) printf '%s\n' "$RT_OUT" ;;
-+        *"list devices"*) printf '%s\n' "$DEV_OUT" ;;
-+    esac
-+}
-+check_orphaned_simulator_runtimes
++source "$PROJECT_ROOT/bin/clean.sh"
++DRY_RUN=false
++start_section_spinner() { :; }
++stop_section_spinner() { :; }
++clean_trash() { :; }
++_clean_recent_items() { :; }
++_clean_mail_downloads() { :; }
++clean_rc=0
++clean_user_essentials || clean_rc=$?
++printf 'CLEAN_RC=%s\n' "$clean_rc"
 +EOF
-+    [ "$status" -eq 0 ]
-+    [[ "$output" == *"env DEVELOPER_DIR=/fake\\ Xcode xcrun simctl runtime delete 70DF9A83-C8CF-458E-B463-356D557B8D2D"* ]] || { echo "$output"; return 1; }
++
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    # The ordinary cache is the positive control: the sweep really ran.
++    [ ! -e "$caches/ordinary-app" ] || { echo "$output"; return 1; }
++    [ -f "$java" ] || { echo "$output"; return 1; }
++    [ -f "$jar" ] || { echo "$output"; return 1; }
++    rm -rf "$test_home"
 +}
 +
- @test "a point-release image whose devices exist is never called orphaned (#1505)" {
-     # `runtime list` heads this image "iOS 26.4.1" while `list devices` groups
-     # its simulators under "iOS 26.4". Joining on the printed name reported a
+ @test "clean_user_essentials preserves nested and physical Deno roots" {
+     local nested_home="$HOME/deno-nested-home"
+     local linked_home="$HOME/deno-linked-home"
 ```
 
-**File**: `tests/clean_system_caches.bats` (modified, +70/-2)
+**File**: `tests/core_safe_functions.bats` (modified, +3/-0)
 ```diff
-@@ -2433,7 +2433,7 @@ EOF
- 
- @test "scan_project_cache_root prunes build outputs and package stores" {
-     local name
--    for name in target .build .build-worktree .gradle Index.noindex _cacache; do
-+    for name in target dist .build .build-worktree .gradle Index.noindex _cacache; do
-         mkdir -p "$HOME/Projects/app/$name/sub/__pycache__"
-         touch "$HOME/Projects/app/$name/sub/__pycache__/mod.pyc"
-     done
-@@ -2454,7 +2454,7 @@ cat "$output_file"
- EOF
-     [ "$status" -eq 0 ]
-     [[ "$output" == *"app/__pycache__"* ]] || return 1
--    for name in target .build .build-worktree .gradle Index.noindex _cacache; do
-+    for name in target dist .build .build-worktree .gradle Index.noindex _cacache; do
-         [[ "$output" != *"/$name/"* ]] || return 1
-     done
- 
-@@ -2508,3 +2508,71 @@ EOF
-     [[ "$output" == *"HINT_RC=0"* ]] || { echo "$output"; return 1; }
-     [[ "$output" == *"$root/other"* ]] || { echo "$output"; return 1; }
- }
-+
-+@test "project cache discovery respects configured scope over default and automatic roots" {
-+    mkdir -p "$HOME/.config/mole" "$HOME/Code/demo" "$HOME/Documents/demo" "$HOME/Library/CloudStorage/demo" "$HOME/selected root"
-+    touch "$HOME/Code/demo/pyproject.toml" "$HOME/Documents/demo/pyproject.toml"
-+    printf '%s\n' "$HOME/selected root" "$HOME/offline" > "$HOME/.config/mole/purge_paths"
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/caches.sh"
-+discover_project_cache_roots
-+BASH
-+    [ "$status" -eq 0 ]
-+    [ "$output" = "$HOME/selected root" ]
-+}
-+
-+@test "a timed-out project cache root keeps completed sibling units and reports partial coverage" {
-+    mkdir -p "$HOME/Projects/good/__pycache__" "$HOME/Projects/slow/__pycache__" "$HOME/Projects/node_modules/pkg/__pycache__"
-+    touch "$HOME/Projects/good/pyproject.toml" "$HOME/Projects/good/__pycache__/good.pyc"
-+    touch "$HOME/Projects/slow/__pycache__/slow.pyc" "$HOME/Projects/node_modules/pkg/__pycache__/ignored.pyc"
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/caches.sh"
-+discover_project_cache_roots() { printf '%s\n' "$HOME/Projects"; }
-+run_with_timeout() {
-+    shift
-+    case "$*" in
-+        *" -maxdepth 9 -mount "*) printf '%s\n' "$HOME/Projects/slow/__pycache__"; return 124 ;;
-+        *"/slow -maxdepth 8 -mount "*) printf '%s\n' "$HOME/Projects/slow/__pycache__"; return 124 ;;
-+    esac
-+    "$@"
-+}
-+process_project_cache_matches() { cat "$1"; }
-+clean_project_caches
-+BASH
-+    [ "$status" -eq 0 ]
-+    [[ "$output" == *"$HOME/Projects/good/__pycache__"* ]] || return 1
-+    [[ "$output" != *"$HOME/Projects/slow/__pycache__"* ]] || return 1
-+    [[ "$output" != *"node_modules"* ]] || return 1
-+    [[ "$output" == *"Project caches · partial coverage in 1 root scan"* ]]
-+}
-+
-+@test "a timed-out project cache root keeps timeout status when no child unit completes" {
-+    mkdir -p "$HOME/Projects/foreign/__pycache__"
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/caches.sh"
-+run_with_timeout() {
-+    shift
-+    case "$*" in
-+        *" -maxdepth 9 -mount "*) return 124 ;;
-+    esac
-+    "$@"
-+}
-+STAT_BSD=fake_stat
-+fake_stat() {
-+    if [[ "$3" == "$HOME/Projects" ]]; then
-+        printf '100\n'
-+    else
-+        printf '200\n'
-+    fi
-+}
-+out_file="$HOME/matches"
-+rc=0
-+scan_project_cache_root_with_fallback "$HOME/Projects" "$out_file" || rc=$?
-+printf 'rc=%s\n' "$rc"
-+BASH
-+    [ "$status" -eq 0 ]
-+    [[ "$output" == *"rc=124"* ]] || { echo "$output"; return 1; }
-+}
-```
-
-**File**: `tests/clean_user_core.bats` (modified, +15/-0)
-```diff
-@@ -5574,3 +5574,18 @@ EOF
-         done
-     done
- }
-+
-+@test "pnpm review includes distinct owner-resolved store roots and older generations" {
-+    mkdir -p "$HOME/Library/pnpm/store/v10" "$HOME/custom pnpm/store/v11" "$HOME/custom pnpm/store/v10"
-+    ln -s "$HOME/custom pnpm" "$HOME/pnpm-alias"
-+    run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'BASH'
-+source "$PROJECT_ROOT/lib/core/common.sh"
-+source "$PROJECT_ROOT/lib/clean/user.sh"
-+_MOLE_PNPM_STORE_PATHS=("$HOME/custom pnpm/store/v11" "$HOME/pnpm-alias/store/v10")
-+_mole_pnpm_review_paths
-+BASH
-+    [ "$status" -eq 0 ]
-+    [ "${#lines[@]}" -eq 2 ]
-+    [ "${lines[0]}" = "$HOME/Library/pnpm/store" ]
-+    [ "${lines[1]}" = "$HOME/custom pnpm/store" ]
-+}
+@@ -1531,6 +1531,9 @@ EOF
+         should_protect_path '$HOME/Library/Caches/Cypress/13.6.0/Cypress.app' || exit 1
+         should_protect_path '$HOME/.cache/puppeteer' || exit 1
+         should_protect_path '$HOME/.cache/puppeteer/chrome-headless-shell/mac_arm-156.0.8078.47/chrome-headless-shell' || exit 1
++        should_protect_path '$HOME/Library/Caches/Coursier' || exit 1
++        should_protect_path '$HOME/Library/Caches/Coursier/arc/https/github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13%252B9/OpenJDK21U-jdk_aarch64_mac_hotspot_21.0.13_9.tar.gz/jdk-21.0.13+9/Contents/Home/bin/java' || exit 1
++        should_protect_path '$HOME/Library/Caches/Coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.16/scala-library-2.13.16.jar' || exit 1
+         should_protect_path '$HOME/Library/Caches/com.apple.homed/state'
+         should_protect_path '$HOME/Library/Group Containers/group.com.apple.notes/NoteStore.sqlite'
+         should_protect_path '$HOME/Library/Preferences/com.paceap.eden.iLokLicenseManager.plist'
 ```
 
 ---
 
-### Incident Patch 3: `10efa3d1` (2026-12-01)
-**Commit Message**: chore(deps): bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0 (#2170)
+### Incident Patch 3: `db8371d0` (2026-12-04)
+**Commit Message**: docs(guidance): move single-domain safety items to their rules, merge bugs skill, add gates
 
-* chore(deps): bump github.com/charmbracelet/x/ansi from 0.11.10 to 0.12.0
+AGENTS.md loads every session. Single-domain Critical Safety items moved
+verbatim into the rule that injects for their files (clean, clean-dev,
+optimize, uninstall, install-update, shell, core); the cross-cutting ones
+(lsof memo, Prometheus and Git locks) stay whole and PowerLog and the tag
+filter keep a full one-line invariant. Product sync moved to
+.claude/references/product-sync.md and skill distribution to a routed
+rule (AGENTS.md 36.9k to 29.9k). The `bugs` skill merged into
+weekly-audit as references (hub with Modes; when_to_use now top-level so
+it is indexed). uninstall.md now states the display-name order the code
+uses (mdls only as a fallback after the localized name). Private repo
+names, local paths and machine names in public guidance became neutral.
 
-Bumps [github.com/charmbracelet/x/ansi](https://github.com/charmbracelet/x) from 0.11.10 to 0.12.0.
-- [Commits](https://github.com/charmbracelet/x/compare/ansi/v0.11.10...ansi/v0.12.0)
+scripts/check_guidance_budget.py (ceilings that only move down, live
+globs, resolving .agents links) and scripts/check_source_bans.py
+(machine-parsed `plutil -p`, executed /usr/bin/git shims including the
+stub variables, README copies whose code lines drift from README.md) run
+in scripts/check.sh with self-tests. Per tests.md, check
 
----
-updated-dependencies:
-- dependency-name: github.com/charmbracelet/x/ansi
-  dependency-version: 0.12.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-
-* chore(nix): update vendorHash for charmbracelet/x/ansi 0.12.0
-
----------
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-Co-authored-by: Tw93 <[REDACTED_EMAIL]>
-
-**File**: `go.mod` (modified, +1/-1)
+**File**: `.agents/skills/bugs` (removed, +0/-1)
 ```diff
-@@ -8,7 +8,7 @@ require (
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/charmbracelet/bubbletea v1.3.10
- 	github.com/charmbracelet/lipgloss v1.1.0
--	github.com/charmbracelet/x/ansi v0.11.10
-+	github.com/charmbracelet/x/ansi v0.12.0
- 	github.com/ebitengine/purego v0.11.2
- 	github.com/shirou/gopsutil/v4 v4.26.10
- 	golang.org/x/sys v0.50.0
+@@ -1 +0,0 @@
+-../../.claude/skills/bugs
+\ No newline at end of file
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `.claude/agents/bash32-portability-reviewer.md` (modified, +2/-2)
 ```diff
-@@ -8,8 +8,8 @@ github.com/charmbracelet/colorprofile v0.4.1 h1:a1lO03qTrSIRaK8c3JRxJDZOvhvIeSco
- github.com/charmbracelet/colorprofile v0.4.1/go.mod h1:U1d9Dljmdf9DLegaJ0nGZNJvoXAhayhmidOdcBwAvKk=
- github.com/charmbracelet/lipgloss v1.1.0 h1:vYXsiLHVkK7fp74RkV7b2kq9+zDLoEU4MZoFqR/noCY=
- github.com/charmbracelet/lipgloss v1.1.0/go.mod h1:/6Q8FR2o+kj8rz4Dq0zQc3vYf7X+B0binUUBwA0aL30=
--github.com/charmbracelet/x/ansi v0.11.10 h1:GjcX3+rAk+8wDX/jY0XwrZstxkjRcLkYU3TvwzZWiRA=
--github.com/charmbracelet/x/ansi v0.11.10/go.mod h1:DG/hpOnaI2QJ/KMMqLL2h0KVhluuJLazf8973P+Vy5w=
-+github.com/charmbracelet/x/ansi v0.12.0 h1:jnU2i7TOTBWrXQdkkQ8JUEDUkQDIR+ED2zRlh+XqcC0=
-+github.com/charmbracelet/x/ansi v0.12.0/go.mod h1:DG/hpOnaI2QJ/KMMqLL2h0KVhluuJLazf8973P+Vy5w=
- github.com/charmbracelet/x/cellbuf v0.0.14 h1:iUEMryGyFTelKW3THW4+FfPgi4fkmKnnaLOXuc+/Kj4=
- github.com/charmbracelet/x/cellbuf v0.0.14/go.mod h1:P447lJl49ywBbil/KjCk2HexGh4tEY9LH0/1QrZZ9rA=
- github.com/charmbracelet/x/term v0.2.2 h1:xVRT/S2ZcKdhhOuSP4t5cLi5o+JxklsoEObBSgfgZRk=
+@@ -1,12 +1,12 @@
+ ---
+ name: bash32-portability-reviewer
+-description: Reviews Mole shell and Bats diffs against the current macOS Bash 3.2, errexit, timeout, TTY, BSD-tool, and CI-runner pitfalls recorded in .claude/skills/bugs/references/shell-and-test-pitfalls.md. Use after changes under mole, install.sh, bin/**, lib/**, scripts/**, or tests/*.bats.
++description: Reviews Mole shell and Bats diffs against the current macOS Bash 3.2, errexit, timeout, TTY, BSD-tool, and CI-runner pitfalls recorded in .claude/skills/weekly-audit/references/shell-and-test-pitfalls.md. Use after changes under mole, install.sh, bin/**, lib/**, scripts/**, or tests/*.bats.
+ tools: Read, Grep, Glob, Bash
+ ---
+ 
+ # Mole shell portability reviewer
+ 
+-Read the current `.claude/skills/bugs/references/shell-and-test-pitfalls.md`
++Read the current `.claude/skills/weekly-audit/references/shell-and-test-pitfalls.md`
+ before every review. It is the source of truth and grows when a new incident
+ becomes a stable invariant. Do not rely on a fixed count or a copied historical
+ list in this profile.
 ```
 
-**File**: `package.nix` (modified, +1/-1)
+**File**: `.claude/references/product-sync.md` (added, +9/-0)
 ```diff
-@@ -33,7 +33,7 @@ buildGo126Module {
-     ];
-   };
+@@ -0,0 +1,9 @@
++# Product synchronization procedure
++
++Read before a synchronization pass, a `SYNC.md` row, or a fix to a contract the three CLIs share. The product names stay in `AGENTS.md` (Product synchronization). Moved from `AGENTS.md` on 2026-12-04, verbatim except that a private checkout path became neutral wording and the workflow-owner pointer now names this reference.
++
++Every checkout uses root `SYNC.md` as its synchronization entry point. this reference (routed from `AGENTS.md`) owns the workflow, `SYNC.md` owns cross-product decisions, development records own test/install receipts, and security reviews own residual risks. Reuse an existing entry and ID; link its owner instead of copying the backlog. Preserve dated evidence, but correct an obsolete current-status claim in place.
++
++Before a sync, freeze all available source HEADs, branches, worktree changes and remote heads. Read the owning entries and production consumers, then inspect commits since their last reviewed source. Classify each destination as `Pending`, `Implemented`, `Intentional difference` or `Not applicable`, with a reason and next check for anything unresolved. Record source commit/entry point, destination commit/entry point, verification evidence and delivery separately. Only a verified package/feed proves `Released`; pushed source, CI and a development installation do not. An unavailable checkout or missing evidence stays explicitly unverified.
++
++Cover all four relationships when asked for a complete sync: the two apps, the two CLIs, Mole CLI (macOS) with Mole Mac, and Mole CLI (Windows) with Mole for Windows. Mole CLI (Linux) lives on the `linux` branch (a checkout of this repository's `linux` branch) and syncs only with the other two CLIs, through the rows in its own `SYNC.md`; it does not sync with either app (maintainer 2026-11-02). A fix to a contract the three CLIs share, such as the Go TUIs forked from `main`, byte and width formatting, the operation log or the sudo gate, is checked against the `linux` consumer in the same task. Safety and correctness contracts transfer only after checking the destination's real consumer; platform APIs, GUI-only capabilities and private catalogs do not transfer automatically. No version bump, release, private-source disclosure or feature expansion is authorized merely by recording a row. Update the affected record and its source references in the same task, then verify every renamed path/link and report the remaining queue.
+```
+
+**File**: `.claude/rules/clean-dev.md` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ General clean target policy, including the owner-command rule, is in `.claude/ru
  
--  vendorHash = "sha256-mc9pPXqIyGk+Zi480mdgLVJMCwXIw+DcV4CkxbwC0xI=";
-+  vendorHash = "sha256-7CVAbIiT5qwGbH9Ai/Kc75TZkvvvKRixZYMKz3WmiSM=";
+ ## Xcode and simulators
  
-   subPackages = [
-     "cmd/analyze"
+-- **Join simulator data on `runtimeIdentifier` from `-j` output, never on a printed runtime name.** The two listings title the same runtime differently, so a name join offers `simctl runtime delete` for a runtime its simulators still bind (story in `.claude/skills/bugs/references/shell-and-test-pitfalls.md` section 7). A reclaim recommendation additionally needs `state: Ready`, `deletable: true`, and exactly one installed image serving that identifier, because the device list cannot say which of two images its devices belong to. Locked by the `#1505` test in `tests/clean_orphaned_runtimes.bats`.
++- **Join simulator data on `runtimeIdentifier` from `-j` output, never on a printed runtime name.** The two listings title the same runtime differently, so a name join offers `simctl runtime delete` for a runtime its simulators still bind (story in `.claude/skills/weekly-audit/references/shell-and-test-pitfalls.md` section 7). A reclaim recommendation additionally needs `state: Ready`, `deletable: true`, and exactly one installed image serving that identifier, because the device list cannot say which of two images its devices belong to. Locked by the `#1505` test in `tests/clean_orphaned_runtimes.bats`.
+ - **simctl waits for Xcode's own first-launch setup.** On an Xcode whose first-launch packages are not installed, any simctl call asks macOS to install CoreSimulator behind an administrator prompt, which a user who had skipped sudo saw appear mid-`mo clean`; users pinned to a simulator version must never have components installed by a cleanup run. `_resolve_simctl_developer_dir` accepts a developer dir only after its `xcodebuild -checkFirstLaunchStatus` returns 0 within `_MOLE_XCODEBUILD_PROBE_SEC`, so every simctl caller, including the booted-device guard, inherits the gate and the skip stays quiet; a signal during that check cancels the run instead of reading as unfinished setup. That bound and the `xcrun --find simctl` lookup share 30 s, because both can start xcodebuild (xcrun runs `xcodebuild -find` whenever its `xcrun_db` cache misses): a cold start took 12.1 s on an Intel Mac, and at the old 2 s and 5 s bounds a cold `mo clean` skipped XCTestDevices and the simulator caches as unknown and left a 1.3 GB dyld cache. Locked by `simctl stays untouched while Xcode first-launch setup is unfinished` and `simctl resolution waits out a cold xcodebuild start` in `tests/dev_extended.bats`.
+ - **Every simctl read goes through `_run_simctl`.** `clean_dev_mobile` pins its probe count in `tests/dev_extended.bats`; a raw `run_with_timeout ... xcrun simctl` bypasses the stub, so added probes stay invisible to that assertion instead of being weighed by it.
+ - **Per-device simulator data is removed by whole leaf, only on a shut-down device.** `_SIMULATOR_DEVICE_LEAVES` lists the leaves Mole Mac also takes (MobileAsset `AssetsV2`, `var/db/diagnostics` and `uuidtext`, `Library/Caches`, the `PRBPosterExtensionDataStore` poster store); a device counts only when its `device.plist` reads `state` 1 and not `isDeleted`, an unreadable plist leaves it alone, and the delete-time guard reads it again and skips just that leaf. Read one validated XML snapshot and inspect root-dictionary types: `state` must be integer 1 and `isDeleted` must be absent or boolean false. Never infer absence from a failed `plutil -extract` command or its diagnostic output. Locked by `simulator metadata uses root XML types rather than missing-key diagnostics` in `tests/clean_app_caches.bats`; metadata timeouts retain the device, while signals propagate through discovery, the final guard and `clean_xcode_tools` before another device is processed. Locked by `simulator device metadata timeouts retain the device and signals stop later devices` in `tests/clean_app_caches.bats`. The poster store goes whole or not at all: with it gone the next boot rebuilds the gallery as a new device does (a custom wallpaper resets), while removing only its `descriptors` left `staticdescriptors` empty and the gallery failing to render (iOS 27.1, 2026-10-28). Never add `data/Containers` (installed app copies and their data) or other `data/Library` siblings to that list. The leaves also pass the shared protection and whitelist filter before the run decides there is simulator work, so a fully whitelisted simulator never reports a skip. Locked by `clean_xcode_tools removes per-device simulator data whole, only on shut-down devices`, `simulator device leaves refuse links on the way and recheck the device before deleting`, `clean_xcode_tools reports no simulator skip when every device leaf is whitelisted` and `simulator device leaves go through the real sink, skipping only a device that booted` in `tests/clean_app_caches.bats`.
+```
+
+**File**: `.claude/rules/clean.md` (modified, +4/-2)
+```diff
+@@ -34,6 +34,8 @@ Developer and toolchain caches in `lib/clean/dev.sh` also follow `.claude/rules/
+ - Homebrew cleanup must be preview-first. Show the exact `brew autoremove` candidates before removal, preserve dry-run behavior, and keep tests on mocked `brew`; do not let a cleanup path execute real package-manager removals in verification.
+   - `brew cleanup` and its preview get 120 s, the budget `mo update` gives brew, not the 20 s package budget, and run through `run_with_interruptible_timeout`. Brew loads every installed formula and cask and walks the prefix before it removes anything, so its time follows the install, not the cache: on an Intel Mac with 122 formulae the preview took 55.6 s cold and 32.8 s warm, and at 20 s no run there ever finished or was stamped, leaving 3.3 GB. A preview that Ctrl-C stops cancels the run, as the real run already did. Locked by `clean_homebrew gives brew cleanup 120s that Ctrl-C can cut short, in the preview and the real run` in `tests/clean_system_maintenance.bats`.
+ - Remaining-byte review totals measure actual survivors after cleanup. A zero `safe_clean` result can still mean a protected or unwritable target was kept; dry-run output must not claim a final retained size. Hidden result rows must not call `note_activity`. Locked by `tests/clean_dev_caches.bats` and `tests/clean_hints.bats`.
++- Never auto-delete Software Update-owned staging trees such as `/Library/Updates` or `/macOS Install Data`. Directory age, process lists, and Software Update plist state cannot prove those trees stay inactive across a scan-to-delete window; keep this surface read-only.
++- Never delete, truncate, or vacuum a live PowerLog database: any `Current*` file one level below `/private/var/db/powerlog/Library/PerfPowerTelemetry/<store>/` (`CurrentBackgroundProcessingDB.BGSQL`, `CurrentXcodeOrganizerDB.XCSQL` and the other stores), with its `-wal` / `-shm` companions. Size and mtime cannot prove that Apple has closed every SQLite connection; the 7-day power-log sweep once removed a user's `CurrentXcodeOrganizerDB.XCSQL` when only the BackgroundProcessing path was guarded. Rotated `Archived*` files stay cleanable, and abnormal-size handling stays read-only. Locked by `validate_path_for_deletion rejects the live database of every power telemetry store` and `safe_sudo_find_delete never previews or removes active powerlog database aliases` in `tests/core_safe_functions.bats`.
+ 
+ ## Orchestration (`bin/clean.sh`)
+ 
+@@ -60,7 +62,7 @@ Developer and toolchain caches in `lib/clean/dev.sh` also follow `.claude/rules/
+ - The generic User app cache sweep never takes `Caches/Google` (Chrome's live cache, cleaned by the Browsers rows after Chrome quits), `Caches/com.ardia.browser` (Ardia's, cleaned per profile by `_clean_ardia_browser_caches` under the same process guard, #2125; a dotted cache root passes `_user_cache_root_held_by_singleton` unasked, so the sweep emptied it while Ardia ran), `Caches/mbx` (a build cache with live target folders and its own eviction) or `Caches/Homebrew`, whose `api/formula_names.txt` and `cask_names.txt` zsh completion rebuilds from; Homebrew downloads go through the Homebrew section's `brew cleanup`, as Mole Mac offers only `Homebrew/downloads` (I-115). Locked by `clean_user_essentials leaves Caches/Google to the Chrome and Android Studio rows`, `clean_user_essentials leaves the mbx build cache root to its own eviction` and `clean_user_essentials leaves the Homebrew cache root to brew cleanup (#2110)` in `tests/clean_user_core.bats`.
+ - The generic User app cache sweep in `clean_user_essentials` leaves a plain-named `~/Library/Caches` root alone while the `SingletonLock` at the same path under Application Support, one to three folders down, names a live pid or cannot be read, and asks again at delete time (`_user_cache_delete_guard`, which skips only that root, while a Deno refusal still stops the batch); Chromium caches every profile at the mirrored path, so Brave's `BraveSoftware`, Microsoft Edge, Vivaldi, Arc, Dia and Chromium were swept while running, ahead of the Browsers rows (I-110). The walk descends only where the Application Support mirror exists and never through a link, so a large root such as Yarn's costs one stat. Locked by `clean_user_essentials leaves the cache root of a running Chromium browser (#2094)`, `the User app cache guard keeps a Deno refusal a batch stop (#2094)` and `the Chromium lock walk follows no link and skips folders with no Application Support mirror (#2094)` in `tests/clean_user_core.bats`.
+ - Browser signing-clone probes must preserve signal statuses through process checks, metadata, open-handle checks, snapshots, and final guards. A timeout keeps the clone; an interrupt stops later candidates and system cleanup stages. Locked by `tests/browser_clones.bats`, where each snapshot guard has its own case except the two uid ownership checks (a differently owned fixture needs root) and the root-prefix check.
+-- **Leaked automation browsers a
+```
+
+**File**: `.claude/rules/core.md` (modified, +7/-2)
+```diff
+@@ -4,6 +4,9 @@ paths:
+   - "lib/core/base.sh"
+   - "lib/core/ui.sh"
+   - "lib/core/common.sh"
++  - "lib/core/log.sh"
++  - "lib/core/history.sh"
++  - "bin/history.sh"
+   - "lib/ui/*.sh"
+   - "tests/file_ops_*.bats"
+   - "tests/user_file_ops.bats"
+@@ -33,12 +36,14 @@ paths:
+ - `mole_pgrep_any` joins the patterns of each selector with `|` into one `pgrep -x` and one `pgrep -f`, because pgrep reads every pattern as an extended regex and `-x` anchors the whole alternation; a pgrep per name made the six-name Xcode and CoreSimulator guards cost about 260ms per DerivedData project and simulator item, against about 50ms now. A failed joined probe is unknown (2) even if a later pattern might have matched. Probes that need the matched name (`_coresimulator_cache_process_running`) resolve it with one `pgrep -lx` only after a match. Locked by `Xcode and CoreSimulator process probes each run one pgrep` in `tests/core_common.bats`.
+ - **`mole_clean_process_guard` in `lib/core/base.sh` is the only translator of the probe tri-state** (`0` running, `1` not, `2` could not tell). State `2` denies; a copy that folds it into "not running" deletes a live app's files while every other copy still reads correctly in review. Compound guards call it for the process question and add their own evidence after; eligibility goes through `mole_cleanup_targets_exist` (predicate list must match `_safe_clean_impl`'s), refusals through `mole_report_guard_stop`. Locked by `mole_clean_process_guard denies on an unknown process state` and `cleanup delete guards do not re-implement the process-state translation`. Left open-coded on purpose: the scan-stage `state -eq 2` blocks pick per-section wording, and the Codex open-file probe inverts the contract.
+ - Named Application Support caches use `mole_safe_clean_app_cache` with an exact app name. It escapes the name for process and bundle-path probes and shares the existing `_dev_safe_clean_process_guarded` callback in `base.sh`; keep the latter's dynamic leaf binding for compound developer guards. Recheck after sizing and through `safe_remove`'s final hook, retaining running or unknown owners. Chain an existing final hook first, then check the owner so slow outer guards cannot stale the evidence; restore the caller's hook on return. Capture an ordinary leaf's parent/target identity before the post-size probe and reuse it at the final sink, preserving compound probes' existing bindings. Never authorize a replacement by refreshing the snapshot after a probe. The real-sink `cache final sink` tests lock running/unknown/idle, outer refusal, and cancellation. Do not substitute a shared executable name such as Electron. Locked by the `named Application Support caches` and `named app cache guard` tests in `tests/clean_app_caches.bats`.
++- Preserve operation logging to the project log path unless the user explicitly asks to change `MO_NO_OPLOG` behavior. Write control bytes as `\n`, `\r`, `\t` or `\xHH`, never raw, at both single and batch operation-log append boundaries and within deletion-log TSV fields so a path cannot forge a record, and leave backslashes literal so history shows a name exactly as it is on disk; a name holding a backslash followed by `n` therefore logs the same text as one holding a newline, which is accepted because every call still appends one record. `mo history` text mode applies the same escape to rows older logs wrote raw and `--json` keeps valid UTF-8 intact while replacing each malformed byte with U+FFFD only in the rendered JSON; the stored logs remain unchanged. Never change the actual action path. `_mole_escape_log_value` lives in `lib/core/base.sh` because `mo history` dispatches before `common.sh` loads. Locked by `audit logs keep backslash names verbatim while control bytes stay escaped`, `operation log escaping leaves no control byte for any byte value`, `mo history text prints legacy control bytes escaped and keeps JSON content`, `history JSON replaces malformed UTF-8 while preserving valid scalar values` and `mo history JSON repairs malformed legacy fields without rewriting logs` in `tests/history.bats`.
+ 
+ ## `lib/ui/menu_paginated.sh` and `lib/core/ui.sh`
+ 
+ - `lib/ui/menu_paginated.sh` owns the shared Bash 3.2-compatible selection UI and terminal restoration. Preserve trap chaining, TTY restoration, and empty-selection behavior. Run `MOLE_TEST_NO_AUTH=1 bats tests/menu_trap_restore.bats tests/uninstall.bats`.
+ - Menu controls prefer one line. When space is tight, hide page, navigation, order, select-all, sort and search hints in that order, keeping selection, confirmation and cancel/clear visible. Search entry keeps `Enter Apply` and `Esc Clear`, hiding `Ctrl+U Clear` before `Backspace`. Hidden keys remain active; wrap only when the core controls themselves do not fit. Count their ASCII and single-cell arrows as UTF-8 characters even under `LC_ALL=C`, and derive page capacity from the rendered footer's actual row count. Do not split selection and browsing controls unco
+```
+
+**File**: `.claude/rules/github.md` (modified, +2/-2)
+```diff
+@@ -11,7 +11,7 @@ paths:
+ ## Replies and closeout
+ 
+ - Re-read the live issue or PR title, body, comments, state, labels, and author language before any public reply or closeout.
+-- Keep CLI issues and Mole Mac app issues separate. A fix in `mole-mac` does not imply a close in this CLI repo, and a CLI fix does not prove a Mac app issue is fixed unless the Mac app release path is verified.
++- Keep CLI issues and Mole Mac app issues separate. A fix in the Mac app's repository does not imply a close in this CLI repo, and a CLI fix does not prove a Mac app issue is fixed unless the Mac app release path is verified.
+ - When closing a fixed bug or shipped feature, use project wording from the issue context and include the expected release path only when confirmed.
+ - **Default issue closeout pipeline** once a fix is confirmed: commit lands on `main` (that alone makes it installable via nightly), verify the fix is actually on `main`, then reply in the reporter's language, opening with `@reporter`, in short paragraphs rather than one block, with the concrete update command: `mo update --nightly` now, the next stable release only when that path is confirmed.
+   - Homebrew installs cannot take `mo update --nightly`, and `install.sh` exits when Homebrew owns mole, so never send them to the script install; give `brew uninstall mole && brew install --HEAD mole` (the core formula's `head` builds main), check with `brew list --versions mole`, which works on every build, while `mo --version` keeps the release number and names the commit as `Install: Homebrew (HEAD <commit>)` only on HEAD builds from main after 2026-10-15, and `brew uninstall mole && brew install mole` to return.
+@@ -30,7 +30,7 @@ paths:
+ - **Small mechanical fixes on a contributor PR belong on the contributor's branch, not in a review comment.** Once the maintainer agrees to merge a PR that still has problems, fixing them on the contributor's branch and then merging is part of that agreement, with no round trip back to the contributor (maintainer 2026-11-27: 有问题的话就直接把它改了再来合); a review alone does not authorize edits. Confirm `gh pr view <num> --json maintainerCanModify` and the exact fork/head branch before editing. Preserve the contributor's original commits and attribution, but author maintainer fixes as `tw93`, never impersonate the contributor or add AI trailers. Stay on the current branch unless a checkout change is explicitly authorized. Before an authorized push, verify `branch.<name>.pushRemote` and the destination ref; `git push origin HEAD` can land an unrelated branch on this repo without updating the PR. When `maintainerCanModify` is false, or the change is a design choice, a refactor, or work only the author can test, it stays a review comment.
+   - A squash merge gives the PR a new commit, so a `docs/incidents.md` row or `SYNC.md` entry that names the branch's own commit stops resolving and `scripts/audit_incidents.py` fails on `main` (#1993, 2026-11-15). Rewrite that hash to the merge commit in the same turn as the merge, then rerun the audit.
+   - Push a maintainer fix from a detached worktree to the fork's own URL, `git push https://github.com/<fork-owner>/<repo>.git HEAD:<head-branch>`, so no local branch or remote is created, and confirm with `git ls-remote` on that URL: `gh pr view --json headRefOid` lags the push by a while and read as a failed push on 2026-11-21.
+-  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the devbox, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The devbox is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
++  - Mole CLI (Linux) pull requests: focused fixes with tests are reviewed, judged by the PR's own `Test` checks (`arch` and `aarch64`: shellcheck, Go tests and the full `bats tests/` as the user `mole`, plus a release install and removal), and squash merged like any other (maintainer 2026-11-21; CI instead of the maintainer's Linux test box, maintainer 2026-11-30). When two open `linux` PRs touch the same files, merge one and let the other's checks rerun on the updated base before merging it. The maintainer's Linux test box is only for what CI cannot run: interactive screens, sudo prompts, or a user's tool versions. That branch records merged work in its own `docs/ledger.md` rather than `docs/incidents.md`.
+   - Two CI traps on these PRs: `gh pr ready` starts nothing, because every `pull_request` trigger here uses the default `[opened, synchronize, reopened]` types and excludes `ready_for_review`; an authorized c
+```
+
+**File**: `.claude/rules/install-update.md` (modified, +6/-4)
+```diff
+@@ -13,7 +13,7 @@ paths:
+ 
+ # Router, install, update and remove
+ 
+-The `install.sh` fail-closed rule, the refusal-diagnostics principle and the Windows tag filter (`get_latest_release_tag_from_git`) stay in `AGENTS.md`.
++The refusal-diagnostics principle stays in `AGENTS.md`; the `install.sh` fail-closed rule and the Windows and Linux tag filter (`get_latest_release_tag_from_git`) moved here from it.
+ 
+ ## The `mole` router
+ 
+@@ -28,17 +28,19 @@ The `install.sh` fail-closed rule, the refusal-diagnostics principle and the Win
+ - Install and update are single-flight per install directory through one target-adjacent mutex: prefer absolute `/usr/bin/lockf`; where it is absent (#1348), fall back to an atomic `mkdir` in the lock directory, reclaimed only against proof the recorded owner is gone (dead pid, or a live pid whose start time no longer matches). A lock command that *runs and refuses* is contention, a platform that never had one is not, and only a system with neither primitive is turned away. Do not build the lock wrapper as a shell array.
+ - **`install.sh` never uninstalls Homebrew's Mole.** A `Cellar/mole` that is not the active launcher (another copy earlier in PATH, or brew's link is missing) is reported with the exact `brew uninstall --force mole` command and the install continues beside it. Running `brew` here would delete an install this run was not asked to touch, and `brew` resets sudo's cached ticket, which breaks the pre-authenticated `mo update` handoff. Locked by `installer warns instead of uninstalling a Homebrew Mole it did not invoke` in `tests/install_checksum.bats`; the pre-auth window rule stays locked by `the update path never runs brew inside the pre-authed window`.
+ - **Release verification is cached once per tag per installer run.** `verify_release_asset_checksum` fetches SHA256SUMS and verifies its attestation once, caches the file and verdict for the tag, and reuses them for analyze and status; each asset still gets its own sha256 comparison, and a mismatch still aborts with no source-build downgrade. Locked by `release verification fetches SHA256SUMS and its attestation once per tag` in `tests/install_checksum.bats`.
++- **`install.sh` stays fail-closed on verification failure.** A checksum or attestation mismatch aborts and says why; it must never downgrade to a source build, which turns "the binary was tampered with" into a quieter path with weaker verification. Resolving no release tag and falling back to `main` must warn that this is a nightly source install. The abort cases in `tests/install_checksum.bats` pin both. Keep the README install URL on unpinned `main`: pinning it there blocks fixes from reaching new installs. The install lock, self-heal and `mo remove` ownership rules are in the other sections of this file.
++- The Windows CLI on the `windows` branch and the Linux CLI on the `linux` branch publish their own `V<x.y.z>-windows` and `V<x.y.z>-linux` releases in this repository, always with `make_latest: false`, so `releases/latest` and the README version badge stay on macOS. Anything here that resolves a release from tags must accept only plain `V<x.y.z>`: `sort -V` ranks `V1.60.0-windows` and `V1.60.0-linux` above `V1.60.0`. Locked by `get_latest_release_tag_from_git ignores Windows CLI tags` in `tests/install_checksum.bats`.
+ 
+ ## Self-update (`lib/manage/update.sh`)
+ 
+ - `lib/manage/update.sh` owns self-update, registry/bootstrap replacement, and self-heal fallback behavior. Preserve fail-closed version checks and test both normal update and broken-bootstrap recovery with `MOLE_TEST_NO_AUTH=1 bats tests/update.bats tests/cli.bats`; `tests/cli.bats` is what runs `tests/main_menu_pty.py`, so `bats tests/update.bats` alone skips the gate, exit-status, signal and perl-fallback cases.
+-- **Self-heal.** The `mo update` self-heal fallback (`_update_self_heal_reinstall`) streams install.sh from `main` straight into bash with no local temp files, because a broken installed bootstrap cannot fix itself (#1297). Assert stable success against the installed binary's bounded version response, never installer output, and keep `install.sh`'s own `--version` / `--help` verification probes bounded. Nightly success additionally requires a per-attempt install receipt; pin the source archive to the resolved commit when HEAD is known, and never reuse an older `COMMIT_HASH` when it is not. Locked by `tests/update.bats` and `tests/install_checksum.bats`; the V1.47.1, #1297, and #1348 history is in `.claude/skills/bugs/references/shell-and-test-pitfalls.md` section 4.
++- **Self-heal.** The `mo update` self-heal fallback (`_update_self_heal_reinstall`) streams install.sh from `main` straight into bash with no local temp files, because a broken installed bootstrap cannot fix itself (#1297). Assert stable success against the installed binary's bounded version response, never installer output, and keep `install.sh`'s own `--version` / `--help` verification probes bounded. Nightly success addit
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2182** (2026-12-01): feat(clean): list JetBrains caches no installed IDE uses (@HaraldNordgren)
-- **PR #2181** (2026-12-01): feat(clean): clear micromamba's download index and package archives (@HaraldNordgren)
-- **PR #2180** (2026-12-01): fix(clean): size the go clean budget to the cache it resets (@HaraldNordgren)
-- **PR #2179** (2026-12-01): fix(installer): list and stop without a terminal instead of drawing the menu (@divya0795)
-- **PR #2173** (2026-12-01): feat(clean): point to mo analyze when the disk stays critical (@HaraldNordgren)
-- **PR #2172** (2026-12-01): fix(core): step up to 1.0MB and 1.00GB instead of 1000KB and 1000.0MB on Linux (@NotAFlightRisk)
+- **PR #2240** (2026-12-04): feat(analyze): add page navigation, scroll margin, and compact footer (@tw93)
+- **PR #2239** (2026-12-04): feat(analyze): add page navigation, scroll margin, and 80-col fit (@tw93)
+- **PR #2238** (closed): fix(analyze): keep size units visible in 80-column browse rows (@Yuxin-Qiao)
+- **PR #2237** (2026-12-04): fix(clean): keep PDM's installed packages and project plugins (@viniciusdsandrade)
+- **PR #2235** (2026-12-04): feat(analyze): page through lists with Page Up and Page Down (@r266-tech)
+- **PR #2234** (2026-12-04): fix(clean): keep Coursier's JDK and sbt dependency cache out of cleanup (@viniciusdsandrade)
 
 ---
 
@@ -2809,21 +2320,21 @@ Co-authored-by: Tw93 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clean): size the go clean budget to the cache it resets
+## X. docs(incidents): record I-142 for 80-column analyze overflow
 
 **RULE**:
-When implementing operations in `.claude/rules/clean-dev.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/incidents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70538d85`: clean): size the go clean budget to the cache it resets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b804213`: docs(incidents): record I-142 for 80-column analyze overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/clean-dev.md`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/incidents.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-- **`go clean` gets a budget sized to the root it resets** (`_owner_clean_budget_sec`): 30 MB/s of the size the row measured first, never below `MOLE_TIMEOUT_PKG_CLEANUP_SEC` and capped at 300 s; an unmeasured size and a dry run keep that flat budget. A reset unlinks every file, so its time grows with the cache: on an Intel Mac (macOS 12.7.6) a 2.86 GB, 96,649-file module cache took 31.1 s right after the row's size walk, and the flat 20 s stopped a user's 2.3 GB cache on every run, leaving part of it and counting none of what went. No kill point tried (4, 5, 5.5, 6, 8 and 20 s into `go clean -modcache`) left a module Go trusts while files are missing: APFS orders `cache/` (the `.ziphash` records) ahead of the large hosts, so Go re-extracts what remains; a kill inside a host listed before `cache/` could still leave one, which is why the budget follows the work instead of cutting it short. Locked by `clean_dev_go sizes the go clean budget to the cache it measured` and `owner cleanup budget keeps the flat floor for small, unmeasured and fractional cases` in `tests/clean_dev_caches.bats`.
+| I-142 | 2026-12-04 | `mo analyze` overflowed an 80-column terminal and cropped trailing size units because the 24-cell progress bar and 24-column minimum name floor summed past 80 columns (#2232) | unknown | 78b8b998 | unit | `TestAnalyzeViewFits80ColumnTerminal` |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2833,7 +2344,7 @@ Subsystems managing Shell data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70538d85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b804213` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

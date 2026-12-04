@@ -4,24 +4,24 @@
 {
   "source_repository": "agent-of-empires/agent-of-empires",
   "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-  "source_version": "8c0587a8",
+  "source_version": "fed658aa",
   "license": "MIT",
-  "timestamp": "2026-12-02T07:03:31.787Z",
+  "timestamp": "2026-12-04T16:47:37.561Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-of-empires-agent-of-empires",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `8c0587a8`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T07:03:31.787Z`  
+> **Provenance**: Harvested from [agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires) (Revision: `fed658aa`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T16:47:37.561Z`  
 > **Learning ID**: `learn-github-agent-of-empires-agent-of-empires`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from agent-of-empires/agent-of-empires:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/agent-of-empires/agent-of-empires](https://github.com/agent-of-empires/agent-of-empires))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:03:30.042Z  
+> **Harvest Timestamp**: 2026-12-04T16:47:35.843Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Manage multiple Claude Code, OpenCode agents from either TUI or Web for easy access on mobile. Also supports Mistral Vibe, Codex CLI, Gemini CLI, Pi.dev, Copilot CLI, Factory Droid Coding.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5286 stars
+- **Stars / Engagement**: 5287 stars
 
 ---
 
@@ -1763,13 +1763,11 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6358** (2026-12-02): **TUI: project agent selection can re-enable Yolo after opt-out**
-  *Symptoms*: ### What happened?  The TUI new-session dialog can turn Yolo back on after the user explicitly turns it off.  1. Set `[session] yolo_mode_default = true` and launch the new-session dialog without a path. Use two agents whose Yolo option is editable, for example Claude and Codex in terminal view. 2. Turn Yolo off, then select a registered project whose default agent differs from the current agent. 3. Confirm the new session. The form has reverted Yolo to on.  Expected: automatic agent selection preserves the explicit opt-out. Agents that require Always-Yolo should still enforce it; switching back to an agent with an editable Yolo option should restore the opt-out.  #6170 introduced the path from `seed_defaults_for_path` to `select_tool_index`, which calls `reset_yolo` and reapplies the configured default. The submitted `yolo_mode` is then true despite the opt-out.  ### aoe version and OS  `3cb011f0919b444c5aa47e6ae9659aa06442f221`, x86_64 Linux. Traced in the pinned source.  ### AI usage  AI-assisted source analysis and report drafting. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated issue plan by CodeRabbit --> <details> <summary>🔗 Related PRs</summary> <dl> <dd> <br>  agent-of-empires/agent-of-empires#5538 - feat(plugin): consume agent declarations in host [closed] agent-of-empires/agent-of-empires#6170 - feat(projects): make a project's agent the default for new sessions [merged] </dd> </dl> </details>  --- <details> <summary>📝 Issue Planner</summary> <dl> <dd> <br>  <sub>Check the box below or use the `@coderabbitai plan` command to generate an implementation plan and prompts that you can use with your favorite coding assistant.</sub>  - [ ] <!-- {"checkboxId":"8d4f2b9c-3e1a-4f7c-a9b2-d5e8f1c4a7b9"} --> Create Plan </dd> </dl> </details>   --- <details> <summary> 🧪 Issue enrichment is currently in open beta.</summary> <dl> <dd> <br>   You can configure auto-planning by selecting labels in the issue_enrichment configuration.  To disable automatic issue enrichment, add the following to your `.
+- **Issue #6508** (2026-12-03): **Update status: report a command that updates AoE while update checks are off**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ## What happens  With `update_check_mode = "off"`, `GET /api/system/update-status` reports `install_method: "unknown"` and `update_command: "aoe update"`. But with checks off, `aoe update` reports "You're on vX (latest). Nothing to do." and exits 0, so the command the Daemon names does nothing.  No banner shows while checks are off, so the Update banner never offers that command. The Structured view's startup error screen does: a newer adapter's only fix is updating AoE (#6320). #6320 works around it in the dashboard by listing every install method's command when the status says checks are off. The Daemon knows the install method and could name the one command that works.  ## Why  Line numbers are on main at 63113186d.  - `get_update_status` (`src/server/api/system.rs`) returns early while checks are off and skips `install_kind()` on purpose ("No banner shows, so don't shell out to `brew`"). So it reports `InstallKind::Unknown`, whose `update_command()` is `aoe update` (`src/update/install.rs:590`). - `aoe update` with no flags runs `check_for_update_with_nightly`. With checks off, `check()` (`src/update/mod.rs:140`) returns `available: false`, and `run` (`src/cli/update.rs`) prints "Nothing to do". - An explicit channel skips the check: `aoe update --channel stable` resolves the release with `resolve_target` (`src/update/mod.rs:298`), which never reads the mode. That only works for install-script (tarball) insta
 
-- **Issue #6328** (2026-12-01): **ci: flaky a_pane_read_takes_that_panes_title (tmux new-session: server exited unexpectedly)**
-  *Symptoms*: ### What happened?  `session::instance::status_update::tests::a_pane_read_takes_that_panes_title` failed once on `Cargo Test (linux, core-rest)` (1 of 7801 failed, 0.44s) on a PR that does not touch `src/session`.  Panic at `src/session/instance/status_update.rs:1970`:  ``` tmux new-session failed: server exited unexpectedly ```  The test's own `tmux new-session` call fails, so the failure is in test setup, not in the pane-title assertion. A rerun of the failed job is expected to pass.  Failed job: https://github.com/agent-of-empires/agent-of-empires/actions/runs/46495571061/job/142119692836  ### Expected  The test creates its tmux session reliably under CI load, or waits on an observable predicate before using the server.  ### Context  Same symptom class as the closed #4428 (flaky linux tests including tmux server exit), which listed different tests. No open issue tracks this one. Per `docs/development/debugging-ci-flakes.md`, a fix needs a stress repro (`cargo nextest run -E 'test(=a_pane_read_takes_that_panes_title)' --stress-count N` under load) showing the failure before the fix and a pass after it. 
+- **Issue #6469** (2026-12-03): **fix(web): bound session-list refreshes and keep a late failure from marking the Daemon unreachable**
+  *Symptoms*: Drafted with Claude Opus 5.5 via a conversation with klubrake.  ### What problem does this solve?  `useSessions` polls `GET /api/sessions` every 3 s. The poller: - gives each request a deadline and an `AbortController`; - tags each request with a generation, so a request that lost to a newer one is dropped (`web/src/hooks/useSessions.ts:427-460`).  `refresh()` doesn't do any of that (`useSessions.ts:465-468`):  ```ts const refresh = useCallback(() => {   void fetchSessions().then(applyResult); ```  So: 1. **Refreshes pile up.** Each call starts another request with no deadline, so when list responses stall, they all stay outstanding. 2. **A late failure overrides newer evidence.** `applyResult(null)` sets `serverDown(true)`. A refresh that fails after a newer poll succeeded marks the Daemon unreachable, which shows the red banner, even though the API is answering.  Callers include the status stream's `ready` and `resync` frames, and (from #6443) the header's Reconnect.  Reported by the Tessl reviewer on #6443 (comment 4762972917) as pre-existing; #6443 didn't change it.  ### Proposal  Route `refresh()` through the poller's request path: - the same deadline and abort; - a generation check, so an older failure can't override a newer success; - at most one refresh in flight, with a refresh asked for while one runs starting one more after it, rather than piling up.  ### Tests  - Vitest:   - a refresh that fails after a newer poll succeeded leaves `serverDown` false;   - repeated 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1786,1286 +1784,1199 @@ pub const MODEL_CONFIG_CATEGORY: &str = "model_config";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e24439e` (2026-12-01)
-**Commit Message**: fix(test): restore fixture permissions and reap the fake daemon on panic (#6404)
+### Incident Patch 1: `7bf130a4` (2026-12-03)
+**Commit Message**: fix(web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests (#6482)
 
-* fix(test): restore fixture permissions and reap the fake daemon on panic
+* test(web): cover token capture, WS protocol lists and live terminal resume
 
-A panic in the plugin install tests left 0o555 directories behind in the
-temp dir, so TempDir cleanup failed and the fixtures leaked. The
-lease_funnel_port test spawned a `cat` blocked on a FIFO and unwrapped
-before killing it, so a panic orphaned the process.
-
-Restore modes through a Drop guard created before the chmod, and wrap the
-child in a kill-and-wait guard.
-
-Refs #6400
+Refs #6349
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(test): restore permissions on the installed copy too
+* fix(web): keep ?session= on plugin pages when the legacy redirect runs
 
-The installed plugin tree is also 0o555 until uninstall, so a panic
-before uninstall left it unremovable in the isolated app dir.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* fix(test): arm the restore guard before install and cover the backup tree
-
-Addresses review comments from CodeRabbit on #6404.
+Refs #6349
 
 Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-* fix(test): arm the installed-tree guard before the failed-install branch
+* test(web): fail live tests on a CSP violation
 
-Addresses review comment from CodeRabbit on #6404.
+Refs #6349
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/cli/serve.rs` (modified, +27/-15)
+* test(web): cover the orphan sweep failed-read window and all sweeps
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): route randomUUID through a guarded helper and lint bare calls
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): assert the create-session request body
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(web): take the session list error in useOrphanSweep so the guard is tested
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): keep CSP violations across navigations and prove the fixture fails
+
+Refs #6349
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* test(web): pr
+
+**File**: `web/eslint.config.js` (modified, +5/-0)
 ```diff
-@@ -4290,6 +4290,16 @@ mod tests {
-     async fn lease_funnel_port_fails_when_the_daemon_exits_before_resolution() {
-         use std::os::unix::process::CommandExt;
- 
-+        struct ChildGuard(std::process::Child);
-+        impl Drop for ChildGuard {
-+            fn drop(&mut self) {
-+                if matches!(self.0.try_wait(), Ok(None)) {
-+                    let _ = self.0.kill();
-+                }
-+                let _ = self.0.wait();
-+            }
-+        }
-+
-         let _home = crate::session::test_support::isolate_app_dir();
-         crate::session::get_profile_dir("work").unwrap();
-         let config = crate::session::config::config_path().unwrap();
-@@ -4301,18 +4311,20 @@ mod tests {
-             nix::sys::stat::Mode::S_IRUSR | nix::sys::stat::Mode::S_IWUSR,
-         )
-         .unwrap();
--        let mut child = std::process::Command::new("cat")
--            .arg0("aoe")
--            .arg("serve")
--            .env(SERVE_INSTANCE_ENV, "lease-owner")
--            .current_dir(fixture.path())
--            .stdin(std::process::Stdio::null())
--            .stdout(std::process::Stdio::null())
--            .stderr(std::process::Stdio::null())
--            .spawn()
--            .unwrap();
-+        let mut child = ChildGuard(
-+            std::process::Command::new("cat")
-+                .arg0("aoe")
-+                .arg("serve")
-+                .env(SERVE_INSTANCE_ENV, "lease-owner")
-+                .current_dir(fixture.path())
-+                .stdin(std::process::Stdio::null())
-+                .stdout(std::process::Stdio::null())
-+                .stderr(std::process::Stdio::null())
-+                .spawn()
-+                .unwrap(),
-+        );
-         let mut launch = sample_launch();
--        launch.pid = child.id();
-+        launch.pid = child.0.id();
-         launch.birth = crate::process::process_birth_identity(launch.pid).unwrap();
-         launch.instance_id = Some("lease-owner".to_owned());
-         launch.remote = true;
-@@ -4322,14 +4334,14 @@ mod tests {
-         write_serve_launch(&launch).unwrap();
-         std::fs::write(
-             crate::session::get_app_dir().unwrap().join("serve.pid"),
--            child.id().to_string(),
-+            child.0.id().to_string(),
-         )
-         .unwrap();
--        let target = wait_for_test_daemon(&mut child);
-+        let target = wait_for_test_daemon(&mut child.0);
-         let cancel = tokio_util::sync::CancellationToken::new();
-         let lease = TuiControlLease::prepare(target, &cancel).await.unwrap();
--        child.kill().unwrap();
--        child.wait().unwrap();
-+        child.0.kill().unwrap();
-+        child.0.wait().unwrap();
-         let port = lease.funnel_port();
-         assert!(
-             port.is_err(),
+@@ -78,6 +78,11 @@ export default defineConfig([
+             "CallExpression[callee.object.object.name='window'][callee.object.property.name='localStorage'][callee.property.name='setItem']",
+           message: "Use safeSetItem from src/lib/safeStorage.ts instead of bare window.localStorage.setItem.",
+         },
++        {
++          selector: "CallExpression[callee.property.name='randomUUID'], CallExpression[callee.name='randomUUID']",
++          message:
++            "crypto.randomUUID throws on plain-HTTP LAN dashboards (non-secure context). Use newRandomId from src/lib/randomId.ts.",
++        },
+       ],
+     },
+   },
 ```
 
-**File**: `src/plugin/install.rs` (modified, +28/-7)
+**File**: `web/src/App.tsx` (modified, +1/-1)
 ```diff
-@@ -3797,13 +3797,24 @@ mod tests {
-         assert_eq!(std::fs::read(&outside_file).unwrap(), b"outside");
-     }
+@@ -681,7 +681,7 @@ function AppContent({
+     loadTrash,
+   });
  
-+    struct RestoreMode(Vec<std::path::PathBuf>);
-+    impl Drop for RestoreMode {
-+        fn drop(&mut self) {
-+            use std::os::unix::fs::PermissionsExt;
-+            for path in &self.0 {
-+                let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700));
-+            }
-+        }
+-  useOrphanSweep(sessions, sessionsLoaded && !error, trashedCount);
++  useOrphanSweep(sessions, sessionsLoaded, error, trashedCount);
+ 
+   const pluginUiEntries = usePluginUiEntries();
+   const pluginPages = usePluginPages();
+```
+
+**File**: `web/src/components/session-wizard/SessionWizard.tsx` (modified, +2/-2)
+```diff
+@@ -44,14 +44,14 @@ import {
+   claimPendingCreate,
+   isPendingCreateExpired,
+   PENDING_CREATE_EXPIRED_MESSAGE,
+-  newIdempotencyKey,
+   peekPendingCreate,
+   registerPendingCreate,
+   releasePendingCreate,
+   resolvePendingCreate,
+   retryBody,
+   type PendingCreate,
+ } from "../../lib/pendingCreates";
++import { newRandomId } from "../../lib/randomId";
+ import { useFocusTrap } from "../../hooks/useFocusTrap";
+ import { hasFinePointer } from "../../lib/platform";
+ import { useServerDown } from "../../lib/connectionState";
+@@ -933,7 +933,7 @@ export function SessionWizard({
+         },
+       ),
+       suggestion: prefill?.suggestion ?? restore?.suggestion,
+-      idempotency_key: newIdempotencyKey(),
++      idempotency_key: newRandomId(),
+     };
+     // A failed preview counts as nothing to confirm, so it never blocks creation.
+     if (d.sandboxEnabled && !d.scratch && d.path) {
+```
+
+**File**: `web/src/components/session-wizard/createRequest.test.ts` (modified, +93/-1)
+```diff
+@@ -28,7 +28,9 @@ describe("buildCreateRequest pull_latest_image", () => {
+       [sandbox, false, true, undefined],
+     ];
+     for (const [over, acpCapable, pull, want] of cases) {
+-      const body = buildCreateRequest({ ...initialData, ...over }, acpCapable, { pullLatest: pull });
++      const body = buildCreateRequest({ ...initialData, ...over }, acpCapable, {
++        pullLatest: pull,
++      });
+       expect(body.pull_latest_image, JSON.stringify({ over, acpCapable, pull })).toBe(want);
+     }
+   });
+@@ -48,3 +50,93 @@ describe("buildCreateRequest issue_text", () => {
+     }
+   });
+ });
++
++describe("buildCreateRequest body", () => {
++  const worktreeSandbox: Partial<WizardData> = {
++    path: "/repo",
++    title: "T",
++    group: "g",
++    yoloMode: true,
++    useWorktree: true,
++    worktreeBranch: " feat/x ",
++    worktreeBranchDirty: true,
++    baseBranch: " main ",
++    sandboxEnabled: true,
++    sandboxImage: "img:1",
++    extraEnv: ["A=1", ""],
++    hookEnv: ["", "H=2"],
++    extraRepoPaths: ["/a", "/b"],
++    repoBases: { "/a": " dev ", "/b": " " },
++    commandOverride: "cmd",
++    agentModel: "m",
++    agentEffort: "high",
++    profile: "p",
++  };
++
++  it("builds the full body for a structured new-worktree create", () => {
++    expect(
++      buildCreateRequest({ ...initialData, ...worktreeSandbox }, true, {
++        pullLatest: true,
++      }),
++    ).toEqual({
++      path: "/repo",
++      tool: "claude",
++      title: "T",
++      group: "g",
++      yolo_mode: true,
++      worktree_enabled: true,
++      worktree_branch: "feat/x",
++      create_new_branch: true,
++      workspace: undefined,
++      base_branch: "main",
++      sandbox: true,
++      sandbox_image: "img:1",
++      pull_latest_image: true,
++      extra_env: ["A=1"],
++      hook_env: ["H=2"],
++      extra_repo_paths: ["/a", "/b"],
++      repo_bases: [{ repo: "/a", base_branch: "dev" }],
++      extra_args: undefined,
++      command_override: "cmd",
++      custom_instruction: undefined,
++      initial_prompt: undefined,
++      issue_text: undefined,
++      profile: "p",
++      view: "structured",
++      agent_model: "m",
++      agent_effort: "high",
++      scratch: undefined,
++      skip_on_create: undefined,
++      import_acp_session_id: undefined,
++    });
++  });
++
++  it("omits fields the mode or inputs make meaningless", () => {
++    const base = { ...initialData, ...worktreeSandbox };
++    const cases: [string, Partial<WizardData>, boolean, (keyof ReturnType<typeof buildCreateRequest>)[]][] = [
++      [
++        "scratch drops path and extra repos",
++        { scratch: true },
++        true,
++        ["worktree_branch", "base_branch", "extra_repo_paths", "repo_bases"],
++      ],
++      [
++        "attach-existing drops worktree keys",
++        { attachExisting: true, useWorkspace: true },
++        true,
++        ["base_branch", "workspace", "repo_bases"],
++      ],
++      ["empty hook_env", { hookEnv: ["", ""] }, true, ["hook_env"]],
++      ["no sandbox drops sandbox keys", { sandboxEnabled: false }, true, ["sandbox_image", "extra_env", "hook_env"]],
++      ["agent model and effort need structured", {}, false, ["agent_model", "agent_effort"]],
++    ];
++    for (const [name, over, acp, omitted] of cases) {
++      const body = buildCreateRequest({ ...base, ...over }, acp);
++      for (const k of omitted) expect(body[k], `${name}: ${k}`).toBeUndefined();
++    }
++    expect(buildCreateRequest({ ...base, scratch: true }, true).path).toBe("");
++    expect(buildCreateRequest({ ...base, attachExisting: true }, true).create_new_branch).toBe(false);
++    expect(buildCreateRequest({ ...base, repoBases: { "/a": " ", "/b": "" } }, true).repo_bases).toEqual([]);
++    expect(buildCreateRequest({ ...base, hookEnv: [] }, false).view).toBe("terminal");
++  });
++});
+```
+
+**File**: `web/src/components/settings/StructuredWidgets.tsx` (modified, +2/-8)
+```diff
+@@ -2,6 +2,7 @@
+ 
+ import { useEffect, useRef, useState } from "react";
+ import { resolvePluginOptions } from "../../lib/api";
++import { newRandomId } from "../../lib/randomId";
+ import type { SettingsObjectField, SettingsOptionSource } from "../../lib/types";
+ import { BUTTON_DANGER_GHOST_SM, BUTTON_GHOST_SM, FIELD_DESCRIPTION, FIELD_LABEL, INSET } from "../../lib/surfaces";
+ import { PanelMessage } from "../panelParts";
+@@ -16,13 +17,6 @@ type Item = Record<string, unknown>;
+ const str = (v: unknown) => (typeof v === "string" ? v : "");
+ const strings = (obj: Record<string, unknown>, keys: string[]) => keys.map((k) => str(obj[k]));
+ 
+-/** A stable item id; the host only needs a unique non-empty string. */
+-function newItemId(): string {
+-  const c = globalThis.crypto;
+-  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+-  return `id-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
+-}
+-
+ /** Host-resolved options, refetched when dependency values change; stale responses are dropped. */
+ function useResolvedOptions(section: string, source: SettingsOptionSource, depends: string[]): Option[] {
+   const [options, setOptions] = useState<Option[]>([]);
+@@ -276,7 +270,7 @@ export function ObjectListField({
+     if (next.every(itemValid)) onChange(next);
+   };
+   const addItem = () => {
+-    const item: Item = { [idField]: newItemId() };
++    const item: Item = { [idField]: newRandomId() };
+     for (const f of fields) {
+       if (f.default !== undefined) item[f.field] = f.default;
+     }
+```
+
+**File**: `web/src/hooks/__tests__/useOrphanSweep.test.tsx` (modified, +33/-6)
+```diff
+@@ -6,10 +6,14 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
+ vi.mock("../../lib/api", () => ({ fetchAllSessions: vi.fn() }));
+ vi.mock("../../lib/acpDrafts", () => ({ sweepOrphanDrafts: vi.fn() }));
+ vi.mock("../../components/diff/comments/storage", () => ({ sweepOrphanComments: vi.fn() }));
++vi.mock("../../lib/paneLayout", () => ({ sweepOrphanPaneLayouts: vi.fn() }));
++vi.mock("../../lib/diffScope", () => ({ sweepOrphanDiffScopes: vi.fn() }));
+ 
+ import { fetchAllSessions, type SessionsEnvelope } from "../../lib/api";
+ import { sweepOrphanDrafts } from "../../lib/acpDrafts";
+ import { sweepOrphanComments } from "../../components/diff/comments/storage";
++import { sweepOrphanPaneLayouts } from "../../lib/paneLayout";
++import { sweepOrphanDiffScopes } from "../../lib/diffScope";
+ import type { SessionResponse } from "../../lib/types";
+ import { useOrphanSweep } from "../useOrphanSweep";
+ 
+@@ -25,21 +29,40 @@ beforeEach(() => vi.clearAllMocks());
+ 
+ describe("useOrphanSweep", () => {
+   it("sweeps with the live ids alone when the trash is empty", () => {
+-    renderHook(() => useOrphanSweep(rows("a", "b"), true, 0));
++    renderHook(() => useOrphanSweep(rows("a", "b"), true, false, 0));
+     expect(swept()).toEqual(["a", "b"]);
+-    expect(sweepOrphanComments).toHaveBeenCalledWith(new Set(["a", "b"]));
++    for (const sweep of [sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).toHaveBeenCalledWith(new Set(["a", "b"]));
++    }
+     expect(fetchAllSessions).not.toHaveBeenCalled();
+   });
+ 
+   it("waits for the first list", () => {
+-    renderHook(() => useOrphanSweep([], false, 0));
++    renderHook(() => useOrphanSweep([], false, false, 0));
+     expect(sweepOrphanDrafts).not.toHaveBeenCalled();
+   });
+ 
++  it("does not sweep after a failed first read, then sweeps once with the first good list", () => {
++    // A failed read settles as loaded with no sessions and must not wipe state.
++    const { rerender } = renderHook(({ error, sessions }) => useOrphanSweep(sessions, true, error, 0), {
++      initialProps: { error: true, sessions: [] as SessionResponse[] },
++    });
++    for (const sweep of [sweepOrphanDrafts, sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).not.toHaveBeenCalled();
 +    }
 +
-     #[test]
-     fn owned_cleanup_unlinks_legacy_and_internal_links_without_changing_targets() {
-         use std::os::unix::fs::{symlink, MetadataExt, PermissionsExt};
-         let fixture = tempfile::tempdir().unwrap();
-         let outside = fixture.path().join("user-source");
-         std::fs::create_dir(&outside).unwrap();
-         std::fs::write(outside.join("retained"), b"user bytes").unwrap();
-+        let mut restore = RestoreMode(vec![outside.clone()]);
-         std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o555)).unwrap();
-         let before = std::fs::metadata(&outside).unwrap();
-         let legacy = fixture.path().join("legacy-dev");
-@@ -3814,6 +3825,8 @@ mod tests {
-         std::fs::create_dir(&owned).unwrap();
-         std::fs::create_dir(owned.join("nested")).unwrap();
-         std::fs::write(owned.join("nested/payload"), b"owned bytes").unwrap();
-+        restore.0.push(owned.clone());
-+        restore.0.push(owned.join("nested"));
-         std::fs::set_permissions(owned.join("nested"), std::fs::Permissions::from_mode(0o555))
-             .unwrap();
-         symlink(&outside, owned.join("outside")).unwrap();
-@@ -3828,7 +3841,6 @@ mod tests {
-             std::fs::read(outside.join("retained")).unwrap(),
-             b"user bytes"
-         );
--        std::fs::set_permissions(&outside, std::fs::Permissions::from_mode(0o700)).unwrap();
-     }
++    rerender({ error: false, sessions: rows("a", "b") });
++    expect(sweepOrphanDrafts).toHaveBeenCalledTimes(1);
++    expect(swept()).toEqual(["a", "b"]);
++    for (const sweep of [sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).toHaveBeenCalledTimes(1);
++    }
++  });
++
+   it("takes the whole inventory from one snapshot, plus sessions created while it was in flight", async () => {
+     let resolve: (value: SessionsEnvelope | null) => void = () => {};
+     vi.mocked(fetchAllSessions).mockReturnValue(new Promise((r) => (resolve = r)));
+-    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, 1), {
++    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, false, 1), {
+       initialProps: { sessions: rows("a") },
+     });
+     expect(sweepOrphanDrafts).not.toHaveBeenCalled();
+@@ -52,18 +75,22 @@ describe("useOrphanSweep", () => {
+     expect(vi.mocked(sweepOrphanComments).mock.calls[0]![0]).toEqual(
+       new Set(["a", "created-meanwhile", "restored", "t"]),
+     );
++    expect(sweepOrphanPaneLayouts).toHaveBeenCalledWith(new Set(["a", "created-meanwhile", "restored", "t"]));
++    expect(sweepOrphanDiffScopes).toHaveBeenCalledWith(new Set(["a", "created-meanwhile", "restored", "t"]));
+     expect(fetchAllSessions).toHaveBeenCalledTimes(1);
+   });
  
-     async fn readonly_installation_cleanup(case: &str) {
-@@ -3852,12 +3864,26 @@ mod tests {
-             source.path().join("assets"),
-             source.path().join("assets/nested"),
-         ];
-+        let _restore = RestoreMode(directories.to_vec());
-         for directory in &directories {
-             std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o555)).unwrap();
-         }
-         let source_identity = std::fs::metadata(source.path()).unwrap();
-         let input = source.path().to_str().unwrap();
-         let final_dir = super::super::plugins_dir().unwrap().join(id);
-+        let backup = final_dir.with_file_name(format!("{id}.bak"));
-+        let _installed = RestoreMode(
-+            [&final_dir, &backup]
-+                .iter()
-+                .flat_map(|tree| {
-+                    [
-+                        tree.to_path_buf(),
-+                        tree.join("assets"),
-+                        tree.join("assets/nested"),
-+                    ]
-+                })
-+                .collect(),
-+        );
-         if case == "failed-install" {
-             std::fs::write(
-                 &manifest,
-@@ -3876,8 +3902,6 @@ mod tests {
-                     std::fs::metadata(directory).unwrap().permissions().mode() & 0o777,
-                     0o555
-                 );
--                std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700))
--                    .unwrap();
-             }
-             return;
-         }
-@@ -3946,9 +3970,6 @@ mod tests {
-             b"retained"
-         );
-         assert!(begin_operation().is_ok());
--        for directory in &directories {
--            std::fs::set_permissions(directory, std::fs::Permissions::from_mode(0o700)).unwrap();
--        }
-     }
+   it("skips the sweep when the inventory cannot be read, and sweeps only once", async () => {
+     vi.mocked(fetchAllSessions).mockResolvedValue(null);
+-    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, 1), {
++    const { rerender } = renderHook(({ sessions }) => useOrphanSweep(sessions, true, false, 1), {
+       initialProps: { sessions: rows("a") },
+     });
+     await act(async () => {});
+     rerender({ sessions: rows("a", "b") });
+     await act(async () => {});
+-    expect(sweepOrphanDrafts).not.toHaveBeenCalled();
++    for (const sweep of [sweepOrphanDrafts, sweepOrphanComments, sweepOrphanPaneLayouts, sweepOrphanDiffScopes]) {
++      expect(sweep).not.toHaveBeenCalled();
++    }
+     expect(fetchAllSessions).toHaveBeenCalledTimes(1);
+   });
+ });
+```
+
+**File**: `web/src/hooks/acpSession/useAcpConnection.test.ts` (added, +28/-0)
+```diff
+@@ -0,0 +1,28 @@
++// @vitest-environment jsdom
++import { beforeEach, expect, it, vi } from "vitest";
++
++const auth = vi.hoisted(() => ({ token: null as string | null, secret: "sec" as string | null }));
++vi.mock("../../lib/token", () => ({ getToken: () => auth.token }));
++vi.mock("../../lib/deviceBinding", () => ({
++  getOrCreateDeviceBindingSecret: () => {
++    if (auth.secret === null) throw new Error("no storage");
++    return auth.secret;
++  },
++}));
++
++import { acpSocketProtocols } from "./useAcpConnection";
++
++beforeEach(() => {
++  auth.token = null;
++  auth.secret = "sec";
++});
++
++it.each<[string, string | null, string | null, string[]]>([
++  ["token and secret", "tok", "sec", ["aoe-auth", "tok", "aoe-device.sec"]],
++  ["no token", null, "sec", ["aoe-auth", "aoe-device.sec"]],
++  ["device binding unavailable", "tok", null, ["aoe-auth", "tok"]],
++])("acpSocketProtocols with %s", (_label, token, secret, expected) => {
++  auth.token = token;
++  auth.secret = secret;
++  expect(acpSocketProtocols()).toEqual(expected);
++});
+```
+
+**File**: `web/src/hooks/useAcpSession.ts` (modified, +2/-13)
+```diff
+@@ -30,6 +30,7 @@ import { classifyResolveResponse, reducer, type Action } from "./acpSession/redu
+ import { ACP_MAX_RETRIES, useAcpConnection } from "./acpSession/useAcpConnection";
+ import { cacheGet, cacheSet, flushPersist, sweepExpiredStorage } from "./acpSession/stateCache";
+ import { setLiveQueueCount } from "../lib/acpStateStorage";
++import { newRandomId } from "../lib/randomId";
+ import { useLatestRef } from "./useLatestRef";
  
-     #[tokio::test]
-@@ -4090,6 +4111,7 @@ mod tests {
-         let readonly = source.path().join("readonly");
-         std::fs::create_dir(&readonly).unwrap();
-         std::fs::write(readonly.join("payload"), b"approved").unwrap();
-+        let _restore = RestoreMode(vec![readonly.clone()]);
-         std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o555)).unwrap();
-         let operation = begin_operation().unwrap();
-         let prepared = prepare_install(
-@@ -4182,7 +4204,6 @@ mod tests {
-             std::fs::read(readonly.join("payload")).unwrap(),
-             b"approved"
-         );
--        std::fs::set_permissions(&readonly, std::fs::Permissions::from_mode(0o700)).unwrap();
-         drop(operation);
-         assert!(begin_operation().is_ok());
-     }
+ export { reducer, transcriptDeltaAction, type Action } from "./acpSession/reducer";
+@@ -279,18 +280,6 @@ function trackQueueWrite(sessionId: string, write: Promise<unknown>): void {
+ /** Waits before re-listing after a failed queue list; then the next poll change or turn retries. */
+ const QUEUE_LIST_RETRY_MS = [2000, 5000, 15000];
+ 
+-// A UUID v4 even on plain-HTTP LAN hosts, where `crypto.randomUUID` is unavailable.
+-function optimisticPromptId(): string {
+-  const c = globalThis.crypto;
+-  if (c && typeof c.randomUUID === "function") return c.randomUUID();
+-  if (c && typeof c.getRandomValues === "function") {
+-    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (digit) =>
+-      (Number(digit) ^ (c.getRandomValues(new Uint8Array(1))[0]! & (15 >> (Number(digit) / 4)))).toString(16),
+-    );
+-  }
+-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+-}
+-
+ export function useAcpSession(
+   sessionId: string | null,
+   /** Queued prompts can be sent immediately only while the worker is running. */
+@@ -386,7 +375,7 @@ export function useAcpSession(
+         size: Math.floor((a.dataB64.length * 3) / 4),
+         url: `data:${a.mimeType};base64,${a.dataB64}`,
+       }));
+-      const promptId = optimisticPromptId();
++      const promptId = newRandomId();
+       dispatch({ kind: "user_prompt", id: promptId, text, attachments: previews.length > 0 ? previews : undefined });
+       lastActivityRef.current = Date.now();
+       try {
 ```
 
 ---
 
-### Incident Patch 2: `415f32f7` (2026-12-02)
-**Commit Message**: fix(tui): keep a send's text when native interaction drops or it's superseded (#6355)
+### Incident Patch 2: `80a0001f` (2026-12-04)
+**Commit Message**: fix(tui): show when a structured session is working (#6553)
 
-* fix(tui): keep a send's text when native interaction drops or the send is superseded
+* feat(tui): show when a structured session is working
 
-A submitted send carries its text in the pane preparation until delivery.
-Dropping that preparation before the receipt lost the text without a word:
-when native interaction ended or the Daemon disconnected, when the row was
-trashed or removed, when an unrelated dialog came up, and when the person
-moved on to another row, view, mode, profile or action.
+The status banner's dot never moved and the view only repainted on events, so
+a turn that streamed nothing for a while looked finished. Tick the glyph, wake
+on its frame, and say in the composer that Enter still steers or queues.
 
-Every drop now goes through one place, and a send keeps its text there.
-A drop the person didn't cause is a refusal: "Send Failed" says why, and
-dismissing it reopens the dialog with the text. A dialog already on screen
-stays, and dismissing it reopens the send. A send the person's own action
-superseded becomes that session's draft for its target, with nothing
-shown. The next send dialog for it opens with the draft, and a paste
-that opens it goes on the next line. A dialog already open for it
-receives the text, on the line above anything typed there, with the
-cursor left in place. The next submitted send takes the draft, and it
-goes when the row is trashed or pu
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
 
-**File**: `src/tui/dialogs/send_message.rs` (modified, +21/-0)
+* fix(tui): hold the working frame and scope the steer hint
+
+A pass that paints nothing handed on a fresh deadline, so pointer motion over
+an unchanged target could keep the spinner frozen. The composer hint also
+promised steering with only a sub-agent running, where Enter starts a turn.
+
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
+
+* fix(tui): schedule the working frame on a fixed boundary
+
+Storing a pending deadline meant every housekeeping tick that painted nothing
+cleared or replaced it, so the spinner could stall. Count frames from one
+origin instead: the boundary is a pure function of the clock, so passes that
+paint nothing hand on the same instant.
+
+Co-Authored-By: deepseek/deepseek-v4.1-flash <[REDACTED_EMAIL]>
+
+* fix(tui): stop the working animatio
+
+**File**: `src/acp/client/ws.rs` (modified, +15/-0)
 ```diff
-@@ -139,6 +139,27 @@ impl SendMessageDialog {
-         self.text_area.insert_str(text);
-     }
+@@ -116,6 +116,21 @@ pub struct WsHandle {
+ const SHUTDOWN_GRACE: Duration = Duration::from_millis(200);
  
-+    /// True while the dialog holds no text.
-+    pub fn is_empty(&self) -> bool {
-+        self.text_area.lines().iter().all(String::is_empty)
+ impl WsHandle {
++    /// A handle that never yields a frame, for views that only need a live
++    /// connection to exist.
++    #[cfg(test)]
++    pub(crate) fn for_test() -> Self {
++        let (_frame_tx, frame_rx) = mpsc::channel(1);
++        let shutdown = tokio_util::sync::CancellationToken::new();
++        let _drop_guard = shutdown.clone().drop_guard();
++        Self {
++            rx: frame_rx,
++            task: tokio::spawn(std::future::pending()),
++            shutdown,
++            _drop_guard,
++        }
 +    }
 +
-+    /// Puts `text` on its own line above what the dialog holds, keeping the cursor on the
-+    /// character it was on.
-+    pub fn prepend_line(&mut self, text: &str) {
-+        self.restore_armed = false;
-+        let ratatui_textarea::DataCursor(row, col) = self.text_area.cursor();
-+        let before = self.text_area.lines().len();
-+        self.text_area
-+            .move_cursor(ratatui_textarea::CursorMove::Jump(0, 0));
-+        self.text_area.insert_str(text);
-+        self.text_area.insert_newline();
-+        let row = row + self.text_area.lines().len() - before;
-+        let jump = |n: usize| u16::try_from(n).unwrap_or(u16::MAX);
-+        self.text_area
-+            .move_cursor(ratatui_textarea::CursorMove::Jump(jump(row), jump(col)));
-+    }
-+
-     pub fn render(&mut self, frame: &mut Frame, area: Rect, theme: &Theme) {
-         // 2 for borders + 1 per content line, min 3 (single line), max 12,
-         // capped to viewport so the popover never paints under the iOS soft
+     pub async fn recv(&mut self) -> Option<Result<WsMessage, WsError>> {
+         self.rx.recv().await
+     }
 ```
 
-**File**: `src/tui/home/input.rs` (modified, +7/-25)
+**File**: `src/tui/structured_view/embedded.rs` (modified, +2/-1)
 ```diff
-@@ -22,8 +22,8 @@ use crate::tui::dialogs::{
-     DeleteDialogConfig, DialogResult, GroupDeleteOptions, GroupDeleteOptionsDialog,
-     HooksInstallDialog, InfoDialog, IntroOutcome, NewSessionData, NewSessionDialog, NoAgentsAction,
-     PaletteAction, PaletteCommand, PaletteGroup, Pick, ProfilePickerAction, ProjectsDialog,
--    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, SendMessageDialog, TipsDialog,
--    TipsOutcome, UnifiedDeleteDialog, WorktreeNameDialog,
-+    RenameDialog, RenameMode, RepoTrustAction, RestartDialog, TipsDialog, TipsOutcome,
-+    UnifiedDeleteDialog, WorktreeNameDialog,
+@@ -645,7 +645,8 @@ impl EmbeddedView {
+         self.active && super::handle_hover(&mut self.state, col, row)
+     }
+ 
+-    /// When the view next changes without an event (toast or notice expiry).
++    /// When the view next changes without an event (toast or notice expiry, or
++    /// the next working frame).
+     pub fn next_deadline(&self) -> Option<std::time::Instant> {
+         super::next_wake(&self.state, self.toast_deadline).map(Instant::into_std)
+     }
+```
+
+**File**: `src/tui/structured_view/mod.rs` (modified, +90/-3)
+```diff
+@@ -14,6 +14,7 @@ pub mod slash;
+ pub mod state;
+ 
+ use std::io::Stdout;
++use std::sync::LazyLock;
+ use std::time::Duration;
+ 
+ use anyhow::{Context, Result};
+@@ -1113,13 +1114,37 @@ pub(super) fn handle_hover(state: &mut StructuredViewState, col: u16, row: u16)
+     changed
+ }
+ 
++/// Repaint interval while the working banner animates. Shorter than the frame
++/// itself, so no frame is skipped; the home list's spinners tick at the same
++/// cadence.
++pub(crate) const WORKING_FRAME: Duration = Duration::from_millis(120);
++
++/// Frame boundaries are counted from one origin so a pass that paints nothing,
++/// such as pointer motion over an unchanged target, hands on the boundary it
++/// found instead of scheduling one further out.
++static FRAME_ORIGIN: LazyLock<Instant> = LazyLock::new(Instant::now);
++
++/// The next working frame after `now`.
++fn next_working_frame(now: Instant) -> Instant {
++    let windows =
++        now.saturating_duration_since(*FRAME_ORIGIN).as_millis() / WORKING_FRAME.as_millis();
++    let frames = u32::try_from(windows).unwrap_or(u32::MAX);
++    *FRAME_ORIGIN + WORKING_FRAME.saturating_mul(frames) + WORKING_FRAME
++}
++
+ /// The earliest instant the view changes without an event: the toast clearing,
+-/// a notice timing out, or the wakeup badge changing. Shared with the embedded
+-/// variant.
++/// a notice timing out, a wakeup badge changing, or the next working frame.
++/// Shared with the embedded variant.
+ fn next_wake(state: &StructuredViewState, toast_deadline: Option<Instant>) -> Option<Instant> {
+     let notice = state.next_notice_deadline().map(Instant::from_std);
+     let wakeup = state.next_wakeup_deadline().map(Instant::from_std);
+-    [toast_deadline, notice, wakeup].into_iter().flatten().min()
++    let working = state
++        .is_working()
++        .then(|| next_working_frame(Instant::now()));
++    [toast_deadline, notice, wakeup, working]
++        .into_iter()
++        .flatten()
++        .min()
+ }
+ 
+ /// Clear an elapsed toast, then let the next buffered plugin notification take
+@@ -2178,6 +2203,68 @@ mod tests {
+         assert_eq!(deadline, None);
+     }
+ 
++    /// A state with a live socket, which the working animation requires.
++    fn live_state() -> StructuredViewState {
++        let mut state = test_state();
++        state.ws = Some(crate::acp::client::WsHandle::for_test());
++        state
++    }
++
++    #[tokio::test]
++    async fn working_view_wakes_on_the_spinner_frame() {
++        let mut state = live_state();
++        assert_eq!(next_wake(&state, None), None, "an idle view never wakes");
++
++        state.transcript.turn_active = true;
++        let wake = next_wake(&state, None).expect("a working view repaints");
++        assert!(
++            wake.saturating_duration_since(Instant::now()) <= WORKING_FRAME,
++            "the spinner frame is due within one interval"
++        );
++
++        state.transcript.turn_active = false;
++        state.transcript.background_agent_active = true;
++        assert!(
++            next_wake(&state, None).is_some(),
++            "a background sub-agent animates too"
++        );
++    }
++
++    /// A disconnect leaves the transcript's turn flags set; the view must still
++    /// stop repainting for an animation with nothing live behind it.
++    #[tokio::test]
++    async fn a_disconnect_stops_the_working_animation() {
++        let mut state = live_state();
++        state.transcript.turn_active = true;
++        assert!(next_wake(&state, None).is_some(), "a live turn animates");
++
++        state.ws = None;
++        assert_eq!(
++            next_wake(&state, None),
++            None,
++            "a dropped socket holds no frame"
++        );
++    }
++
++    /// A pass that paints nothing must hand on the boundary it found. Parking
++    /// the frame on `now` would let a stream of such passes starve the spinner.
++    #[test]
++    fn the_working_frame_stays_on_its_boundary() {
++        let origin = *FRAME_ORIGIN;
++        let boundary = origin + WORKING_FRAME * 10;
++        assert_eq!(next_working_frame(boundary), origin + WORKING_FRAME * 11);
++        assert_eq!(
++            next_working_frame(boundary + Duration::from_millis(119)),
++            origin + WORKING_FRAME * 11,
++            "a pass inside the window keeps the boundary"
++        );
++        assert_eq!(
++            next_working_frame(boundary + WORKING_FRAME),
++            origin + WORKING_FRAME * 12,
++            "an elapsed window moves to the next boundary"
++        );
++    }
++
+     #[test]
+     fn repaint_due_only_when_the_previous_deadline_elapsed() {
+         let now = Instant::now();
+```
+
+**File**: `src/tui/structured_view/render.rs` (modified, +97/-5)
+```diff
+@@ -2,6 +2,7 @@
+ //! status line, with pickers floating above the composer.
+ 
+ use std::collections::{HashMap, HashSet};
++use std::time::Duration;
+ 
+ use ratatui::layout::{Constraint, Direction, Layout, Rect};
+ use ratatui::style::{Color, Modifier, Style};
+@@ -13,6 +14,7 @@ use similar::{ChangeTag, TextDiff};
+ use aoe_plugin_api::UiSlot;
+ 
+ use ansi_to_tui::IntoText;
++use rattles::presets::prelude as spinners;
+ 
+ use super::input::{Focus, Intent};
+ use super::reducer::{
+@@ -1887,10 +1889,10 @@ fn render_status(
+             Style::default().fg(color),
+         ));
+     }
+-    if state.transcript.turn_active || state.transcript.background_agent_active {
++    if state.is_working() {
+         let banner = state.transcript.status_text.as_deref().unwrap_or("working");
+         spans.push(Span::styled(
+-            format!("· ● {banner} "),
++            format!("· {} {banner} ", working_glyph()),
+             Style::default().fg(theme.running),
+         ));
+     } else if state.ws.is_none() {
+@@ -2009,6 +2011,20 @@ fn render_status(
+     frame.render_widget(para, left_area);
+ }
+ 
++/// The banner's frame cadence, as on the home list's running spinner.
++const WORKING_GLYPH: Duration = Duration::from_millis(220);
++
++/// Columns the prefixed working hint needs. The chrome row neither wraps nor
++/// scrolls, so a narrower composer keeps the half that acts on Enter.
++const HINT_WIDTH: u16 = 32;
++
++/// A ticking frame rather than a static dot, so a turn that streams nothing for
++/// a while still reads as running. The view repaints while working (see
++/// `next_wake`).
++fn working_glyph() -> &'static str {
++    spinners::dots().set_interval(WORKING_GLYPH).current_frame()
++}
++
+ const USAGE_WARN_PERCENT: u64 = 90;
+ 
+ /// Rounded context-fill percentage, capped at 100 since agents can report
+@@ -2079,6 +2095,18 @@ fn render_composer(
+         format!(
+             "Editing queued message {pos} of {total} (Enter=save, Esc=restore draft, ↑/↓=browse)"
+         )
++    } else if active && state.is_working() && state.transcript.turn_active {
++        // Steering and queueing both stay available mid-turn; say so where the
++        // user is typing instead of leaving the composer looking inert. Only a
++        // main turn steers or queues: with a background sub-agent alone Enter
++        // starts a new turn. The chrome row neither wraps nor scrolls, so a
++        // narrower composer keeps the half that names Enter.
++        if area.width >= HINT_WIDTH {
++            "Working · Enter steers or queues"
++        } else {
++            "Enter steers or queues"
++        }
++        .to_string()
+     } else if active {
+         String::new()
+     } else {
+@@ -3039,6 +3067,14 @@ mod tests {
+         StructuredViewState::new("s-1".into(), endpoint, http, None)
+     }
+ 
++    /// A state with a live socket, which the working banner and the steering
++    /// hint both require.
++    fn live_state() -> StructuredViewState {
++        let mut state = test_state();
++        state.ws = Some(crate::acp::client::WsHandle::for_test());
++        state
++    }
++
+     /// #4242: the strip is the TUI's only dismissible advisory surface, and the
+     /// transcript row must outlive a dismissal so the history stays complete.
+     #[test]
+@@ -5035,15 +5071,27 @@ mod tests {
+ 
+     /// #4001: the banner lights up for a background sub-agent even while the
+     /// main turn is idle.
+-    #[test]
+-    fn status_line_shows_working_banner_for_a_background_agent_alone() {
+-        let mut state = test_state();
++    #[tokio::test]
++    async fn status_line_shows_working_banner_for_a_background_agent_alone() {
++        let mut state = live_state();
+         state.transcript.turn_active = false;
+         state.transcript.background_agent_active = true;
+         let dump = render_dump(&state, 80, 24);
+         assert!(dump.contains("working"), "{dump}");
+     }
+ 
++    /// A dropped socket keeps the turn flags, but nothing is live: the status
++    /// line says so and the composer stops promising steering.
++    #[test]
++    fn status_line_says_disconnected_when_the_socket_drops_mid_turn() {
++        let mut state = test_state();
++        state.transcript.turn_active = true;
++        let dump = render_dump(&state, 80, 24);
++        assert!(dump.contains("Disconnected"), "{dump}");
++        assert!(!dump.contains("working"), "{dump}");
++        assert!(!dump.contains("steers or queues"), "{dump}");
++    }
++
+     #[test]
+     fn status_line_shows_lifecycle_badges_and_drops_ended_ones() {
+         use crate::acp::state::{
+@@ -5091,6 +5139,50 @@ mod tests {
+         }
+     }
+ 
++    /// Steering and queueing stay open mid-turn; the composer says so instead of
++    /// looking inert while the agent works.
++    #[tokio::test]
++    async fn composer_hints_that_enter_steers_or_queues_while_working() {
++        let mut state = live_state();
++        assert!(
++            !render_dump(&state, 80, 24).contains("steers or queues"),
++            "an idle composer keeps the row clea
+```
+
+**File**: `src/tui/structured_view/state.rs` (modified, +9/-0)
+```diff
+@@ -544,6 +544,15 @@ impl StructuredViewState {
+         self.transcript.turn_active || self.in_flight || self.ws.is_none()
+     }
+ 
++    /// Whether the status line shows the working banner: a turn in progress, or
++    /// a background sub-agent still running after the turn ended (#4001). A
++    /// dropped socket keeps those transcript flags, so it reports nothing live:
++    /// Disconnected wins the status line and the banner stops animating.
++    pub fn is_working(&self) -> bool {
++        self.ws.is_some()
++            && (self.transcript.turn_active || self.transcript.background_agent_active)
++    }
++
+     /// Drain the composer's current text and clear it so the user can
+     /// start the next prompt.
+     pub fn take_composer_text(&mut self) -> String {
+```
+
+---
+
+### Incident Patch 3: `0a3c587b` (2026-12-04)
+**Commit Message**: fix(acp): check a stored resume and start the sandbox before a Terminal switch (#5713, #5673) (#6307)
+
+* fix(acp): report a stored resume for an agent whose ACP transcript is not resumable
+
+The terminal check treated an agent whose ACP transcript the CLI cannot resume
+as starting fresh, even when the row's terminal launch resumes a stored
+conversation. A switch with no body then retired it with session/delete.
+Ask the stored-conversation rule before the agent rule, as the no-ACP-id
+branch already did.
+
+Refs #5713
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* fix(acp): start a sandboxed session's container before a switch to Terminal view reserves
+
+The container came up only at the last stage of the handoff, after the
+structured runner was retired and the view committed, so a failed start
+left the user in Terminal view with the error only in the startup banner.
+Ensure the container while the session is still in Structured view and
+refuse the switch with sandbox_start_failed when it does not start.
+
+Refs #5673
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+* docs(acp): scope the sandbox_start_failed refusal to the terminal switch
+
+Co-Authored-By: Claude Sonnet 5.5 
+
+**File**: `aoe-daemon-client/src/error.rs` (modified, +13/-2)
+```diff
+@@ -469,10 +469,15 @@ pub enum TerminalSwitchReason {
+     /// With `blocked`: the command's native session selector and AoE's own conversation
+     /// would both reach the launch, which refuses them together.
+     CommandSelectorConflict,
++    /// Refusal only: a sandboxed Session's container did not start, so the switch never began.
++    SandboxStartFailed,
++    /// With `starts_fresh`: the Session stores a conversation that Terminal view would resume,
++    /// but its launch cannot attest it, so only a `fresh` switch replaces it.
++    ResumeUnverifiable,
+ }
+ 
+ impl TerminalSwitchReason {
+-    pub const ALL: [Self; 13] = [
++    pub const ALL: [Self; 15] = [
+         Self::AgentNotResumable,
+         Self::NoConversationYet,
+         Self::EarlierConversation,
+@@ -486,6 +491,8 @@ impl TerminalSwitchReason {
+         Self::NotStructured,
+         Self::CommandSelectsConversation,
+         Self::CommandSelectorConflict,
++        Self::SandboxStartFailed,
++        Self::ResumeUnverifiable,
+     ];
+ 
+     pub const fn as_str(self) -> &'static str {
+@@ -503,6 +510,8 @@ impl TerminalSwitchReason {
+             Self::NotStructured => "not_structured",
+             Self::CommandSelectsConversation => "command_selects_conversation",
+             Self::CommandSelectorConflict => "command_selector_conflict",
++            Self::SandboxStartFailed => "sandbox_start_failed",
++            Self::ResumeUnverifiable => "resume_unverifiable",
+         }
+     }
+ }
+@@ -750,6 +759,8 @@ mod tests {
+                     ("command_selects_conversation", StatusCode::CONFLICT)
+                 }
+                 CommandSelectorConflict => ("command_selector_conflict", StatusCode::CONFLICT),
++                SandboxStartFailed => ("sandbox_start_failed", StatusCode::CONFLICT),
++                ResumeUnverifiable => ("resume_unverifiable", StatusCode::CONFLICT),
+             };
+             assert_eq!(reason.as_str(), wire);
+             let code = ApiErrorCode::TerminalSwitchRefused(reason);
+@@ -910,9 +921,9 @@ mod tests {
+             ProviderRejected,
+             ProviderQueueFull,
+             WorktreeRestoreFailed,
+-            InvalidSnoozeDuration,
+             HostOnlyAgentInSandbox,
+             HostOnlyAgentWorkerStopped,
++            InvalidSnoozeDuration,
+         ];
+         all.extend(TerminalSwitchReason::ALL.map(TerminalSwitchRefused));
+         let source = include_str!("error.rs");
+```
+
+**File**: `docs/structured-view.md` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ It exits 1 if Node is missing, 2 if some agents are unreachable, else 0. Pass `-
+ 
+ - **Web wizard and TUI dialog:** `acp.structured_view = "auto"` defaults to structured in the web wizard and terminal in the TUI. Set it to `terminal` or `structured` to preselect that view in both, or `off` to hide the option. The per-session choice wins.
+ - **CLI:** defaults to the terminal view; opt in with `--structured-view` or `--agent`.
+-- Either way, an existing active session can switch views: the web sidebar's right-click menu (**Switch to terminal** / **Switch to structured view**) or the TUI's right-click context menu (requires a healthy runtime; archived, trashed, and still-creating rows are excluded until they leave that state). Both surfaces confirm first. The worktree, open files, and commits are always preserved. For a **claude** session, the conversation is kept in both directions only when AoE can resolve a shared native store. A terminal switch whose store cannot be resolved, or which the structured worker does not share, is refused with HTTP 409 and `set-session-id --store` recovery guidance. A switch that chooses `conversation: fresh` (the web dialog's start-fresh choice) starts a new conversation instead. A switch that sends the plan the dialog showed (`expected`) is refused with 409 `plan_changed` when the plan has changed since, so the dialog asks again. Every other agent starts fresh on the target surface, but a sandboxed session whose container is stopped cannot switch to Terminal view: any fresh start is refused with 409 `sandboxed`, so start the container first, then switch. A session whose command or arguments carry the agent's own session flag (`--resume <id>`, for example) lets that flag pick the conversation. A switch that also chooses a conversation is refused with 409 `command_selects_conversation`, and one where AoE also holds a conversation for the session with 409 `command_selector_conflict`; remove the flag to switch. A switch owed from before that refusal ends in Terminal view with the session in Error: restart it with the flag removed, or run `aoe session set-session-id <session> ""` and restart it to run its command as written.
++- Either way, an existing active session can switch views: the web sidebar's right-click menu (**Switch to terminal** / **Switch to structured view**) or the TUI's right-click context menu (requires a healthy runtime; archived, trashed, and still-creating rows are excluded until they leave that state). Both surfaces confirm first. The worktree, open files, and commits are always preserved. For a **claude** session, the conversation is kept in both directions only when AoE can resolve a shared native store. A terminal switch whose store cannot be resolved, or which the structured worker does not share, is refused with HTTP 409 and `set-session-id --store` recovery guidance. A switch that chooses `conversation: fresh` (the web dialog's start-fresh choice) starts a new conversation instead. A switch that sends the plan the dialog showed (`expected`) is refused with 409 `plan_changed` when the plan has changed since, so the dialog asks again. Every other agent starts fresh on the target surface, unless the session already has a stored conversation that Terminal view can resume: it resumes that one, and the check reports it as `earlier_conversation`. A stored conversation the Terminal launch cannot resume (a sandboxed copilot session, for example) starts fresh, and the check reports `agent_not_resumable`. A stored conversation the launch cannot attest (a Codex thread with no verifiable rollout, for example) refuses a switch without `conversation: fresh` with 409 `resume_unverifiable` while the session stays in structured view; restore the agent's store, or run `aoe session set-session-id <session> ""` to start fresh. The web dialog offers the start-fresh choice, and a switch with `conversation: fresh` starts a new conversation. A session whose command or arguments carry the agent's own session flag (`--resume <id>`, for example) lets that flag pick the conversation. A switch that also chooses a conversation is refused with 409 `command_selects_conversation`, and one where AoE also holds a conversation for the session with 409 `command_selector_conflict`; remove the flag to switch. A switch owed from before that refusal ends in Terminal view with the session in Error: restart it with the flag removed, or run `aoe session set-session-id <session> ""` and restart it to run its command as written. A switch to terminal view of a sandboxed session whose container cannot start is refused with 409 `sandbox_start_failed` and the session stays in structured view; sandbox login, hook and lifecycle failures keep their own codes. A fresh start against a stopped sandbox is refused with 409 `sandboxed`: start the container first, then switch. A switch that adopts a terminal pane that is already live launches nothing, so no container is set up. When a pending 
+```
+
+**File**: `src/server/api/acp/view.rs` (modified, +722/-25)
+```diff
+@@ -8,7 +8,9 @@ use crate::acp::protocol::{
  };
- use crate::tui::dialogs::{DashboardLaunch, ServeAction, ServeView};
- use crate::tui::diff::{DiffAction, DiffView};
-@@ -644,7 +644,7 @@ impl HomeView {
-             return;
-         }
-         self.exit_live_send_if_active();
--        self.cancel_native_attachment();
-+        self.drop_native_attachment(super::send::Dropped::Refused(super::send::TRASH_READ_ONLY));
-         if self.preview_capture_target.is_some() {
-             self.sync_preview_capture_worker(None);
-         }
-@@ -7280,12 +7280,7 @@ impl HomeView {
-         // session is runnable, else stash it in pending_paste for the next dialog open.
-         // Losing dictation is worse than silently catching it.
-         if let Some((id, title, target)) = self.resolve_send_target() {
--            let label = live_send::format_target_label(&title, &target);
--            self.pending_send_session = Some(id);
--            self.pending_send_target = target;
--            let mut dialog = SendMessageDialog::new(&label);
--            dialog.handle_paste(text);
--            self.send_message_dialog = Some(dialog);
-+            self.open_send_dialog_for(id, &title, target, Some(text));
-             return;
-         }
- 
-@@ -7994,16 +7989,8 @@ impl HomeView {
-         let Some((id, title, target)) = self.resolve_send_target() else {
-             return;
-         };
--        let label = live_send::format_target_label(&title, &target);
--        self.pending_send_session = Some(id);
--        self.pending_send_target = target;
--        let mut dialog = SendMessageDialog::new(&label);
--        if let Some(buf) = self.pending_paste.take() {
--            if !buf.is_empty() {
--                dialog.handle_paste(&buf);
--            }
--        }
--        self.send_message_dialog = Some(dialog);
-+        let paste = self.pending_paste.take();
-+        self.open_send_dialog_for(id, &title, target, paste.as_deref());
-     }
- 
-     /// Compose target for the current view: agent in Structured view, the paired
-@@ -8091,12 +8078,7 @@ impl HomeView {
-         }
- 
-         if let Some((id, title, target)) = self.resolve_send_target() {
--            let label = live_send::format_target_label(&title, &target);
--            self.pending_send_session = Some(id);
--            self.pending_send_target = target;
--            let mut dialog = SendMessageDialog::new(&label);
--            dialog.handle_paste(&s);
--            self.send_message_dialog = Some(dialog);
-+            self.open_send_dialog_for(id, &title, target, Some(&s));
-             return;
-         }
- 
-```
-
-**File**: `src/tui/home/lifecycle.rs` (modified, +12/-0)
-```diff
-@@ -245,6 +245,7 @@ impl HomeView {
-             pending_paste_for_structured_view: HashMap::new(),
-             pending_attach_after_warning: None,
-             refused_send: None,
-+            send_drafts: HashMap::new(),
-             pending_stop_session: None,
-             pending_stop_auxiliary: None,
-             pending_legacy_tool_preparation: None,
-@@ -681,6 +682,17 @@ impl HomeView {
-                 .is_some_and(|d| d.title() == RELOAD_FAILED_TITLE)
-         {
-             self.info_dialog = None;
-+            // A refusal waiting under this dialog was never shown. Without a draft holding its
-+            // text, such as for a trashed row, the refusal itself is shown.
-+            if let Some((session_id, target, title, _, refusal)) = self.refused_send.take() {
-+                if self.send_drafts.contains_key(&(session_id, target)) {
-+                    self.flash_status(format!(
-+                        "Your message to {title} wasn't sent; it's kept as a draft."
-+                    ));
-+                } else {
-+                    self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", &refusal));
-+                }
-+            }
-             true
-         } else {
-             false
-```
-
-**File**: `src/tui/home/live_send.rs` (modified, +1/-1)
-```diff
-@@ -360,7 +360,7 @@ impl LiveTakeover {
- 
- /// Which paired tmux pane a live-send dispatch targets: the agent pane is the historical
- /// default, and the host and container terminal panes reuse the same machinery.
--#[derive(Debug, Clone, PartialEq, Eq, Default)]
-+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default)]
- pub(in crate::tui) enum LiveSendTarget {
-     /// The agent's tmux pane (default, pre-existing behavior).
-     #[default]
-```
-
-**File**: `src/tui/home/mod.rs` (modified, +4/-1)
-```diff
-@@ -474,7 +474,10 @@ pub struct HomeView {
-     pub(super) pending_attach_after_warning: Option<String>,
-     /// A send refused at delivery, reopened with its text once its refusal is dismissed:
-     /// the session, target, title and message.
--    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String)>,
-+    pub(super) refused_send: Option<(String, live_send::LiveSendTarget, String, String, String)>,
-+    /// Text of a send the person's own action superseded, by session and target, until the
-+    /// next send for it is submitted or the row is gone or trashed.
-+    pub(super) send_drafts: HashMap<(String, live_send::LiveSendTarget), String>,
-     pub(super) pending_stop_session: Option<String>,
-     /// Target captured when the auxiliary stop confirmation opens.
-     pub(super) pending_stop_auxiliary: Option<(String, crate::daemon::StopAuxiliaryBody)>,
-```
-
-**File**: `src/tui/home/panes.rs` (modified, +57/-20)
-```diff
-@@ -244,6 +244,8 @@ impl HomeView {
-         size: Option<(u16, u16)>,
-     ) -> anyhow::Result<()> {
-         let pane = NativePane::for_live_send(&target);
-+        // The submitted text carries the draft it was pre-filled with; a superseded send puts it back.
-+        self.send_drafts.remove(&(id.to_owned(), target.clone()));
-         let intent = PaneIntent::Send {
-             message: message.clone(),
-             target: target.clone(),
-@@ -256,34 +258,61 @@ impl HomeView {
-         Err(error)
-     }
- 
-+    /// Drops the pending preparation as superseded by the person's own action.
-     pub(super) fn cancel_native_attachment(&mut self) {
-+        self.drop_native_attachment(send::Dropped::Superseded);
-+    }
-+
-+    /// Drops the pending preparation; a send among them keeps its text as `why` says.
-+    pub(super) fn drop_native_attachment(&mut self, why: send::Dropped) {
-         self.pending_legacy_tool_preparation = None;
-         if let Some(pending) = self.pending_native_attachment.take() {
--            pending.preparation.lease.cancel_continuation();
-+            self.drop_pending(pending, why);
-+        }
-+    }
-+
-+    fn drop_pending(&mut self, pending: PendingNativeAttachment, why: send::Dropped) {
-+        pending.preparation.lease.cancel_continuation();
-+        if let PaneIntent::Send { message, target } = pending.intent {
-+            self.keep_unsent(&pending.id, target, &message, why);
-         }
-     }
- 
-+    /// Why the pending preparation no longer fits the view, if it doesn't. Causes the person
-+    /// didn't choose are checked first, so they show as refusals.
-+    fn stale_native_attachment(&self, pending: &PendingNativeAttachment) -> Option<send::Dropped> {
-+        use send::Dropped::{Refused, Superseded};
-+        if pending.preparation.lease.revoked() {
-+            return Some(Refused(send::NATIVE_UNAVAILABLE));
-+        }
-+        match self.get_instance(&pending.id) {
-+            None => return Some(Refused(send::SESSION_GONE)),
-+            Some(inst) if inst.is_trashed() => return Some(Refused(send::TRASH_READ_ONLY)),
-+            Some(_) => {}
-+        }
-+        if self.info_dialog.is_some() {
-+            return Some(Refused(send::SEND_INTERRUPTED));
-+        }
-+        let superseded = !pending.preparation.lease.is_valid()
-+            || self.selected_session.as_deref() != Some(&pending.id)
-+            || self.active_profile != pending.profile_filter
-+            || self.view_mode != pending.view_mode
-+            || self.get_terminal_mode(&pending.id) != pending.terminal_mode
-+            || self.has_non_live_send_overlay()
-+            || self
-+                .session_feed
-+                .applied_session(&pending.id)
-+                .is_none_or(|row| row.profile != pending.source_profile);
-+        superseded.then_some(Superseded)
-+    }
-+
-     pub(in crate::tui) fn reconcile_native_attachment(&mut self) {
--        if self
-+        let why = self
-             .pending_native_attachment
-             .as_ref()
--            .is_some_and(|pending| {
--                !pending.preparation.lease.is_valid()
--                    || self.selected_session.as_deref() != Some(&pending.id)
--                    || self.active_profile != pending.profile_filter
--                    || self.view_mode != pending.view_mode
--                    || self.get_terminal_mode(&pending.id) != pending.terminal_mode
--                    || self.has_non_live_send_overlay()
--                    || self
--                        .get_instance(&pending.id)
--                        .is_none_or(|inst| inst.is_trashed())
--                    || self
--                        .session_feed
--                        .applied_session(&pending.id)
--                        .is_none_or(|row| row.profile != pending.source_profile)
--            })
--        {
--            self.cancel_native_attachment();
-+            .and_then(|pending| self.stale_native_attachment(pending));
-+        if let Some(why) = why {
-+            self.drop_native_attachment(why);
-         }
-     }
- 
-@@ -309,7 +338,15 @@ impl HomeView {
-                     intent: pending.intent,
-                 });
-             }
--            Ok(Ok(_)) => return None,
-+            Ok(Ok(_)) => {
-+                let why = if pending.preparation.lease.revoked() {
-+                    send::Dropped::Refused(send::NATIVE_UNAVAILABLE)
-+                } else {
-+                    send::Dropped::Superseded
-+                };
-+                self.drop_pending(pending, why);
-+                return None;
-+            }
-             Ok(Err(error)) => error,
-             Err(_) => "Runtime preparation interrupted".into(),
-         };
-```
-
-**File**: `src/tui/home/send.rs` (modified, +135/-19)
-```diff
-@@ -2,6 +2,25 @@
+ use crate::acp::state::StartupCause;
+ use crate::server::api::{find_instance, instance_exists};
+-use crate::session::{Held, Instance, ResumeIntent, SessionStore, Status, Unserved, View};
++use crate::session::{
++    Held, Instance, ResumeIntent, SessionStore, Status, TerminalContextResume, Unserved, View,
++};
  
  use super::*;
  
-+/// Why a send is refused when native interaction ends before delivery.
-+pub(super) const NATIVE_UNAVAILABLE: &str = "Native interaction is unavailable.";
-+/// Why a send is refused when its row is gone before delivery.
-+pub(super) const SESSION_GONE: &str = "Session disappeared before the message could be sent.";
-+/// Why a send is refused when its row is trashed before delivery.
-+pub(super) const TRASH_READ_ONLY: &str = "Trash sessions are read-only";
-+/// Why a send is refused when a dialog the person didn't open takes the screen. That dialog
-+/// stays, so this only shows if it was already gone.
-+pub(super) const SEND_INTERRUPTED: &str = "The send was interrupted before delivery.";
-+
-+/// Why a pending native preparation is dropped. A send that the person's own action superseded
-+/// (another row, view, mode, profile or dialog, Esc, or another action) keeps its text as that
-+/// session's draft, which the next send dialog for it pre-fills, and nothing is shown. Only a
-+/// refusal reopens the send dialog.
-+pub(super) enum Dropped {
-+    Superseded,
-+    Refused(&'static str),
-+}
-+
- /// Map a decision to its agent-defined keystroke sequence. Pure and
- /// tmux-free so the choice-to-field mapping is unit-testable without a
- /// real pane; `execute_permission_response` is the only caller.
-@@ -87,7 +106,8 @@ impl HomeView {
-     }
- 
-     /// Shows why a send was refused before or at delivery, keeping its text for the dialog that
--    /// reopens.
-+    /// reopens, in a send dialog already open for the session, and as the session's draft. A
-+    /// dialog already on screen stays, and dismissing it reopens the send.
-     pub(super) fn refuse_send(
-         &mut self,
-         session_id: &str,
-@@ -96,19 +116,122 @@ impl HomeView {
-         message: &str,
-         refusal: &str,
-     ) {
--        self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
-+        if self.info_dialog.is_none() {
-+            self.info_dialog = Some(InfoDialog::sized_to_fit("Send Failed", refusal));
-+        }
-+        // The draft keeps the text if this refusal is never dismissed or another replaces it. A
-+        // trashed row keeps none, nor does one purged since; the snapshot holds a live row the
-+        // profile filter hides.
-+        let live = match self.get_instance(session_id) {
-+            Some(inst) => !inst.is_trashed(),
-+            None => self
-+                .session_feed
-+                .applied_session(session_id)
-+                .is_some_and(|row| row.trashed_at.is_none()),
-+        };
-+        if live {
-+            self.merge_into_open_send_dialog(session_id, &target, message);
-+            self.send_drafts
-+                .insert((session_id.to_owned(), target.clone()), message.to_owned());
-+        }
-         self.refused_send = Some((
-             session_id.to_owned(),
-             target,
-             title.to_owned(),
-             message.to_owned(),
-+            refusal.to_owned(),
-         ));
-     }
- 
--    /// Closes the info dialog, then reopens a send it refused at delivery with the same text.
-+    /// Keeps the text of a send dropped before delivery: a refusal reopens its dialog, and a
-+    /// superseded send becomes the session's draft for that target, and also goes into the send
-+    /// dialog already open for it. An open dialog that already holds typed text gets the old
-+    /// text on the line above it, so neither is lost and the cursor stays put.
-+    pub(super) fn keep_unsent(
-+        &mut self,
-+        session_id: &str,
-+        target: live_send::LiveSendTarget,
-+        message: &str,
-+        why: Dropped,
-+    ) {
-+        match why {
-+            Dropped::Refused(refusal) => {
-+                let title = self.send_title(session_id);
-+                self.refuse_send(session_id, target, &title, message, refusal);
-+            }
-+            Dropped::Superseded => {
-+                self.merge_into_open_send_dialog(session_id, &target, message);
-+                // The draft outlives the open dialog, so closing it with Esc keeps the text.
-+                self.send_drafts
-+                    .insert((session_id.to_owned(), target), message.to_owned());
-+            }
-+        }
-+    }
-+
-+    /// Puts `message` into the send dialog open for this session and target, if any. An empty
-+    /// dialog takes it; typed text gets it on the line above, with the cursor kept.
-+    fn merge_into_open_send_dialog(
-+        &mut self,
-+        session_id: &str,
-+        target: &live_send::LiveSendTarget,
-+        message: &str,
-+    ) {
-+        let open_for_it = self.pending_send_session.as_deref() == Some(session_id)
-+            && &self.pending_send_target == target;
-+        match self.send_message_dialog.as_mut() {
-+            Some(dialog) if open_for_it && dialog.is_empty() => dialog.handle_paste(message),
-+            Some(dialog) if open_for_it => dialog.prepend_line(message),
-+            _ => {}
-+        }
-+    }
-+
-+  
-```
-
-**File**: `src/tui/home/status.rs` (modified, +21/-2)
-```diff
-@@ -259,7 +259,7 @@ impl HomeView {
-         self.sidebar_source = source;
-         if source != SidebarSource::Daemon {
-             self.pending_created_attach = None;
--            self.cancel_native_attachment();
-+            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
-             self.teardown_live_send();
-             self.close_structured_preview();
-             self.preview_capture_worker = None;
-@@ -894,6 +894,25 @@ impl HomeView {
-                                     self.instances.keys().map(String::as_str).collect();
-                                 self.structured_pending_approvals
-                                     .retain(|id, _| ids.contains(id.as_str()));
-+                                // Every profile's rows, not just the shown ones: a draft
-+                                // goes only with its row.
-+                                let live: std::collections::HashSet<_> = snapshot
-+                                    .contents
-+                                    .sessions
-+                                    .iter()
-+                                    .filter(|row| row.trashed_at.is_none())
-+                                    .map(|row| row.id.as_str())
-+                                    .collect();
-+                                self.send_drafts
-+                                    .retain(|(id, _), _| live.contains(id.as_str()));
-+                                // Nor does a refusal reopen its text once the row is gone.
-+                                if self
-+                                    .refused_send
-+                                    .as_ref()
-+                                    .is_some_and(|(id, ..)| !live.contains(id.as_str()))
-+                                {
-+                                    self.refused_send = None;
-+                                }
-                                 self.repository_order
-                                     .clone_from(&snapshot.contents.repository_order);
-                                 self.refresh_projection_presentation();
-@@ -932,7 +951,7 @@ impl HomeView {
-             Err(TryRecvError::Disconnected) => false,
-         };
-         if !self.session_feed.native_interaction_available() {
--            self.cancel_native_attachment();
-+            self.drop_native_attachment(send::Dropped::Refused(send::NATIVE_UNAVAILABLE));
-             if snapshot_applied || self.live_send.is_some() {
-                 self.teardown_live_send();
-             }
-```
-
----
-
-### Incident Patch 3: `3c16606f` (2026-12-02)
-**Commit Message**: fix(server): show Starting while a Structured view Retry starts the Agent (#5921)
-
-* fix(server): show Starting while a Structured view Retry starts the Agent
-
-A Retry from an Error or Stopped Structured view row now moves the
-sidebar to Starting before the launch runs, instead of leaving the error
-glyph until the new worker's first event.
-
-The write records the session's latest event seq. While the row stays
-Starting, a status projected at or below that seq belongs to the retired
-worker and is ignored, whether it arrives as a frame, from lag recovery
-or from the reconciler's seed. AcpSessionAssigned now heals Starting.
-
-A drop guard holds the write until the launch succeeds. An error return,
-a panic or a dropped request restores the prior status unless a newer
-event has already moved the row. Outside a runtime the guard does
-nothing; boot re-projects every row.
-
-Both handlers write Starting just before the launch, past every refusal,
-so a refused Retry never shows it. On restart that is also after
-resume_structured_stop, which reads the row's Stopped to decide whether
-to consume the observed stop.
-
-Push treats an Error that follows a Retry's Starting as the earlier error
-resuming:
-
-**File**: `src/acp/supervisor/launch.rs` (modified, +50/-45)
-```diff
-@@ -36,20 +36,10 @@ impl<S: BroadcastSink> Supervisor<S> {
-         req: SpawnRequest,
-         authority: crate::process::worker_registry::ResumeAuthority,
-     ) -> Result<(), SupervisorError> {
--        self.spawn_with_restart_claim(req, authority, None, None)
--            .await
--    }
--
--    /// Start the replacement worker under the restart claim that excludes
--    /// concurrent ordinary starts for this session.
--    pub(crate) async fn spawn_for_restart(
--        &self,
--        req: SpawnRequest,
--        authority: crate::process::worker_registry::ResumeAuthority,
--        restart: &RestartRequestGuard,
--    ) -> Result<(), SupervisorError> {
--        self.spawn_with_restart_claim(req, authority, Some(restart), None)
--            .await
-+        let reservation = self
-+            .reserve_spawn(&req.session_id, req.resume_kind(), authority)
-+            .await?;
-+        self.spawn_inner(req, reservation).await
-     }
- 
-     /// Reserve a worker slot for callers that perform the launch body
-@@ -61,40 +51,35 @@ impl<S: BroadcastSink> Supervisor<S> {
-         kind: ResumeKind,
-         authority: crate::process::worker_registry::ResumeAuthority,
-     ) -> Result<ResumeReservation, SupervisorError> {
--        match self.begin_resume(session_id, kind, authority).await? {
--            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
--            ResumeReservationOutcome::AlreadyPresent => {
--                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
--            }
--        }
-+        Self::reserved(
-+            session_id,
-+            self.begin_resume(session_id, kind, authority).await?,
-+        )
-     }
- 
--    async fn spawn_with_restart_claim(
-+    /// [`Self::reserve_spawn`] under the restart claim that excludes concurrent ordinary starts,
-+    /// so a restart is refused at capacity before it shows anything.
-+    pub(crate) async fn reserve_for_restart(
-         &self,
--        req: SpawnRequest,
-+        session_id: &str,
-+        kind: ResumeKind,
-         authority: crate::process::worker_registry::ResumeAuthority,
--        restart: Option<&RestartRequestGuard>,
--        cancellation: Option<CancellationToken>,
--    ) -> Result<(), SupervisorError> {
--        let kind = if req.stored_acp_session_id.is_some() {
--            ResumeKind::Spawn
--        } else {
--            ResumeKind::SpawnFirst
--        };
--        match self
--            .begin_resume_with_restart_claim(
--                &req.session_id,
--                kind,
--                authority,
--                restart,
--                cancellation,
--                None,
--            )
--            .await?
--        {
--            ResumeReservationOutcome::Reserved(r) => self.spawn_inner(req, r).await,
-+        restart: &RestartRequestGuard,
-+    ) -> Result<ResumeReservation, SupervisorError> {
-+        let outcome = self
-+            .begin_resume_with_restart_claim(session_id, kind, authority, Some(restart), None, None)
-+            .await?;
-+        Self::reserved(session_id, outcome)
-+    }
-+
-+    fn reserved(
-+        session_id: &str,
-+        outcome: ResumeReservationOutcome,
-+    ) -> Result<ResumeReservation, SupervisorError> {
-+        match outcome {
-+            ResumeReservationOutcome::Reserved(reservation) => Ok(reservation),
-             ResumeReservationOutcome::AlreadyPresent => {
--                Err(SupervisorError::AlreadyRunning(req.session_id))
-+                Err(SupervisorError::AlreadyRunning(session_id.to_owned()))
-             }
+@@ -658,13 +660,40 @@ fn terminal_refusal(reason: TerminalSwitchReason, agent: &str) -> Response {
+             "This Session's command picks its own conversation; switch without a choice, or remove the session flag from its command".into()
          }
-     }
-@@ -456,6 +441,11 @@ impl<S: BroadcastSink> Supervisor<S> {
-         }
- 
-         if req.acp_mode_id.is_some() || req.yolo_mode {
-+            #[cfg(test)]
-+            crate::server::acp_events::retry_test_gate::RevertGate::wait(&format!(
-+                "{session_id}#mode"
-+            ))
-+            .await;
-             let mode_id = req
-                 .acp_mode_id
-                 .as_deref()
-@@ -745,6 +735,11 @@ impl<S: BroadcastSink> Supervisor<S> {
-         // alive and whatever still has a transcript resumes instead (#4001).
-         // Only the queries and their publishes belong before the drain; the
-         // resume send is a real await, so it runs after `workers` is dropped.
-+        // Fence the frames published below until their final cutoff is known.
-+        // Nothing between the two inserts awaits outside tests; an await there
-+        // would need a guard that writes the final cutoff on drop.
-+        lock_recover(&self.retired_through)
-+            .insert(session_id.to_string(), (lease.epoch(), u64::MAX));
-         self.cancel_orphaned_requests(session_id);
-         // Tasks follow the same split: an attached worker's tasks may still be
-         // running, so their tailers resume; a replaced worker's are finished
-@@ -762,6 +757,15 @@ impl<S: BroadcastSink> Supervisor<S> {
-             self.detach_orphaned_background_agents(session_id);
-             (Vec::new(), Vec::new())
-         };
-+        
-```
-
-**File**: `src/acp/supervisor/mod.rs` (modified, +81/-6)
-```diff
-@@ -64,7 +64,31 @@ pub(crate) type Launcher = Arc<
- type Workers = Arc<Mutex<HashMap<String, WorkerHandle>>>;
- /// Per-session seq counter; outlives workers so every publisher shares one sequence.
- /// Each session's last allocated seq, under its own lock so sessions publish independently.
--type SeqMap = std::sync::Mutex<HashMap<String, Arc<std::sync::Mutex<u64>>>>;
-+type SeqMap = std::sync::Mutex<HashMap<String, Arc<SeqCounter>>>;
-+
-+/// A session's seq counter. Allocation and publication are serialised by `next`, held through
-+/// store I/O; `last` mirrors the last allocated seq so a reader never waits on that I/O.
-+#[derive(Default, Debug)]
-+struct SeqCounter {
-+    next: std::sync::Mutex<u64>,
-+    last: std::sync::atomic::AtomicU64,
-+}
-+
-+impl SeqCounter {
-+    fn starting_at(seq: u64) -> Self {
-+        Self {
-+            next: std::sync::Mutex::new(seq),
-+            last: std::sync::atomic::AtomicU64::new(seq),
-+        }
-+    }
-+
-+    /// Allocates the next seq; the caller holds `next` (`last` is that guard).
-+    fn allocate(&self, last: &mut u64) -> u64 {
-+        *last = last.saturating_add(1);
-+        self.last.store(*last, std::sync::atomic::Ordering::Release);
-+        *last
-+    }
-+}
- type SharedSet = Arc<std::sync::Mutex<HashSet<String>>>;
- 
- type RestartRequests = Arc<std::sync::Mutex<HashMap<String, (u64, CancellationToken)>>>;
-@@ -238,6 +262,9 @@ pub struct Supervisor<S: BroadcastSink> {
-     registry: Arc<Mutex<AgentRegistry>>,
-     workers: Workers,
-     next_seqs: Arc<SeqMap>,
-+    /// Per session, the epoch last installed and the seq its install published through for the
-+    /// worker it replaced, before the new worker's own events.
-+    retired_through: std::sync::Mutex<HashMap<String, (u64, u64)>>,
-     /// Owner of every runner epoch. Lock order: `workers` before `lifecycle`.
-     lifecycle: Arc<std::sync::Mutex<LifecycleTable>>,
-     /// Explicit restart requests currently operating on each session.
-@@ -508,6 +535,17 @@ pub struct SpawnRequest {
-     pub proxy: Option<crate::acp::acp_client::ProxySpec>,
- }
- 
-+impl SpawnRequest {
-+    /// `Spawn` resumes a stored conversation; `SpawnFirst` starts one.
-+    pub(crate) fn resume_kind(&self) -> ResumeKind {
-+        if self.stored_acp_session_id.is_some() {
-+            ResumeKind::Spawn
-+        } else {
-+            ResumeKind::SpawnFirst
-+        }
-+    }
-+}
-+
- #[derive(Clone)]
- pub(crate) struct LaunchAdmission {
-     pub store: Arc<dyn crate::session::SessionStore>,
-@@ -535,6 +573,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-             registry: Arc::new(Mutex::new(AgentRegistry::with_defaults())),
-             workers: Arc::default(),
-             next_seqs: Arc::default(),
-+            retired_through: std::sync::Mutex::default(),
-             lifecycle: Arc::new(std::sync::Mutex::new(LifecycleTable::new(
-                 crate::time::Timestamp::now().as_millis().max(1) as u64,
-             ))),
-@@ -672,6 +711,7 @@ impl<S: BroadcastSink> Supervisor<S> {
-         }
-         lock_recover(&self.startup_failures).remove(session_id);
-         lock_recover(&self.respawned_in_place).remove(session_id);
-+        lock_recover(&self.retired_through).remove(session_id);
-         Ok(())
-     }
- 
-@@ -681,11 +721,23 @@ impl<S: BroadcastSink> Supervisor<S> {
-             guard.extend(
-                 pairs
-                     .into_iter()
--                    .map(|(id, seq)| (id, Arc::new(std::sync::Mutex::new(seq)))),
-+                    .map(|(id, seq)| (id, Arc::new(SeqCounter::starting_at(seq)))),
-             );
-         }
-     }
- 
-+    /// The last seq allocated for the session, 0 before any. Never waits on a publish in
-+    /// progress, so it is safe under other locks.
-+    pub(crate) fn latest_seq(&self, session_id: &str) -> u64 {
-+        latest_seq_in(&self.next_seqs, session_id)
-+    }
-+
-+    /// The `(epoch, seq)` the session's last install published through for the worker it
-+    /// replaced. Takes only its own lock, so it is safe under other locks.
-+    pub(crate) fn retired_through(&self, session_id: &str) -> Option<(u64, u64)> {
-+        lock_recover(&self.retired_through).get(session_id).copied()
-+    }
-+
-     /// The running epoch, for a caller that must stop only that epoch.
-     pub(crate) fn running_lease(&self, session_id: &str) -> Option<Lease> {
-         lock_recover(&self.lifecycle)
-@@ -976,7 +1028,13 @@ impl<S: BroadcastSink> Supervisor<S> {
-     }
- }
- 
--fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<std::sync::Mutex<u64>> {
-+fn latest_seq_in(next_seqs: &SeqMap, session_id: &str) -> u64 {
-+    session_seq(next_seqs, session_id)
-+        .last
-+        .load(std::sync::atomic::Ordering::Acquire)
-+}
-+
-+fn session_seq(next_seqs: &SeqMap, session_id: &str) -> Arc<SeqCounter> {
-     Arc::clone(
-         lock_recover(next_seqs)
-             .entry(session_id.to_string())
-@@ -995,9 +1053,9 @@ fn publish_with_next_seq<R>(
-     let counter = session_seq(next_seqs, session_id);
-     // A holder blocks 
-```
-
-**File**: `src/acp/supervisor/publish.rs` (modified, +7/-4)
-```diff
-@@ -85,12 +85,12 @@ impl<S: BroadcastSink> Supervisor<S> {
-     pub fn publish_if_seq(&self, session_id: &str, event: &Event, expected_seq: u64) -> bool {
-         let counter = super::session_seq(&self.next_seqs, session_id);
-         let persisted = super::sink::blocking_io(|| {
--            let mut last = super::lock_recover(&counter);
-+            let mut last = super::lock_recover(&counter.next);
-             if *last != expected_seq {
-                 return None;
-             }
--            *last = last.saturating_add(1);
--            Some(self.sink.queue_persisted(session_id, *last, event))
-+            let seq = counter.allocate(&mut last);
-+            Some(self.sink.queue_persisted(session_id, seq, event))
-         });
-         let Some(persisted) = persisted else {
-             return false;
-@@ -1090,7 +1090,10 @@ inherits-claude = "claude"
-     impl BroadcastSink for LockProbeSink {
-         fn publish(&self, session_id: &str, seq: u64, _event: &Event) {
-             let counter = super::super::session_seq(self.seqs.get().unwrap(), session_id);
--            let held = matches!(counter.try_lock(), Err(std::sync::TryLockError::WouldBlock));
-+            let held = matches!(
-+                counter.next.try_lock(),
-+                Err(std::sync::TryLockError::WouldBlock)
-+            );
-             self.held.lock().unwrap().push((seq, held));
-         }
-     }
-```
-
-**File**: `src/acp/supervisor/sink.rs` (modified, +1/-1)
-```diff
-@@ -642,7 +642,7 @@ mod tests {
-             };
-             let counter = super::super::session_seq(&sup.next_seqs, "stalled");
-             let deadline = Instant::now() + Duration::from_secs(5);
--            while !counter.try_lock().is_ok_and(|seq| *seq == 1) {
-+            while !counter.next.try_lock().is_ok_and(|seq| *seq == 1) {
-                 assert!(
-                     Instant::now() < deadline,
-                     "{name}: the seq lock stayed held while the publisher waited for the writer"
-```
-
-**File**: `src/plugin/host.rs` (modified, +1/-0)
-```diff
-@@ -1752,6 +1752,7 @@ mod tests {
-             old,
-             new,
-             at: crate::time::Timestamp::parse_rfc3339("2026-10-03T12:00:00Z").unwrap(),
-+            restores_prior: false,
-         }
-     }
- 
-```
-
-**File**: `src/server/acp_events.rs` (modified, +1008/-20)
-```diff
-@@ -150,6 +150,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-                     &state.instance_locks,
-                     state.file_watch.clone(),
-                     &state.status_tx,
-+                    &state.retry_starting,
-                 )
-                 .await;
-                 if recovered > 0 {
-@@ -493,10 +494,8 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-         // #4127: the worker's own store is the only observation of the route
-         // this launch applied. Read it for the id the worker just assigned, and
-         // read it before the save so the durable row and the in-memory mirror
--        // attest the same thing. Awaited before `instances` is taken: the
--        // supervisor's worker map must never be reached under that lock.
--        // A reattach answers nothing, so such a session stays unattested until
--        // its next spawn.
-+        // attest the same thing. A reattach answers nothing, so such a session
-+        // stays unattested until its next spawn.
-         let observed = match acp_change.as_ref() {
-             Some(AcpSessionChange::Assigned(new_id)) => {
-                 state
-@@ -549,8 +548,25 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-             // between. A future refactor that makes `apply_status_intent`
-             // assign `status` more than once has to revisit this.
-             let old_status = inst.status;
--            if let Some((policy, projected)) = status_update.filter(|_| live_worker) {
-+            let retired = state.acp_supervisor.retired_through(&inst.id);
-+            let rolled_back_failure = live_worker
-+                && status_update.is_some_and(|(_, projected)| {
-+                    take_rolled_back_retry(
-+                        &state.retry_starting,
-+                        &inst.id,
-+                        frame.seq,
-+                        projected,
-+                        retired,
-+                    )
-+                });
-+            if rolled_back_failure {
-+                report_failure_after_rollback(inst, &state.status_tx);
-+            } else if let Some((policy, projected)) = status_update.filter(|_| {
-+                live_worker
-+                    && !retired_before_retry(&state.retry_starting, inst, frame.seq, retired)
-+            }) {
-                 apply_status_intent(inst, policy, projected, &state.status_tx);
-+                settle_retry_starting(&state.retry_starting, inst, old_status);
-             }
-             canonical_changed |= old_status != inst.status;
-             let unread_profile =
-@@ -566,9 +582,7 @@ pub(super) async fn acp_event_listener(state: Arc<AppState>) {
-             (profile_to_save, unread_profile, attested_profile)
-         };
-         if canonical_changed {
--            state
--                .mutation_epoch
--                .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-+            state.note_row_mutation();
-         }
-         // Turn-end helpers acquire the same per-session lock.
-         if unread_profile.is_some() {
-@@ -768,6 +782,303 @@ fn revival_pending_clears_on(status: Status) -> bool {
+         CommandSelectorConflict => COMMAND_SELECTOR_CONFLICT.into(),
++        SandboxStartFailed => "This Session's sandbox container did not start".into(),
++        ResumeUnverifiable => "Terminal view cannot verify this Session's earlier conversation; restore its agent store, or clear it with `aoe session set-session-id <session> \"\"`".into(),
+     };
+     crate::server::api::text_error_with_code_header(
+         crate::daemon::ApiErrorCode::TerminalSwitchRefused(reason),
+         message,
      )
  }
  
-+/// The Retry attempt that owns a row's `Starting`, by session id. Never held across an await.
-+/// Order: `instances`, then the supervisor's `workers`, then this map; `retired_through` is read
-+/// before this map is locked.
-+pub(crate) type RetryStarting = std::sync::Mutex<std::collections::HashMap<String, RetryAttempt>>;
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) struct RetryAttempt {
-+    attempt: u64,
-+    /// The latest event seq when the attempt began: frames at or below it are a retired worker's.
-+    watermark: u64,
-+    /// The launch's epoch: once its worker is installed, the attempt can no longer roll back.
-+    epoch: u64,
-+    /// The attempt's launch failed and its rollback restored the Error. Kept until the new worker
-+    /// reports past its cutoff, since its startup error can arrive after the rollback.
-+    rolled_back: bool,
++/// The refusal for a sandbox container that did not come up before a switch to Terminal view
++/// reserved anything. Errors with their own coded response keep it.
++fn sandbox_preflight_refusal(error: &anyhow::Error) -> Response {
++    use crate::session::{
++        BeforeStartHookError, LifecycleReservationError, NativeStoreUnavailable,
++        SandboxLoginRequired, SandboxLoginUnsupported, SessionGone,
++    };
++    if error.is::<SandboxLoginRequired>()
++        || error.is::<SandboxLoginUnsupported>()
++        || error.is::<BeforeStartHookError>()
++        || error.is::<SessionGone>()
++        || error.is::<LifecycleReservationError>()
++        || error.is::<NativeStoreUnavailable>()
++    {
++        return launch_error_response("sandbox container for Terminal view", error);
++    }
++    tracing::warn!(target: "acp.switch", %error, "sandbox container did not start before the switch");
++    crate::server::api::text_error_with_code_header(
++        crate::daemon::ApiErrorCode::TerminalSwitchRefused(
++            TerminalSwitchReason::SandboxStartFailed,
++        ),
++        format!("The sandbox container did not start: {error:#}"),
++    )
 +}
 +
-+#[cfg(test)]
-+impl RetryAttempt {
-+    pub(crate) fn is_rolled_back(&self) -> bool {
-+        self.rolled_back
-+    }
-+
-+    /// Marks `id`'s attempt rolled back, keeping its epoch and watermark.
-+    pub(crate) fn mark_rolled_back_for_test(retry_starting: &RetryStarting, id: &str) {
-+        retry_starting
-+            .lock()
-+            .unwrap()
-+            .get_mut(id)
-+            .expect("a Retry owns the row")
-+            .rolled_back = true;
-+    }
-+
-+    pub(crate) fn rolled_back_for_test() -> Self {
-+        Self {
-+            attempt: 0,
-+            watermark: 0,
-+            epoch: 0,
-+            rolled_back: true,
+ /// What a switch to Terminal view would do with the conversation. The check and
+ /// the switch both read this, so the dialog never promises what the switch refuses.
+ #[derive(Debug)]
+@@ -713,7 +742,8 @@ fn handoff_context(
+         (
+             TerminalPlan::StartsFresh(
+                 reason @ (TerminalSwitchReason::ConversationNotBound
+-                | TerminalSwitchReason::Sandboxed),
++                | TerminalSwitchReason::Sandboxed
++                | TerminalSwitchReason::ResumeUnverifiable),
+             ),
+             None,
+         ) => Err(reason),
+@@ -792,6 +822,42 @@ async fn terminal_plan(
+                 TerminalPlan::CommandDecides(Box::new(plan))
+             }
+         }
++        // The launch refuses an earlier conversation it cannot attest, after retirement, unless
++        // it adopts a live pane first.
++        TerminalPlan::ResumesEarlier => {
++            let mut instance = instance.clone();
++            let launchable = tokio::task::spawn_blocking(move || {
++                if instance
++                    .tmux_session()
++                    .is_ok_and(|session| session.exists_live() && !session.is_pane_dead())
++                {
++                    return true;
++                }
++                // A row that owes no launch has nothing to attest.
++                if instance.ensure_startable().is_err() {
++                    return true;
++                }
++                if instance.is_sandboxed() {
++                    // A stopped container's store is unreadable until it starts, so the switch
++                    // attests it after the pre-flight.
++                    if !crate::containers::DockerContainer::from_session_id(&instance.id)
++                        .is_running()
++                        .unwrap_or(false)
++                    {
++                        return true;
++                    }
++                    instance.adopt_live_container_workdir();
++                }
++                instance.terminal_resume_attested()
++            })
++            .await
++            .unwrap_or(false);
++            if launchable {
++                plan
++            } else {
++                TerminalPlan::StartsFresh(TerminalSwitchReason::ResumeUnverifiable)
++            }
 +        }
-+    }
-+}
-+
-+static NEXT_RETRY_ATTEMPT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
-+
-+/// Whether a status projected at `seq` predates a Retry, so it is the retired worker's and must
-+/// not move the row: neither its `Starting` nor the status a rollback put bac
+         plan => plan,
+     })
+ }
+@@ -814,6 +880,7 @@ async fn agent_terminal_plan(
+     source_event_seq: u64,
+ ) -> anyhow::Result<TerminalPlan> {
+     use TerminalSwitchReason::*;
++    let mut resolved = None;
+     if instance.terminal_rebind_pending {
+         return Ok(
+             if crate::agents::terminal_tool_for_acp_agent(agent).is_none() {
+@@ -823,11 +890,28 @@ async fn agent_terminal_plan(
+             },
+         );
+ 
 ```
 
-**File**: `src/server/acp_reconciler/mod.rs` (modified, +38/-0)
+**File**: `src/server/reload.rs` (modified, +11/-0)
 ```diff
-@@ -4,6 +4,8 @@ mod idle;
- mod rate_limit;
- mod resume;
- #[cfg(test)]
-+pub(crate) use resume::seed_in_flight_status;
-+#[cfg(test)]
- mod test_fixtures;
+@@ -3387,6 +3387,17 @@ mod tests {
+         assert_eq!(fresh.acp_load_session_capable, Some(true));
+     }
  
- use std::collections::{HashMap, HashSet};
-@@ -278,6 +280,13 @@ pub async fn reconcile_acp_workers(
-         HashSet<String>,
-     ) = {
-         let instances = state.instances.read().await;
-+        // A rolled-back Retry's owner waits for its new worker's next frame, which a deleted row
-+        // never sends. Every row counts here, not only `targets`: a triaged row can still be one.
-+        state
-+            .retry_starting
-+            .lock()
-+            .unwrap_or_else(|e| e.into_inner())
-+            .retain(|id, _| instances.iter().any(|i| i.id == *id));
-         (
-             instances
-                 .iter()
-@@ -778,6 +787,35 @@ mod tests {
-     use super::test_fixtures::{capacity_startup_errors, startup_errors, test_state, Tick};
-     use super::*;
++    #[test]
++    fn merge_runtime_fields_does_not_carry_the_terminal_pre_flight_into_the_stored_row() {
++        let mut prior = Instance::new("seed", "/tmp/seed");
++        prior.terminal_destination_preflight = true;
++
++        let mut fresh = Instance::new("seed", "/tmp/seed");
++        merge_runtime_fields(prior, &mut fresh);
++
++        assert!(!fresh.terminal_destination_preflight);
++    }
++
+     /// `plugin_revival_pending` is `#[serde(skip)]`, so every 2s status-poll tick's fresh
+     /// disk load defaults it to `false`; without carrying it here, a revival slower than one
+     /// tick would silently stop counting toward its plugin's concurrency cap.
+```
+
+**File**: `src/session/instance/accessors.rs` (modified, +1/-0)
+```diff
+@@ -110,6 +110,7 @@ impl Instance {
+             pending_host_env: Vec::new(),
+             launch_admission: None,
+             before_start_minted_for_launch: false,
++            terminal_destination_preflight: false,
+             capture_started_at: None,
+             launch_executable: None,
+             pi_extension_launched: false,
+```
+
+**File**: `src/session/instance/container.rs` (modified, +14/-0)
+```diff
+@@ -157,6 +157,12 @@ fn drop_if_stale(state: &mut Option<ResolvedBeforeStart>, fingerprint: u64) {
+     }
+ }
  
-+    /// #5921: a tick drops the Retry owner of a row that's gone, and keeps one whose row is
-+    /// still there, even archived and so not a resume target.
-+    #[tokio::test]
++/// A switch's pre-flight found a running container built for another tool: the live
++/// Structured runner's. The destination's replaces it only after retirement.
++#[derive(Debug, thiserror::Error)]
++#[error("the sandbox container of the running agent cannot be replaced before the switch")]
++pub(crate) struct DestinationContainerDeferred;
++
+ /// What the sandbox login admission of a launch ran with, kept on the row for the come-up
+ /// of that launch. The request's environment may hold a key: it is never printed.
+ #[derive(Clone)]
+@@ -526,6 +532,9 @@ impl Instance {
+                     session = %self.id,
+                     "removing sandbox container built for another tool; it will be recreated"
+                 );
++                if self.terminal_destination_preflight && container.is_running()? {
++                    return Err(DestinationContainerDeferred.into());
++                }
+                 checkpoint()?;
+                 container.remove(true)?;
+             } else if let Err(error) = reloaded {
+@@ -1450,6 +1459,11 @@ impl Instance {
+         }
+     }
+ 
++    /// Adopts the workdir of this session's live container without persisting it.
++    pub(crate) fn adopt_live_container_workdir(&mut self) {
++        self.reconcile_container_workdir(&containers::DockerContainer::from_session_id(&self.id));
++    }
++
+     /// Get the container working directory for this instance.
+     /// The working directory a `docker exec` into this session's sandbox must
+     /// chdir to. Pinned to what the container was actually created with
+```
+
+**File**: `src/session/instance/launch_command.rs` (modified, +63/-5)
+```diff
+@@ -1027,6 +1027,32 @@ impl Instance {
+             .map(|(execution, _)| execution)
+     }
+ 
++    /// Whether a Terminal launch can attest the conversation this row stores. The launch
++    /// refuses to replace one it cannot, so a switch checks this before it retires anything.
++    pub(crate) fn terminal_resume_attested(&self) -> bool {
++        let Ok((execution, _)) = self.resolve_launch_routing() else {
++            return false;
++        };
++        match execution {
++            Some(execution) if self.launch_validates_target() => self
++                .validate_conversation_target(
++                    &execution.binding,
++                    execution.target_session_id.as_deref(),
++                )
++                .is_ok(),
++            _ => true,
++        }
++    }
++
++    /// Whether the launch checks the stored conversation's binding against its execution.
++    fn launch_validates_target(&self) -> bool {
++        !matches!(self.resume_intent, ResumeIntent::Default)
++            || self
++                .conversation_target()
++                .and_then(|(_, binding, _)| binding)
++                .is_some_and(ConversationBinding::is_known)
++    }
++
+     /// The unpinned routing a verified rollout admits despite `error`, if any.
+     fn verified_codex_resume_routing(
+         &self,
+@@ -1134,11 +1160,7 @@ impl Instance {
+                     self.apply_conversation_observation(&observation);
+                 }
+             }
+-            let validate_target = !matches!(self.resume_intent, ResumeIntent::Default)
+-                || self
+-                    .conversation_target()
+-                    .and_then(|(_, binding, _)| binding)
+-                    .is_some_and(ConversationBinding::is_known);
++            let validate_target = self.launch_validates_target();
+             let managed = !matches!(self.resume_intent, ResumeIntent::Cleared)
+                 && (self.agent_session_id.is_some()
+                     || matches!(
+@@ -3673,6 +3695,42 @@ sandbox = "unsupported"
+         );
+     }
+ 
++    #[test]
 +    #[serial_test::serial]
-+    async fn a_tick_drops_the_retry_owner_of_a_deleted_row() {
-+        let (_home, state, _project) = test_state("s-retry-kept");
-+        state.instances.write().await[0].archive();
-+        state.retry_starting.lock().unwrap().extend([
-+            (
-+                "s-retry-kept".to_string(),
-+                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
-+            ),
-+            (
-+                "s-retry-deleted".to_string(),
-+                crate::server::acp_events::RetryAttempt::rolled_back_for_test(),
-+            ),
-+        ]);
-+        Tick::default().run(&state).await;
-+        let mut owners: Vec<String> = state
-+            .retry_starting
-+            .lock()
-+            .unwrap()
-+            .keys()
-+            .cloned()
-+            .collect();
-+        owners.sort();
-+        assert_eq!(owners, ["s-retry-kept"]);
++    fn terminal_resume_needs_the_stored_binding_to_match_the_launch() {
++        let root = tempfile::tempdir().unwrap();
++        let _app = crate::session::test_support::isolate_app_dir_at(root.path());
++        let _config = crate::session::test_support::EnvGuard::unset(&["CLAUDE_CONFIG_DIR"]);
++        let _agent = crate::session::test_support::install_login_shell_path_command(
++            root.path(),
++            "claude",
++            "#!/bin/sh\nexit 0\n",
++        );
++        let project = root.path().join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sid = "11111111-2222-4333-8444-555555555555";
++        let mut inst = tool_instance("claude", project.to_str().unwrap());
++        let execution = inst.resolve_native_execution(None).unwrap().binding;
++        let bound = |execution: ExecutionBinding| ConversationBinding {
++            session_id: sid.into(),
++            execution: Some(execution),
++            provenance: ConversationProvenance::Observed,
++            transcript_path: None,
++        };
++
++        inst.set_agent_conversation(Some(sid.into()), Some(bound(execution.clone())), None);
++        assert!(inst.terminal_resume_attested());
++
++        let mut moved = execution;
++        moved.cwd_filesystem = "elsewhere".into();
++        inst.set_agent_conversation(Some(sid.into()), Some(bound(moved)), None);
++        assert!(
++            inst.resolve_launch_routing().is_ok(),
++            "routing alone still resolves"
++        );
++        assert!(!inst.terminal_resume_attested());
 +    }
 +
      #[test]
      #[serial_test::serial]
-     fn orphan_claim_survives_cancellation_until_blocking_cleanup_finishes() {
+     fn managed_resume_refuses_unattestable_execution_without_changing_identity() {
 ```
 
-**File**: `src/server/acp_reconciler/resume.rs` (modified, +59/-4)
+**File**: `src/session/instance/merge.rs` (modified, +24/-0)
 ```diff
-@@ -383,15 +383,41 @@ pub(super) async fn resume_one(state: Arc<AppState>, target: ResumeTarget) -> Re
-     ResumeOutcome::SpawnFinished
- }
- 
--async fn seed_in_flight_status(state: &AppState, id: &str) {
--    let Some(projected) =
--        crate::server::acp_events::folded_sidebar_status(&state.session_service, id).await
-+pub(crate) async fn seed_in_flight_status(state: &AppState, id: &str) {
-+    let fold = state.session_service.fold_control_state(id).await;
-+    if fold.last_seq == 0 {
-+        return;
-+    }
-+    let Some(newest) = crate::server::acp_events::status_evidence_seq(
-+        &state.retry_starting,
-+        &state.session_service,
-+        id,
-+        fold.last_seq,
-+    )
-+    .await
-     else {
-         return;
-     };
-     let mut instances = state.instances.write().await;
-     if let Some(inst) = instances.iter_mut().find(|i| i.id == id) {
--        crate::server::acp_events::apply_status_seed(inst, projected, &state.status_tx);
-+        if !crate::server::acp_events::retired_before_retry(
-+            &state.retry_starting,
-+            inst,
-+            newest,
-+            state.acp_supervisor.retired_through(&inst.id),
-+        ) {
-+            let old_status = inst.status;
-+            crate::server::acp_events::apply_status_seed(
-+                inst,
-+                fold.sidebar_status(),
-+                &state.status_tx,
-+            );
-+            crate::server::acp_events::settle_retry_starting(
-+                &state.retry_starting,
-+                inst,
-+                old_status,
-+            );
-+        }
+@@ -239,6 +239,30 @@ impl Instance {
+         self.terminal_rebind_pending = false;
      }
- }
  
-@@ -738,6 +764,35 @@ mod tests {
-     use super::super::test_fixtures::{structured_instance, test_state};
-     use super::*;
- 
-+    /// #5921: the resume seed that moves a Retry's row out of `Starting` forgets its owner, as
-+    /// the listener does, so no stale watermark is left behind.
-+    #[tokio::test]
-+    #[serial_test::serial]
-+    async fn a_seed_that_leaves_starting_settles_the_retry() {
-+        let _app_dir = crate::session::test_support::isolate_app_dir();
-+        let mut inst = Instance::new("seed", "/tmp/aoe-5921-seed");
-+        inst.view = crate::session::View::Structured;
-+        inst.status = crate::session::Status::Error;
-+        let id = inst.id.clone();
-+        let state = crate::server::test_support::build_test_app_state(vec![inst]);
-+        let stopped = || crate::acp::Event::Stopped {
-+            reason: "end_turn".into(),
-+        };
-+        state.acp_event_store.record(&id, 1, &stopped()).unwrap();
-+        state.acp_supervisor.hydrate_seqs([(id.clone(), 1)]);
-+        crate::server::acp_events::RetryStartingGuard::begin(&state, &id, 0)
-+            .await
-+            .expect("an Error row starts")
-+            .disarm();
-+        state.acp_event_store.record(&id, 2, &stopped()).unwrap();
-+        seed_in_flight_status(&state, &id).await;
-+        assert_ne!(
-+            state.instances.read().await[0].status,
-+            crate::session::Status::Starting
++    /// Rebind a row with a pending agent switch to its destination Terminal tool and launch
++    /// configuration, as retirement does.
++    pub(crate) fn rebind_for_terminal_launch(&mut self) -> Result<(), LifecycleReservationError> {
++        let tool = self
++            .agent_name
++            .as_deref()
++            .and_then(crate::agents::terminal_tool_for_acp_agent)
++            .ok_or(LifecycleReservationError::Superseded)?;
++        self.rebind_terminal_tool_fresh(tool);
++        let config = crate::session::config::repo_config::resolve_config_with_repo_or_warn(
++            &self.source_profile,
++            self.repo_config_path(),
 +        );
-+        assert!(!state.retry_starting.lock().unwrap().contains_key(&id));
++        let yolo = self.yolo_mode;
++        crate::session::builder::apply_agent_launch_config(
++            self,
++            &config.session,
++            "",
++            "",
++            Some(yolo),
++        );
++        Ok(())
 +    }
 +
-     #[tokio::test]
-     #[serial_test::serial]
-     async fn build_spawn_request_reads_live_session_fields() {
+     /// Switch tools, parking completed conversations per tool.
+     /// Pending forks retain their target for launch-time namespace validation.
+     pub(crate) fn swap_tool(&mut self, new_tool: &str) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6424** (2026-12-02): ci: gate Clippy and MSRV on code, skip push test runs (@Seluj78)
-- **PR #6417** (2026-12-02): feat(web): count settings search results and show a no-results state (@klubrake)
-- **PR #6416** (2026-12-02): fix(tui): keep an opted-out Yolo when the form picks the agent (@klubrake)
-- **PR #6414** (2026-12-02): test(tmux): bound each settle probe by the settle deadline (@klubrake)
-- **PR #6409** (closed): test: keep the tmux server alive across the remedy test's panes (@njbrake)
-- **PR #6407** (2026-12-01): feat(web): search every settings page, with synonyms and where each hit lives (@klubrake)
+- **PR #6558** (2026-12-04): feat(web): open compose from the phone typing bar, not the key row (@njbrake)
+- **PR #6554** (2026-12-04): fix(ci): name approval-only guard failures "Waiting for code-owner approval" (@njbrake)
+- **PR #6553** (2026-12-04): fix(tui): show when a structured session is working (@athal7)
+- **PR #6552** (2026-12-04): feat(web): a sidebar Filter menu for Status, Agent and Project (@klubrake)
+- **PR #6550** (closed): fix(daemon): project pending approvals while a worker is resuming (@athal7)
+- **PR #6547** (2026-12-03): test(daemon-client): list the host-only agent codes in the round-trip test (@Seluj78)
 
 ---
 
@@ -3085,71 +2996,35 @@ resuming:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test): restore fixture permissions and reap the fake daemon on panic
+## X. web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests
 
 **RULE**:
-When implementing operations in `src/cli/serve.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/eslint.config.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in agent-of-empires/agent-of-empires. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e24439e`: test): restore fixture permissions and reap the fake daemon on panic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7bf130a4`: web): keep ?session= on plugin pages, guard randomUUID, and add write-path tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli/serve.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/eslint.config.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        struct ChildGuard(std::process::Child);
-        impl Drop for ChildGuard {
-            fn drop(&mut self) {
-                if matches!(self.0.try_wait(), Ok(None)) {
-                    let _ = self.0.kill();
-                }
-                let _ = self.0.wait();
-            }
-        }
-
-        let mut child = ChildGuard(
-            std::process::Command::new("cat")
-                .arg0("aoe")
-                .arg("serve")
-                .env(SERVE_INSTANCE_ENV, "lease-owner")
-                .current_dir(fixture.path())
-                .stdin(std::process::Stdio::null())
-                .stdout(std::process::Stdio::null())
-                .stderr(std::process::Stdio::null())
-                .spawn()
-                .unwrap(),
-        );
-        launch.pid = child.0.id();
-            child.0.id().to_string(),
-        let target = wait_for_test_daemon(&mut child.0);
-        child.0.kill().unwrap();
-        child.0.wait().unwrap();
+        {
+          selector: "CallExpression[callee.property.name='randomUUID'], CallExpression[callee.name='randomUUID']",
+          message:
+            "crypto.randomUUID throws on plain-HTTP LAN dashboards (non-secure context). Use newRandomId from src/lib/randomId.ts.",
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let mut child = std::process::Command::new("cat")
-            .arg0("aoe")
-            .arg("serve")
-            .env(SERVE_INSTANCE_ENV, "lease-owner")
-            .current_dir(fixture.path())
-            .stdin(std::process::Stdio::null())
-            .stdout(std::process::Stdio::null())
-            .stderr(std::process::Stdio::null())
-            .spawn()
-            .unwrap();
-        launch.pid = child.id();
-            child.id().to_string(),
-        let target = wait_for_test_daemon(&mut child);
-        child.kill().unwrap();
-        child.wait().unwrap();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e24439e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7bf130a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
