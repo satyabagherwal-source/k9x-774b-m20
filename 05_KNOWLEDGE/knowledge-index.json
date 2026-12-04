@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T00:18:07.402Z",
+  "last_updated": "2026-12-04T00:33:05.170Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30078,
+  "total_items": 30082,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "97c18480",
-      "content_hash": "ccb4ca0a2527b0df97df3c7a7794ad64546830e1ac95d2a5b6f1b0532e1ddd12",
+      "source_version": "9863be1b",
+      "content_hash": "d0203c0bca947fcda99860b63e3da4ff59f4800792e40e1db09e858bbe9bcc73",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:13:16.043Z"
+      "persisted_at": "2026-12-04T00:32:59.013Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "526dee486481d6c17a4cb1b62defc2751b52041b94d96185d8e55d34eb1c624e",
+      "content_hash": "891f54c1b5748872ea791ed02ed342de22f1ff515c01bed268b04a8dbab1c7bb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T16:37:12.996Z"
+      "persisted_at": "2026-12-04T00:33:05.170Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -221701,7 +221701,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "cf25d9d5a68424f0ea1634170f154bba1956e935e5e7569bbcf2f087eddd9490",
+      "content_hash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
       "dossier_path": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -221710,7 +221710,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:44:08.967Z",
+      "verified_at": "2026-12-04T00:32:40.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221727,9 +221727,9 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
       "source_version": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
-      "content_hash": "084299a3023a87785337a2ac145072c2961ed36c46231d42a475cf2bdde950b9",
+      "content_hash": "9422decc3858babe5d486198208f8e39e33202288522e6df80dac53f7e0beea5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:44:09.521Z"
+      "persisted_at": "2026-12-04T00:32:40.857Z"
     },
     "learn-github-dathere-qsv": {
       "learning_id": "learn-github-dathere-qsv",
@@ -221739,8 +221739,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "97c18480",
-      "content_hash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
+      "source_version": "9863be1b",
+      "content_hash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -222108,6 +222108,11 @@
           "number": 12092,
           "title": "ci(codeql): switch to advanced setup and ignore generated viz gallery pages",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12136,
+          "title": "ci(codeql): ignore every generated Data Schematic page",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222115,7 +222120,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:13:15.051Z",
+      "verified_at": "2026-12-04T00:32:57.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222170,9 +222175,9 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "535aa81082a21aafbf3c9d36193f39fa5e6b608cb0c35c5e780aac7a1dabd9fd",
+      "content_hash": "9fb91855103b7816b75dfcf1687ec9c92f518f01f70019297d962b872b5e6334",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:44:27.138Z"
+      "persisted_at": "2026-12-04T00:33:02.262Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-provablehq-snarkos-learnings",
@@ -223457,10 +223462,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "97c18480",
-      "content_hash": "3472dad5c7e70012cf0f252709a73bae5be70c92a4dc9d2bc257e5c978a2ab02",
+      "source_version": "9863be1b",
+      "content_hash": "f2d7c77ed70bc1e19dd48a31b318ac391403f438ead2fd525a74c3d89008eeae",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T20:13:15.836Z"
+      "persisted_at": "2026-12-04T00:32:58.778Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -223530,9 +223535,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "07642efcdd2202fabf832523ca8da5b4f0702c042f3545f82a1d7cb8d67e6287",
+      "content_hash": "d4ab10ef283085b8fc5c731093949c4c58a0acaaa91529207ca4b38aa4b53a27",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T14:24:05.300Z"
+      "persisted_at": "2026-12-04T00:33:04.946Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -272125,8 +272130,8 @@
       "slug": "sigstore-cosign",
       "platform": "github",
       "source_url": "https://github.com/sigstore/cosign",
-      "source_version": "df528e75",
-      "content_hash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
+      "source_version": "fff1b4bb",
+      "content_hash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
       "dossier_path": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sigstore-cosign-learnings.md",
       "promoted_rules": [
@@ -272209,6 +272214,11 @@
           "number": "EXISTING",
           "title": "typos in comments",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12135,
+          "title": "Return signature and attestation read errors when writing a layout",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272216,7 +272226,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T04:34:46.775Z",
+      "verified_at": "2026-12-04T00:32:53.570Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272258,10 +272268,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "df528e75",
-      "content_hash": "608eeb3f5ebe45645a354c17a1eb1a2b5c3602ab38c09f28ad28203635db6cf5",
+      "source_version": "fff1b4bb",
+      "content_hash": "989e49bf24eb563e68ee303a00343bf607c1cfb2db739c20a367885ab4f76b93",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T04:34:47.554Z"
+      "persisted_at": "2026-12-04T00:32:54.385Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -272270,10 +272280,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "df528e75",
-      "content_hash": "7ae068b32938ddb2ab140b1a0265e7f3a61a8d825411c5221349b6d6ed36750f",
+      "source_version": "fff1b4bb",
+      "content_hash": "216ffc787dfdc4bc950db76ca919a1dad0919eecb771ac160512aebc64559dd5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:34:47.778Z"
+      "persisted_at": "2026-12-04T00:32:54.617Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -272319,9 +272329,9 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "8130b9a72c2b4653275854124c305f64d9afa535c097e7e9db695374b908ac52",
+      "content_hash": "1ed0105027cc97235566b0304c4c9bbbf0af8779eb0586588936cf36db394c43",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T04:34:53.284Z"
+      "persisted_at": "2026-12-04T00:33:03.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign-learnings",
@@ -272331,9 +272341,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sigstore-cosign-learnings",
       "repository": "sigstore-cosign-learnings",
       "source_version": "HEAD",
-      "content_hash": "37208d931b8cf5338e4d328cda817f6b39de6228fa395a62a89ea102e39346c1",
+      "content_hash": "79d5acf1dae2e411c30b9f3fe0a9c89625511d62d71013bca6a5b51a47d49b3c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T04:34:53.506Z"
+      "persisted_at": "2026-12-04T00:33:03.656Z"
     },
     "rule-8811": {
       "learning_id": "rule-8811",
@@ -416494,6 +416504,58 @@
       "content_hash": "6271b1b9fab683573ab130e0a34658ef663336fa40eb2469fa1351a0e094f6bc",
       "domain_letter": "I",
       "persisted_at": "2026-12-03T23:49:27.530Z"
+    },
+    "rule-12135": {
+      "learning_id": "rule-12135",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12135,
+      "title": "Return signature and attestation read errors when writing a layout",
+      "source_url": "https://github.com/sigstore/cosign",
+      "source_version": "fff1b4bb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:32:53.570Z"
+    },
+    "candidate_directive-return-signature-and-attestation-read-errors-when-writing-a-layout": {
+      "item_id": "candidate_directive-return-signature-and-attestation-read-errors-when-writing-a-layout",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2CW3-return-signature-and-attestation-read-errors-when-writing-a-layout.md",
+      "title": "Return signature and attestation read errors when writing a layout",
+      "repository": "sigstore-cosign-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1767d3eb1cca6f7d0bfae399bb69c7b52c6d2fcdccdd0c17e630b1114166a89b",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-04T00:33:03.172Z"
+    },
+    "rule-12136": {
+      "learning_id": "rule-12136",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12136,
+      "title": "ci(codeql): ignore every generated Data Schematic page",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9863be1b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T00:32:57.953Z"
+    },
+    "candidate_directive-ci-codeql-ignore-every-generated-data-schematic-page": {
+      "item_id": "candidate_directive-ci-codeql-ignore-every-generated-data-schematic-page",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2E2M-ci-codeql-ignore-every-generated-data-schematic-page.md",
+      "title": "ci(codeql): ignore every generated Data Schematic page",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a4d07ffed494a84ef905f897b5dde1c49e8a7096b8a2a269b84bdbc72cddce44",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T00:33:04.706Z"
     }
   },
   "ai-builder-brain": {

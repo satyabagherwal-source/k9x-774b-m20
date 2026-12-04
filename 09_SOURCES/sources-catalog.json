@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "97c18480",
+    "sourceVersion": "9863be1b",
     "license": "NOASSERTION",
-    "contentHash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
-    "lastHarvestedAt": "2026-12-03T20:13:15.319Z",
+    "contentHash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
+    "lastHarvestedAt": "2026-12-04T00:32:58.245Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "df528e75",
+    "sourceVersion": "fff1b4bb",
     "license": "Apache-2.0",
-    "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
-    "lastHarvestedAt": "2026-12-03T04:34:47.052Z",
+    "contentHash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
+    "lastHarvestedAt": "2026-12-04T00:32:53.863Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -11655,8 +11655,8 @@
     "sourceUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
     "sourceVersion": "hf-atomicchat-lfm3-1.7b-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "cf25d9d5a68424f0ea1634170f154bba1956e935e5e7569bbcf2f087eddd9490",
-    "lastHarvestedAt": "2026-11-29T03:44:09.286Z",
+    "contentHash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
+    "lastHarvestedAt": "2026-12-04T00:32:40.592Z",
     "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf"
   },
   "hf-edge0-audio8-tts-realistic-0.6b": {

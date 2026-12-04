@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T00:18:07.129Z",
+  "last_updated": "2026-12-04T00:33:04.946Z",
   "total_records": 3273,
   "domains": {
     "A": {
@@ -12966,8 +12966,8 @@
       "title": "Research & Knowledge Intelligence: AtomicChat/LFM3-1.7B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-research-knowledge-intelligence-atomicch.md",
       "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
-      "content_hash": "084299a3023a87785337a2ac145072c2961ed36c46231d42a475cf2bdde950b9",
-      "created_at": "2026-11-29T03:44:09.521Z"
+      "content_hash": "9422decc3858babe5d486198208f8e39e33202288522e6df80dac53f7e0beea5",
+      "created_at": "2026-12-04T00:32:40.857Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-core-invariants",
@@ -13026,8 +13026,8 @@
       "title": "Research & Knowledge Intelligence: hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-atomicchat-lfm3-1-7b-uncensored-gguf-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings",
-      "content_hash": "535aa81082a21aafbf3c9d36193f39fa5e6b608cb0c35c5e780aac7a1dabd9fd",
-      "created_at": "2026-11-29T03:44:27.138Z"
+      "content_hash": "9fb91855103b7816b75dfcf1687ec9c92f518f01f70019297d962b872b5e6334",
+      "created_at": "2026-12-04T00:33:02.262Z"
     },
     "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dathere-qsv-learnings-core-invariants",
@@ -13330,8 +13330,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "3472dad5c7e70012cf0f252709a73bae5be70c92a4dc9d2bc257e5c978a2ab02",
-      "created_at": "2026-12-03T20:13:15.836Z"
+      "content_hash": "f2d7c77ed70bc1e19dd48a31b318ac391403f438ead2fd525a74c3d89008eeae",
+      "created_at": "2026-12-04T00:32:58.778Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13399,8 +13399,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "07642efcdd2202fabf832523ca8da5b4f0702c042f3545f82a1d7cb8d67e6287",
-      "created_at": "2026-12-02T14:24:05.300Z"
+      "content_hash": "d4ab10ef283085b8fc5c731093949c4c58a0acaaa91529207ca4b38aa4b53a27",
+      "created_at": "2026-12-04T00:33:04.946Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -26059,8 +26059,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "608eeb3f5ebe45645a354c17a1eb1a2b5c3602ab38c09f28ad28203635db6cf5",
-      "created_at": "2026-12-03T04:34:47.554Z"
+      "content_hash": "989e49bf24eb563e68ee303a00343bf607c1cfb2db739c20a367885ab4f76b93",
+      "created_at": "2026-12-04T00:32:54.385Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -26077,8 +26077,8 @@
       "title": "Content & Information Intelligence: sigstore-cosign-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-learnings-content-information-intelligence-sigstore-cosign-learn.md",
       "repository": "sigstore-cosign-learnings",
-      "content_hash": "8130b9a72c2b4653275854124c305f64d9afa535c097e7e9db695374b908ac52",
-      "created_at": "2026-12-03T04:34:53.284Z"
+      "content_hash": "1ed0105027cc97235566b0304c4c9bbbf0af8779eb0586588936cf36db394c43",
+      "created_at": "2026-12-04T00:33:03.430Z"
     },
     "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-encode-httpx-core-invariants",

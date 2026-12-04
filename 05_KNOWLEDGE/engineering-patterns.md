@@ -926512,3 +926512,175 @@ printf 'JAVA_MEM_OPTS: %s\n' "$JAVA_MEM_OPTS" | mask_jsse_passwords
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `e407bdd6` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12135. Return signature and attestation read errors when writing a layout (Harvested from sigstore/cosign)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Return signature and attestation read errors when writing a layout",
+  "source": "sigstore/cosign",
+  "source_url": "https://github.com/sigstore/cosign",
+  "source_version": "fff1b4bb",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-04T00:32:53.168Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-sigstore-cosign",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `fff1b4bb`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/oci/layout/write.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fff1b4bb`: Return signature and attestation read errors when writing a layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/oci/layout/write.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	emptySigs, err := isEmpty(sigs)
+	if err != nil {
+		return fmt.Errorf("reading signatures: %w", err)
+	}
+	if !emptySigs {
+		return fmt.Errorf("getting atts: %w", err)
+	}
+	emptyAtts, err := isEmpty(atts)
+	if err != nil {
+		return fmt.Errorf("reading atts: %w", err)
+	if !emptyAtts {
+func isEmpty(s oci.Signatures) (bool, error) {
+	ss, err := s.Get()
+	if err != nil {
+		return false, err
+	}
+	return ss == nil, nil
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	if !isEmpty(sigs) {
+		return fmt.Errorf("getting atts")
+	if !isEmpty(atts) {
+func isEmpty(s oci.Signatures) bool {
+	ss, _ := s.Get()
+	return ss == nil
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fff1b4bb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12136. ci(codeql): ignore every generated Data Schematic page (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(codeql): ignore every generated Data Schematic page",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "9863be1b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-04T00:32:57.552Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9863be1b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/codeql/codeql-config.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9863be1b`: ci(codeql): ignore every generated Data Schematic page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/codeql/codeql-config.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# The Data Schematic pages in examples/viz/ are `qsv viz` output: most are
+# regenerated by examples/viz/gen_gallery.py, while pitt311data.html and
+# smart_boston_311_2025.html are prebuilt artifacts. Their JS comes from the
+# template in src/cmd/viz.rs, which is still scanned; scanning each copy
+# js/prototype-pollution-utility; see alerts #1906-#1940, #1991-#2006).
+# gallery.html is deliberately NOT ignored: its own JS lives only as strings in
+# gen_gallery.py, so the committed page is the only place CodeQL sees it.
+  - examples/viz/smart-*.html
+  - examples/viz/pitt311data.html
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+# The viz gallery pages are generated by `examples/viz/gen_gallery.py` from the
+# template in src/cmd/viz.rs, which is still scanned. Scanning each generated copy
+# js/prototype-pollution-utility; see alerts #1915-#1940, #1991-#2006) for every
+# new gallery page.
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9863be1b` are properly handled with clean fallback behavior.

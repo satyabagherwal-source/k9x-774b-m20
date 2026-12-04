@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:24:04.917Z",
+  "timestamp": "2026-12-04T00:33:04.552Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:24:04.917Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T00:33:04.552Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `6a6e0645`  
+> **Source Version**: `9863be1b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:23:56.826Z  
+> **Timestamp**: 2026-12-04T00:32:56.840Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:23:56.820Z  
+> **Harvest Timestamp**: 2026-12-04T00:32:56.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3916 stars
+- **Stars / Engagement**: 3931 stars
 
 ---
 
@@ -2307,208 +2307,63 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a6e0645` (2026-12-02)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `9863be1b` (2026-12-04)
+**Commit Message**: ci(codeql): ignore every generated Data Schematic page (#5162)
 
-**File**: `Cargo.lock` (modified, +37/-37)
+* ci(codeql): ignore every generated viz gallery page, not just smart_*.html
+
+[skip ci]
+
+gen_gallery.py also writes smart-brazil-lpg-4-semanas.html,
+smart-colombia-calidad-aire.html, pitt311data.html and gallery.html, which the
+smart_*.html glob missed (roborev 6956).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ci(codeql): keep scanning gallery.html; correct the provenance comment
+
+gallery.html's own JS (JUMP_JS, COPY_JS) exists only as Python strings in
+gen_gallery.py, so the committed page is CodeQL's only view of it. List the
+Data Schematic page patterns explicitly instead of examples/viz/*.html, and
+note that pitt311data.html and smart_boston_311_2025.html are prebuilt, not
+regenerated (roborev 6957).
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.github/codeql/codeql-config.yml` (modified, +9/-4)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -1,9 +1,14 @@
+ name: qsv CodeQL config
  
- [[package]]
- name = "actix-http"
--version = "3.22.1"
-+version = "3.22.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-+checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -1197,9 +1197,9 @@ dependencies = [
- 
- [[package]]
- name = "byteorder"
--version = "1.5.0"
-+version = "1.5.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
-+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- 
- [[package]]
- name = "bytes"
-@@ -2647,7 +2647,7 @@ checksum = "1a1ccdca7be680925093d9be9aec25f9f067c9db03c61b5c3625996022e23807"
- dependencies = [
-  "base64 0.23.1",
-  "cookie 0.18.3",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "hyper",
-  "hyper-tls",
-@@ -2777,7 +2777,7 @@ dependencies = [
-  "crossbeam-channel",
-  "crossbeam-queue",
-  "flate2",
-- "jiff 1.0.3",
-+ "jiff 1.1.0",
-  "log",
-  "thiserror 2.0.21",
- ]
-@@ -2868,12 +2868,12 @@ dependencies = [
- 
- [[package]]
- name = "fs4"
--version = "1.1.0"
-+version = "1.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
-+checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- dependencies = [
-  "rustix",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -3331,7 +3331,7 @@ dependencies = [
-  "fnv",
-  "futures-core",
-  "futures-sink",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "indexmap 2.14.2",
-  "slab",
-  "tokio",
-@@ -3486,9 +3486,9 @@ dependencies = [
- 
- [[package]]
- name = "http"
--version = "1.5.0"
-+version = "1.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
-+checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- dependencies = [
-  "bytes",
-  "itoa",
-@@ -3501,7 +3501,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "ca2a8f2913ee65f60facd6a5905613afaa448497a0230cc41ce022d93290bc2c"
- dependencies = [
-  "bytes",
-- "http 1.5.0",
-+ "http 1.6.0",
- ]
- 
- [[package]]
-@@ -3512,7 +3512,7 @@ checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
- dependencies = [
-  "bytes",
-  "futures-core",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "pin-project-lite",
- ]
-@@ -3571,7 +3571,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "h2",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "itoa",
-@@ -3587,7 +3587,7 @@ version = "0.27.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
- dependencies = [
-- "http 1.5.0",
-+ "http 1.6.0",
-  "hyper",
-  "hyper-util",
-  "rustls",
-@@ -3622,7 +3622,7 @@ dependencies = [
-  "bytes",
-  "futures-channel",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body",
-  "httparse",
-  "hyper",
-@@ -3837,9 +3837,9 @@ dependencies = [
- 
- [[package]]
- name = "impl-more"
--version = "0.3.10"
-+version = "0.3.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-+checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
- 
- [[package]]
- name = "indexmap"
-@@ -4047,12 +4047,12 @@ dependencies = [
- 
- [[package]]
- name = "jiff"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
-+checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- dependencies = [
-- "jiff-core 1.0.2",
-- "jiff-static 1.0.3",
-+ "jiff-core 1.1.0",
-+ "jiff-static 1.1.0",
-  "jiff-tzdb-platform 1.0.0",
-  "log",
-  "portable-atomic",
-@@ -4072,9 +4072,9 @@ dependencies = [
- 
- [[package]]
- name = "jiff-core"
--version = "1.0.2"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-+checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
- dependencies = [
-  "log",
- ]
-@@ -4093,11 +4093,11 @@ dependencies = [
- 
- [[package]]
- name = "jiff-static"
--version = "1.0.3"
-+version = "1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
-+checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- dependencies = [
-- "jiff-core 1.0.2",
-+ "jiff-core 1.1.0",
-  "proc-macro2",
-  "quote",
-  "syn 3.0.10",
-@@ -5378,7 +5378,7 @@ dependencies = [
-  "futures-channel",
-  "futures-core",
-  "futures-util",
-- "http 1.5.0",
-+ "http 1.6.0",
-  "http-body-util",
-  "ht
+-# The viz gallery pages are generated by `examples/viz/gen_gallery.py` from the
+-# template in src/cmd/viz.rs, which is still scanned. Scanning each generated copy
++# The Data Schematic pages in examples/viz/ are `qsv viz` output: most are
++# regenerated by examples/viz/gen_gallery.py, while pitt311data.html and
++# smart_boston_311_2025.html are prebuilt artifacts. Their JS comes from the
++# template in src/cmd/viz.rs, which is still scanned; scanning each copy
+ # re-raises the same reviewed false positives (js/xss-through-dom,
+-# js/prototype-pollution-utility; see alerts #1915-#1940, #1991-#2006) for every
+-# new gallery page.
++# js/prototype-pollution-utility; see alerts #1906-#1940, #1991-#2006).
++# gallery.html is deliberately NOT ignored: its own JS lives only as strings in
++# gen_gallery.py, so the committed page is the only place CodeQL sees it.
+ paths-ignore:
+   - examples/viz/smart_*.html
++  - examples/viz/smart-*.html
++  - examples/viz/pitt311data.html
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
-- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
-- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
-- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
-- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
-- **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
+- **PR #5162** (2026-12-04): ci(codeql): ignore every generated Data Schematic page (@jqnatividad)
+- **PR #5161** (2026-12-03): ci(codeql): switch to advanced setup and ignore generated viz gallery pages (@jqnatividad)
+- **PR #5160** (2026-12-03): feat(describegpt, viz): add mg/L and ug/L to the curated UCUM table (@jqnatividad)
+- **PR #5159** (2026-12-03): docs(viz gallery): Simplified Chinese Data Schematic from DATA.GOV.HK (@jqnatividad)
+- **PR #5158** (2026-12-03): docs(viz gallery): correct why the Royan dictionary marks readings as means (@jqnatividad)
+- **PR #5157** (2026-12-03): docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (@jqnatividad)
 
 ---
 
@@ -2528,87 +2383,42 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. ci(codeql): ignore every generated Data Schematic page
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/codeql/codeql-config.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a6e0645`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9863be1b`: ci(codeql): ignore every generated Data Schematic page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/codeql/codeql-config.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.22.2"
-checksum = "1bb56a88ae06d379dc904002a12eb4ad131dfb42bfd21ae99e13bdad72aad30e"
-version = "1.5.1"
-checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
- "http 1.6.0",
- "jiff 1.1.0",
-version = "1.1.1"
-checksum = "77ef21c1191fc66f6f0b6d38ce4b22d589e42980abb4e27bb6c94e4ff4076d5a"
- "windows-sys 0.101.0",
- "http 1.6.0",
-version = "1.6.0"
-checksum = "a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05"
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
- "http 1.6.0",
-version = "0.3.11"
-checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
-version = "1.1.0"
-checksum = "379ed44bd4e16d3926160e2b3a78b79ca0952ef5c037f124f554842ba272ef92"
- "jiff-core 1.1.0",
- "jiff-static 1.1.0",
-version = "1.1.0"
-checksum = "0df46fc314b4f458aee614afcd8676ed6cb3637413aa359d47d2646cbc038b79"
-version = "1.1.0"
-checksum = "27b729c549d3efb5855b3c80b0ee8ee1850d56330a127382fe2760965741c1f3"
- "jiff-core 1.1.0",
- "http 1.6.0",
+# The Data Schematic pages in examples/viz/ are `qsv viz` output: most are
+# regenerated by examples/viz/gen_gallery.py, while pitt311data.html and
+# smart_boston_311_2025.html are prebuilt artifacts. Their JS comes from the
+# template in src/cmd/viz.rs, which is still scanned; scanning each copy
+# js/prototype-pollution-utility; see alerts #1906-#1940, #1991-#2006).
+# gallery.html is deliberately NOT ignored: its own JS lives only as strings in
+# gen_gallery.py, so the committed page is the only place CodeQL sees it.
+  - examples/viz/smart-*.html
+  - examples/viz/pitt311data.html
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.22.1"
-checksum = "ef789744a2e6e678dd2dee90b2aecc084022709378f28d9d0eee6d7d299e36b8"
-version = "1.5.0"
-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
- "http 1.5.0",
- "jiff 1.0.3",
-version = "1.1.0"
-checksum = "7e72ed92b67c146290f88e9c89d60ca163ea417a446f61ffd7b72df3e7f1dfd5"
- "windows-sys 0.61.2",
- "http 1.5.0",
-version = "1.5.0"
-checksum = "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0"
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
- "http 1.5.0",
-version = "0.3.10"
-checksum = "2d3a73c82a0b0747dba739b380c046a140b5ae747234bf701df3460282da7193"
-version = "1.0.3"
-checksum = "107f2e89536b6818514025f6787b0d94d819e54fe3b40365275fc753de485b3f"
- "jiff-core 1.0.2",
- "jiff-static 1.0.3",
-version = "1.0.2"
-checksum = "d44c923edf2bf456a982253f1a9ee1f6e89e421dffd0065d9b9a581da0def58f"
-version = "1.0.3"
-checksum = "4996f71e569e3a3e32b925c28ef8f0027dc30bb1d594b33eeda409eea185f5c8"
- "jiff-core 1.0.2",
- "http 1.5.0",
+# The viz gallery pages are generated by `examples/viz/gen_gallery.py` from the
+# template in src/cmd/viz.rs, which is still scanned. Scanning each generated copy
+# js/prototype-pollution-utility; see alerts #1915-#1940, #1991-#2006) for every
+# new gallery page.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a6e0645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9863be1b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

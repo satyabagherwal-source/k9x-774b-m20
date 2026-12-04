@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T00:18:04.038Z",
-    "lastVerified": "2026-12-04T00:18:04.038Z",
+    "lastChecked": "2026-12-04T00:33:01.759Z",
+    "lastVerified": "2026-12-04T00:33:01.759Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -118,22 +118,21 @@
     "lastVerified": "2026-12-03T23:58:15.867Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T23:48:50.530Z",
-    "lastVerified": "2026-12-03T23:48:50.530Z",
+    "lastChecked": "2026-12-04T00:32:56.834Z",
+    "lastVerified": "2026-12-04T00:32:56.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "d7a4c2c9b166bc77c0e2a3ce6dae1bd66418733375b1e7282b0642ffc702ffa1",
+    "contentHash": "5c0c9d3cb1af67bc26f9405a0fc8de5eaf2de1e012180502af6167bee47c0e6a",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "97c18480"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -372,12 +371,12 @@
     "lastVerified": "2026-12-03T21:32:36.430Z"
   },
   "run-llama-llama_index": {
-    "name": "run-llama/llama_index",
+    "name": "llama_index",
     "officialUrl": "https://github.com/run-llama/llama_index",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-03T03:33:00.150Z",
-    "lastVerified": "2026-12-03T03:33:00.150Z",
+    "lastChecked": "2026-12-04T00:32:49.578Z",
+    "lastVerified": "2026-12-04T00:32:49.578Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-run-llama-llama_index",
@@ -386,7 +385,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "abf5e307"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1751,22 +1751,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "cosign",
+    "name": "sigstore/cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T19:41:50.662Z",
-    "lastVerified": "2026-12-03T19:41:50.662Z",
+    "lastChecked": "2026-12-04T00:32:52.461Z",
+    "lastVerified": "2026-12-04T00:32:52.461Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
-    "contentHash": "b0a7c05c188d2adc2067c659be3ebb5b2f78a4a40fa0529f72e27fc8b18326a0",
+    "contentHash": "3456db0fb3b890f76c965af4df6d2c7d05abec6516f848cf2ada6d268a7b24e1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "df528e75"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2233,9 +2232,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-12-03T04:54:06.171Z",
+    "lastChecked": "2026-12-04T00:32:44.500Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-12-03T04:54:06.171Z"
+    "lastVerified": "2026-12-04T00:32:44.500Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -3181,9 +3180,9 @@
   "i18next-react-i18next": {
     "name": "react-i18next",
     "officialUrl": "https://github.com/i18next/react-i18next",
-    "lastChecked": "2026-12-01T18:01:44.480Z",
+    "lastChecked": "2026-12-04T00:32:42.192Z",
     "revisionIdentifier": "46d42fc3",
-    "lastVerified": "2026-12-01T18:01:44.480Z"
+    "lastVerified": "2026-12-04T00:32:42.192Z"
   },
   "kumahq-kuma": {
     "name": "kumahq/kuma",
@@ -3661,9 +3660,9 @@
   "mfontanini-presenterm": {
     "name": "presenterm",
     "officialUrl": "https://github.com/mfontanini/presenterm",
-    "lastChecked": "2026-12-02T21:40:09.167Z",
+    "lastChecked": "2026-12-04T00:32:36.991Z",
     "revisionIdentifier": "aa667f91",
-    "lastVerified": "2026-12-02T21:40:09.167Z"
+    "lastVerified": "2026-12-04T00:32:36.991Z"
   },
   "hf-qwen-qwen3-0.6b": {
     "name": "Qwen/Qwen3-0.6B",
@@ -13076,6 +13075,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
     "contentHash": "299707471593d79576bf5eba80231d4cc6a6689dfc3486536b98c89aa03b07ee",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-lfm3-1.7b-uncensored-gguf": {
+    "name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T00:32:39.820Z",
+    "lastVerified": "2026-12-04T00:32:39.820Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
+    "contentHash": "bedef127218361dbd037512e121c06bc642e23d5838ef2b1c69ce21dcc0cf1da",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

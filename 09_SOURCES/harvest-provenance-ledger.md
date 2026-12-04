@@ -15912,3 +15912,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-wan-2-2` | `https://huggingface.co/Comfy-Org/Wan-2.2` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-04T00:07:51.440Z |
 | `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `94a613c7` | Multi-dimensional audit evidence | 2026-12-04T00:08:05.669Z |
 | `learn-huggingface-efficient-large-model-open-h3-regenerate-2k` | `https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K` | `hf-efficie` | Multi-dimensional audit evidence | 2026-12-04T00:17:52.439Z |
+| `learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf` | `https://huggingface.co/AtomicChat/LFM3-1.7B-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T00:32:40.592Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `fff1b4bb` | Multi-dimensional audit evidence | 2026-12-04T00:32:53.863Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9863be1b` | Multi-dimensional audit evidence | 2026-12-04T00:32:58.245Z |

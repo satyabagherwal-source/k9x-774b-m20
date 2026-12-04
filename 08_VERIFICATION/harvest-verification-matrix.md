@@ -15879,3 +15879,6 @@
 | `CYCLE-20261204-5YFF` | `2026-12-04T00:07:51.435Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`54546585...`) |
 | `CYCLE-20261204-69EO` | `2026-12-04T00:08:05.664Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10129` | Yes (`9244713f...`) |
 | `CYCLE-20261204-IU5V` | `2026-12-04T00:17:52.435Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`29970747...`) |
+| `CYCLE-20261204-1VGR` | `2026-12-04T00:32:40.587Z` | `AtomicChat/LFM3-1.7B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-lfm3-1.7b-uncensored-gguf-learnings.md` | Yes (`bedef127...`) |
+| `CYCLE-20261204-25PE` | `2026-12-04T00:32:53.858Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12135` | Yes (`3456db0f...`) |
+| `CYCLE-20261204-2934` | `2026-12-04T00:32:58.240Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12136` | Yes (`5c0c9d3c...`) |
