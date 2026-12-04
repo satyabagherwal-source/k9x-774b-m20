@@ -15948,3 +15948,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf` | `https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-04T02:22:50.269Z |
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `0d8a85ff` | Multi-dimensional audit evidence | 2026-12-04T02:23:02.484Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `ab5e6adb` | Multi-dimensional audit evidence | 2026-12-04T02:23:05.946Z |
+| `learn-huggingface-qwen-qwen4-35b-a3b` | `https://huggingface.co/Qwen/Qwen4-35B-A3B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T02:32:30.315Z |
+| `learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf` | `https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T02:32:32.805Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `b3530ee6` | Multi-dimensional audit evidence | 2026-12-04T02:32:40.387Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `d54f14fc` | Multi-dimensional audit evidence | 2026-12-04T02:32:47.290Z |
+| `learn-dom-d-d09928d3` | `project://hf-qwen-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | 2026-12-04T02:33:21.459Z |

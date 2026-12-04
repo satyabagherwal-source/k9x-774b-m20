@@ -5654,3 +5654,7 @@ https://github.com/datalevin/datalevin
 # --- Automatically Discovered by AI Scout Engine [2026-12-04T00:54:53.312Z] ---
 # [HUGGINGFACE-AI-MODELS] google/medgemma-2-26B-A4B-it (991 score) - Verified Hugging Face Model: google/medgemma-2-26B-A4B-it (99 likes, 1 downloads
 https://huggingface.co/google/medgemma-2-26B-A4B-it
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T02:32:23.952Z] ---
+# [HUGGINGFACE-AI-MODELS] Qwen/Qwen4-35B-A3B (2912 score) - Verified Hugging Face Model: Qwen/Qwen4-35B-A3B (290 likes, 12 downloads)
+https://huggingface.co/Qwen/Qwen4-35B-A3B

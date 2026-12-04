@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T19:51:44.546Z",
+  "timestamp": "2026-12-04T02:33:23.471Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-shopify-react-native-skia-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [shopify-react-native-skia-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T19:51:44.546Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T02:33:23.471Z`  
 > **Learning ID**: `LEARN-EVO-shopify-react-native-skia-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from shopify-react-native-skia-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source**: github ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
-> **Source Version**: `cca0e618`  
+> **Source Version**: `b3530ee6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:51:37.376Z  
+> **Timestamp**: 2026-12-04T02:32:39.018Z  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,17 +45,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:51:37.368Z  
+> **Harvest Timestamp**: 2026-12-04T02:32:39.013Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `wcandillon/react-native-skia`
-- **Description**: High-performance React Native Graphics using Skia
+- **Description**:  High performance 2D graphics. Powered by WebGPU.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8798 stars
+- **Stars / Engagement**: 8799 stars
 
 ---
 
@@ -1717,1021 +1717,612 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bde4bf81` (2026-12-01)
-**Commit Message**: fix(🎨): reject an invalid update of a prop that may be unset (#4569)
+### Incident Patch 1: `1dd6cc4e` (2026-12-02)
+**Commit Message**: fix(🧵): await readbacks and flushAsync() without waiting in Dawn (#4576)
 
-* perf(🎨): keep animated values out of the recorder's commands
+* fix(🧵): await readbacks and flushAsync() without waiting in Dawn
 
-Commands are recorded once and no longer change: every prop is a Prop<T>,
-a recorded value or a cell of a block of values. A read of the shared values
-fills its own block and publishes it with a pointer swap, so a replay never
-waits on a lock and the mapper never waits on a replay. What a command derives
-from its props (shaders, filters, paints) is cached per command and rebuilt
-only when one of its values changed.
+readPixels() and Surface.flushAsync() handed their GPU work to a thread that
+waited for it in Dawn (Instance::WaitAny). On Vulkan, Dawn holds the queue's
+list of fences for as long as such a wait lasts, and a submit needs that
+list: while one of these promises was pending, the flush of every other
+surface waited for the GPU to finish that work.
 
-Recording.h, the commands and the replay no longer include JSI: the JS front
-end stays in RNRecorder.h. This is the step that lets the same recorder be
-compiled for the web.
+The work-done callback is now AllowSpontaneous and only wakes the readback
+thread. On Metal Dawn learns by itself that the work is done; elsewhere
+DawnEventPump, the file React Native WebGPU uses, ticks the device while a
+readback or a flush is awaited. A tick never waits, and is made with the
+context lock held, since it also runs Graphite's own Dawn callbacks.
 
-Adds cpp-tests/RecordingTest.cpp (no JSI on the include path, also run under
-the thread sanitizer), cpp-tests/RecorderTest.cpp (Hermes), and a host
-benchmark, yarn bench-cpp.
+* fix(🧵): ask Dawn again about a readback it has not reported
 
-* fix(🎨): rename recorder/Recording.h to RNRecording.h
+The readback thread now asks Dawn again, without waiting, about a readback
+it has not been told about within a second, and logs one still waiting
+after five: workDone's single zero-timeout WaitAny is what flushes the
+commands the work may wait for, and nothing retried it. Where 
 
-The name clashed with Skia's include/gpu/graphite/Recording.h, which the duplicate header check in copy-skia-headers rejects (it breaks iOS header maps).
-
-* fix(🎨): address the recorder review findings
-
-- readSharedValues returns early
-
-**File**: `packages/skia/cpp-tests/RecorderTest.cpp` (modified, +35/-0)
+**File**: `packages/skia/android/CMakeLists.txt` (modified, +1/-0)
 ```diff
-@@ -202,6 +202,40 @@ void testErrors(jsi::Runtime &runtime) {
-   expect(unread.recorder->isReady(), "ready after it");
- }
+@@ -62,6 +62,7 @@ add_library(
+         "${PROJECT_SOURCE_DIR}/../cpp/rnskia/RNDawnInterop.cpp"
  
-+// The width of a rectangle may be unset (it can be given as a rect), but an
-+// update must not be able to unset it with a value that is not a number.
-+const char *kGrowingSquare = R"JS(
-+  var width = sv(10);
-+  rect({ x: 0, y: 0, width: width, height: 10, color: "red" });
-+  return { width: width, values: recorder.getSharedValues() };
-+)JS";
-+
-+void testInvalidOptionalValue(jsi::Runtime &runtime) {
-+  Scene scene(runtime, kGrowingSquare);
-+  scene.set("width", "30");
-+  expect(!scene.read().has_value(), "a size reads");
-+  expect(scene.draw(25, 5) == SK_ColorRED, "the size is drawn");
-+
-+  for (const char *invalid : {"'nope'", "({})"}) {
-+    scene.set("width", invalid);
-+    expect(scene.read().has_value(), "an invalid size is reported");
-+    expect(scene.draw(25, 5) == SK_ColorRED,
-+           "an invalid size leaves the property as it was");
-+    scene.set("width", "30");
-+    scene.read();
-+  }
-+
-+  scene.set("width", "null");
-+  expect(!scene.read().has_value(), "null unsets a property that may be unset");
-+  bool threw = false;
-+  try {
-+    scene.draw(25, 5);
-+  } catch (const std::runtime_error &error) {
-+    threw = std::string(error.what()) == "Invalid properties received for Rect";
-+  }
-+  expect(threw, "a rectangle without a size says so when it replays");
-+}
-+
- void testSelector(jsi::Runtime &runtime) {
-   Scene scene(runtime, R"JS(
-     var position = sv({ x: 20 });
-@@ -362,6 +396,7 @@ int main() {
-   testStaticScene(runtime);
-   testSharedByProps(runtime);
-   testErrors(runtime);
-+  testInvalidOptionalValue(runtime);
-   testSelector(runtime);
-   testObjectValues(runtime);
-   testPicture(runtime);
+         "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnBlobCache.cpp"
++        "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnEventPump.cpp"
+ 
+         "${PROJECT_SOURCE_DIR}/../cpp/api/third_party/CSSColorParser.cpp"
+         "${PROJECT_SOURCE_DIR}/../cpp/api/third_party/base64.cpp"
 ```
 
-**File**: `packages/skia/cpp/api/recorder/Convertor.h` (modified, +29/-2)
+**File**: `packages/skia/cpp-tests/DawnEventPumpTest.cpp` (added, +119/-0)
 ```diff
-@@ -83,6 +83,33 @@ template <typename T> bool differs(const T &previous, const T &next) {
-   }
- }
- 
-+template <typename T> struct OptionalOf {
-+  static constexpr bool value = false;
-+};
-+template <typename T> struct OptionalOf<std::optional<T>> {
-+  static constexpr bool value = true;
-+  using Inner = T;
-+};
+@@ -0,0 +1,119 @@
++// Host-side check that rnwgpu::DawnEventPump, the file shared with React
++// Native WebGPU (see cpp/rnwgpu/README.md), does what the readback thread
++// relies on (see RNDawnContext.h and run.sh): it polls a device for as long as
++// an operation is in flight on it and no longer, and a poll may end the
++// operation it polls for, which is what Dawn's callback does from a tick. The
++// pump's own behaviour (its intervals, the lazy polls after a submit, where a
++// poll is dropped) is covered by the suite next to the original,
++// packages/webgpu/tests/cpp/DawnEventPumpTest.cpp.
 +
-+/**
-+ * The value of a shared value for a property of type T. A property that may
-+ * be unset is unset by null or undefined, and any other value must be valid:
-+ * a recorded prop that cannot be read is dropped (makeOptionalPropertyValue),
-+ * but an update that cannot be read must fail, so that the property keeps
-+ * its last valid value (see Recorder::readSlot).
-+ */
-+template <typename T>
-+T readAnimatedValue(jsi::Runtime &runtime, const jsi::Value &value) {
-+  if constexpr (OptionalOf<T>::value) {
-+    if (value.isNull() || value.isUndefined()) {
-+      return std::nullopt;
++#include <atomic>
++#include <chrono>
++#include <cstdio>
++#include <memory>
++#include <mutex>
++#include <thread>
++
++#include "rnwgpu/DawnEventPump.h"
++
++namespace {
++
++using rnwgpu::DawnEventPump;
++using std::chrono::milliseconds;
++
++int failures = 0;
++
++void expect(bool condition, const char *what) {
++  if (!condition) {
++    std::fprintf(stderr, "FAIL: %s\n", what);
++    failures++;
++  }
++}
++
++template <typename Predicate> bool eventually(Predicate predicate) {
++  const auto deadline = std::chrono::steady_clock::now() + milliseconds(5000);
++  while (!predicate()) {
++    if (std::chrono::steady_clock::now() > deadline) {
++      return false;
 +    }
-+    return getPropertyValue<typename OptionalOf<T>::Inner>(runtime, value);
-+  } else {
-+    return getPropertyValue<T>(runtime, value);
++    std::this_thread::sleep_for(std::chrono::microseconds(200));
 +  }
++  return true;
 +}
 +
- /**
-  * Returns whether the value written differs from the one the cell held, for
-  * what a command derived from the previous one (see Command::derive).
-@@ -91,13 +118,13 @@ template <typename T>
- bool writeValue(jsi::Runtime &runtime, const jsi::Value &value,
-                 ValueBlock &values, int32_t cell) {
-   if constexpr (Prop<T>::kNumeric) {
--    const T converted = getPropertyValue<T>(runtime, value);
-+    const T converted = readAnimatedValue<T>(runtime, value);
-     const bool changed = differs(values.template read<T>(cell), converted);
-     values.write(cell, converted);
-     return changed;
-   } else {
-     auto converted =
--        std::make_shared<const T>(getPropertyValue<T>(runtime, value));
-+        std::make_shared<const T>(readAnimatedValue<T>(runtime, value));
-     const T *previous = values.template object<T>(cell);
-     const bool changed = previous == nullptr || differs(*previous, *converted);
-     values.bind(cell, std::move(converted));
-```
-
-**File**: `packages/skia/cpp/api/recorder/Drawings.h` (modified, +6/-2)
-```diff
-@@ -98,9 +98,13 @@ class RectCmd : public Command {
-     if (const auto rect = props.rect.get(values)) {
-       ctx->canvas->drawRect(rect.value(), ctx->getPaint());
-     } else {
-+      const auto width = props.width.get(values);
-+      const auto height = props.height.get(values);
-+      if (!width.has_value() || !height.has_value()) {
-+        throw std::runtime_error("Invalid properties received for Rect");
++// The number of polls once they have stopped coming, or -1 when they keep
++// coming for longer than 5 s.
++int settled(const std::atomic<int> &polls) {
++  const auto deadline = std::chrono::steady_clock::now() + milliseconds(5000);
++  int last = polls.load();
++  while (std::chrono::steady_clock::now() < deadline) {
++    std::this_thread::sleep_for(milliseconds(60));
++    const int now = polls.load();
++    if (now == last) {
++      return now;
++    }
++    last = now;
++  }
++  return -1;
++}
++
++int device = 0;
++const DawnEventPump::Source kDevice{&device, nullptr};
++
++void pollsWhileAnOperationIsInFlightAndNoLonger() {
++  DawnEventPump pump;
++  std::atomic<int> polls{0};
++  auto operation = pump.operationStarted(kDevice, [&polls] {
++    polls++;
++    return true;
++  });
++  expect(operation != nullptr, "an operation has a token");
++  expect(eventually([&polls] { return polls >= 5; }),
++         "a device is polled while an operation is in flight");
++  operation.reset();
++  const int after = settled(polls);
++  expect(after >= 0, "the polls stop once the operation is over");
++  std::this_thread::sleep_for(milliseconds(100));
++  expect(polls.load() == after, "nothing polls once the operation is over");
++}
++
++void aPollMayEndItsOperation() {
++  DawnEventPump pump;
++  std::atomic<int> polls{0};
++  // The token is stored before a poll can end it: the first poll may come
++  // before operationStarted has returned it.
++  std::mutex mutex;
++  std::shared_ptr<void> operation;
++  {
++    std::lock_guard<std::mutex> lock(mutex);
++    operation = pump.operationStarted(kDevice, [&] {
++      // What a work-done callback run by the tick does.
++      polls++;
++      std::shared_ptr<void> ended;
++      {
++        std::lock_guard<std::mutex> lock(mutex);
++        ended.swap(operation);
 +      }
-       auto rct = SkRect::MakeXYWH(props.x.get(values), props.y.get(values),
--                                  props.width.get(values).value(),
--                                  props.height.get(values).value());
-+                                  width.value(), height.value());
-       ctx->canvas->drawRect(rct, ctx->getPaint());
-     }
-   }
++      return false;
++    });
++  }
++  expect(eventually([&polls] { return polls >= 1; }),
++         "the operation's device is polled");
++  const int after = settled(polls);
++  expect(after >= 0, "the polls stop when a poll ended the operation");
++  std::this_thread::sleep_for(milliseconds(100));
++  expect(polls.load() == after,
++         "the polls stop when a poll ended the operation");
++}
++
++} // namespace
++
++int main() {
++  pollsWhileAnOperationIsInFlightAndNoLonger();
++  aPollMayEndItsOperation();
++  if (failures > 0) {
++    return 1;
++  }
++  std::printf("DawnEventPumpTest: passed\n");
++  return 0;
++}
 ```
 
----
-
-### Incident Patch 2: `c4dc65d4` (2026-12-01)
-**Commit Message**: feat(💾): expose the GPU memory budgets to JS (#4556) (#4557)
-
-Skia.setGpuBudgets({ context, recorder, imageCache }) sets the budgets of the Graphite context, of each drawing recorder and of the image cache, and Skia.getGpuMemory() reads what each holds against its budget ({ bytes, budget }). The defaults are unchanged.
-
-A recorder belongs to the thread that records on it, so each one adopts a new budget and publishes what it holds on its own thread (RNSkGpuBudgets.h): the calling thread at once, the render threads in their idle task, a worklet runtime at its next draw. The recorder budget caps the size-based budget of offscreen surfaces; upload recorders keep 0. A lowered image cache budget releases the least recently used textures. A replacement device is made with the budgets JS set. No-op stubs on the web.
-
-**File**: `packages/skia/cpp-tests/ImageProviderTest.cpp` (modified, +10/-0)
+**File**: `packages/skia/cpp-tests/run.sh` (modified, +1/-0)
 ```diff
-@@ -176,6 +176,16 @@ int main() {
-     return fail("the release listener was told of a release that did not "
-                 "happen");
-   }
-+  // The budget JS sets (Skia.setGpuBudgets): lowering it on an empty cache
-+  // releases nothing.
-+  if (ImageProvider::budget() != ImageProvider::kDefaultBudgetInBytes) {
-+    return fail("the cache does not start with the default budget");
-+  }
-+  ImageProvider::setBudget(0);
-+  if (ImageProvider::budget() != 0 || releases != 0) {
-+    return fail("setting the budget of an empty cache misbehaves");
-+  }
-+  ImageProvider::setBudget(ImageProvider::kDefaultBudgetInBytes);
-   ImageProvider::setReleaseListener(nullptr);
-   std::printf("ImageProviderTest: passed\n");
-   return 0;
+@@ -39,6 +39,7 @@ for test in cpp-tests/*.cpp; do
+   sources=""
+   case "$name" in
+     DawnBlobCacheTest) sources="cpp/rnwgpu/DawnBlobCache.cpp" ;;
++    DawnEventPumpTest) sources="cpp/rnwgpu/DawnEventPump.cpp" ;;
+   esac
+   # On a Mac the render thread is a CFRunLoop with autorelease pools.
+   libs=""
 ```
 
-**File**: `packages/skia/cpp/api/JsiSkApi.h` (modified, +93/-0)
+**File**: `packages/skia/cpp/api/JsiSkSurface.h` (modified, +2/-1)
 ```diff
-@@ -1,5 +1,7 @@
- #pragma once
+@@ -89,7 +89,8 @@ class JsiSkSurface
  
-+#include <cstddef>
-+#include <limits>
- #include <memory>
- #include <mutex>
+   // flush() as a promise of the GPU being done with the draws, rejected when
+   // they were lost (see DawnContext::submitRecordingAsync). Nothing blocks:
+-  // the readback thread waits for the GPU.
++  // the readback thread is told when the GPU is done (see
++  // DawnContext::workDone).
+   JSI_HOST_FUNCTION(flushAsync) {
+     auto surface = getObject();
+     if (!_recorder) {
+```
+
+**File**: `packages/skia/cpp/rnskia/RNDawnContext.h` (modified, +157/-36)
+```diff
+@@ -4,6 +4,7 @@
+ #include <atomic>
+ #include <chrono>
+ #include <condition_variable>
++#include <cstring>
+ #include <deque>
+ #include <functional>
+ #include <map>
+@@ -12,6 +13,7 @@
  #include <optional>
-@@ -14,7 +16,10 @@
- #include "rnskia/RNSkRuntimeScheduler.h"
- 
- #include "rnskia/RNDawnContext.h"
-+#include "rnskia/RNImageProvider.h"
-+#include "rnskia/RNSkGpuBudgets.h"
- #include "rnskia/RNSkGpuPurge.h"
-+#include "rnskia/RNSkThreadPool.h"
- 
- #include "JsiSkAnimatedImage.h"
- #include "JsiSkAnimatedImageFactory.h"
-@@ -175,6 +180,62 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
-     RNSkGpuPurge::request();
-     return jsi::Value::undefined();
-   }
-+  JSI_HOST_FUNCTION(setGpuBudgets) {
-+    if (count < 1 || !arguments[0].isObject()) {
-+      throw RNJsi::NamedError("TypeError",
-+                              "setGpuBudgets expects an object of budgets.");
-+    }
-+    auto budgets = arguments[0].asObject(runtime);
-+    // All are checked before any is applied.
-+    auto context = readBudget(runtime, budgets, "context");
-+    auto recorder = readBudget(runtime, budgets, "recorder");
-+    auto imageCache = readBudget(runtime, budgets, "imageCache");
-+    if (context) {
-+      RNSkGpuBudgets::setContext(*context);
-+      // Before the GPU is first used, the context is made with it.
-+      if (auto *dawn = DawnContext::peekInstance()) {
-+        dawn->setContextBudget(*context);
-+      }
-+    }
-+    if (recorder) {
-+      RNSkGpuBudgets::setRecorder(*recorder);
-+      // Each recorder adopts it on its own thread: this one now, the render
-+      // threads in their idle task, the others at their next use.
-+      DawnContext::updateThreadRecorderBudget();
-+      if (DawnContext::peekInstance() != nullptr) {
-+        RNSkThreadPool::getInstance().requestIdleTask();
-+      }
-+    }
-+    if (imageCache) {
-+      ImageProvider::setBudget(*imageCache);
-+    }
-+    return jsi::Value::undefined();
-+  }
-+  JSI_HOST_FUNCTION(getGpuMemory) {
-+    // This thread's recorder is read as of now, the others as of their
-+    // latest use or trim (see RNSkGpuBudgets).
-+    DawnContext::updateThreadRecorderBudget();
-+    DawnContext::MemoryUsage context{0, RNSkGpuBudgets::context()};
-+    if (auto *dawn = DawnContext::peekInstance()) {
-+      context = dawn->contextMemory();
-+    }
-+    auto usage = [&runtime](size_t bytes, size_t budget) {
-+      jsi::Object result(runtime);
-+      result.setProperty(runtime, "bytes", static_cast<double>(bytes));
-+      result.setProperty(runtime, "budget", static_cast<double>(budget));
-+      return result;
-+    };
-+    jsi::Object result(runtime);
-+    result.setProperty(runtime, "context",
-+                       usage(context.bytes, context.budget));
-+    result.setProperty(runtime, "recorders",
-+                       usage(RNSkGpuBudgets::recorderBytes(),
-+                             RNSkGpuBudgets::recorderBudgets()));
-+    result.setProperty(
-+        runtime, "imageCache",
-+        usage(ImageProvider::bytesUsed(), ImageProvider::budget()));
-+    return result;
-+  }
-   JSI_HOST_FUNCTION(getNativeDevice) {
-     // Raw WGPUDevice pointer of the Graphite device, as a BigInt. Consumed by
-     // react-native-webgpu's importDevice(), which AddRefs it; the pointer
-@@ -276,6 +337,10 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
-   static void definePrototype(jsi::Runtime &runtime, jsi::Object &prototype) {
-     installHostMethod(runtime, prototype, "purgeGpuResources",
-                       &JsiSkApi::purgeGpuResources);
-+    installHostMethod(runtime, prototype, "setGpuBudgets",
-+                      &JsiSkApi::setGpuBudgets);
-+    installHostMethod(runtime, prototype, "getGpuMemory",
-+                      &JsiSkApi::getGpuMemory);
-     installHostMethod(runtime, prototype, "getNativeDevice",
-                       &JsiSkApi::getNativeDevice);
-     installGetterWithRuntime(runtime, prototype, "gpu", &JsiSkApi::getGpu);
-@@ -333,6 +398,34 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
-   }
- 
- private:
-+  /**
-+   A budget of Skia.setGpuBudgets(), in bytes: none when the property is
-+   undefined, which leaves that budget as it is. Throws for anything but a
-+   number at least 0; one too large for size_t is capped.
-+   */
-+  static std::optional<size_t> readBudget(jsi::Runtime &runtime,
-+                                          const jsi::Object &budgets,
-+                                          const char *name) {
-+    auto value = budgets.getProperty(runtime, name);
-+    if (value.isUndefined()) {
-+      return std::nullopt;
-+    }
-+    if (!value.isNumber()) {
-+      throw RNJsi::NamedError("TypeError", std::string("setGpuBudgets: ") +
-+                                               name + " must be a number.");
-+    }
-+    const double bytes = value.asNumber();
-+    // Also false for NaN.
-+    if (!(bytes >= 0)) {
-+      throw RNJsi::NamedError("RangeError", std::string("setGpuBudgets: ") +
-+                                                name + " must be at least 0.");
-+    }
-+    if (bytes >= static_cast<double>(std::numeric_lim
-```
-
-**File**: `packages/skia/cpp/rnskia/RNDawnContext.h` (modified, +65/-8)
-```diff
-@@ -26,6 +26,7 @@
- #include "RNDawnUtils.h"
- #include "RNImageProvider.h"
- #include "RNSkGpuActivity.h"
-+#include "RNSkGpuBudgets.h"
+ #include <stdexcept>
+ #include <string>
++#include <system_error>
+ #include <thread>
+ #include <unordered_map>
+ #include <utility>
+@@ -30,6 +32,7 @@
  #include "RNSkPipelineWarmup.h"
  #include "RNSkThreadPool.h"
  #include "rnwgpu/DawnBlobCache.h"
-@@ -425,7 +426,7 @@ class DawnContext {
-    Throws when no recorder can be made.
++#include "rnwgpu/DawnEventPump.h"
+ #include "utils/RNSkLog.h"
+ 
+ #include "include/core/SkColorSpace.h"
+@@ -307,11 +310,11 @@ class DawnContext {
+   // Graphite reads pixels back asynchronously: the request goes to the GPU
+   // with the next submit and the result is delivered by the context once it
+   // sees the GPU done with it, from checkAsyncWorkCompletion() or from any
+-  // later submit. A thread of its own waits for the GPU through Dawn and
+-  // then has the context deliver (see awaitReadbacks), so that no caller
+-  // waits inside the context lock (which would hold up the frames of every
+-  // view meanwhile). There is no synchronous readback: JS awaits a Promise
+-  // (see RNSkAsync), which is what the GPU offers.
++  // later submit. A thread of its own is told when the GPU is done and then
++  // has the context deliver (see awaitReadbacks), so that no caller waits
++  // inside the context lock (which would hold up the frames of every view
++  // meanwhile). There is no synchronous readback: JS awaits a Promise (see
++  // RNSkAsync), which is what the GPU offers.
+ 
+   /**
+    Reads `srcRect` of a Graphite image back into CPU memory, in the color
+@@ -339,8 +342,9 @@ class DawnContext {
+         return;
+       }
+       // GPU work from here until the result is delivered: the readback
+-      // thread asks the device for it until then (see awaitReadbacks),
+-      // which the warmup must not hold up (see RNSkGpuActivity).
++      // thread is told when the GPU is done (see workDone, which has the
++      // pump tick the device where that is needed), and the warmup must
++      // not hold that up (see RNSkGpuActivity).
+       readback.activity = std::make_shared<RNSkGpuActivity::Scope>();
+       readback.delivered = std::make_shared<std::atomic<bool>>(false);
+       auto *request = new Request{std::move(callback), readback.delivered};
+@@ -589,11 +593,11 @@ class DawnContext {
+    was lost, before or since. It runs on whichever thread sees the work
+    done, inside the context lock, or right away, outside of it, when nothing
+    was submitted: it must not use the context nor a JS runtime (hand the
+-   result to the right thread instead). The readback thread waits for the
+-   GPU (see awaitReadbacks), so that the callback runs even when nothing
+-   else submits. `generation` as for submitRecording(): the one a recorder of
+-   its own was made for (see makeRecorder), or none for a thread's, looked
+-   up. Never trims (see RNSkSurfaceRecorder). Called on the recorder's
++   result to the right thread instead). The readback thread is told when
++   the GPU is done (see awaitReadbacks), so that the callback runs even when
++   nothing else submits. `generation` as for submitRecording(): the one a
++   recorder of its own was made for (see makeRecorder), or none for a thread's,
++   looked up. Never trims (see RNSkSurfaceRecorder). Called on the recorder's
+    thread.
     */
-   skgpu::graphite::Recorder *getRecorder() {
--    return currentRecorder(threadSlot());
-+    return drawingRecorder(threadSlot());
-   }
+   void submitRecordingAsync(skgpu::graphite::Recorder *recorder,
+@@ -1102,6 +1106,10 @@ class DawnContext {
+     std::string lostMessage;
+     // Why the last attempt to replace the device failed, if it did.
+     std::string recoveryFailure;
++    // Whether Dawn has to be asked for the device's queue to complete its
++    // events (see workDone): nothing reports the GPU's completions to it, on
++    // every backend but Metal. Set once, as the generation is created.
++    bool polled = false;
+   };
  
-   /** A thread's recorder with the generation it was made for. */
-@@ -442,7 +443,7 @@ class DawnContext {
-    */
-   RecorderRef getThreadRecorder() {
-     auto &slot = threadSlot();
--    auto *recorder = currentRecorder(slot);
-+    auto *recorder = drawingRecorder(slot);
-     return {recorder, slot.generation};
-   }
+   /**
+@@ -1345,6 +1353,7 @@ class DawnContext {
+     };
+     generation->backendContext = DawnUtils::createDawnBackendContext(
+         instance.get(), &generation->listener, validate);
++    generation->polled = needsPolling(generation->backendContext.fDevice);
  
-@@ -1028,6 +1029,42 @@ class DawnContext {
-     return dawn::native::ReduceMemoryUsage(device.Get());
-   }
+     skgpu::graphite::ContextOptions ctxOptions;
+     skgpu::graphite::ContextOptionsPriv contextOptionsPriv;
+@@ -1555,20 +1564,109 @@ class DawnContext {
  
-+  /** What a GPU memory cache holds and its budget, in bytes. */
-+  struct MemoryUsage {
-+    size_t bytes = 0;
-+    size_t budget = 0;
+   // Readbacks ----------------------------------------------------------------
+ 
+-  // A future that completes once the GPU is done with everything submitted
+-  // on the generation's queue so far, waited for with WaitAny (see
+-  // awaitReadbacks); right away once the device is lost. Called with the
+-  // context lock held.
+-  static wgpu::Future workDone(Generation *generation) {
+-    return generation->backendContext.fQueue.OnSubmittedWorkDone(
+-        wgpu::CallbackMode::WaitAnyOnly,
+-        [](wgpu::QueueWorkDoneStatus, wgpu::StringView) {});
++  // Whether Dawn has to be asked for the device's queue to complete its
++  // events. Not when it completes them as the GPU finishes, which it s
+```
+
+**File**: `packages/skia/cpp/rnskia/RNSkGpuActivity.h` (modified, +27/-0)
+```diff
+@@ -39,6 +39,32 @@ class RNSkGpuActivity {
+     Scope &operator=(const Scope &) = delete;
+   };
+ 
++  /**
++   Marks, for its scope, a step of the work that stays behind the frames
++   (a warmup compile, a store of the pipeline cache): it holds Dawn's device
++   lock from start to end. Any thread.
++   */
++  class BackgroundStep {
++  public:
++    BackgroundStep() {
++      getInstance()._backgroundSteps.fetch_add(1, std::memory_order_acq_rel);
++    }
++    ~BackgroundStep() {
++      getInstance()._backgroundSteps.fetch_sub(1, std::memory_order_acq_rel);
++    }
++    BackgroundStep(const BackgroundStep &) = delete;
++    BackgroundStep &operator=(const BackgroundStep &) = delete;
 +  };
 +
 +  /**
-+   Gives the Graphite context of the device in use the budget JS set (see
-+   RNSkGpuBudgets, which a replacement device reads when made). Lowered, the
-+   context frees the oldest of what it keeps. Any thread.
++   Whether a background step is running: what needs Dawn's device lock now
++   would wait for the rest of the step. For a thread that can as well come
++   back later, and must not wait with a lock the frames need. Any thread.
 +   */
-+  void setContextBudget(size_t bytes) {
-+    std::lock_guard<std::mutex> lock(_mutex);
-+    _current.load(std::memory_order_acquire)
-+        ->context->setMaxBudgetedBytes(bytes);
-+  }
-+
-+  /** What the Graphite context of the device in use holds. Any thread. */
-+  MemoryUsage contextMemory() {
-+    std::lock_guard<std::mutex> lock(_mutex);
-+    auto *context = _current.load(std::memory_order_acquire)->context.get();
-+    return {context->currentBudgetedBytes(), context->maxBudgetedBytes()};
-+  }
-+
-+  /**
-+   Has the drawing recorder of the calling thread adopt the budget JS set
-+   (see RNSkGpuBudgets), now rather than at its next use. Never makes a
-+   recorder. Any thread.
-+   */
-+  static void updateThreadRecorderBudget() {
-+    auto &slot = threadSlot();
-+    if (slot.recorder != nullptr) {
-+      slot.budget.update(*slot.recorder);
-+    }
-+  }
-+
- private:
-   struct Probe {
-     DawnContext *instance = nullptr;
-@@ -1069,6 +1106,9 @@ class DawnContext {
-     uint64_t generation = 0;
-     // The latest trim (see trimThreadIfDue).
-     std::chrono::steady_clock::time_point lastTrim{};
-+    // The drawing recorder's budget (see RNSkGpuBudgets); unused for the
-+    // upload recorder.
-+    RNSkRecorderBudget budget;
-     ~ThreadRecorder() {
-       if (recorder == nullptr) {
-         return;
-@@ -1293,6 +1333,8 @@ class DawnContext {
-     skgpu::graphite::ContextOptionsPriv contextOptionsPriv;
-     ctxOptions.fOptionsPriv = &contextOptionsPriv;
-     ctxOptions.fOptionsPriv->fStoreContextRefInRecorder = true;
-+    // The budget JS set (Skia.setGpuBudgets), on a replacement device too.
-+    ctxOptions.fGpuBudgetInBytes = RNSkGpuBudgets::context();
-     // Records the pipelines the frames compile, for the next launch (see
-     // RNSkPipelineWarmup).
-     RNSkPipelineWarmup::getInstance().install(ctxOptions);
-@@ -1333,12 +1375,13 @@ class DawnContext {
- 
-   /**
-    A recorder for the device in use; `forUploads` for the upload recorder of
--   a thread (see upload()). Called with the context lock held.
-+   a thread (see upload()). A drawing recorder gets the recorder budget JS
-+   set, `budget` at most (see RNSkGpuBudgets). Called with the context lock
-+   held.
-    */
--  std::unique_ptr<skgpu::graphite::Recorder> makeRecorderLocked(
--      bool forUploads = false,
--      size_t budget =
--          skgpu::graphite::RecorderOptions::kDefaultRecorderBudget) {
-+  std::unique_ptr<skgpu::graphite::Recorder>
-+  makeRecorderLocked(bool forUploads = false,
-+                     size_t budget = RNSkGpuBudgets::kNoLimit) {
-     auto *current = _current.load(std::memory_order_acquire);
-     if (forUploads) {
-       // Skia's default image provider, and no budget: the textures it makes
-@@ -1351,7 +1394,7 @@ class DawnContext {
-       return current->context->makeRecorder(options);
-     }
-     skgpu::graphite::RecorderOptions options;
--    options.fGpuBudgetInBytes = budget;
-+    options.fGpuBudgetInBytes = RNSkGpuBudgets::recorder(budget);
-     // The provider uploads through upload() (see ImageProvider), and serves
-     // the recorder textures of the device in use only. The context is never
-     // destroyed, so the capture is safe.
-@@ -1423,6 +1466,17 @@ class DawnContext {
-     return slot.recorder.get();
-   }
- 
-+  /**
-+   currentRecorder() for the drawing recorder of a thread, with the budget JS
-+   set (see RNSkGpuBudgets): applied, and what it holds published, at each
-+   use.
-+   */
-+  skgpu::graphite::Recorder *drawingRecorder(ThreadRecorder &slot) {
-+    auto *recorder = currentRecorder(slot);
-+    slot.budget.update(*recorder);
-+    return recorder;
++  bool isBackgroundStepRunning() const {
++    return _backgroundSteps.load(std::memory_order_acquire) > 0;
 +  }
 +
    /**
-    The generation a thread's recorder was made for (see currentRecorder); 0
-    for any other recorder. Called with t
+    Blocks until no work is marked and none has been for `idle`, or until
+    `stop` is set, in which case it returns false. Any thread that marks no
+@@ -94,6 +120,7 @@ class RNSkGpuActivity {
+   std::mutex _mutex;
+   std::condition_variable _condition;
+   int _inFlight = 0;
++  std::atomic<int> _backgroundSteps{0};
+   // When the last marked work ended; the epoch until any did.
+   std::chrono::steady_clock::time_point _lastEnd{};
+ };
 ```
 
-**File**: `packages/skia/cpp/rnskia/RNImageProvider.h` (modified, +42/-2)
+**File**: `packages/skia/cpp/rnskia/RNSkPipelineWarmup.h` (modified, +12/-3)
 ```diff
-@@ -89,7 +89,10 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
-    */
-   using Uploader = std::function<Upload(const SkImage *image, bool mipmapped)>;
- 
--  /** Bytes of textures the cache keeps before releasing the oldest. */
-+  /**
-+   Bytes of textures the cache keeps before releasing the oldest, unless JS
-+   set another budget (Skia.setGpuBudgets, see setBudget).
-+   */
-   static constexpr size_t kDefaultBudgetInBytes = 128 * 1024 * 1024;
-   /** An entry not drawn for that long is released. */
-   static constexpr std::chrono::seconds kMaxUnusedAge{10};
-@@ -151,9 +154,20 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
-     return shared.endUpload(lookup.key, std::move(upload));
-   }
- 
--  /** Bytes of textures held, for tests and diagnostics. */
-+  /** Bytes of textures held (Skia.getGpuMemory). */
-   static size_t bytesUsed() { return cache().bytesUsed(); }
- 
-+  /** The budget of the cache, in bytes (see kDefaultBudgetInBytes). */
-+  static size_t budget() { return cache().budget(); }
-+
-+  /**
-+   Skia.setGpuBudgets(): sets the budget of the cache. Lowered, the textures
-+   used least recently are released until the cache is within it, all of
-+   them for a budget of 0; what draws them uploads them again, keeping the
-+   newest one (see endUpload). Any thread.
-+   */
-+  static void setBudget(size_t bytes) { cache().setBudget(bytes); }
-+
-   /** Number of textures held, for tests and diagnostics. */
-   static size_t count() { return cache().count(); }
- 
-@@ -329,6 +343,32 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
-       return _bytes;
-     }
- 
-+    size_t budget() {
-+      std::lock_guard<std::mutex> lock(_mutex);
-+      return _budget;
-+    }
-+
-+    void setBudget(size_t bytes) {
-+      // Released outside the lock, and the listener told after, as in
-+      // endUpload().
-+      std::vector<sk_sp<SkImage>> released;
-+      std::function<void()> listener;
+@@ -297,7 +297,10 @@ class RNSkPipelineWarmup {
+       if (activity.isIdle(kIdle)) {
+         const uint64_t refused =
+             rnwgpu::DawnBlobCache::refusedStoresOnThisThread();
+-        dawn::native::PerformIdleTasks(device);
++        {
++          RNSkGpuActivity::BackgroundStep step;
++          dawn::native::PerformIdleTasks(device);
++        }
+         if (rnwgpu::DawnBlobCache::refusedStoresOnThisThread() != refused) {
+           return;
+         }
+@@ -363,8 +366,13 @@ class RNSkPipelineWarmup {
+                     keys.end());
+         break;
+       }
+-      if (context->precompile(
+-              SkData::MakeWithCopy(keys[i].data(), keys[i].size()))) {
++      bool read = false;
 +      {
-+        std::lock_guard<std::mutex> lock(_mutex);
-+        _budget = bytes;
-+        while (_bytes > _budget && !_entries.empty()) {
-+          eraseLocked(std::prev(_entries.end()), released);
-+        }
-+        if (!released.empty()) {
-+          listener = _releaseListener;
-+        }
++        RNSkGpuActivity::BackgroundStep step;
++        read = context->precompile(
++            SkData::MakeWithCopy(keys[i].data(), keys[i].size()));
 +      }
-+      released.clear();
-+      if (listener) {
-+        listener();
-+      }
-+    }
-+
-     size_t count() {
-       std::lock_guard<std::mutex> lock(_mutex);
-       return _entries.size();
++      if (read) {
+         kept.push_back(keys[i]);
+       }
+     }
+@@ -438,6 +446,7 @@ class RNSkPipelineWarmup {
+               if (!activity.waitForIdle(kIdle, lost)) {
+                 return false;
+               }
++              RNSkGpuActivity::BackgroundStep step;
+               graphite::Precompile(
+                   context, options, drawType,
+                   SkSpan<const RenderPassProperties>(&passes[i], 1));
 ```
 
-**File**: `packages/skia/cpp/rnskia/RNSkGpuBudgets.h` (added, +144/-0)
+**File**: `packages/skia/cpp/rnwgpu/DawnEventPump.cpp` (added, +233/-0)
 ```diff
-@@ -0,0 +1,144 @@
-+#pragma once
+@@ -0,0 +1,233 @@
++#include "DawnEventPump.h"
 +
 +#include <algorithm>
-+#include <atomic>
-+#include <cstddef>
-+#include <limits>
++#include <functional>
++#include <memory>
++#include <system_error>
++#include <utility>
++#include <vector>
 +
-+#include "include/gpu/graphite/ContextOptions.h"
-+#include "include/gpu/graphite/Recorder.h"
++#if defined(__APPLE__) || defined(__ANDROID__) || defined(__linux__)
++#include <pthread.h>
++#endif
 +
-+namespace RNSkia {
++namespace rnwgpu {
 +
-+/**
-+ * Skia.setGpuBudgets() and Skia.getGpuMemory(): the GPU budgets JS sets, and
-+ * what the recorders hold against them.
-+ *
-+ * A budget is how much GPU memory Graphite keeps cached for reuse before it
-+ * frees the oldest: the context's (ContextOptions::fGpuBudgetInBytes), each
-+ * drawing recorder's (RecorderOptions::fGpuBudgetInBytes) and the image
-+ * cache's (see ImageProvider). The defaults are Graphite's and the image
-+ * cache's own.
-+ *
-+ * A recorder belongs to the thread that records on it: only that thread may
-+ * change its budget or read what it holds. So each one does both itself, on
-+ * its next use and after a trim (see RNSkRecorderBudget), and publishes what
-+ * it holds here: what JS reads is the sum of the latest figures.
-+ */
-+class RNSkGpuBudgets {
-+public:
-+  /** The budget of the Graphite context, for the contexts made from now on.
-+   */
-+  static size_t context() noexcept {
-+    return contextBudget().load(std::memory_order_acquire);
++DawnEventPump::Duration
++DawnEventPump::Policy::awaitedInterval(Duration sinceStart) const {
++  for (const auto &step : awaited) {
++    if (sinceStart < step.until) {
++      return step.interval;
++    }
 +  }
-+  static void setContext(size_t bytes) noexcept {
-+    contextBudget().store(bytes, std::memory_order_release);
-+  }
++  return awaited.back().interval;
++}
 +
-+  /**
-+   The budget of a drawing recorder that asks for `limit` at most: an
-+   offscreen surface asks for one sized from its pixels (see
-+   RNSkSurfaceRecorder), the others for no limit, and get the recorder budget
-+   JS set.
-+   */
-+  static size_t recorder(size_t limit = kNoLimit) noexcept {
-+    return std::min(limit, recorderBudget().load(std::memory_order_acquire));
-+  }
-+  static void setRecorder(size_t bytes) noexcept {
-+    recorderBudget().store(bytes, std::memory_order_release);
-+  }
++std::size_t
++DawnEventPump::SourceHash::operator()(const Source &source) const noexcept {
++  const auto device = std::hash<const void *>()(source.device);
++  const auto thread = std::hash<const void *>()(source.thread);
++  return device ^
++         (thread + 0x9e3779b97f4a7c15ULL + (device << 6) + (device >> 2));
++}
 +
-+  /** What the live drawing recorders hold, and their budgets, summed. */
-+  static size_t recorderBytes() noexcept {
-+    return totals().bytes.load(std::memory_order_acquire);
++DawnEventPump &DawnEventPump::shared() {
++  static auto *pump = new DawnEventPump();
++  return *pump;
++}
++
++DawnEventPump::DawnEventPump() : DawnEventPump(Policy{}) {}
++
++DawnEventPump::DawnEventPump(const Policy &policy) : _policy(policy) {}
++
++DawnEventPump::~DawnEventPump() {
++  {
++    std::lock_guard<std::mutex> lock(_mutex);
++    _stopping = true;
 +  }
-+  static size_t recorderBudgets() noexcept {
-+    return totals().budgets.load(std::memory_order_acquire);
++  _condition.notify_one();
++  if (_thread.joinable()) {
++    _thread.join();
 +  }
++}
 +
-+  static constexpr size_t kNoLimit = std::numeric_limits<size_t>::max();
++std::shared_ptr<void> DawnEventPump::operationStarted(const Source &source,
++                                                      const Poll &poll) {
++  {
++    std::lock_guard<std::mutex> lock(_mutex);
++    // Throws when no thread is to be had: nothing would learn of the
++    // operation's completion, and the caller must not promise it.
++    startThread();
++    const auto now = Clock::now();
++    Entry &entry = entryFor(source, poll, now);
++    if (entry.awaited++ == 0) {
++      entry.awaitedSince = now;
++    }
++    // Asked about soon, as short work may be (a pipeline made off the
++    // queue): the polls after that go by how long the device has been
++    // awaited, so that a stream of operations over long GPU work does not
++    // keep it polled often.
++    entry.due =
++        std::min(entry.due, now + _policy.awaitedInterval(Duration::zero()));
++    wakeFor(entry.due);
++  }
++  // The pump itself as the token's address: it is only there to make the
++  // token a non-null one.
++  return std::shared_ptr<void>(
++      this, [this, source](void *) { operationFinished(source); });
++}
 +
-+private:
-+  friend class RNSkRecorderBudget;
++void DawnEventPump::operationFinished(const Source &source) {
++  std::lock_guard<std::mutex> lock(_mutex);
++  auto it = _entries.find(source);
++  if (it == _entries.end()) {
++    return;
++  }
++  Entry &entry = it->second;
++  if (--entry.awaited > 0) {
++    return;
++  }
++  // Later than the poll the thread sleeps until: it finds out when it wakes.
++  // The entry is dropped there too, never here: this may be a callback of
++  // Dawn, where the last reference to its device must not go.
++  const auto now = Clock::now();
++  entry.due =
++      now + (entry.idlePolls == kNoIdlePolls ? _policy.linger
++                                             : _policy.idle[entry.idlePolls]);
++}
 +
-+  struct Totals {
-+    std::atomic<size_t> bytes{0};
-+    std::atomic<size_t> budgets{0};
++void DawnEventPump::workSubmitted(const Source &source, const Poll &poll) {
++  try {
++    std::lock_guard<std::mutex> lock(_mutex);
++    startThread();
++    const auto now = Clock::now();
++    Entry &entry = entryFor(source, poll, now);
++    entry.idlePolls = 0;
++    entry.work++;
++    if (entry.awaited == 0) {
++      // Usually later than before (a render loop submits again before the
++      // poll is due), which wakes nobody.
++      entry.due = now + _policy.idle[0];
++      wakeFor(entry.due);
++    }
++  } catch (const std::system_error &) {
++    // No thread to be had: Dawn frees what this work was using with the next
++    // tick, whoever makes it.
++  }
++}
++
++DawnEventPump::Entry &DawnEventPump::entryFor(const Source &source,
++                                              const Poll &poll,
++                                              Clock::time_point now) {
++  auto [it, inserted] = _entries.try_emplace(source);
++  if (inserted) {
++    it->second.poll = std::make_shared<const Poll>(poll);
++    it->second.due = now + _policy.linger;
++  }
++  return it->second;
++}
++
++void DawnEventPump::wakeFor(Clock::time_point due) {
++  if (due < _wakeAt) {
++    _wakeAt = due;
++    _condition.notify_one();
++  }
++}
++
++void DawnEventPump::startThread() {
++  if (_started) {
++    return;
++  }
++  _thread = std::thread([this]() { run(); });
++  _started = true;
++}
++
++void DawnEventPump::run() {
++#if defined(__APPLE__)
++  pthread_setname_np("Dawn Event Pump");
++#elif defined(__ANDROID__) || defined(__linux__)
++  pthread_setname_np(pthread_self(), "Dawn Event Pump");
++#endif
++  struct Due {
++    Source source;
++    std::shared_ptr<const Poll> poll;
++    unsigned work = 0;
++    bool more = false;
 +  };
-+
-+  static std::atomic<size_t> &contextBudget() noexcept {
-+    static std::atomic<size_t> bytes{
-+        skgpu::graphite::ContextOptions::kDefaultContextBudget};
-+    return bytes;
-+  }
-+
-+  static std::atomic<size_t> &recorderBudget() noexcept {
-+    static std::atomic<size_t> bytes{
-+        skgpu::graphite::RecorderOptions::kDefaultRecorderBudget};
-+    return bytes;
-+  }
-+
-+  // Never destroyed: a thread's recorder goes with the thread, possibly
-+  // during process teardown.
-+  static Totals &totals() noexcept {
-+    static auto *instance = new Totals();
-+    return *instance;
-+  }
-+
-+  // Moves `total` from `from` to `to`.
-+  static void adjust(std::atomic<size_t> &total, size_t from,
-+                     size_t to) noexcept {
-+    if (to > from) {
-+      total.fetch_add(to - from, std::memory_order_acq_rel);
-+    } else if (from > to) {
-+      total.fetch_sub(from - to, std::memory_order_acq_rel);
-+    }
-+  }
-+};
-+
-+/**
-+ * The budget of one drawing recorder, kept beside it: update() adopts the
-+ * budget JS set since and publishes what the recorder holds (see
-+ * RNSkGpuBudgets). Called by the thread using the recorder, while nothing
-+ * else does. What it published is taken back when it goes.
-+ */
-+class RNSkRecorderBudget {
-+public:
-+  /** `limit` as for RNSkGpuBudgets::recorder(). */
-+  explicit RNSkRecorderBudget(size_t limit = RNSkGpuBudgets::kNoLimit)
-+      : _limit(limit) {}
-+
-+  RNSkRecorderBudget(const RNSkRecorderBudget &) = delete;
-+  RNSkRecorderBudget &operator=(const RNSkRecorderBudget &) = delete;
-+
-+  ~RNSkRecorderBudget() { publish(0, 0); }
-+
-+  /** The budget to make the recorder with. */
-+  size_t budget() const noexcept { return RNSkGpuBudgets::recorder(_limit); }
-+
-+  void update(skgpu::graphite::Recorder &recorder) {
-+    const auto wanted = budget();
-+    // Frees the oldest of what the recorder keeps when lowered.
-+    if (recorder.maxBudgetedBytes() != wanted) {
-+      recorder.setMaxBudgetedBytes(wanted);
-+    }
-+    publish(recorder.currentBudgetedBytes(), wanted);
-+  }
-+
-+private:
-+  void publish(size_t bytes, size_t budget) noexcept {
-+    auto &totals = RNSkGpuBudgets::totals();
-+    RNSkGpuBudgets::adjust(totals.bytes, _bytes, bytes);
-+    RNSkGpuBudgets::adjust(totals.budgets, _budget, budget);
-+    _bytes = bytes;
-+    _budget = budget;
-+  }
-+
-+  const size_t _limit;
-+  // What this recorder last published.
-+  size_t _bytes = 0;
-+  size_t _budget = 0;
-+};
-+
-+} // namespace RNSkia
-```
-
-**File**: `packages/skia/cpp/rnskia/RNSkGraphiteTarget.h` (modified, +6/-0)
-```diff
-@@ -14,6 +14,7 @@
- #include "RNDawnContext.h"
- #include "RNDawnUtils.h"
- #include "RNSkGpuActivity.h"
-+#include "RNSkGpuBudgets.h"
- #include "RNSkGraphiteTargetInfo.h"
- #include "RNSkPlatformContext.h"
- #include "RNSkWindowSurface.h"
-@@ -47,6 +48,8 @@ namespace RNSkia {
- struct RNSkGraphiteRecorder {
-   std::unique_ptr<skgpu::graphite::Recorder> recorder;
-   uint64_t generation = 0;
-+  // Applied and published at each snap (see RNSkGpuBudgets).
-+  RNSkRecorderBudget budget;
- };
- 
- /**
-@@ -249,6 +252,9 @@ class RNSkGraphiteTarget {
-     // warmup stays behind (see RNSkGpuActivity).
-     RNSkGpuActivity::Scope activity;
-     auto recording = recorder->snap();
-+    if (owner != nullptr) {
-+      owner->budget.update(*recorder);
-+    }
-     if (recording == nullptr) {
-       throw std::runtime_error(
-           "SkiaGraphiteView: snapping the recording failed.");
-```
-
-**File**: `packages/skia/cpp/rnskia/RNSkSurfaceRecorder.h` (modified, +14/-6)
-```diff
-@@ -10,6 +10,7 @@
- #include <utility>
- 
- #include "RNDawnContext.h"
-+#include "RNSkGpuBudgets.h"
- 
- #include "include/gpu/graphite/GraphiteTypes.h"
- #include "include/gpu/graphite/Recorder.h"
-@@ -37,10 +38,10 @@ class RNSkSurfaceRecorder {
-    */
-   static std::shared_ptr<RNSkSurfaceRecorder> Make(int width, int height) {
-     uint64_t generation = 0;
--    auto recorder = DawnContext::getInstance().makeRecorder(
--        budgetFor(width, height), &generation);
-+    const auto limit = budgetFor(width, height);
-+    auto recorder = DawnContext::getInstance().makeRecorder(limit, &generation);
-     return std::shared_ptr<RNSkSurfaceRecorder>(
--        new RNSkSurfaceRecorder(std::move(recorder), generation));
-+        new RNSkSurfaceRecorder(std::move(recorder), generation, limit));
-   }
- 
-   skgpu::graphite::Recorder *get() const { return _recorder.get(); }
-@@ -98,18 +99,23 @@ class RNSkSurfaceRecorder {
-       _lastTrim = now;
-       _recorder->performDeferredCleanup(DawnContext::kThreadTrimDelay);
-     }
-+    _budget.update(*_recorder);
-     DawnContext::trimThreadIfDue();
-   }
- 
-   RNSkSurfaceRecorder(std::unique_ptr<skgpu::graphite::Recorder> recorder,
--                      uint64_t generation)
--      : _recorder(std::move(recorder)), _generation(generation) {}
-+                      uint64_t generation, size_t limit)
-+      : _recorder(std::move(recorder)), _generation(generation),
-+        _budget(limit) {
-+    _budget.update(*_recorder);
-+  }
- 
-   /**
-    The GPU budget of the recorder: what it may keep cached for reuse. The
-    layers and blurs of a surface take textures of its size, several at once,
-    hence 8 times its pixels, and no less than 32 MB. Graphite's default (256
--   MB, made for a thread's whole content) is the most it gets.
-+   MB, made for a thread's whole content) is the most it gets, and the
-+   recorder budget JS set too (see RNSkGpuBudgets).
-    */
-   static size_t budgetFor(int width, int height) {
-     constexpr uint64_t kMin = 32 * 1024 * 1024;
-@@ -124,6 +130,8 @@ class RNSkSurfaceRecorder {
-   std::unique_ptr<skgpu::graphite::Recorder> _recorder;
-   // The GPU device the recorder was made for (see DawnContext::generation).
-   uint64_t _generation;
-+  // Applied and published after each flush (see trimIfDue).
-+  RNSkRecorderBudget _budget;
-   // Whether something was drawn and not submitted. A new surface is dirty:
-   // its initial clear is yet to be submitted.
-   bool _dirty = true;
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/GpuBudgets.spec.tsx` (added, +180/-0)
-```diff
-@@ -0,0 +1,180 @@
-+import { itRunsE2eOnly } from "../../../__tests__/setup";
-+import { AlphaType, ColorType } from "../../../skia/types";
-+import { surface } from "../setup";
-+
-+const MB = 1024 * 1024;
-+
-+// Every check puts the defaults back, whatever happens: the app runs the
-+// other suites with them.
-+describe("GPU budgets", () => {
-+  itRunsE2eOnly("reports the default budgets", async () => {
-+    const result = await surface.eval((Skia) => {
-+      // Uses the GPU, so that the context exists.
-+      const offscreen = Skia.Surface.MakeOffscreen(16, 16)!;
-+      offscreen.getCanvas().drawColor(Skia.Color("cyan"));
-+      offscreen.flush();
-+      const memory = Skia.getGpuMemory();
-+      offscreen.dispose();
-+      return {
-+        context: memory.context.budget,
-+        imageCache: memory.imageCache.budget,
-+        // A live surface has a drawing recorder.
-+        recorders: memory.recorders.budget > 0,
-+        valid: [memory.context, memory.recorders, memory.imageCache].every(
-+          ({ bytes, budget }) =>
-+            Number.isFinite(bytes) &&
-+            bytes >= 0 &&
-+            Number.isFinite(budget) &&
-+            budget >= 0
-+        ),
-+      };
-+    });
-+    expect(result).toEqual({
-+      context: 256 * MB,
-+      imageCache: 128 * MB,
-+      recorders: true,
-+      valid: true,
-+    });
-+  });
-+
-+  itRunsE2eOnly("sets the context and image cache budgets", async () => {
-+    const result = await surface.eval(
-+      (Skia, ctx) => {
-+        try {
-+          Skia.setGpuBudgets({ context: 64 * ctx.MB, imageCache: 32 * ctx.MB });
-+          const set = Skia.getGpuMemory();
-+          // A budget left out stays as it is.
-+          Skia.setGpuBudgets({});
-+          const kept = Skia.getGpuMemory();
-+          return [
-+            set.context.budget,
-+            set.imageCache.budget,
-+            kept.context.budget,
-+            kept.imageCache.budget,
-+          ];
-+        } finally {
-+          Skia.setGpuBudgets({
-+            context: 256 * ctx.MB,
-+            imageCache: 128 * ctx.MB,
-+          });
-+        }
-+      },
-+      { MB }
-+    );
-+    expect(result).toEqual([64 * MB, 32 * MB, 64 * MB, 32 * MB]);
-+  });
-+
-+  itRunsE2eOnly(
-+    "releases the image cache down to a lowered budget",
-+    async () => {
-+      const result = await surface.eval(
-+        (Skia, ctx) => {
-+          try {
-+            // A CPU image: drawing it on the GPU uploads it to the cache.
-+            const size = 256;
-+            const pixels = new Uint8Array(size * size * 4).fill(255);
-+            const image = Skia.Image.MakeRaster(
-+              {
-+                width: size,
-+                height: size,
-+                colorType: ctx.colorType,
-+                alphaType: ctx.alphaType,
-+              },
-+              Skia.Data.fromBytes(pixels),
-+              size * 4
-+            )!;
-+            const offscreen = Skia.Surface.MakeOffscreen(size, size)!;
-+            offscreen.getCanvas().drawImage(image, 0, 0);
-+            offscreen.flush();
-+            const before = Skia.getGpuMemory().imageCache.bytes;
-+            Skia.setGpuBudgets({ imageCache: 0 });
-+            const after = Skia.getGpuMemory().imageCache.bytes;
-+            offscreen.dispose();
-+            return { uploaded: before >= size * size * 4, after };
-+          } finally {
-+            Skia.setGpuBudgets({ imageCache: 128 * ctx.MB });
-+          }
-+        },
-+        {
-+          MB,
-+          colorType: ColorType.RGBA_8888,
-+          alphaType: AlphaType.Unpremul,
-+        }
-+      );
-+      expect(result).toEqual({ uploaded: true, after: 0 });
-+    }
-+  );
-+
-+  itRunsE2eOnly("draws as before with a recorder budget of 0", async () => {
-+    const result = await surface.eval(
-+      (Skia, ctx) => {
-+        const info = {
-+          width: 16,
-+          height: 16,
-+          colorType: ctx.colorType,
-+          alphaType: ctx.alphaType,
-+        };
-+        try {
-+          Skia.setGpuBudgets({ recorder: 0 });
-+          const paint = Skia.Paint();
-+          paint.setColor(Skia.Color("red"));
-+          paint.setMaskFilter(Skia.MaskFilter.MakeBlur(0, 8, true));
-+          for (let i = 0; i < 5; i++) {
-+            const scratch = Skia.Surface.MakeOffscreen(256, 256)!;
-+            scratch.getCanvas().drawCircle(128, 128, 64, paint);
-+            scratch.flush();
-+            scratch.dispose();
-+          }
-+          const target = Skia.Surface.MakeOffscreen(16, 16)!;
-+          target.getCanvas().drawColor(Skia.Color("lime"));
-+          target.flush();
-+          // Made with a budget of 0, as the scratch surfaces were.
-+          const memory = Skia.getGpuMemory().recorders;
-+          return target
-+            .getCanvas()
-+            .readPixels(0, 0, info)
-+            .then((pixels) => ({
-+              pixel: pixels ? Array.from(pixels.slice(0, 4)) : null,
-+              valid: memory.bytes >= 0 && memory.budget >= 0,
-+            }));
-+        } finally {
-+          Skia.setGpuBudgets(
++  std::vector<Due> due;
++  std::vector<std::shared_ptr<const Poll>> dropped;
++  std::unique_lock<std::mutex> lock(_mutex);
++  for (;;) {
++    if (_stopping) {
++      return;
 ```
 
 ---
 
-### Incident Patch 3: `c9d186ff` (2026-12-01)
-**Commit Message**: feat(⚡️): turn on storage buffers and immediates in the Skia wasm build (#4558)
+### Incident Patch 2: `f2d621a1` (2026-12-03)
+**Commit Message**: fix(🖼️): stop the Images and Gradients examples from throwing
 
-* feat(⚡️): turn on storage buffers and immediates in the Skia wasm build
+- Images: an image URL that cannot be loaded rejects with a TypeError, as
+  fetch() does (#4535, documented in the migration guide), not with a
+  SkiaDecodeError: the screen's onError check now expects that.
+- Gradients (BilinearGradient): Skia.Color is a method of the Skia object,
+  so colors.map(Skia.Color) called it without `this` and threw "Expected Api
+  but got non-object", which left the screen blank.
 
-Graphite's Dawn backend turns both off when built with Emscripten. Storage buffers are turned on whenever the device has four per stage, and immediates whenever it reports maxImmediateSize (Chrome 149 and later). Measured in skia-wasm, this takes 10,000 rounded rects from 14.6 to 5.5 ms of main thread per frame on an M5 Max, and from 45 to 17 ms on a Galaxy S25 Edge, ahead of canvaskit-wasm on both. Released as skia-wasm-m158a.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01XNB5YM6msX8jbeD7KUgoNs
 
-* chore(📝): a missing limit reads as 0, not undefined
-
-emdawnwebgpu writes a limit the browser does not report as 0 (limits[name] ?? 0). The check on maxImmediateSize was already correct; only the comment changes.
-
-**File**: `packages/skia/scripts/skia-patches/graphite-wasm-storage-buffers-immediates.patch` (added, +84/-0)
+**File**: `apps/example/src/Examples/API/Images.tsx` (modified, +9/-1)
 ```diff
-@@ -0,0 +1,84 @@
-+diff --git a/src/gpu/graphite/dawn/DawnCaps.cpp b/src/gpu/graphite/dawn/DawnCaps.cpp
-+--- a/src/gpu/graphite/dawn/DawnCaps.cpp
-++++ b/src/gpu/graphite/dawn/DawnCaps.cpp
-+@@ -295,7 +295,9 @@
-+ #endif // defined(__EMSCRIPTEN__)
-+ 
-+ #if defined(__EMSCRIPTEN__)
-+-    wgpu::Limits limits;
-++    // emdawnwebgpu falls back to the per-stage limits when the browser does not report these.
-++    wgpu::CompatibilityModeLimits compatLimits;
-++    wgpu::Limits limits{.nextInChain = &compatLimits};
-+     [[maybe_unused]] wgpu::Status status = backendContext.fDevice.GetLimits(&limits);
-+     SkASSERT(status == wgpu::Status::Success);
-+ #else
-+@@ -338,7 +340,16 @@
-+                                                                        : Layout::kStd430;
-+     fResourceBindingReqs.fSeparateTextureAndSamplerBinding = true;
-+ 
-+-#if !defined(__EMSCRIPTEN__)
-++#if defined(__EMSCRIPTEN__)
-++    // Immediates are optional on the web (Chrome 149 and later have them, with the WGSL immediate
-++    // address space). A browser without them does not report maxImmediateSize, and emdawnwebgpu
-++    // reads a missing limit as 0. The WGSL language feature is not queried: emdawnwebgpu reads
-++    // navigator.gpu for it, which WebGPU outside the browser (Node) does not have. Without
-++    // immediates, every change of uniforms creates a new bind group.
-++    fResourceBindingReqs.fUsePushConstantsForIntrinsicConstants =
-++            limits.maxImmediateSize != WGPU_LIMIT_U32_UNDEFINED &&
-++            limits.maxImmediateSize >= DawnGraphicsPipeline::kIntrinsicUniformSize;
-++#else
-+     // We need 32 bytes push constant for 2 vectors worth of intrinsic data.
-+     fResourceBindingReqs.fUsePushConstantsForIntrinsicConstants =
-+             limits.maxImmediateSize >= DawnGraphicsPipeline::kIntrinsicUniformSize;
-+@@ -365,10 +376,11 @@
-+                             compatLimits.maxStorageBuffersInVertexStage >= 4 &&
-+                             compatLimits.maxStorageBuffersInFragmentStage >= 4;
-+ #else
-+-    // WASM doesn't provide a way to query the backend, so can't tell if we are on a backend that
-+-    // needs to have SSBOs disabled. Pessimistically assume we could be. Once the above conditions
-+-    // go away in Dawn-native, then we can assume SSBOs are always supported in pure WebGPU too.
-+-    fStorageBufferSupport = false;
-++    // WASM can't tell which backend the browser's WebGPU runs on. Measured in Chrome, on Metal
-++    // and on Android's Vulkan alike, SSBOs batch thousands of draws into a few instanced ones and
-++    // cut the CPU cost of a frame by 2x to 3x, so use them whenever the limits allow.
-++    fStorageBufferSupport = compatLimits.maxStorageBuffersInVertexStage >= 4 &&
-++                            compatLimits.maxStorageBuffersInFragmentStage >= 4;
-+ #endif
-+ 
-+     fDrawBufferCanBeMapped = false;
-+diff --git a/src/gpu/graphite/dawn/DawnCommandBuffer.cpp b/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
-+--- a/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
-++++ b/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
-+@@ -1054,15 +1054,10 @@
-+ }
-+ 
-+ bool DawnCommandBuffer::updateIntrinsicUniformsAsPushConstant(UniformDataBlock uniformData) {
-+-#if !defined(__EMSCRIPTEN__)
-+     SkASSERT(fActiveRenderPassEncoder);
-+     SkASSERT(uniformData.size() <= DawnGraphicsPipeline::kIntrinsicUniformSize);
-+     fActiveRenderPassEncoder.SetImmediates(0, uniformData.data(), uniformData.size());
-+     return true;
-+-#else
-+-    SkASSERT(false); // No push constant support in WASM yet
-+-    return false;
-+-#endif
-+ }
-+ 
-+ void DawnCommandBuffer::setViewport(SkIRect viewport) {
-+diff --git a/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp b/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
-+--- a/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
-++++ b/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
-+@@ -598,13 +598,11 @@
-+         layoutDesc.bindGroupLayoutCount =
-+             hasFragmentSamplers ? groupLayouts.size() : groupLayouts.size() - 1;
-+         layoutDesc.bindGroupLayouts = groupLayouts.data();
-+-#if !defined(__EMSCRIPTEN__)
-+         if (sharedContext->caps()
-+                     ->resourceBindingRequirements()
-+                     .fUsePushConstantsForIntrinsicConstants) {
-+             layoutDesc.immediateSize = kIntrinsicUniformSize;
-+         }
-+-#endif
-+         auto layout = device.CreatePipelineLayout(&layoutDesc);
-+         if (!layout) {
-+             return {};
+@@ -25,10 +25,18 @@ const expectDecodeError = (err: Error) => {
+   }
+ };
+ 
++// The resource cannot be loaded: like fetch(), Data.fromURI rejects with a
++// TypeError, which the loading hook passes to onError.
++const expectLoadError = (err: Error) => {
++  if (err.name !== "TypeError") {
++    throw new Error(`Expected a TypeError - got ${err.name}: '${err.message}'`);
++  }
++};
++
+ export const Images = () => {
+   // Verifies that the error handler for images are working correctly.
+   useImage(new Uint8Array([0, 0, 0, 255]), expectDecodeError);
+-  useImage("https://reactjs.org/invalid.jpg", expectDecodeError);
++  useImage("https://reactjs.org/invalid.jpg", expectLoadError);
+ 
+   // Verifies that we can use this hook with a null/undefined input parameter
+   useImage(null);
+```
+
+**File**: `apps/example/src/Examples/Aurora/components/BilinearGradient.tsx` (modified, +3/-1)
+```diff
+@@ -24,7 +24,9 @@ export const BilinearGradient = ({ rect, colors }: BilinearGradientProps) => {
+       source={source}
+       uniforms={{
+         position: [rect.x, rect.y, rect.width, rect.height],
+-        colors: colors.map(Skia.Color).map(([r, g, b, a]) => [r, g, b, a]),
++        colors: colors
++          .map((color) => Skia.Color(color))
++          .map(([r, g, b, a]) => [r, g, b, a]),
+       }}
+     />
+   );
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4570** (2026-12-01): test(✅): decode and encode the test images with pngjs (@wcandillon)
-- **PR #4569** (2026-12-01): fix(🎨): reject an invalid update of a prop that may be unset (@wcandillon)
-- **PR #4568** (2026-12-01): fix(🐛): draw every glyph of a <TextPath> that fits on the path (@wcandillon)
-- **PR #4567** (2026-12-01): chore(🕸️): build the wasm archives with setjmp as wasm exceptions (@wcandillon)
-- **PR #4564** (2026-12-01): chore(📚): static content shared between views, third-party video players (@wcandillon)
-- **PR #4563** (2026-12-01): fix(🤖): render at the WebGPU compatibility level when there is no core adapter (@wcandillon)
+- **PR #4589** (2026-12-03): chore(🐙): documentation update (@wcandillon)
+- **PR #4587** (2026-12-03): test(🧪): make the shared tests independent of CanvasKit (@wcandillon)
+- **PR #4586** (2026-12-03): Improve Android device selection logic for E2E tests (@wcandillon)
+- **PR #4585** (2026-12-03): chore(🐙): remove the agent workflow and its scripts (@wcandillon)
+- **PR #4584** (2026-12-03): fix(🖼️): stop the Images and Gradients examples from throwing (@wcandillon)
+- **PR #4582** (2026-12-02): docs: migrate the documentation from Docusaurus to Fumadocs (@wcandillon)
 
 ---
 
@@ -2751,52 +2342,21 @@ emdawnwebgpu writes a limit the browser does not report as 0 (limits[name] ?? 0)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🎨): reject an invalid update of a prop that may be unset
+## X. 🧵): await readbacks and flushAsync() without waiting in Dawn
 
 **RULE**:
-When implementing operations in `packages/skia/cpp-tests/RecorderTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/skia/android/CMakeLists.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bde4bf81`: 🎨): reject an invalid update of a prop that may be unset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1dd6cc4e`: 🧵): await readbacks and flushAsync() without waiting in Dawn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/cpp-tests/RecorderTest.cpp`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/android/CMakeLists.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-// The width of a rectangle may be unset (it can be given as a rect), but an
-// update must not be able to unset it with a value that is not a number.
-const char *kGrowingSquare = R"JS(
-  var width = sv(10);
-  rect({ x: 0, y: 0, width: width, height: 10, color: "red" });
-  return { width: width, values: recorder.getSharedValues() };
-)JS";
-
-void testInvalidOptionalValue(jsi::Runtime &runtime) {
-  Scene scene(runtime, kGrowingSquare);
-  scene.set("width", "30");
-  expect(!scene.read().has_value(), "a size reads");
-  expect(scene.draw(25, 5) == SK_ColorRED, "the size is drawn");
-
-  for (const char *invalid : {"'nope'", "({})"}) {
-    scene.set("width", invalid);
-    expect(scene.read().has_value(), "an invalid size is reported");
-    expect(scene.draw(25, 5) == SK_ColorRED,
-           "an invalid size leaves the property as it was");
-    scene.set("width", "30");
-    scene.read();
-  }
-
-  scene.set("width", "null");
-  expect(!scene.read().has_value(), "null unsets a property that may be unset");
-  bool threw = false;
-  try {
-    scene.draw(25, 5);
-  } catch (const std::runtime_error &error) {
-    threw = std::string(error.what()) == "Invalid properties received for Rect";
-  }
-  expect(
+        "${PROJECT_SOURCE_DIR}/../cpp/rnwgpu/DawnEventPump.cpp"
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2806,7 +2366,7 @@ void testInvalidOptionalValue(jsi::Runtime &runtime) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bde4bf81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1dd6cc4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

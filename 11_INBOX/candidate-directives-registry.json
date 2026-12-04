@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:23:11.583Z",
+  "last_updated": "2026-12-04T02:33:23.639Z",
   "directives": [
     {
       "id": "CD-001",
@@ -104027,6 +104027,37 @@
       "source_repo": "clockworklabs-spacetimedb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DFA5A6-override-vulnerable-cross-spawn-ws-and-w.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-D48C",
+      "directive_title": "🧵): await readbacks and flushAsync() without waiting in Dawn",
+      "source_repo": "shopify-react-native-skia-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-D48C-await-readbacks-and-flushasync-without-waiting-in-dawn.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-CCEQ",
+      "directive_title": "Merge 'postgres/frontend: register date, timestamp and timestamptz types' from G",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "d54f14fc",
+      "staged_file": "11_INBOX/candidate-directives/CD-CCEQ-merge-postgres-frontend-register-date-timestamp-and-timestamptz-types-from-g.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-48413B",
+      "directive_title": "🧵): await readbacks and flushAsync() without waiting in Dawn",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "shopify-react-native-skia",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-48413B--await-readbacks-and-flushasync-without-.md",
       "staged_date": "2026-12-04"
     }
   ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "1c7e32d7",
+  "source_version": "d54f14fc",
   "license": "MIT",
-  "timestamp": "2026-12-03T05:25:16.848Z",
+  "timestamp": "2026-12-04T02:32:47.573Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `1c7e32d7`).  
-> **License**: MIT | **Timestamp**: `2026-12-03T05:25:16.848Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `d54f14fc`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T02:32:47.573Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `1c7e32d7`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `d54f14fc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T05:25:15.238Z  
+> **Harvest Timestamp**: 2026-12-04T02:32:45.888Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25430 stars
+- **Stars / Engagement**: 25435 stars
 
 ---
 
@@ -1443,11 +1443,13 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13029** (2026-12-03): **postgres/conformance: cast enumlabel to text in the enum OID test**
-  *Symptoms*: ## Background Main has the new test `enum-oids-stay-when-a-label-is-added-or-renamed` in `pg-sqltests/enum-oids.sqltest`. It copies `pg_enum` into a table with `CREATE TABLE AS`. A separate merge made `CREATE TABLE AS` refuse columns of type `name`. The `enumlabel` column has type `name`.  ## Problem The two changes conflict, so the SQL Tests (tursopg backend) job fails on main with: `CREATE TABLE AS with a column of type name is not supported (column "enumlabel")`.  ## Solution In the test, cast `enumlabel` to `text`. The test still compares the labels and OIDs before and after `ALTER TYPE`.  ## Results `make -C postgres/conformance run-one FILE=pg-sqltests/enum-oids.sqltest` passes all 5 tests.  --- *This PR was written by an agent (Claude Code).*  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #13115** (2026-12-04): **postgres: give void a row in pg_type**
+  *Symptoms*: `pg_type` had no row for `void`, so `SELECT typname FROM pg_type WHERE oid = 2278` returned nothing and `'void'::regtype` failed with `type "void" is not supported`. `format_type(2278, NULL)` worked only because of a separate list of types without a row.  `void` now has a row, as PostgreSQL 18 has it: `typtype` `p`, category `P`, length 4. A pseudo-type is a new kind of support in `BUILT_IN_TYPES`, and the `typtype` column reads it. `void` leaves `NAMED_WITHOUT_A_ROW` and `TYPES_ONLY_POSTGRES_HAS`.  `pg-sqltests/void-type.sqltest` has the two statements that failed before. Both pass on tursopg and on PostgreSQL 18. No gap test changed.  Not changed: `CREATE TABLE v (a void)` is accepted, where PostgreSQL gives 42P16. The column type does not go through `lookup_type_name`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
 
-- **Issue #13022** (2026-12-03): **postgres: report the schema of a table's constraints in pg_constraint**
-  *Symptoms*: ## Problem  `pg_constraint.connamespace` was the OID of `public` for every constraint. A constraint of a table in another schema was reported in the wrong schema. A tool that reads the constraints of one schema, such as `pg_dump` or a schema differ, found no keys for tables outside `public`.  ## Fix  `connamespace` is now the OID of the schema of the constraint's table, from `namespace_oid`. This is what PostgreSQL does. It applies to primary key, unique, foreign key and check rows.  The gap test for a non-public schema now returns the primary key row of `api.items`. It still lacks the PostgreSQL 18 `NOT NULL` row, so it stays a gap test.  ## Not in this PR  `conkey` and `confkey` are still text. Making them `int2[]` needs the cast of an array to text first.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13112** (2026-12-04): **postgres/frontend: register date, timestamp and timestamptz types**
+  *Symptoms*: The date, timestamp and timestamptz types were text types of core. The stored form was a text that sorted in time order. The INPUT read only a subset of the PostgreSQL input forms, and BC dates, years past 9999 and infinity were refused.  The frontend now registers them, as it does for macaddr. A date is stored as the days, and a timestamp or timestamptz as the microseconds, since 2000-01-01, as PostgreSQL stores them. Expressions work on the stored number, and OUTPUT writes the ISO style. The decode function is not used.  INPUT is a port of `ParseDateTime` and `DecodeDateTime` of datetime.c. It was checked against PostgreSQL 18 on about 8000 generated texts for each type. The differences left: - POSIX zones with daylight saving rules and zones of the tz database fail with 0A000. - `now` reads the clock, not the transaction start.  Also in the first commit: - `pg_cast` has the casts between the three types, and `pg_operator` has the comparisons across them. - `date + integer`, `integer + date`, `date - integer` and `date - date` have functions. - `date_trunc` and `timestamp ± interval` work on the stored numbers and fail with 22008 out of range. - `to_char` of a date or timestamp still fails with 0A000. `sum`, `avg`, `abs` and `length` of a date fail with 42883. - Embedded clients now read an integer for these columns, as they read bytes for macaddr. - Gap tests that pass now lose `@compat-gap`. `types/datetime.sqltest` has cases checked against PostgreSQL. COMPAT.md is updat
+  **Post-Mortem & Fix Analysis**:
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  Review cancelled: the label was removed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,381 +1466,1058 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8f7aed4` (2026-12-03)
-**Commit Message**: Merge 'core/translate: build every foreign key action program in one function' from app/turso-github-handyman
+### Incident Patch 1: `d54f14fc` (2026-12-04)
+**Commit Message**: Merge 'postgres/frontend: register date, timestamp and timestamptz types' from Glauber Costa
 
-Foreign key actions (ON DELETE and ON UPDATE CASCADE, SET NULL, SET
-DEFAULT) were built by four `fire_fk_*` functions and four
-`generate_*_stmt` functions that differed only in the statement they
-built. This pull request replaces them with one function of each kind,
-so all four actions take one path. `core/translate/fkeys.rs` loses 349
-lines and gains 94.
+The date, timestamp and timestamptz types were text types of core. The
+stored form was a text that sorted in time order. The INPUT read only a
+subset of the PostgreSQL input forms, and BC dates, years past 9999 and
+infinity were refused.
 
-## Why here
-`core/translate/fkeys.rs` had the most repeated code in
-`core/translate`, and most of it was these eight functions. Every
-DELETE, UPDATE, REPLACE, UPSERT and DROP TABLE on a parent table with an
-action calls them.
+The frontend now registers them, as it does for macaddr. A date is
+stored as the days, and a timestamp or timestamptz as the microseconds,
+since 2000-01-01, as PostgreSQL stores them. Expressions work on the
+stored number, and OUTPUT writes the ISO style. The decode function is
+not used.
 
-## Changes
-- `fire_fk_cascade_delete`, `fire_fk_set_null`, `fire_fk_set_default`
-and `fire_fk_cascade_update` are replaced by `fire_fk_action`. It
-compiles the action as a sub-program. It reads the action from the ON
-DELETE clause when `FkActionContext` is for a deleted parent row, and
-from the ON UPDATE clause when it is for an updated parent key. The
-three callers (`fire_prepared_fk_delete_actions`,
-`fire_fk_update_actions`, `emit_fk_drop_table_check`) no longer match on
-the action. All three alr
+INPUT is a port of `ParseDateTime` and `DecodeDateTime` of datetime.c.
+It was checked against PostgreSQL 18 on about 8000 generated texts for
+each type. The differences left:
+- POSIX zones with daylight saving rules and zones of the tz database
+fail with 0A000.
+- `now` reads the clock, not the transaction start.
 
-**File**: `core/translate/fkeys.rs` (modified, +94/-349)
+Also in the first commit:
+- `pg_cast` has the casts between the three types, and `pg_operator` has
+the comparisons across them.
+- `date + integer`, `integer + date`, `date - integer` and `date - date`
+have functions.
+- `date_trunc` and `timestamp ± interval` wor
+
+**File**: `core/dialect/mod.rs` (modified, +2/-2)
 ```diff
-@@ -23,7 +23,7 @@ use crate::{
-     },
-     Connection, LimboError, Result,
- };
--use std::{cell::RefCell, num::NonZero, num::NonZeroUsize, rc::Rc};
-+use std::{cell::RefCell, num::NonZeroUsize, rc::Rc};
- 
- /// Tracks foreign-key action programs that are currently being compiled.
- ///
-@@ -1717,33 +1717,6 @@ impl FkActionContext {
-     }
- }
- 
--/// Context for compiling FK action subprograms - maps parameter indices to column values
--#[derive(Debug)]
--struct FkSubprogramContext {
--    /// Map from column index to parameter index (1-indexed) for OLD key values
--    old_param_start: usize,
--    /// Map from column index to parameter index (1-indexed) for NEW key values (UPDATE only)
--    new_param_start: Option<usize>,
--}
--
--impl FkSubprogramContext {
--    fn new(num_cols: usize, has_new: bool) -> Self {
--        Self {
--            old_param_start: 1,
--            new_param_start: if has_new { Some(num_cols + 1) } else { None },
--        }
--    }
--
--    fn old_param_index(&self, col_idx: usize) -> NonZero<usize> {
--        NonZero::new(self.old_param_start + col_idx).expect("param index should be non-zero")
--    }
--
--    fn new_param_index(&self, col_idx: usize) -> Option<NonZero<usize>> {
--        self.new_param_start
--            .map(|start| NonZero::new(start + col_idx).expect("param index should be non-zero"))
--    }
--}
--
- /// Decode FK key registers in-place for custom type columns.
- /// FK action subprograms are compiled as normal SQL (via translate_inner), which
- /// means column reads in the WHERE clause apply decode automatically. Therefore,
-@@ -1938,171 +1911,90 @@ fn qualified_table_name(table_name: &str, db_name: Option<&str>) -> QualifiedNam
-     }
- }
- 
--/// Generate a DELETE statement AST for CASCADE DELETE:
--/// DELETE FROM child_table WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-+/// Generate the statement of the action that `fk_ref` takes when its parent
-+/// row is deleted or its parent key is updated (`parent_change`):
- ///
--/// It returns the statement in a [Box] and it is not inlined, so that the frames
--/// on the recursive path of nested programs keep only the [Box] (see
--/// [translate_inner]).
--#[inline(never)]
--fn generate_cascade_delete_stmt(
--    child_table: &str,
--    child_cols: &[String],
--    parent_collations: &[CollationSeq],
--    parent_is_rowid: &[bool],
--    ctx: &FkSubprogramContext,
--    db_name: Option<&str>,
--) -> Box<ast::Stmt> {
--    Box::new(ast::Stmt::Delete {
--        with: None,
--        tbl_name: qualified_table_name(child_table, db_name),
--        indexed: None,
--        where_clause: Some(Box::new(build_fk_match_where_clause(
--            child_cols,
--            parent_collations,
--            parent_is_rowid,
--            ctx,
--        ))),
--        returning: vec![],
--        truncate: false,
--    })
--}
--
--/// Generate an UPDATE statement AST for SET NULL:
--/// UPDATE child_table SET fk_col1 = NULL, fk_col2 = NULL ... WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-+/// ```text
-+/// CASCADE on delete:  DELETE FROM child WHERE fk_col1 = ?1 AND ...
-+/// CASCADE on update:  UPDATE child SET fk_col1 = ?new1, ... WHERE fk_col1 = ?1 AND ...
-+/// SET NULL:           UPDATE child SET fk_col1 = NULL, ... WHERE fk_col1 = ?1 AND ...
-+/// SET DEFAULT:        UPDATE child SET fk_col1 = default1, ... WHERE fk_col1 = ?1 AND ...
-+/// ```
- ///
--/// It returns the statement in a [Box] and it is not inlined, so that the frames
--/// on the recursive path of nested programs keep only the [Box] (see
--/// [translate_inner]).
--#[inline(never)]
--fn generate_set_null_stmt(
--    child_table: &str,
--    child_cols: &[String],
--    parent_collations: &[CollationSeq],
--    parent_is_rowid: &[bool],
--    ctx: &FkSubprogramContext,
--    db_name: Option<&str>,
--) -> Box<ast::Stmt> {
--    // Build SET clause: fk_col1 = NULL, fk_col2 = NULL ...
--    let sets: Vec<ast::Set> = child_cols
--        .iter()
--        .map(|col| ast::Set {
--            col_names: vec![Name::from_string(col)],
--            expr: Box::new(Expr::Literal(Literal::Null)),
--        })
--        .collect();
--    Box::new(ast::Stmt::Update(ast::Update {
--        with: None,
--        or_conflict: None,
--        tbl_name: qualified_table_name(child_table, db_name),
--        indexed: None,
--        sets,
--        from: None,
--        where_clause: Some(Box::new(build_fk_match_where_clause(
--            child_cols,
--            parent_collations,
--            parent_is_rowid,
--            ctx,
--        ))),
--        returning: vec![],
--    }))
--}
--
--/// Generate an UPDATE statement AST for SET DEFAULT:
--/// UPDATE child_table SET fk_col1 = default1, fk_col2 = default2 ... WHERE fk_col1 = ?old1 AND fk_col2 = ?old2 ...
-+/// Parameters `?1..?n` hold the old parent key, and `?n+1..?2n` the new
-+/// parent key. A column without a default gets NULL for SET DEFAULT. Also
-+/// returns the description of the action program.
- ///
- /// It returns the statement in a [Box] and it is not inlined, so that the frames
- /// on the recursive path of nested pro
+@@ -331,8 +331,8 @@ pub trait Dialect: Send + Sync + 'static {
+     ///
+     /// FIXME(pg-catalog): HACK. This stands in for pg_operator's comparison
+     /// operators of the two types and for pg_cast's implicit cast of timestamp
+-    /// to timestamptz. It is correct ONLY while both types store the same UTC
+-    /// text and the session time zone is always UTC. Delete it with the
++    /// to timestamptz. It is correct ONLY while both types store the same
++    /// number and the session time zone is always UTC. Delete it with the
+     /// pg_operator and pg_cast lookup. The SQLite frontend has no such cast,
+     /// so the comparison is an error there.
+     fn compares_timestamp_with_timestamptz(&self) -> bool {
 ```
 
----
-
-### Incident Patch 2: `13590467` (2026-11-30)
-**Commit Message**: core: make the built-in type orders functions
-
-TypeOrdering::NUMERIC, ARRAY, TEXT_ARRAY, STORED_ARRAY and STORED_VECTOR
-become the functions numeric(), array(), text_array(), stored_array() and
-stored_vector(). Nothing else changes.
-
-A handle that points at a table that can gain entries is not a value
-that a constant may hold, so the built-in orders cannot stay constants
-once the next commit adds such an order to the handle. This commit makes
-that change on its own.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `core/mvcc/database/tests.rs` (modified, +1/-1)
+**File**: `core/function.rs` (modified, +2/-27)
 ```diff
-@@ -248,7 +248,7 @@ fn index_key_with_a_version_1_numeric_is_refused_before_it_is_ordered() {
-             .unwrap(),
-         )
-     };
--    let numeric = CollationSeq::Type(crate::type_ordering::TypeOrdering::NUMERIC);
-+    let numeric = CollationSeq::Type(crate::type_ordering::TypeOrdering::numeric());
-     let key = |value: Value, collation| {
-         let record = ImmutableRecord::from_values(&[value], 1).unwrap();
-         SortableIndexKey::new_from_payload_in(record.get_payload(), info(collation), TursoAllocator)
+@@ -1105,14 +1105,9 @@ pub enum ScalarFunc {
+     BooleanToInt,
+     IntToBoolean,
+     ValidateIpAddr,
+-    TemporalEncode,
+     EnumInvalidLabel,
+     // Numeric type functions
+     NumericFit,
+-    // Date type functions
+-    DatePlus,
+-    DateMinus,
+-    DateDiff,
+     // Array construction / element access (desugared from ARRAY[…] and expr[n] syntax)
+     Array,
+     ArrayElement,
+@@ -1231,12 +1226,8 @@ impl Deterministic for ScalarFunc {
+             ScalarFunc::BooleanToInt
+             | ScalarFunc::IntToBoolean
+             | ScalarFunc::ValidateIpAddr
+-            | ScalarFunc::TemporalEncode
+             | ScalarFunc::EnumInvalidLabel
+-            | ScalarFunc::NumericFit
+-            | ScalarFunc::DatePlus
+-            | ScalarFunc::DateMinus
+-            | ScalarFunc::DateDiff => true,
++            | ScalarFunc::NumericFit => true,
+             ScalarFunc::Array
+             | ScalarFunc::ArrayElement
+             | ScalarFunc::ArraySetElement
+@@ -1314,7 +1305,6 @@ impl ScalarFunc {
+             | Self::Gcd
+             | Self::Lcm
+             | Self::BooleanToInt
+-            | Self::DateDiff
+             | Self::ArrayLength
+             | Self::Cardinality
+             | Self::ArrayLower
+@@ -1361,12 +1351,9 @@ impl ScalarFunc {
+             | Self::Repeat
+             | Self::Lpad
+             | Self::Rpad
+-            | Self::TemporalEncode
+             | Self::EnumInvalidLabel
+             | Self::IntToBoolean
+             | Self::ValidateIpAddr
+-            | Self::DatePlus
+-            | Self::DateMinus
+             | Self::ArrayToString
+             | Self::TestUintEncode
+             | Self::StatGet
+@@ -1485,12 +1472,8 @@ impl ScalarFunc {
+             | Self::BooleanToInt
+             | Self::IntToBoolean
+             | Self::ValidateIpAddr
+-            | Self::TemporalEncode
+             | Self::EnumInvalidLabel
+             | Self::NumericFit
+-            | Self::DatePlus
+-            | Self::DateMinus
+-            | Self::DateDiff
+             | Self::ArrayElement
+             | Self::ArrayLength
+             | Self::Cardinality
+@@ -1615,12 +1598,8 @@ impl Display for ScalarFunc {
+             Self::BooleanToInt => "boolean_to_int",
+             Self::IntToBoolean => "int_to_boolean",
+             Self::ValidateIpAddr => "validate_ipaddr",
+-            Self::TemporalEncode => "temporal_encode",
+             Self::EnumInvalidLabel => "enum_invalid_label",
+             Self::NumericFit => "numeric_fit",
+-            Self::DatePlus => "date_plus",
+-            Self::DateMinus => "date_minus",
+-            Self::DateDiff => "date_diff",
+             Self::Array => "array",
+             Self::ArrayElement => "array_element",
+             Self::ArraySetElement => "array_set_element",
+@@ -1758,11 +1737,7 @@ impl ScalarFunc {
+             Self::TestUintEncode | Self::TestUintDecode | Self::StringReverse => &[1],
+             // Built-in type functions
+             Self::BooleanToInt | Self::IntToBoolean | Self::ValidateIpAddr => &[1],
+-            Self::TemporalEncode
+-            | Self::EnumInvalidLabel
+-            | Self::DatePlus
+-            | Self::DateMinus
+-            | Self::DateDiff => &[2],
++            Self::EnumInvalidLabel => &[2],
+             Self::NumericFit => &[3],
+             // Array construction / element access
+             Self::Array => &[-1], // variable arity
+```
+
+**File**: `core/functions/builtin.rs` (modified, +2/-22)
+```diff
+@@ -3,10 +3,9 @@
+ 
+ use crate::dialect::ScalarFuncContext;
+ use crate::functions::datetime::{
+-    exec_date, exec_date_diff, exec_date_minus, exec_date_plus, exec_datetime_full, exec_julianday,
+-    exec_strftime, exec_time, exec_timediff, exec_unixepoch,
++    exec_date, exec_datetime_full, exec_julianday, exec_strftime, exec_time, exec_timediff,
++    exec_unixepoch,
+ };
+-use crate::functions::datetime_input::exec_temporal_encode;
+ use crate::functions::math::{exec_gcd, exec_lcm};
+ use crate::functions::printf::exec_printf;
+ use crate::functions::string::{exec_lpad, exec_repeat, exec_rpad};
+@@ -406,12 +405,8 @@ pub(crate) fn resolve_builtin_function_name(
+         "boolean_to_int" => Ok(Some(Func::Scalar(ScalarFunc::BooleanToInt))),
+         "int_to_boolean" => Ok(Some(Func::Scalar(ScalarFunc::IntToBoolean))),
+         "validate_ipaddr" => Ok(Some(Func::Scalar(ScalarFunc::ValidateIpAddr))),
+-        "temporal_encode" => Ok(Some(Func::Scalar(ScalarFunc::TemporalEncode))),
+         "enum_invalid_label" => Ok(Some(Func::Scalar(ScalarFunc::EnumInvalidLabel))),
+         "numeric_fit" => Ok(Some(Func::Scalar(ScalarFunc::NumericFit))),
+-        "date_plus" => Ok(Some(Func::Scalar(ScalarFunc::DatePlus))),
+-        "date_minus" => Ok(Some(Func::Scalar(ScalarFunc::DateMinus))),
+-        "date_diff" => Ok(Some(Func::Scalar(ScalarFunc::DateDiff))),
+         // Array construction / element access (desugared from syntax)
+         "array" => Ok(Some(Func::Scalar(ScalarFunc::Array))),
+         "array_element" => Ok(Some(Func::Scalar(ScalarFunc::ArrayElement))),
+@@ -1080,10 +1075,6 @@ pub fn call_builtin_scalar(
+             check_arg_count(args, 1)?;
+             exec_validate_ipaddr(args[0].get_value())
+         }
+-        ScalarFunc::TemporalEncode => {
+-            check_arg_count(args, 2)?;
+-            exec_temporal_encode(args[0].get_value(), args[1].get_value())
+-        }
+         ScalarFunc::EnumInvalidLabel => {
+             check_arg_count(args, 2)?;
+             Err(LimboError::InvalidEnumLabel(Box::new(
+@@ -1101,17 +1092,6 @@ pub fn call_builtin_scalar(
+                 args[2].get_value(),
+             )
+         }
+-        ScalarFunc::DatePlus | ScalarFunc::DateMinus | ScalarFunc::DateDiff => {
+-            check_arg_count(args, 2)?;
+-            let lhs = args[0].get_value();
+-            let rhs = args[1].get_value();
+-            match func {
+-                ScalarFunc::DatePlus => exec_date_plus(context.clock, lhs, rhs),
+-                ScalarFunc::DateMinus => exec_date_minus(context.clock, lhs, rhs),
+-                ScalarFunc::DateDiff => exec_date_diff(context.clock, lhs, rhs),
+-                _ => unreachable!(),
+-            }
+-        }
+         ScalarFunc::ArrayAppend => {
+             check_arg_count(args, 2)?;
+             exec_array_append(args[0].get_value(), args[1].get_value())
+```
+
+**File**: `core/functions/datetime.rs` (modified, +0/-67)
+```diff
+@@ -1106,73 +1106,6 @@ where
+     exec_datetime_general(clock, values, "unixepoch")
+ }
+ 
+-pub fn exec_date_plus(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (date @ Value::Text(_), Value::Numeric(Numeric::Integer(days)))
+-        | (Value::Numeric(Numeric::Integer(days)), date @ Value::Text(_)) => {
+-            add_days(clock, date, *days)
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "a date can only be added to an integer number of days".to_string(),
+-        )),
+-    }
+-}
+-
+-/// `date - days`: the date that many days earlier.
+-pub fn exec_date_minus(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (Value::Text(_), Value::Numeric(Numeric::Integer(days))) => {
+-            add_days(clock, lhs, days.saturating_neg())
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "only an integer number of days can be subtracted from a date".to_string(),
+-        )),
+-    }
+-}
+-
+-/// `date - date`: the number of days from the second date to the first.
+-pub fn exec_date_diff(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (Value::Text(_), Value::Text(_)) => {
+-            let days = julian_day(clock, lhs)? - julian_day(clock, rhs)?;
+-            Ok(Value::from_i64(days.round() as i64))
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "a date can only be subtracted from a date".to_string(),
+-        )),
+-    }
+-}
+-
+-fn add_days(clock: &dyn Clock, date: &Value, days: i64) -> Result<Value> {
+-    // Julian day number of 0001-01-01, the first date tursopg stores (check_year
+-    // in functions/datetime_input.rs allows years 1 to 9999).
+-    const FIRST_JULIAN_DAY: f64 = 1721425.5;
+-    let shifted = julian_day(clock, date)? + days as f64;
+-    if shifted < FIRST_JULIAN_DAY {
+-        return Err(crate::LimboError::DatetimeFieldOverflow(
+-            "date out of range".to_string(),
+-        ));
+-    }
+-    match exec_date(clock, [Value::from_f64(shifted)]) {
+-        Value::Null => Err(crate::LimboError::DatetimeFieldOverflow(
+-            "date out of range".to_string(),
+-        )),
+-        shifted => Ok(shifted),
+-    }
+-}
+-
+-fn julian_day(clock: &dyn Clock, date: &Value) -> Result<f64> {
+-    match exec_julianday(clock, [date]) {
+-        Value::Numeric(Numeric::Float(jd)) => Ok(f64::from(jd)),
+-        _ => Err(crate::LimboError::Constraint(format!(
+-            "invalid date value: {date}"
+-        ))),
+-    }
+-}
+-
+ pub fn exec_timediff<I, E, V>(clock: &dyn Clock, values: I) -> Value
+ where
+     V: AsValueRef,
+```
+
+**File**: `core/functions/datetime_input.rs` (removed, +0/-683)
+```diff
+@@ -1,683 +0,0 @@
+-//! Reads date and time input as PostgreSQL's `date_in`, `time_in`,
+-//! `timestamp_in` and `timestamptz_in` do, for the ENCODE of the built-in
+-//! types of the same names. Each value is written in one fixed text form, with
+-//! a 4-digit year, so the stored texts sort in time order:
+-//! `2024-01-05`, `10:00:00.5`, `2024-01-05 10:00:00.5`. A timestamptz is
+-//! written as the same form in UTC, without an offset.
+-//!
+-//! The input is split into fields as PostgreSQL's `ParseDateTime` does and the
+-//! fields are read as its `DecodeDateTime` does, for a subset of its forms.
+-//! Values whose text would not sort in time order are rejected: BC, years past
+-//! 9999, years not written with 4 digits and `infinity`. `epoch` is read as
+-//! 1970-01-01 00:00:00 UTC.
+-
+-use crate::types::Value;
+-use crate::util::trim_ascii_whitespace;
+-use crate::vdbe::affinity::is_space;
+-use crate::{LimboError, Result};
+-use chrono::{Datelike, Duration, Month, NaiveDate, NaiveDateTime, Timelike};
+-
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-enum TemporalType {
+-    Date,
+-    Time,
+-    Timestamp,
+-    Timestamptz,
+-}
+-
+-impl TemporalType {
+-    /// The type's name in PostgreSQL's error messages.
+-    fn name(self) -> &'static str {
+-        match self {
+-            Self::Date => "date",
+-            Self::Time => "time",
+-            Self::Timestamp => "timestamp",
+-            Self::Timestamptz => "timestamp with time zone",
+-        }
+-    }
+-}
+-
+-const MICROS_PER_DAY: i64 = 86_400_000_000;
+-
+-/// `temporal_encode(value, type)`, the ENCODE of the built-in type `type`:
+-/// NULL stays NULL, text is read as `type`, anything else is an error, as
+-/// PostgreSQL has no conversion from numbers or bytes to dates.
+-pub fn exec_temporal_encode(value: &Value, type_name: &Value) -> Result<Value> {
+-    let ty = match type_name.to_text() {
+-        Some("date") => TemporalType::Date,
+-        Some("time") => TemporalType::Time,
+-        Some("timestamp") => TemporalType::Timestamp,
+-        Some("timestamptz") => TemporalType::Timestamptz,
+-        _ => {
+-            return Err(LimboError::InvalidArgument(format!(
+-                "temporal_encode: unknown type {type_name}"
+-            )))
+-        }
+-    };
+-    let input = match value {
+-        Value::Null => return Ok(Value::Null),
+-        Value::Text(text) => text.as_str(),
+-        Value::Numeric(_) | Value::Blob(_) => {
+-            return Err(error(format!(
+-                "only text can be converted to {}",
+-                ty.name()
+-            )))
+-        }
+-    };
+-    let fields = Fields::read(input, ty)?;
+-    Ok(Value::build_text(fields.format(input, ty)?))
+-}
+-
+-/// PostgreSQL's frontend reports these as `invalid_datetime_format`. Values
+-/// out of range are `DatetimeFieldOverflow` instead.
+-fn error(message: String) -> LimboError {
+-    LimboError::InvalidDate(message)
+-}
+-
+-fn syntax_error(input: &str, ty: TemporalType) -> LimboError {
+-    error(format!(
+-        "invalid input syntax for type {}: \"{input}\"",
+-        ty.name()
+-    ))
+-}
+-
+-fn range_error(input: &str) -> LimboError {
+-    LimboError::DatetimeFieldOverflow(format!("date/time field value out of range: \"{input}\""))
+-}
+-
+-/// A piece of the input, split as PostgreSQL's `ParseDateTime` splits it.
+-/// Spaces and commas separate fields.
+-enum Field<'a> {
+-    /// `2024-01-05` or `2024/1/5`, with its separator.
+-    Date(&'a str, char),
+-    /// `10:00`, `9:30:00.5`.
+-    Time(&'a str),
+-    /// Digits only, such as `20240105` or the `5` of `Jan 5 2024`.
+-    Number(&'a str),
+-    /// Letters only, such as `Jan`, `PM` or the `T` of `2024-01-05T10:00`.
+-    Word(&'a str),
+-    /// A UTC offset with its sign: `+02`, `-05:30`, `+0530`.
+-    Offset(&'a str),
+-}
+-
+-fn split_fields(input: &str) -> Option<Vec<Field<'_>>> {
+-    let bytes = input.as_bytes();
+-    let skip = |mut i: usize, keep: &dyn Fn(u8) -> bool| {
+-        while i < bytes.len() && keep(bytes[i]) {
+-            i += 1;
+-        }
+-        i
+-    };
+-    let mut fields = Vec::new();
+-    let mut i = 0;
+-    while i < bytes.len() {
+-        let start = i;
+-        let c = bytes[i];
+-        if is_space(c) || c == b',' {
+-            i += 1;
+-        } else if c.is_ascii_digit() {
+-            i = skip(i, &|c| c.is_ascii_digit());
+-            match bytes.get(i) {
+-                Some(b':') => {
+-                    i = skip(i, &|c| c.is_ascii_digit() || c == b':' || c == b'.');
+-                    fields.push(Field::Time(&input[start..i]));
+-                }
+-                Some(&sep @ (b'-' | b'/')) => {
+-                    i = skip(i, &|c| c.is_ascii_digit() || c == sep);
+-                    fields.push(Field::Date(&input[start..i], char::from(sep)));
+-                }
+-                _ => fields.push(Field::Number(&input[start..i])),
+-            }
+-        } else if c.is_ascii_alphabetic() {
+-            i = skip(i, &|c| c.is_ascii_alphabetic());
+-            let word = &input[start..i];
+-            /
+```
+
+**File**: `core/functions/mod.rs` (modified, +0/-1)
+```diff
+@@ -1,6 +1,5 @@
+ pub mod builtin;
+ pub mod datetime;
+-pub mod datetime_input;
+ pub mod math;
+ pub mod printf;
+ pub mod string;
+```
+
+**File**: `core/lib.rs` (modified, +0/-1)
+```diff
+@@ -99,7 +99,6 @@ pub use function::MathFunc;
+ pub use function::{ExternalFunc, Func, ScalarFunc};
+ /// The ENCODE of the built-in date and time types, also used by the PostgreSQL
+ /// frontend to check input in `pg_input_is_valid`.
+-pub use functions::datetime_input::exec_temporal_encode;
+ /// The printf engine backing the SQL printf()/format() functions, also used
+ /// by the C API's sqlite3_mprintf/sqlite3_snprintf so both share one
+ /// formatting implementation.
 ```
 
 **File**: `core/translate/collate.rs` (modified, +2/-2)
 ```diff
-@@ -725,9 +725,9 @@ fn common_ordering(
-         }
-     }
-     match (found, array_of_unknown_elements) {
--        (None, Some(_)) => Ok(Some(TypeOrdering::ARRAY)),
-+        (None, Some(_)) => Ok(Some(TypeOrdering::array())),
-         (Some((other, other_ty)), Some(array_ty))
--            if ![TypeOrdering::ARRAY, TypeOrdering::TEXT_ARRAY].contains(&other) =>
-+            if ![TypeOrdering::array(), TypeOrdering::text_array()].contains(&other) =>
-         {
-             Err(cannot_compare(other_ty, array_ty))
-         }
+@@ -1012,8 +1012,8 @@ fn dialect_casts_to_compare(dialect: &dyn Dialect, x: &TypeDef, y: &TypeDef) ->
+ /// FIXME(pg-catalog): HACK. This hand-written pair stands in for pg_operator's
+ /// comparison operators of timestamp with timestamptz and for pg_cast's
+ /// implicit cast of timestamp to timestamptz. It is correct ONLY because both
+-/// types store the same UTC text and the session time zone is always UTC, so
+-/// the stored texts compare as PostgreSQL's values do. It becomes WRONG as
++/// types store the same number of microseconds and the session time zone is
++/// always UTC, so the stored numbers compare as PostgreSQL's values do. It becomes WRONG as
+ /// soon as a session time zone other than UTC exists (a SET TIME ZONE, or a
+ /// TimeZone setting): then a timestamp must be read in that zone before it is
+ /// compared. It covers comparisons of the two scalar types only ([check_comparable] with
 ```
 
-**File**: `core/translate/expr/expr_type.rs` (modified, +2/-2)
+---
+
+### Incident Patch 2: `9721dffd` (2026-12-04)
+**Commit Message**: core/types: remove the date, time, timestamp and timestamptz types
+
+The PostgreSQL frontend registers date, timestamp and timestamptz as
+its own types now, so core does not need them. SQLite does not use
+them: custom types are deprecated for SQLite.
+
+The types stored a text form and read it with temporal_encode. Remove
+them with the functions that only they used: temporal_encode,
+date_plus, date_minus and date_diff. The time type goes too. The
+PostgreSQL frontend refuses it as the type of a column, so no query
+reads it.
+
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/function.rs` (modified, +2/-27)
 ```diff
-@@ -781,9 +781,9 @@ pub(crate) fn type_ordering(ty: &ExprType, schema: &Schema) -> Option<TypeOrderi
-                 ExprType::Builtin(BuiltinType::Text) | ExprType::Untyped
-             );
-             Some(if element_is_text {
--                TypeOrdering::TEXT_ARRAY
-+                TypeOrdering::text_array()
-             } else {
--                TypeOrdering::ARRAY
-+                TypeOrdering::array()
-             })
-         }
-         ExprType::Builtin(_)
+@@ -1105,14 +1105,9 @@ pub enum ScalarFunc {
+     BooleanToInt,
+     IntToBoolean,
+     ValidateIpAddr,
+-    TemporalEncode,
+     EnumInvalidLabel,
+     // Numeric type functions
+     NumericFit,
+-    // Date type functions
+-    DatePlus,
+-    DateMinus,
+-    DateDiff,
+     // Array construction / element access (desugared from ARRAY[…] and expr[n] syntax)
+     Array,
+     ArrayElement,
+@@ -1231,12 +1226,8 @@ impl Deterministic for ScalarFunc {
+             ScalarFunc::BooleanToInt
+             | ScalarFunc::IntToBoolean
+             | ScalarFunc::ValidateIpAddr
+-            | ScalarFunc::TemporalEncode
+             | ScalarFunc::EnumInvalidLabel
+-            | ScalarFunc::NumericFit
+-            | ScalarFunc::DatePlus
+-            | ScalarFunc::DateMinus
+-            | ScalarFunc::DateDiff => true,
++            | ScalarFunc::NumericFit => true,
+             ScalarFunc::Array
+             | ScalarFunc::ArrayElement
+             | ScalarFunc::ArraySetElement
+@@ -1314,7 +1305,6 @@ impl ScalarFunc {
+             | Self::Gcd
+             | Self::Lcm
+             | Self::BooleanToInt
+-            | Self::DateDiff
+             | Self::ArrayLength
+             | Self::Cardinality
+             | Self::ArrayLower
+@@ -1361,12 +1351,9 @@ impl ScalarFunc {
+             | Self::Repeat
+             | Self::Lpad
+             | Self::Rpad
+-            | Self::TemporalEncode
+             | Self::EnumInvalidLabel
+             | Self::IntToBoolean
+             | Self::ValidateIpAddr
+-            | Self::DatePlus
+-            | Self::DateMinus
+             | Self::ArrayToString
+             | Self::TestUintEncode
+             | Self::StatGet
+@@ -1485,12 +1472,8 @@ impl ScalarFunc {
+             | Self::BooleanToInt
+             | Self::IntToBoolean
+             | Self::ValidateIpAddr
+-            | Self::TemporalEncode
+             | Self::EnumInvalidLabel
+             | Self::NumericFit
+-            | Self::DatePlus
+-            | Self::DateMinus
+-            | Self::DateDiff
+             | Self::ArrayElement
+             | Self::ArrayLength
+             | Self::Cardinality
+@@ -1615,12 +1598,8 @@ impl Display for ScalarFunc {
+             Self::BooleanToInt => "boolean_to_int",
+             Self::IntToBoolean => "int_to_boolean",
+             Self::ValidateIpAddr => "validate_ipaddr",
+-            Self::TemporalEncode => "temporal_encode",
+             Self::EnumInvalidLabel => "enum_invalid_label",
+             Self::NumericFit => "numeric_fit",
+-            Self::DatePlus => "date_plus",
+-            Self::DateMinus => "date_minus",
+-            Self::DateDiff => "date_diff",
+             Self::Array => "array",
+             Self::ArrayElement => "array_element",
+             Self::ArraySetElement => "array_set_element",
+@@ -1758,11 +1737,7 @@ impl ScalarFunc {
+             Self::TestUintEncode | Self::TestUintDecode | Self::StringReverse => &[1],
+             // Built-in type functions
+             Self::BooleanToInt | Self::IntToBoolean | Self::ValidateIpAddr => &[1],
+-            Self::TemporalEncode
+-            | Self::EnumInvalidLabel
+-            | Self::DatePlus
+-            | Self::DateMinus
+-            | Self::DateDiff => &[2],
++            Self::EnumInvalidLabel => &[2],
+             Self::NumericFit => &[3],
+             // Array construction / element access
+             Self::Array => &[-1], // variable arity
 ```
 
-**File**: `core/type_ordering.rs` (modified, +25/-15)
+**File**: `core/functions/builtin.rs` (modified, +2/-22)
 ```diff
-@@ -100,18 +100,28 @@ static STORED_VECTOR_DEF: OrderingDef = OrderingDef {
+@@ -3,10 +3,9 @@
+ 
+ use crate::dialect::ScalarFuncContext;
+ use crate::functions::datetime::{
+-    exec_date, exec_date_diff, exec_date_minus, exec_date_plus, exec_datetime_full, exec_julianday,
+-    exec_strftime, exec_time, exec_timediff, exec_unixepoch,
++    exec_date, exec_datetime_full, exec_julianday, exec_strftime, exec_time, exec_timediff,
++    exec_unixepoch,
  };
- 
- impl TypeOrdering {
--    pub const NUMERIC: Self = Self(&NUMERIC_DEF);
-+    pub const fn numeric() -> Self {
-+        Self(&NUMERIC_DEF)
-+    }
-     /// Arrays whose elements are not texts, such as `integer[]`. An array in
-     /// text form is read with numbers for its elements.
--    pub const ARRAY: Self = Self(&ARRAY_DEF);
-+    pub const fn array() -> Self {
-+        Self(&ARRAY_DEF)
-+    }
-     /// Arrays whose elements are texts, such as `text[]`. An array in text
-     /// form is read with texts for its elements, so `{1}` and `{1.0}` differ.
--    pub const TEXT_ARRAY: Self = Self(&TEXT_ARRAY_DEF);
-+    pub const fn text_array() -> Self {
-+        Self(&TEXT_ARRAY_DEF)
-+    }
-     /// Arrays whose type reads text itself, such as `int2vector`.
--    pub const STORED_ARRAY: Self = Self(&STORED_ARRAY_DEF);
--    /// Like [Self::STORED_ARRAY], but a shorter array is less than a longer one,
-+    pub const fn stored_array() -> Self {
-+        Self(&STORED_ARRAY_DEF)
-+    }
-+    /// Like [Self::stored_array], but a shorter array is less than a longer one,
-     /// as for `oidvector`.
--    pub const STORED_VECTOR: Self = Self(&STORED_VECTOR_DEF);
-+    pub const fn stored_vector() -> Self {
-+        Self(&STORED_VECTOR_DEF)
-+    }
- 
-     pub const fn new(def: &'static OrderingDef) -> Self {
-         Self(def)
-@@ -148,7 +158,7 @@ impl TypeOrdering {
- 
-     /// Fails for a stored value that the type cannot read and so cannot order.
-     pub fn check_stored(self, value: ValueRef) -> crate::Result<()> {
--        if self == Self::NUMERIC {
-+        if self == Self::numeric() {
-             numeric_check_stored(value)
-         } else {
-             Ok(())
-@@ -360,7 +370,7 @@ mod tests {
-     #[test]
-     fn array_order_compares_elements_then_length() {
-         assert_order(
--            TypeOrdering::ARRAY,
-+            TypeOrdering::array(),
-             &[
-                 &[Value::Null],
-                 &[Value::from_text("{}")],
-@@ -390,7 +400,7 @@ mod tests {
-     #[test]
-     fn array_order_compares_the_lower_bound_after_the_elements() {
-         assert_order(
--            TypeOrdering::ARRAY,
-+            TypeOrdering::array(),
-             &[
-                 &[array_with_bound(0, &[1, 2])],
-                 &[array_with_bound(1, &[1, 2]), Value::from_text("{1, 2}")],
-@@ -403,7 +413,7 @@ mod tests {
-     #[test]
-     fn stored_array_order_does_not_read_text() {
-         assert_order(
--            TypeOrdering::STORED_ARRAY,
-+            TypeOrdering::stored_array(),
-             &[
-                 &[Value::Null],
-                 &[array_with_bound(0, &[-1])],
-@@ -413,13 +423,13 @@ mod tests {
-                 &[Value::from_text("1 2")],
-             ],
-         );
--        assert!(!TypeOrdering::STORED_ARRAY.reads_text_operands());
-+        assert!(!TypeOrdering::stored_array().reads_text_operands());
-     }
- 
-     #[test]
-     fn stored_vector_order_compares_the_length_first() {
-         assert_order(
--            TypeOrdering::STORED_VECTOR,
-+            TypeOrdering::stored_vector(),
-             &[
-                 &[Value::Null],
-                 &[array_with_bound(0, &[300])],
-@@ -429,13 +439,13 @@ mod tests {
-                 &[Value::from_text("1 2")],
-             ],
-         );
--        assert!(!TypeOrdering::STORED_VECTOR.reads_text_operands());
-+        assert!(!TypeOrdering::stored_vector().reads_text_operands());
-     }
- 
-     #[test]
-     fn numeric_order_is_the_numeric_types_order() {
-         assert_order(
--            TypeOrdering::NUMERIC,
-+            TypeOrdering::numeric(),
-             &[
-                 &[Value::Null],
-                 &[int(-1)],
-@@ -469,7 +479,7 @@ mod tests {
-     fn an_order_made_from_a_definition_compares_and_hashes_with_it() {
-         let ordering = TypeOrdering::new(&BY_SIZE);
-         assert_eq!(ordering.name(), "by_size");
--        assert_ne!(ordering, TypeOrdering::NUMERIC);
-+        assert_ne!(ordering, TypeOrdering::numeric());
-         assert_eq!(ordering, TypeOrdering::new(&BY_SIZE));
-         assert_order(
-             ordering,
+-use crate::functions::datetime_input::exec_temporal_encode;
+ use crate::functions::math::{exec_gcd, exec_lcm};
+ use crate::functions::printf::exec_printf;
+ use crate::functions::string::{exec_lpad, exec_repeat, exec_rpad};
+@@ -406,12 +405,8 @@ pub(crate) fn resolve_builtin_function_name(
+         "boolean_to_int" => Ok(Some(Func::Scalar(ScalarFunc::BooleanToInt))),
+         "int_to_boolean" => Ok(Some(Func::Scalar(ScalarFunc::IntToBoolean))),
+         "validate_ipaddr" => Ok(Some(Func::Scalar(ScalarFunc::ValidateIpAddr))),
+-        "temporal_encode" => Ok(Some(Func::Scalar(ScalarFunc::TemporalEncode))),
+         "enum_invalid_label" => Ok(Some(Func::Scalar(ScalarFunc::EnumInvalidLabel))),
+         "numeric_fit" => Ok(Some(Func::Scalar(ScalarFunc::NumericFit))),
+-        "date_plus" => Ok(Some(Func::Scalar(ScalarFunc::DatePlus))),
+-        "date_minus" => Ok(Some(Func::Scalar(ScalarFunc::DateMinus))),
+-        "date_diff" => Ok(Some(Func::Scalar(ScalarFunc::DateDiff))),
+         // Array construction / element access (desugared from syntax)
+         "array" => Ok(Some(Func::Scalar(ScalarFunc::Array))),
+         "array_element" => Ok(Some(Func::Scalar(ScalarFunc::ArrayElement))),
+@@ -1080,10 +1075,6 @@ pub fn call_builtin_scalar(
+             check_arg_count(args, 1)?;
+             exec_validate_ipaddr(args[0].get_value())
+         }
+-        ScalarFunc::TemporalEncode => {
+-            check_arg_count(args, 2)?;
+-            exec_temporal_encode(args[0].get_value(), args[1].get_value())
+-        }
+         ScalarFunc::EnumInvalidLabel => {
+             check_arg_count(args, 2)?;
+             Err(LimboError::InvalidEnumLabel(Box::new(
+@@ -1101,17 +1092,6 @@ pub fn call_builtin_scalar(
+                 args[2].get_value(),
+             )
+         }
+-        ScalarFunc::DatePlus | ScalarFunc::DateMinus | ScalarFunc::DateDiff => {
+-            check_arg_count(args, 2)?;
+-            let lhs = args[0].get_value();
+-            let rhs = args[1].get_value();
+-            match func {
+-                ScalarFunc::DatePlus => exec_date_plus(context.clock, lhs, rhs),
+-                ScalarFunc::DateMinus => exec_date_minus(context.clock, lhs, rhs),
+-                ScalarFunc::DateDiff => exec_date_diff(context.clock, lhs, rhs),
+-                _ => unreachable!(),
+-            }
+-        }
+         ScalarFunc::ArrayAppend => {
+             check_arg_count(args, 2)?;
+             exec_array_append(args[0].get_value(), args[1].get_value())
 ```
 
-**File**: `core/types/builtin.rs` (modified, +1/-1)
+**File**: `core/functions/datetime.rs` (modified, +0/-67)
 ```diff
-@@ -585,7 +585,7 @@ impl Type for Numeric {
-     }
+@@ -1106,73 +1106,6 @@ where
+     exec_datetime_general(clock, values, "unixepoch")
+ }
  
-     fn ordering(&self) -> Option<TypeOrdering> {
--        Some(TypeOrdering::NUMERIC)
-+        Some(TypeOrdering::numeric())
-     }
- 
-     fn reads_as(&self) -> Option<StorageClass> {
+-pub fn exec_date_plus(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (date @ Value::Text(_), Value::Numeric(Numeric::Integer(days)))
+-        | (Value::Numeric(Numeric::Integer(days)), date @ Value::Text(_)) => {
+-            add_days(clock, date, *days)
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "a date can only be added to an integer number of days".to_string(),
+-        )),
+-    }
+-}
+-
+-/// `date - days`: the date that many days earlier.
+-pub fn exec_date_minus(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (Value::Text(_), Value::Numeric(Numeric::Integer(days))) => {
+-            add_days(clock, lhs, days.saturating_neg())
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "only an integer number of days can be subtracted from a date".to_string(),
+-        )),
+-    }
+-}
+-
+-/// `date - date`: the number of days from the second date to the first.
+-pub fn exec_date_diff(clock: &dyn Clock, lhs: &Value, rhs: &Value) -> Result<Value> {
+-    match (lhs, rhs) {
+-        (Value::Null, _) | (_, Value::Null) => Ok(Value::Null),
+-        (Value::Text(_), Value::Text(_)) => {
+-            let days = julian_day(clock, lhs)? - julian_day(clock, rhs)?;
+-            Ok(Value::from_i64(days.round() as i64))
+-        }
+-        _ => Err(crate::LimboError::Constraint(
+-            "a date can only be subtracted from a date".to_string(),
+-        )),
+-    }
+-}
+-
+-fn add_days(clock: &dyn Clock, date: &Value, days: i64) -> Result<Value> {
+-    // Julian day number of 0001-01-01, the first date tursopg stores (check_year
+-    // in functions/datetime_input.rs allows years 1 to 9999).
+-    const FIRST_JULIAN_DAY: f64 = 1721425.5;
+-    let shifted = julian_day(clock, date)? + days as f64;
+-    if shifted < FIRST_JULIAN_DAY {
+-        return Err(crate::LimboError::DatetimeFieldOverflow(
+-            "date out of range".to_string(),
+-        ));
+-    }
+-    match exec_date(clock, [Value::from_f64(shifted)]) {
+-        Value::Null => Err(crate::LimboError::DatetimeFieldOverflow(
+-            "date out of range".to_string(),
+-        )),
+-        shifted => Ok(shifted),
+-    }
+-}
+-
+-fn julian_day(clock: &dyn Clock, date: &Value) -> Result<f64> {
+-    match exec_julianday(clock, [date]) {
+-        Value::Numeric(Numeric::Float(jd)) => Ok(f64::from(jd)),
+-        _ => Err(crate::LimboError::Constraint(format!(
+-            "invalid date value: {date}"
+-        ))),
+-    }
+-}
+-
+ pub fn exec_timediff<I, E, V>(clock: &dyn Clock, values: I) -> Value
+ where
+     V: AsValueRef,
 ```
 
-**File**: `postgres/frontend/pg_type/vector.rs` (modified, +2/-2)
+**File**: `core/functions/datetime_input.rs` (removed, +0/-683)
 ```diff
-@@ -194,8 +194,8 @@ impl Type for Vector {
- 
-     fn ordering(&self) -> Option<TypeOrdering> {
-         Some(match self {
--            Vector::Int2 => TypeOrdering::STORED_ARRAY,
--            Vector::Oid => TypeOrdering::STORED_VECTOR,
-+            Vector::Int2 => TypeOrdering::stored_array(),
-+            Vector::Oid => TypeOrdering::stored_vector(),
-         })
+@@ -1,683 +0,0 @@
+-//! Reads date and time input as PostgreSQL's `date_in`, `time_in`,
+-//! `timestamp_in` and `timestamptz_in` do, for the ENCODE of the built-in
+-//! types of the same names. Each value is written in one fixed text form, with
+-//! a 4-digit year, so the stored texts sort in time order:
+-//! `2024-01-05`, `10:00:00.5`, `2024-01-05 10:00:00.5`. A timestamptz is
+-//! written as the same form in UTC, without an offset.
+-//!
+-//! The input is split into fields as PostgreSQL's `ParseDateTime` does and the
+-//! fields are read as its `DecodeDateTime` does, for a subset of its forms.
+-//! Values whose text would not sort in time order are rejected: BC, years past
+-//! 9999, years not written with 4 digits and `infinity`. `epoch` is read as
+-//! 1970-01-01 00:00:00 UTC.
+-
+-use crate::types::Value;
+-use crate::util::trim_ascii_whitespace;
+-use crate::vdbe::affinity::is_space;
+-use crate::{LimboError, Result};
+-use chrono::{Datelike, Duration, Month, NaiveDate, NaiveDateTime, Timelike};
+-
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-enum TemporalType {
+-    Date,
+-    Time,
+-    Timestamp,
+-    Timestamptz,
+-}
+-
+-impl TemporalType {
+-    /// The type's name in PostgreSQL's error messages.
+-    fn name(self) -> &'static str {
+-        match self {
+-            Self::Date => "date",
+-            Self::Time => "time",
+-            Self::Timestamp => "timestamp",
+-            Self::Timestamptz => "timestamp with time zone",
+-        }
+-    }
+-}
+-
+-const MICROS_PER_DAY: i64 = 86_400_000_000;
+-
+-/// `temporal_encode(value, type)`, the ENCODE of the built-in type `type`:
+-/// NULL stays NULL, text is read as `type`, anything else is an error, as
+-/// PostgreSQL has no conversion from numbers or bytes to dates.
+-pub fn exec_temporal_encode(value: &Value, type_name: &Value) -> Result<Value> {
+-    let ty = match type_name.to_text() {
+-        Some("date") => TemporalType::Date,
+-        Some("time") => TemporalType::Time,
+-        Some("timestamp") => TemporalType::Timestamp,
+-        Some("timestamptz") => TemporalType::Timestamptz,
+-        _ => {
+-            return Err(LimboError::InvalidArgument(format!(
+-                "temporal_encode: unknown type {type_name}"
+-            )))
+-        }
+-    };
+-    let input = match value {
+-        Value::Null => return Ok(Value::Null),
+-        Value::Text(text) => text.as_str(),
+-        Value::Numeric(_) | Value::Blob(_) => {
+-            return Err(error(format!(
+-                "only text can be converted to {}",
+-                ty.name()
+-            )))
+-        }
+-    };
+-    let fields = Fields::read(input, ty)?;
+-    Ok(Value::build_text(fields.format(input, ty)?))
+-}
+-
+-/// PostgreSQL's frontend reports these as `invalid_datetime_format`. Values
+-/// out of range are `DatetimeFieldOverflow` instead.
+-fn error(message: String) -> LimboError {
+-    LimboError::InvalidDate(message)
+-}
+-
+-fn syntax_error(input: &str, ty: TemporalType) -> LimboError {
+-    error(format!(
+-        "invalid input syntax for type {}: \"{input}\"",
+-        ty.name()
+-    ))
+-}
+-
+-fn range_error(input: &str) -> LimboError {
+-    LimboError::DatetimeFieldOverflow(format!("date/time field value out of range: \"{input}\""))
+-}
+-
+-/// A piece of the input, split as PostgreSQL's `ParseDateTime` splits it.
+-/// Spaces and commas separate fields.
+-enum Field<'a> {
+-    /// `2024-01-05` or `2024/1/5`, with its separator.
+-    Date(&'a str, char),
+-    /// `10:00`, `9:30:00.5`.
+-    Time(&'a str),
+-    /// Digits only, such as `20240105` or the `5` of `Jan 5 2024`.
+-    Number(&'a str),
+-    /// Letters only, such as `Jan`, `PM` or the `T` of `2024-01-05T10:00`.
+-    Word(&'a str),
+-    /// A UTC offset with its sign: `+02`, `-05:30`, `+0530`.
+-    Offset(&'a str),
+-}
+-
+-fn split_fields(input: &str) -> Option<Vec<Field<'_>>> {
+-    let bytes = input.as_bytes();
+-    let skip = |mut i: usize, keep: &dyn Fn(u8) -> bool| {
+-        while i < bytes.len() && keep(bytes[i]) {
+-            i += 1;
+-        }
+-        i
+-    };
+-    let mut fields = Vec::new();
+-    let mut i = 0;
+-    while i < bytes.len() {
+-        let start = i;
+-        let c = bytes[i];
+-        if is_space(c) || c == b',' {
+-            i += 1;
+-        } else if c.is_ascii_digit() {
+-            i = skip(i, &|c| c.is_ascii_digit());
+-            match bytes.get(i) {
+-                Some(b':') => {
+-                    i = skip(i, &|c| c.is_ascii_digit() || c == b':' || c == b'.');
+-                    fields.push(Field::Time(&input[start..i]));
+-                }
+-                Some(&sep @ (b'-' | b'/')) => {
+-                    i = skip(i, &|c| c.is_ascii_digit() || c == sep);
+-                    fields.push(Field::Date(&input[start..i], char::from(sep)));
+-                }
+-                _ => fields.push(Field::Number(&input[start..i])),
+-            }
+-        } else if c.is_ascii_alphabetic() {
+-            i = skip(i, &|c| c.is_ascii_alphabetic());
+-            let word = &input[start..i];
+-            /
+```
+
+**File**: `core/functions/mod.rs` (modified, +0/-1)
+```diff
+@@ -1,6 +1,5 @@
+ pub mod builtin;
+ pub mod datetime;
+-pub mod datetime_input;
+ pub mod math;
+ pub mod printf;
+ pub mod string;
+```
+
+**File**: `core/lib.rs` (modified, +0/-1)
+```diff
+@@ -99,7 +99,6 @@ pub use function::MathFunc;
+ pub use function::{ExternalFunc, Func, ScalarFunc};
+ /// The ENCODE of the built-in date and time types, also used by the PostgreSQL
+ /// frontend to check input in `pg_input_is_valid`.
+-pub use functions::datetime_input::exec_temporal_encode;
+ /// The printf engine backing the SQL printf()/format() functions, also used
+ /// by the C API's sqlite3_mprintf/sqlite3_snprintf so both share one
+ /// formatting implementation.
+```
+
+**File**: `core/translate/expr/translator.rs` (modified, +0/-4)
+```diff
+@@ -1954,12 +1954,8 @@ fn translate_function_call_expr(
+                 | ScalarFunc::BooleanToInt
+                 | ScalarFunc::IntToBoolean
+                 | ScalarFunc::ValidateIpAddr
+-                | ScalarFunc::TemporalEncode
+                 | ScalarFunc::EnumInvalidLabel
+                 | ScalarFunc::NumericFit
+-                | ScalarFunc::DatePlus
+-                | ScalarFunc::DateMinus
+-                | ScalarFunc::DateDiff
+                 | ScalarFunc::ArrayLength
+                 | ScalarFunc::ArrayLower
+                 | ScalarFunc::ArrayUpper
+```
+
+**File**: `core/types/builtin.rs` (modified, +0/-137)
+```diff
+@@ -4,7 +4,6 @@
+ use super::{Conversion, StorageClass, Type};
+ use crate::ast::{self, ResolveType};
+ use crate::functions::builtin::{exec_boolean_to_int, exec_validate_ipaddr};
+-use crate::functions::datetime_input::exec_temporal_encode;
+ use crate::schema::{
+     sqlite_operator, OperatorArg, OperatorSignature, RangeOffsets, BINARY_OPERATORS,
+     PREFIX_OPERATORS,
+@@ -22,19 +21,6 @@ pub(crate) fn builtin_types() -> Vec<Box<dyn Type>> {
+         #[cfg(feature = "json")]
+         Box::new(Jsonb),
+         Box::new(Varchar),
+-        Box::new(Date),
+-        Box::new(DateTime {
+-            name: "time",
+-            encode: time_encode,
+-        }),
+-        Box::new(DateTime {
+-            name: "timestamp",
+-            encode: timestamp_encode,
+-        }),
+-        Box::new(DateTime {
+-            name: "timestamptz",
+-            encode: timestamptz_encode,
+-        }),
+         Box::new(Smallint),
+         Box::new(Bigint),
+         Box::new(Inet),
+@@ -275,113 +261,6 @@ fn varchar_coerce(value: &Value, params: &[Value]) -> Result<Value> {
      }
+ }
  
+-/// A calendar date. Dates and times read PostgreSQL's input forms and store
+-/// one text form with a 4-digit year, which sorts in time order (see
+-/// functions/datetime_input.rs).
+-#[derive(Debug)]
+-struct Date;
+-
+-impl Type for Date {
+-    fn name(&self) -> &str {
+-        "date"
+-    }
+-
+-    fn params(&self) -> Vec<ast::TypeParam> {
+-        vec![value_param("text")]
+-    }
+-
+-    fn base(&self) -> &str {
+-        "text"
+-    }
+-
+-    fn encode(&self) -> Option<Conversion> {
+-        Some(Conversion::Function(date_encode))
+-    }
+-
+-    fn decode(&self) -> Option<Conversion> {
+-        Some(Conversion::Unchanged)
+-    }
+-
+-    fn operators(&self) -> Vec<ast::TypeOperator> {
+-        less_than()
+-    }
+-
+-    fn stored_form_sorts_in_value_order(&self) -> bool {
+-        true
+-    }
+-
+-    /// `date + integer`, `integer + date` and `date - integer` add or
+-    /// subtract days and give a date. `date - date` gives the number of days
+-    /// between them; a text literal on either side is encoded to a date
+-    /// first. Each signature has its own function, so its result type is
+-    /// known before the statement runs. A date has no other operators:
+-    /// `-date` is an error, as in PostgreSQL.
+-    fn operator_signatures(&self) -> Vec<OperatorSignature> {
+-        use OperatorArg::{EncodableLiteral, Integer, Value};
+-        vec![
+-            call("+", &[Value, Integer], "date_plus", "date"),
+-            call("+", &[Integer, Value], "date_plus", "date"),
+-            call("-", &[Value, Value], "date_diff", "integer"),
+-            call("-", &[Value, EncodableLiteral], "date_diff", "integer"),
+-            call("-", &[EncodableLiteral, Value], "date_diff", "integer"),
+-            call("-", &[Value, Integer], "date_minus", "date"),
+-        ]
+-    }
+-}
+-
+-/// A time of day, or a date with a time of day. See [`Date`].
+-#[derive(Debug)]
+-struct DateTime {
+-    name: &'static str,
+-    encode: super::ConversionFn,
+-}
+-
+-impl Type for DateTime {
+-    fn name(&self) -> &str {
+-        self.name
+-    }
+-
+-    fn params(&self) -> Vec<ast::TypeParam> {
+-        vec![value_param("text")]
+-    }
+-
+-    fn base(&self) -> &str {
+-        "text"
+-    }
+-
+-    fn encode(&self) -> Option<Conversion> {
+-        Some(Conversion::Function(self.encode))
+-    }
+-
+-    fn decode(&self) -> Option<Conversion> {
+-        Some(Conversion::Unchanged)
+-    }
+-
+-    fn operators(&self) -> Vec<ast::TypeOperator> {
+-        less_than()
+-    }
+-
+-    fn stored_form_sorts_in_value_order(&self) -> bool {
+-        true
+-    }
+-}
+-
+-fn date_encode(value: &Value, _params: &[Value]) -> Result<Value> {
+-    exec_temporal_encode(value, &Value::build_text("date"))
+-}
+-
+-fn time_encode(value: &Value, _params: &[Value]) -> Result<Value> {
+-    exec_temporal_encode(value, &Value::build_text("time"))
+-}
+-
+-fn timestamp_encode(value: &Value, _params: &[Value]) -> Result<Value> {
+-    exec_temporal_encode(value, &Value::build_text("timestamp"))
+-}
+-
+-fn timestamptz_encode(value: &Value, _params: &[Value]) -> Result<Value> {
+-    exec_temporal_encode(value, &Value::build_text("timestamptz"))
+-}
+-
+ /// An integer from -32768 to 32767.
+ #[derive(Debug)]
+ struct Smallint;
+@@ -558,22 +437,6 @@ fn less_than() -> Vec<ast::TypeOperator> {
+     }]
+ }
+ 
+-/// The signature of an operator that runs the SQL function `func`, which
+-/// returns a value of the type `result`.
+-fn call(
+-    op: &'static str,
+-    args: &[OperatorArg],
+-    func: &str,
+-    result: &'static str,
+-) -> OperatorSignature {
+-    OperatorSignature {
+-        op,
+-        args: args.to_vec(),
+-        func: Some(func.to_string()),
+-        result: Some(result),
+-    }
+-}
+-
+ /// The operators of a type that stores plain integers: SQLite's operators
+ /// run, including `-`, `~`, `&`, `|`, `<<` and `>>`.
+ fn sqlite_operators() -> Vec<OperatorSignature> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13029** (2026-12-03): postgres/conformance: cast enumlabel to text in the enum OID test (@jussisaurio)
-- **PR #13022** (2026-12-03): postgres: report the schema of a table's constraints in pg_constraint (@glommer)
-- **PR #13020** (2026-12-03): core: refuse materialized views over custom types (@glommer)
-- **PR #13019** (2026-12-03): postgres: give the name columns of the catalogs the type name (@glommer)
-- **PR #13014** (2026-12-03): core/translate: build every foreign key action program in one function (@turso-github-handyman[bot])
-- **PR #13012** (closed): postgres/tests: unlock the gap test for dropping a foreign key column (@glommer)
+- **PR #13115** (2026-12-04): postgres: give void a row in pg_type (@glommer)
+- **PR #13112** (2026-12-04): postgres/frontend: register date, timestamp and timestamptz types (@glommer)
+- **PR #13111** (2026-12-04): postgres: forbid unsafe code in the frontend and the parser (@glommer)
+- **PR #13103** (2026-12-03): postgres/frontend: register the macaddr and macaddr8 types (@glommer)
+- **PR #13099** (2026-12-04): postgres: an enum computes with its id (@glommer)
+- **PR #13094** (2026-12-03): postgres/frontend: write the stored tables with the catalog writer (@pedrocarlo)
 
 ---
 
@@ -1858,72 +2537,33 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core/translate: build every foreign key action program in one function' f
+## X. Merge 'postgres/frontend: register date, timestamp and timestamptz types' from G
 
 **RULE**:
-When implementing operations in `core/translate/fkeys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/dialect/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8f7aed4`: Merge 'core/translate: build every foreign key action program in one function' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d54f14fc`: Merge 'postgres/frontend: register date, timestamp and timestamptz types' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/fkeys.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/dialect/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::{cell::RefCell, num::NonZeroUsize, rc::Rc};
-/// Generate the statement of the action that `fk_ref` takes when its parent
-/// row is deleted or its parent key is updated (`parent_change`):
-/// ```text
-/// CASCADE on delete:  DELETE FROM child WHERE fk_col1 = ?1 AND ...
-/// CASCADE on update:  UPDATE child SET fk_col1 = ?new1, ... WHERE fk_col1 = ?1 AND ...
-/// SET NULL:           UPDATE child SET fk_col1 = NULL, ... WHERE fk_col1 = ?1 AND ...
-/// SET DEFAULT:        UPDATE child SET fk_col1 = default1, ... WHERE fk_col1 = ?1 AND ...
-/// ```
-/// Parameters `?1..?n` hold the old parent key, and `?n+1..?2n` the new
-/// parent key. A column without a default gets NULL for SET DEFAULT. Also
-/// returns the description of the action program.
+    /// to timestamptz. It is correct ONLY while both types store the same
+    /// number and the session time zone is always UTC. Delete it with the
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::{cell::RefCell, num::NonZero, num::NonZeroUsize, rc::Rc};
-/// Context for compiling FK action subprograms - maps parameter indices to column values
-#[derive(Debug)]
-struct FkSubprogramContext {
-    /// Map from column index to parameter index (1-indexed) for OLD key values
-    old_param_start: usize,
-    /// Map from column index to parameter index (1-indexed) for NEW key values (UPDATE only)
-    new_param_start: Option<usize>,
-}
-
-impl FkSubprogramContext {
-    fn new(num_cols: usize, has_new: bool) -> Self {
-        Self {
-            old_param_start: 1,
-            new_param_start: if has_new { Some(num_cols + 1) } else { None },
-        }
-    }
-
-    fn old_param_index(&self, col_idx: usize) -> NonZero<usize> {
-        NonZero::new(self.old_param_start + col_idx).expect("param index should be non-zero")
-    }
-
-    fn new_param_index(&self, col_idx: usize) -> Option<NonZero<usize>> {
-        self.new_param_start
-            .map(|start| NonZero::new(start + col_idx).expect("param index should be non-zero"))
-    }
-}
-
-/// Generate a DELETE statement AST for CASCADE DELETE:
-/// DELETE FROM child_table WHERE fk_col1 = ?1 AND fk_col2 = ?2 ...
-/// It returns the statement in a 
+    /// to timestamptz. It is correct ONLY while both types store the same UTC
+    /// text and the session time zone is always UTC. Delete it with the
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8f7aed4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d54f14fc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

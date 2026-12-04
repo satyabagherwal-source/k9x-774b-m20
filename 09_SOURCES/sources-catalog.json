@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "cca0e618",
+    "sourceVersion": "b3530ee6",
     "license": "MIT",
-    "contentHash": "2cd4b5970173ff16c9209247610ac656a410d1a16c09007f1a01391880be1b2f",
-    "lastHarvestedAt": "2026-12-01T19:51:39.183Z",
+    "contentHash": "eb14af3739803d6c05091167d469c01d71c57da5adcfbd327a8979a0d45f259c",
+    "lastHarvestedAt": "2026-12-04T02:32:40.387Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "1c7e32d7",
+    "sourceVersion": "d54f14fc",
     "license": "MIT",
-    "contentHash": "90a35f0ae145b630464385b921bbff94418b5af7149f95c1d9b380c623971580",
-    "lastHarvestedAt": "2026-12-03T05:25:16.577Z",
+    "contentHash": "a94ab406618e3b8d03878cea6fec55c14c5a34722d6add594b5f7b5dbf520ea9",
+    "lastHarvestedAt": "2026-12-04T02:32:47.290Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -11805,8 +11805,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
     "sourceVersion": "hf-unsloth-deepseek-v4.1-flash-1017-gguf",
     "license": "Open-Source",
-    "contentHash": "6c7bb87a9c0b18cee3f4b8db6b60ea5c64ef3c37c020cb7ac2ca50ddea9c5cd3",
-    "lastHarvestedAt": "2026-11-29T05:37:27.635Z",
+    "contentHash": "016271cd9a238777957d04070564aeda3b7410747e6fe74b5b1e77115b09b979",
+    "lastHarvestedAt": "2026-12-04T02:32:32.805Z",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf"
   },
   "kortix-ai-companyos": {
@@ -14078,5 +14078,15 @@
     "contentHash": "88da63023daa3b404501edea27008bf2ef531042ad6f61f7d4c9c2fe071e2912",
     "lastHarvestedAt": "2026-12-04T00:55:00.010Z",
     "learningId": "learn-huggingface-google-medgemma-2-26b-a4b-it"
+  },
+  "hf-qwen-qwen4-35b-a3b": {
+    "repository": "Qwen/Qwen4-35B-A3B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+    "sourceVersion": "hf-qwen-qwen4-35b-a3b",
+    "license": "Open-Source",
+    "contentHash": "a397edc8542f0476b21792f6b2d3fe8bbf7e6c962beff909a0791ae104425580",
+    "lastHarvestedAt": "2026-12-04T02:32:30.315Z",
+    "learningId": "learn-huggingface-qwen-qwen4-35b-a3b"
   }
 }

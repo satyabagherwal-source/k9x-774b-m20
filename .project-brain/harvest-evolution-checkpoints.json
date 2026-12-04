@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:23:12.256Z",
+  "last_updated": "2026-12-04T02:33:24.399Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -508,7 +508,7 @@
       "staged_for_review": 1
     },
     "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md": {
-      "processed_at": "2026-11-29T05:37:39.429Z",
+      "processed_at": "2026-12-04T02:33:22.183Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2458,7 +2458,7 @@
       "staged_for_review": 0
     },
     "shopify-react-native-skia-learnings.md": {
-      "processed_at": "2026-12-01T19:51:43.929Z",
+      "processed_at": "2026-12-04T02:33:22.820Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4346,9 +4346,14 @@
       "processed_at": "2026-12-04T00:55:51.535Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
+    },
+    "hf-qwen-qwen4-35b-a3b-learnings.md": {
+      "processed_at": "2026-12-04T02:33:21.460Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7503,
-  "total_canonical_promoted": 704,
-  "total_staged_for_review": 5671
+  "total_dossiers_evaluated": 7506,
+  "total_canonical_promoted": 705,
+  "total_staged_for_review": 5672
 }

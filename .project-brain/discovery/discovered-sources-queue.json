@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T01:07:01.277Z",
+  "updated_at": "2026-12-04T02:33:23.266Z",
   "stats": {
-    "total_discovered": 14092,
-    "approved_pending_harvest": 13389,
+    "total_discovered": 14095,
+    "approved_pending_harvest": 13392,
     "harvested_count": 0,
     "rejected_count": 703,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13406,
+      "COMMUNITY_AND_EXPERT": 13409,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305133,6 +305133,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md",
         "fileName": "trufflesecurity-trufflehog-learnings.md"
+      }
+    },
+    "SRC-479AAD624A0C": {
+      "id": "SRC-479AAD624A0C",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "title": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T02:33:21.515Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md",
+        "fileName": "hf-qwen-qwen4-35b-a3b-learnings.md"
+      }
+    },
+    "SRC-39D5340E4AA3": {
+      "id": "SRC-39D5340E4AA3",
+      "url": "https://claude.ai/code/session_01XNB5YM6msX8jbeD7KUgoNs",
+      "title": "https://claude.ai/code/session_01XNB5YM6msX8jbeD7KUgoNs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T02:33:23.152Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+        "fileName": "shopify-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-DC3173A0211D": {
+      "id": "SRC-DC3173A0211D",
+      "url": "https://reactjs.org/invalid.jpg",
+      "title": "https://reactjs.org/invalid.jpg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T02:33:23.266Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+        "fileName": "shopify-react-native-skia-learnings.md"
       }
     }
   }

@@ -15915,3 +15915,8 @@
 | `CYCLE-20261204-ZJIX` | `2026-12-04T02:22:50.265Z` | `AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-deepseek-v4.1-flash-1017-uncensored-gsq-rco-gguf-learnings.md` | Yes (`b02319ff...`) |
 | `CYCLE-20261204-ZSY8` | `2026-12-04T02:23:02.480Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12153` | Yes (`fbf3eecf...`) |
 | `CYCLE-20261204-ZVME` | `2026-12-04T02:23:05.942Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12154` | Yes (`debf5c6e...`) |
+| `CYCLE-20261204-BZ3A` | `2026-12-04T02:32:30.310Z` | `Qwen/Qwen4-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | Yes (`a397edc8...`) |
+| `CYCLE-20261204-C10G` | `2026-12-04T02:32:32.800Z` | `unsloth/DeepSeek-V4.1-Flash-1017-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings.md` | Yes (`016271cd...`) |
+| `CYCLE-20261204-C6V2` | `2026-12-04T02:32:40.382Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12155` | Yes (`eb14af37...`) |
+| `CYCLE-20261204-CC6T` | `2026-12-04T02:32:47.285Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12156` | Yes (`a94ab406...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T02:33:21.459Z` | `hf-qwen-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D09928D3` [Domain D] | Yes (`a24b9669...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:23:11.871Z",
-  "total_records": 3278,
+  "last_updated": "2026-12-04T02:33:23.895Z",
+  "total_records": 3281,
   "domains": {
     "A": {
       "total": 31,
@@ -90,7 +90,7 @@
       ]
     },
     "D": {
-      "total": 1185,
+      "total": 1188,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1276,7 +1276,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-recursivesi-flint-v1-1-learnings-core-invaria",
         "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-26b-a4b-it-core-invariants",
         "DOM-D-22D0BED0",
-        "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i"
+        "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-26b-a4b-it-learnings-core-i",
+        "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants",
+        "DOM-D-D09928D3",
+        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants"
       ]
     },
     "E": {
@@ -9489,8 +9492,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "08c553fd7737bac705c841dc35579928b4a975d8687ffad45e460086035ad820",
-      "created_at": "2026-12-03T05:25:17.107Z"
+      "content_hash": "9c1a6a69f026391c5c881da25e411d9ca51dd177db278d24707872325cb2d332",
+      "created_at": "2026-12-04T02:32:47.812Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -15194,10 +15197,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "0c856c7b8852c9b5b75d0ab6d88552e28a9eb771edaf9aa52711d58962cfcfee",
-      "created_at": "2026-12-03T11:12:21.094Z"
+      "content_hash": "25c25556e57ccd046addf319ef56a127eff57d32602ba846ea39d111ee27dafc",
+      "created_at": "2026-12-04T02:32:40.911Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -15307,8 +15310,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "58ce1c12b633053c138f6580353af8d7b628378785e6b024fba5f18aec1f7421",
-      "created_at": "2026-12-01T19:51:45.072Z"
+      "content_hash": "14f1a2c2b5fe9877f1c9c731af911f2ec3563b2e60279297b9b409bacda8492a",
+      "created_at": "2026-12-04T02:33:23.895Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -24995,8 +24998,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/DeepSeek-V4.1-Flash-1017-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-research-knowledge-intelligence-unsloth.md",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "content_hash": "0b6cfcaaef0acc0a902042dff1f1869a10cc8db3de40f4401b25ffcec026aa98",
-      "created_at": "2026-11-29T05:37:27.921Z"
+      "content_hash": "79431f0270fee94172288a2606ccf2d7a92045f10edce646e7190fc4ab26c150",
+      "created_at": "2026-12-04T02:32:33.090Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnin",
@@ -25004,8 +25007,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-deepseek-v4-1-flash-1017-gguf-learnings-research-knowledge-intelligen.md",
       "repository": "hf-unsloth-deepseek-v4.1-flash-1017-gguf-learnings",
-      "content_hash": "b51debcdfbc11d07c9978c8633c3f465713cb02f4876379b7abcb16a808152e5",
-      "created_at": "2026-11-29T05:37:39.735Z"
+      "content_hash": "f35d63e72b850a2509778dc916c380a70856614ec86b01b8843a6717bdc2e106",
+      "created_at": "2026-12-04T02:33:22.531Z"
     },
     "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-juicedata-juicefs-learnings-core-invariants",
@@ -56415,6 +56418,66 @@
       "repository": "goodrain-rainbond-learnings",
       "content_hash": "094ba82b990061a275bf5d53399b1ea23f7a3d27bff7acba0864b04a394d5218",
       "created_at": "2026-12-04T01:07:00.025Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Qwen/Qwen4-35B-A3B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-research-knowledge-intelligence-qwen-qwen4-35b-a3b-core-in.md",
+      "repository": "Qwen/Qwen4-35B-A3B",
+      "content_hash": "3df008071cd7128e107605b55c6f0138fe99ea5d4e5072d00f04e9f09de48b64",
+      "created_at": "2026-12-04T02:32:30.589Z"
+    },
+    "DOM-D-D09928D3": {
+      "record_id": "DOM-D-D09928D3",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Qwen/Qwen4-35B-A3B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B))  \n> **Source Version**: `hf-qwen-qwen`  \n> **License**: Open-Source  \n> **Synthesized By**:",
+      "content_hash": "a24b96694db48e0041252fb06802bcb9d0f87c325cc8cd8cdf42d0bfc8589d51",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingfac -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md`  \n> **Source**: huggingface ([https://huggingfac",
+      "provenance": {
+        "source_uri": "project://hf-qwen-qwen4-35b-a3b/hf-qwen-qwen4-35b-a3b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T02:32:50.959Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-qwen-qwen4-35b-a3b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-qwen-qwen4-35b-a3b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T02:33:21.416Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-qwen-qwen4-35b-a3b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen4-35b-a3b-learnings-research-knowledge-intelligence-hf-qwen-qwen4-35.md",
+      "repository": "hf-qwen-qwen4-35b-a3b-learnings",
+      "content_hash": "773f9936dd6560efd8fa62ed22ac502ee81b0195a6df6c324a2e1df09fa5b470",
+      "created_at": "2026-12-04T02:33:21.906Z"
     }
   }
 }
