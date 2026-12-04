@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T19:41:19.577Z",
+  "last_updated": "2026-12-04T19:55:23.893Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
-      "verified_at": "2026-12-04T13:06:37.956Z",
+      "content_hash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
+      "verified_at": "2026-12-04T19:55:19.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T13:06:37.956Z"
+      "last_updated": "2026-12-04T19:55:19.904Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
-      "verified_at": "2026-12-03T18:57:41.238Z",
+      "content_hash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
+      "verified_at": "2026-12-04T19:55:23.892Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:57:41.238Z"
+      "last_updated": "2026-12-04T19:55:23.892Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -21359,6 +21359,51 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-04T18:11:15.130Z"
+    },
+    "google/medgemma-2-E4B-it": {
+      "repository": "google/medgemma-2-E4B-it",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
+      "content_hash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
+      "verified_at": "2026-12-04T19:55:05.715Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T19:55:05.715Z"
+    },
+    "orcarouter/Qwen4-35B-A3B-abliterated-GGUF": {
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "content_hash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
+      "verified_at": "2026-12-04T19:55:08.064Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T19:55:08.064Z"
+    },
+    "OpenUncensored/Qwen4-35B-A3B-Uncensored": {
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "content_hash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
+      "verified_at": "2026-12-04T19:55:10.536Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-04T19:55:10.536Z"
     }
   },
   "repos": {

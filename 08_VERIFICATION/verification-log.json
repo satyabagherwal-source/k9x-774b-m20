@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-2NFW",
-    "timestamp": "2026-12-03T07:45:30.668Z",
-    "repository": "sveltejs/svelte",
-    "learningId": "learn-github-sveltejs-svelte",
-    "contentHash": "5609d5aaa23da21e01d094fe98c88ef93799d92f5634b59802860fc697125c0f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-2TK4",
-    "timestamp": "2026-12-03T07:45:38.596Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "87943501a464cef5abe0730ab8d7bf751337c3d52a687b1ea00ea7076d8e86e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-DY0G",
-    "timestamp": "2026-12-03T07:54:17.584Z",
-    "repository": "zvec-ai/zvec-grep",
-    "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "30bf2a563b536d9d8854aa482db860e25d2283a20b13215e07fd39eda7c6a43a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-E06O",
-    "timestamp": "2026-12-03T07:54:20.400Z",
-    "repository": "solidjs/solid",
-    "learningId": "learn-github-solidjs-solid",
-    "contentHash": "ba089996097986c99fce2455170e83e19e723ed3d3ddedf622290834f28928fc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-E7EX",
-    "timestamp": "2026-12-03T07:54:29.769Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "57b3a732b2fa040c7016c23292c76852bb6496f72629788ae7020a3b85aa66a4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-E8HX",
     "timestamp": "2026-12-03T07:54:31.173Z",
     "repository": "infiniflow/infinity",
@@ -7490,6 +7415,81 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "6cf4cdd02e343e9a41547142585a96a90b5a88aea54e1a67e815dda9eeddcccb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KR54",
+    "timestamp": "2026-12-04T19:55:05.704Z",
+    "repository": "google/medgemma-2-E4B-it",
+    "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+    "contentHash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KSYD",
+    "timestamp": "2026-12-04T19:55:08.053Z",
+    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+    "contentHash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-KUV1",
+    "timestamp": "2026-12-04T19:55:10.525Z",
+    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+    "contentHash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-L23A",
+    "timestamp": "2026-12-04T19:55:19.894Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-L562",
+    "timestamp": "2026-12-04T19:55:23.882Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

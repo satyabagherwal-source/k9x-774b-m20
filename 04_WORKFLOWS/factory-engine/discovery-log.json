@@ -23185,5 +23185,41 @@
     "qualityScore": 1242,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-04T18:10:00.832Z"
+  },
+  {
+    "name": "google/medgemma-2-E4B-it",
+    "fullName": "google/medgemma-2-E4B-it",
+    "url": "https://huggingface.co/google/medgemma-2-E4B-it",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: google/medgemma-2-E4B-it (169 likes, 10 downloads)",
+    "likes": 169,
+    "downloads": 10,
+    "qualityScore": 1700,
+    "discoveredAt": "2026-12-04T19:52:50.778Z"
+  },
+  {
+    "name": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "fullName": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: orcarouter/Qwen4-35B-A3B-abliterated-GGUF (246 likes, 0 downloads)",
+    "likes": 246,
+    "downloads": 0,
+    "qualityScore": 2460,
+    "discoveredAt": "2026-12-04T19:52:50.779Z"
+  },
+  {
+    "name": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "fullName": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: OpenUncensored/Qwen4-35B-A3B-Uncensored (187 likes, 0 downloads)",
+    "likes": 187,
+    "downloads": 0,
+    "qualityScore": 1870,
+    "discoveredAt": "2026-12-04T19:52:50.779Z"
   }
 ]

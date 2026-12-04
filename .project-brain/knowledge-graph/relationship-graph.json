@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T16:18:37.892Z",
+  "updated_at": "2026-12-04T19:57:10.398Z",
   "statistics": {
-    "total_nodes": 729,
-    "total_edges": 284,
+    "total_nodes": 732,
+    "total_edges": 285,
     "domain_distribution": {
-      "D": 419,
+      "D": 422,
       "M": 1,
       "H": 152,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 277,
+      "CONSTRAINED_BY_ARCHITECTURE": 278,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -16268,6 +16268,73 @@
       ],
       "created_at": "2026-12-04T16:18:37.892Z",
       "updated_at": "2026-12-04T16:18:37.892Z"
+    },
+    "DOM-D-033F571D": {
+      "id": "DOM-D-033F571D",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): google/medgemma-2-E4B-it",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-google-medgemma-2-e4b-it/hf-google-medgemma-2-e4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:55:27.430Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-e4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-04T19:55:52.101Z",
+      "updated_at": "2026-12-04T19:55:52.101Z"
+    },
+    "DOM-D-13CC3C1C": {
+      "id": "DOM-D-13CC3C1C",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  \n> **Source**: huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  \n> **Source**: huggingfa",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:55:52.832Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-qwen4-35b-a3b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T19:56:26.841Z",
+      "updated_at": "2026-12-04T19:56:26.841Z"
+    },
+    "DOM-D-88688CB6": {
+      "id": "DOM-D-88688CB6",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  \n> **Source**: huggingface",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-openuncensored-qwen4-35b-a3b-uncensored/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:56:27.574Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openuncensored-qwen4-35b-a3b-uncensored)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T19:57:10.398Z",
+      "updated_at": "2026-12-04T19:57:10.398Z"
     }
   },
   "edges": [
@@ -19110,6 +19177,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-76A6A9B7 [F] with Domain G",
       "created_at": "2026-12-04T13:22:25.561Z"
+    },
+    {
+      "id": "EDGE-2406B463BDD9",
+      "sourceId": "DOM-D-033F571D",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-033F571D [D] with Domain M",
+      "created_at": "2026-12-04T19:55:52.101Z"
     }
   ]
 }

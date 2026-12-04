@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T19:41:26.616Z",
-  "total_records": 3339,
+  "last_updated": "2026-12-04T19:57:10.906Z",
+  "total_records": 3348,
   "domains": {
     "A": {
       "total": 32,
@@ -94,7 +94,7 @@
       ]
     },
     "D": {
-      "total": 1198,
+      "total": 1207,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1293,7 +1293,16 @@
         "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria",
         "DOM-D-552ABB73",
         "DOM-D-A7F2FFC8",
-        "DOM-D-ED2F3E2F"
+        "DOM-D-ED2F3E2F",
+        "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i",
+        "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv",
+        "DOM-D-033F571D",
+        "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-invar",
+        "DOM-D-13CC3C1C",
+        "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea",
+        "DOM-D-88688CB6",
+        "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn"
       ]
     },
     "E": {
@@ -16688,8 +16697,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "40e800e56e24c1f2803ac113a2246eee2ec3bcc60cbe8750136aff2492047821",
-      "created_at": "2026-12-04T13:06:38.481Z"
+      "content_hash": "394ac3adc37be90367952111fc2a45980b8ae3a349cc05da55a46a27f11b495b",
+      "created_at": "2026-12-04T19:55:20.426Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18326,8 +18335,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "42674b62a260fb09e1c7834d7b234b24956f7d740e6076cb53f1a6ed2424dff8",
-      "created_at": "2026-12-03T18:57:41.802Z"
+      "content_hash": "393d434c3415774103b49ce636d2ccd3420c213b61aef08021faf5155527b37f",
+      "created_at": "2026-12-04T19:55:24.396Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -57622,6 +57631,186 @@
       "repository": "erkamyaman-unslop-anything-learnings",
       "content_hash": "8069bd7b0573c933670fbbc584e0245fbec0ee1cd24ab9b38b717d25588c8fb5",
       "created_at": "2026-12-04T18:25:33.533Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: google/medgemma-2-E4B-it Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-research-knowledge-intelligence-google-medgemma-2-e4.md",
+      "repository": "google/medgemma-2-E4B-it",
+      "content_hash": "109c321238c6d7d6f3d5dfd03f0b843ca296c116d5a297e67eb4fe8f10e0b67a",
+      "created_at": "2026-12-04T19:55:05.959Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligence-orc.md",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "content_hash": "8283d4d0fb4719f369802ad9ba510c22b4659e170dff6a9628c07a0b203744c7",
+      "created_at": "2026-12-04T19:55:08.324Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/Qwen4-35B-A3B-Uncensored Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-research-knowledge-intelligence-openu.md",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "content_hash": "cbd60d449885df6b0200ea1b4ef2152fc46ef8736ef858988487d64cf3fae7eb",
+      "created_at": "2026-12-04T19:55:10.789Z"
+    },
+    "DOM-D-033F571D": {
+      "record_id": "DOM-D-033F571D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/medgemma-2-E4B-it",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/google/medgemma-2-E4B-it](https://huggingface.co/google/medgemma-2-E4B-it))  \n> **Source Version**: `hf-google-me`  \n> **License**: Open-Source  \n> *",
+      "content_hash": "8e462501090d32c53dd51435e138b7d12fd2cef15feb2ada9fbbe072a9e382d1",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  \n> **Source**: huggingface ([https://hugg -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md`  \n> **Source**: huggingface ([https://hugg",
+      "provenance": {
+        "source_uri": "project://hf-google-medgemma-2-e4b-it/hf-google-medgemma-2-e4b-it-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:55:27.430Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-medgemma-2-e4b-it)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-google-medgemma-2-e4b-it"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T19:55:52.057Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-e4b-it-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-learnings-research-knowledge-intelligence-hf-google-.md",
+      "repository": "hf-google-medgemma-2-e4b-it-learnings",
+      "content_hash": "697ee5417ef88d21ac2deefcbe83e3522ca077deb939ae2c27fb241beb78b1b7",
+      "created_at": "2026-12-04T19:55:52.582Z"
+    },
+    "DOM-D-13CC3C1C": {
+      "record_id": "DOM-D-13CC3C1C",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF))  \n> **Source Version**",
+      "content_hash": "61b20dd283633f2bb485550c0292d266f58150352de80220c8158a55a1377929",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  \n> **Source**: huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md`  \n> **Source**: huggingfa",
+      "provenance": {
+        "source_uri": "project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:55:52.832Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-orcarouter-qwen4-35b-a3b-abliterated-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-orcarouter-qwen4-35b-a3b-abliterated-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T19:56:26.815Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-intell.md",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "content_hash": "d29651c6458d038abb61e51e17fb1545e3e8dde6ccf1156f21beaed8c7c000e6",
+      "created_at": "2026-12-04T19:56:27.293Z"
+    },
+    "DOM-D-88688CB6": {
+      "record_id": "DOM-D-88688CB6",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored](https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored))  \n> **Source Version**: `hf-",
+      "content_hash": "aa36e2624fc08fb59b4650d824640a0632a7b87049b9e9c4bdc86a9340e19e88",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  \n> **Source**: huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md`  \n> **Source**: huggingface",
+      "provenance": {
+        "source_uri": "project://hf-openuncensored-qwen4-35b-a3b-uncensored/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T19:56:27.574Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-openuncensored-qwen4-35b-a3b-uncensored)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-openuncensored-qwen4-35b-a3b-uncensored"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T19:57:10.349Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-qwen4-35b-a3b-uncensored-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-learnings-research-knowledge-intellig.md",
+      "repository": "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings",
+      "content_hash": "717aa5af2622e075297be6bf37f33387156fffc7f0402976cbcf7dac852749f3",
+      "created_at": "2026-12-04T19:57:10.906Z"
     }
   }
 }

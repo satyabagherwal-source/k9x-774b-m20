@@ -4,24 +4,24 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "7ce79aa2",
+  "source_version": "bf4d317b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T18:57:41.531Z",
+  "timestamp": "2026-12-04T19:55:24.145Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `7ce79aa2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:57:41.531Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `bf4d317b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T19:55:24.145Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from GreptimeTeam/greptimedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:57:39.736Z  
+> **Harvest Timestamp**: 2026-12-04T19:55:22.682Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6859 stars
+- **Stars / Engagement**: 6867 stars
 
 ---
 
@@ -1756,13 +1756,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10899** (2026-12-03): **perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Stacked on #10894 (widened allowlist). Builds on #10798 (the cache itself, merged).  ## What's changed and what's your intention?  A request's start and end almost never fall on a canonical chunk boundary. Until now the cache handled the resulting partial spans by **reading them from storage on every request**, so a dashboard refreshing `[now-6h, now]` re-read up to `2 × (chunk − step)` points per refresh that the cache had already computed and discarded.  This makes those spans **served by slicing them out of the canonical chunk that contains them**.  ### Mechanism  A head edge `[grid.start, first_chunk.start)` lies entirely inside the previous canonical chunk `[first_chunk.start − c, first_chunk.start)`; a tail edge lies entirely inside `[last_chunk.end, last_chunk.end + c)`. So the planner keys each edge by that **containing chunk** (`Edge::FromChunk`), and the executor, on a hit of that key:  1. clones the chunk's payload (an `Arc` clone of its batches, then a row slice), 2. slices the rows to the span's `[start, end)` with the same row walk `split_window` uses (`cut_rows`), 3. pushes them into the merge, and replays the chunk's annotations (same contract as a whole-chunk hit).  On a **miss** of the containing chunk the span is executed directly exactly as before, and **nothing is stored** — a partial read is ne
-  **Post-Mortem & Fix Analysis**:
-  > Superseded by #10906, which keys entries by the span an execution actually covered — a generalisation of this PR's edge slicing that also fixes the cases edge slicing could not (short queries with no whole chunk, and requests whose containing chunks were never filled whole).  The design went through seven oracle review rounds (see #10906's description): canonical chunks turned out to be a choice, not a correctness requirement. The useful parts of this PR — `slice_span`/`cut_rows` and their row-bounds discipline — were ported into #10906.
+- **Issue #10934** (2026-12-04): **refactor(mito2): remove shared SST compaction**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Removes the OSS implementation introduced by #10104, #10256, #10310, #10607, and their follow-ups. The enterprise-side caller removal is handled in a separate PR.  ## What's changed and what's your intention?  Remove the cross-region shared SST compaction mechanism from the OSS repository. The code was gated behind the `enterprise` feature, and default builds already refused shared-level manifests, so this PR changes no OSS runtime path. Keeping it would preserve a second SST level, a separate publication protocol, and shared-file branches in compaction, COPY, GC, and manifest handling.  ### Removed  - **Publication kernel**: `engine/table_compaction.rs` and its output/tests modules, `worker/handle_table_compaction.rs`, `RegionEditKind::Compaction`, `RegionEditOutcome::AlreadyApplied`, `VerifiedSstFileInfo`, and `RegionHook::on_sst_files_verified`. - **Multi-region executor**: `compaction/multi_region/`, its plan/context/output types, error variants and status mappings, and the executor-only `ScanInputBuilder::with_page_index_policy` override. - **Dedicated write budget**: `sst/upload/buffered.rs`, `IndexWriteBuffer::Bounded`, upload-limit plumbing in the Parquet and Puffin writers, `SstWriteLimits`, `WriteMemory`, and `SstWriteMemoryExceeded`. - **Shared level**: `LEVEL_SHARED`, the third level slot, and shared-fil
 
-- **Issue #10888** (2026-12-03): **perf(sketch): pick up upstream weighted KLL updates**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  [apache/datasketches-rust#431](https://github.com/apache/datasketches-rust/pull/431)  ## What's changed and what's your intention?  Update the Apache DataSketches pin to `5143a1bf`. Weighted KLL updates reuse the existing level buffers and skip compression when the retained items still fit. The upstream microbenchmark reports a 2.95× speedup at weight 256.  All 10 `common-sketch` tests and targeted Clippy passed. A separate upgrade check decoded a sketch written by the previous revision, applied a weighted update, merged the old sketch, and verified the total weight and extrema after serialization.  ## PR Checklist  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels.  ## Merge timing  - [ ] Skip nightly merge 
+- **Issue #10932** (2026-12-04): **fix(mito2): keep the staging session when dropping a staging region fails**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  ## What's changed and what's your intention?  Dropping a region that is in a staging session first moves it from `Staging` to `Dropping`. If writing the drop marker fails, the worker moved the region to `Writable`, while `staging_partition_info` stayed set. Two things followed: `RejectAllWrites` stopped applying at once, since the region was writable again; and while a later ordinary edit ran, readers of `MitoRegion::in_staging_session` (`Editing` plus the info) took it for a staged edit, so an import without a staging binding was rejected, table compaction returned Busy, flush and compaction took the staging branches, and a close aborted staging. Which manifest an ordinary edit writes is decided before it enters `Editing`, so the edit itself still went to the normal manifest.  A failed drop now returns the region to the state it started from: `Staging` with its info intact, or `Writable`. A retried drop works from either.  The test fails the drop marker write for a staging region, checks that the region is back in `Staging` with its staging info, then lets the retry drop it. `ParquetFailWriter` becomes `SuffixFailWriter` so both tests use it.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [x] I have written the necessary rustdoc comments. - [x] I have added the nec
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1779,1191 +1777,574 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ecabaf27` (2026-12-03)
-**Commit Message**: fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437) (#10821)
+### Incident Patch 1: `2e537f34` (2026-12-04)
+**Commit Message**: fix: return an error instead of panicking on an invalid DECIMAL precision or scale (#10736)
 
-* fix: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
+* test: cover out-of-range decimal precision and scale
 
-Every 2.x release of the `protobuf` crate is affected by RUSTSEC-2024-0437
-(uncontrolled recursion when parsing unknown fields), patched only in
->= 3.7.2. Three independent paths kept protobuf 2.28.0 in Cargo.lock:
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
 
-- `raft-engine 0.4.2` hard-depends on `protobuf = "2"`: its entry type
-  (`MessageExt::Entry`), `put_message`, `get_message` and `scan_messages`
-  are bounded on `protobuf::Message` and decode with `parse_from_bytes`.
-  It also pins `prometheus 0.13`, which pulls protobuf 2 through its
-  default `protobuf` feature. Patch it with the GreptimeTeam fork
-  (GreptimeTeam/raft-engine, branch v0.4.2-prost-0.14: tag 0.4.2 plus one
-  commit) that switches the bound to `prost::Message` and bumps
-  prometheus to 0.14. The library change is ~20 lines; the rest of the
-  fork diff replaces the protobuf-2 based `raft`/`kvproto` test types.
-- `log-store` generated `logstore.proto` with `protoc-rust 2.28` and
-  linked `protobuf = "2"` for that code. Generate the bindings with
-  `prost-build` instead (same PROTOC/PATH/vendored protoc selec
+* fix: return an error for out-of-range decimal precision and scale
 
-**File**: `Cargo.lock` (modified, +37/-105)
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test: cover invalid decimals in gRPC column types and nested arrow types
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix: reject invalid decimals in gRPC column types and nested arrow types
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test: cover invalid decimals nested in gRPC column types
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix: reject invalid decimals nested in gRPC column types
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* test: cover invalid decimals in gRPC modify column type
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* fix: reject invalid decimals in gRPC modify column type
+
+Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+
+* revert: move the gRPC column type checks to a separate PR
+
+Restore src/api and src/common/grpc-expr to main, undoing the gRPC parts of
+5f16c3853, 6b12a8507, d3dc705ac, dd0b6b456, 63d1ca7ce and e925e84c5.
+The gRPC conversio
+
+**File**: `src/datatypes/src/data_type.rs` (modified, +31/-4)
 ```diff
-@@ -1729,7 +1729,7 @@ dependencies = [
-  "moka",
-  "partition",
-  "paste",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "promql-parser",
-  "rand 0.9.4",
-  "serde",
-@@ -2109,7 +2109,7 @@ dependencies = [
-  "lazy_static",
-  "moka",
-  "parking_lot 0.12.4",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "query",
-  "rand 0.9.4",
-@@ -2221,7 +2221,7 @@ dependencies = [
-  "parquet",
-  "plugins",
-  "pprof",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "query",
-  "rand 0.9.4",
-@@ -2348,7 +2348,7 @@ dependencies = [
-  "common-base",
-  "futures",
-  "moka",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "tokio",
- ]
+@@ -25,6 +25,7 @@ use common_time::timestamp::TimeUnit;
+ use enum_dispatch::enum_dispatch;
+ use paste::paste;
+ use serde::{Deserialize, Serialize};
++use snafu::OptionExt;
  
-@@ -2485,7 +2485,7 @@ dependencies = [
-  "greptime-proto",
-  "lazy_static",
-  "meta-client",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "serde",
-  "serde_json",
-  "snafu 0.8.6",
-@@ -2711,7 +2711,7 @@ dependencies = [
-  "lazy_static",
-  "moka",
-  "object-store",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "prost-types 0.14.1",
-  "rand 0.9.4",
-@@ -2875,7 +2875,7 @@ dependencies = [
-  "once_cell",
-  "paste",
-  "pin-project",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "ratelimit",
-  "serde",
-  "snafu 0.8.6",
-@@ -2937,7 +2937,7 @@ dependencies = [
-  "common-telemetry",
-  "nix 0.30.1",
-  "num_cpus",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "sysinfo",
-  "tokio",
- ]
-@@ -2962,7 +2962,7 @@ dependencies = [
-  "opentelemetry-semantic-conventions 0.30.0",
-  "opentelemetry_sdk",
-  "parking_lot 0.12.4",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "serde",
-  "serde_json",
-  "snafu 0.8.6",
-@@ -4587,7 +4587,7 @@ dependencies = [
-  "num_cpus",
-  "object-store",
-  "partition",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "query",
-  "rand 0.9.4",
-@@ -5557,7 +5557,7 @@ dependencies = [
-  "meta-client",
-  "operator",
-  "pretty_assertions",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "query",
-  "rand 0.9.4",
-@@ -5727,7 +5727,7 @@ dependencies = [
-  "otel-arrow-rust",
-  "partition",
-  "pipeline",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "promql",
-  "promql-parser",
-  "prost 0.14.1",
-@@ -8264,10 +8264,10 @@ dependencies = [
-  "lazy_static",
-  "object-store",
-  "pin-project",
-- "prometheus 0.14.0",
-- "protobuf 2.28.0",
-+ "prometheus",
-+ "prost 0.14.1",
-+ "prost-build 0.14.1",
-  "protoc-bin-vendored",
-- "protoc-rust",
-  "raft-engine",
-  "rand 0.9.4",
-  "rskafka",
-@@ -8666,7 +8666,7 @@ dependencies = [
-  "once_cell",
-  "ordered-float 4.6.0",
-  "partition",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "rand 0.9.4",
-  "regex",
-  "rskafka",
-@@ -8749,7 +8749,7 @@ dependencies = [
-  "mur3",
-  "object-store",
-  "partition",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "rstest",
-  "serde",
-  "serde_json",
-@@ -8897,7 +8897,7 @@ dependencies = [
-  "parquet",
-  "partition",
-  "pin-project",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "puffin",
-  "rand 0.9.4",
-@@ -9709,7 +9709,7 @@ dependencies = [
-  "object_store_opendal",
-  "opendal",
-  "opendal-http-transport-reqwest",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "reqwest 0.13.4",
-  "serde",
-  "snafu 0.8.6",
-@@ -9943,7 +9943,7 @@ checksum = "404e766cc2e4e4c9225ce08605ae151f768a05a41a448a235e016b1aea9ff98f"
- dependencies = [
-  "opendal-core",
-  "opendal-layer-observe-metrics-common",
-- "prometheus 0.14.0",
-+ "prometheus",
- ]
- 
- [[package]]
-@@ -10294,7 +10294,7 @@ dependencies = [
-  "partition",
-  "path-slash",
-  "percent-encoding",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost-types 0.14.1",
-  "query",
-  "regex",
-@@ -11063,7 +11063,7 @@ dependencies = [
-  "once_cell",
-  "operator",
-  "ordered-float 4.6.0",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "query",
-  "regex",
-  "serde",
-@@ -11333,7 +11333,7 @@ dependencies = [
-  "prost 0.12.6",
-  "prost-build 0.12.6",
-  "prost-derive 0.12.6",
-- "protobuf 3.7.2",
-+ "protobuf",
-  "sha2 0.10.9",
-  "smallvec",
-  "spin 0.10.1",
-@@ -11513,21 +11513,6 @@ dependencies = [
-  "hex",
- ]
- 
--[[package]]
--name = "prometheus"
--version = "0.13.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
--dependencies = [
-- "cfg-if",
-- "fnv",
-- "lazy_static",
-- "memchr",
-- "parking_lot 0.12.4",
-- "protobuf 2.28.0",
-- "thiserror 1.0.69",
--]
--
- [[package]]
- name = "prometheus"
- version = "0.14.0"
-@@ -11541,7 +11526,7 @@ dependencies = [
-  "memchr",
-  "parking_lot 0.12.4",
-  "procfs",
-- "protobuf 3.7.2",
-+ "protobuf",
-  "thiserror 2.0.21",
- ]
- 
-@@ -11581,7 +11566,7 @@ dependencies = [
-  "lazy_static",
-  "mito-codec",
-  "postcard",
-- "prometheus 0.14.0",
-+ "prometheus",
-  "prost 0.14.1",
-  "rand 0.9.4",
-  "regex",
-@@ -11807,15 +11792,6 @@ dependencies = [
-  "prost 0.14.1",
- ]
- 
--[[package]]
--name = "protobuf"
--version = "2.28.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
--dependencies = [
-- "bytes",
--]
--
- [[package]]
- name = "protobuf"
- version = "3.7.2"
-@@ -11827,15 +11803,6 @@ dependencies = [
-  "thiserror 1.0.69",
- ]
- 
--[[package
-```
-
-**File**: `Cargo.toml` (modified, +6/-1)
-```diff
-@@ -233,9 +233,9 @@ pretty_assertions = "1.4.0"
- prometheus = { version = "0.14", features = ["process"] }
- promql-parser = { version = "0.10.0", features = ["ser"] }
- prost = { version = "0.14", features = ["no-recursion-limit"] }
-+prost-build = "0.14"
- prost-types = "0.14"
- protoc-bin-vendored = "3.2"
--protoc-rust = "2.28"
- raft-engine = { version = "0.4.1", default-features = false }
- rand = "0.9"
- ratelimit = "0.10"
-@@ -389,6 +389,11 @@ git = "https://github.com/GreptimeTeam/greptime-meter.git"
- rev = "f743c3a5fe8c1f57363eac5866c356b7d91f9b39"
- 
- [patch.crates-io]
-+# Temporary: raft-engine 0.4.2 hard-depends on protobuf 2 (RUSTSEC-2024-0437, no patched 2.x)
-+# and pins prometheus 0.13. The GreptimeTeam fork (branch v0.4.2-prost-0.14, tag 0.4.2 plus one
-+# commit) switches its entry/message bound to prost and bumps prometheus to 0.14. Remove once
-+# tikv/raft-engine ships a release without protobuf 2.
-+raft-engine = { git = "https://github.com/GreptimeTeam/raft-engine.git", rev = "a049cf52bd6597417b60f4f6d9447e3f3839a5b7" }
- substrait = { git = "https://github.com/GreptimeTeam/substrait-rs.git", rev = "91ec978b0649417ad3da8390e7a515baec723b1b" }
- datafusion = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
- datafusion-common = { git = "https://github.com/GreptimeTeam/datafusion.git", rev = "638a77fb504e86f85ef6053c552bbee1ed814fb9" }
-```
-
-**File**: `src/common/runtime/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -39,5 +39,5 @@ tokio-util.workspace = true
- tokio-test = "0.4"
- 
- [target.'cfg(tokio_unstable)'.dependencies]
--tokio-metrics = { version = "0.3" }
--tokio-metrics-collector = { version = "0.2" }
-+tokio-metrics = { version = "0.4" }
-+tokio-metrics-collector = { version = "0.3" }
-```
-
-**File**: `src/log-store/Cargo.toml` (modified, +2/-8)
-```diff
-@@ -5,8 +5,8 @@ edition.workspace = true
- license.workspace = true
- 
- [build-dependencies]
-+prost-build.workspace = true
- protoc-bin-vendored.workspace = true
--protoc-rust.workspace = true
- 
- [lints]
- workspace = true
-@@ -38,7 +38,7 @@ lazy_static.workspace = true
- object-store.workspace = true
- pin-project.workspace = true
- prometheus.workspace = true
--protobuf = { version = "2", features = ["bytes"] }
-+prost.workspace = true
- raft-engine.workspace = true
- rskafka.workspace = true
- serde.workspace = true
-@@ -56,9 +56,3 @@ common-wal = { workspace = true, features = ["testing"] }
- object-store = { workspace = true, features = ["testing"] }
- rand.workspace = true
- rskafka = { workspace = true, features = ["unstable-fuzzing"] }
--
--[package.metadata.cargo-shear]
--# `protobuf` is required by the code generated by `build.rs`: the generated
--# protobuf bindings (included via `include!`) reference `::protobuf` paths,
--# but no source file does.
--ignored = ["protobuf"]
-```
-
-**File**: `src/log-store/build.rs` (modified, +8/-13)
-```diff
-@@ -12,7 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
--//! Generates Rust protobuf bindings for `proto/logstore.proto`.
-+//! Generates prost bindings for `proto/logstore.proto`.
- //!
- //! The protoc compiler is selected in the following order:
- //!
-@@ -33,7 +33,7 @@ use std::env;
- use std::path::{Path, PathBuf};
- use std::process::Command;
- 
--use protoc_rust::{Codegen, Customize};
-+use prost_build::Config;
- 
- /// Returns whether `protoc` runs and meets GreptimeDB's minimum supported version.
- fn usable_protoc(protoc: &Path) -> bool {
-@@ -91,15 +91,10 @@ fn main() {
-     println!("cargo:rerun-if-changed={}", proto.display());
-     std::fs::create_dir_all(&out_dir).expect("failed to create protobuf output directory");
- 
--    Codegen::new()
--        .protoc_path(protoc_path())
--        .out_dir(out_dir)
--        .input(proto)
--        .include(proto_dir)
--        .customize(Customize {
--            gen_mod_rs: Some(true),
--            ..Default::default()
--        })
--        .run()
--        .expect("failed to generate log-store protobuf bindings")
-+    // Writes `<out_dir>/logstore.rs`, included by `src/raft_engine.rs`.
-+    Config::new()
-+        .protoc_executable(protoc_path())
-+        .out_dir(&out_dir)
-+        .compile_protos(&[proto], &[proto_dir])
-+        .expect("failed to generate log-store prost bindings")
- }
-```
-
-**File**: `src/log-store/src/raft_engine.rs` (modified, +121/-4)
-```diff
-@@ -26,11 +26,11 @@ use store_api::logstore::provider::Provider;
- use store_api::storage::RegionId;
- 
- use crate::error::{JoinSnafu, Result};
--use crate::raft_engine::protos::logstore::EntryImpl;
-+use crate::raft_engine::protos::EntryImpl;
- 
--#[allow(renamed_and_removed_lints, mismatched_lifetime_syntaxes, unused_parens)]
-+/// prost-generated bindings for `proto/logstore.proto` (see `build.rs`).
- pub mod protos {
--    include!(concat!(env!("OUT_DIR"), concat!("/", "protos/", "mod.rs")));
-+    include!(concat!(env!("OUT_DIR"), "/protos/logstore.rs"));
- }
- 
- /// Drops `engine` on a blocking thread, as that blocks: dropping the last reference joins the
-@@ -50,7 +50,6 @@ impl EntryImpl {
-             id,
-             namespace_id: ns,
-             data,
--            ..Default::default()
-         }
-     }
- }
-@@ -92,3 +91,121 @@ pub(crate) fn log_files_size(dir: &std::path::Path) -> u64 {
- /// allocates, not that allocation size.
- #[cfg(test)]
- pub(crate) const PREALLOCATION_THRESHOLD: u64 = 1024 * 1024;
-+
-+#[cfg(test)]
-+mod wire_compat_tests {
-+    use prost::Message as _;
-+
-+    use super::protos::{EntryImpl, LogStoreState, NamespaceImpl};
-+
-+    fn hex(s: &str) -> Vec<u8> {
-+        (0..s.len())
-+            .step_by(2)
-+            .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
-+            .collect()
-+    }
-+
-+    /// Wire format captured from the rust-protobuf 2.28 encoder that preceded prost, so
-+    /// raft logs and namespace records written by older binaries stay readable (and
-+    /// vice versa for a rollback).
-+    #[test]
-+    fn entry_impl_encoding_matches_rust_protobuf() {
-+        let cases = [
-+            (EntryImpl::default(), ""),
-+            (
-+                EntryImpl {
-+                    id: 1,
-+                    namespace_id: 1,
-+                    data: b"1".to_vec(),
-+                },
-+                "080110011a0131",
-+            ),
-+            (
-+                EntryImpl {
-+                    id: 300,
-+                    ..Default::default()
-+                },
-+                "08ac02",
-+            ),
-+            (
-+                EntryImpl {
-+                    namespace_id: 5,
-+                    ..Default::default()
-+                },
-+                "1005",
-+            ),
-+            (
-+                EntryImpl {
-+                    data: vec![0, 1, 2, 255],
-+                    ..Default::default()
-+                },
-+                "1a04000102ff",
-+            ),
-+        ];
-+        for (entry, expected) in cases {
-+            let expected = hex(expected);
-+            assert_eq!(entry.encode_to_vec(), expected);
-+            assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), entry);
-+        }
-+
-+        let max = EntryImpl {
-+            id: u64::MAX,
-+            namespace_id: 12_345_678_901_234_567_890,
-+            data: vec![b'x'; 4096],
-+        };
-+        let mut expected = hex("08ffffffffffffffffff0110d295fcd8ceb1aaaaab011a8020");
-+        expected.extend(std::iter::repeat_n(b'x', 4096));
-+        assert_eq!(max.encode_to_vec(), expected);
-+        assert_eq!(EntryImpl::decode(expected.as_slice()).unwrap(), max);
-+    }
-+
-+    /// The decoder stays permissive for valid but non-canonical input: fields in any
-+    /// order, explicit proto3 defaults, and unknown fields (skipped by wire type) all
-+    /// decode, so entries written by a different conforming encoder remain readable.
-+    #[test]
-+    fn entry_impl_decoder_accepts_non_canonical_encodings() {
-+        // Field 2 before field 1.
-+        let reordered = EntryImpl::decode(hex("1005082a").as_slice()).unwrap();
-+        assert_eq!(
-+            reordered,
-+            EntryImpl {
-+                id: 42,
-+                namespace_id: 5,
-+                data: vec![]
-+            }
-+        );
-+
-+        // Explicit zero values for every field.
-+        let explicit_defaults = EntryImpl::decode(hex("080010001a00").as_slice()).unwrap();
-+        assert_eq!(explicit_defaults, EntryImpl::default());
-+
-+        // An unknown field (tag 2047, varint) before the known ones.
-+        let with_unknown = EntryImpl::decode(hex("f87f01087b1001").as_slice()).unwrap();
-+        assert_eq!(
-+            with_unknown,
-+            EntryImpl {
-+                id: 123,
-+                namespace_id: 1,
-+                data: vec![]
-+            }
-+        );
-+    }
-+
-+    #[test]
-+    fn namespace_and_state_encoding_match_rust_protobuf() {
-+        let zero = NamespaceImpl::default();
-+        assert_eq!(zero.encode_to_vec(), b"");
-+
-+        let id42 = NamespaceImpl { id: 42 };
-+        assert_eq!(id42.encode_to_vec(), hex("082a"));
-+        assert_eq!(NamespaceImpl::decode(hex("082a").as_slice()).unwrap(), id42);
-+
-+        let max = NamespaceImpl { id: u64::MAX };
-+        assert_eq!(max.encode_to_vec(), hex("08ffffffffffffffffff01"));
-+
-+        let state = LogStoreState {
-+            last_index: 1 << 20,
-+        };
-+        assert_eq!(state.encode_to_vec(), hex("08808040"))
-```
-
-**File**: `src/log-store/src/raft_engine/log_store.rs` (modified, +3/-7)
-```diff
-@@ -39,7 +39,7 @@ use crate::error::{
- use crate::metrics;
- use crate::raft_engine::backend::SYSTEM_NAMESPACE;
- use crate::raft_engine::close_engine;
--use crate::raft_engine::protos::logstore::{EntryImpl, NamespaceImpl};
-+use crate::raft_engine::protos::{EntryImpl, NamespaceImpl};
- 
- const NAMESPACE_PREFIX: &str = "$sys/";
- 
-@@ -304,7 +304,6 @@ impl RaftEngineLogStore {
-                         id: entry_id,
-                         namespace_id: region_id.as_u64(),
-                         data: e.into_bytes(),
--                        ..Default::default()
-                     }],
-                 )
-                 .context(AddEntryLogBatchSnafu)?;
-@@ -492,10 +491,7 @@ impl LogStore for RaftEngineLogStore {
-             .put_message::<NamespaceImpl>(
-                 SYSTEM_NAMESPACE,
-                 key,
--                &NamespaceImpl {
--                    id: namespace_id,
--                    ..Default::default()
--                },
-+                &NamespaceImpl { id: namespace_id },
-             )
-             .context(RaftEngineSnafu)?;
-         let _ = self
-@@ -649,7 +645,7 @@ mod tests {
-     use super::*;
-     use crate::error::Error;
-     use crate::raft_engine::log_store::RaftEngineLogStore;
--    use crate::raft_engine::protos::logstore::EntryImpl;
-+    use crate::raft_engine::protos::EntryImpl;
-     use crate::raft_engine::{PREALLOCATION_THRESHOLD, log_files_size};
- 
-     #[tokio::test]
-```
-
----
-
-### Incident Patch 2: `cb5de908` (2026-12-03)
-**Commit Message**: fix(frontend): honor disabled auto-create in Prometheus write batching (#10857)
-
-With logical-table batching enabled for Prometheus remote write, the
-batcher's schema alterer created the physical metric table, missing
-logical tables and new tag columns even when `auto_create_table = false`
-or the `auto_create_table=false` hint was set. The ordinary insert path
-and OTLP batching (`can_batch_metric_rows`) both reject such writes.
-
-Route requests whose context disables auto-create to the ordinary insert
-path, like OTLP does, by asking the schema alterer in
-`accepts_bulk_destinations`.
-
-The frontend kept its own copy of the operator's
-`create_physical_table_on_demand`; reuse the operator function instead.
-The copy also set `sst_format = 'flat'` on the physical table. The metric
-engine already forces flat format on data regions, so that option only
-changed the stored table options, not the storage format.
-
-The batcher is only built when `prom_store.with_metric_engine` is true and
-always passed `true` to the schema alterer, so drop that flag and the
-unreachable mito-table branch.
-
-Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
-
-**File**: `src/frontend/src/instance.rs` (modified, +0/-4)
-```diff
-@@ -66,7 +66,6 @@ use common_recordbatch::error::StreamTimeoutSnafu;
- use common_recordbatch::{RecordBatchStreamWrapper, SendableRecordBatchStream};
- use common_telemetry::logging::SlowQueryOptions;
- use common_telemetry::{debug, error, tracing};
--use common_time::timestamp::TimeUnit;
- use datafusion::dataframe::DataFrame;
- use datafusion::physical_plan::ExecutionPlan;
- use datafusion_expr::LogicalPlan;
-@@ -155,9 +154,6 @@ pub struct Instance {
-     process_manager: ProcessManagerRef,
-     slow_query_options: SlowQueryOptions,
-     influxdb_default_merge_mode: InfluxdbMergeMode,
--    /// Time index unit for physical metric tables created by auto table creation
--    /// through the frontend instance (e.g., batched logical-table flushes).
--    auto_create_physical_table_timestamp_unit: TimeUnit,
-     trace_ingest_chunk_size: usize,
-     trace_aux_cache: otlp::TraceAuxCache,
-     trace_aux_limiter: Option<RequestLimiter>,
-```
-
-**File**: `src/frontend/src/instance/builder.rs` (modified, +0/-3)
-```diff
-@@ -486,9 +486,6 @@ impl FrontendBuilder {
-             process_manager,
-             slow_query_options: self.options.slow_query.clone(),
-             influxdb_default_merge_mode: self.options.influxdb.default_merge_mode,
--            auto_create_physical_table_timestamp_unit: self
--                .options
--                .auto_create_physical_table_timestamp_unit,
-             trace_ingest_chunk_size: self.options.otlp.trace_ingest_chunk_size,
-             trace_aux_cache: TraceAuxCache::new(self.options.otlp.trace_aux_cache_size.as_bytes()),
-             trace_aux_limiter,
-```
-
-**File**: `src/frontend/src/instance/logical_batcher.rs` (modified, +7/-3)
-```diff
-@@ -51,7 +51,6 @@ impl Instance {
-                 self.inserter.write_dispatcher().clone(),
-                 self.catalog_manager().clone(),
-                 self.table_flownode_set_cache().clone(),
--                true,
-                 Arc::new(LogicalTables(Arc::downgrade(self))),
-                 options.auto_create_physical_table_timestamp_unit,
-                 options_batcher.pending_rows_flush_interval,
-@@ -75,18 +74,23 @@ struct LogicalTables(Weak<Instance>);
- 
- #[async_trait]
- impl PendingRowsSchemaAlterer for LogicalTables {
-+    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
-+        self.0
-+            .upgrade()
-+            .is_some_and(|instance| instance.auto_create_enabled(ctx))
-+    }
-+
-     async fn create_tables_if_missing_batch(
-         &self,
-         catalog: &str,
-         schema: &str,
-         tables: &[(&str, &[ColumnSchema])],
--        with_metric_engine: bool,
-         ctx: QueryContextRef,
-     ) -> Result<()> {
-         self.0
-             .upgrade()
-             .context(BatcherChannelClosedSnafu)?
--            .create_tables_if_missing_batch(catalog, schema, tables, with_metric_engine, ctx)
-+            .create_tables_if_missing_batch(catalog, schema, tables, ctx)
-             .await
-     }
- 
-```
-
-**File**: `src/frontend/src/instance/prom_store.rs` (modified, +29/-201)
-```diff
-@@ -40,8 +40,8 @@ use datatypes::data_type::ConcreteDataType;
- use datatypes::schema::Schema;
- use operator::insert::{
-     AutoCreateTableType, ExemplarBatch, InserterRef, PerTableSemanticIndex,
--    apply_per_table_semantic_options, apply_retention_ttl_hint, build_create_table_expr,
--    fill_table_options_for_create, parse_per_table_semantic_index,
-+    apply_per_table_semantic_options, build_create_table_expr, fill_table_options_for_create,
-+    parse_per_table_semantic_index,
- };
- use operator::statement::StatementExecutor;
- use prost::Message;
-@@ -57,8 +57,7 @@ use servers::query_handler::{
- };
- use session::context::QueryContextRef;
- use snafu::{OptionExt, ResultExt, ensure};
--use store_api::metric_engine_consts::{METRIC_ENGINE_NAME, PHYSICAL_TABLE_METADATA_KEY};
--use store_api::mito_engine_options::SST_FORMAT_KEY;
-+use store_api::metric_engine_consts::METRIC_ENGINE_NAME;
- use table::TableRef;
- use table::table_reference::TableReference;
- use tracing::instrument;
-@@ -78,34 +77,6 @@ struct RemoteQueryOutput {
-     output: Output,
- }
- 
--fn auto_create_table_type_for_prom_remote_write(
--    ctx: &QueryContextRef,
--    with_metric_engine: bool,
--) -> AutoCreateTableType {
--    if with_metric_engine {
--        let physical_table = ctx
--            .extension(PHYSICAL_TABLE_PARAM)
--            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
--            .to_string();
--        AutoCreateTableType::Logical(physical_table)
--    } else {
--        AutoCreateTableType::Physical
--    }
--}
--
--fn required_physical_table_for_create_type(create_type: &AutoCreateTableType) -> Option<&str> {
--    match create_type {
--        AutoCreateTableType::Logical(physical_table) => Some(physical_table.as_str()),
--        _ => None,
--    }
--}
--
--fn fill_metric_physical_table_options(table_options: &mut HashMap<String, String>) {
--    // We always enforce flat format in this ingestion path.
--    table_options.insert(SST_FORMAT_KEY.to_string(), "flat".to_string());
--    table_options.insert(PHYSICAL_TABLE_METADATA_KEY.to_string(), "true".to_string());
--}
--
- #[inline]
- fn is_supported(response_type: i32) -> bool {
-     // Only supports samples response right now
-@@ -317,34 +288,34 @@ impl Instance {
- 
- #[async_trait]
- impl PendingRowsSchemaAlterer for Instance {
-+    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool {
-+        // An invalid hint also falls back; the ordinary path reports it.
-+        self.inserter
-+            .auto_create_disabled_reason(ctx)
-+            .is_ok_and(|reason| reason.is_none())
-+    }
-+
-     async fn create_tables_if_missing_batch(
-         &self,
-         catalog: &str,
-         schema: &str,
-         tables: &[(&str, &[api::v1::ColumnSchema])],
--        with_metric_engine: bool,
-         ctx: QueryContextRef,
-     ) -> ServerResult<()> {
-         if tables.is_empty() {
-             return Ok(());
-         }
- 
--        let create_type = auto_create_table_type_for_prom_remote_write(&ctx, with_metric_engine);
--        if let Some(physical_table) = required_physical_table_for_create_type(&create_type) {
--            self.create_metric_physical_table_if_missing(
--                catalog,
--                schema,
--                physical_table,
--                ctx.clone(),
--            )
--            .await?;
--        }
--
--        let engine = if matches!(create_type, AutoCreateTableType::Logical(_)) {
--            METRIC_ENGINE_NAME
--        } else {
--            common_catalog::consts::default_engine()
--        };
-+        let physical_table = ctx
-+            .extension(PHYSICAL_TABLE_PARAM)
-+            .unwrap_or(GREPTIME_PHYSICAL_TABLE)
-+            .to_string();
-+        self.inserter
-+            .create_physical_table_on_demand(&ctx, physical_table.clone(), &self.statement_executor)
-+            .await
-+            .map_err(BoxedError::new)
-+            .context(error::ExecuteGrpcQuerySnafu)?;
-+        let create_type = AutoCreateTableType::Logical(physical_table);
- 
-         // Check which tables actually still need to be created (may have been
-         // concurrently created by another request).
-@@ -362,9 +333,10 @@ impl PendingRowsSchemaAlterer for Instance {
+ use crate::error::{self, Error, Result};
+ use crate::type_id::LogicalTypeId;
+@@ -477,11 +478,11 @@ impl TryFrom<&ArrowDataType> for ConcreteDataType {
+             ArrowDataType::Utf8View => Self::String(StringType::utf8_view()),
+             ArrowDataType::LargeUtf8 => Self::String(StringType::large_utf8()),
+             ArrowDataType::List(field) => Self::List(ListType::new(Arc::new(
+-                ConcreteDataType::from_arrow_type(field.data_type()),
++                ConcreteDataType::try_from(field.data_type())?,
+             ))),
+             ArrowDataType::Dictionary(key_type, value_type) => {
+-                let key_type = ConcreteDataType::from_arrow_type(key_type);
+-                let value_type = ConcreteDataType::from_arrow_type(value_type);
++                let key_type = ConcreteDataType::try_from(key_type.as_ref())?;
++                let value_type = ConcreteDataType::try_from(value_type.as_ref())?;
+                 Self::Dictionary(DictionaryType::new(key_type, value_type))
              }
- 
-             let table_ref = TableReference::full(catalog, schema, table_name);
--            let mut create_table_expr = build_create_table_expr(&table_ref, request_schema, engine)
--                .map_err(BoxedError::new)
--                .context(error::ExecuteGrpcQuerySnafu)?;
-+            let mut create_table_expr =
-+                build_create_table_expr(&table_ref, request_schema, METRIC_ENGINE_NAME)
-+                    .map_err(BoxedError::new)
-+                    .context(error::ExecuteGrpcQuerySnafu)?;
- 
-             let mut table_options = std::collections::HashMap::with_capacity(4);
-             fill_table_options_for_create(&mut table_options, &create_type, &ctx);
-@@ -387,37 +359,11 @@ impl PendingRowsSchemaAlterer for Instance {
-             return Ok(());
-         }
- 
--        match create_type {
--   
-```
-
-**File**: `src/operator/src/insert.rs` (modified, +7/-2)
-```diff
-@@ -1836,7 +1836,10 @@ impl Inserter {
-     /// Returns `Some(reason)` if the config or request hint disables automatic
-     /// table creation. Exempt private system tables are handled by
-     /// [`Self::is_auto_create_exempt_private_table`].
--    fn auto_create_disabled_reason(&self, ctx: &QueryContextRef) -> Result<Option<&'static str>> {
-+    pub fn auto_create_disabled_reason(
-+        &self,
-+        ctx: &QueryContextRef,
-+    ) -> Result<Option<&'static str>> {
-         let auto_create_table_hint = ctx
-             .extension(AUTO_CREATE_TABLE_KEY)
-             .map(|v| v.parse::<bool>())
-@@ -2449,7 +2452,9 @@ impl Inserter {
-         })
+             ArrowDataType::Time32(u) => ConcreteDataType::Time(TimeType::from_unit(u.into())),
+@@ -490,7 +491,11 @@ impl TryFrom<&ArrowDataType> for ConcreteDataType {
+                 ConcreteDataType::Duration(DurationType::from_unit(u.into()))
+             }
+             ArrowDataType::Decimal128(precision, scale) => {
+-                ConcreteDataType::decimal128_datatype(*precision, *scale)
++                Decimal128Type::try_new(*precision, *scale)
++                    .map(ConcreteDataType::Decimal128)
++                    .with_context(|| error::UnsupportedArrowTypeSnafu {
++                        arrow_type: dt.clone(),
++                    })?
+             }
+             ArrowDataType::Struct(fields) => {
+                 ConcreteDataType::Struct(StructType::try_from_arrow_fields(fields)?)
+@@ -924,6 +929,28 @@ mod tests {
+         );
      }
  
--    async fn create_physical_table_on_demand(
-+    /// Returns the physical metric table in the context's schema, creating it
-+    /// when missing and auto-create is enabled.
-+    pub async fn create_physical_table_on_demand(
-         &self,
-         ctx: &QueryContextRef,
-         physical_table: String,
-```
-
-**File**: `src/servers/src/batcher/logical_table.rs` (modified, +3/-3)
-```diff
-@@ -106,7 +106,6 @@ pub struct LogicalTablePendingRowsBatcher {
-     flush_limiter: FlushLimiter,
-     request_limiter: RequestLimiter,
-     worker_channel_capacity: usize,
--    prom_store_with_metric_engine: bool,
-     schema_alterer: PendingRowsSchemaAltererRef,
-     /// Time index unit the schema alterer uses when auto-creating a missing
-     /// physical metric table; keeps the batcher's logical-create alignment
-@@ -125,7 +124,6 @@ impl LogicalTablePendingRowsBatcher {
-         write_dispatcher: WriteDispatcherRef,
-         catalog_manager: CatalogManagerRef,
-         table_flownode_set_cache: TableFlownodeSetCacheRef,
--        prom_store_with_metric_engine: bool,
-         schema_alterer: PendingRowsSchemaAltererRef,
-         auto_create_physical_table_timestamp_unit: TimeUnit,
-         flush_interval: Duration,
-@@ -166,7 +164,6 @@ impl LogicalTablePendingRowsBatcher {
-             write_dispatcher,
-             catalog_manager,
-             flow_notification_tx,
--            prom_store_with_metric_engine,
-             schema_alterer,
-             auto_create_physical_table_timestamp_unit,
-             flush_limiter,
-@@ -234,6 +231,9 @@ impl LogicalTablePendingRowsBatcher {
-         // selection and flush its rows through the other's regions.
-         let mut missing_selections: HashMap<(String, String), String> = HashMap::new();
-         for (ctx, requests) in batches {
-+            if !self.schema_alterer.auto_create_enabled(ctx) {
-+                return false;
-+            }
-             let physical_table = batch_key_from_ctx(ctx).physical_table;
-             let schema = ctx.current_schema();
-             for request in &requests.inserts {
-```
-
-**File**: `src/servers/src/batcher/logical_table/tables.rs` (modified, +6/-8)
-```diff
-@@ -34,14 +34,18 @@ use crate::prom_row_builder::{
- 
- #[async_trait]
- pub trait PendingRowsSchemaAlterer: Send + Sync {
-+    /// Returns whether `ctx` permits creating and altering tables. The batcher
-+    /// cannot honor a disabled auto-create policy, so such requests keep the
-+    /// ordinary insert path.
-+    fn auto_create_enabled(&self, ctx: &QueryContextRef) -> bool;
-+
-     /// Batch-create multiple logical tables that are missing.
-     /// Each entry is `(table_name, request_schema)`.
-     async fn create_tables_if_missing_batch(
-         &self,
-         catalog: &str,
-         schema: &str,
-         tables: &[(&str, &[ColumnSchema])],
--        with_metric_engine: bool,
-         ctx: QueryContextRef,
-     ) -> Result<()>;
- 
-@@ -274,13 +278,7 @@ impl LogicalTablePendingRowsBatcher {
-                 .with_label_values(&["align_batch_create_tables"])
-                 .start_timer();
-             self.schema_alterer
--                .create_tables_if_missing_batch(
--                    catalog,
--                    schema,
--                    &create_refs,
--                    self.prom_store_with_metric_engine,
--                    ctx.clone(),
--                )
-+                .create_tables_if_missing_batch(catalog, schema, &create_refs, ctx.clone())
-                 .await?;
-         }
- 
-```
-
-**File**: `src/servers/src/batcher/logical_table/test_util.rs` (modified, +4/-2)
-```diff
-@@ -55,12 +55,15 @@ struct UnexpectedSchemaAlterer;
- 
- #[async_trait]
- impl PendingRowsSchemaAlterer for UnexpectedSchemaAlterer {
-+    fn auto_create_enabled(&self, _: &QueryContextRef) -> bool {
-+        true
++    #[test]
++    fn test_from_arrow_decimal() {
++        assert_eq!(
++            ConcreteDataType::decimal128_datatype(10, 2),
++            ConcreteDataType::try_from(&ArrowDataType::Decimal128(10, 2)).unwrap()
++        );
++        for (precision, scale) in [(0, 0), (39, 0), (10, -2), (5, 6)] {
++            let arrow_type = ArrowDataType::Decimal128(precision, scale);
++            assert!(
++                ConcreteDataType::try_from(&arrow_type).is_err(),
++                "{arrow_type} should be rejected"
++            );
++        }
++        let invalid_decimal = ArrowDataType::Decimal128(10, -2);
++        let list_type =
++            ArrowDataType::List(Arc::new(Field::new("item", invalid_decimal.clone(), true)));
++        assert!(ConcreteDataType::try_from(&list_type).is_err());
++        let dictionary_type =
++            ArrowDataType::Dictionary(Box::new(ArrowDataType::Int32), Box::new(invalid_decimal));
++        assert!(ConcreteDataType::try_from(&dictionary_type).is_err());
 +    }
 +
-     async fn create_tables_if_missing_batch(
-         &self,
-         _: &str,
-         _: &str,
-         _: &[(&str, &[ColumnSchema])],
--        _: bool,
-         _: QueryContextRef,
-     ) -> error::Result<()> {
-         unreachable!()
-@@ -109,7 +112,6 @@ pub(crate) async fn submission_batcher(
-         dispatcher,
-         catalog,
-         mock_table_flownode_cache(1, vec![]).await,
--        true,
-         Arc::new(UnexpectedSchemaAlterer),
-         TimeUnit::Millisecond,
-         Duration::from_secs(1),
+     #[test]
+     fn test_is_null() {
+         assert!(ConcreteDataType::null_datatype().is_null());
+```
+
+**File**: `src/datatypes/src/types/decimal_type.rs` (modified, +13/-0)
+```diff
+@@ -46,6 +46,19 @@ impl Decimal128Type {
+         Decimal128Type { precision, scale }
+     }
+ 
++    /// Returns `None` if the precision or scale is out of the range [`Decimal128Type::new`] accepts,
++    /// including values that do not fit into `u8` or `i8`.
++    pub fn try_new(precision: impl TryInto<u8>, scale: impl TryInto<i8>) -> Option<Self> {
++        let (Ok(precision), Ok(scale)) = (precision.try_into(), scale.try_into()) else {
++            return None;
++        };
++        let is_valid = precision > 0
++            && precision <= DECIMAL128_MAX_PRECISION
++            && scale >= 0
++            && scale <= precision as i8;
++        is_valid.then_some(Decimal128Type { precision, scale })
++    }
++
+     pub fn precision(&self) -> u8 {
+         self.precision
+     }
+```
+
+**File**: `src/sql/src/statements.rs` (modified, +43/-11)
+```diff
+@@ -43,9 +43,9 @@ use datatypes::json::JsonSettings;
+ use datatypes::prelude::ConcreteDataType;
+ use datatypes::schema::{COMMENT_KEY, ColumnSchema};
+ use datatypes::types::json_type::JsonNativeType;
+-use datatypes::types::{JsonFormat, JsonType, TimestampType};
++use datatypes::types::{Decimal128Type, JsonFormat, JsonType, TimestampType};
+ use datatypes::value::Value;
+-use snafu::ResultExt;
++use snafu::{OptionExt, ResultExt};
+ use sqlparser::ast::{ExactNumberInfo, Ident};
+ 
+ use crate::ast::{
+@@ -258,15 +258,20 @@ pub fn sql_data_type_to_concrete_data_type(data_type: &SqlDataType) -> Result<Co
+             .map(|t| ConcreteDataType::timestamp_datatype(t.unit()))
+             .unwrap_or(ConcreteDataType::timestamp_millisecond_datatype())),
+         SqlDataType::Interval { .. } => Ok(ConcreteDataType::interval_month_day_nano_datatype()),
+-        SqlDataType::Decimal(exact_info) => match exact_info {
+-            ExactNumberInfo::None => Ok(ConcreteDataType::decimal128_default_datatype()),
+-            // refer to https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html
+-            // In standard SQL, the syntax DECIMAL(M) is equivalent to DECIMAL(M,0).
+-            ExactNumberInfo::Precision(p) => Ok(ConcreteDataType::decimal128_datatype(*p as u8, 0)),
+-            ExactNumberInfo::PrecisionAndScale(p, s) => {
+-                Ok(ConcreteDataType::decimal128_datatype(*p as u8, *s as i8))
+-            }
+-        },
++        SqlDataType::Decimal(exact_info) => {
++            let (precision, scale) = match exact_info {
++                ExactNumberInfo::None => return Ok(ConcreteDataType::decimal128_default_datatype()),
++                // refer to https://dev.mysql.com/doc/refman/8.0/en/fixed-point-types.html
++                // In standard SQL, the syntax DECIMAL(M) is equivalent to DECIMAL(M,0).
++                ExactNumberInfo::Precision(p) => (*p, 0),
++                ExactNumberInfo::PrecisionAndScale(p, s) => (*p, *s),
++            };
++            Decimal128Type::try_new(precision, scale)
++                .map(ConcreteDataType::Decimal128)
++                .with_context(|| error::SqlTypeNotSupportedSnafu {
++                    t: data_type.clone(),
++                })
++        }
+         SqlDataType::JSON => Ok(ConcreteDataType::Json(JsonType::new(JsonFormat::Jsonb))),
+         // Vector type and JSON2 type
+         SqlDataType::Custom(name, args) if name.0.len() == 1 => {
+@@ -448,6 +453,33 @@ mod tests {
+             ),
+             ConcreteDataType::vector_datatype(3),
+         );
++        check_type(
++            SqlDataType::Decimal(ExactNumberInfo::Precision(10)),
++            ConcreteDataType::decimal128_datatype(10, 0),
++        );
++        check_type(
++            SqlDataType::Decimal(ExactNumberInfo::PrecisionAndScale(38, 38)),
++            ConcreteDataType::decimal128_datatype(38, 38),
++        );
++    }
++
++    #[test]
++    pub fn test_invalid_decimal_to_concrete_data_type() {
++        for info in [
++            ExactNumberInfo::Precision(0),
++            ExactNumberInfo::Precision(39),
++            ExactNumberInfo::Precision(266),
++            ExactNumberInfo::PrecisionAndScale(65, 30),
++            ExactNumberInfo::PrecisionAndScale(266, 2),
++            ExactNumberInfo::PrecisionAndScale(5, -1),
++            ExactNumberInfo::PrecisionAndScale(5, 6),
++        ] {
++            let sql_type = SqlDataType::Decimal(info);
++            assert!(
++                sql_data_type_to_concrete_data_type(&sql_type).is_err(),
++                "{sql_type} should be rejected"
++            );
++        }
+     }
+ 
+     #[test]
+```
+
+**File**: `tests/cases/standalone/common/types/decimal/decimal_table.result` (modified, +24/-0)
+```diff
+@@ -440,3 +440,27 @@ DROP TABLE all_types;
+ 
+ Affected Rows: 0
+ 
++CREATE TABLE invalid_decimals(d DECIMAL(65,30), ts timestamp time index);
++
++Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(65, 30))
++
++CREATE TABLE invalid_decimals(d DECIMAL(266,2), ts timestamp time index);
++
++Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(266, 2))
++
++CREATE TABLE invalid_decimals(d DECIMAL(5,-1), ts timestamp time index);
++
++Error: 2000(InvalidSyntax), SQL data type not supported yet: Decimal(PrecisionAndScale(5, -1))
++
++SELECT CAST(1 AS DECIMAL(5,-2));
++
++Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(5, -2)
++
++SELECT arrow_cast(1, 'Decimal128(10,-2)');
++
++Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(10, -2)
++
++SELECT [arrow_cast(1, 'Decimal128(10,-2)')];
++
++Error: 1001(Unsupported), Unsupported arrow data type, type: Decimal128(10, -2)
++
+```
+
+**File**: `tests/cases/standalone/common/types/decimal/decimal_table.sql` (modified, +12/-0)
+```diff
+@@ -373,3 +373,15 @@ ADMIN flush_table('all_types');
+ SELECT * FROM public."all_types" ORDER BY m1 DESC LIMIT 100;
+ 
+ DROP TABLE all_types;
++
++CREATE TABLE invalid_decimals(d DECIMAL(65,30), ts timestamp time index);
++
++CREATE TABLE invalid_decimals(d DECIMAL(266,2), ts timestamp time index);
++
++CREATE TABLE invalid_decimals(d DECIMAL(5,-1), ts timestamp time index);
++
++SELECT CAST(1 AS DECIMAL(5,-2));
++
++SELECT arrow_cast(1, 'Decimal128(10,-2)');
++
++SELECT [arrow_cast(1, 'Decimal128(10,-2)')];
 ```
 
 ---
 
-### Incident Patch 3: `cfef8813` (2026-12-03)
-**Commit Message**: fix!: drop unused MySQL/PG runtime_size and fix PG Describe column names (#10859)
+### Incident Patch 2: `bf4d317b` (2026-12-04)
+**Commit Message**: fix: bound the error copied into each procedure event row (#10850)
 
-* chore!: remove unused mysql and postgres runtime_size options
+* fix: bound the error copied into each procedure event row
 
-`mysql.runtime_size` and `postgres.runtime_size` have not been read since
-#4436. Remove them from the option structs, example configs and generated
-config docs.
+A procedure event has one row per affected table, and every row carried
+the procedure's full formatted error. A multi-table DDL that failed with
+a large error made metasrv copy it once per table while recording the
+failure, which could exhaust its memory.
 
-BREAKING CHANGE: `mysql.runtime_size` and `postgres.runtime_size` are no
-longer part of the frontend/standalone configuration. Existing config files
-that still set them load unchanged, since the option structs do not deny
-unknown fields; the keys are ignored as before. The serialized config
-(e.g. the `/config` HTTP API) no longer lists them.
+Keep at most 4 KiB of the error in each row, cut on a character
+boundary, and note the full length.
+
+Fixes #10490
+
+Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
+
+* fix: keep the root cause when bounding a procedure event error
+
+Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Samarth Jaiswal <[REDACTED_EMAIL]>
+
+**File**: `src/common/procedure/src/event.rs` (modified, +102/-1)
+```diff
+@@ -116,7 +116,7 @@ impl Event for ProcedureEvent {
+             | ProcedureState::PrepareRollback { error }
+             | ProcedureState::RollingBack { error }
+             | ProcedureState::Retrying { error }
+-            | ProcedureState::Poisoned { error, .. } => format!("{error:?}"),
++            | ProcedureState::Poisoned { error, .. } => bounded_error_message(format!("{error:?}")),
+             _ => String::new(),
+         };
+         let trigger = serde_json::to_value(&self.trigger).context(SerializeEventSnafu)?;
+@@ -150,6 +150,35 @@ impl Event for ProcedureEvent {
+     }
+ }
+ 
++/// The most bytes of a procedure's error that each row of its event keeps,
++/// counting the truncation marker.
++///
++/// An event has one row per affected table and every row carries the error, so
++/// a large error on a procedure that touches many tables is copied many times.
++const MAX_ERROR_MESSAGE_BYTES: usize = 4096;
++
++/// Bounds `error` to [`MAX_ERROR_MESSAGE_BYTES`] by keeping its start and its
++/// end and replacing the middle with a marker that notes the full length.
++///
++/// Both ends are kept because the Debug output of a stacked error lists the
++/// outer layers first and the root cause last.
++fn bounded_error_message(error: String) -> String {
++    if error.len() <= MAX_ERROR_MESSAGE_BYTES {
++        return error;
++    }
++    let marker = format!(" ... (truncated, {} bytes in total) ... ", error.len());
++    let budget = MAX_ERROR_MESSAGE_BYTES.saturating_sub(marker.len());
++    let mut head_end = budget / 2;
++    while !error.is_char_boundary(head_end) {
++        head_end -= 1;
++    }
++    let mut tail_start = error.len() - (budget - budget / 2);
++    while !error.is_char_boundary(tail_start) {
++        tail_start += 1;
++    }
++    format!("{}{marker}{}", &error[..head_end], &error[tail_start..])
++}
++
+ #[cfg(test)]
+ mod tests {
+     use std::sync::Arc;
+@@ -283,6 +312,78 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn procedure_event_extra_rows_bound_a_large_error() {
++        let error = Arc::new(
++            crate::error::LoaderConflictSnafu {
++                name: "x".repeat(super::MAX_ERROR_MESSAGE_BYTES * 10),
++            }
++            .build(),
++        );
++        let full = format!("{error:?}");
++        let procedure_event = ProcedureEvent::new(
++            ProcedureId::parse_str("00000000-0000-0000-0000-000000000001").unwrap(),
++            Box::new(TestEvent {}),
++            ProcedureState::failed(error),
++            EventTrigger::Failed,
++        );
++
++        let rows = procedure_event.extra_rows().unwrap();
++
++        assert_eq!(rows.len(), 3);
++        let expected = super::bounded_error_message(full.clone());
++        assert!(expected.len() <= super::MAX_ERROR_MESSAGE_BYTES);
++        assert!(expected.contains(&format!("(truncated, {} bytes in total)", full.len())));
++        for row in &rows {
++            assert_eq!(
++                row.values[2],
++                ValueData::StringValue(expected.clone()).into()
++            );
++        }
++    }
++
++    #[test]
++    fn bounded_error_message_keeps_the_root_cause_of_a_stacked_error() {
++        use snafu::IntoError;
++
++        // Like a failed DDL whose outer layer prints a huge SQL statement and
++        // whose cause comes after it in the Debug output.
++        let root_cause = crate::error::LoaderConflictSnafu {
++            name: "the-root-cause",
++        }
++        .build();
++        let error = crate::error::PutStateSnafu {
++            key: "x".repeat(super::MAX_ERROR_MESSAGE_BYTES * 10),
++        }
++        .into_error(common_error::ext::BoxedError::new(root_cause));
++        let full = format!("{error:?}");
++
++        let bounded = super::bounded_error_message(full.clone());
++
++        assert!(bounded.len() <= super::MAX_ERROR_MESSAGE_BYTES);
++        assert!(bounded.starts_with(&full[..64]));
++        assert!(bounded.ends_with(&full[full.len() - 64..]));
++        assert!(bounded.contains("Failed to put state"));
++        assert!(bounded.contains("Loader the-root-cause is already registered"));
++    }
++
++    #[test]
++    fn bounded_error_message_cuts_on_character_boundaries() {
++        let short = "short error".to_string();
++        assert_eq!(super::bounded_error_message(short.clone()), short);
++
++        let exact = "x".repeat(super::MAX_ERROR_MESSAGE_BYTES);
++        assert_eq!(super::bounded_error_message(exact.clone()), exact);
++
++        // Every character takes three bytes, so most cut points fall inside one.
++        for len in super::MAX_ERROR_MESSAGE_BYTES / 3 + 1..super::MAX_ERROR_MESSAGE_BYTES {
++            let message = "€".repeat(len);
++            let bounded = super::bounded_error_message(message.clone());
++            assert!(bounded.len() <= super::MAX_ERROR_MESSAGE_BYTES);
++            assert!(bounded.contains(&format!("(truncated, {} bytes in total)", message.len())));
++        }
++    }
++
+     #[test]
+     fn test_procedure_event_extra_schema() {
+         let procedure_event = ProcedureEvent::ne
+```
+
+---
+
+### Incident Patch 3: `39c6d4fd` (2026-12-04)
+**Commit Message**: fix(mito2): keep the staging session when dropping a staging region fails (#10932)
 
 Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
 
-* fix(servers)!: describe SHOW statements with their execution schema
-
-The PostgreSQL extended-protocol Describe hand-wrote result columns for
-several SHOW statements, and the names did not match what execution
-returns. pgwire does not resend RowDescription on Execute, so clients
-reading columns by name saw the wrong names:
-
-- SHOW CREATE TABLE/DATABASE/VIEW/FLOW were described as `name` and
-  `create_statement`; execution returns e.g. `Table` and `Create Table`.
-- SHOW TRIGGERS was describe
-
-**File**: `config/config.md` (modified, +0/-4)
+**File**: `src/mito2/src/engine/staging_test.rs` (modified, +52/-9)
 ```diff
-@@ -55,7 +55,6 @@
- | `mysql` | -- | -- | MySQL server options. |
- | `mysql.enable` | Bool | `true` | Whether to enable. |
- | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
--| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
- | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
- | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
- | `mysql.tls` | -- | -- | -- |
-@@ -66,7 +65,6 @@
- | `postgres` | -- | -- | PostgresSQL server options. |
- | `postgres.enable` | Bool | `true` | Whether to enable |
- | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
--| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
- | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
- | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
- | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
-@@ -346,7 +344,6 @@
- | `mysql` | -- | -- | MySQL server options. |
- | `mysql.enable` | Bool | `true` | Whether to enable. |
- | `mysql.addr` | String | `127.0.0.1:4002` | The addr to bind the MySQL server. |
--| `mysql.runtime_size` | Integer | `2` | The number of server worker threads. |
- | `mysql.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
- | `mysql.prepared_stmt_cache_size` | Integer | `10000` | Maximum entries in the MySQL prepared statement cache; default is 10,000. |
- | `mysql.tls` | -- | -- | -- |
-@@ -357,7 +354,6 @@
- | `postgres` | -- | -- | PostgresSQL server options. |
- | `postgres.enable` | Bool | `true` | Whether to enable |
- | `postgres.addr` | String | `127.0.0.1:4003` | The addr to bind the PostgresSQL server. |
--| `postgres.runtime_size` | Integer | `2` | The number of server worker threads. |
- | `postgres.keep_alive` | String | `0s` | Server-side keep-alive time.<br/>Set to 0 (default) to disable. |
- | `postgres.max_copy_in_payload` | String | `64MB` | Maximum size of a table-less `COPY ... FROM STDIN` payload: the influxdb line protocol, OTLP and Prometheus Remote Write formats, which buffer the whole payload until the copy completes, like an HTTP request body.<br/>Table-bound formats (csv, jsonl, arrow) stream and are not bound by it.<br/>The following units are supported: `B`, `KB`, `KiB`, `MB`, `MiB`, `GB`, `GiB`, `TB`, `TiB`, `PB`, `PiB`.<br/>Set to 0 to disable the limit; nonzero sizes must be at least one byte. |
- | `postgres.tls` | -- | -- | PostgresSQL server TLS options, see `mysql.tls` section. |
-```
-
-**File**: `config/frontend.example.toml` (modified, +0/-4)
-```diff
-@@ -180,8 +180,6 @@ watch = false
- enable = true
- ## The addr to bind the MySQL server.
- addr = "127.0.0.1:4002"
--## The number of server worker threads.
--runtime_size = 2
- ## Server-side keep-alive time.
- ## Set to 0 (default) to disable.
- keep_alive = "0s"
-@@ -216,8 +214,6 @@ watch = false
- enable = true
- ## The addr to bind the PostgresSQL server.
- addr = "127.0.0.1:4003"
--## The number of server worker threads.
--runtime_size = 2
- ## Server-side keep-alive time.
- ## Set to 0 (default) to disable.
- keep_alive = "0s"
-```
-
-**File**: `config/standalone.example.toml` (modified, +0/-4)
-```diff
-@@ -161,8 +161,6 @@ watch = false
- enable = true
- ## The addr to bind the MySQL server.
- addr = "127.0.0.1:4002"
--## The number of server worker threads.
--runtime_size = 2
- ## Server-side keep-alive time.
- ## Set to 0 (default) to disable.
- keep_alive = "0s"
-@@ -196,8 +194,6 @@ watch = false
- enable = true
- ## The addr to bind the PostgresSQL server.
- addr = "127.0.0.1:4003"
--## The number of server worker threads.
--runtime_size = 2
- ## Server-side keep-alive time.
- ## Set to 0 (default) to disable.
- keep_alive = "0s"
-```
-
-**File**: `src/cmd/src/frontend.rs` (modified, +3/-8)
-```diff
-@@ -787,12 +787,7 @@ mod tests {
+@@ -44,8 +44,8 @@ use store_api::region_engine::{
+ };
+ use store_api::region_request::{
+     ApplyStagingManifestRequest, EnterStagingRequest, RegionAlterRequest, RegionBulkInsertsRequest,
+-    RegionCloseRequest, RegionFlushReason, RegionFlushRequest, RegionPutRequest, RegionRequest,
+-    RegionTruncateRequest, StagingPartitionDirective,
++    RegionCloseRequest, RegionDropRequest, RegionFlushReason, RegionFlushRequest, RegionPutRequest,
++    RegionRequest, RegionTruncateRequest, StagingPartitionDirective,
+ };
+ use store_api::storage::{FileId, RegionId, ScanRequest};
  
-         assert_eq!(opts.grpc.bind_addr, default_opts.grpc.bind_addr);
-         assert!(opts.mysql.enable);
--        assert_eq!(opts.mysql.runtime_size, default_opts.mysql.runtime_size);
-         assert!(opts.postgres.enable);
--        assert_eq!(
--            opts.postgres.runtime_size,
--            default_opts.postgres.runtime_size
--        );
-         assert!(opts.opentsdb.enable);
+@@ -71,6 +71,7 @@ use crate::test_util::{
+     reopen_region, rows_schema,
+ };
+ use crate::time_provider::mock::MockTimeProvider;
++use crate::worker::DROPPING_MARKER_FILE;
+ use crate::worker::MAX_INITIAL_CHECK_DELAY_SECS;
  
-         assert!(!opts.influxdb.enable);
-@@ -926,11 +921,11 @@ mod tests {
-                     Some("127.0.0.1:14002"),
-                 ),
-                 (
--                    // mysql.runtime_size = 11
-+                    // mysql.prepared_stmt_cache_size = 11
-                     [
-                         env_prefix.to_string(),
-                         "mysql".to_uppercase(),
--                        "runtime_size".to_uppercase(),
-+                        "prepared_stmt_cache_size".to_uppercase(),
-                     ]
-                     .join(ENV_VAR_SEP),
-                     Some("11"),
-@@ -967,7 +962,7 @@ mod tests {
-                 let fe_opts = command.load_options(&Default::default()).unwrap().component;
+ fn range_expr(col_name: &str, start: i64, end: i64) -> PartitionExpr {
+@@ -1380,20 +1381,21 @@ impl List for MockLister {
+     }
+ }
  
-                 // Should be read from env, env > default values.
--                assert_eq!(fe_opts.mysql.runtime_size, 11);
-+                assert_eq!(fe_opts.mysql.prepared_stmt_cache_size, 11);
-                 assert_eq!(
-                     fe_opts.meta_client.unwrap().metasrv_addrs,
-                     vec![
+-/// Fails closing Parquet files while `fail_parquet` is set.
+-struct ParquetFailWriter {
++/// Fails closing the files whose path ends with `suffix` while `fail` is set.
++struct SuffixFailWriter {
+     path: String,
++    suffix: &'static str,
+     inner: Writer,
+-    fail_parquet: Arc<AtomicBool>,
++    fail: Arc<AtomicBool>,
+ }
+ 
+-impl Write for ParquetFailWriter {
++impl Write for SuffixFailWriter {
+     async fn write(&mut self, bs: Buffer) -> MockResult<()> {
+         self.inner.write(bs).await
+     }
+ 
+     async fn close(&mut self) -> MockResult<Metadata> {
+-        if self.fail_parquet.load(Ordering::Relaxed) && self.path.ends_with(".parquet") {
++        if self.fail.load(Ordering::Relaxed) && self.path.ends_with(self.suffix) {
+             return Err(MockError::new(ErrorKind::Unexpected, "mock error"));
+         }
+         self.inner.close().await
+@@ -1404,6 +1406,46 @@ impl Write for ParquetFailWriter {
+     }
+ }
+ 
++#[tokio::test]
++async fn test_failed_drop_keeps_staging_session() {
++    let fail = Arc::new(AtomicBool::new(true));
++    let writer_flag = fail.clone();
++    let mock_layer = MockLayerBuilder::default()
++        .writer_factory(Arc::new(move |path, _args, inner| {
++            Box::new(SuffixFailWriter {
++                path: path.to_string(),
++                suffix: DROPPING_MARKER_FILE,
++                inner,
++                fail: writer_flag.clone(),
++            })
++        }))
++        .build()
++        .unwrap();
++    let mut env = TestEnv::new().await.with_mock_layer(mock_layer);
++    let engine = env.create_engine(MitoConfig::default()).await;
++    let region_id = RegionId::new(1024, 2);
++    create_staging_region(&engine, region_id).await;
++    let drop = || {
++        RegionRequest::Drop(RegionDropRequest {
++            fast_path: false,
++            force: false,
++            partial_drop: false,
++        })
++    };
++
++    engine.handle_request(region_id, drop()).await.unwrap_err();
++    let region = engine.get_region(region_id).unwrap();
++    assert_eq!(
++        RegionRoleState::Leader(RegionLeaderState::Staging),
++        region.state()
++    );
++    assert!(region.manifest_ctx.staging_partition_info().is_some());
++
++    fail.store(false, Ordering::Relaxed);
++    engine.handle_request(region_id, drop()).await.unwrap();
++    assert!(engine.get_region(region_id).is_none());
++}
++
+ struct MockDeleter {
+     inner: Deleter,
+ }
+@@ -2213,10 +2255,11 @@ async fn test_stale_staging_edit_rejected_after_close_time_flush_fails() {
+     let writer_flag = fail_parquet.clone();
+     let mock_layer = MockLayerBuilder::default()
+         .writer_factory(Arc::new(move |path, _args, inner| {
+-            Box::new(ParquetFailWriter {
++            Box::new(SuffixFailWriter {
+                 path: path.to_string(),
++                suffix: ".parquet",
+                 inner,
+-                fail_parquet: writer_flag.clone(),
++                fail: writer_flag.clone(),
+             })
+         }))
+         .build()
 ```
 
-**File**: `src/cmd/src/standalone.rs` (modified, +0/-1)
+**File**: `src/mito2/src/worker/handle_drop.rs` (modified, +8/-3)
 ```diff
-@@ -1441,7 +1441,6 @@ mod tests {
-         assert_eq!("127.0.0.1:4001".to_string(), fe_opts.grpc.bind_addr);
-         assert!(fe_opts.mysql.enable);
-         assert_eq!("127.0.0.1:4002", fe_opts.mysql.addr);
--        assert_eq!(2, fe_opts.mysql.runtime_size);
-         assert_eq!(None, fe_opts.mysql.reject_no_database);
-         assert!(fe_opts.influxdb.enable);
-         assert!(fe_opts.opentsdb.enable);
-```
-
-**File**: `src/frontend/src/instance.rs` (modified, +4/-0)
-```diff
-@@ -1147,6 +1147,10 @@ impl Instance {
-                 Statement::ShowProcesslist(show) => {
-                     query::sql::show_processlist_dataframe(show, engine, catalog_manager, ctx).await
-                 }
-+                #[cfg(feature = "enterprise")]
-+                Statement::ShowTriggers(show) => {
-+                    query::sql::show_triggers_dataframe(show, engine, catalog_manager, ctx).await
+@@ -106,9 +106,14 @@ where
+             .inspect_err(|e| {
+                 error!(e; "Failed to write the drop marker file for region {}", region_id);
+ 
+-                // Sets the state back to writable. It's possible that the marker file has been written.
+-                // We set the state back to writable so we can retry the drop operation.
+-                region.switch_state_to_writable(RegionLeaderState::Dropping);
++                // Returns to the state the drop started from, so a retry can drop it again and a
++                // failed drop inside a staging session keeps the session. The marker file may
++                // have been written.
++                if is_staging {
++                    region.switch_state_to_staging(RegionLeaderState::Dropping);
++                } else {
++                    region.switch_state_to_writable(RegionLeaderState::Dropping);
 +                }
-                 _ => return None,
-             };
-             Some(dataframe)
-```
-
-**File**: `src/frontend/src/service_config/mysql.rs` (modified, +0/-2)
-```diff
-@@ -19,7 +19,6 @@ use servers::tls::TlsOption;
- pub struct MysqlOptions {
-     pub enable: bool,
-     pub addr: String,
--    pub runtime_size: usize,
-     #[serde(default = "Default::default")]
-     pub tls: TlsOption,
-     pub reject_no_database: Option<bool>,
-@@ -37,7 +36,6 @@ impl Default for MysqlOptions {
-         Self {
-             enable: true,
-             addr: "127.0.0.1:4002".to_string(),
--            runtime_size: 2,
-             tls: TlsOption::default(),
-             reject_no_database: None,
-             keep_alive: std::time::Duration::from_secs(0),
-```
-
-**File**: `src/frontend/src/service_config/postgres.rs` (modified, +1/-3)
-```diff
-@@ -57,7 +57,6 @@ fn deserialize_max_copy_in_payload<'de, D: Deserializer<'de>>(
- pub struct PostgresOptions {
-     pub enable: bool,
-     pub addr: String,
--    pub runtime_size: usize,
-     #[serde(default = "Default::default")]
-     pub tls: TlsOption,
-     /// Server-side keep-alive time.
-@@ -85,7 +84,6 @@ impl Default for PostgresOptions {
-         Self {
-             enable: true,
-             addr: "127.0.0.1:4003".to_string(),
--            runtime_size: 2,
-             tls: Default::default(),
-             keep_alive: std::time::Duration::from_secs(0),
-             max_copy_in_payload: default_max_copy_in_payload(),
-@@ -101,7 +99,7 @@ mod tests {
-     fn test_max_copy_in_payload() {
-         let parse = |value: &str| {
-             toml::from_str::<PostgresOptions>(&format!(
--                "enable = true\naddr = '127.0.0.1:4003'\nruntime_size = 2\nmax_copy_in_payload = {value}"
-+                "enable = true\naddr = '127.0.0.1:4003'\nmax_copy_in_payload = {value}"
-             ))
-         };
-         for value in ["-1", "'-1MiB'", "'0.5B'", "'1e-999B'"] {
+             })?;
+ 
+         region.stop().await;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10899** (closed): perf(frontend): serve rollup cache edge spans by slicing the chunk that contains them (@discord9)
-- **PR #10888** (2026-12-03): perf(sketch): pick up upstream weighted KLL updates (@WenyXu)
-- **PR #10886** (closed): feat(query): add a PoC for distributed join scan estimates (@Aumnertic)
-- **PR #10875** (closed): feat(mito2): stop refusing merges; the reference carries the rows it may read (@discord9)
-- **PR #10874** (closed): feat(mito2): read and write a reference's range on every path (@discord9)
-- **PR #10873** (closed): feat(mito2): carry the readable range on a file reference (@discord9)
+- **PR #10934** (2026-12-04): refactor(mito2): remove shared SST compaction (@v0y4g3r)
+- **PR #10932** (2026-12-04): fix(mito2): keep the staging session when dropping a staging region fails (@killme2008)
+- **PR #10926** (2026-12-04): feat(mito): render scan details in tree explain plans (@MichaelScofield)
+- **PR #10925** (closed): refactor(frontend): prove fill batches instead of rescanning every row (@discord9)
+- **PR #10917** (2026-12-04): fix(operator): fill partition column defaults before routing inserts (@killme2008)
+- **PR #10912** (2026-12-04): fix(mito2): track a memtable SST before it is created (@fengjiachun)
 
 ---
 
@@ -2983,104 +2364,58 @@ reading columns by name saw the wrong names:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)
+## X. return an error instead of panicking on an invalid DECIMAL precision or scale
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/datatypes/src/data_type.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ecabaf27`: drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e537f34`: return an error instead of panicking on an invalid DECIMAL precision or scale. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/datatypes/src/data_type.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prost 0.14.1",
- "prost-build 0.14.1",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "prometheus",
- "protobuf",
- "protobuf",
- "prometheus",
+use snafu::OptionExt;
+                ConcreteDataType::try_from(field.data_type())?,
+                let key_type = ConcreteDataType::try_from(key_type.as_ref())?;
+                let value_type = ConcreteDataType::try_from(value_type.as_ref())?;
+                Decimal128Type::try_new(*precision, *scale)
+                    .map(ConcreteDataType::Decimal128)
+                    .with_context(|| error::UnsupportedArrowTypeSnafu {
+                        arrow_type: dt.clone(),
+                    })?
+    #[test]
+    fn test_from_arrow_decimal() {
+        assert_eq!(
+            ConcreteDataType::decimal128_datatype(10, 2),
+            ConcreteDataType::try_from(&ArrowDataType::Decimal128(10, 2)).unwrap()
+        );
+        for (precision, scale) in [(0, 0), (39, 0), (10, -2), (5, 6)] {
+            let arrow_type = ArrowDataType::Decimal128(precision, scale);
+            assert!(
+                ConcreteDataType::try_from(&arrow_type).is_err(),
+                "{arrow_type} should be rejected"
+            );
+        }
+        let invalid_decimal = ArrowDataType::Decimal128(10, -2);
+        let list_type =
+            ArrowDataType::List(Arc::new(Field::new("item", invalid_decimal.c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "protobuf 2.28.0",
- "protoc-rust",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "prometheus 0.14.0",
- "protobuf 3.7.2",
-[[package]]
-name = "prometheus"
-version = "0.13.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d33c28a30771f7f96db69893f78b857f7450d7e0237e9c8fc6427a81bae7ed1"
-dependencies = [
- "cfg-if",
- "fnv",
- "lazy_static",
- "memchr",
- "parking_lot 0.12.4",
- "protobuf 2.28.0",
- "thiserror 1.0.69",
-]
-
- "protobuf 3.7.2",
- "prometheus 0.14.0",
-[[package]]
-name = "protobuf"
-version = "2.28.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "106dd99e98437432fed6519dedecfade6a06a73bb7b2a1e019fdd2bee5778d94"
-dependencies = [
- "bytes",
-]
-
-[[package
+                ConcreteDataType::from_arrow_type(field.data_type()),
+                let key_type = ConcreteDataType::from_arrow_type(key_type);
+                let value_type = ConcreteDataType::from_arrow_type(value_type);
+                ConcreteDataType::decimal128_datatype(*precision, *scale)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ecabaf27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e537f34` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

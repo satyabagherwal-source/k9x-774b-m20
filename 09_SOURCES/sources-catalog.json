@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "f4e72ae5",
+    "sourceVersion": "a716951f",
     "license": "MIT",
-    "contentHash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
-    "lastHarvestedAt": "2026-12-04T13:06:37.947Z",
+    "contentHash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
+    "lastHarvestedAt": "2026-12-04T19:55:19.898Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "7ce79aa2",
+    "sourceVersion": "bf4d317b",
     "license": "Apache-2.0",
-    "contentHash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
-    "lastHarvestedAt": "2026-12-03T18:57:41.229Z",
+    "contentHash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
+    "lastHarvestedAt": "2026-12-04T19:55:23.885Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -14128,5 +14128,35 @@
     "contentHash": "f4545998b611988e9544d582daf95b059f5853e865f49a73e15f4ea0a33a94eb",
     "lastHarvestedAt": "2026-12-04T18:11:15.119Z",
     "learningId": "learn-github-rosenpass-rosenpass"
+  },
+  "hf-google-medgemma-2-e4b-it": {
+    "repository": "google/medgemma-2-E4B-it",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/google/medgemma-2-E4B-it",
+    "sourceVersion": "hf-google-medgemma-2-e4b-it",
+    "license": "Open-Source",
+    "contentHash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
+    "lastHarvestedAt": "2026-12-04T19:55:05.708Z",
+    "learningId": "learn-huggingface-google-medgemma-2-e4b-it"
+  },
+  "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf": {
+    "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+    "sourceVersion": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+    "license": "Open-Source",
+    "contentHash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
+    "lastHarvestedAt": "2026-12-04T19:55:08.057Z",
+    "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf"
+  },
+  "hf-openuncensored-qwen4-35b-a3b-uncensored": {
+    "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "sourceVersion": "hf-openuncensored-qwen4-35b-a3b-uncensored",
+    "license": "Open-Source",
+    "contentHash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
+    "lastHarvestedAt": "2026-12-04T19:55:10.529Z",
+    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored"
   }
 }

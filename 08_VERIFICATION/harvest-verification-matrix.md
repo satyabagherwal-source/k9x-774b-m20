@@ -16128,3 +16128,11 @@
 | `CYCLE-20261204-2Z8G` | `2026-12-04T19:41:16.384Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12279` | Yes (`12801074...`) |
 | `CYCLE-20261204-30WE` | `2026-12-04T19:41:18.542Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12280` | Yes (`5428af79...`) |
 | `CYCLE-20261204-31OQ` | `2026-12-04T19:41:19.562Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12281` | Yes (`6cf4cdd0...`) |
+| `CYCLE-20261204-KR54` | `2026-12-04T19:55:05.704Z` | `google/medgemma-2-E4B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | Yes (`2d8c6c04...`) |
+| `CYCLE-20261204-KSYD` | `2026-12-04T19:55:08.053Z` | `orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | Yes (`f026c6af...`) |
+| `CYCLE-20261204-KUV1` | `2026-12-04T19:55:10.525Z` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | Yes (`4ee726ce...`) |
+| `CYCLE-20261204-L23A` | `2026-12-04T19:55:19.894Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12282` | Yes (`9b9c0dff...`) |
+| `CYCLE-20261204-L562` | `2026-12-04T19:55:23.882Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12283` | Yes (`f4570792...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:55:52.104Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-033F571D` [Domain D] | Yes (`8e462501...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:56:26.843Z` | `hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13CC3C1C` [Domain D] | Yes (`61b20dd2...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:57:10.401Z` | `hf-openuncensored-qwen4-35b-a3b-uncensored` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-88688CB6` [Domain D] | Yes (`aa36e262...`) |

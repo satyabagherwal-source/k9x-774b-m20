@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T19:41:26.869Z",
-  "total_verified_learnings": 9214,
+  "last_updated": "2026-12-04T19:57:10.906Z",
+  "total_verified_learnings": 9217,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30495,
+  "total_items": 30508,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -235312,8 +235312,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "f4e72ae5",
-      "content_hash": "23b98de2b9209342ae5de8f7badc2a035508607ca641c5129d0db6be000d50e4",
+      "source_version": "a716951f",
+      "content_hash": "9b9c0dfff88586630927fbb9bfe6a95c17759725643e8227e06546cb6a5a81db",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -235456,6 +235456,11 @@
           "number": 12221,
           "title": "run templates in tiered order, cheap checks first and cves last",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12282,
+          "title": "run workflows on standard runners",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235463,7 +235468,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T13:06:37.644Z",
+      "verified_at": "2026-12-04T19:55:19.649Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235505,10 +235510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "f4e72ae5",
-      "content_hash": "40e800e56e24c1f2803ac113a2246eee2ec3bcc60cbe8750136aff2492047821",
+      "source_version": "a716951f",
+      "content_hash": "394ac3adc37be90367952111fc2a45980b8ae3a349cc05da55a46a27f11b495b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T13:06:38.481Z"
+      "persisted_at": "2026-12-04T19:55:20.426Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -235517,10 +235522,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "f4e72ae5",
-      "content_hash": "522f67ae9a112180843fd0c5ac3a9a7c62a7dbd163ae70c87477168749bab5e0",
+      "source_version": "a716951f",
+      "content_hash": "d512aabc9bad700c0e63c98a06d31406fa3bdb0330d43dc5e2317d37b3f3f90f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T13:06:38.718Z"
+      "persisted_at": "2026-12-04T19:55:20.635Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -240891,8 +240896,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "7ce79aa2",
-      "content_hash": "0ba188797b909c7064610a4459937fcd085fe423bbb9ff9a039eb4b4f6583e31",
+      "source_version": "bf4d317b",
+      "content_hash": "f4570792ed0a3246aadde8ec3cd0ac23d89da4cc42f49a4114a89f899eaa4438",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -240975,6 +240980,11 @@
           "number": 12077,
           "title": "drop protobuf 2.x from the dependency graph (RUSTSEC-2024-0437)",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12283,
+          "title": "return an error instead of panicking on an invalid DECIMAL precision or scale",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240982,7 +240992,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T18:57:40.914Z",
+      "verified_at": "2026-12-04T19:55:23.596Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241024,10 +241034,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "7ce79aa2",
-      "content_hash": "42674b62a260fb09e1c7834d7b234b24956f7d740e6076cb53f1a6ed2424dff8",
+      "source_version": "bf4d317b",
+      "content_hash": "393d434c3415774103b49ce636d2ccd3420c213b61aef08021faf5155527b37f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T18:57:41.802Z"
+      "persisted_at": "2026-12-04T19:55:24.396Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-greptimeteam-greptimedb",
@@ -241036,10 +241046,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "7ce79aa2",
-      "content_hash": "c0bc95d8a5e6d0c8ab1f9ff639d030bbf9d1c5875b4c1265782f32a780f8eb5e",
+      "source_version": "bf4d317b",
+      "content_hash": "68c4bd56c693eb896400e3c88c39e1b500cefea9807ee7736687f545cfa6b3d4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T18:57:42.041Z"
+      "persisted_at": "2026-12-04T19:55:24.594Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -422643,6 +422653,211 @@
       "content_hash": "8111db100b333959b6ed473a12e9bd2118eb5a348b445b1a6890d9fcc0a74467",
       "domain_letter": "B",
       "persisted_at": "2026-12-04T19:41:26.370Z"
+    },
+    "learn-huggingface-google-medgemma-2-e4b-it": {
+      "learning_id": "learn-huggingface-google-medgemma-2-e4b-it",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "google/medgemma-2-E4B-it",
+      "repository": "google/medgemma-2-E4B-it",
+      "slug": "hf-google-medgemma-2-e4b-it",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/google/medgemma-2-E4B-it",
+      "source_version": "hf-google-medgemma-2-e4b-it",
+      "content_hash": "2d8c6c04e7b17b337ba8ad04d139638ce5bf696290d352d3dde3e51b2fd23b29",
+      "dossier_path": "07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T19:55:05.386Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-google-medgemma-2-e4b-it-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-research-knowledge-intelligence-google-medgemma-2-e4.md",
+      "title": "Research & Knowledge Intelligence: google/medgemma-2-E4B-it Core Invariants",
+      "repository": "google/medgemma-2-E4B-it",
+      "source_version": "hf-google-medgemma-2-e4b-it",
+      "content_hash": "109c321238c6d7d6f3d5dfd03f0b843ca296c116d5a297e67eb4fe8f10e0b67a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:55:05.959Z"
+    },
+    "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf": {
+      "learning_id": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "slug": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "content_hash": "f026c6af00b5dfffdab4c4556f6cf0cf60f7b892aeb081040e006602e73029c8",
+      "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T19:55:07.773Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen4-35b-a3b-abliterated-gguf-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-research-knowledge-intelligence-orc.md",
+      "title": "Research & Knowledge Intelligence: orcarouter/Qwen4-35B-A3B-abliterated-GGUF Core Invariants",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "source_version": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "content_hash": "8283d4d0fb4719f369802ad9ba510c22b4659e170dff6a9628c07a0b203744c7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:55:08.324Z"
+    },
+    "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored": {
+      "learning_id": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "slug": "hf-openuncensored-qwen4-35b-a3b-uncensored",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "source_version": "hf-openuncensored-qwen4-35b-a3b-uncensored",
+      "content_hash": "4ee726ce0101e0441383943d2c9e52ecc762adfc3b90b093bbae5a13c055fc81",
+      "dossier_path": "07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-04T19:55:10.266Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-qwen4-35b-a3b-uncensored-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-research-knowledge-intelligence-openu.md",
+      "title": "Research & Knowledge Intelligence: OpenUncensored/Qwen4-35B-A3B-Uncensored Core Invariants",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "source_version": "hf-openuncensored-qwen4-35b-a3b-uncensored",
+      "content_hash": "cbd60d449885df6b0200ea1b4ef2152fc46ef8736ef858988487d64cf3fae7eb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:55:10.789Z"
+    },
+    "rule-12282": {
+      "learning_id": "rule-12282",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12282,
+      "title": "run workflows on standard runners",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "a716951f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:55:19.649Z"
+    },
+    "candidate_directive-run-workflows-on-standard-runners": {
+      "item_id": "candidate_directive-run-workflows-on-standard-runners",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L2AY-run-workflows-on-standard-runners.md",
+      "title": "run workflows on standard runners",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "a716951f",
+      "content_hash": "77da65998e30c8c97d15cfa43651933dc75b083fbbf7b73449b47395e88d5039",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T19:55:20.177Z"
+    },
+    "rule-12283": {
+      "learning_id": "rule-12283",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12283,
+      "title": "return an error instead of panicking on an invalid DECIMAL precision or scale",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "bf4d317b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T19:55:23.596Z"
+    },
+    "candidate_directive-return-an-error-instead-of-panicking-on-an-invalid-decimal-precision-or-scale": {
+      "item_id": "candidate_directive-return-an-error-instead-of-panicking-on-an-invalid-decimal-precision-or-scale",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L5DD-return-an-error-instead-of-panicking-on-an-invalid-decimal-precision-or-scale.md",
+      "title": "return an error instead of panicking on an invalid DECIMAL precision or scale",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "bf4d317b",
+      "content_hash": "5671c41396545f7caa0196650eaf29afd3ffa34f9153cbec41fd4ed6402626f8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T19:55:24.151Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-invar": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-medgemma-2-e4b-it-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-medgemma-2-e4b-it-learnings-research-knowledge-intelligence-hf-google-.md",
+      "title": "Research & Knowledge Intelligence: hf-google-medgemma-2-e4b-it-learnings Core Invariants",
+      "repository": "hf-google-medgemma-2-e4b-it-learnings",
+      "source_version": "HEAD",
+      "content_hash": "697ee5417ef88d21ac2deefcbe83e3522ca077deb939ae2c27fb241beb78b1b7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:55:52.582Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-lea",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings-research-knowledge-intell.md",
+      "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings Core Invariants",
+      "repository": "hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d29651c6458d038abb61e51e17fb1545e3e8dde6ccf1156f21beaed8c7c000e6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:56:27.293Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openuncensored-qwen4-35b-a3b-uncensored-learn",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openuncensored-qwen4-35b-a3b-uncensored-learnings-research-knowledge-intellig.md",
+      "title": "Research & Knowledge Intelligence: hf-openuncensored-qwen4-35b-a3b-uncensored-learnings Core Invariants",
+      "repository": "hf-openuncensored-qwen4-35b-a3b-uncensored-learnings",
+      "source_version": "HEAD",
+      "content_hash": "717aa5af2622e075297be6bf37f33387156fffc7f0402976cbcf7dac852749f3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T19:57:10.906Z"
     }
   },
   "ai-builder-brain": {

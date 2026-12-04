@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T19:41:19.573Z",
-  "total_cycles_completed": 15277,
-  "total_learnings_persisted": 15277,
-  "total_rules_promoted": 13306,
+  "last_updated": "2026-12-04T19:55:23.890Z",
+  "total_cycles_completed": 15282,
+  "total_learnings_persisted": 15282,
+  "total_rules_promoted": 13308,
   "history": [
-    {
-      "timestamp": "2026-12-04T01:54:26.840Z",
-      "repository": "weaviate/weaviate",
-      "learningId": "learn-github-weaviate-weaviate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:04:09.451Z",
-      "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:04:17.246Z",
-      "repository": "BuilderIO/builder",
-      "learningId": "learn-github-builderio-builder",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:04:26.637Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:14:06.128Z",
-      "repository": "pyannote/speaker-diarization-3.1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-3-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T02:22:50.274Z",
       "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-04T19:41:19.573Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:55:05.713Z",
+      "repository": "google/medgemma-2-E4B-it",
+      "learningId": "learn-huggingface-google-medgemma-2-e4b-it",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:55:08.062Z",
+      "repository": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:55:10.534Z",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:55:19.902Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T19:55:23.890Z",
+      "repository": "GreptimeTeam/greptimedb",
+      "learningId": "learn-github-greptimeteam-greptimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -16161,3 +16161,11 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ab12a30f` | Multi-dimensional audit evidence | 2026-12-04T19:41:16.390Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `f54bb65f` | Multi-dimensional audit evidence | 2026-12-04T19:41:18.548Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8b60208e` | Multi-dimensional audit evidence | 2026-12-04T19:41:19.567Z |
+| `learn-huggingface-google-medgemma-2-e4b-it` | `https://huggingface.co/google/medgemma-2-E4B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-04T19:55:05.708Z |
+| `learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-04T19:55:08.057Z |
+| `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-04T19:55:10.529Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `a716951f` | Multi-dimensional audit evidence | 2026-12-04T19:55:19.898Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `bf4d317b` | Multi-dimensional audit evidence | 2026-12-04T19:55:23.885Z |
+| `learn-dom-d-033f571d` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-04T19:55:52.104Z |
+| `learn-dom-d-13cc3c1c` | `project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | 2026-12-04T19:56:26.843Z |
+| `learn-dom-d-88688cb6` | `project://hf-openuncensored-qwen4-35b-a3b-uncensored` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | 2026-12-04T19:57:10.401Z |

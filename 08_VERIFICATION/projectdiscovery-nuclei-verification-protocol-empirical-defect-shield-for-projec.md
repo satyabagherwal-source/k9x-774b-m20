@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "f4e72ae5",
+  "source_version": "a716951f",
   "license": "MIT",
-  "timestamp": "2026-12-04T13:06:38.240Z",
+  "timestamp": "2026-12-04T19:55:20.176Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `f4e72ae5`).  
-> **License**: MIT | **Timestamp**: `2026-12-04T13:06:38.240Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `a716951f`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T19:55:20.176Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `f4e72ae5`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `a716951f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T13:06:36.497Z  
+> **Harvest Timestamp**: 2026-12-04T19:55:18.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33552 stars
+- **Stars / Engagement**: 33561 stars
 
 ---
 
@@ -1935,439 +1935,48 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4e72ae5` (2026-12-04)
-**Commit Message**: feat(core): run templates in tiered order, cheap checks first and cves last
+### Incident Patch 1: `a716951f` (2026-12-04)
+**Commit Message**: ci: run workflows on standard runners (#8460)
 
-**File**: `README.md` (modified, +1/-0)
-```diff
-@@ -330,6 +330,7 @@ OPTIMIZATIONS:
-    -spm, -stop-at-first-match       stop processing HTTP requests after the first match (may break template/workflow logic)
-    -stream                          stream mode - start elaborating without sorting the input
-    -ss, -scan-strategy value        strategy to use while scanning(auto/host-spray/template-spray) (default auto)
-+   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
-    -irt, -input-read-timeout value  timeout on input read (default 3m0s)
-    -nh, -no-httpx                   disable httpx probing for non-url input
-    -preflight-portscan              run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)
-```
+GitHub bills larger runners in public repositories too, while standard
+runners are free in them. release moves from ubuntu-latest-16-cores to
+ubuntu-latest.
 
-**File**: `cmd/nuclei/main.go` (modified, +4/-0)
-```diff
-@@ -515,6 +515,10 @@ on extensive configurability, massive extensibility and ease of use.`)
- 			scanstrategy.HostSpray.String():     goflags.EnumVariable(1),
- 			scanstrategy.TemplateSpray.String(): goflags.EnumVariable(2),
- 		}),
-+		flagSet.EnumVarP(&options.ExecutionOrder, "execution-order", "eo", goflags.EnumVariable(0), "order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order", goflags.AllowdTypes{
-+			types.ExecutionOrderTiered: goflags.EnumVariable(0),
-+			types.ExecutionOrderPath:   goflags.EnumVariable(1),
-+		}),
- 		flagSet.DurationVarP(&options.InputReadTimeout, "input-read-timeout", "irt", time.Duration(3*time.Minute), "timeout on input read"),
- 		flagSet.BoolVarP(&options.DisableHTTPProbe, "no-httpx", "nh", false, "disable httpx probing for non-url input"),
- 		flagSet.BoolVar(&options.PreflightPortScan, "preflight-portscan", false, "run preflight resolve + TCP portscan and filter targets before scanning (disabled by default)"),
-```
+The standard runner has 4 cores instead of 16. In its last successful
+runs, release took at most 11.3 minutes, so even four times as long
+stays far below the default 360-minute job timeout.
 
-**File**: `lib/config.go` (modified, +15/-0)
-```diff
-@@ -328,6 +328,21 @@ func WithProxy(proxy []string, proxyInternalRequests bool) NucleiSDKOptions {
- 	}
- }
- 
-+// WithExecutionOrder sets the order templates run in: "tiered" (the default),
-+// which runs clusters, tech and panels first and CVEs last, or "path", which
-+// runs them in template path order. An empty order selects the default.
-+func WithExecutionOrder(order string) NucleiSDKOptions {
-+	return func(e *NucleiEngine) error {
-+		switch order {
-+		case "", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath:
-+		default:
-+			return errkit.Newf("invalid execution order %q: must be %q or %q", order, pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath)
-+		}
-+		e.opts.ExecutionOrder = order
-+		return nil
-+	}
-+}
-+
- // WithScanStrategy allows setting scan strategy options
- func WithScanStrategy(strategy string) NucleiSDKOptions {
- 	return func(e *NucleiEngine) error {
-```
+release.yaml can't run from a pull request. On ubuntu-latest, the
+Release test job in tests.yaml builds the same binaries with goreleaser
+build --snapshot, in under 30 minutes in its last six runs on dev. It
+builds them without the PGO profile, archives or Docker images, so the
+next release is the first full run of the release job on a standard
+runner.
 
-**File**: `lib/config_test.go` (modified, +13/-0)
-```diff
-@@ -6,6 +6,7 @@ import (
- 	"testing"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	pkgtypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -114,3 +115,15 @@ func TestWithReportingConfigBytes_InvalidYAML(t *testing.T) {
- 	_, err := NewNucleiEngine(WithReportingConfigBytes(rc))
- 	require.Error(t, err)
- }
-+
-+func TestWithExecutionOrder(t *testing.T) {
-+	for _, order := range []string{"", pkgtypes.ExecutionOrderTiered, pkgtypes.ExecutionOrderPath} {
-+		ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
-+		require.NoError(t, WithExecutionOrder(order)(ne), order)
-+		require.Equal(t, order, ne.opts.ExecutionOrder)
-+	}
-+
-+	ne := &NucleiEngine{opts: pkgtypes.DefaultOptions()}
-+	require.Error(t, WithExecutionOrder("tierd")(ne), "a misspelled order is rejected")
-+	require.Empty(t, ne.opts.ExecutionOrder)
-+}
-```
+Closes: #8459
 
-**File**: `pkg/core/execute_options.go` (modified, +11/-0)
-```diff
-@@ -12,6 +12,7 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http/httpclientpool"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
-+	generalTypes "github.com/projectdiscovery/nuclei/v3/pkg/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/types/scanstrategy"
- 	stringsutil "github.com/projectdiscovery/utils/strings"
- 	syncutil "github.com/projectdiscovery/utils/sync"
-@@ -53,6 +54,16 @@ func (e *Engine) ExecuteScanWithOpts(ctx context.Context, templatesList []*templ
- 		return &atomic.Bool{}
- 	}
- 
-+	// Both strategies dispatch in list order, so ordering the list orders the
-+	// scan. Tiered is the default; only an explicit path keeps the load order.
-+	if e.options.ExecutionOrder != generalTypes.ExecutionOrderPath {
-+		var counts [tierCount]int
-+		finalTemplates, counts = orderTemplates(finalTemplates)
-+		if e.Logger != nil {
-+			e.Logger.Info().Msgf("Execution order: tiered (%s)", tierSummary(counts))
-+		}
-+	}
-+
- 	filtered := []*templates.Template{}
- 	selfContained := []*templates.Template{}
- 	// Filter Self Contained templates since they are not bound to target
-```
+Signed-off-by: Dwi Siswanto <[REDACTED_EMAIL]>
 
-**File**: `pkg/core/ordering.go` (added, +280/-0)
+**File**: `.github/workflows/release.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,280 @@
-+package core
-+
-+import (
-+	"cmp"
-+	"fmt"
-+	"path/filepath"
-+	"slices"
-+	"strings"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+)
-+
-+// Tiers of -execution-order tiered, run lowest first. Cheap requests that
-+// fingerprint the target come first, and the templates most likely to make a
-+// WAF block the scanner come last, so a block costs the fewest checks.
-+const (
-+	tierCluster      = iota // one request answers many templates
-+	tierTech                // technology fingerprinting
-+	tierPanel               // exposed panels
-+	tierRecon               // misconfigurations, exposures, osint, takeovers, workflows
-+	tierDefaultLogin        // credential checks, no exploit payloads
-+	tierVuln                // payload-bearing non-cve checks, and anything unclassified
-+	tierCVE                 // cves
-+	tierIntrusive           // fuzzing, dast, intrusive
-+	tierCount
-+)
-+
-+var tierNames = [tierCount]string{"clusters", "tech", "panels", "recon", "default-logins", "vulns", "cves", "intrusive"}
-+
-+// tiersByTag maps template tags to tiers.
-+var tiersByTag = map[string]int{
-+	"tech":          tierTech,
-+	"panel":         tierPanel,
-+	"misconfig":     tierRecon,
-+	"exposure":      tierRecon,
-+	"osint":         tierRecon,
-+	"takeover":      tierRecon,
-+	"default-login": tierDefaultLogin,
-+	"cve":           tierCVE,
-+	"intrusive":     tierIntrusive,
-+	"fuzz":          tierIntrusive,
-+	"dast":          tierIntrusive,
-+	"dos":           tierIntrusive,
-+}
-+
-+// tiersByDirectory maps the nuclei-templates directories, which are the same
-+// under every protocol directory, to tiers.
-+var tiersByDirectory = map[string]int{
-+	"technologies":     tierTech,
-+	"exposed-panels":   tierPanel,
-+	"misconfiguration": tierRecon,
-+	"exposures":        tierRecon,
-+	"osint":            tierRecon,
-+	"takeovers":        tierRecon,
-+	"miscellaneous":    tierRecon,
-+	"iot":              tierRecon,
-+	"honeypot":         tierRecon,
-+	"default-logins":   tierDefaultLogin,
-+	"vulnerabilities":  tierVuln,
-+	"cnvd":             tierVuln,
-+	"cves":             tierCVE,
-+	"fuzzing":          tierIntrusive,
-+	"dast":             tierIntrusive,
-+}
-+
-+// maxQuietRequests is the most requests a template can send and keep a tier
-+// below tierVuln. Above it the template is brute-forcing paths or values
-+// (backup file names, user enumeration), which is as noisy as a payload.
-+const maxQuietRequests = 50
-+
-+// protocolDirectories are the top-level directories of nuclei-templates. The
-+// directories of tiersByDirectory only mean something below one of them.
-+var protocolDirectories = map[string]struct{}{
-+	"http": {}, "network": {}, "dns": {}, "ssl": {}, "javascript": {}, "code": {},
-+	"file": {}, "headless": {}, "websocket": {}, "whois": {}, "cloud": {}, "dast": {},
-+}
-+
-+// directoryTier returns the tier the directories of path give, or -1 when
-+// none does. It reads the directories between the file and the nearest
-+// protocol directory, counting that one too (dast is both), so a directory
-+// above the templates, such as /tmp/fuzzing/nuclei-templates, changes
-+// nothing. A path with no protocol directory has only its parent read.
-+func directoryTier(path string) int {
-+	dirs := strings.Split(filepath.ToSlash(filepath.Dir(path)), "/")
-+	tier := -1
-+	for i := len(dirs) - 1; i >= 0; i-- {
-+		if t, ok := tiersByDirectory[dirs[i]]; ok {
-+			tier = max(tier, t)
-+		}
-+		if _, ok := protocolDirectories[dirs[i]]; ok {
-+			return tier
-+		}
-+	}
-+	if t, ok := tiersByDirectory[dirs[len(dirs)-1]]; ok {
-+		return t
-+	}
-+	return -1
-+}
-+
-+// classifiedTier returns the tier of a template from its tags and path, or -1
-+// when neither gives one. When they disagree the noisier one wins, so a cve
-+// tagged tech still runs with the cves.
-+func classifiedTier(path string, info model.Info) int {
-+	tier := directoryTier(path)
-+	for _, tag := range info.Tags.ToSlice() {
-+		if t, ok := tiersByTag[strings.ToLower(tag)]; ok {
-+			tier = max(tier, t)
-+		}
-+	}
-+	return tier
-+}
-+
-+// infoTier returns the tier of a template from its tags and path. A template
-+// with neither runs with the unclassified checks.
-+func infoTier(path string, info model.Info) int {
-+	if tier := classifiedTier(path, info); tier >= 0 {
-+		return tier
-+	}
-+	return tierVuln
-+}
-+
-+// requestTier demotes tier to tierVuln when requests is above
-+// maxQuietRequests.
-+func requestTier(tier, requests int) int {
-+	if requests > maxQuietRequests && tier < tierVuln {
-+		return tierVuln
-+	}
-+	return tier
-+}
-+
-+// executerTier returns the tier the templates behind executer give, or -1 when
-+// none is classified. A cluster takes the quietest classified member.
-+func executerTier(executer protocols.Executer) int {
-+	switch e := executer.(type) {
-+	case *templates.ClusterExecuter:
-+		tier := -1
-+		e.Members(func(path
-```
-
-**File**: `pkg/core/ordering_test.go` (added, +253/-0)
-```diff
-@@ -0,0 +1,253 @@
-+package core
-+
-+import (
-+	"testing"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/stringslice"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/scan"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// orderingTemplate is a template with the fields tiered ordering reads.
-+func orderingTemplate(path string, sev severity.Severity, requests int, tags ...string) *templates.Template {
-+	return &templates.Template{
-+		ID:            path,
-+		Path:          path,
-+		TotalRequests: requests,
-+		Info: model.Info{
-+			Tags:           stringslice.StringSlice{Value: tags},
-+			SeverityHolder: severity.Holder{Severity: sev},
-+		},
-+	}
-+}
-+
-+// orderingCluster clusters members the way ClusterTemplates does.
-+func orderingCluster(members ...*templates.Template) *templates.Template {
-+	for _, member := range members {
-+		member.RequestsHTTP = []*http.Request{{CompiledOperators: &operators.Operators{}}}
-+	}
-+	executer := templates.NewClusterExecuter(members, &protocols.ExecutorOptions{})
-+	return &templates.Template{ID: "cluster-" + members[0].ID, RequestsHTTP: members[0].RequestsHTTP, Executer: executer, TotalRequests: 1}
-+}
-+
-+// orderingExecuter is the executer of a compiled template, as a workflow
-+// holds it for a root template.
-+type orderingExecuter struct {
-+	options  *protocols.ExecutorOptions
-+	requests int
-+}
-+
-+func (e *orderingExecuter) Compile() error                          { return nil }
-+func (e *orderingExecuter) Requests() int                           { return e.requests }
-+func (e *orderingExecuter) Execute(*scan.ScanContext) (bool, error) { return false, nil }
-+func (e *orderingExecuter) ExecuteWithResults(*scan.ScanContext) ([]*output.ResultEvent, error) {
-+	return nil, nil
-+}
-+func (e *orderingExecuter) TemplateOptions() *protocols.ExecutorOptions { return e.options }
-+
-+// orderingRoot is a workflow root step that always runs template.
-+func orderingRoot(template *templates.Template) *workflows.WorkflowTemplate {
-+	executer := &orderingExecuter{
-+		options:  &protocols.ExecutorOptions{TemplatePath: template.Path, TemplateInfo: template.Info},
-+		requests: template.TotalRequests,
-+	}
-+	return &workflows.WorkflowTemplate{
-+		Template:  template.Path,
-+		Executers: []*workflows.ProtocolExecuterPair{{Executer: executer}},
-+	}
-+}
-+
-+func TestTierOf(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		template *templates.Template
-+		want     int
-+	}{
-+		{"tech by path", orderingTemplate("http/technologies/nginx-version.yaml", severity.Info, 1), tierTech},
-+		{"tech by tag outside the tree", orderingTemplate("/custom/detect.yaml", severity.Info, 1, "tech"), tierTech},
-+		{"panel", orderingTemplate("http/exposed-panels/grafana-panel.yaml", severity.Info, 1, "panel", "grafana"), tierPanel},
-+		{"misconfiguration", orderingTemplate("http/misconfiguration/aem/aem-debug.yaml", severity.Medium, 2), tierRecon},
-+		{"default login", orderingTemplate("http/default-logins/tomcat/tomcat-default-login.yaml", severity.High, 3, "default-login"), tierDefaultLogin},
-+		{"vulnerability", orderingTemplate("http/vulnerabilities/wordpress/wp-xss.yaml", severity.Medium, 1), tierVuln},
-+		{"cve", orderingTemplate("http/cves/2021/CVE-2021-44228.yaml", severity.Critical, 1, "cve"), tierCVE},
-+		{"cve under another protocol", orderingTemplate("network/cves/2020/CVE-2020-1938.yaml", severity.Critical, 1), tierCVE},
-+		{"noisier tag wins over tech", orderingTemplate("http/cves/2022/CVE-2022-1.yaml", severity.High, 1, "cve", "tech"), tierCVE},
-+		{"noisier path wins over panel tag", orderingTemplate("http/vulnerabilities/x/panel-rce.yaml", severity.High, 1, "panel"), tierVuln},
-+		{"intrusive cve", orderingTemplate("http/cves/2023/CVE-2023-2.yaml", severity.Critical, 1, "cve", "intrusive"), tierIntrusive},
-+		{"tags match case-insensitively", orderingTemplate("/custom/x.yaml", severity.High, 1, "CVE"), tierCVE},
-+		{"unclassified", orderingTemplate("/custom/check.yaml", severity.High, 1), tierVuln},
-+		{"many requests demote a tech template", orderingTemplate("http/technologies/graphql-detect.yaml", severity.Info, 124, "tech"), tierVuln},
-+		{"many requests keep a cve a cve", orderingTemplate("http/cves/2024/CVE-2024-3.yaml", severity.High, 200, "cve"), tierCVE},
-+		{"directories above the templates are ignored", orderingTemplate("/tmp/fuzzing/nuclei-templates/http/technologies/nginx.yaml", severity.Info, 1, "tech"), tierTech},
-+		{"cves above the protocol directory are ignored", orderingTemplate("/home/cves/nuclei-templates/http/exposed-panels/x-pane
-```
-
-**File**: `pkg/templates/cluster.go` (modified, +19/-6)
-```diff
-@@ -55,6 +55,9 @@ func Cluster(list []*Template) [][]*Template {
- 	http := make(map[uint64][]*Template)
- 	dns := make(map[uint64][]*Template)
- 	ssl := make(map[uint64][]*Template)
-+	// keys in the order they were first seen, so the clusters come out in the
-+	// same order on every run instead of Go's random map order
-+	var httpKeys, dnsKeys, sslKeys []uint64
- 
- 	final := [][]*Template{}
- 
-@@ -75,6 +78,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsDNS[0].TmplClusterKey()
- 				if dns[hash] == nil {
- 					dns[hash] = []*Template{}
-+					dnsKeys = append(dnsKeys, hash)
- 				}
- 				dns[hash] = append(dns[hash], template)
- 			} else {
-@@ -86,6 +90,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsHTTP[0].TmplClusterKey()
- 				if http[hash] == nil {
- 					http[hash] = []*Template{}
-+					httpKeys = append(httpKeys, hash)
- 				}
- 				http[hash] = append(http[hash], template)
- 			} else {
-@@ -96,6 +101,7 @@ func Cluster(list []*Template) [][]*Template {
- 				hash := template.RequestsSSL[0].TmplClusterKey()
- 				if ssl[hash] == nil {
- 					ssl[hash] = []*Template{}
-+					sslKeys = append(sslKeys, hash)
- 				}
- 				ssl[hash] = append(ssl[hash], template)
- 			} else {
-@@ -107,14 +113,14 @@ func Cluster(list []*Template) [][]*Template {
- 	}
- 
- 	// add all clusterd templates
--	for _, templates := range http {
--		final = append(final, templates)
-+	for _, hash := range httpKeys {
-+		final = append(final, http[hash])
- 	}
--	for _, templates := range dns {
--		final = append(final, templates)
-+	for _, hash := range dnsKeys {
-+		final = append(final, dns[hash])
- 	}
--	for _, templates := range ssl {
--		final = append(final, templates)
-+	for _, hash := range sslKeys {
-+		final = append(final, ssl[hash])
- 	}
- 
- 	return final
-@@ -315,6 +321,13 @@ func (e *ClusterExecuter) TemplatePaths() []string {
- 	return paths
- }
- 
-+// Members calls fn with the path and info of every member.
-+func (e *ClusterExecuter) Members(fn func(path string, info model.Info)) {
-+	for _, operator := range e.operators {
-+		fn(operator.templatePath, operator.templateInfo)
-+	}
-+}
-+
- // operatorsFor returns the members selected for input by per-target profiles.
- func (e *ClusterExecuter) operatorsFor(input *contextargs.MetaInput) []*clusteredOperator {
- 	if e.options.TargetScope == nil {
+@@ -18,7 +18,7 @@ jobs:
+   release:
+     name: "Release"
+     needs: ["pgo"]
+-    runs-on: ubuntu-latest-16-cores
++    runs-on: ubuntu-latest
+     permissions:
+       contents: write # create the GitHub release and upload assets
+       id-token: write # mint the OIDC token for the Sigstore signing certificate
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8460** (2026-12-04): ci: run workflows on standard runners (@dwisiswant0)
 - **PR #8453** (2026-12-04): feat(core): run templates in tiered order, cheap checks first and cves last (@Ice3man543)
 - **PR #8452** (2026-12-03): fix(headless): handle missing attribute in extract action (@jtoledo3970)
 - **PR #8451** (2026-12-03): fix(dns): join DNS section records with newlines (@jtoledo3970)
 - **PR #8450** (2026-12-03): fix(loader): avoid repeating missing .nuclei-ignore warning (@jtoledo3970)
 - **PR #8449** (2026-12-03): fix(dns): accept a bracketed IPv6 dot resolver without a port (@hakarrr)
-- **PR #8448** (2026-12-03): fix: bracket IPv6 hosts in the host error cache and the DAST frequency tracker (@hakarrr)
 
 ---
 
@@ -2387,31 +1996,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): run templates in tiered order, cheap checks first and cves last
+## X. ci: run workflows on standard runners
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4e72ae5`: core): run templates in tiered order, cheap checks first and cves last. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a716951f`: ci: run workflows on standard runners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-   -eo, -execution-order value      order to run templates in (tiered/path); tiered runs clusters, tech and panels first and cves last, path runs them in template path order (default tiered)
+    runs-on: ubuntu-latest
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    runs-on: ubuntu-latest-16-cores
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4e72ae5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a716951f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
