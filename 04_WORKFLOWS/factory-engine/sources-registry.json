@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T20:57:16.752Z",
+    "lastChecked": "2026-12-04T21:50:02.264Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T20:57:16.752Z"
+    "lastVerified": "2026-12-04T21:50:02.264Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T21:40:24.077Z",
-    "lastVerified": "2026-12-04T21:40:24.077Z",
+    "lastChecked": "2026-12-04T21:50:02.273Z",
+    "lastVerified": "2026-12-04T21:50:02.273Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -379,9 +379,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-04T15:19:02.211Z",
+    "lastChecked": "2026-12-04T21:49:57.200Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-04T15:19:02.211Z"
+    "lastVerified": "2026-12-04T21:49:57.200Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -1023,9 +1023,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-03T21:53:50.051Z",
+    "lastChecked": "2026-12-04T21:49:54.919Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-03T21:53:50.051Z"
+    "lastVerified": "2026-12-04T21:49:54.919Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -6455,9 +6455,9 @@
   "activeloopai-deeplake": {
     "name": "deeplake",
     "officialUrl": "https://github.com/activeloopai/deeplake",
-    "lastChecked": "2026-12-03T20:26:01.310Z",
+    "lastChecked": "2026-12-04T21:49:59.765Z",
     "revisionIdentifier": "f432041f",
-    "lastVerified": "2026-12-03T20:26:01.310Z"
+    "lastVerified": "2026-12-04T21:49:59.765Z"
   },
   "sentrux-sentrux": {
     "name": "sentrux",
@@ -8361,9 +8361,9 @@
   "gao-sun-eul": {
     "name": "eul",
     "officialUrl": "https://github.com/gao-sun/eul",
-    "lastChecked": "2026-12-02T09:28:29.717Z",
+    "lastChecked": "2026-12-04T21:49:52.410Z",
     "revisionIdentifier": "b5c3bd0a",
-    "lastVerified": "2026-12-02T09:28:29.717Z"
+    "lastVerified": "2026-12-04T21:49:52.410Z"
   },
   "astral-sh-uv": {
     "name": "astral-sh/uv",
@@ -8616,14 +8616,14 @@
     "officialUrl": "https://github.com/tw93/Pake",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T13:48:01.118Z",
-    "lastVerified": "2026-12-03T13:48:01.118Z",
+    "lastChecked": "2026-12-04T21:49:51.690Z",
+    "lastVerified": "2026-12-04T21:49:51.690Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tw93-pake",
-    "contentHash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
+    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14877,6 +14877,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-apple-depthpro2",
     "contentHash": "0d0a6732df118a2d1cab502868ccb3a17e2e3ecadaf6de20409741be9cd4bcb9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ovhaillm-olala-v1.0-mini-7a1b": {
+    "name": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+    "officialUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T21:49:50.166Z",
+    "lastVerified": "2026-12-04T21:49:50.166Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
+    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

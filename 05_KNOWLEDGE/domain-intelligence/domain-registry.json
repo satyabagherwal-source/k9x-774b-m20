@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T21:41:03.236Z",
+  "last_updated": "2026-12-04T21:50:05.762Z",
   "total_records": 3359,
   "domains": {
     "A": {
@@ -18712,8 +18712,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "455bb979d6eba7e6f54ad60fd57ba93df39db9130e9ae264bd3bcee2fdc6f686",
-      "created_at": "2026-12-03T13:48:03.035Z"
+      "content_hash": "b12ac3edf12265beb9556fd5e7e74ac4d62afc37854a72366921f1cd4a5ca6e6",
+      "created_at": "2026-12-04T21:49:53.516Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -18730,8 +18730,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "a6e9cdbd4c0fa79ac3aadc39399aa394828aff87ead6578b93fae8dd704bd5f8",
-      "created_at": "2026-12-03T13:48:21.905Z"
+      "content_hash": "064fe0c80a14aa4eafc31fc18de26149bceeab4b08561ba9f7618911af885ad0",
+      "created_at": "2026-12-04T21:50:03.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -19009,8 +19009,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "62caf0b4adaebd0cb661b788cbc9b58fb75ab192523387586d07b0d6823fc989",
-      "created_at": "2026-12-04T16:28:48.714Z"
+      "content_hash": "19884849826871a9c0f3da3a2386dfb1f86a88de7ad1a98dbe7a11ee74c1909e",
+      "created_at": "2026-12-04T21:50:05.762Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -37419,8 +37419,8 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-research-knowledge-intelligence-ovhaillm-olala-.md",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "content_hash": "1983c0ebdc5ba560835df4d14e1742665f23a557f197b1b05edae5bf6508503a",
-      "created_at": "2026-11-28T01:45:17.226Z"
+      "content_hash": "60d66ef02aadad213c706a2a39e70f79183206adea9a44da02e1490bd48c77dd",
+      "created_at": "2026-12-04T21:49:51.313Z"
     },
     "DOM-D-F2660B55": {
       "record_id": "DOM-D-F2660B55",
@@ -37521,8 +37521,8 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ovhaillm-olala-v1-0-mini-7a1b-learnings-research-knowledge-intelligence-hf-ov.md",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
-      "content_hash": "448490417948fbd54881cdced4288c5c993a967a3215ed71af8795e7ef52d9cc",
-      "created_at": "2026-11-28T01:45:28.732Z"
+      "content_hash": "8a1d7bf5670c527c376f2b9b499cf2755b547e29ca3df7bd25a9a4f0a620c377",
+      "created_at": "2026-12-04T21:50:04.230Z"
     },
     "DOM-I-74EC8661": {
       "record_id": "DOM-I-74EC8661",

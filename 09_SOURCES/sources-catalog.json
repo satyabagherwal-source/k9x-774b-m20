@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "0975c38f",
+    "sourceVersion": "baaab2d8",
     "license": "GPL-3.0",
-    "contentHash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
-    "lastHarvestedAt": "2026-12-03T13:48:02.525Z",
+    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
+    "lastHarvestedAt": "2026-12-04T21:49:53.025Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -13095,8 +13095,8 @@
     "sourceUrl": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
     "sourceVersion": "hf-ovhaillm-olala-v1.0-mini-7a1b",
     "license": "Open-Source",
-    "contentHash": "7abfe4c945de351fd46e1bb1735d87e8155778cdd8b65430fdff3b7be722e20e",
-    "lastHarvestedAt": "2026-11-28T01:45:16.881Z",
+    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+    "lastHarvestedAt": "2026-12-04T21:49:51.043Z",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b"
   },
   "hf-thinkingmachines-inkling-2-mini": {

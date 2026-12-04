@@ -16165,3 +16165,5 @@
 | `CYCLE-20261204-BW69` | `2026-12-04T21:40:10.785Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`0d0a6732...`) |
 | `CYCLE-20261204-C3EW` | `2026-12-04T21:40:20.168Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12299` | Yes (`40515a82...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T21:41:00.451Z` | `thaw-app-thaw` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D00A1EA3` [Domain F] | Yes (`a9860bd5...`) |
+| `CYCLE-20261204-OBWF` | `2026-12-04T21:49:51.039Z` | `OVHaiLLM/Olala-v1.0-mini-7A1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md` | Yes (`9aeeeddf...`) |
+| `CYCLE-20261204-ODFH` | `2026-12-04T21:49:53.021Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12300` | Yes (`3c3e46e4...`) |

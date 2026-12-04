@@ -16198,3 +16198,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-04T21:40:10.790Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `be07f81b` | Multi-dimensional audit evidence | 2026-12-04T21:40:20.173Z |
 | `learn-dom-f-d00a1ea3` | `project://thaw-app-thaw` | `be07f81b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | 2026-12-04T21:41:00.451Z |
+| `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b` | `https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B` | `hf-ovhaill` | Multi-dimensional audit evidence | 2026-12-04T21:49:51.043Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `baaab2d8` | Multi-dimensional audit evidence | 2026-12-04T21:49:53.025Z |

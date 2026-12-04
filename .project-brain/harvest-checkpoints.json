@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T21:40:20.185Z",
+  "last_updated": "2026-12-04T21:49:53.034Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
-      "verified_at": "2026-12-03T13:48:02.535Z",
+      "content_hash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
+      "verified_at": "2026-12-04T21:49:53.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:48:02.535Z"
+      "last_updated": "2026-12-04T21:49:53.033Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -19731,14 +19731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-      "content_hash": "7abfe4c945de351fd46e1bb1735d87e8155778cdd8b65430fdff3b7be722e20e",
-      "verified_at": "2026-11-28T01:45:16.892Z",
+      "content_hash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+      "verified_at": "2026-12-04T21:49:51.051Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:45:16.892Z"
+      "last_updated": "2026-12-04T21:49:51.051Z"
     },
     "thinkingmachines/Inkling-2-Mini": {
       "repository": "thinkingmachines/Inkling-2-Mini",

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T21:41:00.692Z",
+  "updated_at": "2026-12-04T21:50:02.836Z",
   "stats": {
-    "total_discovered": 14309,
-    "approved_pending_harvest": 13602,
+    "total_discovered": 14312,
+    "approved_pending_harvest": 13603,
     "harvested_count": 0,
-    "rejected_count": 707,
+    "rejected_count": 709,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13597,
+      "COMMUNITY_AND_EXPERT": 13600,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -309879,6 +309879,58 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
         "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-276CAE490C33": {
+      "id": "SRC-276CAE490C33",
+      "url": "https://raw.githubusercontent.com/tw93/static/main/pake",
+      "title": "https://raw.githubusercontent.com/tw93/static/main/pake",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T21:50:02.633Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-236120BE19B8": {
+      "id": "SRC-236120BE19B8",
+      "url": "http://tauri.localhost`/",
+      "title": "http://tauri.localhost`/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-04T21:50:02.736Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-9AE8C983AF5F": {
+      "id": "SRC-9AE8C983AF5F",
+      "url": "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311.exe",
+      "title": "https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311.exe",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-04T21:50:02.836Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
       }
     }
   }

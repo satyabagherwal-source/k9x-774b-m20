@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T21:41:03.583Z",
+  "last_updated": "2026-12-04T21:50:05.762Z",
   "total_verified_learnings": 9220,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30555,
+  "total_items": 30557,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -242290,8 +242290,8 @@
       "slug": "tw93-pake",
       "platform": "github",
       "source_url": "https://github.com/tw93/Pake",
-      "source_version": "0975c38f",
-      "content_hash": "65dd42bbd251aa4362f98001a0fb0512eb3be65d236b35bb119fd258439dc07d",
+      "source_version": "baaab2d8",
+      "content_hash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
       "dossier_path": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tw93-pake-learnings.md",
       "promoted_rules": [
@@ -242359,6 +242359,11 @@
           "number": 12010,
           "title": "docs(skills): add release trigger words and merge the duplicated hotfix quality",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12300,
+          "title": "docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gat",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242366,7 +242371,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:48:02.247Z",
+      "verified_at": "2026-12-04T21:49:52.648Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242408,10 +242413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "repository": "tw93/Pake",
-      "source_version": "0975c38f",
-      "content_hash": "455bb979d6eba7e6f54ad60fd57ba93df39db9130e9ae264bd3bcee2fdc6f686",
+      "source_version": "baaab2d8",
+      "content_hash": "b12ac3edf12265beb9556fd5e7e74ac4d62afc37854a72366921f1cd4a5ca6e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:48:03.035Z"
+      "persisted_at": "2026-12-04T21:49:53.516Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake",
@@ -242420,10 +242425,10 @@
       "relative_path": "08_VERIFICATION/tw93-pake-verification-protocol-empirical-defect-shield-for-tw93-pake.md",
       "title": "Verification Protocol: Empirical Defect Shield for tw93/Pake",
       "repository": "tw93/Pake",
-      "source_version": "0975c38f",
-      "content_hash": "b24b7cad5fd73a4f8568cb9982331c134733bafa2de9713cbbd324d4902a9874",
+      "source_version": "baaab2d8",
+      "content_hash": "730ec6e3343e3fd3796d09f4e438c864d54c4e2a9554b2a79f0cec36ab3f9095",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:48:03.241Z"
+      "persisted_at": "2026-12-04T21:49:53.732Z"
     },
     "learn-github-aquasecurity-trivy": {
       "learning_id": "learn-github-aquasecurity-trivy",
@@ -242624,9 +242629,9 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6e9cdbd4c0fa79ac3aadc39399aa394828aff87ead6578b93fae8dd704bd5f8",
+      "content_hash": "064fe0c80a14aa4eafc31fc18de26149bceeab4b08561ba9f7618911af885ad0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:48:21.905Z"
+      "persisted_at": "2026-12-04T21:50:03.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tw93-pake-learnings",
@@ -242636,9 +242641,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tw93-pake-learnings",
       "repository": "tw93-pake-learnings",
       "source_version": "HEAD",
-      "content_hash": "736d7ec9a44fef816da96a706a6e3263a244cfd63cbb00996df3d1ebbdda08b6",
+      "content_hash": "e296b5e78bfa7d44f6c0d52557cca228eaaf144835e9e5eaaa76ac79a29f1d51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:48:22.124Z"
+      "persisted_at": "2026-12-04T21:50:03.730Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -243473,9 +243478,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "62caf0b4adaebd0cb661b788cbc9b58fb75ab192523387586d07b0d6823fc989",
+      "content_hash": "19884849826871a9c0f3da3a2386dfb1f86a88de7ad1a98dbe7a11ee74c1909e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T16:28:48.714Z"
+      "persisted_at": "2026-12-04T21:50:05.762Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -317771,7 +317776,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "7abfe4c945de351fd46e1bb1735d87e8155778cdd8b65430fdff3b7be722e20e",
+      "content_hash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
       "dossier_path": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md",
       "promoted_rules": [],
@@ -317780,7 +317785,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:45:16.513Z",
+      "verified_at": "2026-12-04T21:49:50.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317797,9 +317802,9 @@
       "title": "Research & Knowledge Intelligence: OVHaiLLM/Olala-v1.0-mini-7A1B Core Invariants",
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
       "source_version": "hf-ovhaillm-olala-v1.0-mini-7a1b",
-      "content_hash": "1983c0ebdc5ba560835df4d14e1742665f23a557f197b1b05edae5bf6508503a",
+      "content_hash": "60d66ef02aadad213c706a2a39e70f79183206adea9a44da02e1490bd48c77dd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T01:45:17.226Z"
+      "persisted_at": "2026-12-04T21:49:51.313Z"
     },
     "rule-9601": {
       "learning_id": "rule-9601",
@@ -317873,9 +317878,9 @@
       "title": "Research & Knowledge Intelligence: hf-ovhaillm-olala-v1.0-mini-7a1b-learnings Core Invariants",
       "repository": "hf-ovhaillm-olala-v1.0-mini-7a1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "448490417948fbd54881cdced4288c5c993a967a3215ed71af8795e7ef52d9cc",
+      "content_hash": "8a1d7bf5670c527c376f2b9b499cf2755b547e29ca3df7bd25a9a4f0a620c377",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T01:45:28.732Z"
+      "persisted_at": "2026-12-04T21:50:04.230Z"
     },
     "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once": {
       "item_id": "candidate_directive-filters-remove-the-allowlists-and-rerun-the-4-0-upgrade-once",
@@ -423580,6 +423585,32 @@
       "content_hash": "462f63043a0a741610f1a73a5d32221358559338a142fccc5a245ed06ab69bc3",
       "domain_letter": "F",
       "persisted_at": "2026-12-04T21:41:01.201Z"
+    },
+    "rule-12300": {
+      "learning_id": "rule-12300",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12300,
+      "title": "docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gat",
+      "source_url": "https://github.com/tw93/Pake",
+      "source_version": "baaab2d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T21:49:52.648Z"
+    },
+    "candidate_directive-docs-guidance-fix-dangling-rule-pointers-route-docs-rules-add-source-ban-gat": {
+      "item_id": "candidate_directive-docs-guidance-fix-dangling-rule-pointers-route-docs-rules-add-source-ban-gat",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OLAS-docs-guidance-fix-dangling-rule-pointers-route-docs-rules-add-source-ban-gat.md",
+      "title": "docs(guidance): fix dangling rule pointers, route docs rules, add source-ban gat",
+      "repository": "tw93-pake-learnings",
+      "source_version": "HEAD",
+      "content_hash": "92da7506f9a6050383a77007f19a82dc8a0cb215b1921816e0d62fb0c518fd4e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T21:50:03.227Z"
     }
   },
   "ai-builder-brain": {

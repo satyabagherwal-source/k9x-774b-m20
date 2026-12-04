@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-5G8Y",
-    "timestamp": "2026-12-03T10:07:39.394Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "8a9a0853dd69a02750f0d0dc59c039483e88cde2cc28f530a1da53ece17642d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-KYYX",
-    "timestamp": "2026-12-03T10:19:43.497Z",
-    "repository": "vitest-dev/vitest",
-    "learningId": "learn-github-vitest-dev-vitest",
-    "contentHash": "872c544f11a05e1dd08001020df76f43676821be742330b1d779c234c620f5b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-L1C5",
     "timestamp": "2026-12-03T10:19:46.565Z",
     "repository": "Agent-Field/agentfield",
@@ -7490,6 +7460,36 @@
     "repository": "thaw-app/Thaw",
     "learningId": "learn-github-thaw-app-thaw",
     "contentHash": "40515a82c339e3172ddf17bbcac09a602edf7abf255b3cae7d367a34326045d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OBWF",
+    "timestamp": "2026-12-04T21:49:51.039Z",
+    "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
+    "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-ODFH",
+    "timestamp": "2026-12-04T21:49:53.021Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "3c3e46e44a52a75005e6117bac9e57c490ec302a23bcf6fe6f7a3a8270c46430",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
