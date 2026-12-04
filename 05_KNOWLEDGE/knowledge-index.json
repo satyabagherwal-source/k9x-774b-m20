@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T23:15:06.164Z",
+  "last_updated": "2026-12-04T23:25:01.247Z",
   "total_verified_learnings": 9221,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30603,
+  "total_items": 30609,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225478,8 +225478,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "90269e10",
-      "content_hash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
+      "source_version": "dd07d4be",
+      "content_hash": "0a98010e05328fd12e252207fe60afafe36257e4c5f387a48d0aa82e9b90db10",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -225567,6 +225567,11 @@
           "number": 12130,
           "title": "load the kexec kernel without CMA placement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12318,
+          "title": "assert pods cannot transition to other domains",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225574,7 +225579,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T23:29:54.310Z",
+      "verified_at": "2026-12-04T23:24:54.446Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225616,10 +225621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "90269e10",
-      "content_hash": "5a87b0b3ca7156e807d67680e713e410e90dd5602f99a5e427910506eac208e3",
+      "source_version": "dd07d4be",
+      "content_hash": "e3b8ef27e1ae8b3eae1da6d31e4d76d70453067344a278cfcfd8378f344a581f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T23:29:55.198Z"
+      "persisted_at": "2026-12-04T23:24:55.322Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -225628,10 +225633,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "90269e10",
-      "content_hash": "b35445a9c7f5b6a82b94968832beb25238c7f04fd28d1384e6b5861aa66b51a4",
+      "source_version": "dd07d4be",
+      "content_hash": "159abd6af72af17ea10b63d468c622bed083545f59d14c106046844087177825",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T23:29:55.436Z"
+      "persisted_at": "2026-12-04T23:24:55.583Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -226189,9 +226194,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "77b4015033c7a29241a57a306830d24a30a27b00e84037c902a06c8fb60a68d3",
+      "content_hash": "504f8c249a303501e644c44baa840488288acf0d3427bd2dfc32a571abf73944",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:55:17.042Z"
+      "persisted_at": "2026-12-04T23:25:00.994Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -226201,9 +226206,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "38f60b7e0a6cec0cb0fc06212a4a181beda5f1e4b56036b62cfee295966171af",
+      "content_hash": "a589e1cff5afeba19f5eb2f66d5c0f20ea1394d3fe3893df96b877d7c2005319",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:55:17.372Z"
+      "persisted_at": "2026-12-04T23:25:01.247Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -307711,8 +307716,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "128a7345",
-      "content_hash": "b1080df723a445d6636ec9a8704c9b2cfe35995e13697b4f52f5be21c82c3d55",
+      "source_version": "d452c3b3",
+      "content_hash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -307770,6 +307775,11 @@
           "number": 12030,
           "title": "build(deps): bump the minor-and-patch group with 6 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12317,
+          "title": "match split ZIP and 4-digit volumes in SFV checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -307777,7 +307787,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:10:44.329Z",
+      "verified_at": "2026-12-04T23:24:46.835Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307831,10 +307841,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "128a7345",
-      "content_hash": "4732049808f194db0501028aae1d733c82727f2c58ee8798b7f66900d07e3cd9",
+      "source_version": "d452c3b3",
+      "content_hash": "50a57224b43f113ea274dcc3e011db5bcb08af5277e8cf44ea848d1b69ab4504",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:10:45.403Z"
+      "persisted_at": "2026-12-04T23:24:47.960Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -307894,9 +307904,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8123cdc3ec845ee398cc45b16a9a6a5307a193db98a4c15dc602b655893b24d3",
+      "content_hash": "6b2edad3c6db73e51b5c9101a365614fd75547028f17489a239b4ebdd1b06309",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:10:58.813Z"
+      "persisted_at": "2026-12-04T23:24:59.444Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -321354,10 +321364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xevrion-hatchzip-quality-verification-intelligence-xevrion-hatchzip-core-invaria.md",
       "title": "Quality & Verification Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "2489b928",
-      "content_hash": "966cb617a02784d8f2a26acffe5b967c44b8145e64d9345b431670e0f602c4d8",
+      "source_version": "d452c3b3",
+      "content_hash": "694e6a31ecdc0b194a8e0006b9604d1caf7179c313a3e0924e9c45e50b02189d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T00:11:59.019Z"
+      "persisted_at": "2026-12-04T23:24:47.698Z"
     },
     "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -321367,9 +321377,9 @@
       "title": "Quality & Verification Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "64bbe593e3bb4e03c6636e5489efd798674b3dacfa9c2d81d0184a110819cf94",
+      "content_hash": "e490b308550b3b31a0602c2203375a479b773b9278e9417da8fc11eed379d5f8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-21T00:12:03.090Z"
+      "persisted_at": "2026-12-04T23:24:59.186Z"
     },
     "domain_intelligence-technical-construction-intelligence-parcel-bundler-parcel-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-parcel-bundler-parcel-learnings-core-invaria",
@@ -337828,7 +337838,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "1b5c4f8a4bcaa6648b94693849870a40f56b917171d6320f0a1b371882c55062",
+      "content_hash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
       "dossier_path": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "promoted_rules": [],
@@ -337837,7 +337847,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:58:32.928Z",
+      "verified_at": "2026-12-04T23:24:43.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337854,9 +337864,9 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "repository": "TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "8fc4a41edb775f0edfc564fffe33b92dc3bf8274bb5247706fa75d1bacb8635a",
+      "content_hash": "1f52765946dbac5f56287a268621e4a2af780e26162913744d2606053cc3bcaf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:58:33.399Z"
+      "persisted_at": "2026-12-04T23:24:44.541Z"
     },
     "rule-10058": {
       "learning_id": "rule-10058",
@@ -337892,9 +337902,9 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "repository": "hf-tenstrip-10eros-max-learnings",
       "source_version": "HEAD",
-      "content_hash": "b6c2102c7fb606ca08beffa824fe8d0d0f51456c82b4471040c3a121af9d8eef",
+      "content_hash": "032acafa5e0fd013e6a7f390b4bbf5d88ee80e7926af1f3aab95fb643b12e150",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:58:45.375Z"
+      "persisted_at": "2026-12-04T23:24:59.976Z"
     },
     "candidate_directive-deps-bump-the-modules-group-with-9-updates": {
       "item_id": "candidate_directive-deps-bump-the-modules-group-with-9-updates",
@@ -424291,6 +424301,82 @@
       "content_hash": "aa0d0b1aa5c084b5b67e899d5a98b915038e378ac727fd60a5adceb85cfbd69b",
       "domain_letter": "L",
       "persisted_at": "2026-12-04T23:15:05.442Z"
+    },
+    "rule-12317": {
+      "learning_id": "rule-12317",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12317,
+      "title": "match split ZIP and 4-digit volumes in SFV checks",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "d452c3b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:24:46.835Z"
+    },
+    "candidate_directive-match-split-zip-and-4-digit-volumes-in-sfv-checks": {
+      "item_id": "candidate_directive-match-split-zip-and-4-digit-volumes-in-sfv-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2F9P-match-split-zip-and-4-digit-volumes-in-sfv-checks.md",
+      "title": "match split ZIP and 4-digit volumes in SFV checks",
+      "repository": "xevrion/hatchzip",
+      "source_version": "d452c3b3",
+      "content_hash": "f1898116972c6cb1598d8796fbf2376ea3e09feb175920386e79f4e4f6b89dc2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T23:24:47.441Z"
+    },
+    "rule-12318": {
+      "learning_id": "rule-12318",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12318,
+      "title": "assert pods cannot transition to other domains",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "dd07d4be",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T23:24:54.446Z"
+    },
+    "candidate_directive-assert-pods-cannot-transition-to-other-domains": {
+      "item_id": "candidate_directive-assert-pods-cannot-transition-to-other-domains",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2L5F-assert-pods-cannot-transition-to-other-domains.md",
+      "title": "assert pods cannot transition to other domains",
+      "repository": "siderolabs/talos",
+      "source_version": "dd07d4be",
+      "content_hash": "88302febe394b2f04fff9a25f2167af62f2064b21bf5f3db86bda7733eb47ce7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:24:55.061Z"
+    },
+    "candidate_directive-core-match-split-zip-and-4-digit-volumes-in-sfv-checks": {
+      "item_id": "candidate_directive-core-match-split-zip-and-4-digit-volumes-in-sfv-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2O4X-core-match-split-zip-and-4-digit-volumes-in-sfv-checks.md",
+      "title": "core): match split ZIP and 4-digit volumes in SFV checks",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9289754d5e51e0559523487e0d70b7e63920d398f94069a9d365e70806df6d87",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T23:24:58.934Z"
+    },
+    "candidate_directive-security-assert-pods-cannot-transition-to-other-domains": {
+      "item_id": "candidate_directive-security-assert-pods-cannot-transition-to-other-domains",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2PJC-security-assert-pods-cannot-transition-to-other-domains.md",
+      "title": "security): assert pods cannot transition to other domains",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ec1817a0a705a513e373f7063d8427839eeb93f6639d7ddab21ff84a3b34761",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T23:25:00.747Z"
     }
   },
   "ai-builder-brain": {

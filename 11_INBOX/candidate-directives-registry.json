@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:15:05.442Z",
+  "last_updated": "2026-12-04T23:25:00.747Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107495,6 +107495,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-2F9P",
+      "directive_title": "match split ZIP and 4-digit volumes in SFV checks",
+      "source_repo": "xevrion/hatchzip",
+      "source_commit": "d452c3b3",
+      "staged_file": "11_INBOX/candidate-directives/CD-2F9P-match-split-zip-and-4-digit-volumes-in-sfv-checks.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2L5F",
+      "directive_title": "assert pods cannot transition to other domains",
+      "source_repo": "siderolabs/talos",
+      "source_commit": "dd07d4be",
+      "staged_file": "11_INBOX/candidate-directives/CD-2L5F-assert-pods-cannot-transition-to-other-domains.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-2O4X",
+      "directive_title": "core): match split ZIP and 4-digit volumes in SFV checks",
+      "source_repo": "xevrion-hatchzip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2O4X-core-match-split-zip-and-4-digit-volumes-in-sfv-checks.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-2PJC",
+      "directive_title": "security): assert pods cannot transition to other domains",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-2PJC-security-assert-pods-cannot-transition-to-other-domains.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
     }
   ]
 }

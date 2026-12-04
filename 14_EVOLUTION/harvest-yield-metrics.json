@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T23:14:59.322Z",
-  "total_cycles_completed": 15333,
-  "total_learnings_persisted": 15333,
-  "total_rules_promoted": 13341,
+  "last_updated": "2026-12-04T23:24:54.757Z",
+  "total_cycles_completed": 15336,
+  "total_learnings_persisted": 15336,
+  "total_rules_promoted": 13343,
   "history": [
-    {
-      "timestamp": "2026-12-04T05:35:22.773Z",
-      "repository": "PrunaAI/P-Image-OSS",
-      "learningId": "learn-huggingface-prunaai-p-h3-image",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:35:31.179Z",
-      "repository": "Agent-Field/agentfield",
-      "learningId": "learn-github-agent-field-agentfield",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T05:35:36.420Z",
-      "repository": "Ontos-AI/knowhere",
-      "learningId": "learn-github-ontos-ai-knowhere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T05:45:07.498Z",
       "repository": "NVIDIA/cuda-rust",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T23:14:59.322Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:24:44.268Z",
+      "repository": "TenStrip/10Eros-Max",
+      "learningId": "learn-huggingface-tenstrip-10eros-max",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:24:47.156Z",
+      "repository": "xevrion/hatchzip",
+      "learningId": "learn-github-xevrion-hatchzip",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T23:24:54.757Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

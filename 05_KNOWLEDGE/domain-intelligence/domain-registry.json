@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T23:15:05.710Z",
+  "last_updated": "2026-12-04T23:25:00.994Z",
   "total_records": 3363,
   "domains": {
     "A": {
@@ -14068,8 +14068,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "5a87b0b3ca7156e807d67680e713e410e90dd5602f99a5e427910506eac208e3",
-      "created_at": "2026-12-03T23:29:55.198Z"
+      "content_hash": "e3b8ef27e1ae8b3eae1da6d31e4d76d70453067344a278cfcfd8378f344a581f",
+      "created_at": "2026-12-04T23:24:55.322Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -14190,8 +14190,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "77b4015033c7a29241a57a306830d24a30a27b00e84037c902a06c8fb60a68d3",
-      "created_at": "2026-12-03T03:55:17.042Z"
+      "content_hash": "504f8c249a303501e644c44baa840488288acf0d3427bd2dfc32a571abf73944",
+      "created_at": "2026-12-04T23:25:00.994Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -38110,8 +38110,8 @@
       "title": "Quality & Verification Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xevrion-hatchzip-quality-verification-intelligence-xevrion-hatchzip-core-invaria.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "966cb617a02784d8f2a26acffe5b967c44b8145e64d9345b431670e0f602c4d8",
-      "created_at": "2026-11-21T00:11:59.019Z"
+      "content_hash": "694e6a31ecdc0b194a8e0006b9604d1caf7179c313a3e0924e9c45e50b02189d",
+      "created_at": "2026-12-04T23:24:47.698Z"
     },
     "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -38119,8 +38119,8 @@
       "title": "Quality & Verification Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-xevrion-hatchzip-learnings-quality-verification-intelligence-xevrion-hatchzip-le.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "64bbe593e3bb4e03c6636e5489efd798674b3dacfa9c2d81d0184a110819cf94",
-      "created_at": "2026-11-21T00:12:03.090Z"
+      "content_hash": "e490b308550b3b31a0602c2203375a479b773b9278e9417da8fc11eed379d5f8",
+      "created_at": "2026-12-04T23:24:59.186Z"
     },
     "DOM-F-6DD8B1FE": {
       "record_id": "DOM-F-6DD8B1FE",
@@ -41586,8 +41586,8 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-research-knowledge-intelligence-tenstrip-10eros-max-core-.md",
       "repository": "TenStrip/10Eros-Max",
-      "content_hash": "8fc4a41edb775f0edfc564fffe33b92dc3bf8274bb5247706fa75d1bacb8635a",
-      "created_at": "2026-11-26T23:58:33.399Z"
+      "content_hash": "1f52765946dbac5f56287a268621e4a2af780e26162913744d2606053cc3bcaf",
+      "created_at": "2026-12-04T23:24:44.541Z"
     },
     "DOM-D-864519D2": {
       "record_id": "DOM-D-864519D2",
@@ -41637,8 +41637,8 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-learnings-research-knowledge-intelligence-hf-tenstrip-10e.md",
       "repository": "hf-tenstrip-10eros-max-learnings",
-      "content_hash": "b6c2102c7fb606ca08beffa824fe8d0d0f51456c82b4471040c3a121af9d8eef",
-      "created_at": "2026-11-26T23:58:45.375Z"
+      "content_hash": "032acafa5e0fd013e6a7f390b4bbf5d88ee80e7926af1f3aab95fb643b12e150",
+      "created_at": "2026-12-04T23:24:59.976Z"
     },
     "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants",

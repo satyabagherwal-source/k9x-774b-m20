@@ -4,22 +4,22 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "128a7345",
+  "source_version": "d452c3b3",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T15:10:44.904Z",
+  "timestamp": "2026-12-04T23:24:47.440Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `128a7345`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:10:44.904Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `d452c3b3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T23:24:47.440Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `xevrion/hatchzip` (Commit: `128a7345`)
+- **Target Repository**: `xevrion/hatchzip` (Commit: `d452c3b3`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:10:43.109Z  
+> **Harvest Timestamp**: 2026-12-04T23:24:45.668Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3339 stars
+- **Stars / Engagement**: 3359 stars
 
 ---
 
@@ -2723,921 +2723,314 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e0914268` (2026-12-02)
-**Commit Message**: build(deps): bump the minor-and-patch group with 6 updates (#180)
+### Incident Patch 1: `d452c3b3` (2026-12-04)
+**Commit Message**: fix(core): match split ZIP and 4-digit volumes in SFV checks (#203)
 
-Bumps the minor-and-patch group with 6 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [anyhow](https://github.com/dtolnay/anyhow) | `1.0.104` | `1.0.105` |
-| [zip](https://github.com/zip-rs/zip2) | `9.8.1` | `9.8.2` |
-| [clap](https://github.com/clap-rs/clap) | `4.6.7` | `4.6.9` |
-| [clap_complete](https://github.com/clap-rs/clap) | `4.6.11` | `4.6.12` |
-| [clap_mangen](https://github.com/clap-rs/clap) | `0.3.3` | `0.3.4` |
-| [ctrlc](https://github.com/Detegr/rust-ctrlc) | `3.5.2` | `3.5.3` |
-
-
-Updates `anyhow` from 1.0.104 to 1.0.105
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
-
-Updates `zip` from 9.8.1 to 9.8.2
-- [Release notes](https://github.com/zip-rs/zip2/releases)
-- [Changelog](https://github.com/zip-rs/zip2/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/zip-rs/zip2/compare/v9.8.1...v9.8.2)
-
-Updates `clap` from 4.6.7 to 4.6.9
-- [Release notes](https://github.com/clap-rs/clap/releases)
-- [Changelog](https://github.com/clap-rs/clap/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/clap-rs/clap/compa
-
-**File**: `Cargo.lock` (modified, +37/-37)
+**File**: `crates/core/src/sfv.rs` (modified, +103/-5)
 ```diff
-@@ -284,9 +284,9 @@ dependencies = [
+@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
  
- [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+ use anyhow::{Context, Result, bail};
  
- [[package]]
- name = "arboard"
-@@ -426,7 +426,7 @@ checksum = "4f8abc12baad266b1c8cec146854c195b5864b4221d4b2ca7296a7ae82d9e451"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
+-use crate::archive::storage::{Reads, Storage};
++use crate::archive::storage::{Reads, Storage, split_zip_last};
  
- [[package]]
-@@ -461,7 +461,7 @@ checksum = "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
+ /// An entry parsed from an `.sfv` file.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+@@ -33,6 +33,9 @@ pub(crate) fn parse_sfv(content: &str) -> Vec<SfvEntry> {
+             continue;
+         };
+         let crc_str = crc_part.trim();
++        if crc_str.len() != 8 || !crc_str.bytes().all(|b| b.is_ascii_hexdigit()) {
++            continue;
++        }
+         let Ok(crc32) = u32::from_str_radix(crc_str, 16) else {
+             continue;
+         };
+@@ -91,6 +94,11 @@ pub(crate) fn find_sfv(storage: &Storage) -> Option<(PathBuf, Vec<SfvEntry>)> {
+         candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
+     }
+     candidates.push(primary.with_extension("sfv"));
++    if let Some(last) = split_zip_last(primary)
++        && let Some(name) = last.file_name()
++    {
++        candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
++    }
  
- [[package]]
-@@ -689,7 +689,7 @@ checksum = "6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
+     if let Some(stem) = primary.file_name().and_then(|n| n.to_str())
+         && let Some((base, _)) = stem.rsplit_once('.')
+@@ -234,11 +242,18 @@ fn same_volume_set(primary: &str, candidate: &str) -> bool {
+     let Some((stem, ext)) = primary.rsplit_once('.') else {
+         return false;
+     };
+-    if ext.len() == 3 && ext.bytes().all(|b| b.is_ascii_digit()) {
++    if ext.len() >= 3 && ext.bytes().all(|b| b.is_ascii_digit()) && stem.contains('.') {
+         return candidate.rsplit_once('.').is_some_and(|(s, e)| {
+-            s == stem && e.len() == 3 && e.bytes().all(|b| b.is_ascii_digit())
++            s == stem
++                && e.bytes().all(|b| b.is_ascii_digit())
++                && (e.len() == ext.len() || (e.len() > ext.len() && !e.starts_with('0')))
+         });
+     }
++    if ext == "z01" && !stem.is_empty() {
++        return candidate
++            .rsplit_once('.')
++            .is_some_and(|(s, e)| s == stem && (e == "zip" || is_split_zip_part(e)));
++    }
+     if ext == "rar" {
+         if let Some((base, digits)) = stem.rsplit_once(".part")
+             && !digits.is_empty()
+@@ -262,6 +277,16 @@ fn same_volume_set(primary: &str, candidate: &str) -> bool {
+     false
+ }
  
- [[package]]
-@@ -838,9 +838,9 @@ dependencies = [
- 
- [[package]]
- name = "clap"
--version = "4.6.7"
-+version = "4.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-+checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
- dependencies = [
-  "clap_builder",
-  "clap_derive",
-@@ -860,23 +860,23 @@ dependencies = [
- 
- [[package]]
- name = "clap_complete"
--version = "4.6.11"
-+version = "4.6.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-+checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
- dependencies = [
-  "clap",
- ]
- 
- [[package]]
- name = "clap_derive"
--version = "4.6.7"
-+version = "4.6.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
-+checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
- dependencies = [
-  "heck",
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -887,9 +887,9 @@ checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
- 
- [[package]]
- name = "clap_mangen"
--version = "0.3.3"
-+version = "0.3.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
-+checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
- dependencies = [
-  "clap",
-  "roff",
-@@ -989,7 +989,7 @@ checksum = "93d5848843a221ac268cfdd6bfd14e68d5d3dfa79d52c880aafab93f9517fb74"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1152,9 +1152,9 @@ dependencies = [
- 
- [[package]]
- name = "ctrlc"
--version = "3.5.2"
-+version = "3.5.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
-+checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
- dependencies = [
-  "dispatch2",
-  "nix",
-@@ -1256,7 +1256,7 @@ checksum = "c6232dd377dcc64799954cbd3a9bb882e9cdc1308ccd87b1c098f1fb2eaf82a8"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1598,7 +1598,7 @@ checksum = "ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -1695,7 +1695,7 @@ checksum = "9fb9654ba8355388abeb8dcb4fc62f511300867002afc858860463bdd9fe0c44"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -2321,7 +2321,7 @@ checksum = "73f5a8a076de52f53be80caa826599ed2107b54c9d4a421e66dc06cf893a984c"
- dependencies = [
-  "quote",
-  "serde_json",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4437,7 +4437,7 @@ checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4461,7 +4461,7 @@ checksum = "8d3b1629de253c70a0508c3899572da79ca359fdab27c7920ff00406df418906"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4880,9 +4880,9 @@ dependencies = [
- 
- [[package]]
- name = "syn"
--version = "3.0.9"
-+version = "3.0.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
-+checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -4897,7 +4897,7 @@ checksum = "901704edd0dfe137f1987838ee4f259e4e063c31371bdb423f7ae38ec6f77f02"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "syn 3.0.9",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4991,7 +4991,7 @@ checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
- dependencies = [
-  "proc-macro2",
-  "quote",
-- "sy
++fn is_split_zip_part(ext: &str) -> bool {
++    let Some(digits) = ext.strip_prefix('z') else {
++        return false;
++    };
++    digits.len() >= 2
++        && digits.bytes().all(|b| b.is_ascii_digit())
++        && !(digits.len() > 2 && digits.starts_with('0'))
++        && digits.bytes().any(|b| b != b'0')
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -412,17 +437,90 @@ game.7z.002 4F3D612A
+     fn volume_names_match_only_the_same_set() {
+         for (first, next) in [
+             ("game.7z.001", "game.7z.003"),
++            ("game.7z.0001", "game.7z.0002"),
++            ("game.7z.001", "game.7z.1000"),
++            ("game.z01", "game.z02"),
++            ("game.z01", "game.z100"),
++            ("game.z01", "game.zip"),
++            ("GAME.Z01", "GAME.ZIP"),
+             ("game.part01.rar", "game.part02.rar"),
+             ("game.rar", "game.r00"),
+         ] {
+-            assert!(same_volume_set(first, next));
++            assert!(same_volume_set(first, next), "{first} vs {next}");
+         }
+         for (first, other) in [
+             ("game.zip", "game-notes.txt"),
++            ("game.zip", "game.z01"),
+             ("game.7z.001", "game.7z.notes"),
++            ("game.7z.001", "game.7z.0002"),
++            ("notes.001", "notes.002"),
++            ("game.z01", "game.z00"),
++            ("game.z01", "game.z001"),
++            ("game.z01", "game-other.zip"),
+             ("game.rar", "game-extra.r00"),
+         ] {
+-            assert!(!same_volume_set(first, other));
++            assert!(!same_volume_set(first, other), "{first} vs {other}");
+         }
+     }
++
++    #[test]
++    fn ignores_non_eight_digit_or_signed_crc_tokens() {
++        let content = "\
++game.zip 1234
++game.zip +1234567
++Archive version 2
++game.zip 123456789
++valid.zip 0A1B2C3D
++";
++        assert_eq!(
++            parse_sfv(content),
++            vec![SfvEntry {
++                file_name: "valid.zip".into(),
++                crc32: 0x0A1B2C3D,
++            }]
++        );
++    }
++
++    #[test]
++    fn missing_split_zip_part_in_zip_sfv_is_refused_before_reading() {
++        let dir = tempfile::tempdir().unwrap();
++        let first = dir.path().join("game.z01");
++        let last = dir.path().join("game.zip");
++        fs::write(&first, b"part1").unwrap();
++        fs::write(&last, b"index").unwrap();
++        fs::write(
++            dir.path().join("game.zip.sfv"),
++            format!(
++                "game.z01 {:08X}\ngame.z02 12345678\ngame.zip {:08X}\n",
++                crc32fast::hash(b"part1"),
++                crc32fast::hash(b"index")
++            ),
++        )
++        .unwrap();
++        let storage = Storage::open(&first, false).unwrap();
++        let error =
 ```
 
 ---
 
-### Incident Patch 2: `8f3d4312` (2026-12-03)
-**Commit Message**: build: publish the CLI to PyPI as a wheel (#189)
+### Incident Patch 2: `c6e25805` (2026-12-03)
+**Commit Message**: build(deps): update the yanked pin-project-lite to 0.2.19 (#199)
 
-* build: publish the CLI to PyPI as a wheel
-
-* build: use the manylinux 2_28 image for the ARM Linux wheel
-
-* docs: say the ARM Linux wheel needs glibc 2.28
-
-**File**: `.github/workflows/release.yml` (modified, +151/-0)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -643,6 +643,112 @@ jobs:
-             dist/HatchZip-x86_64.AppImage*
-           if-no-files-found: error
+@@ -3862,9 +3862,9 @@ dependencies = [
  
-+  # `pip install hatchzip`: the CLI as a wheel per platform, built by maturin
-+  # from pyproject.toml with the `rar` feature, plus an sdist. Built on every
-+  # run, so a dry run checks them too; published to PyPI by the `pypi` job
-+  # below, only on a tag and only once PUBLISH_PYPI is true. The Linux wheels
-+  # are built in the manylinux and musllinux containers, aarch64 cross
-+  # compiled. The macOS wheel holds one universal binary for both
-+  # architectures. These binaries are not the Developer ID signed ones from
-+  # the macos job: see "PyPI" in packaging/README.md. Their artifacts are
-+  # named pypi-*, so they are not attached to the GitHub release.
-+  pypi-wheels:
-+    name: wheel ${{ matrix.name }}
-+    runs-on: ${{ matrix.os }}
-+    timeout-minutes: 45
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - name: linux-x86_64-manylinux
-+            os: ubuntu-24.04
-+            target: x86_64-unknown-linux-gnu
-+            manylinux: '2014'
-+            test: true
-+          - name: linux-x86_64-musllinux
-+            os: ubuntu-24.04
-+            target: x86_64-unknown-linux-musl
-+            manylinux: musllinux_1_2
-+            test: false
-+          - name: linux-aarch64-manylinux
-+            os: ubuntu-24.04
-+            target: aarch64-unknown-linux-gnu
-+            # The 2014 image's ARM cross compiler predates C++14, which
-+            # UnRAR needs.
-+            manylinux: '2_28'
-+            test: false
-+          - name: linux-aarch64-musllinux
-+            os: ubuntu-24.04
-+            target: aarch64-unknown-linux-musl
-+            manylinux: musllinux_1_2
-+            test: false
-+          - name: macos-universal2
-+            os: macos-15
-+            target: universal2-apple-darwin
-+            manylinux: ''
-+            test: true
-+          - name: windows-x86_64
-+            os: windows-2025
-+            target: x86_64-pc-windows-msvc
-+            manylinux: ''
-+            test: true
-+    defaults:
-+      run:
-+        shell: bash
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: build
-+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-+        with:
-+          maturin-version: v1.16.0
-+          command: build
-+          target: ${{ matrix.target }}
-+          manylinux: ${{ matrix.manylinux || 'auto' }}
-+          args: --release --locked --out dist
-+      # Installed from the wheel into a fresh venv, the way a user gets it,
-+      # then the same smoke test as the other downloads, RAR set included.
-+      # The other wheels can't be installed on these runners.
-+      - name: install and smoke test
-+        if: matrix.test
-+        run: |
-+          if [ "$RUNNER_OS" = Windows ]; then
-+            python -m venv "$RUNNER_TEMP/venv"
-+            py="$RUNNER_TEMP/venv/Scripts/python.exe" exe="$RUNNER_TEMP/venv/Scripts/hatchzip.exe"
-+          else
-+            python3 -m venv "$RUNNER_TEMP/venv"
-+            py="$RUNNER_TEMP/venv/bin/python" exe="$RUNNER_TEMP/venv/bin/hatchzip"
-+          fi
-+          "$py" -m pip install --quiet --no-index --only-binary :all: --find-links dist hatchzip
-+          "$exe" --version
-+          "$py" .github/scripts/smoke.py "$exe"
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: pypi-wheel-${{ matrix.name }}
-+          path: dist/*.whl
-+          if-no-files-found: error
-+
-+  pypi-sdist:
-+    name: sdist
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          persist-credentials: false
-+      - name: build
-+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-+        with:
-+          maturin-version: v1.16.0
-+          command: sdist
-+          args: --out dist
-+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: pypi-sdist
-+          path: dist/*.tar.gz
-+          if-no-files-found: error
-+
-   publish:
-     needs: [linux, linux-arm, windows, macos, linux-packages]
-     if: startsWith(github.ref, 'refs/tags/')
-@@ -715,3 +821,48 @@ jobs:
-             src/packaging/snap
-             src/packaging/winget
-           if-no-files-found: error
-+
-+  # Uploads the wheels and the sdist to PyPI with Trusted Publishing: PyPI
-+  # trusts this workflow, in this repository, in the `pypi` environment, so
-+  # no token is stored anywhere. Off until the variable PUBLISH_PYPI is true;
-+  # the one-time setup is "PyPI" in packaging/README.md. Runs after the
-+  # GitHub release is published, so PyPI never gets a version the releases
-+  # page doesn't have. A version PyPI already has is skipped,
-```
-
-**File**: `README.md` (modified, +8/-1)
-```diff
-@@ -179,6 +179,14 @@ This builds the command line tool from [crates.io](https://crates.io/crates/hatc
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
  
- With [cargo-binstall](https://github.com/cargo-bins/cargo-binstall), `cargo binstall hatchzip` downloads the release build for your system instead of compiling it, with RAR support, on Linux, macOS and Windows (x64; Arm on Linux and macOS).
- 
-+### With pip (from 0.1.13)
-+
-+```sh
-+pipx install hatchzip
-+```
-+
-+This installs the command line tool from [PyPI](https://pypi.org/project/hatchzip/), with RAR support, on Linux (x64 and Arm, glibc and musl), macOS and Windows (x64). `uv tool install hatchzip` and `pip install hatchzip` in a virtual environment work too. The package holds the program itself, built from the same source with the same features as the other downloads, and runs no Python code.
-+
- ### With Nix
- 
- Run HatchZip directly:
-@@ -208,7 +216,6 @@ You can also install it into your profile:
- nix profile install github:xevrion/hatchzip#hatchzip-rar
- ```
- 
--
- ### From source
- 
- With [Rust](https://rustup.rs) (the version is pinned in `rust-toolchain.toml` and installed automatically):
-```
-
-**File**: `packaging/README.md` (modified, +83/-0)
-```diff
-@@ -13,6 +13,7 @@ runs, so any step can be repeated by hand.
- | `HatchZip-aarch64.dmg`, `HatchZip-x86_64.dmg` | `HatchZip.app`, with the CLI and man page inside | `hdiutil`, `codesign`, [dmgbuild](https://dmgbuild.readthedocs.io) | macOS |
- | `hatchzip_amd64.deb`, `hatchzip-x86_64.rpm` | App, CLI, `hz` link, man pages, completions, menu entry, icons | [nfpm](https://nfpm.goreleaser.com) | Ubuntu 22.04 |
- | `HatchZip-x86_64.AppImage` | App | [linuxdeploy](https://github.com/linuxdeploy/linuxdeploy), [appimagetool](https://github.com/AppImage/appimagetool) | Ubuntu 22.04 |
-+| PyPI `hatchzip` wheels and sdist (not on the releases page) | The CLI | [maturin](https://www.maturin.rs); see [PyPI](#pypi) | Each OS |
- 
- Every file gets a `.sha256` next to it. Every package is installed and run
- before anything is published: in clean Ubuntu 22.04 and Fedora containers
-@@ -406,6 +407,88 @@ A Developer ID certificate is valid for five years. Apps signed with it
- keep working after it expires, since the signature is timestamped; new
- releases need a new certificate in `MACOS_CERT_P12`.
- 
-+## PyPI
-+
-+`pip install hatchzip` (or `pipx install hatchzip`, `uv tool install
-+hatchzip`) puts the `hatchzip` command on PATH. `pyproject.toml` at the root
-+of the repository has maturin build the CLI crate as a plain program inside
-+a wheel (`bindings = "bin"`), with the `rar` feature and the version from
-+Cargo; there is no Python module. The wheel holds `hatchzip` and the three
-+license files; not `hz`, the man page or the completions, which
-+`hatchzip man` and `hatchzip completions <shell>` print.
-+
-+The release workflow builds, on every run:
-+
-+| Wheel | Built on |
-+|---|---|
-+| Linux x86_64, manylinux2014 (glibc 2.17 or newer); Linux aarch64, manylinux_2_28 (glibc 2.28 or newer) | The manylinux containers, aarch64 cross compiled (the 2014 ARM cross compiler can't build UnRAR's C++14) |
-+| Linux x86_64 and aarch64, musllinux 1.2 (Alpine and others) | The musl cross containers |
-+| macOS universal2 (Intel and Apple Silicon in one binary) | macOS 15 |
-+| Windows x64 | Windows Server 2025 |
-+
-+plus an sdist, which pip builds from source on any other system with Rust
-+and a C++ compiler. The Linux x86_64 glibc, macOS and Windows wheels are
-+installed into a fresh venv and smoke tested like the other downloads.
-+
-+On a tag, the `pypi` job uploads them after the GitHub release is
-+published, with [Trusted
-+Publishing](https://docs.pypi.org/trusted-publishers/): PyPI trusts
-+`release.yml` in `xevrion/hatchzip`, run in the `pypi` environment, so no
-+API token exists anywhere. It does nothing until the repository variable
-+`PUBLISH_PYPI` is `true`. PyPI never lets a file be replaced, so a version
-+it already has is skipped; a broken release is fixed with a new version.
-+
-+These wheels are built by maturin, not repackaged from the release
-+tarballs, so their binaries are not the ones the signing steps above sign.
-+On macOS that is fine in practice: pip writes the files itself and doesn't
-+mark them as downloaded, so Gatekeeper doesn't check them, and the Apple
-+Silicon half carries the linker's ad hoc signature, which is all macOS
-+needs to run it. On Windows the program in the wheel is unsigned, like
-+every Windows download until Windows signing is set up.
-+
-+### Setting it up, once
-+
-+The name is free on PyPI today, but a pending publisher does not reserve
-+it: the name is only taken by the first upload, by whoever uploads first.
-+So do this before tagging 0.1.13, and let that release publish it.
-+
-+1. Create an account at <https://pypi.org/account/register/>, verify the
-+   email address, and turn on two-factor authentication (Account settings,
-+   Two factor authentication). PyPI requires 2FA before it lets an account
-+   publish.
-+2. Go to <https://pypi.org/manage/account/publishing/> and, under "Add a
-+   new pending publisher", choose GitHub and fill in:
-+
-+   | Field | Value |
-+   |---|---|
-+   | PyPI Project Name | `hatchzip` |
-+   | Owner | `xevrion` |
-+   | Repository name | `hatchzip` |
-+   | Workflow name | `release.yml` |
-+   | Environment name | `pypi` |
-+
-+3. In the repository, Settings, Environments, New environment, named
-+   `pypi`. Under "Deployment branches and tags", choose "Selected branches
-+   and tags" and add the tag rule `v*`, so nothing but a release tag can
-+   publish. Required reviewers are optional: with yourself as one, every
-+   upload waits for a click in the run.
-+4. Settings, Secrets and variables, Actions, Variables, New repository
-+   variable: `PUBLISH_PYPI` = `true`.
-+5. Tag the release as usual. When the run is done,
-+   <https://pypi.org/project/hatchzip/> exists, the pending publisher has
-+   become the project's trusted publisher, and `pipx install hatchzip`
-+   works. If the `pypi` job failed, fix the setup and rerun only that job.
-+
-+To stop publishing, set `PUBLISH_PYPI` to anything else; to cut PyPI off
-+entirely, remove the trusted publisher on the project's Publishing page.
-+
-+To build a
-```
-
-**File**: `packaging/pypi/README.md` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+# HatchZip
-+
-+Extract huge archives in place. The archive shrinks as your files hatch, so
-+you only need free space for the output, not for the output and the
-+archive.
-+
-+This package installs the `hatchzip` command line tool, built from the
-+same source as the other downloads, with RAR support, for Linux (x86_64
-+and aarch64, glibc and musl), macOS (Intel and Apple Silicon) and Windows
-+(x64). There is no Python module to import.
-+
-+```sh
-+pipx install hatchzip
-+# or
-+uv tool install hatchzip
-+# or, in a virtual environment
-+pip install hatchzip
-+```
-+
-+Then:
-+
-+```sh
-+hatchzip check game.zip      # will it fit? Changes nothing
-+hatchzip extract game.zip    # extract in place
-+hatchzip --help
-+```
-+
-+`extract` removes the archive as it extracts it, after asking. Add
-+`--keep-archive` to keep it, which then needs free space for the archive
-+and every extracted file.
-+
-+It reads ZIP, 7z, tar, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`, RAR
-+volume sets and split archives. It checks that the extraction will fit
-+before it changes anything, and can be stopped or crash at any moment and
-+pick up where it left off.
-+
-+The desktop app, the installers and the other ways to install are on
-+[hatchzip.dev](https://hatchzip.dev) and in the
-+[README](https://github.com/xevrion/hatchzip#installation).
-+
-+## License
-+
-+MIT or Apache-2.0, at your option. RAR support uses UnRAR's source under
-+its own license, included in the package as `LICENSE-UNRAR`.
-```
-
-**File**: `pyproject.toml` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+# `pip install hatchzip` puts the `hatchzip` command on PATH. maturin builds
-+# the CLI crate as a plain program inside a wheel (`bindings = "bin"`), so
-+# there is no Python module and nothing to import. The release workflow
-+# builds the wheels and the sdist; see "PyPI" in packaging/README.md.
-+#
-+# It lives at the root so the readme and every license file sit inside the
-+# project folder, which the sdist and the wheel metadata require.
-+
-+[build-system]
-+requires = ["maturin>=1.9.4,<2.0"]
-+build-backend = "maturin"
-+
-+[project]
-+name = "hatchzip"
-+# Taken from the workspace version in Cargo.toml.
-+dynamic = ["version"]
-+description = "Extract huge archives in place: the archive shrinks as your files hatch, so you only need room for the output."
-+readme = "packaging/pypi/README.md"
-+requires-python = ">=3.8"
-+license = "MIT OR Apache-2.0"
-+# UnRAR's license too: the wheels are built with the `rar` feature, like
-+# every other download.
-+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "LICENSE-UNRAR"]
-+keywords = ["zip", "7z", "rar", "tar", "extract", "archive", "unzip", "disk-space"]
-+classifiers = [
-+    "Development Status :: 4 - Beta",
-+    "Environment :: Console",
-+    "Intended Audience :: End Users/Desktop",
-+    "Intended Audience :: System Administrators",
-+    "Operating System :: MacOS",
-+    "Operating System :: Microsoft :: Windows",
-+    "Operating System :: POSIX :: Linux",
-+    "Programming Language :: Rust",
-+    "Topic :: System :: Archiving :: Compression",
-+    "Topic :: Utilities",
-+]
-+
-+[project.urls]
-+Homepage = "https://hatchzip.dev"
-+Source = "https://github.com/xevrion/hatchzip"
-+Issues = "https://github.com/xevrion/hatchzip/issues"
-+Changelog = "https://github.com/xevrion/hatchzip/releases"
-+Documentation = "https://github.com/xevrion/hatchzip#usage"
-+
-+[tool.maturin]
-+bindings = "bin"
-+manifest-path = "crates/cli/Cargo.toml"
-+features = ["rar"]
+ [[package]]
+ name = "pin-utils"
 ```
 
 ---
 
-### Incident Patch 3: `1125d498` (2026-12-03)
-**Commit Message**: feat(gui): add Swedish translation (#183)
+### Incident Patch 3: `f5e943e6` (2026-12-03)
+**Commit Message**: fix(platform): compare Windows volume GUIDs in same_filesystem (#198)
 
-**File**: `README.md` (modified, +2/-2)
+**File**: `crates/core/src/platform/windows.rs` (modified, +76/-23)
 ```diff
-@@ -61,11 +61,11 @@ To keep the archive when there is room for both, choose **Extract here (keep arc
+@@ -194,20 +194,53 @@ pub fn set_len_now(file: &File, len: u64) -> io::Result<()> {
+     Ok(())
+ }
  
- Open them with **File > Settings…** (Ctrl+, or Cmd+, on macOS), or the gear at the top right of the window. Every change applies at once and is saved; the main window's own controls and the right-click menu's windows use the same settings.
++/// Compares backing volume GUIDs (DOS share prefixes on network paths).
+ pub fn same_filesystem(a: &Path, b: &Path) -> bool {
++    use std::os::windows::fs::OpenOptionsExt;
++    use windows_sys::Win32::Storage::FileSystem::{
++        FILE_FLAG_BACKUP_SEMANTICS, FILE_READ_ATTRIBUTES, VOLUME_NAME_DOS, VOLUME_NAME_GUID,
++    };
++
+     let volume = |p: &Path| {
+-        fs::canonicalize(p)
+-            .ok()
+-            .and_then(|p| match p.components().next() {
+-                Some(Component::Prefix(prefix)) => {
+-                    Some(prefix.as_os_str().to_string_lossy().to_lowercase())
+-                }
+-                _ => None,
+-            })
++        let f = fs::OpenOptions::new()
++            .access_mode(FILE_READ_ATTRIBUTES)
++            .custom_flags(FILE_FLAG_BACKUP_SEMANTICS)
++            .open(p)
++            .ok()?;
++        let path = final_path_with(&f, VOLUME_NAME_GUID)
++            .or_else(|| final_path_with(&f, VOLUME_NAME_DOS))?;
++        volume_prefix(&path)
+     };
+     volume(a).is_some_and(|v| Some(v) == volume(b))
+ }
  
--The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language until another is chosen under **Language**.
-+The app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language until another is chosen under **Language**.
++fn volume_prefix(path: &str) -> Option<String> {
++    match Path::new(path).components().next() {
++        Some(Component::Prefix(prefix)) => {
++            Some(prefix.as_os_str().to_string_lossy().to_lowercase())
++        }
++        _ => None,
++    }
++}
++
++fn final_path_with(file: &File, flags: u32) -> Option<String> {
++    use std::os::windows::io::AsRawHandle;
++    use windows_sys::Win32::Storage::FileSystem::GetFinalPathNameByHandleW;
++
++    let handle = file.as_raw_handle();
++    let needed = unsafe { GetFinalPathNameByHandleW(handle, std::ptr::null_mut(), 0, flags) };
++    if needed == 0 {
++        return None;
++    }
++    let mut buf = vec![0u16; needed as usize];
++    let len =
++        unsafe { GetFinalPathNameByHandleW(handle, buf.as_mut_ptr(), buf.len() as u32, flags) };
++    if len == 0 || len >= buf.len() as u32 {
++        return None;
++    }
++    Some(String::from_utf16_lossy(&buf[..len as usize]))
++}
++
+ pub fn apply_mode(_file: &File, _mode: Option<u32>) -> io::Result<()> {
+     Ok(())
+ }
+@@ -270,24 +303,12 @@ fn punch_unit(path: &Path) -> u64 {
+ /// The same, for the archive itself: the volume is taken from its handle,
+ /// since the caller has no path to give.
+ fn punch_unit_of(file: &File) -> u64 {
+-    use std::os::windows::io::AsRawHandle;
+-    use windows_sys::Win32::Storage::FileSystem::{GetFinalPathNameByHandleW, VOLUME_NAME_DOS};
++    use windows_sys::Win32::Storage::FileSystem::VOLUME_NAME_DOS;
  
- | Section | Setting | Default |
- |---|---|---|
--| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese or Turkish | The system language |
-+| General | **Language**: the system's, or English, Spanish, Hindi, Russian, Simplified Chinese, Swedish or Turkish | The system language |
- | General | **Appearance**: System, Light or Dark | System |
- | General | **After extracting**: do nothing, or open the destination folder | Do nothing |
- | General | **Close the progress window when extraction completes**, for the window the right-click menu opens | On |
-```
-
-**File**: `crates/gui/examples/screenshots.rs` (modified, +1/-4)
-```diff
-@@ -37,9 +37,6 @@ use hatchzip_gui::{
- use i_slint_backend_testing::ElementHandle;
- use slint::{ComponentHandle, LogicalSize, Timer};
+-    let handle = file.as_raw_handle();
+-    let needed =
+-        unsafe { GetFinalPathNameByHandleW(handle, std::ptr::null_mut(), 0, VOLUME_NAME_DOS) };
+-    if needed == 0 {
++    let Some(path) = final_path_with(file, VOLUME_NAME_DOS) else {
+         return PUNCH_UNIT_FALLBACK;
+-    }
+-    let mut buf = vec![0u16; needed as usize];
+-    let len = unsafe {
+-        GetFinalPathNameByHandleW(handle, buf.as_mut_ptr(), buf.len() as u32, VOLUME_NAME_DOS)
+     };
+-    if len == 0 || len >= buf.len() as u32 {
+-        return PUNCH_UNIT_FALLBACK;
+-    }
+-    let name = plain_path(&String::from_utf16_lossy(&buf[..len as usize]));
+-    punch_unit(Path::new(&name))
++    punch_unit(Path::new(&plain_path(&path)))
+ }
  
--/// The bundled languages, by the codes the Settings window saves.
--const LANGUAGES: [&str; 6] = ["en", "es", "hi", "ru", "tr", "zh_CN"];
--
- /// The `min-width` and `min-height` in `ui/main-window.slint` and
- /// `ui/settings-window.slint`.
- const MAIN_MIN: (f32, f32) = (640.0, 440.0);
-@@ -90,7 +87,7 @@ fn run(out: PathBuf) -> Result<usize> {
- 
- async fn every_scene(out: &Path, drops: &Drops) -> Result<usize> {
-     let mut count = 0;
--    for language in LANGUAGES {
-+    for &(language, _) in locale::NAMES {
-         // Before any window of this pass exists, since the Rust side words
-         // some text once, when a window is built or a state is set.
-         locale::select(Some(language));
-```
-
-**File**: `crates/gui/src/locale.rs` (modified, +4/-1)
-```diff
-@@ -7,7 +7,7 @@
- 
- /// The folders under `translations/`. `every_translation_folder_is_listed`
- /// below checks that they match.
--pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "tr", "zh_CN"];
-+pub const LANGUAGES: &[&str] = &["es", "hi", "ru", "sv", "tr", "zh_CN"];
- 
- /// Settings > Language lists these, each in its own language and script so
- /// a reader finds theirs whatever the app is showing. `en` is the source
-@@ -17,6 +17,7 @@ pub const NAMES: &[(&str, &str)] = &[
-     ("es", "Español"),
-     ("hi", "हिन्दी"),
-     ("ru", "Русский"),
-+    ("sv", "Svenska"),
-     ("tr", "Türkçe"),
-     ("zh_CN", "简体中文"),
- ];
-@@ -224,6 +225,8 @@ mod tests {
-         assert_eq!(first(&["hi-IN"]), "hi");
-         assert_eq!(first(&["es-MX"]), "es");
-         assert_eq!(first(&["ru-RU"]), "ru");
-+        assert_eq!(first(&["sv-SE"]), "sv");
-+        assert_eq!(first(&["sv-FI"]), "sv");
-         assert_eq!(first(&["tr-TR"]), "tr");
-         assert_eq!(first(&["fr-FR"]), "");
-         assert_eq!(first(&[]), "");
-```
-
-**File**: `crates/gui/tests/language.rs` (modified, +4/-2)
-```diff
-@@ -90,6 +90,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-             "Español",
-             "हिन्दी",
-             "Русский",
-+            "Svenska",
-             "Türkçe",
-             "简体中文"
-         ]
-@@ -99,7 +100,8 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-     assert!(ui.get_formats().contains("Supported formats"));
-     assert!(ui.get_summary().contains("1 entry"), "{}", ui.get_summary());
- 
--    choose(&settings, 6);
-+    let chinese = names.iter().position(|name| name == "简体中文").unwrap() as i32;
-+    choose(&settings, chinese);
-     assert!(
-         ui.get_formats().contains("支持的格式"),
-         "{}",
-@@ -116,7 +118,7 @@ fn choosing_a_language_switches_the_window_and_is_saved() {
-         "{}",
-         ui.get_shell_menu_label()
-     );
--    assert_eq!(settings.get_language_index(), 6);
-+    assert_eq!(settings.get_language_index(), chinese);
-     // The first entry is worded again; the names stay in their own scripts
-     // whatever is showing.
-     assert_eq!(
-```
-
-**File**: `crates/gui/translations/README.md` (modified, +1/-0)
-```diff
-@@ -7,6 +7,7 @@ The desktop app is translated with Slint's `@tr()` and gettext catalogs. Each la
- | Español | `es` |
- | हिन्दी (Hindi) | `hi` |
- | Русский (Russian) | `ru` |
-+| Svenska (Swedish) | `sv` |
- | Türkçe (Turkish) | `tr` |
- | 简体中文 (Simplified Chinese) | `zh_CN` |
- 
-```
-
-**File**: `crates/gui/translations/sv/LC_MESSAGES/hatchzip-gui.po` (added, +626/-0)
-```diff
-@@ -0,0 +1,626 @@
-+msgid ""
-+msgstr ""
-+"Content-Type: text/plain; charset=UTF-8\n"
-+"Language: sv\n"
-+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+ /// A path from `GetFinalPathNameByHandleW` without the verbatim prefix the
+@@ -698,4 +719,36 @@ mod tests {
+             tmp.path().join("probe.txt").exists()
+         );
+     }
 +
-+msgid "Name"
-+msgstr "Namn"
++    #[test]
++    fn same_filesystem_identifies_volume_even_while_archive_is_locked() {
++        let tmp = tempfile::tempdir().unwrap();
++        let archive = tmp.path().join("archive.bin");
++        let out = tmp.path().join("out");
++        fs::write(&archive, b"data").unwrap();
++        fs::create_dir(&out).unwrap();
 +
-+msgid "Size"
-+msgstr "Storlek"
++        assert!(super::same_filesystem(&archive, &out));
++        let _lock = super::open_exclusive(&archive).unwrap();
++        assert!(super::same_filesystem(&archive, &out));
++        assert!(!super::same_filesystem(
++            &archive,
++            &tmp.path().join("missing")
++        ));
++    }
 +
-+msgid "File"
-+msgstr "Fil"
++    #[test]
++    fn volume_prefix_distinguishes_volume_guids_and_unc_shares() {
++        let a = super::volume_prefix(r"\\?\Volume{AAAA}\a");
++        assert!(a.is_some());
++        assert_eq!(a, super::volume_prefix(r"\\?\Volume{aaaa}\b"));
++        assert_ne!(a, super::volume_prefix(r"\\?\Volume{bbbb}\a"));
 +
-+msgid "Open…"
-+msgstr "Öppna…"
++        let share = super::volume_prefix(r"\\?\UNC\Host\Share\a");
++        assert!(share.is_some());
++        assert_eq!(share, super::volume_prefix(r"\\?\UNC\host\share\b"));
++        assert_ne!(share, super::volume_prefix(r"\\?\UNC\host\other\a"));
 +
-+msgid "Quit"
-+msgstr "Avsluta"
-+
-+msgid "Settings"
-+msgstr "Inställningar"
-+
-+msgid "Verify archive before extracting"
-+msgstr "Kontrollera arkivet före uppackning"
-+
-+msgid "Remove the archive during extraction"
-+msgstr "Ta bort arkivet under uppackningen"
-+
-+msgid "Close the progress window when extraction completes"
-+msgstr "Stäng förloppsfönstret när uppackningen är klar"
-+
-+msgid "Language"
-+msgstr "Språk"
-+
-+msgid "Use the system language"
-+msgstr "Använd systemspråket"
-+
-+msgid "Help"
-+msgstr "Hjälp"
-+
-+msgid "Check for updates"
-+msgstr "Sök efter uppdateringar"
-+
-+msgid "About HatchZip"
-+msgstr "Om HatchZip"
-+
-+msgid "Version {}"
-+msgstr "Version {}"
-+
-+msgid "Extracts large archives in place. The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Packar upp stora arkiv på plats. Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
-+
-+msgid "Licensed under MIT or Apache-2.0"
-+msgstr "Licensierat under MIT eller Apache-2.0"
-+
-+msgid "Drop the archive to open it"
-+msgstr "Släpp arkivet här för att öppna det"
-+
-+msgid "No archive open"
-+msgstr "Inget arkiv är öppet"
-+
-+msgid "The archive is removed progressively during extraction, so only the space for the extracted files is required."
-+msgstr "Arkivet tas bort stegvis under uppackningen, så det behövs bara ledigt utrymme för de uppackade filerna."
-+
-+msgid "Open archive…"
-+msgstr "Öppna arkiv…"
-+
-+msgid "Open another archive…"
-+msgstr "Öppna ett annat arkiv…"
-+
-+msgid "All entries have been extracted."
-+msgstr "Alla poster har packats upp."
-+
-+msgid "This archive is empty."
-+msgstr "Arkivet är tomt."
-+
-+msgid "Extract to"
-+msgstr "Packa upp till"
-+
-+msgid "Browse…"
-+msgstr "Bläddra…"
-+
-+msgid "Reserved space"
-+msgstr "Utrymme i reserv"
-+
-+msgid "GB. Enter a number, such as 2 or 0.5."
-+msgstr "GB. Ange ett tal, till exempel 2 eller 0,5."
-+
-+msgid "The archive is removed progressively during extraction. An interrupted extraction can be resumed."
-+msgstr "Arkivet tas bort stegvis under uppackningen. Du kan återuppta uppackningen om den avbryts."
-+
-+msgid "The archive is kept unchanged, so space is required for all extracted files. An interrupted extraction can be resumed."
-+msgstr "Arkivet behålls oförändrat, så det behövs ledigt utrymme för alla uppackade filer. Du kan återuppta uppackningen om den avbryts."
-+
-+msgid "Test"
-+msgstr "Testa"
-+
-+msgid "Restore archive"
-+msgstr "Återställ arkivet"
-+
-+msgid "Extract"
-+msgstr "Packa upp"
-+
-+msgid "Resume extraction"
-+msgstr "Återuppta uppackningen"
-+
-+msgid "Finish"
-+msgstr "Slutför"
-+
-+msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, and split archives."
-+msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst och delade arkiv."
-+
-+msgid "Or drag an archive onto this window. Supported formats: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR, and split archives."
-+msgstr "Du kan också dra ett arkiv till fönstret. Format som stöds: ZIP, 7z, tar, tar.gz, tar.bz2, tar.xz, tar.zst, RAR och delade arkiv."
-+
-+msgid "Opening {}…"
-+msgstr "Öppnar {}…"
-+
-+msgid "Unable to open {}"
-+msgstr "Det gick inte att öppna {}"
-+
-+msgid "This archive is partially extracted to {}."
-+msgstr "Arkivet har delvis packats upp till {}."
-+
-+msgid " The archive is kept."
-+msgstr " Arkivet behålls."
-+
-+msgid "All entries have been extracted to {}. Select Finish to remove the remaining temporary files."
-+msgstr "Alla poster har packats upp till {}. Välj Slutför för att ta bort de tillfälliga filer som finns kvar."
-+
-+msgid "Show in the Explorer context menu"
-+msgstr "Visa i Utforskarens högerklicksmeny"
-+
-+msgid "Show in the file manager's context menu"
-+msgstr "Visa i filhanterarens högerklicksmeny"
-+
-+msgid "Show in the Finder context menu"
-+msgstr "Visa i Finders högerklicksmeny"
-+
-+msgid "Open archive"
-+msgstr "Öppna arkiv"
-+
-+msgid "Archives"
-+msgstr "Arkiv"
-+
-+msgid "All files"
-+msgstr "Alla filer"
-+
-+msgid "Select destination folder"
-+msgstr "Välj målmapp"
-+
-+msgid "Context menu entries added."
-+msgstr "Alternativen har lagts till i högerklicksmenyn."
-+
-+msgid "Context menu entries removed."
-+msgstr "Alternativen har tagits bort från högerklicksmenyn."
-+
-+msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
-+msgstr "Flytta HatchZip till mappen Program och öppna det därifrån. Aktivera sedan alternativet igen."
-+
-+msgid "No entries remaining"
-+msgstr "Inga poster kvar"
-+
-+msgid "Reading archive… {}%"
-+msgstr "Läser arkivet… {} %"
-+
-+msgid "{} archive"
-+msgstr "{}-arkiv"
-+
-+m
-```
-
-**File**: `site/index.html` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ <h2 id="features">What it does</h2>
- <li>A compressed tar (<code>.tar.gz</code>, <code>.tar.bz2</code>, <code>.tar.xz</code> or <code>.tar.zst</code>) is read once from start to end before anything changes, so a damaged one is refused untouched. It then gives its space back as it extracts on NTFS (Windows), APFS (macOS), ext4, XFS, btrfs and other filesystems that can free part of a file. On FAT32 and exFAT it still extracts and resumes, but needs room for the archive and the files at once.</li>
- <li>Checks that the extraction will fit before it changes anything.</li>
- <li>Shows what is inside as a folder tree in the app, with folder sizes, before anything changes.</li>
--<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish. It follows the system language, and Language in Settings picks another.</li>
-+<li>The desktop app is in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish. It follows the system language, and Language in Settings picks another.</li>
- <li>Every option of the desktop app is in one Settings window, opened from the File menu, the gear at the top right of the window, or Ctrl+, (Command+, on a Mac). It holds the language and appearance, what happens after extracting, whether the archive is removed, the reserved space, the default destination, what to do when a file already exists, and the right-click menu.</li>
- <li>Can also extract normally and keep the archive, when there is room for both: <code>--keep-archive</code>, an option in the app, or Extract here (keep archive) in the right-click menu. If keeping it does not fit, it says how much extracting in place needs instead.</li>
- <li>Extracts several archives one after another, checking the space for each just before it starts. The first one that does not complete stops the run, with a list of what was extracted and what was not.</li>
-```
-
-**File**: `site/llms.txt` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ How it works: it extracts from the end of the archive and cuts each finished par
- - `hatchzip restore game.zip`: turn a half-extracted archive back into a normal archive
- - `hatchzip list`, `hatchzip test`: list or verify without changing anything
- - `hatchzip list --json`, `hatchzip check --json`: one JSON document for scripts (`{"version": 1, "archives": [...]}`), with each archive's entries or disk-space plan; see the README for the fields
--- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
-+- Desktop app: in English, Spanish, Hindi, Russian, Simplified Chinese, Swedish and Turkish, following the system language; Settings, Language picks another. Every option is in the Settings window (File menu or the gear, Ctrl+, or Command+, on a Mac): General (language, appearance, after extracting, close the progress window), Extraction (remove the archive, verify first, reserved space, default destination, when a file already exists), Integration (the right-click menu), Advanced (settings file, reset)
- - Exit codes: 0 done, 1 error, 2 usage, 3 not enough space, 4 damaged archive, 5 password needed or wrong, 130 stopped (run again to resume)
- 
- ## Limits
++        assert_eq!(super::volume_prefix(r"relative\path"), None);
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #195** (2026-12-03): chore: release 0.1.13 (@xevrion)
-- **PR #194** (2026-12-03): fix(scripts): use the saved HatchZip path when resuming a cut (@garvrao80)
-- **PR #191** (2026-12-02): docs(site): say Windows signing is still pending on the code signing page (@xevrion)
-- **PR #189** (2026-12-03): build: publish the CLI to PyPI as a wheel (@xevrion)
-- **PR #188** (2026-12-02): test: add a pull-the-plug script that verifies every file after cuts (@xevrion)
-- **PR #186** (2026-12-02): docs: sponsorship policy, governance and funding goals (@xevrion)
+- **PR #203** (2026-12-04): fix(core): check SFV lists for native split ZIPs and 4-digit parts (@samyyy2311)
+- **PR #202** (2026-12-04): docs(site): say AI agents can use HatchZip through its agent skill (@xevrion)
+- **PR #201** (2026-12-04): feat: an agent skill and Claude Code plugin for extracting archives on a nearly full disk (@xevrion)
+- **PR #200** (2026-12-03): docs: point to HatchZip Link for extracting from a URL (@xevrion)
+- **PR #199** (2026-12-03): build(deps): update the yanked pin-project-lite to 0.2.19 (@xevrion)
+- **PR #198** (2026-12-03): fix(platform): compare Windows volume GUIDs in same_filesystem (@samyyy2311)
 
 ---
 
@@ -3657,82 +3050,64 @@ Updates `clap` from 4.6.7 to 4.6.9
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump the minor-and-patch group with 6 updates
+## X. core): match split ZIP and 4-digit volumes in SFV checks
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/sfv.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e0914268`: build(deps): bump the minor-and-patch group with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d452c3b3`: core): match split ZIP and 4-digit volumes in SFV checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/sfv.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.105"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
-version = "4.6.9"
-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
-version = "4.6.12"
-checksum = "6a35200383f20018d41c14d1ab19c1727c697f544492143f7d93aa39f0187848"
-version = "4.6.9"
-checksum = "b4c174f11f949b9ca8c60580925e282b9cbd5454750e506f08648b2038080cd7"
- "syn 3.0.10",
-version = "0.3.4"
-checksum = "a3b6a8907b1723f211693e27b9af5899b86a9512ef5b08bd4a15b6bceb30da6d"
- "syn 3.0.10",
-version = "3.5.3"
-checksum = "11247e6c4f83c2b15748f4873805483deaa2bbc855e773817c07a9f987f55c62"
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
- "syn 3.0.10",
-version = "3.0.10"
-checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
- "syn 3.0.10",
+use crate::archive::storage::{Reads, Storage, split_zip_last};
+        if crc_str.len() != 8 || !crc_str.bytes().all(|b| b.is_ascii_hexdigit()) {
+            continue;
+        }
+    if let Some(last) = split_zip_last(primary)
+        && let Some(name) = last.file_name()
+    {
+        candidates.push(dir.join(format!("{}.sfv", name.to_string_lossy())));
+    }
+    if ext.len() >= 3 && ext.bytes().all(|b| b.is_ascii_digit()) && stem.contains('.') {
+            s == stem
+                && e.bytes().all(|b| b.is_ascii_digit())
+                && (e.len() == ext.len() || (e.len() > ext.len() && !e.starts_with('0')))
+    if ext == "z01" && !stem.is_empty() {
+        return candidate
+            .rsplit_once('.')
+            .is_some_and(|(s, e)| s == stem && (e == "zip" || is_split_zip_part(e)));
+    }
+fn is_split_zip_part(ext: &str) -> bool {
+    let Some(digits) = ext.strip_prefix('z') else {
+        return false;
+    };
+    digits.len() >= 2
+        && digits.bytes().all(|b| b.is_ascii_digit())
+        && !(digits.len() > 2 && digits.starts_with('0'))
+        && digits.bytes().any(|b| b != b'0')
+}
+
+            ("game.7z.0001", "game.7z.0002"),
+            ("game.7z.001", "game.7z.1000
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
-version = "4.6.7"
-checksum = "aa8876b300ab35ba921adea3dfd70157a46249b33f95c9084ae5709785478946"
-version = "4.6.11"
-checksum = "037e2a1a92236d0aff7e845093f64661d6df4c02c9fcc61a60e9e1d736fa392f"
-version = "4.6.7"
-checksum = "f9c751b79415d4e559e3d1fcf128e09e720eb673a06d26cf6f392d37d75b66e0"
- "syn 3.0.9",
-version = "0.3.3"
-checksum = "211d617eaa4b735c96c9e0228fcbdb5120ef623f2b8cb67ffb84c3e02dbc28a4"
- "syn 3.0.9",
-version = "3.5.2"
-checksum = "e0b1fab2ae45819af2d0731d60f2afe17227ebb1a1538a236da84c93e9a60162"
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
- "syn 3.0.9",
-version = "3.0.9"
-checksum = "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b"
- "syn 3.0.9",
- "sy
+use crate::archive::storage::{Reads, Storage};
+    if ext.len() == 3 && ext.bytes().all(|b| b.is_ascii_digit()) {
+            s == stem && e.len() == 3 && e.bytes().all(|b| b.is_ascii_digit())
+            assert!(same_volume_set(first, next));
+            assert!(!same_volume_set(first, other));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e0914268` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d452c3b3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

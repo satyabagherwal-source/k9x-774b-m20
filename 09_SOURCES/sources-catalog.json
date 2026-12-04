@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "90269e10",
+    "sourceVersion": "dd07d4be",
     "license": "MPL-2.0",
-    "contentHash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
-    "lastHarvestedAt": "2026-12-03T23:29:54.614Z",
+    "contentHash": "0a98010e05328fd12e252207fe60afafe36257e4c5f387a48d0aa82e9b90db10",
+    "lastHarvestedAt": "2026-12-04T23:24:54.751Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "128a7345",
+    "sourceVersion": "d452c3b3",
     "license": "Apache-2.0",
-    "contentHash": "b1080df723a445d6636ec9a8704c9b2cfe35995e13697b4f52f5be21c82c3d55",
-    "lastHarvestedAt": "2026-12-03T15:10:44.620Z",
+    "contentHash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
+    "lastHarvestedAt": "2026-12-04T23:24:47.149Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {
@@ -13275,8 +13275,8 @@
     "sourceUrl": "https://huggingface.co/TenStrip/10Eros-Max",
     "sourceVersion": "hf-tenstrip-10eros-max",
     "license": "Open-Source",
-    "contentHash": "1b5c4f8a4bcaa6648b94693849870a40f56b917171d6320f0a1b371882c55062",
-    "lastHarvestedAt": "2026-11-26T23:58:33.177Z",
+    "contentHash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
+    "lastHarvestedAt": "2026-12-04T23:24:44.261Z",
     "learningId": "learn-huggingface-tenstrip-10eros-max"
   },
   "hf-inclusionai-ling-3.2-air": {

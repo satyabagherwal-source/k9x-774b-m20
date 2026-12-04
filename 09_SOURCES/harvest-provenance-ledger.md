@@ -16224,3 +16224,6 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `f5cf6b30` | Multi-dimensional audit evidence | 2026-12-04T23:14:45.205Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `1d9f5651` | Multi-dimensional audit evidence | 2026-12-04T23:14:52.856Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `b5653a97` | Multi-dimensional audit evidence | 2026-12-04T23:14:59.315Z |
+| `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2026-12-04T23:24:44.261Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `d452c3b3` | Multi-dimensional audit evidence | 2026-12-04T23:24:47.149Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `dd07d4be` | Multi-dimensional audit evidence | 2026-12-04T23:24:54.751Z |

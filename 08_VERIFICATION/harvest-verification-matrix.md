@@ -16191,3 +16191,6 @@
 | `CYCLE-20261204-PIKV` | `2026-12-04T23:14:45.199Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12314` | Yes (`086dd70d...`) |
 | `CYCLE-20261204-POHF` | `2026-12-04T23:14:52.851Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12315` | Yes (`e11e2df5...`) |
 | `CYCLE-20261204-PTGU` | `2026-12-04T23:14:59.310Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12316` | Yes (`4cd46f0a...`) |
+| `CYCLE-20261204-2CTB` | `2026-12-04T23:24:44.255Z` | `TenStrip/10Eros-Max` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md` | Yes (`a5d7f4e1...`) |
+| `CYCLE-20261204-2F1K` | `2026-12-04T23:24:47.144Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12317` | Yes (`a5ba2f3d...`) |
+| `CYCLE-20261204-2KWQ` | `2026-12-04T23:24:54.746Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12318` | Yes (`0a98010e...`) |

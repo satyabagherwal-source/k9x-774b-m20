@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T23:14:59.325Z",
+  "last_updated": "2026-12-04T23:24:54.761Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "ec2d1c118941e6b9d6c5d4dc0aaa89c1cf8c6ef6774a8bc34af8f2d82f346292",
-      "verified_at": "2026-12-03T23:29:54.623Z",
+      "content_hash": "0a98010e05328fd12e252207fe60afafe36257e4c5f387a48d0aa82e9b90db10",
+      "verified_at": "2026-12-04T23:24:54.760Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T23:29:54.623Z"
+      "last_updated": "2026-12-04T23:24:54.760Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "b1080df723a445d6636ec9a8704c9b2cfe35995e13697b4f52f5be21c82c3d55",
-      "verified_at": "2026-12-03T15:10:44.629Z",
+      "content_hash": "a5ba2f3d78bdfa682281216f4176bf34f040b17fff0fb975ac5170482c445732",
+      "verified_at": "2026-12-04T23:24:47.158Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:10:44.629Z"
+      "last_updated": "2026-12-04T23:24:47.159Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
@@ -20031,14 +20031,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tenstrip-10eros-max",
-      "content_hash": "1b5c4f8a4bcaa6648b94693849870a40f56b917171d6320f0a1b371882c55062",
-      "verified_at": "2026-11-26T23:58:33.191Z",
+      "content_hash": "a5d7f4e11b6b84c16ee2f1072a8a0b5114d6207e5bc4b6a65fa30f0c4fc62737",
+      "verified_at": "2026-12-04T23:24:44.270Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T23:58:33.191Z"
+      "last_updated": "2026-12-04T23:24:44.270Z"
     },
     "inclusionAI/Ling-3.2-air": {
       "repository": "inclusionAI/Ling-3.2-air",
