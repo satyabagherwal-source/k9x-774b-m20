@@ -12395,8 +12395,8 @@
     "sourceUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
     "sourceVersion": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "license": "Open-Source",
-    "contentHash": "003aef630d27f68219dac01cfd8a2e662a2483895dc880ee08b3dfcda940906e",
-    "lastHarvestedAt": "2026-11-29T15:29:55.452Z",
+    "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
+    "lastHarvestedAt": "2026-12-04T08:54:15.139Z",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m"
   },
   "tonhowtf-omniget": {

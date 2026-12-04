@@ -16007,3 +16007,4 @@
 | `CYCLE-20261204-14EL` | `2026-12-04T07:59:59.373Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12197` | Yes (`b1de710a...`) |
 | `CYCLE-20261204-T5G2` | `2026-12-04T08:21:47.090Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12198` | Yes (`5dae6ecc...`) |
 | `CYCLE-20261204-ZBY1` | `2026-12-04T08:26:35.449Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`ac638935...`) |
+| `CYCLE-20261204-YWKE` | `2026-12-04T08:54:15.134Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md` | Yes (`242edf5b...`) |

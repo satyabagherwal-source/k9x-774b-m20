@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T08:26:41.096Z",
+  "last_updated": "2026-12-04T08:54:23.569Z",
   "total_records": 3302,
   "domains": {
     "A": {
@@ -9072,8 +9072,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "7e769b06686efec744c356df2336aeeacb6ef7b3f4ea8fb1b52dfa44e08646bf",
-      "created_at": "2026-12-04T07:08:15.924Z"
+      "content_hash": "68ed33d4122145460a8029186f9a2b63ac1308b78e1a82a099d51cb8434f98ff",
+      "created_at": "2026-12-04T08:54:20.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18952,8 +18952,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "c56e52584b9d05a46b36b32f75ce618c46dea4f3e8c9c15983f57a7dc7dfcaf0",
-      "created_at": "2026-12-04T07:08:18.360Z"
+      "content_hash": "3e5ab3ff928cef5b17c077d369da9b6e6f0719c106cca14e73bc947e0148f8e2",
+      "created_at": "2026-12-04T08:54:23.569Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -25935,8 +25935,8 @@
       "title": "Research & Knowledge Intelligence: facebook/dinov3-vitl16-pretrain-lvd1689m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-research-knowledge-intelligence-face.md",
       "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "5f59a5229d794239f1633fbe96302c73d73cc30dcf95044801a543557a03a39a",
-      "created_at": "2026-11-29T15:29:55.702Z"
+      "content_hash": "6a310b373ed35040105194aa3da80d2c4a17cf88f865d1b3e48702756aaacfad",
+      "created_at": "2026-12-04T08:54:15.519Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-core-invariants",
@@ -25980,8 +25980,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings-research-knowledge-intelli.md",
       "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
-      "content_hash": "b421cb478a4ac69ce84dc9ff81d450f11659c294122aeaafbdba511a5ed41b2e",
-      "created_at": "2026-11-29T15:30:08.657Z"
+      "content_hash": "43466bb11a8bf059d96862626b099f3e70776fcdd149a5cd524921da4b825a85",
+      "created_at": "2026-12-04T08:54:19.042Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants",

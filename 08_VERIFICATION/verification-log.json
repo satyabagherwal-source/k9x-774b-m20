@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-YKQ9",
-    "timestamp": "2026-12-02T23:18:27.441Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-NECG",
     "timestamp": "2026-12-02T23:37:45.568Z",
     "repository": "prometheus/prometheus",
@@ -7490,6 +7475,21 @@
     "repository": "Zyphra/ZONOS3-Mini",
     "learningId": "learn-huggingface-zyphra-zonos3-mini",
     "contentHash": "ac638935539779571ae03e08ffdd88fce47d97ee4c7265c45588e4d0bd703b6c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-YWKE",
+    "timestamp": "2026-12-04T08:54:15.134Z",
+    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+    "contentHash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

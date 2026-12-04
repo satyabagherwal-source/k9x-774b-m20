@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T08:26:41.308Z",
+  "last_updated": "2026-12-04T08:54:23.569Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112066,9 +112066,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e769b06686efec744c356df2336aeeacb6ef7b3f4ea8fb1b52dfa44e08646bf",
+      "content_hash": "68ed33d4122145460a8029186f9a2b63ac1308b78e1a82a099d51cb8434f98ff",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:08:15.924Z"
+      "persisted_at": "2026-12-04T08:54:20.681Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "66eb410208d3e423f2ab51350c2bc13b0b50a38da141d9a69079d6cf4c0e982d",
+      "content_hash": "6bd501b2616fc7cfe020708f97f590e0fd5a5d949a3331677727a989ade2bfcd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:08:16.225Z"
+      "persisted_at": "2026-12-04T08:54:21.016Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "41e2441490a5d1f6308c81ef7edab63fbebcf9c3514ed5b543ae5b5e599791cf",
+      "content_hash": "d8b415ec7fef81f930f32e54bbad0af80a04d6b39ddcac492913df539901d024",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T07:08:16.451Z"
+      "persisted_at": "2026-12-04T08:54:21.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -243141,9 +243141,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "c56e52584b9d05a46b36b32f75ce618c46dea4f3e8c9c15983f57a7dc7dfcaf0",
+      "content_hash": "3e5ab3ff928cef5b17c077d369da9b6e6f0719c106cca14e73bc947e0148f8e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:08:18.360Z"
+      "persisted_at": "2026-12-04T08:54:23.569Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -271424,7 +271424,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
       "source_version": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "003aef630d27f68219dac01cfd8a2e662a2483895dc880ee08b3dfcda940906e",
+      "content_hash": "242edf5b82921ad1f6bf1609bef3aeaad21c6520019162579c7fd98f561ecd7e",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md",
       "promoted_rules": [],
@@ -271433,7 +271433,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T15:29:55.166Z",
+      "verified_at": "2026-12-04T08:54:14.726Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271450,9 +271450,9 @@
       "title": "Research & Knowledge Intelligence: facebook/dinov3-vitl16-pretrain-lvd1689m Core Invariants",
       "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
       "source_version": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "5f59a5229d794239f1633fbe96302c73d73cc30dcf95044801a543557a03a39a",
+      "content_hash": "6a310b373ed35040105194aa3da80d2c4a17cf88f865d1b3e48702756aaacfad",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T15:29:55.702Z"
+      "persisted_at": "2026-12-04T08:54:15.519Z"
     },
     "rule-8799": {
       "learning_id": "rule-8799",
@@ -271658,9 +271658,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings Core Invariants",
       "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
       "source_version": "HEAD",
-      "content_hash": "b421cb478a4ac69ce84dc9ff81d450f11659c294122aeaafbdba511a5ed41b2e",
+      "content_hash": "43466bb11a8bf059d96862626b099f3e70776fcdd149a5cd524921da4b825a85",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T15:30:08.657Z"
+      "persisted_at": "2026-12-04T08:54:19.042Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants",
@@ -409987,13 +409987,13 @@
       "item_id": "candidate_directive-search-deduplicate-nested-code-entities-in-ranked-results",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-6LIQ-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0LB-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "title": "search): deduplicate nested code entities in ranked results",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1db255f43fcb8d8c479cf469ed2405b5fe58b61156ccbdd000a1a532577ad6b5",
+      "content_hash": "d76f2974c8ae288cf1b35ef4e8f7e406b4a5c85bdec9437299ca35d70c9d550e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T07:08:15.608Z"
+      "persisted_at": "2026-12-04T08:54:20.357Z"
     },
     "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it": {
       "item_id": "candidate_directive-web-release-a-removed-spread-key-once-instead-of-re-clearing-it",
