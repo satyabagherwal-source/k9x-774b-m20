@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "95da8260",
+    "sourceVersion": "f6b2faf8",
     "license": "NOASSERTION",
-    "contentHash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
-    "lastHarvestedAt": "2026-12-03T11:48:57.797Z",
+    "contentHash": "111bdcb1bbd9fc23be6ac4cc61d73a1b0f346580f1be8b84c224233aba84949d",
+    "lastHarvestedAt": "2026-12-04T18:58:31.295Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {
@@ -12945,8 +12945,8 @@
     "sourceUrl": "https://huggingface.co/Reson8/Rumble-2-Flash",
     "sourceVersion": "hf-reson8-rumble-2-flash",
     "license": "Open-Source",
-    "contentHash": "005619c6d9f2170e622a88ebd0a5821fec1b50045337316ead1aac0662679027",
-    "lastHarvestedAt": "2026-11-27T03:07:35.931Z",
+    "contentHash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
+    "lastHarvestedAt": "2026-12-04T18:58:28.332Z",
     "learningId": "learn-huggingface-reson8-rumble-2-flash"
   },
   "vcaesar-riot": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "29ae34d4",
+    "sourceVersion": "1a966bc4",
     "license": "Apache-2.0",
-    "contentHash": "a6a044dd9496e75ea1bdae789a907c5a28132a18c7ff27c812ea0f696dcef6ed",
-    "lastHarvestedAt": "2026-12-03T19:41:53.732Z",
+    "contentHash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
+    "lastHarvestedAt": "2026-12-04T18:58:37.800Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

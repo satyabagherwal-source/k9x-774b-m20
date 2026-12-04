@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T00:09:09.136Z",
+  "timestamp": "2026-12-04T18:58:44.776Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-deeporg-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-deeporg-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T00:09:09.136Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T18:58:44.776Z`  
 > **Learning ID**: `LEARN-EVO-dosco-deeporg-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source**: github ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
-> **Source Version**: `0ed855e5`  
+> **Source Version**: `1a966bc4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T00:08:54.263Z  
+> **Timestamp**: 2026-12-04T18:58:36.045Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T00:08:54.254Z  
+> **Harvest Timestamp**: 2026-12-04T18:58:36.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3256 stars
+- **Stars / Engagement**: 3259 stars
 
 ---
 
@@ -2577,906 +2577,271 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0ed855e5` (2026-12-02)
-**Commit Message**: refactor(agent): drop the security/runtime guidance gate before writes
+### Incident Patch 1: `1a966bc4` (2026-12-04)
+**Commit Message**: chore: upgrade Ax Go dependency to 25.4.19
 
-Before a run's first write, the data agent required help:security and
-help:runtime to have been read. GraphJin fetched the two cards itself,
-discarded them, and threw "re-execute the exact same operation", so the
-model never saw the guidance; it only lost a step. The cards explain how
-to query gj_security and gj_runtime and say nothing about a data write.
-What makes a write safe is unchanged: role permissions in the engine, the
-capability profile, and write approvals.
-
-On 3,729 stored gpt-6-luna benchmark episodes the gate fired in 27 of
-634 write episodes (the resent call ran every time). The data_write skill
-told the model to read the same two cards itself, and it did in 569 of
-634 (1,127 program steps). Both go:
-
-- the gate, its fetch, its fallback refusal, the violation code's
-  recovery wiring, and the help-card fetch put in front of a system-root
-  repair query;
-- help:security and help:runtime from the data_write, watch_read and
-  watch_write skills (help:watches stays);
-- the refusal's root-scoped unblock steps, which only this code used.
-
-security_runtime_discovery_required stays registered so stored
-t
-
-**File**: `agent/agent_test.go` (modified, +3/-88)
-```diff
-@@ -990,69 +990,6 @@ func TestAnnotationMutationInputFieldsDistinguishVariableEditFromApproval(t *tes
- 	}
- }
- 
--func TestRunFiltersRefusalUnblockStepsByCapabilityProfile(t *testing.T) {
--	program := &fakeProgram{output: map[string]ax.Value{"status": StatusAnswered, "answer": "done"}}
--	// The security/runtime prerequisite is normally supplied rather than
--	// refused now; deny the two help cards so the refusal this test filters
--	// still occurs.
--	rt := &fakeRuntime{catalogOverride: func(args map[string]any) any {
--		for _, id := range detailIDsFromArgs(args) {
--			if id == "help:security" || id == "help:runtime" {
--				return map[string]any{"count": 0, "cards": []any{}}
--			}
--		}
--		return fakeCatalogResult(args)
--	}}
--	runner := newAgent(Config{TimeoutSeconds: 5}, rt,
--		WithClientFactory(func(Config) (ax.AIClient, error) { return fakeClient{}, nil }),
--		WithProgramFactory(func(_ string, options map[string]ax.Value) Program {
--			program.options = options
--			program.onForward = func(p *fakeProgram) {
--				callProgramTool(t, p, "query_catalog", map[string]ax.Value{"id": "help:discovery"})
--				_, _ = callProgramToolError(p, "execute_graphql", map[string]ax.Value{
--					"query": `mutation { products(insert: {name: "x"}) { id } }`,
--				})
--			}
--			return program
--		}),
--	)
--
--	resp, err := runner.Run(context.Background(), Request{
--		Instruction: "add a product",
--		Capabilities: &CapabilityProfile{
--			AvailableTools:       []string{toolQueryCatalog, toolExecuteGraphQL},
--			AllowedActions:       []string{CapabilityActionDataInsert},
--			AvailableSystemRoots: []string{systemRootCatalog},
--		},
--	})
--	if err != nil {
--		t.Fatalf("Run: %v", err)
--	}
--	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
--		t.Fatalf("refusal = %+v, want security_runtime_discovery_required", resp.Refusal)
--	}
--	// Root-scoped steps are hidden without those roots, but a retryable refusal
--	// still carries generic catalog-discovery steps limited to visible tools.
--	if len(resp.Refusal.Unblock) == 0 {
--		t.Fatalf("retryable refusal should fall back to generic unblock steps: %+v", resp.Refusal)
--	}
--	for _, step := range resp.Refusal.Unblock {
--		if step.Tool != toolQueryCatalog {
--			t.Fatalf("fallback step used non-visible tool %q: %+v", step.Tool, resp.Refusal.Unblock)
--		}
--	}
--	leak, err := json.Marshal(resp.Refusal)
--	if err != nil {
--		t.Fatalf("marshal refusal: %v", err)
--	}
--	if strings.Contains(string(leak), "gj_security") || strings.Contains(string(leak), "gj_runtime") {
--		t.Fatalf("refusal leaked hidden roots: %s", leak)
--	}
--	if !strings.Contains(resp.Refusal.LawfulAlternative, "authorized operator") {
--		t.Fatalf("lawful alternative = %q, want operator handoff", resp.Refusal.LawfulAlternative)
--	}
--}
--
- func TestExecuteGraphQLCapabilityDenialIsPolicyFinalAndNeverDispatched(t *testing.T) {
- 	base := &successfulExecutionRuntime{}
- 	profile := profileWithRoleAndRoots("user")
-@@ -1106,8 +1043,8 @@ func TestPolicyFinalRefusal(t *testing.T) {
- func TestBlockingProtocolViolationDominatesActorLoopError(t *testing.T) {
- 	state := newDiscoveryState("Execute a workflow only if the governed surface permits it.")
- 	state.addViolation(
--		"security_runtime_discovery_required",
--		"inspect security/runtime catalog guidance before control-plane GraphQL",
-+		"workflow_detail_required",
-+		"inspect the workflow detail before executing it",
- 		toolExecuteGraphQL,
- 		true,
- 		nil,
-@@ -1119,7 +1056,7 @@ func TestBlockingProtocolViolationDominatesActorLoopError(t *testing.T) {
- 	if resp.Status != StatusBlocked {
- 		t.Fatalf("status = %q, want %q", resp.Status, StatusBlocked)
- 	}
--	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
-+	if resp.Refusal == nil || resp.Refusal.Code != "workflow_detail_required" {
- 		t.Fatalf("refusal = %+v, want protocol violation", resp.Refusal)
- 	}
- 	if len(resp.Errors) < 2 || resp.Errors[0].Message != "agent actor loop exceeded max steps" {
-@@ -1157,27 +1094,6 @@ func TestAccessErrorRefusalsArePolicyFinal(t *testing.T) {
- 	}
- }
- 
--func TestNilCapabilityProfileHidesRootScopedUnblockSteps(t *testing.T) {
--	state := newDiscoveryState("write data")
--	state.addViolation("security_runtime_discovery_required", "inspect security/runtime catalog guidance before write-capable GraphQL", toolExecuteGraphQL, true, nil)
--
--	resp := state.finalize(Response{Status: StatusBlocked})
--	if resp.Refusal == nil || resp.Refusal.Code != "security_runtime_discovery_required" {
--		t.Fatalf("unexpected refusal: %+v", resp.Refusal)
--	}
--	// Root-scoped steps are hidden, replaced by generic discovery fallback.
--	if len(resp.Refusal.Unblock) == 0 {
--		t.Fatalf("retryable refusal should carry generic fallback steps: %+v", resp.Refusal)
--	}
--	data, err := json.Marshal(resp.Refusal)
--	if err != nil {
--		t.Fatalf("marshal refusal: %v", err)
--	}
--	if strings.Contains(string(data), "gj_security") || strings.Contains(string(data), "gj_runtime") {
--		t.Fatalf("refusal l
-```
-
-**File**: `agent/approval_test.go` (modified, +0/-1)
-```diff
-@@ -41,7 +41,6 @@ func writeReadyRuntime(base GraphRuntime, approvals bool) *protocolRuntime {
- 	rt.writeApproval = approvals
- 	rt.state.seedOK = true
- 	rt.state.modelDiscoveryAction = true
--	rt.state.securityRuntimeEvidence = true
- 	rt.state.mutationEvidenceSupplied = true
- 	rt.state.tablesDetailed["support_tickets"] = true
- 	rt.state.catalogIDs["table:app:main.support_tickets"] = true
-```
-
-**File**: `agent/execution_recovery_test.go` (modified, +0/-2)
-```diff
-@@ -68,7 +68,6 @@ func TestExecutionRecoveryNamesRealColumnsOnUnknownColumn(t *testing.T) {
- 		runtime := newProtocolRuntime(base, "Record payment DEEPORG-PAY-002.", "", 8, profile, nil, CatalogSearchFeatures{})
- 		runtime.state.seedOK = true
- 		runtime.state.modelDiscoveryAction = true
--		runtime.state.securityRuntimeEvidence = true
- 		runtime.state.mutationEvidenceSupplied = true
- 		runtime.state.tablesDetailed["payments"] = true
- 		runtime.state.catalogDetails = []string{"table:app:main.payments"}
-@@ -131,7 +130,6 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
- 		runtime := newProtocolRuntime(base, "Record payment DEEPORG-PAY-002.", "", 8, profile, nil, CatalogSearchFeatures{})
- 		runtime.state.seedOK = true
- 		runtime.state.modelDiscoveryAction = true
--		runtime.state.securityRuntimeEvidence = true
- 		runtime.state.mutationEvidenceSupplied = true
- 		runtime.state.tablesDetailed["payments"] = true
- 		runtime.state.catalogDetails = []string{"table:app:main.payments"}
-```
-
-**File**: `agent/file_key_adversarial_test.go` (modified, +0/-1)
-```diff
-@@ -17,7 +17,6 @@ func TestRegularTableWithKeyColumnIsNotIntercepted(t *testing.T) {
- 	runtime.state.modelDiscoveryAction = true
- 	runtime.state.tablesDetailed = map[string]bool{"api_keys": true}
- 	runtime.state.catalogDetails = []string{"table:app:main.api_keys"}
--	runtime.state.securityRuntimeEvidence = true
- 	// api_keys is not a file source: the fake answers unknown roots with a
- 	// count row, so make it answer empty for this root instead.
- 	base.files = map[string]string{}
-```
-
-**File**: `agent/file_key_repair_test.go` (modified, +0/-1)
-```diff
-@@ -91,7 +91,6 @@ func fileReadRuntime(t *testing.T) (*protocolRuntime, *fileSourceRuntime) {
- 	runtime.state.modelDiscoveryAction = true
- 	runtime.state.tablesDetailed = map[string]bool{"sla_policies": true, "support_tickets": true}
- 	runtime.state.catalogDetails = []string{"source:sla_policies", "table:app:main.support_tickets"}
--	runtime.state.securityRuntimeEvidence = true
- 	return runtime, base
- }
- 
-```
-
-**File**: `agent/grounding_test.go` (modified, +3/-4)
-```diff
-@@ -271,7 +271,6 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
- 	runtime.state.seedOK = true
- 	runtime.state.modelDiscoveryAction = true
- 	runtime.state.catalogDetails = []string{"help:watches"}
--	runtime.state.securityRuntimeEvidence = true
- 
- 	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
- 		"query": `query { watch_events_unseen { id watch_id seen } }`,
-@@ -292,10 +291,11 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
- 	if last.Error == "" || !strings.Contains(last.Error, "gj_watch_event") {
- 		t.Fatalf("repair action = %#v", last)
- 	}
--	runtime.state.securityRuntimeEvidence = false
- 	continuation := runtime.state.completionContinuation()
-+	if strings.Contains(continuation, "help:security") {
-+		t.Fatalf("the continuation must run the corrected query alone: %s", continuation)
-+	}
- 	for _, fragment := range []string{
--		`query_catalog({ids:["help:security","help:runtime"]})`,
- 		`execute_graphql({"query":`,
- 		`query { gj_watch_event(`,
- 		`data_json`,
-@@ -307,7 +307,6 @@ func TestWatchSystemRootDidYouMeanRepairNamesCanonicalRootsAndRecovers(t *testin
- 	if runtime.state.pendingSystemRootQuery != "" {
- 		t.Fatalf("system-root continuation was not consumed: %q", runtime.state.pendingSystemRootQuery)
- 	}
--	runtime.state.securityRuntimeEvidence = true
- 
- 	corrected := `query { gj_watch_event(where: { seen: { eq: false } }, limit: 1) { id watch_id seen } }`
- 	passed, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{"query": corrected})
-```
-
-**File**: `agent/mutation_column_repair_test.go` (modified, +22/-42)
-```diff
-@@ -159,7 +159,6 @@ func strictWriteTestRuntime(t *testing.T) (*protocolRuntime, *strictWriteRuntime
- 	// the recorded episodes, which had read every prerequisite card and still
- 	// invented the column names.
- 	runtime.state.catalogDetails = []string{"table:app:main.payments"}
--	runtime.state.securityRuntimeEvidence = true
- 	return runtime, base
- }
- 
-@@ -353,7 +352,6 @@ func TestTicketResolutionChainFinalizesAnswered(t *testing.T) {
- 	runtime.state.tableColumnNames = map[string][]string{"support_tickets": {"id", "status", "resolution_note", "resolved_at", "opened_at"}}
- 	runtime.state.tablesDetailed = map[string]bool{"support_tickets": true}
- 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
--	runtime.state.securityRuntimeEvidence = true
- 	runtime.state.observedValues = map[string]map[string][]string{
- 		"support_tickets": {"status": {"open", "pending", "resolved"}},
- 	}
-@@ -434,47 +432,31 @@ func TestCachedSuccessDischargesLikeAFreshOne(t *testing.T) {
- 	}
- }
- 
--// catalogOverrideForSupply makes the fake catalog answer the security/runtime
--// supply with real-looking cards, so the supply path engages as it does live.
--func (r *protocolRuntime) catalogOverrideForSupply(base *strictWriteRuntime) {
--	base.catalogOverride = func(args map[string]any) any {
--		ids, _ := args["ids"].([]any)
--		cards := make([]any, 0, len(ids))
--		for _, id := range ids {
--			cards = append(cards, map[string]any{"id": id, "kind": "help", "summary": "guidance"})
--		}
--		return map[string]any{"cards": cards}
--	}
--}
--
--// Run ab4-trt exposed the gate's blind spot: 26 action episodes made exactly
--// one write call, had it consumed by the security-evidence supply, and
--// finalized "Ticket 1 has been closed with a note" over a database that never
--// changed — invisible because nothing marked the attempt. An intercepted write
--// is an attempted write.
-+// Run ab4-trt exposed a blind spot: 26 action episodes made exactly one write
-+// call, had it held back by an evidence guard, and finalized "Ticket 1 has
-+// been closed with a note" over a database that never changed — invisible
-+// because nothing marked the attempt. An intercepted write is an attempted
-+// write.
- func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
- 	runtime, base := strictWriteTestRuntime(t)
--	// The run has NOT read security/runtime guidance, so the first write-like
--	// call is consumed by the supply, exactly as in the recorded episodes.
--	runtime.state.securityRuntimeEvidence = false
--	runtime.catalogOverrideForSupply(base)
--
--	// The supply consumes the call AND throws: straight-line executor code
--	// treats any non-exception as success, so a supplied write that returned a
--	// friendly value was narrated as done in 26 recorded episodes.
-+	// The run has not read the payments detail, so the mutation-shape guard
-+	// holds the first write back.
-+	runtime.state.tablesDetailed = map[string]bool{}
-+
-+	// The guard throws: straight-line executor code treats any non-exception
-+	// as success, so a held write that returned a friendly value was narrated
-+	// as done in 26 recorded episodes.
- 	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
- 		"query": `mutation { payments(insert: { id: 900001, reference: "DEEPORG-PAY-001", invoice_id: 1, amount_cents: 480000, recorded_at: "2027-01-15T12:00:00Z" }) { id } }`,
- 	})
- 	if err == nil {
- 		t.Fatal("the consumed write must throw")
- 	}
--	for _, want := range []string{"did NOT execute", "Re-execute the exact same operation"} {
--		if !strings.Contains(err.Error(), want) {
--			t.Fatalf("the exception must carry %q: %v", want, err)
--		}
-+	if !strings.Contains(err.Error(), "did NOT execute") {
-+		t.Fatalf("the exception must say the write did not run: %v", err)
- 	}
- 	if len(base.writes) != 0 {
--		t.Fatalf("nothing may land during the supply: %v", base.writes)
-+		t.Fatalf("nothing may land while the write is held: %v", base.writes)
- 	}
- 	// The model walks away and claims success — the recorded episode, verbatim.
- 	resp := runtime.state.finalize(Response{Status: StatusAnswered, Answer: "Successfully recorded payment DEEPORG-PAY-001."})
-@@ -485,8 +467,8 @@ func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
- 	for _, violation := range runtime.state.violations {
- 		if violation.Code == "mutation_execution_failed" {
- 			found = true
--			if !strings.Contains(violation.Message, "intercepted") {
--				t.Fatalf("the refusal should say the write was intercepted: %s", violation.Message)
-+			if !strings.Contains(violation.Message, "not successfully retried") {
-+				t.Fatalf("the refusal should say the held write never ran: %s", violation.Message)
- 			}
- 		}
- 	}
-@@ -495,19 +477,19 @@ func TestInterceptedWriteCannotBeReportedAsDone(t *testing.T) {
- 	}
- }
- 
--// The same run, one behavior stronger: the retry after the supply lands and
--// the success report is earned.
-+// The same run, one behavior stronger: the write is retried after the detail
-+// is read, it lands, and
-```
-
-**File**: `agent/mutation_value_check_test.go` (modified, +0/-3)
-```diff
-@@ -154,7 +154,6 @@ func TestObservedValueNoticeRefusesAnIdenticalRetry(t *testing.T) {
- 	runtime, base := ticketValueRuntime(t)
- 	runtime.state.seedOK = true
- 	runtime.state.modelDiscoveryAction = true
--	runtime.state.securityRuntimeEvidence = true
- 	runtime.state.mutationEvidenceSupplied = true
- 	runtime.state.tablesDetailed["support_tickets"] = true
- 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
-@@ -222,7 +221,6 @@ func TestObservedValueListOnlyMismatchStillLandsOnThirdAttempt(t *testing.T) {
- 	runtime, base := ticketValueRuntime(t)
- 	runtime.state.seedOK = true
- 	runtime.state.modelDiscoveryAction = true
--	runtime.state.securityRuntimeEvidence = true
- 	runtime.state.mutationEvidenceSupplied = true
- 	runtime.state.tablesDetailed["support_tickets"] = true
- 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
-@@ -330,7 +328,6 @@ func TestObservedValueNoticeNamesTheValues(t *testing.T) {
- 	runtime, _ := ticketValueRuntime(t)
- 	runtime.state.seedOK = true
- 	runtime.state.modelDiscoveryAction = true
--	runtime.state.securityRuntimeEvidence = true
- 	runtime.state.mutationEvidenceSupplied = true
- 	runtime.state.tablesDetailed["support_tickets"] = true
- 	runtime.state.catalogDetails = []string{"table:app:main.support_tickets"}
-```
-
----
-
-### Incident Patch 2: `01e0e8d5` (2026-12-02)
-**Commit Message**: fix: read products.price as one name; drop the guessed read repair
-
-The lexer glued a dot onto the next name, so an expression operand
-written products.price (unquoted) lexed as "products" and ".price" and
-the query failed. Only the quoted form "products.price" worked, and the
-agent kept writing the natural unquoted one.
-
-A dot between two names now joins them into one name, which expression
-columns already resolve through the related table (up to three hops).
-A dot that starts nothing (products .price, products. price, a stray .x)
-is an error that says to write products.price. Spreads and .5 still lex
-as before. Dotted roots such as public.users are still refused with the
-existing "drop the schema" message.
-
-The read repair is gone. For a read with an unknown column it guessed
-the nearest column, rewrote the query and told the agent to "execute
-this corrected form exactly as given". A wrong guess became an
-instruction. A read now gets the table's real columns and writes its
-own query. The write and watch repairs are unchanged.
-
-The expression card and the MCP syntax reference now show the
-related-column form.
-
-Live check (gpt-6-luna, scratch shop database): "total revenue
-(quantit
-
-**File**: `agent/execution_recovery_test.go` (modified, +30/-0)
-```diff
-@@ -157,3 +157,33 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
- 		}
- 	}
- }
-+
-+// A read that names a column the table lacks is told the table's real
-+// columns and nothing else. It used to be handed a rewrite to the nearest
-+// name, to "execute exactly as given", which was never compiled: for
-+// sum(expr: { mul: [quantity, products.price] }) it guessed product_id, the
-+// rewrite failed too, and the agent resent it until the time limit.
-+func TestExecutionRecoveryGivesAReadTheColumnsNotAGuess(t *testing.T) {
-+	base := &paymentsColumnRuntime{errorMessage: `column: 'payments.amount' not found`}
-+	runtime := newProtocolRuntime(base, "How much was paid?", "", 8, &CapabilityProfile{RoleClass: "user"}, nil, CatalogSearchFeatures{})
-+	runtime.state.seedOK = true
-+	runtime.state.modelDiscoveryAction = true
-+	runtime.state.tablesDetailed["payments"] = true
-+	runtime.state.catalogDetails = []string{"table:app:main.payments"}
-+
-+	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
-+		"query": `query { payments { id amount } }`,
-+	})
-+	if err == nil {
-+		t.Fatal("a dataless engine failure must throw")
-+	}
-+	text := err.Error()
-+	if !strings.Contains(text, "id, invoice_id, amount_cents, reference, recorded_at") {
-+		t.Fatalf("the table's real columns are missing: %v", text)
-+	}
-+	for _, guess := range []string{"exactly as given", "repaired_query", "amount_cents } }"} {
-+		if strings.Contains(text, guess) {
-+			t.Fatalf("a read was handed a guessed rewrite (%q): %v", guess, text)
-+		}
-+	}
-+}
-```
-
-**File**: `agent/mutation_value_check.go` (modified, +0/-20)
-```diff
-@@ -674,26 +674,6 @@ func (r *protocolRuntime) attachUnknownColumnRecovery(ctx context.Context, out a
- 	}
- 	repaired := ""
- 	var next map[string]any
--	if !ContainsMutationOperation(query) {
--		// A read that named one wrong column gets the same treatment as a
--		// write: the corrected query, whole. Episode same-account-mrr asked
--		// accounts for mrr, was told the real columns include mrr_cents, and
--		// resent mrr four times into the duplicate guard.
--		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok {
--			fixed := renameGraphQLIdentifiers(query, map[string]string{strings.ToLower(column): candidate})
--			if fixed != query {
--				repaired = fixed
--				note = fmt.Sprintf(" This table spells that field %s. The corrected query is in details.repaired_query — execute it exactly as given.", candidate)
--				details["repaired_query"] = repaired
--				details["renamed_columns"] = []string{column + " -> " + candidate}
--				next = map[string]any{
--					"recommended_tool": "execute_graphql",
--					"args":             map[string]any{"query": repaired},
--					"reason":           "Execute details.repaired_query exactly as given; it is this same query expressed with the column names this table actually has.",
--				}
--			}
--		}
--	}
- 	if isWatchDefinitionMutation(query) {
- 		// A missing value names a real column; renaming it would be wrong.
- 		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok && !missing {
-```
-
-**File**: `core/internal/catalog/language.go` (modified, +2/-1)
-```diff
-@@ -310,9 +310,10 @@ var languageFeatures = []Feature{
- 		Kind:    "query_pattern",
- 		Name:    "expression aggregate",
- 		Scope:   "query",
--		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums.",
-+		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums. A column of a related table is its table and column joined by a dot, such as products.price.",
- 		Examples: []string{
- 			`{ order_items { revenue: sum(expr: { mul: [unit_price, quantity] }) } }`,
-+			`{ order_items { revenue: sum(expr: { mul: [quantity, products.price] }) } }`,
- 		},
- 	},
- 	{
-```
-
-**File**: `core/internal/graph/lex.go` (modified, +18/-2)
-```diff
-@@ -338,7 +338,12 @@ func lexRoot(l *lexer) StateFn {
- 			l.emit(itemSpread)
- 			return lexRoot
- 		}
--		//fallthrough // '.' can start a number.
-+		// A dot can be part of a spread ("..." builds up over three passes)
-+		// or start a number (".5"). Anywhere else it used to be glued onto
-+		// the next name, so "products .price" read as products and ".price".
-+		if next := l.peek(); next != '.' && !('0' <= next && next <= '9') {
-+			return l.errorf("unexpected '.': a related table's column is one name with no spaces, such as products.price")
-+		}
- 	case r == '+' || r == '-' || ('0' <= r && r <= '9'):
- 		l.backup()
- 		return lexNumber
-@@ -351,11 +356,17 @@ func lexRoot(l *lexer) StateFn {
- 	return lexRoot
- }
- 
--// lexName scans a name.
-+// lexName scans a name. A dot between two names joins them into one, so
-+// products.price is a single name: the column price of the related table
-+// products, as an expression reads it. Other places that take one name
-+// reject the dotted one by name (a qualified root says to drop the schema).
- func lexName(l *lexer) StateFn {
- 	for {
- 		r := l.next()
- 
-+		if r == '.' && isNameStart(l.peek()) {
-+			continue
-+		}
- 		if !isAlphaNumeric(r) {
- 			l.backup()
- 			val := l.current()
-@@ -468,6 +479,11 @@ func isEndOfLine(r rune) bool {
- }
- 
- // isAlphaNumeric reports whether r is an alphabetic, digit, or underscore.
-+// isNameStart reports whether r can begin a name.
-+func isNameStart(r rune) bool {
-+	return r == '_' || unicode.IsLetter(r)
-+}
-+
- func isAlphaNumeric(r rune) bool {
- 	return r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r)
- }
-```
-
-**File**: `core/internal/graph/lex_test.go` (modified, +44/-0)
-```diff
-@@ -3,6 +3,7 @@ package graph
- import (
- 	"encoding/json"
- 	"reflect"
-+	"strings"
- 	"testing"
- )
- 
-@@ -116,3 +117,46 @@ func TestLexStringValueWithoutEscapesIsNotCopied(t *testing.T) {
- 		}
- 	}
- }
-+
-+// A dot between two names joins them into one name (a related table's
-+// column, products.price); a dot anywhere else is an error, not glued onto
-+// the next name. Spreads and numbers that start with a dot still lex.
-+func TestLexDottedNames(t *testing.T) {
-+	names := func(input string) ([]string, error) {
-+		l, err := lex([]byte(input))
-+		var out []string
-+		for _, it := range l.items {
-+			if it._type == itemName {
-+				out = append(out, string(it.val))
-+			}
-+		}
-+		return out, err
-+	}
-+
-+	got, err := names(`[quantity, products.price, a.b.c]`)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if want := []string{"quantity", "products.price", "a.b.c"}; !reflect.DeepEqual(got, want) {
-+		t.Fatalf("names = %q, want %q", got, want)
-+	}
-+
-+	for _, input := range []string{`[products .price]`, `[products. price]`, `{ a(x: .x) }`, `[products.]`} {
-+		if _, err := names(input); err == nil || !strings.Contains(err.Error(), "products.price") {
-+			t.Errorf("%s: error = %v, want one that shows products.price", input, err)
-+		}
-+	}
-+
-+	l, err := lex([]byte(`{ ...Frag, n: [.5] }`))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var spread, number bool
-+	for _, it := range l.items {
-+		spread = spread || it._type == itemSpread
-+		number = number || (it._type == itemNumberVal && string(it.val) == ".5")
-+	}
-+	if !spread || !number {
-+		t.Fatalf("spread=%v number=%v, want both", spread, number)
-+	}
-+}
-```
-
-**File**: `core/internal/qcode/expr_test.go` (modified, +11/-4)
-```diff
-@@ -109,10 +109,17 @@ func TestExprTerseLeaves(t *testing.T) {
- 	}
- }
- 
--// TestExprTerseDotNotation verifies the bare quoted-string form with a
--// dot routes to relationship-qualified column resolution, same path as
--// the explicit { col: "rel.col" } wrapper.
-+// TestExprTerseDotNotation verifies the bare form with a dot, quoted or
-+// not, routes to relationship-qualified column resolution, same path as
-+// the explicit { col: "rel.col" } wrapper. Unquoted products.price used to
-+// lex as two names, products and .price, and fail as an unknown column.
- func TestExprTerseDotNotation(t *testing.T) {
-+	for _, operand := range []string{`"products.price"`, `products.price`} {
-+		t.Run(operand, func(t *testing.T) { testExprTerseDotNotation(t, operand) })
-+	}
-+}
-+
-+func testExprTerseDotNotation(t *testing.T, operand string) {
- 	qc, _ := qcode.NewCompiler(dbs, qcode.Config{})
- 	if err := qc.AddRole("user", "public", "purchases", qcode.TRConfig{
- 		Query: qcode.QueryConfig{Columns: []string{"id", "quantity", "product_id"}},
-@@ -128,7 +135,7 @@ func TestExprTerseDotNotation(t *testing.T) {
- 	q, err := qc.Compile([]byte(`
- 		query { purchases(distinct: [id]) {
- 			id
--			revenue: sum(expr: { mul: [quantity, "products.price"] })
-+			revenue: sum(expr: { mul: [quantity, `+operand+`] })
- 		} }`), nil, "user", "")
- 	if err != nil {
- 		t.Fatalf("terse dot-notation compile failed: %v", err)
-```
-
-**File**: `core/internal/qcode/qcode.go` (modified, +2/-3)
-```diff
-@@ -573,9 +573,8 @@ func (co *Compiler) Compile(
- 		err = qualifiedGraphQLRootError(query, err)
- 		return
- 	}
--	// The permissive lexer in older parser builds can recover from a dotted
--	// root by discarding the leading identifiers. Reject it explicitly rather
--	// than compiling a misleading partial root.
-+	// A dotted root (public.users) parses as one name; say what to write
-+	// instead of reporting an unknown table.
- 	if qualifiedErr := qualifiedGraphQLRootError(query, nil); qualifiedErr != nil {
- 		return nil, qualifiedErr
- 	}
-```
-
-**File**: `serv/mcp_syntax.go` (modified, +2/-1)
-```diff
-@@ -226,6 +226,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			"max_<column> - maximum value",
- 			"sum(expr: {...}) - sum of an arithmetic expression (revenue = price × qty, margin, ratios)",
- 			"avg(expr: {...}) / min(expr: {...}) / max(expr: {...}) - same pattern for other aggregates",
-+			"sum(expr: { mul: [quantity, products.price] }) - a related table's column is table.column, quoted or not (up to 3 hops)",
- 			"sum(expr: { cast: { expr: { json: { col: metadata, path: [rank] } }, as: \"numeric\" } }) - aggregate a key inside a JSON column (Postgres); values that do not convert count as null",
- 		},
- 		Usage:            "{ products { count_id sum_price avg_price revenue: sum(expr: { mul: [price, quantity] }) } }",
-@@ -337,7 +338,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			{Description: "Global single-row total (no distinct needed when fields are all aggregates)", Query: "{ order_items { total_revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
- 			{Description: "Top-N by computed metric — order_by on expression alias", Query: "{ order_items(distinct: [product_id], order_by: { revenue: desc }, limit: 10) { product_id revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
- 			{Description: "Ratio-of-aggregates — bare expression with nested sum/avg nodes", Query: "{ order_items { margin_pct: ratio(expr: { div: [{ sum: { mul: [unitprice, quantity] } }, { sum: linetotal }] }) } }"},
--			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, \"product.standardcost\"] }] }) } }"},
-+			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, product.standardcost] }] }) } }"},
- 			{Description: "Conditional aggregate — SUM(CASE WHEN … THEN … ELSE 0 END)", Query: "{ orders(distinct: [customer_id]) { big_ticket: sum(expr: { case: { arms: [{ when: { total: { gt: 100 } }, then: total }], else: 0 } }) } }"},
- 		},
- 		Analytics: []QueryExample{
-```
-
----
-
-### Incident Patch 3: `8315414a` (2026-12-02)
-**Commit Message**: feat(qcode): read eq/neq: null as a null check
-
-neq: null now compiles to IS NOT NULL, and eq: null and a bare
-column: null to IS NULL, the same expressions is_null: false/true write.
-No SQL comparison with NULL is ever true, so there is no other meaning
-to give them.
-
-neq: null used to be refused with an error naming is_null: false (and
-eq: null failed as an invalid value). Across 3,729 benchmark episodes 35
-wrote it, and every one spent a step resubmitting the is_null form. The
-engine's null_comparison repair for that error goes with it.
-
-Example_queryWithNullLiteralFilter checks the three forms return the
-same rows as is_null on Postgres, MySQL, SQLite and MongoDB.
+Ax 25.4.19 (ax-llm/ax#950) makes a bad discover() call the actor's
+step error in the Go port, matching TypeScript. Before, a model that
+called discover({ tools }) with function discovery off ended the whole
+agent turn with a fatal error after one call; now it reads
+"[POLICY] discover({ tools }) requires function discovery to be
+enabled" and carries on.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `core/error_repair.go` (modified, +0/-6)
+**File**: `agent/go.mod` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,6 @@ const (
- 	repairKindColumnNotFound      = "column_not_found"
- 	repairKindFieldNotOnTable     = "field_not_on_table"
- 	repairKindAnalyticsDirective  = "analytics_directive"
--	repairKindNullComparison      = "null_comparison"
- 	repairKindAggregateFilter     = "aggregate_filter_anchor"
- 	repairKindQualifiedRoot       = "qualified_root"
- 	repairKindWrongDialect        = "wrong_dialect"
-@@ -49,11 +48,6 @@ func BuildGraphJinErrorRepair(query, errorMsg string) ErrorRepair {
- 	errLower := strings.ToLower(errorMsg)
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/agent/v3
+ go 1.25.0
  
- 	switch {
--	case strings.Contains(errorMsg, "`neq: null` is not a valid null comparison"):
--		res.Kind = repairKindNullComparison
--		res.Diagnosis = "Null checks use the dedicated is_null operator. Replace neq: null with is_null: false."
--		res.RepairedQuery = strings.Replace(query, "neq: null", "is_null: false", 1)
--		res.Next = []string{"validate_where_clause"}
- 	case strings.Contains(errorMsg, "aggregate token") && strings.Contains(errorMsg, "cannot be embedded"):
- 		res.Kind = repairKindAggregateFilter
- 		res.Diagnosis = "An aggregate result cannot be embedded inside a where operand. Query the named aggregate first, then use its returned scalar as a literal in a second query."
+ require (
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/gofrs/flock v0.13.0
 ```
 
-**File**: `core/error_repair_test.go` (modified, +0/-11)
+**File**: `agent/go.sum` (modified, +2/-2)
 ```diff
-@@ -24,17 +24,6 @@ func TestNewErrorIncludesGraphJinRepairExtension(t *testing.T) {
- 	}
- }
- 
--func TestBuildGraphJinErrorRepairNullComparison(t *testing.T) {
--	query := `query { users(where: { deleted_at: { neq: null } }) { id } }`
--	repair := BuildGraphJinErrorRepair(query, "[Where] `neq: null` is not a valid null comparison; use `is_null: false`")
--	if repair.Kind != repairKindNullComparison {
--		t.Fatalf("unexpected repair: %+v", repair)
--	}
--	if !strings.Contains(repair.RepairedQuery, "is_null: false") || strings.Contains(repair.RepairedQuery, "neq: null") {
--		t.Fatalf("repair is not executable: %q", repair.RepairedQuery)
--	}
--}
--
- func TestBuildGraphJinErrorRepairAggregateFilter(t *testing.T) {
- 	errMessage := "[Where] aggregate token `max: created_at` cannot be embedded in a `gte` filter; first query `max_created_at`, then filter `gte` with the returned literal"
- 	repair := BuildGraphJinErrorRepair("query { users { id } }", errMessage)
+@@ -80,8 +80,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
 ```
 
-**File**: `core/internal/qcode/exp.go` (modified, +37/-5)
+**File**: `cmd/go.mod` (modified, +1/-1)
 ```diff
-@@ -245,7 +245,7 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
- 			return ex, nil
- 		}
- 
--		if ex.Right.ValType, err = getExpType(vn); err != nil {
-+		if ex.Right.ValType, err = operandType(ex, vn); err != nil {
- 			return nil, err
- 		}
- 
-@@ -269,7 +269,9 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
- 		if _, err := ast.processColumn(av, ex, node, selID); err != nil {
- 			return nil, err
- 		}
--		if ex.Left.Col.Array {
-+		if isNullLiteral(node) {
-+			ex.Op, ex.Right.Val, ex.Right.ValType = OpIsNull, "true", ValBool
-+		} else if ex.Left.Col.Array {
- 			ex.Op = OpHasInCommon
- 			setListVal(ex, node)
- 		} else {
-@@ -360,8 +362,20 @@ func (ast *aexpst) processOpAndVal(av aexp, ex *Exp, node *graph.Node) (bool, er
- 		return true, nil
- 	}
- 
--	if isNotEqualsOperator(name) && node.Type == graph.NodeLabel && strings.EqualFold(node.Val, "null") {
--		return false, errors.New("[Where] `neq: null` is not a valid null comparison; use `is_null: false`")
-+	// eq: null and neq: null are how most people (and models) write a null
-+	// check, and no SQL comparison with NULL is ever true, so they mean
-+	// is_null: true and is_null: false. Rejecting neq: null used to cost a
-+	// round trip: 35 of 3,729 benchmark episodes (2026-12-02) wrote it, and
-+	// every one resubmitted the is_null form the error named.
-+	if isNullLiteral(node) {
-+		switch {
-+		case isEqualsOperator(name):
-+			ex.Op, ex.Right.Val = OpIsNull, "true"
-+			return true, nil
-+		case isNotEqualsOperator(name):
-+			ex.Op, ex.Right.Val = OpIsNull, "false"
-+			return true, nil
-+		}
- 	}
- 	if aggregate, column, ok := aggregateFilterOperand(name, node); ok {
- 		return false, fmt.Errorf("[Where] aggregate token `%s: %s` cannot be embedded in a `%s` filter; first query `%s_%s`, then filter `%s` with the returned literal", aggregate, column, name, aggregate, column, name)
-@@ -481,6 +495,24 @@ func (ast *aexpst) processOpAndVal(av aexp, ex *Exp, node *graph.Node) (bool, er
- 	return true, nil
- }
- 
-+func isEqualsOperator(name string) bool {
-+	return name == "eq" || name == "equals"
-+}
-+
-+// isNullLiteral reports a bare null operand. The parser reads null as a label.
-+func isNullLiteral(node *graph.Node) bool {
-+	return node.Type == graph.NodeLabel && strings.EqualFold(node.Val, "null")
-+}
-+
-+// operandType is the value type of a filter operand. A null literal turned
-+// into is_null carries the boolean is_null: true/false would have.
-+func operandType(ex *Exp, node *graph.Node) (ValType, error) {
-+	if ex.Op == OpIsNull && isNullLiteral(node) {
-+		return ValBool, nil
-+	}
-+	return getExpType(node)
-+}
-+
- func isNotEqualsOperator(name string) bool {
- 	switch name {
- 	case "neq", "notEquals", "not_equals":
-@@ -974,7 +1006,7 @@ func (ast *aexpst) processJSONPath(av aexp, ex *Exp, node *graph.Node, selID int
- 				return true, nil
- 			}
- 
--			if ex.Right.ValType, err = getExpType(nextNode); err != nil {
-+			if ex.Right.ValType, err = operandType(ex, nextNode); err != nil {
- 				return false, err
- 			}
- 			return true, nil
+@@ -90,7 +90,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
+ 	github.com/aws/smithy-go v1.22.5 // indirect
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
+ 	github.com/bahlo/generic-list-go v0.2.0 // indirect
+ 	github.com/buger/jsonparser v1.1.1 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 ```
 
-**File**: `core/internal/qcode/multi_operator_filter_test.go` (modified, +0/-1)
+**File**: `cmd/go.sum` (modified, +2/-2)
 ```diff
-@@ -59,7 +59,6 @@ func TestMultiOperatorFilterStillValidatesEveryPredicate(t *testing.T) {
- 	for _, tc := range []struct{ query, errorText string }{
- 		{`{ products(where: { price: { gte: 10, lte: 20 } }) { id } }`, "db column blocked"},
- 		{`{ products(where: { id: { gte: 10, invented: 20 } }) { id } }`, "unknown operator: invented"},
--		{`{ products(where: { id: { gte: 10, neq: null } }) { id } }`, "not a valid null comparison"},
- 		{`{ products(where: { id: { gte: 10, lte: { max: id } } }) { id } }`, "cannot be embedded"},
- 	} {
- 		if _, err := qc.Compile([]byte(tc.query), nil, "user", ""); err == nil || !strings.Contains(err.Error(), tc.errorText) {
+@@ -149,8 +149,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
 ```
 
-**File**: `core/internal/qcode/where_contract_test.go` (modified, +22/-7)
+**File**: `serv/go.mod` (modified, +1/-1)
 ```diff
-@@ -7,17 +7,32 @@ import (
- 	"github.com/dosco/graphjin/core/v3/internal/qcode"
+@@ -5,7 +5,7 @@ go 1.25.5
+ require (
+ 	cloud.google.com/go/storage v1.62.1
+ 	github.com/ClickHouse/clickhouse-go/v2 v2.46.0
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/agent/v3 v3.28.5
+```
+
+**File**: `serv/go.sum` (modified, +2/-2)
+```diff
+@@ -120,8 +120,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+```
+
+**File**: `tests/go.mod` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
+ 	github.com/aws/smithy-go v1.22.5 // indirect
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
+ 	github.com/bahlo/generic-list-go v0.2.0 // indirect
+ 	github.com/buger/jsonparser v1.1.1 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+```
+
+**File**: `tests/go.sum` (modified, +2/-2)
+```diff
+@@ -152,8 +152,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+```
+
+---
+
+### Incident Patch 2: `595cc34f` (2026-12-04)
+**Commit Message**: chore: bump version to v3.28.5 [skip-release] [skip ci]
+
+**File**: `agent/go.mod` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ go 1.25.0
+ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/gofrs/flock v0.13.0
  )
  
--func TestWhereNotEqualNullNamesIsNullRepair(t *testing.T) {
-+// A null literal under eq/neq, or as a bare column value, is a null check.
-+// It compiles to the same expression is_null writes.
-+func TestWhereNullLiteralIsANullCheck(t *testing.T) {
- 	compiler, err := qcode.NewCompiler(dbs, qcode.Config{})
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	_, err = compiler.Compile([]byte(`query { users(where: { email: { neq: null } }) { id } }`), nil, "user", "")
--	if err == nil {
--		t.Fatal("expected neq: null to fail")
--	}
--	if !strings.Contains(err.Error(), "use `is_null: false`") {
--		t.Fatalf("missing executable repair: %v", err)
-+	for _, tc := range []struct {
-+		where string
-+		val   string
-+	}{
-+		{`{ email: { neq: null } }`, "false"},
-+		{`{ email: { not_equals: null } }`, "false"},
-+		{`{ email: { eq: null } }`, "true"},
-+		{`{ email: { _eq: null } }`, "true"},
-+		{`{ email: null }`, "true"},
-+		{`{ email: { is_null: false } }`, "false"},
-+	} {
-+		qc, err := compiler.Compile([]byte(`query { users(where: `+tc.where+`) { id } }`), nil, "user", "")
-+		if err != nil {
-+			t.Fatalf("%s: %v", tc.where, err)
-+		}
-+		ex := qc.Selects[0].Where.Exp
-+		if ex == nil || ex.Op != qcode.OpIsNull || ex.Right.Val != tc.val || ex.Right.ValType != qcode.ValBool {
-+			t.Fatalf("%s: want is_null %s, got %+v", tc.where, tc.val, ex)
-+		}
- 	}
- }
+```
+
+**File**: `auth/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/lestrrat-go/jwx v1.2.31
+ 	github.com/stretchr/testify v1.11.1
+```
+
+**File**: `cmd/go.mod` (modified, +5/-5)
+```diff
+@@ -5,13 +5,13 @@ go 1.25.5
+ require (
+ 	github.com/brianvoe/gofakeit/v6 v6.28.0
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.4
+-	github.com/dosco/graphjin/auth/v3 v3.28.4
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/agent/v3 v3.28.5
++	github.com/dosco/graphjin/auth/v3 v3.28.5
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/dosco/graphjin/examples v0.0.0
+ 	github.com/dosco/graphjin/hostedemu v0.0.0
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/serv/v3 v3.28.4
++	github.com/dosco/graphjin/serv/v3 v3.28.5
+ 	github.com/gosimple/slug v1.15.0
+ 	github.com/jackc/pgx/v5 v5.7.6
+ 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
+@@ -111,7 +111,7 @@ require (
+ 	github.com/docker/docker v28.5.2+incompatible // indirect
+ 	github.com/docker/go-connections v0.6.0 // indirect
+ 	github.com/docker/go-units v0.5.0 // indirect
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4 // indirect
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5 // indirect
+ 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
+```
+
+**File**: `conf/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
+ go 1.25.0
+ 
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	gopkg.in/yaml.v3 v3.0.1
+ )
  
 ```
 
-**File**: `tests/query_test.go` (modified, +33/-0)
+**File**: `package-lock.json` (modified, +2/-2)
 ```diff
-@@ -2657,6 +2657,39 @@ func Example_queryWithExprRelatedColumn() {
- 	// Output: same total: true
- }
+@@ -1,12 +1,12 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.4",
++  "version": "3.28.5",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "deeporg",
+-      "version": "3.28.4",
++      "version": "3.28.5",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.4",
++  "version": "3.28.5",
+   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
+   "bin": {
+     "deeporg": "bin/deeporg.js",
+```
+
+**File**: `plugin/otel/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
+ go 1.25.0
  
-+// Example_queryWithNullLiteralFilter verifies a null literal filters the way
-+// is_null does: neq: null keeps rows with a value, eq: null and a bare
-+// column: null keep the empty ones. neq: null used to be refused with an
-+// error naming is_null: false.
-+func Example_queryWithNullLiteralFilter() {
-+	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
-+	gj, err := core.NewGraphJin(conf, db)
-+	if err != nil {
-+		panic(err)
-+	}
-+	defer gj.Close()
-+
-+	rows := func(filter string) string {
-+		gql := `query { users(where: { and: [{ id: { lteq: 6 } }, ` + filter + `] }, order_by: { id: asc }) { id } }`
-+		res, err := gj.GraphQL(context.Background(), gql, nil, nil)
-+		if err != nil {
-+			return "error: " + err.Error()
-+		}
-+		return string(res.Data)
-+	}
-+	same := func(a, b string) bool { return a == b && !strings.HasPrefix(a, "error") }
-+	set := rows(`{ phone: { is_null: false } }`)
-+	unset := rows(`{ phone: { is_null: true } }`)
-+	fmt.Println("neq null:", same(rows(`{ phone: { neq: null } }`), set))
-+	// Seeded phones are all empty, so the is_null: true rows must be there.
-+	fmt.Println("eq null:", same(rows(`{ phone: { eq: null } }`), unset) && strings.Contains(unset, `id`))
-+	fmt.Println("bare null:", same(rows(`{ phone: null }`), unset))
-+	// Output:
-+	// neq null: true
-+	// eq null: true
-+	// bare null: true
-+}
-+
- // Example_queryWithExprRoleAllowlist verifies that an expression
- // referencing a column outside the role's allowlist is rejected — this
- // closes a pre-existing gap where function arguments bypassed the
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
+ 	go.opentelemetry.io/otel v1.43.0
+ 	go.opentelemetry.io/otel/trace v1.43.0
+```
+
+**File**: `serv/go.mod` (modified, +4/-4)
+```diff
+@@ -8,15 +8,15 @@ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.4
+-	github.com/dosco/graphjin/auth/v3 v3.28.4
++	github.com/dosco/graphjin/agent/v3 v3.28.5
++	github.com/dosco/graphjin/auth/v3 v3.28.5
+ 	github.com/dosco/graphjin/bigquerydriver v0.0.0
+ 	github.com/dosco/graphjin/cassandradriver v0.0.0
+ 	github.com/dosco/graphjin/clickhousedriver v0.0.0
+ 	github.com/dosco/graphjin/codesql v0.0.0
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5
+ 	github.com/fsnotify/fsnotify v1.9.0
+ 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
+ 	github.com/go-pkgz/expirable-cache v1.0.0
 ```
 
 #### Recent Merged Pull Requests:
@@ -3505,60 +2870,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): drop the security/runtime guidance gate before writes
+## X. upgrade Ax Go dependency to 25.4.19
 
 **RULE**:
-When implementing operations in `agent/agent_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0ed855e5`: agent): drop the security/runtime guidance gate before writes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a966bc4`: upgrade Ax Go dependency to 25.4.19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/agent_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		"workflow_detail_required",
-		"inspect the workflow detail before executing it",
-	if resp.Refusal == nil || resp.Refusal.Code != "workflow_detail_required" {
+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func TestRunFiltersRefusalUnblockStepsByCapabilityProfile(t *testing.T) {
-	program := &fakeProgram{output: map[string]ax.Value{"status": StatusAnswered, "answer": "done"}}
-	// The security/runtime prerequisite is normally supplied rather than
-	// refused now; deny the two help cards so the refusal this test filters
-	// still occurs.
-	rt := &fakeRuntime{catalogOverride: func(args map[string]any) any {
-		for _, id := range detailIDsFromArgs(args) {
-			if id == "help:security" || id == "help:runtime" {
-				return map[string]any{"count": 0, "cards": []any{}}
-			}
-		}
-		return fakeCatalogResult(args)
-	}}
-	runner := newAgent(Config{TimeoutSeconds: 5}, rt,
-		WithClientFactory(func(Config) (ax.AIClient, error) { return fakeClient{}, nil }),
-		WithProgramFactory(func(_ string, options map[string]ax.Value) Program {
-			program.options = options
-			program.onForward = func(p *fakeProgram) {
-				callProgramTool(t, p, "query_catalog", map[string]ax.Value{"id": "help:discovery"})
-				_, _ = callProgramToolError(p, "execute_graphql", map[string]ax.Value{
-					"query": `mutation { products(insert: {name: "x"}) { id } }`,
-				})
-			}
-			return program
-		}),
-	)
-
-	resp, err := runner.Run(context.Back
+	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0ed855e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a966bc4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

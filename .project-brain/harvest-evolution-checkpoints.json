@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T18:40:19.687Z",
+  "last_updated": "2026-12-04T18:58:45.904Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T15:19:09.560Z",
@@ -63,7 +63,7 @@
       "staged_for_review": 1
     },
     "zed-industries-zed-learnings.md": {
-      "processed_at": "2026-12-03T11:49:14.252Z",
+      "processed_at": "2026-12-04T18:58:41.941Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3498,7 +3498,7 @@
       "staged_for_review": 0
     },
     "hf-reson8-rumble-2-flash-learnings.md": {
-      "processed_at": "2026-11-27T03:07:54.310Z",
+      "processed_at": "2026-12-04T18:58:43.677Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3648,7 +3648,7 @@
       "staged_for_review": 1
     },
     "dosco-deeporg-learnings.md": {
-      "processed_at": "2026-12-03T00:09:08.821Z",
+      "processed_at": "2026-12-04T18:58:44.465Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4378,7 +4378,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7707,
+  "total_dossiers_evaluated": 7710,
   "total_canonical_promoted": 725,
-  "total_staged_for_review": 5806
+  "total_staged_for_review": 5808
 }

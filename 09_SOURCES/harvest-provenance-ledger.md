@@ -16145,3 +16145,6 @@ Every entry in this ledger must capture:
 | `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `849b588b` | Multi-dimensional audit evidence | 2026-12-04T18:25:26.485Z |
 | `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-04T18:40:03.039Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `fb74db26` | Multi-dimensional audit evidence | 2026-12-04T18:40:09.377Z |
+| `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-04T18:58:28.332Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `f6b2faf8` | Multi-dimensional audit evidence | 2026-12-04T18:58:31.295Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `1a966bc4` | Multi-dimensional audit evidence | 2026-12-04T18:58:37.800Z |

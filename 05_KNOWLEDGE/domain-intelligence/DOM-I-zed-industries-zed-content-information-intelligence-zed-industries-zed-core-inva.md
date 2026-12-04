@@ -4,24 +4,24 @@
 {
   "source_repository": "zed-industries/zed",
   "source_url": "https://github.com/zed-industries/zed",
-  "source_version": "95da8260",
+  "source_version": "f6b2faf8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-03T11:48:58.180Z",
+  "timestamp": "2026-12-04T18:58:31.696Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zed-industries-zed",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `95da8260`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-03T11:48:58.180Z`  
+> **Provenance**: Harvested from [zed-industries/zed](https://github.com/zed-industries/zed) (Revision: `f6b2faf8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-04T18:58:31.696Z`  
 > **Learning ID**: `learn-github-zed-industries-zed`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zed-industries/zed:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T11:48:55.938Z  
+> **Harvest Timestamp**: 2026-12-04T18:58:29.558Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 96284 stars
+- **Stars / Engagement**: 96387 stars
 
 ---
 
@@ -2348,1087 +2348,412 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c11a2c02` (2026-12-03)
-**Commit Message**: Fix retained workspaces after project removal (#67775)
+### Incident Patch 1: `eb373728` (2026-12-03)
+**Commit Message**: notifications: Fix memory leak from status toasts (#67818)
 
 ## Summary
 
-AI-assisted translation of my report:
-
-> I work with several Rust projects at the same time. After a while, I
-see multiple rust-analyzer processes launched by the editor consuming a
-lot of memory. They remain running even after I remove their projects.
-
-Мій сценарій: я працюю з групою Rust-проєктів одночасно, і через деякий
-час спостерігаю багато відкритих rust-analyzer, які споживають багато
-оперативної пам’яті, які заспавнилися редактором, і вони не зникають
-навіть коли я роблю Remove проєкту.
-
-The sidebar's active entry can retain a removed workspace when the
-replacement workspace has no active agent panel. The cached New Thread
-menu builder can also retain workspaces after their project header
-disappears. These references can keep the project and its language
-servers alive. Clear an active entry when its workspace is removed,
-preserve the active entry for a different workspace, and keep weak
-references in the menu builder.
+`StatusToast` stored a strong handle to itself in `this_handle`, so no
+status toast was ever released. Each one stayed in memory, with its
+action closure, until Zed quit. This stores a `WeakEntity<Self>`
+instead.
 
 ## Testing
 
-- `cargo test -p sidebar --lib --offline` on macOS Apple Silicon: 175
-passed.
-- Added regression tests for releasing the removed workspace and
-project, and for preserving the rep
+- Added a test that drops a toast and checks that it is released. It
+fails on `main`. This enables tests for the `notifications` crate.
+- `cargo test -p notifications`, `./script/clippy -p notifications`, and
+`cargo check -p notifications --lib --tests` with `-D warnings` pass.
 
-**File**: `crates/sidebar/src/sidebar.rs` (modified, +16/-4)
+## Self-review
+
+- [x] I've reviewed my diff for quality, security, reliability, and
+performance.
+- [x] UI changes follow the
+[checklist](https://zed.dev/docs/development/ui-checklist).
+- [x] Tests cover the new or changed behavior.
+
+Release Notes:
+
+- Fixed a memory leak from status toasts
+
+**File**: `crates/notifications/Cargo.toml` (modified, +3/-1)
 ```diff
-@@ -1026,8 +1026,17 @@ impl Sidebar {
-                     this.subscribe_to_workspace(workspace, window, cx);
-                     this.schedule_update_entries(false, cx);
-                 }
--                MultiWorkspaceEvent::WorkspaceRemoved(_)
--                | MultiWorkspaceEvent::ProjectGroupsChanged => {
-+                MultiWorkspaceEvent::WorkspaceRemoved(workspace_id) => {
-+                    if this
-+                        .active_entry
-+                        .as_ref()
-+                        .is_some_and(|entry| entry.workspace().entity_id() == *workspace_id)
-+                    {
-+                        this.active_entry = None;
-+                    }
-+                    this.schedule_update_entries(false, cx);
-+                }
-+                MultiWorkspaceEvent::ProjectGroupsChanged => {
-                     this.schedule_update_entries(false, cx);
-                 }
-             },
-@@ -2759,7 +2768,7 @@ impl Sidebar {
-             .map(|mw| {
-                 mw.read(cx)
-                     .workspaces_for_project_group(key, cx)
--                    .cloned()
-+                    .map(Entity::downgrade)
-                     .collect::<Vec<_>>()
+@@ -11,7 +11,6 @@ workspace = true
+ [lib]
+ path = "src/notifications.rs"
+ doctest = false
+-test = false
+ 
+ [features]
+ test-support = [
+@@ -33,5 +32,8 @@ util.workspace = true
+ workspace.workspace = true
+ zed_actions.workspace = true
+ 
++[dev-dependencies]
++gpui = { workspace = true, features = ["test-support"] }
++
+ [package.metadata.cargo-shear]
+ ignored = ["component"]
+```
+
+**File**: `crates/notifications/src/status_toast.rs` (modified, +20/-9)
+```diff
+@@ -1,6 +1,6 @@
+ use std::rc::Rc;
+ 
+-use gpui::{DismissEvent, Entity, EventEmitter, FocusHandle, Focusable, IntoElement};
++use gpui::{DismissEvent, Entity, EventEmitter, FocusHandle, Focusable, IntoElement, WeakEntity};
+ use ui::{Tooltip, prelude::*};
+ use workspace::{ToastAction, ToastView};
+ use zed_actions::toast;
+@@ -12,7 +12,7 @@ pub struct StatusToast {
+     action: Option<ToastAction>,
+     show_dismiss: bool,
+     auto_dismiss: bool,
+-    this_handle: Entity<Self>,
++    this_handle: WeakEntity<Self>,
+     focus_handle: FocusHandle,
+ }
+ 
+@@ -32,7 +32,7 @@ impl StatusToast {
+                     action: None,
+                     show_dismiss: false,
+                     auto_dismiss: true,
+-                    this_handle: cx.entity(),
++                    this_handle: cx.weak_entity(),
+                     focus_handle,
+                 },
+                 cx,
+@@ -59,9 +59,7 @@ impl StatusToast {
+         self.action = Some(ToastAction::new(
+             label.into(),
+             Some(Rc::new(move |window, cx| {
+-                this_handle.update(cx, |_, cx| {
+-                    cx.emit(DismissEvent);
+-                });
++                this_handle.update(cx, |_, cx| cx.emit(DismissEvent)).ok();
+                 f(window, cx);
+             })),
+         ));
+@@ -118,9 +116,7 @@ impl Render for StatusToast {
+                         .icon_color(Color::Muted)
+                         .tooltip(Tooltip::text("Dismiss"))
+                         .on_click(move |_click_event, _window, cx| {
+-                            handle.update(cx, |_, cx| {
+-                                cx.emit(DismissEvent);
+-                            });
++                            handle.update(cx, |_, cx| cx.emit(DismissEvent)).ok();
+                         }),
+                 )
              })
-             .unwrap_or_default();
-@@ -2807,7 +2816,10 @@ impl Sidebar {
-         .menu(move |window, cx| {
-             let this = this.clone();
-             let key = key.clone();
--            let open_workspaces = open_workspaces.clone();
-+            let open_workspaces = open_workspaces
-+                .iter()
-+                .filter_map(WeakEntity::upgrade)
-+                .collect::<Vec<_>>();
-             let active_workspace = this
-                 .read_with(cx, |sidebar, cx| {
-                     sidebar
+@@ -249,3 +245,18 @@ impl Component for StatusToast {
+             .into_any_element()
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use gpui::TestAppContext;
++
++    #[gpui::test]
++    fn test_status_toast_is_released(cx: &mut TestAppContext) {
++        let toast = cx.update(|cx| StatusToast::new("Toast", cx, |this, _| this));
++        let weak_toast = toast.downgrade();
++        drop(toast);
++        cx.run_until_parked();
++        assert!(weak_toast.upgrade().is_none());
++    }
++}
 ```
 
-**File**: `crates/sidebar/src/sidebar_tests.rs` (modified, +170/-0)
+---
+
+### Incident Patch 2: `0c0ee2be` (2026-12-03)
+**Commit Message**: git_ui: Fix leak when closing a window with View Commit open (#67813)
+
+## Summary
+
+`RefPickerModal` (`git: view commit`) held a strong `Entity<Workspace>`,
+and the workspace's modal layer holds the modal. Closing the window with
+the picker open left that cycle in place, so the workspace and its
+project, with their buffers and language servers, stayed alive until Zed
+quit. This stores a `WeakEntity<Workspace>` instead.
+
+## Testing
+
+- Added a test that opens the picker, closes the window, and checks that
+the project is released. It fails on `main`.
+- `cargo test -p git_ui` and `./script/clippy -p git_ui` pass.
+
+## Self-review
+
+- [x] I've reviewed my diff for quality, security, reliability, and
+performance.
+- [x] UI changes follow the
+[checklist](https://zed.dev/docs/development/ui-checklist).
+- [x] Tests cover the new or changed behavior.
+
+Release Notes:
+
+- Fixed a memory leak when closing a window with the `git: view commit`
+picker open
+
+**File**: `crates/git_ui/src/git_ui.rs` (modified, +30/-5)
 ```diff
-@@ -12502,6 +12502,176 @@ async fn test_unarchive_into_inactive_existing_workspace_does_not_leave_active_d
-     );
+@@ -743,7 +743,7 @@ fn copy_branch_name(workspace: &mut Workspace, cx: &mut Context<Workspace>) {
+ struct RefPickerModal {
+     editor: Entity<Editor>,
+     repo: Entity<Repository>,
+-    workspace: Entity<Workspace>,
++    workspace: WeakEntity<Workspace>,
+     commit_details: Option<CommitDetails>,
+     lookup_task: Option<Task<()>>,
+     _editor_subscription: Subscription,
+@@ -752,7 +752,7 @@ struct RefPickerModal {
+ impl RefPickerModal {
+     fn new(
+         repo: Entity<Repository>,
+-        workspace: Entity<Workspace>,
++        workspace: WeakEntity<Workspace>,
+         window: &mut Window,
+         cx: &mut Context<Self>,
+     ) -> Self {
+@@ -861,7 +861,7 @@ impl RefPickerModal {
+                         workspace.update(cx, |workspace, cx| {
+                             let error = anyhow::anyhow!("View commit failed");
+                             Self::show_git_error_toast(&git_ref_string, error, workspace, cx);
+-                        });
++                        })?;
+                     }
+                 }
+ 
+@@ -962,9 +962,9 @@ fn show_ref_picker(
+         return;
+     };
+ 
+-    let workspace_entity = cx.entity();
++    let workspace_handle = cx.weak_entity();
+     workspace.toggle_modal(window, cx, |window, cx| {
+-        RefPickerModal::new(repo, workspace_entity, window, cx)
++        RefPickerModal::new(repo, workspace_handle, window, cx)
+     });
  }
  
-+#[gpui::test]
-+async fn test_removing_last_project_with_open_file_releases_workspace(cx: &mut TestAppContext) {
-+    init_test(cx);
-+    let filesystem = FakeFs::new(cx.executor());
-+    filesystem
-+        .insert_tree(
-+            "/project-a",
-+            serde_json::json!({"src": {"main.rs": "fn main() {}"}}),
-+        )
-+        .await;
-+    cx.update(|cx| <dyn fs::Fs>::set_global(filesystem.clone(), cx));
-+    let project = project::Project::test(filesystem, ["/project-a".as_ref()], cx).await;
-+    let weak_project = project.downgrade();
-+    let key = project.read_with(cx, |project, cx| ProjectGroupKey::from_project(project, cx));
-+    let (multi_workspace, cx) =
-+        cx.add_window_view(|window, cx| MultiWorkspace::test_new(project, window, cx));
-+    let _sidebar = setup_sidebar(&multi_workspace, cx);
-+    let workspace =
-+        multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
-+    let weak_workspace = workspace.downgrade();
-+    let worktree_id = workspace.read_with(cx, |workspace, cx| {
+@@ -1594,6 +1594,31 @@ mod view_commit_tests {
+         assert!(final_modal_state);
+     }
+ 
++    #[gpui::test]
++    async fn test_closing_window_with_ref_picker_releases_project(cx: &mut TestAppContext) {
++        init_test(cx);
++        let fs = setup_git_repo(cx).await;
++        fs.set_status_for_repo(
++            Path::new("/root/project/.git"),
++            &[("src/main.rs", git::status::StatusCode::Modified.worktree())],
++        );
++        let (project, workspace) = create_test_workspace(fs, cx).await;
++        let cx = &mut VisualTestContext::from_window(*workspace, cx);
++        let weak_project = project.downgrade();
++        drop(project);
++
 +        workspace
-+            .project()
-+            .read(cx)
-+            .visible_worktrees(cx)
-+            .next()
-+            .expect("test worktree")
-+            .read(cx)
-+            .id()
-+    });
-+    workspace
-+        .update_in(cx, |workspace, window, cx| {
-+            workspace.open_path(
-+                (worktree_id, rel_path("src/main.rs")),
-+                None,
-+                true,
-+                window,
-+                cx,
-+            )
-+        })
-+        .await
-+        .expect("open test file");
-+    drop(workspace);
-+    cx.run_until_parked();
-+    let removed = multi_workspace
-+        .update_in(cx, |multi_workspace, window, cx| {
-+            multi_workspace.remove_project_group(&key, window, cx)
-+        })
-+        .await
-+        .expect("remove project");
-+    assert!(removed);
-+    cx.run_until_parked();
-+    cx.update(|window, cx| window.draw(cx).clear(cx));
-+    cx.run_until_parked();
-+    assert!(
-+        weak_workspace.upgrade().is_none(),
-+        "workspace remains alive"
-+    );
-+    assert!(weak_project.upgrade().is_none(), "project remains alive");
-+}
++            .update(cx, |workspace, window, cx| {
++                show_ref_picker(workspace, &git::ViewCommit, window, cx);
++                assert!(workspace.active_modal::<RefPickerModal>(cx).is_some());
++                window.remove_window();
++            })
++            .unwrap();
++        cx.run_until_parked();
 +
-+#[gpui::test]
-+async fn test_removing_project_preserves_replacement_active_thread(cx: &mut TestAppContext) {
-+    use_unique_metadata_databases(cx);
-+    agent_ui::test_support::init_test(cx);
-+    cx.update(|cx| {
-+        ThreadStore::init_global(cx);
-+        ThreadMetadataStore::init_global(cx);
-+        language_model::LanguageModelRegistry::test(cx);
-+        prompt_store::init(cx);
-+    });
-+    let filesystem = FakeFs::new(cx.executor());
-+    filesystem
-+        .insert_tree("/project-a", serde_json::json!({}))
-+        .await;
-+    filesystem
-+        .insert_tree("/project-b", serde_json::json!({}))
-+        .await;
-+    cx.update(|cx| <dyn fs::Fs>::set_global(filesystem.clone(), cx));
-+    let project_a = project::Project::test(filesystem.clone(), ["/project-a".as_ref()], cx).await;
-+    let project_b = project::Project::test(filesystem, ["/project-b".as_ref()], cx).await;
-+    let key = project_b.read_with(cx, |project, cx| ProjectGroupKey::from_project(project, cx));
-+    let (multi_workspace, cx) =
-+        cx.add_window_view(|window, cx| MultiWorkspace::test_new(project_a, window, cx));
-+    let sidebar = setup_sidebar(&multi_workspace, cx);
-+    let workspace_a =
-+        multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
-+    let panel_a = add_agent_panel(&workspace_a, cx);
-+    open_thread_with_connection(&panel_a, StubAgentConnection::new(), cx);
-+    let thread_id = active_thread_id(&panel_a, cx);
-+    let workspace_b = multi_workspace.update_in(cx, |multi_workspace, window, cx| {
-+        multi_workspace.test_add_workspace(project_b, window, cx)
-+    });
-+    let panel_b = add_agent_panel(&workspace_b, cx);
-+    open_thread_with_connection(&panel_b, StubAgentConnection::new(), cx);
-+    cx.run_until_parked();
++        assert!(weak_project.upgrade().is_none());
++    }
 +
-+    let removed = multi_workspace
-+        .update_in(cx, |multi_workspace, window, cx| {
-+            multi_workspace.remove_project_group(&key, window, cx)
-+        })
-+        .await
-+        .expect("project removal should complete");
-+    assert!(removed);
-+    cx.run_until_parked();
-+    sidebar.read_with(cx, |sidebar, _| {
-+        assert!(matches!(
-+            &sidebar.active_entry,
-+            Some(ActiveEntry::Thread { thread_id: active_id, workspace, .. })
-+                if *active_id == thread_id && workspace == &workspace_a
-+        ));
-+    });
-+}
-+
-+#[gpui::test]
-+async fn test_removing_project_releases_active_thread_workspace(cx: &mut TestAppContext) {
-+    use_unique_metadata_databases(cx);
-+    agent_ui::test_support::init_test(cx);
-+    cx.update(|cx| {
-+        ThreadStore::init_global(cx);
-+        ThreadMetadataStore::init_global(cx);
-+        languag
+     #[gpui::test]
+     async fn test_create_tag_at_head(cx: &mut TestAppContext) {
+         init_test(cx);
 ```
 
 ---
 
-### Incident Patch 2: `1dc33875` (2026-12-02)
-**Commit Message**: git: Fix blame for files in non-UTF-8 encodings (#66953)
+### Incident Patch 3: `777e652d` (2026-12-03)
+**Commit Message**: agent_ui: Fix memory leak from accepted inline assists (#67812)
 
 ## Summary
 
-Closes #66870.
+`InlineAssistant` stored every accepted assist's `CodegenAlternative` in
+`confirmed_assists`, which nothing has read since #18240. Each one holds
+the editor's multibuffer and a copy of the edited buffer with its own
+syntax tree, so both stayed alive for the rest of the session, even
+after the file was closed. This removes the map.
 
-Fixes inline blame showing unchanged lines as uncommitted in files
-encoded as Shift_JIS or Windows-1252.
-Previously, Zed sent the editor buffer to Git as UTF-8, so the bytes
-didn’t match the committed file.
+Heap still allocated after accepting assists in `element.rs` (601 KB)
+and closing it:
 
-For non-UTF-8 and BOM-prefixed buffers, this reads blame and decoded
-file contents from the same HEAD commit, then maps the attribution onto
-the buffer using the gutter’s line diff.
-Unchanged lines keep their commits; edited or inserted lines show as
-uncommitted.
-Using the same commit for both reads also keeps attribution correct
-immediately after a commit.
-Plain UTF-8 buffers without a BOM remain on the existing `git blame
---contents -` path.
+| Accepted assists | Before | After |
+|---|---|---|
+| 1 | 18.1 MB | 0.65 MB |
+| 5 | 76.7 MB | 0.63 MB |
 
-This also fixes attribution for UTF-8 BOMs and CRLF/LF differences on
-mapped (non-UTF-8 or BOM) buffers, and works over SSH and collaboration.
-Unsupported cases and failed revision blames fall back to the existing
-blame path.
+Measured with glibc `mallinfo2`, which also counts tree-sitter's
+allocations, in a temporary test.
 
-During a merge that is not committed yet, rows on mapped (non-UTF-8 or
-BOM) buffers that come only from `MERGE_HEAD` show as uncommitted,
-because blame is read from HEAD.
-For example, after `git merge --no-commit other`, the row t
+## Testing
 
-**File**: `crates/buffer_diff/src/buffer_diff.rs` (modified, +23/-9)
+- Added a test that accepts an assist, closes the file, and checks that
+its buffer is released. It fails on `main`.
+- `cargo test -p agent_ui` and `./script/clippy -p agent_ui` pass.
+
+## Self-review
+
+- [x] I've reviewed my diff for quality, security, reliability, and
+performance.
+- [x] UI changes follow the
+[checklist](https://zed.dev/docs/development/ui-checklist).
+- [x] Tests cover the new or changed behavior.
+
+Release Notes:
+
+- Fixed a memory leak after accepting inline assists
+
+**File**: `crates/agent_ui/src/inline_assistant.rs` (modified, +80/-6)
 ```diff
-@@ -1239,15 +1239,7 @@ fn compute_hunks(
-             return tree;
+@@ -10,7 +10,7 @@ use crate::context::load_context;
+ use crate::mention_set::MentionSet;
+ use crate::{
+     AgentPanel,
+-    buffer_codegen::{BufferCodegen, CodegenAlternative, CodegenEvent},
++    buffer_codegen::{BufferCodegen, CodegenEvent},
+     inline_prompt_editor::{CodegenStatus, InlineAssistId, PromptEditor, PromptEditorEvent},
+     terminal_inline_assistant::TerminalInlineAssistant,
+ };
+@@ -90,7 +90,6 @@ pub struct InlineAssistant {
+     assists: HashMap<InlineAssistId, InlineAssist>,
+     assists_by_editor: HashMap<WeakEntity<Editor>, EditorInlineAssists>,
+     assist_groups: HashMap<InlineAssistGroupId, InlineAssistGroup>,
+-    confirmed_assists: HashMap<InlineAssistId, Entity<CodegenAlternative>>,
+     prompt_history: VecDeque<String>,
+     prompt_builder: Arc<PromptBuilder>,
+     fs: Arc<dyn Fs>,
+@@ -107,7 +106,6 @@ impl InlineAssistant {
+             assists: HashMap::default(),
+             assists_by_editor: HashMap::default(),
+             assist_groups: HashMap::default(),
+-            confirmed_assists: HashMap::default(),
+             prompt_history: VecDeque::default(),
+             prompt_builder,
+             fs,
+@@ -1032,8 +1030,6 @@ impl InlineAssistant {
+ 
+             if undo {
+                 assist.codegen.update(cx, |codegen, cx| codegen.undo(cx));
+-            } else {
+-                self.confirmed_assists.insert(assist_id, active_alternative);
+             }
          }
- 
--        let input = InternedInput::new(lines(diff_base.as_ref()), lines(buffer_text.as_str()));
--        let mut diff = Diff::compute(Algorithm::Histogram, &input);
--        // Canonicalize the placement of ambiguous hunks (git's slider/indent
--        // heuristic). Without this, diffs of the same buffer against different
--        // base texts (e.g. HEAD vs index) can anchor the same logical change at
--        // different rows, and code that correlates hunks across those diffs
--        // misbehaves: hunks render as staged when they aren't, and staging or
--        // unstaging them corrupts the index.
--        diff.postprocess_lines(&input);
-+        let diff = diff_lines(diff_base.as_ref(), buffer_text.as_str());
-         let mut sink = HunkSink::new(&diff_base, &diff_base_rope, buffer, diff_options.as_ref());
-         for hunk in diff.hunks() {
-             sink.process_change(hunk.before, hunk.after);
-@@ -1270,6 +1262,28 @@ fn compute_hunks(
- 
-     tree
+     }
+@@ -1507,7 +1503,7 @@ impl InlineAssistant {
+         &mut self,
+         assist_id: InlineAssistId,
+         cx: &mut App,
+-    ) -> Option<Entity<CodegenAlternative>> {
++    ) -> Option<Entity<crate::buffer_codegen::CodegenAlternative>> {
+         self.assists.get(&assist_id).map(|inline_assist| {
+             inline_assist
+                 .codegen
+@@ -2159,3 +2155,81 @@ pub mod evals {
+         }
+     }
  }
 +
-+fn diff_lines(base_text: &str, buffer_text: &str) -> Diff {
-+    let input = InternedInput::new(lines(base_text), lines(buffer_text));
-+    let mut diff = Diff::compute(Algorithm::Histogram, &input);
-+    // Canonicalize the placement of ambiguous hunks (git's slider/indent
-+    // heuristic). Without this, diffs of the same buffer against different
-+    // base texts (e.g. HEAD vs index) can anchor the same logical change at
-+    // different rows, and code that correlates hunks across those diffs
-+    // misbehaves: hunks render as staged when they aren't, and staging or
-+    // unstaging them corrupts the index.
-+    diff.postprocess_lines(&input);
-+    diff
-+}
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::test_support::init_test;
++    use fs::FakeFs;
++    use gpui::TestAppContext;
++    use serde_json::json;
++    use std::path::PathBuf;
++    use util::path;
++    use workspace::{MultiWorkspace, OpenOptions, pane::CloseAllItems};
 +
-+/// Returns the changed rows of `base_text` and `buffer_text`, with the same hunks as a [`BufferDiff`].
-+pub fn changed_row_ranges(base_text: &str, buffer_text: &str) -> Vec<(Range<u32>, Range<u32>)> {
-+    diff_lines(base_text, buffer_text)
-+        .hunks()
-+        .map(|hunk| (hunk.before, hunk.after))
-+        .collect()
-+}
++    #[gpui::test]
++    async fn test_accepted_assist_releases_buffer(cx: &mut TestAppContext) {
++        init_test(cx);
++        cx.update(|cx| {
++            LanguageModelRegistry::test(cx);
++        });
++        let fs = FakeFs::new(cx.executor());
++        fs.insert_tree(path!("/root"), json!({ "a.rs": "fn main() {}\n" }))
++            .await;
++        let project = Project::test(fs.clone(), [path!("/root").as_ref()], cx).await;
++        let (multi_workspace, cx) =
++            cx.add_window_view(|window, cx| MultiWorkspace::test_new(project.clone(), window, cx));
++        let workspace =
++            multi_workspace.read_with(cx, |multi_workspace, _| multi_workspace.workspace().clone());
++        cx.update(|_, cx| {
++            let prompt_builder = Arc::new(PromptBuilder::new(None).unwrap());
++            cx.set_global(InlineAssistant::new(fs.clone(), prompt_builder));
++        });
 +
- struct HunkSink<'a> {
-     diff_base_rope: &'a Rope,
-     buffer: &'a text::BufferSnapshot,
-```
-
-**File**: `crates/collab/tests/integration/editor_tests.rs` (modified, +172/-0)
-```diff
-@@ -5291,6 +5291,178 @@ async fn test_git_blame_is_forwarded(cx_a: &mut TestAppContext, cx_b: &mut TestA
-     assert_eq!(forwarded_blame, blame_at_revision);
- }
- 
-+#[gpui::test(iterations = 10)]
-+async fn test_git_blame_for_requested_version(
-+    cx_a: &mut TestAppContext,
-+    cx_b: &mut TestAppContext,
-+) {
-+    let mut server = TestServer::start(cx_a.executor()).await;
-+    let client_a = server.create_client(cx_a, "user_a").await;
-+    let client_b = server.create_client(cx_b, "user_b").await;
-+    server
-+        .create_room(&mut [(&client_a, cx_a), (&client_b, cx_b)])
-+        .await;
-+    let active_call_a = cx_a.read(ActiveCall::global);
-+    cx_a.update(editor::init);
-+    cx_b.update(editor::init);
-+
-+    let shift_jis_text = "一行目の日本語\n二行目の日本語\n三行目の日本語\n";
-+    let shift_jis_bytes = b"\x88\xea\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n\x93\xf1\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n\x8e\x4f\x8d\x73\x96\xda\x82\xcc\x93\xfa\x96\x7b\x8c\xea\n".to_vec();
-+    let fs = client_a.fs();
-+    fs.insert_tree(
-+        path!("/my-repo"),
-+        json!({ ".git": {}, "filtered.txt": "\u{feff}one\ntwo\n" }),
-+    )
-+    .await;
-+    fs.insert_file(path!("/my-repo/shift_jis.txt"), shift_jis_bytes.clone())
-+        .await;
-+    let dot_git = Path::new(path!("/my-repo/.git"));
-+    let head_sha = "a".repeat(40);
-+    fs.with_git_state(dot_git, true, |state| {
-+        state
-+            .head_contents
-+            .insert(repo_path("shift_jis.txt"), shift_jis_bytes);
-+        state
-+            .head_contents
-+            .insert(repo_path("filtered.txt"), b"\xef\xbb\xbfone\n".to_vec());
-+        state.index_contents = state.head_contents.clone();
-+        state.refs.insert("HEAD".into(), head_sha.clone());
-+        state.blames_at_revision.insert(
-+            (repo_path("shift_jis.txt"), head_sha.parse().unwrap()),
-+            git::blame::Blame {
-+                entries: vec![blame_entry("1b1b1b", 0..2), blame_entry("0d0d0d", 2..3)],
-+                ..Default::default()
-+            },
-+        );
-+        state
-+            .paths_with_filter_or_ident
-+            .insert(repo_path("filtered.txt"));
-+    })
-+    .unwrap();
-+    fs.set_blame_for_repo(
-+        dot_git,
-+        vec![(
-+            repo_path("filtered.txt"),
-+            git::blame::Blame {
-+                entries: vec![blame_entry("3a3a3a", 0..2)],
-+                ..Default::default()
-+            },
-+        )],
-+    );
-+
-+    let (project_a, worktree_id) = client_a.build_local_project(path!("/my-repo"), cx_a).await;
-+    let project_id = active_call_a
-+        .update(cx_a, |call, cx| call.share_project(project_a.clone(), cx))
-+        .await
-+        .unwrap();
-+    let buffer_a = project_a
-+        .update(cx_a, |project, cx| {
-+            project.open_buffer((worktree_id, rel_path("shift_jis.txt")), cx)
-+        })
-+        .await
-+        .unwrap();
-+    buffer_a.read_with(cx_a, |buffer, _| assert_eq!(buffer.text(), shift_jis_text));
-+
-+    let project_b = client_b.join_remote_project(project_id, cx_b).await;
-+    let (workspace_b, cx_b) = client_b.build_workspace(&project_b, cx_b);
-+    let editor_b = workspace_b
-+        .update_in(cx_b, |workspace, window, cx| {
-+            workspace.open_path(
-+                (worktree_id, rel_path("shift_jis.txt")),
-+                None,
-+                true,
-+                window,
-+                cx,
-+            )
-+        })
-+        .await
-+        .unwrap()
-+        .downcast::<Editor>()
-+        .unwrap();
-+    let buffer_b = editor_b.update(cx_b, |editor, cx| {
-+        editor.buffer().read(cx).as_singleton().unwrap()
-+    });
-+    let buffer_id_b = buffer_b.read_with(cx_b, |buffer, _| buffer.remote_id());
-+
-+    buffer_b.update(cx_b, |buffer, cx| {
-+        let second_row = Point::new(1, 0)..Point::new(1, buffer.line_len(1));
-+        buffer.edit([(second_row, "changed")], None, cx);
-+    });
-+    cx_a.executor().run_until_parked();
-+
-+    // The host moves past the version that the guest asks for.
-+    buffer_a.update(cx_a, |buffer, cx| {
-+        buffer.edit([(Point::zero()..Point::zero(), "later\n")], None, cx);
-+    });
-+    let blame = project_b.update(cx_b, |project, cx| {
-+        project.blame_buffer(&buffer_b, None, cx)
-+    });
-+    editor_b.update_in(cx_b, |editor, window, cx| {
-+        editor.toggle_git_blame(&git::Blame {}, window, cx);
-+    });
-+    cx_a.executor().run_until_parked();
-+
-+    let commit_rows = |blame: git::blame::Blame| {
-+        blame
-+            .entries
-+            .into_iter()
-+            .map(|entry| (entry.sha, entry.range))
-+            .collect::<Vec<_>>()
-+    };
-+    assert_eq!(
-+        commit_rows(blame.await.unwrap().unwrap()),
-+        [
-+            ("1b1b1b".parse().unwrap(), 0..1),
-+            ("0d0d0d".parse().unwrap(), 2..3)
-+        ]
-+    );
-+    buffer_b.read_with(cx_b, |buffer, _| {
-+        assert_eq!(
-+            buffer.text(),
-+            "later\n一行目の日本語\nchanged\n三行目の日本語\n"
-+        )
-+    });
-+  
-```
-
-**File**: `crates/fs/src/fake_git_repo.rs` (modified, +20/-0)
-```diff
-@@ -67,6 +67,7 @@ pub struct FakeGitRepositoryState {
-     pub oids: HashMap<Oid, Vec<u8>>,
-     pub blames: HashMap<RepoPath, Blame>,
-     pub blames_at_revision: HashMap<(RepoPath, Oid), Blame>,
-+    pub paths_with_filter_or_ident: HashSet<RepoPath>,
-     pub current_branch_name: Option<String>,
-     pub default_branch_ref: Option<String>,
-     pub branches: HashSet<String>,
-@@ -100,6 +101,7 @@ impl FakeGitRepositoryState {
-             unmerged_paths: Default::default(),
-             blames: Default::default(),
-             blames_at_revision: Default::default(),
-+            paths_with_filter_or_ident: Default::default(),
-             current_branch_name: Default::default(),
-             default_branch_ref: Some("refs/remotes/origin/main".into()),
-             branches: Default::default(),
-@@ -424,6 +426,24 @@ impl GitRepository for FakeGitRepository {
-         self.executor.spawn(fut).boxed()
-     }
- 
-+    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>> {
-+        let contents = self.load_revisions(vec![revision]);
-+        async move {
-+            contents
-+                .await?
-+                .pop()
-+                .flatten()
-+                .context("revision not found")
-+        }
-+        .boxed()
-+    }
-+
-+    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>> {
-+        self.with_state_async(false, move |state| {
-+            Ok(state.paths_with_filter_or_ident.contains(&path))
-+        })
-+    }
-+
-     fn show(&self, commit: String) -> BoxFuture<'_, Result<CommitDetails>> {
-         self.with_state_async(false, move |state| {
-             let sha = match state.refs.get(&commit) {
-```
-
-**File**: `crates/git/src/repository.rs` (modified, +353/-0)
-```diff
-@@ -829,6 +829,10 @@ pub trait GitRepository: Send + Sync {
-     fn load_revisions(&self, revisions: Vec<String>)
-     -> BoxFuture<'_, Result<Vec<Option<Vec<u8>>>>>;
- 
-+    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>>;
-+
-+    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>>;
-+
-     fn head_sha(&self) -> BoxFuture<'_, Option<String>> {
-         async move {
-             self.revparse_batch(vec!["HEAD".into()])
-@@ -1817,6 +1821,33 @@ impl GitRepository for RealGitRepository {
-             .boxed()
-     }
- 
-+    fn load_textconv_revision(&self, revision: String) -> BoxFuture<'_, Result<Vec<u8>>> {
-+        let git = self.git_binary_in_worktree();
-+        self.executor
-+            .spawn(async move {
-+                let output = git?
-+                    .build_command(&["cat-file", "--textconv"])
-+                    .arg(&revision)
-+                    .kill_on_drop(true)
-+                    .output()
-+                    .await?;
-+                anyhow::ensure!(
-+                    output.status.success(),
-+                    "git cat-file --textconv failed: {}",
-+                    String::from_utf8_lossy(&output.stderr)
-+                );
-+                Ok(output.stdout)
++        let editor = workspace
++            .update_in(cx, |workspace, window, cx| {
++                workspace.open_abs_path(
++                    PathBuf::from(path!("/root/a.rs")),
++                    OpenOptions::default(),
++                    window,
++                    cx,
++                )
 +            })
-+            .boxed()
-+    }
-+
-+    fn has_filter_or_ident_attribute(&self, path: RepoPath) -> BoxFuture<'_, Result<bool>> {
-+        let git = self.git_binary_in_worktree();
-+        self.executor
-+            .spawn(async move { has_filter_or_ident_attribute_in_git(&git?, &path).await })
-+            .boxed()
-+    }
-+
-     fn load_revisions(
-         &self,
-         revisions: Vec<String>,
-@@ -4285,6 +4316,103 @@ fn checkpoint_author_envs() -> HashMap<String, String> {
-     ])
- }
- 
-+async fn has_filter_or_ident_attribute_in_git(git: &GitBinary, path: &RepoPath) -> Result<bool> {
-+    let attributes = git
-+        .build_command(&["check-attr", "-z", "-a", "--"])
-+        .arg(path.as_unix_str())
-+        .kill_on_drop(true)
-+        .output()
-+        .await?;
-+    anyhow::ensure!(
-+        attributes.status.success(),
-+        "git check-attr failed: {}",
-+        String::from_utf8_lossy(&attributes.stderr)
-+    );
-+    let fields = attributes
-+        .stdout
-+        .split(|byte| *byte == 0)
-+        .collect::<Vec<_>>();
-+    let mut filter_driver = None;
-+    for field in fields.chunks_exact(3) {
-+        match (field[1], field[2]) {
-+            (b"ident", b"set") => return Ok(true),
-+            (b"filter", driver) => filter_driver = Some(driver),
-+            _ => {}
-+        }
-+    }
-+    let Some(filter_driver) = filter_driver else {
-+        return Ok(false);
-+    };
-+
-+    let config = git
-+        .build_command(&["config", "-z", "--get-regexp", r"^filter\."])
-+        .env_remove("GIT_CONFIG")
-+        .kill_on_drop(true)
-+        .output()
-+        .await?;
-+    anyhow::ensure!(
-+        config.status.success() || config.status.code() == Some(1),
-+        "git config failed: {}",
-+        String::from_utf8_lossy(&config.stderr)
-+    );
-+    Ok(has_configured_clean_filter(&config.stdout, filter_driver))
-+}
-+
-+fn has_configured_clean_filter(config_stdout: &[u8], filter_driver: &[u8]) -> bool {
-+    let prefix = [b"filter.", filter_driver, b"."].concat();
-+    let mut has_clean = false;
-+    let mut process = None;
-+    let mut is_required = false;
-+    for entry in config_stdout.split(|byte| *byte == 0) {
-+        let Some(rest) = entry.strip_prefix(prefix.as_slice()) else {
-+            continue;
-+        };
-+        let (variable, value) = match rest.iter().position(|byte| *byte == b'\n') {
-+            Some(newline) => (&rest[..newline], Some(&rest[newline + 1..])),
-+            None => (rest, None),
-+        };
-+        match variable {
-+            b"clean" => has_clean = value.is_none_or(|value| !value.is_empty()),
-+            b"process" => process = Some(value.is_none_or(|value| !value.is_empty())),
-+            b"required" => is_required = value.is_none_or(|value| !git_bool_is_false(value)),
-+            _ => {}
-+        }
-+    }
-+    process.unwrap_or(has_clean) || is_required
-+}
-+
-+fn git_bool_is_false(value: &[u8]) -> bool {
-+    if value.is_empty()
-+        || value.eq_ignore_ascii_case(b"false")
-+        || value.eq_ignore_ascii_case(b"no")
-+        || value.eq_ignore_ascii_case(b"off")
-+    {
-+        return true;
-+    }
-+    let start = value
-+        .iter()
-+        .position(|byte| !matches!(byte, b' ' | b'\t' | b'\n' | b'\x0b' | b'\x0c' | b'\r'))
-+        .unwrap_or(value.len());
-+    let digits = &value[start..];
-+    let digits = digits
-+        .strip_prefix(b"+")
-+        .or_else(|| digits.strip_prefix(b"-"))
-+        .unwrap_or(digits);
-+    let digits = digits
-+        .strip_suffix(b"k")
-+        .or_else(|| digits.strip_suffix(b"K"))
-+        .or_else(|| digits.strip_suffix(b"m"))
-+        .or_else(|| digits.strip_suffix(b"M"))
-+        .or_else(|| digits.strip_suffix(b"g"))
-+        .or_els
-```
-
-**File**: `crates/project/src/git_store.rs` (modified, +269/-0)
-```diff
-@@ -22,6 +22,7 @@ use buffer_diff::{
- use client::ProjectId;
- use collections::HashMap;
- pub use conflict_set::{ConflictRegion, ConflictSet, ConflictSetSnapshot, ConflictSetUpdate};
-+use encoding_rs::{ISO_2022_JP, UTF_8, UTF_16BE, UTF_16LE};
- use file_content::{decode_text, encode_text};
- use fs::{Fs, RemoveOptions};
- use futures::{
-@@ -2344,9 +2345,19 @@ impl GitStore {
-         let line_ending = buffer.line_ending();
-         let version = version.unwrap_or(buffer.version());
-         let buffer_id = buffer.remote_id();
-+        let head_blame = blame_at_head(
-+            repo.read(cx),
-+            repo_path.clone(),
-+            buffer,
-+            content.clone(),
-+            cx,
-+        );
- 
-         let repo = repo.downgrade();
-         cx.spawn(async move |_, cx| {
-+            if let Some(blame) = head_blame.await? {
-+                return Ok(Some(blame));
-+            }
-             let repository_state = repo
-                 .update(cx, |repo, _| repo.repository_state.clone())?
-                 .await
-@@ -2371,6 +2382,27 @@ impl GitStore {
-         })
-     }
- 
-+    #[cfg(any(test, feature = "test-support"))]
-+    pub fn blame_buffer_at_head(
-+        &self,
-+        buffer: &Entity<Buffer>,
-+        cx: &mut Context<Self>,
-+    ) -> Task<Result<Option<Blame>>> {
-+        let buffer = buffer.read(cx);
-+        let Some((repo, repo_path)) =
-+            self.repository_and_path_for_buffer_id(buffer.remote_id(), cx)
-+        else {
-+            return Task::ready(Err(anyhow!("failed to find a git repository for buffer")));
-+        };
-+        blame_at_head(
-+            repo.read(cx),
-+            repo_path,
-+            buffer,
-+            buffer.as_rope().clone(),
-+            cx,
-+        )
-+    }
-+
-     pub fn get_permalink_to_line(
-         &self,
-         buffer: &Entity<Buffer>,
-@@ -11870,6 +11902,130 @@ impl Repository {
-     }
- }
- 
-+fn blame_at_head(
-+    repo: &Repository,
-+    repo_path: RepoPath,
-+    buffer: &Buffer,
-+    content: Rope,
-+    cx: &App,
-+) -> Task<Result<Option<Blame>>> {
-+    if buffer.encoding() == UTF_8 && !buffer.has_bom() {
-+        return Task::ready(Ok(None));
-+    }
-+    let is_untracked = repo
-+        .status_for_path(&repo_path)
-+        .is_some_and(|entry| entry.status.is_untracked());
-+    let Some(head_sha) = repo
-+        .head_commit
-+        .as_ref()
-+        .map(|commit| commit.sha.clone())
-+        .filter(|_| !is_untracked)
-+    else {
-+        return Task::ready(Ok(None));
-+    };
-+    let repository_state = repo.repository_state.clone();
-+
-+    cx.background_spawn(async move {
-+        let revision: Oid = head_sha.parse()?;
-+        let RepositoryState::Local(LocalRepositoryState { backend, .. }) =
-+            repository_state.await.map_err(|err| anyhow!(err))?
-+        else {
-+            return Ok(None);
-+        };
-+        let Some(mut head) = backend
-+            .load_textconv_revision(format!("{revision}:{}", repo_path.as_unix_str()))
 +            .await
-+            .ok()
-+            .and_then(|content| decode_text(content).ok())
-+        else {
-+            return Ok(None);
-+        };
-+        if [ISO_2022_JP, UTF_16LE, UTF_16BE].contains(&head.encoding) {
-+            return Ok(None);
-+        }
-+        if backend
-+            .has_filter_or_ident_attribute(repo_path.clone())
-+            .await
-+            .log_err()
-+            .unwrap_or(true)
-+        {
-+            return Ok(None);
-+        }
-+        if head.text.is_empty() {
-+            return Ok(Some(Blame::default()));
-+        }
-+        text::LineEnding::normalize(&mut head.text);
-+        let is_unchanged = content.chunks().equals_str(&head.text);
-+
-+        let Some(blame) = backend
-+            .blame_at_revision(repo_path.clone(), revision)
-+            .await
-+            .with_context(|| format!("Failed to blame {:?}", repo_path.as_ref()))
-+            .log_err()
-+        else {
-+            return Ok(None);
-+        };
-+        let buffer_text = (!is_unchanged).then(|| content.to_string());
-+        let entries =
-+            map_head_blame_through_diff(blame.entries, &head.text, buffer_text.as_deref());
-+        Ok(entries.map(|entries| Blame { entries, ..blame }))
-+    })
-+}
-+
-+fn map_head_blame_through_diff(
-+    head_entries: Vec<git::blame::BlameEntry>,
-+    head_text: &str,
-+    buffer_text: Option<&str>,
-+) -> Option<Vec<git::blame::BlameEntry>> {
-+    let head_row_count = head_text.split_inclusive('\n').count() as u32;
-+    if head_entries.iter().map(|entry| entry.range.end).max() != Some(head_row_count) {
-+        return None;
-+    }
-+    let Some(buffer_text) = buffer_text else {
-+        return Some(head_entries);
-+    };
-+
-+    let mut mapped = Vec::new();
-+    let mut entry_ix = 0;
-+    let mut head_row = 0;
-+    let mut buffer_row = 0;
-+    let mut keep_rows = |head_rows: Range<u32>, buffer_start: u32| {
-+        while let Some(entry) = head_entries.get(entry_ix) {
-+            let start = entry.range.start.max(head_rows.start);
-+           
-```
-
-**File**: `crates/project/tests/integration/project_tests.rs` (modified, +719/-1)
-```diff
-@@ -17847,6 +17847,682 @@ async fn test_staging_non_utf8_hunk_preserves_index_encoding(cx: &mut gpui::Test
-     );
- }
- 
-+#[gpui::test]
-+async fn test_blame_buffer_at_head(cx: &mut gpui::TestAppContext) {
-+    disable_git_global_config();
-+    init_test(cx);
-+    cx.executor().allow_parking();
-+
-+    struct Case {
-+        file_name: &'static str,
-+        renamed_from: Option<&'static str>,
-+        first: Vec<u8>,
-+        second: Vec<u8>,
-+        working_copy: Option<Vec<u8>>,
-+        edited_row: u32,
-+        mapped_from_head: bool,
-+        row_commits: &'static [u8],
-+    }
-+
-+    let encode = |text: &str, encoding, has_bom| {
-+        file_content::encode_text(text.to_owned(), encoding, has_bom)
-+    };
-+    let latin_first = "x = \"café\"\ny = \"crème brûlée\"\nz = \"déjà vu\"\n";
-+    let latin_second = "x = \"café\"\ny = \"crème brûlée\"\nz = \"déjà vu!\"\n";
-+    let utf_8 = |file_name, working_copy| Case {
-+        file_name,
-+        renamed_from: None,
-+        first: latin_first.as_bytes().to_vec(),
-+        second: latin_second.as_bytes().to_vec(),
-+        working_copy,
-+        edited_row: 1,
-+        mapped_from_head: true,
-+        row_commits: &[1, 0, 2],
-+    };
-+    let iso_2022_jp_first = b"head\n\\\n\x1b$BF|K\\8l\x1b(B\ntail\nanchor\n".to_vec();
-+    let iso_2022_jp_second = [b"\x1b(J".as_slice(), &iso_2022_jp_first].concat();
-+    let hungarian_first = "név = \"Béla\"\nár = \"drága\"\n";
-+    let hungarian_second = format!(
-+        "{hungarian_first}főnök = \"Győző\"\nszöveg = \"gyönyörű tűzőgép, őrült űrhajó\"\n"
-+    );
-+    let windows_1250_first = encode(hungarian_first, encoding_rs::WINDOWS_1250, false);
-+    let windows_1250_second = encode(&hungarian_second, encoding_rs::WINDOWS_1250, false);
-+    for (contents, encoding, second_row) in [
-+        (&iso_2022_jp_first, encoding_rs::ISO_2022_JP, "\\"),
-+        (&iso_2022_jp_second, encoding_rs::ISO_2022_JP, "¥"),
-+        (
-+            &windows_1250_first,
-+            encoding_rs::WINDOWS_1250,
-+            "ár = \"drága\"",
-+        ),
-+        (
-+            &windows_1250_second,
-+            encoding_rs::WINDOWS_1252,
-+            "ár = \"drága\"",
-+        ),
-+    ] {
-+        let decoded = file_content::decode_text(contents.clone()).unwrap();
-+        assert_eq!(decoded.encoding, encoding);
-+        assert_eq!(decoded.text.lines().nth(1), Some(second_row));
-+    }
-+    let cases = [
-+        Case {
-+            mapped_from_head: false,
-+            ..utf_8("plain_utf8.py", None)
-+        },
-+        Case {
-+            first: encode(latin_first, encoding_rs::WINDOWS_1252, false),
-+            second: encode(latin_second, encoding_rs::WINDOWS_1252, false),
-+            ..utf_8("latin.py", None)
-+        },
-+        utf_8(
-+            "reencoded.py",
-+            Some(encode(latin_second, encoding_rs::WINDOWS_1252, false)),
-+        ),
-+        utf_8(
-+            "bom_added.py",
-+            Some(encode(latin_second, encoding_rs::UTF_8, true)),
-+        ),
-+        Case {
-+            first: encode("a\nb\nc\nd\n", encoding_rs::UTF_8, true),
-+            second: encode("a\nb\nC\nd\n", encoding_rs::UTF_8, true),
-+            row_commits: &[1, 0, 2, 1],
-+            ..utf_8("bom_committed.py", None)
-+        },
-+        Case {
-+            first: encode("a\r\nb\r\nc\nd\r\n", encoding_rs::UTF_8, true),
-+            second: encode("a\r\nb\r\nc\nD\r\n", encoding_rs::UTF_8, true),
-+            row_commits: &[1, 0, 1, 2],
-+            ..utf_8("mixed_line_endings.txt", None)
-+        },
-+        Case {
-+            first: encode("keep\nP上Q\nnext\n", encoding_rs::UTF_16LE, true),
-+            second: encode("keep\nQ\nnext\n", encoding_rs::UTF_16LE, true),
-+            edited_row: 2,
-+            row_commits: &[1, 2],
-+            ..utf_8("working_tree_encoding.txt", None)
-+        },
-+        Case {
-+            first: encode("keep\nP上Q\nnext\n", encoding_rs::UTF_16BE, true),
-+            second: encode("keep\nQ\nnext\n", encoding_rs::UTF_16BE, true),
-+            edited_row: 2,
-+            mapped_from_head: false,
-+            row_commits: &[],
-+            ..utf_8("utf_16be.txt", None)
-+        },
-+        Case {
-+            first: encode("keep\nP上Q\nnext", encoding_rs::UTF_16LE, true),
-+            second: encode("keep\nP\nnext", encoding_rs::UTF_16LE, true),
-+            edited_row: 2,
-+            mapped_from_head: false,
-+            row_commits: &[],
-+            ..utf_8("utf_16le.txt", None)
-+        },
-+        Case {
-+            first: iso_2022_jp_first,
-+            second: iso_2022_jp_second,
-+            edited_row: 3,
-+            mapped_from_head: false,
-+            row_commits: &[0, 0, 0, 0, 1],
-+            ..utf_8("iso_2022_jp.txt", None)
-+        },
-+        Case {
-+            first: [
-+                b"\xfe\xff\x00\n".as_slice(),
-+                &encode("café?\ndéjà\n", encoding_rs::WINDOWS_1252, false),
-+            ]
-+            .concat(),
-+            second: encode("café?\ndéjà\n", encoding_rs::
-```
-
----
-
-### Incident Patch 3: `27c23f82` (2026-12-02)
-**Commit Message**: git_ui: Show additional Git graph references when space permits (#66932)
-
-## Summary
-
-Closes #66879.
-
-The Git graph currently shows one reference label and a `+N` badge even
-when the Refs column has room for more labels.
-
-This change measures the reference chips using GPUI and displays as many
-as fit in the current column width. It keeps the existing
-primary-reference preference and preserves the order of the remaining
-references. A long reference is not skipped to display shorter ones
-after it.
-
-The primary label can still truncate in narrow columns. The overflow
-badge, tooltip, and context menu use only the references that remain
-hidden. Labels update as the column is resized, and the badge disappears
-when all references fit.
-
-### Before / after
-Before:
-<img width="716" height="392" alt="image"
-src="https://github.com/user-attachments/assets/0a0fbb9c-3fe6-443d-9621-749ebd906115"
-/>
-
-After:
-
-<img width="1070" height="392" alt="image"
-src="https://github.com/user-attachments/assets/edfd4cd3-8000-477d-96ad-4ae8d52781ac"
-/>
-<img width="300" height="193" alt="image"
-src="https://github.com/user-attachments/assets/4e9ed3e9-2d63-4287-ab94-968840522cc3"
-/>
-<img width="457" height="193" a
-
-**File**: `crates/git_ui/src/git_graph.rs` (modified, +467/-71)
-```diff
-@@ -19,12 +19,12 @@ use git::{
-     status::{FileStatus, StatusCode, TrackedStatus},
- };
- use gpui::{
--    Action, Anchor, AnyElement, App, Bounds, ClickEvent, ClipboardItem, DefiniteLength,
--    DismissEvent, Div, DragMoveEvent, ElementId, Empty, Entity, EventEmitter, FocusHandle,
--    Focusable, Hsla, MouseButton, MouseDownEvent, PathBuilder, Pixels, Point, ScrollEvent,
--    ScrollHandle, ScrollStrategy, SharedString, Stateful, Subscription, Task, TextStyleRefinement,
--    UniformListScrollHandle, WeakEntity, Window, actions, anchored, deferred, point, prelude::*,
--    px, uniform_list,
-+    Action, Anchor, AnyElement, App, AvailableSpace, Bounds, ClickEvent, ClipboardItem,
-+    DefiniteLength, DevicePixels, DismissEvent, Div, DragMoveEvent, ElementId, Empty, Entity,
-+    EventEmitter, FocusHandle, Focusable, Hsla, MouseButton, MouseDownEvent, PathBuilder, Pixels,
-+    Point, ScrollEvent, ScrollHandle, ScrollStrategy, SharedString, Stateful, Subscription, Task,
-+    TextStyleRefinement, UniformListScrollHandle, WeakEntity, Window, actions, anchored,
-+    container_query, deferred, point, prelude::*, px, uniform_list,
- };
- use language::line_diff;
- use markdown::{Markdown, MarkdownElement};
-@@ -85,6 +85,49 @@ const GRAPH_COLUMN_INDEX: usize = 1;
- const GRAPH_LAYOUT_TABLE_OFFSET: usize = 2;
- const ROW_VERTICAL_PADDING: Pixels = px(4.0);
- 
-+const REF_CHIP_GAP: Rems = rems(0.25);
-+const REF_LABEL_PADDING: Rems = rems(0.375);
-+
-+enum RefChipMeasurement {
-+    Reference(usize),
-+    Overflow(usize),
-+}
-+
-+fn fitting_ref_count(
-+    ref_count: usize,
-+    available_width: DevicePixels,
-+    gap: DevicePixels,
-+    mut measure: impl FnMut(RefChipMeasurement) -> DevicePixels,
-+) -> usize {
-+    // The primary reference is always shown, so a lone chip needs no measurement.
-+    if ref_count <= 1 {
-+        return ref_count;
-+    }
-+
-+    let mut prefix_width = DevicePixels(0);
-+    let mut visible_count = 1;
-+    for index in 0..ref_count {
-+        if index > 0 {
-+            prefix_width += gap;
-+        }
-+        prefix_width += measure(RefChipMeasurement::Reference(index));
-+        if prefix_width > available_width {
-+            break;
-+        }
-+        let count = index + 1;
-+        if count == ref_count {
-+            // The final chip can fit even when the preceding prefix plus its badge could not.
-+            return count;
-+        }
-+        if prefix_width + gap + measure(RefChipMeasurement::Overflow(ref_count - count))
-+            <= available_width
-+        {
-+            visible_count = count;
-+        }
-+    }
-+    visible_count
-+}
-+
- struct CopiedState {
-     copied_at: Option<Instant>,
- }
-@@ -1923,6 +1966,118 @@ impl GitGraph {
-         Some(SharedString::from(name.to_string()))
-     }
- 
-+    fn ref_chip(name: SharedString, accent_color: Hsla, is_head: bool, background: Hsla) -> Chip {
-+        Chip::new(name)
-+            .label_size(LabelSize::Small)
-+            .truncate()
-+            .map(|chip| {
-+                if is_head {
-+                    chip.icon(IconName::Check)
-+                        .bg_color(background.blend(accent_color.opacity(0.25)))
-+                        .border_color(accent_color.opacity(0.5))
-+                } else {
-+                    chip.icon(IconName::GitBranch)
-+                        .icon_color(Color::Custom(accent_color))
-+                        .bg_color(background.blend(accent_color.opacity(0.08)))
-+                        .border_color(accent_color.opacity(0.25))
-+                }
++            .unwrap()
++            .downcast::<Editor>()
++            .unwrap();
++        let buffer = editor.read_with(cx, |editor, cx| {
++            editor.buffer().read(cx).as_singleton().unwrap().downgrade()
++        });
++        let thread_store = cx.update(|_, cx| cx.new(|cx| ThreadStore::new(cx)));
++        cx.update(|window, cx| {
++            InlineAssistant::update_global(cx, |assistant, cx| {
++                let assist_id = assistant
++                    .assist(
++                        &editor,
++                        workspace.downgrade(),
++                        project.downgrade(),
++                        thread_store,
++                        None,
++                        window,
++                        cx,
++                    )
++                    .unwrap();
++                assistant.finish_assist(assist_id, false, window, cx);
 +            })
-+    }
++        });
++        drop(editor);
++        workspace
++            .update_in(cx, |workspace, window, cx| {
++                workspace.active_pane().update(cx, |pane, cx| {
++                    pane.close_all_items(&CloseAllItems::default(), window, cx)
++                })
++            })
++            .await
++            .unwrap();
++        cx.run_until_parked();
 +
-+    fn prioritize_head_ref(
-+        ref_names: &mut [SharedString],
-+        head_branch_name: &Option<SharedString>,
-+    ) {
-+        if let Some(index) = ref_names
-+            .iter()
-+            .position(|name| Self::is_head_ref(name, head_branch_name))
-+        {
-+            ref_names[..=index].rotate_right(1);
-+        }
++        assert!(buffer.upgrade().is_none());
 +    }
-+
-+    fn render_fitting_ref_chips(
-+        &self,
-+        ref_names: Vec<SharedString>,
-+        head_branch_name: &Option<SharedString>,
-+        accent_color: Hsla,
-+        background: Hsla,
-+        commit_idx: usize,
-+        show_connector: bool,
-+        width: Pixels,
-+        window: &mut Window,
-+        cx: &mut Context<Self>,
-+    ) -> AnyElement {
-+        let available_space = gpui::size(AvailableSpace::MaxContent, AvailableSpace::MaxContent);
-+        // Sum snapped metrics in device pixels so fractional display scales cannot
-+        // introduce floating-point errors at exact fitting boundaries.
-+        let scale_factor = window.scale_factor();
-+        let device_pixels = |width: Pixels| DevicePixels((width * scale_factor).round().to_i32());
-+        let gap = device_pixels(window.pixel_snap(REF_CHIP_GAP.to_pixels(window.rem_size())));
-+        let available_width = device_pixels(width)
-+            - device_pixels(window.pixel_snap(REF_LABEL_PADDING.to_pixels(window.rem_size())))
-+            - if show_connector { gap } else { DevicePixels(0) };
-+        let visible_count = fitting_re
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67776** (2026-12-03): multi_buffer: Snapshot each buffer once per sync (@ptweezy)
-- **PR #67775** (2026-12-03): Fix retained workspaces after project removal (@vitaliytv)
-- **PR #67774** (2026-12-03): editor: Use the filtering query to rank snippet completions (@weirane)
-- **PR #67767** (2026-12-03): search: Fix the Focus Editor shortcut in buffer search (@IbrahimKhan12)
-- **PR #67763** (closed): Allow opening URLs in editor and terminal in browser or copy them to clipboard (@robert7k)
-- **PR #67752** (2026-12-03): editor: Keep hunk controls off the cursor line (@smitbarmase)
+- **PR #67853** (2026-12-04): sandbox: Mac sandbox API for direct last-rule-wins ordering (@cameron1024)
+- **PR #67850** (2026-12-04): sandbox: Allow /dev/ssh control on mac (@cameron1024)
+- **PR #67848** (2026-12-04): platform_title_bar: Fix Windows caption button height (@Veykril)
+- **PR #67847** (2026-12-04): gpui_windows: Fix native window teardown ordering (@Veykril)
+- **PR #67844** (2026-12-04): Compile tree-sitter queries in parallel (@SomeoneToIgnore)
+- **PR #67843** (2026-12-04): gpui: Simplify sum tree usage in lists (@Veykril)
 
 ---
 
@@ -3448,49 +2773,33 @@ src="https://github.com/user-attachments/assets/4e9ed3e9-2d63-4287-ab94-96884052
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. retained workspaces after project removal
+## X. notifications: Fix memory leak from status toasts
 
 **RULE**:
-When implementing operations in `crates/sidebar/src/sidebar.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/notifications/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c11a2c02`: retained workspaces after project removal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb373728`: notifications: Fix memory leak from status toasts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/sidebar/src/sidebar.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/notifications/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                MultiWorkspaceEvent::WorkspaceRemoved(workspace_id) => {
-                    if this
-                        .active_entry
-                        .as_ref()
-                        .is_some_and(|entry| entry.workspace().entity_id() == *workspace_id)
-                    {
-                        this.active_entry = None;
-                    }
-                    this.schedule_update_entries(false, cx);
-                }
-                MultiWorkspaceEvent::ProjectGroupsChanged => {
-                    .map(Entity::downgrade)
-            let open_workspaces = open_workspaces
-                .iter()
-                .filter_map(WeakEntity::upgrade)
-                .collect::<Vec<_>>();
+[dev-dependencies]
+gpui = { workspace = true, features = ["test-support"] }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                MultiWorkspaceEvent::WorkspaceRemoved(_)
-                | MultiWorkspaceEvent::ProjectGroupsChanged => {
-                    .cloned()
-            let open_workspaces = open_workspaces.clone();
+test = false
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c11a2c02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb373728` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

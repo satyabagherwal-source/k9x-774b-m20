@@ -4,22 +4,22 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/deeporg",
-  "source_version": "29ae34d4",
+  "source_version": "1a966bc4",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T19:41:54.015Z",
+  "timestamp": "2026-12-04T18:58:38.209Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `29ae34d4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T19:41:54.015Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/deeporg) (Revision: `1a966bc4`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T18:58:38.209Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dosco/deeporg` (Commit: `29ae34d4`)
+- **Target Repository**: `dosco/deeporg` (Commit: `1a966bc4`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-deeporg-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/deeporg](https://github.com/dosco/deeporg))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T19:41:52.283Z  
+> **Harvest Timestamp**: 2026-12-04T18:58:36.037Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3257 stars
+- **Stars / Engagement**: 3259 stars
 
 ---
 
@@ -2563,241 +2563,271 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `29ae34d4` (2026-12-03)
-**Commit Message**: fix(agent): refuse writes inside agent-started workflows while approvals are required
+### Incident Patch 1: `1a966bc4` (2026-12-04)
+**Commit Message**: chore: upgrade Ax Go dependency to 25.4.19
 
-A workflow the agent ran through gj_workflow_execution executed its
-script's execute_graphql / execute_saved_query mutations at once, as the
-caller, with no gj_approval: heldWrite never holds gj_* roots and the
-script's tool calls only checked mcp.allow_mutations. Proven live on a
-scratch saas-ops demo: a user-role agent run changed a support ticket
-through a one-line workflow while a direct write of the same kind came
-back needs_approval.
-
-The agent now marks the context of every execution it does not hold
-while write approval is required (WithWritesHeld). The MCP
-execute_graphql and execute_saved_query handlers refuse a mutation under
-that mark and tell the script to make the change with execute_graphql,
-where the agent holds it. Approvals off, and workflows run outside an
-agent run (MCP execute_workflow, watch actions), behave as before.
+Ax 25.4.19 (ax-llm/ax#950) makes a bad discover() call the actor's
+step error in the Go port, matching TypeScript. Before, a model that
+called discover({ tools }) with function discovery off ended the whole
+agent turn with a fatal error after one call; now it reads
+"[POLICY] discover({ tools }) requires function discovery to be
+enabled" and carries on.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `agent/approval.go` (modified, +17/-0)
+**File**: `agent/go.mod` (modified, +1/-1)
 ```diff
-@@ -70,6 +70,23 @@ type WriteProposer interface {
- 	ProposeWrite(ctx context.Context, args map[string]any) (dryRun any, approval *Approval, err error)
- }
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/agent/v3
+ go 1.25.0
  
-+type writesHeldKey struct{}
-+
-+// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
-+// the user's approval. The agent holds the writes it sends itself; a write
-+// made further down, such as by a workflow script the run started, cannot be
-+// held, so the code that would run it refuses it instead.
-+func WithWritesHeld(ctx context.Context) context.Context {
-+	return context.WithValue(ctx, writesHeldKey{}, true)
-+}
-+
-+// WritesHeld reports whether ctx belongs to an agent run whose data writes
-+// wait for the user's approval.
-+func WritesHeld(ctx context.Context) bool {
-+	held, _ := ctx.Value(writesHeldKey{}).(bool)
-+	return held
-+}
-+
- // ValidateWriteApproval rejects a write_approval setting outside the
- // vocabulary. Empty leaves the choice to the service.
- func ValidateWriteApproval(value string) error {
+ require (
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/gofrs/flock v0.13.0
 ```
 
-**File**: `agent/approval_test.go` (modified, +30/-0)
+**File**: `agent/go.sum` (modified, +2/-2)
 ```diff
-@@ -292,3 +292,33 @@ func TestLeadQuestionsAfterAHeldWriteOnlyRead(t *testing.T) {
- 		t.Fatalf("read-only flags = %v, want [false true]", readOnly)
- 	}
- }
-+
-+// heldCtxRuntime records whether each execution's context says the run's
-+// writes wait for approval.
-+type heldCtxRuntime struct {
-+	proposingRuntime
-+	held []bool
-+}
-+
-+func (r *heldCtxRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
-+	r.held = append(r.held, WritesHeld(ctx))
-+	return r.proposingRuntime.ExecuteGraphQL(ctx, args)
-+}
-+
-+// A workflow execution is not held, because only the workflow's script knows
-+// what it writes. The run's context tells the code that runs the script that
-+// approvals are required, so it refuses the writes it cannot hold.
-+func TestWorkflowRunCarriesTheApprovalRequirement(t *testing.T) {
-+	const runWorkflow = `mutation { gj_workflow_execution(insert: { workflow_name: "close_ticket" }) { id status } }`
-+	for _, approvals := range []bool{true, false} {
-+		base := &heldCtxRuntime{}
-+		rt := writeReadyRuntime(base, approvals)
-+		rt.state.capabilities.AllowedActions = append(rt.state.capabilities.AllowedActions, systemRootWorkflowExec+".insert")
-+		if _, err := rt.ExecuteGraphQL(context.Background(), map[string]any{"query": runWorkflow}); err != nil {
-+			t.Fatal(err)
-+		}
-+		if len(base.proposed) != 0 || len(base.held) != 1 || base.held[0] != approvals {
-+			t.Fatalf("approvals=%v: proposed=%v held=%v", approvals, base.proposed, base.held)
-+		}
-+	}
-+}
+@@ -80,8 +80,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
+ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
+ github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
 ```
 
-**File**: `agent/protocol.go` (modified, +7/-1)
+**File**: `cmd/go.mod` (modified, +1/-1)
 ```diff
-@@ -1140,7 +1140,13 @@ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]an
- 		// as it would have, so every recovery below still applies.
- 		out, approval, err = proposer.ProposeWrite(ctx, args)
- 	} else {
--		out, err = r.base.ExecuteGraphQL(ctx, args)
-+		execCtx := ctx
-+		if r.writeApproval {
-+			// What this execution starts, such as a workflow script, may try
-+			// writes the run cannot hold; the mark makes that code refuse them.
-+			execCtx = WithWritesHeld(ctx)
-+		}
-+		out, err = r.base.ExecuteGraphQL(execCtx, args)
- 	}
- 	if approval.Decided() {
- 		// An autonomy rule ran the write at once: out is its real result, and
+@@ -90,7 +90,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
+ 	github.com/aws/smithy-go v1.22.5 // indirect
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
+ 	github.com/bahlo/generic-list-go v0.2.0 // indirect
+ 	github.com/buger/jsonparser v1.1.1 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
 ```
 
-**File**: `serv/approvals_test.go` (modified, +35/-0)
+**File**: `cmd/go.sum` (modified, +2/-2)
 ```diff
-@@ -536,3 +536,38 @@ func TestUnattendedOutcomeNamesAutonomousChanges(t *testing.T) {
- 		t.Fatalf("answer = %q", got.Answer)
- 	}
- }
-+
-+// A workflow the agent starts runs its script under the agent's identity, and
-+// the agent cannot hold the writes inside it for approval. With approvals
-+// required, those writes are refused; outside an agent run the same workflow
-+// still writes.
-+func TestAgentStartedWorkflowCannotWriteWithoutApproval(t *testing.T) {
-+	db, svc, _ := newApprovalService(t)
-+	svc.conf.MCP.AllowRawQueries = true
-+	if err := svc.fs.Put("/workflows/close_order.js", []byte(`
-+function main(input) {
-+  return gj.tools.executeGraphql({
-+    query: "mutation { orders(where: { id: { eq: " + input.id + " } }, update: { status: \"closed\" }) { id status } }"
-+  });
-+}
-+`)); err != nil {
-+		t.Fatalf("write workflow: %v", err)
-+	}
-+	ctx := approvalUserCtx("user_1")
-+
-+	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "close_order", map[string]any{"id": 1}, nil)
-+	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
-+		t.Fatalf("workflow write in an agent run with approvals required: err = %v", err)
-+	}
-+	if got := orderStatus(t, db, 1); got != "open" {
-+		t.Fatalf("an agent-started workflow changed data without approval: status = %q", got)
-+	}
-+
-+	// Outside an agent run the workflow is the caller's own action.
-+	if _, err := svc.runNamedWorkflow(ctx, "close_order", map[string]any{"id": 2}, nil); err != nil {
-+		t.Fatalf("workflow outside an agent run: %v", err)
-+	}
-+	if got := orderStatus(t, db, 2); got != "closed" {
-+		t.Fatalf("workflow outside an agent run did not write: status = %q", got)
-+	}
-+}
+@@ -149,8 +149,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
 ```
 
-**File**: `serv/artifact_overlay_test.go` (modified, +24/-0)
+**File**: `serv/go.mod` (modified, +1/-1)
 ```diff
-@@ -11,6 +11,7 @@ import (
- 	"testing"
- 	"time"
- 
-+	gjagent "github.com/dosco/graphjin/agent/v3"
- 	"github.com/dosco/graphjin/core/v3"
- 	"github.com/spf13/afero"
+@@ -5,7 +5,7 @@ go 1.25.5
+ require (
+ 	cloud.google.com/go/storage v1.62.1
+ 	github.com/ClickHouse/clickhouse-go/v2 v2.46.0
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+ 	github.com/dosco/graphjin/agent/v3 v3.28.5
+```
+
+**File**: `serv/go.sum` (modified, +2/-2)
+```diff
+@@ -120,8 +120,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+```
+
+**File**: `tests/go.mod` (modified, +1/-1)
+```diff
+@@ -87,7 +87,7 @@ require (
+ 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
+ 	github.com/aws/smithy-go v1.22.5 // indirect
+-	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f // indirect
++	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 // indirect
+ 	github.com/bahlo/generic-list-go v0.2.0 // indirect
+ 	github.com/buger/jsonparser v1.1.1 // indirect
+ 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+```
+
+**File**: `tests/go.sum` (modified, +2/-2)
+```diff
+@@ -152,8 +152,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF
+ github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5 h1:UdehFATSTnhHNt84Nihimtw++PVtURgZjissFZ42gVo=
+ github.com/ax-llm/ax/packages/go v0.0.0-20261201024436-eb0d2e3a57b5/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f h1:QkaavU/TtEScFc9MEjhY8f+zJ+pPBnq9Bz7rNigSkzU=
+-github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068 h1:XcoFoFu875zbIpuP/d2daVJ8DGxQC8jbmHfRm5mhpRo=
++github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
+ github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
+ github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
+ github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+```
+
+---
+
+### Incident Patch 2: `595cc34f` (2026-12-04)
+**Commit Message**: chore: bump version to v3.28.5 [skip-release] [skip ci]
+
+**File**: `agent/go.mod` (modified, +1/-1)
+```diff
+@@ -5,7 +5,7 @@ go 1.25.0
+ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/gofrs/flock v0.13.0
  )
-@@ -234,6 +235,29 @@ function main() {
- 	}
- }
  
-+// A saved mutation run by a workflow the agent started, while approvals are
-+// required, is refused like an inline one: the agent cannot hold it.
-+func TestAgentWorkflowSavedQueryMutationNeedsApproval(t *testing.T) {
-+	svc := newArtifactOverlayTestService(t, nil)
-+	svc.conf.MCP.AllowMutations = true
-+	ctx := artifactUserCtx("user_1")
-+	if _, err := svc.saveUserArtifact(ctx, artifactKindSavedQuery, "held_workflow_write", `mutation held_workflow_write { users(delete: true) { id } }`, map[string]any{"operation": "mutation"}); err != nil {
-+		t.Fatalf("save mutation artifact: %v", err)
-+	}
-+	if err := svc.fs.Put("/workflows/held_saved_write.js", []byte(`
-+function main() {
-+  return gj.tools.executeSavedQuery({name: "held_workflow_write"});
-+}
-+`)); err != nil {
-+		t.Fatalf("write workflow: %v", err)
-+	}
-+
-+	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "held_saved_write", map[string]any{}, nil)
-+	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
-+		t.Fatalf("agent workflow saved mutation error = %v", err)
-+	}
-+}
-+
- func TestAgentMutationCannotBypassMCPGate(t *testing.T) {
- 	svc := newArtifactOverlayTestService(t, nil)
- 	svc.conf.MCP.AllowMutations = false
 ```
 
-**File**: `serv/mcp_tools.go` (modified, +14/-2)
+**File**: `auth/go.mod` (modified, +1/-1)
 ```diff
-@@ -81,6 +81,12 @@ type ErrorInfo struct {
- 	Extensions map[string]any `json:"extensions,omitempty"`
- }
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
+ go 1.25.0
  
-+// heldRunWriteRefusal answers a write made inside an agent run whose writes
-+// wait for the user's approval, by code the run started (a workflow script)
-+// rather than by the agent itself: only the agent's own writes can be held.
-+const heldRunWriteRefusal = "this write did NOT run: it needs the user's approval, and a workflow the agent starts cannot ask for it. " +
-+	"Make the change with execute_graphql instead, where it is held for the user's approval."
-+
- // handleExecuteGraphQL executes a GraphQL query or mutation
- func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
- 	ctx = ms.effectiveContext(ctx)
-@@ -101,6 +107,9 @@ func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolR
- 	if isMutation(query) && !ms.service.conf.MCP.AllowMutations {
- 		return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
- 	}
-+	if isMutation(query) && gjagent.WritesHeld(ctx) {
-+		return mcp.NewToolResultError(heldRunWriteRefusal), nil
-+	}
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/golang-jwt/jwt/v5 v5.3.1
+ 	github.com/lestrrat-go/jwx v1.2.31
+ 	github.com/stretchr/testify v1.11.1
+```
+
+**File**: `cmd/go.mod` (modified, +5/-5)
+```diff
+@@ -5,13 +5,13 @@ go 1.25.5
+ require (
+ 	github.com/brianvoe/gofakeit/v6 v6.28.0
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.4
+-	github.com/dosco/graphjin/auth/v3 v3.28.4
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/agent/v3 v3.28.5
++	github.com/dosco/graphjin/auth/v3 v3.28.5
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/dosco/graphjin/examples v0.0.0
+ 	github.com/dosco/graphjin/hostedemu v0.0.0
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/serv/v3 v3.28.4
++	github.com/dosco/graphjin/serv/v3 v3.28.5
+ 	github.com/gosimple/slug v1.15.0
+ 	github.com/jackc/pgx/v5 v5.7.6
+ 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
+@@ -111,7 +111,7 @@ require (
+ 	github.com/docker/docker v28.5.2+incompatible // indirect
+ 	github.com/docker/go-connections v0.6.0 // indirect
+ 	github.com/docker/go-units v0.5.0 // indirect
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4 // indirect
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5 // indirect
+ 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
+ 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
+```
+
+**File**: `conf/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
+ go 1.25.0
  
- 	// Convert variables map to JSON
- 	var varsJSON json.RawMessage
-@@ -182,14 +191,17 @@ func (ms *mcpServer) handleExecuteSavedQuery(ctx context.Context, req mcp.CallTo
- 	}
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	gopkg.in/yaml.v3 v3.0.1
+ )
  
- 	ctx = ms.service.applyIdentityContext(ctx)
--	if !ms.service.conf.MCP.AllowMutations {
-+	if held := gjagent.WritesHeld(ctx); held || !ms.service.conf.MCP.AllowMutations {
- 		mutation, err := ms.service.savedQueryIsMutation(ctx, name, &rc)
- 		if err != nil {
- 			return mcp.NewToolResultError(err.Error()), nil
- 		}
--		if mutation {
-+		if mutation && !ms.service.conf.MCP.AllowMutations {
- 			return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
- 		}
-+		if mutation {
-+			return mcp.NewToolResultError(heldRunWriteRefusal), nil
-+		}
- 	}
- 	res, err := ms.service.executeSavedQueryByName(ctx, name, varsJSON, &rc)
+```
+
+**File**: `package-lock.json` (modified, +2/-2)
+```diff
+@@ -1,12 +1,12 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.4",
++  "version": "3.28.5",
+   "lockfileVersion": 3,
+   "requires": true,
+   "packages": {
+     "": {
+       "name": "deeporg",
+-      "version": "3.28.4",
++      "version": "3.28.5",
+       "hasInstallScript": true,
+       "license": "Apache-2.0",
+       "dependencies": {
+```
+
+**File**: `package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "deeporg",
+-  "version": "3.28.4",
++  "version": "3.28.5",
+   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
+   "bin": {
+     "deeporg": "bin/deeporg.js",
+```
+
+**File**: `plugin/otel/go.mod` (modified, +1/-1)
+```diff
+@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
+ go 1.25.0
  
+ require (
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
+ 	go.opentelemetry.io/otel v1.43.0
+ 	go.opentelemetry.io/otel/trace v1.43.0
+```
+
+**File**: `serv/go.mod` (modified, +4/-4)
+```diff
+@@ -8,15 +8,15 @@ require (
+ 	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
+ 	github.com/coder/websocket v1.8.15
+ 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
+-	github.com/dosco/graphjin/agent/v3 v3.28.4
+-	github.com/dosco/graphjin/auth/v3 v3.28.4
++	github.com/dosco/graphjin/agent/v3 v3.28.5
++	github.com/dosco/graphjin/auth/v3 v3.28.5
+ 	github.com/dosco/graphjin/bigquerydriver v0.0.0
+ 	github.com/dosco/graphjin/cassandradriver v0.0.0
+ 	github.com/dosco/graphjin/clickhousedriver v0.0.0
+ 	github.com/dosco/graphjin/codesql v0.0.0
+-	github.com/dosco/graphjin/core/v3 v3.28.4
++	github.com/dosco/graphjin/core/v3 v3.28.5
+ 	github.com/dosco/graphjin/mongodriver v0.0.0
+-	github.com/dosco/graphjin/plugin/otel/v3 v3.28.4
++	github.com/dosco/graphjin/plugin/otel/v3 v3.28.5
+ 	github.com/fsnotify/fsnotify v1.9.0
+ 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
+ 	github.com/go-pkgz/expirable-cache v1.0.0
 ```
 
 #### Recent Merged Pull Requests:
@@ -2826,47 +2856,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. agent): refuse writes inside agent-started workflows while approvals are require
+## X. upgrade Ax Go dependency to 25.4.19
 
 **RULE**:
-When implementing operations in `agent/approval.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `29ae34d4`: agent): refuse writes inside agent-started workflows while approvals are required. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a966bc4`: upgrade Ax Go dependency to 25.4.19. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/approval.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-type writesHeldKey struct{}
-
-// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
-// the user's approval. The agent holds the writes it sends itself; a write
-// made further down, such as by a workflow script the run started, cannot be
-// held, so the code that would run it refuses it instead.
-func WithWritesHeld(ctx context.Context) context.Context {
-	return context.WithValue(ctx, writesHeldKey{}, true)
-}
-
-// WritesHeld reports whether ctx belongs to an agent run whose data writes
-// wait for the user's approval.
-func WritesHeld(ctx context.Context) bool {
-	held, _ := ctx.Value(writesHeldKey{}).(bool)
-	return held
-}
-
+	github.com/ax-llm/ax/packages/go v0.0.0-20261204081448-5783d5b60068
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/ax-llm/ax/packages/go v0.0.0-20261202012957-0c8ed516d72f
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `29ae34d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a966bc4` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

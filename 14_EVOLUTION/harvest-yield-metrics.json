@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T18:40:09.384Z",
-  "total_cycles_completed": 15261,
-  "total_learnings_persisted": 15261,
-  "total_rules_promoted": 13294,
+  "last_updated": "2026-12-04T18:58:37.807Z",
+  "total_cycles_completed": 15264,
+  "total_learnings_persisted": 15264,
+  "total_rules_promoted": 13296,
   "history": [
-    {
-      "timestamp": "2026-12-04T00:55:17.527Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T00:55:21.228Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T01:06:42.536Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T01:06:54.964Z",
       "repository": "trufflesecurity/trufflehog",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T18:40:09.384Z",
       "repository": "oxc-project/oxc",
       "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T18:58:28.340Z",
+      "repository": "Reson8/Rumble-2-Flash",
+      "learningId": "learn-huggingface-reson8-rumble-2-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T18:58:31.303Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T18:58:37.807Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

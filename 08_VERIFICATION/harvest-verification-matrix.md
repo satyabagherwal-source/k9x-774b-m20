@@ -16112,3 +16112,6 @@
 | `CYCLE-20261204-DGI7` | `2026-12-04T18:25:26.479Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12269` | Yes (`8b0f5c39...`) |
 | `CYCLE-20261204-W8UY` | `2026-12-04T18:40:03.034Z` | `inworld/voice-isolator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md` | Yes (`7f8fbc38...`) |
 | `CYCLE-20261204-WDR0` | `2026-12-04T18:40:09.372Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12270` | Yes (`fe69be43...`) |
+| `CYCLE-20261204-JXPJ` | `2026-12-04T18:58:28.327Z` | `Reson8/Rumble-2-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md` | Yes (`1fda472a...`) |
+| `CYCLE-20261204-JZZU` | `2026-12-04T18:58:31.290Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12271` | Yes (`111bdcb1...`) |
+| `CYCLE-20261204-K50J` | `2026-12-04T18:58:37.795Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12272` | Yes (`763ee992...`) |

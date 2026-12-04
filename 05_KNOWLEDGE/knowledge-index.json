@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T18:40:19.452Z",
+  "last_updated": "2026-12-04T18:58:45.622Z",
   "total_verified_learnings": 9214,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30472,
+  "total_items": 30477,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238505,8 +238505,8 @@
       "slug": "zed-industries-zed",
       "platform": "github",
       "source_url": "https://github.com/zed-industries/zed",
-      "source_version": "95da8260",
-      "content_hash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
+      "source_version": "f6b2faf8",
+      "content_hash": "111bdcb1bbd9fc23be6ac4cc61d73a1b0f346580f1be8b84c224233aba84949d",
       "dossier_path": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zed-industries-zed-learnings.md",
       "promoted_rules": [
@@ -238589,6 +238589,11 @@
           "number": 11983,
           "title": "retained workspaces after project removal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12271,
+          "title": "Fix memory leak from status toasts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238596,7 +238601,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T11:48:57.436Z",
+      "verified_at": "2026-12-04T18:58:30.921Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238638,10 +238643,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "repository": "zed-industries/zed",
-      "source_version": "95da8260",
-      "content_hash": "01e35f052acb8b747d36274372ceb1cb3fb18c3034d4bbcb0bbeb9547ad50d45",
+      "source_version": "f6b2faf8",
+      "content_hash": "c0b12072c6d254135a25f1c012959d01e05085d96fddb8f531179deb68722ea9",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T11:48:58.534Z"
+      "persisted_at": "2026-12-04T18:58:32.045Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed",
@@ -238650,10 +238655,10 @@
       "relative_path": "08_VERIFICATION/zed-industries-zed-verification-protocol-empirical-defect-shield-for-zed-industr.md",
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries/zed",
       "repository": "zed-industries/zed",
-      "source_version": "95da8260",
-      "content_hash": "56d23a4bcf904e83d89d0c40e54e05ee4dacdff6e1a7737b0adcc7458c484367",
+      "source_version": "f6b2faf8",
+      "content_hash": "cb5d5aca4366c2a14d94174f8bb62e8d9e2bf286e8e55fc1a7407738d8ca6bf2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:48:58.859Z"
+      "persisted_at": "2026-12-04T18:58:32.371Z"
     },
     "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp": {
       "item_id": "candidate_directive-gpui_web-fix-safe-area-insets-under-a-strict-style-csp",
@@ -238675,9 +238680,9 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce2756ad0d5dbdf0c0d3d240298c7ee322ac33c90a9fdb86eb31a8189033c716",
+      "content_hash": "b50486f101cc80a3ed736be3371e2ed79419ef2862be6ae5cb91e5ee4adf9a10",
       "domain_letter": "I",
-      "persisted_at": "2026-12-03T11:49:15.687Z"
+      "persisted_at": "2026-12-04T18:58:43.022Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zed-industries-zed-learnings",
@@ -238687,9 +238692,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zed-industries-zed-learnings",
       "repository": "zed-industries-zed-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f568c72da66c49d338a0231f027bcebc60d37a63fb6f2f52d37a6476a42b05a",
+      "content_hash": "7d4addebc1d99f14d84d85d36908c156ba37c3f4a13ce34a6cc159d6b7ddc4d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T11:49:16.012Z"
+      "persisted_at": "2026-12-04T18:58:43.368Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mudler-locate-anything-cpp-gguf-learnings-cor",
@@ -306162,7 +306167,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "005619c6d9f2170e622a88ebd0a5821fec1b50045337316ead1aac0662679027",
+      "content_hash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
       "dossier_path": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "promoted_rules": [],
@@ -306171,7 +306176,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:07:35.582Z",
+      "verified_at": "2026-12-04T18:58:27.920Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306188,9 +306193,9 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "repository": "Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "fad1a1fa133801e926b0ee1f3ae7bc8ca8a2beb1dd5dec0be9380e091f606777",
+      "content_hash": "26d1916aa2ed4cc55c3b1ebf0bd58b47e3fc8772f689c6142673168297230db9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:07:36.256Z"
+      "persisted_at": "2026-12-04T18:58:28.708Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian",
@@ -306200,9 +306205,9 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "repository": "hf-reson8-rumble-2-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "26624ad870728bc912c81998e85fe52360fd14b86efa8eea4399cfa0bf982854",
+      "content_hash": "262c8c5732357c91db69e3f974b10171c920010d0655d9ce05f181cf1b1a104a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:07:54.672Z"
+      "persisted_at": "2026-12-04T18:58:44.087Z"
     },
     "rule-9346": {
       "learning_id": "rule-9346",
@@ -321612,13 +321617,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
-      "source_version": "595cc34f",
-      "content_hash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "1a966bc4",
+      "content_hash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -321704,6 +321709,11 @@
           "number": 12086,
           "title": "refuse writes inside agent-started workflows while approvals are require",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12272,
+          "title": "upgrade Ax Go dependency to 25.4.19",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -321711,7 +321721,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:14:50.645Z",
+      "verified_at": "2026-12-04T18:58:37.430Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321736,13 +321746,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
-      "source_version": "595cc34f",
-      "content_hash": "6f5fe62f8c4d80079784dd2a6d18f47e768e44a2e7b8a056d2aeb2c135263ced",
+      "source_version": "1a966bc4",
+      "content_hash": "207186a59569ffe824279f862335a5ac5bb558bfb8beeb9db2a43c75bc6dd049",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:14:51.728Z"
+      "persisted_at": "2026-12-04T18:58:38.899Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -321816,9 +321826,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "612d71e71a62fa214e6e19c83f182e40940a04e63b694dff2df8d0bc43b85cfa",
+      "content_hash": "08a436f7ca59be7bb1feb6719bf0b6ff90a3cf0ed35b53892cbb683d57011e43",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T00:09:09.946Z"
+      "persisted_at": "2026-12-04T18:58:45.622Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -329642,13 +329652,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
-      "source_version": "595cc34f",
-      "content_hash": "d4961a67627c26429d65cd1f6defb9f5db1071a22b2566b0e152282a9e682694",
+      "source_version": "1a966bc4",
+      "content_hash": "b542eb86897fe1533fae40f209c27948429e698669e6d84696a8d1ec3b969191",
       "domain_letter": "D",
-      "persisted_at": "2026-12-04T04:14:51.489Z"
+      "persisted_at": "2026-12-04T18:58:38.585Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -330407,9 +330417,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebca02604e6f73fa909c2ed8aa5dc2d1b4bddf3331ffb45332f3366b3f1067c1",
+      "content_hash": "69b7518b9095e030071066b9231c233bab8e3f2df58d22472155f98796b1d085",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T04:43:41.515Z"
+      "persisted_at": "2026-12-04T18:58:45.287Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -422292,6 +422302,70 @@
       "content_hash": "c5f040e50ac744f53a8164c63e2314d10791ff94a5369ca3c3c161ec135c157d",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T18:40:15.749Z"
+    },
+    "rule-12271": {
+      "learning_id": "rule-12271",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12271,
+      "title": "Fix memory leak from status toasts",
+      "source_url": "https://github.com/zed-industries/zed",
+      "source_version": "f6b2faf8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:58:30.921Z"
+    },
+    "candidate_directive-fix-memory-leak-from-status-toasts": {
+      "item_id": "candidate_directive-fix-memory-leak-from-status-toasts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K0B3-fix-memory-leak-from-status-toasts.md",
+      "title": "Fix memory leak from status toasts",
+      "repository": "zed-industries/zed",
+      "source_version": "f6b2faf8",
+      "content_hash": "acda67f4296c2eb1964ccec0c1c3d09f091145dcd636d9094e55a2dabb2242b9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:58:31.703Z"
+    },
+    "rule-12272": {
+      "learning_id": "rule-12272",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12272,
+      "title": "upgrade Ax Go dependency to 25.4.19",
+      "source_url": "https://github.com/dosco/deeporg",
+      "source_version": "1a966bc4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T18:58:37.430Z"
+    },
+    "candidate_directive-upgrade-ax-go-dependency-to-25-4-19": {
+      "item_id": "candidate_directive-upgrade-ax-go-dependency-to-25-4-19",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KAJF-upgrade-ax-go-dependency-to-25-4-19.md",
+      "title": "upgrade Ax Go dependency to 25.4.19",
+      "repository": "dosco-deeporg-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ece16d69c8fab2606fb33c14899cd54cec79d8689b952d698a0046aac12b9695",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-04T18:58:44.962Z"
+    },
+    "candidate_directive-notifications-fix-memory-leak-from-status-toasts": {
+      "item_id": "candidate_directive-notifications-fix-memory-leak-from-status-toasts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-K8SG-notifications-fix-memory-leak-from-status-toasts.md",
+      "title": "notifications: Fix memory leak from status toasts",
+      "repository": "zed-industries-zed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd61373c15b7e280846ab6646bd4be40ab7a14b23961f341804a173b93a77731",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T18:58:42.696Z"
     }
   },
   "ai-builder-brain": {

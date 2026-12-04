@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T18:40:09.388Z",
+  "last_updated": "2026-12-04T18:58:37.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "6e88a13e080e8085abc4dede9a7be4e285bbd08ec38b247b996d3e3a650afbae",
-      "verified_at": "2026-12-03T11:48:57.808Z",
+      "content_hash": "111bdcb1bbd9fc23be6ac4cc61d73a1b0f346580f1be8b84c224233aba84949d",
+      "verified_at": "2026-12-04T18:58:31.306Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T11:48:57.808Z"
+      "last_updated": "2026-12-04T18:58:31.306Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",
@@ -19506,14 +19506,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
-      "content_hash": "005619c6d9f2170e622a88ebd0a5821fec1b50045337316ead1aac0662679027",
-      "verified_at": "2026-11-27T03:07:35.950Z",
+      "content_hash": "1fda472af192a747782d5b8a65a8ab33c3e115943710e453da687f000f32cf19",
+      "verified_at": "2026-12-04T18:58:28.343Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:07:35.950Z"
+      "last_updated": "2026-12-04T18:58:28.343Z"
     },
     "vcaesar/riot": {
       "repository": "vcaesar/riot",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
-      "verified_at": "2026-12-04T04:14:50.959Z",
+      "content_hash": "763ee99245392bab4a8b9bb0847f4062d2459d16e880479b18bee96411aeb8ca",
+      "verified_at": "2026-12-04T18:58:37.811Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:14:50.959Z"
+      "last_updated": "2026-12-04T18:58:37.811Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",
