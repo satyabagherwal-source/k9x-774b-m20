@@ -15993,3 +15993,7 @@
 | `CYCLE-20261204-6BL8` | `2026-12-04T07:08:02.732Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`dfbc6389...`) |
 | `CYCLE-20261204-IQY4` | `2026-12-04T07:17:42.508Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`09209341...`) |
 | `CYCLE-20261204-IS7Z` | `2026-12-04T07:17:44.159Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12190` | Yes (`0e6614b8...`) |
+| `CYCLE-20261204-VD4N` | `2026-12-04T07:27:31.127Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`581b8db8...`) |
+| `CYCLE-20261204-VEAG` | `2026-12-04T07:27:32.632Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12191` | Yes (`33f21522...`) |
+| `CYCLE-20261204-VIXE` | `2026-12-04T07:27:38.642Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12192` | Yes (`c922109c...`) |
+| `CYCLE-20261204-VK5Z` | `2026-12-04T07:27:40.247Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12193` | Yes (`0a9e99ab...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T06:58:10.056Z",
+  "updated_at": "2026-12-04T07:27:44.499Z",
   "stats": {
-    "total_discovered": 14162,
-    "approved_pending_harvest": 13458,
+    "total_discovered": 14163,
+    "approved_pending_harvest": 13459,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13462,
+      "COMMUNITY_AND_EXPERT": 13463,
       "OFFICIAL_DOCUMENTATION": 406,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -306666,6 +306666,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-native-webrtc-react-native-webrtc-learnings.md",
         "fileName": "react-native-webrtc-react-native-webrtc-learnings.md"
+      }
+    },
+    "SRC-5A5B13D4E056": {
+      "id": "SRC-5A5B13D4E056",
+      "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers",
+      "title": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T07:27:44.499Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
+        "fileName": "kubearmor-kubearmor-learnings.md"
       }
     }
   }

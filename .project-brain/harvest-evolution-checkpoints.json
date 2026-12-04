@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:17:57.045Z",
+  "last_updated": "2026-12-04T07:27:47.898Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -53,7 +53,7 @@
       "staged_for_review": 1
     },
     "callstack-agent-device-learnings.md": {
-      "processed_at": "2026-12-02T00:47:14.870Z",
+      "processed_at": "2026-12-04T07:27:46.643Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3068,7 +3068,7 @@
       "staged_for_review": 1
     },
     "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md": {
-      "processed_at": "2026-11-29T14:06:59.567Z",
+      "processed_at": "2026-12-04T07:27:46.025Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3478,7 +3478,7 @@
       "staged_for_review": 0
     },
     "kubearmor-kubearmor-learnings.md": {
-      "processed_at": "2026-12-03T04:15:36.396Z",
+      "processed_at": "2026-12-04T07:27:43.982Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7590,
+  "total_dossiers_evaluated": 7593,
   "total_canonical_promoted": 710,
-  "total_staged_for_review": 5728
+  "total_staged_for_review": 5730
 }

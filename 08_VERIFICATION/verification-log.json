@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-D6LJ",
-    "timestamp": "2026-12-02T22:05:50.119Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-RB9I",
-    "timestamp": "2026-12-02T22:16:49.350Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-3GQH",
-    "timestamp": "2026-12-02T22:26:16.313Z",
-    "repository": "svenstaro/miniserve",
-    "learningId": "learn-github-svenstaro-miniserve",
-    "contentHash": "342370a345b631a5ae058fc492a3865745cb2e600a5d0e90ecbf4eed8362cd9c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-3LXO",
-    "timestamp": "2026-12-02T22:26:23.052Z",
-    "repository": "open-policy-agent/opa",
-    "learningId": "learn-github-open-policy-agent-opa",
-    "contentHash": "afcd7b1d3df60c07821b69b8827563e8f17c6c1a871d19df8fd4a1fb0002f02e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-3PVS",
     "timestamp": "2026-12-02T22:26:28.168Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7430,66 @@
     "repository": "u-root/u-root",
     "learningId": "learn-github-u-root-u-root",
     "contentHash": "0e6614b8d08d411fc4b44c82da15f8495b5a7c42b400e2dd306b933d66784b92",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VD4N",
+    "timestamp": "2026-12-04T07:27:31.127Z",
+    "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+    "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+    "contentHash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VEAG",
+    "timestamp": "2026-12-04T07:27:32.632Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "33f21522912a6f4e02f4c510c171c582ce8cc727c8e60fd902fb7304cb9a2b16",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VIXE",
+    "timestamp": "2026-12-04T07:27:38.642Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "c922109c85d28553bc8036fb2552f46e93cf10031f9dd43fcc0bf33c88837fe5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-VK5Z",
+    "timestamp": "2026-12-04T07:27:40.247Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

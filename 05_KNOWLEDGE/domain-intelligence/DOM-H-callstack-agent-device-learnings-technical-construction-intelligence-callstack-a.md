@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T00:47:15.552Z",
+  "timestamp": "2026-12-04T07:27:46.806Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T00:47:15.552Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T07:27:46.806Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from callstack-agent-device-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `59a640c0`  
+> **Source Version**: `2529018f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T00:47:01.645Z  
+> **Timestamp**: 2026-12-04T07:27:37.182Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:47:01.455Z  
+> **Harvest Timestamp**: 2026-12-04T07:27:37.177Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5588 stars
+- **Stars / Engagement**: 5617 stars
 
 ---
 
@@ -309,18 +309,19 @@ const GESTURE_NUMERIC_FLAG_MAP = new Map<string, 'pointerCount' | 'holdMs' | 'co
 const TYPING_NUMERIC_FLAG_MAP = new Map<string, 'delayMs'>([['--delay-ms', 'delayMs']]);
 
 /**
- * `scroll`'s stop condition, in the script grammar beside its `recorded: true`
- * declaration (#3197): the hunt for an off-screen element IS the step, so a
- * recorded `scroll down --until <selector>` carries it and a hand-written script
- * can say the same. Without this the tokens fall through as positionals and the
- * daemon reads `--until` as the scroll amount. Distance stays a positional
- * (`scroll down 0.8`): `--pixels` and `--duration-ms` are `recorded: false`, and a
- * script grammar that accepted a flag the recorder cannot carry would write a line
- * the recording path could never reproduce.
+ * `scroll`'s stop condition and explicit distance, in the script grammar beside their
+ * `recorded: true` declarations (#3197, #5298): the hunt for an off-screen element IS
+ * the step, so a recorded `scroll down --until <selector>` carries it and a hand-written
+ * script can say the same. Without this the tokens fall through as positionals and the
+ * daemon reads `--until` as the scroll amount. Relative distance stays a positional
+ * (`scroll down 0.8`), while explicit pixel distance uses `--pixels <n>`. `--duration-ms`
+ * remains `recorded: false`, and a script grammar that accepted a flag the recorder cannot
+ * carry would write a line the recording path could never reproduce.
  */
 const SCROLL_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--until', { key: 'until', kind: 'string' }],
   ['--max-passes', { key: 'maxPasses', kind: 'int' }],
+  ['--pixels', { key: 'pixels', kind: 'int', min: 1, max: 100_000 }],
 ]);
 
 /**
@@ -342,8 +343,10 @@ const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
 
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
-  key: 'until' | 'maxPasses' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
+  key: 'until' | 'maxPasses' | 'pixels' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
   kind: 'boolean' | 'int' | 'string';
+  min?: number;
+  max?: number;
 };
 
 /** The commands whose script line carries flags (`scroll`, `wait`). */
@@ -391,6 +394,20 @@ function isScriptFlagCommand(command: string): command is ScriptFlagCommand {
  * declared script flags and, for a value kind, a value token follows; anything
  * else stays positional, so a hand-written target or text value is untouched.
  */
+function parseScriptIntFlag(entry: ScriptFlagEntry, token: string): number | null {
+  return entry.min !== undefined || entry.max !== undefined
+    ? parseIntTokenInRange(token, entry.min ?? 0, entry.max)
+    : parseNonNegativeIntToken(token);
+}
+
+function parseScriptFlagValue(
+  entry: ScriptFlagEntry,
+  nextArg: string | undefined,
+): string | number | null {
+  if (nextArg === undefined) return null;
+  return entry.kind === 'int' ? parseScriptIntFlag(entry, nextArg) : nextArg;
+}
+
 export function parseReplayCommandFlags(
   command: ScriptFlagCommand,
   args: string[],
@@ -402,8 +419,7 @@ export function parseReplayCommandFlags(
   for (let index = 0; index < args.length; index += 1) {
     const token = args[index]!;
     const entry = flagMap.get(token);
-    const nextArg = args[index + 1];
-    if (entry === undefined || (entry.kind !== 'boolean' && nextArg === undefined)) {
+    if (entry === undefined) {
       positionals.push(token);
       continue;
     }
@@ -411,16 +427,12 @@ export function parseReplayCommandFlags(
       Object.assign(flags, { [entry.key]: true });
       continue;
     }
-    if (entry.kind === 'int') {
-      const parsed = parseNonNegativeIntToken(nextArg);
-      if (parsed === null) {
-        positionals.push(token);
-        continue;
-      }
-      Object.assign(flags, { [entry.key]: parsed });
-    } else {
-      Object.assign(flags, { [entry.key]: nextArg });
+    const value = parseScriptFlagValue(entry, args[index + 1]);
+    if (value === null) {
+      positionals.push(token);
+      continue;
     }
+    Object.assign(flags, { [entry.key]: value });
     index += 1;
   }
 
@@ -481,18 +493,7 @@ type DivergenceActionLabelInput = {
  * merely redacted-if-secret-shaped. The target (selector / @ref / point)
  * still shows so the caller can see WHICH field failed.
  */
-export function formatDivergenceActionLabel(action: DivergenceActionLabelInput): string {
-  if (!TYPED_TEXT_COMMANDS.has(action.command)) {
-    const values = action.positionals.map((value) => formatScriptArg(value));
-    return [action.command, ...values].join(' ');
-  }
-  const targetTokens = divergenceTypingTargetTokens(action);
-  const targetLabel = targetTokens.map((value) => formatScriptArg(value)).join(' ');
-  return [action.command, targetLabel, '<text>'].filter((part) => part.length > 0).join(' ');
-}
-
-/**
- * The identifying (non-text) posi
+export function formatDivergenceActionLabel(action: DivergenceActionLabelI
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1771,11 +1772,13 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5286** (2026-12-01): **Settle waits 3.5 s when a gesture returns the screen to its starting state**
-  *Symptoms*: ## Problem  `scroll refresh --settle` takes about 6 s after a pull to refresh that works. About 3.5 s of that is the post-gesture stale-snapshot guard waiting, although the screen is already final.  After a successful refresh the accessibility tree returns to exactly the pre-pull state. The stale-snapshot guard reads that match as "the capture may predate the gesture". It then keeps capturing (12–13 reads, 3.53–3.61 s) before settle confirms the tree. Any action whose correct result looks like the starting screen pays the same cost: pull to refresh, a toggle flipped back, or a reload.  ## Measurements  iPhone 17 Pro simulator, iOS 27.0, `main` at 4228173958. React Native shop app with a pull-to-refresh list. Five verified pulls per row; the values are medians, with the range in brackets.  | Command | Refresh that never ends (spinner stays) | Refresh that works | |---|---:|---:| | `scroll refresh --settle` | 3.19 s (3.13–3.34) | **6.09 s (6.03–6.19)** | | `scroll refresh` | 2.10 s (2.08–2.18) | 2.11 s (2.09–2.17) | | `gesture pan 190 170 0 350 600` | 1.14 s (1.13–1.15) | 1.16 s (1.15–1.17) |  The never-ending spinner settles fast: its label and geometry stay stable. Only the working refresh is slow.  Relevant code: - `packages/capture-kit/src/post-gesture-stability.ts` (the stale-snapshot guard, around line 275) - `packages/command-runtime/src/commands/interaction/runtime/stable-capture-signal.ts`  ## Expected  When the post-gesture tree equals the pre-gesture tree and the gua
+- **Issue #5330** (2026-12-03): **The settle "unchanged interactive" tail is hidden by added static text, and its 20 slots go to text and scroll areas**
+  *Symptoms*: After `--settle`, the `unchanged interactive (N):` tail from #1167/#1172 is what lets an agent act on a control the diff left alone, under ADR 0014 and the #4571 decision. Two gates in `buildSettleTail` / `buildSettleTailEntries` (`packages/command-runtime/src/commands/interaction/runtime/settle.ts`) hide the control the agent needs:  1. **The tail only prints when the diff adds no "meaningful" ref.** Any added ref that isn't keyboard chrome or the tapped element counts, including static `[text]` and `[scroll-area]` nodes. 2. **The tail is capped at 20 candidates in tree order**, and `[text]` and `[scroll-area]` entries use up the cap.  **Case 1, tail suppressed.** On an iOS 27.2 simulator, an onboarding carousel keeps "Next" on screen between slides. The labels are redacted.  ```text $ press @e11-s234739 --settle          # "Next" on slide 1 settled after 2301ms: +3 -7 (~5 unchanged) - @e3 [text] "<slide 1 title>"   … 6 more removed slide-1 texts + @e3-s234746 [text] "<slide 2 title>" + @e4-s234746 [text] "<slide 2 heading>" + @e5-s234746 [text] "<slide 2 body>"  $ press @e11-s234746 --settle Error (COMMAND_FAILED): Ref @e11 was not issued by the current ref frame. Not dispatched. Next: Capture a fresh interactive snapshot (snapshot -i) or use a stable selector, then retry. ```  The three added `[text]` refs count as meaningful, so no tail is printed and "Next" has no issued ref. The same happens when a fill's diff adds a `[scroll-area]` next to the keyboard.  **Case 2, tail
 
-- **Issue #5275** (2026-12-01): **Batch gesture steps are refused for readinessTimeoutMs**
-  *Symptoms*: ## What happens  A batch `gesture` step is always refused, even when it doesn't pass `readinessTimeoutMs`:  `Batch step 1 gesture input is invalid: readinessTimeoutMs was removed; add an explicit wait for the target before the interaction`  A direct `gesture` call with the same input works. Only the batch path fails. A `gesture` (fling, swipe, pinch, etc.) can't run as a batch step. Batch fling steps in the new opt-in dp coordinate mode (#5284) are blocked.  ## Reproduction  Reproduces on `main` at `a4b31e34d` with the Node client:  ```ts await client.batch.run({   steps: [{ command: 'gesture', input: { kind: 'fling', direction: 'up' } }], }); ```  ## Cause  1. Step input is read with `readInput` and `readCommonInput` (`packages/command-surface/src/common-input-fields.ts`). Every common row's read result is assigned, so `readinessTimeoutMs` becomes an own `undefined` key. 2. In the `gesture` daemon writer (`packages/command-surface/src/interaction/gesture.ts`), that input is read again with `readGestureInput`. `readCommonInput` runs again. 3. For the retired `readinessTimeoutMs` row, `Object.hasOwn(record, key)` is checked in `refuseRetiredInput` (`packages/command-surface/src/input-audience.ts`). The own `undefined` key passes, so the step is refused.  ## Possible fix  Either fix works:  - Skip keys in `readCommonInput` when the read result is `undefined`. - Refuse in `refuseRetiredInput` only when `record[key] !== undefined`.  Add a regression test: a batch `gesture` step i
+- **Issue #5298** (2026-12-02): **Saved .ad scripts drop the scroll distance**
+  *Symptoms*: ## Purpose  A saved `.ad` script should replay a scroll the same distance it was recorded. Today a recorded scroll drops its distance, so a replay can scroll a different amount and land on a different screen.  ## Observed  A `scroll` with an explicit distance (`pixels`) is saved into the `.ad` script as `scroll "down"` with no `--pixels` value. This happens for native-unit scrolls too, not only dp ones (seen while verifying #5284 on an Android emulator).  ## Required behavior  - Recording a `scroll` that carried a distance writes that distance into the `.ad` line (for example `scroll down --pixels 316`), in native pixels, the same unit `.ad` scripts use for points. - Replaying that line scrolls the same distance. - A `scroll` recorded without a distance keeps today's output.  ## Done when  - A recorded scroll with `pixels` round-trips through save and replay with the same distance, covered by a test at the script recorder/replay owner. - `help` or docs for `.ad` scroll lines mention the distance flag if it is not already documented. 
+  **Post-Mortem & Fix Analysis**:
+  > ## Apex Sentinel · Issue review  **Suggested label:** `bug`  The issue reports concrete existing behavior where saved .ad scroll lines drop an explicit pixels distance, causing replay mismatch, and provides expected behavior plus repro context.  ### Required sections - [ ] Steps to reproduce (missing) - [ ] Expected and actual behavior (missing) - [ ] Version or environment (missing)  <!-- apex-sentinel:issue-review -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1792,843 +1795,483 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af601582` (2026-12-01)
-**Commit Message**: fix(release): make the local iOS runner xctestrun portable (#5290)
+### Incident Patch 1: `d25a6e6a` (2026-12-02)
+**Commit Message**: fix(host-kit): guard the detached channel unref so Bun parents keep the daemon they started (#5317)
 
-* fix(release): make the local iOS runner xctestrun portable
+* fix(host-kit): guard the detached channel unref so Bun parents keep the daemon they started
 
-Xcode 27.1 writes CodeCoverageBuildableInfos with a host-absolute
-SourceFilesCommonPathPrefix, and inserts the Main Thread Checker from the
-build host's simulator runtime mount. The release packager refused both,
-which failed the v0.21.45 "Publish iOS Simulator Runner" job. Drop both
-from the staged xctestrun and keep refusing any other absolute path.
+`runCmdDetachedMonitored` called `child.channel?.unref()`, but Bun's
+ChildProcess channel exposes no `unref` method (oven-sh/bun#33593), so
+the optional chain only guarded a missing channel, not a missing method.
+The throw landed after the detached daemon had spawned: the parent
+reported "Failed to start daemon" while the daemon survived without an
+owner and held the registration lock (#5314). Guard the method instead;
+Node behavior is unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-* fix(release): ship the validated local runner xctestrun
+* test(host-kit): cover the detached channel unref guard for Bun-shaped channels
 
-Build the portable plist once: normalize the /private TESTROOT prefix,
-drop only SourceFilesCommonPathPrefix from each coverage entry, drop the
-Main Thread Checker only from its simulator runtime layout, validate that
-object and write it as the staged xctestrun. Split packageLocalRunner so
-the Fallow audit passes.
+Per #5317 review: the guard moved into a named unrefDetachedChannel and
+gains two tests - one asserting a Bun-shaped channel without an unref
+method is skipped without throwing (oven-sh/bun#33593, #5314), one
+asserting a real unref is still called.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Code <[REDACTED_EMAIL]>
 
-* fix(release): keep untouched xctestrun values byte for byte
+---------
 
-Parse the plutil xml1 output into a plist tree whose scalars keep their
-source text, edit only the deliberate strings, validate that tree and
-write it once. The JSON route 
+Co-authored-by: Claude Code <[REDACTED_EMAIL]>
 
-**File**: `scripts/__tests__/ios-local-runner-xctestrun.test.ts` (added, +132/-0)
+**File**: `packages/host-kit/src/internal/exec.test.ts` (modified, +26/-0)
 ```diff
-@@ -0,0 +1,132 @@
-+import assert from 'node:assert/strict';
-+import { test } from 'vitest';
-+import { portableXctestrunXml } from '../ios-local-runner-xctestrun.mjs';
-+
-+const mainThreadChecker =
-+  '/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.3hK1Gb/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib';
-+
-+const header = `<?xml version="1.0" encoding="UTF-8"?>
-+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-+<plist version="1.0">
-+<dict>
-+`;
-+
-+// The layout `plutil -convert xml1` writes for the runner's Xcode 27.1 build-for-testing.
-+function xcode27Xml({
-+  sourceFile = 'AgentDeviceRunnerApp.m',
-+  testingEnvironment = '',
-+}: {
-+  sourceFile?: string;
-+  testingEnvironment?: string;
-+}) {
-+  return `${header}	<key>CodeCoverageBuildableInfos</key>
-+	<array>
-+		<dict>
-+			<key>Name</key>
-+			<string>AgentDeviceRunner.app</string>
-+			<key>SourceFiles</key>
-+			<array>
-+				<string>${sourceFile}</string>
-+			</array>
-+			<key>SourceFilesCommonPathPrefix</key>
-+			<string>/Users/runner/_work/agent-device/agent-device/apple/runner/AgentDeviceRunner/AgentDeviceRunner/</string>
-+		</dict>
-+	</array>
-+	<key>TestConfigurations</key>
-+	<array>
-+		<dict>
-+			<key>TestTargets</key>
-+			<array>
-+				<dict>
-+					<key>DefaultTestExecutionTimeAllowance</key>
-+					<integer>9007199254740993</integer>
-+					<key>EnvironmentVariables</key>
-+					<dict>
-+						<key>DYLD_INSERT_LIBRARIES</key>
-+						<string>/usr/lib/libRPAC.dylib</string>
-+					</dict>
-+					<key>IsUITestBundle</key>
-+					<true/>
-+					<key>TestHostPath</key>
-+					<string>__TESTROOT__/Debug-iphonesimulator/AgentDeviceRunnerUITests-Runner.app</string>
-+					<key>TestTimeout</key>
-+					<real>30</real>
-+					<key>TestingEnvironmentVariables</key>
-+					<dict>
-+						<key>DYLD_FRAMEWORK_PATH</key>
-+						<string>/private__TESTROOT__/Debug-iphonesimulator</string>
-+${testingEnvironment}					</dict>
-+				</dict>
-+			</array>
-+		</dict>
-+	</array>
-+</dict>
-+</plist>
-+`;
-+}
-+
-+function insertedLibraries(value: string) {
-+  return `						<key>DYLD_INSERT_LIBRARIES</key>
-+						<string>${value}</string>
-+`;
-+}
-+
-+test('ships Xcode 27 xctestrun without the source prefix or Main Thread Checker, other values intact', () => {
-+  const expected = xcode27Xml({})
-+    .replace(/\t\t\t<key>SourceFilesCommonPathPrefix<\/key>\n.*\n/, '')
-+    .replace('/private__TESTROOT__/', '__TESTROOT__/');
-+  assert.equal(
-+    portableXctestrunXml(xcode27Xml({ testingEnvironment: insertedLibraries(mainThreadChecker) })),
-+    expected,
-+  );
-+  assert.match(expected, /<integer>9007199254740993<\/integer>/);
-+  assert.match(expected, /<real>30<\/real>/);
-+});
-+
-+test('keeps other inserted libraries without their /private TESTROOT prefix', () => {
-+  const portable = portableXctestrunXml(
-+    xcode27Xml({
-+      testingEnvironment: insertedLibraries(
-+        `/private__TESTROOT__/Debug-iphonesimulator/libProbe.dylib:${mainThreadChecker}`,
-+      ),
-+    }),
-+  );
-+  assert.ok(
-+    portable.includes(
-+      `${insertedLibraries('__TESTROOT__/Debug-iphonesimulator/libProbe.dylib')}\t\t\t\t\t</dict>`,
-+    ),
-+  );
-+});
-+
-+test('refuses a host-absolute coverage source file', () => {
-+  assert.throws(
-+    () => portableXctestrunXml(xcode27Xml({ sourceFile: '/Users/runner/Secret.m' })),
-+    /Absolute path in xctestrun: SourceFiles/,
-+  );
-+});
-+
-+test('refuses a Main Thread Checker outside a simulator runtime', () => {
-+  assert.throws(
-+    () =>
-+      portableXctestrunXml(
-+        xcode27Xml({
-+          testingEnvironment: insertedLibraries('/tmp/probe/usr/lib/libMainThreadChecker.dylib'),
-+        }),
-+      ),
-+    /Absolute path in xctestrun: DYLD_INSERT_LIBRARIES/,
-+  );
-+});
-+
-+test('refuses a numeric character reference that could hide an absolute path', () => {
-+  assert.throws(
-+    () =>
-+      portableXctestrunXml(
-+        xcode27Xml({
-+          testingEnvironment: `						<key>DYLD_LIBRARY_PATH</key>
-+						<string>&#47;Users/runner/lib</string>
-+`,
-+        }),
-+      ),
-+    /Unsupported xctestrun XML entity: &/,
-+  );
-+});
-```
-
-**File**: `scripts/ios-local-runner-xctestrun.d.mts` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+// Type surface for the plain-Node local runner packager helpers (they must stay runnable by bare
-+// `node`). Keep it in step with the exports of `./ios-local-runner-xctestrun.mjs`.
-+export function requireSafeRelativePath(relativePath: unknown): string;
-+
-+export function portableXctestrunXml(xml: string): string;
-```
-
-**File**: `scripts/ios-local-runner-xctestrun.mjs` (added, +229/-0)
-```diff
-@@ -0,0 +1,229 @@
-+export function requireSafeRelativePath(relativePath) {
-+  if (
-+    typeof relativePath !== 'string' ||
-+    relativePath.split('/').some((part) => !part || part === '.' || part === '..') ||
-+    relativePath.includes('\\') ||
-+    Array.from(relativePath).some((char) => char.charCodeAt(0) < 32)
-+  ) {
-+    throw new Error(`Unsafe local runner path: ${relativePath}`);
-+  }
-+  return relativePath;
-+}
-+
-+const productKeys = new Set([
-+  'ProductPaths',
-+  'DependentProductPaths',
-+  'TestHostPath',
-+  'TestBundlePath',
-+  'UITargetAppPath',
-+]);
-+
-+const environmentKeys = [
-+  'EnvironmentVariables',
-+  'TestingEnvironmentVariables',
-+  'UITargetAppEnvironmentVariables',
-+];
-+
-+// Xcode inserts the Main Thread Checker from the build host's mounted simulator runtime.
-+const mainThreadChecker =
-+  /^\/.*\.simruntime\/Contents\/Resources\/RuntimeRoot\/usr\/lib\/libMainThreadChecker\.dylib$/;
-+
-+/**
-+ * Returns the xctestrun XML to ship in the local runner archive, given `plutil -convert xml1`
-+ * output. Xcode's coverage metadata names the build host's source directory, the Main Thread
-+ * Checker path names its simulator runtime mount, and a TESTROOT on the canonical macOS path
-+ * carries a `/private` prefix. Every other value keeps its plist type and source text. Throws
-+ * if the returned plist still names a host-absolute or unsafe path.
-+ */
-+export function portableXctestrunXml(xml) {
-+  const root = parsePlistXml(xml);
-+  normalizeTestRoot(root);
-+  for (const info of dictValue(root, 'CodeCoverageBuildableInfos')?.items ?? []) {
-+    deleteDictValue(info, 'SourceFilesCommonPathPrefix');
-+  }
-+  for (const configuration of dictValue(root, 'TestConfigurations')?.items ?? []) {
-+    for (const target of dictValue(configuration, 'TestTargets')?.items ?? []) {
-+      dropMainThreadChecker(target);
-+    }
-+  }
-+  validateXctestrunPaths(root);
-+  return serializePlistXml(root);
-+}
-+
-+function normalizeTestRoot(node) {
-+  for (const child of node.items ?? node.entries?.map((entry) => entry.value) ?? []) {
-+    normalizeTestRoot(child);
-+  }
-+  if (node.tag === 'string')
-+    node.raw = node.raw.replaceAll('/private__TESTROOT__/', '__TESTROOT__/');
-+}
-+
-+function dropMainThreadChecker(target) {
-+  for (const environmentKey of environmentKeys) {
-+    const environment = dictValue(target, environmentKey);
-+    const libraries = dictValue(environment, 'DYLD_INSERT_LIBRARIES');
-+    if (libraries?.tag !== 'string') continue;
-+    const kept = decodeXmlText(libraries.raw)
-+      .split(':')
-+      .filter((item) => !mainThreadChecker.test(item));
-+    if (kept.length) libraries.raw = escapeXmlText(kept.join(':'));
-+    else deleteDictValue(environment, 'DYLD_INSERT_LIBRARIES');
-+  }
-+}
-+
-+function validateXctestrunPaths(node, key) {
-+  for (const item of node.items ?? []) validateXctestrunPaths(item, key);
-+  for (const entry of node.entries ?? []) validateXctestrunPaths(entry.value, entry.key);
-+  if (node.tag === 'string') validateXctestrunPathValue(decodeXmlText(node.raw), key);
-+}
-+
-+function validateXctestrunPathValue(value, key) {
-+  if (productKeys.has(key)) {
-+    const reference = /^__(?:TESTROOT|TESTHOST)__\/([^:]+)$/.exec(value);
-+    if (!reference) throw new Error(`Non-relocatable xctestrun product reference: ${key}`);
-+    requireSafeRelativePath(reference[1]);
-+    return;
-+  }
-+  for (const item of value.split(':')) {
-+    if (
-+      item.startsWith('/') &&
-+      !(key === 'DYLD_INSERT_LIBRARIES' && item === '/usr/lib/libRPAC.dylib')
-+    ) {
-+      throw new Error(`Absolute path in xctestrun: ${key}`);
-+    }
-+    const reference = /^__[A-Z_]+__\/(.*)$/.exec(item);
-+    if (reference) requireSafeRelativePath(reference[1]);
-+  }
-+}
-+
-+function dictValue(dict, key) {
-+  return dict?.entries?.find((entry) => entry.key === key)?.value;
-+}
-+
-+function deleteDictValue(dict, key) {
-+  if (dict?.entries) dict.entries = dict.entries.filter((entry) => entry.key !== key);
-+}
-+
-+// A plist tree over the XML that `plutil -convert xml1` writes. Scalars keep their source text,
-+// so an untouched integer, real, date or data value is written back byte for byte.
-+const xmlHeader = [
-+  '<?xml version="1.0" encoding="UTF-8"?>',
-+  '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">',
-+  '<plist version="1.0">',
-+];
-+const scalarTags = new Set(['string', 'integer', 'real', 'date', 'data']);
-+const xmlEntities = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
-+
-+class PlistXmlCursor {
-+  constructor(xml) {
-+    this.tokens = xml.match(/<[^>]*>|[^<]+/g) ?? [];
-+    this.index = 0;
-+  }
-+
-+  peek() {
-+    while (/^\s+$/.test(this.tokens[this.index] ?? '')) this.index += 1;
-+    return this.tokens[this.index];
-+  }
-+
-+  next() {
-+    const token = this.peek();
-+    this.index += 1;
-+    return token;
-+  }
-+
-+  expect(token) {
-+    if (this.next() !== token) throw new Error(`Unsupported xctestrun XML: expected ${token}`);
-+  }
-+
-+  // Scalar text 
-```
-
-**File**: `scripts/package-ios-local-runner.mjs` (modified, +82/-112)
-```diff
-@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
+@@ -1,5 +1,6 @@
+ import { test } from 'vitest';
+ import assert from 'node:assert/strict';
++import type { ChildProcess } from 'node:child_process';
  import fs from 'node:fs';
- import os from 'node:os';
  import path from 'node:path';
-+import { portableXctestrunXml, requireSafeRelativePath } from './ios-local-runner-xctestrun.mjs';
- import { isReleaseVersion } from './release-version.mjs';
- import { computeRunnerSourceFingerprint } from '../packages/apple-runner/src/runner-source.ts';
- 
-@@ -16,57 +17,6 @@ function plist(file) {
+ import {
+@@ -13,6 +14,7 @@ import {
+   runCmdDetached,
+   runCmdStreaming,
+   runCmdSync,
++  unrefDetachedChannel,
+   whichCmd,
+   withCommandHost,
+   type ExecResult,
+@@ -549,3 +551,27 @@ test('the streams and error argv stay byte for byte', async () => {
+     'the argv is raw',
    );
- }
- 
--function requireSafeRelativePath(relativePath) {
--  if (
--    typeof relativePath !== 'string' ||
--    relativePath.split('/').some((part) => !part || part === '.' || part === '..') ||
--    relativePath.includes('\\') ||
--    Array.from(relativePath).some((char) => char.charCodeAt(0) < 32)
--  ) {
--    throw new Error(`Unsafe local runner path: ${relativePath}`);
--  }
--  return relativePath;
--}
--
--const productKeys = new Set([
--  'ProductPaths',
--  'DependentProductPaths',
--  'TestHostPath',
--  'TestBundlePath',
--  'UITargetAppPath',
--]);
--
--function validateXctestrunPaths(value, key) {
--  if (Array.isArray(value)) {
--    for (const item of value) validateXctestrunPaths(item, key);
--  } else if (value && typeof value === 'object') {
--    for (const [name, item] of Object.entries(value)) validateXctestrunPaths(item, name);
--  } else if (typeof value === 'string') {
--    validateXctestrunPathValue(value, key);
--  }
--}
--
--function validateXctestrunPathValue(value, key) {
--  if (productKeys.has(key)) {
--    const reference = /^__(?:TESTROOT|TESTHOST)__\/([^:]+)$/.exec(value);
--    if (!reference) throw new Error(`Non-relocatable xctestrun product reference: ${key}`);
--    requireSafeRelativePath(reference[1]);
--    return;
--  }
--  for (const item of value.split(':')) {
--    // Xcode emits a /private prefix for a TESTROOT on the canonical macOS path.
--    const portable = item.replace(/^\/private(?=__TESTROOT__\/)/, '');
--    if (
--      portable.startsWith('/') &&
--      !(key === 'DYLD_INSERT_LIBRARIES' && portable === '/usr/lib/libRPAC.dylib')
--    ) {
--      throw new Error(`Absolute path in xctestrun: ${key}`);
--    }
--    const reference = /^__[A-Z_]+__\/(.*)$/.exec(portable);
--    if (reference) requireSafeRelativePath(reference[1]);
--  }
--}
--
- function requireArm64Bundle(bundle) {
-   const info = plist(path.join(bundle, 'Info.plist'));
-   if (info.DTPlatformName !== 'iphonesimulator') {
-@@ -105,22 +55,16 @@ function resolveReleaseSourceFingerprint(builtSourceFingerprint) {
-   return computeRunnerSourceFingerprint(process.cwd(), 'packaged');
- }
- 
--function packageLocalRunner(version, derivedPath, xctestrunPath, outputDir) {
--  const derived = path.resolve(derivedPath);
-+function readCertifiedBuild(derived, sourceXctestrun) {
-   const products = path.join(derived, 'Build', 'Products');
-   const realProducts = path.join(fs.realpathSync(derived), 'Build', 'Products');
--  const sourceXctestrun = path.resolve(xctestrunPath);
-   const xctestrun = requireSafeRelativePath(path.basename(sourceXctestrun));
-   // The build script writes this after checking the build log and certifying the on-disk products.
--  const {
--    artifacts,
--    xcodeVersion,
--    xcodeBuildVersion,
--    sdkName,
--    sdkVersion,
--    sdkBuildVersion,
--    runnerSourceFingerprint: builtSourceFingerprint,
--  } = JSON.parse(fs.readFileSync(path.join(derived, '.agent-device-runner-cache.json'), 'utf8'));
-+  const build = JSON.parse(
-+    fs.readFileSync(path.join(derived, '.agent-device-runner-cache.json'), 'utf8'),
-+  );
-+  const { artifacts, xcodeVersion, xcodeBuildVersion, sdkName, sdkVersion, sdkBuildVersion } =
-+    build;
-   if (
-     sdkName !== 'iphonesimulator' ||
-     ![xcodeVersion, xcodeBuildVersion, sdkVersion, sdkBuildVersion].every(
-@@ -136,69 +80,95 @@ function packageLocalRunner(version, derivedPath, xctestrunPath, outputDir) {
-   ) {
-     throw new Error('Local runner requires a certified iOS simulator build');
-   }
--  validateXctestrunPaths(plist(sourceXctestrun));
--  const runnerSourceFingerprint = resolveReleaseSourceFingerprint(builtSourceFingerprint);
-+  return { build, products, realProducts, xctestrun };
-+}
- 
-+function resolveAppPaths(productPaths, products) {
-   const appPaths = new Set();
--  for (const product of artifacts.productPaths) {
-+  for (const product of productPaths) {
-     const relative = requireSafeRelativePath(path.relative(products, product));
-     const parts = relative.split('/');
-     const appIndex = parts.findIndex((part) => part.endsWith('.app'));
-     if (appIndex < 0) throw new Error(`Expected an app product: ${relative}`);
-     appPaths.add(parts.slice(0, appIndex + 1).join('/'));
-   }
-   if (!appPaths.size) throw new Error('No iOS simulator app products');
-+  return appPaths;
-+}
- 
--  const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-device-ios-local-runner-'));
--  try {
--    const stagedXctestrun = path.join(stage, xctestrun);
--    execFileSync('plutil', ['-convert', 'xml1', '-o', stagedXctestrun, sourceXctestrun]);
--    fs.writeFileSync(
-
+ });
++
++test('unrefDetachedChannel skips a Bun-shaped channel that lacks unref', () => {
++  // Bun exposes the IPC channel without an `unref` method (oven-sh/bun#33593, #5314); an
++  // optional chain only guards a missing channel, so the call must check the method.
++  const child = {
++    channel: {} as ChildProcess['channel'],
++    unref: () => {},
++  } as unknown as ChildProcess;
++  assert.doesNotThrow(() => unrefDetachedChannel(child));
++});
++
++test('unrefDetachedChannel unrefs a channel that carries unref', () => {
++  let unrefCalls = 0;
++  const child = {
++    channel: {
++      unref: () => {
++        unrefCalls += 1;
++      },
++    },
++    unref: () => {},
++  } as unknown as ChildProcess;
++  unrefDetachedChannel(child);
++  assert.equal(unrefCalls, 1);
++});
 ```
 
-**File**: `vitest.config.ts` (modified, +2/-0)
+**File**: `packages/host-kit/src/internal/exec.ts` (modified, +6/-3)
 ```diff
-@@ -202,6 +202,8 @@ export default defineConfig({
-             // helper families are rebuilt through the shared release/size-report owner.
-             'scripts/__tests__/prepare-publish-assets.test.ts',
-             'scripts/__tests__/build-package-xcuitest.test.ts',
-+            // The release local runner's xctestrun portability rule, over the plist shape Xcode writes.
-+            'scripts/__tests__/ios-local-runner-xctestrun.test.ts',
-             // The packager's Swift comment scanner: pure string transform, and the only place a
-             // literal that looks like a comment (a URL, a raw or multi-line literal) is proven
-             // to survive packaging before the npm package ships unbuildable Swift.
+@@ -518,9 +518,7 @@ export function runCmdDetachedMonitored(
+     });
+   });
+   child.unref();
+-  // A detached monitored child is joined through `exited`, never through its IPC channel, so the
+-  // channel must not hold this process's event loop either.
+-  child.channel?.unref();
++  unrefDetachedChannel(child);
+   const channel: ExecDetachedChannel | undefined = child.channel
+     ? Object.freeze({
+         onMessage(listener: (message: unknown) => void): void {
+@@ -531,6 +529,11 @@ export function runCmdDetachedMonitored(
+   return { pid, exited, ...(channel ? { channel } : {}) };
+ }
+ 
++/** Unref the detached child's IPC channel when the runtime offers one; Bun's does not (oven-sh/bun#33593), and a throw here would abandon the started daemon and its registration lock (#5314). */
++export function unrefDetachedChannel(child: ChildProcess): void {
++  if (typeof child.channel?.unref === 'function') child.channel.unref();
++}
++
+ export function runCmdBackground(
+   cmd: string,
+   args: readonly string[],
 ```
 
 ---
 
-### Incident Patch 2: `59a640c0` (2026-12-01)
-**Commit Message**: docs(security): design remote web network confinement (#5306)
+### Incident Patch 2: `7c6ef4a2` (2026-12-02)
+**Commit Message**: fix(harmonyos): require recorder evidence before cleanup (#5250)
 
-* docs(security): design remote web network confinement
+* fix(harmonyos): require recorder evidence before cleanup
 
-* docs(security): phase remote web confinement
+* test(harmonyos): preserve retry on ambiguous zero-row media query
 
-* docs(security): correct Chromium proxy bypass
+* fix(harmonyos): retain recording cleanup on HDC transport refusal
 
-* docs(security): require isolated confined browser sessions
+* fix(harmonyos): retry partial staging and classify HDC failures at dispatch
 
-* docs(security): bind remote web confinement to session state
+* fix(harmonyos): preserve HDC diagnostics through error normalization
 
-* docs(security): cover DNS64 in remote web confinement design
+* fix(harmonyos): stop staging retries on HDC timeout
 
-* docs(security): close remote web confinement design gaps
+* style(harmonyos): format recording runtime test
 
-* docs(security): state remote web confinement prerequisites
+* fix(capture): clear stale cleanup metadata after retry
 
-**File**: `docs/experiments/remote-web-public-network-confinement.md` (added, +236/-0)
+* style(capture): format cleanup regression assertion
+
+* fix(harmonyos): keep exported recordings open during disposal until removal
+
+* refactor(harmonyos): reuse durable cleanup reasons
+
+* Resume acknowledged HarmonyOS recording stops until exact cleanup succeeds
+
+* Reuse the transport snapshot and isolate stop checkpoint encoding
+
+* fix(harmonyos): recover lost checkpointed recording exports
+
+* refactor(harmonyos): isolate recording export preparation
+
+* fix(harmonyos): preserve export errors and verify checkpointed bytes
+
+* fix(harmonyos): hash saved exports through the recording host
+
+* style(harmonyos): forma
+
+**File**: `packages/capture-kit/src/capture-admission/screen-recording-session-resource.ts` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,236 @@
-+# Remote web public-network confinement
-+
-+## Status
-+
-+Design proposal. [#5243](https://github.com/callstack/agent-device/pull/5243) introduces
-+`remote_web_public_network_unenforced` for remote tenant web commands.
-+The refusal is absent from the `main` revision that this proposal targets.
-+Land #5243 before landing the confinement implementation. Keep its refusal until the final phase.
-+
-+## Security invariant
-+
-+A browser that belongs to a request with `internal.publicNetworkOnly` must not create an external
-+network connection to an address that is not globally reachable. The authenticated, daemon-owned
-+proxy hop is the sole local exception. This rule applies to every browser-created connection for
-+the session, not only the URL supplied to `open`.
-+
-+The enforcement point must select and connect the destination IP address. A URL check, a DNS check
-+followed by a browser connection, or inspection after a request cannot enforce the invariant.
-+
-+## Required boundary
-+
-+Use one daemon-owned explicit forward proxy for confined web sessions. Start the proxy before the
-+first browser process for a confined session. Keep it alive until that browser is closed. Configure
-+the browser with a fixed proxy and no direct fallback.
-+
-+The proxy must apply these rules:
-+
-+1. Accept connections only on a loopback listener. Authenticate the browser to a per-session proxy
-+   endpoint or use an equivalent OS-protected socket. Apply global and per-session connection limits.
-+   Proxy loss revokes the confinement lease and terminates the browser before any replacement proxy
-+   can accept its connections. Another local user can discover and replace an unprotected listener.
-+2. Accept only HTTP proxy requests and HTTP `CONNECT` requests.
-+3. Parse the authority once. Reject user information, malformed ports, IP zone identifiers, and
-+   non-canonical or ambiguous IP address forms.
-+4. Permit only absolute-form `http` and `ws` requests. A `CONNECT` tunnel is opaque after admission:
-+   enforce its destination address at the proxy and restrict browser transports at launch. Treat any
-+   external transport that can bypass the proxy as denied until its enforcement path is proven.
-+5. Resolve a hostname for each new upstream connection. Never reuse a browser-supplied resolution.
-+6. Classify every resolved address. Reject the request when any answer is unspecified, loopback,
-+   link-local, private, carrier-grade NAT, documentation, benchmarking, multicast, reserved, or
-+   otherwise non-unicast. Deny `2001::/23` by default. Admit a more-specific assignment only when
-+   the current [IANA IPv6 Special-Purpose Address Registry](https://www.iana.org/assignments/iana-ipv6-special-registry)
-+   marks it globally reachable and no other exclusion applies. Also reject every address assigned
-+   to a current daemon-host network interface, including a publicly routed address. Apply IPv4
-+   classification and local-interface comparison to IPv4-mapped IPv6 addresses. Reject
-+   IPv4-embedded IPv6 answers, including DNS64
-+   synthesis under a network-specific Pref64, unless the proxy can prove the embedded IPv4
-+   destination is public and the translated peer is not on a local interface. If the prefix cannot
-+   be identified and checked, refuse the answer set.
-+7. Connect to one admitted numeric address from that resolution result. Do not resolve the hostname
-+   again in the connection API. Preserve the original hostname only for the HTTP `Host` field and
-+   TLS server name that pass through the tunnel.
-+8. Apply the same resolution and connection rule to an absolute-form HTTP request and to `CONNECT`.
-+9. Re-resolve on a new connection, including after redirects, connection failure, proxy retry, and
-+   keep-alive expiry. A previously admitted address does not admit a different address.
-+10. Bound request headers, connection count, DNS time, connect time, idle time, and bytes buffered
-+    before either side applies backpressure.
-+11. Require absolute-form targets for ordinary HTTP. Treat the parsed target as the only authority,
-+    and overwrite `Host` from that authority after admission.
-+12. Reject conflicting or ambiguous `Content-Length`, `Transfer-Encoding`, and upgrade framing.
-+    Remove proxy credentials and hop-by-hop headers before forwarding. Preserve only the one valid
-+    WebSocket upgrade shape.
-+13. Emit typed refusal details without returning resolved private addresses to the remote caller.
-+
-+The browser launch must use the fixed proxy as its only network route. It must set
-+`--proxy-bypass-list="<-loopback>"`; an empty bypass list retains Chromium's implicit direct rules
-+for localhost, link-local, and unspecified addresses. Chromium documents `<-loopback>` as the
-+subtractive rule for those implicit bypasses in
-+[Proxy support in Chrome](https://chromium.googlesource.com/chromium/src/+/master/net/docs/proxy.md#proxy-config-url-patterns_subtract-implicit-rules).
-+The launch must also disable
+@@ -34,6 +34,10 @@ export const screenRecordingDurableResource = createDurableCaptureResource<
+   resourceKind: 'screen-recording',
+   displayName: 'screen recording',
+   store: screenRecordingResourceStore,
++  resumeFinish: (envelope) =>
++    envelope.descriptor.body.backend === 'harmony-screen-recorder' &&
++    envelope.metadata?.harmonyStoppedFile === envelope.descriptor.body.fileName &&
++    typeof envelope.metadata?.harmonyStoppedFile === 'string',
+   completionMetadata: encodeScreenRecordingCompletionMetadata,
+   // The manifest holds the whole stop response this kind wrote, so a caller that reaches the committed
+   // record is served the same export the first stop was answered with. That answer is a cold path: the
 ```
 
----
-
-### Incident Patch 3: `0c22a408` (2026-11-30)
-**Commit Message**: fix(capture): preserve native profiler and log process ownership (#5254)
-
-* fix(capture): preserve native profiler and log process ownership
-
-* fix(capture): retain failed handoffs and distinguish log write failures
-
-* refactor(capture): share retryable app-log cleanup steps
-
-* fix(capture): keep finish-derived app-log handles internal
-
-* fix(perf): use local admission when xctrace identity is unavailable
-
-* test(smoke): exercise native Android profiler and simulator log stops
-
-* test(android): run native profiler smoke on a root-capable emulator
-
-* fix(android): use supported Simpleperf report options
-
-**File**: `.github/actions/smoke-ios-run/action.yml` (modified, +3/-0)
+**File**: `packages/capture-kit/src/durable-capture/definition.ts` (modified, +1/-0)
 ```diff
-@@ -82,6 +82,9 @@ runs:
-         '
-         node bin/agent-device.mjs prepare ios-runner --platform ios --udid "${{ inputs.simulator-udid }}" --timeout "$AGENT_DEVICE_IOS_PREPARE_TIMEOUT_MS" --json
-       shell: bash
-+    - name: Verify simulator app log capture and stop
-+      shell: bash
-+      run: bash scripts/smoke/ios-simulator-logs.sh "${{ inputs.simulator-udid }}"
-     - name: Run iOS Settings replay smoke test
-       run: |
-         node bin/agent-device.mjs test test/integration/replays/ios/simulator/01-settings.ad --udid "${{ inputs.simulator-udid }}" --retries 2 --debug --artifacts-dir test/artifacts/replays-ios-simulator-smoke --report-junit test/artifacts/replays-ios-simulator-smoke.junit.xml
+@@ -56,6 +56,7 @@ export type DurableCaptureRecordDefinition<K extends string, C> = Readonly<{
+   resourceKind: K;
+   displayName: string;
+   store: DurableCaptureResourceStore<K>;
++  resumeFinish?(envelope: DurableResourceEnvelope<K>): boolean;
+   completionMetadata(result: C): JsonObject;
+   /**
+    * The completion this kind stored in a record that is already committed, or nothing it can serve.
 ```
 
-**File**: `.github/workflows/android.yml` (modified, +13/-0)
+**File**: `packages/capture-kit/src/durable-capture/recovery.ts` (modified, +16/-1)
 ```diff
-@@ -84,6 +84,19 @@ jobs:
-         if: steps.impact.outputs.run != 'false'
-         run: node --experimental-strip-types scripts/node-test-tmpdir.ts --test test/integration/smoke-android-emulator-coverage.test.ts
+@@ -19,8 +19,10 @@ import type { DurableCaptureRecordDefinition } from './definition.ts';
+ import { durableCaptureDiagnosticPrefix } from './labels.ts';
+ import {
+   cleanupDurableCaptureDescriptor,
++  finishDurableCaptureHandle,
+   markCompletingDurableCapture,
+   transitionCleanupOutcome,
++  withoutPendingCleanupMetadata,
+ } from './transitions.ts';
  
-+      - name: Run native profiler smoke on a root-capable emulator
-+        if: steps.impact.outputs.run != 'false'
-+        uses: reactivecircus/android-emulator-runner@b530d96654c385303d652368551fb075bc2f0b6b # v2.35.0
-+        with:
-+          api-level: 36
-+          arch: x86_64
-+          profile: pixel_7
-+          target: google_apis
-+          avd-name: native-perf
-+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
-+          script: |
-+            bash scripts/smoke/android-native-perf.sh "$(adb get-serialno)" "${{ steps.fixture-app.outputs.apk-path }}" "${{ steps.fixture-app.outputs.app-id }}"
-+
-       - name: Setup Android system image
-         if: steps.impact.outputs.run != 'false'
-         uses: ./.github/actions/setup-android-system-image
-```
-
-**File**: `packages/capture-kit/src/app-log-live-handle.ts` (modified, +16/-0)
-```diff
-@@ -64,3 +64,19 @@ function assertConfirmedCleanup(outcome: CleanupOutcome, cause?: unknown): void
-     cause,
-   );
- }
-+
-+/** Runs cleanup in order and retains failed steps for retry. */
-+export async function settleAppLogCleanupSteps(
-+  steps: Set<() => Promise<void>>,
-+): Promise<unknown[]> {
-+  const failures: unknown[] = [];
-+  for (const step of steps) {
-+    try {
-+      await step();
-+      steps.delete(step);
-+    } catch (error) {
-+      failures.push(error);
-+    }
-+  }
-+  return failures;
-+}
-```
-
-**File**: `packages/capture-kit/src/app-log-pid-process.ts` (modified, +6/-16)
-```diff
-@@ -8,7 +8,10 @@ import type {
-   AppLogProcessCommand,
-   AppLogRuntimeHost,
- } from '@agent-device/contracts/app-log-runtime';
--import { createAppLogLiveHandleFromFinish } from './app-log-live-handle.ts';
-+import {
-+  createAppLogLiveHandleFromFinish,
-+  settleAppLogCleanupSteps,
-+} from './app-log-live-handle.ts';
- import { monitorPidScopedProcess } from './app-log-pid-monitor.ts';
- 
- export type PidScopedAppLogProcessOptions = Readonly<{
-@@ -56,7 +59,7 @@ export async function createPidScopedAppLogProcess(
-       state = 'active';
-     }
-   } catch (error) {
--    await settleCleanupSteps(
-+    await settleAppLogCleanupSteps(
-       new Set([
-         async () => await active?.terminate(),
-         async () => {
-@@ -122,7 +125,7 @@ async function finishPidScopedProcess(
-     setState(state: AppLogLiveSnapshot['state']): void;
-   }>,
- ) {
--  const failures = await settleCleanupSteps(input.cleanupSteps);
-+  const failures = await settleAppLogCleanupSteps(input.cleanupSteps);
-   if (failures.length > 0) {
-     input.setState('failed');
-     return {
-@@ -141,16 +144,3 @@ async function finishPidScopedProcess(
+ const DEFAULT_ACQUISITION_DEADLINE_MS = 5_000;
+@@ -174,6 +176,15 @@ async function settleRecoveryAuthority<K extends string, H extends LiveResourceH
+     switch (authority.reattached.status) {
+       case 'active': {
+         const handle = authority.reattached.handle;
++        if (params.definition.resumeFinish?.(envelope)) {
++          await finishDurableCaptureHandle(params.definition, {
++            handle,
++            resourcePath,
++            fence: envelope.fence,
++            intent: 'disposal',
++          });
++          return true;
++        }
+         const cleanup = await withDurableCaptureResourceFence({
+           store: params.definition.store,
+           resourcePath,
+@@ -237,7 +248,11 @@ async function transitionTerminal<K extends string, H extends LiveResourceHandle
+     onCompleted: () => undefined,
+     run: async (lease) => {
+       lease.transition('completed', {
+-        metadata: { ...(lease.envelope.metadata ?? {}), phase: 'completed', ...metadata },
++        metadata: {
++          ...withoutPendingCleanupMetadata(lease.envelope.metadata),
++          phase: 'completed',
++          ...metadata,
++        },
+       });
      },
-   } as const;
- }
--
--async function settleCleanupSteps(steps: Set<() => Promise<void>>): Promise<unknown[]> {
--  const failures: unknown[] = [];
--  for (const step of steps) {
--    try {
--      await step();
--      steps.delete(step);
--    } catch (error) {
--      failures.push(error);
--    }
--  }
--  return failures;
--}
+   });
 ```
 
-**File**: `packages/capture-kit/src/capture-admission/perf-capture-session-resource.ts` (modified, +41/-0)
+**File**: `packages/capture-kit/src/durable-capture/transitions.test.ts` (modified, +42/-19)
 ```diff
-@@ -13,6 +13,11 @@ import type { DurableCaptureSessionBinding } from '../durable-capture/index.ts';
- import { createDurableCaptureResource } from './durable-capture-resource.ts';
- import type { DurableCaptureFinishIntent } from './durable-capture-resource.ts';
- import type { PerfCaptureAdmissionLedger } from './perf-capture-admission-ledger.ts';
-+import type { AppError } from '@agent-device/kernel/errors';
-+import {
-+  decodeEncodedDescriptor,
-+  createOpenResourceEnvelope,
-+} from '../durable-resource-envelope.ts';
- import { perfCaptureResourceStore } from './perf-capture-resource-store.ts';
- 
- export const perfCaptureDurableResource = createDurableCaptureResource<
-@@ -51,6 +56,42 @@ export function adoptStartedPerfCapture(params: {
-   return perfCaptureDurableResource.adoptStarted(params);
- }
- 
-+export function retainFailedPerfCaptureStart(
-+  params: Pick<
-+    Parameters<typeof adoptStartedPerfCapture>[0],
-+    'admissionLedger' | 'binding' | 'device' | 'owner' | 'fence'
-+  > & { resourcePath: string; failure: AppError },
-+): void {
-+  const { binding, device, owner, fence, failure, resourcePath, admissionLedger } = params;
-+  const descriptor = decodeEncodedDescriptor(failure.details?.descriptor);
-+  if (binding.canPersist() && descriptor) {
-+    try {
-+      const prior = perfCaptureResourceStore.read(resourcePath);
-+      if (
-+        prior.status === 'missing' ||
-+        (prior.status === 'decoded' &&
-+          prior.envelope.lifecycle === 'completed' &&
-+          prior.envelope.fence.generation < fence.generation)
-+      ) {
-+        const envelope = createOpenResourceEnvelope('perf-capture', {
-+          device,
-+          owner,
-+          input: { sessionId: binding.address, fence },
-+          descriptor,
-+        });
-+        perfCaptureResourceStore.write(resourcePath, {
-+          ...envelope,
-+          metadata: { phase: 'cleanup-pending', cleanupStatus: 'cleanup-pending' },
-+        });
-+        return;
-+      }
-+    } catch {
-+      // A failed publication still requires the process-local admission block.
-+    }
-+  }
-+  admissionLedger.blockUndurableCleanup(device, failure.message);
-+}
-+
- export function finishLivePerfCapture(params: {
-   binding: DurableCaptureSessionBinding<'perf-capture', PerfNativeCaptureLiveHandle>;
-   intent: DurableCaptureFinishIntent;
-```
-
-**File**: `packages/capture-kit/src/durable-resource-envelope.ts` (modified, +1/-1)
-```diff
-@@ -165,7 +165,7 @@ function decodeFence(value: unknown): ResourceOwnershipFence | null {
-   return Object.freeze({ token: value.token, generation: value.generation });
- }
- 
--function decodeEncodedDescriptor(value: unknown): EncodedDurableDescriptor | null {
-+export function decodeEncodedDescriptor(value: unknown): EncodedDurableDescriptor | null {
-   if (
-     !isObject(value) ||
-     !isNonNegativeInteger(value.version) ||
-```
-
-**File**: `packages/capture-kit/src/index.ts` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ export {
-   createAppLogStartResult,
-   decodeAppLogProcessMarker,
- } from './app-log-runtime.ts';
--export { createAppLogLiveHandle, createAppLogLiveHandleFromFinish } from './app-log-live-handle.ts';
-+export { createAppLogLiveHandle, settleAppLogCleanupSteps } from './app-log-live-handle.ts';
- export { createHostAudioProbeCaptureOperations } from './audio-probe-runtime.ts';
- export { decodeDurableDescriptor } from './durable-descriptor-codec.ts';
- export { createRetryableCleanup } from '@agent-device/contracts/durable-resource';
-```
-
-**File**: `packages/daemon/src/resources/__tests__/app-log-session-resource.test.ts` (modified, +7/-15)
-```diff
-@@ -4,11 +4,7 @@ import path from 'node:path';
- import { expect, test, vi } from 'vitest';
- import type { CleanupOutcome } from '@agent-device/contracts/durable-resource';
- import { localRuntimeOwner } from '@agent-device/contracts/platform-runtime';
--import {
--  createAppLogLiveHandleFromFinish,
--  createAppLogStartResult,
--  createDurableResourceEnvelope,
--} from '@agent-device/capture-kit';
-+import { createAppLogStartResult, createDurableResourceEnvelope } from '@agent-device/capture-kit';
- import { PendingTransferGuard } from '@agent-device/contracts/async-lifecycle';
- import { createTestAppLogLiveHandle, mkdtempForTestSync } from '@agent-device/test-kit';
- import { AppError } from '@agent-device/kernel/errors';
-@@ -281,23 +277,19 @@ test('lost durable record during failed adoption installs a same-device process
-   ).toThrow(/process-local/);
+@@ -54,7 +54,11 @@ test('finish failure remains primary when cleanup and cleanup-pending persistenc
+ test('an uncertain finish preserves its error after confirmed compensating cleanup', async () => {
+   const context = makeDurableCaptureContext();
+   const start = makeDurableCaptureStartResult(context, {
+-    finish: { status: 'cleanup-pending', reason: 'cleanup-unconfirmed' },
++    finish: {
++      status: 'cleanup-pending',
++      reason: 'cleanup-unconfirmed',
++      message: 'finish could not confirm cleanup',
++    },
+   });
+   await adoptStartedDurableCapture(
+     testCaptureDefinition,
+@@ -76,38 +80,45 @@ test('an uncertain finish preserves its error after confirmed compensating clean
+   ).rejects.toMatchObject({ details: { reason: 'cleanup-unconfirmed' } });
+   expect(start.forceCleanup).toHaveBeenCalledOnce();
+   expect(context.sessions.get(context.sessionName)?.capture).toBeUndefined();
+-  expect(testCaptureStore.read(context.resourcePath)).toMatchObject({
++  const record = testCaptureStore.read(context.resourcePath);
++  expect(record).toMatchObject({
+     status: 'decoded',
+-    envelope: { lifecycle: 'completed', metadata: { phase: 'completed' } },
++    envelope: {
++      lifecycle: 'completed',
++      metadata: { phase: 'completed', cleanupStatus: 'cleaned' },
++    },
+   });
++  expect(record).not.toHaveProperty('envelope.metadata.cleanupPendingReason');
++  expect(record).not.toHaveProperty('envelope.metadata.cleanupPendingMessage');
  });
  
--test('app-log disposes on a failed finish because its retry is that same finish and the log file survives it', async () => {
-+test('app-log disposes after a failed finish and preserves the captured log', async () => {
-   const directory = mkdtempForTestSync('app-log-failed-finish-');
-   const logPath = path.join(directory, 'app.log');
-   fs.writeFileSync(logPath, 'launch\n');
-   const context = makeContext();
-   const finishError = new Error('logcat stream stop could not be confirmed');
--  let finishAttempts = 0;
--  const handle = createAppLogLiveHandleFromFinish({
-+  const forceCleanup = vi.fn(async () => ({ status: 'cleaned' }) as const);
-+  const handle = createTestAppLogLiveHandle({
-     inspect: () => ({ backend: 'android', state: 'active', startedAt: 1 }),
-     finish: async () => {
--      finishAttempts += 1;
--      if (finishAttempts === 1) throw finishError;
--      return {
--        status: 'completed',
--        result: { backend: 'android', outputPath: logPath, completedAt: 2 },
--      };
-+      throw finishError;
-     },
-+    forceCleanup,
+-test('an uncertain finish retains live evidence when compensating cleanup is unconfirmed', async () => {
++test('a disposal retry replaces transport failure metadata with its completed export', async () => {
+   const context = makeDurableCaptureContext();
+   const finishError = new Error('finalizer failed after native stop');
++  const completion = { outputPath: '/tmp/capture', completedAt: 2 };
+   const start = makeDurableCaptureStartResult(context, {
+-    finishError,
+-    cleanup: { status: 'cleanup-pending', reason: 'cleanup-unconfirmed' },
++    finish: { status: 'completed', result: completion },
++    cleanup: {
++      status: 'cleanup-pending',
++      reason: 'transport-failed',
++      message: 'device disconnected',
++    },
    });
-   const envelope = createDurableResourceEnvelope({
-     resourceKind: 'app-log',
-@@ -322,7 +314,7 @@ test('app-log disposes on a failed finish because its retry is that same finish
-     }),
-   ).rejects.toBe(finishError);
++  start.finish.mockRejectedValueOnce(finishError);
+   await adoptStartedDurableCapture(
+     testCaptureDefinition,
+     { ...context, ...start, throwIfCanceled: () => {} },
+     context.resourcePath,
+   );
+-  const active = context.sessions.get(context.sessionName);
+-  if (!active) throw new Error('Expected adopted test capture session');
++  const finish = () =>
++    finishLiveDurableCapture(
++      testCaptureDefinition,
++      { binding: context.binding, intent: 'disposal' },
++      context.resourcePath,
++    );
  
--  expect(finishAttempts).toBe(2);
-+  expect(forceCleanup).toHaveBeenCalledOnce();
-   expect(fs.readFileSync(logPath, 'utf8')).toBe('launch\n');
-   expect(appLogResourceStore.read(context.resourcePath)).toMatchObject({
+   await withDiagnosticsScope({ command: 'record' }, async () => {
+-    await expect(
+-      finishLiveDurableCapture(
+-        testCaptureDefinition,
+-        {
+-          binding: context.binding,
+-          intent: 'capture',
+-        },
+-        context.resourcePath,
+-      ),
+-    ).rejects.toBe(finishError);
++    await expect(finish()).rejects.toBe(finishError);
+     expect(countDiagnosticEventsByPhase(['test_capture_finish_cleanup_failed'])).toBe(1);
+   });
+   expect(start.forceCleanup).toHaveBeenCalledOnce();
+@@ -116,9 +127,21 @@ test('an uncertain finish retains live evidence when compensating cleanup is unc
      status: 'decoded',
+     envelope: {
+       lifecycle: 'open',
+-      metadata: { phase: 'cleanup-pending', cleanupPendingReason: 'cleanup-unconfirmed' },
++      metadata: {
++        phase: 'cleanup-pending',
++        cleanupStatus: 'cleanup-pending',
++        cleanupPendingReason: 'transport-failed',
++        cleanupPendingMessage: 'device disconnected',
++      },
+     },
+   });
++
++  await expect(finish()).resolves.toEqual(completion);
++  expect(start.forceCleanup).toHaveBeenCalledOnce();
++  expect(context.binding.read()).toBeUndefined();
++  const record = testCaptureStore.read(context.resourcePath);
++  expect(record).toMatchObject({ status: 'decoded', envelope: { lifecycle: 'completed' } });
++  expect(record).toHaveProperty('envelope.metadata', { phase: 'completed', completion });
+ });
+ 
+ test('a preserved finish leaves the record open without disposing what its retry reads back', async () => {
+```
+
+**File**: `packages/capture-kit/src/durable-capture/transitions.ts` (modified, +14/-3)
+```diff
+@@ -138,7 +138,10 @@ async function respondToFailedFinish<K extends string, H extends LiveResourceHan
+   finishError: unknown,
+   intent: DurableCaptureFinishIntent,
+ ): Promise<void> {
+-  if (intent === 'capture' && definition.failedFinishPolicy === 'preserve-retry-material') {
++  if (
++    definition.resumeFinish?.(lease.envelope) ||
++    (intent === 'capture' && definition.failedFinishPolicy === 'preserve-retry-material')
++  ) {
+     emitFailedFinishPreservedDiagnostic(definition, params, finishError);
+     return;
+   }
+@@ -296,7 +299,7 @@ export function transitionCleanupOutcome<K extends string>(
+ ): void {
+   lease.transition(isConfirmedCleanup(outcome) ? 'completed' : 'open', {
+     metadata: {
+-      ...(lease.envelope.metadata ?? {}),
++      ...withoutPendingCleanupMetadata(lease.envelope.metadata),
+       phase: isConfirmedCleanup(outcome) ? 'completed' : 'cleanup-pending',
+       cleanupStatus: outcome.status,
+       ...(outcome.status === 'cleanup-pending'
+@@ -341,7 +344,7 @@ export function transitionFinishOutcome<K extends string, C>(
+   if (outcome.status === 'completed') {
+     lease.transition('completed', {
+       metadata: {
+-        ...(lease.envelope.metadata ?? {}),
++        ...withoutPendingCleanupMetadata(lease.envelope.metadata),
+         ...definition.completionMetadata(outcome.result),
+         phase: 'completed',
+       },
+@@ -351,6 +354,14 @@ export function transitionFinishOutcome<K extends string, C>(
+   transitionCleanupOutcome(lease, outcome);
+ }
+ 
++export function withoutPendingCleanupMetadata(metadata: JsonObject | undefined): JsonObject {
++  const current = { ...metadata };
++  if (current.cleanupStatus === 'cleanup-pending') delete current.cleanupStatus;
++  delete current.cleanupPendingReason;
++  delete current.cleanupPendingMessage;
++  return current;
++}
++
+ /**
+  * The manifest the stop is allowed to write into while it holds this fence (ADR 0024 2.3). What a
+  * kind records is its own vocabulary; the mechanics only merge each fact into the metadata and hand
+```
+
+**File**: `packages/capture-kit/src/screen-recording-live-handle.ts` (modified, +10/-4)
+```diff
+@@ -42,10 +42,16 @@ export function createScreenRecordingLiveHandle(
+     // Only a finished recording stays memoized. A finish the host refused has to be re-driven
+     // by the next `record stop`, which is how a recording recovers without a daemon restart.
+     terminalRequested = true;
+-    finish ??= implementation.finish(snapshot, progress).catch((error: unknown) => {
+-      finish = undefined;
+-      throw error;
+-    });
++    finish ??= implementation.finish(snapshot, progress).then(
++      (outcome) => {
++        if (outcome.status === 'cleanup-pending') finish = undefined;
++        return outcome;
++      },
++      (error: unknown) => {
++        finish = undefined;
++        throw error;
++      },
++    );
+     return finish;
+   };
+   const clean = () =>
+```
+
+**File**: `packages/capture-kit/src/screen-recording-transport.ts` (modified, +2/-2)
+```diff
+@@ -117,7 +117,7 @@ export async function startTransportScreenRecording<Collectible>(params: {
+     throw error;
+   }
+   const handle = createScreenRecordingLiveHandle(
+-    transportRecordingSnapshot(transport.backend, input),
++    createTransportRecordingSnapshot(transport.backend, input),
+     {
+       finish: async (current) => {
+         const collectible = await stopOnce();
+@@ -178,7 +178,7 @@ function memoizeStop<Collectible>(transport: ScreenRecordingTransport<Collectibl
+     }));
+ }
+ 
+-function transportRecordingSnapshot(
++export function createTransportRecordingSnapshot(
+   backend: string,
+   input: ScreenRecordingStartInput,
+ ): ScreenRecordingLiveSnapshot {
+```
+
+**File**: `packages/command-surface/src/recording/index.ts` (modified, +1/-1)
+```diff
+@@ -129,7 +129,7 @@ export const recordCommandFacet = defineCommandFacet({
+     summary: 'Start or stop screen recording',
+     searchHint: 'mp4',
+     cliDetail:
+-      'MP4 verification setup starts in the background before recording output preparation, without delaying capture. If setup exceeds the stop budget, details.reason is video_validator_compile_timeout (retriable); run record stop again while setup continues. Hosts without xcrun keep container-only MP4 completion. Other compilation failures, or an unavailable validator executable or AVFoundation during verification, return video_validator_unavailable. A Swift helper cache that is not private to this user returns swift_cache_untrusted. When details.ancestor is the configured cache root or a directory above it that the group or other users can write, remove that write access (chmod g-w,o-w) from that directory. When it is v3 or a directory inside it (bin, home or module-cache), do not chmod it: that clears the refusal but keeps whatever was written while it was open. Set AGENT_DEVICE_SWIFT_CACHE_DIR to a new directory only you can write, or remove that directory yourself; agent-device never deletes it. When details.exposure is untrusted_developer_dir, the DEVELOPER_DIR selection is refused; it is checked only when a Swift helper compiles, and a cached helper is reused without checking it: restart the daemon with DEVELOPER_DIR unset, or set DEVELOPER_DIR to an empty value for one local command to select the system default, or point it at an Xcode Contents/Developer directory, given as an absolute path, that root or you own along with every directory above it. Repair the reported failure and retry record stop; a failed compile is retried on the next start or stop. The default --scope app requires an active app session from open <app>; use --scope device/system to explicitly request whole-screen recording where the selected backend supports it. Android record start publishes a durable device manifest, recordings longer than the 180s adb screenrecord limit are returned as multiple MP4 chunks while the daemon stays alive, and daemon-restart recovery uses only manifest-owned chunks. An Android recorder the device refuses at startup returns COMMAND_FAILED with reason android_screenrecord_startup_failed, and details.stderr carries the message the native recorder printed. That message is the verdict of the device policy, so report it to the device manufacturer; agent-device has no alternative Android recording backend. Android screenrecord encodes a frame only when the screen changes, so a clip can end at the last frame the recorder encoded instead of at record stop; durationMs is host wall clock from record start until the export finished, and capturedDurationMs reports the video timeline when it can be measured, with a warning naming how much of the window that video covers. An Android manifest left by an unreachable recording is retired on the next start once its recorders are proven gone; one still owned refuses with non-retriable DEVICE_IN_USE and reason native_recovery_evidence_open naming the session to run record stop for, and a recorder that is still writing an artifact refuses with DEVICE_IN_USE and reason native_recording_artifact_claimed, which clears itself once that recorder ends at the 180s limit. HarmonyOS supports whole-screen recording on physical devices only: use --scope device/system; --fps, --quality, and --hide-touches are unsupported. Use --quality to choose medium or high export quality on supported backends. The touch overlay renders at most 30 frames a second, or at --fps when lower; a lower --fps makes record stop faster on a long recording, and an overlay export that runs past its budget returns the raw video with an overlayWarning. A watchOS simulator records the same way an iOS simulator does: the host runs simctl recordVideo, so the watch needs no runner recorder and the export keeps the resolution of the watch. An iOS simulator host recording lock returns non-retriable DEVICE_IN_USE with reason apple_simulator_recording_busy. Stop the recording in its owning session; if a dead recorder left the host locked, ask the host operator to restart the CoreSimulator stream service. A physical iPhone or iPad on a USB cable of this Mac records the USB screen-capture source of the device near 60 fps when both recording transports belong to this host; otherwise it records runner screenshots (help physical-device). A USB capture recording learns the capture source of a device when every other device with its name has a learned source and the store in ~/.agent-device can be written, and later recordings of that device open that source while it has the device name, and otherwise match by name; only a newer exact match replaces what was learned. When USB capture cannot record, before its first frame, the runner records instead and recorderFallbackReason names why: ios_usb_capture_camera_access_not_authorized (agent-device never asks for came
+```
+
+---
+
+### Incident Patch 3: `0f60685b` (2026-12-02)
+**Commit Message**: fix(record): exit 7 when the cabled iPhone of a USB capture is unplugged (#5308)
+
+* fix(record): exit 7 when the cabled iPhone of a USB capture is unplugged
+
+The helper parked its main thread in dispatchMain, so the main run loop never
+ran. AVFoundation posts its capture notifications from that run loop, so
+AVCaptureDeviceWasDisconnectedNotification was never posted: on unplug, frames
+stopped and the helper never exited. The main thread now runs its run loop,
+which also drains the main queue.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* docs(record): say why the USB capture helper loops around CFRunLoopRun
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: Orin <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/host-swift/src/recording-swift-sources.ts` (modified, +1/-1)
+```diff
+@@ -29,6 +29,6 @@ export const RECORDING_FRAMES_SOURCES: readonly EmbeddedSwiftSource[] = [
+ export const IOS_USB_CAPTURE_SOURCES: readonly EmbeddedSwiftSource[] = [
+   {
+     fileName: 'ios-usb-capture.swift',
+-    text: 'import AVFoundation\nimport CoreMediaIO\nimport Foundation\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nenum CaptureExit: Int32 {\n  case invalidArguments = 2\n  case deviceNotFound = 3\n  case deviceAmbiguous = 4\n  case noFrames = 5\n  case permissionDenied = 6\n  case interrupted = 7\n  case startFailed = 8\n  case startBusy = 9\n  case writeFailed = 10\n  case startLockUnusable = 11\n}\n\nenum FinishOutcome {\n  case finished\n  case noFrames\n  case writerFailed\n}\n\nstruct CaptureOptions {\n  let deviceName: String\n  let deviceUid: String?\n  let excludedUids: Set<String>\n  let outputURL: URL\n  let startLockPath: String\n  let deviceTimeout: TimeInterval\n  let firstFrameTimeout: TimeInterval\n  let startLockTimeout: TimeInterval\n}\n\n\n\nfunc report(_ message: String) {\n  fputs(message + "\\n", stderr)\n}\n\nfunc fail(_ code: CaptureExit, _ message: String) -> Never {\n  report(message)\n  exit(code.rawValue)\n}\n\nfunc parseOptions(_ arguments: [String]) -> CaptureOptions {\n  var values: [String: String] = [:]\n  var excludedUids: Set<String> = []\n  var index = 1\n  while index < arguments.count {\n    let key = arguments[index]\n    guard key.hasPrefix("--"), index + 1 < arguments.count else {\n      fail(.invalidArguments, "invalid argument: \\(key)")\n    }\n    if key == "--exclude-device-uid" {\n      excludedUids.insert(arguments[index + 1])\n    } else {\n      values[key] = arguments[index + 1]\n    }\n    index += 2\n  }\n  guard let name = values["--device-name"], !name.isEmpty,\n    let output = values["--output"], !output.isEmpty,\n    let lockPath = values["--start-lock-path"], lockPath.hasPrefix("/")\n  else {\n    fail(.invalidArguments, "--device-name, --output and an absolute --start-lock-path are required")\n  }\n  let uid = values["--device-uid"]\n  if let uid, uid.isEmpty { fail(.invalidArguments, "invalid --device-uid") }\n  func milliseconds(_ key: String, _ fallback: Double) -> TimeInterval {\n    guard let text = values[key] else { return fallback / 1000 }\n    guard let value = Double(text), value > 0 else { fail(.invalidArguments, "invalid \\(key)") }\n    return value / 1000\n  }\n  return CaptureOptions(\n    deviceName: name,\n    deviceUid: uid,\n    excludedUids: excludedUids,\n    outputURL: URL(fileURLWithPath: output),\n    startLockPath: lockPath,\n    deviceTimeout: milliseconds("--device-timeout-ms", 10_000),\n    firstFrameTimeout: milliseconds("--first-frame-timeout-ms", 10_000),\n    startLockTimeout: milliseconds("--start-lock-timeout-ms", 25_000)\n  )\n}\n\n\n\n\n\nfinal class StartLock {\n  private var descriptor: Int32 = -1\n\n  func acquire(at path: String, within timeout: TimeInterval) {\n    let directory = (path as NSString).deletingLastPathComponent\n    var directoryStatus = stat()\n    guard lstat(directory, &directoryStatus) == 0,\n      directoryStatus.st_mode & S_IFMT == S_IFDIR,\n      directoryStatus.st_uid == 0,\n      directoryStatus.st_mode & S_ISVTX != 0\n    else {\n      fail(.startFailed, "the start lock directory \\(directory) is not a root-owned sticky directory")\n    }\n    let opened = openLockFile(path)\n    var fileStatus = stat()\n\n    guard fstat(opened, &fileStatus) == 0, fileStatus.st_mode & S_IFMT == S_IFREG,\n      fileStatus.st_nlink == 1\n    else {\n      fail(.startLockUnusable, "the start lock \\(path) is not a regular file with one link")\n    }\n    let deadline = Date().addingTimeInterval(timeout)\n    while flock(opened, LOCK_EX | LOCK_NB) != 0 {\n      if Date() >= deadline {\n        fail(.startBusy, "another USB capture held the start lock for \\(Int(timeout * 1000))ms")\n      }\n      usleep(50_000)\n    }\n    descriptor = opened\n  }\n\n\n\n  private func openLockFile(_ path: String) -> Int32 {\n    let flags = O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK\n    while true {\n      let created = open(path, flags | O_CREAT | O_EXCL, 0o644)\n      if created >= 0 {\n\n        guard fchmod(created, 0o644) == 0 else { failToOpen(path, errno) }\n        return created\n      }\n      guard errno == EEXIST else { failToOpen(path, errno) }\n      let existing = open(path, flags)\n      if existing >= 0 { return existing }\n      guard errno == ENOENT else { failToOpen(path, errno) }\n    }\n  }\n\n  private func failToOpen(_ path: String, _ code: Int32) -> Never {\n    let message = "could not open the start lock \\(path): \\(String(cString: strerror(code)))"\n    switch code {\n    case EACCES, EPERM, ELOOP: fail(.startLockUnusable, message)\n    default: fail(.startFailed, message)\n    }\n  }\n\n  func release() {\n    guard descriptor >= 0 else { return }\n    flock(descriptor, LOCK_UN)\n    close(descriptor)\n    descriptor = -1\n  }\n}\n\n\n
+```
+
+**File**: `packages/host-swift/swift/ios-usb-capture.swift` (modified, +6/-1)
+```diff
+@@ -410,4 +410,9 @@ DispatchQueue.main.asyncAfter(deadline: .now() + options.firstFrameTimeout) {
+     fail(.noFrames, "no frame from the USB capture device was written; wake and unlock the device")
+   }
+ }
+-withExtendedLifetime((stopSources, interruptions)) { dispatchMain() }
++// AVFoundation posts its notifications, the disconnect among them, from the main run loop, which
++// dispatchMain never runs. The main run loop also drains the main queue. CFRunLoopRun returns when
++// the run loop has no sources; the loop keeps the helper from falling through to exit 0.
++withExtendedLifetime((stopSources, interruptions)) {
++  while true { CFRunLoopRun() }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5319** (2026-12-01): feat(cli)!: drive cloud sessions through installed plugin packages (@thymikee)
-- **PR #5318** (2026-12-01): feat(revyl): drive booked sessions through hostedAttachment (@thymikee)
-- **PR #5312** (closed): feat: show cloud device offers in catalog (@thymikee)
-- **PR #5311** (2026-12-01): ci: use the Blacksmith checkout on Linux Blacksmith jobs (@thymikee)
-- **PR #5310** (2026-12-01): ci: run the remaining pull request jobs on Blacksmith (@thymikee)
-- **PR #5306** (2026-12-01): docs(security): design remote web network confinement (@thymikee)
+- **PR #5372** (2026-12-03): chore(release): publish the ADC provider plugin (@thymikee)
+- **PR #5371** (closed): feat(command-runtime): give every ref press a pre-dispatch receiver check (@strzhao)
+- **PR #5365** (2026-12-03): fix(ci): download the cache action pin before Apple parallel groups (0.22) (@thymikee)
+- **PR #5364** (2026-12-03): fix(ci): download the cache action pin before Apple parallel groups (@thymikee)
+- **PR #5362** (2026-12-03): fix(ci): keep the xcodebuild transcript out of the runner build console (@thymikee)
+- **PR #5359** (2026-12-03): refactor(ios-runner): drop the XCTest coordinate gesture fallback (@thymikee)
 
 ---
 
@@ -2648,52 +2291,46 @@ write it once. The JSON route
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): make the local iOS runner xctestrun portable
+## X. host-kit): guard the detached channel unref so Bun parents keep the daemon they 
 
 **RULE**:
-When implementing operations in `scripts/__tests__/ios-local-runner-xctestrun.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/host-kit/src/internal/exec.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af601582`: release): make the local iOS runner xctestrun portable. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d25a6e6a`: host-kit): guard the detached channel unref so Bun parents keep the daemon they started. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/__tests__/ios-local-runner-xctestrun.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/host-kit/src/internal/exec.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import assert from 'node:assert/strict';
-import { test } from 'vitest';
-import { portableXctestrunXml } from '../ios-local-runner-xctestrun.mjs';
+import type { ChildProcess } from 'node:child_process';
+  unrefDetachedChannel,
 
-const mainThreadChecker =
-  '/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.3hK1Gb/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib';
+test('unrefDetachedChannel skips a Bun-shaped channel that lacks unref', () => {
+  // Bun exposes the IPC channel without an `unref` method (oven-sh/bun#33593, #5314); an
+  // optional chain only guards a missing channel, so the call must check the method.
+  const child = {
+    channel: {} as ChildProcess['channel'],
+    unref: () => {},
+  } as unknown as ChildProcess;
+  assert.doesNotThrow(() => unrefDetachedChannel(child));
+});
 
-const header = `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-`;
-
-// The layout `plutil -convert xml1` writes for the runner's Xcode 27.1 build-for-testing.
-function xcode27Xml({
-  sourceFile = 'AgentDeviceRunnerApp.m',
-  testingEnvironment = '',
-}: {
-  sourceFile?: string;
-  testingEnvironment?: string;
-}) {
-  return `${header}	<key>CodeCoverageBuildableInfos</key>
-	<array>
-		<dict>
-			<key>Name</key>
-			<string>AgentDeviceRunner.app</string>
-			<key>SourceFiles</key>
-			<array>
-				<string>${sourceFile}</string>
-			</array>
-			<key>SourceFilesCommonPathPrefix</key>
-			<string>/Users/runner/_work/agent-device/agent-device/apple/runner/AgentDeviceRunner/Ag
+test('unrefDetachedChannel unrefs a channel that carries unref', () => {
+  let unrefCalls = 0;
+  const child = {
+    channel: {
+      unref: () => {
+        unrefCalls += 1;
+      },
+    },
+    unref: () => {},
+  } as unknown as ChildProcess;
+  unrefDetachedChannel(child);
+  assert.equal(unrefCalls, 1);
+});
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2703,7 +2340,7 @@ function xcode27Xml({
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af601582` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d25a6e6a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

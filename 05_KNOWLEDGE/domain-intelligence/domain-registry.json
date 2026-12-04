@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T07:17:56.666Z",
+  "last_updated": "2026-12-04T07:27:47.217Z",
   "total_records": 3302,
   "domains": {
     "A": {
@@ -18088,8 +18088,8 @@
       "title": "Technical Construction Intelligence: callstack/agent-device Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-technical-construction-intelligence-callstack-agent-devic.md",
       "repository": "callstack/agent-device",
-      "content_hash": "f352fa0bf1da2b32e687a047df57f11f1f4ff2aa0c0e60dfd4a5ddf2651d1661",
-      "created_at": "2026-12-02T00:47:04.301Z"
+      "content_hash": "f099a4bbe0a22fd1619c377695d90a62bd6ddb25c27540b9265b577645835a3d",
+      "created_at": "2026-12-04T07:27:39.215Z"
     },
     "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-pinot-core-invariants",
@@ -18166,8 +18166,8 @@
       "title": "Technical Construction Intelligence: callstack-agent-device-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-callstack-agent-device-learnings-technical-construction-intelligence-callstack-a.md",
       "repository": "callstack-agent-device-learnings",
-      "content_hash": "b9b46c0e8f5d8233653b88fa556a9d40498d02f6e21bfc1b06267e8592e0d654",
-      "created_at": "2026-12-02T00:47:16.082Z"
+      "content_hash": "55f9b3bc0f9dea7487161379f069bdd7ac58134db77dd80b8ca292790502ac66",
+      "created_at": "2026-12-04T07:27:47.217Z"
     },
     "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-canberkkkkkk-ema-lightning-core-invariants",
@@ -18664,8 +18664,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "3aa565e189aeab23bab23e5b079c70f2d124e7c26674b67d3eeb2857d35c081d",
-      "created_at": "2026-12-03T12:29:37.832Z"
+      "content_hash": "8e71501beabba5a5fc45cc0c38d40e8a3bf56f87f06f835f2dd70963c8966bb6",
+      "created_at": "2026-12-04T07:27:40.810Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -23517,8 +23517,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "c87f355887c696c6d49e9b7d4ef68c8c99a8f49069d5c480fa9e41c3d915831f",
-      "created_at": "2026-11-29T14:06:38.864Z"
+      "content_hash": "f9f6a7dd3d51c547f996fbbf05e1724436a6ae86b237df8db7b56d730874e1c6",
+      "created_at": "2026-12-04T07:27:31.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -23628,8 +23628,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "c15c139fbe48d8a0086051a7c4545f1233c7801f43db63e9f7547ec5cf283101",
-      "created_at": "2026-11-29T14:06:59.840Z"
+      "content_hash": "f7b189196b91618904e132e4f15a6fbcd59d805eaf38726c64a916c342a4f303",
+      "created_at": "2026-12-04T07:27:46.346Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",
@@ -33769,8 +33769,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "8f51b10cf08a5734c88d46f4d28c2a6e172933fbb6ea0ab8ab5d3b9f230614f7",
-      "created_at": "2026-12-03T04:15:27.060Z"
+      "content_hash": "5156f47e8e42ceaaff90195d8db61a285ad08615b1750e3c7f13b4ef14790e80",
+      "created_at": "2026-12-04T07:27:33.245Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -33778,8 +33778,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "a5c80f5c78ffc40c38faf7224aeb088cfbd5f9703856bee771ab8f6500ffc62a",
-      "created_at": "2026-12-03T04:15:37.284Z"
+      "content_hash": "c3900323fe906f0ecc59c071ff2f81d3fefd3c461c9f6a4849122ca8a5433023",
+      "created_at": "2026-12-04T07:27:45.119Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",

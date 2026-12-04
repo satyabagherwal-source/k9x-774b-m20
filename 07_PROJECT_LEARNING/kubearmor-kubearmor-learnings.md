@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source**: github ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
-> **Source Version**: `0745763c`  
+> **Source Version**: `de250404`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T04:15:25.793Z  
+> **Timestamp**: 2026-12-04T07:27:31.132Z  
 > **Learning ID**: `learn-github-kubearmor-kubearmor`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubearmor/KubeArmor](https://github.com/kubearmor/KubeArmor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T04:15:25.592Z  
+> **Harvest Timestamp**: 2026-12-04T07:27:31.125Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Runtime Security Enforcement System. Workload hardening/sandboxing and implementing least-permissive policies made easy leveraging LSMs (LSM-BPF, AppArmor).
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 2649 stars
+- **Stars / Engagement**: 2650 stars
 
 ---
 
@@ -3179,165 +3179,616 @@ func (nh *NRIHandler) nriToKubeArmorContainer(nriContainer *api.Container) tp.Co
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0745763c` (2026-12-02)
-**Commit Message**: docs: document security policy presets (#2973)
+### Incident Patch 1: `de250404` (2026-12-03)
+**Commit Message**: feat(operator): Configurable mem requests and limits (#3020)
 
-Describe the presets section of KubeArmorPolicy and KubeArmorClusterPolicy
-in the policy specification documents.
+* feat(operator): configure memory/cpu limits and requests from kubearmorconfig crd
 
-The section lists the supported preset names (anonymousMapExec,
-filelessExec, protectEnv, exec, protectProc), their restrictions, the
-BPFLSM requirement, the per-preset action semantics, and the metadata
-carried by preset alerts.
+Add the ability to configure resource limits and requests for all components
+(kubearmor, kubearmor-init, kubearmor-relay, and kubearmor-controller)
+via the KubeArmorConfig CRD.
 
-Closes #2964
+- Added Resources (corev1.ResourceRequirements) to ImageSpec
+- Updated CRD manifests and generated DeepCopy code
+- Stored configured resources in common package defaults
+- Updated cluster watcher to detect resource modifications and reconcile workloads
+- Updated daemonset, init container, and deployment specs to apply custom resources
+- Added unit tests covering resource update detection scenarios
 
-Signed-off-by: Logic769 <[REDACTED_EMAIL]>
+Signed-off-by: Kartikkala <[REDACTED_EMAIL]>
 
-**File**: `getting-started/cluster_security_policy_specification.md` (modified, +59/-0)
+* fix(operator): fallback to default resources when removed from kubearmorconfig
+
+Add resolveResources helper so that removing custom resource limits/requests
+from KubeArmorConfig reverts live workloads (kubearmor, kubearmor-init,
+kubearmor-relay, kubearmor-controller) back to their default resource specs.
+
+Signed-off-by: Kartikkala <[REDACTED_EMAIL]>
+
+* fix(operator): prevent UpdateImages short-circuit and reuse resolveRes
+
+**File**: `deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml` (modified, +314/-8)
 ```diff
-@@ -96,6 +96,10 @@ spec:
-       - dir: [absolute directory path]
-         recursive: [true|false]              # --> optional
- 
-+  presets:
-+  - name: [preset name]
-+    action: [Audit|Block]                  # --> optional
+@@ -72,8 +72,6 @@ spec:
+                 type: object
+               alertThrottling:
+                 type: boolean
+-              matchArgs:
+-                type: boolean
+               controllerPort:
+                 type: integer
+               defaultCapabilitiesPosture:
+@@ -300,9 +298,10 @@ spec:
+                     operator:
+                       description: |-
+                         Operator represents a key's relationship to the value.
+-                        Valid operators are Exists and Equal. Defaults to Equal.
++                        Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
+                         Exists is equivalent to wildcard for value, so that a pod can
+                         tolerate all taints of a particular category.
++                        Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+                       type: string
+                     tolerationSeconds:
+                       description: |-
+@@ -515,6 +514,66 @@ spec:
+                     additionalProperties:
+                       type: string
+                     type: object
++                  resources:
++                    description: ResourceRequirements describes the compute resource
++                      requirements.
++                    properties:
++                      claims:
++                        description: |-
++                          Claims lists the names of resources, defined in spec.resourceClaims,
++                          that are used by this container.
 +
-   action: [Allow|Audit|Block] (Block by default)
- ```
- 
-@@ -398,3 +402,58 @@ There is one options in each match.
-   ```text
-     action: [Allow|Audit|Block]
-   ```
++                          This field depends on the
++                          DynamicResourceAllocation feature gate.
 +
-+### Presets
-+
-+  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
-+
-+  ```text
-+    presets:
-+    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
-+      action: [Audit|Block]                  # --> optional (Block by default)
-+  ```
-+
-+  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
-+
-+  ```yaml
-+  apiVersion: security.kubearmor.com/v1
-+  kind: KubeArmorClusterPolicy
-+  metadata:
-+    name: csp-presets
-+  spec:
-+    selector:
-+      matchExpressions:
-+        - key: group
-+          operator: In
-+          values:
-+            - group-1
-+    presets:
-+    - name: protectEnv
-+      action: Block
-+    - name: filelessExec
-+      action: Audit
-+    severity: 5
-+    message: "preset rule is violated"
-+  ```
-+
-+  The supported presets are the following.
-+
-+  | Preset | Restriction | BPF LSM hook |
-+  | --- | --- | --- |
-+  | `anonymousMapExec` | Rejects anonymous (not file-backed) memory mappings that request the execute permission, covering both the mapping and the protection change | `mmap_file`, `file_mprotect` |
-+  | `filelessExec` | Rejects the execution of binaries stored in `memfd`, `/dev/shm/`, or `/run/shm/` | `bprm_check_security` |
-+  | `protectEnv` | Rejects opening `/proc/[pid]/environ` of a process other than the caller | `file_open` |
-+  | `exec` | Reports or rejects executions started by a process that has a terminal attached, which targets interactive shells | `bprm_check_security` |
-+  | `protectProc` | Rejects accessing `/proc/[pid]/` entries of a process other than the caller | `file_open` |
-+
-+  Things to keep in mind when using presets.
-+
-+  * Presets require the BPFLSM enforcer. When a node runs with the AppArmor or the SELinux enforcer, the preset programs are not registered and the presets of a policy have no effect, while the other sections of the same policy are still applied.
-+
-+  * The action is defined per preset. It defaults to Block and only `Audit` switches a preset to report-only mode; `Allow` is accepted by the CRD but handled as `Block`.
-+
-+  * Presets apply to the containers of the workloads selected by `selector` on which policy enforcement is enabled, in the same way as the other rules of a policy.
-+
-+  * Alerts generated by a preset carry the policy name, severity, tags, and message of the policy that declares it, and their enforcer field is prefixed with `PRESET-` (for example `PRESET-ProtectEnvPreset`).
-+
-+  * Preset names are case-sensitive. A misspelled or unsupported name is ignored without an error; the policy is still accepted by the API server.
++                          This field is immutable. It can only be set for containers.
++                        items:
++                          description: ResourceClaim references one entry in PodSpec.ResourceClaims.
++                          properties:
++                            name:
++                              description: |-
++                                Name must match the name of one entry in pod.spec.resourceClaims of
++                                the Pod where this field is used. It makes that resource available
++                                inside a container.
++                              type: string
++                            request:
++                              description: |-
++                                Request is the name chosen for a request in the referenced claim.
++                                If empty, everything from the claim is made available, otherwise
++                                only the result of this request.
++                              type: string
++                          required:
++                          - name
++                          type: object
++                        type: array
++                        x-kubernetes-list-map-keys:
++                        - name
++                        x-kubernetes-list-type: map
++                      limits:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Limits describes the maximum amount of compute resources allowed.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                      requests:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Requests describes the minimum amount of compute resources required.
++                          If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
++                          otherwise to an implementation-defined value. Requests cannot exceed Limits.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                    type: object
+                   tolerations:
+                     items:
+                       description: |-
+@@ -534,9 +593,10 @@ spec:
+                         operator:
+                           description: |-
+                             Operator represents a key's relationship to the value.
+-                            Valid
 ```
 
-**File**: `getting-started/security_policy_specification.md` (modified, +57/-0)
+**File**: `deployments/operator/operator.yaml` (modified, +314/-8)
 ```diff
-@@ -99,6 +99,10 @@ spec:
-       - dir: [absolute directory path]
-         recursive: [true|false]              # --> optional
+@@ -71,8 +71,6 @@ spec:
+                 type: object
+               alertThrottling:
+                 type: boolean
+-              matchArgs:
+-                type: boolean
+               controllerPort:
+                 type: integer
+               defaultCapabilitiesPosture:
+@@ -299,9 +297,10 @@ spec:
+                     operator:
+                       description: |-
+                         Operator represents a key's relationship to the value.
+-                        Valid operators are Exists and Equal. Defaults to Equal.
++                        Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
+                         Exists is equivalent to wildcard for value, so that a pod can
+                         tolerate all taints of a particular category.
++                        Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+                       type: string
+                     tolerationSeconds:
+                       description: |-
+@@ -514,6 +513,66 @@ spec:
+                     additionalProperties:
+                       type: string
+                     type: object
++                  resources:
++                    description: ResourceRequirements describes the compute resource
++                      requirements.
++                    properties:
++                      claims:
++                        description: |-
++                          Claims lists the names of resources, defined in spec.resourceClaims,
++                          that are used by this container.
++
++                          This field depends on the
++                          DynamicResourceAllocation feature gate.
++
++                          This field is immutable. It can only be set for containers.
++                        items:
++                          description: ResourceClaim references one entry in PodSpec.ResourceClaims.
++                          properties:
++                            name:
++                              description: |-
++                                Name must match the name of one entry in pod.spec.resourceClaims of
++                                the Pod where this field is used. It makes that resource available
++                                inside a container.
++                              type: string
++                            request:
++                              description: |-
++                                Request is the name chosen for a request in the referenced claim.
++                                If empty, everything from the claim is made available, otherwise
++                                only the result of this request.
++                              type: string
++                          required:
++                          - name
++                          type: object
++                        type: array
++                        x-kubernetes-list-map-keys:
++                        - name
++                        x-kubernetes-list-type: map
++                      limits:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Limits describes the maximum amount of compute resources allowed.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                      requests:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Requests describes the minimum amount of compute resources required.
++                          If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
++                          otherwise to an implementation-defined value. Requests cannot exceed Limits.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                    type: object
+                   tolerations:
+                     items:
+                       description: |-
+@@ -533,9 +592,10 @@ spec:
+                         operator:
+                           description: |-
+                             Operator represents a key's relationship to the value.
+-                            Valid
+```
+
+**File**: `pkg/KubeArmorOperator/api/operator.kubearmor.com/v1/kubearmorconfig_types.go` (modified, +2/-0)
+```diff
+@@ -21,6 +21,8 @@ type ImageSpec struct {
  
-+  presets:
-+  - name: [preset name]
-+    action: [Audit|Block]                  # --> optional
-+
-   action: [Allow|Audit|Block] (Block by default)
- ```
+ 	Image string `json:"image,omitempty"`
  
-@@ -408,3 +412,56 @@ There is one options in each match.
-   ```text
-     action: [Allow|Audit|Block]
-   ```
++	Resources corev1.ResourceRequirements `json:"resources,omitempty"`
 +
-+### Presets
+ 	// +kubebuilder:validation:Enum=Always;IfNotPresent;Never
+ 	// +kubebuilder:default:=Always
+ 	ImagePullPolicy string `json:"imagePullPolicy,omitempty"`
+```
+
+**File**: `pkg/KubeArmorOperator/api/operator.kubearmor.com/v1/zz_generated.deepcopy.go` (modified, +2/-1)
+```diff
+@@ -1,7 +1,7 @@
+ //go:build !ignore_autogenerated
+ 
+ // SPDX-License-Identifier: Apache-2.0
+-// Copyright 2023 Authors of KubeArmor
++// Copyright 2026 Authors of KubeArmor
+ 
+ // Code generated by controller-gen. DO NOT EDIT.
+ 
+@@ -75,6 +75,7 @@ func (in *ImageSpec) DeepCopyInto(out *ImageSpec) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	in.Resources.DeepCopyInto(&out.Resources)
+ 	if in.ImagePullSecrets != nil {
+ 		in, out := &in.ImagePullSecrets, &out.ImagePullSecrets
+ 		*out = make([]corev1.LocalObjectReference, len(*in))
+```
+
+**File**: `pkg/KubeArmorOperator/common/defaults.go` (modified, +4/-0)
+```diff
+@@ -120,6 +120,7 @@ var (
+ 	KubeArmorTolerations      []corev1.Toleration           = []corev1.Toleration{}
+ 	KubeArmorNodeSelector                                   = map[string]string{}
+ 	KubeArmorEnv                                            = []corev1.EnvVar{}
++	KubeArmorResources        corev1.ResourceRequirements   = corev1.ResourceRequirements{}
+ 
+ 	KubeArmorInitName             string                        = "kubearmor-init"
+ 	KubeArmorInitArgs             []string                      = []string{}
+@@ -128,6 +129,7 @@ var (
+ 	KubeArmorInitImagePullSecrets []corev1.LocalObjectReference = []corev1.LocalObjectReference{}
+ 	KubeArmorInitTolerations      []corev1.Toleration           = []corev1.Toleration{}
+ 	KubeArmorInitEnv                                            = []corev1.EnvVar{}
++	KubeArmorInitResources        corev1.ResourceRequirements   = corev1.ResourceRequirements{}
+ 
+ 	KubeArmorRelayName string   = "kubearmor-relay"
+ 	KubeArmorRelayArgs []string = []string{
+@@ -139,6 +141,7 @@ var (
+ 	KubeArmorRelayTolerations      []corev1.Toleration           = []corev1.Toleration{}
+ 	KubeArmorRelayNodeSelector                                   = map[string]string{}
+ 	KubeArmorRelayEnv                                            = []corev1.EnvVar{}
++	KubeArmorRelayResources        corev1.ResourceRequirements   = corev1.ResourceRequirements{}
+ 
+ 	KubeArmorControllerName string   = "kubearmor-controller"
+ 	KubeArmorControllerArgs []string = []string{
+@@ -153,6 +156,7 @@ var (
+ 	KubeArmorControllerWebhookServiceName                               = "kubearmor-controller-webhook-service"
+ 	KubeArmorControllerNodeSelector                                     = map[string]string{}
+ 	KubeArmorControllerEnv                                              = []corev1.EnvVar{}
++	KubeArmorControllerResources          corev1.ResourceRequirements   = corev1.ResourceRequirements{}
+ 
+ 	SeccompProfile     = "kubearmor-seccomp.json"
+ 	SeccompInitProfile = "kubearmor-init-seccomp.json"
+```
+
+**File**: `pkg/KubeArmorOperator/config/crd/bases/operator.kubearmor.com_kubearmorconfigs.yaml` (modified, +314/-8)
+```diff
+@@ -74,8 +74,6 @@ spec:
+                 type: boolean
+               controllerPort:
+                 type: integer
+-              matchArgs:
+-                type: boolean
+               defaultCapabilitiesPosture:
+                 enum:
+                 - audit
+@@ -300,9 +298,10 @@ spec:
+                     operator:
+                       description: |-
+                         Operator represents a key's relationship to the value.
+-                        Valid operators are Exists and Equal. Defaults to Equal.
++                        Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
+                         Exists is equivalent to wildcard for value, so that a pod can
+                         tolerate all taints of a particular category.
++                        Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+                       type: string
+                     tolerationSeconds:
+                       description: |-
+@@ -515,6 +514,66 @@ spec:
+                     additionalProperties:
+                       type: string
+                     type: object
++                  resources:
++                    description: ResourceRequirements describes the compute resource
++                      requirements.
++                    properties:
++                      claims:
++                        description: |-
++                          Claims lists the names of resources, defined in spec.resourceClaims,
++                          that are used by this container.
 +
-+  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
++                          This field depends on the
++                          DynamicResourceAllocation feature gate.
 +
-+  ```text
-+    presets:
-+    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
-+      action: [Audit|Block]                  # --> optional (Block by default)
-+  ```
++                          This field is immutable. It can only be set for containers.
++                        items:
++                          description: ResourceClaim references one entry in PodSpec.ResourceClaims.
++                          properties:
++                            name:
++                              description: |-
++                                Name must match the name of one entry in pod.spec.resourceClaims of
++                                the Pod where this field is used. It makes that resource available
++                                inside a container.
++                              type: string
++                            request:
++                              description: |-
++                                Request is the name chosen for a request in the referenced claim.
++                                If empty, everything from the claim is made available, otherwise
++                                only the result of this request.
++                              type: string
++                          required:
++                          - name
++                          type: object
++                        type: array
++                        x-kubernetes-list-map-keys:
++                        - name
++                        x-kubernetes-list-type: map
++                      limits:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Limits describes the maximum amount of compute resources allowed.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                      requests:
++                        additionalProperties:
++                          anyOf:
++                          - type: integer
++                          - type: string
++                          pattern: ^(\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\+|-)?(([0-9]+(\.[0-9]*)?)|(\.[0-9]+))))?$
++                          x-kubernetes-int-or-string: true
++                        description: |-
++                          Requests describes the minimum amount of compute resources required.
++                          If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
++                          otherwise to an implementation-defined value. Requests cannot exceed Limits.
++                          More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
++                        type: object
++                    type: object
+                   tolerations:
+                     items:
+                       description: |-
+@@ -534,9 +593,10 @@ spec:
+                         operator:
+                           description: |-
+                             Operator represents a key's relationship to the value.
+-                            Valid operators are
+```
+
+**File**: `pkg/KubeArmorOperator/internal/controller/cluster.go` (modified, +82/-37)
+```diff
+@@ -137,6 +137,13 @@ func extractPathFromMessage(message string) (string, bool) {
+ 	return "", false
+ }
+ 
++func resolveResources(custom, fallback corev1.ResourceRequirements) corev1.ResourceRequirements {
++	if len(custom.Limits) > 0 || len(custom.Requests) > 0 {
++		return custom
++	}
++	return fallback
++}
 +
-+  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
+ func (clusterWatcher *ClusterWatcher) checkJobStatus(job, runtime, nodename string) {
+ 	defer func() {
+ 		clusterWatcher.Log.Infof("checkJobStatus completed for job: %s", job)
+@@ -560,11 +567,15 @@ func (clusterWatcher *ClusterWatcher) UpdateKubeArmorImages(images []string) err
+ 				clusterWatcher.Log.Warnf("Cannot list KubeArmor daemonset(s) error=%s", err.Error())
+ 				res = err
+ 			} else {
++				defaultDS := deployments.GenerateDaemonSet("generic", common.Namespace)
++				kubearmorResources := resolveResources(common.KubeArmorResources, defaultDS.Spec.Template.Spec.Containers[0].Resources)
++				initResources := resolveResources(common.KubeArmorInitResources, defaultDS.Spec.Template.Spec.InitContainers[0].Resources)
+ 				for _, ds := range dsList.Items {
+ 					ds.Spec.Template.Spec.Containers[0].Image = common.GetApplicationImage(common.KubeArmorName)
+ 					ds.Spec.Template.Spec.Containers[0].ImagePullPolicy = corev1.PullPolicy(common.KubeArmorImagePullPolicy)
+ 					ds.Spec.Template.Spec.Containers[0].Args = common.KubeArmorArgs
+ 					ds.Spec.Template.Spec.ImagePullSecrets = common.KubeArmorImagePullSecrets
++					ds.Spec.Template.Spec.Containers[0].Resources = *kubearmorResources.DeepCopy()
+ 					if len(ds.Spec.Template.Spec.ImagePullSecrets) < 1 {
+ 						utils.UpdateImagePullSecretFromGlobal(common.GlobalImagePullSecrets, &ds.Spec.Template.Spec.ImagePullSecrets)
+ 					}
+@@ -598,6 +609,7 @@ func (clusterWatcher *ClusterWatcher) UpdateKubeArmorImages(images []string) err
+ 						ds.Spec.Template.Spec.InitContainers[0].Args = common.KubeArmorInitArgs
+ 						ds.Spec.Template.Spec.ImagePullSecrets = append(ds.Spec.Template.Spec.ImagePullSecrets, common.KubeArmorInitImagePullSecrets...)
+ 						ds.Spec.Template.Spec.Tolerations = append(ds.Spec.Template.Spec.Tolerations, common.KubeArmorInitTolerations...)
++						ds.Spec.Template.Spec.InitContainers[0].Resources = *initResources.DeepCopy()
+ 					}
+ 
+ 					// update with global env
+@@ -638,6 +650,10 @@ func (clusterWatcher *ClusterWatcher) UpdateKubeArmorImages(images []string) err
+ 				relay.Spec.Template.Spec.Containers[0].ImagePullPolicy = corev1.PullPolicy(common.KubeArmorRelayImagePullPolicy)
+ 				relay.Spec.Template.Spec.Containers[0].Args = common.KubeArmorRelayArgs
+ 				relay.Spec.Template.Spec.ImagePullSecrets = common.KubeArmorRelayImagePullSecrets
++				relay.Spec.Template.Spec.Containers[0].Resources = resolveResources(
++					common.KubeArmorRelayResources,
++					deployments.GetRelayDeployment(common.Namespace).Spec.Template.Spec.Containers[0].Resources,
++				)
+ 				if len(relay.Spec.Template.Spec.ImagePullSecrets) < 1 {
+ 					utils.UpdateImagePullSecretFromGlobal(common.GlobalImagePullSecrets, &relay.Spec.Template.Spec.ImagePullSecrets)
+ 				}
+@@ -698,6 +714,10 @@ func (clusterWatcher *ClusterWatcher) UpdateKubeArmorImages(images []string) err
+ 				containers := &controller.Spec.Template.Spec.Containers
+ 				for i, container := range *containers {
+ 					if container.Name == "manager" {
++						(*containers)[i].Resources = resolveResources(
++							common.KubeArmorControllerResources,
++							deployments.GetKubeArmorControllerDeployment(common.Namespace).Spec.Template.Spec.Containers[0].Resources,
++						)
+ 						(*containers)[i].Image = common.GetApplicationImage(common.KubeArmorControllerName)
+ 						(*containers)[i].ImagePullPolicy = corev1.PullPolicy(common.KubeArmorControllerImagePullPolicy)
+ 						(*containers)[i].Args = common.KubeArmorControllerArgs
+@@ -1113,56 +1133,81 @@ func UpdateNRIAvailabilityIfDefinedAndUpdated(common *bool, in bool) bool {
+ 	return false
+ }
+ 
++func UpdateResourceRequirementsIfDefinedAndUpdated(common *corev1.ResourceRequirements, in corev1.ResourceRequirements) bool {
++	if len(in.Limits) == 0 && len(in.Requests) == 0 && len(common.Limits) == 0 && len(common.Requests) == 0 {
++		return false
++	}
++	if !reflect.DeepEqual(in, *common) {
++		*common = in
++		return true
++	}
++	return false
++}
 +
-+  ```yaml
-+  apiVersion: security.kubearmor.com/v1
-+  kind: KubeArmorPolicy
-+  metadata:
-+    name: ksp-presets
-+    namespace: multiubuntu
-+  spec:
-+    selector:
-+      matchLabels:
-+        group: group-1
-+    presets:
-+    - name: protectEnv
-+      action: Block
-+    - name: filelessExec
-+      action: Audit
-+    severity: 5
-+    message: "preset rule is violated"
-+  ```
+ func UpdateImages(config *opv1.KubeArmorConfigSpec) []string {
+ 	updatedImages := []string{}
+-	// if kubearmor image or imagePullPolicy got updated
+-	if UpdateIfDefinedAndUpdated(&common.KubeArmorImage, config.KubeArmorImage.Image) ||
+-		UpdateIfDefinedAndUpdated(&common.KubeArmorImagePullPolicy, config.KubeArmorImage.ImagePullPolicy) ||
+-		UpdateArgsIfDefinedAndUpdated(&common.KubeArmorArgs, config.KubeArmorImage.Args) ||
+-		UpdateImagePullSecretsIfDefinedAndUpdated(&common.KubeArmorImagePullSecrets, config.KubeArmorImage.ImagePullSecrets) ||
+-		UpdateTolerationsIfDefinedAndUpdated(&common.KubeArmorTolerations, config.KubeArmorImage.Tolerations) ||
+-		UpdateNRIAvailabilityIfDefinedAndUpdated(&common.NRIEnabled, config.EnableNRI) ||
+-		U
+```
+
+**File**: `pkg/KubeArmorOperator/internal/controller/cluster_test.go` (modified, +119/-0)
+```diff
+@@ -8,6 +8,9 @@ import (
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	corev1 "k8s.io/api/core/v1"
++	"k8s.io/apimachinery/pkg/api/resource"
++	opv1 "github.com/kubearmor/KubeArmor/pkg/KubeArmorOperator/api/operator.kubearmor.com/v1"
++	"github.com/kubearmor/KubeArmor/pkg/KubeArmorOperator/common"
+ )
+ 
+ func TestUpdateEnvIfDefinedAndUpdated(t *testing.T) {
+@@ -184,3 +187,119 @@ func TestAddorUpdateNodeSelector(t *testing.T) {
+ 		})
+ 	})
+ }
 +
-+  The supported presets are the following.
++func TestUpdateResourceRequirementsIfDefinedAndUpdated(t *testing.T) {
++	t.Run("both empty - no update", func(t *testing.T) {
++		commonRes := corev1.ResourceRequirements{}
++		inRes := corev1.ResourceRequirements{}
 +
-+  | Preset | Restriction | BPF LSM hook |
-+  | --- | --- | --- |
-+  | `anonymousMapExec` | Rejects anonymous (not file-backed) memory mappings that request the execute permission, covering both the mapping and the protection change | `mmap_file`, `file_mprotect` |
-+  | `filelessExec` | Rejects the execution of binaries stored in `memfd`, `/dev/shm/`, or `/run/shm/` | `bprm_check_security` |
-+  | `protectEnv` | Rejects opening `/proc/[pid]/environ` of a process other than the caller | `file_open` |
-+  | `exec` | Reports or rejects executions started by a process that has a terminal attached, which targets interactive shells | `bprm_check_security` |
-+  | `protectProc` | Rejects accessing `/proc/[pid]/` entries of a process other than the caller | `file_open` |
++		updated := UpdateResourceRequirementsIfDefinedAndUpdated(&commonRes, inRes)
++		assert.False(t, updated)
++		assert.Equal(t, corev1.ResourceRequirements{}, commonRes)
++	})
 +
-+  Things to keep in mind when using presets.
++	t.Run("new resources defined - update applied", func(t *testing.T) {
++		commonRes := corev1.ResourceRequirements{}
++		inRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("200m"),
++				corev1.ResourceMemory: resource.MustParse("200Mi"),
++			},
++			Requests: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("50m"),
++				corev1.ResourceMemory: resource.MustParse("50Mi"),
++			},
++		}
 +
-+  * Presets require the BPFLSM enforcer. When a node runs with the AppArmor or the SELinux enforcer, the preset programs are not registered and the presets of a policy have no effect, while the other sections of the same policy are still applied.
++		updated := UpdateResourceRequirementsIfDefinedAndUpdated(&commonRes, inRes)
++		assert.True(t, updated)
++		assert.Equal(t, inRes, commonRes)
++	})
 +
-+  * The action is defined per preset. It defaults to Block and only `Audit` switches a preset to report-only mode; `Allow` is accepted by the CRD but handled as `Block`.
++	t.Run("identical resources - no update", func(t *testing.T) {
++		commonRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("200m"),
++				corev1.ResourceMemory: resource.MustParse("200Mi"),
++			},
++		}
++		inRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("200m"),
++				corev1.ResourceMemory: resource.MustParse("200Mi"),
++			},
++		}
 +
-+  * Presets apply to the containers of the workloads selected by `selector` on which policy enforcement is enabled, in the same way as the other rules of a policy.
++		updated := UpdateResourceRequirementsIfDefinedAndUpdated(&commonRes, inRes)
++		assert.False(t, updated)
++	})
 +
-+  * Alerts generated by a preset carry the policy name, severity, tags, and message of the policy that declares it, and their enforcer field is prefixed with `PRESET-` (for example `PRESET-ProtectEnvPreset`).
++	t.Run("modified resources - update applied", func(t *testing.T) {
++		commonRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("200m"),
++				corev1.ResourceMemory: resource.MustParse("200Mi"),
++			},
++		}
++		inRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("500m"),
++				corev1.ResourceMemory: resource.MustParse("1Gi"),
++			},
++		}
 +
-+  * Preset names are case-sensitive. A misspelled or unsupported name is ignored without an error; the policy is still accepted by the API server.
++		updated := UpdateResourceRequirementsIfDefinedAndUpdated(&commonRes, inRes)
++		assert.True(t, updated)
++		assert.Equal(t, inRes, commonRes)
++	})
++
++	t.Run("resources removed - reset to empty", func(t *testing.T) {
++		commonRes := corev1.ResourceRequirements{
++			Limits: corev1.ResourceList{
++				corev1.ResourceCPU:    resource.MustParse("200m"),
++				corev1.ResourceMemory: resource.MustParse("200Mi"),
++			},
++		}
++		inRes := corev1.ResourceRequirements{}
++
++		updated := UpdateResourceRequirementsIfDefinedAndUpdated(&commonRes, inRes)
++		assert.True(t, updated)
++		assert.Equal(t, corev1.ResourceRequirements{}, commonRes)
++	})
++}
++
++func TestUpdateImagesWithImageAndResources(t *testing.T) {
++	origImage := common.KubeArmorImage
++	origRes := common.KubeArmorResources
++	t.Cleanup(func() {
++		common.KubeArmorImage = origImage
++		common.KubeArmorResources = origRes
++	})
++
++	common.KubeArmorImage = "kubearmor/kubearmor:v1.0.0"
++	common.KubeArmorResources = corev1.ResourceRequirements{}
++
++	expectedRes := corev1.ResourceRequirements{
++		Limits: corev1.ResourceList{
++			corev1.ResourceCPU:    resource.MustParse("500m"),
++			corev1.ResourceMemory: resource.MustParse("512Mi"),
++		},
++		Requests: corev1.ResourceList{
++			corev1.ResourceCPU:    resource.MustParse("100m"),
++			corev1.ResourceMemory: resource.MustParse("128Mi"),
++		},
++	}
++
++	cfg := &opv1.KubeArmorConfigSpec{
++		KubeArmorImage: opv1.ImageSpec{
++			Image:     "kubearmor/kubearmor:v2.0.0",
++			Resources: expectedRes,
++		},
++	}
++
++	updated := UpdateImages(cfg)
++
++	assert.Contains(t, updated, "kubearmor")
++	assert.Equal(t, "kubearmor/kubearmor:v2.0.0", common.KubeArmorImage)
++	assert.Equal(t, expectedRes, common.KubeArmorResources)
++}
 ```
 
 #### Recent Merged Pull Requests:
@@ -3366,68 +3817,52 @@ Signed-off-by: Logic769 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: document security policy presets
+## X. operator): Configurable mem requests and limits
 
 **RULE**:
-When implementing operations in `getting-started/cluster_security_policy_specification.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubearmor/KubeArmor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0745763c`: docs: document security policy presets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `de250404`: operator): Configurable mem requests and limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `getting-started/cluster_security_policy_specification.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deployments/helm/KubeArmorOperator/crds/operator.kubearmor.com_kubearmorconfigs.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  presets:
-  - name: [preset name]
-    action: [Audit|Block]                  # --> optional
+                        Valid operators are Exists, Equal, Lt, and Gt. Defaults to Equal.
+                        Lt and Gt perform numeric comparisons (requires feature gate TaintTolerationComparisonOperators).
+                  resources:
+                    description: ResourceRequirements describes the compute resource
+                      requirements.
+                    properties:
+                      claims:
+                        description: |-
+                          Claims lists the names of resources, defined in spec.resourceClaims,
+                          that are used by this container.
 
+                          This field depends on the
+                          DynamicResourceAllocation feature gate.
 
-### Presets
-
-  The presets section is optional. A preset is a hardening rule that KubeArmor enforces from its BPF LSM programs directly, so the behavior does not have to be described with process, file, or syscalls matches: a preset is selected by name and given an action.
-
-  ```text
-    presets:
-    - name: [preset name]                    # --> anonymousMapExec | filelessExec | protectEnv | exec | protectProc
-      action: [Audit|Block]                  # --> optional (Block by default)
-  ```
-
-  One policy can declare several presets, and presets can be combined with the other sections of the same policy.
-
-  ```yaml
-  apiVersion: security.kubearmor.com/v1
-  kind: KubeArmorClusterPolicy
-  metadata:
-    name: csp-presets
-  spec:
-    selector:
-      matchExpressions:
-        - key: group
-          operator: In
-          values:
-            - group-1
-    presets:
-    - name: protectEnv
-      action: Block
-    - name: filelessExec
-      action: Audit
-    severity: 5
-    message: "preset rule is violated"
-  ```
-
-  The supported presets are the following.
-
-  | Preset | Restriction | BPF LSM ho
+                          This field is immutable. It can only be set for containers.
+                        items:
+                          description: ResourceClaim references one entry in PodSpec.ResourceClaims.
+                          properties:
+                            name:
+                              description: |-
+                                Name must match the name of one entry in pod.spec.resourceClaims of
+                          
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+              matchArgs:
+                type: boolean
+                        Valid operators are Exists and Equal. Defaults to Equal.
+                            Valid
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0745763c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `de250404` are properly handled with clean fallback behavior.

@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T07:17:44.170Z",
-  "total_cycles_completed": 15157,
-  "total_learnings_persisted": 15157,
-  "total_rules_promoted": 13212,
+  "last_updated": "2026-12-04T07:27:40.259Z",
+  "total_cycles_completed": 15161,
+  "total_learnings_persisted": 15161,
+  "total_rules_promoted": 13215,
   "history": [
-    {
-      "timestamp": "2026-12-03T19:07:44.583Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:07:50.785Z",
-      "repository": "ydb-platform/ydb",
-      "learningId": "learn-github-ydb-platform-ydb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:07:51.367Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T19:16:39.965Z",
-      "repository": "KRAFTON/Raon-1-mini-preview",
-      "learningId": "learn-huggingface-krafton-raon-1-mini-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T19:16:42.776Z",
       "repository": "FalkorDB/FalkorDB",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T07:17:44.170Z",
       "repository": "u-root/u-root",
       "learningId": "learn-github-u-root-u-root",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:27:31.139Z",
+      "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
+      "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:27:32.647Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:27:38.653Z",
+      "repository": "callstack/agent-device",
+      "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T07:27:40.259Z",
+      "repository": "aquasecurity/trivy",
+      "learningId": "learn-github-aquasecurity-trivy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

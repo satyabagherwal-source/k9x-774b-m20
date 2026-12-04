@@ -16026,3 +16026,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-04T07:08:02.737Z |
 | `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-04T07:17:42.512Z |
 | `learn-github-u-root-u-root` | `https://github.com/u-root/u-root` | `b42b8ab7` | Multi-dimensional audit evidence | 2026-12-04T07:17:44.164Z |
+| `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-04T07:27:31.133Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `de250404` | Multi-dimensional audit evidence | 2026-12-04T07:27:32.639Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `2529018f` | Multi-dimensional audit evidence | 2026-12-04T07:27:38.647Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `4670659f` | Multi-dimensional audit evidence | 2026-12-04T07:27:40.253Z |

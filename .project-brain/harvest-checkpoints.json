@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T07:17:44.173Z",
+  "last_updated": "2026-12-04T07:27:40.263Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "be854dc9569987b00948dc8d37f3957d89de70b00ab9d3943c3bd949ef34effe",
-      "verified_at": "2026-12-03T12:29:37.199Z",
+      "content_hash": "0a9e99ab6b8023b553c262c80ce345c68b4c432b3ae406652d3a4565ddf73d70",
+      "verified_at": "2026-12-04T07:27:40.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T12:29:37.199Z"
+      "last_updated": "2026-12-04T07:27:40.262Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -9261,14 +9261,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubearmor-kubearmor",
-      "content_hash": "14b918115d960c67b7435859ea3d5f04383054a892555747346712faab6b6a8b",
-      "verified_at": "2026-12-03T04:15:26.550Z",
+      "content_hash": "33f21522912a6f4e02f4c510c171c582ce8cc727c8e60fd902fb7304cb9a2b16",
+      "verified_at": "2026-12-04T07:27:32.649Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T04:15:26.550Z"
+      "last_updated": "2026-12-04T07:27:32.649Z"
     },
     "callstack/agent-device": {
       "repository": "callstack/agent-device",
@@ -9276,14 +9276,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-agent-device",
-      "content_hash": "626144b431bf8cba01a2a11a4e3a69ea433f70c8d24e5cee428dcfdf63d43beb",
-      "verified_at": "2026-12-02T00:47:03.391Z",
+      "content_hash": "c922109c85d28553bc8036fb2552f46e93cf10031f9dd43fcc0bf33c88837fe5",
+      "verified_at": "2026-12-04T07:27:38.656Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:47:03.391Z"
+      "last_updated": "2026-12-04T07:27:38.656Z"
     },
     "open-policy-agent/opa": {
       "repository": "open-policy-agent/opa",
@@ -18501,14 +18501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "59fd29718fae28253e816f310962f29fadfb9ad0b93725aaab95b9577ccf63fd",
-      "verified_at": "2026-11-29T14:06:38.625Z",
+      "content_hash": "581b8db88c511927da4ac02176f7bb732efc9075068ab8ba6a3cdf8af23c57c5",
+      "verified_at": "2026-12-04T07:27:31.142Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T14:06:38.625Z"
+      "last_updated": "2026-12-04T07:27:31.142Z"
     },
     "yyjeqhc/webcodex": {
       "repository": "yyjeqhc/webcodex",
