@@ -15926,3 +15926,6 @@ Every entry in this ledger must capture:
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `e08feb5b` | Multi-dimensional audit evidence | 2026-12-04T00:55:17.521Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5cfd075e` | Multi-dimensional audit evidence | 2026-12-04T00:55:21.222Z |
 | `learn-dom-d-22d0bed0` | `project://hf-google-medgemma-2-26b-a4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-26b-a4b-it-learnings.md` | 2026-12-04T00:55:51.534Z |
+| `learn-huggingface-edge0-audio8-tts-realistic-air` | `https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-04T01:06:42.530Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `85e30590` | Multi-dimensional audit evidence | 2026-12-04T01:06:54.958Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `7319e8d0` | Multi-dimensional audit evidence | 2026-12-04T01:06:55.037Z |

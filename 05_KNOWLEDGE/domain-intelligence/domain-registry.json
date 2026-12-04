@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T00:55:53.502Z",
-  "total_records": 3276,
+  "last_updated": "2026-12-04T01:07:01.805Z",
+  "total_records": 3278,
   "domains": {
     "A": {
       "total": 31,
@@ -1434,7 +1434,7 @@
       ]
     },
     "G": {
-      "total": 541,
+      "total": 543,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1976,7 +1976,9 @@
         "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-core-invariants",
         "domain_intelligence-architecture-intelligence-chocoford-excalidrawz-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-automattic-harper-core-invariants",
-        "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants",
+        "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants"
       ]
     },
     "H": {
@@ -13990,8 +13992,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "012a81c2dac00482ddacdf2cefc8aa94ce56c8e39d24533b043a194444bc5dc8",
-      "created_at": "2026-12-03T15:10:53.045Z"
+      "content_hash": "66d7df47188af48f4a42b4a0a09a7b65ecebcb4095a98c9707915e5148322308",
+      "created_at": "2026-12-04T01:06:55.491Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -21514,10 +21516,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-TTS-Realistic-Air Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-0-6b-research-knowledge-intelligence-edge0-audio8-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-research-knowledge-intelligence-edge0-audio8-t.md",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "content_hash": "91c2ae50e9e58f16d7f4d09eab6eeb0e17f09aeca5c98106fc3468250687a526",
-      "created_at": "2026-12-04T00:44:02.611Z"
+      "content_hash": "314dffda6fd0f3a510214855f1d36174a66f914eb0e0930d4517126a6dab2308",
+      "created_at": "2026-12-04T01:06:42.790Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-core-invariants",
@@ -21585,8 +21587,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-tts-realistic-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-tts-realistic-air-learnings-research-knowledge-intelligence-hf-e.md",
       "repository": "hf-edge0-audio8-tts-realistic-air-learnings",
-      "content_hash": "9761637518478da089052f3d29c73d4a9e742de2974d016b9cf442d200a2258d",
-      "created_at": "2026-11-29T04:25:57.936Z"
+      "content_hash": "1a423c690478f921a2b2a41114e046b6f290c5c055ea4fc8a87620406bdde204",
+      "created_at": "2026-12-04T01:06:59.019Z"
     },
     "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mrkai77-loop-learnings-core-invariants",
@@ -23734,8 +23736,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "dca713b46839f0195c7337cfff8a7a403772980435a93882ec20d5f2089db2b6",
-      "created_at": "2026-12-03T10:07:46.027Z"
+      "content_hash": "ecd544da3c096511f04e1922fd654efa634175ebffaf9d1ce865ba2c2789bec9",
+      "created_at": "2026-12-04T01:07:01.805Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -56395,6 +56397,24 @@
       "repository": "hf-google-medgemma-2-26b-a4b-it-learnings",
       "content_hash": "8fdf1f4e4c3a25cb18daa6f43bc4f832f4274e921fa64437b08674cc70bbf53c",
       "created_at": "2026-12-04T00:55:51.911Z"
+    },
+    "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: goodrain/rainbond Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goodrain-rainbond-architecture-intelligence-goodrain-rainbond-core-invariants.md",
+      "repository": "goodrain/rainbond",
+      "content_hash": "83a2b5c932eed55e68bfaff80fa5cb7dbf65bbf7387cefb51d02aa798dcfbd9f",
+      "created_at": "2026-12-04T01:06:55.577Z"
+    },
+    "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: goodrain-rainbond-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-goodrain-rainbond-learnings-architecture-intelligence-goodrain-rainbond-learning.md",
+      "repository": "goodrain-rainbond-learnings",
+      "content_hash": "094ba82b990061a275bf5d53399b1ea23f7a3d27bff7acba0864b04a394d5218",
+      "created_at": "2026-12-04T01:07:00.025Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T00:55:53.960Z",
+  "last_updated": "2026-12-04T01:07:02.203Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -103,7 +103,7 @@
       "staged_for_review": 1
     },
     "trufflesecurity-trufflehog-learnings.md": {
-      "processed_at": "2026-12-03T20:13:19.482Z",
+      "processed_at": "2026-12-04T01:07:00.449Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2918,7 +2918,7 @@
       "staged_for_review": 0
     },
     "hf-edge0-audio8-tts-realistic-air-learnings.md": {
-      "processed_at": "2026-11-29T04:25:57.595Z",
+      "processed_at": "2026-12-04T01:06:58.726Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3038,7 +3038,7 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-03T05:25:22.216Z",
+      "processed_at": "2026-12-04T01:06:59.277Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7479,
+  "total_dossiers_evaluated": 7482,
   "total_canonical_promoted": 704,
-  "total_staged_for_review": 5653
+  "total_staged_for_review": 5655
 }

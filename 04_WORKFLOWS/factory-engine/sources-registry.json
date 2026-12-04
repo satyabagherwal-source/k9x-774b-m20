@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T00:18:04.027Z",
+    "lastChecked": "2026-12-04T01:06:54.324Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T00:18:04.027Z"
+    "lastVerified": "2026-12-04T01:06:54.324Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T00:55:24.654Z",
-    "lastVerified": "2026-12-04T00:55:24.654Z",
+    "lastChecked": "2026-12-04T01:06:58.547Z",
+    "lastVerified": "2026-12-04T01:06:58.547Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -567,9 +567,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-12-03T04:05:58.630Z",
+    "lastChecked": "2026-12-04T01:06:51.787Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-12-03T04:05:58.630Z"
+    "lastVerified": "2026-12-04T01:06:51.787Z"
   },
   "hf-qwen-qwen3.8-27b": {
     "name": "Qwen/Qwen3.8-27B",
@@ -2010,14 +2010,14 @@
     "officialUrl": "https://github.com/trufflesecurity/trufflehog",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T20:13:08.496Z",
-    "lastVerified": "2026-12-03T20:13:08.496Z",
+    "lastChecked": "2026-12-04T01:06:53.543Z",
+    "lastVerified": "2026-12-04T01:06:53.543Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "eda8d5e2d5ecf7c94ea880126035b23a07c96feb39a43f45ead5037485b8ba9c",
+    "contentHash": "50b6e434258be044cd40bbdc26900c1470a3fd3de82f73b80335c26f2728a371",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2453,14 +2453,14 @@
     "officialUrl": "https://github.com/goodrain/rainbond",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T05:25:09.713Z",
-    "lastVerified": "2026-12-03T05:25:09.713Z",
+    "lastChecked": "2026-12-04T01:06:53.583Z",
+    "lastVerified": "2026-12-04T01:06:53.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goodrain-rainbond",
-    "contentHash": "aae97c9e37e7114c274519ddadb7c561799f8f5ca82198d6b643d0eeddd3f6b5",
+    "contentHash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3362,12 +3362,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "aws-amplify-amplify-js": {
-    "name": "aws-amplify/amplify-js",
+    "name": "amplify-js",
     "officialUrl": "https://github.com/aws-amplify/amplify-js",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-01T18:32:36.340Z",
-    "lastVerified": "2026-12-01T18:32:36.340Z",
+    "lastChecked": "2026-12-04T01:06:44.439Z",
+    "lastVerified": "2026-12-04T01:06:44.439Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-amplify-amplify-js",
@@ -3376,7 +3376,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "86769432"
   },
   "dragonflyoss-dragonfly": {
     "name": "dragonfly",
@@ -3767,9 +3768,9 @@
   "pemistahl-grex": {
     "name": "grex",
     "officialUrl": "https://github.com/pemistahl/grex",
-    "lastChecked": "2026-12-02T22:05:29.095Z",
+    "lastChecked": "2026-12-04T01:06:39.262Z",
     "revisionIdentifier": "99cc3477",
-    "lastVerified": "2026-12-02T22:05:29.095Z"
+    "lastVerified": "2026-12-04T01:06:39.262Z"
   },
   "hf-amazon-chronos-2": {
     "name": "amazon/chronos-2",
@@ -13140,6 +13141,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-burner22-numbat",
     "contentHash": "7b6c627ceae72020f7d5d5d6f3ee451f1c4b0c054e08fc7e2240d3162f9518ee",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-edge0-audio8-tts-realistic-air": {
+    "name": "Edge0/Audio8-TTS-Realistic-Air",
+    "officialUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T01:06:41.810Z",
+    "lastVerified": "2026-12-04T01:06:41.810Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
+    "contentHash": "cfaf5a47055f56868439208e3eb702a682f58154699c54706c4624880fee488b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

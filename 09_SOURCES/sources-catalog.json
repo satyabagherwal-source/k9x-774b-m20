@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "2b2b787d",
+    "sourceVersion": "7319e8d0",
     "license": "NOASSERTION",
-    "contentHash": "aae97c9e37e7114c274519ddadb7c561799f8f5ca82198d6b643d0eeddd3f6b5",
-    "lastHarvestedAt": "2026-12-03T05:25:11.085Z",
+    "contentHash": "2b9864f3e10170ba3c63c51f2ed63f6630730cd4c563fb83ea4a2c6b4af7a41d",
+    "lastHarvestedAt": "2026-12-04T01:06:55.037Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "f317040f",
+    "sourceVersion": "85e30590",
     "license": "AGPL-3.0",
-    "contentHash": "eda8d5e2d5ecf7c94ea880126035b23a07c96feb39a43f45ead5037485b8ba9c",
-    "lastHarvestedAt": "2026-12-03T20:13:09.796Z",
+    "contentHash": "50b6e434258be044cd40bbdc26900c1470a3fd3de82f73b80335c26f2728a371",
+    "lastHarvestedAt": "2026-12-04T01:06:54.958Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -11685,8 +11685,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-TTS-Realistic-Air",
     "sourceVersion": "hf-edge0-audio8-tts-realistic-air",
     "license": "Open-Source",
-    "contentHash": "d41984a58e2dbdead8531d0ea7358e8f4f15a340e61b43f983d0efcf3b56c3e8",
-    "lastHarvestedAt": "2026-11-29T04:25:45.914Z",
+    "contentHash": "cfaf5a47055f56868439208e3eb702a682f58154699c54706c4624880fee488b",
+    "lastHarvestedAt": "2026-12-04T01:06:42.530Z",
     "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air"
   },
   "hf-obliteratus-deepseek-v4.1-flash-1017-obliterated": {

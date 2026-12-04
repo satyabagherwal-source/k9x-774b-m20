@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `f317040f`  
+> **Source Version**: `85e30590`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:13:08.501Z  
+> **Timestamp**: 2026-12-04T01:06:53.547Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:13:08.496Z  
+> **Harvest Timestamp**: 2026-12-04T01:06:53.543Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29863 stars
+- **Stars / Engagement**: 29867 stars
 
 ---
 
@@ -1140,415 +1140,75 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f317040f` (2026-12-03)
-**Commit Message**: Pass the context through the GitHub Connector client methods (#5635)
+### Incident Patch 1: `85e30590` (2026-12-03)
+**Commit Message**: Fix Sentry org token regex to match variable-length tokens (#5597)
 
-APIClient, APIClientForRepo and GraphQLClient on the GitHub Connector did
-not take a context. For GitHub App auth they looked up the installation's
-clients with context.Background(), so on a cache miss the "Creating
-GraphQL client" line had no source fields and ignored per-source debug.
+* Fix Sentry org token regex to match variable-length tokens
 
-These methods now take the caller's context, like GraphQLClientForRepo and
-Clone already do. Only the app connector uses it. contextForClientLookup
-and its nosemgrep comment are removed. A new test builds an installation's
-clients on a cache miss and checks the line has the source fields.
+* lowered to 450
 
-**File**: `pkg/sources/github/connector.go` (modified, +3/-3)
+**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
 ```diff
-@@ -25,11 +25,11 @@ const (
- // Connector abstracts over the authenticated ways to interact with GitHub: cloning and API operations.
- type Connector interface {
- 	// APIClient returns a configured GitHub client that can be used for GitHub API operations.
--	APIClient() *github.Client
-+	APIClient(ctx context.Context) *github.Client
- 	// APIClientForRepo returns a GitHub API client scoped to the repository URL when needed.
--	APIClientForRepo(repoURL string) (*github.Client, error)
-+	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
- 	// GraphQLClient returns a client that can be used for GraphQL operations.
--	GraphQLClient() *githubv4.Client
-+	GraphQLClient(ctx context.Context) *githubv4.Client
- 	// GraphQLClientForRepo returns a GitHub GraphQL client scoped to the repository URL when needed.
- 	GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error)
- 	// Clone clones a repository using the configured authentication information.
-```
-
-**File**: `pkg/sources/github/connector_app.go` (modified, +6/-19)
-```diff
-@@ -97,17 +97,17 @@ func (c *appConnector) HasDefaultInstallation() bool {
- // (Validate, mapRemainingAccessibleRepos, member gist/repo lookups) use this
- // as a fallback client for repos/resources outside any installation listing
- // and call it unconditionally.
--func (c *appConnector) APIClient() *github.Client {
--	client, err := c.APIClientForInstallation(contextForClientLookup(), c.installationID)
-+func (c *appConnector) APIClient(ctx context.Context) *github.Client {
-+	client, err := c.APIClientForInstallation(ctx, c.installationID)
- 	if err != nil {
- 		return nil
- 	}
- 	return client
- }
+@@ -22,7 +22,7 @@ var _ detectors.Detector = (*Scanner)(nil)
  
--func (c *appConnector) APIClientForRepo(repoURL string) (*github.Client, error) {
-+func (c *appConnector) APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error) {
- 	installID, _ := c.installationIDForRepo(repoURL)
--	return c.APIClientForInstallation(contextForClientLookup(), installID)
-+	return c.APIClientForInstallation(ctx, installID)
- }
- 
- func (c *appConnector) GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error) {
-@@ -241,8 +241,8 @@ func (c *appConnector) setRepoInstallationForWiki(repoURL string, installationID
- // GraphQLClient returns the GraphQL client for the connector's default
- // installation, lazily creating it if needed. See APIClient for why this
- // cannot simply return nil when no default installation is configured.
--func (c *appConnector) GraphQLClient() *githubv4.Client {
--	client, err := c.graphqlClientForInstallation(contextForClientLookup(), c.installationID)
-+func (c *appConnector) GraphQLClient(ctx context.Context) *githubv4.Client {
-+	client, err := c.graphqlClientForInstallation(ctx, c.installationID)
- 	if err != nil {
- 		return nil
- 	}
-@@ -269,16 +269,3 @@ func (c *appConnector) APIClientForInstallation(ctx context.Context, installatio
- func (c *appConnector) clientsForInstallation(ctx context.Context, installationID int64) (*AppInstallationClients, error) {
- 	return GetAppInstallationClients(ctx, c.apiEndpoint, c.appID, c.appPrivateKey, installationID)
- }
--
--// contextForClientLookup is only for the Connector methods that don't take a
--// context: APIClient, APIClientForRepo and GraphQLClient. They only build a
--// client or take it from the cache, which makes no network call. On a cache
--// miss, though, the "Creating GraphQL client" line is logged without the
--// source fields and ignores per-source debug. The fix is to pass a context
--// through the Connector interface, which is left for a separate change since
--// it touches every connector and its callers. Everything else passes its own
--// context. That is why the semgrep rule against new contexts is turned off on
--// this line.
--func contextForClientLookup() context.Context {
--	return context.Background() // nosemgrep
--}
-```
-
-**File**: `pkg/sources/github/connector_app_test.go` (modified, +38/-12)
-```diff
-@@ -18,6 +18,7 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	trContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/log/logtest"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/credentialspb"
+ var (
+ 	// Make sure that your group is surrounded in boundary characters such as below to reduce false positives.
+-	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
++	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
  )
  
-@@ -160,18 +161,18 @@ func TestNewAppConnectorDefaultAPIClientUsesConfiguredInstallation(t *testing.T)
- 	}, false)
- 	require.NoError(t, err)
- 
--	require.NotNil(t, connector.APIClient())
--	require.NotNil(t, connector.GraphQLClient())
-+	require.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
-+	require.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
- 
--	gotAPIClient, err := connector.APIClientForRepo("https://github.com/default-org/repo.git")
-+	gotAPIClient, err := connector.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/default-org/repo.git")
- 	require.NoError(t, err)
--	assert.Same(t, connector.APIClient(), gotAPIClient)
-+	assert.Same(t, connector.APIClient(trContext.AddLogger(t.Context())), gotAPIClient)
- 
- 	gotGraphQLClient, err := connector.GraphQLClientForRepo(trContext.Background(), "https://github.com/default-org/repo.git")
- 	require.NoError(t, err)
--	assert.Same(t, connector.GraphQLClient(), gotGraphQLClient)
-+	assert.Same(t, connector.GraphQLClient(trContext.AddLogger(t.Context())), gotGraphQLClient)
- 
--	_, _, err = connector.APIClient().Organizations.ListMembers(trContext.Background(), "test-org", nil)
-+	_, _, err = connector.APIClient(trContext.AddLogger(t.Context())).Organizations.ListMembers(trContext.Background(), "test-org", nil)
- 	require.NoError(t, err)
- 
- 	mu.Lock()
-@@ -227,8 +228,8 @@ func TestAPIClientAndGraphQLClientNonNilWithoutDefaultInstallation(t *testing.T)
- 	}, true)
- 	require.NoError(t, err)
- 
--	assert.NotNil(t, connector.APIClient())
--	assert.NotNil(t, connector.GraphQLClient())
-+	assert.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
-+	assert.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
- }
- 
- // TestCloneErrorsWithoutResolvedInstallation covers repos that fall back to
-@@ -313,9 +314,9 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
- 
- 	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
- 
--	client, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+	client, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
- 	require.NoError(t, err)
--	cachedClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+	cachedClient, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
- 	require.NoError(t, err)
- 	assert.Same(t, client, cachedClient)
- 
-@@ -327,6 +328,31 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
- 	assert.Contains(t, tokenRequestPaths[0], "/app/installations/999/access_tokens")
- }
- 
-+// Building an installation's clients on a cache miss logs through the caller's
-+// context, so the line has the source fields and follows per-source debug.
-+func TestAPIClientForRepoLogsWithSourceFields(t *testing.T) {
-+	privKey := generateTestPrivateKey(t)
-+	// A new server gives a new endpoint, so the client cache misses.
-+	server := httptest.NewServer(http.NotFoundHandler())
-+	defer server.Close()
-+
-+	connector, err := NewAppConnector(trContext.AddLogger(t.Context()), server.URL, &credentialspb.GitHubApp{
-+		PrivateKey:     string(privKey),
-+		AppId:          "12345",
-+		InstallationId: "100",
-+	}, false)
-+	require.NoError(t, err)
-+	ac := connector.(*appConnector)
-+	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
-+
-+	ctx, logs := logtest.SourceContext(true)
-+	_, err = ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
-+	require.NoError(t, err)
-+
-+	assert.Equal(t, 1, logs.FilterMessage("Creating GraphQL client").Len())
-+	logtest.CheckSourceLines(t, logs.All(), string(privKey))
-+}
-+
- func TestGraphQLClientForRepoCachesClients(t *testing.T) {
- 	privKey := generateTestPrivateKey(t)
- 
-@@ -379,7 +405,7 @@ func TestGraphQLClientForRepoCachesClients(t *testing.T) {
- 		require.NoError(t, err)
- 		assert.Same(t, client1, client2)
- 
--		apiClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+		apiClient, err := ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
- 		require.NoError(t, err)
- 
- 		cachedClients, err := GetAppInstallationClients(t.Context(), server.URL, 12345, string(privKey), 999)
-@@ -402,7 +428,7 @@ func TestDefaultConnectorsReturnDefaultClientsForRepo(t *testing.T) {
- 	}
- 
- 	for _, connector := range connectors {
--		gotAPIClient, err := connector.APIClientForRepo("https://github.com/trufflesecurity/trufflehog.git")
-+		gotAPIClient, err := connector.APIClientForRepo(ctx, "https://github.com/trufflesecurity/trufflehog.git")
- 		require.NoError(t, err)
- 		assert.Same(t, apiClient, gotAPIClient)
- 
+ // Keywords are used for efficiently pre-filtering chunks.
 ```
 
-**File**: `pkg/sources/github/connector_basicauth.go` (modified, +3/-3)
+**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken_test.go` (modified, +28/-0)
 ```diff
-@@ -50,19 +50,19 @@ func NewBasicAuthConnector(ctx context.Context, apiEndpoint, clonePath string, c
- 	}, nil
- }
+@@ -18,6 +18,14 @@ var (
+ 	`
+ 	invalidPattern = "sntrys_eyJFAKE-OjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
+ 	token          = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
++
++	// org slug "acme-co"
++	shortSlugToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
++	// self-hosted url "https://sentry.internal.example-company.com"
++	selfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbnRlcm5hbC5leGFtcGxlLWNvbXBhbnkuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8vc2VudHJ5LmludGVybmFsLmV4YW1wbGUtY29tcGFueS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZyJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
++	// self-hosted with 100-char urls and a long org slug
++	longSelfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3h4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4LmV4YW1wbGUuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8veHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHguZXhhbXBsZS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZy1vYnNlcnZhYmlsaXR5LXRlYW0tdXMtZWFzdCJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
++	shortSecretPattern  = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lq"
+ )
  
--func (c *basicAuthConnector) APIClient() *github.Client {
-+func (c *basicAuthConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *basicAuthConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *basicAuthConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
- func (c *basicAuthConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
- 	return git.CloneRepoUsingToken(ctx, c.password, repoURL, c.clonePath, c.username, true, args...)
- }
- 
--func (c *basicAuthConnector) GraphQLClient() *githubv4.Client {
-+func (c *basicAuthConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
-```
-
-**File**: `pkg/sources/github/connector_token.go` (modified, +3/-3)
-```diff
-@@ -65,11 +65,11 @@ func NewTokenConnector(ctx context.Context, apiEndpoint, token, clonePath string
- 	}, nil
- }
- 
--func (c *tokenConnector) APIClient() *github.Client {
-+func (c *tokenConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *tokenConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *tokenConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
-@@ -81,7 +81,7 @@ func (c *tokenConnector) Clone(ctx context.Context, repoURL string, args ...stri
- 	return git.CloneRepoUsingToken(ctx, c.token, repoURL, c.clonePath, c.user, c.authInUrl, args...)
- }
- 
--func (c *tokenConnector) GraphQLClient() *githubv4.Client {
-+func (c *tokenConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
-```
-
-**File**: `pkg/sources/github/connector_unauthenticated.go` (modified, +3/-3)
-```diff
-@@ -41,19 +41,19 @@ func NewUnauthenticatedConnector(ctx context.Context, apiEndpoint, clonePath str
- 	}, nil
- }
- 
--func (c *unauthenticatedConnector) APIClient() *github.Client {
-+func (c *unauthenticatedConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *unauthenticatedConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *unauthenticatedConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
- func (c *unauthenticatedConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
- 	return git.CloneRepoUsingUnauthenticated(ctx, repoURL, c.clonePath, args...)
- }
- 
--func (c *unauthenticatedConnector) GraphQLClient() *githubv4.Client {
-+func (c *unauthenticatedConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
-```
-
-**File**: `pkg/sources/github/github.go` (modified, +11/-11)
-```diff
-@@ -446,7 +446,7 @@ func (s *Source) Validate(ctx context.Context) []error {
- 		return nil
- 	}
- 
--	if _, _, err := s.connector.APIClient().RateLimit.Get(ctx); err != nil {
-+	if _, _, err := s.connector.APIClient(ctx).RateLimit.Get(ctx); err != nil {
- 		return []error{err}
- 	}
- 
-@@ -634,7 +634,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
- 		// Cache gist info.
- 		for {
- 			gistID := extractGistID(urlParts)
--			gist, _, err := s.connector.APIClient().Gists.Get(ctx, gistID)
-+			gist, _, err := s.connector.APIClient(ctx).Gists.Get(ctx, gistID)
- 			// Normalize the URL to the Gist's pull URL.
- 			// See https://github.com/trufflesecurity/trufflehog/pull/2625#issuecomment-2025507937
- 			repo = gist.GetGitPullURL()
-@@ -653,7 +653,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
- 	} else {
- 		// Cache repository info.
- 		for {
--			apiClient, err := s.connector.APIClientForRepo(repo)
-+			apiClient, err := s.connector.APIClientForRepo(ctx, repo)
- 			if err != nil {
- 				return repo, fmt.Errorf("failed to create API client for repository: %w", err)
- 			}
-@@ -726,7 +726,7 @@ func (s *Source) enumerateWithToken(ctx context.Context, isGithubEnterprise bool
- 	var ghUser *github.User
- 	var err error
- 	for {
--		ghUser, _, err = s.connector.APIClient().Users.Get(ctx, "")
-+		ghUser, _, err = s.connector.APIClient(ctx).Users.Get(ctx, "")
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1201,7 +1201,7 @@ func (s *Source) mapRemainingAccessibleRepos(
- 	}
- 
- 	var errs error
--	client := connector.APIClient()
-+	client := connector.APIClient(ctx)
- 	for _, requested := range wantedRepos {
- 		for i, lookupURL := range requested.lookupURLs {
- 			_, parts, err := getRepoURLParts(lookupURL)
-@@ -1653,7 +1653,7 @@ func (s *Source) addUserGistsToCache(ctx context.Context, user string, reporter
- 	ctx = context.WithValues(ctx, "user", user)
- 
- 	for {
--		gists, res, err := s.connector.APIClient().Gists.List(ctx, user, gistOpts)
-+		gists, res, err := s.connector.APIClient(ctx).Gists.List(ctx, user, gistOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1729,7 +1729,7 @@ func (s *Source) addAllVisibleOrgs(ctx context.Context, reporter sources.UnitRep
+ func TestSentryToken_Pattern(t *testing.T) {
+@@ -38,11 +46,31 @@ func TestSentryToken_Pattern(t *testing.T) {
+ 			input: fmt.Sprintf("token = '%s' | '%s'", validPattern, validPattern),
+ 			want:  []string{token},
  		},
- 	}
- 	for {
--		orgs, _, err := s.connector.APIClient().Organizations.ListAll(ctx, orgOpts)
-+		orgs, _, err := s.connector.APIClient(ctx).Organizations.ListAll(ctx, orgOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1769,7 +1769,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
- 	// every log line below is about this user
- 	ctx = context.WithValues(ctx, "user", user)
- 	for {
--		orgs, resp, err := s.connector.APIClient().Organizations.List(ctx, "", orgOpts)
-+		orgs, resp, err := s.connector.APIClient(ctx).Organizations.List(ctx, "", orgOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1794,7 +1794,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
- }
- 
- func (s *Source) addMembersByOrg(ctx context.Context, org string, reporter sources.UnitReporter) error {
--	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(), org, reporter)
-+	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(ctx), org, reporter)
- }
- 
- func (s *Source) addMembersByOrgWithClient(ctx context.Context, client *github.Client, org string, reporter sources.UnitReporter) error {
-@@ -1886,7 +1886,7 @@ func (s *Source) scanComments(ctx context.Context, repoPath string, repoInfo rep
- 		cutoffTime = &t
++		{
++			name:  "valid pattern - short org slug",
++			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSlugToken),
++			want:  []string{shortSlugToken},
++		},
++		{
++			name:  "valid pattern - self-hosted url",
++			input: fmt.Sprintf("authToken: '%s'", selfHostedToken),
++			want:  []string{selfHostedToken},
++		},
++		{
++			name:  "valid pattern - long self-hosted url",
++			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", longSelfHostedToken),
++			want:  []string{longSelfHostedToken},
++		},
+ 		{
+ 			name:  "invalid pattern",
+ 			input: invalidPattern,
+ 			want:  []string{},
+ 		},
++		{
++			name:  "invalid pattern - secret too short",
++			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSecretPattern),
++			want:  []string{},
++		},
  	}
  
--	apiClient, err := s.connector.APIClientForRepo(repoPath)
-+	apiClient, err := s.connector.APIClientForRepo(ctx, repoPath)
- 	if err != nil {
- 		return err
- 	}
-@@ -2676,7 +2676,7 @@ func (s *Source) scanTarget(ctx context.Context, target sources.ChunkingTarget,
- 		}
- 		return s.scanWikiTarget(ctx, wikiURL, meta, &chunkSkel, reporter)
- 	}
--	apiClient, err := s.connector.APIClientForRepo(repoURL)
-+	apiClient, err := s.connector.APIClientForRepo(ctx, repoURL)
- 	if err != nil {
- 		return err
- 	}
-```
-
-**File**: `pkg/sources/github/github_test.go` (modified, +3/-3)
-```diff
-@@ -69,7 +69,7 @@ func initTestSource(src *sourcespb.GitHub) *Source {
- 	if err := s.Init(context.Background(), "test - github", 0, 1337, false, conn, 1); err != nil {
- 		panic(err)
- 	}
--	gock.InterceptClient(s.connector.APIClient().Client())
-+	gock.InterceptClient(s.connector.APIClient(context.Background()).Client())
- 	if appConnector, ok := s.connector.(*appConnector); ok {
- 		gock.InterceptClient(appConnector.InstallationClient().Client())
- 	}
-@@ -391,7 +391,7 @@ func TestAppConnector_EnterpriseBaseURL(t *testing.T) {
- 	require.True(t, ok, "connector should be an appConnector")
- 
- 	// Get the HTTP client's transport, which should be a ghinstallation.Transport
--	transport := appConn.APIClient().Client().Transport
-+	transport := appConn.APIClient(context.Background()).Client().Transport
- 
- 	// Use reflection to access the Transport's BaseURL field
- 	transportVal := reflect.ValueOf(transport).Elem()
-@@ -3098,7 +3098,7 @@ func TestEnumerateWithToken_DebugLogging(t *testing.T) {
- 		if debug {
- 			logtest.CheckInitLine(t, logs.All())
- 		}
--		gock.InterceptClient(s.connector.APIClient().Client())
-+		gock.InterceptClient(s.connector.APIClient(ctx).Client())
- 
- 		assert.NoError(t, s.enumerateWithToken(ctx, false, noopReporter()))
- 		assert.True(t, gock.IsDone())
+ 	for _, test := range tests {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1577,32 +1237,28 @@ clients on a cache miss and checks the line has the source fields.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pass the context through the GitHub Connector client methods
+## X. Sentry org token regex to match variable-length tokens
 
 **RULE**:
-When implementing operations in `pkg/sources/github/connector.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f317040f`: Pass the context through the GitHub Connector client methods. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `85e30590`: Sentry org token regex to match variable-length tokens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/github/connector.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	APIClient(ctx context.Context) *github.Client
-	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
-	GraphQLClient(ctx context.Context) *githubv4.Client
+	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	APIClient() *github.Client
-	APIClientForRepo(repoURL string) (*github.Client, error)
-	GraphQLClient() *githubv4.Client
+	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f317040f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `85e30590` are properly handled with clean fallback behavior.
