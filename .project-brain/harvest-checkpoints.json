@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T21:09:15.828Z",
+  "last_updated": "2026-12-04T21:22:29.898Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11571,14 +11571,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-google-tcmalloc",
-      "content_hash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
-      "verified_at": "2026-12-03T13:28:11.409Z",
+      "content_hash": "3cd61277015a6da0a7e18f55a0f1225288eda60aa16c63c5858283fcd9a317a0",
+      "verified_at": "2026-12-04T21:22:23.864Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:28:11.409Z"
+      "last_updated": "2026-12-04T21:22:23.864Z"
     },
     "russhwolf/multiplatform-settings": {
       "repository": "russhwolf/multiplatform-settings",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
-      "verified_at": "2026-12-02T08:57:16.494Z",
+      "content_hash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
+      "verified_at": "2026-12-04T21:22:29.897Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T08:57:16.494Z"
+      "last_updated": "2026-12-04T21:22:29.897Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -19701,14 +19701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "content_hash": "4262f096ff49276f94360efdb79d39dca10cee57f7610f0ce91dcc01e12ebf57",
-      "verified_at": "2026-11-28T00:50:34.984Z",
+      "content_hash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
+      "verified_at": "2026-12-04T21:22:21.510Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T00:50:34.984Z"
+      "last_updated": "2026-12-04T21:22:21.510Z"
     },
     "apple/DepthPro2": {
       "repository": "apple/DepthPro2",

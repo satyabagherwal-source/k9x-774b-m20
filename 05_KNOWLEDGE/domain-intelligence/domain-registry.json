@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T21:09:24.849Z",
-  "total_records": 3356,
+  "last_updated": "2026-12-04T21:22:36.112Z",
+  "total_records": 3358,
   "domains": {
     "A": {
       "total": 32,
@@ -1471,7 +1471,7 @@
       ]
     },
     "G": {
-      "total": 546,
+      "total": 548,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2018,7 +2018,9 @@
         "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants",
         "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants"
+        "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
+        "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants",
+        "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant"
       ]
     },
     "H": {
@@ -18535,8 +18537,8 @@
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "repository": "google/tcmalloc",
-      "content_hash": "c704f5538f7c0b561cee8aac835ea28e9a1df3019838bc098b20be9c29a62160",
-      "created_at": "2026-12-03T13:28:11.920Z"
+      "content_hash": "83e89ec743c9c08845ad09ee76036b5981fd079ee7a5cfadfecc29f5b080dad0",
+      "created_at": "2026-12-04T21:22:24.362Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-ani-animeko-core-invariants",
@@ -18553,8 +18555,8 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-learnings-technical-construction-intelligence-google-tcmalloc-le.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "d5844bbba6565b2eee88099a3fb1bc86c36682fb2fd98b8f2ef2c817357f5e2c",
-      "created_at": "2026-12-03T13:28:26.982Z"
+      "content_hash": "c7e9a78546922533db54b669b6255d5dcd7c58ed71f16525bf646ab8c3ab8fba",
+      "created_at": "2026-12-04T21:22:34.321Z"
     },
     "DOM-D-301C83AD": {
       "record_id": "DOM-D-301C83AD",
@@ -37296,8 +37298,8 @@
       "title": "Research & Knowledge Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-angelslim-hy4-flash-gguf-research-knowledge-intelligence-angelslim-hy4-flash-.md",
       "repository": "AngelSlim/Hy4-flash-GGUF",
-      "content_hash": "b9ff923fbb4a466e8670f54f2c66f91cc002c21d92f22882f672a4ff066cfc24",
-      "created_at": "2026-11-28T00:50:35.299Z"
+      "content_hash": "2b29da6632d51de0552f503082a882e35ed2b7c1f51416f6226e581af499b8cf",
+      "created_at": "2026-12-04T21:22:21.767Z"
     },
     "DOM-D-981F2664": {
       "record_id": "DOM-D-981F2664",
@@ -37347,8 +37349,8 @@
       "title": "Research & Knowledge Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-angelslim-hy4-flash-gguf-learnings-research-knowledge-intelligence-hf-angelsl.md",
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
-      "content_hash": "03ab0f134514faba34c589dd3a925208662b91dcd40839acef5cb7006fe8c50a",
-      "created_at": "2026-11-28T00:50:56.231Z"
+      "content_hash": "ae01f0c74ea6bc24d7bcd3895958a3bf452e8c7e881291d0e6922c4fc245ca46",
+      "created_at": "2026-12-04T21:22:35.119Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants",
@@ -57990,6 +57992,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T20:57:50.886Z"
+    },
+    "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
+      "repository": "meshtastic/Meshtastic-Android",
+      "content_hash": "f6dd6ccb7afc459021a4c754c26422ec0b71125efb82c73868bc94ca71a0e8ae",
+      "created_at": "2026-12-04T21:22:30.462Z"
+    },
+    "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant": {
+      "record_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-learnings-architecture-intelligence-meshtastic-mes.md",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "content_hash": "7a0e18633ac349e339cf0fd967b2639f1138be29b167fe4de7e4ac40d1105816",
+      "created_at": "2026-12-04T21:22:36.112Z"
     }
   }
 }

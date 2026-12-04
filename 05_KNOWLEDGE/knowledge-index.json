@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T21:09:25.179Z",
+  "last_updated": "2026-12-04T21:22:36.337Z",
   "total_verified_learnings": 9220,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30545,
+  "total_items": 30552,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -241703,8 +241703,8 @@
       "slug": "google-tcmalloc",
       "platform": "github",
       "source_url": "https://github.com/google/tcmalloc",
-      "source_version": "32b8883e",
-      "content_hash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
+      "source_version": "a61e912e",
+      "content_hash": "3cd61277015a6da0a7e18f55a0f1225288eda60aa16c63c5858283fcd9a317a0",
       "dossier_path": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
       "promoted_rules": [
@@ -241767,6 +241767,11 @@
           "number": 12007,
           "title": "Unify the max capacity and slab resizing timers.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12297,
+          "title": "Use a common interface to check for cold memory.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241774,7 +241779,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T13:28:11.115Z",
+      "verified_at": "2026-12-04T21:22:23.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241816,10 +241821,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-google-tcmalloc-technical-construction-intelligence-google-tcmalloc-core-invaria.md",
       "title": "Technical Construction Intelligence: google/tcmalloc Core Invariants",
       "repository": "google/tcmalloc",
-      "source_version": "32b8883e",
-      "content_hash": "c704f5538f7c0b561cee8aac835ea28e9a1df3019838bc098b20be9c29a62160",
+      "source_version": "a61e912e",
+      "content_hash": "83e89ec743c9c08845ad09ee76036b5981fd079ee7a5cfadfecc29f5b080dad0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:11.920Z"
+      "persisted_at": "2026-12-04T21:22:24.362Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc",
@@ -241828,10 +241833,10 @@
       "relative_path": "08_VERIFICATION/google-tcmalloc-verification-protocol-empirical-defect-shield-for-google-tcmallo.md",
       "title": "Verification Protocol: Empirical Defect Shield for google/tcmalloc",
       "repository": "google/tcmalloc",
-      "source_version": "32b8883e",
-      "content_hash": "cbabb69575fe7205e4b1f9aed5be7e2d14ae19368144a1dad07fe1405fb45d9e",
+      "source_version": "a61e912e",
+      "content_hash": "98420f141ff431269ed566920ae019369802300856230dd67c53c3357d8f8ff5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:28:12.147Z"
+      "persisted_at": "2026-12-04T21:22:24.616Z"
     },
     "learn-github-open-ani-animeko": {
       "learning_id": "learn-github-open-ani-animeko",
@@ -241956,9 +241961,9 @@
       "title": "Technical Construction Intelligence: google-tcmalloc-learnings Core Invariants",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5844bbba6565b2eee88099a3fb1bc86c36682fb2fd98b8f2ef2c817357f5e2c",
+      "content_hash": "c7e9a78546922533db54b669b6255d5dcd7c58ed71f16525bf646ab8c3ab8fba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T13:28:26.982Z"
+      "persisted_at": "2026-12-04T21:22:34.321Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-google-tcmalloc-learnings",
@@ -241968,9 +241973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for google-tcmalloc-learnings",
       "repository": "google-tcmalloc-learnings",
       "source_version": "HEAD",
-      "content_hash": "d18095c8dfedacd5ab826b9e396bcdfc7d4d8ca90320cb24e3590fda468485e4",
+      "content_hash": "faded55c453ab7d8daa12296f9cf5560e87fb3be1ea0ece0d2bce8afc64fc8a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T13:28:27.199Z"
+      "persisted_at": "2026-12-04T21:22:34.598Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-d1-3b-learnings-core-invariants",
@@ -254061,8 +254066,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "511131a1",
-      "content_hash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
+      "source_version": "9ea2cb82",
+      "content_hash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -254115,6 +254120,11 @@
           "number": 11742,
           "title": "move animations onto Material's motion scheme",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12298,
+          "title": "neutral failure text for non-Bluetooth links",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254122,7 +254132,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T08:57:16.178Z",
+      "verified_at": "2026-12-04T21:22:29.613Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254228,10 +254238,10 @@
       "relative_path": "08_VERIFICATION/meshtastic-meshtastic-android-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic/Meshtastic-Android",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "511131a1",
-      "content_hash": "d3941488174c7b9dc245556718f00d997d14c909eda3eef2f4a0ce901c4d429f",
+      "source_version": "9ea2cb82",
+      "content_hash": "4c87386474fa2921e28c8c21def954d15c662ed6cc5f1dc2926555090cf7f294",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:57:17.404Z"
+      "persisted_at": "2026-12-04T21:22:30.676Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core",
@@ -254253,9 +254263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "8878b27d9ba0953865d71077e637c9077a1649a554c3e2e89705b1e48ee75329",
+      "content_hash": "cd5cf0189638dd2723d5b20ce2a6025695147c3b457e4d13ccd1249d92021b49",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T08:57:27.178Z"
+      "persisted_at": "2026-12-04T21:22:36.337Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -317540,7 +317550,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "4262f096ff49276f94360efdb79d39dca10cee57f7610f0ce91dcc01e12ebf57",
+      "content_hash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
       "dossier_path": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "promoted_rules": [],
@@ -317549,7 +317559,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T00:50:34.602Z",
+      "verified_at": "2026-12-04T21:22:21.171Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317566,9 +317576,9 @@
       "title": "Research & Knowledge Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
       "repository": "AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "b9ff923fbb4a466e8670f54f2c66f91cc002c21d92f22882f672a4ff066cfc24",
+      "content_hash": "2b29da6632d51de0552f503082a882e35ed2b7c1f51416f6226e581af499b8cf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T00:50:35.299Z"
+      "persisted_at": "2026-12-04T21:22:21.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar",
@@ -317578,9 +317588,9 @@
       "title": "Research & Knowledge Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "03ab0f134514faba34c589dd3a925208662b91dcd40839acef5cb7006fe8c50a",
+      "content_hash": "ae01f0c74ea6bc24d7bcd3895958a3bf452e8c7e881291d0e6922c4fc245ca46",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T00:50:56.231Z"
+      "persisted_at": "2026-12-04T21:22:35.119Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants",
@@ -423439,6 +423449,94 @@
       "content_hash": "4a1de1862fb7aa49ba924e5c37acdd6b6ed36aaeda57664914201f6c587f35a4",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T21:09:16.209Z"
+    },
+    "rule-12297": {
+      "learning_id": "rule-12297",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12297,
+      "title": "Use a common interface to check for cold memory.",
+      "source_url": "https://github.com/google/tcmalloc",
+      "source_version": "a61e912e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T21:22:23.565Z"
+    },
+    "candidate_directive-use-a-common-interface-to-check-for-cold-memory": {
+      "item_id": "candidate_directive-use-a-common-interface-to-check-for-cold-memory",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P8RR-use-a-common-interface-to-check-for-cold-memory.md",
+      "title": "Use a common interface to check for cold memory.",
+      "repository": "google-tcmalloc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2f129d7525111959430328670aaa111865e557343d08be0960945e46d790378f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T21:22:34.024Z"
+    },
+    "rule-12298": {
+      "learning_id": "rule-12298",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12298,
+      "title": "neutral failure text for non-Bluetooth links",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "9ea2cb82",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T21:22:29.613Z"
+    },
+    "candidate_directive-neutral-failure-text-for-non-bluetooth-links": {
+      "item_id": "candidate_directive-neutral-failure-text-for-non-bluetooth-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P5ST-neutral-failure-text-for-non-bluetooth-links.md",
+      "title": "neutral failure text for non-Bluetooth links",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "9ea2cb82",
+      "content_hash": "716cc65a78dbef4e488531ecffa14205200fb76fd749f7c7c6794f5c6cfa4479",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T21:22:30.181Z"
+    },
+    "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-architecture-intelligence-meshtastic-meshtastic-an.md",
+      "title": "Architecture Intelligence: meshtastic/Meshtastic-Android Core Invariants",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "9ea2cb82",
+      "content_hash": "f6dd6ccb7afc459021a4c754c26422ec0b71125efb82c73868bc94ca71a0e8ae",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T21:22:30.462Z"
+    },
+    "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links": {
+      "item_id": "candidate_directive-connections-neutral-failure-text-for-non-bluetooth-links",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PA67-connections-neutral-failure-text-for-non-bluetooth-links.md",
+      "title": "connections): neutral failure text for non-Bluetooth links",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5d2fb3b35066588dd4de858a8520963c5d55b5a4045cd414c5d9fbc6c9ed29df",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T21:22:35.845Z"
+    },
+    "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant": {
+      "item_id": "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshtastic-meshtastic-android-learnings-architecture-intelligence-meshtastic-mes.md",
+      "title": "Architecture Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7a0e18633ac349e339cf0fd967b2639f1138be29b167fe4de7e4ac40d1105816",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T21:22:36.112Z"
     }
   },
   "ai-builder-brain": {

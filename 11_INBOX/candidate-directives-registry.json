@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T21:09:24.529Z",
+  "last_updated": "2026-12-04T21:22:35.845Z",
   "directives": [
     {
       "id": "CD-001",
@@ -107059,6 +107059,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D026F6-revert-update-dependency-kyverno-kyverno.md",
       "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-P8RR",
+      "directive_title": "Use a common interface to check for cold memory.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P8RR-use-a-common-interface-to-check-for-cold-memory.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-P5ST",
+      "directive_title": "neutral failure text for non-Bluetooth links",
+      "source_repo": "meshtastic/Meshtastic-Android",
+      "source_commit": "9ea2cb82",
+      "staged_file": "11_INBOX/candidate-directives/CD-P5ST-neutral-failure-text-for-non-bluetooth-links.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-5434B0",
+      "directive_title": "Use a common interface to check for cold memory.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5434B0-use-a-common-interface-to-check-for-cold.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-PA67",
+      "directive_title": "connections): neutral failure text for non-Bluetooth links",
+      "source_repo": "meshtastic-meshtastic-android-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PA67-connections-neutral-failure-text-for-non-bluetooth-links.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
     }
   ]
 }

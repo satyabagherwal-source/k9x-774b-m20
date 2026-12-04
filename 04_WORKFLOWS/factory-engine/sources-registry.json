@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T21:09:19.706Z",
-    "lastVerified": "2026-12-04T21:09:19.706Z",
+    "lastChecked": "2026-12-04T21:22:33.400Z",
+    "lastVerified": "2026-12-04T21:22:33.400Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -198,9 +198,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-04T14:50:49.433Z",
+    "lastChecked": "2026-12-04T21:22:28.090Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-04T14:50:49.433Z"
+    "lastVerified": "2026-12-04T21:22:28.090Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch/meilisearch",
@@ -222,9 +222,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T20:25:01.668Z",
+    "lastChecked": "2026-12-04T21:22:33.190Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T20:25:01.668Z"
+    "lastVerified": "2026-12-04T21:22:33.190Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -879,9 +879,9 @@
   "devspace-sh-devspace": {
     "name": "devspace",
     "officialUrl": "https://github.com/devspace-sh/devspace",
-    "lastChecked": "2026-12-03T21:32:34.013Z",
+    "lastChecked": "2026-12-04T21:22:25.769Z",
     "revisionIdentifier": "8ff62607",
-    "lastVerified": "2026-12-03T21:32:34.013Z"
+    "lastVerified": "2026-12-04T21:22:25.769Z"
   },
   "bee-san-ciphey": {
     "name": "Ciphey",
@@ -6334,9 +6334,9 @@
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
     "officialUrl": "https://github.com/apache/incubator-pegasus",
-    "lastChecked": "2026-12-03T20:03:24.007Z",
+    "lastChecked": "2026-12-04T21:22:30.755Z",
     "revisionIdentifier": "02051942",
-    "lastVerified": "2026-12-03T20:03:24.007Z"
+    "lastVerified": "2026-12-04T21:22:30.755Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -8259,12 +8259,12 @@
     "officialUrl": "https://github.com/meshtastic/Meshtastic-Android",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-02T08:57:15.067Z",
-    "lastVerified": "2026-12-02T08:57:15.067Z",
+    "lastChecked": "2026-12-04T21:22:28.656Z",
+    "lastVerified": "2026-12-04T21:22:28.656Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meshtastic-meshtastic-android",
-    "contentHash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
+    "contentHash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
     "closedIssuesCount": 2,
@@ -8543,14 +8543,14 @@
     "officialUrl": "https://github.com/google/tcmalloc",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T13:28:09.891Z",
-    "lastVerified": "2026-12-03T13:28:09.891Z",
+    "lastChecked": "2026-12-04T21:22:22.583Z",
+    "lastVerified": "2026-12-04T21:22:22.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
+    "contentHash": "3cd61277015a6da0a7e18f55a0f1225288eda60aa16c63c5858283fcd9a317a0",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14842,6 +14842,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentinel7-h3",
     "contentHash": "17130e1fb74ae723fc90e7c19eb464b5b6bc8591865d42780a408c21aed9135a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-angelslim-hy4-flash-gguf": {
+    "name": "AngelSlim/Hy4-flash-GGUF",
+    "officialUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T21:22:20.702Z",
+    "lastVerified": "2026-12-04T21:22:20.702Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+    "contentHash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

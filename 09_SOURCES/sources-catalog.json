@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "32b8883e",
+    "sourceVersion": "a61e912e",
     "license": "Apache-2.0",
-    "contentHash": "bd3c18f4643ac6a33badebe3072bf6d715fafda9158ea9e32042e62dee3f5b4f",
-    "lastHarvestedAt": "2026-12-03T13:28:11.401Z",
+    "contentHash": "3cd61277015a6da0a7e18f55a0f1225288eda60aa16c63c5858283fcd9a317a0",
+    "lastHarvestedAt": "2026-12-04T21:22:23.857Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "511131a1",
+    "sourceVersion": "9ea2cb82",
     "license": "GPL-3.0",
-    "contentHash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
-    "lastHarvestedAt": "2026-12-02T08:57:16.485Z",
+    "contentHash": "d60dd906b985b2ab1d3d7c962fe2b317433adb3e5afe55445951ec82b6b02690",
+    "lastHarvestedAt": "2026-12-04T21:22:29.890Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -13075,8 +13075,8 @@
     "sourceUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
     "sourceVersion": "hf-angelslim-hy4-flash-gguf",
     "license": "Open-Source",
-    "contentHash": "4262f096ff49276f94360efdb79d39dca10cee57f7610f0ce91dcc01e12ebf57",
-    "lastHarvestedAt": "2026-11-28T00:50:34.974Z",
+    "contentHash": "7db799eb27fdf95a040444643359a916f28a628202d527342e85f4a8b7921248",
+    "lastHarvestedAt": "2026-12-04T21:22:21.503Z",
     "learningId": "learn-huggingface-angelslim-hy4-flash-gguf"
   },
   "hf-apple-depthpro2": {

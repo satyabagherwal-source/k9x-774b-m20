@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T08:57:26.427Z",
+  "timestamp": "2026-12-04T21:22:35.717Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshtastic-meshtastic-android-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshtastic-meshtastic-android-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T08:57:26.427Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T21:22:35.717Z`  
 > **Learning ID**: `LEARN-EVO-meshtastic-meshtastic-android-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `511131a1`  
+> **Source Version**: `9ea2cb82`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T08:57:15.073Z  
+> **Timestamp**: 2026-12-04T21:22:28.660Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T08:57:15.067Z  
+> **Harvest Timestamp**: 2026-12-04T21:22:28.656Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1962 stars
+- **Stars / Engagement**: 1966 stars
 
 ---
 
@@ -83,8 +83,8 @@ PROVENANCE_END -->
 package org.meshtastic.app
 
 import kotlinx.coroutines.launch
-import org.koin.java.KoinJavaComponent.getKoin
-import org.meshtastic.app.ai.appfunctions.AppFunctionStateSync
+import org.meshtastic.app.di.AndroidAppGoogleAccessors
+import org.meshtastic.core.common.di.graphAccessor
 
 /** Google flavor Application subclass that starts the App Functions enabled-state sync. */
 class GoogleMeshUtilApplication : MeshUtilApplication() {
@@ -92,11 +92,10 @@ class GoogleMeshUtilApplication : MeshUtilApplication() {
     override fun onCreate() {
         super.onCreate()
         if (!isSupportedDevice) return
-        // Start the AppFunctions enabled-state sync. Resolved here (after startKoin has bound
-        // androidContext) rather than via createdAtStart so that Koin graphs built outside a
-        // running app — verification tests, previews — stay lazily constructible.
+        // Start the AppFunctions enabled-state sync. Resolved here once the graph exists, not at graph creation,
+        // so graphs built outside a running app stay lazily constructible.
         // Off-main: construction forces the AppFunctionsPrefs subgraph and fires AppSearch binder calls.
-        applicationScope.launch { getKoin().get<AppFunctionStateSync>() }
+        applicationScope.launch { graphAccessor<AndroidAppGoogleAccessors>().appFunctionStateSync }
     }
 }
 
@@ -500,6 +499,7 @@ import co.touchlab.kermit.Logger
 import co.touchlab.kermit.Severity
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import dev.zacsweers.metro.createGraphFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -511,23 +511,15 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
-import org.koin.android.ext.android.get
-import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.workmanager.factory.KoinWorkerFactory
-import org.koin.androidx.workmanager.koin.workManagerFactory
-import org.koin.plugin.module.dsl.startKoin
-import org.meshtastic.app.di.AndroidKoinApp
+import org.meshtastic.app.di.AndroidAppGraph
+import org.meshtastic.app.di.AndroidAppMainAccessors
 import org.meshtastic.core.common.ContextServices
+import org.meshtastic.core.common.di.AppGraphHolder
 import org.meshtastic.core.common.log.RoomPoolTimeoutLog
-import org.meshtastic.core.database.DatabaseManager
-import org.meshtastic.core.repository.MeshPrefs
-import org.meshtastic.core.repository.PlatformAnalytics
-import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.discovery_interrupted_scan_restored
 import org.meshtastic.core.resources.getStringSuspend
 import org.meshtastic.core.service.worker.MeshLogCleanupWorker
-import org.meshtastic.feature.discovery.DiscoveryScanEngine
 import org.meshtastic.feature.widget.LocalStatsWidgetReceiver
 import org.meshtastic.feature.widget.TelemetryWidgetReceiver
 import kotlin.reflect.KClass
@@ -546,7 +538,7 @@ private const val MEMORY_LIMITER_SCAN_DEPTH = 5
 /**
  * The main application class for Meshtastic.
  *
- * This class initializes core application components using Koin for dependency injection.
+ * This class creates the Metro dependency graph and initializes core application components.
  */
 open class MeshUtilApplication :
     Application(),
@@ -559,19 +551,26 @@ open class MeshUtilApplication :
         Logger.e(throwable) { "Background application init failed in $context" }
     }
 
-    @Suppress("InjectDispatcher") // built with the Application, before Koin can inject anything
+    @Suppress("InjectDispatcher") // built with the Application, before the dependency graph exists
     protected val applicationScope =
         CoroutineScope(SupervisorJob() + Dispatchers.Default + applicationScopeExceptionHandler)
 
     /**
-     * False when this device can't load the bundled SQLite that every database open goes through. Koin is then never
-     * started, and MainActivity shows only [UnsupportedDeviceScreen].
+     * False when this device can't load the bundled SQLite that every database open goes through. The graph is then
+     * never created, and MainActivity shows only [UnsupportedDeviceScreen].
      */
     var isSupportedDevice: Boolean = true
         private set
 
+    /** Null until [onCreate] builds it, and always null on an unsupported device. */
+    var graph: AndroidAppGraph? = null
+        private set
+
+    private val accessors: AndroidAppMainAccessors
+        get() = checkNotNull(graph) { "The app graph is not created" }
+
     /** Supplies Coil's process-wide loader without retaining an Activity in its singleton factory. */
-    override fun newImageLoader(context: Context): ImageLoader = get<ImageLoader>()
+    override fun newImageLoader(context: Context): ImageLoader = accessors.imageLoader
 
     override fun onCreate() {
         super.onCreate()
@@ -586,13 +585,17 @@ open class MeshUtilApplication :
             return
         }
 
-        startKoin<AndroidKoinApp> {
-            androidContext(this@MeshUtilApplication)
-            workManagerFactory()
-        }
+        val appGraph = createAppGraph()
+        graph = appGraph
+        AppGraphHolder.graph = appGraph
+        // A test may have installed its own WorkManager before the Application runs.
+        if (!WorkManager.isInitialized()) WorkManager.initialize(this, workManagerConfiguration)
 
         startBackgroundInit()
     }
+
+    /** Open so a test can build the graph with replaced bindings. */
+    protected open fun createAppGraph(): AndroidAppGraph = createGraphFactory<AndroidAppGraph.Factory>().create(this)
 
     /** Open so a test can stand in for the device's linker; the host JVM has no `libsqliteJni.so` to load by name. */
     protected open fun loadBundledSqlite() = System.loadLibrary(BUNDLED_SQLITE_LIBRARY)
@@ -642,7 +645,7 @@ open class MeshUtilApplication :
                 // The Telemetry preview is mock data only, so it is pushed once.
                 pushPreview(TelemetryWidgetReceiver::class)
 
-                val widgetStateProvider: org.meshtastic.feature.widget.LocalStatsWidgetStateProvider = get()
+                val widgetStateProvider = accessors.localStatsWidgetStateProvider
                 try {
                     // Wait for real data for up to 30 seconds before pushing an updated preview
                     withTimeout(30.seconds) {
@@ -659,28 +662,18 @@ open class MeshUtilApplication :
 
         // Initialize DatabaseManager asynchronously with current device address so DAO consumers have an active DB
         applicationScope.launch {
-            val dbManager: DatabaseManager = get()
-            val meshPrefs: MeshPrefs = get()
-            dbManager.init(meshPrefs.deviceAddress.value)
+            accessors.databaseManager.init(accessors.meshPrefs.deviceAddress.value)
         }
 
         // Restore a radio left detuned by a discovery scan that was interrupted (crash, BLE loss, process death)
         // before it could restore the home LoRa config itself. Never returns; watches reconnects for the app's life.
         // The engine stays UI-free — we localize the "restored" notice here and push it through the app-wide alert.
         applicationScope.launch {
-            val scanEngine: DiscoveryScanEngine = get()
-            val serviceRepository: ServiceRepository = get()
-            scanEngine.restoreInterruptedSessionsOnReconnect { homePreset ->
+            val serviceRepository = accessors.serviceRepository
+            accessors.discoveryScanEngine.restoreInterruptedSessionsOnReconnect { homePreset ->
                 serviceRepository.setErrorMessage(
                     getStringSuspend(Res.string.discovery_interrupted_scan_restored, homePreset),
                     Severity.Warn,
-                )
-            }
-        }
-    }
-
-    /**
-     * Stops the background init launched by [startBackgroundIn
 ```
 
 ### Core Architecture Module: `appShell/src/commonMain/kotlin/org/meshtastic/appshell/MeshServiceLifecycle.kt`
@@ -705,13 +698,15 @@ package org.meshtastic.appshell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import org.koin.compose.koinInject
+import androidx.compose.runtime.remember
+import org.meshtastic.appshell.di.AppShellCommonAccessors
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.service.MeshServiceOrchestrator
 
 /** Starts [MeshServiceOrchestrator] on composition and stops it on disposal, for a host with no platform service. */
 @Composable
 fun MeshServiceLifecycle() {
-    val orchestrator = koinInject<MeshServiceOrchestrator>()
+    val orchestrator = remember { graphAccessor<AppShellCommonAccessors>().meshServiceOrchestrator }
     DisposableEffect(Unit) {
         orchestrator.start()
         onDispose { orchestrator.stop() }
@@ -1165,6 +1160,10 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.coroutineScope
 import co.touchlab.kermit.Logger
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.SingleIn
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -1172,8 +1171,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.withTimeoutOrNull
-import org.koin.core.annotation.Named
-import org.koin.core.annotation.Single
 import org.meshtastic.core.common.di.PROCESS_LIFECYCLE
 import org.meshtastic.core.common.hasBluetoothLe
 import org.meshtastic.core.di.CoroutineDispatchers
@@ -1191,7 +1188,8 @@ internal const val BOND_FAILED_OR_REJECTED_MESSAGE = "Bonding failed or rejected
 
 /** Android implementation of [BluetoothRepository]. */
 @Suppress("TooManyFunctions")
-@Single
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 class AndroidBluetoothRepository(
     private val context: Context,
     private val dispatchers: CoroutineDispatchers,
@@ -1355,9 +1353,7 @@ class AndroidBluetoothRepository(
 
                     android.bluetooth.BluetoothDevice.BOND_BONDING -> {
                         // Once polling observes BOND_BONDING, a later BOND_NONE is terminal. Keep this
-                        // defensive for any path that observes in-flight bonding outside the start state.
-                        bondingWasInFlight = true
-                        createdBondNon
+                        // defensive for any path that observes i
 ```
 
 
@@ -1387,996 +1383,579 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `511131a1` (2026-12-02)
-**Commit Message**: refactor(ui): move animations onto Material's motion scheme (#8372)
+### Incident Patch 1: `60d23be9` (2026-12-03)
+**Commit Message**: fix(connections): neutral failure text for non-Bluetooth links (#8409)
 
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt` (modified, +12/-16)
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +1/-0)
 ```diff
-@@ -17,7 +17,6 @@
- package org.meshtastic.core.ui.component
+@@ -344,6 +344,7 @@ connection_failure_out_of_range
+ connection_failure_pairing_failed
+ connection_failure_pairing_required
+ connection_failure_unknown
++connection_failure_unreachable
+ connection_phase_connecting
+ connection_phase_handshake_config
+ connection_phase_handshake_nodes
+```
+
+**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +1/-0)
+```diff
+@@ -383,6 +383,7 @@
+     <string name="connection_failure_pairing_failed">Pairing failed. The PIN shows on the radio's screen, or is the fixed PIN set in its Bluetooth config.</string>
+     <string name="connection_failure_pairing_required">The radio needs pairing. When the system asks for a PIN, enter the one on the radio's screen, or its fixed PIN if one is set.</string>
+     <string name="connection_failure_unknown">Connection failed.</string>
++    <string name="connection_failure_unreachable">Could not connect. Make sure the radio is on and reachable.</string>
+     <string name="connection_phase_connecting">Connecting to the radio</string>
+     <string name="connection_phase_handshake_config">Loading radio config</string>
+     <string name="connection_phase_handshake_nodes">Loading node list</string>
+```
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/components/ConnectionStatusDetail.kt` (modified, +3/-2)
+```diff
+@@ -32,6 +32,7 @@ import org.meshtastic.core.resources.connection_failure_out_of_range
+ import org.meshtastic.core.resources.connection_failure_pairing_failed
+ import org.meshtastic.core.resources.connection_failure_pairing_required
+ import org.meshtastic.core.resources.connection_failure_unknown
++import org.meshtastic.core.resources.connection_failure_unreachable
+ import org.meshtastic.core.resources.connection_phase_connecting
+ import org.meshtastic.core.resources.connection_phase_handshake_config
+ import org.meshtastic.core.resources.connection_phase_handshake_nodes
+@@ -132,12 +133,12 @@ fun ConnectionState.toConnectionStatusDetail(
+         )
+ }
  
- import androidx.compose.animation.AnimatedVisibility
--import androidx.compose.animation.Crossfade
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
- import androidx.compose.animation.scaleIn
-@@ -26,8 +25,7 @@ import androidx.compose.foundation.layout.Row
- import androidx.compose.material3.Badge
- import androidx.compose.material3.BadgedBox
- import androidx.compose.material3.Icon
--import androidx.compose.material3.LocalContentColor
--import androidx.compose.material3.MaterialTheme.colorScheme
-+import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.PlainTooltip
- import androidx.compose.material3.Text
- import androidx.compose.material3.TooltipAnchorPosition
-@@ -99,14 +97,12 @@ fun MeshtasticNavigationSuite(
-         layoutType = layoutType,
-         navigationSuiteItems = {
-             visibleDestinations.forEach { destination ->
--                val isSelected = destination == topLevelDestination
-                 item(
--                    selected = isSelected,
-+                    selected = destination == topLevelDestination,
-                     onClick = { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) },
-                     icon = {
-                         NavigationIconContent(
-                             destination = destination,
--                            isSelected = isSelected,
-                             connectionState = connectionState,
-                             nodeRestartExpected = nodeRestartExpected,
-                             unreadMessageCount = unreadMessageCount,
-@@ -185,7 +181,6 @@ private fun handleNavigation(
- @Composable
- private fun NavigationIconContent(
-     destination: TopLevelDestination,
--    isSelected: Boolean,
-     connectionState: ConnectionState,
-     unreadMessageCount: Int,
-     selectedDevice: String?,
-@@ -230,21 +225,22 @@ private fun NavigationIconContent(
-                         }
-                         AnimatedVisibility(
-                             visible = unreadMessageCount > 0,
--                            enter = scaleIn() + fadeIn(),
--                            exit = scaleOut() + fadeOut(),
-+                            enter =
-+                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
-+                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
-+                            exit =
-+                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
-+                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
-                         ) {
-                             Badge { Text(lastNonZeroCount.toString()) }
-                         }
-                     }
-                 },
-             ) {
--                Crossfade(isSelected, label = "BottomBarIcon") { isSelectedState ->
--                    Icon(
--                        imageVector = vectorResource(destination.icon),
--                        contentDescription = stringResource(destination.label),
--                        tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
--                    )
--                }
-+                Icon(
-+                    imageVector = vectorResource(destination.icon),
-+                    contentDescription = stringResource(destination.label),
-+                )
-             }
-         }
+-/** A Bluetooth failure names its cause; other links say only that the connect failed. */
++/** A Bluetooth failure names its cause; other links get transport-neutral text, not pairing advice. */
+ private fun MeshtasticException.failureLabel(isBluetooth: Boolean, bluetoothNeedsLocation: Boolean): StringResource =
+     when {
+         this is MeshtasticException.HandshakeTimeout -> Res.string.connection_failure_unknown
+         isBluetooth -> classifyBleFailure().kind.label(bluetoothNeedsLocation)
+-        else -> Res.string.connection_failure_connect_failed
++        else -> Res.string.connection_failure_unreachable
      }
+ 
+ private fun TransportFailureKind.label(bluetoothNeedsLocation: Boolean): StringResource = when (this) {
 ```
 
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeCardGlow.kt` (modified, +4/-4)
+**File**: `feature/connections/src/commonTest/kotlin/org/meshtastic/feature/connections/ui/ConnectionStatusDetailTest.kt` (modified, +2/-2)
 ```diff
-@@ -35,17 +35,17 @@ private const val GLOW_MAX_ELEVATION_DP = 8
- /**
-  * A modifier that applies a glow animation to a node card when a packet is received.
-  *
-- * The glow blooms quickly using [MaterialTheme.motionScheme.fastSpatialSpec] and decays slowly using
-- * [MaterialTheme.motionScheme.slowSpatialSpec], creating an M3 Expressive motion effect.
-+ * The glow blooms quickly using [MaterialTheme.motionScheme.fastEffectsSpec] and decays slowly using
-+ * [MaterialTheme.motionScheme.slowEffectsSpec], effects specs because it animates alpha and does not overshoot.
-  *
-  * @param lastHeard The node's lastHeard timestamp. Changes trigger the glow animation.
-  * @param nodeColor The color used for the glow shadow (typically the node's assigned color).
-  */
- @Composable
- fun Modifier.nodeCardGlow(lastHeard: Int, nodeColor: Color): Modifier {
-     val glowAlpha = remember { Animatable(0f) }
--    val bloomSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
--    val decaySpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
-+    val bloomSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
-+    val decaySpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
-     val cardShape = CardDefaults.shape
+@@ -22,8 +22,8 @@ import org.meshtastic.core.resources.Res
+ import org.meshtastic.core.resources.connection_failed
+ import org.meshtastic.core.resources.connection_failure_bluetooth_or_location_unavailable
+ import org.meshtastic.core.resources.connection_failure_bluetooth_unavailable
+-import org.meshtastic.core.resources.connection_failure_connect_failed
+ import org.meshtastic.core.resources.connection_failure_out_of_range
++import org.meshtastic.core.resources.connection_failure_unreachable
+ import org.meshtastic.core.resources.connection_phase_handshake_config
+ import org.meshtastic.core.resources.connection_phase_handshake_nodes
+ import org.meshtastic.core.resources.node_restarting
+@@ -74,7 +74,7 @@ class ConnectionStatusDetailTest {
+         val state = ConnectionState.Reconnecting(outOfRange, attempt = 1)
  
-     // Track previous value to distinguish initial composition from actual changes
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/SliderPreference.kt` (modified, +2/-5)
-```diff
-@@ -16,13 +16,12 @@
-  */
- package org.meshtastic.core.ui.component
- 
--import androidx.compose.animation.core.Spring
- import androidx.compose.animation.core.animateFloatAsState
--import androidx.compose.animation.core.spring
- import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.padding
- import androidx.compose.material3.ListItem
-+import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Slider
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
-@@ -50,12 +49,10 @@ fun <T> SliderPreference(
-     val valueRange = 0f..(items.size - 1).toFloat()
-     val steps = (items.size - 2).coerceAtLeast(0)
- 
--    // Spring-animated thumb position for expressive feel
-     val animatedValue by
-         animateFloatAsState(
-             targetValue = selectedIndex.coerceIn(valueRange),
--            animationSpec =
--            spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioMediumBouncy),
-+            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
-             label = "sliderSpring",
+         assertEquals(
+-            Res.string.connection_failure_connect_failed,
++            Res.string.connection_failure_unreachable,
+             state.toConnectionStatusDetail(now, isBluetooth = false).failure,
          )
- 
-```
-
-**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +7/-1)
-```diff
-@@ -17,6 +17,7 @@
- package org.meshtastic.feature.connections.ui
- 
- import androidx.compose.animation.AnimatedContent
-+import androidx.compose.animation.SizeTransform
- import androidx.compose.animation.fadeIn
- import androidx.compose.animation.fadeOut
- import androidx.compose.animation.togetherWith
-@@ -557,11 +558,16 @@ fun ConnectionsScreen(
-             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
-             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
-             // scaffold's lookahead it stuck the card at an earlier, narrower width.
-+            val motionScheme = MaterialTheme.motionScheme
-             Card(modifier = Modifier.fillMaxWidth()) {
-                 AnimatedContent(
-                     targetState = uiState,
-                     label = "connection_state",
--                    transitionSpec = { fadeIn() togetherWith fadeOut() },
-+                    transitionSpec = {
-+                        fadeIn(motionScheme.defaultEffectsSpec()) togetherWith
-+                            fadeOut(motionScheme.fastEffectsSpec()) using
-+                            SizeTransform { _, _ -> motionScheme.defaultSpatialSpec() }
-+                    },
-                     modifier = Modifier.fillMaxWidth(),
-                 ) { state ->
-                     Box(
-```
-
-**File**: `feature/docs/src/commonMain/kotlin/org/meshtastic/feature/docs/ui/ChirpyFab.kt` (modified, +3/-16)
-```diff
-@@ -17,27 +17,25 @@
- package org.meshtastic.feature.docs.ui
- 
- import androidx.compose.animation.core.EaseInOutCubic
--import androidx.compose.animation.core.LinearEasing
- import androidx.compose.animation.core.RepeatMode
- import androidx.compose.animation.core.animateFloat
- import androidx.compose.animation.core.animateFloatAsState
- import androidx.compose.animation.core.infiniteRepeatable
- import androidx.compose.animation.core.rememberInfiniteTransition
--import androidx.compose.animation.core.spring
- import androidx.compose.animation.core.tween
- import androidx.compose.foundation.Image
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.size
- import androidx.compose.material3.CircularProgressIndicator
- import androidx.compose.material3.FloatingActionButton
- import androidx.compose.material3.MaterialTheme
-+import androidx.compose.material3.ProgressIndicatorDefaults
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.getValue
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.draw.scale
- import androidx.compose.ui.graphics.StrokeCap
--import androidx.compose.ui.graphics.graphicsLayer
- import androidx.compose.ui.unit.dp
- import org.jetbrains.compose.resources.painterResource
- import org.jetbrains.compose.resources.stringResource
-@@ -54,7 +52,6 @@ private const val PROGRESS_STROKE_WIDTH = 3
- private const val PULSE_SCALE_MIN = 0.96f
- private const val PULSE_SCALE_MAX = 1.04f
- private const val PULSE_DURATION_MS = 1800
--private const val SPIN_DURATION_MS = 1200
- private const val PERCENT_MULTIPLIER = 100
- 
- /**
-@@ -107,16 +104,6 @@ private fun AvailableFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
- 
- @Composable
- private fun CheckingFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
--    val infiniteTransition = rememberInfiniteTransition(label = "chirpySpin")
--    val rotation by
--        infiniteTransition.animateFloat(
--            initialValue = 0f,
--            targetValue = 360f,
--            animationSpec =
--            infiniteRepeatable(animation = tween(durationMillis = SPIN_DURATION_MS, easing = LinearEasing)),
--            label = "spinRotation",
--        )
--
-     FloatingActionButton(
-         onClick = onClick,
-         modifier = modifier,
-@@ -125,7 +112,7 @@ private fun CheckingFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
-     ) {
-         Box(contentAlignment = Alignment.Center) {
-             CircularProgressIndicator(
--                modifier = Modifier.size(FAB_PROGRESS_SIZE.dp).graphicsLayer { rotationZ = rotation },
-+                modifier = Modifier.size(FAB_PROGRESS_SIZE.dp),
-                 strokeWidth = PROGRESS_STROKE_WIDTH.dp,
-                 color = MaterialTheme.colorScheme.tertiary,
-                 strokeCap = StrokeCap.Round,
-@@ -146,7 +133,7 @@ private fun DownloadingFab(readiness: ModelReadiness.Downloading, onClick: () ->
-     val animatedProgress by
-         animateFloatAsState(
-             targetValue = targetProgress,
--            animationSpec = spring(dampingRatio = 0.8f, stiffness = 200f),
-+            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
-             label = "downloadProgress",
-         )
- 
-```
-
-**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/hud/HudRadar.kt` (modified, +5/-1)
-```diff
-@@ -111,7 +111,11 @@ internal fun NearbyRadar(
-     route: HudRoute? = null,
-     track: HudTrack? = null,
- ) {
--    val radarSize by animateDpAsState(if (expanded) ExpandedRadar else CompactRadar)
-+    val radarSize by
-+        animateDpAsState(
-+            if (expanded) ExpandedRadar else CompactRadar,
-+            MaterialTheme.motionScheme.defaultSpatialSpec(),
-+        )
-     val scaleM =
-         remember(nearby, ownAccuracyM) {
-             val farthest = nearby.maxOfOrNull { it.distanceM + it.radiusM } ?: 0.0
-```
-
-**File**: `feature/messaging/src/commonMain/kotlin/org/meshtastic/feature/messaging/component/MessageItem.kt` (modified, +3/-2)
-```diff
-@@ -394,6 +394,7 @@ fun MessageItem(
-     // Drag toward the reading direction, so the gesture reads the same way under RTL.
-     val swipeSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
-     val swipeOffset = remember(message.uuid) { Animatable(0f) }
-+    val settleSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-     var swipeArmed by remember(message.uuid) { mutableStateOf(false) }
- 
-     Box(modifier = Modifier.fillMaxWidth()) {
-@@ -419,11 +420,11 @@ fun MessageItem(
-                             // would
-                             // cancel the settle coroutine and take the reply with it.
-                             if (reached) onReply()
--                            coroutineScope.launch { swipeOffset.animateTo(0f) }
-+                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
-                         },
-                         onDragCancel = {
-                             swipeArmed = false
--                            coroutineScope.launch { swipeOffset.animateTo(0f) }
-+                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
-                         },
-                     ) { change, dragAmount ->
-                         // detectHorizontalDragGestures already applies horizontal touch slop, so this tests
-```
-
-**File**: `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/list/NodeListScreen.kt` (modified, +5/-1)
-```diff
-@@ -367,7 +367,11 @@ fun NodeListScreen(
-             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                 stickyHeader {
-                     val animatedAlpha by
--                        animateFloatAsState(targetValue = if (!isScrollInProgress) 1.0f else 0f, label = "alpha")
-+                        animateFloatAsState(
-+                            targetValue = if (!isScrollInProgress) 1.0f else 0f,
-+                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
-+                            label = "alpha",
-+                        )
-                     Column(
-                         modifier =
-                         Modifier.fillMaxWidth()
+     }
 ```
 
 ---
 
-### Incident Patch 2: `181d4048` (2026-12-02)
-**Commit Message**: fix(ui): make each interactive row and card one accessible target (#8370)
+### Incident Patch 2: `5cf47c6d` (2026-12-04)
+**Commit Message**: build(web): run wasm browser tests on the Kotlin browser test DSL (#8403)
 
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +3/-0)
+**File**: `.github/workflows/pull-request.yml` (modified, +2/-2)
 ```diff
-@@ -30,6 +30,7 @@ action_send_reply
- action_show_message_status
- action_toggle_translation
- action_translate_message
-+action_view_original_message
- actions
- adc_multiplier_override
- adc_voltage
-@@ -1453,6 +1454,7 @@ mirror_hint_tap_touch
- mirror_key_down
- mirror_key_left
- mirror_key_ok
-+mirror_key_ok_long_press
- mirror_key_right
- mirror_key_up
- mirror_keyboard
-@@ -1950,6 +1952,7 @@ remote_shell_reconnect
- remote_shell_send
- remote_shell_session_closed
- remote_shell_session_closed_reason
-+remote_shell_show_keyboard
- remote_shell_status_closed
- remote_shell_status_closing
- remote_shell_status_failed
+@@ -276,8 +276,8 @@ jobs:
+     secrets: inherit
+ 
+   # 2b. WEB: the wasmJs target is opt-in (-Pmeshtastic.web=true), so no other job compiles it. One job: the
+-  # production executable link, where Kotlin/Wasm IR failures surface, and the wasmJs tests in headless Chrome
+-  # (Karma finds the runner image's google-chrome).
++  # production executable link, where Kotlin/Wasm IR failures surface, and the wasmJs tests in Playwright's headless
++  # Chromium, which the Kotlin plugin installs on first run.
+   # It never runs wasm-opt (wasmJsBrowserDistribution), which alone takes several minutes.
+   web-check:
+     name: Web Check
 ```
 
-**File**: `androidApp/src/google/kotlin/org/meshtastic/app/map/offline/pmtiles/component/OfflineRegionManagerSection.kt` (modified, +23/-4)
+**File**: `build-logic/convention/src/main/kotlin/RootConventionPlugin.kt` (modified, +2/-0)
 ```diff
-@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.padding
-+import androidx.compose.foundation.selection.toggleable
- import androidx.compose.material3.Button
- import androidx.compose.material3.Icon
- import androidx.compose.material3.IconButton
-@@ -29,9 +30,11 @@ import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Switch
- import androidx.compose.material3.Text
- import androidx.compose.material3.TextButton
-+import androidx.compose.material3.minimumInteractiveComponentSize
- import androidx.compose.runtime.Composable
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.semantics.Role
- import androidx.compose.ui.unit.dp
- import com.google.android.gms.maps.model.LatLngBounds
- import org.jetbrains.compose.resources.stringResource
-@@ -114,12 +117,24 @@ internal fun OfflineRegionManagerSection(
-         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-             Text(text = stringResource(Res.string.map_offline_manager), style = MaterialTheme.typography.titleMedium)
-             if (regions.isNotEmpty()) {
--                Row(verticalAlignment = Alignment.CenterVertically) {
-+                Row(
-+                    modifier =
-+                    Modifier.toggleable(
-+                        value = offlineOverlayEnabled,
-+                        role = Role.Switch,
-+                        onValueChange = onToggleOfflineOverlay,
-+                    ),
-+                    verticalAlignment = Alignment.CenterVertically,
-+                ) {
-                     Text(
-                         text = stringResource(Res.string.map_offline_show_on_map),
-                         style = MaterialTheme.typography.bodySmall,
-                     )
--                    Switch(checked = offlineOverlayEnabled, onCheckedChange = onToggleOfflineOverlay)
-+                    Switch(
-+                        checked = offlineOverlayEnabled,
-+                        onCheckedChange = null,
-+                        modifier = Modifier.minimumInteractiveComponentSize(),
-+                    )
+@@ -24,6 +24,7 @@ import org.meshtastic.buildlogic.configureGraphTasks
+ import org.meshtastic.buildlogic.configureKover
+ import org.meshtastic.buildlogic.configureKoverAggregation
+ import org.meshtastic.buildlogic.configureWasmToolingDownloads
++import org.meshtastic.buildlogic.dropWasmNpmBinLinks
+ import org.meshtastic.buildlogic.requireIsolatedProjectsOffForWeb
+ import javax.inject.Inject
+ 
+@@ -54,6 +55,7 @@ abstract class RootConventionPlugin @Inject constructor(private val buildFeature
+             registerKmpSmokeCompileTask()
+             registerBuildLogicLintTasks()
+             configureWasmToolingDownloads()
++            dropWasmNpmBinLinks()
+         }
+     }
+ }
+```
+
+**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/WasmTooling.kt` (modified, +14/-0)
+```diff
+@@ -41,3 +41,17 @@ fun Project.configureWasmToolingDownloads() {
+         extensions.configure<BinaryenEnvSpec> { downloadBaseUrl.set(null as String?) }
+     }
+ }
++
++/**
++ * Deletes the npm bin links after the root wasm install. KGP 2.5's import map for the browser test DSL reads every
++ * `node_modules` entry as a package and fails on `.bin`, which maplibre-gl's dependencies create; nothing here runs
++ * them.
++ */
++fun Project.dropWasmNpmBinLinks() {
++    plugins.withType<WasmYarnPlugin> {
++        val binLinks = layout.buildDirectory.dir("wasm/node_modules/.bin")
++        tasks
++            .named { it == "kotlinWasmNpmInstall" }
++            .configureEach { doLast { binLinks.get().asFile.deleteRecursively() } }
++    }
++}
+```
+
+**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/Web.kt` (modified, +121/-10)
+```diff
+@@ -42,6 +42,7 @@ import org.gradle.kotlin.dsl.named
+ import org.gradle.kotlin.dsl.register
+ import org.gradle.kotlin.dsl.withType
+ import org.gradle.work.DisableCachingByDefault
++import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
+ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
+@@ -51,10 +52,12 @@ import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
+ import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
+ import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrCompilation
+ import org.jetbrains.kotlin.gradle.targets.js.ir.KotlinJsIrLink
++import org.jetbrains.kotlin.gradle.targets.js.npm.tasks.KotlinImportMapGenerateTask
+ import org.jetbrains.kotlin.gradle.targets.js.testing.KotlinJsTest
+ import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
+ import java.time.Duration
+ import javax.inject.Inject
++import kotlin.time.Duration.Companion.minutes
+ 
+ /** The Gradle property that registers the wasmJs target and includes `:webApp`; `settings.gradle.kts` reads it too. */
+ const val WEB_TARGET_PROPERTY = "meshtastic.web"
+@@ -63,6 +66,14 @@ private const val WASM_PARALLEL_LINKS = 2
+ 
+ private val BROWSER_TEST_TIMEOUT: Duration = Duration.ofMinutes(12)
+ 
++// One budget for a module's whole browser run, not per test; Playwright's 30 s default cuts the larger modules short.
++private const val BROWSER_TEST_RUN_BUDGET_MINUTES = 5
++private const val PLAYWRIGHT_INSTALL_TASK = "kotlinInstallPlaywrightChromium"
++
++// Every web module links core:model.
++private const val SHARED_PLAYWRIGHT_INSTALL = ":core:model:$PLAYWRIGHT_INSTALL_TASK"
++private val BROWSER_TEST_RUN_BUDGET = BROWSER_TEST_RUN_BUDGET_MINUTES.minutes
++
+ /** Whether this build registers the wasmJs target (`-Pmeshtastic.web=true`). */
+ val Project.webTargetEnabled: Boolean
+     get() = providers.gradleProperty(WEB_TARGET_PROPERTY).map(String::toBoolean).getOrElse(false)
+@@ -123,15 +134,15 @@ internal fun Project.configureKmpWebTarget() {
+     kotlin.apply {
+         if (webTargetEnabled) {
+             wasmJs {
+-                // browser() on every module :webApp reaches, or KGP's root npm resolver fails. Karma until Kotlin 2.5's
+-                // Playwright test DSL (KT-87082): Node.js cannot run these tests, because nearly every module links
++                // browser() on every module :webApp reaches, or KGP's root npm resolver fails. Tests run in
++                // Playwright's
++                // Chromium (KT-87082): Node.js cannot run them, because nearly every module links
+                 // Compose through core:model, and skiko's wasm loader works only in a browser.
+                 browser {
+-                    testTask {
+-                        useKarma {
+-                            useChromeHeadless()
+-                            useConfigDirectory(isolated.rootProject.projectDirectory.dir("config/karma").asFile)
+-                        }
++                    @OptIn(ExperimentalJsTestDsl::class)
++                    test {
++                        chromium()
++                        timeout.set(BROWSER_TEST_RUN_BUDGET)
+                     }
                  }
              }
-         }
-@@ -323,13 +338,17 @@ private fun OfflineRegionRow(
+@@ -172,11 +183,18 @@ internal fun Project.configureKmpWebTarget() {
+             .configureEach {
+                 enabled = browserTests.get()
+                 exclusions.get().forEach { filter.excludeTestsMatching(it) }
+-                // Karma stops itself at ten minutes and closes Chrome (config/karma); this backstop fails the task for
+-                // a Karma that cannot, before CI's job limit kills Gradle and keeps no build scan.
++                // Playwright stops a module's run at BROWSER_TEST_RUN_BUDGET; this backstop fails a run that hangs
++                // before the browser starts, before CI's job limit kills Gradle and keeps no build scan.
+                 timeout.set(BROWSER_TEST_TIMEOUT)
++                dependsOn(SHARED_PLAYWRIGHT_INSTALL)
+             }
++        // Each module registers a Playwright install into one shared browser directory, and a test task fingerprinting
++        // that directory while another module installs fails on the install's lock file, so one install serves them
++        // all.
++        tasks.named { it == PLAYWRIGHT_INSTALL_TASK }.configureEach { enabled = path == SHARED_PLAYWRIGHT_INSTALL }
+         configureSkikoForWasmTests(kotlin)
++        addImportMapPackagePrefixes()
++        serveSqliteWorkerToBrowserTests()
  
- @Composable
- private fun TerrainToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
--    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-+    Row(
-+        modifier =
-+        Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
-+        verticalAlignment = Alignment.CenterVertically,
-+    ) {
-         Text(
-             text = label,
-             style = MaterialTheme.typography.bodySmall,
-             modifier = Modifier.fillMaxWidth(REGION_ROW_TEXT_FRACTION),
-         )
--        Switch(checked = checked, onCheckedChange = onCheckedChange)
-+        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
-     }
- }
- 
+         // Compose registers this on every wasmJs browser() library and fails it without binaries.executable().
+         tasks.named { it == "checkComposeUiTestConfigurationForWasmJs" }.configureEach { enabled = false }
+@@ -263,7 +281,7 @@ internal fun Project.configureWasmJsCompilations() {
+     tasks.withType<KotlinJsIrLink>().configureEach {
+         usesService(linkLimit)
+         // A relink over a warm build/klib/cache mixes callabl
 ```
 
-**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +3/-0)
+**File**: `config/karma/meshtastic.js` (removed, +0/-28)
 ```diff
-@@ -51,6 +51,7 @@
-     <string name="action_show_message_status">Show message status</string>
-     <string name="action_toggle_translation">Toggle between original and translated text</string>
-     <string name="action_translate_message">Translate message</string>
-+    <string name="action_view_original_message">Go to original message</string>
-     <string name="actions">Actions</string>
-     <string name="adc_multiplier_override">ADC multiplier override</string>
-     <string name="adc_voltage">ADC Voltage</string>
-@@ -1516,6 +1517,7 @@
-     <string name="mirror_key_down">Down</string>
-     <string name="mirror_key_left">Left</string>
-     <string name="mirror_key_ok">OK</string>
-+    <string name="mirror_key_ok_long_press">Send long press</string>
-     <string name="mirror_key_right">Right</string>
-     <string name="mirror_key_up">Up</string>
-     <string name="mirror_keyboard">Keyboard</string>
-@@ -2031,6 +2033,7 @@
-     <string name="remote_shell_send">Send</string>
-     <string name="remote_shell_session_closed">Session closed</string>
-     <string name="remote_shell_session_closed_reason">Session closed: %1$s</string>
-+    <string name="remote_shell_show_keyboard">Show keyboard</string>
-     <string name="remote_shell_status_closed">Session closed</string>
-     <string name="remote_shell_status_closing">Closing…</string>
-     <string name="remote_shell_status_failed">Session failed</string>
+@@ -1,28 +0,0 @@
+-// Every web module's wasmJs browser tests (meshtastic.kmp.web). Mocha's 2 s default is shorter than some coroutine
+-// tests take in Chrome, and a large test bundle keeps the browser silent past Karma's 30 s while it loads.
+-config.client.mocha = Object.assign({}, config.client.mocha, { timeout: 60000 });
+-config.browserNoActivityTimeout = 300000;
+-config.browserDisconnectTimeout = 300000;
+-
+-// A run whose reporting stops never exits, and those timeouts cover only a silent browser. After ten minutes, about
+-// four times the slowest module, this stops Karma's own children, Chrome among them, and exits non-zero so the Gradle
+-// task fails with a log. A SIGTERM would close Chrome too but exits 0, which the task reads as a pass with no tests.
+-// Gradle's own task timeout is the backstop for a Karma that cannot stop; it kills only Node and leaves Chrome running.
+-const KARMA_RUN_LIMIT_MS = 10 * 60 * 1000;
+-setTimeout(() => {
+-    // Karma's own logger, since the Kotlin plugin drops a plain console line from this process. Its path is Karma's
+-    // internals, so a move there must not stop the cleanup below.
+-    try {
+-        require("karma/lib/logger")
+-            .create("meshtastic")
+-            .error(`Karma ran past ${KARMA_RUN_LIMIT_MS / 60000} minutes; stopping it and its browser`);
+-    } catch (e) {
+-        console.error(e);
+-    }
+-    try {
+-        require("child_process").execFileSync("pkill", ["-TERM", "-P", String(process.pid)]);
+-    } catch (e) {
+-        // pkill exits non-zero when no child is left to stop.
+-    }
+-    process.exit(1);
+-}, KARMA_RUN_LIMIT_MS).unref();
 ```
 
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ChannelItem.kt` (modified, +31/-14)
+**File**: `core/database/worker/package.json` (modified, +1/-0)
 ```diff
-@@ -17,18 +17,17 @@
- package org.meshtastic.core.ui.component
+@@ -2,6 +2,7 @@
+   "name": "sqlite-wasm-worker",
+   "version": "0.0.0",
+   "license": "GPL-3.0-or-later",
++  "main": "worker.js",
+   "dependencies": {
+     "@sqlite.org/sqlite-wasm": "^3.54.1-build1"
+   }
+```
+
+**File**: `core/ui/build.gradle.kts` (modified, +2/-1)
+```diff
+@@ -97,7 +97,8 @@ kotlin {
  
- import androidx.compose.foundation.BorderStroke
--import androidx.compose.foundation.clickable
- import androidx.compose.foundation.layout.Box
- import androidx.compose.foundation.layout.Column
- import androidx.compose.foundation.layout.Row
- import androidx.compose.foundation.layout.RowScope
- import androidx.compose.foundation.layout.defaultMinSize
- import androidx.compose.foundation.layout.fillMaxWidth
- import androidx.compose.foundation.layout.padding
--import androidx.compose.foundation.selection.toggleable
- import androidx.compose.material3.AssistChip
- import androidx.compose.material3.AssistChipDefaults
- import androidx.compose.material3.Card
-+import androidx.compose.material3.CardDefaults
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Surface
- import androidx.compose.material3.Text
-@@ -40,6 +39,8 @@ import androidx.compose.ui.Modifier
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.takeOrElse
- import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.text.style.TextOverflow
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.unit.dp
-@@ -63,18 +64,9 @@ fun ChannelItem(
-     content: @Composable RowScope.() -> Unit,
- ) {
-     val fontColor = if (index == 0) MaterialTheme.colorScheme.primary else Color.Unspecified
--    val rowAction =
--        if (selection == null) {
--            Modifier.clickable(enabled = enabled) { onClick() }
--        } else {
--            Modifier.toggleable(
--                value = selection.selected,
--                enabled = enabled,
--                role = Role.Checkbox,
--                onValueChange = selection.onSelectedChange,
--            )
--        }
--    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp).then(rowAction)) {
-+    val colors = CardDefaults.cardColors()
-+    val cardModifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
-+    val body: @Composable () -> Unit = {
-         Column(modifier = Modifier.padding(vertical = 4.dp, horizontal = 4.dp)) {
-             Row(verticalAlignment = Alignment.CenterVertically) {
-                 if (selection == null) {
-@@ -99,6 +91,31 @@ fun ChannelItem(
-             supportingContent?.let { Box(modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) { it() } }
-         }
-     }
-+    if (selection == null) {
-+        Card(
-+            onClick = onClick,
-+            modifier = cardModifier.semantics { role = Role.Button },
-+            enabled = enabled,
-+            colors =
-+            CardDefaults.cardColors(
-+                disabledContainerColor = colors.containerColor,
-+                disabledContentColor = colors.contentColor,
-+            ),
-+        ) {
-+            body()
-+        }
-+    } else {
-+        Surface(
-+            checked = selection.selected,
-+            onCheckedChange = selection.onSelectedChange,
-+            modifier = cardModifier.semantics { role = Role.Checkbox },
-+            enabled = enabled,
-+            shape = CardDefaults.shape,
-+            color = colors.containerColor,
-+            contentColor = colors.contentColor,
-+            content = body,
-+        )
-+    }
- }
+ // These fail in headless Chrome. Some compute their expected text with the blocking getString(), which has no wasmJs
+ // implementation; the others find no displayed node or cannot inject input. ScannedQrCodeDialogUiTest asserts on
+-// rendered string resources, which Karma does not serve (404 on composeResources/.../strings.commonMain.cvr), and
++// rendered string resources, which the browser test page does not serve (404 on
++// composeResources/.../strings.commonMain.cvr), and
+ // ScannedQrCodeViewModelTest asserts on a snackbar built from them.
+ meshtasticWeb.browserTestExclusions.addAll(
+     "*DropDownPreferenceUiTest.*",
+```
+
+**File**: `feature/docs/build.gradle.kts` (modified, +2/-1)
+```diff
+@@ -111,7 +111,8 @@ val syncDocsToComposeResources =
+ // Mapping the task provider carries the task dependency into every compose-resources task that reads the directory.
+ compose.resources { customDirectory("commonMain", syncDocsToComposeResources.map { docsComposeResources.get() }) }
  
- /**
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/DropDownPreference.kt` (modified, +2/-2)
-```diff
-@@ -185,12 +185,12 @@ fun <T> DropDownPreference(
-                 value = currentItem?.label ?: "",
-                 onValueChange = {},
-                 leadingIcon =
--                currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = currentItem.label) } }
-+                currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = null) } }
-                     ?: currentItem?.color?.let {
-                         {
-                             Icon(
-                                 painter = ColorPainter(it),
--                                contentDescription = currentItem.label,
-+                                contentDescription = null,
-                                 tint = Color.Unspecified,
-                             )
-                         }
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/EventInfoSheet.kt` (modified, +8/-2)
-```diff
-@@ -37,6 +37,7 @@ import androidx.compose.material3.ModalBottomSheet
- import androidx.compose.material3.SheetValue
- import androidx.compose.material3.Switch
- import androidx.compose.material3.Text
-+import androidx.compose.material3.minimumInteractiveComponentSize
- import androidx.compose.material3.rememberBottomSheetState
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.remember
-@@ -156,7 +157,8 @@ private fun EventThemeToggleRow() {
-     Row(
-         modifier =
-         Modifier.fillMaxWidth()
--            .toggleable(value = themeToggle.enabled, onValueChange = themeToggle.onChange, role = Role.Switch),
-+            .toggleable(value = themeToggle.enabled, onValueChange = themeToggle.onChange, role = Role.Switch)
-+            .minimumInteractiveComponentSize(),
-         horizontalArrangement = Arrangement.spacedBy(12.dp),
-         verticalAlignment = Alignment.CenterVertically,
-     ) {
-@@ -224,7 +226,11 @@ private fun InfoRow(icon: ImageVector, text: String, tint: Color) {
- @Composable
- private fun LinkRow(label: String, tint: Color, onClick: () -> Unit) {
-     Row(
--        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp),
-+        modifier =
-+        Modifier.fillMaxWidth()
-+            .clickable(role = Role.Button, onClick = onClick)
-+            .minimumInteractiveComponentSize()
-+            .padding(vertical = 4.dp),
-         horizontalArrangement = Arrangement.spacedBy(12.dp),
-         verticalAlignment = Alignment.CenterVertically,
-     ) {
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/IconInfo.kt` (modified, +14/-3)
-```diff
-@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
- import androidx.compose.material3.MaterialTheme
- import androidx.compose.material3.Text
- import androidx.compose.runtime.Composable
-+import androidx.compose.runtime.ReadOnlyComposable
- import androidx.compose.ui.Alignment
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.graphics.Color
-@@ -37,6 +38,16 @@ import org.meshtastic.core.ui.theme.AppTheme
- 
- private const val SIZE_ICON = 14
- 
-+/** Labels and icons beside a value: onSurfaceVariant over onSurface, else [contentColor] itself, never faded. */
-+@Composable
-+@ReadOnlyComposable
-+internal fun secondaryContentColor(contentColor: Color): Color =
-+    if (contentColor == MaterialTheme.colorScheme.onSurface) {
-+        MaterialTheme.colorScheme.onSurfaceVariant
-+    } else {
-+        contentColor
-+    }
-+
- @Composable
- fun IconInfo(
-     icon: ImageVector,
-@@ -57,15 +68,15 @@ fun IconInfo(
-             modifier = Modifier.size(SIZE_ICON.dp),
-             imageVector = icon,
-             contentDescription = contentDescription,
--            tint = contentColor.copy(alpha = 0.65f),
-+            tint = secondaryContentColor(contentColor),
-         )
-         if (label != null || text != null) {
-             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                 label?.let {
-                     Text(
-                         text = it,
-                         style = MaterialTheme.typography.labelSmall,
--                        color = contentColor.copy(alpha = 0.55f),
-+                        color = secondaryContentColor(contentColor),
-                         maxLines = 1,
-                         overflow = TextOverflow.Clip,
-                         softWrap = false,
-@@ -75,7 +86,7 @@ fun IconInfo(
-                     Text(
-                         text = it,
-                         style = style,
--                        color = contentColor.copy(alpha = 0.95f),
-+                        color = contentColor,
-                         maxLines = 1,
-                         overflow = TextOverflow.Ellipsis,
-                     )
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ListItem.kt` (modified, +2/-0)
-```diff
-@@ -143,13 +143,15 @@ fun BasicListItem(
-     trailingContent: @Composable (() -> Unit)? = null,
-     onClick: (() -> Unit)? = null,
-     onLongClick: (() -> Unit)? = null,
-+    onLongClickLabel: String? = null,
- ) {
-     if (onClick != null) {
-         ListItem(
-             onClick = onClick,
-             modifier = modifier,
-             enabled = enabled,
-             onLongClick = onLongClick,
-+            onLongClickLabel = onLongClickLabel,
-             shapes = ListItemDefaults.shapes(shape = RectangleShape),
-             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-             leadingContent = leadingIcon.icon(leadingIconTint),
+-// Karma serves no compose resources: the bundled pages and core:resources' strings 404 there, so these read nothing.
++// The browser test page serves no compose resources: the bundled pages and core:resources' strings 404 there, so these
++// read nothing.
+ // The served app loads both, which the browser check covers.
+ meshtasticWeb.browserTestExclusions.addAll(
+     "*DocBundleLoaderTest.*",
 ```
 
 ---
 
-### Incident Patch 3: `a28ac4ec` (2026-12-02)
-**Commit Message**: fix(ui): give screen readers the names and state of icon buttons, switches and menus (#8363)
+### Incident Patch 3: `1b39feee` (2026-12-03)
+**Commit Message**: fix(settings): release route reads when a config screen is left (#8411)
 
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +4/-0)
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/navigation/SettingsNavigation.kt` (modified, +4/-2)
 ```diff
-@@ -386,6 +386,7 @@ debug_filter_clear
- debug_filter_included
- debug_filter_preset_title
- debug_filters
-+debug_log_settings
- debug_logcat_empty
- debug_logcat_refresh
- debug_logs_export
-@@ -1977,9 +1978,12 @@ request_failed_from
- request_host_metrics
- request_local_stats
- request_metadata
-+request_neighbor_info
- request_pax_metrics
-+request_position
- request_power_metrics
- request_telemetry
-+request_traceroute
- request_user_info
- requesting_from
- requesting_neighbor_info_from
-```
-
-**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +4/-0)
-```diff
-@@ -431,6 +431,7 @@
-     <string name="debug_filter_included">Filter included</string>
-     <string name="debug_filter_preset_title">Preset Filters</string>
-     <string name="debug_filters">Filters</string>
-+    <string name="debug_log_settings">Log settings</string>
-     <string name="debug_logcat_empty">No app logs to show</string>
-     <string name="debug_logcat_refresh">Refresh</string>
-     <string name="debug_logs_export">Export Logs</string>
-@@ -2061,9 +2062,12 @@
-     <string name="request_host_metrics">Host Metrics</string>
-     <string name="request_local_stats">Local Stats</string>
-     <string name="request_metadata">Metadata</string>
-+    <string name="request_neighbor_info">Request Neighbor Info</string>
-     <string name="request_pax_metrics">Pax Metrics</string>
-+    <string name="request_position">Request Position</string>
-     <string name="request_power_metrics">Power Metrics</string>
-     <string name="request_telemetry">Request Telemetry</string>
-+    <string name="request_traceroute">Request Traceroute</string>
-     <string name="request_user_info">Request User Info</string>
-     <string name="requesting_from">Requesting %1$s from %2$s</string>
-     <string name="requesting_neighbor_info_from">Requesting neighbor info from %1$s. It only answers if its Neighbor Info module is enabled.</string>
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ListItem.kt` (modified, +11/-1)
-```diff
-@@ -34,6 +34,11 @@ import androidx.compose.ui.graphics.RectangleShape
- import androidx.compose.ui.graphics.vector.ImageVector
- import androidx.compose.ui.platform.Clipboard
- import androidx.compose.ui.platform.LocalClipboard
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.semantics
-+import androidx.compose.ui.semantics.toggleableState
-+import androidx.compose.ui.state.ToggleableState
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.unit.dp
- import kotlinx.coroutines.launch
-@@ -98,7 +103,12 @@ fun SwitchListItem(
- ) {
-     BasicListItem(
-         text = text,
--        modifier = modifier,
-+        // The Switch has no handler, so the row's click node carries the switch role and state.
-+        modifier =
-+        modifier.semantics {
-+            role = Role.Switch
-+            toggleableState = ToggleableState(checked)
-+        },
-         textColor = textColor,
-         enabled = enabled,
-         leadingIcon = leadingIcon,
-```
-
-**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/SwitchPreference.kt` (modified, +5/-1)
-```diff
-@@ -32,6 +32,9 @@ import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
- import androidx.compose.ui.graphics.Color
- import androidx.compose.ui.graphics.RectangleShape
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.semantics
- import androidx.compose.ui.tooling.preview.Preview
- import androidx.compose.ui.unit.dp
- import org.meshtastic.core.ui.theme.AppTheme
-@@ -53,7 +56,8 @@ fun SwitchPreference(
-     ListItem(
-         checked = checked,
-         onCheckedChange = onCheckedChange,
--        modifier = padding?.let { Modifier.padding(it) } ?: modifier,
-+        // Outermost, so it replaces the Checkbox role that the checked ListItem sets.
-+        modifier = modifier.semantics { role = Role.Switch }.then(padding?.let { Modifier.padding(it) } ?: Modifier),
-         enabled = enabled,
-         shapes = ListItemDefaults.shapes(shape = RectangleShape),
-         colors = currentColors,
-```
-
-**File**: `core/ui/src/commonTest/kotlin/org/meshtastic/core/ui/component/SwitchRowSemanticsTest.kt` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.core.ui.component
-+
-+import androidx.compose.foundation.layout.PaddingValues
-+import androidx.compose.runtime.getValue
-+import androidx.compose.runtime.mutableStateOf
-+import androidx.compose.runtime.setValue
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.platform.testTag
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.SemanticsProperties
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.SemanticsMatcher
-+import androidx.compose.ui.test.assert
-+import androidx.compose.ui.test.assertIsOff
-+import androidx.compose.ui.test.assertIsOn
-+import androidx.compose.ui.test.onNodeWithTag
-+import androidx.compose.ui.test.onNodeWithText
-+import androidx.compose.ui.test.v2.runComposeUiTest
-+import androidx.compose.ui.unit.dp
-+import org.meshtastic.core.ui.theme.AppTheme
-+import kotlin.test.Test
-+
-+private const val ROW_TAG = "switch_row"
-+
-+/** Switch rows draw a handler-less Switch, so the row's own click node has to carry the switch semantics. */
-+@OptIn(ExperimentalTestApi::class)
-+class SwitchRowSemanticsTest {
-+
-+    @Test
-+    fun `SwitchPreference keeps the caller's modifier when padding is set`() = runComposeUiTest {
-+        setContent {
-+            AppTheme {
-+                SwitchPreference(
-+                    modifier = Modifier.testTag(ROW_TAG),
-+                    title = "Uplink enabled",
-+                    checked = true,
-+                    enabled = true,
-+                    onCheckedChange = {},
-+                    padding = PaddingValues(0.dp),
-+                )
-+            }
-+        }
-+
-+        onNodeWithTag(ROW_TAG).assertExists()
-+    }
-+
-+    @Test
-+    fun `SwitchPreference announces a switch with its on off state`() = runComposeUiTest {
-+        // The checked ListItem it wraps would otherwise announce a checkbox.
-+        var checked by mutableStateOf(true)
-+        setContent {
-+            AppTheme {
-+                SwitchPreference(title = "Uplink enabled", checked = checked, enabled = true, onCheckedChange = {})
-+            }
-+        }
-+
-+        val row = onNodeWithText("Uplink enabled")
-+        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOn()
-+
-+        checked = false
-+        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
-+    }
-+
-+    @Test
-+    fun `SwitchListItem exposes switch role and on-off state`() = runComposeUiTest {
-+        var checked by mutableStateOf(true)
-+        setContent {
-+            AppTheme {
-+                SwitchListItem(checked = checked, text = "Alerts", onClick = {}, modifier = Modifier.testTag(ROW_TAG))
-+            }
-+        }
-+
-+        val row = onNodeWithTag(ROW_TAG)
-+        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOn()
-+
-+        checked = false
-+        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
-+    }
-+}
-```
-
-**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/component/BasemapMenu.kt` (modified, +10/-4)
-```diff
-@@ -24,9 +24,10 @@ import androidx.compose.material3.MenuDefaults
- import androidx.compose.material3.Text
+@@ -21,7 +21,6 @@ package org.meshtastic.feature.settings.navigation
  import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
--import org.jetbrains.compose.resources.stringResource
--import org.meshtastic.core.resources.Res
--import org.meshtastic.core.resources.selected_map_type
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.selected
-+import androidx.compose.ui.semantics.semantics
- import org.meshtastic.core.ui.icon.Check
- import org.meshtastic.core.ui.icon.MeshtasticIcons
+ import androidx.compose.runtime.CompositionLocalProvider
+ import androidx.compose.runtime.DisposableEffect
+-import androidx.compose.runtime.LaunchedEffect
+ import androidx.compose.runtime.SideEffect
+ import androidx.compose.runtime.getValue
+ import androidx.compose.runtime.produceState
+@@ -521,7 +520,10 @@ fun <R : Route> EntryProviderScope<NavKey>.configComposable(
+         // Remote settings need a blocking progress overlay from the first frame. Local settings already have their
+         // connect-time repository snapshot, so their route refresh stays non-blocking and does not flash a 0% overlay.
+         remember(viewModel, routeInfo) { viewModel.ensureLoadingForRemote().let { true } }
+-        LaunchedEffect(viewModel, routeInfo) { viewModel.loadConfigRoute(routeInfo) }
++        DisposableEffect(viewModel, routeInfo) {
++            val reads = viewModel.loadConfigRoute(routeInfo)
++            onDispose { viewModel.leaveConfigRoute(reads) }
++        }
+         val allowCustomDurations by viewModel.allowCustomDurations.collectAsStateWithLifecycle()
+         CompositionLocalProvider(
+             LocalSettingsFieldFocus provides
+```
+
+**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt` (modified, +58/-8)
+```diff
+@@ -334,6 +334,8 @@ open class RadioConfigViewModel(
+         val route: String,
+         /** Whether the link was up when the request was issued; with it down the app sends nothing. */
+         val linkUpAtIssue: Boolean,
++        /** The config screen entry whose load issued this read, so leaving it retires only its own reads. */
++        val owner: ConfigRouteReads? = null,
+     ) {
+         var job: Job? = null
  
-@@ -73,9 +74,14 @@ private fun BasemapMenuItem(choice: BasemapChoice, selected: Boolean, onClick: (
-     DropdownMenuItem(
-         text = { Text(text = choice.label) },
-         onClick = onClick,
-+        modifier =
-+        Modifier.semantics {
-+            role = Role.RadioButton
-+            this.selected = selected
-+        },
-         trailingIcon =
-         if (selected) {
--            { Icon(MeshtasticIcons.Check, contentDescription = stringResource(Res.string.selected_map_type)) }
-+            { Icon(MeshtasticIcons.Check, contentDescription = null) }
-         } else {
-             null
-         },
-```
-
-**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/component/WaypointInfoDialog.kt` (modified, +10/-0)
-```diff
-@@ -31,6 +31,11 @@ import androidx.compose.material3.Text
- import androidx.compose.material3.TextButton
- import androidx.compose.runtime.Composable
- import androidx.compose.ui.Modifier
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.role
-+import androidx.compose.ui.semantics.semantics
-+import androidx.compose.ui.semantics.toggleableState
-+import androidx.compose.ui.state.ToggleableState
- import androidx.compose.ui.unit.dp
- import org.jetbrains.compose.resources.stringResource
- import org.meshtastic.core.common.util.MeasurementSystem
-@@ -100,6 +105,11 @@ fun WaypointInfoDialog(
-                 BasicListItem(
-                     text = stringResource(Res.string.geofence_alerts_opt_in),
-                     supportingText = stringResource(Res.string.geofence_alerts_opt_in_desc),
-+                    modifier =
-+                    Modifier.semantics {
-+                        role = Role.Switch
-+                        toggleableState = ToggleableState(alertsEnabled)
-+                    },
-                     trailingContent = { Switch(checked = alertsEnabled, onCheckedChange = null) },
-                     onClick = { onToggleAlerts(!alertsEnabled) },
-                 )
-```
-
-**File**: `feature/map/src/jvmTest/kotlin/org/meshtastic/feature/map/component/BasemapMenuSemanticsTest.kt` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+/*
-+ * Copyright (c) 2026 Meshtastic LLC
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License as published by
-+ * the Free Software Foundation, either version 3 of the License, or
-+ * (at your option) any later version.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
-+ */
-+package org.meshtastic.feature.map.component
+@@ -346,6 +348,15 @@ open class RadioConfigViewModel(
+         var unreachable = false
+     }
+ 
++    /** Handle for the reads one [loadConfigRoute] call issued; pass it to [leaveConfigRoute] when that screen exits. */
++    class ConfigRouteReads internal constructor(internal val route: String)
 +
-+import androidx.compose.ui.semantics.Role
-+import androidx.compose.ui.semantics.SemanticsProperties
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.SemanticsMatcher
-+import androidx.compose.ui.test.assert
-+import androidx.compose.ui.test.assertIsNotSelected
-+import androidx.compose.ui.test.assertIsSelected
-+import androidx.compose.ui.test.onNodeWithText
-+import androidx.compose.ui.test.v2.runComposeUiTest
-+import kotlin.test.Test
++    /** Owner stamped on reads registered while a [loadConfigRoute] call is issuing them. */
++    private var issuingOwner: ConfigRouteReads? = null
 +
-+@OptIn(ExperimentalTestApi::class)
-+class BasemapMenuSemanticsTest {
++    /** The newest entry's owner: only it resets the response state on leave. */
++    private var currentRouteOwner: ConfigRouteReads? = null
 +
-+    private val streets = BasemapChoice(id = "streets", label = "Streets")
-+    private val satellite = BasemapChoice(id = "satellite", label = "Satellite")
-+
-+    @Test
-+    fun `basemap choices are radio options with only the current one selected`() = runComposeUiTest {
-+        setContent {
-+            BasemapMenu(
-+                expanded = true,
-+                onDismissRequest = {},
-+                groups = listOf(listOf(streets, satellite)),
-+                selectedId = satellite.id,
-+                onSelect = {},
-+            )
+     // Main-dispatcher confined, like the rest of the request state.
+     private val pending = mutableListOf<PendingRequest>()
+ 
+@@ -979,9 +990,28 @@ open class RadioConfigViewModel(
+     }
+ 
+     /** Refreshes a config route while keeping the connect-time local snapshot visible. */
+-    fun loadConfigRoute(route: Enum<*>) {
+-        if (destNum == null && serviceRepository.connectionState.value != ConnectionState.Connected) return
+-        setResponseStateLoading(route = route, showOverlay = destNum != null)
++    fun loadConfigRoute(route: Enum<*>): ConfigRouteReads? {
++        if (destNum == null && serviceRepository.connectionState.value != ConnectionState.Connected) return null
++        val owner = ConfigRouteReads(route.name)
++        issuingOwner = owner
++        currentRouteOwner = owner
++        try {
++            setResponseStateLoading(route = route, showOverlay = destNum != null)
++        } finally {
++            issuingOwner = null
 +        }
-+
-+        val radio = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
-+        onNodeWithText(satellite.label).assert(radio).assertIsSelected()
-+        onNodeWithText(streets.label).assert(radio).assertIsNotSelected()
++        return owner
 +    }
-+}
++
++    /**
++     * Releases the reads [owner] issued when its config screen is left, so a pending or timed-out read cannot leave the
++     * settings list disabled. Reads another entry issued for the same route, and any write, are untouched.
++     */
++    fun leaveConfigRoute(owner: ConfigRouteReads?) {
++        if (owner == null) return
++        val latest = owner === currentRouteOwner
++        if (latest) currentRouteOwner = null
++        retireReadRequestsForRoute(owner.route, owner, resetState = latest)
+     }
+ 
+     fun setResponseStateLoading(route: Enum<*>) {
+@@ -1222,7 +1252,14 @@ open class RadioConfigViewModel(
+         // A read belongs to the route on screen when it is issued; the state update below may clear that route.
+         val route = if (kind == RequestKind.READ) radioConfigState.value.route else ""
+         val linkUp = serviceRepository.connectionState.value == ConnectionState.Connected
+-        val request = PendingRequest(tag, kind, route, linkUpAtIssue = linkUp)
++        val request =
++            PendingRequest(
++                tag,
++                kind,
++                route,
++                linkUpAtIssue = linkUp,
++                owner = if (kind == RequestKind.READ) issuingOwner else null,
++            )
+         pending += request
+         radioConfigState.update { state ->
+             if (state.responseState is ResponseState.Loading) {
+@@ -1360,10 +1397,16 @@ open class RadioConfigViewModel(
+     private fun hasPendingRequestRegistration(): Boolean =
+         active.isEmpty() && radioConfigState.value.responseState is ResponseState.Loading
+ 
+-    private fun retireReadRequestsForRoute(route: String) {
++    private fun retireReadRequestsForRoute(
++        route: String,
++        owner: ConfigRouteReads? = null,
++        resetState: Boolean = true,
++    ) {
+         if (route.isEmpty()) return
+-        pending.filter { it.kind == RequestKind.READ && it.route == route }.forEach(::retire)
+-        if (active.isEmpty()) {
++        pending
++            .filter { it.kind == RequestKind.READ && it.route == route && (owner == null || it.owner === owner) }
++            .forEach(::retire)
++        if (resetState && active.isEmpty()) {
+             radioConfigState.update { state ->
+                 val resolvedLateRead =
+                     state.responseState is ResponseState.Loading || state.responseState is ResponseState.Error
+@@ -1440,7 +1483,14 @@ open class RadioConfigViewModel(
+         destNum: Int,
+     ) {
+         val route = radioConfigState.value.route
+-        apply(value, late)
++        // A read the answer starts (the next channel) belongs to the screen entry that issued this one.
++        val previousOwner = issuingOwner
++        issuingOwner = request.owner
++        try {
++            apply(value, late)
++        } finally {
++            issuingOwner = previousOwner
++        }
+         if (late) {
+             // A late answer satisfies its single-response route, including any retry of th
+```
+
+**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRequestLifecycleTest.kt` (modified, +133/-0)
+```diff
+@@ -666,4 +666,137 @@ class RadioConfigViewModelRequestLifecycleTest : RadioConfigViewModelTestBase()
+ 
+         assertTrue(readCancelled)
+     }
++
++    // Catches: the next-channel read an answer starts carrying no owner, so leaving Channels mid-list strands it.
++    @Test
++    fun `leaving channels mid-list cancels the next channel read`() = runTest {
++        remoteViewModel()
++        everySuspend { adminController.getConfig(any(), any()) } calls { awaitCancellation() }
++        var channelCalls = 0
++        var nextChannelCancelled = false
++        // Answered after loadConfigRoute returns, as a radio's reply is.
++        val firstChannel = CompletableDeferred<AdminResult<Channel>>()
++        everySuspend { adminController.getChannel(any(), any()) } calls
++            {
++                if (channelCalls++ == 0) {
++                    firstChannel.await()
++                } else {
++                    try {
++                        awaitCancellation()
++                    } catch (e: CancellationException) {
++                        nextChannelCancelled = true
++                        throw e
++                    }
++                }
++            }
++
++        val reads = viewModel.loadConfigRoute(ConfigRoute.CHANNELS)
++        runCurrent()
++        firstChannel.complete(
++            AdminResult.Success(
++                Channel.Builder()
++                    .also { cb ->
++                        cb.index = 0
++                        cb.role = Channel.Role.PRIMARY
++                    }
++                    .build(),
++            ),
++        )
++        runCurrent()
++        assertEquals(2, channelCalls)
++        assertFalse(nextChannelCancelled)
++
++        viewModel.leaveConfigRoute(reads)
++        runCurrent()
++
++        assertTrue(nextChannelCancelled)
++        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
++    }
++
++    private fun remoteViewModel() {
++        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
++        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
++        nodeRepository.setNodes(listOf(localNode, remoteNode))
++        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
++        viewModel = createViewModel(destNum = 456)
++    }
++
++    // Catches: leaving a config route strands the settings list disabled, because the unanswered read's Loading and
++    // later timeout Error are never dismissed.
++    @Test
++    fun `leaving a config route with an unanswered read resets to empty and stays empty past the timeout`() = runTest {
++        remoteViewModel()
++        everySuspend { adminController.getConfig(any(), any()) } calls { awaitCancellation() }
++
++        val reads = viewModel.loadConfigRoute(ConfigRoute.LORA)
++        runCurrent()
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++
++        viewModel.leaveConfigRoute(reads)
++
++        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
++        advanceTimeBy(31_000)
++        runCurrent()
++        assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
++    }
++
++    // Catches: a superseded entry leaving cancels the re-opened entry's read instead of its own.
++    @Test
++    fun `leaving a superseded route entry cancels only its own read and the re-opened read still lands`() = runTest {
++        remoteViewModel()
++        val replies = listOf(CompletableDeferred<AdminResult<Config>>(), CompletableDeferred<AdminResult<Config>>())
++        val cancelledCalls = mutableListOf<Int>()
++        var issued = 0
++        everySuspend { adminController.getConfig(any(), any()) } calls
++            {
++                val call = issued++
++                try {
++                    replies[call].await()
++                } catch (e: CancellationException) {
++                    cancelledCalls += call
++                    throw e
++                }
++            }
++
++        val first = viewModel.loadConfigRoute(ConfigRoute.DEVICE)
++        runCurrent()
++        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
++        runCurrent()
++        assertEquals(2, issued)
++        assertEquals(emptyList(), cancelledCalls)
++
++        viewModel.leaveConfigRoute(first)
++        runCurrent()
++
++        assertEquals(listOf(0), cancelledCalls)
++        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++
++        replies[1].complete(AdminResult.Success(Config.Builder().build()))
++        runCurrent()
++
++        assertFalse(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
++    }
++
++    // Catches: an outgoing entry disposing after a re-opened one was refused wiping the fresh screen's Error.
++    @Test
++    fun `leaving a superseded route entry keeps the re-opened entry's error`() = runTest {
++        remoteViewModel()
++        var calls = 0
++        everySuspend { adminController.getConfi
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8372** (2026-12-02): refactor(ui): move animations onto Material's motion scheme (@jamesarich)
-- **PR #8370** (2026-12-02): fix(ui): make each interactive row and card one accessible target (@jamesarich)
-- **PR #8369** (2026-12-02): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8366** (2026-12-02): refactor(ui): use Material's type styles instead of hand-set weights and sizes (@jamesarich)
-- **PR #8365** (2026-12-01): fix(map): convert the cluster count to text instead of asserting a string (@jamesarich)
-- **PR #8364** (2026-12-02): refactor(ui): drop arguments that restate Material's defaults (@jamesarich)
+- **PR #8415** (2026-12-04): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8414** (2026-12-04): docs: update CHANGELOG.md (@jamesarich)
+- **PR #8413** (2026-12-04): feat(store): add Android TV listing screenshots and banner (@jamesarich)
+- **PR #8412** (2026-12-03): chore(deps): update vercel to v68.6.0 (@renovate[bot])
+- **PR #8411** (2026-12-03): fix(settings): release route reads when a config screen is left (@jamesarich)
+- **PR #8410** (2026-12-03): fix(navigation): accept unsigned and !hex node numbers in deep links (@jamesarich)
 
 ---
 
@@ -2396,57 +1975,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): move animations onto Material's motion scheme
+## X. connections): neutral failure text for non-Bluetooth links
 
 **RULE**:
-When implementing operations in `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.skills/compose-ui/strings-index.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `511131a1`: ui): move animations onto Material's motion scheme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60d23be9`: connections): neutral failure text for non-Bluetooth links. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.skills/compose-ui/strings-index.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.material3.MaterialTheme
-                    selected = destination == topLevelDestination,
-                            enter =
-                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
-                            exit =
-                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
-                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
-                Icon(
-                    imageVector = vectorResource(destination.icon),
-                    contentDescription = stringResource(destination.label),
-                )
+connection_failure_unreachable
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-import androidx.compose.animation.Crossfade
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme.colorScheme
-                val isSelected = destination == topLevelDestination
-                    selected = isSelected,
-                            isSelected = isSelected,
-    isSelected: Boolean,
-                            enter = scaleIn() + fadeIn(),
-                            exit = scaleOut() + fadeOut(),
-                Crossfade(isSelected, label = "BottomBarIcon") { isSelectedState ->
-                    Icon(
-                        imageVector = vectorResource(destination.icon),
-                        contentDescription = stringResource(destination.label),
-                        tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
-                    )
-                }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `511131a1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60d23be9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

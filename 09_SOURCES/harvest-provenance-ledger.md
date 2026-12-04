@@ -16192,3 +16192,6 @@ Every entry in this ledger must capture:
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `edf4ac3b` | Multi-dimensional audit evidence | 2026-12-04T21:09:03.011Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `a378fbb2` | Multi-dimensional audit evidence | 2026-12-04T21:09:09.549Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `8d53005c` | Multi-dimensional audit evidence | 2026-12-04T21:09:15.816Z |
+| `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-04T21:22:21.503Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `a61e912e` | Multi-dimensional audit evidence | 2026-12-04T21:22:23.857Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `9ea2cb82` | Multi-dimensional audit evidence | 2026-12-04T21:22:29.890Z |
