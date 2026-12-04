@@ -16207,3 +16207,5 @@ Every entry in this ledger must capture:
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `11e4b24b` | Multi-dimensional audit evidence | 2026-12-04T22:12:43.276Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `86e528b3` | Multi-dimensional audit evidence | 2026-12-04T22:12:50.991Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `05025183` | Multi-dimensional audit evidence | 2026-12-04T22:12:56.387Z |
+| `learn-github-outsourc-e-hermes-workspace` | `https://github.com/outsourc-e/hermes-workspace` | `f7f64a96` | Multi-dimensional audit evidence | 2026-12-04T22:22:34.222Z |
+| `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-04T22:22:37.879Z |

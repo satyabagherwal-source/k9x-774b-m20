@@ -23245,5 +23245,20 @@
     "downloads": 51,
     "qualityScore": 4201,
     "discoveredAt": "2026-12-04T20:36:40.847Z"
+  },
+  {
+    "name": "hermes-workspace",
+    "fullName": "outsourc-e/hermes-workspace",
+    "url": "https://github.com/outsourc-e/hermes-workspace",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Native web workspace for Hermes Agent — chat, terminal, memory, skills, inspector. Free and MIT. From the maker of Aurora: https://getaurora.app",
+    "stars": 6868,
+    "forks": 1057,
+    "openIssues": 209,
+    "language": "JavaScript",
+    "qualityScore": 4101,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-04T22:18:52.632Z"
   }
 ]

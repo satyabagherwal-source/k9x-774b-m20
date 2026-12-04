@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T18:45:29.930Z",
+  "timestamp": "2026-12-04T22:22:51.736Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-openai-clip-vit-large-patch14-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-openai-clip-vit-large-patch14-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T18:45:29.930Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T22:22:51.736Z`  
 > **Learning ID**: `LEARN-EVO-hf-openai-clip-vit-large-patch14-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-openai-cl`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T18:45:10.132Z  
+> **Timestamp**: 2026-12-04T22:22:37.162Z  
 > **Learning ID**: `learn-huggingface-openai-clip-vit-large-patch14`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/openai/clip-vit-large-patch14](https://huggingface.co/openai/clip-vit-large-patch14))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:45:09.947Z  
+> **Harvest Timestamp**: 2026-12-04T22:22:37.158Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: zero-shot-image-classification
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 8601728 downloads | 2154 likes
+- **Stars / Engagement**: 8294130 downloads | 2056 likes
 
 ---
 

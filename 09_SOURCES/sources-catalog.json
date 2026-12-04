@@ -13135,8 +13135,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
     "sourceVersion": "hf-openai-clip-vit-large-patch14",
     "license": "Open-Source",
-    "contentHash": "a1ad12fe0dfa4b9a9c7004f4bcf8d3ba023d06a5580376fe5647cfe0682d36cc",
-    "lastHarvestedAt": "2026-11-28T18:45:10.753Z",
+    "contentHash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
+    "lastHarvestedAt": "2026-12-04T22:22:37.879Z",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14"
   },
   "hf-atomicchat-inkling-2-mini-uncensored-gguf": {
@@ -14178,5 +14178,15 @@
     "contentHash": "c591fdf6f1f207bb5447a15dd3111ad8f723301e4324b353aab3e9218b90931b",
     "lastHarvestedAt": "2026-12-04T20:38:57.786Z",
     "learningId": "learn-huggingface-paddlepaddle-paddleocr-vl-1-8"
+  },
+  "outsourc-e-hermes-workspace": {
+    "repository": "outsourc-e/hermes-workspace",
+    "platform": "github",
+    "sourceUrl": "https://github.com/outsourc-e/hermes-workspace",
+    "sourceVersion": "f7f64a96",
+    "license": "MIT",
+    "contentHash": "8e2216f288c75883dab15c9c0f48ea6156ac98dcfdc4fe4e8836538076821033",
+    "lastHarvestedAt": "2026-12-04T22:22:34.222Z",
+    "learningId": "learn-github-outsourc-e-hermes-workspace"
   }
 }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T22:13:00.571Z",
-    "lastVerified": "2026-12-04T22:13:00.571Z",
+    "lastChecked": "2026-12-04T22:22:49.498Z",
+    "lastVerified": "2026-12-04T22:22:49.498Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -314,8 +314,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T21:40:22.280Z",
-    "lastVerified": "2026-12-04T21:40:22.280Z",
+    "lastChecked": "2026-12-04T22:22:49.489Z",
+    "lastVerified": "2026-12-04T22:22:49.489Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -639,9 +639,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-04T16:17:51.466Z",
+    "lastChecked": "2026-12-04T22:22:44.534Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-04T16:17:51.466Z"
+    "lastVerified": "2026-12-04T22:22:44.534Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -1292,8 +1292,8 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T22:28:00.424Z",
-    "lastVerified": "2026-12-03T22:28:00.424Z",
+    "lastChecked": "2026-12-04T22:22:42.027Z",
+    "lastVerified": "2026-12-04T22:22:42.027Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
@@ -6640,9 +6640,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-03T21:01:49.025Z",
+    "lastChecked": "2026-12-04T22:22:47.037Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-03T21:01:49.025Z"
+    "lastVerified": "2026-12-04T22:22:47.037Z"
   },
   "vercel-labs-opensrc": {
     "name": "opensrc",
@@ -8505,9 +8505,9 @@
   "xcodesorg-xcodesapp": {
     "name": "XcodesApp",
     "officialUrl": "https://github.com/XcodesOrg/XcodesApp",
-    "lastChecked": "2026-12-02T10:05:48.983Z",
+    "lastChecked": "2026-12-04T22:22:39.627Z",
     "revisionIdentifier": "3231e33a",
-    "lastVerified": "2026-12-02T10:05:48.983Z"
+    "lastVerified": "2026-12-04T22:22:39.627Z"
   },
   "facebook-folly": {
     "name": "meta/folly",
@@ -14939,6 +14939,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-inkling-2-mini-gguf",
     "contentHash": "e55fba81e66a05500fa36ac2cb1d75ae64a89827e1a23515cd50ef64cd30accd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "outsourc-e-hermes-workspace": {
+    "name": "outsourc-e/hermes-workspace",
+    "officialUrl": "https://github.com/outsourc-e/hermes-workspace",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-04T22:22:32.626Z",
+    "lastVerified": "2026-12-04T22:22:32.626Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-outsourc-e-hermes-workspace",
+    "contentHash": "8e2216f288c75883dab15c9c0f48ea6156ac98dcfdc4fe4e8836538076821033",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 15,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openai-clip-vit-large-patch14": {
+    "name": "openai/clip-vit-large-patch14",
+    "officialUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T22:22:37.158Z",
+    "lastVerified": "2026-12-04T22:22:37.158Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
+    "contentHash": "4cae65e29cac198d2f3bf484defd160251836dcd9b1acf455cdddb27c132c6cc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

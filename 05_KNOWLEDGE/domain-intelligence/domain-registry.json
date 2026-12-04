@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T22:13:04.167Z",
-  "total_records": 3361,
+  "last_updated": "2026-12-04T22:22:53.705Z",
+  "total_records": 3363,
   "domains": {
     "A": {
       "total": 34,
@@ -1474,7 +1474,7 @@
       ]
     },
     "G": {
-      "total": 548,
+      "total": 550,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2023,7 +2023,9 @@
         "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-olric-data-olric-core-invariants",
         "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-core-invariants",
-        "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant"
+        "domain_intelligence-architecture-intelligence-meshtastic-meshtastic-android-learnings-core-invariant",
+        "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-core-invariants",
+        "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants"
       ]
     },
     "H": {
@@ -19011,8 +19013,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "19884849826871a9c0f3da3a2386dfb1f86a88de7ad1a98dbe7a11ee74c1909e",
-      "created_at": "2026-12-04T21:50:05.762Z"
+      "content_hash": "64edab13ffc1409af02753a5e785c7ff6c3479eeabe501b63f84b69c03ec3313",
+      "created_at": "2026-12-04T22:22:53.705Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -44905,8 +44907,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-research-knowledge-intelligence-openai-clip-vit.md",
       "repository": "openai/clip-vit-large-patch14",
-      "content_hash": "fa92c162fc8ecb5db1b3c5058ca36719214c097e09e3f482047de414212fa8d1",
-      "created_at": "2026-11-28T18:45:10.988Z"
+      "content_hash": "fa294e92d2d14940ca2cc378fd23d4939473c6e1d3a1c85fd4f47567d04a0999",
+      "created_at": "2026-12-04T22:22:38.163Z"
     },
     "DOM-D-9DE8D876": {
       "record_id": "DOM-D-9DE8D876",
@@ -44956,8 +44958,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
-      "content_hash": "714c2d81d10c3d298967475f52346e43c9526ff8004ea3c9bdd1a837adaaff70",
-      "created_at": "2026-11-28T18:45:30.059Z"
+      "content_hash": "d3c2ea589284617a959f1e8ced6124b6355b4e6328dc5ac77200c68a9faa22df",
+      "created_at": "2026-12-04T22:22:51.882Z"
     },
     "DOM-D-AC435FD0": {
       "record_id": "DOM-D-AC435FD0",
@@ -58073,6 +58075,24 @@
       "repository": "vercel-labs-agent-desktop-learnings",
       "content_hash": "4b287f4f59dcba7b59fe119c5690e0f3f19ddab06ef49c4bc4902812b1f2890c",
       "created_at": "2026-12-04T22:13:01.613Z"
+    },
+    "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: outsourc-e/hermes-workspace Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-outsourc-e-hermes-workspace-architecture-intelligence-outsourc-e-hermes-workspac.md",
+      "repository": "outsourc-e/hermes-workspace",
+      "content_hash": "fc8571c2ae5634ce2ac4f49c3de6d7eb2c37828a708afe1f3727118075f86d77",
+      "created_at": "2026-12-04T22:22:34.825Z"
+    },
+    "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-outsourc-e-hermes-workspace-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: outsourc-e-hermes-workspace-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-outsourc-e-hermes-workspace-learnings-architecture-intelligence-outsourc-e-herme.md",
+      "repository": "outsourc-e-hermes-workspace-learnings",
+      "content_hash": "f62de76180ff2aaa3f772255f077243c478395105bd14b0437366acf8d87bec4",
+      "created_at": "2026-12-04T22:22:51.079Z"
     }
   }
 }

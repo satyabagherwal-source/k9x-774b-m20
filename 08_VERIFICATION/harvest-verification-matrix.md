@@ -16174,3 +16174,5 @@
 | `CYCLE-20261204-HQPZ` | `2026-12-04T22:12:43.271Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12303` | Yes (`f228b012...`) |
 | `CYCLE-20261204-HWO9` | `2026-12-04T22:12:50.985Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12304` | Yes (`d77a7382...`) |
 | `CYCLE-20261204-I0U5` | `2026-12-04T22:12:56.381Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12305` | Yes (`f79e3ce3...`) |
+| `CYCLE-20261204-UEP4` | `2026-12-04T22:22:34.216Z` | `outsourc-e/hermes-workspace` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12306` | Yes (`8e2216f2...`) |
+| `CYCLE-20261204-UHIP` | `2026-12-04T22:22:37.873Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`4cae65e2...`) |

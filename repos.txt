@@ -5688,3 +5688,7 @@ https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored
 https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF
 # [HUGGINGFACE-AI-MODELS] PaddlePaddle/PaddleOCR-VL-1.8 (4201 score) - Verified Hugging Face Model: PaddlePaddle/PaddleOCR-VL-1.8 (415 likes, 51 downlo
 https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-04T22:22:28.999Z] ---
+# [AI-AGENTS] outsourc-e/hermes-workspace (4101 score) - Native web workspace for Hermes Agent — chat, terminal, memory, skills, inspecto
+https://github.com/outsourc-e/hermes-workspace

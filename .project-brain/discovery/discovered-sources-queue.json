@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T22:00:07.971Z",
+  "updated_at": "2026-12-04T22:22:50.475Z",
   "stats": {
-    "total_discovered": 14314,
-    "approved_pending_harvest": 13605,
+    "total_discovered": 14320,
+    "approved_pending_harvest": 13609,
     "harvested_count": 0,
-    "rejected_count": 709,
+    "rejected_count": 711,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13602,
+      "COMMUNITY_AND_EXPERT": 13608,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -309975,6 +309975,124 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
         "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-AD3294306A7F": {
+      "id": "SRC-AD3294306A7F",
+      "url": "https://github.com/outsourc-e/hermes-workspace",
+      "title": "https://github.com/outsourc-e/hermes-workspace",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:22:49.756Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-EAF3520D8B0E": {
+      "id": "SRC-EAF3520D8B0E",
+      "url": "https://getaurora.app/",
+      "title": "https://getaurora.app/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:22:49.879Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-2A6EAE779DBA": {
+      "id": "SRC-2A6EAE779DBA",
+      "url": "http://127.0.0.1:8642/",
+      "title": "http://127.0.0.1:8642/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-04T22:22:50.004Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-2A3E07960C81": {
+      "id": "SRC-2A3E07960C81",
+      "url": "http://127.0.0.1:9119/",
+      "title": "http://127.0.0.1:9119/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-04T22:22:50.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-2F30B0F0E2ED": {
+      "id": "SRC-2F30B0F0E2ED",
+      "url": "https://cdn.jsdelivr.net/",
+      "title": "https://cdn.jsdelivr.net/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:22:50.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
+      }
+    },
+    "SRC-CF5373FE2E9A": {
+      "id": "SRC-CF5373FE2E9A",
+      "url": "https://fonts.gstatic.com/",
+      "title": "https://fonts.gstatic.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:22:50.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/outsourc-e-hermes-workspace-learnings.md",
+        "fileName": "outsourc-e-hermes-workspace-learnings.md"
       }
     }
   }
