@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:13:43.332Z",
+  "last_updated": "2026-12-04T03:23:39.001Z",
   "total_records": 3286,
   "domains": {
     "A": {
@@ -10019,8 +10019,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "069d193019d340fea730569afe7b0535086cd3d0f2db544296b00e482fa91e1a",
-      "created_at": "2026-12-04T03:13:43.332Z"
+      "content_hash": "2de693d7c193ba403d297dd13c4dad576b82fc5ad9836f0761dff7f0789bf984",
+      "created_at": "2026-12-04T03:23:39.001Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16209,8 +16209,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "66b24a06066d74457fc5d297b88aa65a3d81baabe139d356d5cd742e7dbcc3a6",
-      "created_at": "2026-12-03T07:36:46.097Z"
+      "content_hash": "cbeb0535ea2a44a1d5ede6fac4eba3a3a63fd6626413c0afcd0d69806247d127",
+      "created_at": "2026-12-04T03:23:32.917Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16320,8 +16320,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "d8344fd3385c7511cc352ecbe3f5629e5b20fa4995a9da3894542907668a349e",
-      "created_at": "2026-12-03T07:36:57.656Z"
+      "content_hash": "4d1efa2e0b8cac36f9ca97803349fd751424ae7b14438a18be7d3b22bc662364",
+      "created_at": "2026-12-04T03:23:37.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -29005,8 +29005,8 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-research-knowledge-intelligence-moonshotai-kimi-k3-1.md",
       "repository": "moonshotai/Kimi-K3.1-Pro",
-      "content_hash": "698e12715ae3a57ffea28821400da32c8d9feb8298dcd346abb822499626626a",
-      "created_at": "2026-11-29T06:41:23.941Z"
+      "content_hash": "f1dc7528710e5647a3a00925e3d7d9e65467c4c9feed1d79d6c9cc3ea0f33105",
+      "created_at": "2026-12-04T03:23:22.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -29014,8 +29014,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonshotai-kimi-k3-1-pro-learnings-research-knowledge-intelligence-hf-moonsho.md",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
-      "content_hash": "b2369697d41119ecdeaf92a1d4f760c6f017d1d09ea4ac31f3e1ea62c5d0c440",
-      "created_at": "2026-11-29T06:41:44.172Z"
+      "content_hash": "740f27233406b8511b583d1e6d63a5f0e4d21a663719a87bdb5396e943e32072",
+      "created_at": "2026-12-04T03:23:36.619Z"
     },
     "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tursodatabase-limbo-learnings-core-invariants",

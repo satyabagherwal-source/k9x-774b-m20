@@ -15929,3 +15929,5 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T03:03:40.871Z` | `hf-unsloth-qwen4-35b-a3b-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-38037C28` [Domain D] | Yes (`07a22b58...`) |
 | `CYCLE-20261204-SJMW` | `2026-12-04T03:13:23.048Z` | `Qwen/Qwen3-Embedding-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-embedding-0.6b-learnings.md` | Yes (`527924c0...`) |
 | `CYCLE-20261204-SUBH` | `2026-12-04T03:13:36.893Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12159` | Yes (`77afd258...`) |
+| `CYCLE-20261204-5E0K` | `2026-12-04T03:23:22.292Z` | `moonshotai/Kimi-K3.1-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md` | Yes (`9b6369e0...`) |
+| `CYCLE-20261204-5LS7` | `2026-12-04T03:23:32.359Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12160` | Yes (`2530c17d...`) |

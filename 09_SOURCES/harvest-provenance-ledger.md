@@ -15962,3 +15962,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-38037c28` | `project://hf-unsloth-qwen4-35b-a3b-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-unsloth-qwen4-35b-a3b-gguf-learnings.md` | 2026-12-04T03:03:40.871Z |
 | `learn-huggingface-qwen-qwen3-embedding-0-6b` | `https://huggingface.co/Qwen/Qwen3-Embedding-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-04T03:13:23.053Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `0458f849` | Multi-dimensional audit evidence | 2026-12-04T03:13:36.899Z |
+| `learn-huggingface-moonshotai-kimi-k3-1-pro` | `https://huggingface.co/moonshotai/Kimi-K3.1-Pro` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-04T03:23:22.298Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `17bceb9e` | Multi-dimensional audit evidence | 2026-12-04T03:23:32.364Z |

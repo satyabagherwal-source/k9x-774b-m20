@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "d1be64fa",
+    "sourceVersion": "17bceb9e",
     "license": "Apache-2.0",
-    "contentHash": "0c1cd01fcb9089422793d1c48eb662e7e5bf70198581d41c4c010b19f0a6b319",
-    "lastHarvestedAt": "2026-12-03T07:36:45.584Z",
+    "contentHash": "2530c17d1f1ae73d7e9d9c1ff3170ede1e48ee8fa81b6c54389d1de730a2a45f",
+    "lastHarvestedAt": "2026-12-04T03:23:32.364Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -11895,8 +11895,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
     "sourceVersion": "hf-moonshotai-kimi-k3.1-pro",
     "license": "Open-Source",
-    "contentHash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
-    "lastHarvestedAt": "2026-11-29T06:41:23.656Z",
+    "contentHash": "9b6369e0b0d3b6831eafac62ce8270698eea4b57eceb2a29b4f8bf9227d36270",
+    "lastHarvestedAt": "2026-12-04T03:23:22.298Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3-1-pro"
   },
   "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {

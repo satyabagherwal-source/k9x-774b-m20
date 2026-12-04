@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T03:13:43.546Z",
+  "last_updated": "2026-12-04T03:23:39.256Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30149,
+  "total_items": 30151,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "069d193019d340fea730569afe7b0535086cd3d0f2db544296b00e482fa91e1a",
+      "content_hash": "2de693d7c193ba403d297dd13c4dad576b82fc5ad9836f0761dff7f0789bf984",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:13:43.332Z"
+      "persisted_at": "2026-12-04T03:23:39.001Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "80d9a98f0fef19d6aedaff420dd66ac72dd0b23480919353aacb25176ed7d4d9",
+      "content_hash": "c49dd4856e5ecc0c2fa4acf5e73efa8503b9d1984bb53bcb5434587c863a43a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:13:43.546Z"
+      "persisted_at": "2026-12-04T03:23:39.256Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232822,8 +232822,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "d1be64fa",
-      "content_hash": "0c1cd01fcb9089422793d1c48eb662e7e5bf70198581d41c4c010b19f0a6b319",
+      "source_version": "17bceb9e",
+      "content_hash": "2530c17d1f1ae73d7e9d9c1ff3170ede1e48ee8fa81b6c54389d1de730a2a45f",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -232921,6 +232921,11 @@
           "number": 11942,
           "title": "query Caretta windowed byte increases and join roles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12160,
+          "title": "the ResourcesView lint error that fails main's Frontend check",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232928,7 +232933,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:36:45.282Z",
+      "verified_at": "2026-12-04T03:23:32.064Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232970,10 +232975,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "d1be64fa",
-      "content_hash": "66b24a06066d74457fc5d297b88aa65a3d81baabe139d356d5cd742e7dbcc3a6",
+      "source_version": "17bceb9e",
+      "content_hash": "cbeb0535ea2a44a1d5ede6fac4eba3a3a63fd6626413c0afcd0d69806247d127",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:36:46.097Z"
+      "persisted_at": "2026-12-04T03:23:32.917Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -232982,10 +232987,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "d1be64fa",
-      "content_hash": "7292e86a2e7b2b2a8b87d5c97a96a57e996186f997b3afe4c14a5dac504b4f07",
+      "source_version": "17bceb9e",
+      "content_hash": "69613897b1c7e31c6d6629b02d6328ab5e7159bbff5894f790e88a1f834c76df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:36:46.310Z"
+      "persisted_at": "2026-12-04T03:23:33.374Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -233019,9 +233024,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8344fd3385c7511cc352ecbe3f5629e5b20fa4995a9da3894542907668a349e",
+      "content_hash": "4d1efa2e0b8cac36f9ca97803349fd751424ae7b14438a18be7d3b22bc662364",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T07:36:57.656Z"
+      "persisted_at": "2026-12-04T03:23:37.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -233031,9 +233036,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ce77297497481f9100f168b3ae4541beb232e75beeb5d0f820bd79ffd0808cb",
+      "content_hash": "3be50339dd72ff17e9f31600eb33137c64f89b9afbb557961a485c36e4d6ba9e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:36:57.870Z"
+      "persisted_at": "2026-12-04T03:23:38.082Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -258831,10 +258836,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "2433f41a",
-      "content_hash": "8741fc5d3e25a9dd69f246f8e4565033e58dd2a2e71b90152c3e9934e5a7876e",
+      "source_version": "17bceb9e",
+      "content_hash": "bb601526a8f5e9a2bba6bb1062cb568a908ee20ba0670fcf0d432bae77c2564a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:14:06.021Z"
+      "persisted_at": "2026-12-04T03:23:33.153Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -285336,7 +285341,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "e6f397d4f84db70993a5e6c3f8e47aff98822ac4a9cb5e28c2f181cb7e8e5db7",
+      "content_hash": "9b6369e0b0d3b6831eafac62ce8270698eea4b57eceb2a29b4f8bf9227d36270",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonshotai-kimi-k3.1-pro-learnings.md",
       "promoted_rules": [],
@@ -285345,7 +285350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:41:23.328Z",
+      "verified_at": "2026-12-04T03:23:21.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -285362,9 +285367,9 @@
       "title": "Research & Knowledge Intelligence: moonshotai/Kimi-K3.1-Pro Core Invariants",
       "repository": "moonshotai/Kimi-K3.1-Pro",
       "source_version": "hf-moonshotai-kimi-k3.1-pro",
-      "content_hash": "698e12715ae3a57ffea28821400da32c8d9feb8298dcd346abb822499626626a",
+      "content_hash": "f1dc7528710e5647a3a00925e3d7d9e65467c4c9feed1d79d6c9cc3ea0f33105",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:41:23.941Z"
+      "persisted_at": "2026-12-04T03:23:22.570Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-moonshotai-kimi-k3-1-pro-learnings-core-invar",
@@ -285374,9 +285379,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonshotai-kimi-k3.1-pro-learnings Core Invariants",
       "repository": "hf-moonshotai-kimi-k3.1-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2369697d41119ecdeaf92a1d4f760c6f017d1d09ea4ac31f3e1ea62c5d0c440",
+      "content_hash": "740f27233406b8511b583d1e6d63a5f0e4d21a663719a87bdb5396e943e32072",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T06:41:44.172Z"
+      "persisted_at": "2026-12-04T03:23:36.619Z"
     },
     "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses": {
       "item_id": "candidate_directive-gateway-fix-deleteobjects-losing-keys-and-errors-from-multi-delete-responses",
@@ -293253,9 +293258,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "d285eec2738de928d79c37d4fb3d6c592d6fa513ccff2c238af1068e0d6a4429",
+      "content_hash": "1014b87cd599c21cd17714b719d9a4ee6da7132816b866a563cc9cb7d3bf8f9b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:14:15.691Z"
+      "persisted_at": "2026-12-04T03:23:37.870Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -367278,13 +367283,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SZ3L-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QPX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "da03d56154803b3f663ba0989f93336e043ebbe4a2a079ff33684098cf07ae93",
+      "content_hash": "481d9ebbc4977ce171209cd3a7a2d1595272bdb9087e7c44d74bea9693cc200e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:13:43.092Z"
+      "persisted_at": "2026-12-04T03:23:38.761Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -417582,6 +417587,32 @@
       "content_hash": "04170a96a955a9a4a4557dd9c719c10dda74a7a5cbd4b59727ed56c194ce0306",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T03:13:42.023Z"
+    },
+    "rule-12160": {
+      "learning_id": "rule-12160",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12160,
+      "title": "the ResourcesView lint error that fails main's Frontend check",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "17bceb9e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T03:23:32.064Z"
+    },
+    "candidate_directive-the-resourcesview-lint-error-that-fails-main-s-frontend-check": {
+      "item_id": "candidate_directive-the-resourcesview-lint-error-that-fails-main-s-frontend-check",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5PNK-the-resourcesview-lint-error-that-fails-main-s-frontend-check.md",
+      "title": "the ResourcesView lint error that fails main's Frontend check",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "faea41ac4e9e751025f416d109f22f6896c5d14afd27d6567eabaa94c1cb20a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T03:23:37.380Z"
     }
   },
   "ai-builder-brain": {
