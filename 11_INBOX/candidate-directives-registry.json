@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:16:58.850Z",
+  "last_updated": "2026-12-04T06:26:57.918Z",
   "directives": [
     {
       "id": "CD-001",
@@ -99382,11 +99382,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-IFKX",
+      "id": "CD-PHQ5",
       "directive_title": "search): deduplicate nested code entities in ranked results",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IFKX-search-deduplicate-nested-code-entities-in-ranked-results.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PHQ5-search-deduplicate-nested-code-entities-in-ranked-results.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -104861,6 +104861,35 @@
       "source_repo": "aleo-labs-protocol-snarkos",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7C9C34-recheck-the-deployment-freeze-inside-the.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-PG78",
+      "directive_title": "short timers armed after no timer expired for a while landing on a coarse wheel",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PG78-short-timers-armed-after-no-timer-expired-for-a-while-landing-on-a-coarse-wheel.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-1A1EFB",
+      "directive_title": "short timers armed after no timer expired for a while landing on a coarse wheel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1A1EFB-short-timers-armed-after-no-timer-expire.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-1C7230",
+      "directive_title": "search): deduplicate nested code entities in ranked results",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C7230-search-deduplicate-nested-code-entities-.md",
       "staged_date": "2026-12-04"
     }
   ]

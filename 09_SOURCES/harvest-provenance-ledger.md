@@ -16013,3 +16013,5 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `30c5765c` | Multi-dimensional audit evidence | 2026-12-04T06:16:46.034Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `59332d73` | Multi-dimensional audit evidence | 2026-12-04T06:16:47.072Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `1c5b0719` | Multi-dimensional audit evidence | 2026-12-04T06:16:50.147Z |
+| `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-04T06:26:42.559Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `b76d8a42` | Multi-dimensional audit evidence | 2026-12-04T06:26:45.076Z |

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
   "source_version": "hf-scantist-glm-5.3-slim-gguf",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T11:25:56.816Z",
+  "timestamp": "2026-12-04T06:26:42.826Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Scantist/GLM-5.3-SLIM-GGUF](https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF) (Revision: `hf-scantis`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T11:25:56.816Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T06:26:42.826Z`  
 > **Learning ID**: `learn-huggingface-scantist-glm-5-3-slim-gguf`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF](https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T11:25:54.037Z  
+> **Harvest Timestamp**: 2026-12-04T06:26:41.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 27674 downloads | 794 likes
+- **Stars / Engagement**: 27848 downloads | 38 likes
 
 ---
 

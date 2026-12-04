@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T06:16:50.153Z",
-  "total_cycles_completed": 15146,
-  "total_learnings_persisted": 15146,
-  "total_rules_promoted": 13209,
+  "last_updated": "2026-12-04T06:26:45.081Z",
+  "total_cycles_completed": 15148,
+  "total_learnings_persisted": 15148,
+  "total_rules_promoted": 13210,
   "history": [
-    {
-      "timestamp": "2026-12-03T18:36:48.972Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T18:47:20.215Z",
-      "repository": "MiniMaxAI/MiniMax-M3.1-Flash",
-      "learningId": "learn-huggingface-minimaxai-minimax-m3-1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T18:47:31.288Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T06:16:50.153Z",
       "repository": "pingcap/autoflow",
       "learningId": "learn-github-pingcap-autoflow",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:26:42.565Z",
+      "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+      "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T06:26:45.081Z",
+      "repository": "ntex-rs/ntex",
+      "learningId": "learn-github-ntex-rs-ntex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

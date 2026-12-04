@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T01:06:55.914Z",
+  "timestamp": "2026-12-04T06:26:55.783Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ntex-rs-ntex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ntex-rs-ntex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T01:06:55.914Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T06:26:55.783Z`  
 > **Learning ID**: `LEARN-EVO-ntex-rs-ntex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs-ntex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `1c20d9ef`  
+> **Source Version**: `b76d8a42`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T01:06:45.537Z  
+> **Timestamp**: 2026-12-04T06:26:43.639Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:06:45.532Z  
+> **Harvest Timestamp**: 2026-12-04T06:26:43.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2563 stars
+- **Stars / Engagement**: 2565 stars
 
 ---
 
@@ -2434,152 +2434,786 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8dbe270c` (2026-11-30)
-**Commit Message**: Do not panic inside thread local destructor
+### Incident Patch 1: `b76d8a42` (2026-12-03)
+**Commit Message**: Fix short timers armed after no timer expired for a while landing on a coarse wheel level and firing late, the wheel clock now moves forward when a timer is armed
 
-* `System::try_current()` returns `None` when called from a thread-local
-  destructor after the thread's system storage was destroyed, instead of
-  panicking
+**File**: `docs/12-time.md` (modified, +31/-12)
+```diff
+@@ -102,6 +102,9 @@ One driver task per thread serves all timers on its wheel. It sleeps until
+ the earliest non-empty bucket is due, then wakes every timer in that bucket.
+ The driver advances the wheel clock to the bucket's *scheduled* time, even
+ if it woke up late, so one late wakeup does not shift later timers' deadlines.
++Arming a timer also moves the clock forward to the current time, but not past
++a bucket that is still due. A short timer armed after the wheel sat idle for
++minutes therefore still lands on level 0.
+ 
+ The driver starts with the first timer. A thread that never uses timers never
+ wakes up for them. When the runtime stops, every pending timer is marked as
+@@ -176,19 +179,27 @@ same granularity as before.
+ ### Precise timers
+ 
+ When only a few timers need millisecond precision, keep the default
+-resolution and arm those timers on the precise wheel. [`sleep_precise`] and
+-[`timeout_precise`] work like [`sleep`] and [`timeout`], and
+-[`Sleep::precise`] creates such a sleep for a hand-written future:
++resolution and arm those timers on the precise wheel. [`sleep_precise`] works
++like [`sleep`], and [`Sleep::precise`], [`Deadline::precise`],
++[`Interval::precise`], [`Timeout::precise`] and [`CallbackTimer::precise`]
++create the other timers on the precise wheel:
+ 
+ ```rust
+-use ntex::time::{Millis, sleep_precise, timeout_precise};
++use ntex::time::{Interval, Millis, Timeout, sleep_precise};
+ 
+ #[ntex::main]
+ async fn main() {
+     // completes 5 ms from now, at most about 1 ms later
+     sleep_precise(Millis(5)).await;
+ 
+-    let res = timeout_precise(Millis(3), std::future::pending::<()>()).await;
++    // the first tick completes immediately, later ticks every 2 ms
++    let int = Interval::precise(Millis(2));
++    for _ in 0..3 {
++        int.tick().await;
++    }
++
++    // fails 3 ms from now and drops the 10 ms sleep
++    let res = Timeout::precise(Millis(3), sleep_precise(Millis(10))).await;
+     assert_eq!(res, Err(()));
+ }
+ ```
+@@ -199,8 +210,9 @@ default wheel, the precise wheel cascades. A timer is first stored in a
+ bucket rounded *down* to its level's granularity. When that bucket comes due,
+ the timer moves to a finer level, until it reaches the 1 ms bucket of its
+ expiry. A precise timer therefore never fires early, and fires within a
+-millisecond after its delay at any delay. A zero duration waits 1 ms, and
+-delays longer than about 36 hours are clamped.
++millisecond after its delay at any delay. A zero duration waits 1 ms (a zero
++[`Deadline`] never completes, as on the default wheel), and delays longer than
++about 36 hours are clamped.
+ 
+ The precision costs more work than the default wheel:
+ 
+@@ -210,9 +222,11 @@ The precision costs more work than the default wheel:
+ 
+ Use precise timers for the few delays where 16 ms matters, and keep the
+ default wheel for timeouts and keep-alives that are usually cancelled. The
+-runtime and the operating system add their own wake-up latency. On Windows,
+-waits commonly round to the system timer interrupt, about 15.6 ms by
+-default.
++runtime and the operating system add their own wake-up latency. With the
++tokio runtime, the precise wheel waits on a tokio timer, which rounds its
++deadline up to its own 1 ms tick, so precise timers fire up to about 1 ms
++later than on the other runtimes. On Windows, waits commonly round to the
++system timer interrupt, about 15.6 ms by default.
+ 
+ ## `Millis` and `Seconds`
+ 
+@@ -466,7 +480,9 @@ async fn main() {
+ 
+ If the future and timer become ready during the same poll, the future wins.
+ Like `sleep`, a zero-duration `timeout` waits one timer tick. It fails almost
+-immediately unless the future is already ready.
++immediately unless the future is already ready. For a time limit with
++millisecond precision, use [`Timeout::precise`]; see
++[Precise timers](#precise-timers).
+ 
+ Use [`timeout_checked`] when the limit comes from configuration. It treats
+ zero as "no timeout" and runs the future without a time limit:
+@@ -683,9 +699,12 @@ whether the callback ran. Track execution in your own state if it matters.
+ [`ntex::time`]: https://docs.ntex.rs/api/ntex/time/index.html
+ [`Builder::timer_resolution`]: https://docs.ntex.rs/api/ntex/rt/struct.Builder.html#method.timer_resolution
+ [`CallbackTimer`]: https://docs.ntex.rs/api/ntex/time/struct.CallbackTimer.html
++[`CallbackTimer::precise`]: https://docs.ntex.rs/api/ntex/time/struct.CallbackTimer.html#method.precise
+ [`Deadline`]: https://docs.ntex.rs/api/ntex/time/struct.Deadline.html
++[`Deadline::precise`]: https://docs.ntex.rs/api/ntex/time/struct.Deadline.html#method.precise
+ [`deadline`]: https://docs.ntex.rs/api/ntex/time/fn.deadline.html
+ [`Interval`]: https://docs.ntex.rs/api/ntex/time/struct.Interval.html
++[`Interval::precise`]: https://docs.ntex.rs/api/ntex/time/struct.Interval.html#method.precise
+ [`interval`]: https://docs.ntex.rs/api/ntex/time/fn.interval.html
+ [`KeepAlive`]: https://docs.ntex.rs/api/ntex/util/keepalive/struct.KeepAlive.html
+ [`Millis`]:
+```
 
 **File**: `ntex-rt/CHANGES.md` (modified, +4/-0)
 ```diff
-@@ -6,6 +6,10 @@
+@@ -5,6 +5,10 @@
+ * Add a precise timer wheel with 1 ms precision at any delay,
+   `TimerHandle::precise()` and `CallbackHandle::precise()` arm timers on it
+ 
++* Fix short timers armed after no timer expired for a while landing on a
++  coarse wheel level and firing late, the wheel clock now moves forward when a
++  timer is armed
++
+ * `spawn_blocking()` runs the work in place when called from a thread-local
    destructor after the thread's system storage was destroyed, instead of
    panicking, which aborts the process
- 
-+* `System::try_current()` returns `None` when called from a thread-local
-+  destructor after the thread's system storage was destroyed, instead of
-+  panicking
-+
- ## [4.10.3] - 2026-11-30
- 
- * Add hidden `Runtime::next_deadline()`, the instant the timeout returned by
 ```
 
-**File**: `ntex-rt/src/system.rs` (modified, +7/-1)
+**File**: `ntex-rt/src/rt/mod.rs` (modified, +4/-3)
 ```diff
-@@ -163,8 +163,14 @@ impl System {
+@@ -276,9 +276,10 @@ impl Runtime {
+     /// Returns the instant the next bucket of either wheel is due.
+     fn timer_deadline(&self) -> Option<Instant> {
+         let deadline = self.timer.next_deadline();
+-        match (deadline, self.precise.get().and_then(|t| t.next_deadline())) {
+-            (Some(a), Some(b)) => Some(a.min(b)),
+-            (a, b) => a.or(b),
++        if let Some(precise) = self.precise.get().and_then(|t| t.next_deadline()) {
++            Some(deadline.map_or(precise, |d| d.min(precise)))
++        } else {
++            deadline
+         }
      }
  
-     /// Returns the system running on the current thread, if one exists.
-+    ///
-+    /// Returns `None` in thread-local destructors that run after the thread's
-+    /// system storage is destroyed.
-     pub fn try_current() -> Option<System> {
--        CURRENT.with(|cell| cell.borrow().as_ref().map(Clone::clone))
-+        CURRENT
-+            .try_with(|cell| cell.borrow().clone())
-+            .ok()
-+            .flatten()
-     }
- 
-     /// Set current running system
 ```
 
-**File**: `ntex-rt/tests/unit/system.rs` (modified, +36/-0)
+**File**: `ntex-rt/src/testing.rs` (modified, +4/-1)
 ```diff
-@@ -447,3 +447,39 @@ fn spawn_blocking_after_system_storage_destroyed() {
-     .unwrap();
-     assert_eq!(rx.recv(), Ok((true, true)));
- }
-+
-+/// STATEMENT: `System::try_current` called from a thread-local destructor that runs after the
-+/// thread's system storage was destroyed returns `None` instead of panicking.
-+///
-+/// HOW:
-+/// - On a new thread, initialize a thread local whose destructor calls `System::try_current`,
-+///   then access the system storage, so its destructor is registered later and runs first.
-+/// - In the destructor, record whether the system storage is destroyed and whether no system
-+///   was returned.
-+/// - Join the thread; expect it to exit normally, the storage destroyed and `None` returned.
-+#[test]
-+fn try_current_after_system_storage_destroyed() {
-+    use std::sync::mpsc;
-+
-+    struct Late(mpsc::Sender<(bool, bool)>);
-+
-+    impl Drop for Late {
-+        fn drop(&mut self) {
-+            let destroyed = CURRENT.try_with(|_| ()).is_err();
-+            let _ = self.0.send((destroyed, System::try_current().is_none()));
-+        }
+@@ -75,8 +75,11 @@ impl Runner for TestRunner {
+     fn block_on(&self, fut: BlockFuture) -> Result<(), Box<dyn Any + Send>> {
+         #[cfg(feature = "tokio")]
+         {
++            // Park in the I/O driver, as ntex-net's tokio runtime does. Without it
++            // tokio parks on a condvar, whose timeouts macOS coalesces for low-QoS
++            // processes (CI runners): a 1 ms sleep takes about 20 ms there.
+             let rt = tok_io::runtime::Builder::new_current_thread()
+-                .enable_time()
++                .enable_all()
+                 .build()
+                 .unwrap();
+             tok_io::task::LocalSet::new().block_on(&rt, fut);
+```
+
+**File**: `ntex-rt/src/time/callbacks.rs` (modified, +1/-1)
+```diff
+@@ -129,7 +129,7 @@ impl CallbackHandle {
+                 ticket.generation = timer.generation.get();
+                 self.state.arm.set(ticket.arm);
+                 self.state.pending.set(true);
+-                wheel.place(slot, placement);
++                wheel.relocate(slot, placement);
+             });
+             timer.update_next_expiry(placement.bucket);
+         });
+```
+
+**File**: `ntex-rt/src/time/mod.rs` (modified, +367/-63)
+```diff
+@@ -15,7 +15,10 @@
+ //! and keeps it until the wheel is stopped. The wheel clock `elapsed` is the
+ //! unit of the last processed expiry, and `elapsed_time` is the [`Instant`]
+ //! that corresponds to it. Timer deadlines are converted to units relative to
+-//! this pair.
++//! this pair. When a timer is armed, the clock first moves forward to the
++//! current time, but stops before the earliest occupied bucket. A timer's
++//! level then depends only on its delay, not on how long ago a bucket last
++//! expired.
+ //!
+ //! # Levels
+ //!
+@@ -238,30 +241,43 @@ fn with_precise<R>(f: impl FnOnce(&Rc<Timer>) -> R) -> R {
+ /// Returns `None` for a stale handle, whose wheel is not reachable from the
+ /// current context, for example after its runtime has been dropped.
+ fn with_slot<R>(hnd: NonZeroU64, f: impl FnOnce(&Rc<Timer>, usize) -> R) -> Option<R> {
+-    let mut f = Some(f);
+-    let mut call = |timer: &Rc<Timer>| timer.slot(hnd).map(|slot| (f.take().unwrap())(timer, slot));
+-    let precise = (hnd.get() >> 32) as u32 & PRECISE_ID != 0;
++    // the precise path is separate, the default path stays small enough to inline
++    if (hnd.get() >> 32) as u32 & PRECISE_ID != 0 {
++        return with_precise_slot(hnd, f);
 +    }
-+
-+    thread_local! {
-+        static LATE: RefCell<Option<Late>> = const { RefCell::new(None) };
-+    }
-+
-+    let (tx, rx) = mpsc::channel();
-+    std::thread::spawn(move || {
-+        LATE.with(|late| *late.borrow_mut() = Some(Late(tx)));
-+        assert!(System::try_current().is_none());
-+    })
-+    .join()
-+    .unwrap();
-+    assert_eq!(rx.recv(), Ok((true, true)));
+ 
++    let mut f = Some(f);
+     if Runtime::has_current()
+         && let Some(res) = Runtime::with_current(|rt| {
+-            if precise {
+-                rt.precise.get().and_then(&mut call)
+-            } else {
+-                call(&rt.timer)
+-            }
++            rt.timer
++                .slot(hnd)
++                .map(|slot| (f.take().unwrap())(&rt.timer, slot))
+         })
+     {
+         return Some(res);
+     }
+     // the wheel is already destroyed if the handle is dropped by another
+     // thread-local destructor
+-    if precise {
+-        PRECISE.try_with(|timer| timer.get().and_then(&mut call))
+-    } else {
+-        TIMER.try_with(&mut call)
++    TIMER
++        .try_with(|t| t.slot(hnd).map(|slot| (f.take().unwrap())(t, slot)))
++        .ok()
++        .flatten()
 +}
++
++/// [`with_slot`] for a handle of a precise wheel.
++fn with_precise_slot<R>(hnd: NonZeroU64, f: impl FnOnce(&Rc<Timer>, usize) -> R) -> Option<R> {
++    let mut f = Some(f);
++    let mut call = |timer: &Rc<Timer>| timer.slot(hnd).map(|slot| (f.take().unwrap())(timer, slot));
++
++    if Runtime::has_current()
++        && let Some(res) = Runtime::with_current(|rt| rt.precise.get().and_then(&mut call))
++    {
++        return Some(res);
+     }
+-    .ok()
+-    .flatten()
++    PRECISE
++        .try_with(|timer| timer.get().and_then(&mut call))
++        .ok()
++        .flatten()
+ }
+ 
+ #[derive(Debug)]
+@@ -300,8 +316,10 @@ impl TimerHandle {
+     /// The timer elapses within a millisecond after `millis` at any delay,
+     /// plus the latency of the runtime, and independent of
+     /// [`Builder::timer_resolution`](crate::Builder::timer_resolution).
+-    /// Resets keep the timer on the precise wheel. Delays longer than about
+-    /// 36 hours are clamped.
++    /// With the `tokio` feature, the wheel waits on a Tokio timer, which
++    /// rounds up to its own 1 ms tick, so the timer can elapse up to about
++    /// 1 ms later. Resets keep the timer on the precise wheel. Delays longer
++    /// than about 36 hours are clamped.
+     ///
+     /// The precise wheel is created when its first timer is armed. It wakes
+     /// the runtime for every millisecond in which a precise timer is due,
+@@ -439,13 +457,17 @@ pub(crate) struct Timer {
+     id: u32,
+     /// Resolution of the wheel clock, overrides the system resolution.
+     resolution: Option<u8>,
+-    /// Wheel clock in units, the expiry that was processed last.
++    /// Wheel clock in units, the expiry that was processed last, or the unit
++    /// the clock moved to when a timer was armed (before any occupied bucket).
+     elapsed: Cell<u64>,
+     /// Instant that corresponds to `elapsed`, the scheduled time of the last
+     /// processed expiry. Set lazily when the wheel is idle.
+     elapsed_time: Cell<Option<Instant>>,
+     /// Expiry of the earliest occupied bucket, `u64::MAX` if the wheel is empty.
+     next_expiry: Cell<u64>,
++    /// Deadline of the expiry it was computed for, see [`Timer::due_time`].
++    /// Cleared when the clock stops.
++    deadline: Cell<Option<(u64, Instant)>>,
+     flags: Cell<Flags>,
+     /// Incremented on reset, drivers of an older generation are stale.
+     generation: Cell<u64>,
+@@ -517,6 +539,18 @@ struct Cascade {
+     pending: Vec<usize>,
+ }
+ 
++impl Cascade {
++    /// Records the expiry of the timer.
++    // out of line, so placing a timer on the default wheel stays small enough to inline
++    #[inline(never)]
++    fn set_expiry(&mut self, hnd: usize, expiry: u64) {
++        if self.expiries.len() <= hnd {
++            self.expiries.resize(hnd + 1, 0);
++        }
++        self.expiries[hnd] = expiry;
++    }
++}
++
+ struct WheelGuard<'a> {
+     slot: &'a Cell<Option<Box<Wheel>>>,
+     wheel: Option<Box<Wheel>>,
+@@ -585,6 +619,7 @@
+```
+
+**File**: `ntex-rt/tests/rt/tests.rs` (modified, +8/-6)
+```diff
+@@ -2621,8 +2621,8 @@ fn dropped_runtime_timers_are_stale() {
+ /// HOW:
+ /// - Arm a 10 s timer on the default 16 ms wheel, then spawn a task that waits on an
+ ///   `ARM_DELAY` precise timer and poll once.
+-/// - Check `next_deadline` is the precise wheel's and the `Pending` timeout ends no earlier
+-///   than the precise timer and at most 1 ms after it.
++/// - Check `next_deadline` is the precise wheel's, the `Pending` timeout runs from an instant
++///   between `start` and the end of the poll to it, and is at most `ARM_DELAY` plus 1 ms.
+ /// - Poll and sleep for the reported timeouts until the task completes, checking no timeout
+ ///   exceeds `ARM_DELAY` plus 1 ms; check it waited at least `ARM_DELAY` and the default timer
+ ///   is still pending.
+@@ -2645,10 +2645,12 @@ fn poll_drives_precise_timers() {
+         assert_eq!(rt.next_deadline(), precise);
+         match res {
+             PollResult::Pending(Some(timeout)) => {
+-                assert!(
+-                    end + timeout >= start + Duration::from_millis(ARM_DELAY),
+-                    "{timeout:?}"
+-                );
++                // the timeout runs from an instant in the poll to the precise wheel's next
++                // bucket, which is the timer only on the finest level: the Miri delay is
++                // cascaded and its first bucket is up to 511 ms earlier
++                let precise = precise.unwrap();
++                assert!(start + timeout <= precise, "{timeout:?}");
++                assert!(end + timeout >= precise, "{timeout:?}");
+                 assert!(
+                     timeout <= Duration::from_millis(ARM_DELAY + 1),
+                     "{timeout:?}"
+```
+
+**File**: `ntex-util/CHANGES.md` (modified, +3/-2)
+```diff
+@@ -2,8 +2,9 @@
+ 
+ ## [4.12.0] - 2026-12-03
+ 
+-* Add `sleep_precise()`, `timeout_precise()` and `Sleep::precise()`, timers
+-  with 1 ms precision on the precise wheel of `ntex-rt`
++* Add `sleep_precise()`, `Sleep::precise()`, `Deadline::precise()`,
++  `Interval::precise()`, `Timeout::precise()` and `CallbackTimer::precise()`,
++  timers with 1 ms precision on the precise wheel of `ntex-rt`
+ 
+ ## [4.11.1] - 2026-11-19
+ 
 ```
 
 ---
 
-### Incident Patch 2: `45a05f17` (2026-11-30)
-**Commit Message**: Add hidden `Runtime::next_deadline()`, the instant the timeout returned by `Runtime::poll()` ends at
+### Incident Patch 2: `9a654e5b` (2026-12-03)
+**Commit Message**: Add `sleep_precise()`, `timeout_precise()` and `Sleep::precise()`, timers with 1 ms precision on the precise wheel of `ntex-rt`
 
-**File**: `ntex-rt/CHANGES.md` (modified, +5/-0)
+**File**: `ntex-util/CHANGES.md` (modified, +5/-0)
 ```diff
 @@ -1,5 +1,10 @@
  # Changes
  
-+## [4.10.3] - 2026-11-30
++## [4.12.0] - 2026-12-03
 +
-+* Add hidden `Runtime::next_deadline()`, the instant the timeout returned by
-+  `Runtime::poll()` ends at
++* Add `sleep_precise()`, `timeout_precise()` and `Sleep::precise()`, timers
++  with 1 ms precision on the precise wheel of `ntex-rt`
 +
- ## [4.10.2] - 2026-11-30
+ ## [4.11.1] - 2026-11-19
  
- * Expire timers as of the start of the runtime turn, saves a clock read per
+ * Fix undefined behavior when a `Debug` formatter of `Condition` reenters the condition
 ```
 
-**File**: `ntex-rt/Cargo.toml` (modified, +1/-1)
+**File**: `ntex-util/Cargo.toml` (modified, +1/-1)
 ```diff
 @@ -1,6 +1,6 @@
  [package]
- name = "ntex-rt"
--version = "4.10.2"
-+version = "4.10.3"
+ name = "ntex-util"
+-version = "4.11.1"
++version = "4.12.0"
  authors = ["ntex contributors <team@ntex.rs>"]
- description = "ntex runtime"
+ description = "Utilities for ntex framework"
  keywords = ["network", "framework", "async", "futures"]
 ```
 
-**File**: `ntex-rt/src/rt/mod.rs` (modified, +10/-0)
+**File**: `ntex-util/src/time/mod.rs` (modified, +116/-3)
 ```diff
-@@ -474,6 +474,16 @@ impl Runtime {
+@@ -2,7 +2,8 @@
+ //!
+ //! Use [`sleep`], [`deadline`] or [`interval`] for asynchronous waits. To run a
+ //! short synchronous callback without polling a timer future, retain a
+-//! [`CallbackTimer`].
++//! [`CallbackTimer`]. [`sleep_precise`] and [`timeout_precise`] wait with
++//! millisecond precision.
+ #![allow(
+     clippy::cast_possible_truncation,
+     clippy::cast_sign_loss,
+@@ -131,13 +132,23 @@ impl CallbackTimer {
+ /// No work is performed while awaiting the returned [`Sleep`]. Timers have a
+ /// granularity of approximately 16 milliseconds by default, see
+ /// [`Builder::timer_resolution`](ntex_rt::Builder::timer_resolution), and are
+-/// not suitable for high-resolution timing. A zero duration still waits for at
+-/// least one timer tick.
++/// not suitable for high-resolution timing, use [`sleep_precise`] instead. A
++/// zero duration still waits for at least one timer tick.
+ #[inline]
+ pub fn sleep<T: Into<Millis>>(dur: T) -> Sleep {
+     Sleep::new(dur.into())
+ }
+ 
++/// Waits until `dur` has elapsed, with millisecond precision.
++///
++/// The returned [`Sleep`] completes within a millisecond after `dur`, plus the
++/// latency of the runtime, see [`Sleep::precise`]. A zero duration waits for
++/// 1 ms.
++#[inline]
++pub fn sleep_precise<T: Into<Millis>>(dur: T) -> Sleep {
++    Sleep::precise(dur.into())
++}
++
+ /// Waits until `dur` has elapsed.
+ ///
+ /// Unlike [`sleep`], a zero-duration deadline never completes.
+@@ -173,6 +184,21 @@ where
+     Timeout::new_with_delay(future, Sleep::new(dur.into()))
+ }
+ 
++/// Requires a future to complete before `dur` has elapsed, with millisecond
++/// precision.
++///
++/// Same as [`timeout`], but the timeout elapses within a millisecond after
++/// `dur`, see [`Sleep::precise`]. A zero duration is an active timeout of
++/// 1 ms.
++#[inline]
++pub fn timeout_precise<T, U>(dur: U, future: T) -> Timeout<T>
++where
++    T: Future,
++    U: Into<Millis>,
++{
++    Timeout::new_with_delay(future, Sleep::precise(dur.into()))
++}
++
+ /// Requires a future to complete before `dur` has elapsed.
+ ///
+ /// If the future completes before the duration has elapsed, then the completed
+@@ -228,6 +254,25 @@ impl Sleep {
          }
      }
  
-+    #[doc(hidden)]
-+    /// Returns the instant the next timer is due, `None` if no timer is set.
++    /// Creates a new sleep future on the precise timer wheel.
 +    ///
-+    /// The timeout of [`PollResult::Pending`] returned by [`poll`](Self::poll)
-+    /// ends at this instant. A driver that waits until this instant, instead of
-+    /// for the timeout, passes the same deadline to every wait for one timer.
-+    pub fn next_deadline(&self) -> Option<Instant> {
-+        self.timer.next_deadline()
++    /// The future completes within a millisecond after `duration` at any
++    /// delay, plus the latency of the runtime, independent of
++    /// [`Builder::timer_resolution`](ntex_rt::Builder::timer_resolution).
++    /// [`reset`](Self::reset) keeps the timer on the precise wheel. Durations
++    /// longer than about 36 hours are clamped, and a zero duration is rounded
++    /// up to 1 ms.
++    ///
++    /// Precise timers wake the runtime more often, see
++    /// [`TimerHandle::precise`]; prefer [`new`](Self::new) for timeouts that do
++    /// not need the precision.
++    #[inline]
++    pub fn precise(duration: Millis) -> Sleep {
++        Sleep {
++            hnd: TimerHandle::precise(u64::from(cmp::max(duration.0, 1))),
++        }
 +    }
 +
-     /// Returns the start of the current runtime turn.
-     ///
-     /// While the runtime is busy, returns the time the driver woke up or the
+     /// Returns `true` if `Sleep` has elapsed.
+     #[inline]
+     pub fn is_elapsed(&self) -> bool {
+@@ -928,4 +973,72 @@ mod tests {
+         <Interval as NotSend<_>>::check();
+         <CallbackTimer as NotSend<_>>::check();
+     }
++
++    /// STATEMENT: Precise sleeps are not rounded to the default 16 ms resolution, a zero
++    /// duration waits for 1 ms, and a reset keeps the precision.
++    ///
++    /// HOW:
++    /// - Await a zero precise sleep and check it took at least 1 ms.
++    /// - Await 20 sequential 1 ms precise sleeps, then reset one 10 s precise sleep to 1 ms and
++    ///   await it 20 times.
++    /// - Check each series takes at least 20 ms and, except on Windows, whose waits are coarse,
++    ///   less than 200 ms; the default wheel needs about 320 ms.
++    #[ntex::test]
++    async fn test_sleep_precise() {
++        let start = Instant::now();
++        sleep_precise(Millis(0)).await;
++        assert!(start.elapsed() >= time::Duration::from_millis(1));
++
++        let start = Instant::now();
++        for _ in 0..20 {
++            sleep_precise(Millis(1)).await;
++        }
++        let elapsed = start.elapsed();
++        assert!(elapsed >= time::Duration::from_millis(20), "{elapsed:?}");
++        #[cfg(not(windows))]
++        assert!(elapsed < time::Duration::from_millis(200), "{elapsed:?}");
++
++        let fut = Sleep::precise(Millis(10_000));
++        let start = Instant::now();
++        for _ in 0..20 {
++            fut.reset(Millis(1));
++            fut.wait().await;
++        }
++        let elapsed = start.elapsed();
++        assert!(elapsed >= time::Duration::from_millis(20), "{elapsed:?}");
++        #[cfg(not(windows))]
++        assert!(elapsed < time::Duration::from_millis(200), "{elapsed:?}");
++    }
++
++    /// STATEMENT: Precise timeouts are not rounded to the default 16 ms resolution, a zero
++    /// duration is an active timeout, and a future that completes in time wins.
++    ///
++    /// HOW:
++    /// - Check a 50 ms 
+```
+
+---
+
+### Incident Patch 3: `b460df6c` (2026-12-03)
+**Commit Message**: Rename WorkerPool and add framework guide
+
+**File**: `docs/16-server-pool.md` (renamed, +115/-20)
+```diff
+@@ -1,14 +1,13 @@
+-# Worker pool design
++# Server Pool Design
+ 
+-This document describes how `ntex-server` runs a pool of workers: how items
++This chapter describes how `ntex-server` runs a pool of workers: how items
+ reach a worker, how readiness is tracked, and how workers fail, restart and
+-stop. It covers the generic layer: `WorkerPool`, `Endpoint`, `EndpointHandle`,
++stop. It covers the generic layer: `ServerPool`, `Endpoint`, `EndpointHandle`,
+ `Server` and `Worker`. A network server registers its listeners as endpoints
+ of this layer and is not described here.
+ 
+-User-facing behavior is documented in the API docs and in the
+-[server guide](../docs/5-server.md). This document explains the mechanisms
+-behind it.
++User-facing behavior is documented in the API docs and in
++[Server](5-server.md). This chapter explains the mechanisms behind it.
+ 
+ ## Overview
+ 
+@@ -29,7 +28,7 @@ EndpointHandle::process
+ 
+ | Component | Runs on | Role |
+ |---|---|---|
+-| `WorkerPool` | caller | Builder; registers endpoints, `start()` starts the server and returns a `Server`. |
++| `ServerPool` | caller | Builder; registers endpoints, `start()` starts the server and returns a `Server`. |
+ | `Endpoint` | see [Endpoint contract](#endpoint-contract) | User type; creates its service on each worker and receives lifecycle hooks. |
+ | `EndpointHandle` | any submitting thread | Submits the items of one endpoint. |
+ | Command loop | thread that called `start()` | Owns the server state: worker set, per-endpoint backlog, status, open endpoints, stop. |
+@@ -63,7 +62,7 @@ endpoints' hooks.
+ 
+ An endpoint is a kind of item with its own service on every worker. Every
+ worker runs every endpoint of its pool. Endpoints are registered with
+-`WorkerPool::endpoint` before the pool starts and are numbered in
++`ServerPool::endpoint` before the pool starts and are numbered in
+ registration order. The number indexes the worker queues, the readiness bits,
+ the backlogs and the metrics. A pool without endpoints does not start.
+ 
+@@ -74,9 +73,9 @@ Endpoints are isolated from each other:
+   delays only its own endpoint's items on that worker.
+ - The server keeps a backlog and an open state per endpoint.
+ 
+-`WorkerPool::endpoint` returns a typed `EndpointHandle<E::Item>`; the `Server`
++`ServerPool::endpoint` returns a typed `EndpointHandle<E::Item>`; the `Server`
+ controller is untyped. Handles submit items once the pool has started and
+-refuse them before. A clone of a `WorkerPool` gets new handles, so a handle
++refuse them before. A clone of a `ServerPool` gets new handles, so a handle
+ always belongs to one pool.
+ 
+ ### Endpoint contract
+@@ -111,6 +110,102 @@ values shared between the endpoints' services on the worker, keyed by type
+ and id, for example a connection limit common to several endpoints. The
+ values live as long as the worker.
+ 
++### Example
++
++The `Squares` endpoint below squares numbers on a pool of two workers. Each
++worker creates its own `Square` service, which sends its results to the
++application through an `async_channel` channel. The items and the endpoint
++must be `Send`; the services are not. `ServerPool` is exported by the
++`ntex-server` crate, so the application depends on `ntex-server` and
++`async-channel` as well as `ntex`.
++
++```rust,no_run
++use std::io;
++
++use ntex::{Ctx, Service};
++use ntex_server::{Endpoint, ServerPool, ServerStatus, WorkerCtx};
++
++/// Squares numbers on the workers and sends the results back.
++#[derive(Clone)]
++struct Squares {
++    results: async_channel::Sender<(String, u64)>,
++}
++
++/// The service of `Squares` on one worker.
++struct Square {
++    worker: String,
++    results: async_channel::Sender<(String, u64)>,
++}
++
++impl Service<(), u64> for Square {
++    type Res = ();
++    type Error = ();
++
++    async fn call(&self, n: u64, _: Ctx<'_, Self, ()>) -> Result<(), ()> {
++        let _ = self.results.send((self.worker.clone(), n * n)).await;
++        Ok(())
++    }
++}
++
++impl Endpoint for Squares {
++    type Item = u64;
++    type Service = Square;
++
++    fn name(&self) -> &str {
++        "squares"
++    }
++
++    async fn create(&self, wrk: &WorkerCtx) -> io::Result<Square> {
++        Ok(Square {
++            worker: wrk.name().to_string(),
++            results: self.results.clone(),
++        })
++    }
++}
++
++#[ntex::main]
++async fn main() -> io::Result<()> {
++    let (tx, rx) = async_channel::unbounded();
++
++    let mut pool = ServerPool::new().name("squares").workers(2);
++    let squares = pool.endpoint(Squares { results: tx });
++    let server = pool.start();
++
++    // the pool has one endpoint, so `Ready` means a worker is ready for it;
++    // items submitted before are refused
++    while server.status() != ServerStatus::Ready {
++        server.status_changed().await;
++    }
++
++    let mut sent = 0;
++    for n in 1..=10 {
++        match squares.process(n) {
++            Ok(()) => sent += 1,
++            Err(n) => println!("{n} refused"),
++        }
++    }
++    for _ in 0..sent {
++        let (worke
+```
+
+**File**: `docs/5-server.md` (modified, +7/-1)
+```diff
+@@ -14,7 +14,9 @@ each worker accepts connections on its own listener. See
+ 
+ The server manages sockets and workers without knowing the connection's
+ protocol. Each worker's service decides how to handle the resulting `Io`,
+-whether it carries HTTP, MQTT, or a custom protocol.
++whether it carries HTTP, MQTT, or a custom protocol. The workers belong to a
++generic `ServerPool`; [Server Pool Design](16-server-pool.md) explains how
++they run their services, route items, and fail, restart, and stop.
+ 
+ For encrypted connections, put a TLS acceptor before the protocol service.
+ Neither the listener nor the protocol implementation needs backend-specific
+@@ -220,6 +222,10 @@ apply to it: its items are not counted, and a worker at the limit still takes
+ them. The API documentation of `ServerBuilder::endpoint()` has a complete
+ example.
+ 
++Endpoints also run without a network server, on a `ServerPool` from the
++`ntex-server` crate. [Server Pool Design](16-server-pool.md#example) has an
++example and describes how the workers run endpoints.
++
+ ## Worker placement and load balancing
+ 
+ Worker placement and load balancing keep connection processing close to the
+```
+
+**File**: `docs/SUMMARY.md` (modified, +1/-0)
+```diff
+@@ -27,6 +27,7 @@
+ - [Securing Connections with TLS](10-tls.md)
+ - [Byte Buffers](9-bytes.md)
+ - [Timers and Time Utilities](12-time.md)
++- [Server Pool Design](16-server-pool.md)
+ - [Cookbook](cookbook.md)
+ 
+ # Migration
+```
+
+**File**: `docs/index.md` (modified, +1/-0)
+```diff
+@@ -73,6 +73,7 @@ listed below the chapters.
+ - [Securing Connections with TLS](./10-tls.md)
+ - [Byte Buffers](./9-bytes.md)
+ - [Timers and Time Utilities](./12-time.md)
++- [Server Pool Design](./16-server-pool.md)
+ - [Cookbook](./cookbook.md)
+ 
+ ## API reference
+```
+
+**File**: `docs/llms.txt` (modified, +1/-0)
+```diff
+@@ -498,6 +498,7 @@ async fn main() -> std::io::Result<()> {
+ - [HTTP/2 with ntex-h2](https://docs.ntex.rs/14-h2.html): standalone HTTP/2 client and server, `ServiceConfig`, pooled and single-connection clients, streams and resets, `Capacity` and flow control, publish and control services
+ - [MQTT with ntex-mqtt](https://docs.ntex.rs/15-mqtt.html): MQTT 3.1.1 and 5 clients and servers, `MqttServiceConfig`, publishing and acks, streaming payloads, flow control, subscriptions, routing, `MqttSink`, protocol and control services
+ - [Timers and Time Utilities](https://docs.ntex.rs/12-time.html): timer wheel design and precision, `Millis` and `Seconds`, `sleep`, `deadline`, `timeout`, `interval`, and callback timers
++- [Server Pool Design](https://docs.ntex.rs/16-server-pool.html): how `ntex-server` runs its workers: endpoints, readiness, routing and load balancing, worker queues, failure and restart, shutdown, and an example of a custom endpoint run on a `ServerPool`
+ 
+ ## API
+ 
+```
+
+**File**: `ntex-server/CHANGES.md` (modified, +6/-4)
+```diff
+@@ -3,10 +3,12 @@
+ ## [4.7.0] - 2026-12-03
+ 
+ * `ServerConfiguration` is replaced by `Endpoint`: a source of items with its
+-  own service on every worker. A `WorkerPool` runs any number of endpoints:
+-  `WorkerPool::endpoint()` registers one and returns its `EndpointHandle`,
+-  and `WorkerPool::start()` starts the workers and returns the server;
+-  `WorkerPool::run()` is removed
++  own service on every worker. A `ServerPool` runs any number of endpoints:
++  `ServerPool::endpoint()` registers one and returns its `EndpointHandle`,
++  and `ServerPool::start()` starts the workers and returns the server;
++  `run()` is removed
++
++* Rename `WorkerPool` to `ServerPool`
+ 
+ * `Server` is no longer generic over the item type, and `net::Server` is the
+   same type. `Server::process()` is replaced by `EndpointHandle::process()`;
+```
+
+**File**: `ntex-server/src/endpoint.rs` (modified, +3/-3)
+```diff
+@@ -13,10 +13,10 @@ use crate::wrk::{Runner, RunnerOps};
+ use crate::{ServerStatus, Worker, metrics::WorkerSlot};
+ 
+ /// A kind of items served by the workers of a
+-/// [`WorkerPool`](crate::WorkerPool).
++/// [`ServerPool`](crate::ServerPool).
+ ///
+ /// An endpoint is registered with
+-/// [`WorkerPool::endpoint`](crate::WorkerPool::endpoint) before the pool
++/// [`ServerPool::endpoint`](crate::ServerPool::endpoint) before the pool
+ /// starts. Each worker creates its own service for every endpoint, and passes
+ /// the items of an endpoint only to that endpoint's service, so an endpoint
+ /// whose service is not ready does not delay the items of other endpoints.
+@@ -207,7 +207,7 @@ impl fmt::Debug for WorkerCtx {
+ }
+ 
+ /// Handle of an endpoint registered with
+-/// [`WorkerPool::endpoint`](crate::WorkerPool::endpoint).
++/// [`ServerPool::endpoint`](crate::ServerPool::endpoint).
+ ///
+ /// Submits items of the endpoint once the pool has started. Clones refer to
+ /// the same endpoint.
+```
+
+**File**: `ntex-server/src/lib.rs` (modified, +2/-2)
+```diff
+@@ -1,6 +1,6 @@
+ //! Worker-based server infrastructure for ntex.
+ //!
+-//! [`WorkerPool`] runs the services of its [`Endpoint`]s across one or more
++//! [`ServerPool`] runs the services of its [`Endpoint`]s across one or more
+ //! worker threads. The [`net`] module builds TCP and Unix domain socket
+ //! servers on top of that pool, with one endpoint per bind or listen call
+ //! and per configured service name. [`Server`] is the controller used to
+@@ -36,7 +36,7 @@ pub use self::metrics::{
+     EndpointMetrics, ListenerMetrics, RuntimeMetrics, ServerMetrics, WorkerEndpointMetrics,
+     WorkerMetrics,
+ };
+-pub use self::pool::WorkerPool;
++pub use self::pool::ServerPool;
+ pub use self::server::Server;
+ pub use self::state::{NoConfig, ServerAppConfig};
+ pub use self::status::ServerStatus;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1259** (2026-12-03): Precise timers (@fafhrd91)
+- **PR #1258** (2026-12-03): Re-design server worker pool (@fafhrd91)
 - **PR #1257** (2026-12-01): Various improvements (@fafhrd91)
 - **PR #1256** (2026-11-30): Close fds (@fafhrd91)
 - **PR #1255** (2026-11-30): Add handshake back-pressure to accept() helpers (@fafhrd91)
 - **PR #1254** (2026-11-30): Iocp cancelation for recv (@fafhrd91)
-- **PR #1253** (closed): Windows mutation checks (@fafhrd91)
-- **PR #1252** (2026-11-30): Accept/shutdown tuning  (@fafhrd91)
 
 ---
 
@@ -2599,34 +3233,62 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Do not panic inside thread local destructor
+## X. short timers armed after no timer expired for a while landing on a coarse wheel 
 
 **RULE**:
-When implementing operations in `ntex-rt/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/12-time.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8dbe270c`: Do not panic inside thread local destructor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b76d8a42`: short timers armed after no timer expired for a while landing on a coarse wheel level and firing late, the wheel clock now moves forward when a timer is armed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-rt/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/12-time.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* `System::try_current()` returns `None` when called from a thread-local
-  destructor after the thread's system storage was destroyed, instead of
-  panicking
+Arming a timer also moves the clock forward to the current time, but not past
+a bucket that is still due. A short timer armed after the wheel sat idle for
+minutes therefore still lands on level 0.
+resolution and arm those timers on the precise wheel. [`sleep_precise`] works
+like [`sleep`], and [`Sleep::precise`], [`Deadline::precise`],
+[`Interval::precise`], [`Timeout::precise`] and [`CallbackTimer::precise`]
+create the other timers on the precise wheel:
+use ntex::time::{Interval, Millis, Timeout, sleep_precise};
+    // the first tick completes immediately, later ticks every 2 ms
+    let int = Interval::precise(Millis(2));
+    for _ in 0..3 {
+        int.tick().await;
+    }
 
+    // fails 3 ms from now and drops the 10 ms sleep
+    let res = Timeout::precise(Millis(3), sleep_precise(Millis(10))).await;
+millisecond after its delay at any delay. A zero duration waits 1 ms (a zero
+[`Deadline`] never completes, as on the default wheel), and delays longer than
+about 36 hours are clamped.
+runtime and the operating system add their own wake-up latency. With the
+tokio runtime, the precise wheel waits on a tokio timer, which rounds its
+deadline up to its own 1 ms tick, so precise timers fire
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+resolution and arm those timers on the precise wheel. [`sleep_precise`] and
+[`timeout_precise`] work like [`sleep`] and [`timeout`], and
+[`Sleep::precise`] creates such a sleep for a hand-written future:
+use ntex::time::{Millis, sleep_precise, timeout_precise};
+    let res = timeout_precise(Millis(3), std::future::pending::<()>()).await;
+millisecond after its delay at any delay. A zero duration waits 1 ms, and
+delays longer than about 36 hours are clamped.
+runtime and the operating system add their own wake-up latency. On Windows,
+waits commonly round to the system timer interrupt, about 15.6 ms by
+default.
+immediately unless the future is already ready.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8dbe270c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b76d8a42` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

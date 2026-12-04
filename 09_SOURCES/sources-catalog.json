@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "1c20d9ef",
+    "sourceVersion": "b76d8a42",
     "license": "Apache-2.0",
-    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
-    "lastHarvestedAt": "2026-12-02T01:06:46.982Z",
+    "contentHash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
+    "lastHarvestedAt": "2026-12-04T06:26:45.076Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {
@@ -12215,8 +12215,8 @@
     "sourceUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceVersion": "hf-scantist-glm-5.3-slim-gguf",
     "license": "Open-Source",
-    "contentHash": "086a2758ceaf0774a379e2f391dce16850a2e9172c7b70c9e0b09c288ce133db",
-    "lastHarvestedAt": "2026-11-29T11:25:56.585Z",
+    "contentHash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
+    "lastHarvestedAt": "2026-12-04T06:26:42.559Z",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf"
   },
   "wquguru-cicada": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T06:16:53.659Z",
-    "lastVerified": "2026-12-04T06:16:53.659Z",
+    "lastChecked": "2026-12-04T06:26:53.907Z",
+    "lastVerified": "2026-12-04T06:26:53.907Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,8 +98,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T01:54:17.950Z",
-    "lastVerified": "2026-12-04T01:54:17.950Z",
+    "lastChecked": "2026-12-04T06:26:48.999Z",
+    "lastVerified": "2026-12-04T06:26:48.999Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -304,8 +304,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T05:45:17.303Z",
-    "lastVerified": "2026-12-04T05:45:17.303Z",
+    "lastChecked": "2026-12-04T06:26:53.898Z",
+    "lastVerified": "2026-12-04T06:26:53.899Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2951,9 +2951,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-03T09:40:48.435Z",
+    "lastChecked": "2026-12-04T06:26:51.428Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-03T09:40:48.435Z"
+    "lastVerified": "2026-12-04T06:26:51.428Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -4352,9 +4352,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-03T11:23:58.998Z",
+    "lastChecked": "2026-12-04T06:26:46.697Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-03T11:23:58.998Z"
+    "lastVerified": "2026-12-04T06:26:46.697Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -5275,9 +5275,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-01T23:44:33.722Z",
+    "lastChecked": "2026-12-04T06:26:44.105Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-01T23:44:33.722Z"
+    "lastVerified": "2026-12-04T06:26:44.105Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -5742,22 +5742,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ntex-rs-ntex": {
-    "name": "ntex",
+    "name": "ntex-rs/ntex",
     "officialUrl": "https://github.com/ntex-rs/ntex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:22:17.065Z",
-    "lastVerified": "2026-12-03T03:22:17.065Z",
+    "lastChecked": "2026-12-04T06:26:43.633Z",
+    "lastVerified": "2026-12-04T06:26:43.633Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
+    "contentHash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1c20d9ef"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -13727,6 +13726,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
     "contentHash": "421f51a21448def5c03f617cff52dac49b825e902de2d1d09f74fd498ff963b1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-scantist-glm-5.3-slim-gguf": {
+    "name": "Scantist/GLM-5.3-SLIM-GGUF",
+    "officialUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T06:26:41.762Z",
+    "lastVerified": "2026-12-04T06:26:41.762Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

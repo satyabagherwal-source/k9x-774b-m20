@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T06:16:58.517Z",
+  "updated_at": "2026-12-04T06:26:55.607Z",
   "stats": {
-    "total_discovered": 14148,
-    "approved_pending_harvest": 13444,
+    "total_discovered": 14160,
+    "approved_pending_harvest": 13456,
     "harvested_count": 0,
     "rejected_count": 704,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 13460,
-      "OFFICIAL_DOCUMENTATION": 394,
+      "OFFICIAL_DOCUMENTATION": 406,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
       "SECURITY_ADVISORIES": 89,
@@ -306358,6 +306358,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
         "fileName": "aleo-labs-protocol-snarkos-learnings.md"
+      }
+    },
+    "SRC-0FB7B920E379": {
+      "id": "SRC-0FB7B920E379",
+      "url": "https://docs.ntex.rs/api/ntex/time/index.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/index.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.379Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-B17C053D3F5D": {
+      "id": "SRC-B17C053D3F5D",
+      "url": "https://docs.ntex.rs/api/ntex/rt/struct.Builder.html",
+      "title": "https://docs.ntex.rs/api/ntex/rt/struct.Builder.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.492Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-34EF99FA235A": {
+      "id": "SRC-34EF99FA235A",
+      "url": "https://docs.ntex.rs/api/ntex/time/struct.CallbackTimer.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/struct.CallbackTimer.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-E6FD78944D88": {
+      "id": "SRC-E6FD78944D88",
+      "url": "https://docs.ntex.rs/api/ntex/time/struct.Deadline.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/struct.Deadline.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.719Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-A67E2E14A86E": {
+      "id": "SRC-A67E2E14A86E",
+      "url": "https://docs.ntex.rs/api/ntex/time/fn.deadline.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/fn.deadline.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.829Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-52B19C194CAE": {
+      "id": "SRC-52B19C194CAE",
+      "url": "https://docs.ntex.rs/api/ntex/time/struct.Interval.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/struct.Interval.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:54.942Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-00EEDC3A1A22": {
+      "id": "SRC-00EEDC3A1A22",
+      "url": "https://docs.ntex.rs/api/ntex/time/fn.interval.html",
+      "title": "https://docs.ntex.rs/api/ntex/time/fn.interval.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.053Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-D21E894E21BA": {
+      "id": "SRC-D21E894E21BA",
+      "url": "https://docs.ntex.rs/api/ntex/util/keepalive/struct.KeepAlive.html",
+      "title": "https://docs.ntex.rs/api/ntex/util/keepalive/struct.KeepAlive.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.184Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-26E5AD5DAC22": {
+      "id": "SRC-26E5AD5DAC22",
+      "url": "https://docs.ntex.rs/14-h2.html",
+      "title": "https://docs.ntex.rs/14-h2.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.285Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-E03A2445A5A9": {
+      "id": "SRC-E03A2445A5A9",
+      "url": "https://docs.ntex.rs/15-mqtt.html",
+      "title": "https://docs.ntex.rs/15-mqtt.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-33EE0C50E698": {
+      "id": "SRC-33EE0C50E698",
+      "url": "https://docs.ntex.rs/12-time.html",
+      "title": "https://docs.ntex.rs/12-time.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
+      }
+    },
+    "SRC-D9DFAD72E51D": {
+      "id": "SRC-D9DFAD72E51D",
+      "url": "https://docs.ntex.rs/16-server-pool.html",
+      "title": "https://docs.ntex.rs/16-server-pool.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T06:26:55.607Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
+        "fileName": "ntex-rs-ntex-learnings.md"
       }
     }
   }

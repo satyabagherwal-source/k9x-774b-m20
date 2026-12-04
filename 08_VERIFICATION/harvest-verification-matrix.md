@@ -15980,3 +15980,5 @@
 | `CYCLE-20261204-CDL8` | `2026-12-04T06:16:46.028Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md` | Yes (`db7004f3...`) |
 | `CYCLE-20261204-CEE2` | `2026-12-04T06:16:47.066Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12166` | Yes (`c527755d...`) |
 | `CYCLE-20261204-CGRI` | `2026-12-04T06:16:50.142Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12187` | Yes (`bcb4508a...`) |
+| `CYCLE-20261204-P5VD` | `2026-12-04T06:26:42.553Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`5e33d98a...`) |
+| `CYCLE-20261204-P7TA` | `2026-12-04T06:26:45.070Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12188` | Yes (`921eef99...`) |

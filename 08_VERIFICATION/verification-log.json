@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-B7GC",
-    "timestamp": "2026-12-02T21:08:18.684Z",
-    "repository": "CrawlCove/xml-sitemap-validator",
-    "learningId": "learn-github-crawlcove-xml-sitemap-validator",
-    "contentHash": "b6dba40a6d5327b0b3506375d215caf54d2dbe25ae9421c46f71f5c4889fcb4d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-BH87",
-    "timestamp": "2026-12-02T21:08:31.351Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "c353359e7dd3f2ee9d96536f55503ef387af5e37149306cdf4ad27b2e927cbed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-PUHC",
     "timestamp": "2026-12-02T21:19:41.712Z",
     "repository": "prof18/feed-flow",
@@ -7490,6 +7460,36 @@
     "repository": "pingcap/autoflow",
     "learningId": "learn-github-pingcap-autoflow",
     "contentHash": "bcb4508ab980225a99e33ec90e05d60c802c8c379d405292b21d20bb5db0e50b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-P5VD",
+    "timestamp": "2026-12-04T06:26:42.553Z",
+    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-P7TA",
+    "timestamp": "2026-12-04T06:26:45.070Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

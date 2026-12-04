@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T06:16:50.156Z",
+  "last_updated": "2026-12-04T06:26:45.085Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "a28119899d7ec4df3d2eb1ca5dbe175ec8f773f11e3ed5110be3990ca10a5bd9",
-      "verified_at": "2026-12-02T01:06:46.991Z",
+      "content_hash": "921eef994c5c1eb4ec64ff2f9571ca2929ecf0a564c5ba0b472bedf288aa4383",
+      "verified_at": "2026-12-04T06:26:45.084Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:06:46.991Z"
+      "last_updated": "2026-12-04T06:26:45.084Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -18381,14 +18381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-scantist-glm-5-3-slim-gguf",
-      "content_hash": "086a2758ceaf0774a379e2f391dce16850a2e9172c7b70c9e0b09c288ce133db",
-      "verified_at": "2026-11-29T11:25:56.592Z",
+      "content_hash": "5e33d98a8cc54711bcaabb10d2077f1a1010356e25726e83181803095e474b53",
+      "verified_at": "2026-12-04T06:26:42.568Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T11:25:56.592Z"
+      "last_updated": "2026-12-04T06:26:42.568Z"
     },
     "wquguru/cicada": {
       "repository": "wquguru/cicada",
