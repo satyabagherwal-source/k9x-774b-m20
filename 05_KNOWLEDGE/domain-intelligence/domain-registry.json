@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T00:08:12.733Z",
+  "last_updated": "2026-12-04T00:18:07.129Z",
   "total_records": 3273,
   "domains": {
     "A": {
@@ -10006,8 +10006,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2fd280545fedc1827ab90d8f16fd2d24aaa52e146ce34f69393802751129aa2d",
-      "created_at": "2026-12-03T22:37:56.233Z"
+      "content_hash": "77985b65f0c86f1ea22cce7b6776bd6b441214d6880f1b5275ad3d9d5c286be4",
+      "created_at": "2026-12-04T00:18:07.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10291,8 +10291,8 @@
       "title": "Research & Knowledge Intelligence: Efficient-Large-Model/Open-H3-Regenerate-2K Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-research-knowledge-intelligence-e.md",
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "content_hash": "6789c9bae8dfd553dd9f6d04ce5492d94023566b06bb9cc10a5be12515ac9927",
-      "created_at": "2026-11-29T03:36:03.930Z"
+      "content_hash": "880754213a989b7bb891461d1c29ea71b55c7151b3510dc5e940701e342c5c54",
+      "created_at": "2026-12-04T00:17:52.755Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-core-invariants",
@@ -10351,8 +10351,8 @@
       "title": "Research & Knowledge Intelligence: hf-efficient-large-model-open-h3-regenerate-2k-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-efficient-large-model-open-h3-regenerate-2k-learnings-research-knowledge-inte.md",
       "repository": "hf-efficient-large-model-open-h3-regenerate-2k-learnings",
-      "content_hash": "b76a893918e550eb13ac735182d85190bb78fd1002f08eb3a6cbce877a48b534",
-      "created_at": "2026-11-29T03:36:15.473Z"
+      "content_hash": "7d611d7a4d28991353a7bf1409ce413d27b69439a665b13c3ec445a514b09df5",
+      "created_at": "2026-12-04T00:18:04.578Z"
     },
     "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-milvus-io-milvus-learnings-core-invariants",
@@ -12664,8 +12664,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "22e5d713030732b27519e21a826f01df30625c9cfda7513bfa8e5f63a07bc043",
-      "created_at": "2026-12-03T23:40:01.478Z"
+      "content_hash": "96b76bd646170b9dda9372963cee392d17345e39955904068afde662a7e21077",
+      "created_at": "2026-12-04T00:18:05.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",

@@ -15878,3 +15878,4 @@
 | `CYCLE-20261203-TF47` | `2026-12-03T23:58:06.535Z` | `speridlabs/idol` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-idol-learnings.md` | Yes (`e3e27816...`) |
 | `CYCLE-20261204-5YFF` | `2026-12-04T00:07:51.435Z` | `Comfy-Org/Wan-2.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md` | Yes (`54546585...`) |
 | `CYCLE-20261204-69EO` | `2026-12-04T00:08:05.664Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 10129` | Yes (`9244713f...`) |
+| `CYCLE-20261204-IU5V` | `2026-12-04T00:17:52.435Z` | `Efficient-Large-Model/Open-H3-Regenerate-2K` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-efficient-large-model-open-h3-regenerate-2k-learnings.md` | Yes (`29970747...`) |

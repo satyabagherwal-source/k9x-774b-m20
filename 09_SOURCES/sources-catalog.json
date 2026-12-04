@@ -11645,8 +11645,8 @@
     "sourceUrl": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
     "sourceVersion": "hf-efficient-large-model-open-h3-regenerate-2k",
     "license": "Open-Source",
-    "contentHash": "3bb9d5d119aea4362ef0d5b777529a2197d73274c5a3b75e80b479baec335194",
-    "lastHarvestedAt": "2026-11-29T03:36:03.683Z",
+    "contentHash": "299707471593d79576bf5eba80231d4cc6a6689dfc3486536b98c89aa03b07ee",
+    "lastHarvestedAt": "2026-12-04T00:17:52.439Z",
     "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k"
   },
   "hf-atomicchat-lfm3-1.7b-uncensored-gguf": {
