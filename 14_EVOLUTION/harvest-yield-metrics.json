@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:54:26.840Z",
-  "total_cycles_completed": 15078,
-  "total_learnings_persisted": 15078,
-  "total_rules_promoted": 13169,
+  "last_updated": "2026-12-04T02:04:26.637Z",
+  "total_cycles_completed": 15081,
+  "total_learnings_persisted": 15081,
+  "total_rules_promoted": 13171,
   "history": [
-    {
-      "timestamp": "2026-12-03T15:10:44.626Z",
-      "repository": "xevrion/hatchzip",
-      "learningId": "learn-github-xevrion-hatchzip",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T15:10:46.301Z",
-      "repository": "meta/docusaurus",
-      "learningId": "learn-github-meta-docusaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T15:10:49.472Z",
-      "repository": "chocoford/ExcalidrawZ",
-      "learningId": "learn-github-chocoford-excalidrawz",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T15:10:52.554Z",
       "repository": "trufflesecurity/trufflehog",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T01:54:26.840Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T02:04:09.451Z",
+      "repository": "sensenova/SenseNova-Loop-9B-Preview",
+      "learningId": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T02:04:17.246Z",
+      "repository": "BuilderIO/builder",
+      "learningId": "learn-github-builderio-builder",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T02:04:26.637Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

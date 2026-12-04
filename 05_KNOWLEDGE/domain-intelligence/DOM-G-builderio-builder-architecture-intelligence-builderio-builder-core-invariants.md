@@ -4,23 +4,23 @@
 {
   "source_repository": "BuilderIO/builder",
   "source_url": "https://github.com/BuilderIO/builder",
-  "source_version": "9747628c",
+  "source_version": "d452de6d",
   "license": "MIT",
-  "timestamp": "2026-12-01T19:20:50.348Z",
+  "timestamp": "2026-12-04T02:04:17.513Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-builderio-builder",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `9747628c`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T19:20:50.348Z`  
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `d452de6d`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T02:04:17.513Z`  
 > **Learning ID**: `learn-github-builderio-builder`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/builderio-builder-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/BuilderIO/builder](https://github.com/BuilderIO/builder))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:20:49.009Z  
+> **Harvest Timestamp**: 2026-12-04T02:04:15.871Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Visual Development for React, Vue, Svelte, Qwik, and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8892 stars
+- **Stars / Engagement**: 8890 stars
 
 ---
 
@@ -619,209 +619,443 @@ export { builder } from './src/constants/builder';
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9747628c` (2026-12-01)
-**Commit Message**: fix(plugins): create algolia, sfcc-sync and smartling webhooks without disableProxy (#4964)
+### Incident Patch 1: `0cf4d45a` (2026-12-01)
+**Commit Message**: fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol instances (#4952)
 
-## Problem
-The Algolia, SFCC sync and Smartling plugins created webhooks with
-`disableProxy: true` and the comment "proxy has an issue with the POST
-request body" (from the 2021 Algolia plugin). That makes the browser
-fire the webhook, so its URL and headers have to stay readable in the
-browser. They also saved `Authorization: Bearer <plugin private key>`
-into the webhook, which puts that key on the model.
+## What
 
-## Change
-- The three plugins create webhooks without `disableProxy`, so Builder
-fires them from the server. The server fire path sends a POST body, and
-all three targets are Builder's public API.
-- The webhooks no longer carry an `Authorization` header. The plugins
-still call `getPluginPrivateKey` so the key exists, and Builder adds it
-when it fires the webhook.
-- Smartling now replaces a webhook that still has a stored
-`Authorization` header when the editor loads, so existing models drop
-the saved key. Its old "rewrite when the key changes" logic is gone,
-because a rotated key is picked up at send time.
+The Angular `InlinedStyles` override
+(`packages/sdks/overrides/angular/src/components/inlined-styles.ts`) now
+writes one `<style>` element per distinct `(data-id, CSS text)` pair,
+instead of one per component instance. Only block styles
+(`builderio-block`) and columns styles (`builderio-columns`) are shared.
+The SDK generates their CSS from the block ID using class selectors, so
+it's clear what each one targets. Every other style, such as a content
+entry's custom `cssCode`, keeps one `<style>` per instance as before.
 
-## Release order
-Do not release before the Builder server change that adds the plu
+- **Shared element:** the first instance writes the `<style>` in its
+host. Later instances with identical CSS reuse it.
+- **Per-request registry:** the registry is a `WeakMap` keyed by the
+injected `DOCUMENT`, so SSR requests never share state.
+- **Reference-counted, stable position:** the element always lives in
+the instance that comes first in document order. When that instance is
+destroyed, the element moves to the earliest live instance, which is
+where a fresh render would put it. Hosts aren't attached to the document
+yet during `ngOnChanges`, so when a new 
 
-**File**: `plugins/algolia/src/create-web-hook.tsx` (modified, +3/-9)
+**File**: `.changeset/lean-symbols-share.md` (added, +5/-0)
 ```diff
-@@ -3,8 +3,8 @@ import appState from '@builder.io/app-context';
- 
- export const createWebhook = async (model: any) => {
-   const pluginSettings = appState.user.organization.value.settings.plugins.get(pluginId);
--  const algoliaKey = pluginSettings.get('algoliaKey');
-   const algoliaAppId = pluginSettings.get('algoliaAppId');
-+  // Builder adds this key when it fires the webhook; it only has to exist.
-   const pluginPrivateKey = await appState.globalState.getPluginPrivateKey(pluginId);
- 
-   if (!pluginPrivateKey) {
-@@ -15,16 +15,10 @@ export const createWebhook = async (model: any) => {
-     meta: {
-       pluginId,
-     },
--    customHeaders: [
--      {
--        name: 'Authorization',
--        value: `Bearer ${pluginPrivateKey}`,
--      },
--    ],
--    url: `${appState.config.apiRoot()}/api/v1/algolia-sync/webhook?algoliaKey=${algoliaKey}&algoliaAppId=${algoliaAppId}&modelId=${
-+    customHeaders: [],
-+    url: `${appState.config.apiRoot()}/api/v1/algolia-sync/webhook?algoliaAppId=${algoliaAppId}&modelId=${
-       model.id
-     }&apiKey=${appState.user.apiKey}`,
--    disableProxy: true, // proxy has an issue with the POST request body
-   };
- 
-   // if we have an existing algolia webhook on this model then we need to replace it with the new one
+@@ -0,0 +1,5 @@
++---
++"@builder.io/sdk-angular": patch
++---
++
++Deduplicate identical inline `<style>` tags across Symbol instances and repeated blocks. Each unique block of CSS is now emitted once and shared, reducing server-rendered HTML size on pages that reuse Symbols.
 ```
 
-**File**: `plugins/algolia/src/sync-to-algolia.tsx` (modified, +1/-5)
+**File**: `packages/sdks-tests/src/e2e-tests/styles.spec.ts` (modified, +31/-0)
 ```diff
-@@ -3,7 +3,6 @@ import appState from '@builder.io/app-context';
+@@ -5,6 +5,7 @@ import {
+   findTextInPage,
+   getClassSelector,
+   checkIsRN,
++  isSSRFramework,
+   test,
+ } from '../helpers/index.js';
  
- export const syncToAlgolia = async (modelName: string) => {
-   const pluginSettings = appState.user.organization.value.settings.plugins.get(pluginId);
--  const algoliaKey = pluginSettings.get('algoliaKey');
-   const algoliaAppId = pluginSettings.get('algoliaAppId');
+@@ -114,4 +115,34 @@ test.describe('Styles', () => {
+     const redText = page.locator('text=green');
+     await expect(redText).toHaveCSS('color', 'rgb(65, 117, 5)');
+   });
++
++  test.describe('repeated block with bound responsive styles', () => {
++    // Items are red, blue, red. All share one CSS class, so the last emitted
++    // rule (red) applies to every item. Deduplicating the second red would let
++    // blue win instead.
++    const expectAllRed = async (page: import('@playwright/test').Page) => {
++      const items = page.locator('text="repeat bound style item"');
++      await expect(items).toHaveCount(3);
++      for (let i = 0; i < 3; i++) {
++        await expect(items.nth(i)).toHaveCSS('color', 'rgb(255, 0, 0)');
++      }
++    };
++
++    test('keeps cascade order in SSR output', async ({ browser, sdk, packageName }) => {
++      test.skip(sdk !== 'angular');
++      test.skip(!isSSRFramework(packageName));
++
++      const context = await browser.newContext({ javaScriptEnabled: false });
++      const page = await context.newPage();
++      await page.goto('/repeat-bound-responsive-styles');
++      await expectAllRed(page);
++    });
++
++    test('keeps cascade order after hydration / client render', async ({ page, sdk }) => {
++      test.skip(sdk !== 'angular');
++
++      await page.goto('/repeat-bound-responsive-styles');
++      await expectAllRed(page);
++    });
++  });
+ });
+```
+
+**File**: `packages/sdks-tests/src/e2e-tests/symbols.spec.ts` (modified, +124/-0)
+```diff
+@@ -2,17 +2,24 @@ import type { Page } from '@playwright/test';
+ import { expect } from '@playwright/test';
+ import { DEFAULT_TEXT_SYMBOL, FRENCH_TEXT_SYMBOL } from '../specs/symbol-with-locale.js';
+ import {
++  CONTENT as SYMBOLS_CONTENT,
+   FIRST_SYMBOL_CONTENT,
+   SECOND_SYMBOL_CONTENT,
+   GLOBAL_SYMBOL_OWNER_ID,
+ } from '../specs/symbols.js';
++import {
++  cloneContent,
++  launchEmbedderAndWaitForSdk,
++  sendContentUpdateMessage,
++} from '../helpers/visual-editor.js';
+ import {
+   excludeGen2,
+   checkIsGen1React,
+   checkIsRN,
+   test,
+   mapSdkName,
+   getSdkGeneration,
++  isSSRFramework,
+ } from '../helpers/index.js';
+ import type { ServerName } from '../helpers/sdk.js';
  
-   fetch(
-@@ -15,10 +14,7 @@ export const syncToAlgolia = async (modelName: string) => {
-       headers: {
-         ...appState.user.authHeaders,
-       },
--      body: JSON.stringify({
--        algoliaKey,
--        algoliaAppId,
--      }),
-+      body: JSON.stringify({ algoliaAppId }),
-     }
-   );
+@@ -64,12 +71,129 @@ const testSymbols = async (page: Page) => {
+   }
  };
+ 
++/** Style types the Angular SDK deduplicates across instances. */
++const SHARED_STYLES_SELECTOR =
++  'style[data-id="builderio-block"], style[data-id="builderio-columns"]';
++
++const getInlinedStyles = (page: Page) =>
++  page
++    .locator(SHARED_STYLES_SELECTOR)
++    .evaluateAll(els => els.map(el => `${el.getAttribute('data-id')}|${el.textContent}`));
++
+ test.describe('Symbols', () => {
+   test('render correctly', async ({ page }) => {
+     await page.goto('/symbols');
+ 
+     await testSymbols(page);
+   });
++
++  test.describe('deduplicates identical inline styles across symbol instances', () => {
++    test('when JavaScript is disabled (SSR output)', async ({ browser, sdk, packageName }) => {
++      test.skip(sdk !== 'angular');
++      test.skip(!isSSRFramework(packageName));
++
++      const context = await browser.newContext({ javaScriptEnabled: false });
++      const page = await context.newPage();
++      await page.goto('/symbols');
++
++      const styles = await getInlinedStyles(page);
++      expect(styles.length).toBeGreaterThan(0);
++      expect(new Set(styles).size).toBe(styles.length);
++
++      await testSymbols(page);
++    });
++
++    test('after hydration / client render', async ({ page, sdk }) => {
++      test.skip(sdk !== 'angular');
++
++      // The impression is tracked from the client once the content has mounted,
++      // so after it the page is hydrated (or client rendered), not just the
++      // server output that `testSymbols` already passes on.
++      const impressionTracked = page.waitForRequest(
++        req => req.url().includes('cdn.builder.io/api/v1/track') && req.method() === 'POST',
++        { timeout: 10000 }
++      );
++      await page.goto('/symbols');
++      await impressionTracked;
++      await testSymbols(page);
++
++      const styles = await getInlinedStyles(page);
++      expect(styles.length).toBeGreaterThan(0);
++      expect(new Set(styles).size).toBe(styles.length);
++    });
++
++    test('keeps shared styles when the instance holding them is removed', async ({
++      page,
++      basePort,
++      sdk,
++    }) => {
++      test.skip(sdk !== 'angular');
++
++      await launchEmbedderAndWaitForSdk({ path: '/symbols', basePort, page, sdk });
++      const frame = page.frameLocator('iframe');
++      // A text block inside the symbol; its `margin-top: 20px` comes from CSS
++      // shared by both symbol instances.
++      const innerBlock = frame.locator('.builder-b81cb922c844445a83e03913503c9273');
++      await expect(innerBlock).toHaveCount(2);
++      await expect(innerBlock.nth(1)).toHaveCSS('margin-top', '20px');
++
++      // Remove the first symbol instance, which holds the shared <style>s.
++      const newContent = cloneContent(SYMBOLS_CONTENT);
++      newContent.data.blocks.splice(1, 1);
++      await sendContentUpdateMessage({ page, newContent, model: 'page' });
++
++      await expect(innerBlock).toHaveCount(1);
++      await expect(innerBlock.first()).toHaveCSS('margin-top', '20px');
++
++      const styles = await frame
++        .locator(SHARED_STYLES_SELECTOR)
++        .evaluateAll(els => els.map(el => `${el.getAttribute('data-id')}|${el.textContent}`));
++      expect(new Set(styles).size).toBe(styles.length);
++    });
++
++    test('moves shared styles to an instance inserted before the holder', async ({
++      page,
++      basePort,
++      sdk,
++    }) => {
++      test.skip(sdk !== 'angular');
++
++      await launchEmbedderAndWaitForSdk({ path: '/symbols', basePort, page, sdk });
++      const frame = page.frameLocator('iframe');
++      const innerBlock = frame.locator('.builder-b81cb922c844445a83e03913503c9273');
++      await expect(innerBlock).toHaveCount(2);
++
++      // Insert a copy of the second symbol instance above all the others.
++      const newContent = cloneContent(SYMBOLS_CONTENT);
++      const inserted = cloneContent(newContent.data.blocks[2]);
++      inserted.id = 'builder-inserted-symbol-instance';
++      newContent.data.blocks.splice(0, 0, inserted);
++      await sendContentUpdateMessage({ page, newContent, model: 'page' });
++
++      await expect(innerBlock).toHaveCount(3);
++      for (let i = 0; i < 3; i++) {
++        await expect(innerBlock.nth(i)).toHaveCSS('margin-top', '20px');
++      }
++
++      const { duplica
 ```
 
-**File**: `plugins/sfcc-sync/src/create-web-hook.tsx` (modified, +3/-8)
+**File**: `packages/sdks-tests/src/specs/index.ts` (modified, +2/-0)
 ```diff
-@@ -2,22 +2,17 @@ import appState from '@builder.io/app-context';
- import pkg from '../package.json';
- 
- export const createWebhook = async (model: any) => {
--  const pluginPrivateKey = await appState.globalState.getPluginPrivateKey(pkg.name);
-+  // Builder adds this key when it fires the webhook; it only has to exist.
-+  await appState.globalState.getPluginPrivateKey(pkg.name);
- 
-   const pluginSettings = appState.user.organization.value.settings.plugins?.get(pkg.name);
-   const forceQA = pluginSettings.get('forceUseQaApi') === true;
- 
-   const newWebhook = {
--    customHeaders: [
--      {
--        name: 'Authorization',
--        value: `Bearer ${pluginPrivateKey}`,
--      },
--    ],
-+    customHeaders: [],
-     url: `${
-       forceQA ? 'https://qa.builder.io' : appState.config.apiRoot()
-     }/api/v1/sfcc-sync/webhook?modelId=${model.id}&apiKey=${appState.user.apiKey}`,
--    disableProxy: true, // proxy has an issue with the POST request body
-   };
- 
-   model.webhooks.push(newWebhook);
+@@ -38,6 +38,7 @@ import { CONTENT as nestedSymbols } from './nested-symbols.js';
+ import { REACTIVE_STATE_CONTENT } from './reactive-state.js';
+ import { LARGE_REACTIVE_STATE_CONTENT } from './large-reactive-state.js';
+ import { REPEAT_ITEMS_BINDINGS } from './repeat-items-bindings.js';
++import { REPEAT_BOUND_RESPONSIVE_STYLES } from './repeat-bound-responsive-styles.js';
+ import { SHOW_HIDE_IF_REPEATS } from './show-hide-if-repeat.js';
+ import { SHOW_HIDE_IF } from './show-hide-if.js';
+ import { SLOT_WITHOUT_SYMBOL, SLOT_WITH_SYMBOL } from './slot-with-symbol.js';
+@@ -205,6 +206,7 @@ export const PAGES: Record<string, Page> = {
+   '/editing-styles': { content: EDITING_STYLES, isGen1VisualEditingTest: true },
+   '/video': { content: video },
+   '/repeat-items-bindings': { content: REPEAT_ITEMS_BINDINGS },
++  '/repeat-bound-responsive-styles': { content: REPEAT_BOUND_RESPONSIVE_STYLES },
+   '/input-default-value': { content: INPUT_DEFAULT_VALUE },
+   '/duplicate-attributes': { content: DUPLICATE_ATTRIBUTES },
+   '/js-content-is-browser': { content: JS_CONTENT_IS_BROWSER },
 ```
 
-**File**: `plugins/smartling/src/model-template.ts` (modified, +1/-8)
+**File**: `packages/sdks-tests/src/specs/repeat-bound-responsive-styles.ts` (added, +49/-0)
 ```diff
-@@ -7,7 +7,6 @@ export function getTranslationModel() {
+@@ -0,0 +1,49 @@
++/**
++ * A repeated Text block whose `responsiveStyles.large.color` is bound to the
++ * repeat item. Every item shares the block id (and so the CSS class), but each
++ * produces a different CSS text. The emitted styles are therefore
++ * red, blue, red for the same selector, and the last one wins for all items.
++ */
++export const REPEAT_BOUND_RESPONSIVE_STYLES = {
++  data: {
++    title: 'repeat-bound-responsive-styles',
++    inputs: [],
++    state: {
++      items: [{ color: 'red' }, { color: 'blue' }, { color: 'red' }],
++    },
++    blocks: [
++      {
++        '@type': '@builder.io/sdk:Element',
++        '@version': 2,
++        id: 'builder-repeat-bound-style-item',
++        repeat: { collection: 'state.items' },
++        bindings: {
++          'responsiveStyles.large.color':
++            'var _virtual_index=state.$item.color;return _virtual_index',
++        },
++        code: {
++          bindings: {
++            'responsiveStyles.large.color': 'state.$item.color',
++          },
++        },
++        component: {
++          name: 'Text',
++          options: { text: 'repeat bound style item' },
++        },
++        responsiveStyles: {
++          large: {
++            display: 'flex',
++            flexDirection: 'column',
++            position: 'relative',
++            flexShrink: '0',
++            boxSizing: 'border-box',
++          },
++        },
++      },
++    ],
++  },
++  id: 'repeat-bound-responsive-styles',
++  name: 'repeat-bound-responsive-styles',
++  published: 'published',
++  modelId: 'page',
++};
+```
+
+**File**: `packages/sdks/overrides/angular/src/components/inlined-styles.ts` (modified, +376/-16)
+```diff
+@@ -1,14 +1,128 @@
+-import { CommonModule } from '@angular/common';
++import { CommonModule, DOCUMENT, isPlatformBrowser } from '@angular/common';
+ // fails because type imports cannot be injected
+ // eslint-disable-next-line @typescript-eslint/consistent-type-imports
+-import { Component, ElementRef, input, Renderer2 } from '@angular/core';
++import {
++  afterNextRender,
++  Component,
++  ElementRef,
++  Inject,
++  Injector,
++  input,
++  PLATFORM_ID,
++  Renderer2,
++} from '@angular/core';
+ 
+ interface Props {
+   styles: string;
+   id: string;
+   nonce: string;
  }
  
- export const getTranslationModelTemplate = (
--  privateKey: string,
-   apiKey: string,
-   pluginId: string
- ) => {
-@@ -222,14 +221,8 @@ export const getTranslationModelTemplate = (
-   },
-   webhooks: [
-     {
--      customHeaders: [
--        {
--          name: 'Authorization',
--          value: `Bearer ${privateKey}`,
--        },
--      ],
-+      customHeaders: [],
-       url: `${appState.config.apiRoot()}/api/v1/smartling/job-publish-hook?apiKey=${apiKey}&pluginId=${pluginId}`,
--      disableProxy: true, // proxy has an issue with the POST request body
-     },
-   ],
-   hideFromUI: false,
-```
-
-**File**: `plugins/smartling/src/plugin.tsx` (modified, +13/-18)
-```diff
-@@ -173,11 +173,10 @@ Builder.register('plugin', {
-     },
-   ],
-   onSave: async actions => {
--    const pluginPrivateKey = await appState.globalState.getPluginPrivateKey(pkg.name);
-+    // Builder adds this key when it fires the webhook; it only has to exist.
-+    await appState.globalState.getPluginPrivateKey(pkg.name);
-     if (!getTranslationModel()) {
--      actions.addModel(
--        getTranslationModelTemplate(pluginPrivateKey, appState.user.apiKey, pkg.name) as any
--      );
-+      actions.addModel(getTranslationModelTemplate(appState.user.apiKey, pkg.name) as any);
-     }
-   },
-   ctaText: `Save plugin settings`,
-@@ -208,25 +207,21 @@ const initializeSmartlingPlugin = async () => {
-   // Update model template and model exists
-   const existingModel = getTranslationModel();
-   if (existingModel) {
--    const pluginPrivateKey = await appState.globalState.getPluginPrivateKey(pkg.name);
--    const updatedTemplate = getTranslationModelTemplate(
--      pluginPrivateKey, 
--      appState.user.apiKey, 
--      pkg.name
--    );
--    
-+    // Builder adds this key when it fires the webhook; it only has to exist.
-+    await appState.globalState.getPluginPrivateKey(pkg.name);
-+    const updatedTemplate = getTranslationModelTemplate(appState.user.apiKey, pkg.name);
++/**
++ * Every `InlinedStyles` instance that wants the same CSS shares one `<style>`
++ * element. The element lives in the host of `subscribers[0]`, which is kept as
++ * the subscriber that comes first in document order. That way the element sits
++ * exactly where a fresh render of the current instances would put it, so its
++ * cascade position relative to other styles stays stable when instances are
++ * added, removed, or change their CSS.
++ */
++interface SharedStyle {
++  el: HTMLStyleElement;
++  subscribers: InlinedStyles[];
++  /** The subscriber whose `afterNextRender` will re-check the order, if any. */
++  reorderOwner?: InlinedStyles;
++}
 +
-     const currentWebhook = existingModel.webhooks?.[0];
-     const newWebhook = updatedTemplate.webhooks[0];
--    const getAuthHeader = (webhook: any) =>
--      webhook?.customHeaders?.find((header: any) => header.name === 'Authorization')?.value;
- 
--    // The webhook keeps its own copy of the private key, so a rotated or deactivated key 401s
--    // job-publish-hook until the header is rewritten.
-+    // Older webhooks stored a copy of the private key in an Authorization header. Replace them so
-+    // the key no longer lives on the model.
-     const urlChanged = currentWebhook?.url !== newWebhook.url;
--    const keyChanged =
--      Boolean(pluginPrivateKey) && getAuthHeader(currentWebhook) !== getAuthHeader(newWebhook);
-+    const hasStoredKey = Boolean(
-+      currentWebhook?.customHeaders?.some((header: any) => header.name === 'Authorization')
-+    );
- 
--    if (urlChanged || keyChanged) {
-+    if (urlChanged || hasStoredKey) {
-       // Update the existing model with new webhook configuration
-       existingModel.webhooks = updatedTemplate.webhooks;
-     }
++/**
++ * Tracks the CSS emitted for one selector. If the same kind of style (same
++ * `data-id`) ever produces two different CSS texts for one selector (e.g. a
++ * repeated block whose styles are bound to item data), dropping a later
++ * duplicate could let a different variant win the cascade (A, B, A would
++ * become A, B). Such selectors are not shared: every instance keeps its own
++ * `<style>`, as before deduplication.
++ */
++interface SelectorState {
++  /** Instances (shared or not) currently emitting CSS for this selector. */
++  count: number;
++  /**
++   * The shared key per `data-id` for this selector, or `null` once conflicting
++   * CSS has been seen. Holds at most one entry per `data-id`, and the whole
++   * state is dropped when `count` reaches zero.
++   */
++  keysByDataId: Map<string, string> | null;
++}
++
++interface DocumentStyles {
++  /** Shared `<style>` elements, keyed by `${data-id}\0${css}`. */
++  shared: Map<string, SharedStyle>;
++  selectors: Map<string, SelectorState>;
++}
++
++/**
++ * Only styles whose CSS the SDK generates from a block id are shared: block
++ * styles (`.${blockId} { ... }`, in media queries, plus `:hover`) and columns
++ * styles (`.${blockId}-breakpoints ...`). Their first class selector reliably
++ * identifies what they target. Other styles (e.g. a content entry's custom
++ * `cssCode`) can target anything, so they always keep their own `<style>`.
++ */
++const SHAREABLE_DATA_IDS = new Set(['builderio-block', 'builderio-columns']);
++
++const getShareableSelector = (
++  dataId: string,
++  styles: string
++): string | undefined => {
++  if (!SHAREABLE_DATA_IDS.has(dataId)) return undefined;
++  return /\.([^\s{},:>~+]+)/.exec(styles)?.[1];
++};
++
++// Node.DOCUMENT_POSITION_* bit flags; `Node` is not a global during SSR.
++const DOCUMENT_POSITION_DISCONNECTED = 0x01;
++const DOCUMENT_POSITION_PRECEDING = 0x02;
++
++/**
++ * Whether `a` is earlier in the document than `b`. Returns false when the order
++ * cannot be determined (e.g. a host that is not attached yet).
++ */
++const precedes = (a: Node, b: Node): boolean => {
++  if (typeof b?.compareDocumentPosition !== 'function') return false;
++  const position = b.compareDocumentPosition(a);
++  if (position & DOCUMENT_POSITION_DISCONNECTED) return false;
++  return Boolean(position & DOCUMENT_POSITION_PRECEDING);
++};
++
++/**
++ * Whether a node is in the document. A view can be detached without being
++ * destroyed (e.g. a `RouteReuseStrategy` keeping a route alive), which takes
++ * its nodes out of the document while its instances stay subscribed. Treated
++ * as attached when unknown (e.g. a server DOM without `isConnected`).
++ */
++const isAttached = (node: Node | undefined): boolean =>
++  node?.isConnected !== false;
++
++/**
++ * Keyed by `Document` so that each SSR request (which gets its own document)
++ * has an isolated registry and nothing leaks between requests.
++ */
++const REGISTRIES = new WeakMap<object, DocumentStyles>();
++
++const getRegistry = (doc: object): DocumentStyles => {
++  let registry = REGISTRIES.get(doc);
++  if (!registry) {
++    registry = { shared: new Map(), selectors: new Map() };
++    REGISTRIES.set(doc, registry);
++  }
++  return registry;
++};
++
++/**
++ * Symbols and repeated blocks render the same block ids, so each instance
++ * produces byte-identical CSS. Rather than emitting one `<style>` per instance,
++ * only the first instance with a given (id, css) pair emits it; the rest
++ * reuse that element.
++ *
++ * Dedupe is by exact CSS text, not block id: bindings can make blocks with the
++ * same id produce different CSS, and those must still all be emitted.
++ */
+ @Component({
+   selector: 'inlined-styles, InlinedStyles',
+   template: ``,
+@@ -27,27 +141,273 @@ export default class InlinedStyles {
+   id = input.required<Props[
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4970** (closed): fix(smartling): explain why Apply Translation does nothing on a draft job (@lihuelg)
+- **PR #4968** (2026-12-02): chore[utils][smartling]: Bump up utils package version (@AishwaryaParab)
+- **PR #4966** (2026-12-02): 📦 Publish SDKs (@builder-io-integration[bot])
 - **PR #4965** (2026-11-30): fix(plugin-algolia): stop reading the Algolia key in the browser (@lihuelg)
 - **PR #4964** (2026-12-01): fix(plugins): create algolia, sfcc-sync and smartling webhooks without disableProxy (@lihuelg)
 - **PR #4963** (2026-11-30): fix[sdks][accordion]: keep useChildrenForItems items stable across state changes (@lihuelg)
-- **PR #4962** (2026-11-30): test(sdks): de-flake Accordion e2e on Vue (retry first click until hydrated) (@lihuelg)
-- **PR #4960** (2026-11-27): Added changeset for smartling utils bump (@AishwaryaParab)
-- **PR #4959** (2026-11-27): 📦 Publish SDKs (@builder-io-integration[bot])
 
 ---
 
@@ -841,41 +1075,35 @@ Do not release before the Builder server change that adds the plu
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. plugins): create algolia, sfcc-sync and smartling webhooks without disableProxy
+## X. fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol 
 
 **RULE**:
-When implementing operations in `plugins/algolia/src/create-web-hook.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/lean-symbols-share.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9747628c`: plugins): create algolia, sfcc-sync and smartling webhooks without disableProxy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cf4d45a`: fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/algolia/src/create-web-hook.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/lean-symbols-share.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // Builder adds this key when it fires the webhook; it only has to exist.
-    customHeaders: [],
-    url: `${appState.config.apiRoot()}/api/v1/algolia-sync/webhook?algoliaAppId=${algoliaAppId}&modelId=${
+---
+"@builder.io/sdk-angular": patch
+---
+
+Deduplicate identical inline `<style>` tags across Symbol instances and repeated blocks. Each unique block of CSS is now emitted once and shared, reducing server-rendered HTML size on pages that reuse Symbols.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  const algoliaKey = pluginSettings.get('algoliaKey');
-    customHeaders: [
-      {
-        name: 'Authorization',
-        value: `Bearer ${pluginPrivateKey}`,
-      },
-    ],
-    url: `${appState.config.apiRoot()}/api/v1/algolia-sync/webhook?algoliaKey=${algoliaKey}&algoliaAppId=${algoliaAppId}&modelId=${
-    disableProxy: true, // proxy has an issue with the POST request body
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9747628c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cf4d45a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

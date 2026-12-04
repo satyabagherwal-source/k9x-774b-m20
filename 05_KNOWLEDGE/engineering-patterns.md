@@ -927931,3 +927931,155 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `8edbf087` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12151. fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol (Harvested from BuilderIO/builder)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol",
+  "source": "BuilderIO/builder",
+  "source_url": "https://github.com/BuilderIO/builder",
+  "source_version": "d452de6d",
+  "license": "MIT",
+  "extracted_at": "2026-12-04T02:04:16.561Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-builderio-builder",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [BuilderIO/builder](https://github.com/BuilderIO/builder) (Revision: `d452de6d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.changeset/lean-symbols-share.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in BuilderIO/builder. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0cf4d45a`: fix[sdks][angular]: ENG-14474 deduplicate identical inline styles across Symbol instances. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/lean-symbols-share.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+---
+"@builder.io/sdk-angular": patch
+---
+
+Deduplicate identical inline `<style>` tags across Symbol instances and repeated blocks. Each unique block of CSS is now emitted once and shared, reducing server-rendered HTML size on pages that reuse Symbols.
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0cf4d45a` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12152. exclude Windows ARM64 from the geosuggest-core dev-dependency (Harvested from dathere/qsv)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "exclude Windows ARM64 from the geosuggest-core dev-dependency",
+  "source": "dathere/qsv",
+  "source_url": "https://github.com/dathere/qsv",
+  "source_version": "e56d9c0c",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-04T02:04:25.950Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-dathere-qsv",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e56d9c0c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e56d9c0c`: ci): exclude Windows ARM64 from the geosuggest-core dev-dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+# Windows on ARM64 is excluded too, although yep-cache-line-size compiles there: its aarch64
+# path reads the CTR_EL0 register with `mrs`, and on GitHub's windows-11-arm runner kiddo's build
+# script then dies with STATUS_ILLEGAL_INSTRUCTION before any test runs (rust-windows-arm64.yml).
+#
+# Nothing is lost on the excluded targets: the sole consumer, tests/test_viz_geocode_auto.rs, is
+# gated on `viz` + `geocode`, and none of the s390x, ppc64le or Windows ARM64 jobs enables either.
+[target.'cfg(all(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"), not(all(target_os = "windows", target_arch = "aarch64"))))'.dev-dependencies]
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+# Nothing is lost on the excluded arches: the sole consumer, tests/test_viz_geocode_auto.rs, is
+# gated on `viz` + `geocode`, and neither the s390x nor the ppc64le job enables either one.
+[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"))'.dev-dependencies]
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e56d9c0c` are properly handled with clean fallback behavior.

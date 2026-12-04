@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T01:54:26.845Z",
+  "last_updated": "2026-12-04T02:04:26.640Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "243118cac3b111e82b71f3f6c8c5e0d9a239b4c7a04607aadaf7cd3c2876b0ea",
-      "verified_at": "2026-12-04T01:18:30.223Z",
+      "content_hash": "6148d6cf87b7220fd7e6b00c99f1eb190c98999e098dd9c7eea90c78ce485d11",
+      "verified_at": "2026-12-04T02:04:26.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T01:18:30.223Z"
+      "last_updated": "2026-12-04T02:04:26.640Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6876,14 +6876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-builderio-builder",
-      "content_hash": "11ec77ba24cb268f88c05a104fe5e2dc2cd3dbc8678dd6a8793d8a9a8399214d",
-      "verified_at": "2026-12-01T19:20:50.112Z",
+      "content_hash": "c0d42579eca78038b612c7fa6363196e14904abb4d0f4db4764e0dc0cbb23707",
+      "verified_at": "2026-12-04T02:04:17.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:20:50.112Z"
+      "last_updated": "2026-12-04T02:04:17.248Z"
     },
     "gocrane/crane": {
       "repository": "gocrane/crane",
@@ -17676,14 +17676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b-preview",
-      "content_hash": "8b70d6f854fcbb457e4f450ddb63e646b7d05c3248615962990d832ed2b1f4f1",
-      "verified_at": "2026-11-29T05:10:37.974Z",
+      "content_hash": "c646086a40938ba9dd07687ac28e20a13f4026c77e45590e9b0b7f3d9ff3040e",
+      "verified_at": "2026-12-04T02:04:09.454Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T05:10:37.974Z"
+      "last_updated": "2026-12-04T02:04:09.454Z"
     },
     "pyannote/speaker-diarization-3.1": {
       "repository": "pyannote/speaker-diarization-3.1",

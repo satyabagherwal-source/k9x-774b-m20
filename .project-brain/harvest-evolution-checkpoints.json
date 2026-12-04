@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T01:54:34.589Z",
+  "last_updated": "2026-12-04T02:04:33.550Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-04T00:33:03.886Z",
+      "processed_at": "2026-12-04T02:04:32.060Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2428,7 +2428,7 @@
       "staged_for_review": 0
     },
     "builderio-builder-learnings.md": {
-      "processed_at": "2026-12-01T19:20:59.296Z",
+      "processed_at": "2026-12-04T02:04:30.874Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2968,7 +2968,7 @@
       "staged_for_review": 0
     },
     "hf-sensenova-sensenova-loop-9b-preview-learnings.md": {
-      "processed_at": "2026-11-29T05:10:51.505Z",
+      "processed_at": "2026-12-04T02:04:30.290Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4348,7 +4348,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7494,
+  "total_dossiers_evaluated": 7497,
   "total_canonical_promoted": 704,
-  "total_staged_for_review": 5664
+  "total_staged_for_review": 5666
 }

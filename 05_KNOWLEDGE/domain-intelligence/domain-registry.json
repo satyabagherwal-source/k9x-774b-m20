@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T01:54:33.977Z",
+  "last_updated": "2026-12-04T02:04:33.115Z",
   "total_records": 3278,
   "domains": {
     "A": {
@@ -13335,8 +13335,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "8c829bc994ade651624522739914f31740bd10ffb0ad809a15990b525495c3dc",
-      "created_at": "2026-12-04T01:18:30.763Z"
+      "content_hash": "1d644d3f0c09d433412b6bceaa7cf9cd7d9eda8d1e91a04e418e03810ceb8543",
+      "created_at": "2026-12-04T02:04:27.152Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13404,8 +13404,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "d4ab10ef283085b8fc5c731093949c4c58a0acaaa91529207ca4b38aa4b53a27",
-      "created_at": "2026-12-04T00:33:04.946Z"
+      "content_hash": "691630841dcf30b2f94f4520c3d0603223ae8fb3c6906263624db29461509042",
+      "created_at": "2026-12-04T02:04:33.115Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -14968,8 +14968,8 @@
       "title": "Architecture Intelligence: BuilderIO/builder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-architecture-intelligence-builderio-builder-core-invariants.md",
       "repository": "BuilderIO/builder",
-      "content_hash": "ffb4640e24f950024e81282112d29940ea7f0e2874c5d3eebd0a16bd7a07a2a4",
-      "created_at": "2026-12-01T19:20:50.545Z"
+      "content_hash": "70624af47edda9b7a68ee97882d04809eab040753c0c6599d12b224e25ccb7c4",
+      "created_at": "2026-12-04T02:04:17.762Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-core-invariants",
@@ -15037,8 +15037,8 @@
       "title": "Architecture Intelligence: builderio-builder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-builderio-builder-learnings-architecture-intelligence-builderio-builder-learning.md",
       "repository": "builderio-builder-learnings",
-      "content_hash": "60f228efb0ae97a5456a1246349675971ba129ed88ec2107c8643ac37b511a6a",
-      "created_at": "2026-12-01T19:20:59.972Z"
+      "content_hash": "0eb9db1cd37a60c90a34e136f688e43bbf9a5715b047bbcb54867c1b1aa5d318",
+      "created_at": "2026-12-04T02:04:31.604Z"
     },
     "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pixeltable-pixeltable-learnings-core-invaria",
@@ -22283,8 +22283,8 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-research-knowledge-intelligence-sensenova.md",
       "repository": "sensenova/SenseNova-Loop-9B-Preview",
-      "content_hash": "0c5a0251088d505332f284eec0e7c924500ee6949c55c57af740bdf5be664754",
-      "created_at": "2026-11-29T05:10:38.205Z"
+      "content_hash": "03ba0dfa6e20d9e7e423e1076b4a1b9be2e642255b8e918dea4096e963d1a0c3",
+      "created_at": "2026-12-04T02:04:09.722Z"
     },
     "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-vi-websocat-learnings-core-invariants",
@@ -22343,8 +22343,8 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sensenova-sensenova-loop-9b-preview-learnings-research-knowledge-intelligence.md",
       "repository": "hf-sensenova-sensenova-loop-9b-preview-learnings",
-      "content_hash": "cbe224e9163814b244810e56a61e0b448a173f4a1938dade30c66eeaff3619ab",
-      "created_at": "2026-11-29T05:10:51.758Z"
+      "content_hash": "bfd3e978d674ea66ade8132a35c4170dae97523d5c330fbf027d969b83a80baa",
+      "created_at": "2026-12-04T02:04:30.592Z"
     },
     "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mochidiffusion-mochidiffusion-core-invariant",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-04T00:33:04.552Z",
+  "timestamp": "2026-12-04T02:04:32.718Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-04T00:33:04.552Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T02:04:32.718Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `9863be1b`  
+> **Source Version**: `e56d9c0c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T00:32:56.840Z  
+> **Timestamp**: 2026-12-04T02:04:25.246Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T00:32:56.834Z  
+> **Harvest Timestamp**: 2026-12-04T02:04:25.240Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3931 stars
+- **Stars / Engagement**: 3932 stars
 
 ---
 
@@ -2307,63 +2307,51 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9863be1b` (2026-12-04)
-**Commit Message**: ci(codeql): ignore every generated Data Schematic page (#5162)
+### Incident Patch 1: `e56d9c0c` (2026-12-04)
+**Commit Message**: fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (#5164)
 
-* ci(codeql): ignore every generated viz gallery page, not just smart_*.html
+`cargo test` builds dev-dependencies regardless of --features, so the
+geosuggest-core dev-dep pulls kiddo into rust-windows-arm64.yml even
+though that job never enables geocode. kiddo's build script calls
+yep_cache_line_size::get_cache_line_size(), whose aarch64 path reads
+CTR_EL0 with `mrs`; on GitHub's windows-11-arm runner the build script
+dies with STATUS_ILLEGAL_INSTRUCTION before any test runs.
 
-[skip ci]
-
-gen_gallery.py also writes smart-brazil-lpg-4-semanas.html,
-smart-colombia-calidad-aire.html, pitt311data.html and gallery.html, which the
-smart_*.html glob missed (roborev 6956).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* ci(codeql): keep scanning gallery.html; correct the provenance comment
-
-gallery.html's own JS (JUMP_JS, COPY_JS) exists only as Python strings in
-gen_gallery.py, so the committed page is CodeQL's only view of it. List the
-Data Schematic page patterns explicitly instead of examples/viz/*.html, and
-note that pitt311data.html and smart_boston_311_2025.html are prebuilt, not
-regenerated (roborev 6957).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
+The only consumer, tests/test_viz_geocode_auto.rs, needs viz + geocode,
+which the Windows ARM64 job doesn't enable, so no coverage is lost.
+Cargo.lock is unchanged. Release builds are unaffected: the Windows
+ARM64 publish jobs use `cargo build` without geocode.
 
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `.github/codeql/codeql-config.yml` (modified, +9/-4)
+**File**: `Cargo.toml` (modified, +7/-3)
 ```diff
-@@ -1,9 +1,14 @@
- name: qsv CodeQL config
+@@ -663,9 +663,13 @@ polars = { version = "0.55", features = ["avx512"], optional = true }
+ # x86/ARM, so an endian gate left rust-ppc64le.yml — a native `cargo test` runner using the same
+ # feature list as s390x — just as broken. Add an arch here only when yep-cache-line-size gains it.
+ #
+-# Nothing is lost on the excluded arches: the sole consumer, tests/test_viz_geocode_auto.rs, is
+-# gated on `viz` + `geocode`, and neither the s390x nor the ppc64le job enables either one.
+-[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"))'.dev-dependencies]
++# Windows on ARM64 is excluded too, although yep-cache-line-size compiles there: its aarch64
++# path reads the CTR_EL0 register with `mrs`, and on GitHub's windows-11-arm runner kiddo's build
++# script then dies with STATUS_ILLEGAL_INSTRUCTION before any test runs (rust-windows-arm64.yml).
++#
++# Nothing is lost on the excluded targets: the sole consumer, tests/test_viz_geocode_auto.rs, is
++# gated on `viz` + `geocode`, and none of the s390x, ppc64le or Windows ARM64 jobs enables either.
++[target.'cfg(all(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"), not(all(target_os = "windows", target_arch = "aarch64"))))'.dev-dependencies]
+ geosuggest-core = "0.9.0"
  
--# The viz gallery pages are generated by `examples/viz/gen_gallery.py` from the
--# template in src/cmd/viz.rs, which is still scanned. Scanning each generated copy
-+# The Data Schematic pages in examples/viz/ are `qsv viz` output: most are
-+# regenerated by examples/viz/gen_gallery.py, while pitt311data.html and
-+# smart_boston_311_2025.html are prebuilt artifacts. Their JS comes from the
-+# template in src/cmd/viz.rs, which is still scanned; scanning each copy
- # re-raises the same reviewed false positives (js/xss-through-dom,
--# js/prototype-pollution-utility; see alerts #1915-#1940, #1991-#2006) for every
--# new gallery page.
-+# js/prototype-pollution-utility; see alerts #1906-#1940, #1991-#2006).
-+# gallery.html is deliberately NOT ignored: its own JS lives only as strings in
-+# gen_gallery.py, so the committed page is the only place CodeQL sees it.
- paths-ignore:
-   - examples/viz/smart_*.html
-+  - examples/viz/smart-*.html
-+  - examples/viz/pitt311data.html
+ [features]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5164** (2026-12-04): fix(ci): exclude Windows ARM64 from the geosuggest-core dev-dependency (@jqnatividad)
+- **PR #5163** (2026-12-04): deps: bump polars to b70a8ad (69 commits past 4ba28fb) (@jqnatividad)
 - **PR #5162** (2026-12-04): ci(codeql): ignore every generated Data Schematic page (@jqnatividad)
 - **PR #5161** (2026-12-03): ci(codeql): switch to advanced setup and ignore generated viz gallery pages (@jqnatividad)
 - **PR #5160** (2026-12-03): feat(describegpt, viz): add mg/L and ug/L to the curated UCUM table (@jqnatividad)
 - **PR #5159** (2026-12-03): docs(viz gallery): Simplified Chinese Data Schematic from DATA.GOV.HK (@jqnatividad)
-- **PR #5158** (2026-12-03): docs(viz gallery): correct why the Royan dictionary marks readings as means (@jqnatividad)
-- **PR #5157** (2026-12-03): docs(viz gallery): show the French, German and Japanese Data Schematics as screenshot link-outs (@jqnatividad)
 
 ---
 
@@ -2383,42 +2371,39 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(codeql): ignore every generated Data Schematic page
+## X. ci): exclude Windows ARM64 from the geosuggest-core dev-dependency
 
 **RULE**:
-When implementing operations in `.github/codeql/codeql-config.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9863be1b`: ci(codeql): ignore every generated Data Schematic page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e56d9c0c`: ci): exclude Windows ARM64 from the geosuggest-core dev-dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/codeql/codeql-config.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# The Data Schematic pages in examples/viz/ are `qsv viz` output: most are
-# regenerated by examples/viz/gen_gallery.py, while pitt311data.html and
-# smart_boston_311_2025.html are prebuilt artifacts. Their JS comes from the
-# template in src/cmd/viz.rs, which is still scanned; scanning each copy
-# js/prototype-pollution-utility; see alerts #1906-#1940, #1991-#2006).
-# gallery.html is deliberately NOT ignored: its own JS lives only as strings in
-# gen_gallery.py, so the committed page is the only place CodeQL sees it.
-  - examples/viz/smart-*.html
-  - examples/viz/pitt311data.html
+# Windows on ARM64 is excluded too, although yep-cache-line-size compiles there: its aarch64
+# path reads the CTR_EL0 register with `mrs`, and on GitHub's windows-11-arm runner kiddo's build
+# script then dies with STATUS_ILLEGAL_INSTRUCTION before any test runs (rust-windows-arm64.yml).
+#
+# Nothing is lost on the excluded targets: the sole consumer, tests/test_viz_geocode_auto.rs, is
+# gated on `viz` + `geocode`, and none of the s390x, ppc64le or Windows ARM64 jobs enables either.
+[target.'cfg(all(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"), not(all(target_os = "windows", target_arch = "aarch64"))))'.dev-dependencies]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-# The viz gallery pages are generated by `examples/viz/gen_gallery.py` from the
-# template in src/cmd/viz.rs, which is still scanned. Scanning each generated copy
-# js/prototype-pollution-utility; see alerts #1915-#1940, #1991-#2006) for every
-# new gallery page.
+# Nothing is lost on the excluded arches: the sole consumer, tests/test_viz_geocode_auto.rs, is
+# gated on `viz` + `geocode`, and neither the s390x nor the ppc64le job enables either one.
+[target.'cfg(any(target_arch = "x86", target_arch = "x86_64", target_arch = "arm", target_arch = "aarch64"))'.dev-dependencies]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9863be1b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e56d9c0c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

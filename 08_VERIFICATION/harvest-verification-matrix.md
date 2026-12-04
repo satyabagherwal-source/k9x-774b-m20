@@ -15908,3 +15908,6 @@
 | `CYCLE-20261204-YPCJ` | `2026-12-04T01:54:11.539Z` | `xiaomi-research/Xiaomi-OCR-0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomi-research-xiaomi-ocr-0-learnings.md` | Yes (`f38d6c99...`) |
 | `CYCLE-20261204-YWSP` | `2026-12-04T01:54:21.193Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12149` | Yes (`a0f6c0dd...`) |
 | `CYCLE-20261204-Z158` | `2026-12-04T01:54:26.828Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12150` | Yes (`4caec4c8...`) |
+| `CYCLE-20261204-BIOX` | `2026-12-04T02:04:09.441Z` | `sensenova/SenseNova-Loop-9B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-preview-learnings.md` | Yes (`c646086a...`) |
+| `CYCLE-20261204-BOPF` | `2026-12-04T02:04:17.235Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12151` | Yes (`c0d42579...`) |
+| `CYCLE-20261204-BVYB` | `2026-12-04T02:04:26.627Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12152` | Yes (`6148d6cf...`) |
