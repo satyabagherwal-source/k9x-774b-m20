@@ -16169,3 +16169,7 @@ Every entry in this ledger must capture:
 | `learn-dom-d-033f571d` | `project://hf-google-medgemma-2-e4b-it` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-medgemma-2-e4b-it-learnings.md` | 2026-12-04T19:55:52.104Z |
 | `learn-dom-d-13cc3c1c` | `project://hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-orcarouter-qwen4-35b-a3b-abliterated-gguf-learnings.md` | 2026-12-04T19:56:26.843Z |
 | `learn-dom-d-88688cb6` | `project://hf-openuncensored-qwen4-35b-a3b-uncensored` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | 2026-12-04T19:57:10.401Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-04T20:12:19.504Z |
+| `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `dfaf065d` | Multi-dimensional audit evidence | 2026-12-04T20:12:21.131Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `f0e85943` | Multi-dimensional audit evidence | 2026-12-04T20:12:31.116Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `76385898` | Multi-dimensional audit evidence | 2026-12-04T20:12:35.552Z |

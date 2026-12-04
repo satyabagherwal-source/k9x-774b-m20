@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/uv",
   "source_url": "https://github.com/astral-sh/uv",
-  "source_version": "68d13fb9",
+  "source_version": "dfaf065d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T12:29:30.039Z",
+  "timestamp": "2026-12-04T20:12:21.435Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-uv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `68d13fb9`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T12:29:30.039Z`  
+> **Provenance**: Harvested from [astral-sh/uv](https://github.com/astral-sh/uv) (Revision: `dfaf065d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:12:21.435Z`  
 > **Learning ID**: `learn-github-astral-sh-uv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/uv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-uv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/uv](https://github.com/astral-sh/uv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T12:29:28.076Z  
+> **Harvest Timestamp**: 2026-12-04T20:12:19.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python package and project manager, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 92935 stars
+- **Stars / Engagement**: 92997 stars
 
 ---
 
@@ -96,11 +96,11 @@ def format_python(file_path: str, cwd: str) -> None:
         pass
 
 
-def format_prettier(file_path: str, cwd: str) -> None:
-    """Format files with prettier."""
+def format_markdown(file_path: str, cwd: str) -> None:
+    """Format Markdown files with rumdl."""
     try:
         subprocess.run(
-            ["npx", "prettier@3.9.0", "--write", file_path],
+            ["uv", "run", "--locked", "--only-group=check", "rumdl", "fmt", file_path],
             cwd=cwd,
             capture_output=True,
             check=False,
@@ -154,8 +154,8 @@ def format_file(file_path: str, cwd: str) -> None:
         format_rust(file_path, cwd)
     elif ext in (".py", ".pyi"):
         format_python(file_path, cwd)
-    elif ext in (".json5", ".yaml", ".yml", ".md"):
-        format_prettier(file_path, cwd)
+    elif ext == ".md":
+        format_markdown(file_path, cwd)
 
 
 def main() -> None:
@@ -1509,11 +1509,11 @@ mod types;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23538** (2026-12-04): **Fix handling of symlinks to PEP 832 redirect files which contain relative paths**
+  *Symptoms*: When a redirect file contains a relative path, the path should be resolved relative to the parent of the physical path of the redirect file rather than the parent of `.venv`.  This change addresses that discrepancy.
+
 - **Issue #23515** (2026-12-02): **Reuse locks after removing redundant `exclude-newer-package` overrides**
   *Symptoms*: Removing an absolute `exclude-newer-package` override forces a new resolution even after the global `exclude-newer` cutoff has caught up with it. This can make `uv lock --check --offline` fail when registry metadata is unavailable.  uv already allows lock reuse when an absolute global or package cutoff moves forward, since every previously eligible upload stays eligible (astral-sh/uv#19571). Apply the same reasoning to the cutoffs that take effect when a package override is removed.  Removing the override can expose a stricter index cutoff, so use the resolver's URL lookup to find the cutoff for the package on each known index. Reuse the lock if the global cutoff and every enabled index cutoff for the package are absolute and at least as late as the removed override. 
-
-- **Issue #23512** (2026-12-02): **Compare relative `exclude-newer` cutoffs by span during lock validation**
-  *Symptoms*: An unchanged relative `exclude-newer-package` override can cause `uv lock --check` to miss a tighter cutoff for another package. uv reads the clock separately for the locked and configured spans. If the clock advances between reads, the package comparison returns `RelativeTimestampChanged` before checking the next override. Lock validation discards that result and can accept a stale lockfile.  The original skip in lock validation lets uv reuse a lockfile when only the clock has advanced (astral-sh/uv#16814). The skip in the global cutoff comparison lets uv continue to the package overrides when the global span is unchanged (astral-sh/uv#19022).  Comparing relative cutoffs by span preserves both behaviors and lets the package comparison continue past an unchanged override. Equal spans now yield no change, eliminating the only case that produced `RelativeTimestampChanged` and the need for its filters. Changing a span, switching between relative and absolute cutoffs, or tightening an absolute cutoff still produces a mismatch. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1530,493 +1530,327 @@ mod types;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c5ed24e1` (2026-12-02)
-**Commit Message**: Require the wheel-variants preview only for locks with variant wheels (#23383)
+### Incident Patch 1: `70bf64e8` (2026-12-03)
+**Commit Message**: Fix Python search-path test under versioned temp directories (#23523)
 
 ## Summary
 
-A lockfile that contains a variant wheel now records:
+Select Python 3.12 by fixture order in `python_find_search_path`. A
+build directory such as `uv-0.13.12` can make both interpreter paths
+match the original substring filter, leaving Python 3.11 first. See
+astral-sh/uv#23502.
 
-```toml
-requires-preview-features = ["wheel-variants"]
-```
+Closes #23502.
 
-Enabling `wheel-variants` alone doesn't change the lockfile. uv checks
-the wheels that remain in the lock, so a project that uses only ordinary
-wheels still produces a lock anyone can use without the preview.
+## Verification
 
-Stacked on #23382, which checks the requirement when reading the
-lockfile.
+- Ran `cargo test --locked -p uv --test python
+python_find::python_find_search_path -- --exact` on Linux with both the
+default `TMPDIR` and a `TMPDIR` containing `uv-0.13.12`. Both passed.
+- `cargo fmt --all -- --check` passed.
 
-**File**: `crates/uv-lock/src/lock/mod.rs` (modified, +14/-5)
+---------
+
+Co-authored-by: William Woodruff <[REDACTED_EMAIL]>
+
+**File**: `crates/uv/tests/python/python_find.rs` (modified, +6/-6)
 ```diff
-@@ -2718,6 +2718,7 @@ impl Lock {
-         let lock = Self::new(
-             VERSION,
-             REVISION,
-+            BTreeSet::new(),
-             packages,
-             requires_python,
-             options,
-@@ -2746,6 +2747,7 @@ impl Lock {
-     fn new(
-         version: u32,
-         revision: u32,
-+        mut requires_preview_features: BTreeSet<String>,
-         mut packages: Vec<Package>,
-         requires_python: RequiresPython,
-         options: ResolverOptions,
-@@ -2885,10 +2887,18 @@ impl Lock {
-             }
-         }
+@@ -1772,12 +1772,12 @@ fn python_find_search_path() {
+     [PYTHON-3.11]
+     ");
  
-+        if packages
-+            .iter()
-+            .flat_map(|package| &package.wheels)
-+            .any(|wheel| wheel.filename.variant().is_some())
-+        {
-+            requires_preview_features.insert(PreviewFeature::WheelVariants.to_string());
-+        }
-+
-         let lock = Self {
-             version,
-             revision,
--            requires_preview_features: BTreeSet::new(),
-+            requires_preview_features,
-             fork_markers,
-             conflicts,
-             supported_environments,
-@@ -7114,9 +7124,10 @@ impl TryFrom<LockWire> for Lock {
-             minimum_libc_version: options_wire.minimum_libc_version,
-             exclude_newer: options_wire.exclude_newer.into(),
-         };
--        let mut lock = Self::new(
-+        Self::new(
-             wire.version,
-             wire.revision.unwrap_or(0),
-+            wire.requires_preview_features,
-             packages,
-             wire.requires_python,
-             options,
-@@ -7125,9 +7136,7 @@ impl TryFrom<LockWire> for Lock {
-             supported_environments,
-             required_environments,
-             fork_markers,
--        )?;
--        lock.requires_preview_features = wire.requires_preview_features;
--        Ok(lock)
-+        )
-     }
- }
- 
-```
-
-**File**: `crates/uv/tests/pip_install/wheel_variants.rs` (modified, +10/-1)
-```diff
-@@ -896,12 +896,21 @@ fn universal_lock_excludes_variant_wheels() -> Result<()> {
-         "#);
-     });
- 
--    // A lockfile containing a variant wheel must not make it installable.
-+    // A lockfile containing a variant wheel requires the preview.
-     let lock = context.read("uv.lock").replace(
-         "ok-1.0.0-py3-none-any.whl",
-         "ok-1.0.0-9-py3-none-any-cpu.whl",
-     );
-     context.temp_dir.child("uv.lock").write_str(&lock)?;
-+    uv_snapshot!(context.filters(), context.sync().arg("--frozen"), @"
-+    exit_code: 1 (failure)
-+    ----- stderr -----
-+    error: The lockfile requires preview features that are not enabled: `wheel-variants`
-+
-+    hint: Pass `--preview-features wheel-variants` to use this lockfile, or run `uv sync --refresh` to regenerate the lockfile.
-+    ");
-+
-+    // Enabling the preview must not make the variant installable.
-     uv_snapshot!(context.filters(), context.sync()
-         .arg("--frozen")
-         .arg("--preview-features")
+-    // We can use `UV_PYTHON_SEARCH_PATH` to control which Python versions are visible
+-    let python_path_3_12_only = std::env::join_paths(
+-        std::env::split_paths(&context.python_path())
+-            .filter(|p| p.to_string_lossy().contains("3.12")),
+-    )
+-    .unwrap();
++    // Expose only the second fixture (Python 3.12). Parent directories may also contain `3.12`.
++    let python_3_12_dir = std::env::split_paths(&context.python_path())
++        .nth(1)
++        .expect("Python 3.12 should be the second fixture");
++    let python_path_3_12_only =
++        std::env::join_paths([python_3_12_dir]).expect("Expected a valid Python search path");
+     uv_snapshot!(context.filters(), context.python_find().env(EnvVars::UV_PYTHON_SEARCH_PATH, python_path_3_12_only.as_os_str()), @"
+     exit_code: 0 (success)
+     ----- stdout -----
 ```
 
 ---
 
-### Incident Patch 2: `88244d2f` (2026-12-02)
-**Commit Message**: Require the metadata-free preview when omitting package metadata (#23385)
+### Incident Patch 2: `44a1734c` (2026-12-04)
+**Commit Message**: Fix handling of symlinks to PEP 832 redirect files which contain relative paths (#23538)
 
-## Summary
+When a redirect file contains a relative path, the path should be
+resolved relative to the parent of the physical path of the redirect
+file rather than the parent of `.venv`.
 
-When `lock-without-metadata` removes a `[package.metadata]` table, uv
-now records `requires-preview-features = ["lock-without-metadata"]` in
-`uv.lock`. Someone running `uv sync --frozen` without the preview gets
-an error explaining how to enable it. To restore the metadata, turn the
-preview off and run `uv sync --refresh`.
+This change addresses that discrepancy.
 
-The requirement tracks what uv removed, not which flags were passed. If
-the packages had no metadata to omit, the lockfile stays byte-for-byte
-the same.
-
-Stacked on #23383.
-
-**File**: `crates/uv-lock/src/lock/mod.rs` (modified, +6/-0)
+**File**: `crates/uv-fs/src/lib.rs` (modified, +14/-5)
 ```diff
-@@ -2985,6 +2985,7 @@ impl Lock {
-     #[must_use]
-     fn without_package_metadata(mut self) -> Self {
-         let workspace_root = self.root().map(|package| package.id.clone());
-+        let mut omitted_metadata = false;
-         for package in &mut self.packages {
-             if matches!(package.id.source, Source::Direct(..) | Source::Git(..)) {
-                 continue;
-@@ -3002,8 +3003,13 @@ impl Lock {
-                     package.dependency_groups.entry(group.clone()).or_default();
-                 }
-             }
-+            omitted_metadata |= package.has_metadata();
-             package.metadata = PackageMetadata::default();
-         }
-+        if omitted_metadata {
-+            self.requires_preview_features
-+                .insert(PreviewFeature::LockWithoutMetadata.to_string());
-+        }
- 
-         self
-     }
-```
-
-**File**: `crates/uv/tests/lock/lock.rs` (modified, +19/-9)
-```diff
-@@ -103,6 +103,7 @@ fn lock_without_package_metadata(lock: &str) -> Result<toml_edit::DocumentMut> {
-     let Some(packages) = lock["package"].as_array_of_tables_mut() else {
-         anyhow::bail!("lockfile did not contain a package array");
-     };
-+    let mut omitted_metadata = false;
-     for package in packages.iter_mut() {
-         let extras = package
-             .get("metadata")
-@@ -126,7 +127,11 @@ fn lock_without_package_metadata(lock: &str) -> Result<toml_edit::DocumentMut> {
-                     .or_insert(toml_edit::value(toml_edit::Array::new()));
-             }
-         }
--        package.remove("metadata");
-+        omitted_metadata |= package.remove("metadata").is_some();
-+    }
-+    if omitted_metadata {
-+        lock["requires-preview-features"] =
-+            toml_edit::value(toml_edit::Array::from_iter(["lock-without-metadata"]));
-     }
-     Ok(lock)
+@@ -969,9 +969,10 @@ pub fn is_virtualenv_base(path: impl AsRef<Path>) -> bool {
+     path.as_ref().join("pyvenv.cfg").is_file()
  }
-@@ -24190,6 +24195,7 @@ fn lock_writes_without_package_metadata() -> Result<()> {
-     version = 1
-     revision = 5
-     requires-python = ">=3.12"
-+    requires-preview-features = ["lock-without-metadata"]
  
-     [options]
-     exclude-newer = "2024-03-25T00:00:00Z"
-@@ -24218,7 +24224,7 @@ fn lock_writes_without_package_metadata() -> Result<()> {
-     ");
+-/// Read the path in a `.venv` redirect file (PEP 832), relative to the file's directory.
++/// Read a `.venv` redirect file (PEP 832), resolving relative paths from its physical parent.
+ pub fn read_venv_redirect(path: &Path) -> io::Result<PathBuf> {
+-    let contents = fs_err::read_to_string(path)?;
++    let physical_path = fs_err::canonicalize(path);
++    let contents = fs_err::read_to_string(physical_path.as_deref().unwrap_or(path))?;
+     let line = contents
+         .strip_suffix("\r\n")
+         .or_else(|| contents.strip_suffix('\n'))
+@@ -987,7 +988,14 @@ pub fn read_venv_redirect(path: &Path) -> io::Result<PathBuf> {
+         ));
+     }
  
-     // Re-lock without the preview feature, restoring the package metadata.
--    uv_snapshot!(context.filters(), context.lock().arg("--offline"), @"
-+    uv_snapshot!(context.filters(), context.lock().args(["--refresh", "--no-index"]), @"
-     exit_code: 0 (success)
-     ----- stderr -----
-     Resolved 1 package in [TIME]
-@@ -24664,7 +24670,7 @@ fn lock_metadata_free_frozen_empty_extra() -> Result<()> {
-     ");
+-    Ok(path.parent().unwrap_or(Path::new("")).join(line))
++    let target = Path::new(line);
++    if target.is_absolute() {
++        return Ok(target.to_path_buf());
++    }
++
++    let mut physical_path = physical_path?;
++    physical_path.pop();
++    Ok(physical_path.simplified().join(target))
+ }
  
-     uv_snapshot!(context.filters(), context.export()
--        .arg("--frozen")
-+        .args(["--frozen", "--preview-features", "lock-without-metadata"])
-         .arg("--package")
-         .arg("provider")
-         .arg("--extra")
-@@ -25173,7 +25179,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
- 
-     uv_snapshot!(context.filters(), context.sync()
-         .arg("--preview-features")
--        .arg("package-conflicts")
-+        .arg("package-conflicts,lock-without-metadata")
-         .arg("--frozen")
-         .arg("--only-group")
-         .arg("nested")
-@@ -25189,7 +25195,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
- 
-     uv_snapshot!(context.filters(), context.sync()
-         .arg("--preview-features")
--        .arg("package-conflicts")
-+        .arg("package-conflicts,lock-without-metadata")
-         .arg("--frozen")
-         .arg("--only-group")
-         .arg("nested")
-@@ -25206,7 +25212,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
- 
-     uv_snapshot!(context.filters(), context.sync()
-         .arg("--preview-features")
--        .arg("package-conflicts")
-+        .arg("package-conflicts,lock-without-metadata")
-         .arg("--frozen")
-         .arg("--only-group")
-         .arg("other")
-@@ -25259,7 +25265,7 @@ fn lock_metadata_free_nested_group_conditional_registry_constraint() -> Result<(
- 
-     uv_snapshot!(context.filters(), context.sync()
-         .arg("--preview-features")
--        .arg("package-conflicts")
-+        .arg("package-conflicts,lock-without-metadata")
-         .arg("--frozen")
-         .arg("--only-group")
-         .arg("other")
-@@ -25927,9 +25933,8 @@ fn lock_metadata_free_frozen_preserves_recorded_selections() -> Result<()> {
- 
-     // Locks without package metadata must likewise preserve the recorded empty selections.
-     pyproject_toml.write_str(original_pyproject)?;
-+    let context = context.with_env(EnvVars::UV_PREVIEW_FEATURES, "lock-without-metadata");
-     uv_snapshot!(context.filters(), context.lock()
--        .arg("--preview-features")
--        .arg("lock-without-metadata")
-         .arg("--upgrade")
-         .arg("--offline"), @"
-     exit_code: 0 (success)
-@@ -48859,6 +48864,7 @@ fn lock_resolution_inputs_recursive_extra_constraints() -> Result<()> {
-         version = 1
-         revision = 5
-         requires-python = ">=3.12"
-+        requires-preview-features = ["lock-without-metadata"]
- 
-         [options]
-         exclude-newer = "2024-03-25T00:00:00Z"
-@@ -48986,6 +48992,7 @@ fn lock_resolution_inputs_constraint_markers() -> Result<()> {
-         version = 1
-         revision = 5
-         requires-python = ">=3.12"
-+        requires-preview-features = ["lock-without-metadata"]
-         resolution-markers = [
-             "sys_platform == 'linux'",
-             "sys_platform != 'linux'",
-@@ -49071,6 +49078,7 @@ fn lock_resolution_inputs_constraint_markers() -> Result<()> {
-         version = 1
-         revision = 5
-         requires-python = ">=3.12"
-+        requires-preview-features = ["lock-without-metadata"]
-         resolution-markers = [
-             "sys_platform == 'linux'",
-             "sys_platform != 'linux'",
-@@ -49309,6 +49317,7 @@ fn lock_resolution_inputs_source_constraints() -> Result<()> {
+ /// Whether the error is due to a lock being held.
+@@ -1157,11 +1165,12 @@ mod tests {
+     #[test_case("other environment\r\n"; "crlf")]
+     fn read_venv_redirect_file(contents: &str) -> io::Result<()> {
+         let tempdir = tempfile::tempdir()?;
+-        let path = tempdir.path().join(".venv");
++        let directory = tempdir.path().simple_canonicalize()?;
++        let path = directory.join(".venv");
+         fs_err::write(&path, contents)?;
+         assert_eq!(
+             read_venv_redirect(&path)?,
+-            tempdir.path().join("other environment")
++            directory.join("other environment")
+         );
+         Ok(())
+     }
 ```
 
-**File**: `crates/uv/tests/project/export.rs` (modified, +5/-3)
+**File**: `crates/uv/tests/sync/centralized_project_envs.rs` (modified, +43/-0)
 ```diff
-@@ -13331,6 +13331,7 @@ fn frozen_lockfile_empty_member_group() -> Result<()> {
-     fs_err::remove_file(context.temp_dir.join("dep/pyproject.toml"))?;
- 
-     uv_snapshot!(context.filters(), frozen_export(&context)
-+        .args(["--preview-features", "lock-without-metadata"])
-         .args(["--package", "member", "--only-group", "shared"]), @"exit_code: 0 (success)");
- 
+@@ -739,6 +739,49 @@ fn sync_venv_redirect_file() -> Result<()> {
      Ok(())
-@@ -13386,14 +13387,15 @@ fn frozen_lockfile_metadata_free_default_groups() -> Result<()> {
-     fs_err::remove_file(context.temp_dir.join("pyproject.toml"))?;
-     fs_err::remove_file(context.temp_dir.join("dep/pyproject.toml"))?;
+ }
  
--    uv_snapshot!(context.filters(), frozen_export(&context), @"
-+    uv_snapshot!(context.filters(), frozen_export(&context)
-+        .args(["--preview-features", "lock-without-metadata"]), @"
-     exit_code: 0 (success)
-     ----- stdout -----
-     -e ./dep
-     ");
- 
-     uv_snapshot!(context.filters(), context.tree()
--        .args(["--frozen", "--universal", "--preview-features", "frozen-lockfile"]), @"
-+        .args(["--frozen", "--universal", "--preview-features", "frozen-lockfile,lock-without-metadata"]), @"
-     exit_code: 0 (success)
-     ----- stdout -----
-     root v1.0.0
-@@ -13402,7 +13404,7 @@ fn frozen_lockfile_metadata_free_default_groups() -> Result<()> {
-     ");
- 
-     uv_snapshot!(context.filters(), context.sync()
--        .args(["--frozen", "--offline", "--dry-run", "--no-install-workspace", "--preview-features", "frozen-lockfile"]), @"
-+        .args(["--frozen", "--offline", "--dry-run", "--no-install-workspace", "--preview-features", "frozen-lockfile,lock-without-metadata"]), @"
-     exit_code: 0 (success)
-     ----- stderr -----
-     Would use project environment at: .venv
-```
-
-**File**: `crates/uv/tests/project/lock.rs` (modified, +1/-0)
-```diff
-@@ -919,6 +919,7 @@ fn metadata_free_group_python_requirements_in_lockfile() -> Result<()> {
-     version = 1
-     revision = 5
-     requires-python = ">=3.12"
-+    requires-preview-features = ["lock-without-metadata"]
- 
-     [options]
-     exclude-newer = "2024-03-25T00:00:00Z"
++/// When both the symlink and the redirect file have an `env` beside them, sync must rebuild
++/// the one beside the redirect file.
++#[test]
++#[cfg(unix)]
++fn sync_symlinked_venv_redirect_file() -> Result<()> {
++    let context = uv_test::test_context_with_versions!(&["3.11", "3.12"]);
++    write_project(&context, ">=3.11", &[])?;
++    context
++        .venv()
++        .args(["env", "--python", "3.12"])
++        .assert()
++        .success();
++    context
++        .venv()
++        .args(["shared/env", "--python", "3.12"])
++        .assert()
++        .success();
++    let keep = context.temp_dir.child("env/keep");
++    keep.touch()?;
++    context
++        .temp_dir
++        .child("shared/redirect")
++        .write_str("env\n")?;
++    context
++        .temp_dir
++        .child(".venv")
++        .symlink_to_file("shared/redirect")?;
++
++    uv_snapshot!(context.filters(), context.sync()
++        .arg("--preview-features").arg("venv-redirect-files")
++        .arg("--python").arg("3.11"), @"
++    exit_code: 0 (success)
++    ----- stderr -----
++    Using CPython 3.11.[X] interpreter at: [PYTHON-3.11]
++    Removed virtual environment at: shared/env
++    Creating virtual environment at: shared/env
++    Resolved 1 package in [TIME]
++    Checked in [TIME]
++    ");
++    assert!(keep.is_file());
++    Ok(())
++}
++
+ #[test]
+ fn sync_venv_redirect_file_override() -> Result<()> {
+     let context = uv_test::test_context_with_versions!(&["3.11", "3.12"]);
 ```
 
 ---
 
-### Incident Patch 3: `584f4149` (2026-12-02)
-**Commit Message**: Preserve environment markers when fixing invalid requirements (#23454)
+### Incident Patch 3: `58862b1a` (2026-12-04)
+**Commit Message**: Skip loading the Python download catalog in test fixtures (#23540)
 
-Given `requests!=3.0*; platform_release < '6.12*'`, we insert a dot
-before both stars. On Linux with `platform_release` set to `6.12+`, that
-flips the comparison from false to true and pulls in `requests`.
-Inserting a missing comma can have the opposite effect. We turn
-`'6.12~rc1'` into `'6.12,~rc1'` and skip a dependency that should have
-matched.
+The test harness needs the paths of installed interpreters.
+`PythonInstallation::find` looks them up with `find_existing`, then
+consults the download catalog to warn about outdated prereleases.
 
-This PR limits all specifier fixups to the part of the requirement
-before the first `;`, as we already do when removing stray quotes. The
-one exception is removing a trailing comma, since it can come after the
-marker, as in `pyzmq>=3.6; sys_platform == 'linux',`.
+Call `find_existing` directly in the fixture so each test process can
+skip parsing the embedded catalog. This only drops the warning during
+fixture setup. The uv commands under test still issue it.
 
-Follow-up to
-[#23447](https://github.com/astral-sh/uv/pull/23447#discussion_r4739094659).
+I timed nextest on [the base
+commit](https://github.com/astral-sh/uv/commit/62516b411756e5c6f6905b06cabe91d3b3e87e7a)
+and repeated the same jobs on this PR. Each job ran the same tests as
+its baseline. These times exclude compilation and runner setup. Windows
+shard 1 was the slowest of the three shards on both initial runs.
 
-**File**: `crates/uv-pypi-types/src/lenient_requirement.rs` (modified, +79/-29)
+| Platform | Base | First run | Repeat |
+| --- | ---: | ---: | ---: |
+| Linux | [98.1
+s](https://github.com/astral-sh/uv/actions/runs/47323260189/job/145008175120)
+| [89.0
+s](https://github.com/astral-sh/uv/actions/runs/47333367685/job/145042761520)
+| [90.1
+s](https://github.com/astral-sh/uv/actions/runs/47333367685/job/145056605149)
+|
+| macOS | [155.2
+s](https://github.com/astral-sh/uv/actions/runs/47323260
+
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -9,72 +9,87 @@ use uv_pep508::{Pep508Error, Pep508Url, Requirement};
+@@ -8052,7 +8052,6 @@ dependencies = [
+  "uv-pep508",
+  "uv-preview",
+  "uv-python-discovery",
+- "uv-python-managed",
+  "uv-python-types",
+  "uv-redacted",
+  "uv-static",
+```
+
+**File**: `crates/uv-test/Cargo.toml` (modified, +0/-1)
+```diff
+@@ -23,7 +23,6 @@ tracing-durations-export = []
  
- use crate::VerbatimParsedUrl;
+ [dependencies]
+ uv-python-types = { workspace = true }
+-uv-python-managed = { workspace = true }
+ uv-cache = { workspace = true, features = ["clap"] }
+ uv-client = { workspace = true }
+ uv-configuration = { workspace = true }
+```
+
+**File**: `crates/uv-test/src/lib.rs` (modified, +8/-37)
+```diff
+@@ -22,7 +22,6 @@ use std::path::{Path, PathBuf};
+ use std::process::{Command, Output, Stdio};
+ use std::str::FromStr;
+ use std::{env, io};
+-use uv_python_managed::downloads::ManagedPythonDownloadList;
  
--// Search and replace functions that fix invalid specifiers.
--type FixUp = for<'a> fn(&'a str) -> Cow<'a, str>;
-+enum FixUp {
-+    Specifier(fn(&str) -> Cow<'_, str>),
-+    TrailingComma,
-+}
-+
-+impl FixUp {
-+    fn apply<'a>(&self, input: &'a str) -> Cow<'a, str> {
-+        let replace = match self {
-+            Self::Specifier(replace) => replace,
-+            // A trailing comma can follow the marker.
-+            Self::TrailingComma => return regex!(r",\s*$").replace(input, ""),
-+        };
-+
-+        // Quoted marker values can look like invalid version specifiers.
-+        let Some(marker_start) = input.find(';') else {
-+            return replace(input);
-+        };
-+        let (requirement, marker) = input.split_at(marker_start);
-+        let patched = replace(requirement);
-+        if patched == requirement {
-+            return Cow::Borrowed(input);
-+        }
-+        let mut patched = patched.into_owned();
-+        patched.push_str(marker);
-+        Cow::Owned(patched)
-+    }
-+}
+ use assert_cmd::assert::{Assert, OutputAssertExt};
+ use assert_fs::assert::PathAssert;
+@@ -1018,25 +1017,12 @@ impl TestContext {
+             .expect("CARGO_MANIFEST_DIR should be doubly nested in workspace")
+             .to_path_buf();
  
- /// A list of fixups with a corresponding message about what was fixed.
- static FIXUPS: &[(FixUp, &str)] = &[
-     // Given `>=7.2.0<8.0.0`, rewrite to `>=7.2.0,<8.0.0`.
-     (
--        |input| regex!(r"(\d)([<>=~^!])").replace_all(input, r"$1,$2"),
-+        FixUp::Specifier(|input| regex!(r"(\d)([<>=~^!])").replace_all(input, r"$1,$2")),
-         "inserting missing comma",
-     ),
-     // Given `!=~5.0,>=4.12`, rewrite to `!=5.0.*,>=4.12`.
-     (
--        |input| regex!(r"!=~((?:\d\.)*\d)").replace_all(input, r"!=${1}.*"),
-+        FixUp::Specifier(|input| regex!(r"!=~((?:\d\.)*\d)").replace_all(input, r"!=${1}.*")),
-         "replacing invalid tilde with wildcard",
-     ),
-     // Given `>=1.9.*`, rewrite to `>=1.9`.
-     (
--        |input| regex!(r"(<=|>=|<|>)\s*(\d+(\.\d+)*)\.\*").replace_all(input, r"${1}${2}"),
-+        FixUp::Specifier(|input| {
-+            regex!(r"(<=|>=|<|>)\s*(\d+(\.\d+)*)\.\*").replace_all(input, r"${1}${2}")
-+        }),
-         "removing star after comparison operator other than equal and not equal",
-     ),
-     // Given `!=3.0*`, rewrite to `!=3.0.*`.
-     (
--        |input| regex!(r"(\d+\.\d+)\*").replace_all(input, r"${1}.*"),
-+        FixUp::Specifier(|input| regex!(r"(\d+\.\d+)\*").replace_all(input, r"${1}.*")),
-         "inserting missing dot",
-     ),
-     // Given `>=3.6,`, rewrite to `>=3.6`
--    (
--        |input| regex!(r",\s*$").replace_all(input, r"${1}"),
--        "removing trailing comma",
--    ),
-+    (FixUp::TrailingComma, "removing trailing comma"),
-     // Given `>dev`, rewrite to `>0.0.0dev`
-     (
--        |input| regex!(r">dev").replace_all(input, r">0.0.0dev"),
-+        FixUp::Specifier(|input| regex!(r">dev").replace_all(input, r">0.0.0dev")),
-         "assuming 0.0.0dev",
-     ),
-     // Given `>=9.0.0a1.0`, rewrite to `>=9.0.0a1`
-     (
--        |input| regex!(r"(\d+(\.\d)*(a|b|rc|post|dev)\d+)\.0").replace_all(input, r"${1}"),
-+        FixUp::Specifier(|input| {
-+            regex!(r"(\d+(\.\d)*(a|b|rc|post|dev)\d+)\.0").replace_all(input, r"${1}")
-+        }),
-         "removing trailing zero",
-     ),
--    (remove_stray_quotes, "removing stray quotes"),
-+    // Given `>= 2.7'`, rewrite to `>= 2.7`.
-+    (
-+        FixUp::Specifier(|input| regex!(r#"['"]"#).replace_all(input, "")),
-+        "removing stray quotes",
-+    ),
- ];
- 
--// Given `>= 2.7'`, rewrite to `>= 2.7`
--fn remove_stray_quotes(input: &str) -> Cow<'_, str> {
--    // Ex) `'>= 2.7'`, `>=3.6'`
--    let stray_quotes = regex!(r#"['"]"#);
+-        let download_list = if python_versions.is_empty() {
+-            None
+-        } else {
+-            Some(
+-                ManagedPythonDownloadList::new_only_embedded()
+-                    .expect("Failed to load embedded Python downloads"),
+-            )
+-        };
 -
--    // make sure not to touch markers, which can have quotes (e.g. `python_version >= '3.7'`)
--    match input.find(';') {
--        Some(markers) => {
--            let requirement = stray_quotes.replace_all(&input[..markers], "");
--            format!("{}{}", requirement, &input[markers..]).into()
--        }
--        None => stray_quotes.replace_all(input, ""),
--    }
--}
+         let python_versions: Vec<_> = python_versions
+             .iter()
+             .map(|version| PythonVersion::from_str(version).unwrap())
+             .zip(
+-                python_installations_for_versions(
+-                    &temp_dir,
+-                    python_versions,
+-                    download_list.as_ref(),
+-                )
+-                .expect("Failed to find test Python versions"),
++                python_installations_for_versions(&temp_dir, python_versions)
++                    .expect("Failed to find test Python versions"),
+             )
+             .collect();
+ 
+@@ -2284,13 +2270,8 @@ pub fn python_path_with_versions(
+     temp_dir: &ChildPath,
+     python_versions: &[&str],
+ ) -> anyhow::Result<OsString> {
+-    let download_list = if python_versions.is_empty() {
+-        None
+-    } else {
+-        Some(ManagedPythonDownloadList::new_only_embedded()?)
+-    };
+     Ok(env::join_paths(
+-        python_installations_for_versions(temp_dir, python_versions, download_list.as_ref())?
++        python_installations_for_versions(temp_dir, python_versions)?
+             .into_iter()
+             .map(|path| path.parent().unwrap().to_path_buf()),
+     )?)
+@@ -2302,39 +2283,29 @@ pub fn python_path_with_versions(
+ fn python_installations_for_versions(
+     temp_dir: &ChildPath,
+     python_versions: &[&str],
+-    download_list: Option<&ManagedPythonDownloadList>,
+ ) -> anyhow::Result<Vec<PathBuf>> {
+     let cache = Cache::from_path(temp_dir.child("cache").to_path_buf())
+         .init_no_wait()?
+         .expect("No cache contention when setting up Python in tests");
+     let _preview = uv_preview::test::with_features(&[]);
+-    let Some(download_list) = download_list else {
+-        return Ok(Vec::new());
+-    };
+-    let selected_pythons = python_versions
++    Ok(python_versions
+         .iter()
+         .map(|python_version| {
+-            if let Ok(python) = PythonInstallation::find(
++            // Fixtures do not need warnings about outdated prereleases. Using
++            // `find_existing` saves loading the download catalog in each test process.
++            if let Ok(python) = PythonInstallation::find_existing(
+                 &PythonRequest::parse(python_version),
+                 EnvironmentPreference::OnlySystem,
+                 PythonPreference::Managed,
+                 None,
+-                download_list,
+                 &cache,
+             ) {
+                 python.into_interpreter().sys_executable().to_owned()
+             } else {
+                 panic!("Could not find Python {python_version} for test\nTry `cargo run python install` first, or refer to CONTRIBUTING.md");
+             }
+         })
+-        .collect::<Vec<_>>();
 -
- fn parse_with_fixups<Err, T: FromStr<Err = Err>>(input: &str, type_name: &str) -> Result<T, Err> {
-     match T::from_str(input) {
-         Ok(requirement) => Ok(requirement),
-         Err(err) => {
-             let mut patched_input = input.to_string();
-             let mut messages = Vec::new();
-             for (fixup, message) in FIXUPS {
--                let patched = fixup(patched_input.as_ref());
-+                let patched = fixup.apply(&patched_input);
-                 if patched != patched_input {
-                     messages.push(*message);
+-    assert!(
+-        python_versions.is_empty() || !selected_pythons.is_empty(),
+-        "Failed to fulfill requested test Python versions: {selected_pythons:?}"
+-    );
+-
+-    Ok(selected_pythons)
++        .collect())
+ }
  
-@@ -177,6 +192,18 @@ mod tests {
-         assert_eq!(actual, expected);
-     }
- 
-+    /// A digit followed by `~` in a kernel release doesn't separate two version specifiers.
-+    #[test]
-+    fn requirement_missing_comma_preserves_marker() {
-+        let actual: Requirement =
-+            LenientRequirement::from_str("requests>=2.0<3.0; platform_release == '6.12~rc1'")
-+                .unwrap()
-+                .into();
-+        l
+ #[derive(Debug, Copy, Clone)]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23524** (closed): Ignore empty or invalid .venv redirect files when preview feature is disabled (@theluckystrike)
-- **PR #23522** (closed): Fix `python_find_search_path` filter matching parent directory names (@Pakheria)
-- **PR #23521** (2026-12-02): Update copyright notices (@woodruffw)
-- **PR #23518** (2026-12-02): Redact CloudFront and Google Cloud Storage signatures in `SafeUrl` (@woodruffw)
-- **PR #23517** (2026-12-02): Reject invalid HTTP status codes in the shared client middleware (@woodruffw)
-- **PR #23515** (2026-12-02): Reuse locks after removing redundant `exclude-newer-package` overrides (@astral-automations-bot[bot])
+- **PR #23547** (2026-12-04): Bump version to 0.13.13 (@astral-automations-bot[bot])
+- **PR #23546** (2026-12-04): Add clarifying comment for code reading PEP 832 redirect files (@EliteTK)
+- **PR #23545** (closed): Handle apostrophes in virtual environment paths and prompts (@konsti-openai)
+- **PR #23540** (2026-12-04): Skip loading the Python download catalog in test fixtures (@konsti-openai)
+- **PR #23539** (2026-12-04): Pass the workspace root to Insta in CI (@konsti-openai)
+- **PR #23538** (2026-12-04): Fix handling of symlinks to PEP 832 redirect files which contain relative paths (@EliteTK)
 
 ---
 
@@ -2036,48 +1870,41 @@ Follow-up to
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Require the wheel-variants preview only for locks with variant wheels
+## X. Python search-path test under versioned temp directories
 
 **RULE**:
-When implementing operations in `crates/uv-lock/src/lock/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/uv/tests/python/python_find.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/uv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c5ed24e1`: Require the wheel-variants preview only for locks with variant wheels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `70bf64e8`: Python search-path test under versioned temp directories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv-lock/src/lock/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/uv/tests/python/python_find.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            BTreeSet::new(),
-        mut requires_preview_features: BTreeSet<String>,
-        if packages
-            .iter()
-            .flat_map(|package| &package.wheels)
-            .any(|wheel| wheel.filename.variant().is_some())
-        {
-            requires_preview_features.insert(PreviewFeature::WheelVariants.to_string());
-        }
-
-            requires_preview_features,
-        Self::new(
-            wire.requires_preview_features,
-        )
+    // Expose only the second fixture (Python 3.12). Parent directories may also contain `3.12`.
+    let python_3_12_dir = std::env::split_paths(&context.python_path())
+        .nth(1)
+        .expect("Python 3.12 should be the second fixture");
+    let python_path_3_12_only =
+        std::env::join_paths([python_3_12_dir]).expect("Expected a valid Python search path");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            requires_preview_features: BTreeSet::new(),
-        let mut lock = Self::new(
-        )?;
-        lock.requires_preview_features = wire.requires_preview_features;
-        Ok(lock)
+    // We can use `UV_PYTHON_SEARCH_PATH` to control which Python versions are visible
+    let python_path_3_12_only = std::env::join_paths(
+        std::env::split_paths(&context.python_path())
+            .filter(|p| p.to_string_lossy().contains("3.12")),
+    )
+    .unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c5ed24e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `70bf64e8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

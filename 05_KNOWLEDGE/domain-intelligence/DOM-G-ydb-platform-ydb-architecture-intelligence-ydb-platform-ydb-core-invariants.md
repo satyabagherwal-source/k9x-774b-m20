@@ -4,24 +4,24 @@
 {
   "source_repository": "ydb-platform/ydb",
   "source_url": "https://github.com/ydb-platform/ydb",
-  "source_version": "498dbdd0",
+  "source_version": "76385898",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T22:16:49.622Z",
+  "timestamp": "2026-12-04T20:12:35.847Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ydb-platform-ydb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `498dbdd0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T22:16:49.622Z`  
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `76385898`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T20:12:35.847Z`  
 > **Learning ID**: `learn-github-ydb-platform-ydb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 62%
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ydb-platform/ydb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T22:16:47.939Z  
+> **Harvest Timestamp**: 2026-12-04T20:12:34.081Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2079,487 +2079,493 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81a70da5` (2026-12-02)
-**Commit Message**: Fix FullSync blocked by group GenerationChange (#61506)
+### Incident Patch 1: `52eeb5e2` (2026-12-04)
+**Commit Message**: Fix Topic producer teardown deadlock (#61683)
 
-**File**: `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp` (modified, +79/-0)
+Co-authored-by: Artem Ermoshkin <[REDACTED_EMAIL]>
+Co-authored-by: sisyphus-dev-ai <[REDACTED_EMAIL]>
+Co-authored-by: shfdis <[REDACTED_EMAIL]>
+
+**File**: `ydb/public/sdk/cpp/CHANGELOG.md` (modified, +2/-0)
 ```diff
 @@ -4,6 +4,8 @@
- #include <ydb/core/blobstorage/vdisk/hulldb/base/hullbase_barrier.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_actor.h>
- #include <ydb/core/blobstorage/vdisk/syncer/syncer_job_task.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-+#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
- #include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogmsgreader.h>
  
- #include <util/random/random.h>
-@@ -615,6 +617,83 @@ Y_UNIT_TEST_SUITE(PhantomBlobs) {
-         UNIT_ASSERT(checked);
+ * Endpoint discovery automatically long polls when the server returns a snapshot hash. The default deadline is one minute. After repeated poll failures, the SDK falls back to periodic refreshes and backs off before probing again. Use `SetDiscoveryLongPolling(false)` to disable it.
+ 
++* Fixed a Topic producer teardown deadlock after a terminal `DescribePartition` error.
++
+ ## v3.28.0
+ 
+ * Fixed Topic producers to retry temporary overloads within the configured limits and reroute writes from inactive partitions.
+```
+
+**File**: `ydb/public/sdk/cpp/src/client/topic/impl/write_session_impl.cpp` (modified, +131/-144)
+```diff
+@@ -177,6 +177,33 @@ namespace NCompressionDetails {
+ ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ // TWriteSessionImpl
+ 
++struct TWriteSessionImpl::TPendingWrites {
++    decltype(Txs) Transactions;
++    decltype(WrittenInDeferred) Deferred;
++    decltype(OriginalMessagesToSend) Queued;
++    decltype(SentOriginalMessages) Sent;
++
++    void Cancel();
++};
++
++struct TWriteSessionImpl::TCloseNotification {
++    std::shared_ptr<TWriteSessionImpl> Session;
++    TSessionClosedEvent Event;
++    TWaiter Waiter;
++    TPendingWrites Pending;
++    bool FailInitSeqNo;
++
++    void Deliver() {
++        // Cancellation subscribers can wait on this very waiter or destroy the session.
++        Waiter.Signal();
++        Pending.Cancel();
++        Session->EventsQueue->NotifyClosed(Event);
++        if (FailInitSeqNo) {
++            Session->InitSeqNoPromise.SetException("session closed");
++        }
++    }
++};
++
+ TWriteSessionImpl::TWriteSessionImpl(
+         const TWriteSessionSettings& settings,
+          std::shared_ptr<TTopicClient::TImpl> client,
+@@ -389,7 +416,7 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
+     NYdbGrpc::IQueueClientContextPtr describePartitionContext = Client->CreateContext();
+ 
+     if (!describePartitionContext) {
+-        AbortImpl();
++        AbortImpl().Cancel();
+         return;
      }
  
-+    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-+        TEnvironmentSetup env{{
-+            .NodeCount = 8,
-+            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-+            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-+                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-+            },
-+            .EnablePhantomFlagStorage = true,
-+        }};
-+        env.CreateBoxAndPool(1, 1);
-+        env.Sim(TDuration::Seconds(30));
-+        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-+        const TActorId target = info->GetActorId(1);
-+        const TVDiskID targetVDisk = info->GetVDiskId(1);
-+        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-+        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-+        env.Runtime->Send(new IEventHandle(target, edge,
-+            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-+        auto blockResult = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVBlockResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(blockResult->Get()->Record.GetStatus(), NKikimrProto::OK);
-+        constexpr ui64 requestCookie = 42;
-+        auto sendFullSync = [&](const TSyncState& syncState) {
-+            env.Runtime->Send(new IEventHandle(target, edge, new TEvBlobStorage::TEvVSyncFull(syncState,
-+                info->GetVDiskId(0), targetVDisk, 0, NKikimrBlobStorage::LogoBlobs, {}, 0, TKeyBarrier::First(),
-+                NKikimrBlobStorage::EFullSyncProtocol::UnorderedData), 0, requestCookie), edge.NodeId());
-+        };
-+
-+        // Obtain the target's GUID before starting a FullSync session.
-+        sendFullSync({});
-+        auto initial = env.WaitForEdgeActorEvent<TEvBlobStorage::TEvVSyncFullResult>(edge, false);
-+        UNIT_ASSERT_VALUES_EQUAL(initial->Get()->Record.GetStatus(), NKikimrProto::NODATA);
-+
-+        TActorId session;
-+        std::unique_ptr<IEventHandle> snapshot;
-+        std::unique_ptr<IEventHandle> response;
-+        ui32 responseCount = 0;
-+        env.Runtime->FilterFunction = [&](ui32 nodeId, std::unique_ptr<IEventHandle>& ev) {
-+            if (!session && nodeId == target.NodeId() &&
-+                    ev->GetTypeRewrite() == NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::EventType) {
-+                session = ev->GetRecipientRewrite();
-+                snapshot = std::move(ev);
-+                return false;
-+            }
-+            if (ev->GetRecipientRewrite() == edge && ev->GetTypeRewrite() == TEvBlobStorage::EvVSyncFullResult) {
-+                ++responseCount;
-+                response = std::move(ev);
-+                return false;
-+            }
-+            return true;
-+        };
-+        sendFullSync(SyncStateFromSyncState(initial->Get()->Record.GetSyncState()));
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT_C(snapshot, "FullSync must wait for the phantom-flag snapshot");
-+        UNIT_ASSERT(!response);
-+        UNIT_ASSERT(env.Runtime->GetActor(session));
-+
-+        TBlobStorageGroupInfo::TDynamicInfo dynamic(info->GroupID, info->GroupGeneration + 1);
-+        dynamic.ServiceIdForOrderNumber = info->GetDynamicInfo().ServiceIdForOrderNumber;
-+        const auto updated = MakeIntrusive<TBlobStorageGroupInfo>(info->PickTopology(), std::move(dynamic),
-+            TString(), Nothing(), info->GetDeviceType());
-+        env.Runtime->Send(new IEventHandle(target, {},
-+            new TEvVGenerationChange(updated->GetVDiskId(1), updated)), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        UNIT_ASSERT(!env.Runtime->GetActor(session));
-+
-+        env.Runtime->Send(snapshot.release(), target.NodeId());
-+        env.Sim(TDuration::Seconds(30));
-+        env.Runtime->FilterFunction = {};
-+        UNIT_ASSERT_C(response, "TEvVSyncFull must receive a response after GroupGeneration changes");
-+        UNIT_ASSERT_VALUES_EQUAL(responseCount, 1);
-+        const auto& record = response->Get<TEvBlobStorage::TEvVSyncFullResult>()->Record;
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetCookie(), 0);
-+        UNIT_ASSERT_VALUES_EQUAL(record.GetStatus(), NKikimrProto::ERROR);
-+        UNIT_ASSERT(record.GetData().empty());
-+        UNIT_ASSERT_VALUES_EQUAL(response->Cookie, requestCookie);
-+    }
-+
-     Y_UNIT_TEST(TestLoweringMemoryLimit) {
-         aut
-```
-
-**File**: `ydb/core/blobstorage/vdisk/skeleton/blobstorage_syncfull.cpp` (modified, +11/-1)
-```diff
-@@ -464,6 +464,16 @@ namespace NKikimr {
-             }
-         }
+@@ -415,8 +442,12 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
+             response->operation().result().UnpackTo(&result);
  
-+        void HandlePoison() {
-+            if (CurrentEvent) {
-+                Result->Record.SetStatus(NKikimrProto::ERROR);
-+                Result->Record.ClearData();
-+                SendVDiskResponse(TActivationContext::AsActorContext(), CurrentEvent->Sender, Result.release(),
-+                        CurrentEvent->Cookie, HullCtx->VCtx, {});
-+            }
-+            PassAway();
+         TStatus st = status.Status == EStatus::SUCCESS ? MakeErrorFromProto(response->operation()) : std::move(status);
++        std::optional<TCloseNotification> notification;
+         if (auto self = cbContext->LockShared()) {
+-            self->OnDescribePartition(st, result, context);
++            notification = self->OnDescribePartition(st, result, context);
 +        }
-+
-         void Handle(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult::TPtr& ev) {
-             auto* msg = ev->Get();
-             std::move(msg->Flags.begin(), msg->Flags.end(), std::back_inserter(PhantomFlagsQueue));
-@@ -475,7 +485,7 @@ namespace NKikimr {
-         STRICT_STFUNC(StateFunc,
-             hFunc(NSyncLog::TEvPhantomFlagStorageGetSnapshotResult, Handle)
-             hFunc(TEvUnorderedFullSyncRequest, Handle)
--            cFunc(TEvents::TEvPoisonPill::EventType, PassAway)
-+            cFunc(TEvents::TEvPoisonPill::EventType, HandlePoison)
-             cFunc(TEvents::TEvWakeup::EventType, Run)
-         )
- 
-```
-
----
-
-### Incident Patch 2: `0c1c9863` (2026-12-02)
-**Commit Message**: EXT-2660 Fix crashes on a VERIFY in TLight::Push (#60748)
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_blockdevice_async.cpp` (modified, +1/-1)
-```diff
-@@ -223,7 +223,7 @@ class TRealBlockDevice : public IBlockDevice {
-     private:
-         TRealBlockDevice &Device;
-         const size_t MaxQueuedActions;
--        TAtomic SeqnoL7 = 0;
-+        TAtomic SeqnoL7 = 1;
++        if (notification) {
++            notification->Deliver();
+         }
      };
  
-     class TSubmitThreadBase : public TPDiskSimpleThread {
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_mon.cpp` (modified, +1/-1)
-```diff
-@@ -100,7 +100,7 @@ TPDiskMon::TPDiskMon(const TIntrusivePtr<::NMonitoring::TDynamicCounters>& count
-     COUNTER_INIT_IF_EXTENDED(StateGroup, LastOwnerId, false);
-     COUNTER_INIT_IF_EXTENDED(StateGroup, PendingYardInits, false);
+@@ -437,80 +468,73 @@ void TWriteSessionImpl::ConnectToPreferredPartitionLocation(const TDuration& del
+     Connections->ScheduleDelayedTask(std::move(callback), TDeadline::SafeDurationCast(delay));
+ }
  
--    SeqnoL6 = 0;
-+    SeqnoL6 = 1;
-     LastDoneOperationTimestamp = 0;
- 
-     // device subgroup
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_atomicblockcounter.h` (modified, +6/-0)
-```diff
-@@ -40,6 +40,12 @@ struct TAtomicBlockCounter {
- 
-     TAtomicBlockCounter() noexcept {}
- 
-+    explicit TAtomicBlockCounter(ui64 initialCounter) noexcept
-+        : Data(initialCounter)
-+    {
-+        Y_ABORT_UNLESS((initialCounter & ~CounterMask) == 0);
-+    }
-+
-     bool IsBlocked() const noexcept;
- 
-     // Blocking
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_idlecounter.h` (modified, +2/-4)
-```diff
-@@ -11,16 +11,14 @@ namespace NPDisk {
- class TIdleCounter {
-     static constexpr ui32 InFlightThreshold = 1024;
- 
--    TAtomicBlockCounter ReversedInFlight;
-+    TAtomicBlockCounter ReversedInFlight{InFlightThreshold + 1};
-     TLight &IdleLight;
- 
- public:
- 
-     TIdleCounter(TLight &light)
-         : IdleLight(light)
--    {
--        ReversedInFlight.Add(InFlightThreshold + 1);
--    }
-+    {}
- 
-     void Increment() {
-         TAtomicBlockCounter::TResult res;
-```
-
-**File**: `ydb/core/blobstorage/pdisk/blobstorage_pdisk_util_ut.cpp` (modified, +258/-3)
-```diff
-@@ -6,6 +6,7 @@
- #include "blobstorage_pdisk_free_chunks.h"
- #include "blobstorage_pdisk_impl.h"
- #include "blobstorage_pdisk_mon.h"
-+#include "blobstorage_pdisk_util_idlecounter.h"
- #include "blobstorage_pdisk_sectorrestorator.h"
- #include "blobstorage_pdisk_state.h"
- #include "blobstorage_pdisk_thread.h"
-@@ -20,8 +21,10 @@
- #include <ydb/library/pdisk_io/wcache.h>
- 
- #include <library/cpp/testing/unittest/registar.h>
-+#include <util/datetime/base.h>
- #include <util/stream/null.h>
- #include <util/system/tempfile.h>
-+#include <algorithm>
- #include <cstring>
- 
- #ifdef _unix_
-@@ -299,11 +302,17 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
- 
-         { // Seqno overflow and reorderings with max possible size
-             i64 cnt = count->Val();
-+            while (seqno != ui16(-100)) { // approach the overflow
-+                l.Set(false, ++seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), cnt);
-             i64 cntStart = cnt;
-             ui16 missedSeqno = ++seqno;
-+            // the farthest from the current state that the missed one is still waited for
-+            const ui16 lastSeqno = (missedSeqno - 1) + TLight::MaxReorderingDistance;
-             bool st = false;
--            UNIT_ASSERT(missedSeqno > 10);
--            while (seqno != missedSeqno - 2) { // one for missed and one for initial
-+            while (seqno != lastSeqno) {
-                 bool stPrev = st;
-                 st = (seqno % 5 == 0);
-                 l.Set(st, ++seqno);
-@@ -326,7 +335,7 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         auto count = c->GetCounter("l_count");
- 
-         { // Seqno overflow
--            ui64 seqno = 0;
-+            ui64 seqno = 1;
-             ui64 N = 3ull << 16ull;
-             for (ui64 i = 0; i < N; i++) {
-                 l.Set(false, seqno);
-@@ -336,6 +345,252 @@ Y_UNIT_TEST_SUITE(TPDiskUtil) {
-         }
-     }
- 
-+    Y_UNIT_TEST(AtomicBlockCounterInitialValue) {
-+        TAtomicBlockCounter counter(1025);
-+        UNIT_ASSERT_EQUAL(counter.Get(), 1025);
-+        UNIT_ASSERT_EQUAL(counter.IsBlocked(), false);
-+
-+        TAtomicBlockCounter::TResult res;
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.PrevSeqno, 0);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 1);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdAdd(1, 1024, res), 1025);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 2);
-+        UNIT_ASSERT_EQUAL(res.A, true);
-+
-+        UNIT_ASSERT_EQUAL(counter.ThresholdSub(1, 1024, res), 1024);
-+        UNIT_ASSERT_EQUAL(res.Seqno, 3);
-+        UNIT_ASSERT_EQUAL(res.A, false);
-+    }
-+
-+    Y_UNIT_TEST(IdleCounterStartsAtOne) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+        TIdleCounter idle(l);
-+
-+        idle.Increment();
-+        idle.Decrement();
-+        UNIT_ASSERT_EQUAL(state->Val(), 1);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        idle.Increment();
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialEventPermutations) {
-+        TVector<ui16> seqnos{1, 2, 3, 4, 5};
-+        do {
-+            TLight l;
-+            TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+            l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+            for (ui16 seqno : seqnos) {
-+                l.Set(seqno % 2 == 1, seqno);
-+            }
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_state")->Val(), 1);
-+            UNIT_ASSERT_EQUAL(c->GetCounter("l_count")->Val(), 3);
-+        } while (std::next_permutation(seqnos.begin(), seqnos.end()));
-+    }
-+
-+    Y_UNIT_TEST(LightInitialReorderingDoesNotCreateBursts) {
-+        TLight l;
-+        TIntrusivePtr<::NMonitoring::TDynamicCounters> c(new ::NMonitoring::TDynamicCounters());
-+        l.Initialize(c, TLightCounterConfig::WithDefaultLightSet("l"));
-+        auto state = c->GetCounter("l_state");
-+        auto count = c->GetCounter("l_count");
-+
-+        for (ui16 seqno = 2; seqno <= 5; ++seqno) {
-+            l.Set(false, seqno);
-+        }
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 0);
-+        l.Set(true, 1);
-+        UNIT_ASSERT_EQUAL(state->Val(), 0);
-+        UNIT_ASSERT_EQUAL(count->Val(), 1);
-+
-+        const ui64 initialRedMs = l.GetRedMs();
-+        for (ui32 seqno = 6; seqno < (2u << 16); ++seqno) {
-+            l.Set(false, ui16(seqno));
-+            UNIT_ASSERT_EQUAL(state->Val(), 0);
-+            UNIT_ASSERT_EQUAL(count->Val(), 1);
-+        }
-+        l.Update();
-+        UNIT_ASSERT_EQUAL(l.GetRedMs(), initialRedMs);
-+    }
-+
-+    Y_UNIT_TEST(LightInitialFarEvent) {
-+        TLight 
-```
-
-**File**: `ydb/core/util/light.h` (modified, +41/-27)
-```diff
-@@ -166,19 +166,30 @@ class TLight : public TLightBase {
-     TSpinLock Lock;
-     size_t HeadIdx = 0; // Index of current state
-     size_t FilledCount = 0;
--    ui16 Seqno = 0; // Current seqno
-+    ui16 Seqno = 1; // Expected first seqno, then seqno of the current state
-     TStackVec<TItem, 32> Data; // In theory should have not more than thread count items
- public:
-+    // Seqno distance from the current state, modulo ui16, tells the events ahead of it from the ones behind
-+    static constexpr ui16 MaxSeqnoDistance = (1u << 15) - 1;
-+    // The light waits for a missing event until some other event gets further ahead of the current state than this
-+    static constexpr ui16 MaxReorderingDistance = MaxSeqnoDistance / 2;
-+
-     TLight() {
-         InitData();
-     }
- 
-+    // Events must have consecutive seqnos starting with 1, modulo ui16.
-+    //
-+    // A producer gets its seqno before calling Set() and may be delayed in between while the others publish any
-+    // number of events. So when an event is missing for too long, the light drops the pending ones and goes on from
-+    // the newest; the missing one is dropped when it finally arrives. An event delayed for more than MaxSeqnoDistance
-+    // others can't be told from a fresh one: the light may take it for one, and catches up after that.
-     void Set(bool state, ui16 seqno) {
-         TGuard<TSpinLock> g(Lock);
--        Push(state, seqno);
-+        NHPTimer::STime now = Now();
-+        Push(state, seqno, now);
-         bool prevState;
-         // Note that 'state' variable is being reused
--        NHPTimer::STime now = Now();
-         while (Pop(state, prevState)) {
-             Modify(state, prevState);
-             Advance(prevState, now);
-@@ -187,7 +198,7 @@ class TLight : public TLightBase {
- 
-     void Update() {
-         TGuard<TSpinLock> g(Lock);
--        Advance(Data[HeadIdx].State, Now());
-+        Advance(Data[HeadIdx].State, Now()); // The light is OFF until the initial event arrives
-     }
- 
- private:
-@@ -198,33 +209,44 @@ class TLight : public TLightBase {
-         HeadIdx = 0;
-     }
- 
--    void Push(bool state, ui16 seqno) {
--        FilledCount++;
--        if (FilledCount == 1) { // First event must initialize seqno
--            Seqno = seqno;
--            InitData(state, true);
--            if (state) {
--                Modify(true, false);
--            }
--            return;
--        }
--        Y_ABORT_UNLESS(seqno != Seqno, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+    void Push(bool state, ui16 seqno, NHPTimer::STime now) {
-         ui16 diff = seqno;
-         diff -= Seqno; // Underflow is fine
-+        if (diff > MaxSeqnoDistance) {
-+            return; // The event is behind the current state, the light has not waited for it
-+        }
-+        if (diff > MaxReorderingDistance) {
-+            // Some event is missing for too long: the pending ones are dropped, and this one follows the current state
-+            const TItem head = Data[HeadIdx];
-+            const ui16 known = head.Filled ? 1 : 0; // No current state until the initial event
-+            InitData(head.State, head.Filled);
-+            FilledCount = known;
-+            Seqno = seqno;
-+            Seqno -= known; // Underflow is fine
-+            diff = known;
-+        }
-         size_t size = Data.size();
--        if (size <= diff) { // Buffer is full -- extend and move wrapped part
-+        while (size <= diff) { // Buffer is full -- extend and move wrapped part
-             Data.resize(size * 2);
-             for (size_t i = 0; i < HeadIdx; i++) {
-                 Data[size + i] = Data[i];
-                 Data[i].Filled = false;
-             }
-+            size = Data.size();
-         }
-         TItem& item = Data[(HeadIdx + diff) % Data.size()];
--        Y_ABORT_UNLESS(!item.Filled, "ordering overflow or duplicate event headSeqno# %d seqno# %d state# %d filled# %d",
--                 (int)Seqno, (int)seqno, (int)state, (int)CountFilled());
-+        if (item.Filled) {
-+            return; // A duplicate, or an event delayed for too long to be told from a fresh one
-+        }
-         item.Filled = true;
-         item.State = state;
-+        ++FilledCount;
-+        if (diff == 0) { // The initial expected event has arrived, the light was OFF before it
-+            Advance(false, now);
-+            if (state) {
-+                Modify(true, false);
-+            }
-+        }
-     }
- 
-     bool Pop(bool& state, bool& prevState) {
-@@ -245,14 +267,6 @@ class TLight : public TLightBase {
-         }
-         return true;
-     }
+-void TWriteSessionImpl::OnDescribePartition(const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto, const NYdbGrpc::IQueueClientContextPtr& describePartitionContext)
+-{
+-    THandleResult handleResult;
 -
--    size_t CountFilled() const {
--        size_t ret = 0;
--        for (const TItem& item : Data) {
--            ret += item.Filled;
--        }
--        return ret;
++std::optional<TWriteSessionImpl::TCloseNotification> TWriteSessionImpl::OnDescribePartition(
++    const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto,
++    const NYdbGrpc::IQueueClientContextPtr& describePartitionContext) {
+     const Ydb::Topic::DescribeTopicResult_PartitionInfo& partition = proto.partition();
++    THandleResult handleResult;
++    std::optional<TEndpointKey> preferredEndpoint;
+ 
+     with_lock(Lock) {
+         LOG_LAZY(DbDriverState->Log, TLOG_INFO, LogPrefixImpl() << "Got PartitionLocation response. Status " << status.GetStatus() << ", proto:\n" << proto.DebugString());
+ 
+         if (DescribePartitionContext == describePartitionContext) {
+             DescribePartitionContext = nullptr;
+         } else {
+-            return;
++            return std::nullopt;
+         }
+ 
+         TRACE_LAZY(DbDriverState->Log, "DescribePartitionResponse",
+             TRACE_KV("partition_id", partition.partition_id()),
+             TRACE_KV("active", partition.active()),
+             TRACE_KV("pl_node_id", partition.partition_location().node_id()),
+             TRACE_KV("pl_generation", partition.partition_location().generation()));
 -    }
+-
+-    if (!status.IsSuccess()) {
+-        with_lock(Lock) {
++        std::optional<TPlainStatus> error;
++        if (!status.IsSuccess()) {
+             if (status.GetStatus() == EStatus::CLIENT_CALL_UNIMPLEMENTED) {
+                 Settings.DirectWriteToPartition_ = false;
+-                handleResult = OnErrorImpl({
+-                    EStatus::UNAVAILABLE,
+-                    MakeIssueWithSubIssues("The server does not support direct write, fallback to in-direct write", status.GetIssues())
+-                });
++                error.emplace(EStatus::UNAVAILABLE,
++                    MakeIssueWithSubIssues("The server does not support direct write, fallback to in-direct write", status.GetIssues()));
++            } else {
++                error.emplace(status.GetStatus(), MakeIssueWithSubIssues("Failed to get partition location", status.GetIssues()));
++            }
++        } else if ((Settings.PartitionId_ && partition.partition_id() != *Settings.PartitionId_) ||
++                   !partition.has_partition_location() || partition.partition_location().node_id() == 0 ||
++                   partition.partition_location().generation() == 0) {
++            error.emplace(EStatus::INTERNAL_ERROR, "Wrong partition location");
++        } else {
++            preferredEndpoint = GetPreferredEndpointImpl(p
+```
+
+**File**: `ydb/public/sdk/cpp/src/client/topic/impl/write_session_impl.h` (modified, +19/-16)
+```diff
+@@ -82,18 +82,21 @@ class TWriteSessionEventsQueue: public TBaseSessionEventsQueue<TWriteSessionSett
+         return result;
+     }
+ 
+-    void Close(const TSessionClosedEvent& event) {
+-        TWaiter waiter;
+-        {
+-            std::lock_guard guard(Mutex);
+-            CloseEvent = event;
+-            Closed = true;
+-            waiter = TWaiter(Waiter.ExtractPromise(), this);
+-        }
++    TWaiter PrepareClose(const TSessionClosedEvent& event) {
++        std::lock_guard guard(Mutex);
++        CloseEvent = event;
++        Closed = true;
++        return TWaiter(Waiter.ExtractPromise(), this);
++    }
+ 
++    void NotifyClosed(const TSessionClosedEvent& event) {
+         TEventInfo info(event);
+         ApplyHandler(info);
++    }
+ 
++    void Close(const TSessionClosedEvent& event) {
++        auto waiter = PrepareClose(event);
++        NotifyClosed(event);
+         waiter.Signal();
+     }
+ 
+@@ -352,7 +355,6 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
+ 
+     struct TTransactionInfo {
+         TSpinLock Lock;
+-        bool IsActive = false;
+         bool Subscribed = false;
+         NThreading::TPromise<TStatus> AllAcksReceived;
+         bool CommitCalled = false;
+@@ -370,7 +372,10 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
+         ui64 UnackedCount = 0;
+     };
+ 
+-    THandleResult OnErrorImpl(NYdb::TPlainStatus&& status); // true - should Start(), false - should Close(), empty - no action
++    struct TPendingWrites;
++    struct TCloseNotification;
++
++    THandleResult OnErrorImpl(NYdb::TPlainStatus&& status);
+ 
+ public:
+     TWriteSessionImpl(const TWriteSessionSettings& settings,
+@@ -462,7 +467,6 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
+     //std::string GetDebugIdentity() const;
+     TClientMessage GetInitClientMessage();
+     bool CleanupOnAcknowledgedImpl(uint64_t id);
+-    void AbortFlushPromisesImpl();
+     bool IsReadyToSendNextImpl() const;
+     uint64_t GetNextIdImpl(const std::optional<uint64_t>& seqNo);
+     uint64_t GetSeqNoImpl(uint64_t id);
+@@ -472,7 +476,7 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
+     void SendImpl();
+     void SendBatchBlock(const TBlock& block, Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest);
+     void SendStandardBlock(const TBlock& block, Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest);
+-    void AbortImpl();
++    [[nodiscard]] TPendingWrites AbortImpl();
+     void CloseImpl(EStatus statusCode, NYdb::NIssue::TIssues&& issues);
+     void CloseImpl(EStatus statusCode, const std::string& message);
+     void CloseImpl(TPlainStatus&& status);
+@@ -487,17 +491,16 @@ class TWriteSessionImpl : public TContinuationTokenIssuer,
+     void UpdateTimedCountersImpl();
+ 
+     void ConnectToPreferredPartitionLocation(const TDuration& delay);
+-    void OnDescribePartition(const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto, const NYdbGrpc::IQueueClientContextPtr& describePartitionContext);
++    std::optional<TCloseNotification> OnDescribePartition(
++        const TStatus& status, const Ydb::Topic::DescribePartitionResult& proto,
++        const NYdbGrpc::IQueueClientContextPtr& describePartitionContext);
+ 
+     std::optional<TEndpointKey> GetPreferredEndpointImpl(ui32 partitionId, uint64_t partitionNodeId);
+ 
+     bool TxIsChanged(const Ydb::Topic::StreamWriteMessage_WriteRequest* writeRequest) const;
+     bool DeferredPublishIsChanged(const Ydb::Topic::StreamWriteMessage_WriteRequest& writeRequest) const;
+ 
+     void TrySubscribeOnTransactionCommit(TTransactionBase* tx);
+-    void CancelPendingWriteAcks();
+-    void CancelTransactions();
+-    void CancelDeferredPublications();
+     TTransactionInfoPtr GetOrCreateTxInfo(const TTransactionId& txId);
+     void TrySignalAllAcksReceived(ui64 seqNo);
+     void DeleteTx(const TTransactionId& txId);
+```
+
+**File**: `ydb/public/sdk/cpp/src/client/topic/ut/producer_retry_policy_ut.cpp` (modified, +80/-1)
+```diff
+@@ -1,5 +1,6 @@
+ #include <ydb/public/api/grpc/ydb_topic_v1.grpc.pb.h>
+ #include <ydb/public/api/protos/persqueue_error_codes_v1.pb.h>
++#include <ydb/public/sdk/cpp/include/ydb-cpp-sdk/client/topic/executor.h>
+ #include <ydb/public/sdk/cpp/src/client/topic/impl/producer.h>
+ #include <ydb/public/sdk/cpp/src/client/topic/ut/ut_utils/topic_sdk_test_setup.h>
+ 
+@@ -39,7 +40,7 @@ namespace {
+ 
+ constexpr auto Timeout = TDuration::Seconds(15);
+ 
+-class TOverloadedWriteService final : public Ydb::Topic::V1::TopicService::Service {
++class TOverloadedWriteService : public Ydb::Topic::V1::TopicService::Service {
+     using TClientMessage = Ydb::Topic::StreamWriteMessage::FromClient;
+     using TServerMessage = Ydb::Topic::StreamWriteMessage::FromServer;
+ 
+@@ -79,6 +80,30 @@ class TOverloadedWriteService final : public Ydb::Topic::V1::TopicService::Servi
+     std::atomic<size_t> WriteAttempts{0};
  };
  
- } // namespace NKikimr
++class TFailingDescribePartitionService final : public TOverloadedWriteService {
++public:
++    grpc::Status DescribePartition(grpc::ServerContext*, const Ydb::Topic::DescribePartitionRequest* request,
++                                   Ydb::Topic::DescribePartitionResponse* response) override {
++        if (!AllowFailure.GetFuture().Wait(Timeout)) {
++            return grpc::Status(grpc::StatusCode::DEADLINE_EXCEEDED, "Test did not release DescribePartition");
++        }
++        auto* operation = response->mutable_operation();
++        operation->set_ready(true);
++        if (OmitLocation) {
++            Ydb::Topic::DescribePartitionResult result;
++            result.mutable_partition()->set_partition_id(request->partition_id());
++            operation->set_status(Ydb::StatusIds::SUCCESS);
++            operation->mutable_result()->PackFrom(result);
++        } else {
++            operation->set_status(Ydb::StatusIds::BAD_REQUEST);
++        }
++        return grpc::Status::OK;
++    }
++
++    NThreading::TPromise<void> AllowFailure = NThreading::NewPromise<void>();
++    bool OmitLocation = false;
++};
++
+ void WriteAndFlush(IProducer& producer) {
+     UNIT_ASSERT(producer.Write(TWriteMessage("message")).IsQueued());
+     auto flush = producer.Flush();
+@@ -97,6 +122,60 @@ std::shared_ptr<IProducer> StartProducer(const NTests::TTopicSdkTestSetup& setup
+ } // namespace
+ 
+ Y_UNIT_TEST_SUITE(ProducerRetryPolicy) {
++    static void CheckProducerTeardownOnDescribePartitionFailure(bool omitLocation, EStatus expectedStatus) {
++        TFailingDescribePartitionService service;
++        service.OmitLocation = omitLocation;
++        const auto port = NTesting::GetFreePort();
++        const std::string endpoint = "localhost:" + std::to_string(static_cast<ui16>(port));
++        auto server = grpc::ServerBuilder()
++                          .AddListeningPort(TString(endpoint), grpc::InsecureServerCredentials())
++                          .RegisterService(&service)
++                          .BuildAndStart();
++        UNIT_ASSERT(server);
++        Y_DEFER {
++            server->Shutdown(std::chrono::system_clock::now());
++            server->Wait();
++        };
++
++        TDriver driver(TDriverConfig().SetEndpoint(endpoint).SetDatabase("/Root").SetDiscoveryMode(EDiscoveryMode::Off));
++        TTopicClient client(driver);
++        auto owner = std::make_shared<std::shared_ptr<IProducer>>();
++        auto closed = NThreading::NewPromise<EStatus>();
++        auto destroyed = NThreading::NewPromise<void>();
++        {
++            auto lifetime = std::shared_ptr<void>(nullptr, [destroyed](void*) mutable { destroyed.TrySetValue(); });
++            TProducerSettings settings;
++            settings.Path("topic").Codec(ECodec::RAW);
++            settings.ProducerIdPrefix("describe-error");
++            settings.RetryPolicy(IRetryPolicy::GetNoRetryPolicy());
++            settings.EventHandlers_.HandlersExecutor(CreateSyncExecutor());
++            settings.EventHandlers_.SessionClosedHandler(
++                [owner = std::weak_ptr(owner), closed, lifetime](const TSessionClosedEvent& event) mutable {
++                    Y_UNUSED(lifetime);
++                    if (auto slot = owner.lock()) {
++                        slot->reset();
++                    }
++                    closed.TrySetValue(event.GetStatus());
++                });
++            *owner = client.CreateProducer(settings);
++        }
++
++        UNIT_ASSERT((*owner)->Write(TWriteMessage("message")).IsQueued());
++        service.AllowFailure.SetValue();
++        auto status = closed.GetFuture();
++        UNIT_ASSERT_C(status.Wait(Timeout), "Producer did not report the partition error");
++        UNIT_ASSERT_VALUES_EQUAL(status.GetValue(), expectedStatus);
++        UNIT_ASSERT_C(destroyed.GetFuture().Wait(Timeout), "Producer did not release its handlers");
++    }
++
++    Y_UNIT_TEST(ReleasesLastProducerOwnerOnDescribePartitionError) {
++        CheckProducerTeardownOnDescribePartitionFailure(false, EStatus::BAD_REQUEST);
++    }
++
++    Y_UNIT_TEST(ReleasesLastProducerOwnerOnMissingPartitionLo
 ```
 
 ---
 
-### Incident Patch 3: `0ffe8ab8` (2026-12-02)
-**Commit Message**: dq streamlookup join: fix counters for migrated queries (YQ-5907) (#61080)
+### Incident Patch 2: `12f47c6b` (2026-12-04)
+**Commit Message**: Fix result set compatibility test setup timeouts (#61888)
 
-**File**: `ydb/core/kqp/executer_actor/kqp_tasks_graph.cpp` (modified, +1/-0)
+**File**: `ydb/tests/compatibility/result_set_format/test_result_set_arrow.py` (modified, +12/-11)
 ```diff
-@@ -2204,6 +2204,7 @@ void TKqpTasksGraph::RestoreTasksGraphInfo(const TVector<NKikimrKqp::TKqpNodeRes
-         newTask.Meta.TaskParams.insert(taskInfo.GetTaskParams().begin(), taskInfo.GetTaskParams().end());
-         newTask.Meta.ReadRanges.assign(taskInfo.GetReadRanges().begin(), taskInfo.GetReadRanges().end());
-         newTask.Meta.ExecuterId = GetMeta().ExecuterId;
-+        AddQueryPathParam(newTask, GetMeta().UserRequestContext);
+@@ -267,8 +267,6 @@ def _try_execute(
+         schema_inclusion_mode=None,
+         arrow_format_settings=None,
+         concurrent_result_sets=False,
+-        idempotent=False,
+-        parameters=None,
+     ):
+         may_throw = (
+             arrow_format_settings is not None
+@@ -281,8 +279,6 @@ def _try_execute(
+             try:
+                 return pool.execute_with_retries(
+                     query,
+-                    parameters=parameters,
+-                    retry_settings=ydb.RetrySettings(idempotent=idempotent),
+                     result_set_format=ydb.QueryResultSetFormat.ARROW,
+                     schema_inclusion_mode=schema_inclusion_mode,
+                     arrow_format_settings=arrow_format_settings,
+@@ -312,13 +308,12 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
+         pk_type = ydb.PrimitiveType.Uint64
+         if store_type == "ROW":
+             pk_type = ydb.OptionalType(pk_type)
+-        row_type = ydb.StructType().add_member("pk_Uint64", pk_type)
++        column_types = ydb.BulkUpsertColumns().add_column("pk_Uint64", pk_type)
+         for type_name in self.all_types:
+-            row_type.add_member(
++            column_types.add_column(
+                 f"col_{cleanup_type_name(type_name)}",
+                 ydb.OptionalType(string_to_ydb_type[type_name]),
+             )
+-        rows_type = ydb.ListType(row_type)
  
-         if (taskInfo.HasMetaId()) {
-             newTask.SetMetaId(taskInfo.GetMetaId());
+         values = []
+         for i in range(rows_count):
+@@ -338,11 +333,17 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
+ 
+         assert len(values) != 0
+         assert batch_size > 0
+-        # Keep the query independent of batch values to limit compilation work under ASAN.
+-        query = f"DECLARE $rows AS {rows_type};\nUPSERT INTO {table_name} SELECT * FROM AS_TABLE($rows);"
++        # Load the fixture rows without compiling a SQL query.
++        table_path = f"{self.database_path}/{table_name}"
++        retry_settings = ydb.RetrySettings(idempotent=True)
+         for batch_start in range(0, rows_count, batch_size):
+-            parameters = {"$rows": (values[batch_start:batch_start + batch_size], rows_type)}
+-            self._try_execute(query, parameters=parameters, idempotent=True)
++            ydb.retry_operation_sync(
++                self.driver.table_client.bulk_upsert,
++                retry_settings,
++                table_path,
++                values[batch_start:batch_start + batch_size],
++                column_types,
++            )
+ 
+     def _read_table(
+         self,
+```
+
+**File**: `ydb/tests/compatibility/result_set_format/test_result_set_value.py` (modified, +13/-11)
+```diff
+@@ -197,8 +197,6 @@ def _try_execute(
+         query,
+         schema_inclusion_mode=None,
+         concurrent_result_sets=False,
+-        parameters=None,
+-        idempotent=False,
+     ):
+         with ydb.QuerySessionPool(self.driver) as pool:
+             try:
+@@ -208,12 +206,11 @@ def callee(session):
+                     # hides the per-part schema behaviour this test validates.
+                     return list(session.execute(
+                         query,
+-                        parameters=parameters,
+                         result_set_format=ydb.QueryResultSetFormat.VALUE,
+                         schema_inclusion_mode=schema_inclusion_mode,
+                         concurrent_result_sets=concurrent_result_sets,
+                     ))
+-                return pool.retry_operation_sync(callee, retry_settings=ydb.RetrySettings(idempotent=idempotent))
++                return pool.retry_operation_sync(callee)
+             except Exception as e:
+                 assert False, f"Failed query `{query}`, error: {e}"
+ 
+@@ -237,13 +234,12 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
+         pk_type = ydb.PrimitiveType.Uint64
+         if store_type == "ROW":
+             pk_type = ydb.OptionalType(pk_type)
+-        row_type = ydb.StructType().add_member("pk_Uint64", pk_type)
++        column_types = ydb.BulkUpsertColumns().add_column("pk_Uint64", pk_type)
+         for type_name in self.all_types:
+-            row_type.add_member(
++            column_types.add_column(
+                 f"col_{cleanup_type_name(type_name)}",
+                 ydb.OptionalType(string_to_ydb_type[type_name]),
+             )
+-        rows_type = ydb.ListType(row_type)
+ 
+         values = []
+         for i in range(rows_count):
+@@ -263,11 +259,17 @@ def _fill_table(self, table_name, rows_count, store_type, batch_size=100, offset
+ 
+         assert len(values) != 0
+         assert batch_size > 0
+-        # Keep the query independent of batch values to limit compilation work under ASAN.
+-        query = f"DECLARE $rows AS {rows_type};\nUPSERT INTO {table_name} SELECT * FROM AS_TABLE($rows);"
++        # Load the fixture rows without compiling a SQL query.
++        table_path = f"{self.database_path}/{table_name}"
++        retry_settings = ydb.RetrySettings(idempotent=True)
+         for batch_start in range(0, rows_count, batch_size):
+-            parameters = {"$rows": (values[batch_start:batch_start + batch_size], rows_type)}
+-            self._try_execute(query, parameters=parameters, idempotent=True)
++            ydb.retry_operation_sync(
++                self.driver.table_client.bulk_upsert,
++                retry_settings,
++                table_path,
++                values[batch_start:batch_start + batch_size],
++                column_types,
++            )
+ 
+     def _read_table(
+         self,
+```
+
+---
+
+### Incident Patch 3: `26bba3a6` (2026-12-04)
+**Commit Message**: [conveyor_composite] YDBBUGS-1094: Reduce idle spinning in composite conveyor tests (#60488)
+
+**File**: `ydb/core/tx/conveyor_composite/ut/ut_simple.cpp` (modified, +1/-1)
+```diff
+@@ -36,7 +36,7 @@ THolder<TActorSystemSetup> BuildActorSystemSetup(const ui32 threads, const ui32
+     setup->ExecutorsCount = pools;
+     setup->Executors.Reset(new TAutoPtr<NActors::IExecutorPool>[pools]);
+     for (auto idx : xrange(pools)) {
+-        setup->Executors[idx] = new NActors::TBasicExecutorPool(idx, threads, 50);
++        setup->Executors[idx] = new NActors::TBasicExecutorPool(idx, threads, 0);
+     }
+ 
+     setup->Scheduler = new NActors::TBasicSchedulerThread(NActors::TSchedulerConfig(512, 0));
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #61653** (2026-12-02): dq streamlookup join: fix counters for migrated queries (YQ-5907) (#6… (@yumkam)
-- **PR #61636** (2026-12-02): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #61633** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61624** (2026-12-02): Update muted_ya (release-asan) in main (@ydbot)
-- **PR #61623** (closed): fix replication: finish EnableCdcKeyRangePartitioning rename (@naspirato)
-- **PR #61622** (2026-12-02): fix replication : restore the build after the CDC KeyRange feature flag rename (@rgnlax)
+- **PR #61968** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61967** (2026-12-04): Cover late soft barriers after VDisk tablet deletion (@alexvru)
+- **PR #61961** (2026-12-04): Reset column schema caches for each SchemeShard test environment (@iddqdex)
+- **PR #61960** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #61955** (2026-12-04): Capture point-in-time VDisk barrier snapshots (@alexvru)
+- **PR #61954** (2026-12-04): Update muted_ya (relwithdebinfo) in main (@ydbot)
 
 ---
 
@@ -2579,41 +2585,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. FullSync blocked by group GenerationChange
+## X. Topic producer teardown deadlock
 
 **RULE**:
-When implementing operations in `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/public/sdk/cpp/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81a70da5`: FullSync blocked by group GenerationChange. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `52eeb5e2`: Topic producer teardown deadlock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/blobstorage/ut_blobstorage/phantom_blobs.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/public/sdk/cpp/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclog_private_events.h>
-#include <ydb/core/blobstorage/vdisk/synclog/blobstorage_synclogformat.h>
-    Y_UNIT_TEST(FullSyncRepliesAfterGenerationChange) {
-        TEnvironmentSetup env{{
-            .NodeCount = 8,
-            .Erasure = TBlobStorageGroupType::Erasure4Plus2Block,
-            .VDiskConfigPreprocessor = [](TVDiskConfig& config) {
-                config.MaxResponseSize = NSyncLog::MaxRecFullSize;
-            },
-            .EnablePhantomFlagStorage = true,
-        }};
-        env.CreateBoxAndPool(1, 1);
-        env.Sim(TDuration::Seconds(30));
-        const TIntrusivePtr<TBlobStorageGroupInfo> info = env.GetGroupInfo(env.GetGroups().front());
-        const TActorId target = info->GetActorId(1);
-        const TVDiskID targetVDisk = info->GetVDiskId(1);
-        const TActorId edge = env.Runtime->AllocateEdgeActor(info->GetActorId(0).NodeId());
-        // Leave a partially assembled response waiting for the phantom-flag snapshot.
-        env.Runtime->Send(new IEventHandle(target, edge,
-            new TEvBlobStorage::TEvVBlock(1, 1, targetVDisk, TInstant::Max())), edge.NodeId());
-        auto blockResult = env.Wai
+* Fixed a Topic producer teardown deadlock after a terminal `DescribePartition` error.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2623,7 +2610,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81a70da5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `52eeb5e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `85e30590`  
+> **Source Version**: `f0e85943`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T01:06:53.547Z  
+> **Timestamp**: 2026-12-04T20:12:29.639Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T01:06:53.543Z  
+> **Harvest Timestamp**: 2026-12-04T20:12:29.634Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29867 stars
+- **Stars / Engagement**: 29876 stars
 
 ---
 
@@ -1140,75 +1140,888 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85e30590` (2026-12-03)
-**Commit Message**: Fix Sentry org token regex to match variable-length tokens (#5597)
+### Incident Patch 1: `f0e85943` (2026-12-04)
+**Commit Message**: Resume GCS units after a restart (#5626)
 
-* Fix Sentry org token regex to match variable-length tokens
+* Resume GCS units after a restart
 
-* lowered to 450
+* Simplify GCS bucket resume tracking
 
-**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken.go` (modified, +1/-1)
+**File**: `pkg/sources/gcs/gcs.go` (modified, +32/-2)
 ```diff
-@@ -22,7 +22,7 @@ var _ detectors.Detector = (*Scanner)(nil)
+@@ -62,7 +62,7 @@ func (s *Source) JobID() sources.JobID {
+ type objectManager interface {
+ 	ListBuckets(context.Context) ([]string, error)
+ 	ListObjects(context.Context) (chan io.Reader, error)
+-	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
++	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
+ 	Attributes(ctx context.Context) (*attributes, error)
+ }
  
- var (
- 	// Make sure that your group is surrounded in boundary characters such as below to reduce false positives.
--	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
-+	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
- )
+@@ -346,28 +346,58 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
+ // in the unit's bucket. A failed object listing is reported against the unit,
+ // as S3 does. An object that can't be read or scanned is only logged, as in
+ // Chunks.
++//
++// Progress is saved per bucket under its unit ID. A restarted job restores it,
++// so a bucket scanned to the end is skipped, and any other bucket lists from
++// its saved watermark instead of from the top.
+ func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
+ 	gcsUnit, ok := unit.(GCSSourceUnit)
+ 	if !ok {
+ 		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
+ 	}
+ 	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
  
- // Keywords are used for efficiently pre-filtering chunks.
++	unitID, _ := gcsUnit.SourceUnitID()
++	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
++		s.SetEncodedResumeInfoFor(unitID, encoded)
++	})
++	if resume.done() {
++		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
++		return nil
++	}
++
+ 	var wg sync.WaitGroup
+-	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
++	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
++		resume.start(o.name)
+ 		wg.Add(1)
+ 		s.objectPool.Go(func() error {
+ 			defer wg.Done()
++			// After a pause or stop, objects still waiting for a worker are
++			// left unfinished for the restart instead of being started.
++			if ctx.Err() != nil {
++				return nil
++			}
+ 			objCtx := context.WithValue(ctx, "object", o.name)
+ 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
+ 			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
+ 				objCtx.Logger().Error(err, "Error scanning object")
+ 			}
++			// A scan cut short by a pause or stop is not finished, so a
++			// restart scans the object again.
++			if objCtx.Err() == nil {
++				resume.finish(o.name)
++			}
+ 			return nil
+ 		})
+ 	})
+ 	wg.Wait()
+ 
++	if listErr == nil && ctx.Err() == nil {
++		resume.markDone()
++	} else {
++		resume.flush()
++	}
++
+ 	// A pause or stop cuts the listing off. That is not a failure of the bucket.
+ 	if listErr == nil || ctx.Err() != nil {
+ 		return nil
 ```
 
-**File**: `pkg/detectors/sentryorgtoken/sentryorgtoken_test.go` (modified, +28/-0)
+**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +7/-6)
 ```diff
-@@ -18,6 +18,14 @@ var (
- 	`
- 	invalidPattern = "sntrys_eyJFAKE-OjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
- 	token          = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbfakem9yZyI6InRydWZmbGUtc2VjdXJpdHktamQifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
+@@ -575,13 +575,14 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
+ 	return ch
+ }
+ 
+-// BucketObjects lists one bucket's objects and passes each one to emit. It
+-// returns a failed listing as an error. An object that can't be read is logged
+-// and skipped.
+-func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
+-	bkt := bucket{name: name}
++// BucketObjects lists one bucket's objects, starting at the object named
++// startOffset (or the first object when it is empty), and passes each one to
++// emit in listing order. It returns a failed listing as an error. An object
++// that can't be read is logged and skipped.
++func (g *gcsManager) BucketObjects(ctx context.Context, name, startOffset string, emit func(object)) error {
++	bkt := bucket{name: name, startOffset: startOffset}
+ 	g.setupBktHandle(ctx, &bkt)
+-	ctx.Logger().V(2).Info("Listing objects in bucket")
++	ctx.Logger().V(2).Info("Listing objects in bucket", "start_offset", startOffset)
+ 	return g.bucketObjects(ctx, &bkt, emit)
+ }
+ 
+```
+
+**File**: `pkg/sources/gcs/gcs_test.go` (modified, +10/-2)
+```diff
+@@ -219,6 +219,8 @@ type mockObjectManager struct {
+ 	wantErr    bool
+ 	// listErr is returned by BucketObjects after it emits its objects.
+ 	listErr error
++	// names, when set, renames the objects BucketObjects emits, in order.
++	names []string
+ }
+ 
+ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+@@ -228,12 +230,18 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+ 	return m.buckets, nil
+ }
+ 
+-func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
++func (m *mockObjectManager) BucketObjects(_ context.Context, _, startOffset string, emit func(object)) error {
+ 	if m.wantErr {
+ 		return fmt.Errorf("some error")
+ 	}
+ 	for i := 0; i < m.numObjects; i++ {
+-		emit(createTestObject(i))
++		obj := createTestObject(i)
++		if i < len(m.names) {
++			obj.name = m.names[i]
++		}
++		if obj.name >= startOffset {
++			emit(obj)
++		}
+ 	}
+ 	return m.listErr
+ }
+```
+
+**File**: `pkg/sources/gcs/resume.go` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++package gcs
 +
-+	// org slug "acme-co"
-+	shortSlugToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	// self-hosted url "https://sentry.internal.example-company.com"
-+	selfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbnRlcm5hbC5leGFtcGxlLWNvbXBhbnkuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8vc2VudHJ5LmludGVybmFsLmV4YW1wbGUtY29tcGFueS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZyJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	// self-hosted with 100-char urls and a long org slug
-+	longSelfHostedToken = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3h4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4LmV4YW1wbGUuY29tIiwicmVnaW9uX3VybCI6Imh0dHBzOi8veHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHguZXhhbXBsZS5jb20iLCJvcmciOiJwbGF0Zm9ybS1lbmdpbmVlcmluZy1vYnNlcnZhYmlsaXR5LXRlYW0tdXMtZWFzdCJ9_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lqI"
-+	shortSecretPattern  = "sntrys_eyJFAKEiOjE3NDIzNjM1NTIuNTAzMzA5LCJ1cmwiOiJodHRwczovL3NlbnRyeS5pbyIsInJlZ2lvbl91cmwiOiJodHRwczovL3VzLnNlbnRyeS5pbyIsIm9yZyI6ImFjbWUtY28ifQ==_+zqSnKjs87cicc3FAK08vmZs5cWx9C5EARKHFtW5lq"
++import (
++	"encoding/json"
++	"sync"
++	"time"
++)
++
++// bucketCheckpoint is what ChunkUnit saves for one bucket, under its unit ID.
++type bucketCheckpoint struct {
++	// Watermark is an object name. Every object that sorts before it has been
++	// scanned, so a resumed scan lists from it.
++	Watermark string `json:"watermark,omitempty"`
++	// Done marks a bucket scanned to the end, so a restarted job skips it.
++	// Clearing the checkpoint instead would not work: an empty one means
++	// start the bucket over.
++	Done bool `json:"done,omitempty"`
++}
++
++// bucketResume tracks how far ChunkUnit got through one bucket, so a restarted
++// job skips objects it already scanned.
++//
++// GCS lists objects in lexicographic order by name, and a listing can start at
++// a given name. Objects are scanned concurrently and finish out of order, so
++// the watermark is the smallest name still in flight. When none is in flight
++// it is the last object scanned, which a resumed scan lists again. Objects
++// past the watermark may be scanned twice, but none are missed.
++//
++// Progress is saved at most once a second and when the unit returns, not as
++// each object finishes, since each save encodes the resume info of every unit
++// in the job.
++type bucketResume struct {
++	mu         sync.Mutex
++	checkpoint bucketCheckpoint
++	// inFlight holds the objects started and not yet finished. last is the
++	// last object started.
++	inFlight map[string]struct{}
++	last     string
++	changed  bool
++	lastSave time.Time
++	persist  func(encoded string)
++}
++
++// newBucketResume loads a saved checkpoint. A checkpoint that can't be read
++// starts the bucket over rather than risk skipping objects.
++func newBucketResume(encoded string, persist func(encoded string)) *bucketResume {
++	r := &bucketResume{inFlight: make(map[string]struct{}), persist: persist}
++	if encoded == "" {
++		return r
++	}
++
++	var cp bucketCheckpoint
++	if err := json.Unmarshal([]byte(encoded), &cp); err != nil {
++		return r
++	}
++	r.checkpoint = cp
++	return r
++}
++
++func (r *bucketResume) done() bool {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	return r.checkpoint.Done
++}
++
++// startOffset returns the object to list from, or "" to list the whole bucket.
++func (r *bucketResume) startOffset() string {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	return r.checkpoint.Watermark
++}
++
++// start records that an object is about to be scanned. It must be called in
++// listing order, before the object's scan begins.
++func (r *bucketResume) start(name string) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.inFlight[name] = struct{}{}
++	r.last = name
++}
++
++// finish records that an object's scan ended, whether or not it could be
++// read. It must not be called for an object whose scan was cut short by
++// cancellation, so the watermark never passes an object that was not fully
++// scanned.
++func (r *bucketResume) finish(name string) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	delete(r.inFlight, name)
++
++	watermark := r.last
++	for n := range r.inFlight {
++		watermark = min(watermark, n)
++	}
++	if watermark != r.checkpoint.Watermark {
++		r.checkpoint.Watermark = watermark
++		r.changed = true
++	}
++	if time.Since(r.lastSave) >= time.Second {
++		r.save()
++	}
++}
++
++// flush saves the progress made since the last save.
++func (r *bucketResume) flush() {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.save()
++}
++
++// markDone records that the whole bucket was scanned.
++func (r *bucketResume) markDone() {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.checkpoint = bucketCheckpoint{Done: true}
++	r.changed = true
++	r.save()
++}
++
++// save persists the checkpoint if it changed. The caller must hold mu, so
++// saves land in the order the checkpoint changed.
++func (r *bucketResume) save() {
++	if !r.changed {
++		return
++	}
++	encoded, err := json.Marshal(r.checkpoint)
++	if err != nil {
++		return
++	}
++	r.persist(string(encoded))
++	r.changed = false
++	r.lastSave = time.Now()
++}
+```
+
+**File**: `pkg/sources/gcs/resume_test.go` (added, +330/-0)
+```diff
+@@ -0,0 +1,330 @@
++package gcs
++
++import (
++	"fmt"
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
++)
++
++// savedCheckpoints records every checkpoint a bucketResume saves.
++type savedCheckpoints struct {
++	mu    sync.Mutex
++	saves []string
++}
++
++func (s *savedCheckpoints) save(encoded string) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.saves = append(s.saves, encoded)
++}
++
++func (s *savedCheckpoints) last() string {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if len(s.saves) == 0 {
++		return ""
++	}
++	return s.saves[len(s.saves)-1]
++}
++
++func TestNewBucketResume(t *testing.T) {
++	t.Parallel()
++
++	tests := []struct {
++		name            string
++		encoded         string
++		wantStartOffset string
++		wantDone        bool
++	}{
++		{name: "nothing saved"},
++		{name: "watermark", encoded: `{"watermark":"logs/2026/01.txt"}`, wantStartOffset: "logs/2026/01.txt"},
++		{name: "done", encoded: `{"done":true}`, wantDone: true},
++		{name: "unreadable starts over", encoded: `not json`},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++
++			r := newBucketResume(tt.encoded, func(string) {})
++			assert.Equal(t, tt.wantStartOffset, r.startOffset())
++			assert.Equal(t, tt.wantDone, r.done())
++		})
++	}
++}
++
++func TestBucketResumeWatermarkWaitsForInFlightObjects(t *testing.T) {
++	t.Parallel()
++
++	r := newBucketResume("", func(string) {})
++	for _, name := range []string{"a", "b", "c"} {
++		r.start(name)
++	}
++
++	// c finishing first can't move the watermark past a and b.
++	r.finish("c")
++	assert.Equal(t, "a", r.startOffset())
++
++	r.finish("a")
++	assert.Equal(t, "b", r.startOffset())
++
++	// With nothing in flight, the watermark is the last object scanned.
++	r.finish("b")
++	assert.Equal(t, "c", r.startOffset())
++}
++
++func TestBucketResumeCancelledObjectHoldsWatermark(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	for _, name := range []string{"a", "b", "c"} {
++		r.start(name)
++	}
++
++	// a was cut short by cancellation, so finish is never called for it.
++	r.finish("b")
++	r.finish("c")
++	r.flush()
++
++	assert.Equal(t, `{"watermark":"a"}`, saved.last())
++}
++
++func TestBucketResumeSavesAtMostOnceASecond(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	for i := range 100 {
++		name := fmt.Sprintf("obj-%03d", i)
++		r.start(name)
++		r.finish(name)
++	}
++	assert.Len(t, saved.saves, 1)
++
++	r.flush()
++	assert.Len(t, saved.saves, 2)
++	assert.Equal(t, `{"watermark":"obj-099"}`, saved.last())
++
++	// Nothing changed, so nothing is saved.
++	r.flush()
++	assert.Len(t, saved.saves, 2)
++}
++
++func TestBucketResumeMarkDone(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	r.start("a")
++	r.finish("a")
++	r.markDone()
++
++	assert.Equal(t, `{"done":true}`, saved.last())
++	assert.True(t, r.done())
++	assert.Empty(t, r.startOffset())
++}
++
++// cancelAfterReporter records chunks and cancels the scan once it has n. Like
++// the source manager's reporter, it drops a chunk reported after the cancel,
++// so an object cut off partway counts as not scanned.
++type cancelAfterReporter struct {
++	testChunkReporter
++	n      int
++	cancel func()
++}
++
++func (r *cancelAfterReporter) ChunkOk(ctx context.Context, chunk sources.Chunk) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	r.chunks = append(r.chunks, chunk)
++	if len(r.chunks) == r.n {
++		r.cancel()
++	}
++	return nil
++}
++
++func resumeTestBucket(n int) map[string]map[string]string {
++	objects := make(map[string]string, n)
++	for i := range n {
++		objects[fmt.Sprintf("obj-%02d.txt", i)] = fmt.Sprintf("object %d", i)
++	}
++	return map[string]map[string]string{"resume-bkt": objects}
++}
++
++// TestChunkUnitResumesAfterInterrupt stops a bucket scan partway, restarts it
++// from the saved progress the way a restarted job does, and checks that every
++// object is scanned by one run or the other. With one worker the resume point
++// is exact. With several, objects finish out of order, which is where a
++// watermark could skip one.
++func TestChunkUnitResumesAfterInterrupt(t *testing.T) {
++	const numObjects = 30
++	buckets := resumeTestBucket(numObjects)
++	conn := &sourcespb.GCS{ProjectId: testProjectID, Credential: &sourcespb.GCS_Adc{}}
++	unit := GCSSourceUnit{Bucket: "resume-bkt"}
++
++	for _, workers := range []int{1, 4} {
++		for _, cutAfter := range []int{1, 8, 15, 29} {
++			t.Run(fmt.Sprintf("%d workers, cut after %d chunks", workers, cutAfter), func(t *testing.T) {
++				first := newFakeProjectSource(t, buckets, conn)
++				first.objectPool = newObjectPool(workers)
++
++				ctx, cancel := context.WithCancel(context.Background())
++				defer cancel()
++				interr
+```
+
+**File**: `pkg/sources/gcs/unit_test.go` (modified, +7/-2)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"maps"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"net/url"
+@@ -139,9 +140,13 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied .
+ 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
+ 				return
+ 			}
++			// Like GCS, list in name order, from startOffset when it is set.
++			startOffset := r.URL.Query().Get("startOffset")
+ 			items := make([]map[string]any, 0, len(objects))
+-			for name := range objects {
+-				items = append(items, attrs(bkt, name))
++			for _, name := range slices.Sorted(maps.Keys(objects)) {
++				if name >= startOffset {
++					items = append(items, attrs(bkt, name))
++				}
+ 			}
+ 			_ = json.NewEncoder(w).Encode(map[string]any{"items": items})
+ 			return
+```
+
+---
+
+### Incident Patch 2: `173059f7` (2026-12-04)
+**Commit Message**: Implement ChunkUnit for the GCS source (#5624)
+
+**File**: `pkg/sources/gcs/gcs.go` (modified, +51/-6)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"golang.org/x/oauth2"
+ 	"golang.org/x/oauth2/endpoints"
++	"golang.org/x/sync/errgroup"
+ 	"google.golang.org/protobuf/proto"
+ 	"google.golang.org/protobuf/types/known/anypb"
+ 
+@@ -36,11 +37,9 @@ const (
  )
  
- func TestSentryToken_Pattern(t *testing.T) {
-@@ -38,11 +46,31 @@ func TestSentryToken_Pattern(t *testing.T) {
- 			input: fmt.Sprintf("token = '%s' | '%s'", validPattern, validPattern),
- 			want:  []string{token},
+ // Ensure the Source satisfies the interfaces at compile time.
+-// SourceUnitChunker is not implemented yet, which keeps SourceManager on the
+-// non-unit Chunks path for scans.
+ var (
+ 	_ sources.Source                 = (*Source)(nil)
+-	_ sources.SourceUnitEnumerator   = (*Source)(nil)
++	_ sources.SourceUnitEnumChunker  = (*Source)(nil)
+ 	_ sources.SourceUnitUnmarshaller = (*Source)(nil)
+ )
+ 
+@@ -63,6 +62,7 @@ func (s *Source) JobID() sources.JobID {
+ type objectManager interface {
+ 	ListBuckets(context.Context) ([]string, error)
+ 	ListObjects(context.Context) (chan io.Reader, error)
++	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
+ 	Attributes(ctx context.Context) (*attributes, error)
+ }
+ 
+@@ -77,6 +77,9 @@ type Source struct {
+ 	gcsManager objectManager
+ 	stats      *attributes
+ 	chunksCh   chan *sources.Chunk
++	// objectPool caps how many objects ChunkUnit scans at once, across all
++	// units, since SourceManager chunks several units in parallel.
++	objectPool *errgroup.Group
+ 
+ 	mu               sync.Mutex
+ 	sources.Progress // progress is not thread safe
+@@ -134,6 +137,7 @@ func (s *Source) Init(aCtx context.Context, name string, id sources.JobID, sourc
+ 		return err
+ 	}
+ 	s.gcsManager = gcsManager
++	s.objectPool = newObjectPool(gcsManager.concurrency)
+ 
+ 	aCtx.Logger().V(1).Info("GCS source initialized",
+ 		"auth_method", authMethod(&conn),
+@@ -338,6 +342,47 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
+ 	return unit, nil
+ }
+ 
++// ChunkUnit implements the SourceUnitChunker interface. It scans every object
++// in the unit's bucket. A failed object listing is reported against the unit,
++// as S3 does. An object that can't be read or scanned is only logged, as in
++// Chunks.
++func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
++	gcsUnit, ok := unit.(GCSSourceUnit)
++	if !ok {
++		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
++	}
++	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
++
++	var wg sync.WaitGroup
++	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
++		wg.Add(1)
++		s.objectPool.Go(func() error {
++			defer wg.Done()
++			objCtx := context.WithValue(ctx, "object", o.name)
++			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
++			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
++				objCtx.Logger().Error(err, "Error scanning object")
++			}
++			return nil
++		})
++	})
++	wg.Wait()
++
++	// A pause or stop cuts the listing off. That is not a failure of the bucket.
++	if listErr == nil || ctx.Err() != nil {
++		return nil
++	}
++	// Reports are stored outside the logs, so log redaction doesn't cover
++	// them. Drop the request URL, which carries an API key.
++	return reporter.ChunkErr(ctx, fmt.Errorf("failed to list objects in bucket %q: %s", gcsUnit.Bucket, errWithoutURL(listErr)))
++}
++
++func newObjectPool(limit int) *errgroup.Group {
++	pool := new(errgroup.Group)
++	pool.SetLimit(limit)
++	return pool
++}
++
+ // Chunks emits chunks of bytes over a channel.
+ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
+ 	persistableCache := s.setupCache(ctx)
+@@ -368,7 +413,7 @@ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ .
+ 
+ 			objCtx := context.WithValues(ctx, "bucket", o.bucket, "object", o.name)
+ 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
+-			if err := s.processObject(objCtx, o); err != nil {
++			if err := s.processObject(objCtx, o, sources.ChanReporter{Ch: s.chunksCh}); err != nil {
+ 				if objCtx.Err() == nil {
+ 					objCtx.Logger().Error(err, "Error scanning object")
+ 				}
+@@ -419,7 +464,7 @@ func (s *Source) completeProgress(ctx context.Context) {
+ 	s.Message = fmt.Sprintf("GCS source finished processing %d objects", s.stats.numObjects)
+ }
+ 
+-func (s *Source) processObject(ctx context.Context, o object) error {
++func (s *Source) processObject(ctx context.Context, o object, reporter sources.ChunkReporter) error {
+ 	chunkSkel := &sources.Chunk{
+ 		SourceName:   s.name,
+ 		SourceType:   s.Type(),
+@@ -442,5 +487,5 @@ func (s *Source) processObject(ctx context.Context, o object) error {
  		},
-+		{
-+			name:  "valid pattern - short org slug",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSlugToken),
-+			want:  []string{shortSlugToken},
-+		},
-+		{
-+			name:  "valid pattern - self-hosted url",
-+			input: fmt.Sprintf("authToken: '%s'", selfHostedToken),
-+			want:  []string{selfHostedToken},
-+		},
-+		{
-+			name:  "valid pattern - long self-hosted url",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", longSelfHostedToken),
-+			want:  []string{longSelfHostedToken},
-+		},
- 		{
- 			name:  "invalid pattern",
- 			input: invalidPattern,
- 			want:  []string{},
- 		},
-+		{
-+			name:  "invalid pattern - secret too short",
-+			input: fmt.Sprintf("SENTRY_AUTH_TOKEN=%s\n", shortSecretPattern),
-+			want:  []string{},
-+		},
  	}
  
- 	for _, test := range tests {
+-	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, sources.ChanReporter{Ch: s.chunksCh})
++	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, reporter)
+ }
+```
+
+**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +17/-6)
+```diff
+@@ -567,13 +567,24 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
+ 		// TODO (ahrav): Look to extend gcsManager to allow for exact buckets/objects
+ 		// include filters. This will increase performance substantially
+ 
+-		if err := g.bucketObjects(ctx, bkt, ch); err != nil && ctx.Err() == nil {
++		emit := func(o object) { ch <- o }
++		if err := g.bucketObjects(ctx, bkt, emit); err != nil && ctx.Err() == nil {
+ 			ctx.Logger().Error(err, "Failed to list bucket objects")
+ 		}
+ 	}()
+ 	return ch
+ }
+ 
++// BucketObjects lists one bucket's objects and passes each one to emit. It
++// returns a failed listing as an error. An object that can't be read is logged
++// and skipped.
++func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
++	bkt := bucket{name: name}
++	g.setupBktHandle(ctx, &bkt)
++	ctx.Logger().V(2).Info("Listing objects in bucket")
++	return g.bucketObjects(ctx, &bkt, emit)
++}
++
+ func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
+ 	b := g.client.Bucket(bkt.name).Retryer(
+ 		storage.WithBackoff(gax.Backoff{
+@@ -585,25 +596,25 @@ func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
+ 		storage.WithErrorFunc(func(err error) bool {
+ 			retry := storage.ShouldRetry(err)
+ 			if retry {
+-				ctx.Logger().V(4).Info("Retrying GCS request", "error", retryError(err))
++				ctx.Logger().V(4).Info("Retrying GCS request", "error", errWithoutURL(err))
+ 			}
+ 			return retry
+ 		}),
+ 	)
+ 	bkt.BucketHandle = b
+ }
+ 
+-// retryError returns the error text without the request URL, since an API key is
++// errWithoutURL returns the error text without the request URL, since an API key is
+ // sent in the URL query.
+-func retryError(err error) string {
++func errWithoutURL(err error) string {
+ 	var urlErr *url.Error
+ 	if errors.As(err, &urlErr) {
+ 		return urlErr.Err.Error()
+ 	}
+ 	return err.Error()
+ }
+ 
+-func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- io.Reader) error {
++func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, emit func(object)) error {
+ 	q, err := setObjectQuery(bkt)
+ 	if err != nil {
+ 		return fmt.Errorf("failed to set object query: %w", err)
+@@ -644,7 +655,7 @@ func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- i
+ 			continue
+ 		}
+ 		listed++
+-		ch <- o
++		emit(o)
+ 	}
+ 	return nil
+ }
+```
+
+**File**: `pkg/sources/gcs/gcs_test.go` (modified, +12/-0)
+```diff
+@@ -217,6 +217,8 @@ type mockObjectManager struct {
+ 	numObjects int
+ 	buckets    []string
+ 	wantErr    bool
++	// listErr is returned by BucketObjects after it emits its objects.
++	listErr error
+ }
+ 
+ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+@@ -226,6 +228,16 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+ 	return m.buckets, nil
+ }
+ 
++func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
++	if m.wantErr {
++		return fmt.Errorf("some error")
++	}
++	for i := 0; i < m.numObjects; i++ {
++		emit(createTestObject(i))
++	}
++	return m.listErr
++}
++
+ func (m *mockObjectManager) Attributes(_ context.Context) (*attributes, error) {
+ 	if m.wantErr {
+ 		return nil, fmt.Errorf("some error")
+```
+
+**File**: `pkg/sources/gcs/unit_test.go` (modified, +178/-4)
+```diff
+@@ -10,11 +10,13 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"net/http/httptest"
++	"net/url"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -59,9 +61,40 @@ func (r *testUnitReporter) unitIDs(t *testing.T) []string {
+ 	return ids
+ }
+ 
++// testChunkReporter records everything ChunkUnit reports.
++type testChunkReporter struct {
++	mu     sync.Mutex
++	chunks []sources.Chunk
++	errs   []error
++}
++
++func (r *testChunkReporter) ChunkOk(_ context.Context, chunk sources.Chunk) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.chunks = append(r.chunks, chunk)
++	return nil
++}
++
++func (r *testChunkReporter) ChunkErr(_ context.Context, err error) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.errs = append(r.errs, err)
++	return nil
++}
++
++func (r *testChunkReporter) filenames() []string {
++	names := make([]string, 0, len(r.chunks))
++	for _, chunk := range r.chunks {
++		names = append(names, chunk.SourceMetadata.GetGcs().GetFilename())
++	}
++	slices.Sort(names)
++	return names
++}
++
+ // fakeGCSProject serves the GCS JSON and XML API calls the source makes, for a
+-// project holding the given buckets and their objects.
+-func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptest.Server {
++// project holding the given buckets and their objects. Listing the objects of
++// a denied bucket fails with a 403.
++func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied ...string) *httptest.Server {
+ 	t.Helper()
+ 
+ 	const api = "/storage/v1/b"
+@@ -96,6 +129,11 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
+ 				http.NotFound(w, r)
+ 				return
+ 			}
++			if slices.Contains(denied, bkt) {
++				w.WriteHeader(http.StatusForbidden)
++				_, _ = io.WriteString(w, `{"error":{"code":403,"message":"access denied"}}`)
++				return
++			}
+ 			name := strings.TrimPrefix(strings.TrimPrefix(rest, "o"), "/")
+ 			if name != "" {
+ 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
+@@ -123,10 +161,10 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
+ 
+ // newFakeProjectSource starts a fake GCS project and returns a source
+ // initialized against it.
+-func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS) *Source {
++func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS, denied ...string) *Source {
+ 	t.Helper()
+ 
+-	srv := fakeGCSProject(t, buckets)
++	srv := fakeGCSProject(t, buckets, denied...)
+ 	t.Cleanup(srv.Close)
+ 	t.Setenv("STORAGE_EMULATOR_HOST", srv.Listener.Addr().String())
+ 
+@@ -291,6 +329,142 @@ func TestEnumerateMatchesChunks(t *testing.T) {
+ 	assert.Equal(t, before.unitIDs(t), after.unitIDs(t), "unit IDs must be stable across runs")
+ }
+ 
++func TestChunkUnit(t *testing.T) {
++	t.Parallel()
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{numObjects: 3},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	assert.Equal(t, []string{"object0", "object1", "object2"}, reporter.filenames())
++	assert.Empty(t, reporter.errs)
++}
++
++func TestChunkUnitReportsListError(t *testing.T) {
++	t.Parallel()
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{wantErr: true},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	assert.Empty(t, reporter.chunks)
++	require.Len(t, reporter.errs, 1)
++	assert.ErrorContains(t, reporter.errs[0], testBucket)
++	assert.ErrorContains(t, reporter.errs[0], "some error")
++}
++
++func TestChunkUnitListErrorHidesAPIKey(t *testing.T) {
++	t.Parallel()
++
++	const apiKey = "gcsunittestapikey"
++	listErr := fmt.Errorf("failed to retrieve object iterator: %w", &url.Error{
++		Op:  "Get",
++		URL: "https://storage.googleapis.com/storage/v1/b/" + testBucket + "/o?key=" + apiKey,
++		Err: errors.New("connection reset by peer"),
++	})
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{numObjects: 1, listErr: listErr},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	// Objects listed before the failure are still scanned.
++	assert.Equal(t, []string{"object0"}, reporter.filenames())
++	require.Len(t, reporter.errs, 1)
++	assert.ErrorContains(t, reporter.errs[0], "connection reset by peer")
++	assert.NotContains(t, reporter.errs[0].Error(), apiKey)
++}
++
++func TestChunkUnitIgnoresListErrorAfterCancel(t *testing.T) {
++	t.Parallel()
++
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	s := &Source{
++		gcsManager: &mockObjectManager{wantErr: true},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.No
 ```
 
 #### Recent Merged Pull Requests:
@@ -1216,8 +2029,8 @@ Observed empirical fixes and code patches:
 - **PR #5635** (2026-12-03): Pass the context through the GitHub Connector client methods (@kashifkhan0771)
 - **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
 - **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
-- **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
-- **PR #5620** (2026-12-03): Make --debug log level 5 and deprecate --trace (@kashifkhan0771)
+- **PR #5626** (2026-12-04): Resume GCS units after a restart (@Ahsan-Sarbaz)
+- **PR #5624** (2026-12-04): Implement ChunkUnit for the GCS source (@Ahsan-Sarbaz)
 
 ---
 
@@ -1237,28 +2050,60 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Sentry org token regex to match variable-length tokens
+## X. Resume GCS units after a restart
 
 **RULE**:
-When implementing operations in `pkg/detectors/sentryorgtoken/sentryorgtoken.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/gcs/gcs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85e30590`: Sentry org token regex to match variable-length tokens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0e85943`: Resume GCS units after a restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/sentryorgtoken/sentryorgtoken.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/gcs/gcs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9+/]{60,450}={0,2}_[a-zA-Z0-9+/]{43})\b`)
+	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
+//
+// Progress is saved per bucket under its unit ID. A restarted job restores it,
+// so a bucket scanned to the end is skipped, and any other bucket lists from
+// its saved watermark instead of from the top.
+	unitID, _ := gcsUnit.SourceUnitID()
+	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
+		s.SetEncodedResumeInfoFor(unitID, encoded)
+	})
+	if resume.done() {
+		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
+		return nil
+	}
+
+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
+		resume.start(o.name)
+			// After a pause or stop, objects still waiting for a worker are
+			// left unfinished for the restart instead of being started.
+			if ctx.Err() != nil {
+				return nil
+			}
+			// A scan cut short by a pause or stop is not finished, so a
+			// restart scans the object again.
+			if objCtx.Err() == nil {
+				resume.finish(o.name)
+			}
+	if listErr == nil && ctx.Err() == nil {
+		resume.markDone()
+	} else {
+		resume.flush()
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	orgAuthTokenPat = regexp.MustCompile(`\b(sntrys_eyJ[a-zA-Z0-9=_+/]{197})\b`)
+	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85e30590` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0e85943` are properly handled with clean fallback behavior.

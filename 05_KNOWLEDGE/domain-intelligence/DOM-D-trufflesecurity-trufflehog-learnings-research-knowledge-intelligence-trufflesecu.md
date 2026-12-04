@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T20:13:20.781Z",
+  "timestamp": "2026-12-04T20:12:42.994Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-trufflesecurity-trufflehog-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [trufflesecurity-trufflehog-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T20:13:20.781Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T20:12:42.994Z`  
 > **Learning ID**: `LEARN-EVO-trufflesecurity-trufflehog-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity-trufflehog-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source**: github ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
-> **Source Version**: `f317040f`  
+> **Source Version**: `f0e85943`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:13:08.501Z  
+> **Timestamp**: 2026-12-04T20:12:29.639Z  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:13:08.496Z  
+> **Harvest Timestamp**: 2026-12-04T20:12:29.634Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29863 stars
+- **Stars / Engagement**: 29876 stars
 
 ---
 
@@ -1168,415 +1168,888 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f317040f` (2026-12-03)
-**Commit Message**: Pass the context through the GitHub Connector client methods (#5635)
+### Incident Patch 1: `f0e85943` (2026-12-04)
+**Commit Message**: Resume GCS units after a restart (#5626)
 
-APIClient, APIClientForRepo and GraphQLClient on the GitHub Connector did
-not take a context. For GitHub App auth they looked up the installation's
-clients with context.Background(), so on a cache miss the "Creating
-GraphQL client" line had no source fields and ignored per-source debug.
+* Resume GCS units after a restart
 
-These methods now take the caller's context, like GraphQLClientForRepo and
-Clone already do. Only the app connector uses it. contextForClientLookup
-and its nosemgrep comment are removed. A new test builds an installation's
-clients on a cache miss and checks the line has the source fields.
+* Simplify GCS bucket resume tracking
 
-**File**: `pkg/sources/github/connector.go` (modified, +3/-3)
+**File**: `pkg/sources/gcs/gcs.go` (modified, +32/-2)
 ```diff
-@@ -25,11 +25,11 @@ const (
- // Connector abstracts over the authenticated ways to interact with GitHub: cloning and API operations.
- type Connector interface {
- 	// APIClient returns a configured GitHub client that can be used for GitHub API operations.
--	APIClient() *github.Client
-+	APIClient(ctx context.Context) *github.Client
- 	// APIClientForRepo returns a GitHub API client scoped to the repository URL when needed.
--	APIClientForRepo(repoURL string) (*github.Client, error)
-+	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
- 	// GraphQLClient returns a client that can be used for GraphQL operations.
--	GraphQLClient() *githubv4.Client
-+	GraphQLClient(ctx context.Context) *githubv4.Client
- 	// GraphQLClientForRepo returns a GitHub GraphQL client scoped to the repository URL when needed.
- 	GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error)
- 	// Clone clones a repository using the configured authentication information.
+@@ -62,7 +62,7 @@ func (s *Source) JobID() sources.JobID {
+ type objectManager interface {
+ 	ListBuckets(context.Context) ([]string, error)
+ 	ListObjects(context.Context) (chan io.Reader, error)
+-	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
++	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
+ 	Attributes(ctx context.Context) (*attributes, error)
+ }
+ 
+@@ -346,28 +346,58 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
+ // in the unit's bucket. A failed object listing is reported against the unit,
+ // as S3 does. An object that can't be read or scanned is only logged, as in
+ // Chunks.
++//
++// Progress is saved per bucket under its unit ID. A restarted job restores it,
++// so a bucket scanned to the end is skipped, and any other bucket lists from
++// its saved watermark instead of from the top.
+ func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
+ 	gcsUnit, ok := unit.(GCSSourceUnit)
+ 	if !ok {
+ 		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
+ 	}
+ 	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
+ 
++	unitID, _ := gcsUnit.SourceUnitID()
++	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
++		s.SetEncodedResumeInfoFor(unitID, encoded)
++	})
++	if resume.done() {
++		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
++		return nil
++	}
++
+ 	var wg sync.WaitGroup
+-	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
++	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
++		resume.start(o.name)
+ 		wg.Add(1)
+ 		s.objectPool.Go(func() error {
+ 			defer wg.Done()
++			// After a pause or stop, objects still waiting for a worker are
++			// left unfinished for the restart instead of being started.
++			if ctx.Err() != nil {
++				return nil
++			}
+ 			objCtx := context.WithValue(ctx, "object", o.name)
+ 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
+ 			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
+ 				objCtx.Logger().Error(err, "Error scanning object")
+ 			}
++			// A scan cut short by a pause or stop is not finished, so a
++			// restart scans the object again.
++			if objCtx.Err() == nil {
++				resume.finish(o.name)
++			}
+ 			return nil
+ 		})
+ 	})
+ 	wg.Wait()
+ 
++	if listErr == nil && ctx.Err() == nil {
++		resume.markDone()
++	} else {
++		resume.flush()
++	}
++
+ 	// A pause or stop cuts the listing off. That is not a failure of the bucket.
+ 	if listErr == nil || ctx.Err() != nil {
+ 		return nil
 ```
 
-**File**: `pkg/sources/github/connector_app.go` (modified, +6/-19)
+**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +7/-6)
 ```diff
-@@ -97,17 +97,17 @@ func (c *appConnector) HasDefaultInstallation() bool {
- // (Validate, mapRemainingAccessibleRepos, member gist/repo lookups) use this
- // as a fallback client for repos/resources outside any installation listing
- // and call it unconditionally.
--func (c *appConnector) APIClient() *github.Client {
--	client, err := c.APIClientForInstallation(contextForClientLookup(), c.installationID)
-+func (c *appConnector) APIClient(ctx context.Context) *github.Client {
-+	client, err := c.APIClientForInstallation(ctx, c.installationID)
- 	if err != nil {
- 		return nil
- 	}
- 	return client
+@@ -575,13 +575,14 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
+ 	return ch
  }
  
--func (c *appConnector) APIClientForRepo(repoURL string) (*github.Client, error) {
-+func (c *appConnector) APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error) {
- 	installID, _ := c.installationIDForRepo(repoURL)
--	return c.APIClientForInstallation(contextForClientLookup(), installID)
-+	return c.APIClientForInstallation(ctx, installID)
+-// BucketObjects lists one bucket's objects and passes each one to emit. It
+-// returns a failed listing as an error. An object that can't be read is logged
+-// and skipped.
+-func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
+-	bkt := bucket{name: name}
++// BucketObjects lists one bucket's objects, starting at the object named
++// startOffset (or the first object when it is empty), and passes each one to
++// emit in listing order. It returns a failed listing as an error. An object
++// that can't be read is logged and skipped.
++func (g *gcsManager) BucketObjects(ctx context.Context, name, startOffset string, emit func(object)) error {
++	bkt := bucket{name: name, startOffset: startOffset}
+ 	g.setupBktHandle(ctx, &bkt)
+-	ctx.Logger().V(2).Info("Listing objects in bucket")
++	ctx.Logger().V(2).Info("Listing objects in bucket", "start_offset", startOffset)
+ 	return g.bucketObjects(ctx, &bkt, emit)
  }
  
- func (c *appConnector) GraphQLClientForRepo(ctx context.Context, repoURL string) (*githubv4.Client, error) {
-@@ -241,8 +241,8 @@ func (c *appConnector) setRepoInstallationForWiki(repoURL string, installationID
- // GraphQLClient returns the GraphQL client for the connector's default
- // installation, lazily creating it if needed. See APIClient for why this
- // cannot simply return nil when no default installation is configured.
--func (c *appConnector) GraphQLClient() *githubv4.Client {
--	client, err := c.graphqlClientForInstallation(contextForClientLookup(), c.installationID)
-+func (c *appConnector) GraphQLClient(ctx context.Context) *githubv4.Client {
-+	client, err := c.graphqlClientForInstallation(ctx, c.installationID)
- 	if err != nil {
- 		return nil
- 	}
-@@ -269,16 +269,3 @@ func (c *appConnector) APIClientForInstallation(ctx context.Context, installatio
- func (c *appConnector) clientsForInstallation(ctx context.Context, installationID int64) (*AppInstallationClients, error) {
- 	return GetAppInstallationClients(ctx, c.apiEndpoint, c.appID, c.appPrivateKey, installationID)
- }
--
--// contextForClientLookup is only for the Connector methods that don't take a
--// context: APIClient, APIClientForRepo and GraphQLClient. They only build a
--// client or take it from the cache, which makes no network call. On a cache
--// miss, though, the "Creating GraphQL client" line is logged without the
--// source fields and ignores per-source debug. The fix is to pass a context
--// through the Connector interface, which is left for a separate change since
--// it touches every connector and its callers. Everything else passes its own
--// context. That is why the semgrep rule against new contexts is turned off on
--// this line.
--func contextForClientLookup() context.Context {
--	return context.Background() // nosemgrep
--}
 ```
 
-**File**: `pkg/sources/github/connector_app_test.go` (modified, +38/-12)
+**File**: `pkg/sources/gcs/gcs_test.go` (modified, +10/-2)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"github.com/stretchr/testify/require"
- 
- 	trContext "github.com/trufflesecurity/trufflehog/v3/pkg/context"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/log/logtest"
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/credentialspb"
- )
- 
-@@ -160,18 +161,18 @@ func TestNewAppConnectorDefaultAPIClientUsesConfiguredInstallation(t *testing.T)
- 	}, false)
- 	require.NoError(t, err)
- 
--	require.NotNil(t, connector.APIClient())
--	require.NotNil(t, connector.GraphQLClient())
-+	require.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
-+	require.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
- 
--	gotAPIClient, err := connector.APIClientForRepo("https://github.com/default-org/repo.git")
-+	gotAPIClient, err := connector.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/default-org/repo.git")
- 	require.NoError(t, err)
--	assert.Same(t, connector.APIClient(), gotAPIClient)
-+	assert.Same(t, connector.APIClient(trContext.AddLogger(t.Context())), gotAPIClient)
- 
- 	gotGraphQLClient, err := connector.GraphQLClientForRepo(trContext.Background(), "https://github.com/default-org/repo.git")
- 	require.NoError(t, err)
--	assert.Same(t, connector.GraphQLClient(), gotGraphQLClient)
-+	assert.Same(t, connector.GraphQLClient(trContext.AddLogger(t.Context())), gotGraphQLClient)
- 
--	_, _, err = connector.APIClient().Organizations.ListMembers(trContext.Background(), "test-org", nil)
-+	_, _, err = connector.APIClient(trContext.AddLogger(t.Context())).Organizations.ListMembers(trContext.Background(), "test-org", nil)
- 	require.NoError(t, err)
- 
- 	mu.Lock()
-@@ -227,8 +228,8 @@ func TestAPIClientAndGraphQLClientNonNilWithoutDefaultInstallation(t *testing.T)
- 	}, true)
- 	require.NoError(t, err)
- 
--	assert.NotNil(t, connector.APIClient())
--	assert.NotNil(t, connector.GraphQLClient())
-+	assert.NotNil(t, connector.APIClient(trContext.AddLogger(t.Context())))
-+	assert.NotNil(t, connector.GraphQLClient(trContext.AddLogger(t.Context())))
+@@ -219,6 +219,8 @@ type mockObjectManager struct {
+ 	wantErr    bool
+ 	// listErr is returned by BucketObjects after it emits its objects.
+ 	listErr error
++	// names, when set, renames the objects BucketObjects emits, in order.
++	names []string
  }
  
- // TestCloneErrorsWithoutResolvedInstallation covers repos that fall back to
-@@ -313,9 +314,9 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
- 
- 	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
- 
--	client, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+	client, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
- 	require.NoError(t, err)
--	cachedClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+	cachedClient, err := ac.APIClientForRepo(trContext.AddLogger(t.Context()), "https://github.com/other-org/repo.git")
- 	require.NoError(t, err)
- 	assert.Same(t, client, cachedClient)
- 
-@@ -327,6 +328,31 @@ func TestAPIClientForRepoUsesRepoInstallationMap(t *testing.T) {
- 	assert.Contains(t, tokenRequestPaths[0], "/app/installations/999/access_tokens")
+ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+@@ -228,12 +230,18 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+ 	return m.buckets, nil
  }
  
-+// Building an installation's clients on a cache miss logs through the caller's
-+// context, so the line has the source fields and follows per-source debug.
-+func TestAPIClientForRepoLogsWithSourceFields(t *testing.T) {
-+	privKey := generateTestPrivateKey(t)
-+	// A new server gives a new endpoint, so the client cache misses.
-+	server := httptest.NewServer(http.NotFoundHandler())
-+	defer server.Close()
+-func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
++func (m *mockObjectManager) BucketObjects(_ context.Context, _, startOffset string, emit func(object)) error {
+ 	if m.wantErr {
+ 		return fmt.Errorf("some error")
+ 	}
+ 	for i := 0; i < m.numObjects; i++ {
+-		emit(createTestObject(i))
++		obj := createTestObject(i)
++		if i < len(m.names) {
++			obj.name = m.names[i]
++		}
++		if obj.name >= startOffset {
++			emit(obj)
++		}
+ 	}
+ 	return m.listErr
+ }
+```
+
+**File**: `pkg/sources/gcs/resume.go` (added, +133/-0)
+```diff
+@@ -0,0 +1,133 @@
++package gcs
 +
-+	connector, err := NewAppConnector(trContext.AddLogger(t.Context()), server.URL, &credentialspb.GitHubApp{
-+		PrivateKey:     string(privKey),
-+		AppId:          "12345",
-+		InstallationId: "100",
-+	}, false)
-+	require.NoError(t, err)
-+	ac := connector.(*appConnector)
-+	ac.setRepoInstallation("https://github.com/other-org/repo.git", 999)
++import (
++	"encoding/json"
++	"sync"
++	"time"
++)
 +
-+	ctx, logs := logtest.SourceContext(true)
-+	_, err = ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
-+	require.NoError(t, err)
-+
-+	assert.Equal(t, 1, logs.FilterMessage("Creating GraphQL client").Len())
-+	logtest.CheckSourceLines(t, logs.All(), string(privKey))
++// bucketCheckpoint is what ChunkUnit saves for one bucket, under its unit ID.
++type bucketCheckpoint struct {
++	// Watermark is an object name. Every object that sorts before it has been
++	// scanned, so a resumed scan lists from it.
++	Watermark string `json:"watermark,omitempty"`
++	// Done marks a bucket scanned to the end, so a restarted job skips it.
++	// Clearing the checkpoint instead would not work: an empty one means
++	// start the bucket over.
++	Done bool `json:"done,omitempty"`
 +}
 +
- func TestGraphQLClientForRepoCachesClients(t *testing.T) {
- 	privKey := generateTestPrivateKey(t)
- 
-@@ -379,7 +405,7 @@ func TestGraphQLClientForRepoCachesClients(t *testing.T) {
- 		require.NoError(t, err)
- 		assert.Same(t, client1, client2)
- 
--		apiClient, err := ac.APIClientForRepo("https://github.com/other-org/repo.git")
-+		apiClient, err := ac.APIClientForRepo(ctx, "https://github.com/other-org/repo.git")
- 		require.NoError(t, err)
- 
- 		cachedClients, err := GetAppInstallationClients(t.Context(), server.URL, 12345, string(privKey), 999)
-@@ -402,7 +428,7 @@ func TestDefaultConnectorsReturnDefaultClientsForRepo(t *testing.T) {
- 	}
- 
- 	for _, connector := range connectors {
--		gotAPIClient, err := connector.APIClientForRepo("https://github.com/trufflesecurity/trufflehog.git")
-+		gotAPIClient, err := connector.APIClientForRepo(ctx, "https://github.com/trufflesecurity/trufflehog.git")
- 		require.NoError(t, err)
- 		assert.Same(t, apiClient, gotAPIClient)
- 
++// bucketResume tracks how far ChunkUnit got through one bucket, so a restarted
++// job skips objects it already scanned.
++//
++// GCS lists objects in lexicographic order by name, and a listing can start at
++// a given name. Objects are scanned concurrently and finish out of order, so
++// the watermark is the smallest name still in flight. When none is in flight
++// it is the last object scanned, which a resumed scan lists again. Objects
++// past the watermark may be scanned twice, but none are missed.
++//
++// Progress is saved at most once a second and when the unit returns, not as
++// each object finishes, since each save encodes the resume info of every unit
++// in the job.
++type bucketResume struct {
++	mu         sync.Mutex
++	checkpoint bucketCheckpoint
++	// inFlight holds the objects started and not yet finished. last is the
++	// last object started.
++	inFlight map[string]struct{}
++	last     string
++	changed  bool
++	lastSave time.Time
++	persist  func(encoded string)
++}
++
++// newBucketResume loads a saved checkpoint. A checkpoint that can't be read
++// starts the bucket over rather than risk skipping objects.
++func newBucketResume(encoded string, persist func(encoded string)) *bucketResume {
++	r := &bucketResume{inFlight: make(map[string]struct{}), persist: persist}
++	if encoded == "" {
++		return r
++	}
++
++	var cp bucketCheckpoint
++	if err := json.Unmarshal([]byte(encoded), &cp); err != nil {
++		return r
++	}
++	r.checkpoint = cp
++	return r
++}
++
++func (r *bucketResume) done() bool {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	return r.checkpoint.Done
++}
++
++// startOffset returns the object to list from, or "" to list the whole bucket.
++func (r *bucketResume) startOffset() string {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	return r.checkpoint.Watermark
++}
++
++// start records that an object is about to be scanned. It must be called in
++// listing order, before the object's scan begins.
++func (r *bucketResume) start(name string) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.inFlight[name] = struct{}{}
++	r.last = name
++}
++
++// finish records that an object's scan ended, whether or not it could be
++// read. It must not be called for an object whose scan was cut short by
++// cancellation, so the watermark never passes an object that was not fully
++// scanned.
++func (r *bucketResume) finish(name string) {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	delete(r.inFlight, name)
++
++	watermark := r.last
++	for n := range r.inFlight {
++		watermark = min(watermark, n)
++	}
++	if watermark != r.checkpoint.Watermark {
++		r.checkpoint.Watermark = watermark
++		r.changed = true
++	}
++	if time.Since(r.lastSave) >= time.Second {
++		r.save()
++	}
++}
++
++// flush saves the progress made since the last save.
++func (r *bucketResume) flush() {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.save()
++}
++
++// markDone records that the whole bucket was scanned.
++func (r *bucketResume) markDone() {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.checkpoint = bucketCheckpoint{Done: true}
++	r.changed = true
++	r.save()
++}
++
++// save persists the checkpoint if it changed. The caller must hold mu, so
++// saves land in the order the checkpoint changed.
++func (r *bucketResume) save() {
++	if !r.changed {
++		return
++	}
++	encoded, err := json.Marshal(r.checkpoint)
++	if err != nil {
++		return
++	}
++	r.persist(string(encoded))
++	r.changed = false
++	r.lastSave = time.Now()
++}
 ```
 
-**File**: `pkg/sources/github/connector_basicauth.go` (modified, +3/-3)
+**File**: `pkg/sources/gcs/resume_test.go` (added, +330/-0)
 ```diff
-@@ -50,19 +50,19 @@ func NewBasicAuthConnector(ctx context.Context, apiEndpoint, clonePath string, c
- 	}, nil
- }
- 
--func (c *basicAuthConnector) APIClient() *github.Client {
-+func (c *basicAuthConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *basicAuthConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *basicAuthConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
- func (c *basicAuthConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
- 	return git.CloneRepoUsingToken(ctx, c.password, repoURL, c.clonePath, c.username, true, args...)
- }
- 
--func (c *basicAuthConnector) GraphQLClient() *githubv4.Client {
-+func (c *basicAuthConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
+@@ -0,0 +1,330 @@
++package gcs
++
++import (
++	"fmt"
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/context"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/sourcespb"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
++)
++
++// savedCheckpoints records every checkpoint a bucketResume saves.
++type savedCheckpoints struct {
++	mu    sync.Mutex
++	saves []string
++}
++
++func (s *savedCheckpoints) save(encoded string) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.saves = append(s.saves, encoded)
++}
++
++func (s *savedCheckpoints) last() string {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if len(s.saves) == 0 {
++		return ""
++	}
++	return s.saves[len(s.saves)-1]
++}
++
++func TestNewBucketResume(t *testing.T) {
++	t.Parallel()
++
++	tests := []struct {
++		name            string
++		encoded         string
++		wantStartOffset string
++		wantDone        bool
++	}{
++		{name: "nothing saved"},
++		{name: "watermark", encoded: `{"watermark":"logs/2026/01.txt"}`, wantStartOffset: "logs/2026/01.txt"},
++		{name: "done", encoded: `{"done":true}`, wantDone: true},
++		{name: "unreadable starts over", encoded: `not json`},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			t.Parallel()
++
++			r := newBucketResume(tt.encoded, func(string) {})
++			assert.Equal(t, tt.wantStartOffset, r.startOffset())
++			assert.Equal(t, tt.wantDone, r.done())
++		})
++	}
++}
++
++func TestBucketResumeWatermarkWaitsForInFlightObjects(t *testing.T) {
++	t.Parallel()
++
++	r := newBucketResume("", func(string) {})
++	for _, name := range []string{"a", "b", "c"} {
++		r.start(name)
++	}
++
++	// c finishing first can't move the watermark past a and b.
++	r.finish("c")
++	assert.Equal(t, "a", r.startOffset())
++
++	r.finish("a")
++	assert.Equal(t, "b", r.startOffset())
++
++	// With nothing in flight, the watermark is the last object scanned.
++	r.finish("b")
++	assert.Equal(t, "c", r.startOffset())
++}
++
++func TestBucketResumeCancelledObjectHoldsWatermark(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	for _, name := range []string{"a", "b", "c"} {
++		r.start(name)
++	}
++
++	// a was cut short by cancellation, so finish is never called for it.
++	r.finish("b")
++	r.finish("c")
++	r.flush()
++
++	assert.Equal(t, `{"watermark":"a"}`, saved.last())
++}
++
++func TestBucketResumeSavesAtMostOnceASecond(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	for i := range 100 {
++		name := fmt.Sprintf("obj-%03d", i)
++		r.start(name)
++		r.finish(name)
++	}
++	assert.Len(t, saved.saves, 1)
++
++	r.flush()
++	assert.Len(t, saved.saves, 2)
++	assert.Equal(t, `{"watermark":"obj-099"}`, saved.last())
++
++	// Nothing changed, so nothing is saved.
++	r.flush()
++	assert.Len(t, saved.saves, 2)
++}
++
++func TestBucketResumeMarkDone(t *testing.T) {
++	t.Parallel()
++
++	saved := new(savedCheckpoints)
++	r := newBucketResume("", saved.save)
++	r.start("a")
++	r.finish("a")
++	r.markDone()
++
++	assert.Equal(t, `{"done":true}`, saved.last())
++	assert.True(t, r.done())
++	assert.Empty(t, r.startOffset())
++}
++
++// cancelAfterReporter records chunks and cancels the scan once it has n. Like
++// the source manager's reporter, it drops a chunk reported after the cancel,
++// so an object cut off partway counts as not scanned.
++type cancelAfterReporter struct {
++	testChunkReporter
++	n      int
++	cancel func()
++}
++
++func (r *cancelAfterReporter) ChunkOk(ctx context.Context, chunk sources.Chunk) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	if err := ctx.Err(); err != nil {
++		return err
++	}
++	r.chunks = append(r.chunks, chunk)
++	if len(r.chunks) == r.n {
++		r.cancel()
++	}
++	return nil
++}
++
++func resumeTestBucket(n int) map[string]map[string]string {
++	objects := make(map[string]string, n)
++	for i := range n {
++		objects[fmt.Sprintf("obj-%02d.txt", i)] = fmt.Sprintf("object %d", i)
++	}
++	return map[string]map[string]string{"resume-bkt": objects}
++}
++
++// TestChunkUnitResumesAfterInterrupt stops a bucket scan partway, restarts it
++// from the saved progress the way a restarted job does, and checks that every
++// object is scanned by one run or the other. With one worker the resume point
++// is exact. With several, objects finish out of order, which is where a
++// watermark could skip one.
++func TestChunkUnitResumesAfterInterrupt(t *testing.T) {
++	const numObjects = 30
++	buckets := resumeTestBucket(numObjects)
++	conn := &sourcespb.GCS{ProjectId: testProjectID, Credential: &sourcespb.GCS_Adc{}}
++	unit := GCSSourceUnit{Bucket: "resume-bkt"}
++
++	for _, workers := range []int{1, 4} {
++		for _, cutAfter := range []int{1, 8, 15, 29} {
++			t.Run(fmt.Sprintf("%d workers, cut after %d chunks", workers, cutAfter), func(t *testing.T) {
++				first := newFakeProjectSource(t, buckets, conn)
++				first.objectPool = newObjectPool(workers)
++
++				ctx, cancel := context.WithCancel(context.Background())
++				defer cancel()
++				interr
 ```
 
-**File**: `pkg/sources/github/connector_token.go` (modified, +3/-3)
+**File**: `pkg/sources/gcs/unit_test.go` (modified, +7/-2)
 ```diff
-@@ -65,11 +65,11 @@ func NewTokenConnector(ctx context.Context, apiEndpoint, token, clonePath string
- 	}, nil
- }
- 
--func (c *tokenConnector) APIClient() *github.Client {
-+func (c *tokenConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *tokenConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *tokenConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
-@@ -81,7 +81,7 @@ func (c *tokenConnector) Clone(ctx context.Context, repoURL string, args ...stri
- 	return git.CloneRepoUsingToken(ctx, c.token, repoURL, c.clonePath, c.user, c.authInUrl, args...)
- }
- 
--func (c *tokenConnector) GraphQLClient() *githubv4.Client {
-+func (c *tokenConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
-```
-
-**File**: `pkg/sources/github/connector_unauthenticated.go` (modified, +3/-3)
-```diff
-@@ -41,19 +41,19 @@ func NewUnauthenticatedConnector(ctx context.Context, apiEndpoint, clonePath str
- 	}, nil
- }
- 
--func (c *unauthenticatedConnector) APIClient() *github.Client {
-+func (c *unauthenticatedConnector) APIClient(_ context.Context) *github.Client {
- 	return c.apiClient
- }
- 
--func (c *unauthenticatedConnector) APIClientForRepo(_ string) (*github.Client, error) {
-+func (c *unauthenticatedConnector) APIClientForRepo(_ context.Context, _ string) (*github.Client, error) {
- 	return c.apiClient, nil
- }
- 
- func (c *unauthenticatedConnector) Clone(ctx context.Context, repoURL string, args ...string) (string, *gogit.Repository, error) {
- 	return git.CloneRepoUsingUnauthenticated(ctx, repoURL, c.clonePath, args...)
- }
- 
--func (c *unauthenticatedConnector) GraphQLClient() *githubv4.Client {
-+func (c *unauthenticatedConnector) GraphQLClient(_ context.Context) *githubv4.Client {
- 	return c.graphqlClient
- }
- 
-```
-
-**File**: `pkg/sources/github/github.go` (modified, +11/-11)
-```diff
-@@ -446,7 +446,7 @@ func (s *Source) Validate(ctx context.Context) []error {
- 		return nil
- 	}
- 
--	if _, _, err := s.connector.APIClient().RateLimit.Get(ctx); err != nil {
-+	if _, _, err := s.connector.APIClient(ctx).RateLimit.Get(ctx); err != nil {
- 		return []error{err}
- 	}
- 
-@@ -634,7 +634,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
- 		// Cache gist info.
- 		for {
- 			gistID := extractGistID(urlParts)
--			gist, _, err := s.connector.APIClient().Gists.Get(ctx, gistID)
-+			gist, _, err := s.connector.APIClient(ctx).Gists.Get(ctx, gistID)
- 			// Normalize the URL to the Gist's pull URL.
- 			// See https://github.com/trufflesecurity/trufflehog/pull/2625#issuecomment-2025507937
- 			repo = gist.GetGitPullURL()
-@@ -653,7 +653,7 @@ func (s *Source) ensureRepoInfoCache(ctx context.Context, repo string, reporter
- 	} else {
- 		// Cache repository info.
- 		for {
--			apiClient, err := s.connector.APIClientForRepo(repo)
-+			apiClient, err := s.connector.APIClientForRepo(ctx, repo)
- 			if err != nil {
- 				return repo, fmt.Errorf("failed to create API client for repository: %w", err)
+@@ -8,6 +8,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"io"
++	"maps"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"net/url"
+@@ -139,9 +140,13 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied .
+ 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
+ 				return
  			}
-@@ -726,7 +726,7 @@ func (s *Source) enumerateWithToken(ctx context.Context, isGithubEnterprise bool
- 	var ghUser *github.User
- 	var err error
- 	for {
--		ghUser, _, err = s.connector.APIClient().Users.Get(ctx, "")
-+		ghUser, _, err = s.connector.APIClient(ctx).Users.Get(ctx, "")
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1201,7 +1201,7 @@ func (s *Source) mapRemainingAccessibleRepos(
++			// Like GCS, list in name order, from startOffset when it is set.
++			startOffset := r.URL.Query().Get("startOffset")
+ 			items := make([]map[string]any, 0, len(objects))
+-			for name := range objects {
+-				items = append(items, attrs(bkt, name))
++			for _, name := range slices.Sorted(maps.Keys(objects)) {
++				if name >= startOffset {
++					items = append(items, attrs(bkt, name))
++				}
+ 			}
+ 			_ = json.NewEncoder(w).Encode(map[string]any{"items": items})
+ 			return
+```
+
+---
+
+### Incident Patch 2: `173059f7` (2026-12-04)
+**Commit Message**: Implement ChunkUnit for the GCS source (#5624)
+
+**File**: `pkg/sources/gcs/gcs.go` (modified, +51/-6)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/log"
+ 	"golang.org/x/oauth2"
+ 	"golang.org/x/oauth2/endpoints"
++	"golang.org/x/sync/errgroup"
+ 	"google.golang.org/protobuf/proto"
+ 	"google.golang.org/protobuf/types/known/anypb"
+ 
+@@ -36,11 +37,9 @@ const (
+ )
+ 
+ // Ensure the Source satisfies the interfaces at compile time.
+-// SourceUnitChunker is not implemented yet, which keeps SourceManager on the
+-// non-unit Chunks path for scans.
+ var (
+ 	_ sources.Source                 = (*Source)(nil)
+-	_ sources.SourceUnitEnumerator   = (*Source)(nil)
++	_ sources.SourceUnitEnumChunker  = (*Source)(nil)
+ 	_ sources.SourceUnitUnmarshaller = (*Source)(nil)
+ )
+ 
+@@ -63,6 +62,7 @@ func (s *Source) JobID() sources.JobID {
+ type objectManager interface {
+ 	ListBuckets(context.Context) ([]string, error)
+ 	ListObjects(context.Context) (chan io.Reader, error)
++	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
+ 	Attributes(ctx context.Context) (*attributes, error)
+ }
+ 
+@@ -77,6 +77,9 @@ type Source struct {
+ 	gcsManager objectManager
+ 	stats      *attributes
+ 	chunksCh   chan *sources.Chunk
++	// objectPool caps how many objects ChunkUnit scans at once, across all
++	// units, since SourceManager chunks several units in parallel.
++	objectPool *errgroup.Group
+ 
+ 	mu               sync.Mutex
+ 	sources.Progress // progress is not thread safe
+@@ -134,6 +137,7 @@ func (s *Source) Init(aCtx context.Context, name string, id sources.JobID, sourc
+ 		return err
  	}
+ 	s.gcsManager = gcsManager
++	s.objectPool = newObjectPool(gcsManager.concurrency)
  
- 	var errs error
--	client := connector.APIClient()
-+	client := connector.APIClient(ctx)
- 	for _, requested := range wantedRepos {
- 		for i, lookupURL := range requested.lookupURLs {
- 			_, parts, err := getRepoURLParts(lookupURL)
-@@ -1653,7 +1653,7 @@ func (s *Source) addUserGistsToCache(ctx context.Context, user string, reporter
- 	ctx = context.WithValues(ctx, "user", user)
+ 	aCtx.Logger().V(1).Info("GCS source initialized",
+ 		"auth_method", authMethod(&conn),
+@@ -338,6 +342,47 @@ func (s *Source) UnmarshalSourceUnit(data []byte) (sources.SourceUnit, error) {
+ 	return unit, nil
+ }
  
- 	for {
--		gists, res, err := s.connector.APIClient().Gists.List(ctx, user, gistOpts)
-+		gists, res, err := s.connector.APIClient(ctx).Gists.List(ctx, user, gistOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1729,7 +1729,7 @@ func (s *Source) addAllVisibleOrgs(ctx context.Context, reporter sources.UnitRep
++// ChunkUnit implements the SourceUnitChunker interface. It scans every object
++// in the unit's bucket. A failed object listing is reported against the unit,
++// as S3 does. An object that can't be read or scanned is only logged, as in
++// Chunks.
++func (s *Source) ChunkUnit(ctx context.Context, unit sources.SourceUnit, reporter sources.ChunkReporter) error {
++	gcsUnit, ok := unit.(GCSSourceUnit)
++	if !ok {
++		return fmt.Errorf("expected GCSSourceUnit, got %T", unit)
++	}
++	ctx = context.WithValue(ctx, "bucket", gcsUnit.Bucket)
++
++	var wg sync.WaitGroup
++	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
++		wg.Add(1)
++		s.objectPool.Go(func() error {
++			defer wg.Done()
++			objCtx := context.WithValue(ctx, "object", o.name)
++			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
++			if err := s.processObject(objCtx, o, reporter); err != nil && objCtx.Err() == nil {
++				objCtx.Logger().Error(err, "Error scanning object")
++			}
++			return nil
++		})
++	})
++	wg.Wait()
++
++	// A pause or stop cuts the listing off. That is not a failure of the bucket.
++	if listErr == nil || ctx.Err() != nil {
++		return nil
++	}
++	// Reports are stored outside the logs, so log redaction doesn't cover
++	// them. Drop the request URL, which carries an API key.
++	return reporter.ChunkErr(ctx, fmt.Errorf("failed to list objects in bucket %q: %s", gcsUnit.Bucket, errWithoutURL(listErr)))
++}
++
++func newObjectPool(limit int) *errgroup.Group {
++	pool := new(errgroup.Group)
++	pool.SetLimit(limit)
++	return pool
++}
++
+ // Chunks emits chunks of bytes over a channel.
+ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ ...sources.ChunkingTarget) error {
+ 	persistableCache := s.setupCache(ctx)
+@@ -368,7 +413,7 @@ func (s *Source) Chunks(ctx context.Context, chunksChan chan *sources.Chunk, _ .
+ 
+ 			objCtx := context.WithValues(ctx, "bucket", o.bucket, "object", o.name)
+ 			objCtx.Logger().V(3).Info("Scanning object", "size", o.size)
+-			if err := s.processObject(objCtx, o); err != nil {
++			if err := s.processObject(objCtx, o, sources.ChanReporter{Ch: s.chunksCh}); err != nil {
+ 				if objCtx.Err() == nil {
+ 					objCtx.Logger().Error(err, "Error scanning object")
+ 				}
+@@ -419,7 +464,7 @@ func (s *Source) completeProgress(ctx context.Context) {
+ 	s.Message = fmt.Sprintf("GCS source finished processing %d objects", s.stats.numObjects)
+ }
+ 
+-func (s *Source) processObject(ctx context.Context, o object) error {
++func (s *Source) processObject(ctx context.Context, o object, reporter sources.ChunkReporter) error {
+ 	chunkSkel := &sources.Chunk{
+ 		SourceName:   s.name,
+ 		SourceType:   s.Type(),
+@@ -442,5 +487,5 @@ func (s *Source) processObject(ctx context.Context, o object) error {
  		},
  	}
- 	for {
--		orgs, _, err := s.connector.APIClient().Organizations.ListAll(ctx, orgOpts)
-+		orgs, _, err := s.connector.APIClient(ctx).Organizations.ListAll(ctx, orgOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1769,7 +1769,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
- 	// every log line below is about this user
- 	ctx = context.WithValues(ctx, "user", user)
- 	for {
--		orgs, resp, err := s.connector.APIClient().Organizations.List(ctx, "", orgOpts)
-+		orgs, resp, err := s.connector.APIClient(ctx).Organizations.List(ctx, "", orgOpts)
- 		if s.handleRateLimitWithUnitReporter(ctx, reporter, err) {
- 			continue
- 		}
-@@ -1794,7 +1794,7 @@ func (s *Source) addOrgsByUser(ctx context.Context, user string, reporter source
+ 
+-	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, sources.ChanReporter{Ch: s.chunksCh})
++	return handlers.HandleFile(ctx, io.NopCloser(o), chunkSkel, reporter)
  }
- 
- func (s *Source) addMembersByOrg(ctx context.Context, org string, reporter sources.UnitReporter) error {
--	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(), org, reporter)
-+	return s.addMembersByOrgWithClient(ctx, s.connector.APIClient(ctx), org, reporter)
- }
- 
- func (s *Source) addMembersByOrgWithClient(ctx context.Context, client *github.Client, org string, reporter sources.UnitReporter) error {
-@@ -1886,7 +1886,7 @@ func (s *Source) scanComments(ctx context.Context, repoPath string, repoInfo rep
- 		cutoffTime = &t
- 	}
- 
--	apiClient, err := s.connector.APIClientForRepo(repoPath)
-+	apiClient, err := s.connector.APIClientForRepo(ctx, repoPath)
- 	if err != nil {
- 		return err
- 	}
-@@ -2676,7 +2676,7 @@ func (s *Source) scanTarget(ctx context.Context, target sources.ChunkingTarget,
- 		}
- 		return s.scanWikiTarget(ctx, wikiURL, meta, &chunkSkel, reporter)
- 	}
--	apiClient, err := s.connector.APIClientForRepo(repoURL)
-+	apiClient, err := s.connector.APIClientForRepo(ctx, repoURL)
- 	if err != nil {
- 		return err
- 	}
 ```
 
-**File**: `pkg/sources/github/github_test.go` (modified, +3/-3)
+**File**: `pkg/sources/gcs/gcs_manager.go` (modified, +17/-6)
 ```diff
-@@ -69,7 +69,7 @@ func initTestSource(src *sourcespb.GitHub) *Source {
- 	if err := s.Init(context.Background(), "test - github", 0, 1337, false, conn, 1); err != nil {
- 		panic(err)
- 	}
--	gock.InterceptClient(s.connector.APIClient().Client())
-+	gock.InterceptClient(s.connector.APIClient(context.Background()).Client())
- 	if appConnector, ok := s.connector.(*appConnector); ok {
- 		gock.InterceptClient(appConnector.InstallationClient().Client())
- 	}
-@@ -391,7 +391,7 @@ func TestAppConnector_EnterpriseBaseURL(t *testing.T) {
- 	require.True(t, ok, "connector should be an appConnector")
+@@ -567,13 +567,24 @@ func (g *gcsManager) listBucketObjects(ctx context.Context, bkt *bucket) chan io
+ 		// TODO (ahrav): Look to extend gcsManager to allow for exact buckets/objects
+ 		// include filters. This will increase performance substantially
  
- 	// Get the HTTP client's transport, which should be a ghinstallation.Transport
--	transport := appConn.APIClient().Client().Transport
-+	transport := appConn.APIClient(context.Background()).Client().Transport
- 
- 	// Use reflection to access the Transport's BaseURL field
- 	transportVal := reflect.ValueOf(transport).Elem()
-@@ -3098,7 +3098,7 @@ func TestEnumerateWithToken_DebugLogging(t *testing.T) {
- 		if debug {
- 			logtest.CheckInitLine(t, logs.All())
+-		if err := g.bucketObjects(ctx, bkt, ch); err != nil && ctx.Err() == nil {
++		emit := func(o object) { ch <- o }
++		if err := g.bucketObjects(ctx, bkt, emit); err != nil && ctx.Err() == nil {
+ 			ctx.Logger().Error(err, "Failed to list bucket objects")
  		}
--		gock.InterceptClient(s.connector.APIClient().Client())
-+		gock.InterceptClient(s.connector.APIClient(ctx).Client())
+ 	}()
+ 	return ch
+ }
  
- 		assert.NoError(t, s.enumerateWithToken(ctx, false, noopReporter()))
- 		assert.True(t, gock.IsDone())
++// BucketObjects lists one bucket's objects and passes each one to emit. It
++// returns a failed listing as an error. An object that can't be read is logged
++// and skipped.
++func (g *gcsManager) BucketObjects(ctx context.Context, name string, emit func(object)) error {
++	bkt := bucket{name: name}
++	g.setupBktHandle(ctx, &bkt)
++	ctx.Logger().V(2).Info("Listing objects in bucket")
++	return g.bucketObjects(ctx, &bkt, emit)
++}
++
+ func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
+ 	b := g.client.Bucket(bkt.name).Retryer(
+ 		storage.WithBackoff(gax.Backoff{
+@@ -585,25 +596,25 @@ func (g *gcsManager) setupBktHandle(ctx context.Context, bkt *bucket) {
+ 		storage.WithErrorFunc(func(err error) bool {
+ 			retry := storage.ShouldRetry(err)
+ 			if retry {
+-				ctx.Logger().V(4).Info("Retrying GCS request", "error", retryError(err))
++				ctx.Logger().V(4).Info("Retrying GCS request", "error", errWithoutURL(err))
+ 			}
+ 			return retry
+ 		}),
+ 	)
+ 	bkt.BucketHandle = b
+ }
+ 
+-// retryError returns the error text without the request URL, since an API key is
++// errWithoutURL returns the error text without the request URL, since an API key is
+ // sent in the URL query.
+-func retryError(err error) string {
++func errWithoutURL(err error) string {
+ 	var urlErr *url.Error
+ 	if errors.As(err, &urlErr) {
+ 		return urlErr.Err.Error()
+ 	}
+ 	return err.Error()
+ }
+ 
+-func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- io.Reader) error {
++func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, emit func(object)) error {
+ 	q, err := setObjectQuery(bkt)
+ 	if err != nil {
+ 		return fmt.Errorf("failed to set object query: %w", err)
+@@ -644,7 +655,7 @@ func (g *gcsManager) bucketObjects(ctx context.Context, bkt *bucket, ch chan<- i
+ 			continue
+ 		}
+ 		listed++
+-		ch <- o
++		emit(o)
+ 	}
+ 	return nil
+ }
+```
+
+**File**: `pkg/sources/gcs/gcs_test.go` (modified, +12/-0)
+```diff
+@@ -217,6 +217,8 @@ type mockObjectManager struct {
+ 	numObjects int
+ 	buckets    []string
+ 	wantErr    bool
++	// listErr is returned by BucketObjects after it emits its objects.
++	listErr error
+ }
+ 
+ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+@@ -226,6 +228,16 @@ func (m *mockObjectManager) ListBuckets(context.Context) ([]string, error) {
+ 	return m.buckets, nil
+ }
+ 
++func (m *mockObjectManager) BucketObjects(_ context.Context, _ string, emit func(object)) error {
++	if m.wantErr {
++		return fmt.Errorf("some error")
++	}
++	for i := 0; i < m.numObjects; i++ {
++		emit(createTestObject(i))
++	}
++	return m.listErr
++}
++
+ func (m *mockObjectManager) Attributes(_ context.Context) (*attributes, error) {
+ 	if m.wantErr {
+ 		return nil, fmt.Errorf("some error")
+```
+
+**File**: `pkg/sources/gcs/unit_test.go` (modified, +178/-4)
+```diff
+@@ -10,11 +10,13 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"net/http/httptest"
++	"net/url"
+ 	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+@@ -59,9 +61,40 @@ func (r *testUnitReporter) unitIDs(t *testing.T) []string {
+ 	return ids
+ }
+ 
++// testChunkReporter records everything ChunkUnit reports.
++type testChunkReporter struct {
++	mu     sync.Mutex
++	chunks []sources.Chunk
++	errs   []error
++}
++
++func (r *testChunkReporter) ChunkOk(_ context.Context, chunk sources.Chunk) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.chunks = append(r.chunks, chunk)
++	return nil
++}
++
++func (r *testChunkReporter) ChunkErr(_ context.Context, err error) error {
++	r.mu.Lock()
++	defer r.mu.Unlock()
++	r.errs = append(r.errs, err)
++	return nil
++}
++
++func (r *testChunkReporter) filenames() []string {
++	names := make([]string, 0, len(r.chunks))
++	for _, chunk := range r.chunks {
++		names = append(names, chunk.SourceMetadata.GetGcs().GetFilename())
++	}
++	slices.Sort(names)
++	return names
++}
++
+ // fakeGCSProject serves the GCS JSON and XML API calls the source makes, for a
+-// project holding the given buckets and their objects.
+-func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptest.Server {
++// project holding the given buckets and their objects. Listing the objects of
++// a denied bucket fails with a 403.
++func fakeGCSProject(t *testing.T, buckets map[string]map[string]string, denied ...string) *httptest.Server {
+ 	t.Helper()
+ 
+ 	const api = "/storage/v1/b"
+@@ -96,6 +129,11 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
+ 				http.NotFound(w, r)
+ 				return
+ 			}
++			if slices.Contains(denied, bkt) {
++				w.WriteHeader(http.StatusForbidden)
++				_, _ = io.WriteString(w, `{"error":{"code":403,"message":"access denied"}}`)
++				return
++			}
+ 			name := strings.TrimPrefix(strings.TrimPrefix(rest, "o"), "/")
+ 			if name != "" {
+ 				_ = json.NewEncoder(w).Encode(attrs(bkt, name))
+@@ -123,10 +161,10 @@ func fakeGCSProject(t *testing.T, buckets map[string]map[string]string) *httptes
+ 
+ // newFakeProjectSource starts a fake GCS project and returns a source
+ // initialized against it.
+-func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS) *Source {
++func newFakeProjectSource(t *testing.T, buckets map[string]map[string]string, conn *sourcespb.GCS, denied ...string) *Source {
+ 	t.Helper()
+ 
+-	srv := fakeGCSProject(t, buckets)
++	srv := fakeGCSProject(t, buckets, denied...)
+ 	t.Cleanup(srv.Close)
+ 	t.Setenv("STORAGE_EMULATOR_HOST", srv.Listener.Addr().String())
+ 
+@@ -291,6 +329,142 @@ func TestEnumerateMatchesChunks(t *testing.T) {
+ 	assert.Equal(t, before.unitIDs(t), after.unitIDs(t), "unit IDs must be stable across runs")
+ }
+ 
++func TestChunkUnit(t *testing.T) {
++	t.Parallel()
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{numObjects: 3},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	assert.Equal(t, []string{"object0", "object1", "object2"}, reporter.filenames())
++	assert.Empty(t, reporter.errs)
++}
++
++func TestChunkUnitReportsListError(t *testing.T) {
++	t.Parallel()
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{wantErr: true},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	assert.Empty(t, reporter.chunks)
++	require.Len(t, reporter.errs, 1)
++	assert.ErrorContains(t, reporter.errs[0], testBucket)
++	assert.ErrorContains(t, reporter.errs[0], "some error")
++}
++
++func TestChunkUnitListErrorHidesAPIKey(t *testing.T) {
++	t.Parallel()
++
++	const apiKey = "gcsunittestapikey"
++	listErr := fmt.Errorf("failed to retrieve object iterator: %w", &url.Error{
++		Op:  "Get",
++		URL: "https://storage.googleapis.com/storage/v1/b/" + testBucket + "/o?key=" + apiKey,
++		Err: errors.New("connection reset by peer"),
++	})
++
++	ctx := context.Background()
++	s := &Source{
++		gcsManager: &mockObjectManager{numObjects: 1, listErr: listErr},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.NoError(t, s.ChunkUnit(ctx, GCSSourceUnit{Bucket: testBucket}, reporter))
++
++	// Objects listed before the failure are still scanned.
++	assert.Equal(t, []string{"object0"}, reporter.filenames())
++	require.Len(t, reporter.errs, 1)
++	assert.ErrorContains(t, reporter.errs[0], "connection reset by peer")
++	assert.NotContains(t, reporter.errs[0].Error(), apiKey)
++}
++
++func TestChunkUnitIgnoresListErrorAfterCancel(t *testing.T) {
++	t.Parallel()
++
++	ctx, cancel := context.WithCancel(context.Background())
++	cancel()
++	s := &Source{
++		gcsManager: &mockObjectManager{wantErr: true},
++		objectPool: newObjectPool(2),
++	}
++
++	reporter := new(testChunkReporter)
++	require.No
 ```
 
 #### Recent Merged Pull Requests:
@@ -1584,8 +2057,8 @@ clients on a cache miss and checks the line has the source fields.
 - **PR #5635** (2026-12-03): Pass the context through the GitHub Connector client methods (@kashifkhan0771)
 - **PR #5628** (2026-12-03): Skip only access denials when an S3 role scans every bucket (@Ahmer-Zuberi)
 - **PR #5627** (2026-12-02): Make file handlers close the reader they read (@Ahsan-Sarbaz)
-- **PR #5621** (closed): CircleCI Commit (@kashifkhan0771)
-- **PR #5620** (2026-12-03): Make --debug log level 5 and deprecate --trace (@kashifkhan0771)
+- **PR #5626** (2026-12-04): Resume GCS units after a restart (@Ahsan-Sarbaz)
+- **PR #5624** (2026-12-04): Implement ChunkUnit for the GCS source (@Ahsan-Sarbaz)
 
 ---
 
@@ -1605,35 +2078,63 @@ clients on a cache miss and checks the line has the source fields.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Pass the context through the GitHub Connector client methods
+## X. Resume GCS units after a restart
 
 **RULE**:
-When implementing operations in `pkg/sources/github/connector.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/gcs/gcs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f317040f`: Pass the context through the GitHub Connector client methods. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0e85943`: Resume GCS units after a restart. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/github/connector.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/gcs/gcs.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	APIClient(ctx context.Context) *github.Client
-	APIClientForRepo(ctx context.Context, repoURL string) (*github.Client, error)
-	GraphQLClient(ctx context.Context) *githubv4.Client
+	BucketObjects(ctx context.Context, bucket, startOffset string, emit func(object)) error
+//
+// Progress is saved per bucket under its unit ID. A restarted job restores it,
+// so a bucket scanned to the end is skipped, and any other bucket lists from
+// its saved watermark instead of from the top.
+	unitID, _ := gcsUnit.SourceUnitID()
+	resume := newBucketResume(s.GetEncodedResumeInfoFor(unitID), func(encoded string) {
+		s.SetEncodedResumeInfoFor(unitID, encoded)
+	})
+	if resume.done() {
+		ctx.Logger().V(2).Info("Skipping bucket", "reason", "already scanned by this job")
+		return nil
+	}
+
+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, resume.startOffset(), func(o object) {
+		resume.start(o.name)
+			// After a pause or stop, objects still waiting for a worker are
+			// left unfinished for the restart instead of being started.
+			if ctx.Err() != nil {
+				return nil
+			}
+			// A scan cut short by a pause or stop is not finished, so a
+			// restart scans the object again.
+			if objCtx.Err() == nil {
+				resume.finish(o.name)
+			}
+	if listErr == nil && ctx.Err() == nil {
+		resume.markDone()
+	} else {
+		resume.flush()
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	APIClient() *github.Client
-	APIClientForRepo(repoURL string) (*github.Client, error)
-	GraphQLClient() *githubv4.Client
+	BucketObjects(ctx context.Context, bucket string, emit func(object)) error
+	listErr := s.gcsManager.BucketObjects(ctx, gcsUnit.Bucket, func(o object) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f317040f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0e85943` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

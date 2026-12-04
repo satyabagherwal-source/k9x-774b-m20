@@ -16136,3 +16136,7 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:55:52.104Z` | `hf-google-medgemma-2-e4b-it` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-033F571D` [Domain D] | Yes (`8e462501...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:56:26.843Z` | `hf-orcarouter-qwen4-35b-a3b-abliterated-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-13CC3C1C` [Domain D] | Yes (`61b20dd2...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T19:57:10.401Z` | `hf-openuncensored-qwen4-35b-a3b-uncensored` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-88688CB6` [Domain D] | Yes (`aa36e262...`) |
+| `CYCLE-20261204-6WTM` | `2026-12-04T20:12:19.498Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`0da0d739...`) |
+| `CYCLE-20261204-6Y2U` | `2026-12-04T20:12:21.126Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12284` | Yes (`c3a3b70b...`) |
+| `CYCLE-20261204-75S6` | `2026-12-04T20:12:31.110Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12285` | Yes (`a5361d10...`) |
+| `CYCLE-20261204-797F` | `2026-12-04T20:12:35.547Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12286` | Yes (`6f891c68...`) |

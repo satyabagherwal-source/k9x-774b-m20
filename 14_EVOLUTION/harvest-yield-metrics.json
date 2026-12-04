@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T19:55:23.890Z",
-  "total_cycles_completed": 15282,
-  "total_learnings_persisted": 15282,
-  "total_rules_promoted": 13308,
+  "last_updated": "2026-12-04T20:12:35.559Z",
+  "total_cycles_completed": 15286,
+  "total_learnings_persisted": 15286,
+  "total_rules_promoted": 13311,
   "history": [
-    {
-      "timestamp": "2026-12-04T02:22:50.274Z",
-      "repository": "AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:23:02.489Z",
-      "repository": "beclab/Olares",
-      "learningId": "learn-github-beclab-olares",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:23:05.950Z",
-      "repository": "clockworklabs/SpacetimeDB",
-      "learningId": "learn-github-clockworklabs-spacetimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T02:32:30.321Z",
-      "repository": "Qwen/Qwen4-35B-A3B",
-      "learningId": "learn-huggingface-qwen-qwen4-35b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T02:32:32.811Z",
       "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T19:55:23.890Z",
       "repository": "GreptimeTeam/greptimedb",
       "learningId": "learn-github-greptimeteam-greptimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:12:19.510Z",
+      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:12:21.137Z",
+      "repository": "astral-sh/uv",
+      "learningId": "learn-github-astral-sh-uv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:12:31.124Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T20:12:35.559Z",
+      "repository": "ydb-platform/ydb",
+      "learningId": "learn-github-ydb-platform-ydb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

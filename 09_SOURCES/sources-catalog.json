@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "85e30590",
+    "sourceVersion": "f0e85943",
     "license": "AGPL-3.0",
-    "contentHash": "50b6e434258be044cd40bbdc26900c1470a3fd3de82f73b80335c26f2728a371",
-    "lastHarvestedAt": "2026-12-04T01:06:54.958Z",
+    "contentHash": "a5361d1008eea668b074ee9f29aa8a485ecfb8433b8b5243979e2d36d5f81972",
+    "lastHarvestedAt": "2026-12-04T20:12:31.116Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "bc7bc294",
+    "sourceVersion": "76385898",
     "license": "Apache-2.0",
-    "contentHash": "e1be61533c9d6ba0280bbe0ec7d5550b1d2ef3ba58f3f4a65fcc44dce9d20f6d",
-    "lastHarvestedAt": "2026-12-03T19:07:50.776Z",
+    "contentHash": "6f891c68d708e0dd89d293740ed270fe236b8067a20687ca45fd56a58c9748b6",
+    "lastHarvestedAt": "2026-12-04T20:12:35.552Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7823,10 +7823,10 @@
     "repository": "astral-sh/uv",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/uv",
-    "sourceVersion": "68d13fb9",
+    "sourceVersion": "dfaf065d",
     "license": "Apache-2.0",
-    "contentHash": "4c832ce9f4a647bd58d9edd33a3c64a818a4b4bc34aa93d8a4c908df1bf87928",
-    "lastHarvestedAt": "2026-12-03T12:29:29.706Z",
+    "contentHash": "c3a3b70b3956cf733ce593bb92ade5df740a1328d2c806f9db3e91635495d36e",
+    "lastHarvestedAt": "2026-12-04T20:12:21.131Z",
     "learningId": "learn-github-astral-sh-uv"
   },
   "thaw-app-thaw": {
@@ -13035,8 +13035,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
     "license": "Open-Source",
-    "contentHash": "e4bb187e8d7c0da5efe292a22e24a2cdc922f488aeaa16e0bf8905fc74313186",
-    "lastHarvestedAt": "2026-11-27T22:05:08.117Z",
+    "contentHash": "0da0d7393b00b8d3c43f2602b13a176e8159b337870b0cc7c20590e9f8d0350e",
+    "lastHarvestedAt": "2026-12-04T20:12:19.504Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted"
   },
   "itsdecodingai-llm-twin-course": {

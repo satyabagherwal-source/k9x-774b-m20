@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T19:57:10.906Z",
+  "last_updated": "2026-12-04T20:12:43.410Z",
   "total_records": 3348,
   "domains": {
     "A": {
@@ -11503,8 +11503,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-research-knowledge-intelligence-trufflesecurity-truff.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "b97100642b34b0eb64cd305b4e5951157598833b86999b788757f128aae53aae",
-      "created_at": "2026-12-03T20:13:10.327Z"
+      "content_hash": "5918f552c87e80d533bb3db6fdd5e2b7b2d00c4490f2984c4fc778cf805564ee",
+      "created_at": "2026-12-04T20:12:31.678Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-core-invariants",
@@ -11623,8 +11623,8 @@
       "title": "Research & Knowledge Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-trufflesecurity-trufflehog-learnings-research-knowledge-intelligence-trufflesecu.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "cab69c9495a979b833827feac90fbd1d427afe8f99c8cfc080263e7adbbcbf3e",
-      "created_at": "2026-12-03T20:13:21.156Z"
+      "content_hash": "706315a75f5d5c63d16e4bafd45c6507b9017384e5989b82d07cd10115d9b7f0",
+      "created_at": "2026-12-04T20:12:43.410Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-flash-core-invariants",
@@ -18125,8 +18125,8 @@
       "title": "Architecture Intelligence: astral-sh/uv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-architecture-intelligence-astral-sh-uv-core-invariants.md",
       "repository": "astral-sh/uv",
-      "content_hash": "63abcfc81c54b03f9d22c0128f0953c73c84324927f627ff5517fe8a2bb4ce01",
-      "created_at": "2026-12-03T12:29:30.374Z"
+      "content_hash": "6b96807561d8e51c4b0dc666c2b71dbc6a1c1300a625f3195d1af2499ad18f83",
+      "created_at": "2026-12-04T20:12:21.722Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-core-invariants",
@@ -18152,8 +18152,8 @@
       "title": "Architecture Intelligence: astral-sh-uv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-astral-sh-uv-learnings-architecture-intelligence-astral-sh-uv-learnings-core-inv.md",
       "repository": "astral-sh-uv-learnings",
-      "content_hash": "94eb0442321da41346ef6a51af7b3e6c7696c3e5831123b9186533611dbdbe99",
-      "created_at": "2026-12-03T12:29:42.102Z"
+      "content_hash": "f9adf72eedb0b6756e448f182517b2aadf407c1423025e9e91183ebb6d4d7bd4",
+      "created_at": "2026-12-04T20:12:40.733Z"
     },
     "DOM-D-CCF89F8A": {
       "record_id": "DOM-D-CCF89F8A",
@@ -36904,8 +36904,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-research-knowledge-intelligence-harn.md",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "content_hash": "119ae8c6418e5306f5994b564b1a9d6034ac4428c91d1622b35baf8210a81eaa",
-      "created_at": "2026-11-27T22:05:08.356Z"
+      "content_hash": "d6a36dcfceaad77ee30ab1a50ffdb53d16cdfa02fa3411d3525b880b7c06fb9a",
+      "created_at": "2026-12-04T20:12:19.789Z"
     },
     "DOM-D-04A5E986": {
       "record_id": "DOM-D-04A5E986",
@@ -36955,8 +36955,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-learnings-research-knowledge-intelli.md",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
-      "content_hash": "16fbae3591c9661147e8288ec5f43edb58137cd5715b16834a29b1680a534040",
-      "created_at": "2026-11-27T22:05:21.108Z"
+      "content_hash": "9967b5650ece0224de95d0139e3439f7136df828ada965afbb1dc87076c9cd8f",
+      "created_at": "2026-12-04T20:12:41.542Z"
     },
     "DOM-D-19E80851": {
       "record_id": "DOM-D-19E80851",
@@ -41857,8 +41857,8 @@
       "title": "Architecture Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ydb-platform-ydb-architecture-intelligence-ydb-platform-ydb-core-invariants.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "72437e7ddd06d27c4596be478bf2d27acc26b99c8ea0dd5ca2528055e5eb5a0d",
-      "created_at": "2026-12-02T22:16:49.918Z"
+      "content_hash": "a32659781ec6c99a6f1eebe55de4faf99f27b1765394c31abf6a678d306d2aef",
+      "created_at": "2026-12-04T20:12:36.108Z"
     },
     "DOM-I-B48272D1": {
       "record_id": "DOM-I-B48272D1",

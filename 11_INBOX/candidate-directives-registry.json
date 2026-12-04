@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T19:55:24.151Z",
+  "last_updated": "2026-12-04T20:12:43.158Z",
   "directives": [
     {
       "id": "CD-001",
@@ -106840,6 +106840,57 @@
       "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-04",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-7CZX",
+      "directive_title": "Python search-path test under versioned temp directories",
+      "source_repo": "astral-sh-uv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7CZX-python-search-path-test-under-versioned-temp-directories.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-7F2Q",
+      "directive_title": "Resume GCS units after a restart",
+      "source_repo": "trufflesecurity-trufflehog-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7F2Q-resume-gcs-units-after-a-restart.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-79FQ",
+      "directive_title": "Topic producer teardown deadlock",
+      "source_repo": "ydb-platform/ydb",
+      "source_commit": "76385898",
+      "staged_file": "11_INBOX/candidate-directives/CD-79FQ-topic-producer-teardown-deadlock.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-561CB9",
+      "directive_title": "Python search-path test under versioned temp directories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-uv",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-561CB9-python-search-path-test-under-versioned-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-75B38F",
+      "directive_title": "Resume GCS units after a restart",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "trufflesecurity-trufflehog",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-75B38F-resume-gcs-units-after-a-restart.md",
+      "staged_date": "2026-12-04"
     }
   ]
 }
