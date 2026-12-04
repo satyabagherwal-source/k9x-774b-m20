@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T03:13:41.705Z",
+  "updated_at": "2026-12-04T03:45:19.987Z",
   "stats": {
-    "total_discovered": 14101,
-    "approved_pending_harvest": 13398,
+    "total_discovered": 14104,
+    "approved_pending_harvest": 13400,
     "harvested_count": 0,
-    "rejected_count": 703,
+    "rejected_count": 704,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13415,
+      "COMMUNITY_AND_EXPERT": 13418,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305331,6 +305331,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
         "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-FE971A40D129": {
+      "id": "SRC-FE971A40D129",
+      "url": "https://ghcr.io/",
+      "title": "https://ghcr.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T03:45:19.682Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-AE7D06839B88": {
+      "id": "SRC-AE7D06839B88",
+      "url": "http://registry.dragonfly-e2e.svc.cluster.local:5000/",
+      "title": "http://registry.dragonfly-e2e.svc.cluster.local:5000/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-04T03:45:19.836Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
+      }
+    },
+    "SRC-A2F1183AF44D": {
+      "id": "SRC-A2F1183AF44D",
+      "url": "https://index.docker.io/",
+      "title": "https://index.docker.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T03:45:19.987Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
+        "fileName": "dragonflyoss-dragonfly-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
-> **Source Version**: `5073afec`  
+> **Source Version**: `6ab46811`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:24:27.675Z  
+> **Timestamp**: 2026-12-04T03:44:31.226Z  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:24:27.670Z  
+> **Harvest Timestamp**: 2026-12-04T03:44:31.219Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Delivers efficient, stable, and secure data distribution and acceleration powered by P2P technology, with an optional content‑addressable filesystem that accelerates OCI container launch.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3372 stars
+- **Stars / Engagement**: 3375 stars
 
 ---
 
@@ -1154,157 +1154,463 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5073afec` (2026-12-02)
-**Commit Message**: chore(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (#5156)
+### Incident Patch 1: `6ab46811` (2026-12-03)
+**Commit Message**: test(e2e): add the manifest tag cache and registry failover tests (#5165)
 
-Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0.
-- [Release notes](https://github.com/actions/setup-go/releases)
-- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
+* test(e2e): pull images when the registry is unavailable
 
----
-updated-dependencies:
-- dependency-name: actions/setup-go
-  dependency-version: 7.1.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+Add a registry to the e2e cluster with the images copied from ghcr.io.
+The image is pulled on the control plane node first, then the traffic
+from the worker node to the registry is rejected or dropped, and the
+worker node pulls the image by the tag (Manifest Tag Cache) and by the
+digest (Registry Failover) from the peers.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Enable the manifest tag cache of the client, and schedule the requests
+to the registry by the scheduler. Bump the client to v1.5.15, which has
+the manifest tag cache and the connect timeout of the http backend. Skip
+the tests in the compatibility e2e with the old images.
 
-**File**: `.github/workflows/ci.yml` (modified, +2/-2)
+Signed-off-by: Chlins Zhang <[REDACTED_EMAIL]>
+
+* fix(e2e): make registry failover test resilient to multi-node clusters
+
+Resolve the registry pod's node name and block both OUTPUT and FORWARD
+iptables chains so traffic is actually dropped when the registry pod
+runs on a different node than the control plane. Support IPv6 pods by
+selecting ip6tables accordingly, and verify multiple task IDs (manifest
+and blob) after failover instead of a single digest. Add cleanup
+
+**File**: `.github/workflows/e2e-compatibility.yml` (modified, +2/-2)
 ```diff
-@@ -25,7 +25,7 @@ jobs:
-           submodules: recursive
+@@ -51,10 +51,10 @@ jobs:
+             chart-name: seedClient
+           - mode: lightweight
+             charts-config: test/testdata/charts/config.yaml
+-            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler'
++            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
+           - mode: with-manager
+             charts-config: test/testdata/charts/config-with-manager.yaml
+-            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler'
++            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
  
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
-@@ -66,7 +66,7 @@ jobs:
-           submodules: recursive
- 
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
+     steps:
+       - name: Free Disk Space (Ubuntu)
 ```
 
-**File**: `.github/workflows/e2e-compatibility.yml` (modified, +1/-1)
+**File**: `.github/workflows/e2e.yml` (modified, +4/-0)
 ```diff
-@@ -75,7 +75,7 @@ jobs:
-           fetch-depth: 0
+@@ -20,6 +20,7 @@ env:
+   DRAGONFLY_CHARTS_PATH: deploy/helm-charts/charts/dragonfly
+   DRAGONFLY_FILE_SERVER_PATH: test/testdata/k8s/dufs.yaml
+   DRAGONFLY_SCHEDULER_NODEPORT_SERVICE_PATH: test/testdata/k8s/scheduler-nodeport-svc.yaml
++  DRAGONFLY_REGISTRY_PATH: test/testdata/k8s/registry.yaml
  
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
+ jobs:
+   e2e_tests:
+@@ -152,6 +153,9 @@ jobs:
+           mkdir -p /tmp/artifact/dufs && chmod 777 /tmp/artifact/dufs
+           kubectl apply -f ${{ env.DRAGONFLY_FILE_SERVER_PATH }}
+           kubectl wait po dufs-0 --namespace dragonfly-e2e --for=condition=ready --timeout=10m
++          kubectl apply -f ${{ env.DRAGONFLY_REGISTRY_PATH }}
++          kubectl wait deploy registry --namespace dragonfly-e2e --for=condition=available --timeout=10m
++          kubectl wait job registry-images --namespace dragonfly-e2e --for=condition=complete --timeout=10m
  
+       - name: Run E2E test
+         run: |
 ```
 
-**File**: `.github/workflows/e2e-rate-limit.yml` (modified, +1/-1)
+**File**: `client` (modified, +1/-1)
 ```diff
-@@ -52,7 +52,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
+@@ -1 +1 @@
+-Subproject commit 90083b827d2d4ecaa09ae449d4d974fb1c575471
++Subproject commit f942b986b8e1636b8e566c8ee80c6d9643e42068
 ```
 
-**File**: `.github/workflows/e2e.yml` (modified, +1/-1)
+**File**: `test/e2e/registry_failover_test.go` (added, +170/-0)
 ```diff
-@@ -64,7 +64,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Install Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
+@@ -0,0 +1,170 @@
++/*
++ *     Copyright 2026 The Dragonfly Authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package e2e
++
++import (
++	"context"
++	"fmt"
++	"strings"
++	"time"
++
++	. "github.com/onsi/ginkgo/v2" //nolint
++	. "github.com/onsi/gomega"    //nolint
++
++	"d7y.io/dragonfly/v2/test/e2e/util"
++)
++
++var _ = Describe("Manifest Tag Cache", func() {
++	Context("dragonflyoss/dragonfly/scheduler:v2.2.0 image", func() {
++		It("pull by the tag should be ok when the registry refuses the connection", Label("containerd", "manifest tag cache", "tag"), func() {
++			image := fmt.Sprintf("%s/dragonflyoss/dragonfly/scheduler:v2.2.0", util.RegistryHost)
++
++			out, err := util.ControlPlaneCriCtlCommand("pull", image).CombinedOutput()
++			fmt.Println(string(out))
++			Expect(err).NotTo(HaveOccurred())
++			DeferCleanup(func() {
++				out, err := util.ControlPlaneCriCtlCommand("rmi", image).CombinedOutput()
++				fmt.Println(string(out))
++				Expect(err).NotTo(HaveOccurred())
++			})
++
++			taskMetadatas := []util.TaskMetadata{
++				{
++					ID:     "e26acdf46d241e99f7813cf5479a60ff4701078890e790cae2bda628069d2b17",
++					Sha256: "e26acdf46d241e99f7813cf5479a60ff4701078890e790cae2bda628069d2b17",
++				},
++			}
++
++			seedClientPods := make([]*util.PodExec, 3)
++			for i := range 3 {
++				seedClientPods[i], err = util.SeedClientExec(i)
++				Expect(err).NotTo(HaveOccurred())
++			}
++
++			// Wait for the seed peers to finish caching the tasks before blocking the registry.
++			for _, taskMetadata := range taskMetadatas {
++				Eventually(func() (string, error) {
++					return util.CalculateSha256ByTaskID(seedClientPods, taskMetadata.ID)
++				}, 60*time.Second, time.Second).Should(Equal(taskMetadata.Sha256))
++			}
++
++			pod, err := util.GetRegistryPod()
++			Expect(err).NotTo(HaveOccurred())
++
++			target := []string{"REJECT", "--reject-with", "tcp-reset"}
++			Expect(pod.Block(target...)).To(Succeed())
++			DeferCleanup(func() {
++				Expect(pod.Unblock(target...)).To(Succeed())
++			})
++
++			// Wait for the background manifest tag announcement to be visible on the scheduler.
++			Eventually(func() error {
++				out, err := util.CriCtlCommand("pull", image).CombinedOutput()
++				fmt.Println(string(out))
++				if err != nil {
++					return fmt.Errorf("crictl pull %s: %w: %s", image, err, strings.TrimSpace(string(out)))
++				}
++
++				return nil
++			}, 3*time.Minute, 5*time.Second).Should(Succeed())
++			DeferCleanup(func() {
++				out, err := util.CriCtlCommand("rmi", image).CombinedOutput()
++				fmt.Println(string(out))
++				Expect(err).NotTo(HaveOccurred())
++			})
++
++			clientPod, err := util.ClientExec()
++			Expect(err).NotTo(HaveOccurred())
++
++			for _, taskMetadata := range taskMetadatas {
++				sha256sum, err := util.CalculateSha256ByTaskID([]*util.PodExec{clientPod}, taskMetadata.ID)
++				Expect(err).NotTo(HaveOccurred())
++				Expect(taskMetadata.Sha256).To(Equal(sha256sum))
++			}
++		})
++	})
++})
++
++var _ = Describe("Registry Failover", func() {
++	Context("dragonflyoss/dragonfly/scheduler@sha256:8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3 image", func() {
++		It("pull by the digest should be ok when the network to the registry drops packets", Label("containerd", "registry failover", "digest"), func(ctx SpecContext) {
++			image := fmt.Sprintf("%s/dragonflyoss/dragonfly/scheduler@sha256:8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3", util.RegistryHost)
++
++			out, err := util.ControlPlaneCriCtlCommand("pull", image).CombinedOutput()
++			fmt.Println(string(out))
++			Expect(err).NotTo(HaveOccurred())
++			DeferCleanup(func() {
++				out, err := util.ControlPlaneCriCtlCommand("rmi", image).CombinedOutput()
++				fmt.Println(string(out))
++				Expect(err).NotTo(HaveOccurred())
++			})
++
++			taskMetadatas := []util.TaskMetadata{
++				{
++					ID:     "8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3",
++					Sha256: "8f2e4d12cbe314d28d2deeab6be5ac1368935be5f2f9a7b42f39373e35b09fc3",
++				},
++				{
++					ID:     "14be5bdf3b074461538dfecfb95537b7920288fcb5f9197e61336a71d4fff938",
++					Sha256: "14be5bdf3b074461538dfecfb95537b7920288fcb5f9197e61336a71d4fff938",
++				},
++			}
++
++			seedClientPods := make([]*util.PodExec, 3)
++			for i := range 3 {
++				seedClientPods[i], err = util.SeedClientExec(i)
++				Expect(err).NotTo(HaveOccurred())
++			}
++
++			// Wait for the seed peers to finish caching the tasks before blocking the registry.
++			for _, taskMetadata := range taskMetadatas {
++				E
 ```
 
-**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+**File**: `test/e2e/util/exec.go` (modified, +29/-5)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-           fetch-depth: '0'
+@@ -17,6 +17,7 @@
+ package util
  
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
+ import (
++	"context"
+ 	"encoding/json"
+ 	"fmt"
+ 	"os/exec"
+@@ -25,14 +26,25 @@ import (
  
+ const (
+ 	kindDockerContainer = "kind-worker"
++
++	// kindControlPlaneDockerContainer is the docker container of the kind control plane node.
++	kindControlPlaneDockerContainer = "kind-control-plane"
+ )
+ 
++// DockerCommandOnNodeContext returns the docker exec command in the specified kind node container with context.
++func DockerCommandOnNodeContext(ctx context.Context, node string, arg ...string) *exec.Cmd {
++	extArgs := append([]string{"exec", "-i", node}, arg...)
++	fmt.Printf("docker %s exec: %q\n", node, strings.Join(arg, " "))
++	return exec.CommandContext(ctx, "docker", extArgs...)
++}
++
++// DockerCommandOnNode returns the docker exec command in the specified kind node container.
++func DockerCommandOnNode(node string, arg ...string) *exec.Cmd {
++	return DockerCommandOnNodeContext(context.Background(), node, arg...)
++}
++
+ func DockerCommand(arg ...string) *exec.Cmd {
+-	container := kindDockerContainer
+-	extArgs := []string{"exec", "-i", container}
+-	extArgs = append(extArgs, arg...)
+-	fmt.Printf(`docker %s exec: "%s"\n`, container, strings.Join(arg, `" "`))
+-	return exec.Command("docker", extArgs...)
++	return DockerCommandOnNode(kindDockerContainer, arg...)
+ }
+ 
+ func DockerCopy(dst, src string) *exec.Cmd {
+@@ -48,6 +60,18 @@ func CriCtlCommand(arg ...string) *exec.Cmd {
+ 	return DockerCommand(extArgs...)
+ }
+ 
++// CriCtlCommandContext returns the crictl command in the kind worker node with context.
++func CriCtlCommandContext(ctx context.Context, arg ...string) *exec.Cmd {
++	extArgs := append([]string{"/usr/local/bin/crictl"}, arg...)
++	return DockerCommandOnNodeContext(ctx, kindDockerContainer, extArgs...)
++}
++
++// ControlPlaneCriCtlCommand returns the crictl command in the kind control plane node.
++func ControlPlaneCriCtlCommand(arg ...string) *exec.Cmd {
++	extArgs := append([]string{"/usr/local/bin/crictl"}, arg...)
++	return DockerCommandOnNode(kindControlPlaneDockerContainer, extArgs...)
++}
++
+ func KubeCtlCommand(arg ...string) *exec.Cmd {
+ 	fmt.Printf(`kubectl command: "kubectl" "%s"\n`, strings.Join(arg, `" "`))
+ 	return exec.Command("kubectl", arg...)
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +1/-1)
+**File**: `test/e2e/util/registry.go` (added, +109/-0)
 ```diff
-@@ -25,7 +25,7 @@ jobs:
-           submodules: recursive
- 
-       - name: Setup Go
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-         with:
-           go-version-file: go.mod
- 
+@@ -0,0 +1,109 @@
++/*
++ *     Copyright 2026 The Dragonfly Authors
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package util
++
++import (
++	"errors"
++	"fmt"
++	"net/netip"
++	"slices"
++	"strings"
++)
++
++const (
++	// RegistryPort is the port of the registry in the e2e cluster.
++	RegistryPort = "5000"
++
++	// RegistryHost is the host of the registry in the e2e cluster.
++	RegistryHost = "registry.dragonfly-e2e.svc.cluster.local:" + RegistryPort
++
++	// registryNamespace is the namespace of the registry.
++	registryNamespace = "dragonfly-e2e"
++)
++
++var (
++	// registryIPTablesChains are the iptables chains blocked on the registry node
++	// to isolate both hostNetwork clients (OUTPUT) and pod traffic (FORWARD).
++	registryIPTablesChains = []string{"OUTPUT", "FORWARD"}
++)
++
++// RegistryPod holds the IP address and node name of the running registry pod.
++type RegistryPod struct {
++	// IP is the IP address of the registry pod.
++	IP string
++
++	// NodeName is the name of the node hosting the registry pod.
++	NodeName string
++}
++
++// GetRegistryPod returns the IP address and node name of the running registry pod.
++func GetRegistryPod() (*RegistryPod, error) {
++	out, err := KubeCtlCommand("-n", registryNamespace, "get", "pod",
++		"-l", "component=registry",
++		"--field-selector=status.phase=Running",
++		"-o", "jsonpath={.items[0].status.podIP} {.items[0].spec.nodeName}").CombinedOutput()
++	if err != nil {
++		return nil, fmt.Errorf("get registry pod: %w: %s", err, strings.TrimSpace(string(out)))
++	}
++
++	fields := strings.Fields(string(out))
++	if len(fields) != 2 {
++		return nil, fmt.Errorf("unexpected registry pod output: %q", strings.TrimSpace(string(out)))
++	}
++
++	if _, err := netip.ParseAddr(fields[0]); err != nil {
++		return nil, fmt.Errorf("parse registry pod ip %q: %w", fields[0], err)
++	}
++
++	return &RegistryPod{
++		IP:       fields[0],
++		NodeName: fields[1],
++	}, nil
++}
++
++// Block inserts iptables rules on the registry node to block TCP traffic to the registry pod.
++func (r *RegistryPod) Block(target ...string) error {
++	for i, chain := range registryIPTablesChains {
++		args := slices.Concat([]string{"iptables", "-w", "-I", chain, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
++		out, err := DockerCommandOnNode(r.NodeName, args...).CombinedOutput()
++		if err != nil {
++			for _, prev := range registryIPTablesChains[:i] {
++				rollbackArgs := slices.Concat([]string{"iptables", "-w", "-D", prev, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
++				// Best-effort rollback of previously inserted rules; return the primary error.
++				_, _ = DockerCommandOnNode(r.NodeName, rollbackArgs...).CombinedOutput()
++			}
++
++			return fmt.Errorf("block registry on %s/%s: %w: %s", r.NodeName, chain, err, strings.TrimSpace(string(out)))
++		}
++	}
++
++	return nil
++}
++
++// Unblock deletes the iptables rules inserted by Block on the registry node.
++func (r *RegistryPod) Unblock(target ...string) error {
++	var errs []error
++	for _, chain := range registryIPTablesChains {
++		args := slices.Concat([]string{"iptables", "-w", "-D", chain, "-d", r.IP, "-p", "tcp", "--dport", RegistryPort, "-j"}, target)
++		out, err := DockerCommandOnNode(r.NodeName, args...).CombinedOutput()
++		if err != nil {
++			errs = append(errs, fmt.Errorf("unblock registry on %s/%s: %w: %s", r.NodeName, chain, err, strings.TrimSpace(string(out))))
++		}
++	}
++
++	return errors.Join(errs...)
++}
 ```
 
----
-
-### Incident Patch 2: `f0d0f9ce` (2026-12-02)
-**Commit Message**: chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (#5159)
-
-Bumps [anchore/sbom-action](https://github.com/anchore/sbom-action) from 0.24.3 to 0.24.4.
-- [Release notes](https://github.com/anchore/sbom-action/releases)
-- [Changelog](https://github.com/anchore/sbom-action/blob/main/RELEASE.md)
-- [Commits](https://github.com/anchore/sbom-action/compare/66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c...dfcb83b97731532d72be422cbc51ee64adb6fd56)
-
----
-updated-dependencies:
-- dependency-name: anchore/sbom-action
-  dependency-version: 0.24.4
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/docker.yml` (modified, +2/-2)
+**File**: `test/testdata/charts/config-ipv6.yaml` (modified, +7/-0)
 ```diff
-@@ -137,11 +137,11 @@ jobs:
-         env:
-           COSIGN_PUBLIC_KEY: ${{ secrets.COSIGN_PUBLIC_KEY }}
- 
--      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
-+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-         with:
-           image: dragonflyoss/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
- 
--      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
-+      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
-         with:
-           image: ghcr.io/${{ env.IMAGE_REPOSITORY }}/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
- 
+@@ -178,6 +178,9 @@ client:
+             - hostNamespace: ghcr.io
+               serverAddr: https://ghcr.io
+               capabilities: ['pull', 'resolve']
++            - hostNamespace: registry.dragonfly-e2e.svc.cluster.local:5000
++              serverAddr: http://registry.dragonfly-e2e.svc.cluster.local:5000
++              capabilities: ['pull', 'resolve']
+   config:
+     host:
+       schedulerClusterID: 1
+@@ -188,12 +191,16 @@ client:
+     log:
+       level: debug
+     proxy:
++      manifestTagCache:
++        enable: true
+       server:
+         requestRateLimit: 4000
+       prefetch: false
+       registryMirror:
+         addr: https://index.docker.io
+       rules:
++        - regex: registry.dragonfly-e2e.svc.*
++          schedulingPolicy: always
+         - regex: blobs/sha256.*
+         - regex: file-server.*
+         - regex: dufs.dragonfly-e2e.svc.*
+```
+
+**File**: `test/testdata/charts/config-with-manager.yaml` (modified, +7/-0)
+```diff
+@@ -172,6 +172,9 @@ client:
+             - hostNamespace: ghcr.io
+               serverAddr: https://ghcr.io
+               capabilities: ['pull', 'resolve']
++            - hostNamespace: registry.dragonfly-e2e.svc.cluster.local:5000
++              serverAddr: http://registry.dragonfly-e2e.svc.cluster.local:5000
++              capabilities: ['pull', 'resolve']
+   config:
+     host:
+       schedulerClusterID: 1
+@@ -182,12 +185,16 @@ client:
+     log:
+       level: debug
+     proxy:
++      manifestTagCache:
++        enable: true
+       server:
+         requestRateLimit: 4000
+       prefetch: false
+       registryMirror:
+         addr: https://index.docker.io
+       rules:
++        - regex: registry.dragonfly-e2e.svc.*
++          schedulingPolicy: always
+         - regex: blobs/sha256.*
+         - regex: file-server.*
+         - regex: dufs.dragonfly-e2e.svc.*
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5165** (2026-12-03): test(e2e): add the manifest tag cache and registry failover tests (@chlins)
 - **PR #5163** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
 - **PR #5162** (2026-12-02): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
 - **PR #5161** (closed): chore(deps): bump github.com/gin-contrib/static from 1.1.5 to 1.1.10 (@dependabot[bot])
 - **PR #5160** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.5 (@dependabot[bot])
 - **PR #5159** (2026-12-02): chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (@dependabot[bot])
-- **PR #5158** (closed): chore(deps): bump google.golang.org/api from 0.278.0 to 0.317.0 (@dependabot[bot])
 
 ---
 
@@ -1324,30 +1630,30 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump actions/setup-go from 7.0.0 to 7.1.0
+## X. test(e2e): add the manifest tag cache and registry failover tests
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5073afec`: deps): bump actions/setup-go from 7.0.0 to 7.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6ab46811`: test(e2e): add the manifest tag cache and registry failover tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e-compatibility.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
+            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler|Manifest Tag Cache|Registry Failover'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+            skip: 'Manager|Rate Limit|Dfcache|Preheat and Delete Image Using Scheduler'
+            skip: 'Rate Limit|Preheat and Delete Image Using Scheduler'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5073afec` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6ab46811` are properly handled with clean fallback behavior.

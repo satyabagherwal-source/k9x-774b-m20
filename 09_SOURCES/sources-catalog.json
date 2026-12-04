@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "5073afec",
+    "sourceVersion": "6ab46811",
     "license": "Apache-2.0",
-    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
-    "lastHarvestedAt": "2026-12-02T13:24:28.554Z",
+    "contentHash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
+    "lastHarvestedAt": "2026-12-04T03:44:32.920Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "c102900d",
+    "sourceVersion": "0f1c7f13",
     "license": "Apache-2.0",
-    "contentHash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
-    "lastHarvestedAt": "2026-12-03T06:33:43.048Z",
+    "contentHash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
+    "lastHarvestedAt": "2026-12-04T03:44:38.372Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -11905,8 +11905,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
-    "lastHarvestedAt": "2026-11-29T06:59:09.995Z",
+    "contentHash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
+    "lastHarvestedAt": "2026-12-04T03:44:24.236Z",
     "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf"
   },
   "matthart1983-netwatch": {

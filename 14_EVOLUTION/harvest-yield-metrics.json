@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:33:24.791Z",
-  "total_cycles_completed": 15101,
-  "total_learnings_persisted": 15101,
-  "total_rules_promoted": 13180,
+  "last_updated": "2026-12-04T03:44:38.379Z",
+  "total_cycles_completed": 15104,
+  "total_learnings_persisted": 15104,
+  "total_rules_promoted": 13182,
   "history": [
-    {
-      "timestamp": "2026-12-03T16:36:45.766Z",
-      "repository": "reflection/Beam-1.0-501B-A23B",
-      "learningId": "learn-huggingface-reflection-beam-1-0-501b-a23b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T16:37:05.641Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T16:48:18.360Z",
-      "repository": "openbmb/MiniCPM5-15B-A2.5B",
-      "learningId": "learn-huggingface-openbmb-minicpm5-15b-a2-5b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T16:48:20.858Z",
       "repository": "lodestones/MOSS-Image-SFT-8-steps-dmd",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T03:33:24.791Z",
       "repository": "alibaba/zvec",
       "learningId": "learn-github-alibaba-zvec",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:44:24.243Z",
+      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:44:32.927Z",
+      "repository": "dragonflyoss/dragonfly",
+      "learningId": "learn-github-dragonflyoss-dragonfly",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T03:44:38.379Z",
+      "repository": "langchain4j/langchain4j",
+      "learningId": "learn-github-langchain4j-langchain4j",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

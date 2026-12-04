@@ -15966,3 +15966,7 @@ Every entry in this ledger must capture:
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `17bceb9e` | Multi-dimensional audit evidence | 2026-12-04T03:23:32.364Z |
 | `learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4` | `https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-04T03:33:10.195Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `feb863d8` | Multi-dimensional audit evidence | 2026-12-04T03:33:24.785Z |
+| `learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-04T03:44:24.236Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `6ab46811` | Multi-dimensional audit evidence | 2026-12-04T03:44:32.920Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `0f1c7f13` | Multi-dimensional audit evidence | 2026-12-04T03:44:38.372Z |
+| `learn-dom-k-cf41b42b` | `project://dragonflyoss-dragonfly` | `6ab46811` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md` | 2026-12-04T03:45:19.239Z |

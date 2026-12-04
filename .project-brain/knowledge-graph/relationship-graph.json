@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T03:03:40.867Z",
+  "updated_at": "2026-12-04T03:45:19.235Z",
   "statistics": {
-    "total_nodes": 710,
-    "total_edges": 281,
+    "total_nodes": 711,
+    "total_edges": 282,
     "domain_distribution": {
       "D": 414,
       "M": 1,
       "H": 147,
       "J": 23,
-      "K": 49,
+      "K": 50,
       "L": 12,
       "G": 1,
       "F": 38,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 274,
+      "CONSTRAINED_BY_ARCHITECTURE": 275,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -15847,6 +15847,29 @@
       ],
       "created_at": "2026-12-04T03:03:40.867Z",
       "updated_at": "2026-12-04T03:03:40.867Z"
+    },
+    "DOM-K-CF41B42B": {
+      "id": "DOM-K-CF41B42B",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(e2e): add the manifest tag cache and registry failover tests",
+      "summary": "Prevents defects observed in production commit `6ab46811`: test(e2e): add the manifest tag cache and registry failover tests. Unvalidated ex -> When implementing operations in `.github/workflows/e2e-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "confidence": 0.7,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://dragonflyoss-dragonfly/dragonflyoss-dragonfly-learnings.md",
+        "source_version": "6ab46811",
+        "observed_at": "2026-12-04T03:44:31.226Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dragonflyoss-dragonfly)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-04T03:45:19.234Z",
+      "updated_at": "2026-12-04T03:45:19.234Z"
     }
   },
   "edges": [
@@ -18659,6 +18682,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-38037C28 [D] with Domain M",
       "created_at": "2026-12-04T03:03:40.867Z"
+    },
+    {
+      "id": "EDGE-6DD61C6501DE",
+      "sourceId": "DOM-K-CF41B42B",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-CF41B42B [K] with Domain G",
+      "created_at": "2026-12-04T03:45:19.234Z"
     }
   ]
 }

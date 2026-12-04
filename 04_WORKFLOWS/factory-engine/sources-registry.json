@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T03:33:28.306Z",
-    "lastVerified": "2026-12-04T03:33:28.306Z",
+    "lastChecked": "2026-12-04T03:44:42.236Z",
+    "lastVerified": "2026-12-04T03:44:42.236Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -304,8 +304,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T03:03:08.577Z",
-    "lastVerified": "2026-12-04T03:03:08.577Z",
+    "lastChecked": "2026-12-04T03:44:35.834Z",
+    "lastVerified": "2026-12-04T03:44:35.834Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1011,9 +1011,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-03T22:58:08.966Z",
+    "lastChecked": "2026-12-04T03:44:30.666Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-03T22:58:08.966Z"
+    "lastVerified": "2026-12-04T03:44:30.666Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -1783,14 +1783,14 @@
     "officialUrl": "https://github.com/langchain4j/langchain4j",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-03T06:33:41.855Z",
-    "lastVerified": "2026-12-03T06:33:41.855Z",
+    "lastChecked": "2026-12-04T03:44:36.667Z",
+    "lastVerified": "2026-12-04T03:44:36.667Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-langchain4j-langchain4j",
-    "contentHash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
+    "contentHash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3394,22 +3394,21 @@
     "revisionIdentifier": "86769432"
   },
   "dragonflyoss-dragonfly": {
-    "name": "dragonfly",
+    "name": "dragonflyoss/dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T07:54:19.455Z",
-    "lastVerified": "2026-12-03T07:54:19.455Z",
+    "lastChecked": "2026-12-04T03:44:31.219Z",
+    "lastVerified": "2026-12-04T03:44:31.219Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflyoss-dragonfly",
-    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
+    "contentHash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "5073afec"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "matrixorigin-matrixone": {
     "name": "matrixorigin/matrixone",
@@ -4269,9 +4268,9 @@
   "ptomasroos-react-native-scrollable-tab-view": {
     "name": "react-native-scrollable-tab-view",
     "officialUrl": "https://github.com/ptomasroos/react-native-scrollable-tab-view",
-    "lastChecked": "2026-12-01T21:05:28.604Z",
+    "lastChecked": "2026-12-04T03:44:25.823Z",
     "revisionIdentifier": "583a66f7",
-    "lastVerified": "2026-12-01T21:05:28.604Z"
+    "lastVerified": "2026-12-04T03:44:25.823Z"
   },
   "zarf-dev-zarf": {
     "name": "zarf",
@@ -4532,9 +4531,9 @@
   "gitui-org-gitui": {
     "name": "gitui",
     "officialUrl": "https://github.com/gitui-org/gitui",
-    "lastChecked": "2026-12-03T00:17:38.005Z",
+    "lastChecked": "2026-12-04T03:44:20.666Z",
     "revisionIdentifier": "d7214ecc",
-    "lastVerified": "2026-12-03T00:17:38.005Z"
+    "lastVerified": "2026-12-04T03:44:20.666Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -13456,6 +13455,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-deepseek-v4-1-flash-1017-nvfp4",
     "contentHash": "f7885b1ea76dc65a8363ebd31b37432f14dbf128dbd46dc03423109d25fca89d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T03:44:23.250Z",
+    "lastVerified": "2026-12-04T03:44:23.250Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
+    "contentHash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

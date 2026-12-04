@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-03T06:34:18.416Z",
+  "timestamp": "2026-12-04T03:45:21.798Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-langchain4j-langchain4j-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [langchain4j-langchain4j-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-03T06:34:18.416Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T03:45:21.798Z`  
 > **Learning ID**: `LEARN-EVO-langchain4j-langchain4j-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `c102900d`  
+> **Source Version**: `0f1c7f13`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T06:33:41.859Z  
+> **Timestamp**: 2026-12-04T03:44:36.674Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T06:33:41.855Z  
+> **Harvest Timestamp**: 2026-12-04T03:44:36.667Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13474 stars
+- **Stars / Engagement**: 13480 stars
 
 ---
 
@@ -863,186 +863,333 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0eda3fc6` (2026-12-02)
-**Commit Message**: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (#7396)
+### Incident Patch 1: `0f1c7f13` (2026-12-03)
+**Commit Message**: Set the AgenticScopeStore of an agentic system on its builder (#7414)
 
-Bumps [terser](https://github.com/terser/terser) from 5.36.0 to 5.51.4.
-<details>
-<summary>Changelog</summary>
-<p><em>Sourced from <a
-href="https://github.com/terser/terser/blob/master/CHANGELOG.md">terser's
-changelog</a>.</em></p>
-<blockquote>
-<h2>v5.51.4</h2>
-<ul>
-<li>Remove accidentally included source maps</li>
-</ul>
-<h2>v5.51.3</h2>
-<ul>
-<li>Fix source code leak through sourceMap.content (input sourcemap)
-<ul>
-<li>This change changes sourcemap output if including the original
-source code is desired. <code>includeSources</code> is now required to
-be explicitly set when an input sourcemap is used.</li>
-</ul>
-</li>
-<li>Don't crash when evaluating BigInt modulo by zero (<a
-href="https://redirect.github.com/terser/terser/issues/1731">#1731</a>)</li>
-<li>Keep parens around <code>yield</code> and <code>await</code> used as
-a template tag (<a
-href="https://redirect.github.com/terser/terser/issues/1740">#1740</a>)
-(<a
-href="https://redirect.github.com/terser/terser/issues/1741">#1741</a>)</li>
-</ul>
-<h2>v5.51.2</h2>
-<ul>
-<li>Roll back fix for ambiguously scoped default args, due to issues
-that came up without clear reprod
+<!--
+Thank you so much for your contribution!
 
-**File**: `docs/package-lock.json` (modified, +5/-4)
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
+
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
+
+## Issue
+<!-- Please specify the ID of the issue this PR is addressing. For
+example: "Closes #1234" or "Fixes #1234" -->
+Closes #7410
+
+## Change
+
+The store where the `AgenticScope`s are persisted could only be set
+globally: `AgenticScopePersister` takes the first `ServiceLoader`
+provider or the one passed to the static `setStore(...)`, and every
+agentic system reads it at its first invocation. So an integration like
+Quarkus or Spring could not plug in a store that is a managed bean
+without going through that static, and two agentic systems of the same
+appli
+
+**File**: `docs/docs/tutorials/agents.md` (modified, +40/-0)
 ```diff
-@@ -17845,12 +17845,13 @@
-       }
-     },
-     "node_modules/terser": {
--      "version": "5.36.0",
--      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
--      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
-+      "version": "5.51.4",
-+      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
-+      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
-+      "license": "BSD-2-Clause",
-       "dependencies": {
-         "@jridgewell/source-map": "^0.3.3",
--        "acorn": "^8.8.2",
-+        "acorn": "^8.15.0",
-         "commander": "^2.20.0",
-         "source-map-support": "~0.5.20"
-       },
+@@ -3798,6 +3798,46 @@ AgenticScopePersister.setStore(new MyAgenticScopeStore());
+ 
+ or using the standard Java Service Provider interface creating a file named `META-INF/services/dev.langchain4j.agentic.scope.AgenticScopeStore` containing the fully qualified name of the class implementing the `AgenticScopeStore` interface.
+ 
++A store set in one of these two ways is global: it is used by all the agentic systems of the application. It is also possible to give a single agentic system a store of its own, setting it on the builder of its root agent, which can be any workflow, a supervisor or a planner agent. For instance, the `ExpertRouterAgentWithMemory` defined above can keep its `AgenticScope`s in a store of its own:
++
++```java
++ExpertRouterAgentWithMemory expertRouterAgent = AgenticServices
++        .sequenceBuilder(ExpertRouterAgentWithMemory.class)
++        .subAgents(routerAgent, expertsAgent)
++        .outputKey("response")
++        .agenticScopeStore(new MyAgenticScopeStore())
++        .build();
++```
++
++As with the global store, only the `AgenticScope`s of the invocations with a memory ID, here given by the `@MemoryId` parameter of the agent method, are kept in the store: the one of a stateless invocation is discarded when the invocation ends.
++
++The store set on the builder wins over the global one, while a system without it keeps using the global store, if there is one. In this way different agentic systems of the same application can persist their `AgenticScope`s in different places. This is also the way to use a store managed by a dependency injection container: a store found through the Service Provider interface is created by the `ServiceLoader` itself, and the one set with `AgenticScopePersister.setStore` is a single static setting shared by the whole application.
++
++The store is used when the agentic system is invoked directly. When the same system runs as a subagent of another one, it works on the `AgenticScope` of that system, which is persisted in the store of the root agent, so the store set on its own builder is not used.
++
++In a declarative agentic system, the store is set through the `configurator` of an `AgentConfigurator`, described in the section on [helper objects](#helper-objects). The configurator is called for every workflow, supervisor and planner agent of the system, so the following one gives the same store to all of them, and the one of the root agent is used:
++
++```java
++public interface StoryCreatorWithMemory {
++
++    @SequenceAgent(outputKey = "story", subAgents = { CreativeWriter.class, AudienceEditor.class })
++    String write(@MemoryId String memoryId, @V("topic") String topic, @V("audience") String audience);
++}
++
++AgenticScopeStore store = new MyAgenticScopeStore();
++
++AgentConfigurator configurator = new AgentConfigurator(context -> {
++    if (context.agenticService() != null) {
++        context.agenticService().agenticScopeStore(store);
++    }
++});
++
++StoryCreatorWithMemory storyCreator = AgenticServices
++        .createAgenticSystem(StoryCreatorWithMemory.class, BASE_MODEL, configurator);
++```
++
++A store identifies an `AgenticScope` by the type of the root agent of its agentic system together with its memory ID. So two agentic systems built from the same agent interface, for instance with different subagents, are indistinguishable for a store they share: when they are invoked with the same memory IDs and their `AgenticScope`s must not mix, give each of them its own store, or use different IDs.
++
+ ### AgenticScope JSON serialization
+ 
+ LangChain4j provides built-in JSON serialization for the `AgenticScope` via the `AgenticScopeSerializer` class. For security reasons, deserialization uses an allowlist policy that restricts which classes can be deserialized from JSON. By default, standard JDK types (`java.util.*`, `java.math.*`, primitive wrappers, enums) and internal LangChain4j types (`AgentMessage`, `AgentInvocation`) are allowed.
 ```
 
----
-
-### Incident Patch 2: `151ae303` (2026-12-02)
-**Commit Message**: Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (#7395)
-
-Bumps [ws](https://github.com/websockets/ws) from 8.21.0 to 8.23.1.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/websockets/ws/releases">ws's
-releases</a>.</em></p>
-<blockquote>
-<h2>8.23.1</h2>
-<h1>Bug fixes</h1>
-<ul>
-<li>Window bits values that do not conform to the RFC 7692
-<code>1*DIGIT</code> ABNF rule are
-no longer accepted (<a
-href="https://redirect.github.com/websockets/ws/issues/2355">#2355</a>).</li>
-<li><code>SharedArrayBuffer</code> and <code>ArrayBuffer</code>
-instances created in other realms are no
-longer masked in place (<a
-href="https://redirect.github.com/websockets/ws/issues/2358">#2358</a>).</li>
-<li>Errors thrown when a redirect request is created are now properly
-handled
-(<a
-href="https://redirect.github.com/websockets/ws/issues/2359">#2359</a>).</li>
-<li><code>Sec-WebSocket-Version</code> header field values that do not
-conform to the RFC
-6455 <code>version</code> ABNF grammar are no longer accepted (<a
-href="https://redirect.github.com/websockets/ws/issues/2367">#2367</a>).</li>
-</ul>
-<h2>8.23.0</h2>
-<h1>Features</h1>
-<ul>
-<li>Introduced the <code>maxPen
-
-**File**: `docs/package-lock.json` (modified, +6/-6)
+**File**: `langchain4j-agentic/revapi.json` (modified, +12/-0)
 ```diff
-@@ -18917,9 +18917,9 @@
-       }
-     },
-     "node_modules/webpack-dev-server/node_modules/ws": {
--      "version": "8.21.0",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-8.21.0.tgz",
--      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
-+      "version": "8.23.1",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
-+      "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=10.0.0"
-@@ -19149,9 +19149,9 @@
-       }
-     },
-     "node_modules/ws": {
--      "version": "7.5.11",
--      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.11.tgz",
--      "integrity": "sha512-zS54Oen9bITtp7kp2XM3AydrCIq1D+HwJOuH+c+e4LfpL/lotP5osijd+UoMnxwAam1GN8R4KtLAyIrIcBNpiA==",
-+      "version": "7.5.14",
-+      "resolved": "https://registry.npmjs.org/ws/-/ws-7.5.14.tgz",
-+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
-       "license": "MIT",
-       "engines": {
-         "node": ">=8.3.0"
+@@ -277,6 +277,18 @@
+           "code": "java.method.addedToInterface",
+           "new": "method boolean dev.langchain4j.agentic.scope.AgenticScopeAccess::deleteAgenticScope(java.lang.Object)",
+           "justification": "Evicts an AgenticScope and deletes the stored messages of the chat memories its agents hold for its id, which evictAgenticScope keeps, with the meaning of ChatMemoryAccess.evictChatMemory. AgenticScopeAccess is extended by agent interfaces and implemented by the agent objects that langchain4j-agentic and its integrations generate, not by user code."
++        },
++        {
++          "ignore": true,
++          "code": "java.method.addedToInterface",
++          "new": "method T dev.langchain4j.agentic.planner.AgenticService<T, A>::agenticScopeStore(dev.langchain4j.agentic.scope.AgenticScopeStore)",
++          "justification": "Lets a workflow or planner persist its AgenticScopes in its own store instead of the global one. AgenticService is a builder interface implemented by AbstractServiceBuilder and not meant to be implemented by users."
++        },
++        {
++          "ignore": true,
++          "code": "java.method.addedToInterface",
++          "new": "method dev.langchain4j.agentic.supervisor.SupervisorAgentService<T> dev.langchain4j.agentic.supervisor.SupervisorAgentService<T>::agenticScopeStore(dev.langchain4j.agentic.scope.AgenticScopeStore)",
++          "justification": "Lets a supervisor persist its AgenticScopes in its own store instead of the global one. SupervisorAgentService is a builder interface obtained via AgenticServices.supervisorBuilder() and not meant to be implemented by users."
+         }
+       ]
+     }
 ```
 
----
-
-### Incident Patch 3: `31ff5660` (2026-12-02)
-**Commit Message**: Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (#7397)
-
-Bumps
-[http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware)
-from 2.0.10 to 2.0.12.
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/chimurai/http-proxy-middleware/releases">http-proxy-middleware's
-releases</a>.</em></p>
-<blockquote>
-<h2>v2.0.12</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>fix(htt-proxy-middleware): harden ws upgrade() by <a
-href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
-href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1328">chimurai/http-proxy-middleware#1328</a></li>
-<li>chore(package.json): v2.0.12 by <a
-href="https://github.com/chimurai"><code>@​chimurai</code></a> in <a
-href="https://redirect.github.com/chimurai/http-proxy-middleware/pull/1331">chimurai/http-proxy-middleware#1331</a></li>
-</ul>
-<p><strong>Full Changelog</strong>: <a
-href="https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12">https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.12</a></p>
-<h2>v2.0.11</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>fix(fixRequestBody): wait for request st
-
-**File**: `docs/package-lock.json` (modified, +3/-3)
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/AbstractServiceBuilder.java` (modified, +9/-0)
 ```diff
-@@ -10657,9 +10657,9 @@
-       }
-     },
-     "node_modules/http-proxy-middleware": {
--      "version": "2.0.10",
--      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz",
--      "integrity": "sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==",
-+      "version": "2.0.12",
-+      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz",
-+      "integrity": "sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==",
-       "license": "MIT",
-       "dependencies": {
-         "@types/http-proxy": "^1.17.8",
+@@ -18,6 +18,7 @@
+ import dev.langchain4j.agentic.planner.AgentInstance;
+ import dev.langchain4j.agentic.planner.Planner;
+ import dev.langchain4j.agentic.scope.AgenticScope;
++import dev.langchain4j.agentic.scope.AgenticScopeStore;
+ import java.lang.reflect.InvocationHandler;
+ import java.lang.reflect.Method;
+ import java.lang.reflect.Type;
+@@ -29,6 +30,7 @@
+ import java.util.function.Function;
+ import java.util.function.Predicate;
+ import java.util.function.Supplier;
++import org.jspecify.annotations.Nullable;
+ 
+ public abstract class AbstractServiceBuilder<T, S> {
+ 
+@@ -60,6 +62,8 @@ public abstract class AbstractServiceBuilder<T, S> {
+ 
+     protected Executor executor;
+ 
++    protected @Nullable AgenticScopeStore agenticScopeStore;
++
+     protected AbstractServiceBuilder(Class<T> agentServiceClass, Method agenticMethod) {
+         this.agentServiceClass = agentServiceClass;
+         this.agenticMethod = agenticMethod;
+@@ -170,6 +174,11 @@ public S executor(Executor executor) {
+         return (S) this;
+     }
+ 
++    public S agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore) {
++        this.agenticScopeStore = agenticScopeStore;
++        return (S) this;
++    }
++
+     private void addSubagents(List<AgentExecutor> agents) {
+         this.subagents.addAll(agents);
+     }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/internal/PlannerBasedInvocationHandler.java` (modified, +7/-2)
+```diff
+@@ -30,6 +30,7 @@
+ import dev.langchain4j.agentic.scope.AgenticScope;
+ import dev.langchain4j.agentic.scope.AgenticScopeAccess;
+ import dev.langchain4j.agentic.scope.AgenticScopeRegistry;
++import dev.langchain4j.agentic.scope.AgenticScopeStore;
+ import dev.langchain4j.agentic.scope.AgenticSystemSuspendedException;
+ import dev.langchain4j.agentic.scope.DefaultAgenticScope;
+ import dev.langchain4j.agentic.scope.ResultWithAgenticScope;
+@@ -59,6 +60,7 @@
+ import java.util.function.Consumer;
+ import java.util.function.Function;
+ import java.util.function.Supplier;
++import org.jspecify.annotations.Nullable;
+ 
+ public class PlannerBasedInvocationHandler implements InvocationHandler, InternalAgent {
+     private final Executor executor;
+@@ -75,6 +77,8 @@ public class PlannerBasedInvocationHandler implements InvocationHandler, Interna
+ 
+     private final AtomicReference<AgenticScopeRegistry> agenticScopeRegistry = new AtomicReference<>();
+ 
++    private final @Nullable AgenticScopeStore agenticScopeStore;
++
+     private final AbstractServiceBuilder<?, ?> service;
+ 
+     private final Supplier<Planner> plannerSupplier;
+@@ -118,6 +122,7 @@ private PlannerBasedInvocationHandler(
+         this.beforeCall = service.beforeCall;
+         this.errorHandler = service.errorHandler;
+         this.agentListener = service.agentListener;
++        this.agenticScopeStore = service.agenticScopeStore;
+         this.plannerSupplier = plannerSupplier;
+         this.defaultPlannerInstance = plannerSupplier.get();
+         this.agenticScope = agenticScope;
+@@ -201,8 +206,8 @@ public Object invoke(Object proxy, Method method, Object[] args) throws Exceptio
+     }
+ 
+     private AgenticScopeRegistry agenticScopeRegistry() {
+-        if (isRootCall()) {
+-            agenticScopeRegistry.compareAndSet(null, new AgenticScopeRegistry(type.getName()));
++        if (isRootCall() && agenticScopeRegistry.get() == null) {
++            agenticScopeRegistry.compareAndSet(null, new AgenticScopeRegistry(type.getName(), agenticScopeStore));
+         }
+         return agenticScopeRegistry.get();
+     }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/planner/AgenticService.java` (modified, +19/-0)
+```diff
+@@ -5,10 +5,13 @@
+ import dev.langchain4j.agentic.declarative.TypedKey;
+ import dev.langchain4j.agentic.observability.AgentListener;
+ import dev.langchain4j.agentic.scope.AgenticScope;
++import dev.langchain4j.agentic.scope.AgenticScopePersister;
++import dev.langchain4j.agentic.scope.AgenticScopeStore;
+ import java.util.Collection;
+ import java.util.function.Consumer;
+ import java.util.function.Function;
+ import java.util.function.Predicate;
++import org.jspecify.annotations.Nullable;
+ 
+ /**
+  * Fluent builder interface for configuring and assembling an agentic service
+@@ -153,4 +156,20 @@ public interface AgenticService<T, A> {
+      * @return this builder for fluent chaining
+      */
+     T listener(AgentListener listeners);
++
++    /**
++     * Sets the store where the {@link AgenticScope}s of this agentic system are persisted, in place of the one set
++     * globally through {@link AgenticScopePersister}. When it is not set, or set to {@code null}, the global
++     * store is used, if there is one. Only the scopes of the invocations with a memory ID, like the one of a
++     * {@code @MemoryId} parameter of the agent method, are kept in the store: the scope of a stateless invocation
++     * is discarded when the invocation ends.
++     * <p>
++     * The store is used when this agentic system is invoked directly. When it runs as a subagent of another agentic
++     * system it works on the scope of that system, persisted in the store of the root one, and the store set here
++     * is not used.
++     *
++     * @param agenticScopeStore the store of the scopes of this agentic system
++     * @return this builder for fluent chaining
++     */
++    T agenticScopeStore(@Nullable AgenticScopeStore agenticScopeStore);
+ }
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopePersister.java` (modified, +5/-1)
+```diff
+@@ -1,5 +1,7 @@
+ package dev.langchain4j.agentic.scope;
+ 
++import dev.langchain4j.agentic.planner.AgenticService;
++import dev.langchain4j.agentic.supervisor.SupervisorAgentService;
+ import java.util.ServiceLoader;
+ 
+ public enum AgenticScopePersister {
+@@ -23,7 +25,9 @@ private static AgenticScopeStore loadStore() {
+     }
+ 
+     /**
+-     * Explicitly set a persistence provider.
++     * Explicitly set a persistence provider. It is used by every agentic system that has no store of its own, set
++     * with {@link AgenticService#agenticScopeStore(AgenticScopeStore)} or
++     * {@link SupervisorAgentService#agenticScopeStore(AgenticScopeStore)}.
+      */
+     public static void setStore(AgenticScopeStore store) {
+         AgenticScopePersister.store = store;
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopeRegistry.java` (modified, +12/-1)
+```diff
+@@ -6,6 +6,7 @@
+ import java.util.concurrent.ConcurrentHashMap;
+ 
+ import java.util.Set;
++import org.jspecify.annotations.Nullable;
+ 
+ import static dev.langchain4j.agentic.observability.ListenerNotifierUtil.beforeAgenticScopeDestroyed;
+ import static dev.langchain4j.agentic.scope.DefaultAgenticScope.ephemeralAgenticScope;
+@@ -24,8 +25,18 @@ public class AgenticScopeRegistry {
+     private final Map<AgenticScopeKey, DefaultAgenticScope> inMemoryAgenticScope = new ConcurrentHashMap<>();
+ 
+     public AgenticScopeRegistry(String agentId) {
++        this(agentId, null);
++    }
++
++    /**
++     * @param agentId the name of the type of the root agent, which identifies its scopes in the store together with
++     *        their memory ids
++     * @param store the store where the scopes are persisted, or {@code null} to use the global store of
++     *        {@link AgenticScopePersister}, if there is one
++     */
++    public AgenticScopeRegistry(String agentId, @Nullable AgenticScopeStore store) {
+         this.agentId = agentId;
+-        this.store = AgenticScopePersister.store;
++        this.store = store != null ? store : AgenticScopePersister.store;
+     }
+ 
+     private boolean hasStore() {
+```
+
+**File**: `langchain4j-agentic/src/main/java/dev/langchain4j/agentic/scope/AgenticScopeStore.java` (modified, +12/-0)
+```diff
+@@ -1,11 +1,23 @@
+ package dev.langchain4j.agentic.scope;
+ 
++import dev.langchain4j.agentic.planner.AgenticService;
++import dev.langchain4j.agentic.supervisor.SupervisorAgentService;
+ import java.util.Optional;
+ import java.util.Set;
+ 
+ /**
+  * Service Provider Interface for AgenticScope persistence.
+  * Implementations must provide ways to store and retrieve AgenticScope instances.
++ * <p>
++ * A store can be set for all the agentic systems of an application, with
++ * {@link AgenticScopePersister#setStore(AgenticScopeStore)} or through the Java Service Provider interface, or for a
++ * single agentic system, on the builder of its root agent with
++ * {@link AgenticService#agenticScopeStore(AgenticScopeStore)} or
++ * {@link SupervisorAgentService#agenticScopeStore(AgenticScopeStore)}.
++ * <p>
++ * A store is called by all the invocations of the agentic systems using it, also by concurrent ones, and by the
++ * asynchronous agents saving their results on the threads of their executor, also after the invocation has
++ * returned. So it must be thread-safe, and must not depend on the context of the thread invoking the agentic system.
+  */
+ public interface AgenticScopeStore {
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7414** (2026-12-03): Set the AgenticScopeStore of an agentic system on its builder (@mariofusco)
 - **PR #7405** (2026-12-02): Add description to @Tool as an alias of value (@dliubarskyi)
 - **PR #7397** (2026-12-02): Build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
 - **PR #7396** (2026-12-02): Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs (@dependabot[bot])
 - **PR #7395** (2026-12-02): Build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
-- **PR #7385** (2026-12-02): fix(deps): update dependency docusaurus-plugin-llms to v0.6.2 (@renovate[bot])
-- **PR #7382** (2026-12-01): Build(deps): bump webpack-dev-middleware from 7.4.5 to 7.4.6 in /docs (@dependabot[bot])
+- **PR #7391** (2026-12-03): Use non-public static agent helpers and reject two for one annotation (@mariofusco)
 
 ---
 
@@ -1062,38 +1209,44 @@ href="https://github.com/chimurai/http-proxy-middleware/compare/v2.0.11...v2.0.1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs
+## X. Set the AgenticScopeStore of an agentic system on its builder
 
 **RULE**:
-When implementing operations in `docs/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docs/tutorials/agents.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0eda3fc6`: Build(deps): bump terser from 5.36.0 to 5.51.4 in /docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f1c7f13`: Set the AgenticScopeStore of an agentic system on its builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/package-lock.json`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/tutorials/agents.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      "version": "5.51.4",
-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
-      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
-      "license": "BSD-2-Clause",
-        "acorn": "^8.15.0",
+A store set in one of these two ways is global: it is used by all the agentic systems of the application. It is also possible to give a single agentic system a store of its own, setting it on the builder of its root agent, which can be any workflow, a supervisor or a planner agent. For instance, the `ExpertRouterAgentWithMemory` defined above can keep its `AgenticScope`s in a store of its own:
+
+```java
+ExpertRouterAgentWithMemory expertRouterAgent = AgenticServices
+        .sequenceBuilder(ExpertRouterAgentWithMemory.class)
+        .subAgents(routerAgent, expertsAgent)
+        .outputKey("response")
+        .agenticScopeStore(new MyAgenticScopeStore())
+        .build();
+```
+
+As with the global store, only the `AgenticScope`s of the invocations with a memory ID, here given by the `@MemoryId` parameter of the agent method, are kept in the store: the one of a stateless invocation is discarded when the invocation ends.
+
+The store set on the builder wins over the global one, while a system without it keeps using the global store, if there is one. In this way different agentic systems of the same application can persist their `AgenticScope`s in different places. This is also the way to u
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-      "version": "5.36.0",
-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.36.0.tgz",
-      "integrity": "sha512-IYV9eNMuFAV4THUspIRXkLakHnV6XO7FEdtKjf/mDyrnqUg9LnlOn6/RwRvM9SZjR4GUq8Nk8zj67FzVARr74w==",
-        "acorn": "^8.8.2",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0eda3fc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f1c7f13` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

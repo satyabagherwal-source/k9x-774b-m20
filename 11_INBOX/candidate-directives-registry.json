@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T03:33:30.852Z",
+  "last_updated": "2026-12-04T03:45:21.959Z",
   "directives": [
     {
       "id": "CD-001",
@@ -104218,6 +104218,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-5B4DF6-search-deduplicate-nested-code-entities-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-XN47",
+      "directive_title": "test(e2e): add the manifest tag cache and registry failover tests",
+      "source_repo": "dragonflyoss-dragonfly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XN47-test-e2e-add-the-manifest-tag-cache-and-registry-failover-tests.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-XO9Y",
+      "directive_title": "Set the AgenticScopeStore of an agentic system on its builder",
+      "source_repo": "langchain4j-langchain4j-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XO9Y-set-the-agenticscopestore-of-an-agentic-system-on-its-builder.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-2DD218",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2DD218-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-8A69B2",
+      "directive_title": "Set the AgenticScopeStore of an agentic system on its builder",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "langchain4j-langchain4j",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8A69B2-set-the-agenticscopestore-of-an-agentic-.md",
       "staged_date": "2026-12-04"
     }
   ]

@@ -15933,3 +15933,7 @@
 | `CYCLE-20261204-5LS7` | `2026-12-04T03:23:32.359Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12160` | Yes (`2530c17d...`) |
 | `CYCLE-20261204-HZN2` | `2026-12-04T03:33:10.190Z` | `nvidia/DeepSeek-V4.1-Flash-1017-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-deepseek-v4.1-flash-1017-nvfp4-learnings.md` | Yes (`f7885b1e...`) |
 | `CYCLE-20261204-IAWB` | `2026-12-04T03:33:24.779Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12161` | Yes (`a5e3bdd7...`) |
+| `CYCLE-20261204-WFQF` | `2026-12-04T03:44:24.231Z` | `ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings.md` | Yes (`f08fc215...`) |
+| `CYCLE-20261204-WMFN` | `2026-12-04T03:44:32.915Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12162` | Yes (`352d227c...`) |
+| `CYCLE-20261204-WQN2` | `2026-12-04T03:44:38.366Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12163` | Yes (`ff29dec8...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T03:45:19.239Z` | `dragonflyoss-dragonfly` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-CF41B42B` [Domain K] | Yes (`6c1543f7...`) |

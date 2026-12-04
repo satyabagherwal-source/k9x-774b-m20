@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T03:33:24.794Z",
+  "last_updated": "2026-12-04T03:44:38.383Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5391,14 +5391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dragonflyoss-dragonfly",
-      "content_hash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
-      "verified_at": "2026-12-02T13:24:28.562Z",
+      "content_hash": "352d227c70410a70c47d79c87a83bbb8888808de58625ab1088bbc7d264cb86b",
+      "verified_at": "2026-12-04T03:44:32.932Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:24:28.562Z"
+      "last_updated": "2026-12-04T03:44:32.932Z"
     },
     "sigstore/cosign": {
       "repository": "sigstore/cosign",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "ac480fe2c67b3c49d71ef8c37e4a9d352fdab0c9043ed30806ee260df60fa7fd",
-      "verified_at": "2026-12-03T06:33:43.059Z",
+      "content_hash": "ff29dec8ba75dbdb05302ee493c337806b63e2fef85b9a7c0e6705a7ad28a75d",
+      "verified_at": "2026-12-04T03:44:38.382Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T06:33:43.059Z"
+      "last_updated": "2026-12-04T03:44:38.382Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -17916,14 +17916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "content_hash": "81310817dfc5f06060d3c5018a8bf4b014ed107aa987335fcafef01a266559f1",
-      "verified_at": "2026-11-29T06:59:10.004Z",
+      "content_hash": "f08fc215d035c14356049347e0be7c133b3aa1a38a191056dfd300e6f1526d18",
+      "verified_at": "2026-12-04T03:44:24.248Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:59:10.004Z"
+      "last_updated": "2026-12-04T03:44:24.248Z"
     },
     "matthart1983/netwatch": {
       "repository": "matthart1983/netwatch",

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T03:33:31.086Z",
-  "total_records": 3288,
+  "last_updated": "2026-12-04T03:45:22.312Z",
+  "total_records": 3291,
   "domains": {
     "A": {
       "total": 31,
@@ -3065,7 +3065,7 @@
       ]
     },
     "K": {
-      "total": 237,
+      "total": 240,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3303,7 +3303,10 @@
         "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-core-invariants",
         "domain_intelligence-quality-verification-intelligence-1jehuang-jcode-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-alibaba-zvec-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-alibaba-zvec-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-core-invariants",
+        "DOM-K-CF41B42B",
+        "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian"
       ]
     },
     "L": {
@@ -11749,8 +11752,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "965250332416899db3d9e36774007739638cbf21819b883dd365f4ff0be54f81",
-      "created_at": "2026-12-03T06:33:43.554Z"
+      "content_hash": "7b245a991465d7d06775603e94e83dbc1832ec6f038ccd74e6dc5cdea84599e3",
+      "created_at": "2026-12-04T03:44:39.074Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -29496,11 +29499,11 @@
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-",
       "domain_letter": "D",
-      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-gguf-learnings-research-knowledg.md",
-      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-gguf-learnings",
-      "content_hash": "4853f9a9e50aaaccc710c1bdb918f30662532901fc69ef8c51177408115ba3f2",
-      "created_at": "2026-12-03T18:57:47.296Z"
+      "title": "Research & Knowledge Intelligence: hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-learnings-research-kn.md",
+      "repository": "hf-ista-daslab-deepseek-v4.1-flash-1017-gsq-rco-coder-gguf-learnings",
+      "content_hash": "70ed270d26f5581a2c6ea0a02bb52f2aafa59ccfda3c2a50e6f0d5e487539839",
+      "created_at": "2026-12-04T03:44:42.898Z"
     },
     "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-weaviate-weaviate-learnings-core-invariants",
@@ -29553,8 +29556,8 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf-research-knowledge-in.md",
       "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "content_hash": "06e3c226e1bd7dc41f8d7a82b80a9cc22a8f85cb4946c52750c52567c4a32fbc",
-      "created_at": "2026-11-29T06:59:10.243Z"
+      "content_hash": "18094f8d1204c12a1762d8af3dd3d6f33475d73e20e19d47f353c5cb3a737275",
+      "created_at": "2026-12-04T03:44:24.617Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -29830,8 +29833,8 @@
       "title": "Technical Construction Intelligence: langchain4j-langchain4j-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-learnings-technical-construction-intelligence-langchain4.md",
       "repository": "langchain4j-langchain4j-learnings",
-      "content_hash": "ea7c4ee561589c9b281e6257a44ccab792ffef19caa515a117b4302daf27cd4b",
-      "created_at": "2026-12-03T06:34:18.831Z"
+      "content_hash": "80cab7e36c9ef9a42cf7952bd480278e49f1cb9bb6e5e8233829110488a5eec8",
+      "created_at": "2026-12-04T03:45:22.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fastvideo-fasth3-omni-comfy-core-invariants",
@@ -56581,6 +56584,66 @@
       "repository": "alibaba-zvec-learnings",
       "content_hash": "9b51227eb1f37e40bf76a2fbb42f03ef8b4de00adb336508348525b7c82dd8c4",
       "created_at": "2026-12-04T03:33:29.703Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: dragonflyoss/dragonfly Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dragonflyoss-dragonfly-quality-verification-intelligence-dragonflyoss-dragonfly-.md",
+      "repository": "dragonflyoss/dragonfly",
+      "content_hash": "f182875b13a2a06eb0bdfa1c3dbd7b25c70fc4d05ff1f61d40cf6a6ab5ad1671",
+      "created_at": "2026-12-04T03:44:33.680Z"
+    },
+    "DOM-K-CF41B42B": {
+      "record_id": "DOM-K-CF41B42B",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "test(e2e): add the manifest tag cache and registry failover tests",
+      "content": "When implementing operations in `.github/workflows/e2e-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "6c1543f760ed31c61b87ded10a39c9e328c05c6a22791d9e2cad592d086391e8",
+      "summary": "Prevents defects observed in production commit `6ab46811`: test(e2e): add the manifest tag cache and registry failover tests. Unvalidated ex -> When implementing operations in `.github/workflows/e2e-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state t",
+      "provenance": {
+        "source_uri": "project://dragonflyoss-dragonfly/dragonflyoss-dragonfly-learnings.md",
+        "source_version": "6ab46811",
+        "observed_at": "2026-12-04T03:44:31.226Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (dragonflyoss-dragonfly)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of dragonflyoss-dragonfly"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.7,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T03:45:19.186Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-dragonflyoss-dragonfly-learnings-core-invarian",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-dragonflyoss-dragonfly-learnings-quality-verification-intelligence-dragonflyoss-.md",
+      "repository": "dragonflyoss-dragonfly-learnings",
+      "content_hash": "307c2ed5763937de57746a7b695e029a41f4802de0f0076fd657aa505b2b8197",
+      "created_at": "2026-12-04T03:45:20.807Z"
     }
   }
 }
