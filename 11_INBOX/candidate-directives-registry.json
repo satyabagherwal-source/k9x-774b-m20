@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T02:33:23.639Z",
+  "last_updated": "2026-12-04T02:43:20.282Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68061,11 +68061,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-1M9Q",
+      "id": "CD-PVL3",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-1M9Q-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PVL3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-04",
@@ -102589,14 +102589,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-YCC0",
+      "id": "CD-PWLZ",
       "directive_title": "cache: Add read-through helper with stale-cache race protection.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YCC0-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-PWLZ-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-03",
+      "date_staged": "2026-12-04",
       "domain_letter": "I"
     },
     {
@@ -104058,6 +104058,24 @@
       "source_repo": "shopify-react-native-skia",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-48413B--await-readbacks-and-flushasync-without-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-97DCA5",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-97DCA5-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-8C1A0D",
+      "directive_title": "cache: Add read-through helper with stale-cache race protection.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8C1A0D-cache-add-read-through-helper-with-stale.md",
       "staged_date": "2026-12-04"
     }
   ]

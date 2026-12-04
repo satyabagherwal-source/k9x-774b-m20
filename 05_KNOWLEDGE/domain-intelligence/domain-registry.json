@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T02:33:23.895Z",
+  "last_updated": "2026-12-04T02:43:20.532Z",
   "total_records": 3281,
   "domains": {
     "A": {
@@ -10014,8 +10014,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "716049f0dee755e494fa15047b40166a30c69dbe8430b29d5eb4fae6f708d80b",
-      "created_at": "2026-12-04T01:28:28.120Z"
+      "content_hash": "c98bfc01fd2f178ab4cbca87b78574e1ce9993022b79a35011f80942678775f3",
+      "created_at": "2026-12-04T02:43:19.194Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25620,8 +25620,8 @@
       "title": "Research & Knowledge Intelligence: divagr1925/Qwen3.5-4B-Qwenputer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-research-knowledge-intelligence-divagr1925-qw.md",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-      "content_hash": "3776630795ad27e906ef6a84f0354ca5070170de34b14dd168a814f4b1a4b5b5",
-      "created_at": "2026-11-29T05:46:17.453Z"
+      "content_hash": "4ebb9c5ab55461ce93b9f8344f8edad7f6df3a5cb58360711ee64276f919acfc",
+      "created_at": "2026-12-04T02:43:06.390Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-cor",
@@ -25629,8 +25629,8 @@
       "title": "Research & Knowledge Intelligence: hf-divagr1925-qwen3.5-4b-qwenputer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-divagr1925-qwen3-5-4b-qwenputer-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-divagr1925-qwen3.5-4b-qwenputer-learnings",
-      "content_hash": "a8770ffdb088fece42a19482d7eb75b55166ae4fe23ea9176b66f188c792d4b7",
-      "created_at": "2026-11-29T05:46:30.425Z"
+      "content_hash": "0e5a0d7913e38c03f2517493676fc38873ee3f8b2b6a5b35f5f918ffc15e7aa9",
+      "created_at": "2026-12-04T02:43:18.266Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-core-invariants",
@@ -47228,8 +47228,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "c1a4534882358eebec456a7f37d122c535d20d6fb8daa6f9e9642575fcab0ec7",
-      "created_at": "2026-12-03T22:37:57.613Z"
+      "content_hash": "f935c8c5fc98189e2d92d28f8def9c2a5053495a2f43404715a8f440ee98351c",
+      "created_at": "2026-12-04T02:43:20.532Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

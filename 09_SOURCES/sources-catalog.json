@@ -11825,8 +11825,8 @@
     "sourceUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
     "sourceVersion": "hf-divagr1925-qwen3.5-4b-qwenputer",
     "license": "Open-Source",
-    "contentHash": "f74dca8187fad0e8e9941919ae84a296cfc46c1db9b39bd7c554c94b01ee0a70",
-    "lastHarvestedAt": "2026-11-29T05:46:17.205Z",
+    "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
+    "lastHarvestedAt": "2026-12-04T02:43:06.112Z",
     "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer"
   },
   "hf-abenzerps-qwen-image-2.1-turbo-quantized": {

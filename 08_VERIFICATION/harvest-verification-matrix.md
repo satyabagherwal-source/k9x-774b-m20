@@ -15920,3 +15920,4 @@
 | `CYCLE-20261204-C6V2` | `2026-12-04T02:32:40.382Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12155` | Yes (`eb14af37...`) |
 | `CYCLE-20261204-CC6T` | `2026-12-04T02:32:47.285Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12156` | Yes (`a94ab406...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T02:33:21.459Z` | `hf-qwen-qwen4-35b-a3b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D09928D3` [Domain D] | Yes (`a24b9669...`) |
+| `CYCLE-20261204-PLOB` | `2026-12-04T02:43:06.107Z` | `divagr1925/Qwen3.5-4B-Qwenputer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-divagr1925-qwen3.5-4b-qwenputer-learnings.md` | Yes (`93a878cc...`) |

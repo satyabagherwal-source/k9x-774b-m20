@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T02:32:50.801Z",
-    "lastVerified": "2026-12-04T02:32:50.801Z",
+    "lastChecked": "2026-12-04T02:43:17.783Z",
+    "lastVerified": "2026-12-04T02:43:17.783Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -119,12 +119,12 @@
     "lastVerified": "2026-12-03T23:58:15.867Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T02:04:25.240Z",
-    "lastVerified": "2026-12-04T02:04:25.240Z",
+    "lastChecked": "2026-12-04T02:43:17.774Z",
+    "lastVerified": "2026-12-04T02:43:17.774Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -133,7 +133,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e56d9c0c"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -536,8 +537,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T21:53:52.374Z",
-    "lastVerified": "2026-12-03T21:53:52.374Z",
+    "lastChecked": "2026-12-04T02:43:12.756Z",
+    "lastVerified": "2026-12-04T02:43:12.756Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -1284,9 +1285,9 @@
   "neondatabase-neon": {
     "name": "neon",
     "officialUrl": "https://github.com/neondatabase/neon",
-    "lastChecked": "2026-12-03T05:34:03.461Z",
+    "lastChecked": "2026-12-04T02:43:15.300Z",
     "revisionIdentifier": "fa504217",
-    "lastVerified": "2026-12-03T05:34:03.461Z"
+    "lastVerified": "2026-12-04T02:43:15.300Z"
   },
   "hmbown-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -3021,9 +3022,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-12-03T06:55:27.836Z",
+    "lastChecked": "2026-12-04T02:43:10.274Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-12-03T06:55:27.836Z"
+    "lastVerified": "2026-12-04T02:43:10.274Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -3916,9 +3917,9 @@
   "margelo-react-native-mmkv": {
     "name": "react-native-mmkv",
     "officialUrl": "https://github.com/margelo/react-native-mmkv",
-    "lastChecked": "2026-12-01T20:00:05.780Z",
+    "lastChecked": "2026-12-04T02:43:07.908Z",
     "revisionIdentifier": "7780ab11",
-    "lastVerified": "2026-12-01T20:00:05.780Z"
+    "lastVerified": "2026-12-04T02:43:07.908Z"
   },
   "krakend-krakend-ce": {
     "name": "krakend-ce",
@@ -4223,9 +4224,9 @@
   "aome510-spotify-player": {
     "name": "spotify-player",
     "officialUrl": "https://github.com/aome510/spotify-player",
-    "lastChecked": "2026-12-02T23:27:53.113Z",
+    "lastChecked": "2026-12-04T02:43:02.768Z",
     "revisionIdentifier": "8d17edec",
-    "lastVerified": "2026-12-02T23:27:53.113Z"
+    "lastVerified": "2026-12-04T02:43:02.768Z"
   },
   "hf-minimaxai-minimax-h3": {
     "name": "MiniMaxAI/MiniMax-H3",
@@ -13314,6 +13315,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
     "contentHash": "016271cd9a238777957d04070564aeda3b7410747e6fe74b5b1e77115b09b979",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-divagr1925-qwen3.5-4b-qwenputer": {
+    "name": "divagr1925/Qwen3.5-4B-Qwenputer",
+    "officialUrl": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T02:43:05.301Z",
+    "lastVerified": "2026-12-04T02:43:05.301Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
+    "contentHash": "93a878cc5eb088fe7b938908aef227c9d6e4eb6e1bc96e4e2ede7e9bdc8ccbb3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

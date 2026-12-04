@@ -15953,3 +15953,4 @@ Every entry in this ledger must capture:
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `b3530ee6` | Multi-dimensional audit evidence | 2026-12-04T02:32:40.387Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `d54f14fc` | Multi-dimensional audit evidence | 2026-12-04T02:32:47.290Z |
 | `learn-dom-d-d09928d3` | `project://hf-qwen-qwen4-35b-a3b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-qwen-qwen4-35b-a3b-learnings.md` | 2026-12-04T02:33:21.459Z |
+| `learn-huggingface-divagr1925-qwen3-5-4b-qwenputer` | `https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer` | `hf-divagr1` | Multi-dimensional audit evidence | 2026-12-04T02:43:06.112Z |
