@@ -12115,8 +12115,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "0d08d2f274c9b3a8e2aeeae47ad1c4d2baebb095ae3c674e7bdb13f8d8d0a52b",
-    "lastHarvestedAt": "2026-11-29T08:49:19.087Z",
+    "contentHash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
+    "lastHarvestedAt": "2026-12-04T05:15:43.946Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic"
   },
   "hf-prunaai-p-h3-image": {

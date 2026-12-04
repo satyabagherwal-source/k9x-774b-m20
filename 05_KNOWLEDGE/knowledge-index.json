@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T05:06:08.508Z",
+  "last_updated": "2026-12-04T05:15:58.698Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6eb5d9c140fc9322145bda4dd07f45a12163e8f18a4676633f5473cf7716224",
+      "content_hash": "6e694dfca9e77af37aa1d8ca75b39d3ae6401c22f9da3e883c85edb8af191f2b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T02:43:20.762Z"
+      "persisted_at": "2026-12-04T05:15:58.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3c19bd7120ad876940871777a9ff89ad853b562f80751c54ece0155a09ec4c9b",
+      "content_hash": "7348f13fcb7ff6a29845aaff0a8f45ec103c7a35b3795e134904a369d36aa519",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:55:57.786Z"
+      "persisted_at": "2026-12-04T05:15:57.079Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6ed00416df235c5db7eb78cd77db0b1d23b8c1b13277901082a25fbf174d4a3",
+      "content_hash": "0c3422f72efc7d950512304ec11d4ac8f2aa4a69a36c706b2f647c45f4aa40b8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T04:55:58.010Z"
+      "persisted_at": "2026-12-04T05:15:57.320Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -273457,7 +273457,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "0d08d2f274c9b3a8e2aeeae47ad1c4d2baebb095ae3c674e7bdb13f8d8d0a52b",
+      "content_hash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
       "dossier_path": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md",
       "promoted_rules": [],
@@ -273466,7 +273466,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T08:49:18.704Z",
+      "verified_at": "2026-12-04T05:15:43.614Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -273483,9 +273483,9 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
       "source_version": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic",
-      "content_hash": "c26f9692bd441d9a193019bbdfa0d1ebbd750d5124ac8c4b0c6229dfdd50ff11",
+      "content_hash": "7f72f33429791cf9ade489c712000c3fd711a52cd0181d426d38140b6a5e7db9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T08:49:19.384Z"
+      "persisted_at": "2026-12-04T05:15:44.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -273507,9 +273507,9 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
       "source_version": "HEAD",
-      "content_hash": "00a2004952a3ec1359ef9a2f5fe080c0d6d09975e0f8a205484430c5ea6d13b9",
+      "content_hash": "c6ca21b049992f1241cb1edb2c0a8ca291a3c810e8906cbb91880c7205dee451",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T08:53:43.982Z"
+      "persisted_at": "2026-12-04T05:15:56.121Z"
     },
     "candidate_directive-cmd-add-grpc-max-conn-age-grace": {
       "item_id": "candidate_directive-cmd-add-grpc-max-conn-age-grace",
@@ -364457,9 +364457,9 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f935c8c5fc98189e2d92d28f8def9c2a5053495a2f43404715a8f440ee98351c",
+      "content_hash": "ae99da021a208bca79bc1645110cfb1689240879e0d5a96bb02a980cdab511f5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T02:43:20.532Z"
+      "persisted_at": "2026-12-04T05:15:58.458Z"
     },
     "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables": {
       "item_id": "candidate_directive-ts-sdk-fix-ctx-from-in-a-submodule-view-for-explicitly-named-tables",
@@ -367363,13 +367363,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GGHA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-65UA-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "96ab64e81f0e3740e6aa575f298ae50e7cd8dc9accc6801125317c98f0b93012",
+      "content_hash": "96a72f42d57ebcf6672581cba0dc1f6cd7b82dfd342f3b31175fc38c78d6f76e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:55:57.553Z"
+      "persisted_at": "2026-12-04T05:15:56.821Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -415020,13 +415020,13 @@
       "item_id": "candidate_directive-cache-add-read-through-helper-with-stale-cache-race-protection",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PWLZ-cache-add-read-through-helper-with-stale-cache-race-protection.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-66WC-cache-add-read-through-helper-with-stale-cache-race-protection.md",
       "title": "cache: Add read-through helper with stale-cache race protection.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7fec760b47d5271f1b32bf922ed4d0ddc3373cce77c9b1cc0378f396433f6d3",
+      "content_hash": "f36b6aa58a69a63f0478cca3257980c32b93d35a6a5e729cef71bcc05b826dab",
       "domain_letter": "I",
-      "persisted_at": "2026-12-04T02:43:20.282Z"
+      "persisted_at": "2026-12-04T05:15:58.191Z"
     },
     "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call": {
       "item_id": "candidate_directive-bpf-nodeport-fix-trace-aggregation-bypass-in-nat-fwd-tail-call",

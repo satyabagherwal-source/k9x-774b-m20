@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T05:06:08.253Z",
+  "last_updated": "2026-12-04T05:15:58.458Z",
   "total_records": 3295,
   "domains": {
     "A": {
@@ -10028,8 +10028,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3c19bd7120ad876940871777a9ff89ad853b562f80751c54ece0155a09ec4c9b",
-      "created_at": "2026-12-04T04:55:57.786Z"
+      "content_hash": "7348f13fcb7ff6a29845aaff0a8f45ec103c7a35b3795e134904a369d36aa519",
+      "created_at": "2026-12-04T05:15:57.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -26216,8 +26216,8 @@
       "title": "Research & Knowledge Intelligence: xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-research-knowledge-in.md",
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
-      "content_hash": "c26f9692bd441d9a193019bbdfa0d1ebbd750d5124ac8c4b0c6229dfdd50ff11",
-      "created_at": "2026-11-29T08:49:19.384Z"
+      "content_hash": "7f72f33429791cf9ade489c712000c3fd711a52cd0181d426d38140b6a5e7db9",
+      "created_at": "2026-12-04T05:15:44.236Z"
     },
     "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zeronsh-zeron-learnings-core-invariants",
@@ -26234,8 +26234,8 @@
       "title": "Research & Knowledge Intelligence: hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-learnings-research-kn.md",
       "repository": "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings",
-      "content_hash": "00a2004952a3ec1359ef9a2f5fe080c0d6d09975e0f8a205484430c5ea6d13b9",
-      "created_at": "2026-11-29T08:53:43.982Z"
+      "content_hash": "c6ca21b049992f1241cb1edb2c0a8ca291a3c810e8906cbb91880c7205dee451",
+      "created_at": "2026-12-04T05:15:56.121Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-learnings-core-invariants",
@@ -47242,8 +47242,8 @@
       "title": "Content & Information Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zulip-zulip-learnings-content-information-intelligence-zulip-zulip-learnings-cor.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f935c8c5fc98189e2d92d28f8def9c2a5053495a2f43404715a8f440ee98351c",
-      "created_at": "2026-12-04T02:43:20.532Z"
+      "content_hash": "ae99da021a208bca79bc1645110cfb1689240879e0d5a96bb02a980cdab511f5",
+      "created_at": "2026-12-04T05:15:58.458Z"
     },
     "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-feathersjs-feathers-core-invariants",

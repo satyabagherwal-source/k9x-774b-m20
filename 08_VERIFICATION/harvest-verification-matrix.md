@@ -15962,3 +15962,4 @@
 | `CYCLE-20261204-SNWU` | `2026-12-04T05:05:27.054Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12175` | Yes (`5e070c5b...`) |
 | `CYCLE-20261204-SRZA` | `2026-12-04T05:05:32.326Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12176` | Yes (`c9a1c3aa...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T05:06:04.929Z` | `salvo-rs-salvo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3F3E97F7` [Domain D] | Yes (`d7443d8d...`) |
+| `CYCLE-20261204-5VWL` | `2026-12-04T05:15:43.941Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-learnings.md` | Yes (`30748092...`) |

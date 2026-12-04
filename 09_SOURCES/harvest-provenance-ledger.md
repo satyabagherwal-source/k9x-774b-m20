@@ -15995,3 +15995,4 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `cc3f2ab6` | Multi-dimensional audit evidence | 2026-12-04T05:05:27.058Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `a1285e36` | Multi-dimensional audit evidence | 2026-12-04T05:05:32.332Z |
 | `learn-dom-d-3f3e97f7` | `project://salvo-rs-salvo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md` | 2026-12-04T05:06:04.929Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-04T05:15:43.946Z |

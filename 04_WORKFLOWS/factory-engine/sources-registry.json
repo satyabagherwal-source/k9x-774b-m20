@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T04:34:33.333Z",
+    "lastChecked": "2026-12-04T05:15:55.603Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T04:34:33.333Z"
+    "lastVerified": "2026-12-04T05:15:55.603Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T05:05:35.818Z",
-    "lastVerified": "2026-12-04T05:05:35.818Z",
+    "lastChecked": "2026-12-04T05:15:55.612Z",
+    "lastVerified": "2026-12-04T05:15:55.612Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1762,12 +1762,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-04T00:32:52.461Z",
-    "lastVerified": "2026-12-04T00:32:52.461Z",
+    "lastChecked": "2026-12-04T05:15:50.635Z",
+    "lastVerified": "2026-12-04T05:15:50.635Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1776,7 +1776,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fff1b4bb"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2483,8 +2484,8 @@
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-03T08:06:23.451Z",
-    "lastVerified": "2026-12-03T08:06:23.451Z",
+    "lastChecked": "2026-12-04T05:15:53.121Z",
+    "lastVerified": "2026-12-04T05:15:53.121Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-caviraoss-longmemory",
@@ -3936,8 +3937,8 @@
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T09:52:34.975Z",
-    "lastVerified": "2026-12-03T09:52:34.975Z",
+    "lastChecked": "2026-12-04T05:15:48.098Z",
+    "lastVerified": "2026-12-04T05:15:48.098Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -4816,9 +4817,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-12-01T22:30:50.745Z",
+    "lastChecked": "2026-12-04T05:15:45.752Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-12-01T22:30:50.745Z"
+    "lastVerified": "2026-12-04T05:15:45.752Z"
   },
   "saltstack-salt": {
     "name": "salt",
@@ -5240,9 +5241,9 @@
   "ekzhang-rustpad": {
     "name": "rustpad",
     "officialUrl": "https://github.com/ekzhang/rustpad",
-    "lastChecked": "2026-12-03T02:18:28.977Z",
+    "lastChecked": "2026-12-04T05:15:40.609Z",
     "revisionIdentifier": "54e4a938",
-    "lastVerified": "2026-12-03T02:18:28.977Z"
+    "lastVerified": "2026-12-04T05:15:40.609Z"
   },
   "hf-fermionresearch-phonon-2": {
     "name": "FermionResearch/Phonon-2",
@@ -13608,6 +13609,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
     "contentHash": "9b22aecd8871ed686f1bb82840928dac48fb8475133841268b26b90e0c08d181",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xtools-at-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic": {
+    "name": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+    "officialUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T05:15:43.141Z",
+    "lastVerified": "2026-12-04T05:15:43.141Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic",
+    "contentHash": "30748092284965201cbdcef796779c4d113b2291afc28bdd9b5cc3983ba8b501",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
