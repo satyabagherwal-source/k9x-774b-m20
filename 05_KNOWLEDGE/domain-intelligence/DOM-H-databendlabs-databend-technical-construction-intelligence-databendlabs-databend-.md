@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "b327d5ad",
+  "source_version": "748c1af6",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T15:11:09.730Z",
+  "timestamp": "2026-12-04T04:34:37.813Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `b327d5ad`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T15:11:09.730Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `748c1af6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:34:37.813Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:11:08.098Z  
+> **Harvest Timestamp**: 2026-12-04T04:34:36.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9510 stars
+- **Stars / Engagement**: 9516 stars
 
 ---
 
@@ -1210,11 +1210,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21277** (2026-12-01): **ci: speed up release builds and post-release benchmarks**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The weekly Release publishes at minute 59 and finishes at minute 100 ([run 46315813089](https://github.com/databendlabs/databend/actions/runs/46315813089)). Most of that is CI wiring. This PR fixes the wiring and does not change Cargo profiles or compiler flags.  | Problem | Fix | Gain | |---|---|---| | Main builds ARM64 at `opt-level = s`, Release at `3`, so Release's aarch64 sccache is always cold | Main uses `opt-level = 3` | aarch64 build 55.7m → ~28m | | x86 sets `RUSTFLAGS`, which drops mold from `.cargo/config.toml` | Pass `+sse4.2` via `CARGO_TARGET_<TRIPLE>_RUSTFLAGS` | x86 links use mold, −3 to −5m per job | | Each binary is built by a separate `cargo build` | One `cargo build` per job | x86 query job −6m | | `build_docker` builds `sqllogictests` that nothing downloads | Drop it | One fewer link | | Benchmarks run one by one, and `cloud` waits for `load` | Run them in parallel, one warehouse per cloud job | Benchmarks 40m → ~15m |  Expected: Release publishes at about minute 40 instead of 59, and finishes at about minute 55 instead of 100.  Verified on `ci-cloud` ([run 46608957284](https://github.com/databendlabs/databend/actions/runs/46608957284)): both arches ran a single `cargo build`; x86 `.comment` now shows `mold 2.40.4` and finished in 40.7m cold (vs 51.5m warm before); aarch64 finished in 24.4m (vs 61.6m before); Docker images and `explain / cloud` p
+- **Issue #21302** (2026-12-03): **ci: separate read-only PR checks from labeling**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  [PR Assistant failed before any job started](https://github.com/databendlabs/databend/actions/runs/47046020316) because the default Actions policy blocks `pull_request_target`. Run the same five metadata checks on `pull_request` with read-only permissions. A contributor now sees the failure in Checks rather than a bot comment.  Type/backport labels and the Dependabot hold remain in a separate `PR Labels` workflow that uses default-branch code. This PR does not change event policy: automatic labels stay blocked unless an applicable policy allows that workflow. Until then, maintainers can add and remove `hold-ci` manually to release a Dependabot PR.  Validated locally: 23 Python validator tests, 14 Node title/CI lifecycle tests, and `actionlint` on both PR workflows.  ## Tests  - [x] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [x] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open 
 
-- **Issue #21275** (2026-12-01): **ci(query): test VARIANT timestamp text up to 9999-12-31**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21070 - A TIMESTAMP or TIMESTAMP_TZ inside a VARIANT later than `9999-12-30 22:00:00` UTC used to be rendered as that instant, in query results, `::STRING`, and NDJSON/CSV unloads. The fix is in jsonb (databendlabs/jsonb#107), which reached Databend with the jsonb 0.6.0 bump (#20924). This PR adds the regression tests on the Databend side; no code change. - Unit test: new "Timestamps to Variant" section in `cast_variant.txt`, with Timestamp values from `TIMESTAMP_MIN` to `TIMESTAMP_MAX` and TimestampTz values at `+0000`, `+0800` and `-0800`. - Logic test: `issue_21070.test` runs the issue's reproduction in a UTC session: query results, `::STRING`, nested values, NDJSON and CSV unload and reload, plus TIMESTAMP_TZ in `Asia/Shanghai` and `America/Los_Angeles` sessions.  The tests were also run against jsonb 0.6.0 with the old clamp put back, to check that they catch the bug:  | jsonb | `cast_variant` golden | `issue_21070.test` (http) | |---|---|---| | 0.6.0 (current) | pass | 39/39 pass | | 0.6.0 + old clamp | fail | 13 records fail |  NDJSON round trip of `'9999-12-31 23:59:59'::TIMESTAMP` in a VARIANT, as in the issue:  | | reloaded `valid_to` | rows with `valid_to >= '9999-12-31'` | |---|---|---| | main 057efa66e6 (before bump) | `9999-12-30 22:00:00` | 0 | | this PR | `9999-12-31 23:59:59` | all |  Not covered: plain TIMESTAMP text has no offset and is re
+- **Issue #21300** (2026-12-04): **fix(query): bind SQL parameters before planner rewrites**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Bind positional `?` parameters in SQL source order rather than AST traversal order. Bind values on the AST before planner rewrites so that a rewritten expression can reuse a value without consuming another parameter.  | Query | Parameters | Before | Expected with this fix | |---|---|---|---| | `SELECT CASE WHEN ? = 1 THEN ? WHEN ? = 2 THEN ? ELSE 0 END` | `[1, 10, 2, 20]` | `2` | `10` | | `SELECT CAST(AVG(?) AS INT) FROM numbers(3)` | `[10]` | Not enough parameters | `10` |  The AST test suite and Planner/Query Server Clippy passed on this commit. Added HTTP regressions for both queries in `03_0016_http_query_params`; CI ran both and they passed (`linux / test_stateless_standalone`, `linux / test_stateless_cluster`).  ## Tests  - [x] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: claude-fable-5.2  ## A
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,230 +1231,493 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a692d2e` (2026-12-01)
-**Commit Message**: fix(query): restore branch-free runtime bloom check on aarch64 (#21271)
+### Incident Patch 1: `538e4dfa` (2026-12-03)
+**Commit Message**: fix(query): pruned scans select the rows where the filter is true (#21220)
 
-On targets other than x86_64, test all eight words of a block with
-portable SIMD instead of the word-by-word early exit, and return the
-batch result as a MutableBitmap packed 64 results per word instead of
-setting bits from a match callback. x86_64 keeps its AVX2 kernel and
-word-by-word fallback.
+* ci: check that pruned scans select the rows where the filter is true
 
-**File**: `src/query/catalog/src/sbbf.rs` (modified, +66/-23)
+A scan may skip blocks, or skip evaluating its filter on them, from what their statistics tell about the filter. The test compares, for filters generated from a fixed seed, the rows of `SELECT .. WHERE F` in several scan configurations with the rows where `F` evaluates to true when no filter is pushed to the scan (`count_if(F)`, `sum(if(F, id, null))`), on tables whose blocks have the statistics pruning decides on: one value, narrow ranges, nulls, NaN and infinities, truncated string statistics, the extremes of the types, columns added later, empty arrays and maps.
+
+The kinds of filters that prune wrongly today (#21216, #21166) are kept in ignored tests, to enable with their fixes.
+
+* ci: use a string the typo check accepts
+
+* fix(storage): eliminate casts only for constants that convert exactly
+
+Range pruning rewrote `CAST(column AS type) = constant` as a comparison of
+the column with the constant converted to the type of the column, also when
+the conversion changed the constant: `i32::string = '02'` pruned as
+`i32 = 2`, and its negati
+
+**File**: `src/common/base/src/runtime/runtime.rs` (modified, +40/-13)
 ```diff
-@@ -74,6 +74,8 @@
- //! [bf-formulae]: http://tfk.mit.edu/pdf/bloom.pdf
+@@ -14,7 +14,10 @@
  
- use core::simd::Simd;
-+#[cfg(not(target_arch = "x86_64"))]
-+use core::simd::cmp::SimdPartialEq;
- #[cfg(target_arch = "x86_64")]
- use std::arch::x86_64::__m256i;
- #[cfg(target_arch = "x86_64")]
-@@ -92,6 +94,7 @@ use std::sync::atomic::AtomicU32;
- use std::sync::atomic::Ordering;
+ use std::backtrace::Backtrace;
+ use std::future::Future;
++use std::future::poll_fn;
++use std::pin::pin;
+ use std::sync::Arc;
++use std::task::Waker;
+ use std::time::Duration;
+ use std::time::Instant;
+ 
+@@ -169,13 +172,9 @@ impl Runtime {
+     where F: Future<Output = Result<T, C>> {
+         // Call location_future before closure since #[track_caller] doesn't propagate through closures
+         let future = location_future(CatchUnwindFuture::create(future), None);
+-        #[allow(clippy::disallowed_methods)]
+-        tokio::task::block_in_place(|| {
+-            self.handle
+-                .block_on(future)
+-                .with_context(|| "failed to block on future".to_string())
+-                .flatten()
+-        })
++        block_in_place_on(&self.handle, future)
++            .with_context(|| "failed to block on future".to_string())
++            .flatten()
+     }
+ 
+     // For each future of `futures`, before being executed
+@@ -469,16 +468,14 @@ where
+ pub fn block_on<F: Future>(future: F) -> F::Output {
+     // Call location_future before closure since #[track_caller] doesn't propagate through closures
+     let future = location_future(future, None);
+-    #[expect(clippy::disallowed_methods)]
+-    tokio::task::block_in_place(|| tokio::runtime::Handle::current().block_on(future))
++    block_in_place_on(&tokio::runtime::Handle::current(), future)
+ }
+ 
+ #[track_caller]
+ pub fn block_on_with_handle<F: Future>(handle: &Handle, future: F) -> F::Output {
+     // Call location_future before closure since #[track_caller] doesn't propagate through closures
+     let future = location_future(future, None);
+-    #[expect(clippy::disallowed_methods)]
+-    tokio::task::block_in_place(|| handle.block_on(future))
++    block_in_place_on(handle, future)
+ }
+ 
+ #[track_caller]
+@@ -488,10 +485,40 @@ pub fn try_block_on<F: Future>(future: F) -> std::result::Result<F::Output, F> {
+         Ok(handler) => {
+             // Call location_future before closure since #[track_caller] doesn't propagate through closures
+             let future = location_future(future, None);
+-            #[expect(clippy::disallowed_methods)]
+-            Ok(tokio::task::block_in_place(|| handler.block_on(future)))
++            Ok(block_in_place_on(&handler, future))
++        }
++    }
++}
++
++/// Blocks the thread on `future`, on the runtime of `handle`.
++///
++/// The thread may already be blocked on an outer future by a `block_on`, which parks the
++/// thread on the same parker as this nested one. The nested `block_on` then consumes a wake of
++/// the outer future that arrives before the nested future is done, and the outer future is
++/// never polled again. So the parker is notified once more when the nested future is done:
++/// the outer `block_on` polls its future again, which changes nothing if no wake was lost.
++fn block_in_place_on<F: Future>(handle: &Handle, future: F) -> F::Output {
++    struct Parker(Option<Waker>);
++
++    impl Drop for Parker {
++        fn drop(&mut self) {
++            if let Some(waker) = self.0.take() {
++                waker.wake();
++            }
+         }
+     }
++
++    let mut parker = Parker(None);
++    let mut future = pin!(future);
++    // The waker of a future that `block_on` polls is the parker of the thread.
++    let future = poll_fn(|cx| {
++        if parker.0.is_none() {
++            parker.0 = Some(cx.waker().clone());
++        }
++        future.as_mut().poll(cx)
++    });
++    #[expect(clippy::disallowed_methods)]
++    tokio::task::block_in_place(|| handle.block_on(future))
+ }
+ 
+ #[track_caller]
+```
+
+**File**: `src/common/base/tests/it/runtime.rs` (modified, +30/-0)
+```diff
+@@ -20,6 +20,8 @@ use std::time::Duration;
+ use std::time::Instant;
  
  use databend_common_base::runtime::Runtime;
-+use databend_common_expression::types::MutableBitmap;
++use databend_common_base::runtime::Thread;
++use databend_common_base::runtime::block_on;
+ use databend_common_base::runtime::dump_backtrace;
+ use rand::distributions::Distribution;
+ use rand::distributions::Uniform;
+@@ -91,6 +93,34 @@ struct RuntimeOwner {
+     _runtime: Arc<Runtime>,
+ }
  
- /// Salt values as defined in the [spec](https://github.com/apache/parquet-format/blob/master/BloomFilter.md#technical-approach).
- const SALT: [u32; 8] = [
-@@ -151,6 +154,24 @@ impl Block {
-     }
- 
-     /// Returns true when every bit that is set in the result of mask is also set in the block.
-+    ///
-+    /// Tests all eight words at once, with no data-dependent branch. On aarch64 this is several
-+    /// times faster than testing the words one by one, whose early exit mispredicts at the word
-+    /// fill of runtime filters (about half the bits set).
-+    #[cfg(not(target_arch = "x86_64"))]
-+    #[inline]
-+    fn check(&self, hash: u32) -> bool {
-+        let mask = Self::mask_simd(hash);
-+        (U32x8::from_array(self.0) & mask)
-+            .simd_ne(U32x8::splat(0))
-+            .all()
-+    }
++#[test]
++fn test_nested_block_on_keeps_wake_of_outer_future() -> anyhow::Result<()> {
++    let (done_tx, done_rx) = mpsc::channel();
++    let runtime = tokio::runtime::Builder::new_multi_thread()
++        .worker_threads(1)
++        .enable_all()
++        .build()?;
++    Thread::spawn(move || {
++        runtime.block_on(async {
++            // The outer future is woken while the thread blocks on the nested one.
++            let (wake_tx, wake_rx) = tokio::sync::oneshot::channel::<()>();
++            Thread::spawn(move || {
++                std::thread::sleep(Duration::from_millis(50));
++                let _ = wake_tx.send(());
++            });
++            let nested = async { block_on(sleep(Duration::from_millis(300))) };
++            let _ = futures::join!(wake_rx, nested);
++        });
++        let _ = done_tx.send(());
++    });
 +
-+    /// Returns true when every bit that is set in the result of mask is also set in the block.
-+    ///
-+    /// x86_64 builds target SSE4.2, which has no per-lane variable shift, so the SIMD form
-+    /// compiles to scalar lane code there. Batches use `check_hash_batch_avx2` when available.
-+    #[cfg(target_arch = "x86_64")]
-     fn check(&self, hash: u32) -> bool {
-         for (slot, salt) in self.0.iter().zip(SALT) {
-             let bit_index = hash.wrapping_mul(salt) >> 27;
-@@ -307,22 +328,18 @@ impl Sbbf {
-         self.0[block_index].check(hash as u32)
-     }
- 
--    /// Check a batch of hashes. The callback is triggered for each matching hash index.
--    pub fn check_hash_batch<F>(&self, hashes: &[u64], mut on_match: F)
--    where F: FnMut(usize) {
-+    /// Check a batch of hashes. Bit `i` of the result is set when `hashes[i]` may be in the filter.
-+    pub fn check_hash_batch(&self, hashes: &[u64]) -> MutableBitmap {
-         #[cfg(target_arch = "x86_64")]
-         if std::arch::is_x86_feature_detected!("avx2") {
-+            let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len());
-             // SAFETY: AVX2 support was checked before entering the target-feature function.
--            unsafe { self.check_hash_batch_avx2(hashes, &mut on_match) };
--            return;
-+            unsafe { self.check_hash_batch_avx2(hashes, &mut |index| bitmap.set(index, true)) };
-+            return bitmap;
++    assert!(
++        done_rx.recv_timeout(Duration::from_secs(30)).is_ok(),
++        "the outer future is not polled after its wake"
++    );
++    Ok(())
++}
++
+ #[test]
+ fn test_runtime_can_be_dropped_from_own_worker() -> anyhow::Result<()> {
+     let runtime = Arc::new(Runtime::with_worker_threads(
+```
+
+**File**: `src/query/functions/src/scalars/arithmetic/src/arithmetic.rs` (modified, +9/-4)
+```diff
+@@ -215,10 +215,15 @@ fn register_unary_minus(registry: &mut FunctionRegistry) {
+                 registry.register_1_arg::<NumberType<NUM_TYPE>, NumberType<T>, _>(
+                     "minus",
+                     |_, val| {
+-                        FunctionDomain::Domain(SimpleDomain::<T> {
+-                            min: -(AsPrimitive::<T>::as_(val.max)),
+-                            max: -(AsPrimitive::<T>::as_(val.min)),
+-                        })
++                        let min = -(AsPrimitive::<T>::as_(val.max));
++                        let max = -(AsPrimitive::<T>::as_(val.min));
++                        // NaN is the greatest float and its own negation: the negation of a
++                        // domain with a NaN, such as the full domain, is not between the
++                        // negations of its bounds.
++                        if min > max {
++                            return FunctionDomain::Full;
++                        }
++                        FunctionDomain::Domain(SimpleDomain::<T> { min, max })
+                     },
+                     |a, _| -(AsPrimitive::<T>::as_(a)),
+                 );
+```
+
+**File**: `src/query/functions/src/scalars/comparison.rs` (modified, +88/-2)
+```diff
+@@ -692,11 +692,20 @@ impl<T: StatNumberValue, Op: StatComparisonOp> HistogramBucketComparison<'_, T,
+             return (0.0, equality);
          }
  
--        for (idx, &hash) in hashes.iter().enumerate() {
--            let block_index = self.hash_to_block_index(hash);
--            if self.0[block_index].check(hash as u32) {
--                on_match(idx);
--            }
--        }
-+        // Packs 64 results per word without a branch on the result.
-+        MutableBitmap::from_trusted_len_iter(hashes.iter().map(|&hash| self.check_hash(hash)))
+-        let strict_less = if const_value == lower_bound {
++        // The constant is compared with the bounds by `Ord`, as in `overlap`: NaN sorts last and
++        // equals NaN, which `f64` comparison does not.
++        let strict_less = if self.constant == self.bucket.lower_bound() {
+             0.0
+-        } else if const_value == upper_bound {
++        } else if self.constant == self.bucket.upper_bound() {
+             1.0 - equality
++        } else if !bucket_range.is_finite() {
++            // A bucket touching NaN or infinity, or whose width overflows, has no usable width
++            // (see `NumericValue::distance` for floats): the constant has no position between
++            // the bounds, and half of the bucket is taken to be below it.
++            0.5 * (1.0 - equality)
+         } else {
++            // The constant is strictly between the bounds and the width is finite, so
++            // `const_value - lower_bound` is finite and at most `bucket_range`.
+             let range_selectivity = (const_value - lower_bound) / bucket_range;
+             debug_assert!(
+                 (0.0..=1.0).contains(&range_selectivity),
+@@ -2915,6 +2924,83 @@ mod tests {
+         assert_eq!(selected_count.upper, 10.0);
      }
  
-     #[cfg(target_arch = "x86_64")]
-@@ -569,9 +586,28 @@ mod tests {
-         let mut sbbf = Sbbf(vec![Block::ZERO; 1_000]);
-         let hashes: Vec<u64> = (0..10_000).collect();
-         sbbf.insert_hash_batch(&hashes);
--        let mut matched = 0;
--        sbbf.check_hash_batch(&hashes, |_| matched += 1);
--        assert_eq!(matched, hashes.len());
-+        let bitmap = sbbf.check_hash_batch(&hashes);
-+        assert_eq!(bitmap.len(), hashes.len());
-+        assert_eq!(bitmap.null_count(), 0);
++    /// The rows of a float bucket of 10 rows and 5 distinct values that `x <op> constant` selects.
++    fn float_bucket_selected_count<Op: StatComparisonOp>(
++        lower: f64,
++        upper: f64,
++        constant: f64,
++    ) -> f64 {
++        let bucket = TypedHistogramBucket::new(F64::from(lower), F64::from(upper), 10.0, 5.0);
++        let constant = F64::from(constant);
++        let comparison = HistogramBucketComparison::<_, Op> {
++            bucket: &bucket,
++            constant: &constant,
++            row_scale: 1.0,
++            _op: PhantomData,
++        };
++        assert!(
++            matches!(comparison.overlap(), HistogramBucketOverlap::Partial),
++            "[{lower}, {upper}] is not partially selected by {constant:?}"
++        );
++        comparison.number_selected_count().expected
 +    }
 +
 +    #[test]
-+    fn test_block_check_tests_every_word() {
-+        let mut populated = Block::ZERO;
-+        for hash in (0..64).map(mix_hash) {
-+            populated.insert(hash as u32);
-+        }
-+        // One word left empty: every hash must be rejected.
-+        let mut one_empty_word = Block([u32::MAX; 8]);
-+        one_empty_word[5] = 0;
++    fn test_float_histogram_partial_bucket_without_usable_width() {
++        let assert_rows = |selected: f64, expected: f64, case: &str| {
++            assert!(
++                (selected - expected).abs() < 1e-9,
++                "{case}: selected {selected}, expected {expected}"
++            );
++        };
++        // One value of the 5 is the equality mass (2 rows); the other 8 rows are split by the
++        // position of the constant between the bounds.
++        assert_rows(
++            float_bucket_selected_count::<LtOp>(0.0, 10.0, 2.5),
++            2.0,
++            "[0, 10] < 2.5",
++        );
 +
-+        for block in [Block::ZERO, Block([u32::MAX; 8]), populated, one_empty_word] {
-+            for hash in (0..100_000).map(|i| mix_hash(i) as u32) {
-+                let mask = Block::mask(hash);
-+                let expected = (0..8).all(|i| block[i] & mask[i] != 0);
-+                assert_eq!(block.check(hash), expected);
-+            }
++        // A bound that is infinite or NaN, or a width that overflows, leaves the constant without
++        // a position: half of the other rows are taken to be below it, whichever operand made the
++        // width unusable and whether or not the subtraction from the lower bound overflows too.
++        for (lower, upper, constant) in [
++            (f64::NEG_INFINITY, 1.0, 0.0),
++            (f64::NEG_INFINITY, f64::INFINITY, 0.0),
++            (-1.0, f64::INFINITY, 0.0),
++            (-1e308, f64::INFINITY, 1.0),
++            (-1e308, f64::INFINITY, 1e308),
++            (-1e308, 1e308, 0.0),
++            (-1e308, 1e308, 9e307),
++            (1.0, f64::NAN, 2.0),
++            (1.0, f64::NAN, f64::INFINITY),
++        ] {
++            assert_rows(
++                float_bucket_selected_count::<LtOp>(lower, upper, constant),
++                4.0,
++                &format!("[{lower}, {upper}] < {constant}"),
++            );
++            assert_rows(
++                float_bucket_selected_count::<GteOp>(lower, upper, constant),
++                6.0,
++                &format!("[{lower}, {upper}] >= {constant}"),
++            );
 +        }
-     }
- 
++
++        // NaN equals the NaN upper bound under the order of the histogram, so every value but
++        // the equality mass is below it.
++        assert_rows(
++            float_bucket_selected_count::<LtOp>(1.0, f64::NAN, f64::NAN),
++            8.0,
++            "[1, NaN] < NaN",
++        );
++        assert_rows(
++            float_bucket_selected_count::<GteOp>(1.0, f64::NAN, f64::NAN),
++            2.0,
++            "[1, NaN] >= NaN",
++        );
++    }
++
      #[test]
-@@ -589,15 +625,22 @@ mod tests {
-                 }
-             })
-             .collect::<Vec<_>>();
--        let expected = probes
--            .iter()
--            .enumerate()
--            .filter_map(|(index, &hash)| sbbf.check_hash(hash).then_some(index))
--            .collect::<Vec<_>>();
--        let mut actual = Vec::new();
--        sbbf.check_hash_batch(&probes, |index| actual.push(index));
--
--        assert_eq!(actual, expected);
-+        // Lengths around the 64-row packing word.
-+        for len in [0, 1, 7, 8, 63, 64, 65, 129, probes.len()] {
-+            let probes = &probes[..len];
-+            let e
+     fn test_null_constant_comparison_returns_all_null_stat() {
+         let column_stat = ArgStat {
 ```
 
-**File**: `src/query/storages/fuse/benches/bench.rs` (modified, +2/-14)
+**File**: `src/query/functions/src/scalars/numeric_basic_arithmetic/src/numeric_basic_arithmetic.rs` (modified, +23/-4)
 ```diff
-@@ -241,13 +241,7 @@ mod runtime_bloom {
-     fn lookup_optimized(bencher: divan::Bencher, kind: NumberKind) {
-         bencher
-             .with_inputs(|| prepare_lookup(kind, REPRESENTATIVE))
--            .bench_refs(|input| {
--                let mut matches = 0;
--                input
--                    .filter
--                    .check_hash_batch(&input.hashes, |_| matches += 1);
--                black_box(matches)
--            });
-+            .bench_refs(|input| black_box(input.filter.check_hash_batch(&input.hashes)));
-     }
- 
-     #[divan::bench(args = [NumberKind::Int64, NumberKind::UInt64])]
-@@ -341,13 +335,7 @@ mod runtime_bloom {
-     fn lookup_scenarios_optimized(bencher: divan::Bencher, scenario: Scenario) {
-         bencher
-             .with_inputs(|| prepare_lookup(NumberKind::Int64, scenario))
--            .bench_refs(|input| {
--                let mut matches = 0;
--                input
--                    .filter
--                    .check_hash_batch(&input.hashes, |_| matches += 1);
--                black_box(matches)
--            });
-+            .bench_refs(|input| black_box(input.filter.check_hash_batch(&input.hashes)));
-     }
- 
-     #[divan::bench(args = [
-```
-
-**File**: `src/query/storages/fuse/src/pruning/expr_bloom_filter.rs` (modified, +1/-4)
-```diff
-@@ -31,10 +31,7 @@ impl<'a> ExprBloomFilter<'a> {
- 
-     pub fn apply(&self, column: Column) -> Result<MutableBitmap> {
-         let hashes = bloom_hashes(column.remove_nullable())?;
--        let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len());
--        self.filter
--            .check_hash_batch(&hashes, |index| bitmap.set(index, true));
--        Ok(bitmap)
-+        Ok(self.filter.check_hash_batch(&hashes))
+@@ -145,8 +145,22 @@ fn number_is_nan<N: Number>(value: N) -> bool {
      }
  }
  
+-fn domain_or_full<N: Number>(min: N, max: N) -> FunctionDomain<NumberType<N>> {
+-    if number_is_nan(min) || number_is_nan(max) {
++fn number_is_finite<N: Number>(value: N) -> bool {
++    match N::upcast_scalar(value) {
++        NumberScalar::Float32(value) => value.is_finite(),
++        NumberScalar::Float64(value) => value.is_finite(),
++        _ => true,
++    }
++}
++
++/// The domain `[min, max]` of the sum, difference or product of two numbers, computed from
++/// `bounds`, the bounds of their domains.
++///
++/// With a bound that is not finite the result is not within the results of the bounds:
++/// `inf - inf` and `0 * inf` are NaN, the greatest float, and a domain whose max is NaN (NaN
++/// sorts last) holds any float. The domain is then full.
++fn domain_or_full<N: Number>(bounds: [N; 4], min: N, max: N) -> FunctionDomain<NumberType<N>> {
++    if number_is_nan(min) || number_is_nan(max) || !bounds.into_iter().all(number_is_finite) {
+         FunctionDomain::Full
+     } else {
+         FunctionDomain::Domain(SimpleDomain { min, max })
+@@ -271,7 +285,7 @@ where
+                 let rm: AddMulResult<L, R> = num_traits::cast::cast(rhs.max)?;
+                 let rn: AddMulResult<L, R> = num_traits::cast::cast(rhs.min)?;
+ 
+-                domain_or_full(ln.checked_add(rn)?, lm.checked_add(rm)?)
++                domain_or_full([ln, lm, rn, rm], ln.checked_add(rn)?, lm.checked_add(rm)?)
+             }
+             .unwrap_or(FunctionDomain::Full)
+         })
+@@ -362,7 +376,11 @@ where
+                 let rm: MinusResult<L, R> = num_traits::cast::cast(rhs.max)?;
+                 let rn: MinusResult<L, R> = num_traits::cast::cast(rhs.min)?;
+ 
+-                Some(domain_or_full(ln.checked_sub(rm)?, lm.checked_sub(rn)?))
++                Some(domain_or_full(
++                    [ln, lm, rn, rm],
++                    ln.checked_sub(rm)?,
++                    lm.checked_sub(rn)?,
++                ))
+             })()
+             .unwrap_or(FunctionDomain::Full)
+         },
+@@ -394,6 +412,7 @@ where
+                 let n = ln.checked_mul(rn)?;
+ 
+                 Some(domain_or_full(
++                    [ln, lm, rn, rm],
+                     x.min(y).min(m).min(n),
+                     x.max(y).max(m).max(n),
+                 ))
 ```
 
----
-
-### Incident Patch 2: `49058b8f` (2026-12-01)
-**Commit Message**: fix(query): list only visible sessions in system.processes (#21247)
-
-* fix(query): list only visible sessions in system.processes
-
-system.processes, and SHOW PROCESSLIST which reads it, listed every session
-of every node in the warehouse, with the full text of its current statement,
-to any user: the table is on the system table allow list, and it returned
-all sessions of the node unfiltered, across tenants too.
-
-Like KILL, a user now lists the sessions of its user in its tenant, and all
-sessions of its tenant with SUPER. The planning node decides, and sends the
-decision to the other nodes in the table's partition: they read their
-sessions with a worker context, not with the session that runs the query.
-
-* refactor(query): share session access between KILL and system.processes
-
-KILL and system.processes decide alike which sessions a user may reach: its
-own sessions in its tenant, or all sessions of its tenant with SUPER. Move
-KILL's `KillQueryAccess` to the catalog crate as `SessionAccess`, which
-system.processes can use, and build it in one place. The fields, and so the
-Flight RPC payload of KILL, are unchanged.
-
-**File**: `src/query/catalog/src/lib.rs` (modified, +1/-0)
+**File**: `src/query/service/src/physical_plans/physical_mutation_source.rs` (modified, +124/-15)
 ```diff
-@@ -31,6 +31,7 @@ pub mod plan;
- pub mod query_kind;
- pub mod runtime_filter_info;
- pub mod sbbf;
-+pub mod session_access;
- pub mod session_type;
- pub mod statistics;
- pub mod table;
+@@ -14,6 +14,7 @@
+ 
+ use std::any::Any;
+ use std::borrow::Cow;
++use std::collections::BTreeSet;
+ use std::collections::HashMap;
+ 
+ use databend_common_base::runtime::Runtime;
+@@ -23,21 +24,33 @@ use databend_common_catalog::plan::PartStatistics;
+ use databend_common_catalog::plan::Partitions;
+ use databend_common_catalog::plan::Projection;
+ use databend_common_catalog::table::Table;
++use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_expression::ColumnRef;
++use databend_common_expression::ComputedExpr;
+ use databend_common_expression::ConstantFolder;
+ use databend_common_expression::DataBlock;
+ use databend_common_expression::DataField;
+ use databend_common_expression::DataSchemaRef;
+ use databend_common_expression::DataSchemaRefExt;
++use databend_common_expression::Expr;
++use databend_common_expression::ExprVisitor;
++use databend_common_expression::FieldIndex;
+ use databend_common_expression::FunctionContext;
++use databend_common_expression::RemoteExpr;
++use databend_common_expression::Scalar;
++use databend_common_expression::type_check::check_cast;
+ use databend_common_expression::type_check::check_function;
+ use databend_common_expression::types::DataType;
++use databend_common_expression::types::NumberScalar;
++use databend_common_expression::visit_expr;
+ use databend_common_functions::BUILTIN_FUNCTIONS;
+ use databend_common_meta_app::schema::TableInfo;
+ use databend_common_pipeline::sources::OneBlockSource;
+ use databend_common_pipeline_transforms::TransformPipelineHelper;
+ use databend_common_pipeline_transforms::columns::TransformAddStreamColumns;
+-use databend_common_sql::ColumnSet;
++use databend_common_sql::BaseTableColumn;
++use databend_common_sql::ColumnEntry;
+ use databend_common_sql::IndexType;
+ use databend_common_sql::ScalarExpr;
+ use databend_common_sql::StreamContext;
+@@ -72,7 +85,11 @@ pub struct MutationSource {
+     pub has_hidden_secure_filters: bool,
+     pub output_schema: DataSchemaRef,
+     pub input_type: MutationType,
+-    pub read_partition_columns: ColumnSet,
++    /// The filter that the source evaluates on the columns it reads. `filters` refers to the
++    /// fields of tuples by name, as pruning does; this one takes them from the whole columns.
++    pub source_filter: Option<RemoteExpr<String>>,
++    /// The columns of the filters, as fields of the table.
++    pub read_partition_fields: Vec<FieldIndex>,
+     pub truncate_table: bool,
+ 
+     pub partitions: Partitions,
+@@ -116,7 +133,8 @@ impl IPhysicalPlan for MutationSource {
+             has_hidden_secure_filters: self.has_hidden_secure_filters,
+             output_schema: self.output_schema.clone(),
+             input_type: self.input_type.clone(),
+-            read_partition_columns: self.read_partition_columns.clone(),
++            source_filter: self.source_filter.clone(),
++            read_partition_fields: self.read_partition_fields.clone(),
+             truncate_table: self.truncate_table,
+             partitions: self.partitions.clone(),
+             statistics: self.statistics.clone(),
+@@ -152,11 +170,7 @@ impl IPhysicalPlan for MutationSource {
+             );
+         }
+ 
+-        let read_partition_columns: Vec<usize> = self
+-            .read_partition_columns
+-            .iter()
+-            .map(|idx| idx.as_field_index())
+-            .collect();
++        let read_partition_columns = self.read_partition_fields.clone();
+ 
+         let is_lazy = self.partitions.partitions_type() == PartInfoType::LazyLevel && is_delete;
+         let partition_receiver = if is_lazy {
+@@ -210,17 +224,13 @@ impl IPhysicalPlan for MutationSource {
+             None
+         };
+ 
+-        let filter = self.filters.clone().map(|v| v.filter);
++        let filter = self.source_filter.clone();
+         let mutation_action = if is_delete {
+             MutationAction::Deletion
+         } else {
+             MutationAction::Update
+         };
+-        let col_indices = self
+-            .read_partition_columns
+-            .iter()
+-            .map(|idx| idx.as_field_index())
+-            .collect();
++        let col_indices = self.read_partition_fields.clone();
+         let update_mutation_with_filter =
+             self.input_type == MutationType::Update && filter.is_some();
+         table.add_mutation_source(
+@@ -279,6 +289,59 @@ impl PhysicalPlanBuilder {
+         let mutation_info = self.mutation_build_info.as_ref().unwrap();
+ 
+         let metadata = self.metadata.read();
++        // The symbols of the columns are not their positions in the table: the fields of a
++        // tuple are columns too, and the source reads the tuple they belong to.
++        let table_schema = metadata
++            .table(mutation_source.table_index)
++            .table()
++            .schema_with_stream();
++        let stored_fields = table_schema
++            .fields()
++            .iter()
++            .enumerate()
++            .filter(|(_, field)| !matches!(field.computed_expr(), Some(ComputedExpr::Virt
 ```
 
-**File**: `src/query/catalog/src/session_access.rs` (added, +59/-0)
+**File**: `src/query/service/tests/it/storages/fuse/operations/mod.rs` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,59 @@
+@@ -29,6 +29,7 @@ mod mutation;
+ mod navigate;
+ mod optimize;
+ mod prewhere;
++mod pruning_differential;
+ mod purge_drop;
+ mod read_plan;
+ mod replace_into;
+```
+
+**File**: `src/query/service/tests/it/storages/fuse/operations/pruning_differential.rs` (added, +1144/-0)
+```diff
+@@ -0,0 +1,1144 @@
 +// Copyright 2021 Datafuse Labs
 +//
 +// Licensed under the Apache License, Version 2.0 (the "License");
@@ -1469,594 +1732,694 @@ Flight RPC payload of KILL, are unchanged.
 +// See the License for the specific language governing permissions and
 +// limitations under the License.
 +
++//! Differential test of scan pruning: a scan may skip blocks, or skip evaluating its filter on
++//! them, from what their statistics tell about the filter. Whatever it skips, it must select
++//! exactly the rows where the filter is true.
++//!
++//! For each generated filter `F`, the rows of `SELECT .. WHERE F`, in several scan
++//! configurations, are compared with the rows where `F` evaluates to true when no filter is
++//! pushed to the scan: `SELECT count_if(F), sum(if(F, id, null))`. The ids are unique, so the
++//! sum tells which rows are selected. Filters that fail to evaluate are skipped.
++//!
++//! Each block of the tables is one insert, so that the statistics of the blocks have the
++//! shapes that pruning decides on: one value, a narrow range, nulls, only nulls, NaN and
++//! infinities, long strings with truncated statistics, the extremes of the types, columns
++//! added after the block was written, empty arrays and maps.
++//!
++//! The filters are generated from a fixed seed. Those of the kinds that pruned wrongly have
++//! their own tests, see [`Known`], which always check the smallest filters that did.
++//!
++//! The test checks a sample of the filters. To check more of them, or others:
++//!
++//! ```text
++//! PRUNING_DIFFERENTIAL_ATOMS=5000 PRUNING_DIFFERENTIAL_SEED=7 \
++//!     cargo test -p databend-query --test it pruning_differential
++//! ```
++
++use std::collections::BTreeMap;
++
++use databend_common_base::runtime::CatchUnwindFuture;
 +use databend_common_exception::ErrorCode;
 +use databend_common_exception::Result;
-+use databend_common_meta_app::principal::GrantObject;
-+use databend_common_meta_app::principal::UserIdentity;
-+use databend_common_meta_app::principal::UserPrivilegeType;
-+use serde::Deserialize;
-+use serde::Serialize;
++use databend_common_expression::DataBlock;
++use databend_query::test_kits::*;
++use futures::StreamExt;
++use futures::TryStreamExt;
 +
-+use crate::table_context::TableContext;
-+
-+/// Which sessions a user may list in `system.processes` and kill: its own sessions in its
-+/// tenant, or with SUPER all sessions of its tenant. It is captured from the session that runs
-+/// the statement and sent to the other nodes, which only have worker sessions for it.
-+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
-+pub struct SessionAccess {
-+    pub tenant: String,
-+    pub user: UserIdentity,
-+    pub is_super: bool,
++/// The kinds of filters that pruned wrongly (#21216, and #21166 for
++/// [`Known::EmptyCollection`]): each has a test of its own.
++#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
++enum Known {
++    /// `CAST(column AS type) = constant` was folded as `column = constant'`, with the constant
++    /// converted to the type of the column, also when the conversion changed it.
++    CastComparison,
++    /// The domains of `-x`, `x + y`, `x - y` and `x * y` left out the NaN that NaN and
++    /// infinite floats produce.
++    FloatArithmetic,
++    /// The statistics of a block where every array or map is empty were read as arrays and
++    /// maps that are all null.
++    EmptyCollection,
++    /// Comparisons of variants: `IS DISTINCT FROM` assumed that the comparison of two values
++    /// is not null, while a variant compares with a number by a `TRY_CAST`.
++    VariantComparison,
 +}
 +
-+impl SessionAccess {
-+    pub async fn of_current_user(ctx: &dyn TableContext) -> Result<Self> {
-+        let is_super = match ctx
-+            .validate_privilege(&GrantObject::Global, UserPrivilegeType::Super, false)
-+            .await
-+        {
-+            Ok(()) => true,
-+            Err(err) if err.code() == ErrorCode::PERMISSION_DENIED => false,
-+            Err(err) => return Err(err),
-+        };
-+        Ok(SessionAccess {
-+            tenant: ctx.get_tenant().tenant_name().to_string(),
-+            user: ctx.get_current_user()?.identity(),
-+            is_super,
-+        })
++/// A filter, and the kind it is of if it is of a known one.
++#[derive(Clone)]
++struct Case {
++    filter: String,
++    known: Option<Known>,
++}
++
++/// SplitMix64: the filters are the same on every run.
++struct Rng(u64);
++
++impl Rng {
++    fn next(&mut self) -> u64 {
++        self.0 = self.0.wrapping_add(0x9e37_79b9_7f4a_7c15);
++        let mut z = self.0;
++        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
++        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
++        z ^ (z >> 31)
 +    }
 +
-+    /// Whether a session of `target_user` in `target_tenant` is accessible. A session without
-+    /// a user yet is accessible only with SUPER.
-+    pub fn can_access(&self, target_tenant: &str, target_user: Option<&UserIdentity>) -> bool {
-+        !self.tenant.is_empty()
-+            && self.tenant == target_tenant
-+            && (self.is_super || target_user == Some(&self.user))
++    fn below(&mut self, n: usize) -> usize {
++        (self.next() % n as u64) as usize
++    }
++
++    fn pick<'a, T>(&mut self, items: &'a [T]) -> &'a T {
++        &items[self.below(items.len())]
++    }
++
++    fn shuffle<T>(&mut self, items: &mut [T]) {
++        for i in (1..items.len()).rev() {
++            items.swap(i, self.below(i + 1));
++        }
 +    }
 +}
-```
-
-**File**: `src/query/catalog/src/table_context.rs` (modified, +2/-0)
-```diff
-@@ -119,6 +119,8 @@ pub struct ProcessInfo {
-     pub id: String,
-     pub typ: String,
-     pub state: ProcessInfoState,
-+    /// The tenant of the session, which bounds who may see it in `system.processes`.
-+    pub tenant: String,
-     pub database: String,
-     pub user: Option<UserInfo>,
-     pub settings: Arc<Settings>,
-```
-
-**File**: `src/query/service/src/interpreters/interpreter_kill.rs` (modified, +8/-37)
-```diff
-@@ -91,14 +91,10 @@
- use std::collections::HashMap;
- use std::sync::Arc;
- 
-+use databend_common_catalog::session_access::SessionAccess;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
--use databend_common_meta_app::principal::GrantObject;
--use databend_common_meta_app::principal::UserIdentity;
--use databend_common_meta_app::principal::UserPrivilegeType;
- use databend_common_sql::plans::KillPlan;
--use serde::Deserialize;
--use serde::Serialize;
- 
- use crate::clusters::ClusterHelper;
- use crate::clusters::FlightParams;
-@@ -116,22 +112,6 @@ use crate::sessions::SessionManager;
- use crate::sessions::TableContextCluster;
- use crate::sessions::TableContextSettings;
- 
--/// Authorization captured on the requesting node and carried over authenticated Flight RPC.
--#[derive(Clone, Serialize, Deserialize)]
--pub struct KillQueryAccess {
--    pub tenant: String,
--    pub user: UserIdentity,
--    pub is_super: bool,
--}
--
--impl KillQueryAccess {
--    pub fn can_kill(&self, target_tenant: &str, target_user: Option<&UserIdentity>) -> bool {
--        !self.tenant.is_empty()
--            && self.tenant == target_tenant
--            && (self.is_super || target_user == Some(&self.user))
--    }
--}
--
- /// The internal session prefix selects lookup order, not a reserved namespace.
- /// Numeric ids retain MySQL semantics and are never resolved as query ids.
- enum KillTarget<'a> {
-@@ -156,7 +136,7 @@ pub struct KillInterpreter {
-     ctx: Arc<QueryContext>,
-     plan: KillPlan,
-     proxy_to_warehouse: bool,
--    access: Option<KillQueryAccess>,
-+    access: Option<SessionAccess>,
- }
- 
- impl KillInterpreter {
-@@ -172,7 +152,7 @@ impl KillInterpreter {
-     pub fn from_flight(
-         ctx: Arc<QueryContext>,
-         plan: KillPlan,
--        access: KillQueryAccess,
-+        access: SessionAccess,
-     ) -> Result<Self> {
-         Ok(KillInterpreter {
-             ctx,
-@@ -183,7 +163,7 @@ impl KillInterpreter {
-     }
- 
-     #[async_backtrace::framed]
--    async fn kill_warehouse_query(&self, access: &KillQueryAccess) -> Result<PipelineBuildResult> {
-+    async fn kill_warehouse_query(&self, access: &SessionAccess) -> Result<PipelineBuildResult> {
-         let settings = self.ctx.get_settings();
-         let warehouse = self.ctx.get_warehouse_cluster().await?;
- 
-@@ -241,16 +221,7 @@ impl KillInterpreter {
-     async fn execute_kill(&self) -> Result<PipelineBuildResult> {
-         let access = match &self.access {
-             Some(access) => access.clone(),
--            None => {
--                let session = self.ctx.get_current_session();
--                KillQueryAccess {
--                    tenant: session.get_current_tenant().tenant_name().to_string(),
--                    user: session.get_current_user()?.identity(),
--                    is_super: session
--                        .has_privilege(&GrantObject::Global, UserPrivilegeType::Super, false)
--                        .await?,
--                }
--            }
-+            None => SessionAccess::of_current_user(self.ctx.as_ref()).await?,
-         };
- 
-         if access.tenant.is_empty() {
-@@ -267,7 +238,7 @@ impl KillInterpreter {
-             let mut denied = None;
-             for session in manager.get_sessions_by_query_id(&access.tenant, id) {
-                 let user = session.get_current_user().ok().map(|user| user.identity());
--                if access.can_kill(session.get_current_tenant().tenant_name(), user.as_ref()) {
-+                if access.can_access(session.get_current_tenant().tenant_name(), user.as_ref()) {
-                     return Some(session);
-                 }
-                 // Keep a denied match so it cannot turn into sid/peer fallback.
-@@ -348,7 +319,7 @@ impl KillInterpreter {
-         Ok(PipelineBuildResult::create())
-     }
- 
--    fn check_access(&self, access: &KillQueryAccess, kill_session: &Session) -> Result<()> {
-+    fn check_access(&self, access: &SessionAccess, kill_session: &Session) -> Result<()> {
-         let target_tenant = kill_session.get_current_tenant();
-         if access.tenant.is_empty() || access.tenant != target_tenant.tenant_name() {
-             return Err(self.unknown_session());
-@@ -357,7 +328,7 @@ impl KillInterpreter {
-             .get_current_user()
-             .ok()
-             .map(|user| user.identity());
--        if !access.can_kill(target_tenant.tenant_name(), target_user.as_ref()) {
-+        if !access.can_access(target_tenant.tenant_name(), target_user.as_ref()) {
-             return Err(ErrorCode::PermissionDenied(format!(
-                 "Permission denied: not owner of target {}; global SUPER privilege is required",
-                 self.plan.id
-```
-
-**File**: `src/query/service/src/interpreters/mod.rs` (modified, +0/-1)
-```diff
-@@ -264,7 +264,6 @@ pub use interpreter_insert::InsertInterpreter;
- pub use interpreter_insert::build_insert_select_physical_plan;
- pub use interpreter_insert_multi_table::InsertMultiTableInterpreter;
- pub use interpreter_kill::KillInterpreter;
--pub use interpreter_kill::KillQueryAccess;
- pub use interpreter_materialized_view_create::CreateMaterializedViewInterpreter;
- pub use interpreter_materialized_view_drop::DropMaterializedViewInterpreter;
- pub use interpreter_materialized_view_refresh::RefreshMaterializedViewInterpreter;
-```
-
-**File**: `src/query/service/src/servers/flight/v1/actions/kill_query.rs` (modified, +4/-4)
-```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use databend_common_catalog::session_access::SessionAccess;
- use databend_common_config::GlobalConfig;
- use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
-@@ -22,7 +23,6 @@ use serde::Serialize;
- 
- use crate::interpreters::Interpreter;
- use crate::interpreters::KillInterpreter;
--use crate::interpreters::KillQueryAccess;
- use crate::servers::flight::v1::actions::create_session;
- 
- pub static KILL_QUERY: &str = "/actions/kill_query";
-@@ -31,7 +31,7 @@ pub static KILL_QUERY_V2: &str = "/actions/kill_query_v2";
- #[derive(Clone, Serialize, Deserialize)]
- pub struct KillQueryRequest {
-     pub plan: KillPlan,
--    pub access: KillQueryAccess,
-+    pub access: SessionAccess,
- }
- 
- /// Old receivers deserialize only the flattened plan and ignore access. Old senders
-@@ -41,13 +41,13 @@ pub struct LegacyKillQueryRequest {
-     #[serde(flatten)]
-     pub plan: KillPlan,
-     #[serde(default, skip_serializing_if = "Option::is_none")]
--    pub access: Option<KillQueryAccess>,
-+    pub access: Option<SessionAccess>,
- }
- 
- pub async fn kill_query(request: LegacyKillQueryRequest) -> Result<bool> {
-     // Old senders required SUPER but did not transmit a tenant. Bound this trusted
-     // compatibility path to the receiver's configured tenant, never a wildcard.
--    let access = request.access.unwrap_or_else(|| KillQueryAccess {
-+    let access = request.access.unwrap_or_else(|| SessionAccess {
-         tenant: GlobalConfig::instance()
-             .query
-             .tenant_id
-```
-
-**File**: `src/query/service/src/sessions/session_info.rs` (modified, +1/-0)
-```diff
-@@ -43,6 +43,7 @@ impl Session {
-             id: self.id.clone(),
-             typ: self.get_type().to_string(),
-             state: self.process_state(session_ctx),
-+            tenant: self.get_current_tenant().tenant_name().to_string(),
-             database: session_ctx.get_current_database(),
-             user: session_ctx.get_current_user(),
-             settings: self.get_settings(),
-```
-
-**File**: `src/query/service/tests/it/servers/flight/kill_query.rs` (modified, +17/-17)
-```diff
-@@ -12,6 +12,7 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
- 
-+use databend_common_catalog::session_access::SessionAccess;
- use databend_common_catalog::session_type::SessionType;
- use databend_common_catalog::table_context::TableContextQueryIdentity;
- use databend_common_catalog::table_context::TableContextQueryState;
-@@ -21,7 +22,6 @@ use databend_common_meta_app::principal::UserInfo;
- use databend_common_meta_app::tenant::Tenant;
- use databend_common_sql::plans::KillPlan;
- use databend_common_version::BUILD_INFO;
--use databend_query::interpreters::KillQueryAccess;
- use databend_query::servers::flight::v1::actions::KILL_QUERY;
- use databend_query::servers::flight::v1::actions::KILL_QUERY_V2;
- use databend_query::servers::flight::v1::actions::KillQueryRequest;
-@@ -31,29 +31,29 @@ use databend_query::sessions::SessionManager;
- use databend_query::test_kits::TestFixture;
- 
- #[test]
--fn test_can_kill() {
--    let mut access = KillQueryAccess {
-+fn test_session_access() {
-+    let mut access = SessionAccess {
-         tenant: "tenant1".to_string(),
-         user: UserIdentity::new("u1", "%"),
-         is_super: false,
-     };
-     let other = UserIdentity::new("u2", "%");
-     let other_host = UserIdentity::new("u1", "localhost");
- 
--    assert!(access.can_kill("tenant1", Some(&access.user)));
--    assert!(!access.can_kill("tenant1", Some(&other)));
--    assert!(!access.can_kill("tenant1", Some(&other_host)));
--    assert!(!access.can_kill("tenant2", Some(&access.user)));
--    assert!(!access.can_kill("tenant1", None));
-+    assert!(access.can_access("tenant1", Some(&access.user)));
-+    assert!(!access.can_access("tenant1", Some(&other)));
-+    assert!(!access.can_access("tenant1", Some(&other_host)));
-+    assert!(!access.can_access("tenant2", Some(&access.user)));
-+    assert!(!access.can_access("tenant1", None));
- 
-     access.is_super = true;
--    assert!(access.can_kill("tenant1", Some(&other)));
--    assert!(access.can_kill("tenant1", None));
--    assert!(!access.can_kill("tenant2", Some(&access.user)));
--    assert!(!access.can_kill("tenant2", None));
-+    assert!(access.can_access("tenant1", Some(&other)));
-+    assert!(access.can_access("tenant1", None));
-+    assert!(!access.can_access("tenant2", Some(&access.user)));
-+    assert!(!access.can_access("tenant2", None));
-     access.tenant.clear();
--    assert!(!access.can_kill("tenant1", Some(&access.user)));
--    assert!(!access.can_kill("", Some(&access.user)));
-+    assert!(!access.can_access("tenant1", Some(&access.user)));
-+    assert!(!access.can_access("", Some(&access.user)));
- }
- 
- #[test]
-@@ -69,7 +69,7 @@ fn test_kill_wire_compatibility() -> anyhow::Result<()> {
- 
-     let request = LegacyKillQueryRequest {
-         plan: plan.clone(),
--        access: Some(KillQueryAccess {
-+        access: Some(SessionAccess {
-             tenant: "tenant1".to_string(),
-             user: UserIdentity::new("u1", "%"),
-             is_super: true,
-@@ -135,7 +135,7 @@ async fn test_legacy_kill_respects_tenant() -> anyhow::Result<()> {
-                     },
-                     kill_connection,
-                 },
--                access: requester_tenant.map(|tenant| KillQueryAccess {
-+                access: requester_tenant.map(|tenant| SessionAccess {
-                     tenant: tenant.to_string(),
-                     user: UserIdentity::new("u2", "%"),
-                     is_super,
-@@ -233,7 +233,7 @@ async fn test_kill_v2_authorizes_target() -> anyhow::Result<()> {
-                     },
-                     kill_connection,
-                 },
--                access: KillQueryAccess {
-+                access: SessionAccess {
-                     tenant: tenant.to_string(),
-                     user: UserIdentity::new(user, "%"),
-                     is_super,
++
++/// What an expression evaluates to, as far as comparing it with a constant goes.
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Kind {
++    Int,
++    F32,
++    F64,
++    Dec,
++    Str,
++    Bool,
++    Date,
++    Ts,
++    Variant,
++    Other,
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum ConstKind {
++    Int,
++    /// A decimal literal with a fraction.
++    Frac,
++    Float,
++    Str,
++    Bool,
++    Date,
++    Ts,
++    Null,
++}
++
++type Const = (&'static str, ConstKind);
++
++/// What a form over a column evaluates to.
++#[derive(Clone, Copy)]
++enum Res {
++    /// The kind of the column.
++    Same,
++    To(Kind),
++    /// A cast of the column: its equality with a constant is a [`Known::CastComparison`].
++    Cast(Kind),
++    /// The kind of the column, by arithmetic that makes NaN of infinite floats.
++    Arith,
++}
++
++type Form = (&'static str, Res);
++
++const OPS: &[&str] = &["=
 ```
 
 ---
 
-### Incident Patch 3: `bce149c0` (2026-12-01)
-**Commit Message**: ci: speed up release builds and post-release benchmarks (#21277)
+### Incident Patch 2: `7781e419` (2026-12-03)
+**Commit Message**: fix(storage): fix wrong results from NULL min/max in column statistics (#21232)
 
-* ci: speed up release builds and post-release benchmarks
+* fix(storage): stop reading null statistics bounds as all NULL
 
-* ci: give parallel local benchmark failure artifacts distinct names
+Null bounds in column statistics were read as "every row is NULL". They
+say less: the rows hold no non-null value of that leaf column. They are
+also the bounds of an array leaf without elements and of a tuple field
+that is NULL, so `a IS NOT NULL` lost rows holding `[]`, DELETE WHERE
+a IS NULL removed them, and a map column holding `{}` and NULL panicked
+after segment compaction.
 
-**File**: `.github/actions/benchmark_cloud/action.yml` (modified, +8/-2)
+That the rows are all NULL is now told by the null count being the row
+count, which range pruning takes as an input. Leaves below an array, a
+map or a tuple no longer decide row-level nulls, and null bounds without
+that proof leave the domain unrestricted.
+
+A bound that is null next to a known bound means that side is unknown.
+This gives a string max without a short upper bound a representation.
+When the retained prefix is all U+10FFFF, the stream writer failed the
+INSERT and the batch writer dropped the whole entry. Both now keep the
+lower bound, the null count and the NDV, and store the upper bound as
+null. Merging keeps that side unknown, and deserialization 
+
+**File**: `Cargo.lock` (modified, +0/-1)
 ```diff
-@@ -26,6 +26,10 @@ inputs:
-     description: "Warehouse cache size"
-     required: false
-     default: "0"
-+  warehouse:
-+    description: "Warehouse name; defaults to benchmark-<run_id>. Jobs that run in parallel need distinct names."
-+    required: false
-+    default: ""
-   tries:
-     description: "Number of attempts per query (1-3)"
-     required: false
-@@ -71,6 +75,8 @@ runs:
-           fi
-         fi
-         echo "tries=$tries" >> $GITHUB_OUTPUT
-+        warehouse="${{ inputs.warehouse }}"
-+        echo "warehouse=${warehouse:-benchmark-${{ inputs.run_id }}}" >> $GITHUB_OUTPUT
- 
-     - name: Run Benchmark
-       working-directory: benchmark
-@@ -88,7 +94,7 @@ runs:
-         CLOUD_USER: ${{ inputs.cloud_user }}
-         CLOUD_PASSWORD: ${{ inputs.cloud_password }}
-         CLOUD_GATEWAY: ${{ inputs.cloud_gateway }}
--        CLOUD_WAREHOUSE: benchmark-${{ inputs.run_id }}
-+        CLOUD_WAREHOUSE: ${{ steps.prepare.outputs.warehouse }}
-         RUSTFLAGS: ""
-         CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: cc
-       shell: bash
-@@ -114,4 +120,4 @@ runs:
-       env:
-         BENDSQL_DSN: "databend://${{ inputs.cloud_user }}:${{ inputs.cloud_password }}@${{ inputs.cloud_gateway }}:443"
-       run: |
--        echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql
-+        echo "DROP WAREHOUSE IF EXISTS '${{ steps.prepare.outputs.warehouse }}';" | bendsql
+@@ -6170,7 +6170,6 @@ dependencies = [
+  "databend-common-exception",
+  "databend-common-expression",
+  "databend-common-frozen-api",
+- "databend-common-functions",
+  "databend-common-io",
+  "databend-common-meta-app",
+  "databend-common-statistics",
 ```
 
-**File**: `.github/actions/benchmark_local/action.yml` (modified, +1/-1)
+**File**: `src/query/catalog/src/runtime_filter_info.rs` (modified, +70/-27)
 ```diff
-@@ -33,7 +33,7 @@ runs:
-       if: failure()
-       uses: ./.github/actions/artifact_failure
-       with:
--        name: benchmark_local
-+        name: benchmark_local-${{ inputs.dataset }}
+@@ -44,6 +44,9 @@ pub type RuntimeScanFilterFuture = Pin<Box<dyn Future<Output = ()> + Send + 'sta
+ pub struct RuntimeScanStatistics<'a> {
+     pub column_stats: Option<&'a HashMap<ColumnId, ColumnStatistics>>,
+     pub virtual_column_stats: Option<&'a HashMap<ColumnId, ColumnStatistics>>,
++    /// The number of rows the statistics cover, when known. It takes a known
++    /// row count to tell that a column is entirely NULL.
++    pub row_count: Option<u64>,
+ }
  
-     - name: Prepare Metadata
-       working-directory: benchmark
-```
-
-**File**: `.github/actions/build_linux/action.yml` (modified, +13/-4)
-```diff
-@@ -34,7 +34,7 @@ runs:
-       uses: ./.github/actions/setup_build_tool
-       with:
-         target: ${{ inputs.target }}
--        bypass_env_vars: RUSTFLAGS,RUST_LOG,DATABEND_RELEASE_VERSION,DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY,DATABEND_ENTERPRISE_LICENSE_EMBEDDED,DATABEND_TELEMETRY_ENDPOINT,DATABEND_TELEMETRY_API_KEY,DATABEND_TELEMETRY_SOURCE,CARGO_PROFILE_RELEASE_OPT_LEVEL
-+        bypass_env_vars: RUSTFLAGS,CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS,CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS,RUST_LOG,DATABEND_RELEASE_VERSION,DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY,DATABEND_ENTERPRISE_LICENSE_EMBEDDED,DATABEND_TELEMETRY_ENDPOINT,DATABEND_TELEMETRY_API_KEY,DATABEND_TELEMETRY_SOURCE,CARGO_PROFILE_RELEASE_OPT_LEVEL
+ impl<'a> RuntimeScanStatistics<'a> {
+@@ -54,9 +57,15 @@ impl<'a> RuntimeScanStatistics<'a> {
+         Self {
+             column_stats,
+             virtual_column_stats,
++            row_count: None,
+         }
+     }
  
-     - name: Cross setup
-       if: startsWith(inputs.target, 'aarch64-')
-@@ -62,8 +62,11 @@ runs:
-             flags=""
-             ;;
-         esac
-+        # Per-target rustflags are joined with the `cfg(target_os = "linux")` rustflags in
-+        # .cargo/config.toml (mold, -flto=thin). RUSTFLAGS would replace them instead.
-         if [[ ! -z "${flags}" ]]; then
--          echo "RUSTFLAGS=${flags}" >> $GITHUB_ENV
-+          target_env=$(echo "${{ inputs.target }}" | tr 'a-z-' 'A-Z_')
-+          echo "CARGO_TARGET_${target_env}_RUSTFLAGS=${flags}" >> $GITHUB_ENV
-         fi
-         target=${{ inputs.target }}
-         echo "BUILD_ARCH=${target/-unknown-linux-*}" >> $GITHUB_ENV
-@@ -84,10 +87,16 @@ runs:
-       if: inputs.artifacts != 'all'
-       shell: bash
-       run: |
-+        # One cargo invocation so the binaries compile and link in parallel. Each binary
-+        # still gets the same features and profile as when built on its own.
-         artifacts="${{ inputs.artifacts }}"
-+        binaries=""
-+        for artifact in ${artifacts//,/ }; do
-+          binaries="${binaries} --bin databend-$artifact"
-+        done
-+        echo "==> building${binaries} ..."
-+        cargo build --target ${{ inputs.target }} --features ${{ inputs.features }} --profile ${{ env.BUILD_PROFILE }} ${binaries}
-         for artifact in ${artifacts//,/ }; do
--          echo "==> building databend-$artifact ..."
--          cargo build --target ${{ inputs.target }} --features ${{ inputs.features }} --profile ${{ env.BUILD_PROFILE }} --bin databend-$artifact
-           ls -lh ./target/${{ inputs.target }}/${{ env.BUILD_PROFILE }}/databend-$artifact
-         done
- 
-```
-
-**File**: `.github/workflows/main.yml` (modified, +3/-0)
-```diff
-@@ -48,6 +48,9 @@ jobs:
-       runner_arch: ARM64
-       license_type: enterprise
-       telemetry_source: "ci-main"
-+      # Same opt-level as the aarch64 build in release.yml, so every merge warms the
-+      # sccache entries the weekly Release reads (keys include opt-level).
-+      release_opt_level: "3"
- 
-   # macOS safety net: PRs only run this for platform-sensitive paths, so
-   # every merge is checked here. Not a gate; failures surface as a red Main run.
-```
-
-**File**: `.github/workflows/release.yml` (modified, +2/-1)
-```diff
-@@ -245,7 +245,8 @@ jobs:
-         with:
-           sha: ${{ github.sha }}
-           target: ${{ matrix.target }}
--          artifacts: sqllogictests,metactl,meta,query
-+          # docker_service and the PR/release benchmarks download only these from `docker`.
-+          artifacts: metactl,meta,query
-           features: python-udf
-           category: docker
- 
-```
-
-**File**: `.github/workflows/reuse.benchmark.yml` (modified, +25/-12)
-```diff
-@@ -54,7 +54,6 @@ jobs:
-           # (default config, CLUSTER BY table) on a 16-vCPU runner.
-           - { dataset: hits, size: 16c, timeout: 60 }
-       fail-fast: true
--      max-parallel: 1
-     env:
-       RUNNER_PROVIDER: aws
-     steps:
-@@ -134,23 +133,20 @@ jobs:
-         run: |
-           echo "DROP DATABASE IF EXISTS load_test_${{ inputs.run_id }};" | bendsql -o table
-           echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql -o table
--          echo 'VACUUM TEMPORARY FILES;' | bendsql -o table
--          echo 'VACUUM DROP TABLE;' | bendsql -o table
- 
-   cloud:
-     runs-on: ubuntu-latest
--    needs: load
-     strategy:
-       matrix:
-         include:
-           # The query suite completed before the previous 10m timeout. Allow another 10m
-           # for queued system-history collection and cleanup without changing benchmark code.
--          - { dataset: tpch100, size: Small, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
--          - { dataset: tpch100, size: Large, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
--          - { dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 0, tries: 1 }
--          - { dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 300, tries: 1 }
-+          # Each entry runs in parallel on its own warehouse, named by `id`.
-+          - { id: tpch100-small, dataset: tpch100, size: Small, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
-+          - { id: tpch100-large, dataset: tpch100, size: Large, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
-+          - { id: tpch1000-large, dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 0, tries: 1 }
-+          - { id: tpch1000-large-cache, dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 300, tries: 1 }
-       fail-fast: true
--      max-parallel: 1
-     steps:
-       - uses: actions/checkout@v6
-         if: inputs.source == 'release'
-@@ -174,6 +170,7 @@ jobs:
-           source_id: ${{ inputs.source_id }}
-           size: ${{ matrix.size }}
-           cache_size: ${{ matrix.cache_size }}
-+          warehouse: benchmark-${{ inputs.run_id }}-${{ matrix.id }}
-           tries: ${{ matrix.tries }}
-           version: ${{ inputs.version }}
-           cloud_user: ${{ secrets.BENCHMARK_CLOUD_USER }}
-@@ -186,10 +183,26 @@ jobs:
-         env:
-           BENDSQL_DSN: "databend://${{ secrets.BENCHMARK_CLOUD_USER }}:${{ secrets.BENCHMARK_CLOUD_PASSWORD }}@${{ secrets.BENCHMARK_CLOUD_GATEWAY }}:443/?warehouse=default"
-         run: |
--          echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql -o table
-+          echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}-${{ matrix.id }}';" | bendsql -o table
++    pub fn with_row_count(mut self, row_count: Option<u64>) -> Self {
++        self.row_count = row_count;
++        self
++    }
 +
-+  # Vacuum once after every cloud job finished, so it never purges files under a running query.
-+  cleanup:
-+    needs: [load, cloud]
-+    if: always()
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@v6
-+      - uses: ./.github/actions/setup_bendsql
-+      - name: Vacuum
-+        continue-on-error: true
-+        env:
-+          BENDSQL_DSN: "databend://${{ secrets.BENCHMARK_CLOUD_USER }}:${{ secrets.BENCHMARK_CLOUD_PASSWORD }}@${{ secrets.BENCHMARK_CLOUD_GATEWAY }}:443/?warehouse=default"
-+        run: |
-+          echo 'VACUUM TEMPORARY FILES;' | bendsql -o table
-+          echo 'VACUUM DROP TABLE;' | bendsql -o table
+     pub fn from_columns(column_stats: Option<&'a HashMap<ColumnId, ColumnStatistics>>) -> Self {
+         Self::new(column_stats, None)
+     }
+@@ -295,31 +304,40 @@ impl RuntimeTopNBoundary {
+     /// Return true only when every row in a block is strictly worse than the
+     /// current boundary. Equal values are retained for tie safety.
+     ///
+-    /// `min`/`max` describe the non-null values of the block and `null_count`
+-    /// its null rows; boundaries are never null, so null rows rank by
+-    /// `nulls_first` alone.
+-    pub fn boundary_excludes(&self, min: &Scalar, max: &Scalar, null_count: u64) -> bool {
++    /// The boundary is the published TopN value held in `self.boundary`: the
++    /// worst sort value a row may have and still make the TopN. It is never
++    /// null ([`Self::update`] ignores a null), so the null rows of a block
++    /// rank by `nulls_first` alone.
++    ///
++    /// `stat` holds the statistics of the sort column over the `row_count`
++    /// rows of a block or a segment. A null bound is an unknown bound, which
++    /// excludes nothing. Whether the rows are all NULL is decided by
++    /// [`ColumnStatistics::is_all_null`], which takes a known `row_count`,
++    /// never by null bounds alone: a segment summary may not cover the blocks
++    /// that have no statistics for the column.
++    pub fn boundary_excludes(&self, stat: &ColumnStatistics, row_count: Option<u64>) -> bool {
+         let boundary = self.boundary.read();
+         let Some(boundary) = boundary.as_ref() else {
+             return false;
+         };
  
-   comment:
--    needs: [cloud, local]
-+    needs: [load, cloud, local]
-     if: inputs.source == 'pr'
-     runs-on: ubuntu-latest
-     steps:
-@@ -244,7 +257,7 @@ jobs:
-           number: ${{ inputs.source_id }}
+         // Under NULLS FIRST null rows sort before the boundary and stay
+         // candidates forever.
+-        if self.nulls_first && null_count > 0 {
++        if self.nulls_first && stat.null_count > 0 {
+             return false;
+         }
  
-   archive:
--    needs: [cloud, local]
-+    needs: [load, cloud, local]
-     if: inputs.source == 'release'
-     runs-on: ubuntu-latest
-     strategy:
+-        // Blocks without non-null values have null min/max statistics. Under
+-        // NULLS LAST every such row sorts after the non-null boundary.
+-        if matches!(min, Scalar::Null) || matches!(max, Scalar::Null) {
+-            return !self.nulls_first && null_count > 0;
++        // Null rows get here only under NULLS LAST, where they sort after the
++        // boundary, which is never null.
++        if row_count.is_some_and(|row_count| stat.is_all_null(row_count)) {
++            return true;
+         }
+ 
++        // `partial_cmp` does not order a null bound against the boundary.
+         if self.asc {
+-            min.partial_cmp(boundary) == Some(CmpOrdering::Greater)
++            stat.min().partial_cmp(boundary) == Some(CmpOrdering::Greater)
+         } else {
+-            max.partial_cmp(boundary) == Some(CmpOrdering::Less)
++            stat.max().partial_cmp(boundary) == Some(CmpOrdering::Less)
+         }
+     }
+ }
+@@ -348,8 +366,7 @@ impl RuntimeScanFilter for RuntimeTopNFilter {
+             return false;
+         };
+ 
+-        self.boundary
+-            .boundary_excludes(stat.min(), stat.max(), stat.null_count)
++        self.boundary.boundary_excludes(stat, stats.row_count)
+     }
+ 
+     fn recheck_notified(&self) -> RuntimeScanFilterFuture {
+@@ -620,6 +637,10 @@ mod tests {
+         Scalar::Number(NumberScalar::Int64(value))
+     }
+ 
++    fn bounds(min: Scalar, max: Scalar, null_count: u64) -> ColumnStatistics {
++        ColumnStatistics::new(min, max, null_count, 0, None)
++    }
++
+     fn top_n_filter(
+         column_id: u32,
+         asc: bool,
+@@ -633,12 +654,12 @@ mod tests {
+     #[test]
+     fn runtime_top_n_boundary_is_monotonic_and_tie_safe() {
+         let asc = RuntimeTopNBoundary::new(true, false);
+-        assert!(!asc.boundary_excludes(&int64(11), &int64(20), 0));
++        assert!(!asc.boundary_excludes(&bounds(int64(11), int64(20), 0), None));
+ 
+         asc.update(&int64(10));
+         assert_eq!(asc.boundary(), Some(int64(10)));
+-        assert!(asc.boundary_excludes(&int64(11), &int64(20), 0));
+-        assert!(!asc.boundary_excludes(&int64(10), &int64(20), 0));
++        assert!(asc.boundary_excludes(&bounds(int64(11), int64(20), 0), None));
++        assert!(!asc.boundary_excludes(&bounds(int64(10), int64(20), 0), None));
+ 
+         // A weaker local boundary must not loosen th
 ```
 
-**File**: `.github/workflows/reuse.linux.yml` (modified, +8/-0)
+**File**: `src/query/catalog/src/table.rs` (modified, +3/-0)
 ```diff
-@@ -28,6 +28,11 @@ on:
-         type: string
-         required: false
-         default: "pr-test"
-+      release_opt_level:
-+        description: "Override `opt-level` of the release profile; empty keeps Cargo.toml"
-+        type: string
-+        required: false
-+        default: ""
+@@ -730,6 +730,9 @@ impl CompactionLimits {
+ #[derive(Debug)]
+ pub struct Bound {
+     pub value: Scalar,
++    /// `value` is not known to be the exact extreme of the column: a string
++    /// bound may have been truncated, and a null bound of a column that has
++    /// values is an unknown bound.
+     pub may_be_truncated: bool,
+ }
  
- env:
-   BUILD_PROFILE: ${{ inputs.build_profile }}
-@@ -82,6 +87,9 @@ jobs:
-         with:
-           # fetch all tags, metasrv and meta client need tag as its version.
-           fetch-depth: 0
-+      - name: Set release opt-level
-+        if: inputs.release_opt_level != ''
-+        run: echo "CARGO_PROFILE_RELEASE_OPT_LEVEL=${{ inputs.release_opt_level }}" >> $GITHUB_ENV
-       - uses: ./.github/actions/build_linux
-         timeout-minutes: 90
-         env:
+```
+
+**File**: `src/query/service/tests/it/storages/fuse/statistics.rs` (modified, +18/-10)
+```diff
+@@ -800,11 +800,14 @@ fn test_ft_stats_block_stats_string_columns_trimming() -> anyhow::Result<()> {
+         let trimmed_min = data_value_min.clone().trim_min();
+         let trimmed_max = data_value_max.clone().trim_max();
+ 
+-        // Only a prefix of U+10FFFF scalars needs a longer bound.
+-        if !is_degenerated_case(max_expr.as_str()) {
++        // A prefix of U+10FFFF scalars only has no upper bound of its length:
++        // the bound is unknown, stored as null.
++        if is_degenerated_case(max_expr.as_str()) {
++            assert_eq!(trimmed_max, Scalar::Null);
++        } else {
+             assert!(char_len(trimmed_max.as_string().unwrap()) <= STATS_STRING_PREFIX_LEN);
++            assert!(trimmed_max >= data_value_max);
+         }
+-        assert!(trimmed_max >= data_value_max);
+         assert!(char_len(trimmed_min.as_string().unwrap()) <= STATS_STRING_PREFIX_LEN);
+         assert!(trimmed_min <= data_value_min);
+         Ok(())
+@@ -869,15 +872,20 @@ fn test_ft_stats_block_stats_string_columns_trimming_using_eval() -> anyhow::Res
+             gen_columns_statistics(&block, None, &schema, &BTreeMap::new(), HashMap::new())
+                 .unwrap();
+ 
+-        // Statistics are collected even when the max starts with U+10FFFF scalars:
++        // Statistics are collected even when the max starts with U+10FFFF scalars;
++        // its upper bound is then unknown, stored as null. Otherwise
+         // check that, trimmed "col_stats.max" always large than or equal to the untrimmed "max_expr"
+         let col_stats = stats_of_columns.get(&0).unwrap();
+-        assert!(
+-            col_stats.max().clone() >= max_expr.to_owned(),
+-            "left [{}]\nright [{}]",
+-            col_stats.max().clone(),
+-            max_expr
+-        );
++        if is_degenerated_case(max_expr.as_string().unwrap()) {
++            assert_eq!(col_stats.max(), &Scalar::Null);
++        } else {
++            assert!(
++                col_stats.max().clone() >= max_expr.to_owned(),
++                "left [{}]\nright [{}]",
++                col_stats.max().clone(),
++                max_expr
++            );
++        }
+         // check that, trimmed "col_stats.min always less than or equal to the untrimmed "mn_expr"
+         assert!(
+             col_stats.min().clone() <= min_expr.to_owned(),
+```
+
+**File**: `src/query/storages/common/index/benches/range_index_apply.rs` (modified, +6/-6)
+```diff
+@@ -163,7 +163,7 @@ mod range_index_apply {
+         let blocks = block_stats(&schema);
+         let kept = blocks
+             .iter()
+-            .filter(|stats| index.apply(stats, None, None, |_| false).unwrap())
++            .filter(|stats| index.apply(stats, None, None, None, |_| false).unwrap())
+             .count();
+         assert_eq!(kept, MATCHING_BLOCKS);
+         (index, blocks)
+@@ -178,7 +178,7 @@ mod range_index_apply {
+             let mut kept = 0usize;
+             for stats in &blocks {
+                 if index
+-                    .apply(divan::black_box(stats), None, None, |_| false)
++                    .apply(divan::black_box(stats), None, None, None, |_| false)
+                     .unwrap()
+                 {
+                     kept += 1;
+@@ -195,10 +195,10 @@ mod range_index_apply {
+     fn single_block_short_circuit(bencher: divan::Bencher, in_len: usize) {
+         let (index, blocks) = build_index(in_len);
+         let stats = blocks.last().unwrap();
+-        assert!(!index.apply(stats, None, None, |_| false).unwrap());
++        assert!(!index.apply(stats, None, None, None, |_| false).unwrap());
+         bencher.bench(|| {
+             index
+-                .apply(divan::black_box(stats), None, None, |_| false)
++                .apply(divan::black_box(stats), None, None, None, |_| false)
+                 .unwrap()
+         });
+     }
+@@ -209,10 +209,10 @@ mod range_index_apply {
+     fn single_block_kept(bencher: divan::Bencher, in_len: usize) {
+         let (index, blocks) = build_index(in_len);
+         let stats = blocks.first().unwrap();
+-        assert!(index.apply(stats, None, None, |_| false).unwrap());
++        assert!(index.apply(stats, None, None, None, |_| false).unwrap());
+         bencher.bench(|| {
+             index
+-                .apply(divan::black_box(stats), None, None, |_| false)
++                .apply(divan::black_box(stats), None, None, None, |_| false)
+                 .unwrap()
+         });
+     }
+```
+
+**File**: `src/query/storages/common/index/src/bloom_index.rs` (modified, +3/-1)
+```diff
+@@ -485,9 +485,11 @@ impl BloomIndex {
+                     .column_id_of(&id)
+                     .ok()
+                     .and_then(|col_id| {
++                        // The row count is not at hand here. Blocks whose column
++                        // holds no value are left to range pruning, which runs first.
+                         column_stats
+                             .get(&col_id)
+-                            .map(|stat| statistics_to_domain(vec![stat], &ty))
++                            .map(|stat| statistics_to_domain(vec![stat], &ty, None))
+                     })
+                     .unwrap_or_else(|| Domain::full(&ty));
+                 (id, domain)
+```
+
+**File**: `src/query/storages/common/index/src/range_index.rs` (modified, +81/-29)
+```diff
+@@ -184,25 +184,38 @@ impl RangeIndex {
+     }
+ 
+     /// Whether a block with these statistics may have a row where the expression is true:
+-    /// `false` only when it folds to a constant false.
++    /// `false` only when it folds to a constant false. See [`Self::fold`] for `row_count`.
+     pub fn apply<F>(
+         &self,
+         stats: &StatisticsOfColumns,
++        row_count: Option<u64>,
+         spatial_stats: Option<&StatisticsOfSpatialColumns>,
+         virtual_col_stats: Option<&VirtualColumnStatsOfNames>,
+         column_is_default: F,
+     ) -> Result<bool>
+     where
+         F: Fn(&ColumnId) -> bool,
+     {
+-        Ok(self.fold(stats, spatial_stats, virtual_col_stats, column_is_default)? != Some(false))
++        let fold = self.fold(
++            stats,
++            row_count,
++            spatial_stats,
++            virtual_col_stats,
++            column_is_default,
++        )?;
++        Ok(fold != Some(false))
+     }
+ 
+     /// The constant the expression folds to on a block with these statistics, if it folds to
+     /// one: `Some(true)` when it is true for every row of the block, `Some(false)` for none.
++    ///
++    /// `row_count` is the number of rows `stats` describe. It is what distinguishes a
++    /// column without values from one whose bounds are unknown; without it, null bounds
++    /// leave the domain of a column unrestricted.
+     pub fn fold<F>(
+         &self,
+         stats: &StatisticsOfColumns,
++        row_count: Option<u64>,
+         spatial_stats: Option<&StatisticsOfSpatialColumns>,
+         virtual_col_stats: Option<&VirtualColumnStatsOfNames>,
+         column_is_default: F,
+@@ -230,15 +243,16 @@ impl RangeIndex {
+                         let column_stat = stat.to_column_statistics();
+                         let data_type = DataType::from(&stat.data_type);
+                         if slot.data_type == data_type {
+-                            statistics_to_domain(vec![&column_stat], &data_type)
++                            statistics_to_domain(vec![&column_stat], &data_type, row_count)
+                         } else if let Some(converted_stat) = cast_virtual_column_statistics(
+                             &column_stat,
+                             &data_type,
+                             &slot.data_type,
+                         ) {
+-                            statistics_to_domain(vec![&converted_stat], &slot.data_type)
++                            statistics_to_domain(vec![&converted_stat], &slot.data_type, row_count)
+                         } else if cast_input_columns.contains(&slot.name) {
+-                            let domain = statistics_to_domain(vec![&column_stat], &data_type);
++                            let domain =
++                                statistics_to_domain(vec![&column_stat], &data_type, row_count);
+                             virtual_column_types.insert(slot.name.clone(), data_type);
+                             domain
+                         } else {
+@@ -250,16 +264,37 @@ impl RangeIndex {
+                 }
+                 Some(column_ids) => {
+                     let mut column_stats = Vec::with_capacity(column_ids.len());
++                    // Statistics made up for a column the block does not store and
++                    // whose default is NULL, with their position in `column_stats`.
++                    // Blocks that store all their columns never fill it.
++                    let mut null_defaults = Vec::new();
+                     for column_id in column_ids {
+                         if let Some(stat) = stats.get(column_id) {
+                             column_stats.push(stat);
+                         } else if column_is_default(column_id) {
+-                            if let Some(stat) = self.default_stats.get(column_id) {
+-                                column_stats.push(stat);
++                            match self.default_stats.get(column_id) {
++                                Some(stat) if !(stat.min.is_null() && stat.max.is_null()) => {
++                                    column_stats.push(stat);
++                                }
++                                // With a NULL default every row of the block reads as
++                                // NULL: the null count is the row count of the block.
++                                // Without a row count the column has no statistics.
++                                Some(stat) => {
++                                    if let Some(row_count) = row_count {
++                                        let mut null_default = stat.clone();
++                                        null_default.null_count = row_count;
++                                        null_defaults.push((column_stats.len(), null_default));
++                                        column_stats.push(stat);
++                                    }
++                                }
++                                None => {}
+                             }
+                         }
+           
+```
+
+**File**: `src/query/storages/common/index/tests/it/range_pruner.rs` (modified, +176/-24)
+```diff
+@@ -120,7 +120,7 @@ fn test_range_index_prunes_integer_column_eq_numeric_string_literal() {
+     let expr = parse_expr("a = '4'", &[("a", Int32Type::data_type())]);
+     let index = RangeIndex::try_create(func_ctx, &expr, schema, Default::default()).unwrap();
+ 
+-    assert!(!index.apply(&stats, None, None, |_| false).unwrap());
++    assert!(!index.apply(&stats, None, None, None, |_| false).unwrap());
+ }
+ 
+ #[test]
+@@ -138,7 +138,7 @@ fn test_range_index_prunes_nullable_integer_column_eq_numeric_string_literal() {
+     let expr = parse_expr("a = '4'", &[("a", Int32Type::data_type().wrap_nullable())]);
+     let index = RangeIndex::try_create(func_ctx, &expr, schema, Default::default()).unwrap();
+ 
+-    assert!(!index.apply(&stats, None, None, |_| false).unwrap());
++    assert!(!index.apply(&stats, None, None, None, |_| false).unwrap());
+ }
+ 
+ /// `fold` tells the blocks where a filter is true for every row from those where it is false for
+@@ -167,7 +167,7 @@ fn test_range_index_folds_string_comparisons_with_empty_string() {
+         let index =
+             RangeIndex::try_create(func_ctx.clone(), &expr, schema.clone(), Default::default())
+                 .unwrap();
+-        index.fold(&stats, None, None, |_| false).unwrap()
++        index.fold(&stats, None, None, None, |_| false).unwrap()
+     };
+ 
+     // Without an empty string in the block, `<> ''` and `> ''` hold for every row.
+@@ -233,7 +233,7 @@ fn test_range_index_folds_cast_comparisons_with_exact_constants_only() {
+         let index =
+             RangeIndex::try_create(func_ctx.clone(), &expr, schema.clone(), Default::default())
+                 .unwrap();
+-        index.fold(&stats, None, None, |_| false).unwrap()
++        index.fold(&stats, None, None, None, |_| false).unwrap()
+     };
+ 
+     // The conversion keeps these constants.
+@@ -338,7 +338,7 @@ fn test_range_index_keeps_blocks_of_empty_arrays_and_maps() {
+             RangeIndex::try_create(func_ctx.clone(), &expr, schema.clone(), Default::default())
+                 .unwrap();
+         assert!(
+-            index.apply(&stats, None, None, |_| false).unwrap(),
++            index.apply(&stats, Some(1), None, None, |_| false).unwrap(),
+             "{filter}"
+         );
+     }
+@@ -374,7 +374,7 @@ fn test_range_index_prunes_by_virtual_column_statistics() {
+ 
+     assert!(
+         !index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -409,7 +409,7 @@ fn test_range_index_prunes_typed_virtual_column_with_converted_statistics() {
+ 
+     assert!(
+         !index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -441,7 +441,7 @@ fn test_range_index_keeps_typed_virtual_column_when_statistics_cast_overflows()
+ 
+     assert!(
+         index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -477,7 +477,7 @@ fn test_range_index_prunes_try_cast_virtual_column_by_physical_type() {
+ 
+     assert!(
+         !index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -513,7 +513,7 @@ fn test_range_index_keeps_variant_function_with_typed_virtual_column_statistics(
+ 
+     assert!(
+         index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -549,7 +549,7 @@ fn test_range_index_keeps_mixed_cast_and_variant_function_virtual_column_referen
+ 
+     assert!(
+         index
+-            .apply(&Default::default(), None, Some(&stats), |_| false)
++            .apply(&Default::default(), None, None, Some(&stats), |_| false)
+             .unwrap()
+     );
+ }
+@@ -571,7 +571,7 @@ fn test_range_index_keeps_without_virtual_column_statistics() {
+ 
+     assert!(
+         index
+-            .apply(&Default::default(), None, None, |_| false)
++            .apply(&Default::default(), None, None, None, |_| false)
+             .unwrap()
+     );
+ }
+@@ -624,11 +624,15 @@ fn test_range_index_keeps_nullable_boolean_cast_under_is_true() {
+     let index = RangeIndex::try_create(func_ctx.clone(), &expr, schema.clone(), Default::default())
+         .unwrap();
+ 
+-    assert!(index.apply(&stats, None, None, |_| false).unwrap());
++    assert!(index.apply(&stats, None, None, None, |_| false).unwrap());
+ 
+     let inverted_index =
+         RangeIndex::try_create(func_ctx, &inverted_expr, schema, Default::default()).unwrap();
+-    assert!(inverted_index.apply(&stats, None, None, |_| false).unwrap());
++    assert!(
++        inverted_index
++            .apply(&stats, 
+```
+
+---
+
+### Incident Patch 3: `8ff0ac04` (2026-12-03)
+**Commit Message**: fix(query): keep history ETL workers alive after SQL panics (#21295)
+
+**File**: `src/query/service/src/history_tables/global_history_log.rs` (modified, +6/-4)
+```diff
+@@ -19,6 +19,7 @@ use std::time::Duration;
+ 
+ use databend_common_base::base::GlobalInstance;
+ use databend_common_base::runtime::CaptureLogSettings;
++use databend_common_base::runtime::CatchUnwindFuture;
+ use databend_common_base::runtime::MemStat;
+ use databend_common_base::runtime::Runtime;
+ use databend_common_base::runtime::ThreadTracker;
+@@ -28,6 +29,7 @@ use databend_common_config::GlobalConfig;
+ use databend_common_config::InnerConfig;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
++use databend_common_exception::ResultExt;
+ use databend_common_expression::DataBlock;
+ use databend_common_license::license::Feature;
+ use databend_common_license::license_manager::LicenseManagerSwitch;
+@@ -225,10 +227,10 @@ impl GlobalHistoryLog {
+         tracking_payload.mem_stat = Some(MemStat::create(format!("Query-{}", query_id)));
+         // prevent log table from logging its own logs
+         tracking_payload.capture_log_settings = Some(CaptureLogSettings::capture_off());
+-        tracking_payload
+-            .tracking(self.do_execute(sql, query_id))
+-            .await?;
+-        Ok(())
++        CatchUnwindFuture::create(tracking_payload.tracking(self.do_execute(sql, query_id)))
++            .await
++            .with_context(|| "history table SQL panicked")
++            .flatten()
+     }
+ 
+     async fn do_execute(&self, sql: &str, query_id: String) -> Result<()> {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21277** (2026-12-01): ci: speed up release builds and post-release benchmarks (@bohutang)
-- **PR #21275** (2026-12-01): ci(query): test VARIANT timestamp text up to 9999-12-31 (@TCeason)
-- **PR #21272** (2026-12-01): chore(query): truncate large expression value error display (@b41sh)
-- **PR #21271** (2026-12-01): fix(query): restore branch-free runtime bloom check on aarch64 (@dqhl76)
-- **PR #21270** (2026-12-01): ci: build Dev CI binaries without ThinLTO (@bohutang)
-- **PR #21269** (2026-12-01): feat(query): write recluster merge outputs in parallel (@zhang2014)
+- **PR #21302** (2026-12-03): ci: separate read-only PR checks from labeling (@bohutang)
+- **PR #21300** (2026-12-04): fix(query): bind SQL parameters before planner rewrites (@youngsofun)
+- **PR #21295** (2026-12-03): fix(query): keep history ETL workers alive after SQL panics (@dqhl76)
+- **PR #21294** (2026-12-03): refactor(query): move expressions by value and resolve planner call types (@KKould)
+- **PR #21288** (2026-12-02): fix(query): avoid dropping final exchange blocks on close race (@dqhl76)
+- **PR #21287** (2026-12-02): refactor(query): feed lazy prune segments synchronously (@dqhl76)
 
 ---
 
@@ -2076,76 +2439,72 @@ Flight RPC payload of KILL, are unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): restore branch-free runtime bloom check on aarch64
+## X. query): pruned scans select the rows where the filter is true
 
 **RULE**:
-When implementing operations in `src/query/catalog/src/sbbf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/common/base/src/runtime/runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a692d2e`: query): restore branch-free runtime bloom check on aarch64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `538e4dfa`: query): pruned scans select the rows where the filter is true. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/catalog/src/sbbf.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/base/src/runtime/runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[cfg(not(target_arch = "x86_64"))]
-use core::simd::cmp::SimdPartialEq;
-use databend_common_expression::types::MutableBitmap;
-    ///
-    /// Tests all eight words at once, with no data-dependent branch. On aarch64 this is several
-    /// times faster than testing the words one by one, whose early exit mispredicts at the word
-    /// fill of runtime filters (about half the bits set).
-    #[cfg(not(target_arch = "x86_64"))]
-    #[inline]
-    fn check(&self, hash: u32) -> bool {
-        let mask = Self::mask_simd(hash);
-        (U32x8::from_array(self.0) & mask)
-            .simd_ne(U32x8::splat(0))
-            .all()
+use std::future::poll_fn;
+use std::pin::pin;
+use std::task::Waker;
+        block_in_place_on(&self.handle, future)
+            .with_context(|| "failed to block on future".to_string())
+            .flatten()
+    block_in_place_on(&tokio::runtime::Handle::current(), future)
+    block_in_place_on(handle, future)
+            Ok(block_in_place_on(&handler, future))
+        }
     }
+}
 
-    /// Returns true when every bit that is set in the result of mask is also set in the block.
-    ///
-    /// x86_64 builds target SSE4.2, which has no per-lane variable shift, so the SIMD form
-    /// compiles to scalar lane code there. Batches use `check_hash_batch_avx2` when available.
-    #[cfg(target_arch = "x86_64")]
-    /// Check a batch of hashes. Bit `i` of the result is set when `hashes[i]` may be in the filter.
-    pub fn check_hash_batch(&self, hashes: &[u64]) -> MutableBitmap {
-            let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len(
+/// Blocks the thread on `future`, on the runtime of `handle`.
+///
+/// The thread may already be blocked on an outer future by a `block_on`, which parks the
+/// thread on the same parker as this nested one. The nested `block_on` then consumes a wake of
+/// the outer future that arrives before the nested future is done, and the outer future is
+/// never polled again. So the parker is notified once more when the nested future is done:
+/// the outer `block_on` polls its future again, which changes nothing if no wake was lost.
+fn block_in_place_on<F: Future>(handle: &Handle, future: F) -> F::Output {
+    struct Parker(Option<Waker>);
+
+    impl Drop for Parker {
+        fn drop(&mut self) {
+            if let Some(waker) = self.0.take() {
+                waker.wake();
+            }
+
+    let mut parker = Parker(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Check a batch of hashes. The callback is triggered for each matching hash index.
-    pub fn check_hash_batch<F>(&self, hashes: &[u64], mut on_match: F)
-    where F: FnMut(usize) {
-            unsafe { self.check_hash_batch_avx2(hashes, &mut on_match) };
-            return;
-        for (idx, &hash) in hashes.iter().enumerate() {
-            let block_index = self.hash_to_block_index(hash);
-            if self.0[block_index].check(hash as u32) {
-                on_match(idx);
-            }
-        }
-        let mut matched = 0;
-        sbbf.check_hash_batch(&hashes, |_| matched += 1);
-        assert_eq!(matched, hashes.len());
-        let expected = probes
-            .iter()
-            .enumerate()
-            .filter_map(|(index, &hash)| sbbf.check_hash(hash).then_some(index))
-            .collect::<Vec<_>>();
-        let mut actual = Vec::new();
-        sbbf.check_hash_batch(&probes, |index| actual.push(index));
-
-        assert_eq!(actual, expected);
+        #[allow(clippy::disallowed_methods)]
+        tokio::task::block_in_place(|| {
+            self.handle
+                .block_on(future)
+                .with_context(|| "failed to block on future".to_string())
+                .flatten()
+        })
+    #[expect(clippy::disallowed_methods)]
+    tokio::task::block_in_place(|| tokio::runtime::Handle::current().block_on(future))
+    #[expect(clippy::disallowed_methods)]
+    tokio::task::block_in_place(|| handle.block_on(future))
+            #[expect(clippy::disallowed_methods)]
+            Ok(tokio::task::block_in_place(|| handler.block_on(future)))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a692d2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `538e4dfa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

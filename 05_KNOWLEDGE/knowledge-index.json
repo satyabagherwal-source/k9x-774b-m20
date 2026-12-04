@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T04:24:48.661Z",
+  "last_updated": "2026-12-04T04:34:44.126Z",
   "total_verified_learnings": 9211,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30182,
+  "total_items": 30185,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2de693d7c193ba403d297dd13c4dad576b82fc5ad9836f0761dff7f0789bf984",
+      "content_hash": "1916d533fb7ff06994077e0d176f6eab413cd4d8551610be7eec0ed6b12820e9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:23:39.001Z"
+      "persisted_at": "2026-12-04T04:34:43.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c49dd4856e5ecc0c2fa4acf5e73efa8503b9d1984bb53bcb5434587c863a43a0",
+      "content_hash": "d8492ac619c04f575b2bb1afada983a6472fa0bd9a00c92ac011414ac818f100",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T03:23:39.256Z"
+      "persisted_at": "2026-12-04T04:34:44.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -218950,8 +218950,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "37dee804",
-      "content_hash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
+      "source_version": "748c1af6",
+      "content_hash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -219064,6 +219064,11 @@
           "number": 11939,
           "title": "publish lineage of transaction writes only on commit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12172,
+          "title": "pruned scans select the rows where the filter is true",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219071,7 +219076,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T07:27:07.617Z",
+      "verified_at": "2026-12-04T04:34:37.216Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219113,10 +219118,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "b327d5ad",
-      "content_hash": "41c269c4dbec327d4a6a1718854d4b7fa04c60ef8a36d7131f60db6bdee6e264",
+      "source_version": "748c1af6",
+      "content_hash": "cd6ab7a1f6a5180a572fea628ae097aa3a04a9beac0ae673aebf95bf3e763014",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:11:09.983Z"
+      "persisted_at": "2026-12-04T04:34:38.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend",
@@ -219125,10 +219130,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "37dee804",
-      "content_hash": "5e03feddffc8d4e554563abdbec6017ced57468e84a258033aec4bf5b80ab083",
+      "source_version": "748c1af6",
+      "content_hash": "156e3480b3db5768b42a04fb4abd655a0af3fb67aa3bb0cc38bbe61471208866",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T07:27:09.036Z"
+      "persisted_at": "2026-12-04T04:34:38.302Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -254327,9 +254332,9 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "d8a49d69faaadb762742d2768b9a7949a82c6fec75934b704ec06c6eccf3c094",
+      "content_hash": "9f656400aff5a4ab2c816695554bccfba577120ae0ba307fe5ac193c85fe9e31",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T15:11:45.500Z"
+      "persisted_at": "2026-12-04T04:34:42.721Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-databendlabs-databend-learning",
@@ -254339,9 +254344,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff46f3736aa105555bc3ac6f6c907709b7860a8cab4c9781165d3bad8aa4c257",
+      "content_hash": "a0a27996b7fac886ea8dd767f8374f3ae346efab84c4bdbd649d7dfa0b1b5dad",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:19:24.498Z"
+      "persisted_at": "2026-12-04T04:34:42.986Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -259686,7 +259691,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
+      "content_hash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
       "dossier_path": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md",
       "promoted_rules": [],
@@ -259695,7 +259700,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T07:48:51.089Z",
+      "verified_at": "2026-12-04T04:34:21.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259712,9 +259717,9 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "repository": "microsoft/Florence-2-base",
       "source_version": "hf-microsoft-florence-2-base",
-      "content_hash": "869ff7f5d8417b2662255fa9fc15f5e89c26d06f80fd6803a831e3e9ebe65c83",
+      "content_hash": "1c98deba8e0f10066fe59eb401b7f020d8cadae421b537b279da7ca769749546",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:48:51.624Z"
+      "persisted_at": "2026-12-04T04:34:22.496Z"
     },
     "learn-github-jellyfin-swiftfin": {
       "learning_id": "learn-github-jellyfin-swiftfin",
@@ -259858,9 +259863,9 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "repository": "hf-microsoft-florence-2-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5ff287e2e0258e9c6e0c17f72b62bb53e48e19f6302e3bd867cb8eed8a31ad4",
+      "content_hash": "adf7dbf9a178aef7d0f49dbbd3093683be440e7d46f8512c04ad96d3219a5c8d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T07:49:12.027Z"
+      "persisted_at": "2026-12-04T04:34:41.552Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",
@@ -367338,13 +367343,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5QPX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P5IK-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "481d9ebbc4977ce171209cd3a7a2d1595272bdb9087e7c44d74bea9693cc200e",
+      "content_hash": "311c76142b90a38fbe087da5c077f8e53267fbada98e3cc573d44108be2faab1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T03:23:38.761Z"
+      "persisted_at": "2026-12-04T04:34:43.631Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -418062,6 +418067,44 @@
       "content_hash": "a2fffcd68ecd7b731d466cefe44f775983a3ae4d84735ef4603b8b1ab6a4c25c",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T04:24:47.065Z"
+    },
+    "rule-12172": {
+      "learning_id": "rule-12172",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12172,
+      "title": "pruned scans select the rows where the filter is true",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "748c1af6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T04:34:37.216Z"
+    },
+    "candidate_directive-pruned-scans-select-the-rows-where-the-filter-is-true": {
+      "item_id": "candidate_directive-pruned-scans-select-the-rows-where-the-filter-is-true",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P111-pruned-scans-select-the-rows-where-the-filter-is-true.md",
+      "title": "pruned scans select the rows where the filter is true",
+      "repository": "databendlabs/databend",
+      "source_version": "748c1af6",
+      "content_hash": "465cb24264eeaefb6c15e93aa1ffa7e5eabd8d4a47dd1c7d2a4d8ee57b0c71f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:34:37.817Z"
+    },
+    "candidate_directive-query-pruned-scans-select-the-rows-where-the-filter-is-true": {
+      "item_id": "candidate_directive-query-pruned-scans-select-the-rows-where-the-filter-is-true",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P4MF-query-pruned-scans-select-the-rows-where-the-filter-is-true.md",
+      "title": "query): pruned scans select the rows where the filter is true",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ebdedc3aa58a9fce13c022d87bed424aaf29f863e074800ba9ffff51c68fef3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T04:34:42.475Z"
     }
   },
   "ai-builder-brain": {

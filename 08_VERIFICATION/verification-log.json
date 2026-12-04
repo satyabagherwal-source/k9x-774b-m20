@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-VK65",
-    "timestamp": "2026-12-02T18:08:10.973Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-87IP",
-    "timestamp": "2026-12-02T18:18:01.105Z",
-    "repository": "zeronsh/zeron",
-    "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-8C83",
     "timestamp": "2026-12-02T18:18:07.203Z",
     "repository": "crossplane/crossplane",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "604cf6d08e822826a18035318b3830c0a84dbd8a082f05426a9c95f04525262d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OOZI",
+    "timestamp": "2026-12-04T04:34:22.206Z",
+    "repository": "microsoft/Florence-2-base",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-P0SU",
+    "timestamp": "2026-12-04T04:34:37.518Z",
+    "repository": "databendlabs/databend",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

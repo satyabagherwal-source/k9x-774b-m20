@@ -15984,3 +15984,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `595cc34f` | Multi-dimensional audit evidence | 2026-12-04T04:14:50.950Z |
 | `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-04T04:24:25.057Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `3b7de99e` | Multi-dimensional audit evidence | 2026-12-04T04:24:41.982Z |
+| `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-04T04:34:22.212Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `748c1af6` | Multi-dimensional audit evidence | 2026-12-04T04:34:37.524Z |

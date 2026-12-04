@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T04:24:48.859Z",
+  "last_updated": "2026-12-04T04:34:44.331Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T02:43:19.688Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-04T03:23:38.349Z",
+      "processed_at": "2026-12-04T04:34:43.234Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2953,7 +2953,7 @@
       "staged_for_review": 0
     },
     "databendlabs-databend-learnings.md": {
-      "processed_at": "2026-12-02T11:19:23.478Z",
+      "processed_at": "2026-12-04T04:34:41.831Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3078,7 +3078,7 @@
       "staged_for_review": 1
     },
     "hf-microsoft-florence-2-base-learnings.md": {
-      "processed_at": "2026-11-29T07:49:11.758Z",
+      "processed_at": "2026-12-04T04:34:41.237Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4363,7 +4363,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7539,
+  "total_dossiers_evaluated": 7542,
   "total_canonical_promoted": 707,
-  "total_staged_for_review": 5693
+  "total_staged_for_review": 5695
 }

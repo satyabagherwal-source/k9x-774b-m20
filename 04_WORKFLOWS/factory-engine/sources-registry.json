@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T03:55:07.397Z",
+    "lastChecked": "2026-12-04T04:34:33.333Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T03:55:07.397Z"
+    "lastVerified": "2026-12-04T04:34:33.333Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T04:24:45.490Z",
-    "lastVerified": "2026-12-04T04:24:45.490Z",
+    "lastChecked": "2026-12-04T04:34:41.053Z",
+    "lastVerified": "2026-12-04T04:34:41.053Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1443,9 +1443,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-03T23:48:45.516Z",
+    "lastChecked": "2026-12-04T04:34:28.333Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-03T23:48:45.516Z"
+    "lastVerified": "2026-12-04T04:34:28.333Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -2195,14 +2195,14 @@
     "officialUrl": "https://github.com/databendlabs/databend",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T07:27:06.295Z",
-    "lastVerified": "2026-12-03T07:27:06.295Z",
+    "lastChecked": "2026-12-04T04:34:36.090Z",
+    "lastVerified": "2026-12-04T04:34:36.090Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
+    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3711,9 +3711,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-03T09:05:56.320Z",
+    "lastChecked": "2026-12-04T04:34:25.741Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-03T09:05:56.320Z"
+    "lastVerified": "2026-12-04T04:34:25.741Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -4554,9 +4554,9 @@
   "zseven-w-openpencil": {
     "name": "openpencil",
     "officialUrl": "https://github.com/ZSeven-W/openpencil",
-    "lastChecked": "2026-12-01T21:52:16.477Z",
+    "lastChecked": "2026-12-04T04:34:23.435Z",
     "revisionIdentifier": "638fd3b6",
-    "lastVerified": "2026-12-01T21:52:16.477Z"
+    "lastVerified": "2026-12-04T04:34:23.435Z"
   },
   "openyurtio-openyurt": {
     "name": "openyurt",
@@ -4911,9 +4911,9 @@
   "webrtc-rs-webrtc": {
     "name": "webrtc",
     "officialUrl": "https://github.com/webrtc-rs/webrtc",
-    "lastChecked": "2026-12-03T01:28:05.911Z",
+    "lastChecked": "2026-12-04T04:34:18.277Z",
     "revisionIdentifier": "fe614f00",
-    "lastVerified": "2026-12-03T01:28:05.911Z"
+    "lastVerified": "2026-12-04T04:34:18.277Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -13539,6 +13539,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
     "contentHash": "31872cc730a944069c6370685d73a09c26f0979ab8c1eed0039557749181d9c3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-florence-2-base": {
+    "name": "microsoft/Florence-2-base",
+    "officialUrl": "https://huggingface.co/microsoft/Florence-2-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T04:34:21.124Z",
+    "lastVerified": "2026-12-04T04:34:21.124Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-florence-2-base",
+    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

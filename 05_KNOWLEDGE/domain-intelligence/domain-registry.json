@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T04:24:48.426Z",
+  "last_updated": "2026-12-04T04:34:43.891Z",
   "total_records": 3292,
   "domains": {
     "A": {
@@ -10025,8 +10025,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2de693d7c193ba403d297dd13c4dad576b82fc5ad9836f0761dff7f0789bf984",
-      "created_at": "2026-12-04T03:23:39.001Z"
+      "content_hash": "1916d533fb7ff06994077e0d176f6eab413cd4d8551610be7eec0ed6b12820e9",
+      "created_at": "2026-12-04T04:34:43.891Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12281,8 +12281,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "41c269c4dbec327d4a6a1718854d4b7fa04c60ef8a36d7131f60db6bdee6e264",
-      "created_at": "2026-12-01T15:11:09.983Z"
+      "content_hash": "cd6ab7a1f6a5180a572fea628ae097aa3a04a9beac0ae673aebf95bf3e763014",
+      "created_at": "2026-12-04T04:34:38.061Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -22072,8 +22072,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "d8a49d69faaadb762742d2768b9a7949a82c6fec75934b704ec06c6eccf3c094",
-      "created_at": "2026-12-01T15:11:45.500Z"
+      "content_hash": "9f656400aff5a4ab2c816695554bccfba577120ae0ba307fe5ac193c85fe9e31",
+      "created_at": "2026-12-04T04:34:42.721Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -23759,8 +23759,8 @@
       "title": "Research & Knowledge Intelligence: microsoft/Florence-2-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-research-knowledge-intelligence-microsoft-florence-.md",
       "repository": "microsoft/Florence-2-base",
-      "content_hash": "869ff7f5d8417b2662255fa9fc15f5e89c26d06f80fd6803a831e3e9ebe65c83",
-      "created_at": "2026-11-29T07:48:51.624Z"
+      "content_hash": "1c98deba8e0f10066fe59eb401b7f020d8cadae421b537b279da7ca769749546",
+      "created_at": "2026-12-04T04:34:22.496Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-core-invariants",
@@ -23777,8 +23777,8 @@
       "title": "Research & Knowledge Intelligence: hf-microsoft-florence-2-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-microsoft-florence-2-base-learnings-research-knowledge-intelligence-hf-micros.md",
       "repository": "hf-microsoft-florence-2-base-learnings",
-      "content_hash": "c5ff287e2e0258e9c6e0c17f72b62bb53e48e19f6302e3bd867cb8eed8a31ad4",
-      "created_at": "2026-11-29T07:49:12.027Z"
+      "content_hash": "adf7dbf9a178aef7d0f49dbbd3093683be440e7d46f8512c04ad96d3219a5c8d",
+      "created_at": "2026-12-04T04:34:41.552Z"
     },
     "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jellyfin-swiftfin-learnings-core-invariants",

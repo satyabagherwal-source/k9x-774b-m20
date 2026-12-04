@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T04:24:41.991Z",
+  "last_updated": "2026-12-04T04:34:37.534Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
-      "verified_at": "2026-12-03T07:27:07.990Z",
+      "content_hash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
+      "verified_at": "2026-12-04T04:34:37.533Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T07:27:07.990Z"
+      "last_updated": "2026-12-04T04:34:37.533Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -18141,14 +18141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-microsoft-florence-2-base",
-      "content_hash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
-      "verified_at": "2026-11-29T07:48:51.387Z",
+      "content_hash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
+      "verified_at": "2026-12-04T04:34:22.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T07:48:51.387Z"
+      "last_updated": "2026-12-04T04:34:22.221Z"
     },
     "webAI-Official/TwIL-8B": {
       "repository": "webAI-Official/TwIL-8B",

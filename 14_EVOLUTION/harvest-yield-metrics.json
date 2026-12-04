@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T04:24:41.988Z",
-  "total_cycles_completed": 15118,
-  "total_learnings_persisted": 15118,
-  "total_rules_promoted": 13192,
+  "last_updated": "2026-12-04T04:34:37.530Z",
+  "total_cycles_completed": 15120,
+  "total_learnings_persisted": 15120,
+  "total_rules_promoted": 13193,
   "history": [
-    {
-      "timestamp": "2026-12-03T17:33:55.926Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T17:34:01.898Z",
-      "repository": "storybookjs/storybook",
-      "learningId": "learn-github-storybookjs-storybook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T17:34:03.971Z",
       "repository": "rook/rook",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T04:24:41.988Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T04:34:22.218Z",
+      "repository": "microsoft/Florence-2-base",
+      "learningId": "learn-huggingface-microsoft-florence-2-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T04:34:37.530Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

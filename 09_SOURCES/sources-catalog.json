@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "37dee804",
+    "sourceVersion": "748c1af6",
     "license": "Apache-2.0",
-    "contentHash": "79640b3cd15476133955e78a21ca0336902424528c730c5ec89f8f840694b1eb",
-    "lastHarvestedAt": "2026-12-03T07:27:07.980Z",
+    "contentHash": "c95909e10a43add472b5173e4c451d12f7517d71e7dab5561db3245ac4590e0f",
+    "lastHarvestedAt": "2026-12-04T04:34:37.524Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -12055,8 +12055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Florence-2-base",
     "sourceVersion": "hf-microsoft-florence-2-base",
     "license": "Open-Source",
-    "contentHash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
-    "lastHarvestedAt": "2026-11-29T07:48:51.379Z",
+    "contentHash": "415c45f8791b7d4b0e37e6e3cb6f8d38f115ba0411fb2f32ed7d3f15989d7685",
+    "lastHarvestedAt": "2026-12-04T04:34:22.212Z",
     "learningId": "learn-huggingface-microsoft-florence-2-base"
   },
   "hf-webai-official-twil-8b": {
