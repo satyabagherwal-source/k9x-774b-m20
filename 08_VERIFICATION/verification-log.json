@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-VNTB",
-    "timestamp": "2026-12-03T00:40:10.319Z",
-    "repository": "transact-rs/sqlx",
-    "learningId": "learn-github-transact-rs-sqlx",
-    "contentHash": "08b169c07a4c1bd1fd76568f9a2c79820779b35e8347b4ceb657d11383bf7f66",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-VYI8",
-    "timestamp": "2026-12-03T00:40:24.176Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "2c8e04e301c17bd79336502a4b3aebc9dc927992345f534c29f419f1987d67dd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-E4SJ",
     "timestamp": "2026-12-03T00:54:32.131Z",
     "repository": "grpc/grpc-rust",
@@ -7490,6 +7460,36 @@
     "repository": "Edge0/Edge0-145B-NVFP4",
     "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
     "contentHash": "397e4587f6c741232e28b3a256a8e52774079cdf39aa5d69ca105b2a82bf38c7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-8GVN",
+    "timestamp": "2026-12-04T11:49:39.059Z",
+    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-8L09",
+    "timestamp": "2026-12-04T11:49:44.409Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "6900c8a1371007559d622899b23ca01024d9f1001c8a2fd61af56d5e58e30070",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
     "barriers": {

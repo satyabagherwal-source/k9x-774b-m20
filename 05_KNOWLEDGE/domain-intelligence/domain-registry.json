@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T11:17:56.746Z",
-  "total_records": 3309,
+  "last_updated": "2026-12-04T11:53:10.700Z",
+  "total_records": 3313,
   "domains": {
     "A": {
       "total": 32,
@@ -91,7 +91,7 @@
       ]
     },
     "D": {
-      "total": 1195,
+      "total": 1196,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1287,7 +1287,8 @@
         "DOM-D-3F3E97F7",
         "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8-core-invariants",
         "DOM-D-6D928793",
-        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria",
+        "DOM-D-552ABB73"
       ]
     },
     "E": {
@@ -1994,7 +1995,7 @@
       ]
     },
     "H": {
-      "total": 809,
+      "total": 811,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2804,11 +2805,13 @@
         "DOM-H-039105B2",
         "domain_intelligence-technical-construction-intelligence-edge0-edge0-145b-nvfp4-core-invariants",
         "DOM-H-02A895F9",
-        "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv"
+        "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv",
+        "DOM-H-85C77973",
+        "DOM-H-126BDCE7"
       ]
     },
     "I": {
-      "total": 196,
+      "total": 197,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3005,7 +3008,8 @@
         "domain_intelligence-content-information-intelligence-checkmarx-kics-core-invariants",
         "domain_intelligence-content-information-intelligence-checkmarx-kics-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-geoportapp-geoport-desktop-core-invariants",
-        "DOM-I-E2E7E848"
+        "DOM-I-E2E7E848",
+        "DOM-I-517CC451"
       ]
     },
     "J": {
@@ -10042,8 +10046,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ef02a0b9f766486b997e99464cc350fa5065cf3c31e02623d0c0e2acd557ba36",
-      "created_at": "2026-12-04T09:15:16.880Z"
+      "content_hash": "08646f191e3c0178813196a666a1f3342137a1cf87d6a18dc08d2fb01017a13f",
+      "created_at": "2026-12-04T11:53:10.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -15104,8 +15108,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "7d9c1e6860bd0dbb561dd93bc705dc87af15590aad3791d382b234e1e2babcd4",
-      "created_at": "2026-12-03T13:17:47.399Z"
+      "content_hash": "f8583a6074f792f78cca20fd2802ff2969137de1b684d831370a6a5768e2afce",
+      "created_at": "2026-12-04T11:49:45.198Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -15173,8 +15177,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-learnings-technical-construction-intelligence-risingwa.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "9bd1fd3393be3f8cd49c90deca24731cbd7a58b4721a877d7b1162de39cb8488",
-      "created_at": "2026-12-03T13:18:26.020Z"
+      "content_hash": "73a5aaa75b6a3ed330e470db649aa25f7282888e1d42b0b7bc77e2a9ece2671d",
+      "created_at": "2026-12-04T11:53:09.154Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -15858,8 +15862,8 @@
       "title": "Technical Construction Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
-      "content_hash": "ff9809b453ab9f47c0a1c6681f4635ca4cdd7cbe14045fc1b234a9acf6027888",
-      "created_at": "2026-11-14T08:53:30.938Z"
+      "content_hash": "64e77bf6267c6610f0dded16ec9a0ac3ef9dd47ebdd0cf6747521f9611476118",
+      "created_at": "2026-12-04T11:49:39.729Z"
     },
     "DOM-H-DC52FF61": {
       "record_id": "DOM-H-DC52FF61",
@@ -15901,8 +15905,8 @@
       "title": "Technical Construction Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-g.md",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
-      "content_hash": "fe70f47891211e654a40ef64440d31191bb8e36e7abc43ee7a988a1a7b52a8b8",
-      "created_at": "2026-11-14T08:54:02.598Z"
+      "content_hash": "6fd9860a72df1801c06178414c9cbdb48e8e8b97575f0d234e15ceb46b12c473",
+      "created_at": "2026-12-04T11:51:00.280Z"
     },
     "DOM-H-538CE636": {
       "record_id": "DOM-H-538CE636",
@@ -56998,6 +57002,142 @@
       "repository": "hf-edge0-edge0-145b-nvfp4-learnings",
       "content_hash": "3f58f8fc8c65af9300e75b2aef0417f2b0faa6b7f475efa3a491da8eca1eb380",
       "created_at": "2026-12-04T11:17:53.724Z"
+    },
+    "DOM-H-85C77973": {
+      "record_id": "DOM-H-85C77973",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Multi-Token Prediction (MTP) Tensor Alignment Desynchronization (BUG-MTP-DESYNC-01)",
+      "content": "Tensor mapping in heterogeneous LLM architectures must use strictly anchored patterns (`^lm_head\\.weight$`) rather than loose substring checks.",
+      "content_hash": "60466e104817b3afcefc972fe6e5f6a5c944c80958d3b29a52a24dfaea33caba",
+      "summary": "Non-anchored regular expression in tensor conversion parser:\n  `re.match(\".*output\\.weight\", tensor_name)` matched `model.mtp.0.output.weigh -> Tensor mapping in heterogeneous LLM architectures must use strictly anchored patterns (`^lm_head\\.weight$`) rather than loose substring chec",
+      "provenance": {
+        "source_uri": "project://hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:49:48.351Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Addressed via specialized naming conventions: \"Regular and MTP (fast) NEO IMATRIX GGUFs provided\" and distinction in separate model quantization profiles."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:50:20.161Z"
+    },
+    "DOM-D-552ABB73": {
+      "record_id": "DOM-D-552ABB73",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Imatrix Null Activation Underflow in Down-Projection Layers (BUG-IMATRIX-UNDERFLOW-02)",
+      "content": "All numerical operations deriving quantization scale parameters from empirical matrices MUST enforce explicit non-zero minimum epsilon floors.",
+      "content_hash": "1a7c94e4a237a7e8a1ffd9631e26d64320f90ff26569ae1a8b4cc2dbc06fc131",
+      "summary": "Floating-point epsilon omitting clamp before reciprocal computation in quantization scale derivation:\n  $S_{channel} = \\frac{1}{\\sqrt{\\sum X -> All numerical operations deriving quantization scale parameters from empirical matrices MUST enforce explicit non-zero minimum epsilon floor",
+      "provenance": {
+        "source_uri": "project://hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:49:48.351Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Transition to \"NEO IMATRIX\" calibration protocols designed to prevent dead channel underflow by mixing synthetic prompt injections."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:50:58.925Z"
+    },
+    "DOM-H-126BDCE7": {
+      "record_id": "DOM-H-126BDCE7",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Pin Cache Route Race & Silent Partial Recovery (BUG-PINCACHE-01)",
+      "content": "Construction of safety-critical caching tiers MUST NOT precede internal inventory validation. Asynchronous iteration loops scanning external storage MUST yield cooperative runtime budgets (`consume_budget().await`) to prevent starvation of concurrent query execution tasks.",
+      "content_hash": "2fbc51267bbebcaf4fc31fdf07e87e0bfa68c9cb99780efdc18bb59f2eaeb182",
+      "summary": "1. Synchronous instantiation constructor returned `Arc<Self>` before asynchronous filesystem validation completed.\n  2. Missing strict integ -> Construction of safety-critical caching tiers MUST NOT precede internal inventory validation. Asynchronous iteration loops scanning external",
+      "provenance": {
+        "source_uri": "project://risingwavelabs-risingwave/risingwavelabs-risingwave-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:51:01.103Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (risingwavelabs-risingwave)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `a3bb7bbb`, PR #27340, files `src/storage/src/hummock/pin_cache/recovery.rs`, `src/storage/src/hummock/pin_cache/mod.rs`."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:51:49.903Z"
+    },
+    "DOM-I-517CC451": {
+      "record_id": "DOM-I-517CC451",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "CDC Table Authorization Bypass via Schema Creation Rights (BUG-FRONTEND-02)",
+      "content": "Catalog dependency references in DDL MUST undergo transitive read permission checks; possession of namespace write capability does not confer ambient read authority over referenced dependencies.",
+      "content_hash": "888a60f276c459074326af6fa49de241893d59c9f6f69471c7c03ca914f2317b",
+      "summary": "The catalog resolution routines treated CDC sources as ambient relational inputs without propagating ACL verification requirements into the  -> Catalog dependency references in DDL MUST undergo transitive read permission checks; possession of namespace write capability does not confe",
+      "provenance": {
+        "source_uri": "project://risingwavelabs-risingwave/risingwavelabs-risingwave-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:51:01.103Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (risingwavelabs-risingwave)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #26912: `fix(frontend): check source privilege for CDC tables`, closed September 2026."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T11:53:08.017Z"
     }
   }
 }

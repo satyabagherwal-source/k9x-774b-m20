@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "b17b5b29",
+    "sourceVersion": "a3bb7bbb",
     "license": "Apache-2.0",
-    "contentHash": "1a73ba516c6589c94904fa254cfeced26caca669c34ca29dfec5ce0a59ee021a",
-    "lastHarvestedAt": "2026-12-03T13:17:46.883Z",
+    "contentHash": "6900c8a1371007559d622899b23ca01024d9f1001c8a2fd61af56d5e58e30070",
+    "lastHarvestedAt": "2026-12-04T11:49:44.414Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -12525,8 +12525,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "287f85dd2c9a0b3b35ca8260a3e014c9a8263324eb84b088958b9ddc0752c9ca",
-    "lastHarvestedAt": "2026-11-29T17:33:36.944Z",
+    "contentHash": "4879135d3ab0639ea94ef6f4d43289491c2827a36e2d5d60540b6809ce094e55",
+    "lastHarvestedAt": "2026-12-04T11:49:39.064Z",
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf"
   },
   "hf-laion-clap-htsat-fused": {

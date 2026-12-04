@@ -16023,3 +16023,9 @@
 | `CYCLE-20261204-29TX` | `2026-12-04T11:16:50.373Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12207, Rule 12208` | Yes (`397e4587...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:17:22.273Z` | `hf-edge0-edge0-145b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-46EE1F77` [Domain K] | Yes (`57de9b4c...`) |
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:17:52.851Z` | `hf-edge0-edge0-145b-nvfp4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-02A895F9` [Domain H] | Yes (`1308e9d1...`) |
+| `CYCLE-20261204-8GVN` | `2026-12-04T11:49:39.059Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12209, Rule 12210, Rule 12211` | Yes (`4879135d...`) |
+| `CYCLE-20261204-8L09` | `2026-12-04T11:49:44.409Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12212, Rule 12213` | Yes (`6900c8a1...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:50:20.210Z` | `hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-85C77973` [Domain H] | Yes (`60466e10...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:50:58.965Z` | `hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-552ABB73` [Domain D] | Yes (`1a7c94e4...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:51:49.960Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-126BDCE7` [Domain H] | Yes (`2fbc5126...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T11:53:08.073Z` | `risingwavelabs-risingwave` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-517CC451` [Domain I] | Yes (`888a60f2...`) |

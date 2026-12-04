@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T11:16:50.384Z",
-  "total_cycles_completed": 15184,
-  "total_learnings_persisted": 15184,
-  "total_rules_promoted": 13231,
+  "last_updated": "2026-12-04T11:49:44.420Z",
+  "total_cycles_completed": 15186,
+  "total_learnings_persisted": 15186,
+  "total_rules_promoted": 13236,
   "history": [
-    {
-      "timestamp": "2026-12-03T20:26:05.612Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T20:36:31.616Z",
-      "repository": "OpenUncensored/Ergo-Uncensored",
-      "learningId": "learn-huggingface-openuncensored-ergo-uncensored",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T20:36:34.202Z",
       "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-04T11:16:50.384Z",
       "repository": "Edge0/Edge0-145B-NVFP4",
       "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T11:49:39.070Z",
+      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T11:49:44.420Z",
+      "repository": "risingwavelabs/risingwave",
+      "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 2,
       "status": "PROMOTED"
     }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T11:17:52.847Z",
+  "updated_at": "2026-12-04T11:53:08.069Z",
   "statistics": {
-    "total_nodes": 717,
+    "total_nodes": 721,
     "total_edges": 283,
     "domain_distribution": {
-      "D": 416,
+      "D": 417,
       "M": 1,
-      "H": 149,
+      "H": 151,
       "J": 23,
       "K": 51,
       "L": 12,
@@ -17,7 +17,7 @@
       "F": 39,
       "B": 5,
       "E": 2,
-      "I": 16,
+      "I": 17,
       "C": 1,
       "A": 1
     },
@@ -16003,6 +16003,94 @@
       ],
       "created_at": "2026-12-04T11:17:52.847Z",
       "updated_at": "2026-12-04T11:17:52.847Z"
+    },
+    "DOM-H-85C77973": {
+      "id": "DOM-H-85C77973",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multi-Token Prediction (MTP) Tensor Alignment Desynchronization (BUG-MTP-DESYNC-01)",
+      "summary": "Non-anchored regular expression in tensor conversion parser:\n  `re.match(\".*output\\.weight\", tensor_name)` matched `model.mtp.0.output.weigh -> Tensor mapping in heterogeneous LLM architectures must use strictly anchored patterns (`^lm_head\\.weight$`) rather than loose substring chec",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:49:48.351Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-04T11:50:20.206Z",
+      "updated_at": "2026-12-04T11:50:20.206Z"
+    },
+    "DOM-D-552ABB73": {
+      "id": "DOM-D-552ABB73",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Imatrix Null Activation Underflow in Down-Projection Layers (BUG-IMATRIX-UNDERFLOW-02)",
+      "summary": "Floating-point epsilon omitting clamp before reciprocal computation in quantization scale derivation:\n  $S_{channel} = \\frac{1}{\\sqrt{\\sum X -> All numerical operations deriving quantization scale parameters from empirical matrices MUST enforce explicit non-zero minimum epsilon floor",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:49:48.351Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T11:50:58.961Z",
+      "updated_at": "2026-12-04T11:50:58.961Z"
+    },
+    "DOM-H-126BDCE7": {
+      "id": "DOM-H-126BDCE7",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Pin Cache Route Race & Silent Partial Recovery (BUG-PINCACHE-01)",
+      "summary": "1. Synchronous instantiation constructor returned `Arc<Self>` before asynchronous filesystem validation completed.\n  2. Missing strict integ -> Construction of safety-critical caching tiers MUST NOT precede internal inventory validation. Asynchronous iteration loops scanning external",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://risingwavelabs-risingwave/risingwavelabs-risingwave-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:51:01.103Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (risingwavelabs-risingwave)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-04T11:51:49.957Z",
+      "updated_at": "2026-12-04T11:51:49.957Z"
+    },
+    "DOM-I-517CC451": {
+      "id": "DOM-I-517CC451",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "CDC Table Authorization Bypass via Schema Creation Rights (BUG-FRONTEND-02)",
+      "summary": "The catalog resolution routines treated CDC sources as ambient relational inputs without propagating ACL verification requirements into the  -> Catalog dependency references in DDL MUST undergo transitive read permission checks; possession of namespace write capability does not confe",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://risingwavelabs-risingwave/risingwavelabs-risingwave-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T11:51:01.103Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (risingwavelabs-risingwave)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-04T11:53:08.069Z",
+      "updated_at": "2026-12-04T11:53:08.069Z"
     }
   },
   "edges": [
