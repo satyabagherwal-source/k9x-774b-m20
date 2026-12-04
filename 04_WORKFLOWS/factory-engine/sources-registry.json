@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-04T12:45:27.954Z",
+    "lastChecked": "2026-12-04T13:52:39.340Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-04T12:45:27.954Z"
+    "lastVerified": "2026-12-04T13:52:39.340Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T13:36:04.732Z",
-    "lastVerified": "2026-12-04T13:36:04.732Z",
+    "lastChecked": "2026-12-04T13:56:54.527Z",
+    "lastVerified": "2026-12-04T13:56:54.527Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -2180,8 +2180,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-04T06:04:55.522Z",
-    "lastVerified": "2026-12-04T06:04:55.522Z",
+    "lastChecked": "2026-12-04T13:52:34.344Z",
+    "lastVerified": "2026-12-04T13:52:34.344Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -4427,14 +4427,14 @@
     "officialUrl": "https://github.com/typedb/typedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T14:29:31.714Z",
-    "lastVerified": "2026-12-03T14:29:31.714Z",
+    "lastChecked": "2026-12-04T13:52:41.101Z",
+    "lastVerified": "2026-12-04T13:52:41.101Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-typedb-typedb",
-    "contentHash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "contentHash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5919,9 +5919,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-03T15:56:59.972Z",
+    "lastChecked": "2026-12-04T13:52:31.873Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-03T15:56:59.972Z"
+    "lastVerified": "2026-12-04T13:52:31.873Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -6829,9 +6829,9 @@
   "mikepenz-aboutlibraries": {
     "name": "AboutLibraries",
     "officialUrl": "https://github.com/mikepenz/AboutLibraries",
-    "lastChecked": "2026-12-02T03:52:56.990Z",
+    "lastChecked": "2026-12-04T13:52:29.335Z",
     "revisionIdentifier": "7a0ee93f",
-    "lastVerified": "2026-12-02T03:52:56.990Z"
+    "lastVerified": "2026-12-04T13:52:29.335Z"
   },
   "envoyproxy-envoy": {
     "name": "envoyproxy/envoy",
@@ -7258,9 +7258,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-03T07:26:48.292Z",
+    "lastChecked": "2026-12-04T13:52:24.346Z",
     "revisionIdentifier": "b6241e09",
-    "lastVerified": "2026-12-03T07:26:48.292Z"
+    "lastVerified": "2026-12-04T13:52:24.346Z"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
     "name": "unsloth/embeddinggemma-2-GGUF",
@@ -14196,6 +14196,23 @@
     "learningId": "learn-huggingface-abiray-minimax-h3-image-gguf",
     "contentHash": "24ec3b95bf34fca56445a0ac24aec248dd067a267f826cbf70925060fc486f92",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-autotrust-decider-pro-vision-27b": {
+    "name": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "officialUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T13:52:26.859Z",
+    "lastVerified": "2026-12-04T13:52:26.859Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

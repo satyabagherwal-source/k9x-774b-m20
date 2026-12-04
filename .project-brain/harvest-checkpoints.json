@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T13:36:00.993Z",
+  "last_updated": "2026-12-04T13:56:50.391Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6606,14 +6606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-typedb-typedb",
-      "content_hash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
-      "verified_at": "2026-12-03T14:29:33.265Z",
+      "content_hash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
+      "verified_at": "2026-12-04T13:56:50.390Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T14:29:33.265Z"
+      "last_updated": "2026-12-04T13:56:50.390Z"
     },
     "mfontanini/presenterm": {
       "repository": "mfontanini/presenterm",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "4faa5c61874195034ecea32265358b1a1e60eca7f0f0d18ddfeb618d065155b2",
-      "verified_at": "2026-12-02T04:23:57.460Z",
+      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
+      "verified_at": "2026-12-04T13:56:46.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:23:57.460Z"
+      "last_updated": "2026-12-04T13:56:46.201Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

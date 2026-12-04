@@ -4323,10 +4323,10 @@
     "repository": "typedb/typedb",
     "platform": "github",
     "sourceUrl": "https://github.com/typedb/typedb",
-    "sourceVersion": "b2d5ceea",
+    "sourceVersion": "2b9509fa",
     "license": "MPL-2.0",
-    "contentHash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
-    "lastHarvestedAt": "2026-12-03T14:29:33.256Z",
+    "contentHash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
+    "lastHarvestedAt": "2026-12-04T13:56:50.382Z",
     "learningId": "learn-github-typedb-typedb"
   },
   "mfontanini-presenterm": {
@@ -12635,8 +12635,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
     "sourceVersion": "hf-autotrust-autotrust-decider-pro-vision-27b",
     "license": "Open-Source",
-    "contentHash": "425df97eebd58c73a3dff4ff7a6cd54442b4dacb005cfc2eebae955cfae15708",
-    "lastHarvestedAt": "2026-11-29T18:47:27.236Z",
+    "contentHash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
+    "lastHarvestedAt": "2026-12-04T13:56:46.192Z",
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b"
   },
   "chocoford-excalidrawz": {

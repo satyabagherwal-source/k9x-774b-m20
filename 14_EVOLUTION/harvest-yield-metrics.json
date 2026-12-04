@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:36:00.988Z",
-  "total_cycles_completed": 15201,
-  "total_learnings_persisted": 15201,
-  "total_rules_promoted": 13248,
+  "last_updated": "2026-12-04T13:56:50.388Z",
+  "total_cycles_completed": 15203,
+  "total_learnings_persisted": 15203,
+  "total_rules_promoted": 13253,
   "history": [
-    {
-      "timestamp": "2026-12-03T21:22:20.624Z",
-      "repository": "LiquidAI/LFM3-1.7B",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T21:22:24.071Z",
-      "repository": "zeronsh/zeron",
-      "learningId": "learn-github-zeronsh-zeron",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T21:22:31.798Z",
       "repository": "gardener/gardener",
@@ -1403,6 +1389,20 @@
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:56:46.198Z",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T13:56:50.388Z",
+      "repository": "typedb/typedb",
+      "learningId": "learn-github-typedb-typedb",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

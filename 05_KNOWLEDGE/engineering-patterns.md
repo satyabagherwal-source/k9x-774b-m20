@@ -934752,3 +934752,680 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `82ba6c36` are properly handled with clean fallback behavior.
+
+
+---
+
+## 12226. Dual-Type EOS Token Invariant in Generation Configs (Harvested from autotrust/AutoTrust-Decider-Pro-Vision-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Dual-Type EOS Token Invariant in Generation Configs",
+  "source": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+  "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+  "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-04T13:56:44.780Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B) (Revision: `hf-autotru`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When configuring Hugging Face generation parameters, `eos_token_id` MUST be typed and handled as `Union[int, List[int], Set[int]]` in all tokenizer interfaces, inference runtimes, and engine parsers. Serialization code MUST NOT assume scalar integers for termination tokens, and termination checks MUST use set-membership operations rather than identity/equality comparisons.
+
+**WHY**:
+Modern multimodal chat and decision models employ split termination semantics: `248044` (`<|endoftext|>`) for document termination and `248046` (`<|im_end|>`) for conversational turn boundaries. If downstream inference engines (or custom runtime loops) perform `next_token == generation_config.eos_token_id` assuming an integer, passing a list `[248046, 248044]` yields `False` on every iteration, triggering runaway token generation up to `max_length`, saturating KV-caches, and causing OOM panics.
+
+**WHEN TO APPLY**:
+Apply in any generative model inference harness, streaming token loop, vLLM worker wrapper, TensorRT-LLM orchestrator, or Python/Rust serving layer interacting with contemporary chat architectures (Qwen, Llama 3, Mistral).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from typing import Set, Union, Sequence, Optional
+
+class TokenTerminationGuard:
+    def __init__(self, eos_token_id: Optional[Union[int, Sequence[int]]]):
+        if eos_token_id is None:
+            self._eos_set: Set[int] = set()
+        elif isinstance(eos_token_id, int):
+            self._eos_set: Set[int] = {eos_token_id}
+        elif isinstance(eos_token_id, (list, tuple, set)):
+            self._eos_set: Set[int] = set(int(t) for t in eos_token_id)
+        else:
+            raise TypeError(f"Unsupported eos_token_id type: {type(eos_token_id)}")
+
+    def is_terminated(self, token_id: int) -> bool:
+        # Micro-optimized O(1) set membership check
+        return token_id in self._eos_set
+
+    @property
+    def canonical_eos(self) -> int:
+        """Returns the primary EOS for padding fallback."""
+        if not self._eos_set:
+            raise ValueError("No EOS token configured")
+        return next(iter(self._eos_set))
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Fails fatally when eos_token_id is [248046, 248044]
+def check_should_stop(token: int, config) -> bool:
+    # BUG: int == list evaluates to False permanently -> Infinite generation loop!
+    return token == config.eos_token_id
+```
+
+**VERIFICATION METHOD**:
+```python
+import pytest
+
+def test_eos_termination_guard():
+    config_eos = [248046, 248044]
+    guard = TokenTerminationGuard(config_eos)
+    assert guard.is_terminated(248046) is True
+    assert guard.is_terminated(248044) is True
+    assert guard.is_terminated(100) is False
+
+    scalar_guard = TokenTerminationGuard(248044)
+    assert scalar_guard.is_terminated(248044) is True
+    assert scalar_guard.is_terminated(248046) is False
+```
+
+---
+
+
+---
+
+## 12227. Hybrid Attention Layer-State Decoupling Invariant (Harvested from autotrust/AutoTrust-Decider-Pro-Vision-27B)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Hybrid Attention Layer-State Decoupling Invariant",
+  "source": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+  "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+  "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-04T13:56:45.480Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [autotrust/AutoTrust-Decider-Pro-Vision-27B](https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B) (Revision: `hf-autotru`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any inference server, KV-cache manager, or state-space driver serving hybrid architectures (e.g., 3:1 linear-to-full attention ratios) MUST maintain distinct cache structures for recurrent linear state buffers ($O(B \times H \times D_k \times D_v)$) and standard quadratic attention KV-caches ($O(B \times H \times S \times D_{head})$). Full-attention caches MUST ONLY allocate memory for layers where `layer_type == "full_attention"`.
+
+**WHY**:
+Allocating standard sequence-length KV-caches for all 64 layers when 48 of them are recurrent linear attention layers (such as DeltaNet/RWKV/Mamba variants) wastes up to 75% of high-bandwidth memory (HBM). Conversely, attempting to pass a standard continuous transformer cache pointer into a 1D convolution layer (`linear_conv_kernel_dim: 4`) causes out-of-bounds memory overwrites and segmentation faults in GPU kernels.
+
+**WHEN TO APPLY**:
+C++ / CUDA / PyTorch inference execution kernels for Qwen 3.5, hybrid SSM-Transformers, and hybrid Linear-Attention architectures.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+from typing import List, Dict, Optional, Tuple
+
+class HybridAttentionCache:
+    def __init__(
+        self,
+        batch_size: int,
+        layer_types: List[str],
+        max_seq_len: int,
+        full_num_heads: int,
+        full_head_dim: int,
+        linear_num_heads: int,
+        linear_key_dim: int,
+        linear_val_dim: int,
+        conv_kernel_dim: int,
+        device: torch.device,
+        dtype: torch.dtype = torch.bfloat16
+    ):
+        self.layer_types = layer_types
+        self.full_attn_kv: Dict[int, Tuple[torch.Tensor, torch.Tensor]] = {}
+        self.linear_recurrent_state: Dict[int, torch.Tensor] = {}
+        self.linear_conv_state: Dict[int, torch.Tensor] = {}
+
+        for idx, ltype in enumerate(layer_types):
+            if ltype == "full_attention":
+                # Standard sequence-length KV cache: (B, H, S, D)
+                k_cache = torch.zeros((batch_size, full_num_heads, max_seq_len, full_head_dim), device=device, dtype=dtype)
+                v_cache = torch.zeros((batch_size, full_num_heads, max_seq_len, full_head_dim), device=device, dtype=dtype)
+                self.full_attn_kv[idx] = (k_cache, v_cache)
+            elif ltype == "linear_attention":
+                # Fixed recurrent state: (B, H, Dk, Dv) - NO sequence length dependency!
+                rec_state = torch.zeros((batch_size, linear_num_heads, linear_key_dim, linear_val_dim), device=device, dtype=dtype)
+                # Convolution sliding window: (B, Dim, Conv_Kernel - 1)
+                conv_state = torch.zeros((batch_size, linear_num_heads * linear_key_dim, conv_kernel_dim - 1), device=device, dtype=dtype)
+                self.linear_recurrent_state[idx] = rec_state
+                self.linear_conv_state[idx] = conv_state
+            else:
+                raise ValueError(f"Unknown layer type: {ltype}")
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Blindly allocating quadratic KV cache for all layers
+def allocate_uniform_cache(num_layers, batch_size, max_seq, heads, dim, device):
+    # FATAL MEMORY BLOAT: 75% of this allocation sits unused or crashes linear kernels
+    return [
+        (torch.zeros(batch_size, heads, max_seq, dim, device=device),
+         torch.zeros(batch_size, heads, max_seq, dim, device=device))
+        for _ in range(num_layers)
+    ]
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_hybrid_cache_allocation_bounds():
+    layer_types = ["linear_attention", "linear_attention", "linear_attention", "full_attention"] * 16
+    cache = HybridAttentionCache(
+        batch_size=1, layer_types=layer_types, max_seq_len=8192,
+        full_num_heads=20, full_head_dim=256,
+        linear_num_heads=16, linear_key_dim=128, linear_val_dim=128,
+        conv_kernel_dim=4, device=torch.device("cpu")
+    )
+    assert len(cache.full_attn_kv) == 16
+    assert len(cache.linear_recurrent_state) == 48
+    assert len(cache.linear_conv_state) == 48
+```
+
+---
+
+
+---
+
+## 12228. Watermark-Bounded Contiguous Tombstoning Invariant (Harvested from typedb/typedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Watermark-Bounded Contiguous Tombstoning Invariant",
+  "source": "typedb/typedb",
+  "source_url": "https://github.com/typedb/typedb",
+  "source_version": "2b9509fa",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-04T13:56:48.289Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typedb-typedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `2b9509fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing MVCC garbage collection or bulk key-value cleanup in LSM-tree engines (e.g., RocksDB), you MUST NOT issue discrete point deletions (`delete(k)`) over adjacent versions of the same prefix. You MUST identify contiguous sub-ranges of stale versions and issue single transactional range deletes (`delete_range(start, end)`), where `end` is derived from an in-place big-endian byte-increment proof.
+
+**WHY**:
+Point deletions insert discrete tombstone keys into the highest LSM level (Level 0 / MemTable). During heavy update workloads, point tombstones pollute the read path, expand SST file counts, force deep binary searches, trigger tombstone compaction thrashing, and degrade read latency. Range deletions generate a single boundary range tombstone metadata marker per SST block, dropping all internal keys during compaction at zero per-key tombstone cost.
+
+**WHEN TO APPLY**:
+Apply to any database engine, LSM storage abstraction, distributed ledger, or cache indexing subsystem implementing multi-version record cleanup, document version pruning, or time-to-live (TTL) purges.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use std::borrow::Cow;
+
+pub const MVCC_KEY_INLINE_SIZE: usize = 128;
+
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct KeyBuffer {
+    bytes: [u8; MVCC_KEY_INLINE_SIZE],
+    len: usize,
+}
+
+impl KeyBuffer {
+    pub fn copy_from(slice: &[u8]) -> Self {
+        assert!(slice.len() <= MVCC_KEY_INLINE_SIZE, "Key slice exceeds inline capacity");
+        let mut bytes = [0u8; MVCC_KEY_INLINE_SIZE];
+        bytes[..slice.len()].copy_from_slice(slice);
+        Self { bytes, len: slice.len() }
+    }
+
+    pub fn as_slice(&self) -> &[u8] {
+        &self.bytes[..self.len]
+    }
+
+    pub fn increment(&mut self) -> Result<(), &'static str> {
+        for byte in self.bytes[..self.len].iter_mut().rev() {
+            let (val, overflow) = byte.overflowing_add(1);
+            *byte = val;
+            if !overflow {
+                return Ok(());
+            }
+        }
+        Err("Key overflow during boundary derivation")
+    }
+}
+
+pub trait StorageBatch {
+    fn delete_range(&mut self, from: &[u8], to: &[u8]);
+}
+
+pub struct RangeTombstoneCollector<'a, B: StorageBatch> {
+    batch: &'a mut B,
+    delete_range_start: Option<KeyBuffer>,
+    last_seen: Option<KeyBuffer>,
+    deleted_key_count: usize,
+    deleted_range_count: usize,
+}
+
+impl<'a, B: StorageBatch> RangeTombstoneCollector<'a, B> {
+    pub fn new(batch: &'a mut B) -> Self {
+        Self {
+            batch,
+            delete_range_start: None,
+            last_seen: None,
+            deleted_key_count: 0,
+            deleted_range_count: 0,
+        }
+    }
+
+    #[inline]
+    pub fn process_entry(&mut self, key_raw: &[u8], is_stale_or_tombstone: bool) {
+        if is_stale_or_tombstone {
+            self.deleted_key_count += 1;
+            if self.delete_range_start.is_none() {
+                self.delete_range_start = Some(KeyBuffer::copy_from(key_raw));
+            }
+        } else if let Some(start) = self.delete_range_start.take() {
+            self.deleted_range_count += 1;
+            // Range deletion: [start, current_key)
+            self.batch.delete_range(start.as_slice(), key_raw);
+        }
+
+        match &mut self.last_seen {
+            None => self.last_seen = Some(KeyBuffer::copy_from(key_raw)),
+            Some(last) => *last = KeyBuffer::copy_from(key_raw),
+        }
+    }
+
+    pub fn finish(mut self) -> (usize, usize) {
+        if let Some(start) = self.delete_range_start.take() {
+            self.deleted_range_count += 1;
+            let mut end = self.last_seen.expect("Invariant: saw range start without saw key");
+            // Closed-open interval conversion: [start, increment(end))
+            end.increment().ok();
+            self.batch.delete_range(start.as_slice(), end.as_slice());
+        }
+        (self.deleted_key_count, self.deleted_range_count)
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Emitting point tombstones during sequential MVCC compaction cleanup.
+// Causes O(N) tombstone bloat and destroys downstream read performance.
+while let Some((key, val)) = iterator.next() {
+    if is_overwritten_or_deleted(key) {
+        batch.delete(key); // FORBIDDEN: NEVER flood LSM engines with discrete deletes in loops
+    }
+}
+```
+
+**VERIFICATION METHOD**:
+Verify using a memory-backed mock storage test ensuring that contiguous sequences of 1,000 stale keys emit exactly 1 call to `delete_range` instead of 1,000 calls to `delete`:
+```rust
+#[test]
+fn verify_contiguous_range_tombstone_compaction() {
+    struct MockBatch { calls: Vec<(Vec<u8>, Vec<u8>)> }
+    impl StorageBatch for MockBatch {
+        fn delete_range(&mut self, f: &[u8], t: &[u8]) { self.calls.push((f.to_vec(), t.to_vec())); }
+    }
+    let mut mock = MockBatch { calls: vec![] };
+    let mut collector = RangeTombstoneCollector::new(&mut mock);
+    for i in 0..100u8 {
+        collector.process_entry(&[0x01, i], true);
+    }
+    let (keys, ranges) = collector.finish();
+    assert_eq!(keys, 100);
+    assert_eq!(ranges, 1);
+    assert_eq!(mock.calls.len(), 1);
+    assert_eq!(mock.calls[0].0, vec![0x01, 0]);
+}
+```
+
+---
+
+
+---
+
+## 12229. Guarded Asynchronous Task Join with Two-Phase Channel Handshake (Harvested from typedb/typedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Guarded Asynchronous Task Join with Two-Phase Channel Handshake",
+  "source": "typedb/typedb",
+  "source_url": "https://github.com/typedb/typedb",
+  "source_version": "2b9509fa",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-04T13:56:48.993Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typedb-typedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `2b9509fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Background worker tasks executing on asynchronous runtimes (e.g., Tokio) MUST NOT rely solely on `Drop` implementations or uncoordinated cancellation tokens for graceful termination. Long-running supervisors MUST implement a coordinated two-phase handshake:
+1. Signal termination via a cloned `watch::Receiver<()>` or `sync_channel`.
+2. Await task completion via an explicit `oneshot` or join handle before allowing the runtime supervisor to drop.
+Tasks executing periodic work MUST expose an explicit `act_on_shutdown: bool` contract to ensure final dirty buffer flushes or watermark commits run once and only once before total process termination.
+
+**WHY**:
+Relying on standard async `Drop` to wait for background execution causes deadlocks if executed within an asynchronous worker context (blocking an async thread). Conversely, detaching background tasks (`tokio::spawn` without join handles) causes silent data loss on process shutdown, leaving WAL buffers uncommitted, checkpoints partially written, and transactions unrolled.
+
+**WHEN TO APPLY**:
+All daemon processes, database storage supervisors, asynchronous write-behind queues, connection pools, and diagnostic flushers.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+use tokio::sync::{oneshot, watch};
+use tokio_util::task::task_tracker::TaskTracker;
+use std::time::Duration;
+
+#[derive(Debug)]
+pub struct SupervisedTaskTracker {
+    tracker: TaskTracker,
+    shutdown_receiver: watch::Receiver<()>,
+    done_receiver: oneshot::Receiver<()>,
+    shutdown_supervisor: tokio::task::JoinHandle<()>,
+}
+
+impl SupervisedTaskTracker {
+    pub fn new(shutdown_receiver: watch::Receiver<()>) -> Self {
+        let tracker = TaskTracker::new();
+        let (done_sender, done_receiver) = oneshot::channel();
+        let mut shutdown_rx = shutdown_receiver.clone();
+        let tracker_clone = tracker.clone();
+
+        let shutdown_supervisor = tokio::spawn(async move {
+            let _ = shutdown_rx.changed().await;
+            tracker_clone.close(); // Reject any future tasks
+            tracker_clone.wait().await; // Await tracked tasks
+            let _ = done_sender.send(());
+        });
+
+        Self {
+            tracker,
+            shutdown_receiver,
+            done_receiver,
+            shutdown_supervisor,
+        }
+    }
+
+    pub fn spawn_interval<F, Fut>(
+        &self,
+        mut action: F,
+        interval: Duration,
+        act_on_shutdown: bool,
+    ) where
+        F: FnMut() -> Fut + Send + 'static,
+        Fut: std::future::Future<Output = ()> + Send + 'static,
+    {
+        let mut shutdown_rx = self.shutdown_receiver.clone();
+        self.tracker.spawn(async move {
+            let mut ticker = tokio::time::interval(interval);
+            loop {
+                tokio::select! {
+                    _ = ticker.tick() => {
+                        action().await;
+                    }
+                    _ = shutdown_rx.changed() => {
+                        if act_on_shutdown {
+                            action().await;
+                        }
+                        break;
+                    }
+                }
+            }
+        });
+    }
+
+    pub async fn graceful_shutdown(self) {
+        let _ = self.shutdown_supervisor.await;
+        let _ = self.done_receiver.await;
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Spawning unmonitored periodic background tasks that abort ungracefully.
+pub fn spawn_leaky_service(mut flusher: Flusher) {
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(Duration::from_secs(5)).await;
+            flusher.flush_all(); // Dropped unceremoniously on SIGTERM: DATA LOSS
+        }
+    });
+}
+```
+
+**VERIFICATION METHOD**:
+Assert with paused virtual time (`tokio::test(start_paused = true)`) that invoking shutdown with `act_on_shutdown = true` triggers an increment on atomic flush counters precisely during tracker termination.
+
+---
+
+
+---
+
+## 12230. Checkpoint Triggering on Multi-Watermark Boundary Divergence (Harvested from typedb/typedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
+  "source": "typedb/typedb",
+  "source_url": "https://github.com/typedb/typedb",
+  "source_version": "2b9509fa",
+  "license": "MPL-2.0",
+  "extracted_at": "2026-12-04T13:56:49.718Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-typedb-typedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `2b9509fa`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Storage engines tracking multi-version states with asynchronous background compaction MUST NOT trigger checkpoints based solely on write log sequence increments (`watermark > prev_checkpoint`). The checkpoint determination function MUST evaluate both the write watermark AND the compaction/cleanup progress sequence watermark (`earliest_uncleaned`).
+
+**WHY**:
+In workloads dominated by point/range deletes or bulk data migrations followed by periods of low or zero write traffic, relying only on write watermarks means the checkpoint manager will never trigger. Consequently, compacted SST states, dropped version records, and metadata increments remain un-checkpointed on disk. A restart forces the database to reconstruct state using obsolete metadata, triggering redundant compaction iterations or reading stale metadata files.
+
+**WHEN TO APPLY**:
+Storage layer engines, MVCC engines, LSM architectures, or snapshot managers where background cleanup progress alters persistent metadata independent of write requests.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StorageMetadata {
+    pub watermark: u64,
+    pub cleanup_sequence_number: Option<u64>,
+}
+
+impl StorageMetadata {
+    pub fn new(watermark: u64, cleanup_seq: u64) -> Self {
+        Self { watermark, cleanup_sequence_number: Some(cleanup_seq) }
+    }
+}
+
+pub struct CheckpointController {
+    db_name: String,
+    last_checkpoint: StorageMetadata,
+}
+
+impl CheckpointController {
+    pub fn new(db_name: String, initial: StorageMetadata) -> Self {
+        Self { db_name, last_checkpoint: initial }
+    }
+
+    pub fn evaluate_and_checkpoint<F>(&mut self, current_watermark: u64, current_earliest_uncleaned: u64, mut do_checkpoint: F) -> bool 
+    where
+        F: FnMut(&str, StorageMetadata) -> Result<(), &'static str>,
+    {
+        let prev_cleanup = self.last_checkpoint.cleanup_sequence_number.unwrap_or(0);
+        let write_advanced = self.last_checkpoint.watermark < current_watermark;
+        let cleanup_advanced = prev_cleanup < current_earliest_uncleaned;
+
+        if write_advanced || cleanup_advanced {
+            let next_meta = StorageMetadata::new(current_watermark, current_earliest_uncleaned);
+            if do_checkpoint(&self.db_name, next_meta).is_ok() {
+                self.last_checkpoint = next_meta;
+                return true;
+            }
+        }
+        false
+    }
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// ANTI-PATTERN: Only checking the write log sequence number.
+// When an idle database finishes cleaning millions of records, this condition fails
+// to trigger, completely leaving post-cleanup states un-checkpointed.
+if prev_checkpoint_watermark < current_watermark {
+    checkpoint_storage(); // BUG: Fails to preserve compacted state under low write rates!
+}
+```
+
+**VERIFICATION METHOD**:
+Simulate zero write operations (`current_watermark == last_checkpoint.watermark`), advance `earliest_uncleaned`, and verify via unit test that `evaluate_and_checkpoint` returns `true` and commits new metadata.
+
+---

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:36:08.028Z",
+  "last_updated": "2026-12-04T13:57:59.430Z",
   "directives": [
     {
       "id": "CD-001",
@@ -105743,6 +105743,68 @@
       "source_repo": "tailscale-tailscale",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-6295A7-cmd-k8s-nameserver-return-noerror-for-a-.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-THAB",
+      "directive_title": "Watermark-Bounded Contiguous Tombstoning Invariant",
+      "source_repo": "typedb-typedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-THAB-watermark-bounded-contiguous-tombstoning-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-THAC",
+      "directive_title": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
+      "source_repo": "typedb-typedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-THAC-checkpoint-triggering-on-multi-watermark-boundary-divergence.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SRES",
+      "directive_title": "Hybrid Attention Layer-State Decoupling Invariant",
+      "source_repo": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SRES-hybrid-attention-layer-state-decoupling-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-695A91",
+      "directive_title": "Write Amplification and Compaction Thrashing via MVCC Point Deletes (BUG-TYPEDB-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "typedb-typedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-695A91-write-amplification-and-compaction-thras.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-THAC",
+      "directive_title": "Guarded Asynchronous Task Join with Two-Phase Channel Handshake",
+      "source_repo": "typedb-typedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-THAC-guarded-asynchronous-task-join-with-two-phase-channel-handshake.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-04",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD4785",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD4785-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-04"
     }
   ]

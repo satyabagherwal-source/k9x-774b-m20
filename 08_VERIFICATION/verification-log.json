@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-AMFK",
-    "timestamp": "2026-12-03T01:47:47.600Z",
-    "repository": "webrecorder/browsertrix-crawler",
-    "learningId": "learn-github-webrecorder-browsertrix-crawler",
-    "contentHash": "9eb8ef9f3bcb9c14fb1eb8522a39a2bebc1600d80a0fcaf19a21e211e71122c5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-AQQI",
-    "timestamp": "2026-12-03T01:47:53.178Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "adb13f0eb562091d51e49a320f248116af94dd72ac87824f5a471c3c499061b6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-MXNL",
     "timestamp": "2026-12-03T01:57:22.017Z",
     "repository": "ArchiveBox/ArchiveBox",
@@ -7492,6 +7462,36 @@
     "contentHash": "636add4dba62aa94e4d97b1d22068fd068fe39bdee0a82dc7f0dafb96a9e6f2e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-RY0B",
+    "timestamp": "2026-12-04T13:56:46.187Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+    "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+    "contentHash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-S18P",
+    "timestamp": "2026-12-04T13:56:50.377Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

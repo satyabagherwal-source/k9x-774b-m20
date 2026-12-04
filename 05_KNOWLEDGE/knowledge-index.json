@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T13:36:08.657Z",
+  "last_updated": "2026-12-04T13:58:01.222Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30342,
+  "total_items": 30362,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231753,8 +231753,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "b2d5ceea",
-      "content_hash": "49f02a5fad86bbc436b43fc46580059acf69d1fab84e3a4182ac456bc7932865",
+      "source_version": "2b9509fa",
+      "content_hash": "97caaeaf04062bff3982d48270b4d19c1d1c09d16932146ecc5720cd162acb31",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -231797,6 +231797,21 @@
           "number": 12024,
           "title": "execution interrupt crash on shutdown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12228,
+          "title": "Watermark-Bounded Contiguous Tombstoning Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12229,
+          "title": "Guarded Asynchronous Task Join with Two-Phase Channel Handshake",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12230,
+          "title": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231804,7 +231819,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T14:29:32.914Z",
+      "verified_at": "2026-12-04T13:56:50.102Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231858,10 +231873,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "b2d5ceea",
-      "content_hash": "0dcd2396e737ebe999053b61dfededb7b5c5092e389daf485643c2f8d3aba2b5",
+      "source_version": "2b9509fa",
+      "content_hash": "0766648858e724f8f5f715b8485ffa8c2ca4fc26613bd0226b2e77b9efbcc1c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T14:29:34.180Z"
+      "persisted_at": "2026-12-04T13:56:51.776Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -231907,9 +231922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d52b0bbc3583837eb5d83ece6a903006975a2af6a45f9e466ead50dc2622aa1",
+      "content_hash": "49448de6c35e7ac53442497e55df118da9157cd7b19ae0531cf817e51de1f24c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:48:57.272Z"
+      "persisted_at": "2026-12-04T13:57:59.170Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -243243,9 +243258,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "29bbf2ac6bd1d09d9e5e2137c34bec7958df460f1ed862c46439ac52eb66075a",
+      "content_hash": "cac68ee67c6a8795016500878328af44a7fbd9b3094e8790a3878972d2d04743",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T10:18:53.358Z"
+      "persisted_at": "2026-12-04T13:58:01.222Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -256633,16 +256648,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "425df97eebd58c73a3dff4ff7a6cd54442b4dacb005cfc2eebae955cfae15708",
+      "content_hash": "5d025ca789d900424ef308c6c8b7acaf8385d61049f24adb1c4cbbd35f549bb4",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12226,
+          "title": "Dual-Type EOS Token Invariant in Generation Configs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12227,
+          "title": "Hybrid Attention Layer-State Decoupling Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:47:26.940Z",
+      "verified_at": "2026-12-04T13:56:45.906Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -305759,25 +305785,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-autotrust-autotrust-decider-pro-vision-27b-c",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-jev-27b-vl-technical-construction-intelligence-autotrust-autotrust-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-autotrust-decider-pro-vision-27b-technical-construction-intelligenc.md",
       "title": "Technical Construction Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "05982a2bad08bd56750b4394191c683c014b5a3a613e64be144cc190332ddb2d",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "137ba55b4e6edf3c2d112d8e2af6b18bb44d6e57cdf16c97d22f4d2d6fc8c021",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T06:33:00.667Z"
+      "persisted_at": "2026-12-04T13:56:46.707Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-autotrust-decider-pr": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-autotrust-autotrust-decider-pr",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hf-autotrust-jev-27b-vl-verification-protocol-empirical-defect-shield-for-autotr.md",
+      "relative_path": "08_VERIFICATION/hf-autotrust-autotrust-decider-pro-vision-27b-verification-protocol-empirical-de.md",
       "title": "Verification Protocol: Empirical Defect Shield for autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "be88a2dcf027f49544a4c59c01b805562ebade6075b1f693ed463d310a597c4b",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "fd632074b231784e57e0af00581ecd6847aa9a2ee10ad603d561b73eea8eaa35",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T06:33:00.783Z"
+      "persisted_at": "2026-12-04T13:56:47.325Z"
     },
     "rule-9343": {
       "learning_id": "rule-9343",
@@ -420399,6 +420425,256 @@
       "content_hash": "1fc147e043f0c8d43069e33e5702bef098f911815b6f5f8dbff84841e6595a15",
       "domain_letter": "G",
       "persisted_at": "2026-12-04T13:36:08.028Z"
+    },
+    "rule-12226": {
+      "learning_id": "rule-12226",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12226,
+      "title": "Dual-Type EOS Token Invariant in Generation Configs",
+      "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:56:45.906Z"
+    },
+    "rule-12227": {
+      "learning_id": "rule-12227",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12227,
+      "title": "Hybrid Attention Layer-State Decoupling Invariant",
+      "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:56:45.906Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-autotrust-autotrust-decider-pro-visio": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-autotrust-autotrust-decider-pro-visio",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-autotrust-autotrust-decider-pro-vision-27b-skill-operational-integration-play.md",
+      "title": "Skill: Operational & Integration Playbook for autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "b4e84cda2bb4c7379b607b6dc6006aeb54c0ab79ba1f01a2708491cf75386364",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:56:46.928Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-autotrust-decider-pro-vis": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-autotrust-autotrust-decider-pro-vis",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-autotrust-autotrust-decider-pro-vision-27b-adr-subsystem-boundary-modular-dec.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "b3ec58be77ac717c272528e473310912ad29baaf2aa5241fee5319a48cd2bcf5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:56:47.128Z"
+    },
+    "rule-12228": {
+      "learning_id": "rule-12228",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12228,
+      "title": "Watermark-Bounded Contiguous Tombstoning Invariant",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "2b9509fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:56:50.102Z"
+    },
+    "rule-12229": {
+      "learning_id": "rule-12229",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12229,
+      "title": "Guarded Asynchronous Task Join with Two-Phase Channel Handshake",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "2b9509fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:56:50.102Z"
+    },
+    "rule-12230": {
+      "learning_id": "rule-12230",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12230,
+      "title": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "2b9509fa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T13:56:50.102Z"
+    },
+    "candidate_directive-watermark-bounded-contiguous-tombstoning-invariant": {
+      "item_id": "candidate_directive-watermark-bounded-contiguous-tombstoning-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THAB-watermark-bounded-contiguous-tombstoning-invariant.md",
+      "title": "Watermark-Bounded Contiguous Tombstoning Invariant",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0b8850f7bedbbe60a207ef52e4d2055ad1f7aa76d9b0a1d4422c70fa70339dde",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T13:57:57.829Z"
+    },
+    "candidate_directive-guarded-asynchronous-task-join-with-two-phase-channel-handshake": {
+      "item_id": "candidate_directive-guarded-asynchronous-task-join-with-two-phase-channel-handshake",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THAC-guarded-asynchronous-task-join-with-two-phase-channel-handshake.md",
+      "title": "Guarded Asynchronous Task Join with Two-Phase Channel Handshake",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "96cdde35857df141bcd5ddbaca6e31d8dc31f2604b2ac910b99db42a1846a54b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:57:58.097Z"
+    },
+    "candidate_directive-checkpoint-triggering-on-multi-watermark-boundary-divergence": {
+      "item_id": "candidate_directive-checkpoint-triggering-on-multi-watermark-boundary-divergence",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-THAC-checkpoint-triggering-on-multi-watermark-boundary-divergence.md",
+      "title": "Checkpoint Triggering on Multi-Watermark Boundary Divergence",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "749f1f39399eb151ac7363e82c7ed0cba84809320ba9e9d00438a858eaeb290f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:57:58.379Z"
+    },
+    "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typedb-typedb-architecture-intelligence-typedb-typedb-core-invariants.md",
+      "title": "Architecture Intelligence: typedb/typedb Core Invariants",
+      "repository": "typedb/typedb",
+      "source_version": "2b9509fa",
+      "content_hash": "ad89558adc0ab78aa846b45c4ef3b3a41246821ea4217d7090e1a74a3ee88488",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:56:51.367Z"
+    },
+    "agent_contract-agent-contract-typedb-typedb-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-typedb-typedb-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/typedb-typedb-agent-contract-typedb-typedb-autonomous-specialist-persona.md",
+      "title": "Agent Contract: typedb/typedb Autonomous Specialist Persona",
+      "repository": "typedb/typedb",
+      "source_version": "2b9509fa",
+      "content_hash": "1cb447bb5a68eba65d1e10210ea93c5695c22b4f41fcf94c7637bf314bfd7707",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:56:51.582Z"
+    },
+    "candidate_directive-dual-type-eos-token-invariant-in-generation-configs": {
+      "item_id": "candidate_directive-dual-type-eos-token-invariant-in-generation-configs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRES-dual-type-eos-token-invariant-in-generation-configs.md",
+      "title": "Dual-Type EOS Token Invariant in Generation Configs",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1520a5be0decf691e0fa2580ff9a3edaa22b6571dc41d5edb850b7e0914cc9ea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T13:57:24.294Z"
+    },
+    "candidate_directive-hybrid-attention-layer-state-decoupling-invariant": {
+      "item_id": "candidate_directive-hybrid-attention-layer-state-decoupling-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRES-hybrid-attention-layer-state-decoupling-invariant.md",
+      "title": "Hybrid Attention Layer-State Decoupling Invariant",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "64d80bec9c710d63e033d1e01e57a53d7fe7ebe6be4618a418d265e0c9918072",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T13:57:24.572Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-technical-construction-i.md",
+      "title": "Technical Construction Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb879a3758ac47c00a024b2bded370805cac84084b16a49fb66c31979d7551a7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:57:24.836Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-hf-autotrust-autotrust-decider-pro-vi": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-hf-autotrust-autotrust-decider-pro-vi",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/hf-autotrust-autotrust-decider-pro-vision-27b-learnings-skill-operational-integr.md",
+      "title": "Skill: Operational & Integration Playbook for hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a98a0c91eae4a2f3ce4c2dcc09d8e9430606bef9a097e04a3cfd0c96ee6abd4c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:57:25.098Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-autotrust-decider-pro-": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-autotrust-autotrust-decider-pro-",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-adr-subsystem-boundary-m.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c2b55212050398455567e5868803f57b016b50be8f809768cd68ecb6e3420053",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T13:57:25.336Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-autotrust-decider": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-autotrust-autotrust-decider",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-autotrust-autotrust-decider-pro-vision-27b-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "01152475ffabafc0cf1a568abd5caecf1f462379a8941e0c11552235d0daf17d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T13:57:25.573Z"
+    },
+    "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typedb-typedb-learnings-architecture-intelligence-typedb-typedb-learnings-core-i.md",
+      "title": "Architecture Intelligence: typedb-typedb-learnings Core Invariants",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c8e4261f1b67d807adac8719a5c5fb87b32044a039c661d195af028babfc4f0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:57:58.654Z"
+    },
+    "agent_contract-agent-contract-typedb-typedb-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-typedb-typedb-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/typedb-typedb-learnings-agent-contract-typedb-typedb-learnings-autonomous-specia.md",
+      "title": "Agent Contract: typedb-typedb-learnings Autonomous Specialist Persona",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e6390647ff97264cecb2ce67a30877ada811c6c08fc33737b6c7d96fc396b97",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T13:57:58.926Z"
     }
   },
   "ai-builder-brain": {

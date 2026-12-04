@@ -16046,3 +16046,7 @@
 | `CYCLE-20261204-0ZBI` | `2026-12-04T13:35:48.174Z` | `Abiray/MiniMax-H3-Image-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abiray-minimax-h3-image-gguf-learnings.md` | Yes (`24ec3b95...`) |
 | `CYCLE-20261204-11Q1` | `2026-12-04T13:35:51.289Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12224` | Yes (`ddb14d7d...`) |
 | `CYCLE-20261204-1975` | `2026-12-04T13:36:00.977Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12225` | Yes (`636add4d...`) |
+| `CYCLE-20261204-RY0B` | `2026-12-04T13:56:46.187Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12226, Rule 12227` | Yes (`5d025ca7...`) |
+| `CYCLE-20261204-S18P` | `2026-12-04T13:56:50.377Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12228, Rule 12229, Rule 12230` | Yes (`97caaeaf...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:57:23.930Z` | `hf-autotrust-autotrust-decider-pro-vision-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-08093351` [Domain F] | Yes (`d61bc7ad...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T13:57:57.473Z` | `typedb-typedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-A7F2FFC8` [Domain D] | Yes (`3dd39f24...`) |

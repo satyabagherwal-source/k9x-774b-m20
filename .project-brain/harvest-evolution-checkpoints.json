@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T13:36:08.896Z",
+  "last_updated": "2026-12-04T13:58:01.476Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-04T10:18:51.947Z",
+      "processed_at": "2026-12-04T13:57:59.444Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -558,8 +558,8 @@
       "staged_for_review": 1
     },
     "typedb-typedb-learnings.md": {
-      "processed_at": "2026-12-02T17:48:55.939Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-04T13:57:57.473Z",
+      "promoted_canonical": 1,
       "staged_for_review": 1
     },
     "simonschubert-linuxcommandlibrary-learnings.md": {
@@ -3018,8 +3018,8 @@
       "staged_for_review": 1
     },
     "hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md": {
-      "processed_at": "2026-11-29T18:47:39.884Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-04T13:57:23.930Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "chocoford-excalidrawz-learnings.md": {
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7647,
-  "total_canonical_promoted": 719,
-  "total_staged_for_review": 5765
+  "total_dossiers_evaluated": 7650,
+  "total_canonical_promoted": 721,
+  "total_staged_for_review": 5767
 }

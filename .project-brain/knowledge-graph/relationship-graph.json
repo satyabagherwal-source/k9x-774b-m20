@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T13:22:25.561Z",
+  "updated_at": "2026-12-04T13:57:57.470Z",
   "statistics": {
-    "total_nodes": 723,
+    "total_nodes": 725,
     "total_edges": 284,
     "domain_distribution": {
-      "D": 417,
+      "D": 418,
       "M": 1,
       "H": 151,
       "J": 23,
       "K": 51,
       "L": 12,
       "G": 1,
-      "F": 41,
+      "F": 42,
       "B": 5,
       "E": 2,
       "I": 17,
@@ -16136,6 +16136,50 @@
       ],
       "created_at": "2026-12-04T13:22:25.560Z",
       "updated_at": "2026-12-04T13:22:25.560Z"
+    },
+    "DOM-F-08093351": {
+      "id": "DOM-F-08093351",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "High-Resolution Multimodal Memory Explosion on Multi-Image Robot ERQA (BUG-DECIDER-02)",
+      "summary": "Naive image unrolling generated quadratic visual tokens for each image frame simultaneously without spatial pooling or dynamic visual tile d -> Multi-image embodied benchmarks require dynamic token budgeting dependent on image batch cardinality.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-autotrust-autotrust-decider-pro-vision-27b/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T13:56:54.687Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-autotrust-decider-pro-vision-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-04T13:57:23.926Z",
+      "updated_at": "2026-12-04T13:57:23.926Z"
+    },
+    "DOM-D-A7F2FFC8": {
+      "id": "DOM-D-A7F2FFC8",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Premature Server & Storage Property Version Desynchronization (BUG-TYPEDB-02)",
+      "summary": "Semantic version extensions were bumped across development branches prior to stabilizing the migration protocol. -> Format versioning constants across disk-serialized structures (WAL, SST metadata, Properties) MUST reside in centralized single-source-of-tr",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://typedb-typedb/typedb-typedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T13:57:25.809Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (typedb-typedb)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-04T13:57:57.469Z",
+      "updated_at": "2026-12-04T13:57:57.469Z"
     }
   },
   "edges": [

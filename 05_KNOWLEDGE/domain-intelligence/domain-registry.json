@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T13:36:08.391Z",
-  "total_records": 3316,
+  "last_updated": "2026-12-04T13:58:01.222Z",
+  "total_records": 3321,
   "domains": {
     "A": {
       "total": 32,
@@ -91,7 +91,7 @@
       ]
     },
     "D": {
-      "total": 1196,
+      "total": 1197,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1288,7 +1288,8 @@
         "domain_intelligence-research-knowledge-intelligence-qwen-qwen4-35b-a3b-fp8-core-invariants",
         "DOM-D-6D928793",
         "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen4-35b-a3b-fp8-learnings-core-invaria",
-        "DOM-D-552ABB73"
+        "DOM-D-552ABB73",
+        "DOM-D-A7F2FFC8"
       ]
     },
     "E": {
@@ -1300,7 +1301,7 @@
       ]
     },
     "F": {
-      "total": 144,
+      "total": 145,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1445,11 +1446,12 @@
         "DOM-F-64AEA0A4",
         "DOM-F-D3B6077B",
         "DOM-F-AC60EF3F",
-        "DOM-F-76A6A9B7"
+        "DOM-F-76A6A9B7",
+        "DOM-F-08093351"
       ]
     },
     "G": {
-      "total": 543,
+      "total": 545,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1993,11 +1995,13 @@
         "domain_intelligence-architecture-intelligence-automattic-harper-core-invariants",
         "domain_intelligence-architecture-intelligence-automattic-harper-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-goodrain-rainbond-core-invariants",
-        "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-goodrain-rainbond-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants",
+        "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 811,
+      "total": 812,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2809,7 +2813,8 @@
         "DOM-H-02A895F9",
         "domain_intelligence-technical-construction-intelligence-hf-edge0-edge0-145b-nvfp4-learnings-core-inv",
         "DOM-H-85C77973",
-        "DOM-H-126BDCE7"
+        "DOM-H-126BDCE7",
+        "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27"
       ]
     },
     "I": {
@@ -18966,8 +18971,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "29bbf2ac6bd1d09d9e5e2137c34bec7958df460f1ed862c46439ac52eb66075a",
-      "created_at": "2026-12-04T10:18:53.358Z"
+      "content_hash": "cac68ee67c6a8795016500878328af44a7fbd9b3094e8790a3878972d2d04743",
+      "created_at": "2026-12-04T13:58:01.222Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -34039,10 +34044,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-autotrust-autotrust-decider-pro-vision-27b-c",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-jev-27b-vl-technical-construction-intelligence-autotrust-autotrust-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-autotrust-decider-pro-vision-27b-technical-construction-intelligenc.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "05982a2bad08bd56750b4394191c683c014b5a3a613e64be144cc190332ddb2d",
-      "created_at": "2026-11-19T06:33:00.667Z"
+      "content_hash": "137ba55b4e6edf3c2d112d8e2af6b18bb44d6e57cdf16c97d22f4d2d6fc8c021",
+      "created_at": "2026-12-04T13:56:46.707Z"
     },
     "domain_intelligence-technical-construction-intelligence-prometheus-prometheus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prometheus-prometheus-core-invariants",
@@ -57226,6 +57231,101 @@
       "confidence": 0.79,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-04T13:22:25.516Z"
+    },
+    "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-typedb-typedb-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: typedb/typedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typedb-typedb-architecture-intelligence-typedb-typedb-core-invariants.md",
+      "repository": "typedb/typedb",
+      "content_hash": "ad89558adc0ab78aa846b45c4ef3b3a41246821ea4217d7090e1a74a3ee88488",
+      "created_at": "2026-12-04T13:56:51.367Z"
+    },
+    "DOM-F-08093351": {
+      "record_id": "DOM-F-08093351",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "High-Resolution Multimodal Memory Explosion on Multi-Image Robot ERQA (BUG-DECIDER-02)",
+      "content": "Multi-image embodied benchmarks require dynamic token budgeting dependent on image batch cardinality.",
+      "content_hash": "d61bc7adafaf144a23e141e407d33da84c9413a454fd2a2361b2cc66f4aa21ea",
+      "summary": "Naive image unrolling generated quadratic visual tokens for each image frame simultaneously without spatial pooling or dynamic visual tile d -> Multi-image embodied benchmarks require dynamic token budgeting dependent on image batch cardinality.",
+      "provenance": {
+        "source_uri": "project://hf-autotrust-autotrust-decider-pro-vision-27b/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T13:56:54.687Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-autotrust-autotrust-decider-pro-vision-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` notes ERQA benchmark questions contain \"1–16 images per question (287 questions have one image)\". `config.json` exposes `image_token_id: 248056` with hidden dimension $5120$."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T13:57:23.890Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-technical-construction-i.md",
+      "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
+      "content_hash": "fb879a3758ac47c00a024b2bded370805cac84084b16a49fb66c31979d7551a7",
+      "created_at": "2026-12-04T13:57:24.836Z"
+    },
+    "DOM-D-A7F2FFC8": {
+      "record_id": "DOM-D-A7F2FFC8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [],
+      "title": "Premature Server & Storage Property Version Desynchronization (BUG-TYPEDB-02)",
+      "content": "Format versioning constants across disk-serialized structures (WAL, SST metadata, Properties) MUST reside in centralized single-source-of-truth constants and remain strictly pinned to stable baselines until migration layers are live.",
+      "content_hash": "3dd39f24015d4b48c7dbbabf2ab9024968e23a65790f947160848c485e132931",
+      "summary": "Semantic version extensions were bumped across development branches prior to stabilizing the migration protocol. -> Format versioning constants across disk-serialized structures (WAL, SST metadata, Properties) MUST reside in centralized single-source-of-tr",
+      "provenance": {
+        "source_uri": "project://typedb-typedb/typedb-typedb-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T13:57:25.809Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (typedb-typedb)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `c3f2a2b3`, PR #8091, Issue #8091."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T13:57:57.429Z"
+    },
+    "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-typedb-typedb-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: typedb-typedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-typedb-typedb-learnings-architecture-intelligence-typedb-typedb-learnings-core-i.md",
+      "repository": "typedb-typedb-learnings",
+      "content_hash": "0c8e4261f1b67d807adac8719a5c5fb87b32044a039c661d195af028babfc4f0",
+      "created_at": "2026-12-04T13:57:58.654Z"
     }
   }
 }
