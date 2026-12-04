@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T14:50:55.521Z",
+  "updated_at": "2026-12-04T15:08:54.875Z",
   "stats": {
-    "total_discovered": 14196,
-    "approved_pending_harvest": 13491,
+    "total_discovered": 14197,
+    "approved_pending_harvest": 13492,
     "harvested_count": 0,
     "rejected_count": 705,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13492,
+      "COMMUNITY_AND_EXPERT": 13493,
       "OFFICIAL_DOCUMENTATION": 407,
       "STANDARDS_AND_SPECIFICATIONS": 182,
       "ENGINEERING_BLOGS": 8,
@@ -307407,6 +307407,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
         "fileName": "zvec-ai-zvec-grep-learnings.md"
+      }
+    },
+    "SRC-3996E449394F": {
+      "id": "SRC-3996E449394F",
+      "url": "https://github.com/miniware9/react-native-web-space-on-checkbox-role",
+      "title": "https://github.com/miniware9/react-native-web-space-on-checkbox-role",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T15:08:54.875Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
+        "fileName": "necolas-react-native-web-learnings.md"
       }
     }
   }

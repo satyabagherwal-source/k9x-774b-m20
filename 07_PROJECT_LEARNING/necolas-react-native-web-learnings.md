@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source**: github ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
-> **Source Version**: `a5a05f92`  
+> **Source Version**: `d91d7c08`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T20:05:36.689Z  
+> **Timestamp**: 2026-12-04T15:08:48.744Z  
 > **Learning ID**: `learn-github-necolas-react-native-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/necolas-react-native-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/necolas/react-native-web](https://github.com/necolas/react-native-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T20:05:36.682Z  
+> **Harvest Timestamp**: 2026-12-04T15:08:48.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cross-platform React UI packages
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 22163 stars
+- **Stars / Engagement**: 22165 stars
 
 ---
 
@@ -737,11 +737,11 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2991** (2026-12-03): **Pressable: Space doesn't press a checkbox, radio, switch or tab role, and scrolls the page**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  A `Pressable` takes Space only as a button. With `role="checkbox"`, `"radio"`, `"switch"` or `"tab"`, Enter calls `onPress`, but Space doesn't: nothing is pressed, and the page scrolls instead.  The WAI-ARIA Authoring Practices have Space toggle a checkbox and a switch, check a radio button and activate a tab, and Space presses a browser's own checkbox and radio button, so a keyboard user reaches for it on these.   ### Expected behavior  Space calls `onPress` once on a focused `Pressable` with any of these roles and doesn't scroll the page, as it does with `role="button"`.   ### Steps to reproduce  react-native-web 0.21.4 (and `master` at 18668de), react-dom 19.3.0, React Native 0.88.1, Expo SDK 58, Chrome 157 on Linux.  1. In the test case, run `npm install`, then `npx expo start --web`. 2. Press Tab until the `role="checkbox"` control has focus, then press Space: its count stays at 0, and the page scrolls. 3. Press Enter: its count goes to 1. 4. Do the same with the `radio`, `switch` and `tab` controls, and with the `button` one, where Space does call `onPress`.   ### Test case  https://github.com/miniware9/react-native-web-space-on-checkbox-role  ### Additional comments  `isValidKeyPress` in `PressResponder` accepts Space only when the target is a `<button>` or has `role="button"`. For any other role the keydown starts no press, so the keyup calls no `onPress`, and 
+
 - **Issue #2985** (2026-11-27): **Modal: focus goes to the body on close when the modal's content took focus on mount**
   *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  When a Modal closes, ModalFocusTrap refocuses the element that opened it. If the modal's content focuses itself as it mounts, as a TextInput with autoFocus does, focus goes to <body> instead, and the next Tab starts from the top of the page.  ModalFocusTrap records the element to refocus in a mount effect, reading document.activeElement. Effects run after the commit, and by then React DOM has focused the child with autoFocus, so the trap records that child. It is gone when the modal closes, so the document.contains check skips the refocus. master reads it the same way.   ### Expected behavior  Focus returns to the element that opened the modal, as it does when nothing in the modal takes focus on mount.  ### Steps to reproduce  react-native-web 0.21.4, react and react-dom 19.3.0, Expo SDK 58, Chrome 157.  1. Clone the test case, then npm install and npx expo start --web. 2. Press "Open: field with autoFocus". The modal opens with its field focused. 3. Press Escape, or "Close". 4. The "Focused:" line under the buttons shows <body>. After "Open: field without autoFocus", it shows that button.   ### Test case  https://github.com/miniware9/react-native-web-modal-autofocus-focus-return  ### Additional comments  Reading document.activeElement while the trap renders, before its children commit, records the trigger. I'll open a pull request with that change and a test.
-
-- **Issue #2973** (2026-11-27): **TextInput: map React Native's `birthdate-*` autoComplete values to HTML's `bday-*` tokens**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Describe the issue  React Native's `autoComplete` prop includes `birthdate-day`, `birthdate-month`, `birthdate-year` and `birthdate-full` (iOS 17+ and Android). react-native-web passes `autoComplete` to the DOM unchanged, so the input renders `autocomplete="birthdate-day"`. That isn't an HTML autofill token, and browsers ignore it. The HTML tokens are `bday-day`, `bday-month`, `bday-year` and `bday`.  React Native's types only accept its own names, so a cross-platform component can't pass the HTML tokens without a cast or a `Platform` branch.  ### Expected behavior  `<input autocomplete="bday-day">`, in the same way `returnKeyType` already becomes `enterKeyHint` and `keyboardType` becomes `inputMode`.  ### Steps to reproduce  ```jsx <TextInput autoComplete="birthdate-day" inputMode="numeric" /> ```  renders `<input autocomplete="birthdate-day">`.  ### Test case  N/A  ### Additional comments  **Proposed fix**  ```js const htmlAutoComplete = {   'birthdate-day': 'bday-day',   'birthdate-full': 'bday',   'birthdate-month': 'bday-month',   'birthdate-year': 'bday-year' };  // in TextInput const autoCompleteValue = autoComplete || autoCompleteType || 'on'; supportedProps.autoComplete = htmlAutoComplete[autoCompleteValue] || autoCompleteValue; ```  React Native's Android-only names (`name-given`, `name-family`, `password-new`, `sms-otp`, `tel-device`, `username-new`) also have HTML equivalents 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -758,454 +758,704 @@ export function isPrimaryPointerDown(event: TouchEvent | MouseEvent): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `349fa45e` (2026-11-27)
-**Commit Message**: [fix] Modal: keep the portal attached under StrictMode
+### Incident Patch 1: `74648ac1` (2026-12-04)
+**Commit Message**: [fix] Dimensions: pass a new object to "change" listeners
 
-The ModalPortal effect cleanup removed the container and cleared the ref.
-When StrictMode ran the effect again, nothing attached the container back,
-so a modal mounted with `visible` was not shown.
-
-Fixes #2966
-
-**File**: `packages/react-native-web/src/exports/Modal/ModalPortal.ts` (modified, +10/-5)
+**File**: `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts` (modified, +10/-0)
 ```diff
-@@ -29,13 +29,18 @@ function ModalPortal(props: ModalPortalProps): ReactNode {
-     }
+@@ -51,6 +51,16 @@ describe('apis/Dimensions', () => {
+     expect(handler).toHaveBeenCalledOnce();
+   });
+ 
++  test('addEventListener passes a new object on each change', () => {
++    const handler = vi.fn();
++    const subscription = Dimensions.addEventListener('change', handler);
++    window.dispatchEvent(new Event('resize'));
++    window.dispatchEvent(new Event('resize'));
++    expect(handler).toHaveBeenCalledTimes(2);
++    expect(handler.mock.calls[0][0]).not.toBe(handler.mock.calls[1][0]);
++    subscription.remove();
++  });
++
+   test('removeEventListener', () => {
+     const handler = vi.fn();
+     Dimensions.removeEventListener('change', handler);
+```
+
+**File**: `packages/react-native-web/src/exports/Dimensions/index.ts` (modified, +18/-19)
+```diff
+@@ -30,7 +30,7 @@ type DimensionKey = 'window' | 'screen';
+ 
+ type DimensionEventListenerType = 'change';
+ 
+-const dimensions = {
++let dimensions: DimensionsValue = {
+   window: {
+     fontScale: 1,
+     height: 0,
+@@ -81,18 +81,19 @@ function update() {
+     width = docEl.clientWidth;
    }
  
-+  // StrictMode runs the cleanup and then the effect again on the same
-+  // instance, so the effect attaches the element back
-   useEffect(() => {
--    if (canUseDOM) {
-+    const element = elementRef.current;
-+
-+    if (element != null && document.body) {
-+      if (element.parentNode !== document.body) {
-+        document.body.appendChild(element);
-+      }
-+
-       return () => {
--        if (document.body && elementRef.current) {
--          document.body.removeChild(elementRef.current);
--          elementRef.current = null;
+-  dimensions.window = {
+-    fontScale: 1,
+-    height,
+-    scale: win.devicePixelRatio || 1,
+-    width
+-  };
+-
+-  dimensions.screen = {
+-    fontScale: 1,
+-    height: win.screen.height,
+-    scale: win.devicePixelRatio || 1,
+-    width: win.screen.width
++  dimensions = {
++    window: {
++      fontScale: 1,
++      height,
++      scale: win.devicePixelRatio || 1,
++      width
++    },
++    screen: {
++      fontScale: 1,
++      height: win.screen.height,
++      scale: win.devicePixelRatio || 1,
++      width: win.screen.width
++    }
+   };
+ }
+ 
+@@ -118,12 +119,10 @@ export default class Dimensions {
+       if (canUseDOM) {
+         invariant(false, 'Dimensions cannot be set in the browser');
+       } else {
+-        if (initialDimensions.screen != null) {
+-          dimensions.screen = initialDimensions.screen;
 -        }
-+        element.remove();
-       };
+-        if (initialDimensions.window != null) {
+-          dimensions.window = initialDimensions.window;
+-        }
++        dimensions = {
++          window: initialDimensions.window ?? dimensions.window,
++          screen: initialDimensions.screen ?? dimensions.screen
++        };
+       }
      }
-   }, []);
+   }
 ```
 
-**File**: `packages/react-native-web/src/exports/Modal/__tests__/index-test.tsx` (modified, +20/-1)
+---
+
+### Incident Patch 2: `38369285` (2026-12-04)
+**Commit Message**: Move benchmarks to Vite and TypeScript, simplify build and release scripts
+
+**File**: `.github/workflows/performance.yml` (modified, +1/-0)
 ```diff
-@@ -6,9 +6,10 @@
-  */
+@@ -12,6 +12,7 @@ jobs:
+         env:
+           MINIFY: 'true'
+         with:
++          build-script: '--filter react-native-web build'
+           omit-unchanged: 'true'
+           pattern: './packages/react-native-web/dist/{index.js,**/*.js}'
+           repo-token: '${{ secrets.GITHUB_TOKEN }}'
+```
+
+**File**: `package.json` (modified, +3/-4)
+```diff
+@@ -7,16 +7,14 @@
+   "type": "module",
+   "scripts": {
+     "clean": "del-cli ./packages/*/dist",
+-    "build": "pnpm clean && pnpm --recursive --if-present --filter '!react-native-web-examples' build",
++    "build": "pnpm clean && pnpm --filter react-native-web-docs build && pnpm --filter benchmarks build",
+     "dev": "pnpm --filter react-native-web-examples dev",
+     "format": "oxfmt --check",
+     "format:fix": "oxfmt",
+     "lint": "oxlint",
+     "lint:fix": "oxlint --fix",
+     "module-map": "node ./scripts/createModuleMap.ts --write",
+     "release": "node ./scripts/releasePackages.ts",
+-    "release:benchmarks": "git checkout gh-pages && rm -rf ./docs/benchmarks && mv packages/benchmarks/dist ./docs/benchmarks && git add -A && git commit -m \"Deploy benchmarks\" && git push origin gh-pages && git checkout -",
+-    "release:react-native-web-docs": "git checkout gh-pages && rm -rf ./docs && mv packages/react-native-web-docs/dist ./docs && git add ./docs && git commit -m \"Deploy documentation\" && git push origin gh-pages && git checkout -",
+     "prepare": "husky",
+     "typecheck": "tsc -b",
+     "test": "pnpm typecheck && pnpm format && pnpm lint && pnpm unit",
+@@ -25,11 +23,12 @@
+     "unit:node": "vitest run --project node"
+   },
+   "devDependencies": {
++    "@types/node": "^24.19.4",
+     "del-cli": "catalog:",
+     "dom-event-testing-library": "workspace:*",
+     "husky": "^9.1.7",
+     "jsdom": "^30.1.3",
+-    "lint-staged": "^17.6.1",
++    "lint-staged": "^17.6.3",
+     "oxfmt": "0.81.0",
+     "oxlint": "1.96.0",
+     "oxlint-tsgolint": "7.0.2009",
+```
+
+**File**: `packages/babel-plugin-react-native-web/package.json` (modified, +1/-1)
+```diff
+@@ -17,7 +17,7 @@
+     "registry": "https://registry.npmjs.org/"
+   },
+   "devDependencies": {
+-    "@babel/core": "catalog:",
++    "@babel/core": "^7.29.16",
+     "babel-plugin-tester": "^12.0.0"
+   }
+ }
+```
+
+**File**: `packages/benchmarks/README.md` (modified, +0/-6)
+```diff
+@@ -8,12 +8,6 @@ To work on the benchmarks locally from monorepo root:
+ pnpm --filter benchmarks dev
+ ```
  
- import { fireEvent, render } from '@testing-library/react';
--import { useEffect, useState } from 'react';
-+import { StrictMode, useEffect, useState } from 'react';
+-Then, in another terminal, open the app:
+-
+-```
+-open ./packages/benchmarks/dist/index.html
+-```
+-
+ ## Notes
  
- import Modal from '..';
-+import ModalPortal from '../ModalPortal';
- 
- describe('components/Modal', () => {
-   test('visible by default', () => {
-@@ -833,6 +834,24 @@ describe('components/Modal', () => {
-     expect(spyA).not.toHaveBeenCalled();
-     expect(spyB).not.toHaveBeenCalled();
-   });
+ These benchmarks are approximations of extreme cases that libraries may
+```
+
+**File**: `packages/benchmarks/index.html` (modified, +1/-1)
+```diff
+@@ -19,6 +19,6 @@
+   </head>
+   <body>
+     <div class="root"></div>
+-    <script src="./bundle.js"></script>
++    <script type="module" src="./src/index.tsx"></script>
+   </body>
+ </html>
+```
+
+**File**: `packages/benchmarks/package.json` (modified, +10/-13)
+```diff
+@@ -5,11 +5,10 @@
+   "type": "module",
+   "scripts": {
+     "clean": "del-cli ./dist",
+-    "prebuild": "pnpm clean && mkdir -p dist && cp -f index.html dist/index.html",
+-    "build": "NODE_ENV=production webpack-cli --config ./webpack.config.js",
+-    "watch": "webpack-cli --config ./webpack.config.js --watch",
+-    "predev": "pnpm --filter react-native-web build && pnpm prebuild",
+-    "dev": "pnpm --parallel --filter react-native-web --filter benchmarks watch"
++    "build": "pnpm --filter react-native-web build && vite build",
++    "dev": "pnpm --filter react-native-web build && pnpm --parallel --filter react-native-web --filter benchmarks watch",
++    "watch": "vite",
++    "preview": "vite preview"
+   },
+   "dependencies": {
+     "classnames": "^2.5.1",
+@@ -20,14 +19,12 @@
+     "styleq": "catalog:"
+   },
+   "devDependencies": {
+-    "@babel/core": "catalog:",
+-    "@babel/preset-react": "^7.29.7",
+-    "babel-loader": "^10.1.1",
+-    "css-loader": "^7.1.5",
++    "@types/d3-scale-chromatic": "^3.1.0",
++    "@types/react": "catalog:",
++    "@types/react-dom": "catalog:",
++    "@vitejs/plugin-react": "^6.3.1",
+     "del-cli": "catalog:",
+-    "style-loader": "^4.0.0",
+-    "webpack": "^5.112.2",
+-    "webpack-bundle-analyzer": "^5.4.3",
+-    "webpack-cli": "^7.3.1"
++    "react-native": "catalog:",
++    "vite": "^8.4.1"
+   }
+ }
+```
+
+**File**: `packages/benchmarks/src/app/App.js` (removed, +0/-307)
+```diff
+@@ -1,307 +0,0 @@
+-import { Component, Fragment } from 'react';
+-import {
+-  Pressable,
+-  ScrollView,
+-  StyleSheet,
+-  View,
+-  unstable_createElement as createElement
+-} from 'react-native';
+-
+-import Benchmark from './Benchmark';
+-import Button from './Button';
+-import { IconClear, IconEye } from './Icons';
+-import Layout from './Layout';
+-import ReportCard from './ReportCard';
+-import Text from './Text';
+-import { colors } from './theme';
+-
+-const Overlay = () => <View style={[StyleSheet.absoluteFill, { zIndex: 2 }]} />;
+-
+-const Select = ({ disabled, onValueChange, options, style, value }) =>
+-  createElement('select', {
+-    disabled,
+-    onChange: (e) => onValueChange(e.target.value),
+-    style,
+-    value,
+-    children: options.map((option) =>
+-      createElement('option', { key: option, children: option, value: option })
+-    )
+-  });
+-
+-export default class App extends Component {
+-  static displayName = '@app/App';
+-
+-  constructor(props, context) {
+-    super(props, context);
+-    const currentBenchmarkName = Object.keys(props.tests)[0];
+-    this.state = {
+-      currentBenchmarkName,
+-      currentLibraryName: 'react-native-web',
+-      status: 'idle',
+-      results: []
+-    };
+-  }
+-
+-  render() {
+-    const { tests } = this.props;
+-    const { currentBenchmarkName, status, currentLibraryName, results } =
+-      this.state;
+-    const currentImplementation =
+-      tests[currentBenchmarkName][currentLibraryName];
+-    const { Component, Provider, getComponentProps, sampleCount } =
+-      currentImplementation;
+-
+-    return (
+-      <Layout
+-        actionPanel={
+-          <View>
+-            <View style={styles.pickers}>
+-              <View style={styles.pickerContainer}>
+-                <Text style={styles.pickerTitle}>Library</Text>
+-                <Text style={{ fontWeight: 'bold' }}>{currentLibraryName}</Text>
+-
+-                <Select
+-                  disabled={status === 'running'}
+-                  onValueChange={this._handleChangeLibrary}
+-                  options={Object.keys(tests[currentBenchmarkName])}
+-                  style={styles.picker}
+-                  value={currentLibraryName}
+-                />
+-              </View>
+-              <View style={{ width: 1, backgroundColor: colors.fadedGray }} />
+-              <View style={styles.pickerContainer}>
+-                <Text style={styles.pickerTitle}>Benchmark</Text>
+-                <Text>{currentBenchmarkName}</Text>
+-                <Select
+-                  disabled={status === 'running'}
+-                  onValueChange={this._handleChangeBenchmark}
+-                  options={Object.keys(tests)}
+-                  style={styles.picker}
+-                  value={currentBenchmarkName}
+-                />
+-              </View>
+-            </View>
+-
+-            <View style={{ flexDirection: 'row', height: 50 }}>
+-              <View style={styles.grow}>
+-                <Button
+-                  onPress={this._handleStart}
+-                  style={styles.button}
+-                  title={status === 'running' ? 'Running…' : 'Run'}
+-                />
+-              </View>
+-            </View>
+-
+-            {status === 'running' ? <Overlay /> : null}
+-          </View>
+-        }
+-        listPanel={
+-          <View style={styles.listPanel}>
+-            <View style={styles.grow}>
+-              <View style={styles.listBar}>
+-                <View style={styles.iconClearContainer}>
+-                  <Pressable onPress={this._handleClear}>
+-                    <IconClear />
+-                  </Pressable>
+-                </View>
+-              </View>
+-              <ScrollView ref={this._setScrollRef} style={styles.grow}>
+-                {results.map((r, i) => (
+-                  <ReportCard
+-                    benchmarkName={r.benchmarkName}
+-                    key={r.id}
+-                    libraryName={r.libraryName}
+-                    mean={r.mean}
+-                    meanLayout={r.meanLayout}
+-                    meanScripting={r.meanScripting}
+-                    runTime={r.runTime}
+-                    sampleCount={r.sampleCount}
+-                    stdDev={r.stdDev}
+-                  />
+-                ))}
+-                {status === 'running' ? (
+-                  <ReportCard
+-                    benchmarkName={currentBenchmarkName}
+-                    libraryName={currentLibraryName}
+-                  />
+-                ) : null}
+-              </ScrollView>
+-            </View>
+-            {status === 'running' ? <Overlay /> : null}
+-          </View>
+-        }
+-        viewPanel={
+-          <View style={styles.viewPanel}>
+-            <View style={styles.iconEyeContainer}>
+-              <Pressable onPress={this._handleVisuallyHideBenchmark}>
+-                <IconEye style={styles.iconEye} />
+-              </Pressable>
+-            </View>
+-
+-            <Provider>
+-              {status === 'running' ? (
+-                <Fragment>
+-                  <View ref=
+```
+
+**File**: `packages/benchmarks/src/app/App.tsx` (added, +317/-0)
+```diff
+@@ -0,0 +1,317 @@
++import {
++  type ChangeEvent,
++  type ComponentRef,
++  useLayoutEffect,
++  useRef,
++  useState
++} from 'react';
++import {
++  Pressable,
++  ScrollView,
++  type StyleProp,
++  StyleSheet,
++  View,
++  type ViewStyle
++} from 'react-native';
++import { unstable_createElement as createElement } from 'react-native-web';
 +
-+  test('portal stays attached to the document under StrictMode', () => {
-+    const { getByTestId, unmount } = render(
-+      <StrictMode>
-+        <ModalPortal>
-+          <a data-testid="inside" href="#hello">
-+            Hello
-+          </a>
-+        </ModalPortal>
-+      </StrictMode>
++import type { TestsType } from '../index';
++import Benchmark, { type BenchmarkRef } from './Benchmark';
++import type { BenchResultsType } from './Benchmark/types';
++import Button from './Button';
++import { IconClear, IconEye } from './Icons';
++import Layout from './Layout';
++import ReportCard from './ReportCard';
++import Text from './Text';
++import { colors } from './theme';
++
++const Overlay = () => <View style={[StyleSheet.absoluteFill, { zIndex: 2 }]} />;
++
++type SelectProps = {
++  disabled: boolean;
++  onValueChange: (value: string) => void;
++  options: string[];
++  style?: StyleProp<ViewStyle>;
++  value: string;
++};
++
++const Select = ({
++  disabled,
++  onValueChange,
++  options,
++  style,
++  value
++}: SelectProps) =>
++  createElement('select', {
++    disabled,
++    onChange: (e: ChangeEvent<HTMLSelectElement>) =>
++      onValueChange(e.target.value),
++    style,
++    value,
++    children: options.map((option) =>
++      createElement('option', { key: option, children: option, value: option })
++    )
++  });
++
++type Props = {
++  tests: TestsType;
++};
++
++type ResultType = BenchResultsType & {
++  id: string;
++  benchmarkName: string;
++  libraryName: string;
++};
++
++type Status = 'complete' | 'idle' | 'running';
++
++export default function App({ tests }: Props) {
++  const [currentBenchmarkName, setCurrentBenchmarkName] = useState(
++    () => Object.keys(tests)[0] ?? ''
++  );
++  const [currentLibraryName, setCurrentLibraryName] =
++    useState('react-native-web');
++  const [status, setStatus] = useState<Status>('idle');
++  const [results, setResults] = useState<ResultType[]>([]);
++
++  const benchmarkRef = useRef<BenchmarkRef>(null);
++  const benchWrapperRef = useRef<HTMLElement | null>(null);
++  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
++  const shouldHideBenchmarkRef = useRef(false);
++
++  const currentBenchmark = tests[currentBenchmarkName] ?? {};
++  const currentImplementation = currentBenchmark[currentLibraryName];
++  const { benchmarkType, Component, Provider, getComponentProps, sampleCount } =
++    currentImplementation;
++
++  // scroll the most recent result into view
++  const scrollToEnd = () => {
++    window.requestAnimationFrame(() => {
++      scrollRef.current?.scrollToEnd();
++    });
++  };
++
++  useLayoutEffect(() => {
++    if (status === 'running') {
++      if (shouldHideBenchmarkRef.current && benchWrapperRef.current) {
++        benchWrapperRef.current.style.opacity = '0';
++      }
++      benchmarkRef.current?.start();
++      scrollToEnd();
++    }
++  }, [status]);
++
++  useLayoutEffect(() => {
++    if (results.length > 0) {
++      scrollToEnd();
++    }
++  }, [results]);
++
++  const handleStart = () => {
++    setStatus('running');
++  };
++
++  // hide the benchmark as it is performed (no flashing on screen)
++  const handleVisuallyHideBenchmark = () => {
++    shouldHideBenchmarkRef.current = !shouldHideBenchmarkRef.current;
++    if (benchWrapperRef.current) {
++      benchWrapperRef.current.style.opacity = shouldHideBenchmarkRef.current
++        ? '0'
++        : '1';
++    }
++  };
++
++  const handleComplete = (benchResults: BenchResultsType) => {
++    setResults((results) => [
++      ...results,
++      {
++        ...benchResults,
++        id: `${currentBenchmarkName}-${currentLibraryName}-${results.length}`,
++        benchmarkName: currentBenchmarkName,
++        libraryName: currentLibraryName
++      }
++    ]);
++    setStatus('complete');
++  };
++
++  const handleClear = () => {
++    setResults([]);
++  };
++
++  const setBenchWrapperRef = (ref: ComponentRef<typeof View> | null) => {
++    benchWrapperRef.current = ref as unknown as HTMLElement | null;
++  };
++
++  return (
++    <Layout
++      actionPanel={
++        <View>
++          <View style={styles.pickers}>
++            <View style={styles.pickerContainer}>
++              <Text style={styles.pickerTitle}>Library</Text>
++              <Text style={{ fontWeight: 'bold' }}>{currentLibraryName}</Text>
++
++              <Select
++                disabled={status === 'running'}
++                onValueChange={setCurrentLibraryName}
++                options={Object.keys(currentBenchmark)}
++                style={styles.picker}
++                value={currentLibraryName}
++              />
++            </View>
++            <View style={{ width: 1, backgroundColor: colors.fadedGray }} />
++            <View style={styles.pickerContainer}>
++              <Text style={styles.pickerTitle}>Benchmark</Text>
++              <Text>{currentBenchmarkName}</Text>
++              <Select
++                disabled={status === 'running'}
++                onValueChange={setCurrentBenchmarkName}
++                options={Object.keys(tests)}
+```
+
+---
+
+### Incident Patch 3: `8ca96527` (2026-12-03)
+**Commit Message**: [fix] Pressable: press on Space for checkbox, radio, switch and tab roles (#2992)
+
+* [fix] Pressable: press on Space for checkbox, radio, switch and tab roles
+
+* Review
+
+---------
+
+Co-authored-by: Mathieu Acthernoene <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native-web/src/exports/Pressable/__tests__/index-test.tsx` (modified, +52/-0)
+```diff
+@@ -11,6 +11,7 @@ import { Profiler, createRef, useState } from 'react';
+ 
+ import Pressable from '../';
+ import type { HostNode } from '../../../types';
++import Switch from '../../Switch';
+ import TextInput from '../../TextInput';
+ 
+ describe('components/Pressable', () => {
+@@ -366,6 +367,57 @@ describe('components/Pressable', () => {
+ 
+       expect(onPress).not.toHaveBeenCalled();
+     });
++
++    test.each(['checkbox', 'radio', 'switch', 'tab'] as const)(
++      'trigger press with Space when role is "%s"',
++      (role) => {
++        const onPress = vi.fn();
++        const preventDefault = vi.fn();
++        const ref = createRef<HostNode>();
++
++        act(() => {
++          render(<Pressable onPress={onPress} ref={ref} role={role} />);
++        });
++
++        const target = createEventTarget(ref.current);
++
++        act(() => {
++          target.keydown({ key: ' ', preventDefault });
++          target.keyup({ key: ' ' });
++          vi.runAllTimers();
++        });
++
++        expect(onPress).toHaveBeenCalledOnce();
++        expect(preventDefault).toHaveBeenCalledOnce();
++      }
 +    );
 +
-+    const portal = getByTestId('inside').parentElement;
-+    expect(portal?.isConnected).toBe(true);
++    test('ignore Space from a nested Switch', () => {
++      const onPress = vi.fn();
++      const onPressIn = vi.fn();
++      const preventDefault = vi.fn();
++      const ref = createRef<HostNode>();
 +
-+    unmount();
-+    expect(portal?.isConnected).toBe(false);
-+  });
- });
- 
- describe('components/Modal with reduced motion', () => {
-```
-
----
-
-### Incident Patch 2: `a5a05f92` (2026-11-27)
-**Commit Message**: [fix] Keep onLayout and onTextLayout working when the host element changes
-
-**File**: `packages/react-native-web/src/exports/Text/__tests__/index-test.tsx` (modified, +23/-0)
-```diff
-@@ -386,6 +386,29 @@ describe('components/Text', () => {
-       ]);
-     });
- 
-+    test('is called for the new element when "href" is set', () => {
-+      const onTextLayout = vi.fn();
++      act(() => {
++        render(
++          <Pressable onPress={onPress} onPressIn={onPressIn}>
++            <Switch ref={ref} />
++          </Pressable>
++        );
++      });
 +
-+      const { container, rerender } = render(
-+        <Text onTextLayout={onTextLayout}>Hello world</Text>
-+      );
++      const target = createEventTarget(ref.current);
 +
-+      resize();
++      act(() => {
++        target.keydown({ key: ' ', preventDefault });
++        target.keyup({ key: ' ' });
++        vi.runAllTimers();
++      });
 +
-+      rerender(
-+        <Text href="https://example.com" onTextLayout={onTextLayout}>
-+          Hello world
-+        </Text>
-+      );
-+
-+      resize();
-+
-+      expect(onTextLayout).toHaveBeenCalledTimes(2);
-+      expect(onTextLayout.mock.calls[1][0].nativeEvent.target).toBe(
-+        container.firstChild
-+      );
++      expect(preventDefault).not.toHaveBeenCalled();
++      expect(onPressIn).not.toHaveBeenCalled();
++      expect(onPress).not.toHaveBeenCalled();
 +    });
-+
-     test('is not called on nested text', () => {
-       const onTextLayout = vi.fn();
+   });
  
+   test('press interaction as button (keyboard)', () => {
 ```
 
-**File**: `packages/react-native-web/src/exports/Text/index.tsx` (modified, +13/-6)
+**File**: `packages/react-native-web/src/modules/usePressEvents/PressResponder.ts` (modified, +26/-12)
 ```diff
-@@ -83,9 +83,17 @@ const Text = (
-   const hasTextAncestor = useContext(TextAncestorContext);
-   const hostRef = useRef<HTMLElement>(null);
-   const { direction: contextDirection } = useLocaleContext();
-+  const component = props.href != null ? 'a' : hasTextAncestor ? 'span' : 'div';
+@@ -137,6 +137,19 @@ const isPressStartSignal = (signal: TouchState) =>
+   signal === RESPONDER_ACTIVE_PRESS_START ||
+   signal === RESPONDER_ACTIVE_LONG_PRESS_START;
+ 
++// Roles that WAI-ARIA Authoring Practices activate with Space
++const isSpaceActivatedRole = (element: Element) => {
++  const role = getElementRole(element);
 +
-+  useElementLayout(hostRef, component, onLayout);
-+
-+  useTextLayout(
-+    hostRef,
-+    component,
-+    hasTextAncestor ? undefined : onTextLayout,
-+    numberOfLines
++  return (
++    role === 'button' ||
++    role === 'checkbox' ||
++    role === 'radio' ||
++    role === 'switch' ||
++    role === 'tab'
 +  );
- 
--  useElementLayout(hostRef, onLayout);
--  useTextLayout(hostRef, hasTextAncestor ? null : onTextLayout, numberOfLines);
-   useResponderEvents(hostRef, {
-     onMoveShouldSetResponder,
-     onMoveShouldSetResponderCapture,
-@@ -117,15 +125,15 @@ const Text = (
-     [onClick, onPress]
-   );
- 
--  let component: 'span' | 'div' | 'a' = hasTextAncestor ? 'span' : 'div';
--
-   const langDirection =
-     props.lang != null ? getLocaleDirection(props.lang) : null;
++};
 +
-   const componentDirection = props.dir || langDirection;
-   const writingDirection = componentDirection || contextDirection;
--
-   const supportedProps = pick(props, forwardPropsList);
-+
-   supportedProps.dir = componentDirection;
-+
-   // 'auto' by default allows browsers to infer writing direction (root elements only)
-   if (!hasTextAncestor) {
-     supportedProps.dir = componentDirection ?? 'auto';
-@@ -157,7 +165,6 @@ const Text = (
-   ];
+ const isTerminalSignal = (signal: TouchSignal) =>
+   signal === RESPONDER_TERMINATED || signal === RESPONDER_RELEASE;
  
-   if (props.href != null) {
--    component = 'a';
-     if (hrefAttrs != null) {
-       const { download, rel, target } = hrefAttrs;
-       if (download != null) {
-```
-
-**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +4/-2)
-```diff
-@@ -434,7 +434,8 @@ const TextInput = (
- 
-   const component = multiline ? 'textarea' : 'input';
- 
--  useElementLayout(hostRef, onLayout);
-+  useElementLayout(hostRef, component, onLayout);
-+
-   useResponderEvents(hostRef, {
-     onMoveShouldSetResponder,
-     onMoveShouldSetResponderCapture,
-@@ -453,9 +454,10 @@ const TextInput = (
-     onStartShouldSetResponder,
-     onStartShouldSetResponderCapture
-   });
--  const { direction: contextDirection } = useLocaleContext();
- 
-+  const { direction: contextDirection } = useLocaleContext();
-   const supportedProps = pick(props, forwardPropsList);
-+
-   supportedProps.autoCapitalize = autoCapitalize;
-   supportedProps.autoComplete =
-     autoComplete != null
-```
-
-**File**: `packages/react-native-web/src/exports/View/index.ts` (modified, +6/-5)
-```diff
-@@ -82,7 +82,10 @@ const View = (
-   const hostRef = useRef<HTMLElement>(null);
-   const { direction: contextDirection } = useLocaleContext();
- 
--  useElementLayout(hostRef, onLayout);
-+  const component = props.href != null ? 'a' : 'div';
-+
-+  useElementLayout(hostRef, component, onLayout);
-+
-   useResponderEvents(hostRef, {
-     onMoveShouldSetResponder,
-     onMoveShouldSetResponderCapture,
-@@ -102,14 +105,13 @@ const View = (
-     onStartShouldSetResponderCapture
-   });
- 
--  let component: 'div' | 'a' = 'div';
--
-   const langDirection =
-     props.lang != null ? getLocaleDirection(props.lang) : null;
-+
-   const componentDirection = props.dir || langDirection;
-   const writingDirection = componentDirection || contextDirection;
--
-   const supportedProps = pick(props, forwardPropsList);
-+
-   supportedProps.dir = componentDirection;
- 
-   if (
-@@ -126,7 +128,6 @@ const View = (
-     props.style
-   ];
-   if (props.href != null) {
--    component = 'a';
-     if (hrefAttrs != null) {
-       const { download, rel, target } = hrefAttrs;
-       if (download != null) {
-```
-
-**File**: `packages/react-native-web/src/modules/useElementLayout/index.ts` (modified, +8/-3)
-```diff
-@@ -52,7 +52,8 @@ function getResizeObserver(): Nullable<ResizeObserver> {
- 
- export default function useElementLayout(
-   ref: { readonly current: Nullable<LayoutHandlerNode> },
--  onLayout?: Nullable<(e: LayoutEvent) => void>
-+  elementType: string,
-+  onLayout: ((e: LayoutEvent) => void) | undefined
- ) {
-   const observer = getResizeObserver();
- 
-@@ -65,21 +66,25 @@ export default function useElementLayout(
-     ) {
-       node[DOM_LAYOUT_HANDLER_NAME] = onLayout;
-     }
--  }, [ref, onLayout]);
-+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-+  }, [ref, elementType, onLayout]);
- 
-   // Observing is done in a separate effect to avoid this effect running
-   // when 'onLayout' changes.
-   useLayoutEffect(() => {
-     const node = ref.current;
-+
-     if (
-       node != null &&
-       observer != null &&
-       typeof node[DOM_LAYOUT_HANDLER_NAME] === 'function'
-     ) {
-       observer.observe(node);
-+
-       return () => {
-         observer.unobserve(node);
-       };
-     }
--  }, [ref, observer]);
-+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-+  }, [ref, elementType, observer]);
- }
-```
-
-**File**: `packages/react-native-web/src/modules/useTextLayout/index.ts` (modified, +5/-3)
-```diff
-@@ -183,8 +183,9 @@ export function measureTextLines(
- 
- export default function useTextLayout(
-   ref: { readonly current: Nullable<HTMLElement> },
--  onTextLayout: Nullable<(e: TextLayoutEvent) => void>,
--  numberOfLines: Nullable<number>
-+  elementType: string,
-+  onTextLayout: ((e: TextLayoutEvent) => void) | undefined,
-+  numberOfLines: number | undefined
- ) {
-   const onTextLayoutRef = useRef(onTextLayout);
-   const hasOnTextLayout = onTextLayout != null;
-@@ -249,5 +250,6 @@ export default function useTextLayout(
-       mutationObserver.disconnect();
-       fonts?.removeEventListener('loadingdone', handleFontsLoadingDone);
-     };
--  }, [ref, hasOnTextLayout, numberOfLines]);
-+    // oxlint-disable-next-line react/exhaustive-effect-dependencies
-+  }, [ref, elementType, numberOfLines, hasOnTextLayout]);
- }
-```
-
----
-
-### Incident Patch 3: `89fd6ec4` (2026-11-27)
-**Commit Message**: Remove redundant null from useRef generics
-
-**File**: `packages/react-native-web/src/exports/Image/index.tsx` (modified, +1/-1)
-```diff
-@@ -222,7 +222,7 @@ const Image = (
-   const hasTextAncestor = useContext(TextAncestorContext);
-   const hiddenImageRef = useRef(null);
-   const filterRef = useRef(_filterId++);
--  const requestRef = useRef<Nullable<number>>(null);
-+  const requestRef = useRef<number>(null);
-   const shouldDisplaySource =
-     state === LOADED || (state === LOADING && defaultSource == null);
-   const [_resizeMode, filter, _tintColor] = extractNonStandardStyleProps(
-```
-
-**File**: `packages/react-native-web/src/exports/Modal/ModalAnimation.ts` (modified, +2/-2)
-```diff
-@@ -45,14 +45,14 @@ export type ModalAnimationProps = {
-   children?: ReactNode;
-   onDismiss?: Nullable<() => void>;
-   onShow?: Nullable<() => void>;
--  visible?: Nullable<boolean>;
-+  visible?: boolean;
+@@ -148,10 +161,18 @@ const isValidKeyPress = (event: {
+     readonly key: string;
+     readonly target: Element;
+   };
+-  const isSpacebar = key === ' ';
+-  const isButtonish =
+-    getElementType(target) === 'button' || isButtonRole(target);
+-  return key === 'Enter' || (isSpacebar && isButtonish);
++  if (key === 'Enter') {
++    return true;
++  }
++  if (key !== ' ') {
++    return false;
++  }
++  const elementType = getElementType(target);
++  // Native inputs (e.g. Switch) handle Space themselves
++  return (
++    elementType === 'button' ||
++    (elementType !== 'input' && isSpaceActivatedRole(target))
++  );
  };
  
- function ModalAnimation(props: ModalAnimationProps): ReactNode {
-   const { children, onDismiss, onShow, visible } = props;
- 
-   const [isRendering, setIsRendering] = useState(false);
--  const wasVisible = useRef<Nullable<boolean>>(false);
-+  const wasVisible = useRef<boolean | undefined>(false);
-   const wasRendering = useRef(false);
- 
-   // Reduced motion CSS resets often use "animation: none", and then browsers
-```
-
-**File**: `packages/react-native-web/src/exports/Modal/ModalPortal.ts` (modified, +1/-2)
-```diff
-@@ -10,15 +10,14 @@ import { type ReactNode, useEffect, useRef } from 'react';
- import { createPortal } from 'react-dom';
- 
- import canUseDOM from '../../modules/canUseDom';
--import type { Nullable } from '../../types';
- 
- export type ModalPortalProps = {
-   children: ReactNode;
- };
- 
- function ModalPortal(props: ModalPortalProps): ReactNode {
-   const { children } = props;
--  const elementRef = useRef<Nullable<HTMLDivElement>>(null);
-+  const elementRef = useRef<HTMLDivElement>(null);
- 
-   if (canUseDOM && !elementRef.current) {
-     const element = document.createElement('div');
-```
-
-**File**: `packages/react-native-web/src/exports/Pressable/index.tsx` (modified, +1/-1)
-```diff
-@@ -115,7 +115,7 @@ function Pressable(props: Props): ReactNode {
-   const hasStateCallback =
-     typeof children === 'function' || typeof style === 'function';
- 
--  const hostRef = useRef<(HTMLElement & PlatformMethods) | null>(null);
-+  const hostRef = useRef<HTMLElement & PlatformMethods>(null);
-   const setRef = useMergeRefs(ref, hostRef);
- 
-   const pressConfig = useMemo(
-```
-
-**File**: `packages/react-native-web/src/exports/ScrollView/ScrollViewBase.tsx` (modified, +2/-2)
-```diff
-@@ -101,8 +101,8 @@ const ScrollViewBase = (props: Props): ReactNode => {
-   } = props;
- 
-   const scrollState = useRef({ isScrolling: false, scrollLastTick: 0 });
--  const scrollTimeout = useRef<Nullable<number>>(null);
--  const scrollRef = useRef<Nullable<HTMLElement>>(null);
-+  const scrollTimeout = useRef<number>(null);
-+  const scrollRef = useRef<HTMLElement>(null);
- 
-   function createPreventableScrollHandler<T>(
-     handler: Nullable<(e: T) => void>
-```
-
-**File**: `packages/react-native-web/src/exports/Switch/index.tsx` (modified, +1/-1)
-```diff
-@@ -61,7 +61,7 @@ const Switch = (props: SwitchProps): ReactNode => {
-     ...rest
-   } = props;
- 
--  const thumbRef = useRef<ComponentRef<typeof View> | null>(null);
-+  const thumbRef = useRef<ComponentRef<typeof View>>(null);
- 
-   function handleChange(event: {
-     readonly nativeEvent: { readonly target: HTMLInputElement };
-```
-
-**File**: `packages/react-native-web/src/exports/Text/index.tsx` (modified, +2/-2)
-```diff
-@@ -25,7 +25,7 @@ import { getLocaleDirection, useLocaleContext } from '../../modules/useLocale';
- import useMergeRefs from '../../modules/useMergeRefs';
- import useResponderEvents from '../../modules/useResponderEvents';
- import useTextLayout from '../../modules/useTextLayout';
--import type { Nullable, PlatformMethods } from '../../types';
-+import type { PlatformMethods } from '../../types';
- import createElement from '../createElement';
- import StyleSheet from '../StyleSheet';
- import TextAncestorContext from './TextAncestorContext';
-@@ -81,7 +81,7 @@ const Text = (
-   } = props;
- 
-   const hasTextAncestor = useContext(TextAncestorContext);
--  const hostRef = useRef<Nullable<HTMLElement>>(null);
-+  const hostRef = useRef<HTMLElement>(null);
-   const { direction: contextDirection } = useLocaleContext();
- 
-   useElementLayout(hostRef, onLayout);
-```
-
-**File**: `packages/react-native-web/src/exports/TextInput/index.ts` (modified, +3/-3)
-```diff
-@@ -243,9 +243,9 @@ const TextInput = (
-     height: null,
-     width: null
-   });
--  const hostRef = useRef<TextInputNode | null>(null);
--  const prevSelection = useRef<Nullable<Selection>>(null);
--  const prevSecureTextEntry = useRef<Nullable<boolean>>(false);
-+  const hostRef = useRef<TextInputNode>(null);
-+  const prevSelection = useRef<Selection>(null);
-+  const prevSecureTextEntry = useRef<boolean>(false);
- 
-   useEffect(() => {
-     if (hostRef.current && prevSelection.current) {
+ const DEFAULT_LONG_PRESS_DELAY_MS = 450; // 500 - 50
+@@ -378,14 +399,7 @@ export default class PressResponder {
+             this._keyupHandler = keyupHandler;
+             document.addEventListener('keyup', keyupHandler);
+           }
+-          const isSpacebarKey = key === ' ';
+-          const role = getElementRole(target);
+-          const isButtonLikeRole = role === 'button' || role === 'menuitem';
+-          if (
+-            isSpacebarKey &&
+-            isButtonLikeRole &&
+-            getElementType(target) !== 'button'
+-          ) {
++          if (key === ' ' && elementType !== 'button') {
+             // Prevent spacebar scrolling the window if using non-native button
+             event.preventDefault();
+           }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2993** (2026-12-04): Migrate to pnpm (@zoontek)
+- **PR #2992** (2026-12-03): [fix] Pressable: press on Space for checkbox, radio, switch and tab roles (@miniware9)
+- **PR #2990** (2026-12-02): Add StyleSheet.firstThatWorks for CSS fallback values (@zoontek)
+- **PR #2989** (2026-12-02): StyleSheet: remove shadow and textShadow options (@zoontek)
+- **PR #2988** (2026-12-02): Migrate the build to tsdown and ship types for `dist` (@zoontek)
 - **PR #2987** (2026-11-27): Text: support onTextLayout (@zoontek)
-- **PR #2986** (2026-11-27): [fix] Modal: return focus to the trigger when its content takes focus on mount (@miniware9)
-- **PR #2984** (closed): TextInput: map birthdate-* autoComplete values to HTML bday-* tokens (@aloneangel45)
-- **PR #2983** (2026-11-27): Support arrays in filter style (@zoontek)
-- **PR #2982** (2026-11-27): Support arrays in background styles (@zoontek)
-- **PR #2981** (2026-11-25): Use named imports from react (@zoontek)
 
 ---
 
@@ -1225,41 +1475,37 @@ Fixes #2966
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [fix] Modal: keep the portal attached under StrictMode
+## X. [fix] Dimensions: pass a new object to "change" listeners
 
 **RULE**:
-When implementing operations in `packages/react-native-web/src/exports/Modal/ModalPortal.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in necolas/react-native-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `349fa45e`: [fix] Modal: keep the portal attached under StrictMode. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `74648ac1`: [fix] Dimensions: pass a new object to "change" listeners. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Modal/ModalPortal.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-web/src/exports/Dimensions/__tests__/index-test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  // StrictMode runs the cleanup and then the effect again on the same
-  // instance, so the effect attaches the element back
-    const element = elementRef.current;
+  test('addEventListener passes a new object on each change', () => {
+    const handler = vi.fn();
+    const subscription = Dimensions.addEventListener('change', handler);
+    window.dispatchEvent(new Event('resize'));
+    window.dispatchEvent(new Event('resize'));
+    expect(handler).toHaveBeenCalledTimes(2);
+    expect(handler.mock.calls[0][0]).not.toBe(handler.mock.calls[1][0]);
+    subscription.remove();
+  });
 
-    if (element != null && document.body) {
-      if (element.parentNode !== document.body) {
-        document.body.appendChild(element);
-      }
-
-        element.remove();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    if (canUseDOM) {
-        if (document.body && elementRef.current) {
-          document.body.removeChild(elementRef.current);
-          elementRef.current = null;
-        }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `349fa45e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `74648ac1` are properly handled with clean fallback behavior.

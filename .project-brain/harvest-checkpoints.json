@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T14:50:45.874Z",
+  "last_updated": "2026-12-04T15:08:50.177Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10731,14 +10731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-necolas-react-native-web",
-      "content_hash": "458a7bd822fe820c834f2617740f6389e63822c327001549c84db57162888f49",
-      "verified_at": "2026-11-29T20:05:37.976Z",
+      "content_hash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
+      "verified_at": "2026-12-04T15:08:50.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:05:37.976Z"
+      "last_updated": "2026-12-04T15:08:50.177Z"
     },
     "zvec-ai/zvec-grep": {
       "repository": "zvec-ai/zvec-grep",
@@ -19206,14 +19206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "content_hash": "98518fb17bdd85e00e4787967fc6ec5b90487ef11ad8efdbb2e1bd2408ac870c",
-      "verified_at": "2026-11-29T19:37:43.671Z",
+      "content_hash": "e723463ac220d5b555b8c7cbd22778d1d46cd7dfe195bc1d95836c01c3dc7854",
+      "verified_at": "2026-12-04T15:08:42.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:37:43.671Z"
+      "last_updated": "2026-12-04T15:08:42.285Z"
     },
     "nex-agi/Nex-N2.6": {
       "repository": "nex-agi/Nex-N2.6",

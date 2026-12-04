@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-QRIR",
-    "timestamp": "2026-12-03T02:28:20.307Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "bf86fcc50ebb56eca4bf6e1f7b25a250caed87de2f7b047ae5d2cafd5d239776",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-7WUJ",
-    "timestamp": "2026-12-03T02:41:40.363Z",
-    "repository": "fb55/htmlparser2",
-    "learningId": "learn-github-fb55-htmlparser2",
-    "contentHash": "92f636b26f238214dd1f304f23079ddaedda3cfd1a3ba968b073820902019bdd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-7WYX",
     "timestamp": "2026-12-03T02:41:40.521Z",
     "repository": "0xCUB3/wBlock",
@@ -7490,6 +7460,36 @@
     "repository": "zvec-ai/zvec-grep",
     "learningId": "learn-github-zvec-ai-zvec-grep",
     "contentHash": "afbcfc7ecf1d28a613cba0f9af493afbced4aae95f75136315e6c57ce3bd1b99",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-CGBH",
+    "timestamp": "2026-12-04T15:08:42.269Z",
+    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+    "contentHash": "e723463ac220d5b555b8c7cbd22778d1d46cd7dfe195bc1d95836c01c3dc7854",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-CMER",
+    "timestamp": "2026-12-04T15:08:50.163Z",
+    "repository": "necolas/react-native-web",
+    "learningId": "learn-github-necolas-react-native-web",
+    "contentHash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

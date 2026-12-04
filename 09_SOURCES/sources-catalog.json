@@ -7123,10 +7123,10 @@
     "repository": "necolas/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "a5a05f92",
+    "sourceVersion": "d91d7c08",
     "license": "MIT",
-    "contentHash": "458a7bd822fe820c834f2617740f6389e63822c327001549c84db57162888f49",
-    "lastHarvestedAt": "2026-11-29T20:05:37.968Z",
+    "contentHash": "963eb5589d031293e0b6043c375a9db45a17b3766734a4dd0a7482863e70c38b",
+    "lastHarvestedAt": "2026-12-04T15:08:50.167Z",
     "learningId": "learn-github-necolas-react-native-web"
   },
   "zvec-ai-zvec-grep": {
@@ -12745,8 +12745,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6",
     "sourceVersion": "hf-meituan-longcat-longcat-video-avatar-1.6",
     "license": "Open-Source",
-    "contentHash": "98518fb17bdd85e00e4787967fc6ec5b90487ef11ad8efdbb2e1bd2408ac870c",
-    "lastHarvestedAt": "2026-11-29T19:37:43.660Z",
+    "contentHash": "e723463ac220d5b555b8c7cbd22778d1d46cd7dfe195bc1d95836c01c3dc7854",
+    "lastHarvestedAt": "2026-12-04T15:08:42.275Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6"
   },
   "hf-nex-agi-nex-n2.6": {

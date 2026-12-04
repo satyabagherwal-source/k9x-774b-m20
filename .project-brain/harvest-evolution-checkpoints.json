@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T14:50:58.833Z",
+  "last_updated": "2026-12-04T15:08:57.984Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T05:15:57.576Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-04T14:50:57.249Z",
+      "processed_at": "2026-12-04T15:08:56.163Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -308,7 +308,7 @@
       "staged_for_review": 0
     },
     "necolas-react-native-web-learnings.md": {
-      "processed_at": "2026-11-29T20:05:42.846Z",
+      "processed_at": "2026-12-04T15:08:54.776Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3278,7 +3278,7 @@
       "staged_for_review": 1
     },
     "hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md": {
-      "processed_at": "2026-11-29T19:38:04.523Z",
+      "processed_at": "2026-12-04T15:08:54.088Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7659,
+  "total_dossiers_evaluated": 7662,
   "total_canonical_promoted": 722,
-  "total_staged_for_review": 5773
+  "total_staged_for_review": 5775
 }

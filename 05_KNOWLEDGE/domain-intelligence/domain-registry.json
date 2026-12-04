@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T14:50:58.605Z",
+  "last_updated": "2026-12-04T15:08:57.660Z",
   "total_records": 3322,
   "domains": {
     "A": {
@@ -18972,8 +18972,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "c2da6c04ce91e4685a5a7c8f78d9959b7b3db68e7e4e73630782dd702cfcb210",
-      "created_at": "2026-12-04T14:50:58.605Z"
+      "content_hash": "21ddca77fa4bc6c188af3e4823ae2739619dbfdadf524bcacd0d62baa65eacf5",
+      "created_at": "2026-12-04T15:08:57.660Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19981,8 +19981,8 @@
       "title": "Technical Construction Intelligence: necolas/react-native-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-necolas-react-nativ.md",
       "repository": "necolas/react-native-web",
-      "content_hash": "767ae34c44ed2a26ca29685444f3ae105e819cc1d656c8f4d1c7ba3bd853d2c7",
-      "created_at": "2026-11-29T20:05:38.430Z"
+      "content_hash": "c119312e1186ae0cb54e2a2b7c2869698d7205f9b458c1d4f08e45ec7fee2a9c",
+      "created_at": "2026-12-04T15:08:50.823Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-learnings-core-invariants",
@@ -20050,8 +20050,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "729390d91adbf5bcd990198c388b2ef8413d4ae3fc147e4e0991bbb2ebded575",
-      "created_at": "2026-11-29T20:05:43.446Z"
+      "content_hash": "6b8a4ea1444b6cc11fa9d5fab3d14daa916e163ba606b7d40d02bf8e8a9886c8",
+      "created_at": "2026-12-04T15:08:55.593Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -28327,8 +28327,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "cce51ccac4bb2e17162aa3768d9be9a1132d6831b382a23b7a3670d1800265f2",
-      "created_at": "2026-11-29T19:37:44.017Z"
+      "content_hash": "aa6782d897b84a3490d41242fc427b0f1bd372490bc454bcb14174867796119d",
+      "created_at": "2026-12-04T15:08:42.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -28396,8 +28396,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "9f1128e0b395d290727b8f66ede69999a86a08d52032d9b1e576c3408a9fce54",
-      "created_at": "2026-11-29T19:38:04.945Z"
+      "content_hash": "f454d21ee1e463e85755fef833ba5abc192a4dcff7b09c4f61f6b1a30fbb41d5",
+      "created_at": "2026-12-04T15:08:54.421Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",

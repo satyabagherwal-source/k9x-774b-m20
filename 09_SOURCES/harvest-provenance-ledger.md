@@ -16090,3 +16090,5 @@ Every entry in this ledger must capture:
 | `learn-github-kcl-lang-kcl` | `https://github.com/kcl-lang/kcl` | `58ff2a43` | Multi-dimensional audit evidence | 2026-12-04T14:34:27.368Z |
 | `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-04T14:50:42.907Z |
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `ecd6fc9d` | Multi-dimensional audit evidence | 2026-12-04T14:50:45.866Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-04T15:08:42.275Z |
+| `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d91d7c08` | Multi-dimensional audit evidence | 2026-12-04T15:08:50.167Z |
