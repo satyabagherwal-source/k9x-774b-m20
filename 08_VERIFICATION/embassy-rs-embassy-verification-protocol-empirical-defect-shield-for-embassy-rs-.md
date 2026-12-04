@@ -4,22 +4,22 @@
 {
   "source_repository": "embassy-rs/embassy",
   "source_url": "https://github.com/embassy-rs/embassy",
-  "source_version": "ff2f099b",
+  "source_version": "c135b62a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T01:05:40.164Z",
+  "timestamp": "2026-12-04T04:14:43.637Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-embassy-rs-embassy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `ff2f099b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T01:05:40.164Z`  
+> **Provenance**: Harvested from [embassy-rs/embassy](https://github.com/embassy-rs/embassy) (Revision: `c135b62a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:14:43.637Z`  
 > **Learning ID**: `learn-github-embassy-rs-embassy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `embassy-rs/embassy` (Commit: `ff2f099b`)
+- **Target Repository**: `embassy-rs/embassy` (Commit: `c135b62a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T01:05:37.942Z  
+> **Harvest Timestamp**: 2026-12-04T04:14:41.857Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10180 stars
+- **Stars / Engagement**: 10184 stars
 
 ---
 
@@ -1446,15 +1446,11 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7713** (2026-12-02): **crypto: add poly drivers for ssh**
-  *Symptoms*: verified with openssh.
-  **Post-Mortem & Fix Analysis**:
-  > This pull request is a **draft**, so it isn't in the [review queue](https://bot.embassy.dev) yet. Mark it as **ready for review** when you'd like someone to look at it.
+- **Issue #7735** (2026-12-04): **crypto: fix context sizes**
+  *Symptoms*: use large context on 64 bit targets or  large feature selected
 
-- **Issue #7712** (2026-12-01): **wpan: update to `stm32wb-hci` 0.22.0**
-  *Symptoms*: update to `stm32wb-hci` 0.22.0 to add support for STM32CubeWB v1.25.0. STM32CubeWBA v1.11.0 is blocked by `stm32-bindings`
-  **Post-Mortem & Fix Analysis**:
-  > 👋 Hi @OueslatiGhaith, welcome back! Heads up: Embassy now has an [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy). Please give it a read! 
+- **Issue #7734** (2026-12-04): **update stm32-metapac**
+  *Symptoms*: update for fixes by AI audit in https://github.com/embassy-rs/stm32-data/pull/1009  The diff is **negative** which is nice to see. It removes a lot of workarounds for bad data.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1471,139 +1467,1152 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `922b1244` (2026-12-02)
-**Commit Message**: Merge pull request #7698 from Moritz-Schmidt/stm32-fix-can-mailbox-full
+### Incident Patch 1: `c135b62a` (2026-12-04)
+**Commit Message**: Merge pull request #7734 from Dirbaio/stm32-audit-fixes
 
-embassy-stm32: fix: CAN write removes messages with lower priority when mailbox is full
+update stm32-metapac
 
-**File**: `embassy-stm32/src/can/fd/peripheral.rs` (modified, +2/-1)
+**File**: `embassy-stm32-wpan/src/wba/linklayer_plat.rs` (modified, +4/-1)
 ```diff
-@@ -204,7 +204,8 @@ impl Registers {
-             let header_reg = mailbox.header.read();
-             let old_id = make_id(header_reg.id().bits(), header_reg.xtd().bits());
+@@ -1848,7 +1848,10 @@ fn wba_check_stop() -> Option<bool> {
+     }
  
--            *id > old_id
-+            // If the new frame has a lower ID (higher priority) than the existing one, it can be sent
-+            *id < old_id
-         } else {
-             true
-         }
+     // Only LSE and LSI2 keep the 2.4 GHz RADIO sleep timer running in Stop1/Stop2.
+-    if matches!(RCC.bdcr().read().radiostsel(), Radiostsel::Hse | Radiostsel::Disable) {
++    if matches!(
++        RCC.bdcr().read().radiostsel(),
++        Radiostsel::HseDiv1000 | Radiostsel::Disable
++    ) {
+         return None;
+     }
+ 
 ```
 
-**File**: `tests/stm32/src/bin/fdcan.rs` (modified, +13/-0)
+**File**: `embassy-stm32-wpan/src/wba/ll_sys_if.rs` (modified, +2/-2)
 ```diff
-@@ -152,6 +152,19 @@ async fn main(_spawner: Spawner) {
-     run_split_can_tests(&mut tx, &mut rx, &options).await;
-     run_split_can_tests(&mut tx2, &mut rx2, &options).await;
+@@ -414,7 +414,7 @@ pub unsafe extern "C" fn ll_sys_sleep_clock_source_selection() {
+     let slp_clk_src = match radiostsel {
+         Radiostsel::Lse => link_layer::_slptmr_src_type_e_RTC_SLPTMR as u8,
+         Radiostsel::Lsi => link_layer::_slptmr_src_type_e_RCO_SLPTMR as u8,
+-        Radiostsel::Hse => link_layer::_slptmr_src_type_e_CRYSTAL_OSCILLATOR_SLPTMR as u8,
++        Radiostsel::HseDiv1000 => link_layer::_slptmr_src_type_e_CRYSTAL_OSCILLATOR_SLPTMR as u8,
+         Radiostsel::Disable => panic!("Radio sleep timer clock not configured (RADIOSTSEL=DISABLE)"),
+     };
  
-+    // re-condigure the CAN interfaces to normal mode and test mailbox full behavior
-+    #[cfg(feature = "fdcan")]
-+    {
-+        let can = can::Can::join(tx, rx).into_config_mode();
-+        let can2 = can::Can::join(tx2, rx2).into_config_mode();
-+
-+        let mut can = can.into_normal_mode();
-+        let mut can2 = can2.into_normal_mode();
-+
-+        run_mailbox_full_test(&mut can).await;
-+        run_mailbox_full_test(&mut can2).await;
-+    }
-+
-     info!("Test OK");
-     cortex_m::asm::bkpt();
+@@ -452,7 +452,7 @@ pub unsafe extern "C" fn ll_sys_BLE_sleep_clock_accuracy_selection() -> u8 {
+         // LSI is RC-based and significantly less accurate.
+         Radiostsel::Lsi => BLE_SCA_251_TO_500_PPM,
+         // HSE/1000 sleep-timer source is usually crystal-derived and tight.
+-        Radiostsel::Hse => BLE_SCA_021_TO_030_PPM,
++        Radiostsel::HseDiv1000 => BLE_SCA_021_TO_030_PPM,
+         Radiostsel::Disable => BLE_SCA_251_TO_500_PPM,
+     }
  }
 ```
 
-**File**: `tests/stm32/src/can_common.rs` (modified, +27/-6)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +39/-0)
 ```diff
-@@ -55,11 +55,11 @@ pub async fn run_can_tests<'d>(can: &mut can::Can<'d>, options: &TestOptions) {
-         // Try filling up the RX FIFO0 buffers
-         //let tx_frame = if 0 != (i & 0x01) {
-         let tx_frame = if i < options.max_buffered / 2 {
--            info!("Transmitting standard frame {}", i);
--            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
--        } else {
-             info!("Transmitting extended frame {}", i);
-             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
-+        } else {
-+            info!("Transmitting standard frame {}", i);
-+            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
-         };
-         can.write(&tx_frame).await;
-     }
-@@ -85,11 +85,11 @@ pub async fn run_split_can_tests<'d>(tx: &mut can::CanTx<'d>, rx: &mut can::CanR
-         // Try filling up the RX FIFO0 buffers
-         //let tx_frame = if 0 != (i & 0x01) {
-         let tx_frame = if i < options.max_buffered / 2 {
--            info!("Transmitting standard frame {}", i);
--            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
--        } else {
-             info!("Transmitting extended frame {}", i);
-             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
-+        } else {
-+            info!("Transmitting standard frame {}", i);
-+            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
-         };
-         tx.write(&tx_frame).await;
-     }
-@@ -107,3 +107,24 @@ pub async fn run_split_can_tests<'d>(tx: &mut can::CanTx<'d>, rx: &mut can::CanR
-         }
-     }
- }
+@@ -63,11 +63,17 @@ UCPD:
+ - fix: stm32/ucpd: a transmission after a cancelled `PdPhy::transmit` no longer loses its first byte. The cancelled message ran out of data, which left the TX DMA request for its next byte pending, so the next transmission's DMA wrote its first byte before the message started. Every following message was sent corrupted.
+ - fix: stm32/ucpd: `PdPhy::transmit` no longer hangs after a cancelled `PdPhy::transmit_hardreset`. The Hard Reset is still sent, and while it is, the UCPD ignores a transmission request without reporting it. `transmit` now waits for the Hard Reset first.
+ 
++DTS:
++- change: stm32/dts n6: the driver is no longer available on N6, whose DTS is a different peripheral (breaking change).
 +
-+#[cfg(feature = "fdcan")]
-+pub async fn run_mailbox_full_test<'d>(can: &mut can::Can<'d>) {
-+    // Fill up the mailbox with 3 frames. The mailbox can hold 3 frames.
-+    for i in 0..3 {
-+        let tx_frame = can::frame::Frame::new_standard(0x200 + i as u16, &[i; 1]).unwrap();
-+        can.write(&tx_frame).await;
+ VREFBUF:
+ - feat: stm32/vrefbuf g0x1: enable the VREFBUF clock. On G0x1, including G0B1, it is `SYSCFGEN` in `RCC_APBENR2`, shared with SYSCFG and COMP (RM0444 5.4.16). Without it `VoltageReferenceBuffer::new` never sees `VRR` and waits forever.
++- feat: stm32/vrefbuf: enable the driver on STM32U0.
+ 
+ USB:
+ - fix: stm32/usb-host: all host channels of the OTG peripheral can be used: 8, 12 or 16 depending on the chip. Before, at most as many pipes as device endpoints could be open at once.
++- fix: stm32/usb g0b0: enable the USB supply (`PWR_CR2.USV`); USB did not work without it.
++- fix: stm32/usb wba2: use the USB register and packet memory layout of this chip (32-bit buffer descriptors).
+ - fix: stm32/usb-host: pipes now return `Disconnected` when their device is removed from a hub, including pending transfers.
+ - change: stm32/usb: on isochronous endpoints, `read_transfer` receives one packet and `write_transfer` sends one packet per call, instead of packets of several service intervals. `write_transfer` returns `EndpointError::BufferOverflow` when `buf` is longer than `max_packet_size`, and ignores `needs_zlp`. Applies to the USB and OTG peripherals.
+ - feat: stm32/usb: re-export `Endpoint`, `In` and `Out` for the OTG peripheral, so endpoint types can be named.
+@@ -85,6 +91,21 @@ RCC:
+ - fix: stm32/rcc f2, f4, f7, g0, g4, h5, h7: report the LSE and LSI frequencies, so peripherals can use them as kernel clock
+ - fix: stm32/rcc u3: `LseConfig::peripherals_clocked` sets `LSESYSEN`; it was ignored
+ - feat: stm32/rcc g5: add `Config::ls` to configure the LSI, the LSE and the RTC clock.
++- fix: stm32/rcc f412, f413, f446: the USB, SDIO and SAI kernel clocks use the right clock mux; F446 programs the PLLSAI input divider.
++- fix: stm32/rcc f2, f401, f40x, f411: SDIO and RNG report the PLL48CK kernel clock instead of the bus clock.
++- fix: stm32/rcc l5, wl5, g4, h7a3, h7b0, h7b3: the USART, LPUART, I2C, SAI, DFSDM, OCTOSPI and QUADSPI kernel clocks follow their clock mux.
++- fix: stm32/rcc c0, c5, g5: the RTC kernel clock follows `RTCSEL`.
++- fix: stm32/rcc wb: `mux::Usart1sel::Lse` and `mux::Lpuartsel::Lse` select the LSE; they were called `Hse`.
++- fix: stm32/rcc n6: the HSE RTC clock divider is `(RTCPRE + 1)²`.
++- fix: stm32/rcc n6: the VDDIO2/VDDIO3/VDDIO4 I/O compensation cells are configured; the code wrote the registers of other supplies.
++- fix: stm32 h7a3, h7b0, h7b3: `Config::enable_analog_switch_booster` sets `PWR_CR1.BOOSTE`; it wrote a reserved SYSCFG bit.
++- change: stm32/rcc: the HSE options of `RtcClockSource` are named after their divider: `HseDiv32`, `HseDiv128` or `HseDivRtcpre` (breaking change).
++- change: stm32/rcc: the clock mux enums have the same name on all families: `mux::Lptimsel`, `mux::Lpuartsel`, `mux::I2csel`, `mux::Usartsel`, `mux::Timsel`, `mux::Clk48sel`, `mux::Fdcansel`. `config.rcc.mux.fdcan1sel` and `fdcan12sel` are now `fdcansel` (breaking change).
++- change: stm32/rcc h723, h725, h730, h733, h735, h7a3, h7b0, h7b3: `config.rcc.mux.octospisel` takes `mux::Octospisel` (breaking change).
++- change: stm32/rcc c0: `LseDrive::Low` and `LseDrive::MediumLow` are removed; C0 only has medium-high and high drive (breaking change).
++- change: stm32/rcc wb: `HseMode::Bypass` is removed; WB has no HSE bypass (breaking change).
++- change: stm32/rcc n6: `HsiCalibration` is removed, `Hsi::trim` is a `u8` (breaking change).
++- change: stm32/rcc f334: `mux::Timsw::Pll1P` is now `Pll1PMul2` (breaking change).
+ 
+ LPTIM:
+ - fix: stm32/lptim: a period whose tick count is at least 65536 no longer panics when rounding the divider up to a power of two still leaves the reload above 65535. The prescaler is the smallest of /1, /2, ..., /128 for which the reload fits in 16 bits. A period that does not fit even at /128 still panics.
+@@ -116,11 +137,20 @@ USART:
+ - fix: stm32/usart: `BufferedUartTx::flush` could return before the last bytes left the UART when a write wrapped around the end of the TX buffer. The TC interrupt now reports done only when the TX buffer is empty, and every write pends the interrupt.
+ - fix: stm32/usart v3/v4: a DMA `UartRx::read` or `read_until_idle` no longer clears TC along with its own flags, so a `UartTx::flush` running alongside it no longer hangs a
+```
+
+**File**: `embassy-stm32/Cargo.toml` (modified, +2/-2)
+```diff
+@@ -263,11 +263,11 @@ aligned = "0.4.3"
+ heapless = "0.9.3"
+ 
+ # stm32-metapac = { version = "21" }
+-stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-d32131af463b089f215c54a6a488987a7a44fa69" }
++stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-b946d25ad96b596d7aee504f337a2c94cb2d7d2a" }
+ 
+ [build-dependencies]
+ # stm32-metapac = { version = "21", default-features = false, features = ["metadata"]}
+-stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-d32131af463b089f215c54a6a488987a7a44fa69", default-features = false, features = ["metadata"] }
++stm32-metapac = { git = "https://github.com/embassy-rs/stm32-data-generated", tag = "stm32-data-b946d25ad96b596d7aee504f337a2c94cb2d7d2a", default-features = false, features = ["metadata"] }
+ 
+ proc-macro2 = "1.0.107"
+ quote = "1.0.47"
+```
+
+**File**: `embassy-stm32/build.rs` (modified, +27/-39)
+```diff
+@@ -7,7 +7,7 @@ use std::{env, fs};
+ 
+ use proc_macro2::{Ident, TokenStream};
+ use quote::{format_ident, quote};
+-use stm32_metapac::metadata::ir::BitOffset;
++use stm32_metapac::metadata::ir::{BitOffset, BlockItemInner};
+ use stm32_metapac::metadata::{
+     ALL_CHIPS, ALL_PERIPHERAL_VERSIONS, METADATA, MemoryRegion, MemoryRegionKind, Peripheral, PeripheralRccKernelClock,
+     PeripheralRccMux, PeripheralRccRegister, PeripheralRegisters, PowerModeKind, TempCalibration,
+@@ -204,6 +204,13 @@ fn main() {
+         singletons.push(p.name.to_string());
+     }
+ 
++    // Whether the RTC has a bus clock enable bit in RCC. Many older families (F0/F2/F3/F4/L0/L1)
++    // only gate the RTC through BDCR.RTCEN.
++    cfgs.declare("rtc_rcc_enable");
++    if METADATA.peripherals.iter().any(|p| p.name == "RTC" && p.rcc.is_some()) {
++        cfgs.enable("rtc_rcc_enable");
 +    }
 +
-+    // Try to send one more frame with a lower ID (higher priority) than the existing ones.
-+    // Expected: Remove a frame with a lower priority and send the new frame. Return the removed frame to the caller.
-+    let tx_frame = can::frame::Frame::new_standard(0x100, &[0xFF; 1]).unwrap();
-+    let result = can.write(&tx_frame).await;
-+    assert!(result.is_some());
-+
-+    // try to send one more frame with a higher ID (lower priority) than the existing ones.
-+    // Expected: Wait until ther's free space in the mailbox, then send the frame. This should timeout.
-+    let tx_frame = can::frame::Frame::new_standard(0x300, &[0xFF; 1]).unwrap();
-+    let result = embassy_time::with_timeout(embassy_time::Duration::from_millis(100), can.write(&tx_frame)).await;
-+    assert!(result.is_err());
-+}
+     cfgs.declare("backup_sram");
+ 
+     if has_bkpsram {
+@@ -487,14 +494,6 @@ fn main() {
+             });
+         }
+ 
+-        if regs.kind == "lptim" && regs.version == "n6" {
+-            panic!(
+-                "{time_driver_singleton} does not support use as a time driver on this chip yet: N6's LPTIM \
+-                 register layout (split isr_output/dier_output/icr_output registers) and RCC clock-mux \
+-                 selection are not yet implemented for the time driver. Select a TIM-based time driver \
+-                 (e.g. time-driver-any) instead."
+-            );
+-        }
+         let irqs: BTreeSet<_> = p
+             .interrupts
+             .iter()
+@@ -868,13 +867,6 @@ fn main() {
+         );
+     }
+     if chip_name.starts_with("stm32wb") && !chip_name.starts_with("stm32wba") {
+-        clock_gen.chained_muxes.insert(
+-            "CLK48",
+-            &PeripheralRccRegister {
+-                register: "CCIPR",
+-                field: "CLK48SEL",
+-            },
+-        );
+         clock_gen.chained_muxes.insert(
+             "RFWKP",
+             &PeripheralRccRegister {
+@@ -883,22 +875,26 @@ fn main() {
+             },
+         );
+     }
+-    if chip_name.starts_with("stm32f7") {
+-        clock_gen.chained_muxes.insert(
+-            "CLK48",
+-            &PeripheralRccRegister {
+-                register: "DCKCFGR2",
+-                field: "CLK48SEL",
+-            },
+-        );
+-    }
+-    if chip_name.starts_with("stm32f4") && !chip_name.starts_with("stm32f410") {
++    // The 48 MHz clock (CLK48) is itself a mux on many families. Find the register holding
++    // CLK48SEL so that muxes with a CLK48 input (SDMMC, RNG, USB...) can follow it.
++    if let Some(register) = rcc_block.items.iter().find_map(|item| {
++        let BlockItemInner::Register(reg) = &item.inner else {
++            return None;
++        };
++        let fieldset = reg.fieldset?;
++        let fieldset = rcc_registers.ir.fieldsets.iter().find(|f| f.name == fieldset)?;
++        fieldset
++            .fields
++            .iter()
++            .any(|f| f.name == "clk48sel")
++            .then_some(item.name)
++    }) {
+         clock_gen.chained_muxes.insert(
+             "CLK48",
+-            &PeripheralRccRegister {
+-                register: "DCKCFGR",
++            Box::leak(Box::new(PeripheralRccRegister {
++                register,
+                 field: "CLK48SEL",
+-            },
++            })),
+         );
+     }
+ 
+@@ -2267,10 +2263,6 @@ fn main() {
+         let mut adc_pairs: BTreeMap<u8, (Option<Ident>, Option<Ident>)> = BTreeMap::new();
+         let mut seen_lcd_seg_pins = HashSet::new();
+ 
+-        if matches!(regs.kind, "hash") && chip_name.starts_with("stm32c5") {
+-            continue;
+-        }
+-
+         if let Some(peri) = p.name.strip_prefix("SPI")
+             && peripheral_map.contains_key(format!("I2S{}", peri).as_str())
+         {
+@@ -2686,10 +2678,6 @@ fn main() {
+ 
+     let mut has_dfsdm_adc = false;
+     for (p, regs) in &peripheral_list {
+-        if matches!(regs.kind, "hash") && chip_name.starts_with("stm32c5") {
+-            continue;
+-        }
+-
+         if regs.kind == "dfsdm" {
+             g.extend(dfsdm_codegen::gen_instance(p.name, regs.block));
+             if dfsdm_codegen::parse(regs.block).map_or(false, |s| s.adc) {
+@@ -2846,7 +2834,7 @@ fn main() {
+     }) {
+         for e in psc_enums.iter() {
+             fn is_adc_name(e: &str) -> bool {
+-                matches!(e, "Presc" | "Adc4Presc" | "Adcpre")
++                matches!(e, "Presc" | "Adcpre")
+             }
+ 
+             fn is_rcc_name(e: &str) -> bool {
+@@ -2870,7 +2858,7 @@ fn main() {
+                         return Ok(f.simplify());
+                     }
+                 }
+-                if n.contains("Disabled") {
++                if n == "Disable" || n.contains("Disabled") {
+                     return Ok(Frac { num: 1, denom: 0 });
+                 }
+                 Err(())
+```
+
+**File**: `embassy-stm32/src/adc/mod.rs` (modified, +2/-6)
+```diff
+@@ -578,9 +578,7 @@ pub(crate) trait AdcRegs: BasicAdcRegs {
+     /// Set continuous conversion mode (used by the watchdog monitor).
+     fn set_continuous(self, enable: bool);
+     /// Set low-frequency trigger mode.
+-    #[cfg(any(
+-        adc_v2_wb1, adc_v2_g0, adc_v2_u5, adc_v2_wba, adc_v3_u5, adc_v3_u3, stm32h5, stm32h7rs
+-    ))]
++    #[cfg(any(adc_v2_wb1, adc_v2_g0, adc_v2_u5, adc_v2_wba, adc_v3_u5))]
+     fn set_low_frequency_trigger(self, enable: bool);
+ }
+ 
+@@ -868,9 +866,7 @@ impl<'d, T: Instance, M: Mode> Adc<'d, T, M> {
+ 
+     /// Enable or disable low-frequency trigger mode, required when hardware triggers arrive at
+     /// less than about 1 kHz.
+-    #[cfg(any(
+-        adc_v2_wb1, adc_v2_g0, adc_v2_u5, adc_v2_wba, adc_v3_u5, adc_v3_u3, stm32h5, stm32h7rs
+-    ))]
++    #[cfg(any(adc_v2_wb1, adc_v2_g0, adc_v2_u5, adc_v2_wba, adc_v3_u5))]
+     pub fn set_low_frequency_trigger(&mut self, enable: bool) {
+         T::regs().set_low_frequency_trigger(enable);
+     }
+```
+
+**File**: `embassy-stm32/src/adc/v2.rs` (modified, +15/-9)
+```diff
+@@ -26,10 +26,7 @@ use crate::pac::adc::vals::Ovsr;
+ #[cfg(all(adc_presc_full, not(adc_v2_u5)))]
+ use crate::pac::adc::vals::Presc;
+ #[cfg(adc_v2_u5)]
+-use crate::pac::adc::vals::{
+-    Adc4Align as Align, Adc4Dmacfg as Dmacfg, Adc4Exten as Exten, Adc4Ovsr as Ovsr, Adc4Presc as Presc, Adc4Res as Res,
+-    Adc4SampleTime as SampleTime, Adc4Scandir as Scandir,
+-};
++use crate::pac::adc::vals::{Adc4Res as Res, Adc4SampleTime as SampleTime, Align, Dmacfg, Exten, Ovsr, Presc, Scandir};
+ #[cfg(not(adc_v2_u5))]
+ use crate::pac::adc::vals::{Align, Dmacfg, Exten, Res, SampleTime, Scandir};
+ use crate::time::Hertz;
+@@ -582,17 +579,20 @@ impl AdcRegs for Regs {
+             self.ccr().modify(|w| match channel {
+                 InternalChannel::VrefInt => w.set_vrefen(enable),
+                 InternalChannel::Temperature => w.set_tsen(enable),
+-                #[cfg(not(adc_v2_l0))]
++                #[cfg(not(any(adc_v2_l0, adc_v2_wba)))]
+                 InternalChannel::Vbat => w.set_vbaten(enable),
+-                #[cfg(any(adc_v2_u5, adc_v2_wba))]
++                #[cfg(adc_v2_u5)]
+                 InternalChannel::VddCore => w.set_vddcoren(enable),
+-                #[cfg(any(adc_v2_u5, adc_v2_wba))]
++                #[cfg(adc_v2_u5)]
+                 InternalChannel::Dac(_) => {}
++                // The WBA has no switches for these: they are reached by selecting the channel.
++                #[cfg(adc_v2_wba)]
++                InternalChannel::Vbat | InternalChannel::VddCore => {}
+                 #[allow(unreachable_patterns)]
+                 _ => panic!("internal channel not available on this ADC"),
+             })
+         });
+-        #[cfg(any(adc_v2_u5, adc_v2_wba))]
++        #[cfg(adc_v2_u5)]
+         if let InternalChannel::Dac(channel) = channel {
+             self.or().modify(|w| w.set_chn21sel(channel == 1));
+         }
+@@ -694,6 +694,8 @@ impl AdcRegs for Regs {
+     }
+ }
+ 
++#[cfg(adc_oversampler)]
++use crate::pac::adc::vals::Trovs;
+ #[cfg(adc_oversampler)]
+ fn set_oversampling(regs: Regs, oversampling: Option<Oversampling>) {
+     regs.cfgr2().modify(|w| match oversampling {
+@@ -705,7 +707,11 @@ fn set_oversampling(regs: Regs, oversampling: Option<Oversampling>) {
+             assert!(o.shift <= 8, "oversampling shift must be at most 8");
+             w.set_ovsr(Ovsr::from_bits(o.ratio.log2() - 1));
+             w.set_ovss(o.shift);
+-            w.set_tovs(o.triggered);
++            w.set_tovs(if o.triggered {
++                Trovs::Triggered
++            } else {
++                Trovs::Automatic
++            });
+             w.set_ovse(true);
+         }
+     });
+```
+
+**File**: `embassy-stm32/src/adc/v3.rs` (modified, +25/-12)
+```diff
+@@ -18,6 +18,8 @@ use super::{
+     AdcRegs, Clock, Config, ConversionMode, InternalChannel, Resolution, SampleTimes, State, WatchdogChannels,
+ };
+ use crate::pac::adc::Adc as Regs;
++#[cfg(adc_v3_f3)]
++use crate::pac::adc::vals::Advregen;
+ #[cfg(adc_v3_h7)]
+ use crate::pac::adc::vals::Boost;
+ #[cfg(any(adc_v3_f3, adc_v3_l4, adc_v3_g4))]
+@@ -70,7 +72,7 @@ const MAX_CLOCK: Hertz = Hertz::mhz(75);
+ #[cfg(adc_v3_h7)]
+ fn rev_y() -> bool {
+     #[cfg(any(stm32h742, stm32h743, stm32h750, stm32h753))]
+-    return crate::pac::DBGMCU.idc().read().rev_id() <= 0x1003;
++    return crate::pac::DBGMCU.idcode().read().rev_id() <= 0x1003;
+     #[cfg(not(any(stm32h742, stm32h743, stm32h750, stm32h753)))]
+     false
+ }
+@@ -98,10 +100,8 @@ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [5, 13, 25, 49, 95, 185, 495, 1281];
+ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [3, 5, 17, 33, 65, 129, 775, 1621];
+ #[cfg(adc_v3_u5)]
+ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [10, 12, 24, 40, 72, 136, 782, 1628];
+-#[cfg(adc_v3_u3)]
++#[cfg(any(adc_v3_u3, adc_v3_n6))]
+ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [3, 5, 13, 23, 47, 93, 493, 2999];
+-#[cfg(adc_v3_n6)]
+-const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [5, 7, 15, 25, 49, 95, 495, 3003];
+ #[cfg(adc_v3_c5)]
+ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [6, 10, 16, 26, 50, 96, 278, 578];
+ #[cfg(adc_v3_g5)]
+@@ -110,9 +110,9 @@ const SAMPLE_TIME_HALF_CYCLES: [u32; 8] = [5, 9, 15, 25, 49, 95, 513, 1697];
+ /// Number of channels (`DIFSEL`/`PCSEL`/`AWDxCR` bits).
+ #[cfg(adc_v3_c5)]
+ const CHANNELS: usize = 14;
+-#[cfg(any(adc_v3_f3, adc_v3_l4))]
++#[cfg(any(adc_v3_f3, adc_v3_l4, adc_v3_u3))]
+ const CHANNELS: usize = 19;
+-#[cfg(not(any(adc_v3_c5, adc_v3_f3, adc_v3_l4)))]
++#[cfg(not(any(adc_v3_c5, adc_v3_f3, adc_v3_l4, adc_v3_u3)))]
+ const CHANNELS: usize = 20;
+ 
+ fn to_res(res: Resolution) -> Res {
+@@ -138,9 +138,9 @@ fn from_res(res: Res) -> Resolution {
+         #[cfg(adc_res16)]
+         Res::Bits16 => Resolution::Bits16,
+         #[cfg(adc_v3_h7)]
+-        Res::Bits14 | Res::Bits14v => Resolution::Bits14,
++        Res::Bits14 | Res::Bits14legacy => Resolution::Bits14,
+         #[cfg(adc_v3_h7)]
+-        Res::Bits12 | Res::Bits12v => Resolution::Bits12,
++        Res::Bits12 | Res::Bits12legacy => Resolution::Bits12,
+         #[cfg(all(adc_v3_u5, not(adc_v3_h7)))]
+         Res::Bits14 => Resolution::Bits14,
+         #[cfg(not(adc_v3_h7))]
+@@ -282,8 +282,15 @@ impl AdcRegs for Regs {
+         });
+ 
+         // Voltage regulator.
++        #[cfg(adc_v3_f3)]
++        {
++            // ADVREGEN goes through the intermediate state between disabled and enabled.
++            self.cr().modify(|w| w.set_advregen(Advregen::Intermediate));
++            self.cr().modify(|w| w.set_advregen(Advregen::Enabled));
++        }
++        #[cfg(not(adc_v3_f3))]
+         self.cr().modify(|w| w.set_deeppwd(false));
+-        #[cfg(not(adc_v3_n6))]
++        #[cfg(not(any(adc_v3_f3, adc_v3_n6)))]
+         self.cr().modify(|w| w.set_advregen(true));
+         #[cfg(any(adc_v3_h7, adc_v3_u5, adc_v3_u3, adc_v3_c5))]
+         while !self.isr().read().ldordy() {}
+@@ -382,8 +389,14 @@ impl AdcRegs for Regs {
+             self.cr().modify(|w| w.set_addis(true));
+             while self.cr().read().aden() {}
+         }
+-        #[cfg(not(adc_v3_n6))]
++        #[cfg(adc_v3_f3)]
++        {
++            self.cr().modify(|w| w.set_advregen(Advregen::Intermediate));
++            self.cr().modify(|w| w.set_advregen(Advregen::Disabled));
++        }
++        #[cfg(not(any(adc_v3_f3, adc_v3_n6)))]
+         self.cr().modify(|w| w.set_advregen(false));
++        #[cfg(not(adc_v3_f3))]
+         self.cr().modify(|w| w.set_deeppwd(true));
+     }
+ 
+@@ -661,7 +674,7 @@ impl AdcRegs for Regs {
+             #[cfg(any(stm32h5, stm32h7rs))]
+             InternalChannel::VddCore => self.or().modify(|w| w.set_op0(enable)),
+             #[cfg(adc_v3_n6)]
+-            InternalChannel::VddCore => self.or().modify(|w| w.set_vddcoreen(enable)),
++            InternalChannel::VddCore => self.or().modify(|w| w.set_op2(enable)),
+             // The U3 reaches VDDCORE by selecting the channel, with nothing to switch on: its
+             // option register is entirely reserved (RM0487 §23.4.36, §23.7.28).
+             #[cfg(adc_v3_u3)]
+@@ -753,7 +766,7 @@ impl AdcRegs for Regs {
+         self.cfgr().modify(|w| w.set_cont(enable));
+     }
+ 
+-    #[cfg(any(adc_v3_u5, adc_v3_u3, stm32h5, stm32h7rs))]
++    #[cfg(adc_v3_u5)]
+     fn set_low_frequency_trigger(self, enable: bool) {
+         self.cfgr2().modify(|w| w.set_lftrig(enable));
+     }
 ```
 
 ---
 
-### Incident Patch 2: `4c5637e3` (2026-12-02)
-**Commit Message**: fix stm32 can test arbitration problem
+### Incident Patch 2: `7e1cadc7` (2026-11-29)
+**Commit Message**: stm32/tsc, lcd, spdifrx, adf, mdf, dfsdm: update for stm32-data register fixes
 
-**File**: `tests/stm32/src/can_common.rs` (modified, +3/-3)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -55,11 +55,11 @@ pub async fn run_can_tests<'d>(can: &mut can::Can<'d>, options: &TestOptions) {
-         // Try filling up the RX FIFO0 buffers
-         //let tx_frame = if 0 != (i & 0x01) {
-         let tx_frame = if i < options.max_buffered / 2 {
--            info!("Transmitting standard frame {}", i);
--            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
--        } else {
-             info!("Transmitting extended frame {}", i);
-             can::frame::Frame::new_extended(0x1232344, &[i; 1]).unwrap()
-+        } else {
-+            info!("Transmitting standard frame {}", i);
-+            can::frame::Frame::new_standard(0x123, &[i; 1]).unwrap()
-         };
-         can.write(&tx_frame).await;
+@@ -148,6 +148,9 @@ SAI:
+ - fix: stm32/sai l4p5, l4q5, l4r5, l4s5: `MasterClockDivider::DivN` divides the master clock by N; it divided by N/2.
+ - feat: stm32/sai l4p5, l4q5, l4r5, l4s5: add `SyncInput::External`.
+ 
++TSC:
++- fix: stm32/tsc: the available groups match the chip: 8 on F04x/F05x/F07x/F09x, F302/F303/F328/F358/F373/F378/F398, WBA6, U3B/U3C; 7 on L41x–L46x and U3; 6 on F301/F318/F334, WBA5 and U031.
++
+ Ethernet:
+ - change: constructors, `Phy::phy_reset` / `phy_init`, and `StationManagement::smi_read` / `smi_write` return `Result` with `eth::Error` when MAC reset, MDIO, or PHY initialization cannot complete. `GenericPhy::new_auto` returns `PhyNotFound` when no address completes a PHY reset; link polls report down on MDIO error.
+ - fix: bound v2 DMA shutdown waits and panic if DMA still owns descriptors, rather than releasing live buffers or waiting forever.
+```
+
+**File**: `embassy-stm32/src/adf.rs` (modified, +3/-11)
+```diff
+@@ -4,7 +4,7 @@ use core::marker::PhantomData;
+ 
+ use embassy_hal_internal::PeripheralType;
+ 
+-use crate::dflt::{Acqmod, Cckdir, Ccken, Cicmod, Ckgmod, Datsrc, Rxfifo};
++use crate::dflt::{Acqmod, Cckdir, Cicmod, Ckgmod, Datsrc, Rxfifo};
+ pub use crate::dflt::{ClockConfig, FilterConfig, SitfConfig, sample_from_dma_word, samples_from_dma_words};
+ use crate::dma::{Channel, ReadableRingBuffer, RingBufferError, TransferOptions};
+ use crate::gpio::{AfType, OutputType, Pull, Speed};
+@@ -135,16 +135,8 @@ impl<'d, T: Instance> Adf<'d, T> {
+             } else {
+                 Cckdir::Input
+             });
+-            w.set_cck0en(if config.clock.cck0_output {
+-                Ccken::Generated
+-            } else {
+-                Ccken::NotGenerated
+-            });
+-            w.set_cck1en(if config.clock.cck1_output {
+-                Ccken::Generated
+-            } else {
+-                Ccken::NotGenerated
+-            });
++            w.set_cck0en(config.clock.cck0_output);
++            w.set_cck1en(config.clock.cck1_output);
+             w.set_ckgden(true);
+         });
+ 
+```
+
+**File**: `embassy-stm32/src/dflt.rs` (modified, +1/-3)
+```diff
+@@ -1,8 +1,6 @@
+ //! Shared configuration types for ADF and MDF digital filter peripherals.
+ 
+-pub use crate::pac::adf::vals::{
+-    Acqmod, Bssel, Cckdir, Cckdiv, Ccken, Cicmod, Ckgmod, Datsrc, Rxfifo, Scksrc, Sitfmod,
+-};
++pub use crate::pac::adf::vals::{Acqmod, Bssel, Cckdir, Cckdiv, Cicmod, Ckgmod, Datsrc, Rxfifo, Scksrc, Sitfmod};
+ 
+ /// Clock generator configuration shared by ADF and MDF.
+ #[derive(Clone, Copy)]
+```
+
+**File**: `embassy-stm32/src/dfsdm/filter.rs` (modified, +2/-2)
+```diff
+@@ -227,7 +227,7 @@ where
+     fn set_parameters(params: config::FilterParameters) {
+         let (order, fosr, iosr) = params.register_values();
+         T::regs().flt(M::CHANNEL.index()).fcr().modify(|w| {
+-            w.set_ford(order);
++            w.set_ford(crate::pac::dfsdm::vals::Ford::from_bits(order));
+             w.set_fosr(fosr);
+             w.set_iosr(iosr);
+         });
+@@ -264,7 +264,7 @@ where
+ 
+         T::regs().flt(M::CHANNEL.index()).cr1().modify(|w| {
+             w.set_jextsel(jextsel);
+-            w.set_jexten(jexten);
++            w.set_jexten(crate::pac::dfsdm::vals::Jexten::from_bits(jexten));
+         });
      }
+ 
+```
+
+**File**: `embassy-stm32/src/dfsdm/transceiver.rs` (modified, +5/-5)
+```diff
+@@ -261,7 +261,7 @@ where
+         T::regs()
+             .ch(M::CHANNEL.index())
+             .awscdr()
+-            .modify(|w| w.set_awford(filter_order as u8));
++            .modify(|w| w.set_awford(crate::pac::dfsdm::vals::Awford::from_bits(filter_order as u8)));
+         self
+     }
+ 
+@@ -740,14 +740,14 @@ where
+         T::regs()
+             .ch(M::CHANNEL.index())
+             .cfgr1()
+-            .modify(|w| w.set_datpack(mode as u8));
++            .modify(|w| w.set_datpack(crate::pac::dfsdm::vals::Datpack::from_bits(mode as u8)));
+     }
+ 
+     fn set_data_mux(&mut self, input: config::InputDataMux) {
+         T::regs()
+             .ch(M::CHANNEL.index())
+             .cfgr1()
+-            .modify(|w| w.set_datmpx(input as u8));
++            .modify(|w| w.set_datmpx(crate::pac::dfsdm::vals::Datmpx::from_bits(input as u8)));
+     }
+ 
+     fn set_channel_input(&mut self, source: config::ChannelInput) {
+@@ -761,14 +761,14 @@ where
+         T::regs()
+             .ch(M::CHANNEL.index())
+             .cfgr1()
+-            .modify(|w| w.set_spicksel(source as u8));
++            .modify(|w| w.set_spicksel(crate::pac::dfsdm::vals::Spicksel::from_bits(source as u8)));
+     }
+ 
+     fn set_serial_interface(&mut self, if_type: config::SerialInterfaceType) {
+         T::regs()
+             .ch(M::CHANNEL.index())
+             .cfgr1()
+-            .modify(|w| w.set_sitp(if_type as u8));
++            .modify(|w| w.set_sitp(crate::pac::dfsdm::vals::Sitp::from_bits(if_type as u8)));
+     }
+ }
+ 
+```
+
+**File**: `embassy-stm32/src/lcd.rs` (modified, +8/-5)
+```diff
+@@ -294,9 +294,12 @@ impl<'d, T: Instance> Lcd<'d, T> {
+             #[cfg(lcd_v2)]
+             w.set_bufen(config.use_voltage_output_buffer);
+             w.set_mux_seg(config.use_segment_muxing);
+-            w.set_bias(config.bias as u8);
+-            w.set_duty(config.duty as u8);
+-            w.set_vsel(matches!(config.voltage_source, VoltageSource::External));
++            w.set_bias(crate::pac::lcd::vals::Bias::from_bits(config.bias as u8));
++            w.set_duty(crate::pac::lcd::vals::Duty::from_bits(config.duty as u8));
++            w.set_vsel(match config.voltage_source {
++                VoltageSource::External => crate::pac::lcd::vals::Vsel::External,
++                VoltageSource::Internal => crate::pac::lcd::vals::Vsel::Internal,
++            });
+         });
+ 
+         // Enable the lcd
+@@ -450,8 +453,8 @@ impl<'d, T: Instance> Lcd<'d, T> {
+         );
+ 
+         T::regs().fcr().modify(|reg| {
+-            reg.set_blinkf((power_divisions - 3) as u8);
+-            reg.set_blink(selector as u8);
++            reg.set_blinkf(crate::pac::lcd::vals::Blinkf::from_bits((power_divisions - 3) as u8));
++            reg.set_blink(crate::pac::lcd::vals::Blink::from_bits(selector as u8));
+         })
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/mdf.rs` (modified, +0/-6)
+```diff
+@@ -244,13 +244,7 @@ impl<'d, T: Instance, F: Filter> Mdf<'d, T, F> {
+         regs.dfltcicr(index).modify(|w| {
+             w.set_datsrc(v::Datsrc::from_bits(Datsrc::Bsmx.to_bits()));
+             w.set_cicmod(v::Cicmod::from_bits(Cicmod::Sinc5.to_bits()));
+-            #[cfg(not(mdf_n6))]
+             w.set_mcicd(config.filter.cic_decimation);
+-            #[cfg(mdf_n6)]
+-            {
+-                w.set_mcicd(config.filter.cic_decimation as u8);
+-                w.set_mcicd8(config.filter.cic_decimation > 0xFF);
+-            }
+             w.set_scale(config.filter.scale);
+         });
+         regs.dfltrsfr(index).modify(|w| {
+```
+
+**File**: `embassy-stm32/src/spdifrx/mod.rs` (modified, +10/-22)
+```diff
+@@ -11,6 +11,7 @@ use crate::dma::{Channel, ReadableRingBuffer, RingBufferError, TransferOptions};
+ use crate::gpio::{AfType, Flex, Pull};
+ use crate::interrupt::typelevel::Interrupt;
+ use crate::pac::spdifrx::Spdifrx as Regs;
++use crate::pac::spdifrx::vals::{Drfmt, Insel, Nbtr, Spdifrxen};
+ use crate::rcc::SealedRccPeripheral;
+ use crate::{Peri, interrupt, peripherals};
+ 
+@@ -62,20 +63,7 @@ pub struct Spdifrx<'d, T: Instance> {
+ 
+ /// Gives the address of the data register.
+ fn dr_address(r: Regs) -> *mut u32 {
+-    #[cfg(any(spdifrx_v1, spdifrx_n6))]
+-    let address = r.dr().as_ptr() as _;
+-    #[cfg(spdifrx_h7)]
+-    let address = r.fmt0_dr().as_ptr() as _; // All fmtx_dr() implementations have the same address.
+-
+-    return address;
+-}
+-
+-#[inline]
+-fn set_spdifen(cr: &mut crate::pac::spdifrx::regs::Cr, val: u8) {
+-    #[cfg(spdifrx_n6)]
+-    cr.set_spdifrxen(val);
+-    #[cfg(not(spdifrx_n6))]
+-    cr.set_spdifen(val);
++    r.fmt0_dr().as_ptr() as _ // All fmtx_dr() implementations have the same address.
+ }
+ 
+ /// Gives the address of the channel status register.
+@@ -181,11 +169,11 @@ impl<'d, T: Instance> Spdifrx<'d, T> {
+         });
+ 
+         regs.cr().write(|cr| {
+-            set_spdifen(cr, 0x00); // Disable SPDIF receiver synchronization.
++            cr.set_spdifrxen(Spdifrxen::Disable); // Disable SPDIF receiver synchronization.
+             cr.set_rxdmaen(true); // Use RX DMA for data. Enabled on `read`.
+             cr.set_cbdmaen(false); // Do not capture channel info.
+             cr.set_rxsteo(true); // Operate in stereo mode.
+-            cr.set_drfmt(0x01); // Data is left-aligned (MSB).
++            cr.set_drfmt(Drfmt::LeftAligned); // Data is left-aligned (MSB).
+ 
+             // Disable all status fields in the data register.
+             // Status can be obtained directly with the status register DMA.
+@@ -199,9 +187,9 @@ impl<'d, T: Instance> Spdifrx<'d, T> {
+                 ControlChannelSelection::B => true,
+             }); // Select channel status source.
+ 
+-            cr.set_nbtr(0x02); // 16 attempts are allowed.
++            cr.set_nbtr(Nbtr::Retry15); // 16 attempts are allowed.
+             cr.set_wfa(true); // Wait for activity before going to synchronization phase.
+-            cr.set_insel(input_sel); // Input pin selection.
++            cr.set_insel(Insel::from_bits(input_sel)); // Input pin selection.
+ 
+             #[cfg(stm32h7)]
+             cr.set_cksen(true); // Generate a symbol clock.
+@@ -216,7 +204,7 @@ impl<'d, T: Instance> Spdifrx<'d, T> {
+         self.data_ring_buffer.start();
+ 
+         T::info().regs.cr().modify(|cr| {
+-            set_spdifen(cr, 0x03); // Enable S/PDIF receiver.
++            cr.set_spdifrxen(Spdifrxen::Receive); // Enable S/PDIF receiver.
+         });
+     }
+ 
+@@ -254,7 +242,7 @@ impl<'d, T: Instance> Spdifrx<'d, T> {
+ 
+ impl<'d, T: Instance> Drop for Spdifrx<'d, T> {
+     fn drop(&mut self) {
+-        T::info().regs.cr().modify(|cr| set_spdifen(cr, 0x00));
++        T::info().regs.cr().modify(|cr| cr.set_spdifrxen(Spdifrxen::Disable));
+     }
+ }
+ 
+@@ -301,8 +289,8 @@ impl<T: Instance> interrupt::typelevel::Handler<T::GlobalInterrupt> for GlobalIn
+             trace!("SPDIFRX error, resync");
+ 
+             // Clear errors by disabling SPDIFRX, then reenable.
+-            regs.cr().modify(|cr| set_spdifen(cr, 0x00));
+-            regs.cr().modify(|cr| set_spdifen(cr, 0x03));
++            regs.cr().modify(|cr| cr.set_spdifrxen(Spdifrxen::Disable));
++            regs.cr().modify(|cr| cr.set_spdifrxen(Spdifrxen::Receive));
+         } else if sr.syncd() {
+             // Synchronization was successful.
+             trace!("SPDIFRX sync success");
+```
+
+---
+
+### Incident Patch 3: `267b7049` (2026-11-29)
+**Commit Message**: stm32/dcmi, dcmipp, csi, jpeg, npu: update for stm32-data register fixes
+
+**File**: `embassy-stm32/src/csi.rs` (modified, +32/-32)
+```diff
+@@ -201,9 +201,9 @@ impl<'d, T: Instance> Csi<'d, T> {
+ 
+         // Lane merger: 1 or 2 lanes, straight D0/D1 mapping.
+         r.lmcfgr().modify(|w| {
+-            w.set_lanenb(config.lanes.as_u8());
+-            w.set_dl0map(1);
+-            w.set_dl1map(2);
++            w.set_lanenb(crate::pac::csi::vals::Lanenb::from_bits(config.lanes.as_u8()));
++            w.set_dl0map(crate::pac::csi::vals::Dlmap::LogicalLane0);
++            w.set_dl1map(crate::pac::csi::vals::Dlmap::LogicalLane1);
+         });
+ 
+         // Re-enable CSI so the D-PHY config sequence below can drive
+@@ -216,10 +216,10 @@ impl<'d, T: Instance> Csi<'d, T> {
+ 
+         // Disable lanes during config.
+         r.pcr().write(|w| {
+-            w.set_pwrdown(false);
++            w.set_npwrdown(false);
+             w.set_clen(false);
+-            w.set_dl0en(false);
+-            w.set_dl1en(false);
++            w.set_dlen(0, false);
++            w.set_dlen(1, false);
+         });
+ 
+         // 15 ns testclk pulse before any test-interface write. We pulse
+@@ -257,10 +257,10 @@ impl<'d, T: Instance> Csi<'d, T> {
+         // shutdownz active-high enable — leaving it cleared keeps the PHY
+         // in shutdown).
+         r.pcr().write(|w| {
+-            w.set_pwrdown(true);
++            w.set_npwrdown(true);
+             w.set_clen(true);
+-            w.set_dl0en(true);
+-            w.set_dl1en(matches!(config.lanes, LaneCount::Two));
++            w.set_dlen(0, true);
++            w.set_dlen(1, matches!(config.lanes, LaneCount::Two));
+         });
+ 
+         // Per-VC: ALLDT=true and CDTFT=data_type_format for each enabled
+@@ -270,21 +270,21 @@ impl<'d, T: Instance> Csi<'d, T> {
+         for bit in 0..4u8 {
+             if config.virtual_channels & (1 << bit) != 0 {
+                 match bit {
+-                    0 => r.vc0cfgr1().write(|w| {
++                    0 => r.vc(0).cfgr1().write(|w| {
+                         w.set_alldt(true);
+-                        w.set_cdtft(cdtft);
++                        w.set_cdtft(crate::pac::csi::vals::Dtft::from_bits(cdtft));
+                     }),
+-                    1 => r.vc1cfgr1().write(|w| {
++                    1 => r.vc(1).cfgr1().write(|w| {
+                         w.set_alldt(true);
+-                        w.set_cdtft(cdtft);
++                        w.set_cdtft(crate::pac::csi::vals::Dtft::from_bits(cdtft));
+                     }),
+-                    2 => r.vc2cfgr1().write(|w| {
++                    2 => r.vc(2).cfgr1().write(|w| {
+                         w.set_alldt(true);
+-                        w.set_cdtft(cdtft);
++                        w.set_cdtft(crate::pac::csi::vals::Dtft::from_bits(cdtft));
+                     }),
+-                    3 => r.vc3cfgr1().write(|w| {
++                    3 => r.vc(3).cfgr1().write(|w| {
+                         w.set_alldt(true);
+-                        w.set_cdtft(cdtft);
++                        w.set_cdtft(crate::pac::csi::vals::Dtft::from_bits(cdtft));
+                     }),
+                     _ => {}
+                 }
+@@ -314,16 +314,16 @@ impl<'d, T: Instance> Csi<'d, T> {
+         T::regs().cr().modify(|w| {
+             w.set_csien(true);
+             if vcs & 0b0001 != 0 {
+-                w.set_vc0start(true);
++                w.set_vcstart(0, true);
+             }
+             if vcs & 0b0010 != 0 {
+-                w.set_vc1start(true);
++                w.set_vcstart(1, true);
+             }
+             if vcs & 0b0100 != 0 {
+-                w.set_vc2start(true);
++                w.set_vcstart(2, true);
+             }
+             if vcs & 0b1000 != 0 {
+-                w.set_vc3start(true);
++                w.set_vcstart(3, true);
+             }
+         });
+     }
+@@ -334,16 +334,16 @@ impl<'d, T: Instance> Csi<'d, T> {
+         let vcs = self.virtual_channels;
+         T::regs().cr().modify(|w| {
+             if vcs & 0b0001 != 0 {
+-                w.set_vc0stop(true);
++                w.set_vcstop(0, true);
+             }
+             if vcs & 0b0010 != 0 {
+-                w.set_vc1stop(true);
++                w.set_vcstop(1, true);
+             }
+             if vcs & 0b0100 != 0 {
+-                w.set_vc2stop(true);
++                w.set_vcstop(2, true);
+             }
+             if vcs & 0b1000 != 0 {
+-                w.set_vc3stop(true);
++                w.set_vcstop(3, true);
+             }
+             w.set_csien(false);
+         });
+@@ -539,17 +539,17 @@ impl<'d, T: Instance> Drop for Csi<'d, T> {
+     fn drop(&mut self) {
+         let r = T::regs();
+         r.cr().modify(|w| {
+-            w.set_vc0stop(true);
+-            w.set_vc1stop(true);
+-            w.set_vc2stop(true);
+-            w.set_vc3stop(true);
++            w.set_vcstop(0, true);
++            w.set_vcstop(1, true);
++            w.set_vcstop(2, true);
++            w.set_vcstop(3, true);
+             w.set_csien(false);
+         });
+         r.pcr().modify(|w| {
+-            w.set_pwrdown(true);
++            w.set_npwrdown(true);
+   
+```
+
+**File**: `embassy-stm32/src/dcmi.rs` (modified, +2/-2)
+```diff
+@@ -366,8 +366,8 @@ where
+             r.set_pckpol(config.pixclk_polarity == PixelClockPolarity::RisingEdge);
+             r.set_vspol(config.vsync_level == VSyncDataInvalidLevel::High);
+             r.set_hspol(config.hsync_level == HSyncDataInvalidLevel::High);
+-            r.set_fcrc(0x00); // capture every frame
+-            r.set_edm(edm); // extended data mode
++            r.set_fcrc(crate::pac::dcmi::vals::Fcrc::All); // capture every frame
++            r.set_edm(crate::pac::dcmi::vals::Edm::from_bits(edm)); // extended data mode
+         });
+ 
+         T::Interrupt::unpend();
+```
+
+**File**: `embassy-stm32/src/dcmipp.rs` (modified, +16/-16)
+```diff
+@@ -43,21 +43,21 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+         let r = T::regs();
+         let sr = r.cmsr2().read();
+ 
+-        if sr.p0framef() || sr.p0ovrf() {
++        if sr.framef(0) || sr.ovrf(0) {
+             r.p0ier().modify(|w| {
+                 w.set_frameie(false);
+                 w.set_ovrie(false);
+             });
+             PIPE0_STATE.waker.wake();
+         }
+-        if sr.p1framef() || sr.p1ovrf() {
++        if sr.framef(1) || sr.ovrf(1) {
+             r.p1ier().modify(|w| {
+                 w.set_frameie(false);
+                 w.set_ovrie(false);
+             });
+             PIPE1_STATE.waker.wake();
+         }
+-        if sr.p2framef() || sr.p2ovrf() {
++        if sr.framef(2) || sr.ovrf(2) {
+             r.p2ier().modify(|w| {
+                 w.set_frameie(false);
+                 w.set_ovrie(false);
+@@ -664,14 +664,14 @@ impl<'d, T: Instance> Pipe1<'d, T> {
+         // `DCMIPP_DTMODE_DTIDA`).
+         r.p1fscr().modify(|w| {
+             w.set_vc(cfg.virtual_channel & 0x3);
+-            w.set_dtmode(0);
++            w.set_dtmode(crate::pac::dcmipp::vals::Dtmode::from_bits(0));
+             w.set_dtida(cfg.csi_data_type & 0x3F);
+             w.set_pipen(false);
+         });
+ 
+         match cfg.demosaic {
+             Some(pattern) => r.p1dmcr().modify(|w| {
+-                w.set_type_(pattern as u8);
++                w.set_type_(crate::pac::dcmipp::vals::Bayertype::from_bits(pattern as u8));
+                 w.set_enable(true);
+             }),
+             None => r.p1dmcr().modify(|w| w.set_enable(false)),
+@@ -714,7 +714,7 @@ impl<'d, T: Instance> Pipe1<'d, T> {
+         }
+ 
+         r.p1ppcr().modify(|w| {
+-            w.set_format(cfg.output as u8);
++            w.set_format(crate::pac::dcmipp::vals::Ppformat::from_bits(cfg.output as u8));
+             w.set_swaprb(cfg.swap_rb);
+             w.set_dbm(false);
+         });
+@@ -950,16 +950,16 @@ impl<'d, T: Instance> Pipe1<'d, T> {
+         });
+         // src: 4 = post-demosaic R, 5 = G, 6 = B (BSP `IS_DCMIPP_STAT_*`).
+         // mode = 0 (mean), bins = 0 (don't care for mean).
+-        r.p1st1cr().write(|w| {
+-            w.set_src(4);
++        r.p1stcr(0).write(|w| {
++            w.set_src(crate::pac::dcmipp::vals::Statsrc::from_bits(4));
+             w.set_enable(true);
+         });
+-        r.p1st2cr().write(|w| {
+-            w.set_src(5);
++        r.p1stcr(1).write(|w| {
++            w.set_src(crate::pac::dcmipp::vals::Statsrc::from_bits(5));
+             w.set_enable(true);
+         });
+-        r.p1st3cr().write(|w| {
+-            w.set_src(6);
++        r.p1stcr(2).write(|w| {
++            w.set_src(crate::pac::dcmipp::vals::Statsrc::from_bits(6));
+             w.set_enable(true);
+         });
+     }
+@@ -972,9 +972,9 @@ impl<'d, T: Instance> Pipe1<'d, T> {
+     pub fn read_rgb_means(&self) -> (u32, u32, u32) {
+         let r = T::regs();
+         (
+-            r.p1st1sr().read().accu(),
+-            r.p1st2sr().read().accu(),
+-            r.p1st3sr().read().accu(),
++            r.p1stsr(0).read().accu(),
++            r.p1stsr(1).read().accu(),
++            r.p1stsr(2).read().accu(),
+         )
+     }
+ }
+@@ -1049,7 +1049,7 @@ impl<'d, T: Instance> Pipe2<'d, T> {
+         }
+ 
+         r.p2ppcr().modify(|w| {
+-            w.set_format(cfg.output as u8);
++            w.set_format(crate::pac::dcmipp::vals::Ppformat::from_bits(cfg.output as u8));
+             w.set_swaprb(cfg.swap_rb);
+             w.set_dbm(false);
+         });
+```
+
+**File**: `embassy-stm32/src/jpeg.rs` (modified, +6/-6)
+```diff
+@@ -971,7 +971,7 @@ fn configure_encode<T: Instance>(cfg: &EncodeConfig) {
+         w.set_hdr(false);
+         w.set_nf(nf);
+         w.set_ns(ns);
+-        w.set_colorspace(colspace);
++        w.set_colorspace(pac::jpeg::vals::Colorspace::from_bits(colspace));
+         w.set_ysize(cfg.height);
+     });
+     regs.jpeg_confr2().write(|w| w.set_nmcu(nmcu));
+@@ -983,7 +983,7 @@ fn configure_encode<T: Instance>(cfg: &EncodeConfig) {
+         (ColorSpace::YCbCr, ChromaSubsampling::S422) => (2, 1, 1),
+         (ColorSpace::YCbCr, ChromaSubsampling::S420) => (2, 2, 3),
+     };
+-    regs.jpeg_confr4().write(|w| {
++    regs.jpeg_confrx(0).write(|w| {
+         w.set_hsf(hsf_y);
+         w.set_vsf(vsf_y);
+         w.set_nb(nb_y);
+@@ -994,17 +994,17 @@ fn configure_encode<T: Instance>(cfg: &EncodeConfig) {
+ 
+     if matches!(cfg.color_space, ColorSpace::YCbCr) {
+         // CONFR5/6 = chroma components, share quant table 1, Huffman tables 1.
+-        for confr_set in [|w: &mut pac::jpeg::regs::JpegConfr5| {
++        for confr_set in [|w: &mut pac::jpeg::regs::JpegConfrx| {
+             w.set_hsf(1);
+             w.set_vsf(1);
+             w.set_nb(0);
+             w.set_qt(1);
+             w.set_ha(true);
+             w.set_hd(true);
+         }] {
+-            regs.jpeg_confr5().write(confr_set);
++            regs.jpeg_confrx(1).write(confr_set);
+         }
+-        regs.jpeg_confr6().write(|w| {
++        regs.jpeg_confrx(2).write(|w| {
+             w.set_hsf(1);
+             w.set_vsf(1);
+             w.set_nb(0);
+@@ -1034,7 +1034,7 @@ fn read_decode_info<T: Instance>() -> Result<DecodeInfo, Error> {
+     let width = regs.jpeg_confr3().read().xsize();
+ 
+     // Determine subsampling from CONFR4 sampling factors.
+-    let confr4 = regs.jpeg_confr4().read();
++    let confr4 = regs.jpeg_confrx(0).read();
+     let subsampling = match (confr4.hsf(), confr4.vsf()) {
+         (1, 1) => ChromaSubsampling::S444,
+         (2, 1) => ChromaSubsampling::S422,
+```
+
+**File**: `embassy-stm32/src/npu/mod.rs` (modified, +29/-21)
+```diff
+@@ -135,6 +135,11 @@ use crate::{Peri, interrupt, pac};
+ 
+ const BUSIF_COUNT: usize = 2;
+ const STRENG_COUNT: usize = 10;
++
++/// Collect a per-engine `INTSTATUS` flag array into a bit mask.
++fn flags(n: usize, f: impl Fn(usize) -> bool) -> u32 {
++    (0..n).filter(|&i| f(i)).fold(0, |m, i| m | 1 << i)
++}
+ const INT_STRENG_EVT_MASK: u32 = 0x0000_03FF;
+ const INT_ECTRL_EVT: u32 = 1 << 28;
+ 
+@@ -177,7 +182,7 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+             ectrl_irq = Some(v);
+             pac::NPU.epochctrl().irq().write_value(v);
+         }
+-        let streng = irqs.streng_evt() | irqs.streng_err();
++        let streng = flags(STRENG_COUNT, |i| irqs.streng_evt(i) || irqs.streng_err(i));
+         let mut streng_irq = [0u32; STRENG_COUNT];
+         for i in 0..STRENG_COUNT {
+             if streng & (1 << i) != 0 {
+@@ -187,9 +192,9 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+             }
+         }
+         let mut busif_err = [0u32; BUSIF_COUNT];
+-        if irqs.busif_err() != 0 {
++        if flags(BUSIF_COUNT, |i| irqs.busif_err(i)) != 0 {
+             for (i, slot) in busif_err.iter_mut().enumerate() {
+-                if irqs.busif_err() & (1 << i) != 0 {
++                if irqs.busif_err(i) {
+                     *slot = pac::NPU.busif(i).err().read().0;
+                 }
+             }
+@@ -220,7 +225,7 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+         if irqs.ectrl_evt() {
+             EVENTS.fetch_or(EVT_EC_DONE, Ordering::Relaxed);
+         }
+-        let streng_done = u32::from(irqs.streng_evt());
++        let streng_done = flags(STRENG_COUNT, |i| irqs.streng_evt(i));
+         if streng_done != 0 {
+             STRENG_DONE.fetch_or(streng_done, Ordering::Relaxed);
+         }
+@@ -263,14 +268,16 @@ pub enum Error {
+ 
+ fn decode_errors(bits: u32) -> Error {
+     let s = pac::npu::regs::Intstatus(bits);
++    let streng_err = flags(STRENG_COUNT, |i| s.streng_err(i));
++    let busif_err = flags(BUSIF_COUNT, |i| s.busif_err(i));
+     if s.ectrl_err() {
+         Error::EpochController
+     } else if s.ectrl_noack() {
+         Error::EpochControllerNoAck
+-    } else if s.streng_err() != 0 {
+-        Error::StreamingEngine(s.streng_err())
+-    } else if s.busif_err() != 0 {
+-        Error::BusInterface(s.busif_err())
++    } else if streng_err != 0 {
++        Error::StreamingEngine(streng_err as u16)
++    } else if busif_err != 0 {
++        Error::BusInterface(busif_err as u8)
+     } else {
+         Error::Fault(bits)
+     }
+@@ -390,7 +397,9 @@ fn ack_streaming_engines(wait_mask: u16) {
+         }
+     }
+     let mut clr = pac::npu::regs::Intstatus(0);
+-    clr.set_streng_evt(wait_mask);
++    for i in 0..STRENG_COUNT {
++        clr.set_streng_evt(i, wait_mask & (1 << i) != 0);
++    }
+     pac::NPU.intctrl().intclr().write_value(clr);
+     cortex_m::asm::dsb();
+ }
+@@ -434,18 +443,16 @@ impl<'d, T: Instance> Npu<'d, T> {
+         // dynamic clock gating (BGATES) is not used — all gates stay open.
+         pac::NPU.clkctrl().ctrl().modify(|w| w.set_clr(true));
+         pac::NPU.clkctrl().ctrl().write(|w| w.set_en(true));
+-        pac::NPU
+-            .clkctrl()
+-            .agates0()
+-            .write_value(pac::npu::regs::Agates(0xFFFF_FFFF));
+-        pac::NPU
+-            .clkctrl()
+-            .agates1()
+-            .write_value(pac::npu::regs::Agates(0xFFFF_FFFF));
++        for i in 0..2 {
++            pac::NPU
++                .clkctrl()
++                .agates(i)
++                .write_value(pac::npu::regs::Gates(0xFFFF_FFFF));
++        }
+         pac::NPU
+             .clkctrl()
+             .bgates()
+-            .write_value(pac::npu::regs::Bgates(0xFFFF_FFFF));
++            .write_value(pac::npu::regs::Gates(0xFFFF_FFFF));
+ 
+         // Enable the bus interfaces.
+         for i in 0..BUSIF_COUNT {
+@@ -688,9 +695,10 @@ impl<'d, T: Instance> Drop for Npu<'d, T> {
+         for i in 0..BUSIF_COUNT {
+             pac::NPU.busif(i).ctrl().write_value(pac::npu::regs::BusifCtrl(0));
+         }
+-        pac::NPU.clkctrl().agates0().write_value(pac::npu::regs::Agates(0));
+-        pac::NPU.clkctrl().agates1().write_value(pac::npu::regs::Agates(0));
+-        pac::NPU.clkctrl().bgates().write_value(pac::npu::regs::Bgates(0));
++        for i in 0..2 {
++            pac::NPU.clkctrl().agates(i).write_value(pac::npu::regs::Gates(0));
++        }
++        pac::NPU.clkctrl().bgates().write_value(pac::npu::regs::Gates(0));
+         pac::NPU.clkctrl().ctrl().write_value(pac::npu::regs::ClkctrlCtrl(0));
+ 
+         // Gate the NPU kernel clock.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7713** (2026-12-02): crypto: add poly drivers for ssh (@xoviat)
-- **PR #7712** (2026-12-01): wpan: update to `stm32wb-hci` 0.22.0 (@OueslatiGhaith)
-- **PR #7710** (2026-12-02): nrf/gpiote: clear inherited latched events on nRF52 (@felipebalbi)
-- **PR #7709** (2026-12-01): stm32/adc: read VREFINT_CAL unaligned (@basil-huber)
-- **PR #7707** (2026-12-01): stm32/Wba clear stradioclkon, Low-Power achieved (@leftger)
-- **PR #7706** (closed): cyw43: avoid logging credential-bearing control payloads (@anapeksha)
+- **PR #7735** (2026-12-04): crypto: fix context sizes (@xoviat)
+- **PR #7734** (2026-12-04): update stm32-metapac (@Dirbaio)
+- **PR #7732** (2026-12-04): Hrtim more (@usbalbin)
+- **PR #7731** (2026-12-04): even more usb host fixes (@Dirbaio)
+- **PR #7730** (2026-12-04): synopsys-otg: send high-speed isochronous IN packets in the host's poll microframe (@bugadani)
+- **PR #7729** (2026-12-04): rp/usb: Double buffer Iso IN Endpoints (@cryptographix)
 
 ---
 
@@ -1623,32 +2632,34 @@ embassy-stm32: fix: CAN write removes messages with lower priority when mailbox 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in peripheral.rs
+## X. Empirical Invariant Guard in linklayer_plat.rs
 
 **RULE**:
-When implementing operations in `embassy-stm32/src/can/fd/peripheral.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32-wpan/src/wba/linklayer_plat.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `922b1244`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c135b62a`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/src/can/fd/peripheral.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32-wpan/src/wba/linklayer_plat.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // If the new frame has a lower ID (higher priority) than the existing one, it can be sent
-            *id < old_id
+    if matches!(
+        RCC.bdcr().read().radiostsel(),
+        Radiostsel::HseDiv1000 | Radiostsel::Disable
+    ) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            *id > old_id
+    if matches!(RCC.bdcr().read().radiostsel(), Radiostsel::Hse | Radiostsel::Disable) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `922b1244` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c135b62a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

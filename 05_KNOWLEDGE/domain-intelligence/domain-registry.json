@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T04:05:09.162Z",
+  "last_updated": "2026-12-04T04:14:57.114Z",
   "total_records": 3292,
   "domains": {
     "A": {
@@ -11105,8 +11105,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "a5eb0e9ad0f5bf6d660c59f4b05b638d5f6b89eb056e576b56e8903cdcd42056",
-      "created_at": "2026-12-03T01:05:40.480Z"
+      "content_hash": "0986a126b2859167db1eb262bd5fea92922e97cf343da92e2872173721472bc8",
+      "created_at": "2026-12-04T04:14:43.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -11150,8 +11150,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "ded6b84f081c2db7b25a27874db9701f309c0a9fef4e303dfb3cc1e087e4e727",
-      "created_at": "2026-12-03T01:05:48.363Z"
+      "content_hash": "26b66da1c16428d65878e9553f75dbd627df29ac855a4896ac931eb61ad73608",
+      "created_at": "2026-12-04T04:14:55.432Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -13063,8 +13063,8 @@
       "title": "Research & Knowledge Intelligence: ricursiveAI/Ripple-65B-Preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-research-knowledge-intelligence-ricursiveai-ri.md",
       "repository": "ricursiveAI/Ripple-65B-Preview",
-      "content_hash": "96f468d5eb2b67b2242e2509c17d966fcc395efeb8d36506cfabb57d19815df6",
-      "created_at": "2026-11-29T07:30:03.665Z"
+      "content_hash": "cd6be8a28cf61715a18f15f95b557dfa772c103dd471163b7b83412efc179b94",
+      "created_at": "2026-12-04T04:14:41.970Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -13141,8 +13141,8 @@
       "title": "Research & Knowledge Intelligence: hf-ricursiveai-ripple-65b-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ricursiveai-ripple-65b-preview-learnings-research-knowledge-intelligence-hf-r.md",
       "repository": "hf-ricursiveai-ripple-65b-preview-learnings",
-      "content_hash": "4162ce680d151f33da2eddb597041f0ef8185f3e53ec6a8135164cc5cd1d2aed",
-      "created_at": "2026-11-29T07:30:15.552Z"
+      "content_hash": "032b3f3631f13709896f754834589d52e3e4edb99990a9f68dc4e0e54b867510",
+      "created_at": "2026-12-04T04:14:56.207Z"
     },
     "DOM-H-E98BDD0E": {
       "record_id": "DOM-H-E98BDD0E",
@@ -16899,8 +16899,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "b520952b499b8f5eadb5c0ff1cc36afcc8ff35649f12f6f53dcd84d56c373b36",
-      "created_at": "2026-12-02T13:53:43.192Z"
+      "content_hash": "9015607ccd40a835038cc240b77027a53ebb777f69f10fc1000b5a0872f75f53",
+      "created_at": "2026-12-04T04:14:57.114Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -39994,10 +39994,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "29d0ffb02570f81589f768c321341637511d50eb151383e325d738363e33b2f5",
-      "created_at": "2026-12-03T19:41:54.241Z"
+      "content_hash": "d4961a67627c26429d65cd1f6defb9f5db1071a22b2566b0e152282a9e682694",
+      "created_at": "2026-12-04T04:14:51.489Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

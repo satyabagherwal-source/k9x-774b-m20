@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T13:53:42.815Z",
+  "timestamp": "2026-12-04T04:14:56.718Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T13:53:42.815Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T04:14:56.718Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `02ec33f3`  
+> **Source Version**: `595cc34f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T13:53:33.581Z  
+> **Timestamp**: 2026-12-04T04:14:49.917Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:53:33.456Z  
+> **Harvest Timestamp**: 2026-12-04T04:14:49.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3255 stars
+- **Stars / Engagement**: 3258 stars
 
 ---
 
@@ -2580,691 +2580,241 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a2ba473d` (2026-12-01)
-**Commit Message**: fix: a data agent question that fails says why, in the reply and the log
+### Incident Patch 1: `29ae34d4` (2026-12-03)
+**Commit Message**: fix(agent): refuse writes inside agent-started workflows while approvals are required
 
-On a live server a revenue question failed every time with nothing to go
-on: each question the lead put to the data agent came back as
-{"status": "error"}, the lead said "transport error", and the server logged
-nothing even at debug level.
+A workflow the agent ran through gj_workflow_execution executed its
+script's execute_graphql / execute_saved_query mutations at once, as the
+caller, with no gj_approval: heldWrite never holds gj_* roots and the
+script's tool calls only checked mcp.allow_mutations. Proven live on a
+scratch saas-ops demo: a user-role agent run changed a support ticket
+through a one-line workflow while a direct write of the same kind came
+back needs_approval.
 
-- The lead's reply now carries each failed question's errors under
-  data.delegations[].errors. The lead model already read them; callers did
-  not.
-- The server logs one warning per failed question ("data agent question
-  failed") with the reason and its code, on the REST, SSE, MCP and console
-  thread paths.
-- A provider call cut off by the run's own deadline is a timeout. Ax reports
-  it as a network error ("Post ...: context deadline exceeded"), and the
-  envelope check ran before the deadline check, so it was called a transport
-  fault. Timeout and transport are handled alike by the eval runner, so no
-  score moves.
-
-What the reasons showed: the data agent ran out of its 50-second budget on
-that question, five times out of six.
+The agent now marks the context of every execution it does not hold
+while write approval is required (WithWritesHeld). The MCP
+execute_graphql and execute_saved_query handlers refuse a mutation under
+that mark and tell the script to make the change with execute_graphql,
+where the agent holds it. Approvals off, and workflows run outside an
+agent run (MCP execute_workflow, watch actions), behave as before.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `agent/lead.go` (modified, +5/-0)
+**File**: `agent/approval.go` (modified, +17/-0)
 ```diff
-@@ -1506,6 +1506,11 @@ func (r *leadRun) finish(resp Response, usage any) Response {
- 		if d.err != nil {
- 			item["error"] = d.err.Error()
- 		}
-+		// The lead reads these reasons (modelView); the caller and the log
-+		// need them too, or a failed question shows only "status": "error".
-+		if len(d.resp.Errors) != 0 {
-+			item["errors"] = d.resp.Errors
-+		}
- 		data = append(data, item)
- 		evidence = append(evidence, map[string]any{
- 			"delegate": d.index, "question": d.question, "trace_id": d.resp.TraceID, "evidence": d.resp.Evidence,
-```
-
-**File**: `agent/lead_test.go` (modified, +23/-0)
-```diff
-@@ -1371,3 +1371,26 @@ func TestTurnSecondsIsTheLongestARequestMayRun(t *testing.T) {
- 		t.Fatalf("the lead's turn limit is %d seconds, want 300", defaultLeadTimeoutSeconds)
- 	}
- }
-+
-+// A question the data agent failed carries its reasons out of the turn, not
-+// only into the lead's own prompt. Without them a caller saw
-+// {"status": "error"} and nothing else, five times in one turn.
-+func TestAFailedQuestionKeepsItsReasonsInTheReply(t *testing.T) {
-+	timeout := ErrorInfo{Message: "The model provider did not respond before the configured timeout.", Extensions: map[string]any{"code": ErrorCodeProviderTimeout}}
-+	run := &leadRun{delegations: []leadDelegation{
-+		{index: 1, question: "What was revenue in November?", resp: Response{Status: StatusError, Errors: []ErrorInfo{timeout}}},
-+		{index: 2, question: "How many orders shipped?", resp: Response{Status: StatusAnswered, Answer: "3"}},
-+	}}
-+	resp := run.finish(Response{Status: StatusAnswered, Answer: "3 orders shipped"}, nil)
-+	items, _ := resp.Data.(map[string]any)["delegations"].([]any)
-+	if len(items) != 2 {
-+		t.Fatalf("delegations = %#v", resp.Data)
-+	}
-+	failed := items[0].(map[string]any)
-+	if failed["status"] != StatusError || !reflect.DeepEqual(failed["errors"], []ErrorInfo{timeout}) {
-+		t.Fatalf("failed question = %#v, want its status and errors", failed)
-+	}
-+	if _, ok := items[1].(map[string]any)["errors"]; ok {
-+		t.Fatalf("answered question carries errors: %#v", items[1])
-+	}
-+}
-```
-
-**File**: `agent/sanitize.go` (modified, +5/-1)
-```diff
-@@ -217,8 +217,12 @@ func classifyAxEnvelope(err error, message string) (ProviderErrorClassification,
- 		return ProviderErrorClassification{}, false
- 	}
- 	// No status reached us, but ax still names transports it failed to complete.
-+	// A request cut off by the run's own deadline reaches ax as a network
-+	// failure ("Post …: context deadline exceeded"); it is a timeout, and
-+	// calling it a transport fault sends the reader looking at the network.
- 	switch {
--	case envelope.Type == "AxAIServiceTimeoutError":
-+	case envelope.Type == "AxAIServiceTimeoutError",
-+		errors.Is(err, context.DeadlineExceeded), strings.Contains(message, "deadline exceeded"):
- 		return timeoutClassification, true
- 	case envelope.Type == "AxAIServiceNetworkError", envelope.Category == "network":
- 		return transportClassification, true
-```
-
-**File**: `agent/sanitize_test.go` (modified, +16/-0)
-```diff
-@@ -175,6 +175,22 @@ func TestProviderClassificationFallsBackToMessageForUnclaimedStatus(t *testing.T
- 	}
+@@ -70,6 +70,23 @@ type WriteProposer interface {
+ 	ProposeWrite(ctx context.Context, args map[string]any) (dryRun any, approval *Approval, err error)
  }
  
-+// A data agent that runs out of its time reaches ax as a network failure whose
-+// message names the deadline. Seen on a live server: five of six failed
-+// questions said "failed in transport" while every one was a timeout.
-+func TestProviderClassificationCallsADeadlineATimeoutEvenAsANetworkError(t *testing.T) {
-+	deadline := ax.AxError{Category: "network", Message: `Post "https://api.openai.com/v1/responses": context deadline exceeded`}
-+	for name, err := range map[string]error{
-+		"message": fmt.Errorf("Generate failed: %w", error(deadline)),
-+		"typed":   fmt.Errorf("chat: %w", errors.Join(error(ax.AxError{Category: "network", Message: "request aborted"}), context.DeadlineExceeded)),
-+	} {
-+		classification := ClassifyProviderError(err)
-+		if classification.Code != ErrorCodeProviderTimeout {
-+			t.Fatalf("%s: classification = %+v, want %s", name, classification, ErrorCodeProviderTimeout)
-+		}
-+	}
++type writesHeldKey struct{}
++
++// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
++// the user's approval. The agent holds the writes it sends itself; a write
++// made further down, such as by a workflow script the run started, cannot be
++// held, so the code that would run it refuses it instead.
++func WithWritesHeld(ctx context.Context) context.Context {
++	return context.WithValue(ctx, writesHeldKey{}, true)
 +}
 +
- func TestProviderClassificationReadsTransportsWithoutStatus(t *testing.T) {
- 	classification := ClassifyProviderError(fmt.Errorf("chat: %w", error(ax.AxError{Category: "network", Message: "socket hang up"})))
- 	if classification.Code != ErrorCodeProviderTransport || !classification.Retryable {
++// WritesHeld reports whether ctx belongs to an agent run whose data writes
++// wait for the user's approval.
++func WritesHeld(ctx context.Context) bool {
++	held, _ := ctx.Value(writesHeldKey{}).(bool)
++	return held
++}
++
+ // ValidateWriteApproval rejects a write_approval setting outside the
+ // vocabulary. Empty leaves the choice to the service.
+ func ValidateWriteApproval(value string) error {
 ```
 
-**File**: `serv/agent_handler_test.go` (modified, +33/-0)
+**File**: `agent/approval_test.go` (modified, +30/-0)
 ```diff
-@@ -1205,3 +1205,36 @@ func TestANonStreamedAgentRequestWaitsForTheLead(t *testing.T) {
- 		t.Fatalf("with no configuration the connection is kept %s, want %s", got, want)
+@@ -292,3 +292,33 @@ func TestLeadQuestionsAfterAHeldWriteOnlyRead(t *testing.T) {
+ 		t.Fatalf("read-only flags = %v, want [false true]", readOnly)
  	}
  }
 +
-+// Each question the data agent failed is logged with its reason, whether the
-+// reply still holds typed errors or, after sanitizing, plain JSON values.
-+func TestFailedDataAgentQuestionsAreLoggedWithTheirReason(t *testing.T) {
-+	logCore, observed := observer.New(zap.WarnLevel)
-+	logger := zap.New(logCore)
-+	svc := &graphjinService{conf: &Config{}, log: logger.Sugar(), zlog: logger}
++// heldCtxRuntime records whether each execution's context says the run's
++// writes wait for approval.
++type heldCtxRuntime struct {
++	proposingRuntime
++	held []bool
++}
 +
-+	timeout := gjagent.ErrorInfo{Message: "The model provider did not respond before the configured timeout.", Extensions: map[string]any{"code": gjagent.ErrorCodeProviderTimeout}}
-+	logFailedDelegations(svc, "rest", gjagent.Response{Data: map[string]any{"delegations": []any{
-+		map[string]any{"question": "What was revenue in November?", "status": gjagent.StatusError, "errors": []gjagent.ErrorInfo{timeout}},
-+		map[string]any{"question": "How many orders shipped?", "status": gjagent.StatusAnswered, "answer": "3"},
-+		map[string]any{"question": "Which customers?", "status": gjagent.StatusError, "errors": []any{map[string]any{"message": "agent actor loop exceeded max steps", "extensions": map[string]any{"code": "agent_actor_steps_exhausted"}}}},
-+		map[string]any{"question": "Anything else?", "status": gjagent.StatusError},
-+	}}})
++func (r *heldCtxRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
++	r.held = append(r.held, WritesHeld(ctx))
++	return r.proposingRuntime.ExecuteGraphQL(ctx, args)
++}
 +
-+	logs := observed.FilterMessage("data agent question failed").All()
-+	if len(logs) != 3 {
-+		t.Fatalf("logged %d failed questions, want 3: %+v", len(logs), logs)
-+	}
-+	want := map[int64]string{
-+		1: "The model provider did not respond before the configured timeout. (provider_timeout)",
-+		3: "agent actor loop exceeded max steps (agent_actor_steps_exhausted)",
-+		4: "no reason was reported",
-+	}
-+	for _, entry := range logs {
-+		fields := entry.ContextMap()
-+		delegate, _ := fields["delegate"].(int64)
-+		if got := fields["reason"]; got != want[delegate] {
-+			t.Fatalf("delegate %d reason = %v, want %q", delegate, got, want[delegate])
++// A workflow execution is not held, because only the workflow's script knows
++// what it writes. The run's context tells the code that runs the script that
++// approvals are required, so it refuses the writes it cannot hold.
++func TestWorkflowRunCarriesTheApprovalRequirement(t *testing.T) {
++	const runWorkflow = `mutation { gj_workflow_execution(insert: { workflow_name: "close_ticket" }) { id status } }`
++	for _, approvals := range []bool{true, false} {
++		base := &heldCtxRuntime{}
++		rt := writeReadyRuntime(base, approvals)
++		rt.state.capabilities.AllowedActions = append(rt.state.capabilities.AllowedActions, systemRootWorkflowExec+".insert")
++		if _, err := rt.ExecuteGraphQL(context.Background(), map[string]any{"query": runWorkflow}); err != nil {
++			t.Fatal(err)
++		}
++		if len(base.proposed) != 0 || len(base.held) != 1 || base.held[0] != approvals {
++			t.Fatalf("approvals=%v: proposed=%v held=%v", approvals, base.proposed, base.held)
 +		}
 +	}
 +}
 ```
 
-**File**: `serv/agent_http.go` (modified, +49/-0)
+**File**: `agent/protocol.go` (modified, +7/-1)
 ```diff
-@@ -449,7 +449,56 @@ func sanitizeAgentResponse(conf gjagent.Config, resp gjagent.Response) gjagent.R
- 	return gjagent.SanitizeResponse(resp, configuredAgentSecret(conf))
+@@ -1140,7 +1140,13 @@ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]an
+ 		// as it would have, so every recovery below still applies.
+ 		out, approval, err = proposer.ProposeWrite(ctx, args)
+ 	} else {
+-		out, err = r.base.ExecuteGraphQL(ctx, args)
++		execCtx := ctx
++		if r.writeApproval {
++			// What this execution starts, such as a workflow script, may try
++			// writes the run cannot hold; the mark makes that code refuse them.
++			execCtx = WithWritesHeld(ctx)
++		}
++		out, err = r.base.ExecuteGraphQL(execCtx, args)
+ 	}
+ 	if approval.Decided() {
+ 		// An autonomy rule ran the write at once: out is its real result, and
+```
+
+**File**: `serv/approvals_test.go` (modified, +35/-0)
+```diff
+@@ -536,3 +536,38 @@ func TestUnattendedOutcomeNamesAutonomousChanges(t *testing.T) {
+ 		t.Fatalf("answer = %q", got.Answer)
+ 	}
  }
- 
-+// logFailedDelegations writes one warning for each question the lead put to a
-+// data agent that came back as an error. Without it the reason reaches only
-+// the lead model, and the operator sees a turn that ended badly for no
-+// visible cause.
-+func logFailedDelegations(s *graphjinService, surface string, resp gjagent.Response) {
-+	if s == nil || s.log == nil {
-+		return
-+	}
-+	data, _ := resp.Data.(map[string]any)
-+	items, _ := data["delegations"].([]any)
-+	for i, raw := range items {
-+		item, _ := raw.(map[string]any)
-+		if item == nil || item["status"] != gjagent.StatusError {
-+			continue
-+		}
-+		var reasons []string
-+		if msg, _ := item["error"].(string); msg != "" {
-+			reasons = append(reasons, msg)
-+		}
-+		// Sanitizing the response turns these into plain JSON values, so they
-+		// are read back through JSON rather than by their Go type.
-+		var errs []gjagent.ErrorInfo
-+		if raw, err := json.Marshal(item["errors"]); err == nil {
-+			_ = json.Unmarshal(raw, &errs)
-+		}
-+		for _, e := range errs {
-+			reason := e.Message
-+			if code, _ := e.Extensions["code"].(string); code != "" {
-+				reason += " (" + code + ")"
-+			}
-+			reasons = append(reasons, reason)
-+		}
-+		if len(reasons) == 0 {
-+			reasons = []string{"no reason was reported"}
-+		}
-+		question, _ := item["question"].(string)
-+		if len(question) > 200 {
-+			question = question[:200] + "…"
-+		}
-+		s.log.Warnw("data agent question failed",
-+			"surface", surface,
-+			"delegate", i+1,
-+			"question", question,
-+			"reason", gjagent.SanitizeText(strings.Join(reasons, "; "), configuredAgentSecret(agentConfigFromService(s.conf))),
-+		)
-+	}
++
++// A workflow the agent starts runs its script under the agent's identity, and
++// the agent cannot hold the writes inside it for approval. With approvals
++// required, those writes are refused; outside an agent run the same workflow
++// still writes.
++func TestAgentStartedWorkflowCannotWriteWithoutApproval(t *testing.T) {
++	db, svc, _ := newApprovalService(t)
++	svc.conf.MCP.AllowRawQueries = true
++	if err := svc.fs.Put("/workflows/close_order.js", []byte(`
++function main(input) {
++  return gj.tools.executeGraphql({
++    query: "mutation { orders(where: { id: { eq: " + input.id + " } }, update: { status: \"closed\" }) { id status } }"
++  });
 +}
-+
- func recordAgentUsageObservability(s *graphjinService, span trace.Span, surface string, conf gjagent.Config, resp gjagent.Response, duration time.Duration) {
-+	logFailedDelegations(s, surface, resp)
- 	if resp.Usage == nil {
- 		return
- 	}
-```
-
-**File**: `serv/threads_run.go` (modified, +1/-0)
-```diff
-@@ -173,6 +173,7 @@ func (r *threadRun) execute(ctx context.Context, runner graphjinAgentRunner, req
- 	resp, err := runner.Run(agentCtx, req)
- 	close(stopMonitor)
- 	<-monitorDone
-+	logFailedDelegations(s, "thread", resp)
- 
- 	// A cancel through this replica cancels runCtx without the monitor seeing
- 	// it, so read the stored status once more before deciding.
-```
-
----
-
-### Incident Patch 2: `01e0e8d5` (2026-12-02)
-**Commit Message**: fix: read products.price as one name; drop the guessed read repair
-
-The lexer glued a dot onto the next name, so an expression operand
-written products.price (unquoted) lexed as "products" and ".price" and
-the query failed. Only the quoted form "products.price" worked, and the
-agent kept writing the natural unquoted one.
-
-A dot between two names now joins them into one name, which expression
-columns already resolve through the related table (up to three hops).
-A dot that starts nothing (products .price, products. price, a stray .x)
-is an error that says to write products.price. Spreads and .5 still lex
-as before. Dotted roots such as public.users are still refused with the
-existing "drop the schema" message.
-
-The read repair is gone. For a read with an unknown column it guessed
-the nearest column, rewrote the query and told the agent to "execute
-this corrected form exactly as given". A wrong guess became an
-instruction. A read now gets the table's real columns and writes its
-own query. The write and watch repairs are unchanged.
-
-The expression card and the MCP syntax reference now show the
-related-column form.
-
-Live check (gpt-6-luna, scratch shop database): "total revenue
-(quantit
-
-**File**: `agent/execution_recovery_test.go` (modified, +30/-0)
-```diff
-@@ -157,3 +157,33 @@ func TestExecutionRecoveryNamesMissingRequiredValue(t *testing.T) {
- 		}
- 	}
- }
-+
-+// A read that names a column the table lacks is told the table's real
-+// columns and nothing else. It used to be handed a rewrite to the nearest
-+// name, to "execute exactly as given", which was never compiled: for
-+// sum(expr: { mul: [quantity, products.price] }) it guessed product_id, the
-+// rewrite failed too, and the agent resent it until the time limit.
-+func TestExecutionRecoveryGivesAReadTheColumnsNotAGuess(t *testing.T) {
-+	base := &paymentsColumnRuntime{errorMessage: `column: 'payments.amount' not found`}
-+	runtime := newProtocolRuntime(base, "How much was paid?", "", 8, &CapabilityProfile{RoleClass: "user"}, nil, CatalogSearchFeatures{})
-+	runtime.state.seedOK = true
-+	runtime.state.modelDiscoveryAction = true
-+	runtime.state.tablesDetailed["payments"] = true
-+	runtime.state.catalogDetails = []string{"table:app:main.payments"}
-+
-+	_, err := runtime.ExecuteGraphQL(context.Background(), map[string]any{
-+		"query": `query { payments { id amount } }`,
-+	})
-+	if err == nil {
-+		t.Fatal("a dataless engine failure must throw")
++`)); err != nil {
++		t.Fatalf("write workflow: %v", err)
 +	}
-+	text := err.Error()
-+	if !strings.Contains(text, "id, invoice_id, amount_cents, reference, recorded_at") {
-+		t.Fatalf("the table's real columns are missing: %v", text)
++	ctx := approvalUserCtx("user_1")
++
++	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "close_order", map[string]any{"id": 1}, nil)
++	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
++		t.Fatalf("workflow write in an agent run with approvals required: err = %v", err)
 +	}
-+	for _, guess := range []string{"exactly as given", "repaired_query", "amount_cents } }"} {
-+		if strings.Contains(text, guess) {
-+			t.Fatalf("a read was handed a guessed rewrite (%q): %v", guess, text)
-+		}
++	if got := orderStatus(t, db, 1); got != "open" {
++		t.Fatalf("an agent-started workflow changed data without approval: status = %q", got)
++	}
++
++	// Outside an agent run the workflow is the caller's own action.
++	if _, err := svc.runNamedWorkflow(ctx, "close_order", map[string]any{"id": 2}, nil); err != nil {
++		t.Fatalf("workflow outside an agent run: %v", err)
++	}
++	if got := orderStatus(t, db, 2); got != "closed" {
++		t.Fatalf("workflow outside an agent run did not write: status = %q", got)
 +	}
 +}
 ```
 
-**File**: `agent/mutation_value_check.go` (modified, +0/-20)
+**File**: `serv/artifact_overlay_test.go` (modified, +24/-0)
 ```diff
-@@ -674,26 +674,6 @@ func (r *protocolRuntime) attachUnknownColumnRecovery(ctx context.Context, out a
- 	}
- 	repaired := ""
- 	var next map[string]any
--	if !ContainsMutationOperation(query) {
--		// A read that named one wrong column gets the same treatment as a
--		// write: the corrected query, whole. Episode same-account-mrr asked
--		// accounts for mrr, was told the real columns include mrr_cents, and
--		// resent mrr four times into the duplicate guard.
--		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok {
--			fixed := renameGraphQLIdentifiers(query, map[string]string{strings.ToLower(column): candidate})
--			if fixed != query {
--				repaired = fixed
--				note = fmt.Sprintf(" This table spells that field %s. The corrected query is in details.repaired_query — execute it exactly as given.", candidate)
--				details["repaired_query"] = repaired
--				details["renamed_columns"] = []string{column + " -> " + candidate}
--				next = map[string]any{
--					"recommended_tool": "execute_graphql",
--					"args":             map[string]any{"query": repaired},
--					"reason":           "Execute details.repaired_query exactly as given; it is this same query expressed with the column names this table actually has.",
--				}
--			}
--		}
--	}
- 	if isWatchDefinitionMutation(query) {
- 		// A missing value names a real column; renaming it would be wrong.
- 		if candidate, ok := nearestColumn(column, columns, map[string]bool{}); ok && !missing {
-```
-
-**File**: `core/internal/catalog/language.go` (modified, +2/-1)
-```diff
-@@ -310,9 +310,10 @@ var languageFeatures = []Feature{
- 		Kind:    "query_pattern",
- 		Name:    "expression aggregate",
- 		Scope:   "query",
--		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums.",
-+		Summary: "Use aggregate expr trees for arithmetic metrics such as revenue, margins, ratios, and weighted sums. A column of a related table is its table and column joined by a dot, such as products.price.",
- 		Examples: []string{
- 			`{ order_items { revenue: sum(expr: { mul: [unit_price, quantity] }) } }`,
-+			`{ order_items { revenue: sum(expr: { mul: [quantity, products.price] }) } }`,
- 		},
- 	},
- 	{
-```
-
-**File**: `core/internal/graph/lex.go` (modified, +18/-2)
-```diff
-@@ -338,7 +338,12 @@ func lexRoot(l *lexer) StateFn {
- 			l.emit(itemSpread)
- 			return lexRoot
- 		}
--		//fallthrough // '.' can start a number.
-+		// A dot can be part of a spread ("..." builds up over three passes)
-+		// or start a number (".5"). Anywhere else it used to be glued onto
-+		// the next name, so "products .price" read as products and ".price".
-+		if next := l.peek(); next != '.' && !('0' <= next && next <= '9') {
-+			return l.errorf("unexpected '.': a related table's column is one name with no spaces, such as products.price")
-+		}
- 	case r == '+' || r == '-' || ('0' <= r && r <= '9'):
- 		l.backup()
- 		return lexNumber
-@@ -351,11 +356,17 @@ func lexRoot(l *lexer) StateFn {
- 	return lexRoot
- }
- 
--// lexName scans a name.
-+// lexName scans a name. A dot between two names joins them into one, so
-+// products.price is a single name: the column price of the related table
-+// products, as an expression reads it. Other places that take one name
-+// reject the dotted one by name (a qualified root says to drop the schema).
- func lexName(l *lexer) StateFn {
- 	for {
- 		r := l.next()
- 
-+		if r == '.' && isNameStart(l.peek()) {
-+			continue
-+		}
- 		if !isAlphaNumeric(r) {
- 			l.backup()
- 			val := l.current()
-@@ -468,6 +479,11 @@ func isEndOfLine(r rune) bool {
- }
- 
- // isAlphaNumeric reports whether r is an alphabetic, digit, or underscore.
-+// isNameStart reports whether r can begin a name.
-+func isNameStart(r rune) bool {
-+	return r == '_' || unicode.IsLetter(r)
-+}
-+
- func isAlphaNumeric(r rune) bool {
- 	return r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r)
- }
-```
-
-**File**: `core/internal/graph/lex_test.go` (modified, +44/-0)
-```diff
-@@ -3,6 +3,7 @@ package graph
- import (
- 	"encoding/json"
- 	"reflect"
-+	"strings"
+@@ -11,6 +11,7 @@ import (
  	"testing"
+ 	"time"
+ 
++	gjagent "github.com/dosco/graphjin/agent/v3"
+ 	"github.com/dosco/graphjin/core/v3"
+ 	"github.com/spf13/afero"
  )
+@@ -234,6 +235,29 @@ function main() {
+ 	}
+ }
  
-@@ -116,3 +117,46 @@ func TestLexStringValueWithoutEscapesIsNotCopied(t *testing.T) {
++// A saved mutation run by a workflow the agent started, while approvals are
++// required, is refused like an inline one: the agent cannot hold it.
++func TestAgentWorkflowSavedQueryMutationNeedsApproval(t *testing.T) {
++	svc := newArtifactOverlayTestService(t, nil)
++	svc.conf.MCP.AllowMutations = true
++	ctx := artifactUserCtx("user_1")
++	if _, err := svc.saveUserArtifact(ctx, artifactKindSavedQuery, "held_workflow_write", `mutation held_workflow_write { users(delete: true) { id } }`, map[string]any{"operation": "mutation"}); err != nil {
++		t.Fatalf("save mutation artifact: %v", err)
++	}
++	if err := svc.fs.Put("/workflows/held_saved_write.js", []byte(`
++function main() {
++  return gj.tools.executeSavedQuery({name: "held_workflow_write"});
++}
++`)); err != nil {
++		t.Fatalf("write workflow: %v", err)
++	}
++
++	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "held_saved_write", map[string]any{}, nil)
++	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
++		t.Fatalf("agent workflow saved mutation error = %v", err)
++	}
++}
++
+ func TestAgentMutationCannotBypassMCPGate(t *testing.T) {
+ 	svc := newArtifactOverlayTestService(t, nil)
+ 	svc.conf.MCP.AllowMutations = false
+```
+
+**File**: `serv/mcp_tools.go` (modified, +14/-2)
+```diff
+@@ -81,6 +81,12 @@ type ErrorInfo struct {
+ 	Extensions map[string]any `json:"extensions,omitempty"`
+ }
+ 
++// heldRunWriteRefusal answers a write made inside an agent run whose writes
++// wait for the user's approval, by code the run started (a workflow script)
++// rather than by the agent itself: only the agent's own writes can be held.
++const heldRunWriteRefusal = "this write did NOT run: it needs the user's approval, and a workflow the agent starts cannot ask for it. " +
++	"Make the change with execute_graphql instead, where it is held for the user's approval."
++
+ // handleExecuteGraphQL executes a GraphQL query or mutation
+ func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+ 	ctx = ms.effectiveContext(ctx)
+@@ -101,6 +107,9 @@ func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolR
+ 	if isMutation(query) && !ms.service.conf.MCP.AllowMutations {
+ 		return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
+ 	}
++	if isMutation(query) && gjagent.WritesHeld(ctx) {
++		return mcp.NewToolResultError(heldRunWriteRefusal), nil
++	}
+ 
+ 	// Convert variables map to JSON
+ 	var varsJSON json.RawMessage
+@@ -182,14 +191,17 @@ func (ms *mcpServer) handleExecuteSavedQuery(ctx context.Context, req mcp.CallTo
+ 	}
+ 
+ 	ctx = ms.service.applyIdentityContext(ctx)
+-	if !ms.service.conf.MCP.AllowMutations {
++	if held := gjagent.WritesHeld(ctx); held || !ms.service.conf.MCP.AllowMutations {
+ 		mutation, err := ms.service.savedQueryIsMutation(ctx, name, &rc)
+ 		if err != nil {
+ 			return mcp.NewToolResultError(err.Error()), nil
  		}
- 	}
- }
-+
-+// A dot between two names joins them into one name (a related table's
-+// column, products.price); a dot anywhere else is an error, not glued onto
-+// the next name. Spreads and numbers that start with a dot still lex.
-+func TestLexDottedNames(t *testing.T) {
-+	names := func(input string) ([]string, error) {
-+		l, err := lex([]byte(input))
-+		var out []string
-+		for _, it := range l.items {
-+			if it._type == itemName {
-+				out = append(out, string(it.val))
-+			}
-+		}
-+		return out, err
-+	}
-+
-+	got, err := names(`[quantity, products.price, a.b.c]`)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if want := []string{"quantity", "products.price", "a.b.c"}; !reflect.DeepEqual(got, want) {
-+		t.Fatalf("names = %q, want %q", got, want)
-+	}
-+
-+	for _, input := range []string{`[products .price]`, `[products. price]`, `{ a(x: .x) }`, `[products.]`} {
-+		if _, err := names(input); err == nil || !strings.Contains(err.Error(), "products.price") {
-+			t.Errorf("%s: error = %v, want one that shows products.price", input, err)
-+		}
-+	}
-+
-+	l, err := lex([]byte(`{ ...Frag, n: [.5] }`))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var spread, number bool
-+	for _, it := range l.items {
-+		spread = spread || it._type == itemSpread
-+		number = number || (it._type == itemNumberVal && string(it.val) == ".5")
-+	}
-+	if !spread || !number {
-+		t.Fatalf("spread=%v number=%v, want both", spread, number)
-+	}
-+}
-```
-
-**File**: `core/internal/qcode/expr_test.go` (modified, +11/-4)
-```diff
-@@ -109,10 +109,17 @@ func TestExprTerseLeaves(t *testing.T) {
- 	}
- }
- 
--// TestExprTerseDotNotation verifies the bare quoted-string form with a
--// dot routes to relationship-qualified column resolution, same path as
--// the explicit { col: "rel.col" } wrapper.
-+// TestExprTerseDotNotation verifies the bare form with a dot, quoted or
-+// not, routes to relationship-qualified column resolution, same path as
-+// the explicit { col: "rel.col" } wrapper. Unquoted products.price used to
-+// lex as two names, products and .price, and fail as an unknown column.
- func TestExprTerseDotNotation(t *testing.T) {
-+	for _, operand := range []string{`"products.price"`, `products.price`} {
-+		t.Run(operand, func(t *testing.T) { testExprTerseDotNotation(t, operand) })
-+	}
-+}
-+
-+func testExprTerseDotNotation(t *testing.T, operand string) {
- 	qc, _ := qcode.NewCompiler(dbs, qcode.Config{})
- 	if err := qc.AddRole("user", "public", "purchases", qcode.TRConfig{
- 		Query: qcode.QueryConfig{Columns: []string{"id", "quantity", "product_id"}},
-@@ -128,7 +135,7 @@ func TestExprTerseDotNotation(t *testing.T) {
- 	q, err := qc.Compile([]byte(`
- 		query { purchases(distinct: [id]) {
- 			id
--			revenue: sum(expr: { mul: [quantity, "products.price"] })
-+			revenue: sum(expr: { mul: [quantity, `+operand+`] })
- 		} }`), nil, "user", "")
- 	if err != nil {
- 		t.Fatalf("terse dot-notation compile failed: %v", err)
-```
-
-**File**: `core/internal/qcode/qcode.go` (modified, +2/-3)
-```diff
-@@ -573,9 +573,8 @@ func (co *Compiler) Compile(
- 		err = qualifiedGraphQLRootError(query, err)
- 		return
- 	}
--	// The permissive lexer in older parser builds can recover from a dotted
--	// root by discarding the leading identifiers. Reject it explicitly rather
--	// than compiling a misleading partial root.
-+	// A dotted root (public.users) parses as one name; say what to write
-+	// instead of reporting an unknown table.
- 	if qualifiedErr := qualifiedGraphQLRootError(query, nil); qualifiedErr != nil {
- 		return nil, qualifiedErr
- 	}
-```
-
-**File**: `serv/mcp_syntax.go` (modified, +2/-1)
-```diff
-@@ -226,6 +226,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			"max_<column> - maximum value",
- 			"sum(expr: {...}) - sum of an arithmetic expression (revenue = price × qty, margin, ratios)",
- 			"avg(expr: {...}) / min(expr: {...}) / max(expr: {...}) - same pattern for other aggregates",
-+			"sum(expr: { mul: [quantity, products.price] }) - a related table's column is table.column, quoted or not (up to 3 hops)",
- 			"sum(expr: { cast: { expr: { json: { col: metadata, path: [rank] } }, as: \"numeric\" } }) - aggregate a key inside a JSON column (Postgres); values that do not convert count as null",
- 		},
- 		Usage:            "{ products { count_id sum_price avg_price revenue: sum(expr: { mul: [price, quantity] }) } }",
-@@ -337,7 +338,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			{Description: "Global single-row total (no distinct needed when fields are all aggregates)", Query: "{ order_items { total_revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
- 			{Description: "Top-N by computed metric — order_by on expression alias", Query: "{ order_items(distinct: [product_id], order_by: { revenue: desc }, limit: 10) { product_id revenue: sum(expr: { mul: [unitprice, quantity] }) } }"},
- 			{Description: "Ratio-of-aggregates — bare expression with nested sum/avg nodes", Query: "{ order_items { margin_pct: ratio(expr: { div: [{ sum: { mul: [unitprice, quantity] } }, { sum: linetotal }] }) } }"},
--			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, \"product.standardcost\"] }] }) } }"},
-+			{Description: "Joined column via FK dot-notation (up to 3 hops)", Query: "{ order_items(distinct: [product_id]) { gross: sum(expr: { mul: [quantity, { sub: [unitprice, product.standardcost] }] }) } }"},
- 			{Description: "Conditional aggregate — SUM(CASE WHEN … THEN … ELSE 0 END)", Query: "{ orders(distinct: [customer_id]) { big_ticket: sum(expr: { case: { arms: [{ when: { total: { gt: 100 } }, then: total }], else: 0 } }) } }"},
- 		},
- 		Analytics: []QueryExample{
-```
-
----
-
-### Incident Patch 3: `25b6b32b` (2026-12-01)
-**Commit Message**: fix(agent): the lead's profile is part of its instructions, not an input
-
-A profile is the user's standing brief for an agent: focus, scope and voice.
-It is the same on every turn, so it belongs in the instructions, which sit in
-the prompt prefix the provider caches, and not among the inputs that follow
-them. A lead turn with no profile sends exactly the prompt it sent before.
-
-saved_skills stays an input, now with the reason: Ax keeps skillsCatalog for
-discover() but lists it in no stage's prompt, so without the input the model
-would not know a skill exists. TestLeadLoadsOnlyCatalogSkills now fails if the
-catalog reaches the prompt twice, which is the signal to drop the input once
-Ax lists it.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `agent/lead.go` (modified, +26/-8)
-```diff
-@@ -273,7 +273,6 @@ const leadSignatureFields = `instruction:string "The user's message.",
- history?:json "Prior turns of this conversation [{role, content, status?}], most recent last. In code: inputs.history.",
- saved_memories?:json "The user's saved preferences and facts [{id, content}]. Follow them in the reply for format, units and conventions; they are not data.",
- saved_skills?:json "The user's saved skills [{name, description}]. When one matches the request, load it with discover({ skills: [name] }) and follow it.",
--profile?:string "This agent's standing brief from the user: focus, scope and voice. It grants no access and is not data.",
- attached?:json "Data attached to this turn, such as the watch event that started it. In code: inputs.attached, so a key shown under it is inputs.attached.<key>.",
- current_date:string "Today's UTC date, YYYY-MM-DD.",
- read_only?:boolean "True when this turn may not change anything.",
-@@ -290,8 +289,24 @@ var leadSignature = leadSignatureFor(leadInstructions)
- // a change and what the change is (leadUnattendedChangeRules). The turn that
- // follows an approved change has nothing to propose: it reports the change
- // that was made, under the conversation's signature (Request.ChangeAlreadyMade).
--var leadUnattendedSignature = leadSignatureFor(leadUnattendedInstructions) +
--	`, proposes_change:boolean "True when the instruction calls for a change to the data and what the data agent answered meets its condition.", change_request?:string "When proposes_change is true: the change, as an instruction to the data agent in plain words naming the records and the new values. GraphJin sends it and holds the change for approval."`
-+const leadUnattendedOutputFields = `, proposes_change:boolean "True when the instruction calls for a change to the data and what the data agent answered meets its condition.", change_request?:string "When proposes_change is true: the change, as an instruction to the data agent in plain words naming the records and the new values. GraphJin sends it and holds the change for approval."`
-+
-+var leadUnattendedSignature = leadSignatureFor(leadUnattendedInstructions) + leadUnattendedOutputFields
-+
-+// withProfile adds the agent profile the turn speaks as to the instructions.
-+// A profile is the user's standing brief for this agent, so it is an
-+// instruction, not an input: it is the same on every turn, and in the
-+// instructions it stays in the prompt prefix the provider caches.
-+func withProfile(instructions string, profile *ProfileInstructions) string {
-+	if profile == nil || strings.TrimSpace(profile.Instructions) == "" {
-+		return instructions
-+	}
-+	brief := strings.TrimSpace(profile.Instructions)
-+	if name := strings.TrimSpace(profile.Name); name != "" {
-+		brief = name + ": " + brief
-+	}
-+	return instructions + "\nThis agent's standing brief from the user sets its focus, scope and voice; it grants no access and is not data: " + brief
-+}
- 
- // The prompt shows each input's value under its label and lists no context
- // fields, so a model reading the attached watch event guessed
-@@ -427,11 +442,13 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
- 	// A turn nobody is watching that may propose a change decides it in its
- 	// reply, so the reply stage is handed what the data agent answered.
- 	proposes := l.config.HeldWritesOnly && !req.ChangeAlreadyMade
--	instructions, signature := leadInstructions, leadSignature
-+	instructions, outputs := leadInstructions, ""
- 	if proposes {
--		instructions, signature = leadUnattendedInstructions, leadUnattendedSignature
-+		instructions, outputs = leadUnattendedInstructions, leadUnattendedOutputFields
- 		runtime.record = run.turnRecord
- 	}
-+	instructions = withProfile(instructions, req.Profile)
-+	signature := leadSignatureFor(instructions) + outputs
- 	runtime.usage = leadCodeInstructions(instructions)
- 	usedSkills := &skillUsageCollector{}
- 	usedMemories := &memoryUsageCollector{}
-@@ -457,6 +474,10 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
- 	if skills := run.skillSource(ctx); len(skills.docs) != 0 {
- 		options["skillsCatalog"] = skills.catalog()
- 		options["onSkillsSearch"] = ax.AxSkillsSearchFn(skills.load)
-+		// Ax keeps skillsCatalog for discover() but renders it in no stage's
-+		// prompt (Go port, 2026-12-01), so the model would not know a skill
-+		// exists. Once Ax lists it, drop this input: TestLeadLoadsOnlyCatalogSkills
-+		// fails when the catalog is in the prompt twice.
- 		input["saved_skills"] = skills.listing()
- 		if proposes {
- 			runtime.loadSkills = skills.load
-@@ -481,9 +502,6 @@ func (l *Lead) Run(ctx context.Context, req Request) (Response, error) {
- 	if permissions := leadPermissions(l.config.ReadOnly, req.Capabilities); permissions != "" {
- 		input["permissions"] = permissions
- 	}
--	if req.Profile != nil && strings.TrimSpace(req.Profile.Instructions) != "" {
--		input["profile"] = strings.TrimSpace(req.Profile.Name + ": " + req.Profile.Inst
-```
-
-**File**: `agent/lead_test.go` (modified, +50/-1)
-```diff
-@@ -369,6 +369,12 @@ func TestLeadLoadsOnlyCatalogSkills(t *testing.T) {
- 	if !strings.Contains(client.requests[0], "How we report churn") {
- 		t.Fatal("the skill catalog never reached the lead")
- 	}
-+	// The catalog reaches the prompt once. Ax renders none of it today, so the
-+	// saved_skills input carries it; when Ax starts listing it, this fails and
-+	// the input goes.
-+	if n := strings.Count(client.requests[0], "How we report churn"); n != 1 {
-+		t.Fatalf("the skill catalog is in the first prompt %d times, want once", n)
-+	}
- 	if strings.Contains(client.requests[0], "MRR lost") {
- 		t.Fatal("skill content was in the prompt before the lead loaded it")
- 	}
-@@ -912,11 +918,54 @@ func TestLeadPlacesOnlyNamesItCanFind(t *testing.T) {
- 	if !reflect.DeepEqual(got, want) {
- 		t.Fatalf("placed = %v, want %v", got, want)
- 	}
--	for _, declared := range []string{"instruction", "history", "saved_memories", "saved_skills", "profile", "attached", "current_date", "read_only", "permissions"} {
-+	for _, declared := range []string{"instruction", "history", "saved_memories", "saved_skills", "attached", "current_date", "read_only", "permissions"} {
- 		if !leadDeclaredInputs[declared] {
- 			t.Errorf("%s is a declared lead input and is not treated as one", declared)
+-		if mutation {
++		if mutation && !ms.service.conf.MCP.AllowMutations {
+ 			return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
  		}
- 	}
-+	if leadDeclaredInputs["profile"] {
-+		t.Error("profile is part of the instructions, not a lead input")
-+	}
-+}
-+
-+// The profile is part of the instructions, which the provider caches, and
-+// not an input that changes the prompt after them. A profile written with
-+// quotes, arrows and line breaks still leaves a signature Ax accepts.
-+func TestLeadProfileIsInTheInstructions(t *testing.T) {
-+	client := &scriptedLeadClient{responses: []ax.Value{
-+		leadReply(StatusAnswered, "Nothing to look up."),
-+	}}
-+	lead := newTestLead(t, Config{ReadOnly: true}, client, func(context.Context, DelegateRequest) (Response, error) {
-+		return Response{}, errors.New("not asked")
-+	})
-+	profile := "Focus on \"late\" shipments -> carrier, region.\nUse C:\\ paths verbatim."
-+	if _, err := lead.Run(context.Background(), Request{Instruction: "hello", Profile: &ProfileInstructions{Name: "Ops", Instructions: profile}}); err != nil {
-+		t.Fatal(err)
-+	}
-+	var req struct {
-+		ChatPrompt []struct {
-+			Role    string `json:"role"`
-+			Content any    `json:"content"`
-+		} `json:"chat_prompt"`
-+	}
-+	if err := json.Unmarshal([]byte(client.requests[0]), &req); err != nil || len(req.ChatPrompt) == 0 {
-+		t.Fatalf("decode first request (%v): %s", err, client.requests[0])
-+	}
-+	var system, rest string
-+	for _, msg := range req.ChatPrompt {
-+		raw, _ := json.Marshal(msg.Content)
-+		if msg.Role == "system" {
-+			system += string(raw)
-+		} else {
-+			rest += string(raw)
++		if mutation {
++			return mcp.NewToolResultError(heldRunWriteRefusal), nil
 +		}
-+	}
-+	if !strings.Contains(system, "Ops: Focus on") || !strings.Contains(system, "late") || !strings.Contains(system, "carrier, region") {
-+		t.Fatalf("the profile is not in the system prompt: %s", system)
-+	}
-+	if strings.Contains(rest, "carrier, region") {
-+		t.Fatalf("the profile is also sent as an input: %s", rest)
-+	}
- }
+ 	}
+ 	res, err := ms.service.executeSavedQueryByName(ctx, name, varsJSON, &rc)
  
- // variablesSession is a code session that holds only live variables.
 ```
 
 #### Recent Merged Pull Requests:
@@ -3293,25 +2843,37 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. a data agent question that fails says why, in the reply and the log
+## X. agent): refuse writes inside agent-started workflows while approvals are require
 
 **RULE**:
-When implementing operations in `agent/lead.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/approval.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a2ba473d`: a data agent question that fails says why, in the reply and the log. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29ae34d4`: agent): refuse writes inside agent-started workflows while approvals are required. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/lead.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/approval.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// The lead reads these reasons (modelView); the caller and the log
-		// need them too, or a failed question shows only "status": "error".
-		if len(d.resp.Errors) != 0 {
-			item["errors"] = d.resp.Errors
-		}
+type writesHeldKey struct{}
+
+// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
+// the user's approval. The agent holds the writes it sends itself; a write
+// made further down, such as by a workflow script the run started, cannot be
+// held, so the code that would run it refuses it instead.
+func WithWritesHeld(ctx context.Context) context.Context {
+	return context.WithValue(ctx, writesHeldKey{}, true)
+}
+
+// WritesHeld reports whether ctx belongs to an agent run whose data writes
+// wait for the user's approval.
+func WritesHeld(ctx context.Context) bool {
+	held, _ := ctx.Value(writesHeldKey{}).(bool)
+	return held
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3321,7 +2883,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a2ba473d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29ae34d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

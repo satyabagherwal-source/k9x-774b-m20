@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T04:05:06.493Z",
-    "lastVerified": "2026-12-04T04:05:06.493Z",
+    "lastChecked": "2026-12-04T04:14:54.476Z",
+    "lastVerified": "2026-12-04T04:14:54.476Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -212,9 +212,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-04T03:33:21.599Z",
+    "lastChecked": "2026-12-04T04:14:53.346Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-04T03:33:21.599Z"
+    "lastVerified": "2026-12-04T04:14:53.346Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1278,9 +1278,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-03T23:29:50.441Z",
+    "lastChecked": "2026-12-04T04:14:48.288Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-03T23:29:50.441Z"
+    "lastVerified": "2026-12-04T04:14:48.288Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2038,9 +2038,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-03T07:06:21.094Z",
+    "lastChecked": "2026-12-04T04:14:50.740Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-03T07:06:21.094Z"
+    "lastVerified": "2026-12-04T04:14:50.740Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -3604,14 +3604,14 @@
     "officialUrl": "https://github.com/dosco/graphjin",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T08:41:43.270Z",
-    "lastVerified": "2026-12-03T08:41:43.270Z",
+    "lastChecked": "2026-12-04T04:14:49.911Z",
+    "lastVerified": "2026-12-04T04:14:49.911Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
+    "contentHash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4454,9 +4454,9 @@
   "react-native-device-info-react-native-device-info": {
     "name": "react-native-device-info",
     "officialUrl": "https://github.com/react-native-device-info/react-native-device-info",
-    "lastChecked": "2026-12-01T21:34:06.868Z",
+    "lastChecked": "2026-12-04T04:14:43.387Z",
     "revisionIdentifier": "06a9ed6d",
-    "lastVerified": "2026-12-01T21:34:06.868Z"
+    "lastVerified": "2026-12-04T04:14:43.387Z"
   },
   "nitrictech-nitric": {
     "name": "nitric",
@@ -4719,14 +4719,14 @@
     "officialUrl": "https://github.com/embassy-rs/embassy",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T01:05:37.942Z",
-    "lastVerified": "2026-12-03T01:05:37.942Z",
+    "lastChecked": "2026-12-04T04:14:41.857Z",
+    "lastVerified": "2026-12-04T04:14:41.857Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "8b9134fe37273a92c9f9158d155f0a7a4b2ddc138f264b0d91d123bd745137f3",
+    "contentHash": "fd13e4dc841fef62ce8df8cd9e876cf30b21565af1a26aa551dfdabac457d576",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 28,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -13506,6 +13506,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
     "contentHash": "f4080686d1f77d03122783c1e118d65ad705cd86e6e1461bd56648cfcf6e50eb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ricursiveai-ripple-65b-preview": {
+    "name": "ricursiveAI/Ripple-65B-Preview",
+    "officialUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T04:14:40.869Z",
+    "lastVerified": "2026-12-04T04:14:40.869Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+    "contentHash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

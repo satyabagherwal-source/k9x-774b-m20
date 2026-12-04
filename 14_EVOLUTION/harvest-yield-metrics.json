@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T04:05:02.945Z",
-  "total_cycles_completed": 15113,
-  "total_learnings_persisted": 15113,
-  "total_rules_promoted": 13189,
+  "last_updated": "2026-12-04T04:14:50.957Z",
+  "total_cycles_completed": 15116,
+  "total_learnings_persisted": 15116,
+  "total_rules_promoted": 13191,
   "history": [
-    {
-      "timestamp": "2026-12-03T17:11:38.813Z",
-      "repository": "cockroachdb/cockroach",
-      "learningId": "learn-github-cockroachdb-cockroach",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T17:24:04.073Z",
-      "repository": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T17:24:05.073Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T17:24:12.710Z",
       "repository": "juicedata/juicefs",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T04:05:02.945Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T04:14:41.688Z",
+      "repository": "ricursiveAI/Ripple-65B-Preview",
+      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T04:14:43.346Z",
+      "repository": "embassy-rs/embassy",
+      "learningId": "learn-github-embassy-rs-embassy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T04:14:50.957Z",
+      "repository": "dosco/deeporg",
+      "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -3693,10 +3693,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/graphjin",
-    "sourceVersion": "9b1e6882",
+    "sourceVersion": "595cc34f",
     "license": "Apache-2.0",
-    "contentHash": "05be444a7d004dc735403d86137d66d14fe520a8e99941661baac124e74841c2",
-    "lastHarvestedAt": "2026-12-03T08:41:44.268Z",
+    "contentHash": "3e4e797734a395a1c67f562bfe236d1118444fc54599c79202a5fce05458c303",
+    "lastHarvestedAt": "2026-12-04T04:14:50.950Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "gravitl-netmaker": {
@@ -5343,10 +5343,10 @@
     "repository": "embassy-rs/embassy",
     "platform": "github",
     "sourceUrl": "https://github.com/embassy-rs/embassy",
-    "sourceVersion": "ff2f099b",
+    "sourceVersion": "c135b62a",
     "license": "Apache-2.0",
-    "contentHash": "8b9134fe37273a92c9f9158d155f0a7a4b2ddc138f264b0d91d123bd745137f3",
-    "lastHarvestedAt": "2026-12-03T01:05:39.790Z",
+    "contentHash": "fd13e4dc841fef62ce8df8cd9e876cf30b21565af1a26aa551dfdabac457d576",
+    "lastHarvestedAt": "2026-12-04T04:14:43.341Z",
     "learningId": "learn-github-embassy-rs-embassy"
   },
   "jpush-aurora-imui": {
@@ -11955,8 +11955,8 @@
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceVersion": "hf-ricursiveai-ripple-65b-preview",
     "license": "Open-Source",
-    "contentHash": "758aa8f37279aefd6a97b7cb835c428e1bff6363084be34a422834d41ecf7157",
-    "lastHarvestedAt": "2026-11-29T07:30:03.412Z",
+    "contentHash": "b2d5163cf01d02293977820dc88cf8184d8c9147e3d15b9de20e0299a583533e",
+    "lastHarvestedAt": "2026-12-04T04:14:41.682Z",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview"
   },
   "apache-pinot": {

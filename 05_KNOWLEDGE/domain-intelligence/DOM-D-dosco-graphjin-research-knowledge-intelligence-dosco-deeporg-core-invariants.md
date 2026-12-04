@@ -4,24 +4,24 @@
 {
   "source_repository": "dosco/deeporg",
   "source_url": "https://github.com/dosco/graphjin",
-  "source_version": "d483118a",
+  "source_version": "595cc34f",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T19:03:03.903Z",
+  "timestamp": "2026-12-04T04:14:51.241Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dosco-deeporg",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `d483118a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T19:03:03.903Z`  
+> **Provenance**: Harvested from [dosco/deeporg](https://github.com/dosco/graphjin) (Revision: `595cc34f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T04:14:51.241Z`  
 > **Learning ID**: `learn-github-dosco-deeporg`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco/deeporg:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:03:02.051Z  
+> **Harvest Timestamp**: 2026-12-04T04:14:49.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3254 stars
+- **Stars / Engagement**: 3258 stars
 
 ---
 
@@ -2566,709 +2566,241 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d483118a` (2026-12-01)
-**Commit Message**: fix: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions
+### Incident Patch 1: `29ae34d4` (2026-12-03)
+**Commit Message**: fix(agent): refuse writes inside agent-started workflows while approvals are required
 
-Both came out of an end-to-end newcomer run of v3.28.4.
+A workflow the agent ran through gj_workflow_execution executed its
+script's execute_graphql / execute_saved_query mutations at once, as the
+caller, with no gj_approval: heldWrite never holds gj_* roots and the
+script's tool calls only checked mcp.allow_mutations. Proven live on a
+scratch saas-ops demo: a user-role agent run changed a support ticket
+through a one-line workflow while a direct write of the same kind came
+back needs_approval.
 
-The agent API ran for callers with no identity. They could read nothing,
-since the anonymous role is blocked from every table, but each turn ran the
-lead and the data agent on the server's model key. On an agentic server
-POST /api/v1/agent now answers 401 "sign in to ask the agent" before
-anything runs. API-mode and dev servers are unchanged, so the benchmark's
-anonymous refusal tasks (which boot dev.yml) behave as before.
-
-A filter on a related table with more than one condition, such as
-order_items(where: { orders: { status: ..., ordered_at: ... } }), failed
-with "[Where] invalid operation: orders". Several operators on one column
-were already read as AND; several columns under a related table now are
-too, as one "and" list inside the relationship, so every condition holds
-for the same related row. This is what stopped the data agent from
-answering "revenue of shipped orders in November".
+The agent now marks the context of every execution it does not hold
+while write approval is required (WithWritesHeld). The MCP
+execute_graphql and execute_saved_query handlers refuse a mutation under
+that mark and tell the script to make the change with execute_graphql,
+where the agent holds it. Approvals off, and workflows run outside an
+agent run (MCP execute_workflow, watch actions), behave as before.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `core/internal/psql/multi_operator_filter_test.go` (modified, +6/-0)
+**File**: `agent/approval.go` (modified, +17/-0)
 ```diff
-@@ -16,6 +16,12 @@ func TestMultiOperatorFilterMatchesExplicitAndAcrossDialects(t *testing.T) {
- 			`{ products(where: { or: [{ and: [{ price: { gt: 10 } }, { price: { lt: 20 } }] }, { id: { eq: 1 } }] }) { id } }`},
- 		{"relationship", `{ users(where: { products: { price: { gte: 10, lte: 20 } } }) { id } }`,
- 			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { price: { lte: 20 } }] } }) { id } }`},
-+		// Several columns of one related row: both hold for the same product,
-+		// not each for some product.
-+		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
-+			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
-+		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
-+			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
- 	}
- 	for _, dialect := range []string{"postgres", "mysql", "sqlite", "mariadb", "oracle", "mssql", "mongodb"} {
- 		for _, tc := range cases {
-```
-
-**File**: `core/internal/qcode/exp.go` (modified, +22/-0)
-```diff
-@@ -108,6 +108,24 @@ func (co *Compiler) compileExpNode(
- 	return root, needsUser, nil
+@@ -70,6 +70,23 @@ type WriteProposer interface {
+ 	ProposeWrite(ctx context.Context, args map[string]any) (dryRun any, approval *Approval, err error)
  }
  
-+// relatedRowAnd returns node with its conditions gathered under one "and"
-+// list, leaving the parsed query itself unchanged.
-+func relatedRowAnd(node *graph.Node) *graph.Node {
-+	out := *node
-+	list := &graph.Node{Type: graph.NodeList, Name: "and", Parent: &out}
-+	list.Children = make([]*graph.Node, 0, len(node.Children))
-+	for _, child := range node.Children {
-+		item := &graph.Node{Type: graph.NodeObj, Parent: list}
-+		c := *child
-+		c.Parent = item
-+		item.Children = []*graph.Node{&c}
-+		list.Children = append(list.Children, item)
-+	}
-+	out.Children = []*graph.Node{list}
-+	out.CMap = nil
-+	return &out
++type writesHeldKey struct{}
++
++// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
++// the user's approval. The agent holds the writes it sends itself; a write
++// made further down, such as by a workflow script the run started, cannot be
++// held, so the code that would run it refuses it instead.
++func WithWritesHeld(ctx context.Context) context.Context {
++	return context.WithValue(ctx, writesHeldKey{}, true)
 +}
 +
- func newExp() *Exp {
- 	ex := &Exp{Op: OpNop}
- 	ex.Left.ID = -1
-@@ -175,6 +193,10 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
- 				}
- 				return ex, nil
- 			}
-+			// Several conditions under a related table hold for the same
-+			// related row: { orders: { status: …, ordered_at: … } } reads as
-+			// { orders: { and: [{ status: … }, { ordered_at: … }] } }.
-+			node = relatedRowAnd(node)
- 		}
- 		if len(node.Children) != 1 {
- 			return nil, fmt.Errorf("[Where] invalid operation: %s", name)
++// WritesHeld reports whether ctx belongs to an agent run whose data writes
++// wait for the user's approval.
++func WritesHeld(ctx context.Context) bool {
++	held, _ := ctx.Value(writesHeldKey{}).(bool)
++	return held
++}
++
+ // ValidateWriteApproval rejects a write_approval setting outside the
+ // vocabulary. Empty leaves the choice to the service.
+ func ValidateWriteApproval(value string) error {
 ```
 
-**File**: `serv/agent_handler_test.go` (modified, +45/-0)
+**File**: `agent/approval_test.go` (modified, +30/-0)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 	"github.com/dosco/graphjin/core/v3"
- 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/mcp"
- 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/server"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	"go.opentelemetry.io/otel/attribute"
- 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
- 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
-@@ -524,6 +525,50 @@ func TestAgentRESTNoAuthRunsAsAnon(t *testing.T) {
+@@ -292,3 +292,33 @@ func TestLeadQuestionsAfterAHeldWriteOnlyRead(t *testing.T) {
+ 		t.Fatalf("read-only flags = %v, want [false true]", readOnly)
  	}
  }
- 
-+// An agentic server answers only people who signed in: an anonymous turn
-+// would spend model calls on the server's key while reading nothing.
-+func TestAgenticServerAsksAnonymousCallersToSignIn(t *testing.T) {
-+	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
-+	withScriptedAgentRunner(t, runner)
 +
-+	conf := &Config{
-+		Core: core.Config{
-+			Mode:    modeAgentic,
-+			Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}},
-+		},
-+		Serv: Serv{
-+			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
-+			Agent: AgentConfig{Enabled: true},
-+		},
-+	}
-+	ah, err := auth.NewAuthHandlerFunc(conf.Auth)
-+	if err != nil {
-+		t.Fatalf("new auth handler: %v", err)
-+	}
-+	hs := newAgentHTTPTestService(conf)
-+
-+	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
-+	rec := httptest.NewRecorder()
-+	hs.Agent(ah).ServeHTTP(rec, req)
-+	if rec.Code != http.StatusUnauthorized || !strings.Contains(rec.Body.String(), "sign in") {
-+		t.Fatalf("anonymous agent request = %d %s, want 401 asking to sign in", rec.Code, rec.Body.String())
-+	}
-+	if runner.ctx != nil {
-+		t.Fatal("the agent ran for an anonymous caller")
-+	}
-+
-+	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
-+	rec = httptest.NewRecorder()
-+	hs.Agent(ah).ServeHTTP(rec, req)
-+	if rec.Code != http.StatusOK {
-+		t.Fatalf("signed-in agent request = %d %s, want 200", rec.Code, rec.Body.String())
-+	}
-+	if got := runner.ctx.Value(core.UserIDKey); got != "user-1" {
-+		t.Fatalf("auth context user_id = %v, want user-1", got)
-+	}
++// heldCtxRuntime records whether each execution's context says the run's
++// writes wait for approval.
++type heldCtxRuntime struct {
++	proposingRuntime
++	held []bool
 +}
 +
- func TestAgentRESTDevelopmentAuthHeadersMatchGraphQLContext(t *testing.T) {
- 	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
- 	withScriptedAgentRunner(t, runner)
-```
-
-**File**: `serv/agent_http.go` (modified, +7/-0)
-```diff
-@@ -161,6 +161,13 @@ func (s1 *HttpService) apiV1Agent(ns *string) http.Handler {
- 			writeAgentError(w, http.StatusMethodNotAllowed, "method not allowed")
- 			return
- 		}
-+		// An agentic server answers only people who signed in. A caller with no
-+		// identity can read nothing there, yet every turn spends model calls on
-+		// the server's key, so it is turned away before anything runs.
-+		if effectiveMode(s.conf) == modeAgentic && !auth.IsAuth(r.Context()) {
-+			writeAgentError(w, http.StatusUnauthorized, "sign in to ask the agent")
-+			return
++func (r *heldCtxRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
++	r.held = append(r.held, WritesHeld(ctx))
++	return r.proposingRuntime.ExecuteGraphQL(ctx, args)
++}
++
++// A workflow execution is not held, because only the workflow's script knows
++// what it writes. The run's context tells the code that runs the script that
++// approvals are required, so it refuses the writes it cannot hold.
++func TestWorkflowRunCarriesTheApprovalRequirement(t *testing.T) {
++	const runWorkflow = `mutation { gj_workflow_execution(insert: { workflow_name: "close_ticket" }) { id status } }`
++	for _, approvals := range []bool{true, false} {
++		base := &heldCtxRuntime{}
++		rt := writeReadyRuntime(base, approvals)
++		rt.state.capabilities.AllowedActions = append(rt.state.capabilities.AllowedActions, systemRootWorkflowExec+".insert")
++		if _, err := rt.ExecuteGraphQL(context.Background(), map[string]any{"query": runWorkflow}); err != nil {
++			t.Fatal(err)
 +		}
- 
- 		var req gjagent.Request
- 		// thread_id is a service-level field: it selects a persistent thread
++		if len(base.proposed) != 0 || len(base.held) != 1 || base.held[0] != approvals {
++			t.Fatalf("approvals=%v: proposed=%v held=%v", approvals, base.proposed, base.held)
++		}
++	}
++}
 ```
 
-**File**: `serv/mcp_syntax.go` (modified, +1/-0)
+**File**: `agent/protocol.go` (modified, +7/-1)
 ```diff
-@@ -307,6 +307,7 @@ var querySyntaxReference = QuerySyntaxReference{
- 			{Description: "Filter with OR", Query: "{ products(where: { or: { name: { ilike: \"%phone%\" }, name: { ilike: \"%tablet%\" } } }) { id } }"},
- 			{Description: "Filter with NOT", Query: "{ products(where: { not: { price: { is_null: true } } }) { id } }"},
- 			{Description: "Filter on relationship", Query: "{ products(where: { owner: { email: { eq: $email } } }) { id } }"},
-+			{Description: "Several conditions on one related row (all must hold for the same row)", Query: "{ order_items(where: { orders: { status: { eq: \"shipped\" }, ordered_at: { gte: $from } } }) { count_id } }"},
- 			{Description: "Filter with IN list", Query: "{ products(where: { id: { in: $ids } }) { id name } }", Variables: "{\"ids\": [1, 2, 3]}"},
- 			{Description: "Full-text search", Query: "{ products(search: \"wireless\") { id name } }"},
- 			{Description: "JSON field filter", Query: "{ products(where: { metadata: { has_key: \"color\" } }) { id } }"},
+@@ -1140,7 +1140,13 @@ func (r *protocolRuntime) ExecuteGraphQL(ctx context.Context, args map[string]an
+ 		// as it would have, so every recovery below still applies.
+ 		out, approval, err = proposer.ProposeWrite(ctx, args)
+ 	} else {
+-		out, err = r.base.ExecuteGraphQL(ctx, args)
++		execCtx := ctx
++		if r.writeApproval {
++			// What this execution starts, such as a workflow script, may try
++			// writes the run cannot hold; the mark makes that code refuse them.
++			execCtx = WithWritesHeld(ctx)
++		}
++		out, err = r.base.ExecuteGraphQL(execCtx, args)
+ 	}
+ 	if approval.Decided() {
+ 		// An autonomy rule ran the write at once: out is its real result, and
 ```
 
-**File**: `serv/routes_legacy_test.go` (modified, +9/-1)
+**File**: `serv/approvals_test.go` (modified, +35/-0)
 ```diff
-@@ -7,6 +7,7 @@ import (
+@@ -536,3 +536,38 @@ func TestUnattendedOutcomeNamesAutonomousChanges(t *testing.T) {
+ 		t.Fatalf("answer = %q", got.Answer)
+ 	}
+ }
++
++// A workflow the agent starts runs its script under the agent's identity, and
++// the agent cannot hold the writes inside it for approval. With approvals
++// required, those writes are refused; outside an agent run the same workflow
++// still writes.
++func TestAgentStartedWorkflowCannotWriteWithoutApproval(t *testing.T) {
++	db, svc, _ := newApprovalService(t)
++	svc.conf.MCP.AllowRawQueries = true
++	if err := svc.fs.Put("/workflows/close_order.js", []byte(`
++function main(input) {
++  return gj.tools.executeGraphql({
++    query: "mutation { orders(where: { id: { eq: " + input.id + " } }, update: { status: \"closed\" }) { id status } }"
++  });
++}
++`)); err != nil {
++		t.Fatalf("write workflow: %v", err)
++	}
++	ctx := approvalUserCtx("user_1")
++
++	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "close_order", map[string]any{"id": 1}, nil)
++	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
++		t.Fatalf("workflow write in an agent run with approvals required: err = %v", err)
++	}
++	if got := orderStatus(t, db, 1); got != "open" {
++		t.Fatalf("an agent-started workflow changed data without approval: status = %q", got)
++	}
++
++	// Outside an agent run the workflow is the caller's own action.
++	if _, err := svc.runNamedWorkflow(ctx, "close_order", map[string]any{"id": 2}, nil); err != nil {
++		t.Fatalf("workflow outside an agent run: %v", err)
++	}
++	if got := orderStatus(t, db, 2); got != "closed" {
++		t.Fatalf("workflow outside an agent run did not write: status = %q", got)
++	}
++}
+```
+
+**File**: `serv/artifact_overlay_test.go` (modified, +24/-0)
+```diff
+@@ -11,6 +11,7 @@ import (
  	"testing"
+ 	"time"
  
++	gjagent "github.com/dosco/graphjin/agent/v3"
  	"github.com/dosco/graphjin/core/v3"
-+	jwt "github.com/golang-jwt/jwt/v5"
- 	"go.uber.org/zap"
+ 	"github.com/spf13/afero"
  )
- 
-@@ -97,10 +98,16 @@ func TestIsSourcesUsedMCPOnlyHidesLegacyRESTSurfaces(t *testing.T) {
- func TestAgentRouteRegistration(t *testing.T) {
- 	handler := newLegacySurfaceRouteHandler(t, &Config{
- 		Core: core.Config{Mode: "agentic", Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}}},
--		Serv: Serv{MCP: MCPConfig{Disable: true}, Agent: AgentConfig{Enabled: true}},
-+		Serv: Serv{
-+			MCP:   MCPConfig{Disable: true},
-+			Agent: AgentConfig{Enabled: true},
-+			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
-+		},
- 	})
- 
-+	// An agentic server answers only signed-in callers.
- 	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"find customers"}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
- 	rec := httptest.NewRecorder()
- 	handler.ServeHTTP(rec, req)
- 	if rec.Code == http.StatusNotFound {
-@@ -118,6 +125,7 @@ func TestAgentRouteRegistration(t *testing.T) {
+@@ -234,6 +235,29 @@ function main() {
  	}
- 
- 	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{}`))
-+	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
- 	rec = httptest.NewRecorder()
- 	handler.ServeHTTP(rec, req)
- 	if rec.Code != http.StatusBadRequest {
-```
-
-**File**: `tests/query_test.go` (modified, +24/-0)
-```diff
-@@ -529,6 +529,30 @@ func Example_queryWithWhereOnRelatedTable() {
- 	// Output: {"products":[{"id":2,"owner":{"email":"user2@test.com","id":2}},{"id":3,"owner":{"email":"user3@test.com","id":3}}]}
  }
  
-+// Several conditions on one related table need no explicit "and".
-+func Example_queryWithSeveralConditionsOnRelatedTable() {
-+	gql := `query {
-+		users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }, order_by: { id: asc }) {
-+			id
-+		}
-+	}`
-+
-+	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
-+	gj, err := core.NewGraphJin(conf, db)
-+	if err != nil {
-+		panic(err)
++// A saved mutation run by a workflow the agent started, while approvals are
++// required, is refused like an inline one: the agent cannot hold it.
++func TestAgentWorkflowSavedQueryMutationNeedsApproval(t *testing.T) {
++	svc := newArtifactOverlayTestService(t, nil)
++	svc.conf.MCP.AllowMutations = true
++	ctx := artifactUserCtx("user_1")
++	if _, err := svc.saveUserArtifact(ctx, artifactKindSavedQuery, "held_workflow_write", `mutation held_workflow_write { users(delete: true) { id } }`, map[string]any{"operation": "mutation"}); err != nil {
++		t.Fatalf("save mutation artifact: %v", err)
 +	}
-+	defer gj.Close()
-+
-+	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
-+	if err != nil {
-+		fmt.Println(err)
-+	} else {
-+		printJSON(res.Data)
++	if err := svc.fs.Put("/workflows/held_saved_write.js", []byte(`
++function main() {
++  return gj.tools.executeSavedQuery({name: "held_workflow_write"});
++}
++`)); err != nil {
++		t.Fatalf("write workflow: %v", err)
 +	}
-+	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
++
++	_, err := svc.runNamedWorkflow(gjagent.WithWritesHeld(ctx), "held_saved_write", map[string]any{}, nil)
++	if err == nil || !strings.Contains(err.Error(), "needs the user's approval") {
++		t.Fatalf("agent workflow saved mutation error = %v", err)
++	}
 +}
 +
- func Example_queryWithAlternateFieldNames() {
- 	gql := `query {
- 		comments(limit: 2, order_by: { id: asc }) {
+ func TestAgentMutationCannotBypassMCPGate(t *testing.T) {
+ 	svc := newArtifactOverlayTestService(t, nil)
+ 	svc.conf.MCP.AllowMutations = false
 ```
 
----
-
-### Incident Patch 2: `c436f63b` (2026-11-13)
-**Commit Message**: fix(demo): the saas-ops demo serves the account-health API its config lists
-
-The demo's config lists an API source, account_health_api, joined to
-accounts. Nothing served it outside the eval harness, so under
-`deeporg serve --demo` every read of accounts { account_health { ... } }
-failed with "openapi: GET getAccountHealth transport error" while the
-catalog went on advertising the table. An agent shown that table for a
-question queried it and failed.
-
-Demo boot now serves the fixture itself. StartDemo starts it on a free
-local port when the config still names the shipped address
-(http://127.0.0.1:18094), points the spec at it, and stops it with the
-demo's other backing services. A base_url that points anywhere else is
-left alone, so an operator's own server keeps receiving the calls.
-
-The four records and the handler are defined once, in
-cmd/demo_account_health.go. The eval harness serves the same definition
-on its own listener, as before, so the benchmark's cross-source tasks
-read what they always read.
-
-dev.yml is not edited: its hash is part of the demo manifest and so of a
-benchmark run's dataset fingerprint.
-
-Tests: TestPlainDemoServesAccountHealthAPI boots the built-in demo t
-
-**File**: `cmd/cmd_demo.go` (modified, +12/-0)
+**File**: `serv/mcp_tools.go` (modified, +14/-2)
 ```diff
-@@ -174,6 +174,18 @@ func StartDemo(ctx context.Context, dbFlags []string, statusOut io.Writer) (*Dem
- 		runtime.Databases[core.DefaultDBName] = conn
- 	}
- 
-+	// The account-health API is a backing service like the databases above: a
-+	// demo that lists it has to serve it, or the catalog advertises a table
-+	// that only ever returns a transport error.
-+	stopAccountHealth, err := startDemoAccountHealthAPI(conf, status)
-+	if err != nil {
-+		cleanupAll(ctx, runtime.Cleanups)
-+		return nil, err
-+	}
-+	if stopAccountHealth != nil {
-+		runtime.Cleanups = append(runtime.Cleanups, stopAccountHealth)
-+	}
-+
- 	status.Emit("schema", "syncing", "syncing demo schema")
- 	runDemoMigrations()
- 
-```
-
-**File**: `cmd/demo_account_health.go` (added, +141/-0)
-```diff
-@@ -0,0 +1,141 @@
-+package main
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"errors"
-+	"fmt"
-+	"net"
-+	"net/http"
-+	"strings"
-+	"time"
-+
-+	"github.com/dosco/graphjin/serv/v3"
-+)
-+
-+// The saas-ops demo joins its accounts table to an account-health API (source
-+// account_health_api, examples/saas-ops/specs/account-health.yaml). That API is
-+// a fixture: no real service stands behind it, so whoever boots the demo has to
-+// serve it. The eval harness always did. `deeporg serve --demo` did not, so
-+// every account_health read there failed with a transport error while the
-+// catalog went on advertising the table, and agents were sent to a source that
-+// could only fail.
-+const (
-+	demoAccountHealthSource = "account_health_api"
-+
-+	// demoAccountHealthBaseURL is the address the shipped config names. A spec
-+	// still pointing at it is one nobody else serves. Any other value is the
-+	// operator's own server and is left alone.
-+	//
-+	// The config file itself is not edited to say so: its hash is part of the
-+	// demo manifest, which is part of a benchmark run's dataset fingerprint.
-+	demoAccountHealthBaseURL = "http://127.0.0.1:18094"
-+)
-+
-+// demoAccountHealthRecords is the one definition of the fixture, keyed by
-+// account id. The plain demo and the eval harness both serve it, and the
-+// benchmark's cross-source tasks are graded against what it returns.
-+func demoAccountHealthRecords() map[string]map[string]any {
-+	return map[string]map[string]any{
-+		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
-+		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
-+		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
-+		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
-+	}
-+}
-+
-+// demoAccountHealthHandler answers GET /account-health/{account_id} from the
-+// fixture records.
-+func demoAccountHealthHandler() http.Handler {
-+	records := demoAccountHealthRecords()
-+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
-+		value, ok := records[id]
-+		if !ok {
-+			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
-+			return
-+		}
-+		w.Header().Set("Content-Type", "application/json")
-+		_ = json.NewEncoder(w).Encode(value)
-+	})
-+}
-+
-+// startDemoAccountHealthAPI serves the fixture for a demo whose config still
-+// names the shipped address, and points those specs at the listener. It returns
-+// a nil cleanup when there is nothing to serve.
-+//
-+// The listener takes a free loopback port rather than the configured one, as
-+// the eval harness does. Two demos on one machine would otherwise share the
-+// first one's listener, and the second would lose its API when the first exits.
-+func startDemoAccountHealthAPI(config *serv.Config, status demoStatus) (func(context.Context) error, error) {
-+	if !demoAccountHealthUnserved(config) {
-+		return nil, nil
-+	}
-+	listener, err := net.Listen("tcp", "127.0.0.1:0")
-+	if err != nil {
-+		return nil, fmt.Errorf("failed to start demo account-health API: %w", err)
-+	}
-+	server := &http.Server{Handler: demoAccountHealthHandler(), ReadHeaderTimeout: 10 * time.Second}
-+	go func() {
-+		if err := server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
-+			status.Emit("account-health", "failed", err.Error())
-+		}
-+	}()
-+	baseURL := "http://" + listener.Addr().String()
-+	setDemoAccountHealthBaseURL(config, baseURL, true)
-+	status.Emit("account-health", "serving", fmt.Sprintf("fixture API at %s (set base_url to use your own)", baseURL))
-+	return server.Shutdown, nil
-+}
-+
-+// demoAccountHealthUnserved reports whether the config has an account-health
-+// spec still pointing at the address the demo ships with.
-+func demoAccountHealthUnserved(config *serv.Config) bool {
-+	if config == nil {
-+		return false
-+	}
-+	for _, source := range config.Core.Sources {
-+		if source.Name != demoAccountHealthSource {
-+			continue
-+		}
-+		for _, spec := range source.Specs {
-+			if isDemoAccountHealthBaseURL(spec.BaseURL) {
-+				return true
-+			}
-+		}
-+	}
-+	return false
-+}
-+
-+func isDemoAccountHealthBaseURL(baseURL string) bool {
-+	return strings.TrimRight(strings.TrimSpace(baseURL), "/") == demoAccountHealthBaseURL
-+}
-+
-+// setDemoAccountHealthBaseURL points the account-health source's specs at
-+// baseURL. With shippedOnly it skips a spec whose base_url is no longer the
-+// shipped address, so an operator's own server keeps receiving the calls.
-+//
-+// Both copies of a spec are written. sources[] is what a later renormalize
-+// rebuilds from; the per-spec map derived from it is what the engine reads once
-+// the sources have been normalized, which demo boot does before it gets here.
-+func setDemoAccountHealthBaseURL(config *serv.Config, baseURL string, shippedOnly bool) {
-+	if config == nil {
-+		return
-+	}
-+	for sour
-```
-
-**File**: `cmd/demo_account_health_test.go` (added, +206/-0)
-```diff
-@@ -0,0 +1,206 @@
-+package main
-+
-+import (
-+	"bytes"
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+
-+	"github.com/dosco/graphjin/serv/v3"
-+	"go.uber.org/zap"
-+)
-+
-+// demoAccountHealthRow is one account as the accounts → account_health join
-+// returns it.
-+type demoAccountHealthRow struct {
-+	ID     int    `json:"id"`
-+	Name   string `json:"name"`
-+	Health *struct {
-+		Health        string `json:"health"`
-+		Owner         string `json:"executive_owner"`
-+		OpenRiskCount int    `json:"open_risk_count"`
-+	} `json:"account_health"`
-+}
-+
-+// bootPlainDemo boots a demo project the way `deeporg serve --demo` does —
-+// setup reads the config, StartDemo provisions, the service runs over the
-+// databases StartDemo opened — and returns the base URL it answers on. No eval
-+// harness is involved, so nothing here serves the account-health API except
-+// what demo boot itself starts.
-+func bootPlainDemo(t *testing.T, project string) string {
-+	t.Helper()
-+	originalPath, originalConf, originalDB, originalOpened, originalLog := cpath, conf, db, dbOpened, log
-+	t.Cleanup(func() {
-+		cpath, conf, db, dbOpened, log = originalPath, originalConf, originalDB, originalOpened, originalLog
-+	})
-+	t.Setenv("GO_ENV", "dev")
-+	log = zap.NewNop().Sugar()
-+
-+	// StartDemo reads the command globals, so it takes the same lock every
-+	// other provisioning path in this package takes.
-+	demoBootMu.Lock()
-+	cpath, conf = project, nil
-+	setup(cpath)
-+	demo, err := StartDemo(context.Background(), nil, io.Discard)
-+	bootConf := conf
-+	demoBootMu.Unlock()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() { cleanupAll(context.Background(), demo.Cleanups) })
-+
-+	service, err := serv.NewGraphJinService(bootConf,
-+		serv.OptionSetDatabases(demo.Databases),
-+		serv.OptionSetRuntimeSchemaDDLDir(demoRuntimeSchemaDDLDir()),
-+		serv.OptionSetZapLogger(zap.NewNop()),
-+	)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() { _ = service.Close() })
-+	mux := http.NewServeMux()
-+	if err := service.Attach(mux); err != nil {
-+		t.Fatal(err)
-+	}
-+	server := httptest.NewServer(mux)
-+	t.Cleanup(server.Close)
-+	return server.URL
-+}
-+
-+// queryDemoAccountHealth runs a query against a booted demo and returns the
-+// accounts rows together with the raw body, which carries any error.
-+func queryDemoAccountHealth(t *testing.T, baseURL, query string) ([]demoAccountHealthRow, string) {
-+	t.Helper()
-+	body, _ := json.Marshal(map[string]any{"query": query})
-+	request, err := http.NewRequest(http.MethodPost, baseURL+"/api/v1/graphql", bytes.NewReader(body))
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	request.Header.Set("Content-Type", "application/json")
-+	// The demo's dev config trusts header identity, and the API source is
-+	// closed to an anonymous caller.
-+	request.Header.Set("X-User-ID", "demo-user")
-+	request.Header.Set("X-User-Role", "user")
-+	response, err := http.DefaultClient.Do(request)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	defer response.Body.Close() //nolint:errcheck
-+	raw, err := io.ReadAll(response.Body)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	var decoded struct {
-+		Data struct {
-+			Accounts []demoAccountHealthRow `json:"accounts"`
-+		} `json:"data"`
-+	}
-+	if err := json.Unmarshal(raw, &decoded); err != nil {
-+		t.Fatalf("undecodable response: %s", raw)
-+	}
-+	return decoded.Data.Accounts, string(raw)
-+}
-+
-+// TestPlainDemoServesAccountHealthAPI pins that a demo booted outside the eval
-+// harness can read the API source its own config lists.
-+//
-+// It could not: only the eval harness served the account-health fixture, so
-+// under `deeporg serve --demo` the join failed with "remote field
-+// account_health: openapi: GET getAccountHealth transport error" while the
-+// catalog went on advertising the table. An agent shown that table for a
-+// question queried it and failed, in 12 of 43 runs of one measurement.
-+//
-+// The values are written out rather than read from the fixture on purpose: the
-+// benchmark's cross-source tasks are graded against them, so a change to the
-+// fixture should have to be made twice.
-+func TestPlainDemoServesAccountHealthAPI(t *testing.T) {
-+	if testing.Short() {
-+		t.Skip("embedded service integration")
-+	}
-+	project := t.TempDir()
-+	if err := extractDefaultDemo(project); err != nil {
-+		t.Fatal(err)
-+	}
-+	baseURL := bootPlainDemo(t, project)
-+
-+	// The query the benchmark's own oracle runs for account 1.
-+	rows, raw := queryDemoAccountHealth(t, baseURL,
-+		`query { accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } } }`)
-+	if strings.Contains(raw, `"errors"`) {
-+		t.Fatalf("the plain demo cannot read its own account-health API: %s", raw)
-+	}
-+	if len(rows) != 1 || rows[0].Health == nil {
-+		t.Fatalf("account 1 came back without account_health: %s", raw)
-+	}
-+	if rows[0].Name != "Meridian Robotics" || rows[0].Health.Health != "red" || rows[0].Health.OpenRiskCount != 4 || rows[
-```
-
-**File**: `cmd/eval_env.go` (modified, +7/-27)
-```diff
-@@ -406,36 +406,25 @@ func configureEvalInstance(config *serv.Config, spec gjeval.EnvSpec) {
- 	// dirs) resolve against config_path in the engine itself now.
+@@ -81,6 +81,12 @@ type ErrorInfo struct {
+ 	Extensions map[string]any `json:"extensions,omitempty"`
  }
  
-+// startSaaSOpsEvalAPIMock serves the demo's account-health fixture for an
-+// evaluation instance. The records and the handler are the plain demo's
-+// (demo_account_health.go); only the listener is the harness's own, because an
-+// evaluation also runs against targets that never go through demo boot.
- func startSaaSOpsEvalAPIMock(config *serv.Config) *httptest.Server {
- 	if config == nil {
- 		return nil
++// heldRunWriteRefusal answers a write made inside an agent run whose writes
++// wait for the user's approval, by code the run started (a workflow script)
++// rather than by the agent itself: only the agent's own writes can be held.
++const heldRunWriteRefusal = "this write did NOT run: it needs the user's approval, and a workflow the agent starts cannot ask for it. " +
++	"Make the change with execute_graphql instead, where it is held for the user's approval."
++
+ // handleExecuteGraphQL executes a GraphQL query or mutation
+ func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+ 	ctx = ms.effectiveContext(ctx)
+@@ -101,6 +107,9 @@ func (ms *mcpServer) handleExecuteGraphQL(ctx context.Context, req mcp.CallToolR
+ 	if isMutation(query) && !ms.service.conf.MCP.AllowMutations {
+ 		return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
  	}
- 	hasAccountHealth := false
- 	for _, source := range config.Core.Sources {
--		if source.Name == "account_health_api" {
-+		if source.Name == demoAccountHealthSource {
- 			hasAccountHealth = true
- 			break
++	if isMutation(query) && gjagent.WritesHeld(ctx) {
++		return mcp.NewToolResultError(heldRunWriteRefusal), nil
++	}
+ 
+ 	// Convert variables map to JSON
+ 	var varsJSON json.RawMessage
+@@ -182,14 +191,17 @@ func (ms *mcpServer) handleExecuteSavedQuery(ctx context.Context, req mcp.CallTo
+ 	}
+ 
+ 	ctx = ms.service.applyIdentityContext(ctx)
+-	if !ms.service.conf.MCP.AllowMutations {
++	if held := gjagent.WritesHeld(ctx); held || !ms.service.conf.MCP.AllowMutations {
+ 		mutation, err := ms.service.savedQueryIsMutation(ctx, name, &rc)
+ 		if err != nil {
+ 			return mcp.NewToolResultError(err.Error()), nil
  		}
+-		if mutation {
++		if mutation && !ms.service.conf.MCP.AllowMutations {
+ 			return mcp.NewToolResultError("mutations are not allowed. Enable allow_mutations in config."), nil
+ 		}
++		if mutation {
++			return mcp.NewToolResultError(heldRunWriteRefusal), nil
++		}
  	}
- 	if !hasAccountHealth {
- 		return nil
- 	}
--	health := map[string]map[string]any{
--		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
--		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
--		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
--		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
--	}
--	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
--		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
--		value, ok := health[id]
--		if !ok {
--			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
--			return
--		}
--		w.Header().Set("Content-Type", "application/json")
--		_ = json.NewEncoder(w).Encode(value)
--	}))
-+	server := httptest.NewServer(demoAccountHealthHandler())
- 	applySaaSOpsEvalAPIBaseURL(config, server)
- 	return server
- }
-@@ -444,16 +433,7 @@ func applySaaSOpsEvalAPIBaseURL(config *serv.Config, server *httptest.Server) {
- 	if config == nil || server == nil {
- 		return
- 	}
--	for sourceIndex := range config.Core.Sources {
--		source := &config.Core.Sources[sourceIndex]
--		if source.Name != "account_health_api" {
--			continue
--		}
--		for name, spec := range source.Specs {
--			spec.BaseURL = server.URL
--			source.Specs[name] = spec
--		}
--	}
-+	setDemoAccountHealthBaseURL(config, server.URL, false)
- }
+ 	res, err := ms.service.executeSavedQueryByName(ctx, name, varsJSON, &rc)
  
- func closeEvalAPIServer(server *httptest.Server) {
-```
-
-**File**: `examples/saas-ops/README.md` (modified, +6/-0)
-```diff
-@@ -24,6 +24,12 @@ watches, artifacts).
-   usage_events — seeded with a small deterministic dataset. Meridian Robotics
-   is the churn-risk anchor: failed payments, a breached-SLA urgent ticket,
-   collapsing usage, and a renewal nine days out.
-+- **account_health_api** (API source): an OpenAPI spec
-+  (`specs/account-health.yaml`) joined to `accounts`, read as
-+  `accounts { account_health { health open_risk_count } }`. No real service
-+  stands behind it: `--demo` serves a four-account fixture itself on a free
-+  local port and prints the address at startup. Change `base_url` in `dev.yml`
-+  to point at your own server instead.
- - **Saved queries**: `churn_risk_context`, `mrr_summary_context`,
-   `ticket_sla_context` (also served as REST at `/api/v1/rest/<name>`).
- - **Workflows**: `sla_breach_check`, `dunning_retry_check`.
-```
-
-**File**: `examples/saas-ops/scripts/smoke.sh` (modified, +33/-0)
-```diff
-@@ -91,6 +91,37 @@ run_agent_eval_suite() {
-   run_admin_root_suite
- }
- 
-+# --- domain base suites --------------------------------------------------------
-+
-+# Capability: API-SOURCE-SERVED
-+# Contract: The API source this demo's own config lists answers on a plain
-+# `deeporg serve --demo`: accounts joins to account_health and returns the
-+# fixture's values for all four accounts, with no GraphQL error. Nothing but the
-+# demo itself serves that API, so before demo boot started it the join returned
-+# "openapi: GET getAccountHealth transport error" while the catalog went on
-+# advertising the table.
-+# Deeper coverage: TestPlainDemoServesAccountHealthAPI,
-+# TestPlainDemoKeepsOperatorAccountHealthAPI.
-+run_account_health_api_suite() {
-+  local out
-+  log "checking the account-health API source through the accounts join"
-+  out="$(graphql account-health 'query {
-+    accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } }
-+  }' API-SOURCE-SERVED)"
-+  assert_jq "$out" '
-+    .data.accounts[0].name == "Meridian Robotics"
-+    and .data.accounts[0].account_health == {health: "red", executive_owner: "Avery Chen", open_risk_count: 4}
-+  ' "[API-SOURCE-SERVED] Meridian Robotics reads red with 4 open risks from the account-health API"
-+
-+  out="$(graphql account-health-all 'query {
-+    accounts(where: {id: {in: [1, 2, 3, 4]}}, order_by: {id: asc}) { id account_health { health open_risk_count } }
-+  }' API-SOURCE-SERVED)"
-+  assert_jq "$out" '
-+    [.data.accounts[] | [.id, .account_health.health, .account_health.open_risk_count]]
-+      == [[1, "red", 4], [2, "green", 0], [3, "yellow", 1], [4, "red", 3]]
-+  ' "[API-SOURCE-SERVED] all four fixture accounts read their health and open risks"
-+}
-+
- # --- base checks ---------------------------------------------------------------
- 
- log "checking GraphQL across app and graphjin sources"
-@@ -102,6 +133,8 @@ multi_out="$(graphql multi-source 'query {
- assert_jq "$multi_out" '.data.accounts[0].name == "Meridian Robotics"' "app source is queryable"
- assert_jq "$multi_out" '[.data.gj_catalog[].name] | index("churn_risk_context") != null' "graphjin catalog source is queryable"
- 
-+run_account_health_api_suite
-+
- log "checking REST saved queries"
- churn_out="$(rest_saved_query churn_risk_context)"
- assert_jq "$churn_out" '(.data.accounts | length) > 0 and (.data.invoices | length) > 0 and (.data.usage_events | length) > 0' "churn_risk_context spans churn signals"
 ```
 
 #### Recent Merged Pull Requests:
@@ -3297,26 +2829,37 @@ Tests: TestPlainDemoServesAccountHealthAPI boots the built-in demo t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. an agentic server asks anonymous callers to sign in, and a related-table filter 
+## X. agent): refuse writes inside agent-started workflows while approvals are require
 
 **RULE**:
-When implementing operations in `core/internal/psql/multi_operator_filter_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent/approval.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d483118a`: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `29ae34d4`: agent): refuse writes inside agent-started workflows while approvals are required. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/psql/multi_operator_filter_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/approval.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// Several columns of one related row: both hold for the same product,
-		// not each for some product.
-		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
-			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
-		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
-			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
+type writesHeldKey struct{}
+
+// WithWritesHeld marks ctx as part of an agent run whose data writes wait for
+// the user's approval. The agent holds the writes it sends itself; a write
+// made further down, such as by a workflow script the run started, cannot be
+// held, so the code that would run it refuses it instead.
+func WithWritesHeld(ctx context.Context) context.Context {
+	return context.WithValue(ctx, writesHeldKey{}, true)
+}
+
+// WritesHeld reports whether ctx belongs to an agent run whose data writes
+// wait for the user's approval.
+func WritesHeld(ctx context.Context) bool {
+	held, _ := ctx.Value(writesHeldKey{}).(bool)
+	return held
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3326,7 +2869,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d483118a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `29ae34d4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

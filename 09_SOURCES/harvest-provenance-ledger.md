@@ -15979,3 +15979,6 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `56b85271` | Multi-dimensional audit evidence | 2026-12-04T04:04:54.767Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9ed58f07` | Multi-dimensional audit evidence | 2026-12-04T04:05:00.720Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `dad023b8` | Multi-dimensional audit evidence | 2026-12-04T04:05:02.939Z |
+| `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-04T04:14:41.682Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `c135b62a` | Multi-dimensional audit evidence | 2026-12-04T04:14:43.341Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `595cc34f` | Multi-dimensional audit evidence | 2026-12-04T04:14:50.950Z |

@@ -15946,3 +15946,6 @@
 | `CYCLE-20261204-MT7S` | `2026-12-04T04:04:54.760Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12168` | Yes (`b9ff443a...`) |
 | `CYCLE-20261204-MXT7` | `2026-12-04T04:05:00.715Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12169` | Yes (`01f71fd8...`) |
 | `CYCLE-20261204-MZIU` | `2026-12-04T04:05:02.934Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12170` | Yes (`04193d28...`) |
+| `CYCLE-20261204-ZE30` | `2026-12-04T04:14:41.676Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`b2d5163c...`) |
+| `CYCLE-20261204-ZFD3` | `2026-12-04T04:14:43.335Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12171` | Yes (`fd13e4dc...`) |
+| `CYCLE-20261204-ZL8H` | `2026-12-04T04:14:50.945Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12086` | Yes (`3e4e7977...`) |
