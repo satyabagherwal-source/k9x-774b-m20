@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-04T21:50:02.836Z",
+  "updated_at": "2026-12-04T22:00:07.971Z",
   "stats": {
-    "total_discovered": 14312,
-    "approved_pending_harvest": 13603,
+    "total_discovered": 14314,
+    "approved_pending_harvest": 13605,
     "harvested_count": 0,
     "rejected_count": 709,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13600,
+      "COMMUNITY_AND_EXPERT": 13602,
       "OFFICIAL_DOCUMENTATION": 412,
       "STANDARDS_AND_SPECIFICATIONS": 183,
       "ENGINEERING_BLOGS": 8,
@@ -309931,6 +309931,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
         "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-88E07A2BCA3C": {
+      "id": "SRC-88E07A2BCA3C",
+      "url": "https://cla-assistant.io/MariaDB/server?pullRequest=6323",
+      "title": "https://cla-assistant.io/MariaDB/server?pullRequest=6323",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:00:07.861Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
+      }
+    },
+    "SRC-7A6B1858A6F0": {
+      "id": "SRC-7A6B1858A6F0",
+      "url": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6323",
+      "title": "https://cla-assistant.io/check/MariaDB/server?pullRequest=6323",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T22:00:07.971Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mariadb-server-learnings.md",
+        "fileName": "mariadb-server-learnings.md"
       }
     }
   }

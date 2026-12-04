@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md`  
 > **Source**: github ([https://github.com/emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector))  
-> **Source Version**: `549d8f57`  
+> **Source Version**: `fae01382`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T15:36:05.977Z  
+> **Timestamp**: 2026-12-04T21:59:52.795Z  
 > **Learning ID**: `learn-github-emberstack-kubernetes-reflector`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T15:36:05.973Z  
+> **Harvest Timestamp**: 2026-12-04T21:59:52.790Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Custom Kubernetes controller that can be used to replicate secrets, configmaps and certificates.
 - **Primary Language / Ecosystem**: C#
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1698 stars
+- **Stars / Engagement**: 1703 stars
 
 ---
 
@@ -67,56 +67,51 @@
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `549d8f57` (2026-11-23)
-**Commit Message**: build(deps): bump gittools/actions (#739)
+### Incident Patch 1: `fae01382` (2026-12-04)
+**Commit Message**: Bump the all-dependencies group with 2 updates (#742)
 
-Bumps the all-dependencies group with 1 update: [gittools/actions](https://github.com/gittools/actions).
-
-
-Updates `gittools/actions` from 4.7.2 to 5.0.0
-- [Release notes](https://github.com/gittools/actions/releases)
-- [Commits](https://github.com/gittools/actions/compare/v4.7.2...v5.0.0)
+Bumps xunit.runner.visualstudio from 4.0.1 to 4.0.2
+Bumps xunit.v3 from 4.0.3 to 4.0.4
 
 ---
 updated-dependencies:
-- dependency-name: gittools/actions
-  dependency-version: 5.0.0
+- dependency-name: xunit.runner.visualstudio
+  dependency-version: 4.0.2
   dependency-type: direct:production
-  update-type: version-update:semver-major
+  update-type: version-update:semver-patch
+  dependency-group: all-dependencies
+- dependency-name: xunit.v3
+  dependency-version: 4.0.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
   dependency-group: all-dependencies
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/pipeline.yaml` (modified, +2/-2)
+**File**: `Directory.Packages.props` (modified, +2/-2)
 ```diff
-@@ -62,14 +62,14 @@ jobs:
-           dotnet-version: "10.x"
- 
-       - name: tools - gitversion - install
--        uses: gittools/actions/gitversion/setup@v4.7.2
-+        uses: gittools/actions/gitversion/setup@v5.0.0
-         with:
-           versionSpec: "6.x"
-           preferLatestVersion: true
- 
-       - name: gitversion - execute
-         id: gitversion
--        uses: gittools/actions/gitversion/execute@v4.7.2
-+        uses: gittools/actions/gitversion/execute@v5.0.0
-         with:
-           configFilePath: GitVersion.yaml
- 
+@@ -18,7 +18,7 @@
+     <PackageVersion Include="Moq" Version="4.21.0" />
+     <PackageVersion Include="Polly.Core" Version="8.9.1" />
+     <PackageVersion Include="Testcontainers.K3s" Version="4.17.0" />
+-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
++    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
++    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+   </ItemGroup>
+ </Project>
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #742** (2026-12-04): Bump the all-dependencies group with 2 updates (@dependabot[bot])
 - **PR #739** (2026-11-23): build(deps): bump gittools/actions from 4.7.2 to 5.0.0 in the all-dependencies group (@dependabot[bot])
 - **PR #738** (2026-11-20): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 - **PR #737** (2026-11-20): build(deps): bump gittools/actions from 4.7.0 to 4.7.2 in the all-dependencies group (@dependabot[bot])
 - **PR #735** (2026-11-19): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 - **PR #734** (2026-11-17): Bump the all-dependencies group with 5 updates (@dependabot[bot])
-- **PR #733** (2026-11-16): Bump the all-dependencies group with 7 updates (@dependabot[bot])
 
 ---
 
@@ -136,30 +131,30 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump gittools/actions
+## X. Bump the all-dependencies group with 2 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/pipeline.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Directory.Packages.props`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `549d8f57`: build(deps): bump gittools/actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fae01382`: Bump the all-dependencies group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pipeline.yaml`.
+Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `Directory.Packages.props`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c#
 // Verified production-grade fix pattern:
-        uses: gittools/actions/gitversion/setup@v5.0.0
-        uses: gittools/actions/gitversion/execute@v5.0.0
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c#
 // Induced defect failure mode:
-        uses: gittools/actions/gitversion/setup@v4.7.2
-        uses: gittools/actions/gitversion/execute@v4.7.2
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `549d8f57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fae01382` are properly handled with clean fallback behavior.

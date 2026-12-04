@@ -16200,3 +16200,6 @@ Every entry in this ledger must capture:
 | `learn-dom-f-d00a1ea3` | `project://thaw-app-thaw` | `be07f81b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md` | 2026-12-04T21:41:00.451Z |
 | `learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b` | `https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B` | `hf-ovhaill` | Multi-dimensional audit evidence | 2026-12-04T21:49:51.043Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `baaab2d8` | Multi-dimensional audit evidence | 2026-12-04T21:49:53.025Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-04T21:59:45.778Z |
+| `learn-github-emberstack-kubernetes-reflector` | `https://github.com/emberstack/kubernetes-reflector` | `fae01382` | Multi-dimensional audit evidence | 2026-12-04T21:59:54.232Z |
+| `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `ebb93fd0` | Multi-dimensional audit evidence | 2026-12-04T22:00:02.221Z |

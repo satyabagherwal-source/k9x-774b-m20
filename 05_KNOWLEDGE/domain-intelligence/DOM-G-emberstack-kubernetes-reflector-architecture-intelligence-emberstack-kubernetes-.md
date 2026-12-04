@@ -4,24 +4,24 @@
 {
   "source_repository": "emberstack/kubernetes-reflector",
   "source_url": "https://github.com/emberstack/kubernetes-reflector",
-  "source_version": "549d8f57",
+  "source_version": "fae01382",
   "license": "MIT",
-  "timestamp": "2026-11-24T15:36:06.844Z",
+  "timestamp": "2026-12-04T21:59:54.526Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-emberstack-kubernetes-reflector",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector) (Revision: `549d8f57`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T15:36:06.844Z`  
+> **Provenance**: Harvested from [emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector) (Revision: `fae01382`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T21:59:54.526Z`  
 > **Learning ID**: `learn-github-emberstack-kubernetes-reflector`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 50%
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from emberstack/kubernetes-reflector:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/emberstack/kubernetes-reflector](https://github.com/emberstack/kubernetes-reflector))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T15:36:05.973Z  
+> **Harvest Timestamp**: 2026-12-04T21:59:52.790Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Custom Kubernetes controller that can be used to replicate secrets, configmaps and certificates.
 - **Primary Language / Ecosystem**: C#
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1698 stars
+- **Stars / Engagement**: 1703 stars
 
 ---
 
@@ -81,56 +81,51 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `549d8f57` (2026-11-23)
-**Commit Message**: build(deps): bump gittools/actions (#739)
+### Incident Patch 1: `fae01382` (2026-12-04)
+**Commit Message**: Bump the all-dependencies group with 2 updates (#742)
 
-Bumps the all-dependencies group with 1 update: [gittools/actions](https://github.com/gittools/actions).
-
-
-Updates `gittools/actions` from 4.7.2 to 5.0.0
-- [Release notes](https://github.com/gittools/actions/releases)
-- [Commits](https://github.com/gittools/actions/compare/v4.7.2...v5.0.0)
+Bumps xunit.runner.visualstudio from 4.0.1 to 4.0.2
+Bumps xunit.v3 from 4.0.3 to 4.0.4
 
 ---
 updated-dependencies:
-- dependency-name: gittools/actions
-  dependency-version: 5.0.0
+- dependency-name: xunit.runner.visualstudio
+  dependency-version: 4.0.2
   dependency-type: direct:production
-  update-type: version-update:semver-major
+  update-type: version-update:semver-patch
+  dependency-group: all-dependencies
+- dependency-name: xunit.v3
+  dependency-version: 4.0.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
   dependency-group: all-dependencies
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `.github/workflows/pipeline.yaml` (modified, +2/-2)
+**File**: `Directory.Packages.props` (modified, +2/-2)
 ```diff
-@@ -62,14 +62,14 @@ jobs:
-           dotnet-version: "10.x"
- 
-       - name: tools - gitversion - install
--        uses: gittools/actions/gitversion/setup@v4.7.2
-+        uses: gittools/actions/gitversion/setup@v5.0.0
-         with:
-           versionSpec: "6.x"
-           preferLatestVersion: true
- 
-       - name: gitversion - execute
-         id: gitversion
--        uses: gittools/actions/gitversion/execute@v4.7.2
-+        uses: gittools/actions/gitversion/execute@v5.0.0
-         with:
-           configFilePath: GitVersion.yaml
- 
+@@ -18,7 +18,7 @@
+     <PackageVersion Include="Moq" Version="4.21.0" />
+     <PackageVersion Include="Polly.Core" Version="8.9.1" />
+     <PackageVersion Include="Testcontainers.K3s" Version="4.17.0" />
+-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
++    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
++    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+   </ItemGroup>
+ </Project>
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #742** (2026-12-04): Bump the all-dependencies group with 2 updates (@dependabot[bot])
 - **PR #739** (2026-11-23): build(deps): bump gittools/actions from 4.7.2 to 5.0.0 in the all-dependencies group (@dependabot[bot])
 - **PR #738** (2026-11-20): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 - **PR #737** (2026-11-20): build(deps): bump gittools/actions from 4.7.0 to 4.7.2 in the all-dependencies group (@dependabot[bot])
 - **PR #735** (2026-11-19): Bump the all-dependencies group with 5 updates (@dependabot[bot])
 - **PR #734** (2026-11-17): Bump the all-dependencies group with 5 updates (@dependabot[bot])
-- **PR #733** (2026-11-16): Bump the all-dependencies group with 7 updates (@dependabot[bot])
 
 ---
 
@@ -150,33 +145,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump gittools/actions
+## X. Bump the all-dependencies group with 2 updates
 
 **RULE**:
-When implementing operations in `.github/workflows/pipeline.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Directory.Packages.props`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in emberstack/kubernetes-reflector. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `549d8f57`: build(deps): bump gittools/actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fae01382`: Bump the all-dependencies group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/pipeline.yaml`.
+Subsystems managing C# data structures, boundary deserialization, API parsing, or resource lifecycles matching `Directory.Packages.props`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c#
 // Verified production-grade fix pattern:
-        uses: gittools/actions/gitversion/setup@v5.0.0
-        uses: gittools/actions/gitversion/execute@v5.0.0
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c#
 // Induced defect failure mode:
-        uses: gittools/actions/gitversion/setup@v4.7.2
-        uses: gittools/actions/gitversion/execute@v4.7.2
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.3" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `549d8f57` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fae01382` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

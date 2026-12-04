@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T21:50:06.000Z",
+  "last_updated": "2026-12-04T22:00:09.005Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T19:31:22.103Z",
@@ -393,7 +393,7 @@
       "staged_for_review": 1
     },
     "emberstack-kubernetes-reflector-learnings.md": {
-      "processed_at": "2026-11-24T15:36:14.462Z",
+      "processed_at": "2026-12-04T22:00:06.558Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1848,9 +1848,9 @@
       "staged_for_review": 0
     },
     "mariadb-server-learnings.md": {
-      "processed_at": "2026-12-03T20:38:03.508Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-04T22:00:07.653Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "tuist-tuist-learnings.md": {
       "processed_at": "2026-12-03T14:41:00.150Z",
@@ -3623,7 +3623,7 @@
       "staged_for_review": 1
     },
     "hf-thinkingmachines-inkling-2-mini-learnings.md": {
-      "processed_at": "2026-11-28T04:57:45.529Z",
+      "processed_at": "2026-12-04T22:00:05.931Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4403,7 +4403,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7746,
+  "total_dossiers_evaluated": 7749,
   "total_canonical_promoted": 732,
-  "total_staged_for_review": 5826
+  "total_staged_for_review": 5828
 }

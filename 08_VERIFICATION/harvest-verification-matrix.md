@@ -16167,3 +16167,6 @@
 | `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T21:41:00.451Z` | `thaw-app-thaw` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D00A1EA3` [Domain F] | Yes (`a9860bd5...`) |
 | `CYCLE-20261204-OBWF` | `2026-12-04T21:49:51.039Z` | `OVHaiLLM/Olala-v1.0-mini-7A1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ovhaillm-olala-v1.0-mini-7a1b-learnings.md` | Yes (`9aeeeddf...`) |
 | `CYCLE-20261204-ODFH` | `2026-12-04T21:49:53.021Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12300` | Yes (`3c3e46e4...`) |
+| `CYCLE-20261204-12SS` | `2026-12-04T21:59:45.772Z` | `thinkingmachines/Inkling-2-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md` | Yes (`957d96fa...`) |
+| `CYCLE-20261204-19BN` | `2026-12-04T21:59:54.227Z` | `emberstack/kubernetes-reflector` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12301` | Yes (`5419dbb9...`) |
+| `CYCLE-20261204-1FHJ` | `2026-12-04T22:00:02.215Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12302` | Yes (`4e99bac8...`) |

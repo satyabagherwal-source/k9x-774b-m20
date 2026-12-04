@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T21:49:53.030Z",
-  "total_cycles_completed": 15309,
-  "total_learnings_persisted": 15309,
-  "total_rules_promoted": 13325,
+  "last_updated": "2026-12-04T22:00:02.226Z",
+  "total_cycles_completed": 15312,
+  "total_learnings_persisted": 15312,
+  "total_rules_promoted": 13327,
   "history": [
-    {
-      "timestamp": "2026-12-04T04:04:49.676Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T04:04:54.773Z",
-      "repository": "software-mansion/react-native-gesture-handler",
-      "learningId": "learn-github-software-mansion-react-native-gesture-handler",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-04T04:05:00.726Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-04T04:05:02.945Z",
       "repository": "lancedb/lancedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-04T21:49:53.030Z",
       "repository": "tw93/Pake",
       "learningId": "learn-github-tw93-pake",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T21:59:45.784Z",
+      "repository": "thinkingmachines/Inkling-2-Mini",
+      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T21:59:54.239Z",
+      "repository": "emberstack/kubernetes-reflector",
+      "learningId": "learn-github-emberstack-kubernetes-reflector",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T22:00:02.226Z",
+      "repository": "MariaDB/server",
+      "learningId": "learn-github-mariadb-server",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `f980e724`  
+> **Source Version**: `ebb93fd0`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T20:36:50.012Z  
+> **Timestamp**: 2026-12-04T22:00:00.794Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T20:36:50.007Z  
+> **Harvest Timestamp**: 2026-12-04T22:00:00.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8698 stars
+- **Stars / Engagement**: 8704 stars
 
 ---
 
@@ -1614,14 +1614,16 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6314** (2026-12-03): **MDEV-42499 don't enclose handlerton members in #ifdef WITH_WSREP**
-  *Symptoms*: Even if the member is used by wsrep only, the handlerton structure is shared between embedded server compiled without WITH_WSREP and plugins compiled normally.
-
-- **Issue #6311** (2026-12-03): **MDEV-42069: mem_root_dynamic_array_resize_and_set_val does not allow to set values for fixed-size dynamic arrays**
-  *Symptoms*: Opened from the buildbot branch `bb-12.3-MDEV-42069` so the review has a place to live.  `mem_root_dynamic_array_resize_and_set_val()` and `mem_root_dynamic_array_resize_and_get_val()` failed for any `MY_BUFFER_NO_RESIZE` array before they looked at the index, so in-range values were never stored. ColumnStore calls `json_normalize()` with fixed-size stacks, read the unset slot, and crashed. The commit checks `MY_BUFFER_NO_RESIZE` only when the index is at or past `max_element`.  Jira: https://jira.mariadb.org/browse/MDEV-42069  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #6330** (2026-12-04): **MDEV-33387 multifactor authentication**
+  *Symptoms*: MDEV-33387 (MENT-2217): support AND between authentication plugins in CREATE/ALTER USER, so a user must pass every factor. OR is unchanged; mixing AND and OR in one user is rejected.  - Grammar and storage (`auth_and` in mysql.global_priv), SHOW CREATE USER. - New client capability and `AuthNextFactor` (0x02) packet, as in MySQL. - Sequential factor authentication in the server, and in the server's own client. - Connector/C side is in the libmariadb submodule bump. - Tests: plugins.mfa, mfa_unix, mfa_win, mfa_unix_pam; mariabackup backup_mfa.  Draft: the branch is based on an older main and will be rebased before review.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
   **Post-Mortem & Fix Analysis**:
-  > Review notes for 2e97bb54b0d. The fix is correct: an in-range write to a fixed array is now stored, and growth is still refused. What's open is the test coverage, the callers that ignore the refusal, and the commit message.  ### Tests that pass with this commit (proposed additions)  The diff below adds: * **`dynamic_array-t`:** checks that `resize_and_get_val()` returns NULL past the end, and that a refused growth keeps the caller's buffer. * **`json_normalize-t`:** runs `json_normalize()` with both stacks fixed at `JSON_DEPTH_LIMIT` slots, the way ColumnStore calls it. It checks two nested documents, nesting 31 levels deep (works) and 32 levels deep (returns an error).  Verified on a Debug build: * With the commit, both programs pass. * With the `include/my_sys.h` change reverted, `dynamic_array-t` fails "set within bounds", "get within bounds" and "refused growth keeps the caller's buffer", and `json_normalize-t` dies with signal 11 on `{"a":[{"b":1}]}`, which is the ticket's crash. 
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6311) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6311) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6311) it.</sub>
+  > @copilot resolve the merge conflicts in this pull request
+  >  > @copilot resolve the merge conflicts in this pull request  The merge is blocked by the `libmariadb` submodule: the MFA commit `9a388d28` and main's newer connector commit `9fe7000e` have diverged. Selecting either would lose the other's changes. Could you publish a connector commit that combines both and provide its SHA? I aborted the incomplete merge; no changes were committed.
+
+- **Issue #6323** (2026-12-04): **MDEV-42741 innodb_log_archive=ON debug assertion failure**
+  *Symptoms*: #6188 introduced a bogus debug assertion that would fail when the checkpoint mini-transaction at the end of a log file comprises some `FILE_MODIFY` records.  `recv_sys_t::find_checkpoint()`: Correct the debug assertion by referring to the actual end of the `FILE_CHECKPOINT` mini-transaction.  `recv_sys_t::find_checkpoint_archived()`: Remember the end of the latest `FILE_CHECKPOINT` mini-transaction in the debug-only variable `found_checkpoint_end`.  Co-developed by: @Thirunarayanan Assisted-by: Claude:claude-opus-5-5
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6323) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6323) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6323) it.</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1638,864 +1640,398 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f980e724` (2026-12-03)
-**Commit Message**: MDEV-39091 BACKUP SERVER of ENGINE=RocksDB
+### Incident Patch 1: `5e31700a` (2026-12-04)
+**Commit Message**: MDEV-42741 innodb_log_archive=ON debug assertion failure
 
-RocksDB is based on log structured merge trees (LSM trees)
-that are immutable files. A consistent point-in-time snapshot
-is obtained at BACKUP_LOCK_COMMIT cheaply via rdb_create_checkpoint(),
-which is also what mariadb-backup is invoking via
-SET GLOBAL rocksdb_create_checkpoint.
+commit 518761d1d72154d2ca686f2314ad640763f67ced (MDEV-42350)
+introduced a bogus debug assertion that would fail when the
+checkpoint mini-transaction at the end of a log file comprises
+some FILE_MODIFY records.
 
-Under BACKUP_LOCK_COMMIT, a backup snapshot is created in #rocksdb under
-rocksdb_datadir (by default, #rocksdb/#rocksdb in the server datadir).
-This snapshot will be made available in #rocksdb subdirectory of the
-backup target. The default rocksdb_datadir="./#rocksdb" makes restore
-transparent: just point datadir to the backup directory or a restored
-copy of it.
+recv_sys_t::find_checkpoint(): Correct the debug assertion by
+referring to the actual end of the FILE_CHECKPOINT mini-transaction.
 
-The transfer of the snapshot is deferred to BACKUP_FINISHED, after the
-backup lock has been released, and finally the checkpoint is removed
-from rocksdb_datadir.
+recv_sys_t::find_checkpoint_archived(): Remember the end of the latest
+FILE_CHECKPOINT mini-transaction in the debug-only variable
+found_checkpoint_end.
 
 Co-developed by: Thirunarayanan Balathandayuthapani
-Reviewed by: Alessandro Vetere
 Assisted-by: Claude:claude-opus-5-5
 
-**File**: `mysql-test/suite/backup/backup_rocksdb.opt` (added, +1/-0)
+**File**: `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result` (added, +51/-0)
 ```diff
-@@ -0,0 +1 @@
-+--plugin-load-add=$HA_ROCKSDB_SO
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb.result` (added, +24/-0)
-```diff
-@@ -0,0 +1,24 @@
-+CREATE TABLE tr(a INT PRIMARY KEY, b CHAR(200)) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1,'r-one'),(2,'r-two'),(3,'r-three');
-+SET GLOBAL rocksdb_force_flush_memtable_now=1;
-+connect con1, localhost, root;
-+BACKUP SERVER TO 'targetdir2';
+@@ -0,0 +1,51 @@
++#
++# MDEV-42741 innodb_log_archive=ON recovery fails
++# if the log only contains a checkpoint at the end
++#
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_file_per_table=OFF;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++SET GLOBAL innodb_file_per_table=ON;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++SET GLOBAL innodb_log_archive=ON;
++# Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_log_checkpoint_now=ON;
++# Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++SET GLOBAL innodb_saved_page_number_debug=$big;
++SET debug_dbug=@save_dbug;
++# Write the checkpoint, and stop before the second one
++connect  con1,localhost,root,,;
++SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
++SET GLOBAL innodb_log_checkpoint_now=ON;
 +connection default;
-+BACKUP SERVER TO '$targetdir';
-+connection con1;
-+INSERT INTO tr VALUES (4,'r-four');
-+# restart: with restart_parameters
-+SELECT * FROM tr;
-+a	b
-+1	r-one
-+2	r-two
-+3	r-three
-+DROP TABLE tr;
-+# restart
-+SELECT * FROM tr;
-+a	b
-+1	r-one
-+2	r-two
-+3	r-three
-+4	r-four
-+DROP TABLE tr;
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb.test` (added, +39/-0)
-```diff
-@@ -0,0 +1,39 @@
-+--source include/have_rocksdb.inc
-+
-+CREATE TABLE tr(a INT PRIMARY KEY, b CHAR(200)) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1,'r-one'),(2,'r-two'),(3,'r-three');
-+SET GLOBAL rocksdb_force_flush_memtable_now=1;
-+
-+--let $targetdir=$MYSQLTEST_VARDIR/tmp/backup_rocksdb_dir
-+--let $targetdir2=$MYSQLTEST_VARDIR/tmp/backup_rocksdb_dir2
-+--error 0,1
-+--rmdir $targetdir
-+--error 0,1
-+--rmdir $targetdir2
-+--connect con1, localhost, root
-+--replace_result $targetdir2 targetdir2
-+--send_eval BACKUP SERVER TO '$targetdir2'
-+--connection default
-+
-+--evalp BACKUP SERVER TO '$targetdir'
-+--file_exists $targetdir/#rocksdb
-+
-+--connection con1
-+--reap
-+--file_exists $targetdir2/#rocksdb
-+--rmdir $targetdir2
-+
-+INSERT INTO tr VALUES (4,'r-four');
-+
-+--let $restart_parameters=--datadir=$targetdir
-+--let $restart_noprint=1
-+--source include/restart_mysqld.inc
-+
-+SELECT * FROM tr;
-+DROP TABLE tr;
-+
-+--let $restart_parameters=
-+--source include/restart_mysqld.inc
-+SELECT * FROM tr;
-+DROP TABLE tr;
-+--rmdir $targetdir
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb_overlap.result` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+CREATE TABLE tr(a INT PRIMARY KEY) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1),(2),(3);
-+# Backup 1: directory target. The checkpoint is renamed into
-+# the target at BACKUP_FINISHED; then the backup pauses.
-+connect con1, localhost, root;
-+SET debug_sync='rocksdb_backup_step SIGNAL b1_finished WAIT_FOR b1_go';
-+BACKUP SERVER TO 'targetdir';
-+connection default;
-+SET debug_sync='now WAIT_FOR b1_finished';
-+# Backup 2: stream target, which keeps its checkpoint
-+# in rocksdb_datadir until backup_end(BACKUP_FINISHED).
-+connect con2, localhost, root;
-+SET debug_sync='rocksdb_backup_step SIGNAL b2_finished WAIT_FOR b2_go';
-+BACKUP SERVER WITH 'cat';
-+connection default;
-+# Backup 2 must not reach BACKUP_FINISHED while backup 1 is active.
-+SET debug_sync='now WAIT_FOR b2_finished TIMEOUT 3';
-+SET debug_sync='now SIGNAL b1_go';
-+connection con1;
++SET DEBUG_SYNC='now WAIT_FOR checkpointed';
++# Kill the server
 +disconnect con1;
-+connection default;
-+SET debug_sync='now SIGNAL b2_go';
-+connection con2;
-+disconnect con2;
-+connection default;
-+SET debug_sync='RESET';
-+# Both backups must contain the RocksDB data.
-+# restart: with restart_parameters
-+SELECT * FROM tr;
-+a
-+1
-+2
-+3
-+# restart: with restart_parameters
-+SELECT * FROM tr;
-+a
-+1
-+2
-+3
 +# restart
-+DROP TABLE tr;
++SELECT COUNT(*) FROM t1;
++COUNT(*)
++14100
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_log_archive=$archive;
++DROP TABLE t1, t2;
 ```
 
-**File**: `mysql-test/suite/backup/backup_rocksdb_overlap.test` (added, +72/-0)
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery.test` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+--source include/have_rocksdb.inc
+@@ -1 +1,2 @@
++--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
+ --source ../../innodb/t/log_archive_recovery.test
+```
+
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.opt` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++--innodb-encrypt-log=ON
++--plugin-load-add=$FILE_KEY_MANAGEMENT_SO
++--loose-file-key-management
++--loose-file-key-management-filename=$MYSQL_TEST_DIR/std_data/logkey.txt
++--file-key-management-encryption-algorithm=aes_cbc
+```
+
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.test` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
++--source ../../innodb/t/log_archive_recovery_debug.test
+```
+
+**File**: `mysql-test/suite/innodb/r/log_archive_recovery_debug.result` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++#
++# MDEV-42741 innodb_log_archive=ON recovery fails
++# if the log only contains a checkpoint at the end
++#
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_file_per_table=OFF;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++SET GLOBAL innodb_file_per_table=ON;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++SET GLOBAL innodb_log_archive=ON;
++# Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_log_checkpoint_now=ON;
++# Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++SET GLOBAL innodb_saved_page_number_debug=$big;
++SET debug_dbug=@save_dbug;
++# Write the checkpoint, and stop before the second one
++connect  con1,localhost,root,,;
++SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
++SET GLOBAL innodb_log_checkpoint_now=ON;
++connection default;
++SET DEBUG_SYNC='now WAIT_FOR checkpointed';
++# Kill the server
++disconnect con1;
++# restart
++SELECT COUNT(*) FROM t1;
++COUNT(*)
++14100
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_log_archive=$archive;
++DROP TABLE t1, t2;
+```
+
+**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (added, +179/-0)
+```diff
+@@ -0,0 +1,179 @@
++--source include/have_innodb.inc
++--source include/have_debug.inc
 +--source include/have_debug_sync.inc
-+--source include/not_windows.inc
++--source include/have_sequence.inc
++--source include/not_embedded.inc
 +
-+# With InnoDB, InnoDB_backup::init() makes a second BACKUP SERVER
-+# wait at BACKUP_START, which hides most of the overlap window.
-+if (`SELECT COUNT(*) FROM information_schema.ENGINES
-+     WHERE ENGINE='InnoDB' AND SUPPORT IN ('YES','DEFAULT')`)
++--echo #
++--echo # MDEV-42741 innodb_log_archive=ON recovery fails
++--echo # if the log only contains a checkpoint at the end
++--echo #
++
++# The last checkpoint is FILE_MODIFY records and FILE_CHECKPOINT, and it ends
++# exactly at the end of the log file. The next log file has no checkpoint.
++
++--let $archive=`SELECT @@innodb_log_archive`
++SET GLOBAL innodb_log_archive=OFF;
++
++# t1 is in the system tablespace (pages for padding, more than 4 MiB of log)
++SET GLOBAL innodb_file_per_table=OFF;
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++
++# t2 has its own .ibd file, so that checkpoints will write FILE_MODIFY for it
++SET GLOBAL innodb_file_per_table=ON;
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++
++# The setup resembles ../include/log_archive_recovery_setup.inc
++# but here we create FILE_MODIFY records for test/t2.ibd.
++
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++
++# Get the first LSN (file name) and the log capacity
++--perl
++open(my $f, '<', "$ENV{MARIADB_DATADIR}/ib_logfile0") or die "$!";
++read($f, my $h, 16);
++open(my $o, '>', "$ENV{MYSQLTEST_VARDIR}/tmp/first_lsn.inc") or die "inc: $!";
++(my $hi,$lo)=unpack('x8NN', $h);
++printf $o "--let FIRST_LSN= %08x%08x\n", $hi, $lo;
++print $o "--let \$capacity= ", (-s $f) - 12288, "\n";
++close($f);
++EOF
++--source $MYSQLTEST_VARDIR/tmp/first_lsn.inc
++--remove_file $MYSQLTEST_VARDIR/tmp/first_lsn.inc
++
++# A previous test may have recreated the file recently. Ensure that at
++# least 4 MiB of log has been written since the start of the current
++# lap, so that the log archive file will be large enough.
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++--let $pad= 0
++--disable_query_log
++while (`SELECT $lsn - $lap < 4194304 + 65536`)
 +{
-+  --skip Needs InnoDB disabled
++  inc $pad;
++  eval UPDATE t1 SET b=REPEAT(CHAR(64+$pad MOD 60),255) WHERE a<=1000;
++  --let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++  --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++}
++if ($pad)
++{
++  SET GLOBAL innodb_max_purge_lag_wait=0, innodb_log_checkpoint_now=ON;
++}
++--enable_query_log
++
++SET GLOBAL innodb_log_archive=ON;
++
++# size of a lone FILE_CHECKPOINT
++--let $fc=`SELECT 16 + 8 * @@innodb_encrypt_log`
++
++--echo # Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++# name t2, so that the next checkpoint will write FILE_MODIFY for it
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++# This writes two checkpoints: FILE_MODIFY+FILE_CHECKPOINT, then FILE_CHECKPOINT
++SET GLOBAL innodb_log_checkpoint_now=ON;
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++--let $cp=`SELECT $lsn - $lsn0 - $fc`
++if (`SELECT $cp <= $fc`)
++{
++  --die Test setup failed: no FILE_MODIFY in the checkpoint
 +}
 +
-+CREATE TABLE tr(a INT PRIMARY KEY) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1),(2),(3);
++--echo # Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++--let $big= query_get_value(SELECT MIN(PAGE_NUMBER) AS p FROM information_schema.INNODB_BUFFER_PAGE WHERE SPACE=0 AND PAGE_NUMBER >= 128, p, 1)
 +
-+--let $targetdir=$MYSQLTEST_VARDIR/tmp/backup_rocksdb_overlap
-+--error 0,1
-+--rmdir $targetdir
-+
-+--echo # Backup 1: directory target. The checkpoint is renamed into
-+--echo # the target at BACKUP_FINISHED; then the backup pauses.
-+--connect con1, localhost, root
-+SET debug_sync='rocksdb_backup_step SIGNAL b1_finished WAIT_FOR b1_go';
-+--replace_result $targetdir targetdir
-+--send_eval BACKUP SERVER TO '$targetdir'
-+
-+--connection default
-+SET debug_sync='now WAIT_FOR b1_finished';
-+
-+--echo # Backup 2: stream target, which keeps its checkpoint
-+--echo # in rocksdb_datadir until backup_end(BACKUP_FINISHED).
-+--connect con2, localhost, root
-+SET debug_sync='rocksdb_backup_step SIGNAL b2_finished WAIT_FOR b2_go';
-+--send BACKUP SERVER WITH 'cat'
-+
-+--connection default
-+--echo # Backup 2 must not reach BACKUP_FINISHED while backup 1 is active.
-+--disable_warnings
-+SET debug_sync='now WAIT_FOR b2_finished TIMEOUT 3';
-+--enable_warnings
-+SET debug_sync='now SIGNAL b1_go';
-+--connection con1
-+--reap
-+--disconnect con1
-+--connection default
-+SET debug_sync='now SIGNAL b2_go';
-+--connection con2
-+--reap
-+--disconnect con2
-+--connection default
-+SET debug_sync='RESET';
-+
-+--echo # Both backups must contain the RocksDB data.
-+--let $targetdir2=$MYSQLTEST_VARDIR/tmp/backup_rocksdb_overlap2
-+--error 0,1
-+--rmdir $targetdir2
-+--mkdir $targetdir2
-+--exec tar xf $MARIADB_DATADIR/1.tar -C $targetdir2
-+--remove_file $MARIADB_DATADIR/1.tar
-+
-+--let $restart_noprint=1
-+--let $restart_parameters=--datadir=$targetdir
-+--source include/restart_mysqld.inc
-+SELECT * FROM tr;
-+--let $restart_parameters=--datadir=$targetdir2
-+--source include/restart_mysqld.inc
-+SELECT * FROM tr;
-+--let $restart_parameters=
-+--source include/restart_mysqld.inc
-+--rmdir $targetdir
-+--rmdir $targetdir2
-+DROP TABLE tr;
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb_stream.opt` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+--plugin-load-add=$HA_ROCKSDB_SO
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb_stream.result` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+CREATE TABLE tr(a INT PRIMARY KEY, b CHAR(200)) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1,'r-one'),(2,'r-two'),(3,'r-three');
-+SET GLOBAL rocksdb_force_flush_memtable_now=1;
-+BACKUP SERVER WITH 'cat' OPTIONS CONCURRENT=2;
-+INSERT INTO tr VALUES (4,'r-four');
-+# restart: with restart_parameters
-+SELECT * FROM tr;
-+a	b
-+1	r-one
-+2	r-two
-+3	r-three
-+DROP TABLE tr;
-+# restart on the original datadir
-+# restart
-+SELECT * FROM tr;
-+a	b
-+1	r-one
-+2	r-two
-+3	r-three
-+4	r-four
-+DROP TABLE tr;
-```
-
-**File**: `mysql-test/suite/backup/backup_rocksdb_stream.test` (added, +44/-0)
-```diff
-@@ -0,0 +1,44 @@
-+--source include/have_rocksdb.inc
-+
-+CREATE TABLE tr(a INT PRIMARY KEY, b CHAR(200)) ENGINE=ROCKSDB;
-+INSERT INTO tr VALUES (1,'r-one'),(2,'r-two'),(3,'r-three');
-+SET GLOBAL rocksdb_force_flush_memtable_now=1;
-+
-+if ($MARIADB_UPGRADE_EXE)
++if ($big < 128)
 +{
-+--exec echo "@cat > %MARIADB_DATADIR%\%1.tar" > $MARIADB_DATADIR/mariadb-backup-cat.bat
++  --die Wrong page number: $big<128;
++}
++if ($big > 16511)
++{
++  --die Wrong page number: $big>16511;
++}
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++# WRITE records of $n bytes (page 0) and $n+1 bytes (page 128 to 16511),
++# $n=10+8*innodb_encrypt_log, will advance the LSN.
++SET GLOBAL innodb_saved_page_number_debug=0;
++--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++let $n=`SELECT $lsn - $lsn0`;
++if (`SELECT $n NOT IN (10,18)`)
++{
++  --die Test setup failed: $n not in (10,18)
 +}
 +
-+BACKUP SERVER WITH 'cat' OPTIONS CONCURRENT=2;
-+
-+INSERT INTO tr VALUES (4,'r-four');
-+
-+--let $target_directory=$MYSQLTEST_VARDIR/tmp/backup_rocksdb_stream
-+--error 0,1
-+--rmdir $target_directory
-+--mkdir $target_directory
-+--exec cat $MARIADB_DATADIR/2.tar >> $MARIADB_DATADIR/1.tar
-+
-+--exec tar xf $MARIADB_DATADIR/1.tar -C $target_directory
-+--file_exists $target_directory/#rocksdb
-+
-+--let $restart_parameters=--datadir=$target_directory
-+--let $restart_noprint=1
-+--source include/restart_mysqld.inc
-+SELECT * FROM tr;
-+DROP TABLE tr;
-+
-+--remove_file $MARIADB_DATADIR/1.tar
-+--remove_file $MARIADB_DATADIR/2.tar
-+if ($MARIADB_UPGRADE_EXE)
++--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++--let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
++--let SIZE= `SELECT $end - $lap + 12288`
++if (`SELECT $SIZE < 4194304`)
 +{
-+--remove_file $MARIADB_DATADIR/mariadb-backup-cat.bat
++  --die Test setup failed: $SIZE < 4 MiB of log since LSN $lap
 +}
++--let $long= `SELECT ($end - $cp - $lsn) MOD $n`
++--let $short= `SELECT ($end - $cp - $lsn - ($n + 1) * $long) DIV $n`
++--disable_query_log
+
+```
+
+**File**: `storage/innobase/buf/buf0flu.cc` (modified, +8/-0)
+```diff
+@@ -29,6 +29,7 @@ Created 11/11/1995 Heikki Tuuri
+ #include <my_service_manager.h>
+ #include <mysql/service_thd_wait.h>
+ #include <sql_class.h>
++#include <debug_sync.h>
+ 
+ #include "buf0flu.h"
+ #include "buf0lru.h"
+@@ -2405,6 +2406,13 @@ ATTRIBUTE_COLD void buf_flush_wait(lsn_t lsn, bool checkpoint) noexcept
+     mysql_mutex_unlock(&buf_pool.flush_list_mutex);
+     os_aio_wait_until_no_pending_writes(false);
+ 
++    /* If checkpoint==true, the page cleaner has written a checkpoint. A
++    checkpoint that wrote FILE_MODIFY records will be followed by another
++    checkpoint that consists of FILE_CHECKPOINT only, which is requested
++    below. Neither log_sys.latch nor buf_pool.flush_list_mutex is being held
++    here, which allows tests to stop in between (MDEV-42741). */
++    DEBUG_SYNC_C("buf_flush_wait_after_checkpoint");
 +
-+--echo # restart on the original datadir
-+--let $restart_parameters=
-+--source include/restart_mysqld.inc
-+SELECT * FROM tr;
-+
-+DROP TABLE tr;
-+--rmdir $target_directory
+     log_sys.latch.wr_lock();
+     mysql_mutex_lock(&buf_pool.flush_list_mutex);
+ 
+```
+
+**File**: `storage/innobase/log/log0recv.cc` (modified, +7/-4)
+```diff
+@@ -69,6 +69,8 @@ bool	recv_needed_recovery;
+ /** TRUE if writing to the redo log (mtr_commit) is forbidden.
+ Protected by log_sys.latch. */
+ bool	recv_no_log_write = false;
++/** the end of the last found FILE_CHECKPOINT mini-transaction */
++static lsn_t found_checkpoint_end;
+ #endif /* UNIV_DEBUG */
+ 
+ /** Error from mlog_decode_len() */
+@@ -1964,11 +1966,11 @@ dberr_t recv_sys_t::find_checkpoint()
+           if (err == DB_SUCCESS)
+           {
+             last_checkpoint_no= log_sys.next_checkpoint_no;
+-            ut_ad(last_checkpoint_no > uint16_t(4 * log_sys.is_encrypted()) ||
+-                  (lsn + SIZE_OF_FILE_CHECKPOINT +
+-                   8 * log_sys.is_encrypted()) ==
+-                  log_sys.get_first_lsn() + log_sys.capacity());
++            ut_ad(last_checkpoint_no >= uint16_t(4 * log_sys.is_encrypted()));
+             ut_ad(last_checkpoint_no <= uint16_t{log_t::START_OFFSET});
++            ut_ad((last_checkpoint_no == uint64_t(4 * log_sys.is_encrypted()))
++                  == (found_checkpoint_end ==
++                      log_sys.get_first_lsn() + log_sys.capacity()));
+             if (!recovery_start || i == found_recovery_start)
+               return DB_SUCCESS;
+             log_sys.next_checkpoint_no= UINT16_MAX;
+@@ -5804,6 +5806,7 @@ dberr_t recv_sys_t::find_checkpoint_archived(lsn_t first_lsn, bool silent)
+     if (end_lsn == recovery_start)
+       recovery_start_checkpoint= checkpoint;
+     ut_ad(lsn >= log_sys.get_first_lsn());
++    ut_d(found_checkpoint_end= lsn);
+     if (UNIV_LIKELY(lsn != log_sys.get_first_lsn()))
+       n_checkpoint++;
+     else
 ```
 
 ---
 
-### Incident Patch 2: `3ca7479c` (2026-12-03)
-**Commit Message**: MDEV-39061 mariadb-backup compatible wrapper for BACKUP SERVER
+### Incident Patch 2: `98b87fc8` (2026-12-04)
+**Commit Message**: MDEV-42741 test case fixup
 
-This adds a shell script that lets users keep using their existing
-mariadb-backup commands while the real work is done by the new
-server-side BACKUP SERVER command. The goal is "drop-in": users
-should not have to change their backup scripts.
+Reliably find the first LSN of the archive.
 
-mariadb-backup-server.sh : Understands the usual mariadb-backup
-modes and translates each one.
+Assisted-by: Claude:claude-opus-5-5
 
-mbstream-server.sh : lets streamed backups be unpacked by
-pipelines that expect the mbstream CLI
-
-mariadb-backup-pipe.sh is the stream sink that
-BACKUP SERVER itself runs.
-
-All three are documented in README.md.
-
---backup
-========
-Connects with the mariadb client and runs
-"BACKUP SERVER TO '<dir>'".
-
-Connection options (--user, --host, --port, --socket,
---defaults-file, ssl, ...) are passed through to the client.
-
---parallel=N becomes "OPTIONS CONCURRENT=<N+1>": mariadb-backup
-runs a dedicated log_copying_thread() besides its N data-copy
-threads, while CONCURRENT counts every BACKUP SERVER worker.
-The result is clamped to the 1..256 the parser accepts,
-and to a minimum of 2.
-
-After the backup it writes backup-prepare.cnf into the backup
-directory, recording what --prepare needs later:
+**File**: `mysql-test/suite/innodb/include/log_archive_recovery_setup.inc` (modified, +2/-0)
+```diff
+@@ -89,6 +89,8 @@ if (`SELECT $n NOT IN (10,18)`)
+ --let $cp=`SELECT $n+6`
  
-
-**File**: `extra/mariabackup/CMakeLists.txt` (modified, +38/-0)
-```diff
-@@ -113,3 +113,41 @@ ADD_DEPENDENCIES(mbstream GenError)
- IF(MSVC)
-   SET_TARGET_PROPERTIES(mbstream PROPERTIES LINK_FLAGS setargv.obj)
- ENDIF()
-+
-+
-+########################################################################
-+# mariadb-backup-server: BACKUP SERVER-compatible shell wrapper
-+########################################################################
-+# A drop-in mariadb-backup-compatible POSIX-sh wrapper that translates the
-+# CLI into server-side BACKUP SERVER SQL. Experimental; OFF by default
-+# Installed as a mariadb-backup-server; clients opt in via symlink/alias
-+# (see extra/mariabackup/scripts/README.md).
-+OPTION(WITH_MARIABACKUP_WRAPPER
-+  "Install the BACKUP SERVER shell wrapper (mariadb-backup-server)" OFF)
-+ADD_FEATURE_INFO(MARIABACKUP_WRAPPER WITH_MARIABACKUP_WRAPPER
-+  "BACKUP SERVER-compatible mariadb-backup shell wrapper")
-+
-+CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/scripts/mariadb-backup-pipe.sh
-+  ${CMAKE_CURRENT_BINARY_DIR}/mariadb-backup-pipe COPYONLY)
-+
-+IF(WITH_MARIABACKUP_WRAPPER AND NOT WIN32)
-+  # --prepare runs an offline mariadbd bootstrap, so the wrapper
-+  # has to be able to find the server binary without a running
-+  # server to ask.
-+  SET(bindir ${INSTALL_BINDIRABS})
-+  SET(sbindir ${INSTALL_SBINDIRABS})
-+  CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/scripts/mariadb-backup-server.sh
-+    ${CMAKE_CURRENT_BINARY_DIR}/mariadb-backup-server ESCAPE_QUOTES @ONLY)
-+  INSTALL_SCRIPT(${CMAKE_CURRENT_BINARY_DIR}/mariadb-backup-server
-+    DESTINATION ${INSTALL_BINDIR} COMPONENT Backup)
-+
-+  CONFIGURE_FILE(${CMAKE_CURRENT_SOURCE_DIR}/scripts/mbstream-server.sh
-+    ${CMAKE_CURRENT_BINARY_DIR}/mbstream-server COPYONLY)
-+  INSTALL_SCRIPT(${CMAKE_CURRENT_BINARY_DIR}/mbstream-server
-+    DESTINATION ${INSTALL_BINDIR} COMPONENT Backup)
-+
-+  # Must land where the mariadbd process can find it, not merely
-+  # where the wrapper can. Generated above, unconditionally.
-+  INSTALL_SCRIPT(${CMAKE_CURRENT_BINARY_DIR}/mariadb-backup-pipe
-+    DESTINATION ${INSTALL_BINDIR} COMPONENT Backup)
-+ENDIF()
+ --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++# The archive file is named after the start of the current lap
++--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
+ --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
+ --let SIZE= `SELECT $end - $lap + 12288`
+ if (`SELECT $SIZE < 4194304`)
 ```
 
-**File**: `extra/mariabackup/scripts/README.md` (added, +264/-0)
+**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,264 @@
-+# mariadb-backup-server.sh — a BACKUP SERVER wrapper
-+
-+`mariadb-backup-server.sh` makes the server-side `BACKUP SERVER` command look
-+like the old `mariadb-backup` tool. You call it with the familiar
-+`--backup` / `--prepare` / `--copy-back` options; under the hood
-+it just runs `BACKUP SERVER TO '<dir>'` over a normal `mariadb`
-+connection and lets the server do the work. It's plain POSIX `sh`,
-+so it runs anywhere `mariadb-backup` does.
-+
-+You need a server that supports `BACKUP SERVER`, the `mariadb` client on
-+`PATH`, and an account allowed to run `BACKUP SERVER`. The parent of the
-+target directory has to exist and be writable.
-+
-+## Installing / enabling it
-+
-+The wrapper is experimental and off by default. Build with
-+`-DWITH_MARIABACKUP_WRAPPER=ON` and it installs next to the real
-+binaries, under its own names so it never shadows them:
-+
-+```
-+/usr/bin/mariadb-backup          # the C++ binary, unchanged
-+/usr/bin/mariadb-backup-server   # this wrapper
-+/usr/bin/mbstream                # the C++ binary, unchanged
-+/usr/bin/mbstream-server         # the tar-based mbstream shim (for --stream)
-+```
-+
-+To send your existing `mariadb-backup` (and `mbstream`) calls through the
-+wrapper instead, point the names at them yourself — an alias, or a symlink
-+earlier in `PATH`:
-+
-+```sh
-+alias mariadb-backup=mariadb-backup-server
-+alias mbstream=mbstream-server
-+# or
-+ln -s /usr/bin/mariadb-backup-server ~/bin/mariadb-backup
-+ln -s /usr/bin/mbstream-server       ~/bin/mbstream
-+```
-+
-+`mbstream-server` is only needed for `--stream` backups (it extracts the
-+wrapper's tar stream).
-+
-+## Backing up
-+
-+```sh
-+mariadb-backup-server --backup --target-dir=/backup/full
-+```
-+
-+That runs `BACKUP SERVER TO '/backup/full'`. Use `--parallel=N` to ask for N
-+concurrent streams (`OPTIONS CONCURRENT=N`; N=1 is the default and changes
-+nothing).
-+
-+Connection options:
-+`--user`, `--password`, `--host`, `--port`, `--socket`, `--defaults-file`,
-+`--defaults-extra-file` and their short forms are passed straight to
-+the `mariadb` client.
-+
-+`--throttle`, `--no-lock` and `--safe-slave-backup` are accepted and ignored;
-+
-+When the backup finishes the wrapper drops a `backup-prepare.cnf` into the
-+target dir, next to the server's own `backup.cnf`. It records where `mariadbd`
-+lives and the InnoDB layout, so `--prepare` can recover the backup later
-+without you respelling all of that.
-+
-+### Streaming to stdout
-+
-+```sh
-+mariadb-backup-server --backup --stream=tar > /backup/full.tar
-+```
-+
-+`--stream` runs `BACKUP SERVER WITH '<command>'` instead of
-+`... TO '<dir>' OPTIONS CONCURRENT=n`. The server hands the `tar` stream
-+to `mariadb-backup-<command>`, the wrapper collects the parts
-+and writes them to its stdout, so you can redirect to a file
-+or pipe onwards.
-+
-+Two things follow from how `BACKUP SERVER` streams, and both differ from
-+`mariadb-backup`:
-+
-+- **Local only.** The stream command runs *inside the server*, so its output
-+lands on the server's filesystem. The wrapper can only pick it up when it runs
-+on the same host (a shared filesystem), as the user the server writes as
-+(typically `mysql`), or with a `--target-dir` the server can write. A remote
-+`--host` cannot stream this way.
-+
-+- **tar only.** The server emits tar, never `xbstream`. Any `--stream=<format>`
-+value (including `xbstream`) is accepted but the output is always tar.
-+
-+`--target-dir` is optional here; when given it is just the scratch directory for
-+the per-stream parts (otherwise a `mktemp` dir is used).
-+
-+The output is the per-stream tar entries concatenated, with
-+`backup-prepare.cnf` appended as the trailing archive.
-+
-+```sh
-+mkdir restore && tar -xf /backup/full.tar -C restore
-+```
-+
-+After extraction the directory holds the data files, the server's `backup.cnf`
-+*and* the wrapper's `backup-prepare.cnf`, so it can be prepared exactly like a
-+directory backup:
-+
-+```sh
-+mariadb-backup-server --prepare --target-dir=restore
-+```
-+
-+### `mbstream.sh` — the extraction shim
-+
-+The real `mbstream`/`xbstream` binary cannot read the wrapper's stream, because
-+that stream is plain tar, not the `xbstream` format. So a companion shim,
-+`mbstream.sh`, ships next to `mariadb-backup-server.sh` and maps the `mbstream` CLI onto
-+`tar`, letting existing pipelines (and tests) that call `mbstream` keep working
-+unchanged:
-+
-+```sh
-+mbstream-server -x -C restore < /backup/full.tar     # tar -x -C restore
-+mbstream-server -c -C dir file1 file2                # tar -c -C dir file1 file2
-+```
-+
-+Notes:
-+
-+- **Extraction is a plain `tar -x`** — the stream has a single
-+end-of-archive marker
-+
-+- **mbstream-only options are accepted and ignored** —
-+`-p` / `--parallel`, compression flags, `-v` : So legacy
-+invocations don't break.
-+
-+- It understands `-x` (extract, from stdin) and `-c` (create, to stdout),
-+with `-C <dir>`; anything else is treated as a file operand or ignored.
-+
-+- It is a thin tar wrapper, so it only understands the wrapper's tar stre
-```
-
-**File**: `extra/mariabackup/scripts/mariadb-backup-pipe.sh` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+#!/bin/sh
-+# Stream helper for BACKUP SERVER WITH 'pipe'.
-+# The server runs this as "mariadb-backup-pipe <stream>" with
-+# that stream's tar on our standard input, and looks it up
-+# in the PATH of the mariadbd process. We hand the tar to a
-+# named pipe that the caller created and is already draining,
-+# so the backup never lands on disk here.
-+#
-+# The caller (mariadb-backup-server --stream) must
-+# mkfifo .mariadb-backup-pipe-<stream>.tar in the server @@datadir,
-+# start a reader on it, and remove it afterwards.
-+# Relative paths resolve there because @@datadir is the working
-+# directory of the mariadbd process.
-+#
-+# One fifo per stream, so this also works for
-+# BACKUP SERVER WITH ... OPTIONS CONCURRENT=N
-+# where a driver gives every stream its own reader.
-+#
-+# Note that opening a fifo for writing blocks
-+# until a reader opens it, so a caller that creates the fifo
-+# but never reads it will hang the backup while
-+# it holds backup locks.
-+
-+set -e
-+
-+fifo=.mariadb-backup-pipe-$1.tar
-+
-+# Refuse to run unless the caller really did create the fifo:
-+# without this the redirection below would create a regular
-+# file and quietly write the
-+# whole backup into the server data directory.
-+test -p "$fifo"
-+
-+exec cat > "$fifo"
-```
-
-**File**: `extra/mariabackup/scripts/mariadb-backup-server.sh` (added, +405/-0)
-```diff
-@@ -0,0 +1,405 @@
-+#!/bin/sh
-+me=${0##*/}
-+die() {
-+    echo "$me: $*" >&2
-+    exit 1
-+}
-+
-+# Overridable for testing:
-+# MARIADB='mariadb --protocol=tcp', TAR=bsdtar,
-+# MARIADBD='rr record mariadbd'.
-+: "${MARIADB:=mariadb}"
-+: "${TAR:=tar}"
-+
-+MODE=
-+TARGET_DIR=
-+DATADIR=
-+PARALLEL=
-+USE_MEMORY=
-+FORCE_NON_EMPTY=
-+EXPORT=
-+ROLLBACK_XA=
-+MARIADB_OPTS=
-+INNODB_OPTS=
-+MYSQLD_EXTRA=
-+PREPARE_DEFAULTS=
-+ARIA_LOG_DIR=
-+STREAM=
-+
-+while [ $# -gt 0 ]; do
-+    case $1 in
-+    --backup)              MODE=backup ;;
-+    --prepare|--apply-log) MODE=prepare ;;
-+    --copy-back)           MODE=copy-back ;;
-+    --move-back)           MODE=move-back ;;
-+
-+    --target-dir=*) TARGET_DIR=${1#*=} ;;
-+    --datadir=*)    DATADIR=${1#*=} ;;
-+    --aria-log-dir-path=*) ARIA_LOG_DIR=${1#*=} ;;
-+    --use-memory=*) USE_MEMORY=${1#*=} ;;
-+    --parallel=*)   PARALLEL=${1#*=} ;;
-+
-+    --export)                      EXPORT=1 ;;
-+    --rollback-xa)                 ROLLBACK_XA=1 ;;
-+    --force-non-empty-directories) FORCE_NON_EMPTY=1 ;;
-+
-+    --innodb|--innodb=*|--innodb-*|--innodb_*|--skip-innodb-*|--skip_innodb_*)
-+	INNODB_OPTS="$INNODB_OPTS $1" ;;
-+    --tmpdir=*) MYSQLD_EXTRA="$MYSQLD_EXTRA $1" ;;
-+    -t)  MYSQLD_EXTRA="$MYSQLD_EXTRA --tmpdir=$2"; shift ;;
-+    -t*) MYSQLD_EXTRA="$MYSQLD_EXTRA --tmpdir=${1#-t}" ;;
-+    --incremental-basedir=*|--incremental-dir=*)
-+        die "incremental backup/prepare is not supported" ;;
-+    --apply-log-only)
-+        die "--apply-log-only is not supported" ;;
-+    --databases=*|--databases-exclude=*|--tables=*|--tables-exclude=*|--tables-file=*)
-+        die "partial backup needs server-side backup_include/backup_exclude, which doesn't exist yet" ;;
-+    # BACKUP SERVER only ever produces tar
-+    --stream|--stream=*)                          STREAM=1 ;;
-+    --compress|--compress=*|--compress-threads=*) die "--compress is not supported" ;;
-+    --encrypt|--encrypt=*)                        die "--encrypt is not supported" ;;
-+    --innobackupex) die "innobackupex mode is not supported" ;;
-+
-+    --defaults-file=*|--defaults-extra-file=*)
-+        MARIADB_OPTS="$MARIADB_OPTS $1"
-+        PREPARE_DEFAULTS="$PREPARE_DEFAULTS --defaults-extra-file=${1#*=}" ;;
-+    --file-key-management*|--plugin-load-add=*|--loose-file-key-management*|\
-+    --aria-encrypt-tables*|--encrypt-tmp-disk-tables*)
-+        PREPARE_DEFAULTS="$PREPARE_DEFAULTS $1" ;;
-+
-+    --user=*|--password=*|--host=*|--port=*|--socket=*|\
-+    --defaults-group=*|\
-+    --secure-auth|--skip-secure-auth|--ssl|--ssl-verify-server-cert|\
-+    --ssl-ca=*|--ssl-capath=*|--ssl-cert=*|--ssl-cipher=*|\
-+    --ssl-crl=*|--ssl-crlpath=*|--ssl-key=*|--tls-version=*)
-+        MARIADB_OPTS="$MARIADB_OPTS $1" ;;
-+    -p)
-+        if [ -n "${2-}" ] && case $2 in -*) false ;; *) true ;; esac; then
-+            MARIADB_OPTS="$MARIADB_OPTS -p$2"; shift
-+        else
-+            MARIADB_OPTS="$MARIADB_OPTS -p"
-+        fi ;;
-+    -u|-P|-S) MARIADB_OPTS="$MARIADB_OPTS $1 $2"; shift ;;
-+    -H)       MARIADB_OPTS="$MARIADB_OPTS --host=$2"; shift ;;
-+    -p*|-u*|-P*|-S*) MARIADB_OPTS="$MARIADB_OPTS $1" ;;
-+    -H*)      MARIADB_OPTS="$MARIADB_OPTS --host=${1#-H}" ;;
-+
-+    -h)  DATADIR=$2; shift ;;
-+    -h*) DATADIR=${1#-h} ;;
-+
-+    # Everything else is accepted and ignored:
-+    *) ;;
-+    esac
-+    shift
-+done
-+
-+# Streaming spools nothing, so --target-dir is optional there.
-+[ -n "$STREAM" ] || [ -n "$TARGET_DIR" ] || die "--target-dir required"
-+
-+ask() { $MARIADB $MARIADB_OPTS -BN -e "$1" 2>/dev/null; }
-+
-+# mariadb-backup runs a dedicated log_copying_thread()
-+# besides the --parallel data-copy threads,
-+# so --parallel=N is N+1 workers, at least 2, at most 256.
-+concurrent_clause() {
-+    _p=$PARALLEL
-+    while :; do
-+        case $_p in 0?*) _p=${_p#0} ;; *) break ;; esac
-+    done
-+    case $_p in
-+    ''|*[!0-9]*) _c=2 ;;
-+    ????*)       _c=256 ;;
-+    *)           _c=$((_p + 1))
-+                 [ "$_c" -ge 2 ]   || _c=2
-+                 [ "$_c" -le 256 ] || _c=256 ;;
-+    esac
-+    echo ' OPTIONS CONCURRENT='"$_c"
-+}
-+
-+# Print the first mariadbd/mysqld found under basedir $1,
-+# else return 1. CMake substitutes @sbindir@/@bindir@;
-+# unsubstituted they are not absolute, so the case skips them.
-+find_mariadbd() {
-+    for _d in "${1-}/libexec" "${1-}/sbin" "${1-}/bin" '@sbindir@' '@bindir@'
-+    do
-+        case $_d in /*) ;; *) continue ;; esac
-+        for _n in mariadbd mysqld; do
-+            [ -x "$_d/$_n" ] && { printf '%s\n' "$_d/$_n"; return 0; }
-+        done
-+    done
-+    return 1
-+}
-+
-+# Print what --prepare's offline bootstrap needs:
-+# the mariadbd path, the InnoDB parameters, and
-+# how to reload the encryption key plugin.
-+write_prepare_cnf() {
-+    _mariadbd=
-+    _pidfile=$(ask "SELECT @@global.pid_file")
-+    if [ -n "$_pidfile" ] && [ -r "$_pidfile" ]; then
-+        _pid=$(cat "$_pidfile" 2>/dev/null)
-+        [ -n "$_pid" ] && _mariadbd=$(readlink -f "/proc/$_pid/exe" 2>/dev/null)
-+    fi
-+    [ -n "$_mariad
-```
-
-**File**: `extra/mariabackup/scripts/mbstream-server.sh` (added, +63/-0)
-```diff
-@@ -0,0 +1,63 @@
-+#!/bin/sh
-+# mbstream-compatible for the BACKUP SERVER wrapper.
-+#
-+# This maps the mbstream CLI to `tar`:
-+#
-+#   mbstream -x -C <dir>      < archive      ->  tar -x -C <dir>
-+#   mbstream -c <paths...>    > archive      ->  tar -c <paths...>
-+#
-+# mbstream-only options are accepted and ignored so
-+# existing invocations keep working unchanged.
-+me=${0##*/}
-+die() {
-+    echo "$me: $*" >&2
-+    exit 1
-+}
-+
-+# The tar implementation can be overridden for testing.
-+# e.g. TAR=bsdtar.
-+: "${TAR:=tar}"
-+
-+mode=
-+dir=.
-+files=
-+
-+while [ $# -gt 0 ]; do
-+    case $1 in
-+    -x|--extract)            mode=x ;;
-+    -c|--create)             mode=c ;;
-+    -C|--directory)          dir=$2; shift ;;
-+    -C*)                     dir=${1#-C} ;;
-+    --directory=*)           dir=${1#*=} ;;
-+
-+    # mbstream-only flags that have no tar equivalent: drop them.
-+    -p|--parallel)           shift ;;
-+    -p*|--parallel=*)        ;;
-+    --decompress|--compress) ;;
-+    -v|--verbose)            ;;
-+
-+    --)                      shift; break ;;
-+    # Reject anything we do not recognise rather than
-+    # silently ignoring it (e.g. GNU tar's -b takes an argument
-+    # that would otherwise be mistaken for a file operand).
-+    # This is an mbstream-on-tar shim, not tar.
-+    -*)                      die "unsupported option: $1" ;;
-+    *)                       files="$files $1" ;;
-+    esac
-+    shift
-+done
-+
-+while [ $# -gt 0 ]; do
-+    files="$files $1"
-+    shift
-+done
-+
-+case $mode in
-+    # The server's tar carries no end-of-archive marker; only the
-+    # trailing backup-prepare.cnf adds the single end marker
-+    x) exec $TAR -x -f - -C "$dir" ;;
-+    c)
-+        [ -n "$files" ] || files=.
-+        exec $TAR -c -f - -C "$dir" $files ;;
-+    *) die "expected -x (extract) or -c (create)" ;;
-+esac
-```
-
-**File**: `mysql-test/include/have_mariabackup_combination.combinations` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+[CLIENT]
-+
-+[SERVER]
-```
-
-**File**: `mysql-test/include/have_mariabackup_combination.inc` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+if ($MTR_COMBINATION_SERVER)
-+{
-+  --source include/have_mariabackup_wrapper.inc
-+}
-+
-```
-
-**File**: `mysql-test/include/have_mariabackup_wrapper.inc` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+# Redirect `$XTRABACKUP` so existing test invocations like
-+#
-+#     --exec $XTRABACKUP --defaults-file=$MYSQLTEST_VARDIR/my.cnf \
-+#         --backup --target-dir=$targetdir
-+#
-+# run through extra/mariabackup/scripts/mariadb-backup-server.sh — the BACKUP
-+# SERVER compatibility wrapper — without any change to the test body.
-+#
-+#   --source include/have_mariabackup_wrapper.inc
-+#   # ... rest of the test, using $XTRABACKUP as usual ...
-+#
-+#   $XTRABACKUP : now points at mariadb-backup-server.sh
-+
-+--source include/not_windows.inc
-+
-+--let MARIABACKUP_WRAPPER=$MYSQL_TEST_DIR/../extra/mariabackup/scripts/mariadb-backup-server.sh
-+--let MBSTREAM_WRAPPER=$MYSQL_TEST_DIR/../extra/mariabackup/scripts/mbstream-server.sh
-+
-+# The wrapper shells out to the bare `mariadb` client, which
-+# mtr does not put on PATH. Prepend the build's client directories
-+# so it resolves. A `let` with no leading $ is exported to the
-+# environment of later --exec commands.
-+--let PATH=$MYSQL_BINDIR/client:$MYSQL_BINDIR/client_release:$MYSQL_BINDIR/client_debug:$MYSQL_BINDIR/bin:$PATH
-+
-+# --prepare needs the server binary, and @@basedir is the
-+# source tree in an out-of-source build. mtr already found it,
-+# so just hand it over.
-+--let MARIADBD=$MYSQLD
-+
-+--error 0,1
-+perl;
-+my $w = $ENV{MARIABACKUP_WRAPPER};
-+my $m = $ENV{MBSTREAM_WRAPPER};
-+exit 1 unless $w && -x $w && $m && -x $m;
-+exit 1 unless `sh -c "command -v mariadb-backup-pipe"`;
-+exit 0;
-+EOF
-+
-+if ($errno)
-+{
-+  --skip mariadb-backup-server.sh wrapper unavailable (script, mariadb-backup-pipe or sh missing)
-+}
-+
-+--let XTRABACKUP=$MARIABACKUP_WRAPPER
-+--let XBSTREAM=$MBSTREAM_WRAPPER
+@@ -116,6 +116,8 @@ if (`SELECT $n NOT IN (10,18)`)
+ }
+ 
+ --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++# The archive file is named after the start of the current lap
++--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
+ --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
+ --let SIZE= `SELECT $end - $lap + 12288`
+ if (`SELECT $SIZE < 4194304`)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6330** (closed): MDEV-33387 multifactor authentication (@vaintroub)
+- **PR #6323** (2026-12-04): MDEV-42741 innodb_log_archive=ON debug assertion failure (@dr-m)
 - **PR #6314** (2026-12-03): MDEV-42499 don't enclose handlerton members in #ifdef WITH_WSREP (@ayurchen)
 - **PR #6311** (2026-12-03): MDEV-42069: mem_root_dynamic_array_resize_and_set_val does not allow to set values for fixed-size dynamic arrays (@sanja-byelkin)
 - **PR #6310** (2026-12-03): MDEV-42698 add a locking option to wait_for_pending_ops() (@ayurchen)
 - **PR #6306** (2026-12-02): MDEV-42499 Wait for rollback of recovered transactions before IST app… (@sjaakola)
-- **PR #6294** (2026-12-01): MDEV-23818 follow-up: main.client fails on Windows with vardir on another drive (@vaintroub)
-- **PR #6292** (2026-12-02): MDEV-42442 : Cherry-pick test fixes from ES (@janlindstrom)
 
 ---
 
@@ -2515,44 +2051,50 @@ directory, recording what --prepare needs later:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. MDEV-39091 BACKUP SERVER of ENGINE=RocksDB
+## X. MDEV-42741 innodb_log_archive=ON debug assertion failure
 
 **RULE**:
-When implementing operations in `mysql-test/suite/backup/backup_rocksdb.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f980e724`: MDEV-39091 BACKUP SERVER of ENGINE=RocksDB. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e31700a`: MDEV-42741 innodb_log_archive=ON debug assertion failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/backup/backup_rocksdb.result`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-CREATE TABLE tr(a INT PRIMARY KEY, b CHAR(200)) ENGINE=ROCKSDB;
-INSERT INTO tr VALUES (1,'r-one'),(2,'r-two'),(3,'r-three');
-SET GLOBAL rocksdb_force_flush_memtable_now=1;
-connect con1, localhost, root;
-BACKUP SERVER TO 'targetdir2';
-connection default;
-BACKUP SERVER TO '$targetdir';
-connection con1;
-INSERT INTO tr VALUES (4,'r-four');
-# restart: with restart_parameters
-SELECT * FROM tr;
-a	b
-1	r-one
-2	r-two
-3	r-three
-DROP TABLE tr;
-# restart
-SELECT * FROM tr;
-a	b
-1	r-one
-2	r-two
-3	r-three
-4	r-four
-DROP TABLE tr;
+#
+# MDEV-42741 innodb_log_archive=ON recovery fails
+# if the log only contains a checkpoint at the end
+#
+SET GLOBAL innodb_log_archive=OFF;
+SET GLOBAL innodb_file_per_table=OFF;
+Warnings:
+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
+CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
+ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
+SELECT seq a, '' b FROM seq_1_to_14100;
+SET GLOBAL innodb_file_per_table=ON;
+Warnings:
+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
+CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
+SELECT space INTO @space FROM information_schema.innodb_sys_tables
+WHERE name='test/t2';
+SET GLOBAL
+innodb_max_purge_lag_wait=0,
+innodb_log_archive=OFF,
+innodb_log_checkpoint_now=ON,
+innodb_log_file_size=16777216;
+SET @save_dbug= @@GLOBAL.debug_dbug;
+SET GLOBAL innodb_log_archive=ON;
+# Measure the size of a checkpoint that contains FILE_MODIFY
+SET debug_dbug='+d,skip_page_checksum';
+SET GLOBAL innodb_saved_page_number_debug=0;
+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
+SET GLOBAL innodb_log_checkpoint_now=ON;
+# Make the checkpoint end at a
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2562,4 +2104,4 @@ DROP TABLE tr;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f980e724` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e31700a` are properly handled with clean fallback behavior.

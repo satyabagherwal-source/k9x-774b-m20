@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
   "source_version": "hf-thinkingmachines-inkling-2-mini",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:57:34.242Z",
+  "timestamp": "2026-12-04T21:59:46.062Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-thinkingmachines-inkling-2-mini",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) (Revision: `hf-thinkin`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:57:34.242Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T21:59:46.062Z`  
 > **Learning ID**: `learn-huggingface-thinkingmachines-inkling-2-mini`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/thinkingmachines/Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:57:33.285Z  
+> **Harvest Timestamp**: 2026-12-04T21:59:44.947Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 155741 downloads | 6490 likes
+- **Stars / Engagement**: 300528 downloads | 4148 likes
 
 ---
 

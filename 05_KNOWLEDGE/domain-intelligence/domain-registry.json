@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T21:50:05.762Z",
+  "last_updated": "2026-12-04T22:00:08.552Z",
   "total_records": 3359,
   "domains": {
     "A": {
@@ -24836,8 +24836,8 @@
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "repository": "MariaDB/server",
-      "content_hash": "dfbcda6ddca9af55fce823aababb496437068a31762ee21f4108c1a1fb813dd4",
-      "created_at": "2026-12-02T02:56:40.167Z"
+      "content_hash": "a5a070d9688602759bfb8290e3d3328ec06bd37dedee4f2c84a01cdc5cf69451",
+      "created_at": "2026-12-04T22:00:02.767Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -24854,8 +24854,8 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-learnings-architecture-intelligence-mariadb-server-learnings-core.md",
       "repository": "mariadb-server-learnings",
-      "content_hash": "822147d9e63a2edf95bbad79f62377ac762d11ec4d788c85740a14e96346caa2",
-      "created_at": "2026-12-02T02:56:45.283Z"
+      "content_hash": "88953176152e038648bfd33abeb154c812bda13ef50106a9f96ac58db4e9fce9",
+      "created_at": "2026-12-04T22:00:08.552Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-core-i",
@@ -29759,8 +29759,8 @@
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "repository": "emberstack/kubernetes-reflector",
-      "content_hash": "f22df78e8ae2572c80d260858578fb9b2bf9caf599c596690540978e0e3e340d",
-      "created_at": "2026-11-24T15:36:06.993Z"
+      "content_hash": "d353fca2a607dd729259229018421455e24cea80cd09c18eaad8359e725c3d26",
+      "created_at": "2026-12-04T21:59:54.807Z"
     },
     "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",
@@ -29820,8 +29820,8 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-learnings-architecture-intelligence-emberstack-k.md",
       "repository": "emberstack-kubernetes-reflector-learnings",
-      "content_hash": "7937087f3a638735a0b0a02a4a17f829e0b6c671b8d14463704c6d5519f6c0d2",
-      "created_at": "2026-11-24T15:36:14.943Z"
+      "content_hash": "7c131a2db1d539a980ac997e5901d3558f578564945147474f14b35c92f89e14",
+      "created_at": "2026-12-04T22:00:07.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-fibo-2-0-dev-core-invariants",
@@ -37740,8 +37740,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-research-knowledge-intelligence-thinkingmachi.md",
       "repository": "thinkingmachines/Inkling-2-Mini",
-      "content_hash": "9cc0f1d84e273c166c4932a8c64ad48cc5af97399569c956e368f6f9082353be",
-      "created_at": "2026-11-28T04:57:34.243Z"
+      "content_hash": "3a9578ddb3d2f9fb9219805dfd7095e052b0372dacb22549d2bb376d08e1c807",
+      "created_at": "2026-12-04T21:59:46.063Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -37800,8 +37800,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-thinkingmachines-inkling-2-mini-learnings",
-      "content_hash": "485db98b6c16b2bc2f577b56319ff7dc152ce9aa5de97158db2bb53df5e5db9e",
-      "created_at": "2026-11-28T04:57:45.780Z"
+      "content_hash": "3d8655f80d0d8011253c563d385f921381d0a72e8e970839288b6cf84da0e7b8",
+      "created_at": "2026-12-04T22:00:06.272Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria",

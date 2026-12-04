@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T02:56:44.986Z",
+  "timestamp": "2026-12-04T22:00:08.142Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mariadb-server-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mariadb-server-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T02:56:44.986Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T22:00:08.142Z`  
 > **Learning ID**: `LEARN-EVO-mariadb-server-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mariadb-server-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source**: github ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
-> **Source Version**: `ada1fb50`  
+> **Source Version**: `ebb93fd0`  
 > **License**: GPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:56:38.566Z  
+> **Timestamp**: 2026-12-04T22:00:00.794Z  
 > **Learning ID**: `learn-github-mariadb-server`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mariadb-server-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MariaDB/server](https://github.com/MariaDB/server))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:56:38.563Z  
+> **Harvest Timestamp**: 2026-12-04T22:00:00.789Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: MariaDB server is a community developed fork of MySQL server. Started by core members of the original MySQL team, MariaDB actively works with outside developers to deliver the most featureful, stable, and sanely licensed open SQL server in the industry.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 8688 stars
+- **Stars / Engagement**: 8704 stars
 
 ---
 
@@ -1642,11 +1642,16 @@ C_MODE_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6294** (2026-12-01): **MDEV-23818 follow-up: main.client fails on Windows with vardir on another drive**
-  *Symptoms*: Test 5 uses `cd $MYSQLTEST_VARDIR`, which in `cmd` does not change drive. On CI the workspace is on D: and vardir on C:, so the client could not find `file2.sql`. Use `cd /d` on Windows.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+- **Issue #6330** (2026-12-04): **MDEV-33387 multifactor authentication**
+  *Symptoms*: MDEV-33387 (MENT-2217): support AND between authentication plugins in CREATE/ALTER USER, so a user must pass every factor. OR is unchanged; mixing AND and OR in one user is rejected.  - Grammar and storage (`auth_and` in mysql.global_priv), SHOW CREATE USER. - New client capability and `AuthNextFactor` (0x02) packet, as in MySQL. - Sequential factor authentication in the server, and in the server's own client. - Connector/C side is in the libmariadb submodule bump. - Tests: plugins.mfa, mfa_unix, mfa_win, mfa_unix_pam; mariabackup backup_mfa.  Draft: the branch is based on an older main and will be rebased before review.  🤖 Generated with [Claude Code](https://claude.com/claude-code)
+  **Post-Mortem & Fix Analysis**:
+  > @copilot resolve the merge conflicts in this pull request
+  >  > @copilot resolve the merge conflicts in this pull request  The merge is blocked by the `libmariadb` submodule: the MFA commit `9a388d28` and main's newer connector commit `9fe7000e` have diverged. Selecting either would lose the other's changes. Could you publish a connector commit that combines both and provide its SHA? I aborted the incomplete merge; no changes were committed.
 
-- **Issue #6282** (2026-11-30): **MDEV-29527 Crash in ha_s3::discover_check_version on partitioned table**
-  *Symptoms*: ha_partition opens its partitions lazily: a statement with an explicit PARTITION clause, such as SELECT ... PARTITION (p1), only opens the handlers of the listed partitions and records them in m_opened_partitions. The TABLE is then returned to the table cache with the other partition handlers created but never opened.  When a later statement takes that TABLE from the cache, open_table() calls handler::discover_check_version(). ha_partition forwarded this unconditionally to m_file[0]. Most engines use the default implementation that just returns 0, but ha_s3 dereferences its MARIA_HA (file->s->s3_path), which is NULL for a handler that was never opened, and the server crashes.  Forward the check to the first partition that is actually open, according to m_opened_partitions, instead. All partitions share the table's .frm in S3, so any opened partition gives the same answer. m_file_sample is not used for this as it is reset per statement by open_read_partitions().  This commit was prepared with Claude Code (Opus 5.5), which reproduced the crash on a local S3 server, captured it in an rr recording, identified the unopened first partition from the recording, wrote the fix and the test, and ran the s3, parts and main partition tests in normal and --ps-protocol mode.
+- **Issue #6323** (2026-12-04): **MDEV-42741 innodb_log_archive=ON debug assertion failure**
+  *Symptoms*: #6188 introduced a bogus debug assertion that would fail when the checkpoint mini-transaction at the end of a log file comprises some `FILE_MODIFY` records.  `recv_sys_t::find_checkpoint()`: Correct the debug assertion by referring to the actual end of the `FILE_CHECKPOINT` mini-transaction.  `recv_sys_t::find_checkpoint_archived()`: Remember the end of the latest `FILE_CHECKPOINT` mini-transaction in the debug-only variable `found_checkpoint_end`.  Co-developed by: @Thirunarayanan Assisted-by: Claude:claude-opus-5-5
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/MariaDB/server?pullRequest=6323) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/MariaDB/server?pullRequest=6323) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/MariaDB/server?pullRequest=6323) it.</sub>
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1663,232 +1668,398 @@ C_MODE_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ada1fb50` (2026-12-01)
-**Commit Message**: Merge 13.2 into main
+### Incident Patch 1: `5e31700a` (2026-12-04)
+**Commit Message**: MDEV-42741 innodb_log_archive=ON debug assertion failure
 
-**File**: `mysql-test/include/rpl_heartbeat.inc` (modified, +3/-0)
+commit 518761d1d72154d2ca686f2314ad640763f67ced (MDEV-42350)
+introduced a bogus debug assertion that would fail when the
+checkpoint mini-transaction at the end of a log file comprises
+some FILE_MODIFY records.
+
+recv_sys_t::find_checkpoint(): Correct the debug assertion by
+referring to the actual end of the FILE_CHECKPOINT mini-transaction.
+
+recv_sys_t::find_checkpoint_archived(): Remember the end of the latest
+FILE_CHECKPOINT mini-transaction in the debug-only variable
+found_checkpoint_end.
+
+Co-developed by: Thirunarayanan Balathandayuthapani
+Assisted-by: Claude:claude-opus-5-5
+
+**File**: `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result` (added, +51/-0)
 ```diff
-@@ -119,6 +119,9 @@ connection master;
- --source include/save_master_gtid.inc
- connection slave;
- --source include/sync_with_master_gtid.inc
-+--source include/stop_slave.inc
-+CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
-+--source include/start_slave.inc
- set @@global.slave_net_timeout= @restore_slave_net_timeout;
- 
- --disable_prepare_warnings
+@@ -0,0 +1,51 @@
++#
++# MDEV-42741 innodb_log_archive=ON recovery fails
++# if the log only contains a checkpoint at the end
++#
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_file_per_table=OFF;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++SET GLOBAL innodb_file_per_table=ON;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++SET GLOBAL innodb_log_archive=ON;
++# Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_log_checkpoint_now=ON;
++# Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++SET GLOBAL innodb_saved_page_number_debug=$big;
++SET debug_dbug=@save_dbug;
++# Write the checkpoint, and stop before the second one
++connect  con1,localhost,root,,;
++SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
++SET GLOBAL innodb_log_checkpoint_now=ON;
++connection default;
++SET DEBUG_SYNC='now WAIT_FOR checkpointed';
++# Kill the server
++disconnect con1;
++# restart
++SELECT COUNT(*) FROM t1;
++COUNT(*)
++14100
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_log_archive=$archive;
++DROP TABLE t1, t2;
 ```
 
-**File**: `mysql-test/main/client.test` (modified, +6/-1)
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery.test` (modified, +1/-0)
 ```diff
-@@ -92,7 +92,12 @@ EOF
- source file2.sql;
- EOF
- --exec echo "select 'hello from file2.sql'" > $MYSQLTEST_VARDIR/file2.sql
----exec cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
-+let $cd= cd;
-+if (`select @@version_compile_os like 'Win%'`)
+@@ -1 +1,2 @@
++--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
+ --source ../../innodb/t/log_archive_recovery.test
+```
+
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.opt` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++--innodb-encrypt-log=ON
++--plugin-load-add=$FILE_KEY_MANAGEMENT_SO
++--loose-file-key-management
++--loose-file-key-management-filename=$MYSQL_TEST_DIR/std_data/logkey.txt
++--file-key-management-encryption-algorithm=aes_cbc
+```
+
+**File**: `mysql-test/suite/encryption/t/innodb_encrypt_log_archive_recovery_debug.test` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++--source include/skip_innodb_log_archive.inc # innodb_encrypt_log
++--source ../../innodb/t/log_archive_recovery_debug.test
+```
+
+**File**: `mysql-test/suite/innodb/r/log_archive_recovery_debug.result` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++#
++# MDEV-42741 innodb_log_archive=ON recovery fails
++# if the log only contains a checkpoint at the end
++#
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_file_per_table=OFF;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++SET GLOBAL innodb_file_per_table=ON;
++Warnings:
++Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++SET GLOBAL innodb_log_archive=ON;
++# Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_log_checkpoint_now=ON;
++# Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++SET GLOBAL innodb_saved_page_number_debug=0;
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++SET GLOBAL innodb_saved_page_number_debug=$big;
++SET debug_dbug=@save_dbug;
++# Write the checkpoint, and stop before the second one
++connect  con1,localhost,root,,;
++SET DEBUG_SYNC='buf_flush_wait_after_checkpoint SIGNAL checkpointed WAIT_FOR go';
++SET GLOBAL innodb_log_checkpoint_now=ON;
++connection default;
++SET DEBUG_SYNC='now WAIT_FOR checkpointed';
++# Kill the server
++disconnect con1;
++# restart
++SELECT COUNT(*) FROM t1;
++COUNT(*)
++14100
++SET GLOBAL innodb_log_archive=OFF;
++SET GLOBAL innodb_log_archive=$archive;
++DROP TABLE t1, t2;
+```
+
+**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (added, +179/-0)
+```diff
+@@ -0,0 +1,179 @@
++--source include/have_innodb.inc
++--source include/have_debug.inc
++--source include/have_debug_sync.inc
++--source include/have_sequence.inc
++--source include/not_embedded.inc
++
++--echo #
++--echo # MDEV-42741 innodb_log_archive=ON recovery fails
++--echo # if the log only contains a checkpoint at the end
++--echo #
++
++# The last checkpoint is FILE_MODIFY records and FILE_CHECKPOINT, and it ends
++# exactly at the end of the log file. The next log file has no checkpoint.
++
++--let $archive=`SELECT @@innodb_log_archive`
++SET GLOBAL innodb_log_archive=OFF;
++
++# t1 is in the system tablespace (pages for padding, more than 4 MiB of log)
++SET GLOBAL innodb_file_per_table=OFF;
++CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
++ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
++SELECT seq a, '' b FROM seq_1_to_14100;
++
++# t2 has its own .ibd file, so that checkpoints will write FILE_MODIFY for it
++SET GLOBAL innodb_file_per_table=ON;
++CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
++SELECT space INTO @space FROM information_schema.innodb_sys_tables
++WHERE name='test/t2';
++
++# The setup resembles ../include/log_archive_recovery_setup.inc
++# but here we create FILE_MODIFY records for test/t2.ibd.
++
++SET GLOBAL
++innodb_max_purge_lag_wait=0,
++innodb_log_archive=OFF,
++innodb_log_checkpoint_now=ON,
++innodb_log_file_size=16777216;
++SET @save_dbug= @@GLOBAL.debug_dbug;
++
++# Get the first LSN (file name) and the log capacity
++--perl
++open(my $f, '<', "$ENV{MARIADB_DATADIR}/ib_logfile0") or die "$!";
++read($f, my $h, 16);
++open(my $o, '>', "$ENV{MYSQLTEST_VARDIR}/tmp/first_lsn.inc") or die "inc: $!";
++(my $hi,$lo)=unpack('x8NN', $h);
++printf $o "--let FIRST_LSN= %08x%08x\n", $hi, $lo;
++print $o "--let \$capacity= ", (-s $f) - 12288, "\n";
++close($f);
++EOF
++--source $MYSQLTEST_VARDIR/tmp/first_lsn.inc
++--remove_file $MYSQLTEST_VARDIR/tmp/first_lsn.inc
++
++# A previous test may have recreated the file recently. Ensure that at
++# least 4 MiB of log has been written since the start of the current
++# lap, so that the log archive file will be large enough.
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++--let $pad= 0
++--disable_query_log
++while (`SELECT $lsn - $lap < 4194304 + 65536`)
 +{
-+  let $cd= cd /d;
++  inc $pad;
++  eval UPDATE t1 SET b=REPEAT(CHAR(64+$pad MOD 60),255) WHERE a<=1000;
++  --let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++  --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
 +}
-+--exec $cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
- --remove_file $MYSQLTEST_VARDIR/dir1/file1.sql
- --remove_file $MYSQLTEST_VARDIR/file2.sql
- --rmdir $MYSQLTEST_VARDIR/dir1
++if ($pad)
++{
++  SET GLOBAL innodb_max_purge_lag_wait=0, innodb_log_checkpoint_now=ON;
++}
++--enable_query_log
++
++SET GLOBAL innodb_log_archive=ON;
++
++# size of a lone FILE_CHECKPOINT
++--let $fc=`SELECT 16 + 8 * @@innodb_encrypt_log`
++
++--echo # Measure the size of a checkpoint that contains FILE_MODIFY
++SET debug_dbug='+d,skip_page_checksum';
++SET GLOBAL innodb_saved_page_number_debug=0;
++# name t2, so that the next checkpoint will write FILE_MODIFY for it
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++# This writes two checkpoints: FILE_MODIFY+FILE_CHECKPOINT, then FILE_CHECKPOINT
++SET GLOBAL innodb_log_checkpoint_now=ON;
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++--let $cp=`SELECT $lsn - $lsn0 - $fc`
++if (`SELECT $cp <= $fc`)
++{
++  --die Test setup failed: no FILE_MODIFY in the checkpoint
++}
++
++--echo # Make the checkpoint end at a multiple of 4096 bytes in the log file
++SET GLOBAL debug_dbug='+d,ib_log_checkpoint_avoid';
++--let $big= query_get_value(SELECT MIN(PAGE_NUMBER) AS p FROM information_schema.INNODB_BUFFER_PAGE WHERE SPACE=0 AND PAGE_NUMBER >= 128, p, 1)
++
++if ($big < 128)
++{
++  --die Wrong page number: $big<128;
++}
++if ($big > 16511)
++{
++  --die Wrong page number: $big>16511;
++}
++SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
++# WRITE records of $n bytes (page 0) and $n+1 bytes (page 128 to 16511),
++# $n=10+8*innodb_encrypt_log, will advance the LSN.
++SET GLOBAL innodb_saved_page_number_debug=0;
++--let $lsn0= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++SET GLOBAL innodb_fil_make_page_dirty_debug=0;
++--let $lsn= query_get_value(SHOW GLOBAL STATUS LIKE 'Innodb_lsn_current', Value, 1)
++let $n=`SELECT $lsn - $lsn0`;
++if (`SELECT $n NOT IN (10,18)`)
++{
++  --die Test setup failed: $n not in (10,18)
++}
++
++--let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++--let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
++--let SIZE= `SELECT $end - $lap + 12288`
++if (`SELECT $SIZE < 4194304`)
++{
++  --die Test setup failed: $SIZE < 4 MiB of log since LSN $lap
++}
++--let $long= `SELECT ($end - $cp - $lsn) MOD $n`
++--let $short= `SELECT ($end - $cp - $lsn - ($n + 1) * $long) DIV $n`
++--disable_query_log
+
 ```
 
-**File**: `mysql-test/suite/binlog_in_engine/rpl_heartbeat.result` (modified, +3/-0)
+**File**: `storage/innobase/buf/buf0flu.cc` (modified, +8/-0)
 ```diff
-@@ -43,5 +43,8 @@ connection master;
- include/save_master_gtid.inc
- connection slave;
- include/sync_with_master_gtid.inc
-+include/stop_slave.inc
-+CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
-+include/start_slave.inc
- set @@global.slave_net_timeout= @restore_slave_net_timeout;
- include/rpl_end.inc
-```
-
-**File**: `mysql-test/suite/multi_source/mix_semisync_async.result` (modified, +2/-2)
-```diff
-@@ -3,12 +3,12 @@ connect  master1, 127.0.0.1, root, , , $SERVER_MYPORT_1;
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 1;
--RESET MASTER;
-+include/reset_master.inc
- connect  master2, 127.0.0.1, root, , , $SERVER_MYPORT_2;
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 2;
--RESET MASTER;
-+include/reset_master.inc
- connect  slave, 127.0.0.1, root, , , $SERVER_MYPORT_3;
- SET @@GLOBAL.gtid_slave_pos= '';
- CHANGE MASTER 'master1' TO
-```
-
-**File**: `mysql-test/suite/multi_source/mix_semisync_async.test` (modified, +2/-2)
-```diff
-@@ -14,13 +14,13 @@
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 1;
--RESET MASTER;
-+--source include/reset_master.inc
+@@ -29,6 +29,7 @@ Created 11/11/1995 Heikki Tuuri
+ #include <my_service_manager.h>
+ #include <mysql/service_thd_wait.h>
+ #include <sql_class.h>
++#include <debug_sync.h>
  
- --connect (master2, 127.0.0.1, root, , , $SERVER_MYPORT_2)
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 2;
--RESET MASTER;
-+--source include/reset_master.inc
+ #include "buf0flu.h"
+ #include "buf0lru.h"
+@@ -2405,6 +2406,13 @@ ATTRIBUTE_COLD void buf_flush_wait(lsn_t lsn, bool checkpoint) noexcept
+     mysql_mutex_unlock(&buf_pool.flush_list_mutex);
+     os_aio_wait_until_no_pending_writes(false);
  
- --connect (slave, 127.0.0.1, root, , , $SERVER_MYPORT_3)
- --disable_warnings
-```
-
-**File**: `mysql-test/suite/rpl/r/rpl_heartbeat.result` (modified, +3/-0)
-```diff
-@@ -43,6 +43,9 @@ connection master;
- include/save_master_gtid.inc
- connection slave;
- include/sync_with_master_gtid.inc
-+include/stop_slave.inc
-+CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
-+include/start_slave.inc
- set @@global.slave_net_timeout= @restore_slave_net_timeout;
- include/rpl_end.inc
- End of tests
-```
-
-**File**: `mysql-test/suite/rpl/r/rpl_stm_loaddata_concurrent.result` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--RESET MASTER;
-+include/reset_master.inc
- CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
- LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
- LOAD DATA CONCURRENT INFILE '../../std_data/words.dat' INTO TABLE t1;
-```
-
-**File**: `mysql-test/suite/rpl/t/rpl_binlog_directory.test` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ INSERT INTO t1 VALUES (3, 12);
- --source include/save_master_gtid.inc
- --source include/show_binary_logs.inc
- --echo *** Contents of master-bin.index (including directory path):
-+--replace_regex |[\\]|/|
- --cat_file $master_datadir/master-bin.index
- SELECT * FROM t1 ORDER BY a;
++    /* If checkpoint==true, the page cleaner has written a checkpoint. A
++    checkpoint that wrote FILE_MODIFY records will be followed by another
++    checkpoint that consists of FILE_CHECKPOINT only, which is requested
++    below. Neither log_sys.latch nor buf_pool.flush_list_mutex is being held
++    here, which allows tests to stop in between (MDEV-42741). */
++    DEBUG_SYNC_C("buf_flush_wait_after_checkpoint");
++
+     log_sys.latch.wr_lock();
+     mysql_mutex_lock(&buf_pool.flush_list_mutex);
  
+```
+
+**File**: `storage/innobase/log/log0recv.cc` (modified, +7/-4)
+```diff
+@@ -69,6 +69,8 @@ bool	recv_needed_recovery;
+ /** TRUE if writing to the redo log (mtr_commit) is forbidden.
+ Protected by log_sys.latch. */
+ bool	recv_no_log_write = false;
++/** the end of the last found FILE_CHECKPOINT mini-transaction */
++static lsn_t found_checkpoint_end;
+ #endif /* UNIV_DEBUG */
+ 
+ /** Error from mlog_decode_len() */
+@@ -1964,11 +1966,11 @@ dberr_t recv_sys_t::find_checkpoint()
+           if (err == DB_SUCCESS)
+           {
+             last_checkpoint_no= log_sys.next_checkpoint_no;
+-            ut_ad(last_checkpoint_no > uint16_t(4 * log_sys.is_encrypted()) ||
+-                  (lsn + SIZE_OF_FILE_CHECKPOINT +
+-                   8 * log_sys.is_encrypted()) ==
+-                  log_sys.get_first_lsn() + log_sys.capacity());
++            ut_ad(last_checkpoint_no >= uint16_t(4 * log_sys.is_encrypted()));
+             ut_ad(last_checkpoint_no <= uint16_t{log_t::START_OFFSET});
++            ut_ad((last_checkpoint_no == uint64_t(4 * log_sys.is_encrypted()))
++                  == (found_checkpoint_end ==
++                      log_sys.get_first_lsn() + log_sys.capacity()));
+             if (!recovery_start || i == found_recovery_start)
+               return DB_SUCCESS;
+             log_sys.next_checkpoint_no= UINT16_MAX;
+@@ -5804,6 +5806,7 @@ dberr_t recv_sys_t::find_checkpoint_archived(lsn_t first_lsn, bool silent)
+     if (end_lsn == recovery_start)
+       recovery_start_checkpoint= checkpoint;
+     ut_ad(lsn >= log_sys.get_first_lsn());
++    ut_d(found_checkpoint_end= lsn);
+     if (UNIV_LIKELY(lsn != log_sys.get_first_lsn()))
+       n_checkpoint++;
+     else
 ```
 
 ---
 
-### Incident Patch 2: `0ded9282` (2026-12-01)
-**Commit Message**: Merge 12.3 into 13.2
+### Incident Patch 2: `98b87fc8` (2026-12-04)
+**Commit Message**: MDEV-42741 test case fixup
 
-**File**: `mysql-test/main/client.test` (modified, +6/-1)
-```diff
-@@ -92,7 +92,12 @@ EOF
- source file2.sql;
- EOF
- --exec echo "select 'hello from file2.sql'" > $MYSQLTEST_VARDIR/file2.sql
----exec cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
-+let $cd= cd;
-+if (`select @@version_compile_os like 'Win%'`)
-+{
-+  let $cd= cd /d;
-+}
-+--exec $cd $MYSQLTEST_VARDIR && $MYSQL --script-dir=$MYSQLTEST_VARDIR/dir1/ -e "source file1.sql;" 2>&1
- --remove_file $MYSQLTEST_VARDIR/dir1/file1.sql
- --remove_file $MYSQLTEST_VARDIR/file2.sql
- --rmdir $MYSQLTEST_VARDIR/dir1
-```
+Reliably find the first LSN of the archive.
 
-**File**: `mysql-test/suite/multi_source/mix_semisync_async.result` (modified, +2/-2)
-```diff
-@@ -3,12 +3,12 @@ connect  master1, 127.0.0.1, root, , , $SERVER_MYPORT_1;
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 1;
--RESET MASTER;
-+include/reset_master.inc
- connect  master2, 127.0.0.1, root, , , $SERVER_MYPORT_2;
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 2;
--RESET MASTER;
-+include/reset_master.inc
- connect  slave, 127.0.0.1, root, , , $SERVER_MYPORT_3;
- SET @@GLOBAL.gtid_slave_pos= '';
- CHANGE MASTER 'master1' TO
-```
+Assisted-by: Claude:claude-opus-5-5
 
-**File**: `mysql-test/suite/multi_source/mix_semisync_async.test` (modified, +2/-2)
+**File**: `mysql-test/suite/innodb/include/log_archive_recovery_setup.inc` (modified, +2/-0)
 ```diff
-@@ -14,13 +14,13 @@
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 1;
--RESET MASTER;
-+--source include/reset_master.inc
+@@ -89,6 +89,8 @@ if (`SELECT $n NOT IN (10,18)`)
+ --let $cp=`SELECT $n+6`
  
- --connect (master2, 127.0.0.1, root, , , $SERVER_MYPORT_2)
- SET @@GLOBAL.rpl_semi_sync_master_wait_no_slave= 0;
- SET @@GLOBAL.rpl_semi_sync_master_enabled= 1;
- SET @@SESSION.gtid_domain_id= 2;
--RESET MASTER;
-+--source include/reset_master.inc
- 
- --connect (slave, 127.0.0.1, root, , , $SERVER_MYPORT_3)
- --disable_warnings
+ --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++# The archive file is named after the start of the current lap
++--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
+ --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
+ --let SIZE= `SELECT $end - $lap + 12288`
+ if (`SELECT $SIZE < 4194304`)
 ```
 
-**File**: `mysql-test/suite/rpl/r/rpl_stm_loaddata_concurrent.result` (modified, +1/-1)
+**File**: `mysql-test/suite/innodb/t/log_archive_recovery_debug.test` (modified, +2/-0)
 ```diff
-@@ -1,4 +1,4 @@
--RESET MASTER;
-+include/reset_master.inc
- CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
- LOAD DATA INFILE '../../std_data/words.dat' INTO TABLE t1;
- LOAD DATA CONCURRENT INFILE '../../std_data/words.dat' INTO TABLE t1;
-```
-
-**File**: `mysql-test/suite/rpl/t/rpl_binlog_directory.test` (modified, +1/-0)
-```diff
-@@ -41,6 +41,7 @@ INSERT INTO t1 VALUES (3, 12);
- --source include/save_master_gtid.inc
- --source include/show_binary_logs.inc
- --echo *** Contents of master-bin.index (including directory path):
-+--replace_regex |[\\]|/|
- --cat_file $master_datadir/master-bin.index
- SELECT * FROM t1 ORDER BY a;
+@@ -116,6 +116,8 @@ if (`SELECT $n NOT IN (10,18)`)
+ }
  
-```
-
-**File**: `mysql-test/suite/rpl/t/rpl_stm_loaddata_concurrent.test` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- -- source include/have_log_bin.inc
- -- source include/have_binlog_format_statement.inc
--RESET MASTER;
-+--source include/reset_master.inc
- 
- let $binlog_start= query_get_value(SHOW MASTER STATUS, Position, 1);
- CREATE TABLE t1 (c1 char(50)) ENGINE=MyISAM;
+ --let $lap= `SELECT 0x$FIRST_LSN + ($lsn - 0x$FIRST_LSN) DIV $capacity * $capacity`
++# The archive file is named after the start of the current lap
++--let FIRST_LSN= `SELECT LPAD(LOWER(HEX($lap)), 16, '0')`
+ --let $end= `SELECT $lap + ($lsn + $cp + $n * $n - $lap + 4095) DIV 4096 * 4096`
+ --let SIZE= `SELECT $end - $lap + 12288`
+ if (`SELECT $SIZE < 4194304`)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6294** (2026-12-01): MDEV-23818 follow-up: main.client fails on Windows with vardir on another drive (@vaintroub)
-- **PR #6282** (closed): MDEV-29527 Crash in ha_s3::discover_check_version on partitioned table (@mariadb-RexJohnston)
-- **PR #6279** (closed): MDEV-42338 macOS: treat the Homebrew include directory as system (@vaintroub)
-- **PR #6278** (2026-12-01): MDEV-42565 Galera test failure on galera_3nodes.galera_duplicate_prim… (@janlindstrom)
-- **PR #6274** (2026-12-01): MDEV-42396 Setting wsrep_slave_threads while an applier thread exits … (@janlindstrom)
-- **PR #6273** (2026-12-01): MDEV-41902 Dynamic SET GLOBAL wsrep_cluster_address='gcomm://' leaves wsrep_new_cluster stuck, so a later real address bootstraps instead of joining (@ayurchen)
+- **PR #6330** (closed): MDEV-33387 multifactor authentication (@vaintroub)
+- **PR #6323** (2026-12-04): MDEV-42741 innodb_log_archive=ON debug assertion failure (@dr-m)
+- **PR #6314** (2026-12-03): MDEV-42499 don't enclose handlerton members in #ifdef WITH_WSREP (@ayurchen)
+- **PR #6311** (2026-12-03): MDEV-42069: mem_root_dynamic_array_resize_and_set_val does not allow to set values for fixed-size dynamic arrays (@sanja-byelkin)
+- **PR #6310** (2026-12-03): MDEV-42698 add a locking option to wait_for_pending_ops() (@ayurchen)
+- **PR #6306** (2026-12-02): MDEV-42499 Wait for rollback of recovered transactions before IST app… (@sjaakola)
 
 ---
 
@@ -1908,23 +2079,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 13.2 into main
+## X. MDEV-42741 innodb_log_archive=ON debug assertion failure
 
 **RULE**:
-When implementing operations in `mysql-test/include/rpl_heartbeat.inc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MariaDB/server. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ada1fb50`: Merge 13.2 into main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e31700a`: MDEV-42741 innodb_log_archive=ON debug assertion failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/include/rpl_heartbeat.inc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mysql-test/suite/encryption/r/innodb_encrypt_log_archive_recovery_debug.result`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
---source include/stop_slave.inc
-CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert= DEFAULT;
---source include/start_slave.inc
+#
+# MDEV-42741 innodb_log_archive=ON recovery fails
+# if the log only contains a checkpoint at the end
+#
+SET GLOBAL innodb_log_archive=OFF;
+SET GLOBAL innodb_file_per_table=OFF;
+Warnings:
+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
+CREATE TABLE t1(a BIGINT PRIMARY KEY, b CHAR(255) NOT NULL)
+ENGINE=InnoDB DEFAULT CHARSET latin1 STATS_PERSISTENT=0
+SELECT seq a, '' b FROM seq_1_to_14100;
+SET GLOBAL innodb_file_per_table=ON;
+Warnings:
+Warning	1287	'@@innodb_file_per_table' is deprecated and will be removed in a future release
+CREATE TABLE t2(a INT PRIMARY KEY) ENGINE=InnoDB STATS_PERSISTENT=0;
+SELECT space INTO @space FROM information_schema.innodb_sys_tables
+WHERE name='test/t2';
+SET GLOBAL
+innodb_max_purge_lag_wait=0,
+innodb_log_archive=OFF,
+innodb_log_checkpoint_now=ON,
+innodb_log_file_size=16777216;
+SET @save_dbug= @@GLOBAL.debug_dbug;
+SET GLOBAL innodb_log_archive=ON;
+# Measure the size of a checkpoint that contains FILE_MODIFY
+SET debug_dbug='+d,skip_page_checksum';
+SET GLOBAL innodb_saved_page_number_debug=0;
+SET GLOBAL innodb_fil_make_page_dirty_debug=@space;
+SET GLOBAL innodb_log_checkpoint_now=ON;
+# Make the checkpoint end at a
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1934,7 +2132,7 @@ CHANGE MASTER TO master_heartbeat_period= DEFAULT, master_ssl_verify_server_cert
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ada1fb50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e31700a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

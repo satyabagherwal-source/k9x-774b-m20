@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T21:50:05.762Z",
+  "last_updated": "2026-12-04T22:00:08.791Z",
   "total_verified_learnings": 9220,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30557,
+  "total_items": 30561,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -264746,8 +264746,8 @@
       "slug": "mariadb-server",
       "platform": "github",
       "source_url": "https://github.com/MariaDB/server",
-      "source_version": "f980e724",
-      "content_hash": "074ffe200b99bd3c578a2a184ed01ff76124c74599bd1e13f87050676028a91e",
+      "source_version": "ebb93fd0",
+      "content_hash": "4e99bac8f072494944f99ba577cb90106759fb498954c3021e4879da11f55635",
       "dossier_path": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mariadb-server-learnings.md",
       "promoted_rules": [
@@ -264790,6 +264790,11 @@
           "number": 12097,
           "title": "MDEV-39091 BACKUP SERVER of ENGINE=RocksDB",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12302,
+          "title": "MDEV-42741 innodb_log_archive=ON debug assertion failure",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264797,7 +264802,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T20:36:51.133Z",
+      "verified_at": "2026-12-04T22:00:01.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264839,10 +264844,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mariadb-server-architecture-intelligence-mariadb-server-core-invariants.md",
       "title": "Architecture Intelligence: MariaDB/server Core Invariants",
       "repository": "MariaDB/server",
-      "source_version": "ada1fb50",
-      "content_hash": "dfbcda6ddca9af55fce823aababb496437068a31762ee21f4108c1a1fb813dd4",
+      "source_version": "ebb93fd0",
+      "content_hash": "a5a070d9688602759bfb8290e3d3328ec06bd37dedee4f2c84a01cdc5cf69451",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:56:40.167Z"
+      "persisted_at": "2026-12-04T22:00:02.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server",
@@ -264851,10 +264856,10 @@
       "relative_path": "08_VERIFICATION/mariadb-server-verification-protocol-empirical-defect-shield-for-mariadb-server.md",
       "title": "Verification Protocol: Empirical Defect Shield for MariaDB/server",
       "repository": "MariaDB/server",
-      "source_version": "ada1fb50",
-      "content_hash": "3d9a918e0b7cea726cf52697f6a71361265289a34d193330ad6d0dae0b6d1125",
+      "source_version": "ebb93fd0",
+      "content_hash": "67a6ac12b6a05f96723bfac4042e78a4f1971fc2e8bb28cc32efd5f9a513fdaa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:56:40.348Z"
+      "persisted_at": "2026-12-04T22:00:03.003Z"
     },
     "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-folkbench-folkbench-learnings-core-invariant",
@@ -264888,9 +264893,9 @@
       "title": "Architecture Intelligence: mariadb-server-learnings Core Invariants",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "822147d9e63a2edf95bbad79f62377ac762d11ec4d788c85740a14e96346caa2",
+      "content_hash": "88953176152e038648bfd33abeb154c812bda13ef50106a9f96ac58db4e9fce9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:56:45.283Z"
+      "persisted_at": "2026-12-04T22:00:08.552Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-mariadb-server-learnings",
@@ -264900,9 +264905,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mariadb-server-learnings",
       "repository": "mariadb-server-learnings",
       "source_version": "HEAD",
-      "content_hash": "a05fe49c285afb192ae10f27423f8d7b069a2a79b11f13783c2e9ec97dcd9f58",
+      "content_hash": "03549621a0a1853ed9b0e9aa1b2495bc1c8a7945fb2cce4f01f7fa5ed6b6cd97",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T20:38:04.965Z"
+      "persisted_at": "2026-12-04T22:00:08.791Z"
     },
     "rule-8714": {
       "learning_id": "rule-8714",
@@ -289376,8 +289381,8 @@
       "slug": "emberstack-kubernetes-reflector",
       "platform": "github",
       "source_url": "https://github.com/emberstack/kubernetes-reflector",
-      "source_version": "549d8f57",
-      "content_hash": "2055607cfba62ef135de0bc3705ad04f7b83a935f22e370ef2751065866bb970",
+      "source_version": "fae01382",
+      "content_hash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
       "dossier_path": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/emberstack-kubernetes-reflector-learnings.md",
       "promoted_rules": [
@@ -289395,6 +289400,11 @@
           "number": 9826,
           "title": "build(deps): bump gittools/actions",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 12301,
+          "title": "Bump the all-dependencies group with 2 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -289402,7 +289412,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T15:36:06.433Z",
+      "verified_at": "2026-12-04T21:59:53.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289444,10 +289454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-emberstack-kubernetes-reflector-architecture-intelligence-emberstack-kubernetes-.md",
       "title": "Architecture Intelligence: emberstack/kubernetes-reflector Core Invariants",
       "repository": "emberstack/kubernetes-reflector",
-      "source_version": "549d8f57",
-      "content_hash": "f22df78e8ae2572c80d260858578fb9b2bf9caf599c596690540978e0e3e340d",
+      "source_version": "fae01382",
+      "content_hash": "d353fca2a607dd729259229018421455e24cea80cd09c18eaad8359e725c3d26",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T15:36:06.993Z"
+      "persisted_at": "2026-12-04T21:59:54.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-emberstack-kubernetes-reflecto",
@@ -289457,9 +289467,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for emberstack-kubernetes-reflector-learnings",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "5b434eca168af3bc85fa8e0d3370eae626c654b7223ade47ab6efb1315df54b4",
+      "content_hash": "d6a3f117291c40825fc02634bb37f8d2d204f3749b6cd840b43c9962ef1d73f8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T15:36:15.092Z"
+      "persisted_at": "2026-12-04T22:00:07.406Z"
     },
     "rule-9031": {
       "learning_id": "rule-9031",
@@ -289662,9 +289672,9 @@
       "title": "Architecture Intelligence: emberstack-kubernetes-reflector-learnings Core Invariants",
       "repository": "emberstack-kubernetes-reflector-learnings",
       "source_version": "HEAD",
-      "content_hash": "7937087f3a638735a0b0a02a4a17f829e0b6c671b8d14463704c6d5519f6c0d2",
+      "content_hash": "7c131a2db1d539a980ac997e5901d3558f578564945147474f14b35c92f89e14",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T15:36:14.943Z"
+      "persisted_at": "2026-12-04T22:00:07.168Z"
     },
     "learn-huggingface-briaai-fibo-2-0-dev": {
       "learning_id": "learn-huggingface-briaai-fibo-2-0-dev",
@@ -319475,7 +319485,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
       "source_version": "hf-thinkingmachines-inkling-2-mini",
-      "content_hash": "a9ef6070a1513e2043a3184ad5fa98706128e8b5b171ff255da12508c68d78d2",
+      "content_hash": "957d96fa590a03449f01783d497a78bde60a3fbd6a524bae411152397e7ca9cc",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md",
       "promoted_rules": [],
@@ -319484,7 +319494,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T04:57:33.718Z",
+      "verified_at": "2026-12-04T21:59:45.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -319501,9 +319511,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Mini",
       "source_version": "hf-thinkingmachines-inkling-2-mini",
-      "content_hash": "9cc0f1d84e273c166c4932a8c64ad48cc5af97399569c956e368f6f9082353be",
+      "content_hash": "3a9578ddb3d2f9fb9219805dfd7095e052b0372dacb22549d2bb376d08e1c807",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T04:57:34.243Z"
+      "persisted_at": "2026-12-04T21:59:46.063Z"
     },
     "rule-9639": {
       "learning_id": "rule-9639",
@@ -319551,9 +319561,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "485db98b6c16b2bc2f577b56319ff7dc152ce9aa5de97158db2bb53df5e5db9e",
+      "content_hash": "3d8655f80d0d8011253c563d385f921381d0a72e8e970839288b6cf84da0e7b8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T04:57:45.780Z"
+      "persisted_at": "2026-12-04T22:00:06.272Z"
     },
     "candidate_directive-trafficpolicy-prefer-the-parent-on-conflicts-under-deepmergepreferparent": {
       "item_id": "candidate_directive-trafficpolicy-prefer-the-parent-on-conflicts-under-deepmergepreferparent",
@@ -423611,6 +423621,58 @@
       "content_hash": "92da7506f9a6050383a77007f19a82dc8a0cb215b1921816e0d62fb0c518fd4e",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T21:50:03.227Z"
+    },
+    "rule-12301": {
+      "learning_id": "rule-12301",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12301,
+      "title": "Bump the all-dependencies group with 2 updates",
+      "source_url": "https://github.com/emberstack/kubernetes-reflector",
+      "source_version": "fae01382",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T21:59:53.925Z"
+    },
+    "candidate_directive-bump-the-all-dependencies-group-with-2-updates": {
+      "item_id": "candidate_directive-bump-the-all-dependencies-group-with-2-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1J45-bump-the-all-dependencies-group-with-2-updates.md",
+      "title": "Bump the all-dependencies group with 2 updates",
+      "repository": "emberstack-kubernetes-reflector-learnings",
+      "source_version": "HEAD",
+      "content_hash": "67d514b455dc3016cab771f30dcaf16ff4b19f15ec1293d45aac1125c1b90745",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T22:00:06.917Z"
+    },
+    "rule-12302": {
+      "learning_id": "rule-12302",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12302,
+      "title": "MDEV-42741 innodb_log_archive=ON debug assertion failure",
+      "source_url": "https://github.com/MariaDB/server",
+      "source_version": "ebb93fd0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T22:00:01.925Z"
+    },
+    "candidate_directive-mdev-42741-innodb_log_archive-on-debug-assertion-failure": {
+      "item_id": "candidate_directive-mdev-42741-innodb_log_archive-on-debug-assertion-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1K6F-mdev-42741-innodb_log_archive-on-debug-assertion-failure.md",
+      "title": "MDEV-42741 innodb_log_archive=ON debug assertion failure",
+      "repository": "mariadb-server-learnings",
+      "source_version": "HEAD",
+      "content_hash": "443ed1852aa867da892ec7079f8d6b15d9eed6c538855abf47dcce5f4ced7ddf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T22:00:08.298Z"
     }
   },
   "ai-builder-brain": {

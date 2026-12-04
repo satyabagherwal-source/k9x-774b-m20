@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-04T21:50:02.273Z",
-    "lastVerified": "2026-12-04T21:50:02.273Z",
+    "lastChecked": "2026-12-04T22:00:05.736Z",
+    "lastVerified": "2026-12-04T22:00:05.736Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -133,8 +133,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-04T21:09:09.234Z",
-    "lastVerified": "2026-12-04T21:09:09.234Z",
+    "lastChecked": "2026-12-04T21:59:57.287Z",
+    "lastVerified": "2026-12-04T21:59:57.287Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -463,9 +463,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-04T15:41:50.431Z",
+    "lastChecked": "2026-12-04T21:59:52.260Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-04T15:41:50.431Z"
+    "lastVerified": "2026-12-04T21:59:52.260Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1083,11 +1083,21 @@
     "lastVerified": "2026-12-03T19:16:41.665Z"
   },
   "emberstack-kubernetes-reflector": {
-    "name": "kubernetes-reflector",
+    "name": "emberstack/kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-03T22:08:01.314Z",
-    "revisionIdentifier": "549d8f57",
-    "lastVerified": "2026-12-03T22:08:01.314Z"
+    "sourceType": "github",
+    "technology": "C#",
+    "lastChecked": "2026-12-04T21:59:52.790Z",
+    "lastVerified": "2026-12-04T21:59:52.790Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-emberstack-kubernetes-reflector",
+    "contentHash": "5419dbb946b8d944e74b3d29c1d64b34c668b57e73f1a2b7789918c9fd80d4eb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "provablehq-snarkos": {
     "name": "snarkOS",
@@ -6502,14 +6512,14 @@
     "officialUrl": "https://github.com/MariaDB/server",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-03T20:36:50.007Z",
-    "lastVerified": "2026-12-03T20:36:50.007Z",
+    "lastChecked": "2026-12-04T22:00:00.789Z",
+    "lastVerified": "2026-12-04T22:00:00.789Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mariadb-server",
-    "contentHash": "074ffe200b99bd3c578a2a184ed01ff76124c74599bd1e13f87050676028a91e",
+    "contentHash": "4e99bac8f072494944f99ba577cb90106759fb498954c3021e4879da11f55635",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8402,9 +8412,9 @@
   "ronitsingh10-finetune": {
     "name": "FineTune",
     "officialUrl": "https://github.com/ronitsingh10/FineTune",
-    "lastChecked": "2026-12-02T09:38:51.026Z",
+    "lastChecked": "2026-12-04T21:59:47.286Z",
     "revisionIdentifier": "2285279d",
-    "lastVerified": "2026-12-02T09:38:51.026Z"
+    "lastVerified": "2026-12-04T21:59:47.286Z"
   },
   "pola-rs-polars": {
     "name": "pola-rs/polars",
@@ -8655,9 +8665,9 @@
   "mrjackwills-oxker": {
     "name": "oxker",
     "officialUrl": "https://github.com/mrjackwills/oxker",
-    "lastChecked": "2026-12-03T13:59:39.425Z",
+    "lastChecked": "2026-12-04T21:59:42.094Z",
     "revisionIdentifier": "791342c0",
-    "lastVerified": "2026-12-03T13:59:39.425Z"
+    "lastVerified": "2026-12-04T21:59:42.094Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -14894,6 +14904,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
     "contentHash": "9aeeeddf813110649384385672f419a325f1508659990b55303f7c2790b3be20",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-inkling-2-mini": {
+    "name": "thinkingmachines/Inkling-2-Mini",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T21:59:44.947Z",
+    "lastVerified": "2026-12-04T21:59:44.947Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
+    "contentHash": "957d96fa590a03449f01783d497a78bde60a3fbd6a524bae411152397e7ca9cc",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
