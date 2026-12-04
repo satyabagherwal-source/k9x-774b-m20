@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:58:20.449Z",
+  "last_updated": "2026-12-04T00:08:11.382Z",
   "directives": [
     {
       "id": "CD-001",
@@ -51239,14 +51239,14 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-RNL2",
+      "id": "CD-6DAQ",
       "directive_title": "Empirical Invariant Guard in lib.rs",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "meilisearch-meilisearch-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-RNL2-empirical-invariant-guard-in-lib-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6DAQ-empirical-invariant-guard-in-lib-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-24",
+      "date_staged": "2026-12-04",
       "domain_letter": "D"
     },
     {
@@ -103539,6 +103539,24 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4B1952-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-03"
+    },
+    {
+      "id": "CD-REV-143CB9",
+      "directive_title": "Empirical Invariant Guard in lib.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "meilisearch-meilisearch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-143CB9-empirical-invariant-guard-in-lib-rs.md",
+      "staged_date": "2026-12-04"
+    },
+    {
+      "id": "CD-REV-81FC24",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-81FC24-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-04"
     }
   ]
 }

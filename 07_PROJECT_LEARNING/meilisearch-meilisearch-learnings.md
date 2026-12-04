@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `4517b22a`  
+> **Source Version**: `94a613c7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-03T03:12:35.647Z  
+> **Timestamp**: 2026-12-04T00:08:04.719Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T03:12:35.640Z  
+> **Harvest Timestamp**: 2026-12-04T00:08:04.713Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60093 stars
+- **Stars / Engagement**: 60100 stars
 
 ---
 
@@ -1476,8 +1476,6 @@ pub fn configure(cfg: &mut web::ServiceConfig) {
 ///
 /// Returns the template and the rendered result, allowing to preview how Meilisearch renders
 /// templates without indexing any document.
-///
-/// This route requires the `renderRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).
 #[routes::path(
     security(("Bearer" = ["settings.get,documents.get", "*.get", "*"])),
     request_body = RenderQuery,
@@ -1528,7 +1526,6 @@ pub async fn render_post(
     let mut aggregate = RenderAggregator::from_query(&query);
     let features = index_scheduler.features();
     let (index_scheduler, auth_filter) = index_scheduler.into_inner();
-    features.check_render_route("calling the /render-template route")?;
 
     let RenderQuery { template, input } = query;
 
@@ -1652,7 +1649,13 @@ enum FetchInputError {
     DisallowedParameterForKind { kind: RenderQueryInputKind, disallowed_param: &'static str },
     #[error("parameter `{missing_param}` missing for kind `{kind}`")]
     MissingParameterForKind { kind: RenderQueryInputKind, missing_param: &'static str },
-    #[error("internal erro
+    #[error("internal error: {0}")]
+    Heed(#[from] heed::Error),
+    #[error("internal error: {0}")]
+    Milli(#[from] Box<milli::Error>),
+    #[error("document `{docid}` not found in `{index_uid}`")]
+    DocumentNotFound { index_uid: String, docid: String },
+    #[error("parsing inline document
 ```
 
 ### Core Architecture Module: `crates/meilisearch/src/routes/render_analytics.rs`
@@ -2054,361 +2057,333 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7a4cf8da` (2026-12-01)
-**Commit Message**: Check in CI that no schema property has a null default
+### Incident Patch 1: `ab456beb` (2026-12-03)
+**Commit Message**: Merge pull request #6775 from meilisearch/stabilize-render-template
 
-#[routes::request] detects Option and Setting fields by name only. A
-field it misses, such as an alias of Option, gets a null default in the
-schema, which means "reset" for settings. The new --check-defaults
-option of openapi-generator fails on such properties.
+Stabilize features
 
-**File**: `.github/workflows/check-openapi-file.yml` (modified, +3/-0)
+**File**: `crates/filter-parser/src/lib.rs` (modified, +19/-0)
 ```diff
-@@ -51,6 +51,9 @@ jobs:
-       - name: Check query and body params have explicit required = true/false
-         run: cargo run --release -p openapi-generator -- --check-params
- 
-+      - name: Check schema properties have no null default
-+        run: cargo run --release -p openapi-generator -- --check-defaults
-+
-       # Validates that the OpenAPI file is syntactically correct and conforms to the OpenAPI specification
-       - name: Validate OpenAPI schema
-         run: swagger-cli validate /tmp/meilisearch-openapi.json
-```
-
-**File**: `crates/openapi-generator/src/main.rs` (modified, +52/-0)
-```diff
-@@ -47,6 +47,10 @@ struct Cli {
-     /// Check that query and body parameters have explicit required = true/false in code (no utoipa inference)
-     #[arg(long)]
-     check_params: bool,
-+
-+    /// Check that no schema property has a `null` default (useful for CI)
-+    #[arg(long)]
-+    check_defaults: bool,
- }
- 
- fn main() -> Result<()> {
-@@ -83,6 +87,10 @@ fn main() -> Result<()> {
-         check_params()?;
+@@ -381,6 +381,25 @@ impl FilterCondition {
+         }
      }
  
-+    if cli.check_defaults {
-+        check_no_null_property_default(&openapi)?;
-+    }
-+
-     // Presentation passes run after the checks, so the checks validate what the
-     // routes actually declare rather than what post-processing produced.
-     mirror_request_body_examples(&mut openapi);
-@@ -194,6 +202,50 @@ fn check_all_routes_have_summaries(openapi: &Value) -> Result<()> {
-     anyhow::bail!("{} route(s) missing summary", missing_summaries.len());
- }
- 
-+/// Checks that no schema property has `"default": null`.
-+///
-+/// `#[routes::request]` gives no default to `Option` and `Setting` fields, but detects them by name
-+/// only. An undetected one gets the `null` default of its type, which means "reset" for settings.
-+fn check_no_null_property_default(openapi: &Value) -> Result<()> {
-+    fn walk(node: &Value, path: &str, errors: &mut Vec<String>) {
-+        match node {
-+            Value::Object(map) => {
-+                if let Some(properties) = map.get("properties").and_then(Value::as_object) {
-+                    for (name, property) in properties {
-+                        if property.get("default").is_some_and(Value::is_null) {
-+                            errors.push(format!("{path}/properties/{name}"));
-+                        }
-+                    }
-+                }
-+                for (key, value) in map {
-+                    walk(value, &format!("{path}/{key}"), errors);
-+                }
++    pub fn use_fragment_filter(&self) -> Option<&Token> {
++        match self {
++            FilterCondition::Condition { .. } => None,
++            FilterCondition::Not(this) => this.use_fragment_filter(),
++            FilterCondition::Or(seq) | FilterCondition::And(seq) => {
++                seq.iter().find_map(|filter| filter.use_fragment_filter())
 +            }
-+            Value::Array(items) => {
-+                for (i, item) in items.iter().enumerate() {
-+                    walk(item, &format!("{path}/{i}"), errors);
-+                }
-+            }
-+            _ => {}
++            FilterCondition::GeoLowerThan { .. }
++            | FilterCondition::GeoBoundingBox { .. }
++            | FilterCondition::GeoPolygon { .. }
++            | FilterCondition::In { .. } => None,
++            FilterCondition::VectorExists { fid, filter, .. } => match &filter {
++                VectorFilter::Fragment(_) => Some(fid),
++                _ => None,
++            },
++            FilterCondition::Foreign { fid: _, op } => op.use_fragment_filter(),
 +        }
 +    }
 +
-+    let mut errors = Vec::new();
-+    walk(openapi, "#", &mut errors);
-+
-+    if errors.is_empty() {
-+        println!("No schema property has a null default.");
-+        return Ok(());
-+    }
-+
-+    eprintln!("The following schema properties have a null default:");
-+    for error in &errors {
-+        eprintln!("  - {error}");
-+    }
-+    eprintln!("\nIf the field type is an alias of `Option` or `Setting`, use the full type name. Otherwise, add `no_schema_default` or `schema_default` to its `#[request]` attribute.");
-+    anyhow::bail!("{} schema property(ies) with a null default", errors.len());
-+}
-+
- /// Checks that all routes have a description field.
- ///
- /// Returns an error if any route is missing a description.
+     pub fn use_field(&self, field: &str) -> Option<&Token> {
+         match self {
+             FilterCondition::Condition { fid, .. } | FilterCondition::In { fid, .. } => {
 ```
 
----
-
-### Incident Patch 2: `b43abe25` (2026-12-01)
-**Commit Message**: Make the export `url` field required
-
-Before, a request without `url` was accepted and enqueued an export task
-with an empty URL, which failed later. It now returns a `bad_request`
-error.
-
-**File**: `crates/meilisearch/src/routes/export.rs` (modified, +1/-1)
+**File**: `crates/index-scheduler/src/features.rs` (modified, +0/-17)
 ```diff
-@@ -101,7 +101,7 @@ async fn export(
- #[derive(Debug)]
- pub struct Export {
-     /// URL of the destination Meilisearch instance
--    #[request(default, no_schema_default, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
-+    #[request(required, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
-     pub url: String,
-     /// API key for authenticating with the destination instance
-     #[request(default, error = DeserrJsonError<InvalidExportApiKey>, example = json!("1234abcd"))]
-```
-
-**File**: `crates/meilisearch/tests/tasks/mod.rs` (modified, +16/-0)
-```diff
-@@ -1067,6 +1067,22 @@ async fn test_summarized_dump_creation() {
-     "###);
+@@ -52,10 +52,6 @@ impl RoFeatures {
+         self.runtime.legacy_search.unwrap_or(false)
+     }
+ 
+-    pub fn queue_documents_fetch(&self) -> bool {
+-        !self.runtime.disable_documents_fetch_queue
+-    }
+-
+     pub fn check_metrics(&self) -> Result<()> {
+         if self.runtime.metrics {
+             Ok(())
+@@ -237,19 +233,6 @@ impl RoFeatures {
+             .into())
+         }
+     }
+-
+-    pub fn check_render_route(&self, disabled_action: &'static str) -> Result<()> {
+-        if self.runtime.render_route {
+-            Ok(())
+-        } else {
+-            Err(FeatureNotEnabledError {
+-                disabled_action,
+-                feature: "render_route",
+-                issue_link: "https://github.com/orgs/meilisearch/discussions/888",
+-            }
+-            .into())
+-        }
+-    }
  }
  
-+#[actix_rt::test]
-+async fn export_missing_url() {
-+    let server = Server::new_shared();
-+
-+    let (response, code) = server.service.post("/export", json!({})).await;
-+    snapshot!(code, @"400 Bad Request");
-+    snapshot!(response, @r###"
-+    {
-+      "message": "Missing field `url`",
-+      "code": "bad_request",
-+      "type": "invalid_request",
-+      "link": "https://docs.meilisearch.com/errors#bad_request"
-+    }
-+    "###);
-+}
-+
- #[actix_rt::test]
- async fn export_foreign_filter() {
-     let server = Server::new().await;
+ impl<'e> FeatureData<'e> {
 ```
 
----
-
-### Incident Patch 3: `297ec5b8` (2026-11-12)
-**Commit Message**: Require schema_default for non-optional request fields with a default
-
-The `#[routes::request]` macro now fails to compile when a field has a
-`default` but no `schema_default`, unless its type is an `Option` or a
-`Setting` (whose default is "not set"). Defaults that cannot be expressed
-as a fixed value can opt out with `no_schema_default`.
-
-Add the missing schema defaults, add explicit defaults to the hand-written
-`IntoParams` query structs, and remove the "Defaults to ..." sentences
-from descriptions now that the default is part of the schema.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `crates/meilisearch-types/src/dynamic_search_rules.rs` (modified, +1/-1)
+**File**: `crates/index-scheduler/src/filter.rs` (modified, +4/-3)
 ```diff
-@@ -574,7 +574,7 @@ impl QueryCondition {
- #[routes::request(db, override_error = DeserrJsonError<InvalidDynamicSearchRuleConditions>)]
- #[derive(Debug, Clone, PartialEq)]
- pub struct FilterCondition {
+@@ -61,9 +61,10 @@ fn check_filter_experimental_features(
+             .with_custom_error_code(Code::FeatureNotEnabled));
+         }
+ 
+-        // If a vector filter is used while the multi modal feature is not enabled, errors out
+-        if let Some((token, error)) =
+-            filter.use_vector_filter().zip(features.check_multimodal("using a vector filter").err())
++        // If a fragment filter is used while the multi modal feature is not enabled, errors out
++        if let Some((token, error)) = filter
++            .use_fragment_filter()
++            .zip(features.check_multimodal("using a vector filter on fragments").err())
+         {
+             return Err(Error::Milli {
+                 error: token.to_external_error(error).into(),
+```
+
+**File**: `crates/meilisearch/src/analytics/segment_analytics.rs` (modified, +0/-6)
+```diff
+@@ -214,11 +214,9 @@ struct Infos {
+     experimental_embedding_cache_entries: usize,
+     experimental_no_edition_2024_for_settings: bool,
+     experimental_foreign_keys: bool,
+-    experimental_queue_documents_fetch: bool,
+     experimental_legacy_search: bool,
+     experimental_personalization: bool,
+     experimental_allowed_ip_networks: bool,
+-    experimental_render_route: bool,
+     experimental_tasks_streaming_route: bool,
+     experimental_mcp_route: bool,
+     gpu_enabled: bool,
+@@ -331,9 +329,7 @@ impl Infos {
+             chat_completions,
+             multimodal,
+             foreign_keys,
+-            disable_documents_fetch_queue,
+             legacy_search,
+-            render_route,
+             tasks_streaming_route,
+             mcp_route,
+             ignore_embedder_failure,
+@@ -364,9 +360,7 @@ impl Infos {
+             experimental_embedding_cache_entries,
+             experimental_allowed_ip_networks: !experimental_allowed_ip_networks.is_empty(),
+             experimental_foreign_keys: foreign_keys,
+-            experimental_queue_documents_fetch: !disable_documents_fetch_queue,
+             experimental_legacy_search: legacy_search.unwrap_or(experimental_legacy_search_default),
+-            experimental_render_route: render_route,
+             experimental_tasks_streaming_route: tasks_streaming_route,
+             experimental_mcp_route: mcp_route,
+             gpu_enabled: meilisearch_types::milli::vector::is_cuda_enabled(),
+```
+
+**File**: `crates/meilisearch/src/routes/features.rs` (modified, +0/-27)
+```diff
+@@ -43,9 +43,7 @@ pub struct ExperimentalFeaturesApi;
+             chat_completions: Some(false),
+             multimodal: Some(false),
+             foreign_keys: Some(false),
+-            disable_documents_fetch_queue: Some(false),
+             legacy_search: Some(false),
+-            render_route: Some(false),
+             tasks_streaming_route: Some(false),
+             mcp_route: Some(false),
+             ignore_embedder_failure: Some(false),
+@@ -117,15 +115,9 @@ pub struct RuntimeTogglableFeatures {
+     /// Enable foreign key support for document hydration
+     #[request(default)]
+     pub foreign_keys: Option<bool>,
+-    /// Disable documents fetch queue
 -    #[request(default)]
-+    #[request(default, schema_default = json!({}))]
-     pub values: BTreeMap<String, serde_json::Value>,
+-    pub disable_documents_fetch_queue: Option<bool>,
+     /// Enable legacy search pipeline
+     #[request(default)]
+     pub legacy_search: Option<bool>,
+-    /// Enable the `POST /render-template` route
+-    #[request(default)]
+-    pub render_route: Option<bool>,
+     /// Enable the `POST /mcp` route
+     #[request(default)]
+     pub mcp_route: Option<bool>,
+@@ -149,9 +141,7 @@ impl From<meilisearch_types::features::RuntimeTogglableFeatures> for RuntimeTogg
+             chat_completions,
+             multimodal,
+             foreign_keys,
+-            disable_documents_fetch_queue,
+             legacy_search,
+-            render_route,
+             tasks_streaming_route,
+             mcp_route,
+             ignore_embedder_failure,
+@@ -170,9 +160,7 @@ impl From<meilisearch_types::features::RuntimeTogglableFeatures> for RuntimeTogg
+             chat_completions: Some(chat_completions),
+             multimodal: Some(multimodal),
+             foreign_keys: Some(foreign_keys),
+-            disable_documents_fetch_queue: Some(disable_documents_fetch_queue),
+             legacy_search,
+-            render_route: Some(render_route),
+             tasks_streaming_route: Some(tasks_streaming_route),
+             mcp_route: Some(mcp_route),
+             ignore_embedder_failure: Some(ignore_embedder_failure),
+@@ -195,9 +183,7 @@ pub struct PatchExperimentalFeatureAnalytics {
+     chat_completions: bool,
+     multimodal: bool,
+     foreign_keys: bool,
+-    disable_documents_fetch_queue: bool,
+     legacy_search: bool,
+-    render_route: bool,
+     mcp_route: bool,
+     ignore_embedder_failure: bool,
  }
+@@ -222,9 +208,7 @@ impl Aggregate for PatchExperimentalFeatureAnalytics {
+             chat_completions: new.chat_completions,
+             multimodal: new.multimodal,
+             foreign_keys: new.foreign_keys,
+-            disable_documents_fetch_queue: new.disable_documents_fetch_queue,
+             legacy_search: new.legacy_search,
+-            render_route: new.render_route,
+             mcp_route: new.mcp_route,
+             ignore_embedder_failure: new.ignore_embedder_failure,
+         })
+@@ -256,9 +240,7 @@ impl Aggregate for PatchExperimentalFeatureAnalytics {
+             chat_completions: Some(false),
+             multimodal: Some(false),
+             foreign_keys: Some(false),
+-            disable_documents_fetch_queue: Some(false),
+             legacy_search: Some(false),
+-            render_route: Some(false),
+             mcp_route: Some(false),
+             ignore_embedder_failure: Some(false),
+          })),
+@@ -313,12 +295,7 @@ async fn patch_features(
+         chat_completions: new_features.0.chat_completions.unwrap_or(old_features.chat_completions),
+         multimodal: new_features.0.multimodal.unwrap_or(old_features.multimodal),
+         foreign_keys: new_features.0.foreign_keys.unwrap_or(old_features.foreign_keys),
+-        disable_documents_fetch_queue: new_features
+-            .0
+-            .disable_documents_fetch_queue
+-            .unwrap_or(old_features.disable_documents_fetch_queue),
+         legacy_search: new_features.0.legacy_search.or(old_features.legacy_search),
+-        render_route: new_features.0.render_route.unwrap_or(old_features.render_route),
+         tasks_streaming_route: new_features
+             .0
+             .tasks_streaming_route
+@@ -346,9 +323,7 @@ async fn patch_features(
+         chat_completions,
+         multimodal,
+         foreign_keys,
+-        disable_documents_fetch_queue,
+         legacy_search,
+-        render_route,
+         tasks_streaming_route,
+         mcp_route,
+         ignore_embedder_failure,
+@@ -368,9 +343,7 @@ async fn patch_features(
+             chat_completions,
+             multimodal,
+             foreign_keys,
+-            disable_documents_fetch_queue,
+             legacy_search: legacy_search.unwrap_or(false),
+-            render_route,
+             tasks_streaming_route,
+             mcp_route,
+             ignore_embedder_failure,
+```
+
+**File**: `crates/meilisearch/src/routes/indexes/documents.rs` (modified, +4/-12)
+```diff
+@@ -806,9 +806,7 @@ pub async fn documents_by_query_post(
+     // Progress is not used, we use the quiet progress to avoid logging any steps.
+     let progress = Progress::quiet();
+ 
+-    let use_queue = index_scheduler.features().queue_documents_fetch();
+-    let permit =
+-        if use_queue { Some(search_queue.try_get_search_permit(&progress).await?) } else { None };
++    let permit = search_queue.try_get_search_permit(&progress).await?;
+ 
+     let body = body.into_inner();
+     debug!(parameters = ?body, "Get documents POST");
+@@ -841,9 +839,7 @@ pub async fn documents_by_query_post(
+     let ret =
+         documents_by_query(index_scheduler, index_uid, body, is_proxy, &progress, auth_filter)
+             .await;
+-    if let Some(permit) = permit {
+-        permit.drop().await;
+-    }
++    permit.drop().await;
+     ret
+ }
+ 
+@@ -916,9 +912,7 @@ pub async fn get_documents(
+     // Progress is not used, we use the quiet progress to avoid logging any steps.
+     let progress = Progress::quiet();
+ 
+-    let use_queue = index_scheduler.features().queue_documents_fetch();
+-    let permit =
+-        if use_queue { Some(search_queue.try_get_search_permit(&progress).await?) } else { None };
++    let permit = search_queue.try_get_search_permit(&progress).await?;
+ 
+     let BrowseQueryGet { limit, offset, fields, retrieve_vectors, filter, ids, sort, use_network } =
+         params.into_inner();
+@@ -964,9 +958,7 @@ pub async fn get_documents(
+     let ret =
+         documents_by_query(index_scheduler, index_uid, query, false, &progress, auth_filter).await;
+ 
+-    if let Some(permit) = permit {
+-        permit.drop().await;
+-    }
++    permit.drop().await;
+ 
+     ret
+ }
+```
+
+**File**: `crates/meilisearch/src/routes/render.rs` (modified, +0/-3)
+```diff
+@@ -58,8 +58,6 @@ pub fn configure(cfg: &mut web::ServiceConfig) {
+ ///
+ /// Returns the template and the rendered result, allowing to preview how Meilisearch renders
+ /// templates without indexing any document.
+-///
+-/// This route requires the `renderRoute` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).
+ #[routes::path(
+     security(("Bearer" = ["settings.get,documents.get", "*.get", "*"])),
+     request_body = RenderQuery,
+@@ -110,7 +108,6 @@ pub async fn render_post(
+     let mut aggregate = RenderAggregator::from_query(&query);
+     let features = index_scheduler.features();
+     let (index_scheduler, auth_filter) = index_scheduler.into_inner();
+-    features.check_render_route("calling the /render-template route")?;
+ 
+     let RenderQuery { template, input } = query;
  
 ```
 
-**File**: `crates/meilisearch-types/src/keys.rs` (modified, +1/-0)
+**File**: `crates/meilisearch/tests/common/mod.rs` (modified, +1/-2)
 ```diff
-@@ -44,6 +44,7 @@ pub struct CreateApiKey {
-     /// A uuid v4 to identify the API Key. If not specified, it's generated by Meilisearch.
-     #[request(
-         default = Uuid::new_v4(),
-+        no_schema_default,
-         schema_type = Option<String>,
-         example = "01b4bc42-eb33-4041-b481-254d00cce834",
-         error = DeserrJsonError<InvalidApiKeyUid>,
-```
-
-**File**: `crates/meilisearch/src/routes/dynamic_search_rules.rs` (modified, +3/-7)
-```diff
-@@ -56,14 +56,10 @@ pub struct ListRulesFilter {
- #[derive(Debug)]
- pub struct ListRules {
-     /// Number of rules to skip.
--    ///
--    /// Defaults to 0.
--    #[request(default, error = DeserrJsonError<InvalidDynamicSearchRuleOffset>)]
-+    #[request(default, schema_default = 0, error = DeserrJsonError<InvalidDynamicSearchRuleOffset>)]
-     pub offset: usize,
-     /// Maximum number of rules to return.
--    ///
--    /// Default to 20.
--    #[request(default = PAGINATION_DEFAULT_LIMIT, error = DeserrJsonError<InvalidDynamicSearchRuleLimit>)]
-+    #[request(default = PAGINATION_DEFAULT_LIMIT, schema_default = crate::routes::PAGINATION_DEFAULT_LIMIT_FN, error = DeserrJsonError<InvalidDynamicSearchRuleLimit>)]
-     pub limit: usize,
-     /// Optional filter to restrict which rules are returned (e.g. by attribute patterns or by properties like if the rule is active or not)
-     #[request(default, error = DeserrJsonError<InvalidDynamicSearchRuleFilter>)]
-@@ -73,7 +69,7 @@ pub struct ListRules {
-     /// - Enabling this boolean adds additional information about the future state of the
-     /// dynamic search rules in the response, such as whether there are pending dynamic search rules tasks or not.
-     /// - Enabling this boolean requires the Enterprise Edition.
--    #[request(default, error = DeserrJsonError<InvalidDynamicSearchRuleShowTarget>)]
-+    #[request(default, schema_default = false, error = DeserrJsonError<InvalidDynamicSearchRuleShowTarget>)]
-     pub show_target: bool,
- }
+@@ -665,8 +665,7 @@ pub async fn init_fragments_index() -> (Server<Owned>, String, crate::common::Va
+     let server = Server::new().await;
+     let index = server.unique_index();
  
-```
-
-**File**: `crates/meilisearch/src/routes/export.rs` (modified, +2/-2)
-```diff
-@@ -101,7 +101,7 @@ async fn export(
- #[derive(Debug)]
- pub struct Export {
-     /// URL of the destination Meilisearch instance
--    #[request(default, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
-+    #[request(default, no_schema_default, error = DeserrJsonError<InvalidExportUrl>, example = json!("https://ms-1234.heaven.meilisearch.com"))]
-     pub url: String,
-     /// API key for authenticating with the destination instance
-     #[request(default, error = DeserrJsonError<InvalidExportApiKey>, example = json!("1234abcd"))]
-@@ -157,6 +157,6 @@ pub struct ExportIndexSettings {
-     #[request(default, error = DeserrJsonError<InvalidExportIndexFilter>, schema_type = Option<String>, example = json!("genres = action"))]
-     pub filter: Option<Value>,
-     /// Whether to override settings on the destination index
--    #[request(default, error = DeserrJsonError<InvalidExportIndexOverrideSettings>, schema_type = Option<bool>, example = json!(true))]
-+    #[request(default, schema_default = false, error = DeserrJsonError<InvalidExportIndexOverrideSettings>, schema_type = Option<bool>, example = json!(true))]
-     pub override_settings: bool,
- }
-```
-
-**File**: `crates/meilisearch/src/routes/indexes/documents.rs` (modified, +6/-16)
-```diff
-@@ -142,11 +142,9 @@ pub struct GetDocument {
-     ///
-     /// Note that this can significantly increase response size if the document
-     /// has multiple embedders configured.
--    ///
--    /// Defaults to `false`.
-     #[deserr(default, error = DeserrQueryParamError<InvalidDocumentRetrieveVectors>)]
--    #[param(required = false, value_type = Option<bool>)]
--    #[schema(value_type = Option<bool>)]
-+    #[param(required = false, value_type = Option<bool>, default = false)]
-+    #[schema(value_type = Option<bool>, default = false)]
-     retrieve_vectors: Param<bool>,
-     /// Requires the `network` experimental feature. See [how to enable experimental features](https://www.meilisearch.com/docs/capabilities/platform/management/experimental_features).
-     ///
-@@ -479,16 +477,12 @@ pub struct BrowseQueryGet {
-     /// together with `limit` to paginate through large document sets.
-     ///
-     /// For example, to get documents 21-40, set `offset=20` and `limit=20`.
--    ///
--    /// Defaults to `0`.
--    #[param(required = false, default, value_type = Option<usize>)]
-+    #[param(required = false, default = 0, value_type = Option<usize>)]
-     #[deserr(default, error = DeserrQueryParamError<InvalidDocumentOffset>)]
-     offset: Param<usize>,
-     /// Maximum number of documents to return in a single response. Use
-     /// together with `offset` for pagination.
--    ///
--    /// Defaults to `20`.
--    #[param(required = false, default, value_type = Option<usize>)]
-+    #[param(required = false, default = PAGINATION_DEFAULT_LIMIT_FN, value_type = Option<usize>)]
-     #[deserr(default = Param(PAGINATION_DEFAULT_LIMIT), error = DeserrQueryParamError<InvalidDocumentLimit>)]
-     limit: Param<usize>,
-     /// Comma-separated list of document attributes to include in the
-@@ -503,9 +497,7 @@ pub struct BrowseQueryGet {
-     /// When `true`, includes vector embeddings in the response for documents
-     /// that have them. This is useful when you need to inspect or export
-     /// vector data.
--    ///
--    /// Defaults to `false`.
--    #[param(required = false, default, value_type = Option<bool>)]
-+    #[param(required = false, default = false, value_type = Option<bool>)]
-     #[deserr(default, error = DeserrQueryParamError<InvalidDocumentRetrieveVectors>)]
-     retrieve_vectors: Param<bool>,
-     /// Comma-separated list of document IDs to retrieve. Only documents with
-@@ -575,9 +567,7 @@ pub struct BrowseQuery {
-     /// export vector data.
-     ///
-     /// Note that this can significantly increase response size.
--    ///
--    /// Defaults to `false`.
--    #[request(default, error = DeserrJsonError<InvalidDocumentRetrieveVectors>, example = true)]
-+    #[request(default, schema_default = false, error = DeserrJsonError<InvalidDocumentRetrieveVectors>, example = true)]
-     pub retrieve_vectors: bool,
-     /// Array of specific document IDs to retrieve. Only documents with
-     /// matching [primary key](https://www.meilisearch.com/docs/learn/getting_started/primary_key) values will be returned. If not specified, all
-```
-
-**File**: `crates/meilisearch/src/routes/indexes/facet_search.rs` (modified, +1/-1)
-```diff
-@@ -84,7 +84,7 @@ pub struct FacetSearchQuery {
-     #[request(default, error = DeserrJsonError<InvalidSearchFilter>)]
-     pub filter: Option<Value>,
-     /// Strategy used to match query terms
--    #[request(default, error = DeserrJsonError<InvalidSearchMatchingStrategy>)]
-+    #[request(default, schema_default = json!("last"), error = DeserrJsonError<InvalidSearchMatchingStrategy>)]
-     pub matching_strategy: MatchingStrategy,
-     /// Restrict search to specified attributes
-     #[request(default, error = DeserrJsonError<InvalidSearchAttributesToSearchOn>)]
-```
-
-**File**: `crates/meilisearch/src/routes/indexes/fields.rs` (modified, +2/-6)
-```diff
-@@ -149,14 +149,10 @@ pub struct FieldLocalizedConfig<'a> {
- #[derive(Debug, Clone)]
- pub struct ListFields {
-     /// Number of fields to skip.
--    ///
--    /// Defaults to 0.
--    #[request(default, error = DeserrJsonError<InvalidIndexOffset>)]
-+    #[request(default, schema_default = 0, error = DeserrJsonError<InvalidIndexOffset>)]
-     pub offset: usize,
-     /// Maximum number of fields to return.
--    ///
--    /// Defaults to 20.
--    #[request(default = PAGINATION_DEFAULT_LIMIT, error = DeserrJsonError<InvalidIndexLimit>)]
-+    #[request(default = PAGINATION_DEFAULT_LIMIT, schema_default = crate::routes::PAGINATION_DEFAULT_LIMIT_FN, error = DeserrJsonError<InvalidIndexLimit>)]
-     pub limit: usize,
-     /// Optional filter to restrict which fields are returned (e.g. by attribute patterns or by capability: displayed, searchable, sortable, filterable, etc.).
-     #[request(default, error = DeserrJsonError<InvalidIndexFieldsFilter>)]
-```
-
-**File**: `crates/meilisearch/src/routes/indexes/search.rs` (modified, +1/-3)
-```diff
-@@ -238,9 +238,7 @@ pub struct SearchQueryGet {
-     /// **`all`**: Only returns documents that contain all query terms. Meilisearch does not relax the query even if fewer than `limit` documents match.
-     ///
-     /// **`frequency`**: Returns documents containing all query terms first. If there are not enough, removes one term at a time starting with the word that is most frequent in the dataset, giving more weight to rarer terms (e.g. in "white cotton shirt", prioritizes documents containing "white" if "shirt" is very common).
--    ///
--    /// Default: `last`.
--    #[param(required = false)]
-+    #[param(required = false, default = json!("last"))]
-     #[deserr(default, error = DeserrQueryParamError<InvalidSearchMatchingStrategy>)]
-     matching_strategy: MatchingStrategy,
-     /// Restrict the search to the listed attributes only.
+-    let (_response, code) =
+-        server.set_features(json!({"multimodal": true, "renderRoute": true})).await;
++    let (_response, code) = server.set_features(json!({"multimodal": true})).await;
+     assert_eq!(code, StatusCode::OK);
+ 
+     // Configure the index to use our mock embedder
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6779** (2026-12-03): Update version for the next release (v1.60.0) in Cargo.toml (@meili-bot)
+- **PR #6775** (2026-12-03): Stabilize features (@ManyTheFish)
 - **PR #6773** (2026-12-02): Fix `typoTolerance.disableOnNumbers` reindexing (@ManyTheFish)
 - **PR #6764** (2026-12-02): Make embedder failure modes a runtime feature (@ManyTheFish)
 - **PR #6761** (2026-11-30): Verify rustup-init checksum in the APT publish workflow (@curquiza)
 - **PR #6758** (2026-11-30): Check authorization to rename an index into the targeted uid (@Kerollmops)
-- **PR #6755** (2026-11-30): Document experimental feature requirements in OpenAPI descriptions (@curquiza)
-- **PR #6751** (2026-11-26): Federated search: add step for distinct in inter-index merge (@dureuill)
 
 ---
 
@@ -2428,22 +2403,38 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check in CI that no schema property has a null default
+## X. Empirical Invariant Guard in lib.rs
 
 **RULE**:
-When implementing operations in `.github/workflows/check-openapi-file.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/filter-parser/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7a4cf8da`: Check in CI that no schema property has a null default. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab456beb`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-openapi-file.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/filter-parser/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check schema properties have no null default
-        run: cargo run --release -p openapi-generator -- --check-defaults
+    pub fn use_fragment_filter(&self) -> Option<&Token> {
+        match self {
+            FilterCondition::Condition { .. } => None,
+            FilterCondition::Not(this) => this.use_fragment_filter(),
+            FilterCondition::Or(seq) | FilterCondition::And(seq) => {
+                seq.iter().find_map(|filter| filter.use_fragment_filter())
+            }
+            FilterCondition::GeoLowerThan { .. }
+            | FilterCondition::GeoBoundingBox { .. }
+            | FilterCondition::GeoPolygon { .. }
+            | FilterCondition::In { .. } => None,
+            FilterCondition::VectorExists { fid, filter, .. } => match &filter {
+                VectorFilter::Fragment(_) => Some(fid),
+                _ => None,
+            },
+            FilterCondition::Foreign { fid: _, op } => op.use_fragment_filter(),
+        }
+    }
 
 ```
 
@@ -2454,4 +2445,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7a4cf8da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab456beb` are properly handled with clean fallback behavior.

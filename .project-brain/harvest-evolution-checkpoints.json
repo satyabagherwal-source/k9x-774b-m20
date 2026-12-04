@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:58:21.927Z",
+  "last_updated": "2026-12-04T00:08:12.957Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-03T22:37:56.750Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-03T23:58:20.459Z",
+      "processed_at": "2026-12-04T00:08:11.396Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1908,7 +1908,7 @@
       "staged_for_review": 1
     },
     "hf-comfy-org-wan-2.2-learnings.md": {
-      "processed_at": "2026-11-29T03:27:24.826Z",
+      "processed_at": "2026-12-04T00:08:09.336Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2008,7 +2008,7 @@
       "staged_for_review": 0
     },
     "meilisearch-meilisearch-learnings.md": {
-      "processed_at": "2026-12-03T03:12:47.347Z",
+      "processed_at": "2026-12-04T00:08:09.910Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4343,7 +4343,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 7464,
+  "total_dossiers_evaluated": 7467,
   "total_canonical_promoted": 703,
-  "total_staged_for_review": 5644
+  "total_staged_for_review": 5646
 }

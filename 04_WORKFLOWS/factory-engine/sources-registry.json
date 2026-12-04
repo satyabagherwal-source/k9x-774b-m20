@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-03T23:58:18.343Z",
-    "lastVerified": "2026-12-03T23:58:18.343Z",
+    "lastChecked": "2026-12-04T00:08:09.159Z",
+    "lastVerified": "2026-12-04T00:08:09.159Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -196,14 +196,14 @@
     "officialUrl": "https://github.com/meilisearch/meilisearch",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T03:12:35.640Z",
-    "lastVerified": "2026-12-03T03:12:35.640Z",
+    "lastChecked": "2026-12-04T00:08:04.713Z",
+    "lastVerified": "2026-12-04T00:08:04.713Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meilisearch-meilisearch",
-    "contentHash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+    "contentHash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -303,8 +303,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-03T23:29:55.417Z",
-    "lastVerified": "2026-12-03T23:29:55.417Z",
+    "lastChecked": "2026-12-04T00:08:02.848Z",
+    "lastVerified": "2026-12-04T00:08:02.848Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1577,9 +1577,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-03T19:16:46.452Z",
+    "lastChecked": "2026-12-04T00:07:57.816Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-03T19:16:46.452Z"
+    "lastVerified": "2026-12-04T00:07:57.816Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2078,8 +2078,8 @@
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-03T04:34:39.138Z",
-    "lastVerified": "2026-12-03T04:34:39.138Z",
+    "lastChecked": "2026-12-04T00:07:55.461Z",
+    "lastVerified": "2026-12-04T00:07:55.461Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-chaos-mesh-chaos-mesh",
@@ -3070,9 +3070,9 @@
   "runanywhereai-runanywhere-sdks": {
     "name": "runanywhere-sdks",
     "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
-    "lastChecked": "2026-12-01T17:41:12.644Z",
+    "lastChecked": "2026-12-04T00:07:53.044Z",
     "revisionIdentifier": "87865ea8",
-    "lastVerified": "2026-12-01T17:41:12.644Z"
+    "lastVerified": "2026-12-04T00:07:53.044Z"
   },
   "cdk-team-cdk": {
     "name": "CDK",
@@ -3560,9 +3560,9 @@
   "kuberwastaken-claurst": {
     "name": "claurst",
     "officialUrl": "https://github.com/Kuberwastaken/claurst",
-    "lastChecked": "2026-12-02T21:19:28.411Z",
+    "lastChecked": "2026-12-04T00:07:47.807Z",
     "revisionIdentifier": "62b1b79f",
-    "lastVerified": "2026-12-02T21:19:28.411Z"
+    "lastVerified": "2026-12-04T00:07:47.807Z"
   },
   "hf-google-bert-bert-base-uncased": {
     "name": "google-bert/bert-base-uncased",
@@ -13041,6 +13041,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-speridlabs-idol",
     "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-wan-2.2": {
+    "name": "Comfy-Org/Wan-2.2",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-04T00:07:50.661Z",
+    "lastVerified": "2026-12-04T00:07:50.661Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

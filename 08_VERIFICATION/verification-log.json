@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-TKMK",
-    "timestamp": "2026-12-02T11:34:43.628Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261202-7J58",
-    "timestamp": "2026-12-02T11:45:34.892Z",
-    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-    "contentHash": "65e1edac2078c51371db3e9fdaa61f508373af23885d73759b07957d88864265",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-7L49",
     "timestamp": "2026-12-02T11:45:37.449Z",
     "repository": "yyjeqhc/webcodex",
@@ -7492,6 +7462,36 @@
     "contentHash": "e3e27816ab0d46cf29d5f8b727900310800771b93b5ebd9681cf7e18d2e91257",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-5YFF",
+    "timestamp": "2026-12-04T00:07:51.435Z",
+    "repository": "Comfy-Org/Wan-2.2",
+    "learningId": "learn-huggingface-comfy-org-wan-2-2",
+    "contentHash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-69EO",
+    "timestamp": "2026-12-04T00:08:05.664Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

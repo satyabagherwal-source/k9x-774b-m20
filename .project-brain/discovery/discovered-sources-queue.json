@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-03T23:49:28.412Z",
+  "updated_at": "2026-12-04T00:08:10.306Z",
   "stats": {
-    "total_discovered": 14088,
-    "approved_pending_harvest": 13385,
+    "total_discovered": 14089,
+    "approved_pending_harvest": 13386,
     "harvested_count": 0,
     "rejected_count": 703,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 13402,
+      "COMMUNITY_AND_EXPERT": 13403,
       "OFFICIAL_DOCUMENTATION": 392,
       "STANDARDS_AND_SPECIFICATIONS": 181,
       "ENGINEERING_BLOGS": 8,
@@ -305045,6 +305045,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-shardingsphere-learnings.md",
         "fileName": "apache-shardingsphere-learnings.md"
+      }
+    },
+    "SRC-851316A520B5": {
+      "id": "SRC-851316A520B5",
+      "url": "https://github.com/orgs/meilisearch/discussions/888",
+      "title": "https://github.com/orgs/meilisearch/discussions/888",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-04T00:08:10.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
+        "fileName": "meilisearch-meilisearch-learnings.md"
       }
     }
   }

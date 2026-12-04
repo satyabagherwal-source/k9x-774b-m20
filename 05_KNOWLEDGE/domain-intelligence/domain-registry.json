@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-03T23:58:21.678Z",
+  "last_updated": "2026-12-04T00:08:12.733Z",
   "total_records": 3273,
   "domains": {
     "A": {
@@ -9133,8 +9133,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-research-knowledge-intelligence-comfy-org-wan-2-2-core-inva.md",
       "repository": "Comfy-Org/Wan-2.2",
-      "content_hash": "839567e628b91a224275838699e0eaf502346ca542506f283df66c0a54707e5f",
-      "created_at": "2026-11-29T03:27:13.460Z"
+      "content_hash": "76b11c3e833358e480d15131924a946a8d7a01c6169481cb979f56ec802534de",
+      "created_at": "2026-12-04T00:07:51.713Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-core-invariants",
@@ -9220,8 +9220,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-wan-2-2-learnings-research-knowledge-intelligence-hf-comfy-org-wan-.md",
       "repository": "hf-comfy-org-wan-2.2-learnings",
-      "content_hash": "1ecb142634b068fc9d32c04540aeddad6aa4687f0980cf565f066b5d228a0b35",
-      "created_at": "2026-11-29T03:27:25.177Z"
+      "content_hash": "585a219c8fc9de9fd83b902750ada5bba5e7b7b9b734a810275c7e0aa9b78967",
+      "created_at": "2026-12-04T00:08:09.638Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -10033,8 +10033,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "bf972ae077e04b4da452fbc45b09f50eff6b7aad0772284652df805955331e61",
-      "created_at": "2026-12-03T03:12:38.033Z"
+      "content_hash": "ed2f47034d5916fba466d9975285c66a0a3facd98b79a25cc3a11b85942d2f96",
+      "created_at": "2026-12-04T00:08:06.193Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -10102,8 +10102,8 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-learnings-technical-construction-intelligence-meilisearc.md",
       "repository": "meilisearch-meilisearch-learnings",
-      "content_hash": "4b769abafc346c27db3a4bace05262f0cafd0ca55cc85c2ea5106b9d33842af4",
-      "created_at": "2026-12-03T03:12:48.851Z"
+      "content_hash": "b428ac3c30f0eafd9c4612b87c8ad1ee88975fba2ae3e0f7e71ddbe26d85883d",
+      "created_at": "2026-12-04T00:08:10.944Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -18923,8 +18923,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "527c47717ca50241c703b7ad958323bfca657825adce4173b3be8d81b4daa4d0",
-      "created_at": "2026-12-03T23:58:21.678Z"
+      "content_hash": "e637de82884bf8c959d90de6102c7abd10aace96b8e9865f9cac4a3ce1630aea",
+      "created_at": "2026-12-04T00:08:12.733Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

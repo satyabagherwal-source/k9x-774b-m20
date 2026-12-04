@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-03T23:58:06.547Z",
+  "last_updated": "2026-12-04T00:08:05.678Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9726,14 +9726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meilisearch-meilisearch",
-      "content_hash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
-      "verified_at": "2026-12-03T03:12:37.359Z",
+      "content_hash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
+      "verified_at": "2026-12-04T00:08:05.677Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T03:12:37.359Z"
+      "last_updated": "2026-12-04T00:08:05.677Z"
     },
     "dip/cmdk": {
       "repository": "dip/cmdk",
@@ -17496,14 +17496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
-      "content_hash": "261f347f590325529fab3a77635c6f97cffc5da7d04d531a8f3a69028b90c2a8",
-      "verified_at": "2026-11-29T03:27:13.144Z",
+      "content_hash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
+      "verified_at": "2026-12-04T00:07:51.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T03:27:13.144Z"
+      "last_updated": "2026-12-04T00:07:51.449Z"
     },
     "vercel-labs/agent-desktop": {
       "repository": "vercel-labs/agent-desktop",

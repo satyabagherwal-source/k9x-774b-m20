@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-03T23:58:21.678Z",
+  "last_updated": "2026-12-04T00:08:12.733Z",
   "total_verified_learnings": 9207,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112306,9 +112306,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Wan-2.2 Core Invariants",
       "repository": "Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "839567e628b91a224275838699e0eaf502346ca542506f283df66c0a54707e5f",
+      "content_hash": "76b11c3e833358e480d15131924a946a8d7a01c6169481cb979f56ec802534de",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:27:13.460Z"
+      "persisted_at": "2026-12-04T00:07:51.713Z"
     },
     "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745": {
       "item_id": "candidate_directive-flush-cookie-stores-to-disk-before-quitting-55745",
@@ -112474,9 +112474,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-wan-2.2-learnings Core Invariants",
       "repository": "hf-comfy-org-wan-2.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ecb142634b068fc9d32c04540aeddad6aa4687f0980cf565f066b5d228a0b35",
+      "content_hash": "585a219c8fc9de9fd83b902750ada5bba5e7b7b9b734a810275c7e0aa9b78967",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T03:27:25.177Z"
+      "persisted_at": "2026-12-04T00:08:09.638Z"
     },
     "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-electron-electron-learnings-core-invariants",
@@ -113817,10 +113817,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "4517b22a",
-      "content_hash": "bf972ae077e04b4da452fbc45b09f50eff6b7aad0772284652df805955331e61",
+      "source_version": "94a613c7",
+      "content_hash": "ed2f47034d5916fba466d9975285c66a0a3facd98b79a25cc3a11b85942d2f96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:12:38.033Z"
+      "persisted_at": "2026-12-04T00:08:06.193Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113829,10 +113829,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "4517b22a",
-      "content_hash": "a76f55405f3776380181d3f0fe1ca09188b151d28093b150272c4f99b7bb7cf5",
+      "source_version": "94a613c7",
+      "content_hash": "258a0d05e7e1a1a4150771a189b6b7802f949a7a3aab141c993b19d449dfee54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:12:38.330Z"
+      "persisted_at": "2026-12-04T00:08:06.419Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -113890,9 +113890,9 @@
       "title": "Technical Construction Intelligence: meilisearch-meilisearch-learnings Core Invariants",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b769abafc346c27db3a4bace05262f0cafd0ca55cc85c2ea5106b9d33842af4",
+      "content_hash": "b428ac3c30f0eafd9c4612b87c8ad1ee88975fba2ae3e0f7e71ddbe26d85883d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T03:12:48.851Z"
+      "persisted_at": "2026-12-04T00:08:10.944Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch-learni",
@@ -113902,9 +113902,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch-meilisearch-learnings",
       "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "00624c88581ae3cc787a7689da38c4599910c25a02286996275aa55c591b5ac6",
+      "content_hash": "e004a919135176c58aadd8039d74c57297da3631ee06aaf3df1df8edbeac0f65",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T03:12:49.163Z"
+      "persisted_at": "2026-12-04T00:08:11.169Z"
     },
     "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-inclusionai-ming-image-0-1-design-core-invariant",
@@ -242906,9 +242906,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "527c47717ca50241c703b7ad958323bfca657825adce4173b3be8d81b4daa4d0",
+      "content_hash": "e637de82884bf8c959d90de6102c7abd10aace96b8e9865f9cac4a3ce1630aea",
       "domain_letter": "H",
-      "persisted_at": "2026-12-03T23:58:21.678Z"
+      "persisted_at": "2026-12-04T00:08:12.733Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -265577,8 +265577,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "4517b22a",
-      "content_hash": "2ca2e4610caa6dec7a20ebfb3d32debfecf50386cd5e08044294542366aad1f1",
+      "source_version": "94a613c7",
+      "content_hash": "9244713f443736cb2379bfeb80d6a4bc25fd495523e8d9139a22d0a8521bf423",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -265601,6 +265601,11 @@
           "number": 9595,
           "title": "Empirical Invariant Guard in test-suite.yml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 10129,
+          "title": "Empirical Invariant Guard in lib.rs",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10343,
@@ -265628,7 +265633,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T03:12:36.993Z",
+      "verified_at": "2026-12-04T00:08:05.382Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293578,7 +293583,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "source_version": "hf-comfy-org-wan-2.2",
-      "content_hash": "261f347f590325529fab3a77635c6f97cffc5da7d04d531a8f3a69028b90c2a8",
+      "content_hash": "545465858bdd65a3d7b7a02ff562defd3ac45652f033cc143ee470418bdd2ce7",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-wan-2.2-learnings.md",
       "promoted_rules": [],
@@ -293587,7 +293592,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:27:12.787Z",
+      "verified_at": "2026-12-04T00:07:51.130Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339690,26 +339695,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 10129,
       "title": "Empirical Invariant Guard in lib.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "ae6a5b06",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "94a613c7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-24T00:07:24.945Z"
+      "verified_at": "2026-12-04T00:08:05.382Z"
     },
     "candidate_directive-empirical-invariant-guard-in-lib-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-lib-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RNL2-empirical-invariant-guard-in-lib-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6DAQ-empirical-invariant-guard-in-lib-rs.md",
       "title": "Empirical Invariant Guard in lib.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "meilisearch-meilisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4a557a3079c3e7c9d9ba24474bc748c2480add31990dbbd0c956c175ba164ed",
+      "content_hash": "d4bc289f9b1fda2c92f7e3260116be9dd6fbf3d68b775ae79676ff6e2b109153",
       "domain_letter": "D",
-      "persisted_at": "2026-11-24T00:08:01.587Z"
+      "persisted_at": "2026-12-04T00:08:10.709Z"
     },
     "learn-huggingface-inclusionai-ling-3-2-air": {
       "learning_id": "learn-huggingface-inclusionai-ling-3-2-air",

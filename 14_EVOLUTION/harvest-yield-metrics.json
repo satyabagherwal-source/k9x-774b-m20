@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-03T23:58:06.544Z",
-  "total_cycles_completed": 15047,
-  "total_learnings_persisted": 15047,
-  "total_rules_promoted": 13150,
+  "last_updated": "2026-12-04T00:08:05.675Z",
+  "total_cycles_completed": 15049,
+  "total_learnings_persisted": 15049,
+  "total_rules_promoted": 13151,
   "history": [
-    {
-      "timestamp": "2026-12-03T13:07:22.288Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T13:17:35.757Z",
-      "repository": "meta/folly",
-      "learningId": "learn-github-meta-folly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T13:17:42.133Z",
       "repository": "infracost/infracost",
@@ -1403,6 +1389,20 @@
       "repository": "speridlabs/idol",
       "learningId": "learn-huggingface-speridlabs-idol",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T00:07:51.446Z",
+      "repository": "Comfy-Org/Wan-2.2",
+      "learningId": "learn-huggingface-comfy-org-wan-2-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T00:08:05.675Z",
+      "repository": "meilisearch/meilisearch",
+      "learningId": "learn-github-meilisearch-meilisearch",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
