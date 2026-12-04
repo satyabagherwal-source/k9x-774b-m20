@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T15:19:11.118Z",
+  "last_updated": "2026-12-04T15:47:20.758Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-04T15:19:09.560Z",
@@ -98,7 +98,7 @@
       "staged_for_review": 1
     },
     "argoproj-argo-workflows-learnings.md": {
-      "processed_at": "2026-12-02T21:40:26.311Z",
+      "processed_at": "2026-12-04T15:47:17.714Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -328,7 +328,7 @@
       "staged_for_review": 1
     },
     "tencent-tds-kuiklyui-learnings.md": {
-      "processed_at": "2026-12-02T04:53:05.517Z",
+      "processed_at": "2026-12-04T15:47:16.246Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3288,8 +3288,8 @@
       "staged_for_review": 0
     },
     "hf-maxwell-model-maxwell-v1-flash-learnings.md": {
-      "processed_at": "2026-11-29T19:56:36.251Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-04T15:47:14.309Z",
+      "promoted_canonical": 2,
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-image-pe-learnings.md": {
@@ -4373,7 +4373,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7665,
-  "total_canonical_promoted": 722,
-  "total_staged_for_review": 5777
+  "total_dossiers_evaluated": 7668,
+  "total_canonical_promoted": 724,
+  "total_staged_for_review": 5779
 }

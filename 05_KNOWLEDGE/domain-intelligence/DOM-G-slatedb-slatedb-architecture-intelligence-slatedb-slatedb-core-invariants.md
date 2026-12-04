@@ -4,24 +4,24 @@
 {
   "source_repository": "slatedb/slatedb",
   "source_url": "https://github.com/slatedb/slatedb",
-  "source_version": "cbb3636e",
+  "source_version": "0213853a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T15:36:08.472Z",
+  "timestamp": "2026-12-04T15:42:00.934Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-slatedb-slatedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `cbb3636e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T15:36:08.472Z`  
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `0213853a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T15:42:00.934Z`  
 > **Learning ID**: `learn-github-slatedb-slatedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from slatedb/slatedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/slatedb-slatedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/slatedb/slatedb](https://github.com/slatedb/slatedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T15:36:06.703Z  
+> **Harvest Timestamp**: 2026-12-04T15:41:58.996Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud native embedded storage engine built on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3709 stars
+- **Stars / Engagement**: 3720 stars
 
 ---
 
@@ -2362,524 +2362,140 @@ func uniffiCheckChecksums() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbb3636e` (2026-12-02)
-**Commit Message**: Dispatch row entry iterators statically instead of boxing every next (#2245)
+### Incident Patch 1: `0213853a` (2026-12-03)
+**Commit Message**: Allow cross-segment compactions to commit out of order (#2278)
 
-**File**: `slatedb/src/batch.rs` (modified, +20/-13)
+**File**: `slatedb/src/compactor.rs` (modified, +59/-81)
 ```diff
-@@ -7,18 +7,26 @@
- use crate::config::{MergeOptions, PutOptions};
- use crate::db_common::extract_segment_prefix;
- use crate::error::SlateDBError;
--use crate::iter::{IterationOrder, RowEntryIterator};
-+use crate::iter::{row_entry_iterator_enum, IterationOrder, RowEntryIterator};
- use crate::merge_operator::{MergeOperatorIterator, MergeOperatorType};
- use crate::prefix_extractor::PrefixExtractor;
- use crate::read_trace::ReadTrace;
- use crate::types::{RowEntry, ValueDeletable};
--use async_trait::async_trait;
- use bytes::Bytes;
- use smallvec::{smallvec, SmallVec};
- use std::collections::{BTreeMap, BTreeSet, HashSet};
- use std::iter::Peekable;
- use std::ops::RangeBounds;
+@@ -1175,18 +1175,19 @@ impl CompactorEventHandler {
+     ///
+     /// Runs when a Submitted compaction is accepted and when a Compacted entry is
+     /// committed, so this is the canonical gate for compaction-against-current-state
+-    /// validity. Cross-compaction conflicts (destination collisions across active
+-    /// compactions, concurrent drains on the same segment) are enforced upstream in
+-    /// [`CompactorState::add_compaction`] and are not re-checked here.
++    /// validity. Destination collisions are checked for Submitted specs here as
++    /// well as in [`CompactorState::add_compaction`], because
++    /// `Admin::submit_compaction` bypasses `add_compaction`. Concurrent drains on
++    /// the same segment are still enforced only by `add_compaction`.
+     ///
+     /// Invariants checked:
+     /// - Compaction has sources
+     /// - Drain specs do not target the empty-prefix (root) segment
+     /// - The target segment exists in the manifest
+     /// - All sources exist in the target segment's tree
+-    /// - Submitted L0-only tiered compactions have a destination > highest SR id across all trees
+-    /// - Compacted L0-only tiered compactions have a destination > highest SR id in their segment
++    /// - L0-only tiered compactions have a destination > highest SR id in their segment
+     /// - A tiered destination does not overwrite a committed SR in any tree unless the SR is among sources
++    /// - Submitted tiered compactions do not reuse a destination claimed by an active job
+     /// - Drain L0 sources cover every L0 at or below the newest drained L0 in the target tree
+     /// - At most one L0 compaction is Running per segment
+     /// - Scheduler-specific policy via [`CompactionScheduler::validate_compaction`]
+@@ -1232,22 +1233,15 @@ impl CompactorEventHandler {
+             return Err(SlateDBError::InvalidCompaction);
+         }
  
-+row_entry_iterator_enum! {
-+    /// The iterator of [`WriteBatch::extract_entries`], with merge operands
-+    /// merged when the batch has any.
-+    enum BatchEntries {
-+        Plain(WriteBatchIterator),
-+        Merged(Box<MergeOperatorIterator<WriteBatchIterator>>),
+-        // Validate L0-only compactions create a new SR after every SR that matters
+-        // for their lifecycle stage. Submitted specs reserve a fresh globally
+-        // unique SR id, so they must be above every committed SR in every segment.
+-        // Compacted entries are being committed into one target segment and may
+-        // validly finish after a different segment has already committed a higher
+-        // SR id, but they still must preserve local SR ordering within the target
+-        // segment.
++        // Validate L0-only compactions place the new SR ahead of every committed
++        // SR in the target segment. Cross-segment L0 compactions can validate and
++        // commit out of global SR order as long as each segment keeps descending
++        // SR IDs and destination IDs stay globally unique.
+         if spec.has_l0_sources() && !spec.has_sr_sources() {
+-            let highest_id = if compaction.status() == CompactionStatus::Submitted {
+-                db_state
+-                    .trees()
+-                    .flat_map(|t| t.compacted.iter())
+-                    .map(|sr| sr.id)
+-                    .max()
+-                    .map_or(0, |id| id + 1)
+-            } else if compaction.status() == CompactionStatus::Compacted {
++            let highest_id = if matches!(
++                compaction.status(),
++                CompactionStatus::Submitted | CompactionStatus::Compacted
++            ) {
+                 tree.compacted
+                     .iter()
+                     .map(|sr| sr.id)
+@@ -1274,6 +1268,20 @@ impl CompactorEventHandler {
+         }
+ 
+         Self::validate_destination_overwrite(spec, db_state)?;
++        // Admin specs skip `add_compaction`, so re-check destination claims here.
++        // Ignore Submitted entries (including this one), or two Submitted duplicates
++        // would reject each other; the first one to become Scheduled wins.
++        if compaction.status() == CompactionStatus::Submitted {
++            if let Some(dst) = spec.destination() {
++                let claimed = self
++                    .state()
++                    .has_destination_claim(dst, |s| s != CompactionStatus::Submitted);
++                if claimed {
++                    warn!("compaction destination already claimed: {:?}", dst);
++                    return Err(SlateDBError::InvalidCompaction);
++                }
++            }
++        }
+         Self::validate_drain_watermark_advance(spec, tree)?;
+ 
+         // Reject parallel L0 compactions within the same segment. Each
+@@ -6430,12 +6438,12 @@ mod tests {
+         assert!(matches!(err, SlateDBError::InvalidCompaction));
+     }
+ 
+-    /// The L0-only monotonicity check is global across all segment trees, not
+-    /// just the target tree. A spec whose destination is above the target
+-    /// tree's local max but below the global max (an SR in some other
+-    /// segment) must be rejected.
++    /// Cross-segment L0 compactions can validate and commit out of global SR
++    /// order. Both `Submitted` and `Compacted` L0-only specs remain valid when
++    /// their destin
+```
+
+**File**: `slatedb/src/compactor_state.rs` (modified, +15/-7)
+```diff
+@@ -960,6 +960,19 @@ impl CompactorState {
+         self.compactions.value.iter_with_status(statuses)
+     }
+ 
++    /// Returns true if an active compaction whose status satisfies `claims` already
++    /// targets destination SR `dst`.
++    pub(crate) fn has_destination_claim(
++        &self,
++        dst: u32,
++        claims: impl Fn(CompactionStatus) -> bool,
++    ) -> bool {
++        self.compactions
++            .value
++            .iter_active()
++            .any(|c| claims(c.status()) && c.spec().destination() == Some(dst))
 +    }
-+}
 +
- /// A batch of write operations (puts, deletes, and merges). All operations in
- /// the batch are applied atomically to the database. Put and delete operations
- /// replace earlier operations for the same key, while merge operations are
-@@ -315,27 +323,29 @@ impl WriteBatch {
-         extractor: Option<&dyn PrefixExtractor>,
-     ) -> Result<(Vec<RowEntry>, BTreeSet<Bytes>, u64), SlateDBError> {
-         let mut entries_bytes: u64 = 0;
--        let mut it: Box<dyn RowEntryIterator> = Box::new(WriteBatchIterator::new(
-+        let it = WriteBatchIterator::new(
-             self,
-             ..,
-             IterationOrder::Ascending,
-             seq,
-             Some(now),
-             default_ttl_millis,
--        ));
--        if self.has_merge_ops() {
-+        );
-+        let mut it = if self.has_merge_ops() {
-             if let Some(ref merge_operator) = merger {
--                it = Box::new(MergeOperatorIterator::new(
-+                BatchEntries::Merged(Box::new(MergeOperatorIterator::new(
-                     merge_operator.clone(),
-                     it,
-                     false,
-                     None,
-                     ReadTrace::none(),
--                ));
-+                )))
-             } else {
-                 return Err(SlateDBError::MergeOperatorMissing);
+     /// Returns the dirty compactions tracked by this state.
+     pub(crate) fn compactions(&self) -> &DirtyObject<Compactions> {
+         &self.compactions
+@@ -1123,14 +1136,9 @@ impl CompactorState {
+         // SR ids are globally unique across all segment trees (RFC-0024), so destination
+         // collisions are checked across every active compaction regardless of target
+         // segment. Drain specs produce no output SR, so this only applies to tiered specs.
++        // The new entry is not in the map yet, so every active status counts as a claim.
+         if let Some(dst) = spec.destination() {
+-            if self
+-                .compactions
+-                .value
+-                .iter_active()
+-                .filter_map(|c| c.spec().destination())
+-                .any(|d| d == dst)
+-            {
++            if self.has_destination_claim(dst, |_| true) {
+                 return Err(SlateDBError::InvalidCompaction);
              }
--        }
-+        } else {
-+            BatchEntries::Plain(it)
-+        };
- 
-         let mut entries: Vec<RowEntry> = Vec::new();
-         let mut touched_segments: BTreeSet<Bytes> = BTreeSet::new();
-@@ -394,7 +404,7 @@ pub mod benches {
- 
- /// Iterator over `WriteBatch` entries.
- pub(crate) struct WriteBatchIterator {
--    iter: Peekable<Box<dyn Iterator<Item = RowEntry> + Send + Sync>>,
-+    iter: Peekable<std::vec::IntoIter<RowEntry>>,
-     ordering: IterationOrder,
- }
- 
-@@ -446,16 +456,13 @@ impl WriteBatchIterator {
-                 .collect(),
-         };
- 
--        let iter: Box<dyn Iterator<Item = RowEntry> + Send + Sync> = Box::new(entries.into_iter());
--
-         Self {
--            iter: iter.peekable(),
-+            iter: entries.into_iter().peekable(),
-             ordering,
          }
-     }
- }
- 
--#[async_trait]
- impl RowEntryIterator for WriteBatchIterator {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         Ok(())
-```
-
-**File**: `slatedb/src/block_iterator.rs` (modified, +0/-2)
-```diff
-@@ -6,7 +6,6 @@ use crate::format::row::SstRowCodecV0;
- use crate::iter::IterationOrder;
- use crate::iter::IterationOrder::Ascending;
- use crate::{error::SlateDBError, iter::RowEntryIterator, types::RowEntry};
--use async_trait::async_trait;
- use bytes::{Buf, Bytes, BytesMut};
- use IterationOrder::Descending;
- 
-@@ -109,7 +108,6 @@ pub(crate) struct BlockIterator<B: BlockLike> {
-     ordering: IterationOrder,
- }
- 
--#[async_trait]
- impl<B: BlockLike> RowEntryIterator for BlockIterator<B> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         Ok(())
-```
-
-**File**: `slatedb/src/block_iterator_v2.rs` (modified, +0/-3)
-```diff
-@@ -1,4 +1,3 @@
--use async_trait::async_trait;
- use bytes::Bytes;
- 
- use crate::block_iterator::BlockLike;
-@@ -191,7 +190,6 @@ impl<B: BlockLike> AscendingState<B> {
-     }
- }
- 
--#[async_trait]
- impl<B: BlockLike> RowEntryIterator for BlockIteratorV2<B> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         Ok(())
-@@ -321,7 +319,6 @@ impl<B: BlockLike> DescendingBlockIteratorV2<B> {
-     }
- }
- 
--#[async_trait]
- impl<B: BlockLike> RowEntryIterator for DescendingBlockIteratorV2<B> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         if !self.initialized && !self.exhausted {
-```
-
-**File**: `slatedb/src/compaction_filter_iterator.rs` (modified, +1/-3)
-```diff
-@@ -2,7 +2,6 @@ use crate::compaction_filter::{CompactionFilter, CompactionFilterDecision};
- use crate::error::SlateDBError;
- use crate::iter::{RowEntryIterator, TrackedRowEntryIterator};
- use crate::types::RowEntry;
--use async_trait::async_trait;
- 
- /// Iterator that applies a compaction filter to entries during compaction.
- pub(crate) struct CompactionFilterIterator<T: RowEntryIterator> {
-@@ -41,7 +40,6 @@ impl<T: RowEntryIterator> CompactionFilterIterator<T> {
-     }
- }
- 
--#[async_trait]
- impl<T: RowEntryIterator> RowEntryIterator for CompactionFilterIterator<T> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         self.inner.init().await
-@@ -81,6 +79,7 @@ mod tests {
-     use super::*;
-     use crate::compaction_filter::CompactionFilterError;
-     use crate::types::ValueDeletable;
-+    use async_trait::async_trait;
-     use bytes::Bytes;
-     use std::collections::VecDeque;
- 
-@@ -96,7 +95,6 @@ mod tests {
-         }
-     }
- 
--    #[async_trait]
-     impl RowEntryIterator for MockIterator {
-         async fn init(&mut self) -> Result<(), SlateDBError> {
-             Ok(())
-```
-
-**File**: `slatedb/src/compactor_executor.rs` (modified, +77/-23)
-```diff
-@@ -20,7 +20,9 @@ use crate::compactor_state::CompactionContext;
- use crate::config::CompactionWorkerOptions;
- use crate::db_state::{SortedRun, SsTableHandle, SsTableId, SsTableView};
- use crate::error::SlateDBError;
--use crate::iter::{IterationOrder, RowEntryIterator, TrackedRowEntryIterator};
-+use crate::iter::{
-+    row_entry_iterator_enum, IterationOrder, RowEntryIterator, TrackedRowEntryIterator,
-+};
- use crate::merge_iterator::MergeIterator;
- use crate::merge_operator::{
-     instrument_merge_operator, MergeOperatorIterator, MergeOperatorRequiredIterator,
-@@ -45,6 +47,50 @@ use log::{debug, error};
- use tracing::instrument;
- use ulid::Ulid;
- 
-+row_entry_iterator_enum! {
-+    /// The two merges a compaction combines: one over its L0 SSTs, one over its sorted runs.
-+    enum CompactionSource<'a> {
-+        L0(Box<MergeIterator<Box<SstIterator<'a>>>>),
-+        SortedRuns(Box<MergeIterator<Box<SortedRunIterator<'a>>>>),
-+    }
-+}
-+
-+row_entry_iterator_enum! {
-+    enum CompactionMerge<'a> {
-+        MergeOperator(Box<MergeOperatorIterator<MergeIterator<CompactionSource<'a>>>>),
-+        MergeOperatorRequired(
-+            Box<MergeOperatorRequiredIterator<MergeIterator<CompactionSource<'a>>>>,
-+        ),
-+    }
-+}
-+
-+impl TrackedRowEntryIterator for CompactionMerge<'_> {
-+    fn bytes_processed(&self) -> u64 {
-+        match self {
-+            Self::MergeOperator(iter) => iter.bytes_processed(),
-+            Self::MergeOperatorRequired(iter) => iter.bytes_processed(),
-+        }
-+    }
-+}
-+
-+row_entry_iterator_enum! {
-+    enum CompactionOutput<'a> {
-+        Retained(RetentionIterator<CompactionMerge<'a>>),
-+        #[cfg(feature = "compaction_filters")]
-+        Filtered(CompactionFilterIterator<RetentionIterator<CompactionMerge<'a>>>),
-+    }
-+}
-+
-+impl TrackedRowEntryIterator for CompactionOutput<'_> {
-+    fn bytes_processed(&self) -> u64 {
-+        match self {
-+            Self::Retained(iter) => iter.bytes_processed(),
-+            #[cfg(feature = "compaction_filters")]
-+            Self::Filtered(iter) => iter.bytes_processed(),
-+        }
-+    }
-+}
-+
- /// Arguments for starting a compaction job.
- ///
- /// - `id` is the job id (ULID) and uniquely identifies a single job. This is
-@@ -180,7 +226,6 @@ impl<T: RowEntryIterator> ResumingIterator<T> {
-     }
- }
- 
--#[async_trait::async_trait]
- impl<T: RowEntryIterator> RowEntryIterator for ResumingIterator<T> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         self.iterator.init().await
-@@ -325,7 +370,7 @@ impl TokioCompactionExecutorInner {
-     async fn load_iterators<'a>(
-         &self,
-         job_args: &'a SubcompactionArgs,
--    ) -> Result<ResumingIterator<Box<dyn TrackedRowEntryIterator + 'a>>, SlateDBError> {
-+    ) -> Result<ResumingIterator<CompactionOutput<'a>>, SlateDBError> {
-         let retention_min_seq = job_args.retention_min_seq;
-         let resume_cursor = match job_args.output_ssts.last() {
-             Some(output_sst) => {
-@@ -382,22 +427,29 @@ impl TokioCompactionExecutorInner {
-         let l0_iters = l0_iters_res?;
-         let sr_iters = sr_iters_res?;
- 
--        let l0_merge_iter = MergeIterator::new(l0_iters)?.with_dedup(false);
--        let sr_merge_iter = MergeIterator::new(sr_iters)?.with_dedup(false);
--
--        let merge_iter = MergeIterator::new([l0_merge_iter, sr_merge_iter])?.with_dedup(false);
--        let merge_iter: Box<dyn TrackedRowEntryIterator> =
--            if let Some(merge_operator) = self.merge_operator.clone() {
--                Box::new(MergeOperatorIterator::new(
--                    merge_operator,
--                    merge_iter,
--                    false,
--                    retention_min_seq,
--                    ReadTrace::none(),
--                ))
--            } else {
--                Box::new(MergeOperatorRequiredIterator::new(merge_iter))
--            };
-+        let l0_merge_iter =
-+            MergeIterator::new(l0_iters.into_iter().map(Box::new))?.with_dedup(false);
-+        let sr_merge_iter =
-+            MergeIterator::new(sr_iters.into_iter().map(Box::new))?.with_dedup(false);
-+
-+        let merge_iter = MergeIterator::new([
-+            CompactionSource::L0(Box::new(l0_merge_iter)),
-+            CompactionSource::SortedRuns(Box::new(sr_merge_iter)),
-+        ])?
-+        .with_dedup(false);
-+        let merge_iter = if let Some(merge_operator) = self.merge_operator.clone() {
-+            CompactionMerge::MergeOperator(Box::new(MergeOperatorIterator::new(
-+                merge_operator,
-+                merge_iter,
-+                false,
-+                retention_min_seq,
-+                ReadTrace::none(),
-+            )))
-+        } else {
-+            CompactionMerge::MergeOperatorRequired(Box::new(MergeOperatorRequiredIterator::new(
-+                merge_iter,
-+            )))
-+        };
- 
-         let mut retention_iter = RetentionIterator::new(
-             merge_iter,
-@@ -421,13 +473,15 @@ impl TokioCompactionExecutorInner {
-             };
-    
-```
-
-**File**: `slatedb/src/db_iter.rs` (modified, +148/-111)
-```diff
-@@ -4,21 +4,22 @@ use crate::db_state::{SortedRun, SsTableView};
- use crate::db_stats::DbStats;
- use crate::error::SlateDBError;
- use crate::filter_iterator::FilterIterator;
--use crate::iter::{EmptyIterator, IterationOrder, RowEntryIterator};
-+use crate::iter::{row_entry_iterator_enum, EmptyIterator, IterationOrder, RowEntryIterator};
- use crate::manifest::LsmTreeState;
--use crate::mem_table::KVTable;
-+use crate::mem_table::{KVTable, MemTableIterator};
- use crate::merge_iterator::MergeIterator;
- use crate::merge_operator::{
-     MergeOperatorIterator, MergeOperatorRequiredIterator, MergeOperatorType,
- };
- use crate::read_trace::{ReadTrace, SstTraceLevel};
--use crate::segment_iterator::{build_l0_point_iters, build_sr_point_iters, SegmentScanContext};
-+use crate::segment_iterator::{
-+    build_l0_point_iters, build_sr_point_iters, SegmentIter, SegmentScanContext,
-+};
- use crate::sorted_run_iterator::SortedRunIterator;
- use crate::sst_iter::{SstIterator, SstIteratorOptions, SstTracingContext};
- use crate::tablestore::TableStore;
- use crate::types::{KeyValue, RowEntry, ValueDeletable};
- 
--use async_trait::async_trait;
- use bytes::Bytes;
- use futures::stream::{self, BoxStream, StreamExt};
- use parking_lot::Mutex;
-@@ -61,31 +62,24 @@ impl DbIteratorRangeTracker {
- ///
- /// `Mutex` makes this stream `Sync`, as [`RowEntryIterator`] requires.
- /// The code accesses `Mutex` only through `get_mut`, so it never locks.
--type InitializedSources =
--    Mutex<BoxStream<'static, Result<Box<dyn RowEntryIterator + 'static>, SlateDBError>>>;
-+type InitializedSources<S> = Mutex<BoxStream<'static, Result<S, SlateDBError>>>;
- 
--pub(crate) struct GetIterator {
-+pub(crate) struct GetIterator<S> {
-     key: Bytes,
--    sources: InitializedSources,
--    current: Option<Box<dyn RowEntryIterator + 'static>>,
-+    sources: InitializedSources<S>,
-+    current: Option<S>,
- }
- 
--impl GetIterator {
-+impl<S: RowEntryIterator + 'static> GetIterator<S> {
-     /// Builds an ordered stream of initialized sources.
-     ///
-     /// The stream initializes the first source alone. It initializes at most
-     /// `lookahead` remaining sources at the same time.
-     ///
-     /// `init` calls can finish out of order. The stream yields sources in
-     /// their original order.
--    fn with_lookahead(
--        key: Bytes,
--        iters: Vec<Box<dyn RowEntryIterator + 'static>>,
--        lookahead: usize,
--    ) -> Self {
--        async fn init_source(
--            mut iter: Box<dyn RowEntryIterator + 'static>,
--        ) -> Result<Box<dyn RowEntryIterator + 'static>, SlateDBError> {
-+    fn with_lookahead(key: Bytes, iters: Vec<S>, lookahead: usize) -> Self {
-+        async fn init_source<S: RowEntryIterator>(mut iter: S) -> Result<S, SlateDBError> {
-             iter.init().await.map(|()| iter)
-         }
- 
-@@ -110,9 +104,9 @@ impl GetIterator {
- 
-     pub(crate) fn new(
-         key: Bytes,
--        write_batch_iter: Box<dyn RowEntryIterator + 'static>,
--        mem_iters: impl IntoIterator<Item = Box<dyn RowEntryIterator + 'static>>,
--        segment_iter: Box<dyn RowEntryIterator + 'static>,
-+        write_batch_iter: S,
-+        mem_iters: impl IntoIterator<Item = S>,
-+        segment_iter: S,
-     ) -> Self {
-         let iters = vec![write_batch_iter]
-             .into_iter()
-@@ -124,7 +118,9 @@ impl GetIterator {
-         // No metadata fetches between these sources can overlap.
-         Self::with_lookahead(key, iters, 1)
-     }
-+}
- 
-+impl GetIterator<FilterIterator<SstIterator<'static>>> {
-     /// Build a per-tree `GetIterator` over the L0 + sorted-run iterators
-     /// produced by `tree`. The chain stays flat (no `MergeIterator`) so a
-     /// bloom-positive hit short-circuits the walk rather than opening every
-@@ -159,8 +155,7 @@ impl GetIterator {
-     }
- }
- 
--#[async_trait]
--impl RowEntryIterator for GetIterator {
-+impl<S: RowEntryIterator + 'static> RowEntryIterator for GetIterator<S> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         // GetIterator departs from the normal convention for RowEntryIterator
-         // in that it lazily initializes the sources only when necessary - this
-@@ -214,33 +209,52 @@ impl RowEntryIterator for GetIterator {
-     }
- }
- 
-+row_entry_iterator_enum! {
-+    pub(crate) enum MemSource {
-+        Memtable(Box<MemTableIterator>),
-+        #[cfg(test)]
-+        Test(Box<crate::test_utils::TestIterator>),
-+    }
-+}
-+
-+row_entry_iterator_enum! {
-+    /// A source of a query, from [`DbIterator::new`]: a point lookup walks
-+    /// them, a range scan merges them.
-+    enum QuerySource {
-+        WriteBatch(Box<WriteBatchIterator>),
-+        Empty(EmptyIterator),
-+        Memtable(FilterIterator<MemSource>),
-+        Memtables(Box<MergeIterator<FilterIterator<MemSource>>>),
-+        Segments(FilterIterator<SegmentIter>),
-+    }
-+}
-+
- struct ScanIterator {
--    delegate: Box<dyn RowEntryIterator + 'static>,
-+    delegate: MergeIterator<QuerySource>,
- }
- 
- impl ScanIterator {
-     pub(crate) fn n
-```
-
-**File**: `slatedb/src/filter_iterator.rs` (modified, +0/-3)
-```diff
-@@ -1,5 +1,3 @@
--use async_trait::async_trait;
--
- use crate::error::SlateDBError;
- use crate::iter::RowEntryIterator;
- use crate::types::RowEntry;
-@@ -30,7 +28,6 @@ impl<T: RowEntryIterator> FilterIterator<T> {
-     }
- }
- 
--#[async_trait]
- impl<T: RowEntryIterator> RowEntryIterator for FilterIterator<T> {
-     async fn init(&mut self) -> Result<(), SlateDBError> {
-         self.iterator.init().await
-```
-
-**File**: `slatedb/src/flush.rs` (modified, +17/-7)
-```diff
-@@ -3,8 +3,8 @@ use crate::db_state::{SsTableHandle, SsTableId};
- use crate::error::SlateDBError;
- #[cfg(test)]
- use crate::format::sst::EncodedSsTable;
--use crate::iter::RowEntryIterator;
--use crate::mem_table::KVTable;
-+use crate::iter::{row_entry_iterator_enum, RowEntryIterator};
-+use crate::mem_table::{KVTable, MemTableIterator};
- use crate::merge_operator::{MergeOperatorIterator, MergeOperatorRequiredIterator};
- use crate::oracle::Oracle;
- use crate::read_trace::ReadTrace;
-@@ -20,6 +20,15 @@ use tokio::task::{JoinError, JoinSet};
- use tokio_util::sync::CancellationToken;
- use ulid::Ulid;
- 
-+row_entry_iterator_enum! {
-+    /// The entries of an immutable memtable that a flush writes, with or without
-+    /// a merge operator.
-+    enum FlushMerge {
-+        MergeOperator(Box<MergeOperatorIterator<MemTableIterator>>),
-+        MergeOperatorRequired(Box<MergeOperatorRequiredIterator<MemTableIterator>>),
-+    }
-+}
-+
- /// Best-effort cleanup after a writer fails partway through.
- ///
- /// Tells object storage to discard any part of this SST already
-@@ -357,18 +366,19 @@ impl DbInner {
-         &self,
-         imm_table: Arc<KVTable>,
-         min_retention_seq: Option<u64>,
--    ) -> Result<RetentionIterator<Box<dyn RowEntryIterator>>, SlateDBError> {
-+    ) -> Result<RetentionIterator<FlushMerge>, SlateDBError> {
-         let merge_iter = if let Some(merge_operator) = self.flush_merge_operator.clone() {
--            Box::new(MergeOperatorIterator::new(
-+            FlushMerge::MergeOperator(Box::new(MergeOperatorIterator::new(
-                 merge_operator,
-                 imm_table.iter(),
-                 false,
-                 min_retention_seq,
-                 ReadTrace::none(),
--            ))
-+            )))
-         } else {
--            Box::new(MergeOperatorRequiredIterator::new(imm_table.iter()))
--                as Box<dyn RowEntryIterator>
-+            FlushMerge::MergeOperatorRequired(Box::new(MergeOperatorRequiredIterator::new(
-+                imm_table.iter(),
-+            )))
-         };
-         let mut iter = RetentionIterator::new(
-             merge_iter,
 ```
 
 #### Recent Merged Pull Requests:
@@ -2908,62 +2524,65 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Dispatch row entry iterators statically instead of boxing every next
+## X. Allow cross-segment compactions to commit out of order
 
 **RULE**:
-When implementing operations in `slatedb/src/batch.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `slatedb/src/compactor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbb3636e`: Dispatch row entry iterators statically instead of boxing every next. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0213853a`: Allow cross-segment compactions to commit out of order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/batch.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/src/compactor.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::iter::{row_entry_iterator_enum, IterationOrder, RowEntryIterator};
-row_entry_iterator_enum! {
-    /// The iterator of [`WriteBatch::extract_entries`], with merge operands
-    /// merged when the batch has any.
-    enum BatchEntries {
-        Plain(WriteBatchIterator),
-        Merged(Box<MergeOperatorIterator<WriteBatchIterator>>),
-    }
-}
-
-        let it = WriteBatchIterator::new(
-        );
-        let mut it = if self.has_merge_ops() {
-                BatchEntries::Merged(Box::new(MergeOperatorIterator::new(
-                )))
-        } else {
-            BatchEntries::Plain(it)
-        };
-    iter: Peekable<std::vec::IntoIter<RowEntry>>,
-            iter: entries.into_iter().peekable(),
+    /// validity. Destination collisions are checked for Submitted specs here as
+    /// well as in [`CompactorState::add_compaction`], because
+    /// `Admin::submit_compaction` bypasses `add_compaction`. Concurrent drains on
+    /// the same segment are still enforced only by `add_compaction`.
+    /// - L0-only tiered compactions have a destination > highest SR id in their segment
+    /// - Submitted tiered compactions do not reuse a destination claimed by an active job
+        // Validate L0-only compactions place the new SR ahead of every committed
+        // SR in the target segment. Cross-segment L0 compactions can validate and
+        // commit out of global SR order as long as each segment keeps descending
+        // SR IDs and destination IDs stay globally unique.
+            let highest_id = if matches!(
+                compaction.status(),
+                CompactionStatus::Submitted | CompactionStatus::Compacted
+            ) {
+        // Admin specs skip `add_compaction`, so re-check destination claims here.
+        // Ignore Submitted entries (including this one), or two Submitted duplicates
+        // would reject each other; the first one to become Scheduled wins.
+  
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::iter::{IterationOrder, RowEntryIterator};
-use async_trait::async_trait;
-        let mut it: Box<dyn RowEntryIterator> = Box::new(WriteBatchIterator::new(
-        ));
-        if self.has_merge_ops() {
-                it = Box::new(MergeOperatorIterator::new(
-                ));
-        }
-    iter: Peekable<Box<dyn Iterator<Item = RowEntry> + Send + Sync>>,
-        let iter: Box<dyn Iterator<Item = RowEntry> + Send + Sync> = Box::new(entries.into_iter());
-
-            iter: iter.peekable(),
-#[async_trait]
+    /// validity. Cross-compaction conflicts (destination collisions across active
+    /// compactions, concurrent drains on the same segment) are enforced upstream in
+    /// [`CompactorState::add_compaction`] and are not re-checked here.
+    /// - Submitted L0-only tiered compactions have a destination > highest SR id across all trees
+    /// - Compacted L0-only tiered compactions have a destination > highest SR id in their segment
+        // Validate L0-only compactions create a new SR after every SR that matters
+        // for their lifecycle stage. Submitted specs reserve a fresh globally
+        // unique SR id, so they must be above every committed SR in every segment.
+        // Compacted entries are being committed into one target segment and may
+        // validly finish after a different segment has already committed a higher
+        // SR id, but they still must preserve local SR ordering within the target
+        // segment.
+            let highest_id = if compaction.status() == CompactionStatus::Submitted {
+                db_state
+                    .trees()
+                    .flat_map(|t| t.compacted.iter())
+                    .map(|sr| sr.id)
+                  
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbb3636e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0213853a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

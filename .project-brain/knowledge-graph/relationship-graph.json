@@ -2,20 +2,20 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-04T14:19:32.701Z",
+  "updated_at": "2026-12-04T15:47:14.305Z",
   "statistics": {
-    "total_nodes": 726,
+    "total_nodes": 728,
     "total_edges": 284,
     "domain_distribution": {
       "D": 418,
       "M": 1,
       "H": 152,
       "J": 23,
-      "K": 51,
+      "K": 52,
       "L": 12,
       "G": 1,
       "F": 42,
-      "B": 5,
+      "B": 6,
       "E": 2,
       "I": 17,
       "C": 1,
@@ -16202,6 +16202,50 @@
       ],
       "created_at": "2026-12-04T14:19:32.701Z",
       "updated_at": "2026-12-04T14:19:32.701Z"
+    },
+    "DOM-B-B648300F": {
+      "id": "DOM-B-B648300F",
+      "domain": "B",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "RoPE Frequency Overflow & Frequency Discretization Collapse at 524K Context (BUG-ROPE-EXTREME-01)",
+      "summary": "Double-precision calculation was cast prematurely to `bfloat16` prior to outer product computation with sequence length vector. -> At extreme context lengths ($\\ge 256\\text{K}$) and high base thetas ($\\ge 10^7$), positional grid math must remain in high-precision `float6",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T15:46:08.769Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "B",
+        "Product Intelligence"
+      ],
+      "created_at": "2026-12-04T15:46:40.456Z",
+      "updated_at": "2026-12-04T15:46:40.456Z"
+    },
+    "DOM-K-0F22A908": {
+      "id": "DOM-K-0F22A908",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "QK Normalization Bypass Causing Attention Entropy Collapse in Deep Layers (BUG-QK-NORM-02)",
+      "summary": "The unnormalized Query and Key representations accumulated residual drift across the 45 layers, exceeding the stabilizing bounds of standard -> In models combining deep backbones ($>40$ layers) with long context ($>128\\text{K}$), QK LayerNorm/RMSNorm is an absolute stability invarian",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T15:46:08.769Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-04T15:47:14.305Z",
+      "updated_at": "2026-12-04T15:47:14.305Z"
     }
   },
   "edges": [

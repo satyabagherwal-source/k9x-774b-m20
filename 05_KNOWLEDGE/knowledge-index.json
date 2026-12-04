@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-04T15:19:10.882Z",
+  "last_updated": "2026-12-04T15:47:20.493Z",
   "total_verified_learnings": 9213,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 30376,
+  "total_items": 30394,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212389,8 +212389,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "0e046d90",
-      "content_hash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
+      "source_version": "abec6cc6",
+      "content_hash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212473,6 +212473,11 @@
           "number": 12051,
           "title": "accept updated pending feature notes in PR Feature Check",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12237,
+          "title": "update step-security/harden-runner action to v2.24.0 (main)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212480,7 +212485,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T17:11:35.029Z",
+      "verified_at": "2026-12-04T15:41:58.555Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212534,10 +212539,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "0e046d90",
-      "content_hash": "7e2add731b093997b20dae245d3009d89e74c4ba63ff800b407422a34dd9c4db",
+      "source_version": "abec6cc6",
+      "content_hash": "9689b661d130b1b2824ce210ae431669dd31876c7f21e2d6fdf9d7a2b4b0b34c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T17:11:36.134Z"
+      "persisted_at": "2026-12-04T15:41:59.813Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212583,9 +212588,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "423f908d81902100de369b5c21c40c538592d63064ea75c36f113e3bea110f93",
+      "content_hash": "5ca9cc5e20f34f5115c4f4be39bde74a2dfc196e30a609275e00479018357e7a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:40:27.337Z"
+      "persisted_at": "2026-12-04T15:47:20.493Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -233590,8 +233595,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "cbb3636e",
-      "content_hash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
+      "source_version": "0213853a",
+      "content_hash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -233659,6 +233664,11 @@
           "number": 12039,
           "title": "Dispatch row entry iterators statically instead of boxing every next",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12238,
+          "title": "Allow cross-segment compactions to commit out of order",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233666,7 +233676,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-03T15:36:07.870Z",
+      "verified_at": "2026-12-04T15:42:00.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233708,10 +233718,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "cbb3636e",
-      "content_hash": "2a18fee35778f3d97e1eeb743fb11415b3c2cd8cda10bb40aaaff33beb197f69",
+      "source_version": "0213853a",
+      "content_hash": "00c7a645c7cce93b07601f350499747501251962fd2e8596ad32a15765cd2d89",
       "domain_letter": "G",
-      "persisted_at": "2026-12-03T15:36:08.730Z"
+      "persisted_at": "2026-12-04T15:42:01.307Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -233720,10 +233730,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "cbb3636e",
-      "content_hash": "f4224dcff4f0a2987342e8d6b976deb9c9523469a475b87e5e97610324b87ff7",
+      "source_version": "0213853a",
+      "content_hash": "9a46d7269f9889e65f9733442f5a55735c6382fca8bd8655a97d5fe4fd39ee27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-03T15:36:08.974Z"
+      "persisted_at": "2026-12-04T15:42:01.580Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -248235,8 +248245,8 @@
       "slug": "tencent-tds-kuiklyui",
       "platform": "github",
       "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
-      "source_version": "562458c7",
-      "content_hash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
+      "source_version": "cdcf9941",
+      "content_hash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
       "dossier_path": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
       "promoted_rules": [
@@ -248269,6 +248279,11 @@
           "number": 11705,
           "title": "keep modal content in dialog wrapper layout",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12236,
+          "title": "break setTimeout retain cycle with a weak render core reference",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248276,7 +248291,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T04:52:59.514Z",
+      "verified_at": "2026-12-04T15:41:53.222Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248316,10 +248331,10 @@
       "relative_path": "08_VERIFICATION/tencent-tds-kuiklyui-verification-protocol-empirical-defect-shield-for-tencent-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for Tencent-TDS/KuiklyUI",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "562458c7",
-      "content_hash": "616665f8d4820faa4d71649c4b2efc18cc806ecae702b7bafa19f7887b298bf9",
+      "source_version": "cdcf9941",
+      "content_hash": "a5b2d367f6bf2689887c388094adeed60e66d32c7336385abac5804a731e0691",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:53:00.556Z"
+      "persisted_at": "2026-12-04T15:41:54.505Z"
     },
     "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts": {
       "item_id": "candidate_directive-docker-build-the-valkey-images-on-ubuntu-26-04-lts",
@@ -248401,9 +248416,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tencent-tds-kuiklyui-learnings",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef48548d4606bd68370cbf7ad52b0fa00bf5c2b723dc68919f62d27a0cb2cb82",
+      "content_hash": "768ffebb7bf0d03b764d1239494e573cb57cde983ee280f832211462cf2905c8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T04:53:07.362Z"
+      "persisted_at": "2026-12-04T15:47:17.403Z"
     },
     "learn-huggingface-fishaudio-drama-3": {
       "learning_id": "learn-huggingface-fishaudio-drama-3",
@@ -283595,16 +283610,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "dc659b6b4984e047437318d01396fb4b236b32eea2915bdacc42badc2dba9b78",
+      "content_hash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
       "dossier_path": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 12239,
+          "title": "Sinkhorn Doubly-Stochastic Projection for Multi-Stream Residual Networks",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12240,
+          "title": "Sigmoid Routing with Dynamic Expert Bias Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 12241,
+          "title": "Block-Sparse Attention Indexer Support Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T19:55:48.161Z",
+      "verified_at": "2026-12-04T15:46:03.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -337762,10 +337793,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "3544ff12",
-      "content_hash": "814f910efdb80d284f39c9cd3389b6f9565b787ff95c641326d5a7750c3a8847",
+      "source_version": "abec6cc6",
+      "content_hash": "934ad2ecb4a6b337405377e309f76f8741fddd3d282cc754ea975b3e319f04df",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T17:36:38.721Z"
+      "persisted_at": "2026-12-04T15:41:59.536Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -337787,9 +337818,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "93a357d84096bd94bd59997b8cfe232f0f7a56d65fa10b6b12d909b985c16b30",
+      "content_hash": "33ca16371be8b49d298092047d754cde9c229826b0558bfaced57f66fb8df0b7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T17:36:50.721Z"
+      "persisted_at": "2026-12-04T15:47:20.195Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -401045,10 +401076,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-tds-kuiklyui-content-information-intelligence-tencent-tds-kuiklyui-core-.md",
       "title": "Content & Information Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "repository": "Tencent-TDS/KuiklyUI",
-      "source_version": "562458c7",
-      "content_hash": "3b76b4d8d009edb4adf88fbaea5364c64bcecead283dd8dac320bf0fdd9708e2",
+      "source_version": "cdcf9941",
+      "content_hash": "09cd0d61ebadab45b4d25e995fd92473d49dea666d0c00a62c549fa2c4851541",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T04:53:00.335Z"
+      "persisted_at": "2026-12-04T15:41:54.248Z"
     },
     "candidate_directive-ohos-keep-modal-content-in-dialog-wrapper-layout": {
       "item_id": "candidate_directive-ohos-keep-modal-content-in-dialog-wrapper-layout",
@@ -401070,9 +401101,9 @@
       "title": "Content & Information Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "repository": "tencent-tds-kuiklyui-learnings",
       "source_version": "HEAD",
-      "content_hash": "d229410a4b6c814d6e270ad529e3226f081d455a993cff045f31c3e9ac850f7d",
+      "content_hash": "8ee2ec0690a57f5629c435ae84cd9d7662ba24563cd7f51bcefc4b1b4951939e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T04:53:07.131Z"
+      "persisted_at": "2026-12-04T15:47:17.095Z"
     },
     "rule-11706": {
       "learning_id": "rule-11706",
@@ -420878,6 +420909,234 @@
       "content_hash": "2f32940faa82b432f17c2474e4376787619d03f549ddd19cb75e99b48e72fd66",
       "domain_letter": "H",
       "persisted_at": "2026-12-04T15:19:09.025Z"
+    },
+    "rule-12236": {
+      "learning_id": "rule-12236",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12236,
+      "title": "break setTimeout retain cycle with a weak render core reference",
+      "source_url": "https://github.com/Tencent-TDS/KuiklyUI",
+      "source_version": "cdcf9941",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:41:53.222Z"
+    },
+    "candidate_directive-break-settimeout-retain-cycle-with-a-weak-render-core-reference": {
+      "item_id": "candidate_directive-break-settimeout-retain-cycle-with-a-weak-render-core-reference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J52O-break-settimeout-retain-cycle-with-a-weak-render-core-reference.md",
+      "title": "break setTimeout retain cycle with a weak render core reference",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "source_version": "cdcf9941",
+      "content_hash": "234e1df67f783adb66e01efdfd350836493134b5e2fb4ff0ff00b52189fa523f",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T15:41:53.905Z"
+    },
+    "rule-12237": {
+      "learning_id": "rule-12237",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12237,
+      "title": "update step-security/harden-runner action to v2.24.0 (main)",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "abec6cc6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:41:58.555Z"
+    },
+    "candidate_directive-update-step-security-harden-runner-action-to-v2-24-0-main": {
+      "item_id": "candidate_directive-update-step-security-harden-runner-action-to-v2-24-0-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J978-update-step-security-harden-runner-action-to-v2-24-0-main.md",
+      "title": "update step-security/harden-runner action to v2.24.0 (main)",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "abec6cc6",
+      "content_hash": "3baf8f3291cf700e10f13e3204ad79551bdf6ba2fba5efadc36450219c23e530",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T15:41:59.253Z"
+    },
+    "rule-12238": {
+      "learning_id": "rule-12238",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12238,
+      "title": "Allow cross-segment compactions to commit out of order",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "0213853a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:42:00.287Z"
+    },
+    "candidate_directive-allow-cross-segment-compactions-to-commit-out-of-order": {
+      "item_id": "candidate_directive-allow-cross-segment-compactions-to-commit-out-of-order",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JAHY-allow-cross-segment-compactions-to-commit-out-of-order.md",
+      "title": "Allow cross-segment compactions to commit out of order",
+      "repository": "slatedb/slatedb",
+      "source_version": "0213853a",
+      "content_hash": "7e101cb6c4010273df7f7fa3ca456815df210d663973a807db0baba4d8d8d371",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T15:42:00.938Z"
+    },
+    "rule-12239": {
+      "learning_id": "rule-12239",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12239,
+      "title": "Sinkhorn Doubly-Stochastic Projection for Multi-Stream Residual Networks",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:46:03.787Z"
+    },
+    "rule-12240": {
+      "learning_id": "rule-12240",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12240,
+      "title": "Sigmoid Routing with Dynamic Expert Bias Invariant",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:46:03.787Z"
+    },
+    "rule-12241": {
+      "learning_id": "rule-12241",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 12241,
+      "title": "Block-Sparse Attention Indexer Support Isolation Invariant",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-04T15:46:03.787Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-technical-construction-intelligence-maxwell-mo.md",
+      "title": "Technical Construction Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "content_hash": "4d917c9e125886338dde75328dbdfe2ddf55733da295684494ecee522d5edabe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T15:46:05.071Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-maxwell-model-maxwell-v1-flash": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maxwell-model-maxwell-v1-flash",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-maxwell-model-maxwell-v1-flash-verification-protocol-empirical-defect-shield-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for maxwell-model/Maxwell-V1-Flash",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "content_hash": "ecf09897f068a9d15e9e70440fbce5f2c785ec47c1ac44dce9ee447d8041245b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T15:46:05.344Z"
+    },
+    "candidate_directive-sinkhorn-doubly-stochastic-projection-for-multi-stream-residual-networks": {
+      "item_id": "candidate_directive-sinkhorn-doubly-stochastic-projection-for-multi-stream-residual-networks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0LI-sinkhorn-doubly-stochastic-projection-for-multi-stream-residual-networks.md",
+      "title": "Sinkhorn Doubly-Stochastic Projection for Multi-Stream Residual Networks",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9ec0edd5f3a7f3e9982772703e9a2717f7070cd2b7a5f19716ca16e9b0ba57e3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T15:47:14.697Z"
+    },
+    "candidate_directive-sigmoid-routing-with-dynamic-expert-bias-invariant": {
+      "item_id": "candidate_directive-sigmoid-routing-with-dynamic-expert-bias-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0LJ-sigmoid-routing-with-dynamic-expert-bias-invariant.md",
+      "title": "Sigmoid Routing with Dynamic Expert Bias Invariant",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ef4d95dec9051dff08acd2cfac0c9db33b0031b1586c2b121a55192a71d299ed",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T15:47:15.038Z"
+    },
+    "candidate_directive-block-sparse-attention-indexer-support-isolation-invariant": {
+      "item_id": "candidate_directive-block-sparse-attention-indexer-support-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0LK-block-sparse-attention-indexer-support-isolation-invariant.md",
+      "title": "Block-Sparse Attention Indexer Support Isolation Invariant",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b6f77f9900b0b0c2cdaffd78c2f1afd241f6ea864f1c15f3bfd20d68b1e91da",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T15:47:15.384Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-learnings-technical-construction-intelligence-.md",
+      "title": "Technical Construction Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2c35484f3f174b0a42e670b979078a89490b71fa5bbf38957acfc9742695fca0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-04T15:47:15.674Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-maxwell-model-maxwell-v1-fl": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-maxwell-model-maxwell-v1-fl",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-maxwell-model-maxwell-v1-flash-learnings-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-maxwell-model-maxwell-v1-flash-learnings",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "89f508513877529c9b3f75d8bef63932d2bae5a3a2c74d6b795b4a2e8f59fa2f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-04T15:47:15.954Z"
+    },
+    "candidate_directive-android-break-settimeout-retain-cycle-with-a-weak-render-core-reference": {
+      "item_id": "candidate_directive-android-break-settimeout-retain-cycle-with-a-weak-render-core-reference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q270-android-break-settimeout-retain-cycle-with-a-weak-render-core-reference.md",
+      "title": "android): break setTimeout retain cycle with a weak render core reference",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a20301bac15f79c18fcaf68ec88006a33ba04f24324951dff6d576fb644bc897",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-04T15:47:16.764Z"
+    },
+    "candidate_directive-deps-update-step-security-harden-runner-action-to-v2-24-0-main": {
+      "item_id": "candidate_directive-deps-update-step-security-harden-runner-action-to-v2-24-0-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4K2-deps-update-step-security-harden-runner-action-to-v2-24-0-main.md",
+      "title": "deps): update step-security/harden-runner action to v2.24.0 (main)",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f41b7130967063bbfd53dad5d47701211c44218b86cb2977a681e52b111f3827",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-04T15:47:19.826Z"
     }
   },
   "ai-builder-brain": {

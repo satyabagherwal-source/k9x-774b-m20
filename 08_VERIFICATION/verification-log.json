@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261203-KE6D",
-    "timestamp": "2026-12-03T02:51:22.693Z",
-    "repository": "inikulin/parse5",
-    "learningId": "learn-github-inikulin-parse5",
-    "contentHash": "b6519d05885b28c9d706312afd4b742918150828b1535425b3a20d9c5dd49e29",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-KFY5",
-    "timestamp": "2026-12-03T02:51:24.989Z",
-    "repository": "Louis-CFM/coucou",
-    "learningId": "learn-github-louis-cfm-coucou",
-    "contentHash": "cba1adb0653d63a5188b4295ec0d0f2181d325d27d8ec49f7a4c4be630cece19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-KMOJ",
-    "timestamp": "2026-12-03T02:51:33.715Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "21efba70462b1605b070ccc9f839810e5385b66ab5ae2de7cf13c77361caea32",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261203-KN1E",
-    "timestamp": "2026-12-03T02:51:34.178Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a4e5b57d3fe28e97d25201c1fbf85607ed3d81b1edbec0297560d75eb8c8ed28",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261203-XOXD",
     "timestamp": "2026-12-03T03:01:43.153Z",
     "repository": "fb55/css-select",
@@ -7492,6 +7432,66 @@
     "contentHash": "4b1271df51affcaa4c9f9d1912202ce1f912f64fa04fadb0197f72ae6a15813f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-J4T6",
+    "timestamp": "2026-12-04T15:41:53.562Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-J8XJ",
+    "timestamp": "2026-12-04T15:41:58.903Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-JA8J",
+    "timestamp": "2026-12-04T15:42:00.595Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-OI79",
+    "timestamp": "2026-12-04T15:46:04.197Z",
+    "repository": "maxwell-model/Maxwell-V1-Flash",
+    "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+    "contentHash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

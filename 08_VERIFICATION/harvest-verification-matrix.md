@@ -16061,3 +16061,9 @@
 | `CYCLE-20261204-CMER` | `2026-12-04T15:08:50.163Z` | `necolas/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12234` | Yes (`963eb558...`) |
 | `CYCLE-20261204-PLVZ` | `2026-12-04T15:18:56.015Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`6414cdf9...`) |
 | `CYCLE-20261204-PRR9` | `2026-12-04T15:19:03.621Z` | `JetBrains/kotlinconf-app` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12235` | Yes (`4b1271df...`) |
+| `CYCLE-20261204-J4T6` | `2026-12-04T15:41:53.562Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12236` | Yes (`e2c8dbdf...`) |
+| `CYCLE-20261204-J8XJ` | `2026-12-04T15:41:58.903Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12237` | Yes (`049ba45e...`) |
+| `CYCLE-20261204-JA8J` | `2026-12-04T15:42:00.595Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12238` | Yes (`f634d622...`) |
+| `CYCLE-20261204-OI79` | `2026-12-04T15:46:04.197Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12239, Rule 12240, Rule 12241` | Yes (`daf1232f...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T15:46:40.460Z` | `hf-maxwell-model-maxwell-v1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-B648300F` [Domain B] | Yes (`bb3b94e1...`) |
+| `CYCLE-2026-12-04-PROJ-EVOLVE` | `2026-12-04T15:47:14.309Z` | `hf-maxwell-model-maxwell-v1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-0F22A908` [Domain K] | Yes (`d9dfc6e6...`) |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T15:19:10.619Z",
-  "total_records": 3324,
+  "last_updated": "2026-12-04T15:47:20.195Z",
+  "total_records": 3328,
   "domains": {
     "A": {
       "total": 32,
@@ -42,7 +42,7 @@
       ]
     },
     "B": {
-      "total": 35,
+      "total": 36,
       "record_ids": [
         "DOM-B-44DC921B",
         "DOM-B-1CC83E41",
@@ -78,7 +78,8 @@
         "domain_intelligence-product-intelligence-0xcub3-wblock-learnings-core-invariants",
         "domain_intelligence-product-intelligence-dubzzz-fast-check-core-invariants",
         "domain_intelligence-product-intelligence-dubzzz-fast-check-learnings-core-invariants",
-        "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants"
+        "domain_intelligence-product-intelligence-argoproj-argo-workflows-core-invariants",
+        "DOM-B-B648300F"
       ]
     },
     "C": {
@@ -2001,7 +2002,7 @@
       ]
     },
     "H": {
-      "total": 815,
+      "total": 817,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2817,7 +2818,9 @@
         "domain_intelligence-technical-construction-intelligence-hf-autotrust-autotrust-decider-pro-vision-27",
         "DOM-H-C84739D7",
         "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva"
+        "domain_intelligence-technical-construction-intelligence-jetbrains-kotlinconf-app-learnings-core-inva",
+        "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-"
       ]
     },
     "I": {
@@ -3094,7 +3097,7 @@
       ]
     },
     "K": {
-      "total": 244,
+      "total": 245,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3339,7 +3342,8 @@
         "domain_intelligence-quality-verification-intelligence-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf-",
         "domain_intelligence-quality-verification-intelligence-hf-huihui-ai-huihui-qwen3-8-27b-abliterated-gg",
         "DOM-K-46EE1F77",
-        "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-deepseek-ai-deepseek-v3-2-core-invariants",
+        "DOM-K-0F22A908"
       ]
     },
     "L": {
@@ -16394,8 +16398,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "2a18fee35778f3d97e1eeb743fb11415b3c2cd8cda10bb40aaaff33beb197f69",
-      "created_at": "2026-12-03T15:36:08.730Z"
+      "content_hash": "00c7a645c7cce93b07601f350499747501251962fd2e8596ad32a15765cd2d89",
+      "created_at": "2026-12-04T15:42:01.307Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -41667,8 +41671,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "814f910efdb80d284f39c9cd3389b6f9565b787ff95c641326d5a7750c3a8847",
-      "created_at": "2026-11-30T17:36:38.721Z"
+      "content_hash": "934ad2ecb4a6b337405377e309f76f8741fddd3d282cc754ea975b3e319f04df",
+      "created_at": "2026-12-04T15:41:59.536Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -41676,8 +41680,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "93a357d84096bd94bd59997b8cfe232f0f7a56d65fa10b6b12d909b985c16b30",
-      "created_at": "2026-11-30T17:36:50.721Z"
+      "content_hash": "33ca16371be8b49d298092047d754cde9c229826b0558bfaced57f66fb8df0b7",
+      "created_at": "2026-12-04T15:47:20.195Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -54086,8 +54090,8 @@
       "title": "Content & Information Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-tds-kuiklyui-content-information-intelligence-tencent-tds-kuiklyui-core-.md",
       "repository": "Tencent-TDS/KuiklyUI",
-      "content_hash": "3b76b4d8d009edb4adf88fbaea5364c64bcecead283dd8dac320bf0fdd9708e2",
-      "created_at": "2026-12-02T04:53:00.335Z"
+      "content_hash": "09cd0d61ebadab45b4d25e995fd92473d49dea666d0c00a62c549fa2c4851541",
+      "created_at": "2026-12-04T15:41:54.248Z"
     },
     "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
@@ -54095,8 +54099,8 @@
       "title": "Content & Information Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-tds-kuiklyui-learnings-content-information-intelligence-tencent-tds-kuik.md",
       "repository": "tencent-tds-kuiklyui-learnings",
-      "content_hash": "d229410a4b6c814d6e270ad529e3226f081d455a993cff045f31c3e9ac850f7d",
-      "created_at": "2026-12-02T04:53:07.131Z"
+      "content_hash": "8ee2ec0690a57f5629c435ae84cd9d7662ba24563cd7f51bcefc4b1b4951939e",
+      "created_at": "2026-12-04T15:47:17.095Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -57389,6 +57393,92 @@
       "repository": "jetbrains-kotlinconf-app-learnings",
       "content_hash": "2f32940faa82b432f17c2474e4376787619d03f549ddd19cb75e99b48e72fd66",
       "created_at": "2026-12-04T15:19:09.025Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-maxwell-model-maxwell-v1-flash-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-technical-construction-intelligence-maxwell-mo.md",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "content_hash": "4d917c9e125886338dde75328dbdfe2ddf55733da295684494ecee522d5edabe",
+      "created_at": "2026-12-04T15:46:05.071Z"
+    },
+    "DOM-B-B648300F": {
+      "record_id": "DOM-B-B648300F",
+      "domain_letter": "B",
+      "domain_id": "product",
+      "domain_name": "Product Intelligence",
+      "secondary_domains": [],
+      "title": "RoPE Frequency Overflow & Frequency Discretization Collapse at 524K Context (BUG-ROPE-EXTREME-01)",
+      "content": "At extreme context lengths ($\\ge 256\\text{K}$) and high base thetas ($\\ge 10^7$), positional grid math must remain in high-precision `float64` until the final rotary matrix application.",
+      "content_hash": "bb3b94e1f7d3eafaef958dab0b13e722df8460c90f73c87e36dd9077fe4b22d0",
+      "summary": "Double-precision calculation was cast prematurely to `bfloat16` prior to outer product computation with sequence length vector. -> At extreme context lengths ($\\ge 256\\text{K}$) and high base thetas ($\\ge 10^7$), positional grid math must remain in high-precision `float6",
+      "provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T15:46:08.769Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifies:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T15:46:40.405Z"
+    },
+    "DOM-K-0F22A908": {
+      "record_id": "DOM-K-0F22A908",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [],
+      "title": "QK Normalization Bypass Causing Attention Entropy Collapse in Deep Layers (BUG-QK-NORM-02)",
+      "content": "In models combining deep backbones ($>40$ layers) with long context ($>128\\text{K}$), QK LayerNorm/RMSNorm is an absolute stability invariant to bound attention logit growth.",
+      "content_hash": "d9dfc6e66942a84c3de7df847a33da0fabcb6e41538ac3eb14c7c4ecee4f73d1",
+      "summary": "The unnormalized Query and Key representations accumulated residual drift across the 45 layers, exceeding the stabilizing bounds of standard -> In models combining deep backbones ($>40$ layers) with long context ($>128\\text{K}$), QK LayerNorm/RMSNorm is an absolute stability invarian",
+      "provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-04T15:46:08.769Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` mandates explicit QK normalization:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-04T15:47:14.266Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-maxwell-model-maxwell-v1-flash-learnings-",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-learnings-technical-construction-intelligence-.md",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "content_hash": "2c35484f3f174b0a42e670b979078a89490b71fa5bbf38957acfc9742695fca0",
+      "created_at": "2026-12-04T15:47:15.674Z"
     }
   }
 }

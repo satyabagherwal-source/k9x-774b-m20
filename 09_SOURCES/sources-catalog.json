@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "cbb3636e",
+    "sourceVersion": "0213853a",
     "license": "Apache-2.0",
-    "contentHash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
-    "lastHarvestedAt": "2026-12-03T15:36:08.182Z",
+    "contentHash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
+    "lastHarvestedAt": "2026-12-04T15:42:00.600Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "0e046d90",
+    "sourceVersion": "abec6cc6",
     "license": "Apache-2.0",
-    "contentHash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
-    "lastHarvestedAt": "2026-12-03T17:11:35.350Z",
+    "contentHash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
+    "lastHarvestedAt": "2026-12-04T15:41:58.908Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "562458c7",
+    "sourceVersion": "cdcf9941",
     "license": "NOASSERTION",
-    "contentHash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
-    "lastHarvestedAt": "2026-12-02T04:52:59.791Z",
+    "contentHash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
+    "lastHarvestedAt": "2026-12-04T15:41:53.567Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {
@@ -12765,8 +12765,8 @@
     "sourceUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceVersion": "hf-maxwell-model-maxwell-v1-flash",
     "license": "Open-Source",
-    "contentHash": "dc659b6b4984e047437318d01396fb4b236b32eea2915bdacc42badc2dba9b78",
-    "lastHarvestedAt": "2026-11-29T19:55:48.436Z",
+    "contentHash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
+    "lastHarvestedAt": "2026-12-04T15:46:04.203Z",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash"
   },
   "hf-minimaxai-minimax-h3-image-pe": {

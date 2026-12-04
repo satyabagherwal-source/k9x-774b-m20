@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T15:19:03.638Z",
+  "last_updated": "2026-12-04T15:46:04.215Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "37919053adf4aff5f5cd547f7c13e0c9bc8fae5d85f52bb8c87c9dc10e64e501",
-      "verified_at": "2026-12-03T15:36:08.191Z",
+      "content_hash": "f634d62211ac59306950f44c1dbfe0f663951d47c8a5874aa81012f7152ea4fc",
+      "verified_at": "2026-12-04T15:42:00.610Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T15:36:08.191Z"
+      "last_updated": "2026-12-04T15:42:00.610Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "a6142ea33369c3b1aeef6894cab91d8acfc093276a0b58e8e7f733b20dbe3430",
-      "verified_at": "2026-12-03T17:11:35.358Z",
+      "content_hash": "049ba45e31829193b87eb21a9358d86c9095dd5769ad506c14e6c68f1bc56568",
+      "verified_at": "2026-12-04T15:41:58.918Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T17:11:35.358Z"
+      "last_updated": "2026-12-04T15:41:58.918Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -10896,14 +10896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tencent-tds-kuiklyui",
-      "content_hash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
-      "verified_at": "2026-12-02T04:52:59.800Z",
+      "content_hash": "e2c8dbdf45f0d222772a9a820112f0471d17838422d5f8f7add8fade1a034e29",
+      "verified_at": "2026-12-04T15:41:53.577Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:52:59.800Z"
+      "last_updated": "2026-12-04T15:41:53.577Z"
     },
     "SeaQL/sea-orm": {
       "repository": "SeaQL/sea-orm",
@@ -19236,14 +19236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "content_hash": "dc659b6b4984e047437318d01396fb4b236b32eea2915bdacc42badc2dba9b78",
-      "verified_at": "2026-11-29T19:55:48.444Z",
+      "content_hash": "daf1232f6d44356997a0dea92076483ebb29631f3340583609c34a76d514fa2e",
+      "verified_at": "2026-12-04T15:46:04.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:55:48.444Z"
+      "last_updated": "2026-12-04T15:46:04.214Z"
     },
     "MiniMaxAI/MiniMax-H3-Image-PE": {
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",

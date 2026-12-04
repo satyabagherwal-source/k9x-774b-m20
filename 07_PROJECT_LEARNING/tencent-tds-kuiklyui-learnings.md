@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `562458c7`  
+> **Source Version**: `cdcf9941`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T04:52:58.464Z  
+> **Timestamp**: 2026-12-04T15:41:51.924Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:52:58.459Z  
+> **Harvest Timestamp**: 2026-12-04T15:41:51.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3653 stars
+- **Stars / Engagement**: 3655 stars
 
 ---
 
@@ -756,11 +756,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1937** (2026-12-02): **docs: clarify Modifier order affects clickable hit area**
-  *Symptoms*: ## 背景  在 Compose DSL 中给 `Text` 依次挂上 `background`、`padding`、`clickable` 时，期望整块背景可点击，实际只有 padding 内的内容区可点击。  根本原因是 Modifier 链从外到内包裹：背景的可见范围由最外层 `background` 决定，而 `clickable` 的命中范围等于它所在那一层的测量尺寸。`clickable` 位于 `padding` 内侧时，命中区域被收缩到内容本身。  ## 改动  在 `docs/Compose/modifier.md` 中：  1. 「注意事项」补充一条：交互 Modifier 的位置决定点击区域； 2. 新增「Modifier 顺序与点击区域」小节，给出问题现象、原因分析、推荐写法（`clickable` 放在 `padding` 之前，或使用 `Box(contentAlignment = Alignment.Center)` 承载对齐）以及适用范围。  ## 验证  - 结论已对照 `padding`（`PaddingNode`，LayoutModifierNode）与 `NodeCoordinator.isPointerInBounds` 的命中判定逻辑核验。  ## 说明  纯文档改动，无代码/API 变更。  🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-- **Issue #1934** (2026-12-01): **fix(ohos): keep modal content in dialog wrapper layout**
+- **Issue #1944** (2026-12-04): **fix(android): long duration setTimeout memory leak**
   *Symptoms*: 
+
+- **Issue #1943** (2026-12-04): **fix(ohos): keep dialog column layout size aligned with the dialog**
+  *Symptoms*: Default keyboard avoidance resizes the dialog wrapper Column below the full-screen Dialog when the keyboard is showing. Disable that resize on API 19+, and clear the extra 16vp gap on API 15–18.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -777,148 +777,408 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ec680d7` (2026-12-01)
-**Commit Message**: fix(ohos): keep modal content in dialog wrapper layout (#1934)
+### Incident Patch 1: `cdcf9941` (2026-12-04)
+**Commit Message**: fix(android): break setTimeout retain cycle with a weak render core reference (#1944)
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp` (modified, +13/-0)
+A pending setTimeout runnable on the shared context queue kept KuiklyRenderCore alive and pinned the host Activity until the timer fired.
+
+**File**: `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt` (modified, +23/-5)
 ```diff
-@@ -29,6 +29,19 @@ bool KRModalView::ReuseEnable() {
-     return false;
- }
+@@ -53,12 +53,19 @@ import com.tencent.kuikly.core.render.android.scheduler.KuiklyRenderCoreTask
+ import com.tencent.kuikly.core.render.android.scheduler.KuiklyRenderCoreUIScheduler
+ import com.tencent.tdf.module.TDFBaseModule
+ import org.json.JSONObject
++import java.lang.ref.WeakReference
+ import java.util.Locale
  
-+bool KRModalView::CustomSetViewFrame() {
-+    return true;
-+}
+ class KuiklyRenderCore(
+     private var contextHandler: IKuiklyRenderContextHandler? = null
+ ) : IKuiklyRenderCore {
+ 
++    /**
++     * 页面是否已销毁
++     */
++    @Volatile
++    private var isDestroyed = false
 +
-+void KRModalView::SetRenderViewFrame(const KRRect &frame) {
-+    KRView::SetRenderViewFrame(frame);
-+    kuikly::util::UpdateNodeSize(GetNode(), frame.width, frame.height);
-+    // Keep the dialog content in its wrapper Column's layout while preserving its offset.
-+    ArkUI_NumberValue offset[] = {{.f32 = frame.x}, {.f32 = frame.y}};
-+    ArkUI_AttributeItem offset_item = {offset, 2};
-+    kuikly::util::GetNodeApi()->setAttribute(GetNode(), NODE_OFFSET, &offset_item);
-+}
-+
- void KRModalView::DidMoveToParentView() {
-     KRView::DidMoveToParentView();
-     this->ToRemoveFromSuperView();
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.h` (modified, +2/-0)
-```diff
-@@ -23,6 +23,8 @@ class KRModalView : public KRView {
-     bool SetProp(const std::string &prop_key, const KRAnyValue &prop_value,
-                  const KRRenderCallback event_call_back = nullptr) override;
-     bool ReuseEnable() override;
-+    bool CustomSetViewFrame() override;
-+    void SetRenderViewFrame(const KRRect &frame) override;
-     void DidMoveToParentView() override;
-     void OnDestroy() override;
-     void FireDismissEvent(int32_t reason);
+     /**
+      * 代表KTV页面唯一的id
+      */
+@@ -172,6 +179,7 @@ class KuiklyRenderCore(
+ 
+     override fun destroy() {
+         val destroyTracer = KuiklyRenderTracer("KuiklyRenderCore.destroy")
++        isDestroyed = true
+         renderLayerHandler?.willDealloc()
+         performOnContextQueue {
+             val destroyCallKotlinTracer = KuiklyRenderTracer("KuiklyRenderCore.destroy.performOnContextQueue")
+@@ -594,15 +602,25 @@ class KuiklyRenderCore(
+     }
+ 
+     private fun setTimeout(method: KuiklyRenderNativeMethod, args: List<Any?>): Any? {
+-        performOnContextQueue(args.secondArg()) {
+-            contextHandler?.call(
++        if (isDestroyed) {
++            return null
++        }
++        val delayMs = args.secondArg<Float>().toLong()
++        val callbackId = args.thirdArg<Any?>()
++        val coreRef = WeakReference(this)
++        KuiklyRenderCoreContextScheduler.scheduleTask(delayMs, Runnable {
++            val core = coreRef.get() ?: return@Runnable
++            if (core.isDestroyed) {
++                return@Runnable
++            }
++            core.contextHandler?.call(
+                 KuiklyRenderContextMethod.KuiklyRenderContextMethodFireCallback,
+                 listOf(
+-                    instanceId,
+-                    args.thirdArg()
++                    core.instanceId,
++                    callbackId
+                 )
+             )
+-        }
++        })
+         return null
+     }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `6029cc19` (2026-12-01)
-**Commit Message**: chore(docs): add kuikly&Rhino-Bird docs (#1929)
+### Incident Patch 2: `8e783ce2` (2026-12-04)
+**Commit Message**: fix(ios): stop expanding contentInset on scroll overscroll (#1908)
 
-Co-authored-by: elixxli <[REDACTED_EMAIL]>
+* fix(ios): stop expanding contentInset on scroll overscroll
 
-**File**: `docs/Blog/从课题到社区：Kuikly 与犀牛鸟计划的开源共建.md` (added, +71/-0)
+* feat: add inset gap repro demo page
+
+---------
+
+Co-authored-by: RoeKun <>
+Co-authored-by: valoxbwang <[REDACTED_EMAIL]>
+
+**File**: `core-render-ios/Extension/Components/KRScrollView.m` (modified, +30/-13)
 ```diff
-@@ -0,0 +1,71 @@
-+# 从课题到社区：Kuikly 与犀牛鸟计划的开源共建
-+
-+腾讯于 2021 年首次发布 “犀牛鸟开源人才培养计划”，通过打造面向高校学生及广大开发者的开源课程和开源实践培养方案，培育开源人才、普及开源文化。2026 以「Open with AI（初阶）、Build with AI（中阶）、Shape with AI（高阶）」三阶体系开展线上培养，依托真实腾讯开源项目，引导学员借助 AI 编码工具完成开源实践。
-+
-+Kuikly 是腾讯开源的高性能跨端框架，基于 Kotlin Multiplatform 技术，覆盖 Android、iOS、HarmonyOS、H5、微信小程序、Mac 六大平台，支撑业务日活用户超5亿。今年是 Kuikly 首次参与犀牛鸟计划，我们围绕组件开发和 AI 原型应用设置课题，让同学们了解、熟悉 Kuikly，在动手实现创意作品的过程中体验开源协作。活动吸引了众多同学踊跃参与，产出了多个高质量的组件与应用案例，并为社区贡献了可复用的实践参考。
-+
-+## 从组件开发到应用实战
-+
-+课题沿着循序渐进的思路：从独立组件开发起步，基于组件搭建完整跨端应用，再到 AI 场景下的原型App开发。课题选题来自社区的实际缺口和诉求，希望同学们在熟悉框架、体验开源协作的同时，产出的组件与应用成果也能回流社区，为更多开发者提供支撑。
-+
-+编程阶段以基础组件开发为核心，日历、图表、数据表格、加载弹窗等选题都来自高频需求。同学们从环境搭建起步，在组件开发中上手 Kuikly，感受一套代码适配多端的开发优势；
-+
-+AI 降低了原型开发门槛，创意可以快速落地验证。实战阶段承接组件开发，侧重能力进阶和创意表达。围绕股票行情、智能问答两个方向，组合社区组件、接入 AI 能力，产出可运行的跨端 AI 原型；
-+
-+同时 AI 热潮之下，新的技术和工具不断涌现。DeepSeek Harness 推出后，我们也紧跟热点，新增了 DSH App 课题。打磨移动端 AI 对话交互，探索 Agent 类应用的开发实践。
-+
-+## 组件与应用成果展示
-+
-+同学们基于课题产出了丰富的组件作品与应用原型，整体效果很好：组件在各端表现一致、应用原型界面精致、交互流畅；同时在做题过程中，同学们也积极参与 Kuikly 的开源共建，将发现的问题反馈给团队，并通过 PR 提交修复和改进，帮助完善框架。
-+
-+部分代表效果图：
-+
-+图表组件、日历组件示例
-+![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjTRsQs1APSct6dUVDvEp68kMJoV2jxfHFpYLfqS3NX4SoNO9NNKMuVcXtJLPUrVt1BXnYljxsKkRIocoGtJuX1cOGXCpC1as4/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=0)
-+
-+表格组件示例
-+![图片](http://mmbiz.qpic.cn/sz_mmbiz_png/sWvYwfzcZXhEfeQ8LSuk2ibGwFuq7TCIeXKyz8P7ic3auia7esTegicoqjAibId5ic8BAM9RqewBIVXo1537cWyUwcX3s5OVuZd6WNwDS5icZ8sD40/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=1)
-+
-+K 线组件、卡片组件示例
-+![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjfBNXGaJ1TFq1BP0icKnHAvNFh1vG3VES09hmePLcCTnHa5Q4YwpC6QBicETPg3icxDA3htfydUs1hI8UB8ROWCEY0pho1Tc60V8/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=2)
-+
-+股票 Chat 、DSH 原型示例
-+![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXg7eAfCH4yayWG6hbQ1K79XatXU0ePteGAuangplMK2eq4VcsStyogobTwnKEGpPOkD9HibMml3MWITDYupbACAdXgaczgqdiaEw/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=3)
-+
-+更多组件和应用原型可在 Kuikly 组件市场查看体验，也欢迎向作者反馈使用中的问题和建议：[Kuikly组件市场](https://kuikly.tds.qq.com/home/components?tab=component)
-+
-+## 生态共建
-+
-+Kuikly 已推出贡献者激励机制，为社区贡献提供认可与支持，具体规则详见：[Kuikly贡献者激励](Kuiklyhttps://kuikly.tds.qq.com/Community/contributor_role.html)。有效贡献者可在仓库和官方文档中获得署名展示；持续贡献的开发者，经评定可成为代码 PR、组件共创或社区分享方向的“贡献者先锋”，享有专属荣誉、核心团队交流、定制礼品等权益，并根据贡献方向获得组件推广或技术分享机会。
-+
-+希望更多同学和开发者成为 Kuikly 框架与生态的贡献者。欢迎提交 PR，也欢迎分享好用的跨端组件和 Demo，和我们一起建设 Kuikly 生态。
-+
-+## 关于 Kuikly
-+
-+当前Kuikly已经提供开源版本，有兴趣和有需要的产品，可以通过以下方式访问 Kuikly 仓库和文档，欢迎Star、Watch与体验：
-+
-+👉Github 仓库：  
-+
-+https://github.com/Tencent-TDS/KuiklyUI  
-+
-+📚官方文档：  
-+
-+https://kuikly.tds.qq.com/Introduction/arch.html
-+
-+Kuikly框架属于腾讯端服务联盟（tds.qq.com）的重要成员，欢迎关注及了解更多信息：
-+
-+- 腾讯端服务官网：  
-+  
-+  https://tds.qq.com
-+
-+- Kuikly官网：  
-+  
-+  https://kuikly.tds.qq.com/home
-+
-+- 「腾讯端服务」服务号
-+
-+- 「Kuikly」公众号
-+
-+- 在线咨询
-+
-+![图片](http://mmecoa.qpic.cn/mmecoa_png/2YTOibpx9RUBGtBUvicf8N1oNs8yupK3bWO15bxfUcsqrQT2PPZ8huPlXJyJkjWRlpOtJhgVwaqQUf20Bxmtt6oPeQy3gKFIwmcgP7qBvmNFc/640?wx_fmt=png&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp#imgIndex=14)
+@@ -80,6 +80,12 @@ @implementation KRScrollView {
+     KuiklyRenderCallback _scrollEventCallback;
+     /** 松手时offsetY小于insetTop设置该contentInset for 下拉刷新组件 */
+     UIEdgeInsets _contentInsetWhenEndDrag;
++    /**
++     * 业务通过 contentInset / contentInsetWhenEndDrag 属性声明的基础 inset。
++     * contentInset 只由业务显式决定，不随 contentOffset 越界而隐式扩张；
++     * 否则「inset 撑大 → UIScrollView 允许更负 offset → 再撑大」形成正反馈累积。
++     */
++    UIEdgeInsets _baseContentInset;
+     /* wrapper self view*/
+     __weak KRWrapperView *_wrapperView;
+     /* 一对多代理转发 */
+@@ -176,6 +182,7 @@ - (void)css_prepareForComposeReuse {
+         self.autoAdjustContentOffsetDisable = NO;
+     }
+     _contentInsetWhenEndDrag = UIEdgeInsetsZero;
++    _baseContentInset = UIEdgeInsetsZero;
+     // Reset nested scroll transient state.
+     [self.nestedScrollCoordinator prepareForComposeReuse];
+     self.shouldHaveActiveInner = NO;
+@@ -320,7 +327,13 @@ - (void)scrollViewDidEndDragging:(UIScrollView *)scrollView willDecelerate:(BOOL
+         && scrollView.contentOffset.y < -_contentInsetWhenEndDrag.top
+         ) {
+         UIEdgeInsets insets = _contentInsetWhenEndDrag;
+-        self.contentInset = insets;
++        // 下拉刷新只改变 top，其余方向保持业务声明的基础值，避免冲掉横向/底部 inset。
++        // 该值是业务声明的「松手后应保持」的新基准，同步更新 base，
++        // 否则后续 contentOffset 回写会把刷新 inset 打回旧基准。
++        UIEdgeInsets newBase = UIEdgeInsetsMake(insets.top, _baseContentInset.left,
++                                                _baseContentInset.bottom, _baseContentInset.right);
++        _baseContentInset = newBase;
++        self.contentInset = newBase;
+     }
+     
+ }
+@@ -470,6 +483,9 @@ - (void)css_contentInsetWithParams:(NSString *)params {
+     NSArray<NSString *> *points = [params componentsSeparatedByString:@" "];
+     BOOL animated = [points count] > 4 ? [points[4] boolValue] : NO;
+     UIEdgeInsets contentInset = UIEdgeInsetsMake([points[0] doubleValue], [points[1] doubleValue], [points[2] doubleValue], [points[3] doubleValue]);
++    // 记录业务声明的基础 inset（必须在 skip unchanged 之前赋值）。
++    // 后续 contentOffset 路径会以该值复位 contentInset，确保 inset 只由业务决定。
++    _baseContentInset = contentInset;
+     // Skip if inset unchanged — avoids spurious animated setContentOffset that conflicts
+     // with a subsequent inset change (e.g. PullToRefresh REFRESHING→IDLE within same frame)
+     if (UIEdgeInsetsEqualToEdgeInsets(self.contentInset, contentInset)) {
+@@ -810,16 +826,15 @@ - (CGPoint)p_maxContentOffsetInContentInset:(UIEdgeInsets)contentInset {
+ }
+ 
+ - (UIEdgeInsets)maxEdgeInsetsWithContentOffset:(CGPoint)contentOffset {
+-    if ([_css_directionRow boolValue]) {
+-        if (contentOffset.x < -self.contentInset.left) {
+-            return UIEdgeInsetsMake(self.contentInset.top, -contentOffset.x, self.contentInset.bottom, self.contentInset.right);
+-        }
+-    } else {
+-        if (contentOffset.y < -self.contentInset.top) {
+-            return UIEdgeInsetsMake(-contentOffset.y, self.contentInset.left, self.contentInset.bottom, self.contentInset.right);
+-        }
+-    }
+-    return self.contentInset;
++    // contentInset 只能由业务通过 contentInset / contentInsetWhenEndDrag 属性声明。
++    // 不再因收到负 contentOffset 就自动扩张 inset：contentInset 会放大 UIScrollView 的
++    // 合法越界范围，若随 offset 撑大，则「撑大→允许更负 offset→再撑大」形成正反馈，
++    // 反复左右滑动会让 inset.left/top 无限累积（左侧白色间隙越来越大）。
++    // 越界回弹交由 UIScrollView bounces 原生处理；需负 offset 常驻的刷新/吸顶场景
++    // 必须由业务显式 setContentInset 声明（RefreshView.beginRefresh / Compose
++    // PullToRefresh 的 REFRESHING），不依赖此处的隐式扩张。
++    // 保留 contentOffset 形参以统一所有写入点的调用签名，当前实现不依赖其值。
++    return _baseContentInset;
+ }
+ 
+ 
+@@ -876,7 +891,8 @@ - (void)p_springAnimationWithContentOffset:(CGPoint)contentOffset duration:(CGFl
+                                   delay:0 options:(UIViewAnimationOptionCurveLinear | UIViewAnimationOptionAllowUserInteraction)
+                              animations:^{
+                                             if (contentOffset.y < 0 || contentOffset.x < 0) {
+-                                               self.contentInset = UIEdgeInsetsMake(-contentOffset.y,  -contentOffset.x , 0, 0);
++                                               // 与主路径共用同一套 inset 计算，避免只修一处漏一处
++                                               self.contentInset = [self maxEdgeInsetsWithContentOffset:contentOffset];
+                                             }
+                                             [self setContentOffset:contentOffset];
+                                         }
+@@ -900,7 +916,8 @@ - (void)p_springAnimationWithContentOffset:(CGPoint)contentOffset duration:(CGFl
+                                 options:(UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionAllowUserInteraction)
+                              animations:^{
+                     if (contentOffset.y < 0 || contentOffset.x < 0) {
+-                       self.contentInset = UIEdgeInsetsMake(-contentOffset.y,  -contentOffset.x , 0, 0);
++                       // 与主路径共用同一套 inset 计算，避免只修一处漏一处
++                       self.contentInset = [self maxEdgeInse
 ```
 
-**File**: `docs/sidebar/zh.ts` (modified, +1/-0)
+**File**: `core/src/commonMain/kotlin/com/tencent/kuikly/core/views/RefreshView.kt` (modified, +5/-1)
 ```diff
-@@ -305,6 +305,7 @@ export const zhSidebar = sidebar({
-             text: "公众号文章",
-             collapsible: false,
-             children: [
-+                "从课题到社区：Kuikly 与犀牛鸟计划的开源共建.md",
-                 "长小牛 × 腾讯Kuikly：金融类AI APP三端跨平台架构落地实践.md",
-                 "Kotlin 15 周年 × Kuikly 生态日｜一场关于跨端与 AI 的技术盛宴.md",
-                 "iPhone Duo来了，腾讯 Kuikly 助 App 从容适配.md",
+@@ -69,7 +69,11 @@ class RefreshView : ViewContainer<RefreshAttr, RefreshEvent>(), IListViewEventOb
+     fun beginRefresh(animated: Boolean = true) {
+         performTaskWhenRenderViewDidLoad {
+             if (refreshState != RefreshViewState.REFRESHING) {
+-                scrollerView?.setContentOffset(0f, -flexNode.layoutFrame.height, animated = animated)
++                val height = flexNode.layoutFrame.height
++                // 手动刷新需先声明 contentInset，负 offset 才能合法停住；
++                // 与 IDLE 时 contentInsetTop = 0f 对称，刷新结束后 offset 才能收回
++                scrollerView?.setContentInset(top = height, animated = false)
++                scrollerView?.setContentOffset(0f, -height, animated = animated)
+                 refreshState = RefreshViewState.REFRESHING
+             }
+         }
+```
+
+**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/demo/InsetGapReproPage.kt` (added, +313/-0)
+```diff
+@@ -0,0 +1,313 @@
++/*
++ * Tencent is pleased to support the open source community by making KuiklyUI
++ * available.
++ * Copyright (C) 2025 Tencent. All rights reserved.
++ * Licensed under the License of KuiklyUI;
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package com.tencent.kuikly.demo.pages.demo
++
++import com.tencent.kuikly.core.annotations.Page
++import com.tencent.kuikly.core.base.Color
++import com.tencent.kuikly.core.base.ViewBuilder
++import com.tencent.kuikly.core.reactive.handler.observable
++import com.tencent.kuikly.core.views.List
++import com.tencent.kuikly.core.views.Scroller
++import com.tencent.kuikly.core.views.ScrollerView
++import com.tencent.kuikly.core.views.Text
++import com.tencent.kuikly.core.views.View
++import com.tencent.kuikly.demo.pages.base.BasePager
++
++/**
++ * 复现：还原自选股排行榜真实结构（对应业务 QSRankListHeader / QSRankListRow / QSSyncScrollState）。
++ *
++ * 结构：
++ * - 每行 = 左侧固定列（排名+股票名）+ 右侧横向 Scroller（最新价/涨跌幅/…）
++ * - 表头与所有行的 Scroller 共享同一个同步组，横向联动
++ * - 联动写法与业务一致：dragBegin 标记活跃源，scroll 只由活跃源驱动，
++ *   follower 通过 setContentOffset 跟随；register 时统一显式声明 contentInset.right
++ *
++ * 观察方式（手动滑动任意一行/表头的横向区域）：
++ * - 第一滚动列为红色锚点。固定列与红色列之间出现空隙即为 inset 残留。
++ * - 顶部面板显示活跃行、松手静止 offsetX 与判定结论。
++ *
++ * 日志 tag: [InsetRepro]
++ */
++@Page("InsetGapRepro")
++internal class InsetGapReproPage : BasePager() {
++
++    private val syncState = SyncState()
++
++    private val stocks = listOf(
++        "贵州茅台", "五粮液", "宁德时代", "比亚迪", "隆基绿能", "中国中免",
++        "药明康德", "伊利股份", "恒瑞医药", "海天味业", "金龙鱼", "山西汾酒",
++        "泸州老窖", "迈瑞医疗", "爱尔眼科", "东方财富", "中信证券", "招商银行",
++        "平安银行", "兴业银行"
++    )
++
++    private val columns = listOf(
++        "最新价", "涨跌幅", "涨跌额", "成交量", "成交额", "换手率",
++        "市盈率", "市净率", "总市值", "振幅", "最高", "最低", "今开", "昨收"
++    )
++
++    private var statusLine by observable("拖动任意一行横向区域开始")
++    private var restLine by observable("松手静止：-")
++
++    private val firstColumnWidth = 100f
++    private val columnWidth = 88f
++    private val rowHeight = 44f
++
++    override fun body(): ViewBuilder {
++        val ctx = this
++        return {
++            attr {
++                backgroundColor(Color(0xFFF5F6FAL))
++                flexDirectionColumn()
++            }
++
++            // 顶部状态面板
++            View {
++                attr {
++                    paddingTop(52f)
++                    paddingLeft(16f)
++                    paddingBottom(10f)
++                    alignSelfStretch()
++                    backgroundColor(Color(0xFF1F2A3DL))
++                }
++                Text {
++                    attr {
++                        color(Color.WHITE)
++                        fontSize(13f)
++                        text(ctx.statusLine)
++                    }
++                }
++                Text {
++                    attr {
++                        marginTop(4f)
++                        color(Color(0xFFFFD166L))
++                        fontSize(13f)
++                        text(ctx.restLine)
++                    }
++                }
++            }
++
++            // 表头（固定列 + 横向联动 Scroller，与业务 QSRankListHeader 同构）
++            View {
++                attr {
++                    alignSelfStretch()
++                    flexDirectionRow()
++                    height(36f)
++                    backgroundColor(Color(0xFFEAEDF2L))
++                }
++                Text {
++                    attr {
++                        width(ctx.firstColumnWidth)
++                        marginLeft(16f)
++                        fontSize(13f)
++                        color(Color(0xFF666666L))
++                        text("名称")
++                    }
++                }
++                Scroller {
++                    ref {
++                        it.view?.let { sv -> ctx.syncState.register(sv, -1) }
++                    }
++                    attr {
++                        absolutePosition(top = 0f, left = ctx.firstColumnWidth + 16f, bottom = 0f, right = 0f)
++                        flexDirectionRow()
++                        scrollEnable(true)
++                        bouncesEnable(true)
++                        showScrollerIndicator(false)
++                    }
++                    event {
++                        dragBegin {
++                            ctx.syncState.setActiveSource(-1)
++                            ctx.syncState.minOffsetX = 0f
++                            ctx.statusLine = "拖拽表头：开始"
++                            println("[InsetRepro] dragBegin row=header")
++                        }
++                        scroll { params ->
++                            ctx.syncState.onS
+```
+
+---
+
+### Incident Patch 3: `67932108` (2026-12-04)
+**Commit Message**: fix(ohos): keep dialog column layout size aligned with the dialog (#1943)
+
+Default keyboard avoidance resizes the dialog wrapper Column below the full-screen Dialog when the keyboard is showing. Disable that resize on API 19+, and clear the extra 16vp gap on API 15–18.
+
+Co-authored-by: Cursor <[REDACTED_EMAIL]>
+
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp` (modified, +31/-0)
+```diff
+@@ -15,8 +15,38 @@
+ 
+ #include "libohos_render/expand/components/modal/KRModalView.h"
+ 
++#include <deviceinfo.h>
++
+ static std::map<void *, std::weak_ptr<KRModalView>> gModalMap;
+ 
++// Default keyboard avoidance resizes the dialog's wrapper Column, so its origBounds
++// shrink below the Dialog node (full window). API 19 can turn that resize off.
++// API 15 only exposes the extra 16vp gap, cleared below when the mode API is absent.
++constexpr int kDialogKeyboardAvoidDistanceApiLevel = 15;
++constexpr int kDialogKeyboardAvoidModeApiLevel = 19;
++
++static void MatchDialogContentToDialogBounds(ArkUI_NativeDialogHandle dialogNode) {
++    if (dialogNode == nullptr) {
++        return;
++    }
++    const int apiLevel = OH_GetSdkApiVersion();
++    if (apiLevel >= kDialogKeyboardAvoidModeApiLevel) {
++        ArkUI_NativeDialogAPI_3 *dialogApi = nullptr;
++        OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_DIALOG, ArkUI_NativeDialogAPI_3, dialogApi);
++        if (dialogApi != nullptr && dialogApi->setKeyboardAvoidMode != nullptr) {
++            dialogApi->setKeyboardAvoidMode(dialogNode, ARKUI_KEYBOARD_AVOID_MODE_NONE);
++            return;
++        }
++    }
++    if (apiLevel >= kDialogKeyboardAvoidDistanceApiLevel) {
++        ArkUI_NativeDialogAPI_2 *dialogApi = nullptr;
++        OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_DIALOG, ArkUI_NativeDialogAPI_2, dialogApi);
++        if (dialogApi != nullptr && dialogApi->setKeyboardAvoidDistance != nullptr) {
++            dialogApi->setKeyboardAvoidDistance(dialogNode, 0, ARKUI_LENGTH_METRIC_UNIT_VP);
++        }
++    }
++}
++
+ bool KRModalView::SetProp(const std::string &prop_key, const KRAnyValue &prop_value,
+                           const KRRenderCallback event_call_back) {
+     if (prop_key == "onWillDismiss") {
+@@ -63,6 +93,7 @@ void KRModalView::DidMoveToParentView() {
+             kuikly::util::GetDialogNodeApi()->setAutoCancel(dialogNode, false);
+             kuikly::util::GetDialogNodeApi()->setContentAlignment(dialogNode, ARKUI_ALIGNMENT_TOP_START, 0, 0);
+             kuikly::util::GetDialogNodeApi()->setContent(dialogNode, strongSelf->GetNode());
++            MatchDialogContentToDialogBounds(dialogNode);
+             if (kuikly::util::GetDialogNodeApi()->registerOnWillDismissWithUserData) {
+                 kuikly::util::GetDialogNodeApi()->registerOnWillDismissWithUserData(
+                     strongSelf->dialogNode_, dialogContext, [](ArkUI_DialogDismissEvent *event) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1944** (2026-12-04): fix(android): long duration setTimeout memory leak (@iPel)
+- **PR #1943** (2026-12-04): fix(ohos): keep dialog column layout size aligned with the dialog (@ruifanyuan)
+- **PR #1938** (2026-12-03): feat: compose canvas text (@iPel)
 - **PR #1937** (closed): docs: clarify Modifier order affects clickable hit area (@KuiklyAI)
 - **PR #1934** (2026-12-01): fix(ohos): keep modal content in dialog wrapper layout (@ruifanyuan)
 - **PR #1932** (2026-12-02): docs(perf): 补充 iOS framework 包体积构成与评估口径 (@KuiklyAI)
-- **PR #1929** (2026-12-01): chore(docs): add kuikly&Rhino-Bird docs (@elixxli)
-- **PR #1928** (2026-11-30): fix(ohos): keep render view frame width at exact pixel boundary (@ruifanyuan)
-- **PR #1926** (2026-11-30): fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack (@renjar)
 
 ---
 
@@ -938,40 +1198,54 @@ Co-authored-by: elixxli <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ohos): keep modal content in dialog wrapper layout
+## X. android): break setTimeout retain cycle with a weak render core reference
 
 **RULE**:
-When implementing operations in `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ec680d7`: ohos): keep modal content in dialog wrapper layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cdcf9941`: android): break setTimeout retain cycle with a weak render core reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-android/src/main/java/com/tencent/kuikly/core/render/android/core/KuiklyRenderCore.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-bool KRModalView::CustomSetViewFrame() {
-    return true;
-}
+import java.lang.ref.WeakReference
+    /**
+     * 页面是否已销毁
+     */
+    @Volatile
+    private var isDestroyed = false
 
-void KRModalView::SetRenderViewFrame(const KRRect &frame) {
-    KRView::SetRenderViewFrame(frame);
-    kuikly::util::UpdateNodeSize(GetNode(), frame.width, frame.height);
-    // Keep the dialog content in its wrapper Column's layout while preserving its offset.
-    ArkUI_NumberValue offset[] = {{.f32 = frame.x}, {.f32 = frame.y}};
-    ArkUI_AttributeItem offset_item = {offset, 2};
-    kuikly::util::GetNodeApi()->setAttribute(GetNode(), NODE_OFFSET, &offset_item);
-}
-
+        isDestroyed = true
+        if (isDestroyed) {
+            return null
+        }
+        val delayMs = args.secondArg<Float>().toLong()
+        val callbackId = args.thirdArg<Any?>()
+        val coreRef = WeakReference(this)
+        KuiklyRenderCoreContextScheduler.scheduleTask(delayMs, Runnable {
+            val core = coreRef.get() ?: return@Runnable
+            if (core.isDestroyed) {
+                return@Runnable
+            }
+            core.contextHandler?.call(
+                    core.instanceId,
+                    callbackId
+        })
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        performOnContextQueue(args.secondArg()) {
+            contextHandler?.call(
+                    instanceId,
+                    args.thirdArg()
+        }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ec680d7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cdcf9941` are properly handled with clean fallback behavior.

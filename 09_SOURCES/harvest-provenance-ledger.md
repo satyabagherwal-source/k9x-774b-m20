@@ -16094,3 +16094,9 @@ Every entry in this ledger must capture:
 | `learn-github-necolas-react-native-web` | `https://github.com/necolas/react-native-web` | `d91d7c08` | Multi-dimensional audit evidence | 2026-12-04T15:08:50.167Z |
 | `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-04T15:18:56.020Z |
 | `learn-github-jetbrains-kotlinconf-app` | `https://github.com/JetBrains/kotlinconf-app` | `2e543d69` | Multi-dimensional audit evidence | 2026-12-04T15:19:03.627Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `cdcf9941` | Multi-dimensional audit evidence | 2026-12-04T15:41:53.567Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `abec6cc6` | Multi-dimensional audit evidence | 2026-12-04T15:41:58.908Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `0213853a` | Multi-dimensional audit evidence | 2026-12-04T15:42:00.600Z |
+| `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-04T15:46:04.203Z |
+| `learn-dom-b-b648300f` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-04T15:46:40.460Z |
+| `learn-dom-k-0f22a908` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-04T15:47:14.309Z |

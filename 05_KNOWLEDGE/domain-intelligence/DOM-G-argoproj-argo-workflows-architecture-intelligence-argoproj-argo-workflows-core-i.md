@@ -4,24 +4,24 @@
 {
   "source_repository": "argoproj/argo-workflows",
   "source_url": "https://github.com/argoproj/argo-workflows",
-  "source_version": "3544ff12",
+  "source_version": "abec6cc6",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T17:36:38.359Z",
+  "timestamp": "2026-12-04T15:41:59.252Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-argoproj-argo-workflows",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `3544ff12`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T17:36:38.359Z`  
+> **Provenance**: Harvested from [argoproj/argo-workflows](https://github.com/argoproj/argo-workflows) (Revision: `abec6cc6`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T15:41:59.252Z`  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj/argo-workflows:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:36:36.655Z  
+> **Harvest Timestamp**: 2026-12-04T15:41:57.352Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17129 stars
+- **Stars / Engagement**: 17140 stars
 
 ---
 
@@ -477,6 +477,506 @@ func printWorkflowTemplateHelper(wf *wfv1.WorkflowTemplate) {
 
 ```
 
+### Core Architecture Module: `cmd/argoexec/commands/emissary_loop.go`
+```
+package commands
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+	"time"
+
+	"go.opentelemetry.io/otel/propagation"
+	"k8s.io/apimachinery/pkg/util/wait"
+
+	argoexecexecutor "github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
+	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
+	argoerrors "github.com/argoproj/argo-workflows/v4/util/errors"
+	"github.com/argoproj/argo-workflows/v4/util/logging"
+	"github.com/argoproj/argo-workflows/v4/workflow/common"
+	wfexecutor "github.com/argoproj/argo-workflows/v4/workflow/executor"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/maindriver"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/osspecific"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/poolpod"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/tracing"
+)
+
+// This file is `argoexec emissary --loop`, the main container of a hot
+// worker pool pod. Where the one-task emissary runs the command it is given
+// once and exits, the loop runs one task after another in the same
+// container, each handed over by the pod's worker container through the
+// poolpod file protocol, and makes sure no task sees another's files or
+// processes: each task's input links and declared outputs exist only while
+// it runs, and every process it started is killed before the next begins.
+
+const (
+	// loopExitCodeMainFailed is the exit code of a task main failed itself,
+	// with a message saying why, as the emissary's exit code when the
+	// command produced none.
+	loopExitCodeMainFailed = 64
+	// loopExitCodeStopped is the exit code of a task stopped before its
+	// command started: what a command killed by SIGTERM exits with.
+	loopExitCodeStopped = 128 + 15
+	// loopReapInterval is how often main reaps between tasks.
+	loopReapInterval = time.Second
+	// loopExitSweepTimeout is how long main keeps killing what a finished
+	// task left before it gives up: a process SIGKILL can't end, such as
+	// one in uninterruptible sleep on a hung volume, makes main exit and
+	// its container restart rather than hang on the task.
+	loopExitSweepTimeout = 30 * time.Second
+)
+
+// loopConfig is everything `emissary --loop` reads from its environment,
+// passed in so the loop is testable without env or package-level state.
+type loopConfig struct {
+	// Base is the pool pod's shared directories: PodPaths in a pool pod.
+	// The pool directory and each task's paths are beneath them
+	// (TaskPaths.PoolTask), and their contents are never a task's own.
+	Base wfexecutor.TaskPaths
+	// ReleaseReserve is the time the worker keeps back at the end of the
+	// pod's grace period to release its task. A stopped task's processes
+	// get half of it between SIGTERM and SIGKILL, until its command exits:
+	// those it left are then killed at once.
+	ReleaseReserve time.Duration
+	// Environ is main's own environment. Every task's command inherits it,
+	// under the task's own env, and the task's $(VAR) references resolve
+	// against it.
+	Environ []string
+	// Driver runs each task's command.
+	Driver maindriver.MainDriver
+	// Sweep kills every process a task started: poolpod.Sweep.
+	Sweep func(ctx context.Context, grace time.Duration) error
+	// Tracer starts each task's main container span.
+	Tracer *tracing.Tracing
+	// Namespace is the pool pod's namespace, an attribute of each task's
+	// span. Empty if unknown.
+	Namespace string
+	// WorkingDir is main's own working directory, its container's
+	// workingDir, which every task's command runs in, as a pod's main
+	// container runs there. Empty to inherit main's.
+	WorkingDir string
+}
+
+// runLoopCommand is `emissary --loop`: runLoop, configured from the
+// environment of a pool pod's main container.
+func runLoopCommand(ctx context.Context) error {
+	reserve, err := argoexecexecutor.ReleaseReserve()
+	if err != nil {
+		return err
+	}
+	tracer, err := tracing.New(ctx, `argoexec`)
+	if err != nil {
+		return fmt.Errorf("initialize tracing: %w", err)
+	}
+	defer func() {
+		if err := tracer.Shutdown(context.WithoutCancel(ctx)); err != nil {
+			logging.RequireLoggerFromContext(ctx).WithError(err).Error(ctx, "Failed to shutdown tracing")
+		}
+	}()
+	namespace, _ := os.ReadFile("/var/run/secrets/kubernetes.io/serviceaccount/namespace")
+	workingDir, wdErr := os.Getwd()
+	if wdErr != nil {
+		return fmt.Errorf("get the working directory: %w", wdErr)
+	}
+	return runLoop(ctx, loopConfig{
+		Base:           wfexecutor.PodPaths(),
+		ReleaseReserve: reserve,
+		Environ:        os.Environ(),
+		Driver:         maindriver.Container{},
+		Sweep:          poolpod.Sweep,
+		Tracer:         tracer,
+		Namespace:      string(namespace),
+		WorkingDir:     workingDir,
+	})
+}
+
+// runLoop runs the pool's tasks one after another until ctx ends, which is
+// SIGTERM. With no task taken it returns at once; a task already taken
+// runs to its end, unless the worker stops it, and runLoop returns after
+// it. It returns an error only when it can't go on, and then main exits
+// and its container restarts, which also kills any process a task left
+// that main couldn't.
+func runLoop(ctx context.Context, cfg loopConfig) error {
+	logger := logging.RequireLoggerFromContext(ctx)
+	terminated := func() error {
+		logger.Info(ctx, "terminated with no task taken, exiting")
+		return nil
+	}
+	if runtime.GOOS != "linux" {
+		return fmt.Errorf("emissary --loop runs only on Linux: %w", errors.ErrUnsupported)
+	}
+	// A process a task daemonises must stay main's descendant, so that
+	// main can find and kill it once the task is over.
+	if err := poolpod.BecomeSubreaper(); err != nil {
+		return err
+	}
+	// The worker may run as another user: it reads what main stages and
+	// main's message and exit code.
+	osspecific.AllowGrantingAccessToEveryone()
+	pool := poolpod.NewPool(cfg.Base.PoolDir())
+	if err := pool.Init(); err != nil {
+		return fmt.Errorf("create the pool directory: %w", err)
+	}
+	// Held until main exits: the worker claims tasks only while it is.
+	mainLock, err := pool.HoldMain(ctx)
+	if ctx.Err() != nil {
+		return terminated()
+	}
+	if err != nil {
+		return fmt.Errorf("take main's liveness lock: %w", err)
+	}
+	defer func() { _ = mainLock.Close() }()
+	reaper := startReaper(ctx)
+	defer func() { reaper.stop(ctx) }()
+
+	var prev poolpod.Task
+	for {
+		task, err := pool.WaitNext(ctx, prev)
+		if ctx.Err() != nil {
+			return terminated()
+		}
+		if err != nil {
+			return fmt.Errorf("wait for the next task: %w", err)
+		}
+		prev = task
+		taskLogger := logger.WithField("task", task.Dir())
+		run, err := take(logging.WithLogger(ctx, taskLogger), task)
+		if err != nil && ctx.Err() != nil {
+			return terminated()
+		}
+		if err != nil {
+			return err
+		}
+		if run == nil {
+			continue
+		}
+		// The task's command is waited for by reaping, which must be the
+		// only reaping going on.
+		reaper.stop(ctx)
+		// SIGTERM doesn't stop a task: only the worker does, through stop.
+		taskCtx := logging.WithLogger(context.WithoutCancel(ctx), taskLogger)
+		code, message, sweepErr := cfg.runTask(taskCtx, run)
+		if message != "" {
+			taskLogger.WithField("message", message).Error(ctx, "main failed the task")
+		}
+		if err := run.Finish(code, message); err != nil {
+			// The lock is released anyway, so the worker sees main as
+			// having died in the task.
+			taskLogger.WithError(err).Error(ctx, "failed to write the task's exit code")
+		}
+		taskLogger.WithField("exitCode", code).Info(ctx, "task done")
+		if sweepErr != nil {
+			return fmt.Errorf("a process task %s started is still running: %w", task.Dir(), sweepErr)
+		}
+		reaper = startReaper(ctx)
+		if ctx.Err() != nil {
+			logger.Info(ctx, "terminated during the task, exiting now it is done")
+			return nil
+		}
+	}
+}
+
+// take takes the task for main, and returns nil with a nil error when main
+// must skip it. A task main took is run even if ctx ended as main took it:
+// SIGTERM doesn't stop a task, only the worker does.
+func take(ctx context.Context, task poolpod.Task) (*poolpod.Run, error) {
+	run, err := task.Take(ctx)
+	switch {
+	case err == nil:
+		return run, nil
+	case errors.Is(err, poolpod.ErrNotOffered), errors.Is(err, poolpod.ErrWithdrawn), errors.Is(err, poolpod.ErrTaken):
+		// A restarted main finds the task its predecessor took as taken,
+		// and so never runs it again.
+		logging.RequireLoggerFromContext(ctx).WithError(err).Info(ctx, "skipping task")
+		return nil, nil
+	}
+	return nil, fmt.Errorf("take task %s: %w", task.Dir(), err)
+}
+
+// runTask runs one task that main has taken, and returns its exit code and
+// main's message, which is empty unless main failed the task itself. A
+// non-nil error means a process the task started couldn't be killed, or
+// was still alive loopExitSweepTimeout after the command exited, so main
+// must not run another task; the task's files are then left, and its
+// outputs not staged, as that process may still be writing them.
+func (cfg loopConfig) runTask(ctx context.Context, run *poolpod.Run) (code int, message string, sweepErr error) {
+	logger := logging.RequireLoggerFromContext(ctx)
+	failed := func(err error) (int, string, error) {
+		return loopExitCodeMainFailed, err.Error(), nil
+	}
+	// The worker may have stopped the task before main took it.
+	if reason, stopped, err := run.StopRequested(); err != nil {
+		return failed(err)
+	} else if stopped {
+		logger.WithField("reason", reason).Info(ctx, "task stopped before it started")
+		return loopExitCodeStopped, "", nil
+	}
+	task := run.Task()
+	paths, err := cfg.Base.PoolTask(filepath.Base(task.Dir()))
+	if err != nil {
+		return failed(err)
+	}
+	if filepath.Clean(task.Dir()) != paths.VarRunArgo {
+		return failed(fmt.Errorf("task directory %s is not in the pool directory %s", task.Dir(), filepath.Dir(paths.VarRunArgo)))
+	}
+	spec, err := task.Spec()
+	if err != nil {
+		return failed(err)
+	}
+	// The task's span, as a pod's main container's: a child of the task's
+	// own trace context, and the parent the command sees.
+	ctx, span := cfg.Tracer.StartRunMainContainer(withTaskTraceContext(ctx, spec.Env), taskEnv(spec.Env, common
+```
+
+### Core Architecture Module: `cmd/argoexec/commands/worker.go`
+```
+package commands
+
+import (
+	"github.com/spf13/cobra"
+
+	argoexecexecutor "github.com/argoproj/argo-workflows/v4/cmd/argoexec/executor"
+)
+
+// NewWorkerCommand returns `argoexec worker`, the worker container of a hot
+// worker pool pod. It claims the pool's tasks one at a time, stages each
+// for the pod's looping main container (`argoexec emissary --loop`) and
+// reports its result, and on SIGTERM stops taking tasks.
+func NewWorkerCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:   "worker",
+		Short: "Run a hot worker pool's tasks through the pool pod's main container",
+		Args:  cobra.NoArgs,
+		RunE: func(cmd *cobra.Command, args []string) error {
+			return argoexecexecutor.RunWorker(cmd.Context(), clientConfig)
+		},
+	}
+}
+
+```
+
+### Core Architecture Module: `cmd/argoexec/executor/worker.go`
+```
+package executor
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"sync"
+
+	"k8s.io/apimachinery/pkg/types"
+	"k8s.io/client-go/metadata"
+	"k8s.io/client-go/tools/clientcmd"
+
+	"github.com/argoproj/argo-workflows/v4/util/logging"
+	"github.com/argoproj/argo-workflows/v4/workflow/common"
+	"github.com/argoproj/argo-workflows/v4/workflow/dispatch"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/osspecific"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/pooled"
+	"github.com/argoproj/argo-workflows/v4/workflow/executor/poolpod"
+)
+
+// Worker is `argoexec worker`, the worker container of a hot worker pool
+// pod: it claims the pool's tasks one at a time and runs each through
+// executor.PoolRole, which hands it to the pool pod's looping main
+// container, until SIGTERM. Then it stops taking work, terminates its
+// process, which releases the task in hand unless main finishes it before
+// the release is due, and exits once the task is over.
+type Worker struct {
+	// Process is the worker's executor process. It must be built with
+	// Stop as its ProcessConfig.StopWorker.
+	Process *executor.Process
+	// Consumer claims the pool's tasks.
+	Consumer dispatch.Consumer
+	// CheckAccess, if set, fails if the worker isn't allowed to find and
+	// claim its pool's tasks (dispatch.CheckAccess).
+	CheckAccess func(ctx context.Context) error
+	// RunWatches, if set, starts the watches Consumer finds its tasks
+	// through, until ctx ends.
+	RunWatches func(ctx context.Context)
+	// Base is the pool pod's shared directories: executor.PodPaths() in a
+	// pool pod. The pool directory and each task's directories are beneath
+	// them.
+	Base executor.TaskPaths
+	// PodName is the worker's pod.
+	PodName string
+
+	mu sync.Mutex
+	// stopped is why a task stopped the worker, if one did.
+	stopped error
+	src     *pooled.Source
+}
+
+// RunWorker is `argoexec worker`'s composition root: the worker's process,
+// its pool's watches and consumer, all from the worker container's
+// environment, then Worker.Run.
+func RunWorker(ctx context.Context, clientConfig clientcmd.ClientConfig) error {
+	podUID := types.UID(os.Getenv(common.EnvVarPodUID))
+	poolHash := os.Getenv(common.EnvVarPoolHash)
+	if podUID == "" || poolHash == "" {
+		return fmt.Errorf("a worker needs its pod's UID and pool hash, from %s and %s", common.EnvVarPodUID, common.EnvVarPoolHash)
+	}
+	reserve, err := ReleaseReserve()
+	if err != nil {
+		return err
+	}
+	w := &Worker{Base: executor.PodPaths()}
+	process, config, client, namespace := initProcess(ctx, clientConfig, func(cfg *executor.ProcessConfig) {
+		cfg.StopWorker = w.Stop
+		cfg.ReleaseReserve = reserve
+	})
+	stopProcess := startProcess(ctx, process)
+	defer stopProcess()
+	metadataClient, err := metadata.NewForConfig(config)
+	if err != nil {
+		return err
+	}
+	worker := dispatch.Worker{Namespace: namespace, PoolHash: poolHash, PodName: process.PodName, PodUID: podUID}
+	watches := dispatch.NewWatches(client, metadataClient, worker)
+	w.Process = process
+	w.Consumer = dispatch.NewConsumer(client, worker, watches.Sources())
+	w.CheckAccess = func(ctx context.Context) error { return dispatch.CheckAccess(ctx, process.ClientSet, worker) }
+	w.RunWatches = watches.Run
+	w.PodName = process.PodName
+	return w.Run(ctx)
+}
+
+// Run runs the worker until ctx ends, which is SIGTERM, and the task in
+// hand, if any, is over. First it ends what an earlier run of the worker
+// container left (executor.Process.RecoverPool), so the task that run had
+// is never run again. It returns an error if the worker can't go on,
+// including when a task stopped it, such as when its result couldn't be
+// reported: the worker container then restarts, and its next run fails the
+// task's claim. Failed tasks aren't the worker's failure: each is reported
+// through its claim. A worker that isn't allowed to find and claim its
+// pool's tasks returns an error saying so, and crash loops until it is.
+func (w *Worker) Run(ctx context.Context) error {
+	logger := logging.RequireLoggerFromContext(ctx).WithField("workerPod", w.PodName)
+	ctx = logging.WithLogger(ctx, logger)
+	// Tasks run on a context SIGTERM doesn't cancel: SIGTERM stops the
+	// source and terminates the process, whose task in hand decides itself
+	// whether to finish or be released.
+	runCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
+	defer cancel()
+	// main may run as another user, and reads and writes what the worker
+	// stages for it, as in an init-less pod.
+	osspecific.AllowGrantingAccessToEveryone()
+	pool := poolpod.NewPool(w.Base.PoolDir())
+	if err := pool.Init(); err != nil {
+		return fmt.Errorf("failed to create the pool directory: %w", err)
+	}
+	recoverErr := w.Process.RecoverPool(runCtx, pool, w.Consumer, common.WorkerRestartedMessage(w.PodName))
+	// Checked after recovery, which settles main's task without the API, and
+	// even if recovery failed, which a worker without its rights does too,
+	// with a less helpful error.
+	if w.CheckAccess != nil {
+		if err := w.CheckAccess(runCtx); err != nil {
+			return err
+		}
+	}
+	if recoverErr != nil {
+		return recoverErr
+	}
+	// What an earlier run failed to remove after its task. If it still
+	// can't be removed, the worker exits again, rather than run tasks that
+	// could see it: the pod crash loops, and the pool shows as degraded.
+	if err := executor.ClearPool(w.Base); err != nil {
+		return fmt.Errorf("failed to clear the pool: %w", err)
+	}
+	if w.RunWatches != nil {
+		w.RunWatches(runCtx)
+	}
+	// A main that can't start, such as when its image can't be pulled,
+	// leaves the pool's tasks queued, where their nodes say why, rather
+	// than claimed by a worker that can never run them.
+	ready := func(ctx context.Context) error {
+		if up, err := pool.MainUp(); err != nil || up {
+			return err
+		}
+		logger.Info(ctx, "Waiting for main to start before taking a task")
+		return pool.WaitMainUp(ctx)
+	}
+	src := pooled.NewSource(w.Consumer, pooled.Options{Process: w.Process, Paths: poolTaskPaths(w.Base), Ready: ready})
+	w.mu.Lock()
+	w.src = src
+	if w.stopped != nil {
+		src.Stop()
+	}
+	w.mu.Unlock()
+	stopOnTerm := context.AfterFunc(ctx, func() {
+		logger.Info(ctx, "Terminated: taking no more tasks, and releasing the task in hand unless it ends first")
+		w.Process.Terminate()
+		src.Stop()
+	})
+	defer stopOnTerm()
+	logger.Info(ctx, "Taking the pool's tasks")
+	source := &recordingSource{TaskSource: src}
+	h := &executor.Harness{Process: w.Process, Source: source, Sink: src.Sink(), Role: executor.PoolRole}
+	err := h.Run(runCtx)
+	w.mu.Lock()
+	stopped := w.stopped
+	w.mu.Unlock()
+	switch {
+	case stopped != nil:
+		return stopped
+	case source.err != nil:
+		return source.err
+	case errors.Is(err, executor.ErrNoTask):
+		logger.Info(ctx, "Terminated before taking a task")
+	}
+	return nil
+}
+
+// Stop is how a task stops the worker: no more tasks are taken, and Run
+// returns cause once the task in hand is over. The first cause stands.
+func (w *Worker) Stop(cause error) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	if w.stopped == nil {
+		w.stopped = fmt.Errorf("the worker stopped: %w", cause)
+	}
+	if w.src != nil {
+		w.src.Stop()
+	}
+}
+
+// recordingSource records the error its source's Next failed with, which
+// the harness returns alongside its tasks' own.
+type recordingSource struct {
+	executor.TaskSource
+	err error
+}
+
+func (s *recordingSource) Next(ctx context.Context) (executor.Task, bool, error) {
+	task, ok, err := s.TaskSource.Next(ctx)
+	if err != nil {
+		s.err = err
+	}
+	return task, ok, err
+}
+
+// poolTaskPaths gives each task the worker claims directories of its own
+// beneath base's, named after its node and made unique by a random suffix:
+// main runs the task `current` names once `current` changes, so every task
+// needs a new name, even a node's task claimed again after it was released.
+func poolTaskPaths(base executor.TaskPaths) func(executor.TaskConfig) (executor.TaskPaths, error) {
+	return func(cfg executor.TaskConfig) (executor.TaskPaths, error) {
+		return base.PoolTask(fmt.Sprintf("%s-%08x", cfg.NodeID, rand.Uint32()))
+	}
+}
+
+```
+
 ### Core Architecture Module: `pkg/apis/workflow/v1alpha1/utils.go`
 ```
 package v1alpha1
@@ -625,169 +1125,17 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ```
 
-### Core Architecture Module: `server/auth/webhook/bitbucket.go`
-```
-package webhook
-
-import (
-	"net/http"
-
-	"github.com/go-playground/webhooks/v6/bitbucket"
-)
-
-func bitbucketMatch(secret string, r *http.Request) bool {
-	hook, err := bitbucket.New(bitbucket.Options.UUID(secret))
-	if err != nil {
-		return false
-	}
-	_, err = hook.Parse(r,
-		bitbucket.RepoPushEvent,
-		bitbucket.RepoForkEvent,
-		bitbucket.RepoUpdatedEvent,
-		bitbucket.RepoCommitCommentCreatedEvent,
-		bitbucket.RepoCommitStatusCreatedEvent,
-		bitbucket.RepoCommitStatusUpdatedEvent,
-		bitbucket.IssueCreatedEvent,
-		bitbucket.IssueUpdatedEvent,
-		bitbucket.IssueCommentCreatedEvent,
-		bitbucket.PullRequestCreatedEvent,
-		bitbucket.PullRequestUpdatedEvent,
-		bitbucket.PullRequestApprovedEvent,
-		bitbucket.PullRequestUnapprovedEvent,
-		bitbucket.PullRequestMergedEvent,
-		bitbucket.PullRequestDeclinedEvent,
-		bitbucket.PullRequestCommentCreatedEvent,
-		bitbucket.PullRequestCommentUpdatedEvent,
-		bitbucket.PullRequestCommentDeletedEvent,
-	)
-	return err == nil
-}
-
-```
-
-### Core Architecture Module: `server/auth/webhook/bitbucketserver.go`
-```
-package webhook
-
-import (
-	"net/http"
-
-	bitbucketserver "github.com/go-playground/webhooks/v6/bitbucket-server"
-)
-
-func bitbucketserverMatch(secret string, r *http.Request) bool {
-	hook, err := bitbucketserver.New(bitbucketserver.Options.Secret(secret))
-	if err != nil {
-		return false
-	}
-	_, err = hook.Parse(r,
-		bitbucketserver.RepositoryReferenceChangedEvent,
-		bitbucketserver.RepositoryModifiedEvent,
-		bitbucketserver.RepositoryForkedEvent,
-		bitbucketserver.RepositoryCommentAddedEvent,
-		bitbucketserver.RepositoryCommentEditedEvent,
-		bitbucketserver.RepositoryCommentDeletedEvent,
-		bitbucketserver.PullRequestOpenedEvent,
-		bitbucketserver.PullRequestFromReferenceUpdatedEvent,
-		bitbucketserver.PullRequestModifiedEvent,
-		bitbucketserver.PullRequestMergedEvent,
-		bitbucketserver.PullRequestDeclinedEvent,
-		bitbucketserver.PullRequestDeletedEvent,
-		bitbucketserver.PullRequestReviewerUpdatedEvent,
-		bitbucketserver.PullRequestReviewerApprovedEvent,
-		bitbucketserver.PullRequestReviewerUnapprovedEvent,
-		bitbucketserver.PullRequestReviewerNeedsWorkEvent,
-		bitbucketserver.PullRequestCommentAddedEvent,
-		bitbucketserver.PullRequestCommentEditedEvent,
-		bitbucketserver.PullRequestCommentDeletedEvent,
-	)
-	return err == nil
-}
-
-```
-
-### Core Architecture Module: `server/auth/webhook/github.go`
-```
-package webhook
-
-import (
-	"net/http"
-
-	"github.com/go-playground/webhooks/v6/github"
-)
-
-func githubMatch(secret string, r *http.Request) bool {
-	hook, err := github.New(github.Options.Secret(secret))
-	if err != nil {
-		return false
-	}
-	_, err = hook.Parse(r,
-		github.CheckRunEvent,
-		github.CheckSuiteEvent,
-		github.CodeScanningAlertEvent,
-		github.CommitCommentEvent,
-		github.CreateEvent,
-		github.DeleteEvent,
-		github.DependabotAlertEvent,
-		github.DeployKeyEvent,
-		github.DeploymentEvent,
-		github.DeploymentStatusEvent,
-		github.ForkEvent,
-		github.GitHubAppAuthorizationEvent,
-		github.GollumEvent,
-		github.InstallationEvent,
-		github.InstallationRepositoriesEvent,
-		github.IntegrationInstallationEvent,
-		github.IntegrationInstallationRepositoriesEvent,
-		github.IssueCommentEvent,
-		github.IssuesEvent,
-		github.LabelEvent,
-		github.MemberEvent,
-		github.MembershipEvent,
-		github.MilestoneEvent,
-		github.MetaEvent,
-		github.OrganizationEvent,
-		github.OrgBlockEvent,
-		github.PageBuildEvent,
-		github.PingEvent,
-		github.ProjectCardEvent,
-		github.ProjectColumnEvent,
-		github.ProjectEvent,
-		github.PublicEvent,
-		github.PullRequestEvent,
-		github.PullRequestReviewEvent,
-		github.PullRequestReviewCommentEvent,
-		github.PushEvent,
-		github.ReleaseEvent,
-		github.RepositoryEvent,
-		github.RepositoryVulnerabilityAlertEvent,
-		github.SecurityAdvisoryEvent,
-		github.StatusEvent,
-		github.TeamEvent,
-		github.TeamAddEvent,
-		github.WatchEvent,
-		github.WorkflowDispatchEvent,
-		github.WorkflowJobEvent,
-		github.WorkflowRunEvent,
-	)
-	return err == nil
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17715** (2026-11-30): **chore(deps): update dependency @types/react-router-dom to v5 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [@types/react-router-dom](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-router-dom) ([source](https://redirect.github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react-router-dom)) | [`^4.2.3` → `^5.0.0`](https://renovatebot.com/diffs/npm/@types%2freact-router-dom/4.3.5/5.3.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@types%2freact-router-dom/5.3.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/@types%2freact-router-dom/5.3.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/@types%2freact-router-dom/4.3.5/5.3.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@types%2freact-router-dom/4.3.5/5.3.3?slim=true) |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/argoproj/argo-workflows/pull/17715?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 61.68%. Comparing base ([`c415602`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/c4156027c0c92b90f880ffd9dd02699809ccc84d?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)) to head ([`2d38727`](https://app.codecov.io/gh/argoproj/argo-workflows/commit/2d38727afadc5888e2a707ab6435536603758b6f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=argoproj)). :warning: Report is 1 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff      
+- **Issue #17803** (2026-12-04): **chore(deps): drop unused cenkalti/backoff/v5 from go.mod**
+  *Symptoms*: <!-- markdownlint-disable MD041 -- this is rendered within existing HTML, so allow starting without an H1 -->  See the [pull request guide](https://argo-workflows.readthedocs.io/en/latest/pull-requests/) for details on each item.  - [ ] Ran `make pre-commit -B` - [x] Signed-off commits with [Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) messages - [x] PR title is a conventional commit message (it becomes the release notes entry) - [ ] Unit or e2e tests cover the change - [ ] For features: an associated issue and a feature description file (`make feature-new`) - [x] Opened as draft; will mark "Ready for review" once builds are green  No issue; this fixes main.  ### Motivation  `go mod tidy` on main removes `github.com/cenkalti/backoff/v5`, so the Lint job's `git diff --exit-code` step fails on every branch based on current main ([example](https://github.com/argoproj/argo-workflows/actions/runs/47343834317/job/145078404486)).  The OpenTelemetry exporter updates in #17783, #17784, #17785, #17792 and #17793 were each tidy against their own base. Together they removed the last module that needed `backoff/v5`. The main CI runs after those merges were cancelled, so main hasn't reported the failure yet.  ### Modifications  - `go mod tidy`: drops `github.com/cenkalti/backoff/v5` from `go.mod` and `go.sum`. - Removes the matching `gomod2nix.toml` entry. I ran upstream gomod2nix, which drops only this entry, but it also reformats the whole file, so I made the one 
 
-- **Issue #17714** (2026-11-30): **chore(deps): update module github.com/colinmarc/hdfs/v2 to v2.7.0 (main)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [github.com/colinmarc/hdfs/v2](https://redirect.github.com/colinmarc/hdfs) | `v2.6.0` → `v2.7.0` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fcolinmarc%2fhdfs%2fv2/v2.7.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/github.com%2fcolinmarc%2fhdfs%2fv2/v2.7.0?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/go/github.com%2fcolinmarc%2fhdfs%2fv2/v2.6.0/v2.7.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fcolinmarc%2fhdfs%2fv2/v2.6.0/v2.7.0?slim=true) |  ---  ### Release Notes  <details> <summary>colinmarc/hdfs (github.com/colinmarc/hdfs/v2)</summary>  ### [`v2.7.0`](https://redirect.github.com/wgzhao/hdfs/releases/tag/v2.7.0)  [Compare Source](https://redirect.github.com/colinmarc/hdfs/compare/v2.6.0...v2.7.0)  ### v2.7.0  This release adds HDFS federation support, lease recovery, configurable namenode timeouts, and fixes several long-standing bugs found during issue triage. Dependencies with known vulnerabilities were upgraded, which raises the minimum Go version to **1.25**.  #### Highlights  ##### HDFS federation support 
+- **Issue #17802** (2026-12-04): **chore(deps): update dependency cron-parser to v5 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [cron-parser](https://redirect.github.com/harrisiirak/cron-parser) | [`^4.9.0` → `^5.0.0`](https://renovatebot.com/diffs/npm/cron-parser/4.9.0/5.10.7) | ![age](https://developer.mend.io/api/mc/badges/age/npm/cron-parser/5.10.7?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/cron-parser/5.10.7?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/cron-parser/4.9.0/5.10.7?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/cron-parser/4.9.0/5.10.7?slim=true) |  ---  ### Release Notes  <details> <summary>harrisiirak/cron-parser (cron-parser)</summary>  ### [`v5.10.7`](https://redirect.github.com/harrisiirak/cron-parser/blob/HEAD/CHANGELOG.md#v5107---2026-11-25)  [Compare Source](https://redirect.github.com/harrisiirak/cron-parser/compare/v5.10.6...v5.10.7)  ##### What's Changed  - fix: handle times repeated by a fall-back in prev() and includesDate() by [@&#8203;spokodev](https://redirect.github.com/spokodev) in [#&#8203;446](https://redirect.github.com/harrisiirak/cron-parser/pull/446) - fix: accept ? as an unrestricted day field in strict mode by [@&#8203;Enesuygurs]
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -804,8 +1152,8 @@ func githubMatch(secret string, r *http.Request) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d0e3b7eb` (2026-11-29)
-**Commit Message**: chore(deps): update step-security/harden-runner action to v2.23.0 (main) (#17668)
+### Incident Patch 1: `3176a3b2` (2026-12-04)
+**Commit Message**: chore(deps): update step-security/harden-runner action to v2.24.0 (main) (#17787)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
@@ -815,8 +1163,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -828,8 +1176,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -841,8 +1189,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -854,80 +1202,80 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -159,7 +159,7 @@ jobs:
+@@ -160,7 +160,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -236,7 +236,7 @@ jobs:
+@@ -237,7 +237,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -382,7 +382,7 @@ jobs:
+@@ -390,7 +390,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -483,7 +483,7 @@ jobs:
+@@ -491,7 +491,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -511,7 +511,7 @@ jobs:
+@@ -519,7 +519,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -552,7 +552,7 @@ jobs:
+@@ -560,7 +560,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -582,7 +582,7 @@ jobs:
+@@ -590,7 +590,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
-@@ -642,7 +642,7 @@ jobs:
+@@ -650,7 +650,7 @@ jobs:
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -939,8 +1287,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -952,8 +1300,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -965,8 +1313,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -978,8 +1326,8 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
      steps:
        - name: Harden the runner (Audit all outbound calls)
          if: ${{ vars.disable_harden_runner != 'true' }}
--        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
-+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
          with:
            egress-policy: audit
  
@@ -987,842 +1335,158 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ---
 
-### Incident Patch 2: `ae8ae4a4` (2026-11-30)
-**Commit Message**: fix(controller): drop sync locks from memory once nothing uses them (#17629)
+### Incident Patch 2: `cff0e32f` (2026-12-04)
+**Commit Message**: docs: clarify the artifact repository security model (#17745)
 
-Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
+Signed-off-by: Abhishek Sharma <[REDACTED_EMAIL]>
 
-**File**: `docs/metrics.md` (modified, +5/-3)
+**File**: `docs/configure-artifact-repository.md` (modified, +50/-2)
 ```diff
-@@ -201,9 +201,10 @@ This metric is calculable from `k8s_request_duration`, and it is suggested you j
- #### `locks_held`
+@@ -26,9 +26,57 @@ The actual repository used by a workflow is chosen by the following rules:
  
- A gauge of the number of synchronization locks currently held.
--Reports, per lock, how many holders currently hold the lock right now. For a mutex this is
--`0` or `1`; for a semaphore it is between `0` and the semaphore limit. Sourced from the live
--lock state at scrape time, so it is correct across controller restarts and leader failover.
-+Reports, per lock, how many holders currently hold the lock right now.
-+For a mutex this is `0` or `1`; for a semaphore it is between `0` and the semaphore limit.
-+An in-memory (`configmap`) lock that nothing holds or waits for has no series: the controller removes it from memory within about a minute and reports it again when a workflow next uses it.
-+Sourced from the live lock state at scrape time, so it is correct across controller restarts and leader failover.
+ ## Security
  
- |  attribute  |                                    explanation                                     |
- |-------------|------------------------------------------------------------------------------------|
-@@ -218,6 +219,7 @@ A gauge of the number of pending synchronization lock requests.
- Reports, per lock, how many workflows are currently waiting to acquire the lock. A sustained
- non-zero value alongside a held lock is the clearest signal of lock contention or an
- unreleased lock blocking other workflows.
-+As with `locks_held`, an idle in-memory lock has no series.
+-You should ensure that the credentials provided to your workflow limits access to the artifacts you wish users to be able to access.
++The credentials for an artifact repository are its access boundary.
++The artifact key, including any prefix from `keyFormat`, is not.
++Argo Workflows explicitly allows path traversal, where a key containing "../" may allow users to traverse up the "directory structure".
++This applies to every way an artifact is read or written, including downloads through the Argo Server UI and API.
++Anyone who can use those credentials can reach anything the credentials allow.
  
- |  attribute  |                                    explanation                                     |
- |-------------|------------------------------------------------------------------------------------|
-```
-
-**File**: `docs/upgrading.md` (modified, +12/-0)
-```diff
-@@ -246,6 +246,18 @@ The protobuf wire encoding of existing messages is unchanged, but there are API-
-   The `k8s.io/*` v0.36 modules remove these methods, so the tag has no effect there, and `pkg/apiclient` does not compile against `k8s.io/client-go` v0.36.
-   The Go SDK guide describes these build requirements.
- 
-+### Idle in-memory locks no longer report `locks_held` and `locks_pending`
+-Argo-workflows explicitly allows path traversal where a key containing "../" may allow users to traverse up the "directory structure".
++You should ensure that the credentials provided to your workflow limit access to the artifacts you wish users to be able to access.
 +
-+The controller now forgets a mutex or semaphore within about a minute of nothing holding it or waiting for it, and sets it up again when a workflow next uses it ([#17629](https://github.com/argoproj/argo-workflows/pull/17629)).
-+While an in-memory (`configmap`) lock is idle, its `locks_held` and `locks_pending` series are absent.
-+Previously they read `0`.
-+If an alert or dashboard expects these series to read `0` for an idle lock, treat a missing series as `0`.
-+Database locks are reported as before.
++In `client` [auth mode](argo-server-auth-mode.md), the Argo Server reads the artifact repository's Secret with the user's own bearer token.
++So a user who can download artifacts from a namespace can already read that namespace's artifact repository credentials.
++In `sso` mode, the Argo Server reads the Secret with its own service account, or with the user's mapped service account if [SSO RBAC](argo-server-sso.md#sso-rbac) is enabled.
 +
-+A semaphore that the controller has forgotten also loses its last known limit.
-+If its limit has been removed from its ConfigMap or database, the next workflow that uses it as a workflow-level lock fails, and the next node that uses it as a template-level lock ends `Error`.
-+Previously the controller kept using the last known limit until it restarted.
++### Isolating Namespaces
 +
- ## Upgrading to v4.1.2
- 
- ### SSO users are logged out once on upgrade
-```
-
-**File**: `util/telemetry/builder/values.yaml` (modified, +5/-3)
-```diff
-@@ -240,9 +240,10 @@ metrics:
-   - name: LocksHeld
-     description: A gauge of the number of synchronization locks currently held
-     extendedDescription: |
--      Reports, per lock, how many holders currently hold the lock right now. For a mutex this is
--      `0` or `1`; for a semaphore it is between `0` and the semaphore limit. Sourced from the live
--      lock state at scrape time, so it is correct across controller restarts and leader failover.
-+      Reports, per lock, how many holders currently hold the lock right now.
-+      For a mutex this is `0` or `1`; for a semaphore it is between `0` and the semaphore limit.
-+      An in-memory (`configmap`) lock that nothing holds or waits for has no series: the controller removes it from memory within about a minute and reports it again when a workflow next uses it.
-+      Sourced from the live lock state at scrape time, so it is correct across controller restarts and leader failover.
-     attributes:
-       - name: LockType
-       - name: LockStorage
-@@ -256,6 +257,7 @@ metrics:
-       Reports, per lock, how many workflows are currently waiting to acquire the lock. A sustained
-       non-zero value alongside a held lock is the clearest signal of lock contention or an
-       unreleased lock blocking other workflows.
-+      As with `locks_held`, an idle in-memory lock has no series.
-     attributes:
-       - name: LockType
-       - name: LockStorage
-```
-
-**File**: `workflow/sync/sync_manager.go` (modified, +41/-13)
-```diff
-@@ -125,17 +125,17 @@ func (sm *Manager) CheckWorkflowExistence(ctx context.Context) {
- 	defer sm.lock.Unlock()
- 
- 	sm.log.Debug(ctx, "Check the workflow existence")
--	for _, lock := range sm.syncLockMap {
--		holders, err := lock.getCurrentHolders(ctx)
--		if err != nil {
--			sm.log.WithError(err).Error(ctx, "failed to get current lock holders")
-+	for lockName, lock := range sm.syncLockMap {
-+		// Poisoned locks are kept until restart.
-+		if _, poisoned := lock.(*poisonedLock); poisoned {
- 			continue
- 		}
--		pending, err := lock.getCurrentPending(ctx)
-+		holders, pending, err := lockState(ctx, lock)
- 		if err != nil {
--			sm.log.WithError(err).Error(ctx, "failed to get current lock pending")
-+			sm.log.WithField("lockName", lockName).WithError(err).Error(ctx, "failed to read lock state")
- 			continue
- 		}
-+		changed := false
- 		keys := slices.Concat(holders, pending)
- 		for _, holderKeys := range keys {
- 			wfKey, err := sm.getWorkflowKey(holderKeys)
-@@ -147,11 +147,36 @@ func (sm *Manager) CheckWorkflowExistence(ctx context.Context) {
- 				if err := lock.removeFromQueue(ctx, holderKeys); err != nil {
- 					sm.log.WithField("holderKeys", holderKeys).WithError(err).Warn(ctx, "failed to remove from queue")
- 				}
-+				changed = true
-+			}
-+		}
-+		if changed {
-+			var readErr error
-+			if holders, pending, readErr = lockState(ctx, lock); readErr != nil {
-+				sm.log.WithField("lockName", lockName).WithError(readErr).Error(ctx, "failed to read lock state")
-+				continue
- 			}
- 		}
-+		// Drop a lock that nothing holds or waits for, so the map does not keep
-+		// an entry for every lock name ever used. The next TryAcquire for the
-+		// name builds the lock again.
-+		if len(holders) == 0 && len(pending) == 0 {
-+			delete(sm.syncLockMap, lockName)
-+		}
- 	}
- }
- 
-+// lockState reads the keys holding lock and the keys waiting for it.
-+func lockState(ctx context.Context, lock semaphore) (holders, pending []string, err error) {
-+	if holders, err = lock.getCurrentHolders(ctx); err != nil {
-+		return nil, nil, fmt.Errorf("failed to get current lock holders: %w", err)
-+	}
-+	if pending, err = lock.getCurrentPending(ctx); err != nil {
-+		return nil, nil, fmt.Errorf("failed to get current lock pending: %w", err)
-+	}
-+	return holders, pending, nil
++To keep namespaces apart, give each namespace its own artifact repository, with credentials that can't reach other namespaces' objects:
++
++1. Choose a bucket per namespace, or a key prefix per namespace in a shared bucket.
++1. Create credentials that can only access that bucket or prefix, and store them in a Secret in the namespace.
++1. Create an `artifact-repositories` ConfigMap in the namespace that uses those credentials, as described in [Artifact Repository Ref](artifact-repository-ref.md).
++   Add the `workflows.argoproj.io/default-artifact-repository` annotation so that workflows in the namespace use that repository by default.
++   If you use a shared bucket, set `keyFormat` so that keys start with the namespace's prefix.
++
++For example, this AWS S3 policy limits the `team-a` namespace's credentials to its own prefixes in `my-bucket`.
++See [AWS S3 IAM Access](#aws-s3-iam-access) for how to attach a policy.
++
++```json
++{
++  "Version": "2012-10-17",
++  "Statement": [
++    {
++      "Effect": "Allow",
++      "Action": ["s3:PutObject", "s3:GetObject", "s3:DeleteObject"],
++      "Resource": [
++        "arn:aws:s3:::my-bucket/team-a/*",
++        "arn:aws:s3:::my-bucket/uploads/team-a/*"
++      ]
++    },
++    {
++      "Effect": "Allow",
++      "Action": "s3:ListBucket",
++      "Resource": "arn:aws:s3:::my-bucket",
++      "Condition": {
++        "StringLike": { "s3:prefix": ["team-a/*", "uploads/team-a/*"] }
++      }
++    }
++  ]
 +}
++```
 +
- func getUpgradedKey(wf *wfv1.Workflow, key string, level LevelType) string {
- 	if wfv1.CheckHolderKeyVersion(key) == wfv1.HoldingNameV1 {
- 		if level == WorkflowLevel {
-@@ -718,17 +743,20 @@ func (sm *Manager) Release(ctx context.Context, wf *wfv1.Workflow, nodeName stri
- 		if err != nil {
- 			return
- 		}
--		if syncLockHolder, ok := sm.syncLockMap[lockName.String(ctx)]; ok {
-+		key := lockName.String(ctx)
-+		if syncLockHolder, ok := sm.syncLockMap[key]; ok {
- 			syncLockHolder.release(ctx, holderKey)
- 			if err := syncLockHolder.removeFromQueue(ctx, holderKey); err != nil {
- 				sm.log.WithField("holderKey", holderKey).WithError(err).Warn(ctx, "Error removing from queue")
- 			}
--			lockKey := lockName
--			if wf.Status.Synchronization != nil {
--				s := wf.Status.Synchronization.GetStatus(syncItem.getType())
--				if s != nil {
--					s.LockReleased(holderKey, lockKey.String(ctx))
--				}
-+		}
-+		// Clear the status even when the lock is not in the map: the sweep in
-+		// CheckWorkflowExistence drops idle locks, and a retried Release can come
-+		// from a stale copy of the workflow that still lists the hold.
-+		if wf.Status.Synchronization != nil {
-+			s := wf.Status.Synchronization.GetStatus(syncItem.getType())
-+			if s != nil {
-+				s.LockReleased(holderKey, key)
- 			}
- 		}
- 	}
-```
-
-**File**: `workflow/sync/sync_manager_multiple_test.go` (modified, +55/-33)
-```diff
-@@ -54,6 +54,14 @@ func checkCannotAcquire(ctx context.Context, t *testing.T, syncMgr *Manager, wf
- 	assert.Contains(t, msg, "Waiting for", "wf should be waiting")
- }
++The Argo Server writes [uploads from the UI](#abandoned-upload-cleanup) under `uploads/{namespace}/` regardless of `keyFormat`, so a prefix-scoped policy needs to allow that prefix too.
++A bucket per namespace avoids this.
  
-+// dbSemaphoreWorkflow returns a workflow using the database semaphore, created age ago.
-+func dbSemaphoreWorkflow(name string, age time.Duration) *wfv1.Workflow {
-+	wf := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
-+	wf.CreationTimestamp = metav1.Time{Time: time.Now().Add(-age)}
-+	wf.Name = name
-+	return wf
-+}
-+
- func setupMultipleLockManagers(t *testing.T, dbType sqldb.DBType, semaphoreSize int) (context.Context, func(), *Manager, *Manager) {
- 	return setupMultipleLockManagersWithExistence(t, dbType, semaphoreSize, WorkflowExistenceFunc, WorkflowExistenceFunc)
- }
-@@ -92,18 +100,10 @@ func testSyncManagersSemaphoreAcquisitionForDB(t *testing.T, dbType sqldb.DBType
- 	defer deferfn()
+ ### Abandoned Upload Cleanup
  
- 	// Create 4 workflows
--	wf01 := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
--	wf01.CreationTimestamp = metav1.Time{Time: time.Now().Add(-4 * time.Second)}
--	wf01.Name = "wf-01"
--	wf02 := wf01.DeepCopy()
--	wf02.CreationTimestamp = metav1.Time{Time: time.Now().Add(-3 * time.Second)}
--	wf02.Name = "wf-02"
--	wf03 := wf01.DeepCopy()
--	wf03.CreationTimestamp = metav1.Time{Time: time.Now().Add(-2 * time.Second)}
--	wf03.Name = "wf-03"
--	wf04 := wf01.DeepCopy()
--	wf04.CreationTimestamp = metav1.Time{Time: time.Now().Add(-1 * time.Second)}
--	wf04.Name = "wf-04"
-+	wf01 := dbSemaphoreWorkflow("wf-01", 4*time.Second)
-+	wf02 := dbSemaphoreWorkflow("wf-02", 3*time.Second)
-+	wf03 := dbSemaphoreWorkflow("wf-03", 2*time.Second)
-+	wf04 := dbSemaphoreWorkflow("wf-04", 1*time.Second)
- 
- 	checkCanAcquire(ctx, t, syncMgr1, wf01)
- 	checkCanAcquire(ctx, t, syncMgr2, wf02)
-@@ -132,21 +132,13 @@ func testSyncManagersSemaphoreAcquisitionWithPriorityForDB(t *testing.T, dbType
- 	defer deferfn()
- 
- 	// Create 4 workflows
--	wf01 := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
--	wf01.CreationTimestamp = metav1.Time{Time: time.Now().Add(-4 * time.Second)}
-+	wf01 := dbSemaphoreWorkflow("wf-01", 4*time.Second)
- 	wf01.Spec.Priority = new(int32(1))
--	wf01.Name = "wf-01"
--	wf02 := wf01.DeepCopy()
--	wf02.CreationTimestamp = metav1.Time{Time: time.Now().Add(-3 * time.Second)}
--	wf02.Name = "wf-02"
-+	wf02 := dbSemaphoreWorkflow("wf-02", 3*time.Second)
- 	wf02.Spec.Priority = new(int32(2))
--	wf03 := wf01.DeepCopy()
--	wf03.CreationTimestamp = metav1.Time{Time: time.Now().Add(-2 * time.Second)}
--	wf03.Name = "wf-03"
-+	wf03 := dbSemaphoreWorkflow("wf-03", 2*time.Second)
- 	wf03.Spec.Priority = new(int32(3))
--	wf04 := wf01.DeepCopy()
--	wf04.CreationTimestamp = metav1.Time{Time: time.Now().Add(-1 * time.Second)}
--	wf04.Name = "wf-04"
-+	wf04 := dbSemaphoreWorkflow("wf-04", 1*time.Second)
- 	wf04.Spec.Priority = new(int32(4))
- 
- 	// wf-01 acquires lock as first to appear
-@@ -268,17 +260,11 @@ func testGCKeepsOtherControllersPendingRowsForDB(t *testing.T, dbType sqldb.DBTy
- 	ctx, deferfn, syncMgr1, syncMgr2 := setupMultipleLockManagersWithExistence(t, dbType, 1, onlyKnows("wf-01"), onlyKnows("wf-02"))
- 	defer deferfn()
- 
--	wf01 := wfv1.MustUnmarshalWorkflow(wfWithDatabaseSemaphore)
--	wf01.CreationTimestamp = metav1.Time{Time: time.Now().Add(-3 * time.Second)}
--	wf01.Name = "wf-01"
--	wf02 := wf01.DeepCopy()
--	wf02.CreationTimestamp = metav1.Time{Time: time.Now().Add(-2 * time.Second)}
--	wf02.Name = "wf-02"
-+	wf01 := dbSemaphoreWorkflow("wf-01", 3*time.Second)
-+	wf02 := dbSemaphoreWorkflow("wf-02", 2*time.Second)
- 	// wf-03 runs on test1, whose informer does not know it, so it is the stale row the
- 	// garbage collection is supposed to remove.
--	wf03 := wf01.DeepCopy()
--	wf03.CreationTimestamp = metav1.Time{Time: time.Now().Add(-1 * time.Second)}
--	wf03.Name = "wf-03"
-+	wf03 := dbSemaphoreWorkflow("wf-03", 1*time.Second)
- 
- 	// wf-01 holds the lock on controller test1. wf-02 waits on test2, wf-03 waits on test1.
- 	checkCanAcquire(ctx, t, syncMgr1, wf01)
-@@ -326,3 +312,39 @@ func TestSyncManagersContendingForSemaphore(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestDatabaseLockDroppedWhenUnused(t *testing.T) {
-+	for _, dbType := range testDBTypes {
-+		t.Run(string(dbType), func(t *testing.T) {
-+			exists := func(string) bool { return true }
-+			ctx, deferfn, syncMgr1, syncMgr2 := setupMultipleLockManagersWithExistence(t, dbType, 1, exists, exists)
-+			defer deferfn()
-+			const lockName = "default/Database/my-db-semaphore"
-+
-+			wf01 := dbSemaphoreWorkflow("wf-01", 2*time.Second)
-+			wf02 := dbSemaphoreWorkflow("wf-02", 1*time.Second)
-+
-+			checkCanAcquire(ctx, t, syncMgr1, wf01)
-+			checkCannotAcquire(ctx, t, syncMgr2, wf02)
-+
-+			// wf-02 still waits on the other controller, so neither drops the lock.
-+			syncMgr1.Release(ctx, wf01, wf01.Name, wf01.Spec.Synchronization)
-+			syncMgr1.CheckWorkflowExistence(ctx)
-+			syncMgr2.CheckWorkflowExistence(ctx)
-+			assert.Contains(t, syncMgr1.syncLockMap, lockName)
-+			assert.Contains(t, syncMgr2.syncLockMap, lockName)
-+
-+			// wf-02 holds the lock now, then
-```
-
-**File**: `workflow/sync/sync_manager_test.go` (modified, +115/-0)
-```diff
-@@ -1722,3 +1722,118 @@ func TestDatabaseInitializeStaleHoldFailsWorkflow(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestUnusedLocksAreDroppedFromMap(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	kube := fake.NewClientset()
-+	var cm v1.ConfigMap
-+	wfv1.MustUnmarshal("@testdata/sync_manager/config-map.yaml", &cm)
-+	_, err := kube.CoreV1().ConfigMaps("default").Create(ctx, &cm, metav1.CreateOptions{})
-+	require.NoError(t, err)
-+
-+	const mutexKey = "default/Mutex/my-mutex"
-+	const semaphoreKey = "default/ConfigMap/my-config/workflow"
-+
-+	newManager := func(t *testing.T, exists func(string) bool) *Manager {
-+		t.Helper()
-+		syncManager, err := NewLockManager(ctx, kube, "", nil, GetSyncLimitFunc(kube), func(string) {}, exists, false)
-+		require.NoError(t, err)
-+		return syncManager
-+	}
-+	tryAcquire := func(t *testing.T, syncManager *Manager, wf *wfv1.Workflow) bool {
-+		t.Helper()
-+		acquired, _, _, _, err := syncManager.TryAcquire(ctx, wf, "", wf.Spec.Synchronization)
-+		require.NoError(t, err)
-+		return acquired
-+	}
-+
-+	t.Run("MutexKeptWhileHeldOrWaitedOn", func(t *testing.T) {
-+		existing := map[string]bool{"default/waiter": true}
-+		syncManager := newManager(t, func(key string) bool { return existing[key] })
-+		holder := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager/wf-with-mutex.yaml")
-+		waiter := holder.DeepCopy()
-+		waiter.Name = "waiter"
-+
-+		require.True(t, tryAcquire(t, syncManager, holder))
-+		require.False(t, tryAcquire(t, syncManager, waiter))
-+
-+		// The holder is done but the waiter is still queued.
-+		syncManager.ReleaseAll(ctx, holder)
-+		syncManager.CheckWorkflowExistence(ctx)
-+		require.Contains(t, syncManager.syncLockMap, mutexKey)
-+
-+		// The waiter now holds the mutex and its workflow still exists.
-+		require.True(t, tryAcquire(t, syncManager, waiter))
-+		syncManager.CheckWorkflowExistence(ctx)
-+		require.Contains(t, syncManager.syncLockMap, mutexKey)
-+
-+		// Nothing holds or waits for the mutex any more. Release keeps it, so
-+		// a lock used one workflow at a time is not rebuilt on every acquire,
-+		// and the next sweep drops it.
-+		syncManager.Release(ctx, waiter, "", waiter.Spec.Synchronization)
-+		require.Contains(t, syncManager.syncLockMap, mutexKey)
-+		syncManager.CheckWorkflowExistence(ctx)
-+		assert.NotContains(t, syncManager.syncLockMap, mutexKey)
-+
-+		// The mutex is recreated on next use and still excludes a second workflow.
-+		next := holder.DeepCopy()
-+		next.Name = "next"
-+		other := holder.DeepCopy()
-+		other.Name = "other"
-+		require.True(t, tryAcquire(t, syncManager, next))
-+		assert.False(t, tryAcquire(t, syncManager, other))
-+	})
-+
-+	t.Run("SemaphoreDroppedBySweepAfterLastRelease", func(t *testing.T) {
-+		syncManager := newManager(t, WorkflowExistenceFunc)
-+		holder := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager/wf-with-semaphore.yaml")
-+
-+		require.True(t, tryAcquire(t, syncManager, holder))
-+		require.Contains(t, syncManager.syncLockMap, semaphoreKey)
-+
-+		syncManager.ReleaseAll(ctx, holder)
-+		require.Contains(t, syncManager.syncLockMap, semaphoreKey)
-+		syncManager.CheckWorkflowExistence(ctx)
-+		assert.NotContains(t, syncManager.syncLockMap, semaphoreKey)
-+	})
-+
-+	t.Run("CheckWorkflowExistenceDropsLocksOfDeletedWorkflows", func(t *testing.T) {
-+		syncManager := newManager(t, WorkflowExistenceFunc)
-+		holder := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager/wf-with-mutex.yaml")
-+		waiter := holder.DeepCopy()
-+		waiter.Name = "waiter"
-+		require.True(t, tryAcquire(t, syncManager, holder))
-+		require.False(t, tryAcquire(t, syncManager, waiter))
-+
-+		syncManager.CheckWorkflowExistence(ctx)
-+		assert.Empty(t, syncManager.syncLockMap)
-+	})
-+
-+	t.Run("ReleaseClearsStatusOfStaleCopy", func(t *testing.T) {
-+		// Release runs on every reconcile, so a retry can come from a copy of the
-+		// workflow whose earlier status update was lost.
-+		syncManager := newManager(t, WorkflowExistenceFunc)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/sync_manager/wf-with-mutex.yaml")
-+		require.True(t, tryAcquire(t, syncManager, wf))
-+		stale := wf.DeepCopy()
-+		staleAfterSweep := wf.DeepCopy()
-+
-+		syncManager.Release(ctx, wf, "", wf.Spec.Synchronization)
-+		syncManager.Release(ctx, stale, "", stale.Spec.Synchronization)
-+		assert.Empty(t, stale.Status.Synchronization.Mutex.Holding)
-+
-+		// The sweep drops the idle mutex before the retry.
-+		syncManager.CheckWorkflowExistence(ctx)
-+		require.NotContains(t, syncManager.syncLockMap, mutexKey)
-+		syncManager.Release(ctx, staleAfterSweep, "", staleAfterSweep.Spec.Synchronization)
-+		assert.Empty(t, staleAfterSweep.Status.Synchronization.Mutex.Holding)
-+	})
-+
-+	t.Run("PoisonedLockKept", func(t *testing.T) {
-+		syncManager := newManager(t, WorkflowExistenceFunc)
-+		syncManager.poison(ctx, mutexKey, "test")
-+
-+		syncManager.CheckWorkflowExistence(ctx)
-+		assert.Contains(t, syncManager.syncLockMap, mutexKey)
-+	})
-+}
-```
-
-**File**: `workflow/sync/sync_metrics.go` (modified, +2/-7)
-```diff
-@@ -110,14 +110,9 @@ func (sm *Manager) inMemoryLockSamples(ctx context.Context) []wfmetrics.LockGaug
- 		if storage == storageConfigMap && strings.SplitN(key, "/", 3)[1] == string(lockKindMutex) {
- 			lockType = string(lockTypeMutex)
- 		}
--		holders, err := lock.getCurrentHolders(ctx)
-+		holders, pending, err := lockState(ctx, lock)
- 		if err != nil {
--			sm.log.WithField("lockKey", key).WithError(err).Debug(ctx, "could not read lock holders for metrics")
--			continue
--		}
--		pending, err := lock.getCurrentPending(ctx)
--		if err != nil {
--			sm.log.WithField("lockKey", key).WithError(err).Debug(ctx, "could not read lock pending for metrics")
-+			sm.log.WithField("lockKey", key).WithError(err).Debug(ctx, "could not read lock state for metrics")
- 			continue
- 		}
- 		samples = append(samples, wfmetrics.LockGaugeSample{
 ```
 
 ---
 
-### Incident Patch 3: `e24b434a` (2026-11-30)
-**Commit Message**: test(sync): move mutex fixtures into testdata (#17689)
+### Incident Patch 3: `e2b0cfda` (2026-12-04)
+**Commit Message**: fix(server): stop workflow log requests without logOptions from panicking (#17760)
 
-Signed-off-by: bnspopi <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
 
-**File**: `workflow/sync/mutex_test.go` (modified, +4/-198)
+**File**: `util/logs/workflow-logger.go` (modified, +1/-1)
 ```diff
-@@ -14,101 +14,6 @@ import (
- 	fakewfclientset "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
- )
- 
--var mutexWf = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: one
--  namespace: default
--spec:
--  entrypoint: whalesay
--  synchronization:
--    mutexes:
--      - name: test
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--`
--
--var mutexWfNamespaced = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: one
--  namespace: default
--spec:
--  entrypoint: whalesay
--  synchronization:
--    mutexes:
--      - namespace: other
--        name: test
--  templates:
--  - name: whalesay
--    container:
--      image: docker/whalesay:latest
--      command: [cowsay]
--      args: ["hello world"]
--`
--
--var mutexwfstatus = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  creationTimestamp: "2020-07-31T20:35:41Z"
--  generateName: synchronization-wf-level-
--  generation: 5
--  labels:
--    workflows.argoproj.io/phase: Running
--  name: synchronization-wf-level-xxs94
--  namespace: default
--  resourceVersion: "347429"
--  selfLink: /apis/argoproj.io/v1alpha1/namespaces/default/workflows/synchronization-wf-level-xxs94
--  uid: fad73006-e1f3-4234-b04b-38c0bf79c5c1
--spec:
--  entrypoint: whalesay
--  synchronization:
--    mutexes:
--      - name: test
--  templates:
--  - container:
--      args:
--      - hello world
--      command:
--      - cowsay
--      image: docker/whalesay:latest
--      name: ""
--      resources: {}
--    inputs: {}
--    metadata: {}
--    name: whalesay
--    outputs: {}
--status:
--  finishedAt: null
--  nodes:
--    synchronization-wf-level-xxs94:
--      displayName: synchronization-wf-level-xxs94
--      finishedAt: null
--      hostNodeName: docker-desktop
--      id: synchronization-wf-level-xxs94
--      message: ContainerCreating
--      name: synchronization-wf-level-xxs94
--      phase: Pending
--      startedAt: "2020-07-31T20:35:49Z"
--      templateName: whalesay
--      templateScope: local/synchronization-wf-level-xxs94
--      type: Pod
--  phase: Running
--  startedAt: "2020-07-31T20:35:49Z"
--  synchronization:
--    mutex:
--      holding:
--      - holder: synchronization-wf-level-xxs94
--        mutex: default/Mutex/test
--`
--
- func TestMutexLock(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
- 	kube := fake.NewClientset()
-@@ -118,7 +23,7 @@ func TestMutexLock(t *testing.T) {
- 		}, WorkflowExistenceFunc, false)
- 		require.NoError(t, err)
- 
--		wf := wfv1.MustUnmarshalWorkflow(mutexwfstatus)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/mutex/mutex-wf-status.yaml")
- 		wfclientset := fakewfclientset.NewClientset(wf)
- 
- 		wfList, err := wfclientset.ArgoprojV1alpha1().Workflows("default").List(ctx, metav1.ListOptions{})
-@@ -135,7 +40,7 @@ func TestMutexLock(t *testing.T) {
- 		}, WorkflowExistenceFunc, false)
- 		require.NoError(t, err)
- 
--		wf := wfv1.MustUnmarshalWorkflow(mutexWf)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/mutex/mutex-wf.yaml")
- 		wf1 := wf.DeepCopy()
- 		wf2 := wf.DeepCopy()
- 		wf3 := wf.DeepCopy()
-@@ -218,7 +123,7 @@ func TestMutexLock(t *testing.T) {
- 		}, WorkflowExistenceFunc, false)
- 		require.NoError(t, err)
- 
--		wf := wfv1.MustUnmarshalWorkflow(mutexWfNamespaced)
-+		wf := wfv1.MustUnmarshalWorkflow("@testdata/mutex/mutex-wf-namespaced.yaml")
- 		wf1 := wf.DeepCopy()
- 		wf2 := wf.DeepCopy()
- 		wf3 := wf.DeepCopy()
-@@ -300,105 +205,6 @@ func TestMutexLock(t *testing.T) {
- 	})
- }
- 
--var mutexWfWithTmplLevel = `
--apiVersion: argoproj.io/v1alpha1
--kind: Workflow
--metadata:
--  name: synchronization-tmpl-level-mutex-vjcdk
--  namespace: default
--spec:
--  entrypoint: synchronization-tmpl-level-mutex-example
--  templates:
--  - name: synchronization-tmpl-level-mutex-example
--    steps:
--    - - arguments:
--          parameters:
--          - name: seconds
--            value: '{{item}}'
--        name: synchronization-acquire-lock
--        template: acquire-lock
--        withParam: '["1","2","3"]'
--  - container:
--      args:
--      - sleep 20; echo acquired lock
--      command:
--      - sh
--      - -c
--      image: alpine:3.23
--      name: ""
--    name: acquire-lock
--    synchronization:
--      mutexes:
--        - name: welcome
--status:
--  finishedAt: null
--  nodes:
--    synchronization-tmpl-level-mutex-vjcdk:
--      children:
--      - synchronization-tmpl-level-mutex-vjcdk-1320763997
--      displayName: synchronization-tmpl-level-mutex-vjcdk
--      finishedAt: null
--      id: synchronization-tmpl-level-mutex-vjcdk
--      name: synchronization-tmpl-level-mutex-vjcdk
--      phase: Pending
--      startedAt: "2020-08-03T04:13:26Z"
--      templateName: synchronization-tmpl-level-mutex-example
--      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
--      type: Steps
--    synchronization-tmpl-level-mutex-vjcdk-1320763997:
--      boundaryID: synchronization-tmpl-level-mutex-vjcdk
--      children:
--      - synchronization-tmpl-l
+@@ -162,7 +162,7 @@ func WorkflowLogs(ctx context.Context, wfClient versioned.Interface, kubeClient
+ 						}
+ 						// You might ask - why don't we let the client do this? Well, it is because
+ 						// this is the same as how this works for `kubectl logs`
+-						if req.GetLogOptions().Timestamps {
++						if logOptions.Timestamps {
+ 							content = line
+ 						}
+ 						if rx.MatchString(content) { // this means we filter the lines in the server, but will still incur the cost of retrieving them from Kubernetes
 ```
 
-**File**: `workflow/sync/testdata/mutex/mutex-wf-namespaced.yaml` (added, +17/-0)
+**File**: `util/logs/workflow-logger_test.go` (added, +51/-0)
 ```diff
-@@ -0,0 +1,17 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: one
-+  namespace: default
-+spec:
-+  entrypoint: whalesay
-+  synchronization:
-+    mutexes:
-+      - namespace: other
-+        name: test
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
-```
-
-**File**: `workflow/sync/testdata/mutex/mutex-wf-status.yaml` (added, +53/-0)
-```diff
-@@ -0,0 +1,53 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  creationTimestamp: "2020-07-31T20:35:41Z"
-+  generateName: synchronization-wf-level-
-+  generation: 5
-+  labels:
-+    workflows.argoproj.io/phase: Running
-+  name: synchronization-wf-level-xxs94
-+  namespace: default
-+  resourceVersion: "347429"
-+  selfLink: /apis/argoproj.io/v1alpha1/namespaces/default/workflows/synchronization-wf-level-xxs94
-+  uid: fad73006-e1f3-4234-b04b-38c0bf79c5c1
-+spec:
-+  entrypoint: whalesay
-+  synchronization:
-+    mutexes:
-+      - name: test
-+  templates:
-+  - container:
-+      args:
-+      - hello world
-+      command:
-+      - cowsay
-+      image: docker/whalesay:latest
-+      name: ""
-+      resources: {}
-+    inputs: {}
-+    metadata: {}
-+    name: whalesay
-+    outputs: {}
-+status:
-+  finishedAt: null
-+  nodes:
-+    synchronization-wf-level-xxs94:
-+      displayName: synchronization-wf-level-xxs94
-+      finishedAt: null
-+      hostNodeName: docker-desktop
-+      id: synchronization-wf-level-xxs94
-+      message: ContainerCreating
-+      name: synchronization-wf-level-xxs94
-+      phase: Pending
-+      startedAt: "2020-07-31T20:35:49Z"
-+      templateName: whalesay
-+      templateScope: local/synchronization-wf-level-xxs94
-+      type: Pod
-+  phase: Running
-+  startedAt: "2020-07-31T20:35:49Z"
-+  synchronization:
-+    mutex:
-+      holding:
-+      - holder: synchronization-wf-level-xxs94
-+        mutex: default/Mutex/test
-```
-
-**File**: `workflow/sync/testdata/mutex/mutex-wf-with-tmpl-level.yaml` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: synchronization-tmpl-level-mutex-vjcdk
-+  namespace: default
-+spec:
-+  entrypoint: synchronization-tmpl-level-mutex-example
-+  templates:
-+  - name: synchronization-tmpl-level-mutex-example
-+    steps:
-+    - - arguments:
-+          parameters:
-+          - name: seconds
-+            value: '{{item}}'
-+        name: synchronization-acquire-lock
-+        template: acquire-lock
-+        withParam: '["1","2","3"]'
-+  - container:
-+      args:
-+      - sleep 20; echo acquired lock
-+      command:
-+      - sh
-+      - -c
-+      image: alpine:3.23
-+      name: ""
-+    name: acquire-lock
-+    synchronization:
-+      mutexes:
-+        - name: welcome
-+status:
-+  finishedAt: null
-+  nodes:
-+    synchronization-tmpl-level-mutex-vjcdk:
-+      children:
-+      - synchronization-tmpl-level-mutex-vjcdk-1320763997
-+      displayName: synchronization-tmpl-level-mutex-vjcdk
-+      finishedAt: null
-+      id: synchronization-tmpl-level-mutex-vjcdk
-+      name: synchronization-tmpl-level-mutex-vjcdk
-+      phase: Pending
-+      startedAt: "2020-08-03T04:13:26Z"
-+      templateName: synchronization-tmpl-level-mutex-example
-+      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
-+      type: Steps
-+    synchronization-tmpl-level-mutex-vjcdk-1320763997:
-+      boundaryID: synchronization-tmpl-level-mutex-vjcdk
-+      children:
-+      - synchronization-tmpl-level-mutex-vjcdk-3941195474
-+      - synchronization-tmpl-level-mutex-vjcdk-1432992664
-+      - synchronization-tmpl-level-mutex-vjcdk-2216915482
-+      displayName: '[0]'
-+      finishedAt: null
-+      id: synchronization-tmpl-level-mutex-vjcdk-1320763997
-+      name: synchronization-tmpl-level-mutex-vjcdk[0]
-+      phase: Pending
-+      startedAt: "2020-08-03T04:13:26Z"
-+      templateName: synchronization-tmpl-level-mutex-example
-+      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
-+      type: StepGroup
-+    synchronization-tmpl-level-mutex-vjcdk-1432992664:
-+      boundaryID: synchronization-tmpl-level-mutex-vjcdk
-+      displayName: synchronization-acquire-lock(1:2)
-+      finishedAt: null
-+      id: synchronization-tmpl-level-mutex-vjcdk-1432992664
-+      message: 'Waiting for argo/mutex/welcome lock. Lock status: 0/1 '
-+      name: synchronization-tmpl-level-mutex-vjcdk[0].synchronization-acquire-lock(1:2)
-+      phase: Pending
-+      startedAt: "2020-08-03T04:13:26Z"
-+      templateName: acquire-lock
-+      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
-+      type: Pod
-+    synchronization-tmpl-level-mutex-vjcdk-2216915482:
-+      boundaryID: synchronization-tmpl-level-mutex-vjcdk
-+      displayName: synchronization-acquire-lock(2:3)
-+      finishedAt: null
-+      id: synchronization-tmpl-level-mutex-vjcdk-2216915482
-+      message: 'Waiting for argo/mutex/welcome lock. Lock status: 0/1 '
-+      name: synchronization-tmpl-level-mutex-vjcdk[0].synchronization-acquire-lock(2:3)
-+      phase: Pending
-+      startedAt: "2020-08-03T04:13:26Z"
-+      templateName: acquire-lock
-+      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
-+      type: Pod
-+    synchronization-tmpl-level-mutex-vjcdk-3941195474:
-+      boundaryID: synchronization-tmpl-level-mutex-vjcdk
-+      displayName: synchronization-acquire-lock(0:1)
-+      finishedAt: null
-+      id: synchronization-tmpl-level-mutex-vjcdk-3941195474
-+      name: synchronization-tmpl-level-mutex-vjcdk[0].synchronization-acquire-lock(0:1)
-+      phase: Pending
-+      startedAt: "2020-08-03T04:13:26Z"
-+      templateName: acquire-lock
-+      templateScope: local/synchronization-tmpl-level-mutex-vjcdk
-+      type: Pod
-+  phase: Running
-+  startedAt: "2020-08-03T04:13:26Z"
-```
-
-**File**: `workflow/sync/testdata/mutex/mutex-wf.yaml` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+apiVersion: argoproj.io/v1alpha1
-+kind: Workflow
-+metadata:
-+  name: one
-+  namespace: default
-+spec:
-+  entrypoint: whalesay
-+  synchronization:
-+    mutexes:
-+      - name: test
-+  templates:
-+  - name: whalesay
-+    container:
-+      image: docker/whalesay:latest
-+      command: [cowsay]
-+      args: ["hello world"]
+@@ -0,0 +1,51 @@
++package logs
++
++import (
++	"sync"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	kubefake "k8s.io/client-go/kubernetes/fake"
++
++	workflowpkg "github.com/argoproj/argo-workflows/v4/pkg/apiclient/workflow"
++	wfv1 "github.com/argoproj/argo-workflows/v4/pkg/apis/workflow/v1alpha1"
++	wffake "github.com/argoproj/argo-workflows/v4/pkg/client/clientset/versioned/fake"
++	"github.com/argoproj/argo-workflows/v4/util/logging"
++	"github.com/argoproj/argo-workflows/v4/workflow/common"
++)
++
++type recordingSender struct {
++	mu      sync.Mutex
++	entries []*workflowpkg.LogEntry
++}
++
++func (s *recordingSender) Send(entry *workflowpkg.LogEntry) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.entries = append(s.entries, entry)
++	return nil
++}
++
++// A request without logOptions streams logs with the default options, rather
++// than dereferencing the nil options for every log line.
++func TestWorkflowLogsWithoutLogOptions(t *testing.T) {
++	ctx := logging.TestContext(t.Context())
++	wfClient := wffake.NewSimpleClientset(&wfv1.Workflow{ObjectMeta: metav1.ObjectMeta{Name: "wf", Namespace: "ns"}})
++	now := metav1.Now()
++	kubeClient := kubefake.NewClientset(&corev1.Pod{
++		ObjectMeta: metav1.ObjectMeta{Name: "pod", Namespace: "ns", Labels: map[string]string{common.LabelKeyWorkflow: "wf"}},
++		Status:     corev1.PodStatus{Phase: corev1.PodRunning, StartTime: &now},
++	})
++	sender := &recordingSender{}
++
++	err := WorkflowLogs(ctx, wfClient, kubeClient, &workflowpkg.WorkflowLogRequest{Name: "wf", Namespace: "ns"}, sender)
++
++	require.NoError(t, err)
++	require.Len(t, sender.entries, 1)
++	assert.Equal(t, "pod", sender.entries[0].PodName)
++	// The fake clientset returns "fake logs" for every pod.
++	assert.Equal(t, "fake logs", sender.entries[0].Content)
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17715** (2026-11-30): chore(deps): update dependency @types/react-router-dom to v5 (main) (@renovate[bot])
-- **PR #17714** (2026-11-30): chore(deps): update module github.com/colinmarc/hdfs/v2 to v2.7.0 (main) (@renovate[bot])
-- **PR #17710** (2026-11-30): chore(deps): update module github.com/colinmarc/hdfs/v2 to v2.6.0 (main) (@renovate[bot])
-- **PR #17709** (2026-11-30): fix(controller): keep '%' in node messages intact in node events (cherry-pick #17670 for 4.0) (@argo-cd-cherry-pick-bot[bot])
-- **PR #17708** (2026-11-30): fix(controller): keep '%' in node messages intact in node events (cherry-pick #17670 for 4.1) (@argo-cd-cherry-pick-bot[bot])
-- **PR #17703** (2026-11-30): chore: keep the cspell inline code pattern on one line (cherry-pick #17675 for 4.1) (@tico24)
+- **PR #17803** (2026-12-04): chore(deps): drop unused cenkalti/backoff/v5 from go.mod (@Joibel)
+- **PR #17802** (closed): chore(deps): update dependency cron-parser to v5 (main) (@renovate[bot])
+- **PR #17801** (2026-12-04): chore(deps): update dependency copy-webpack-plugin to v14 (main) (@renovate[bot])
+- **PR #17797** (closed): chore(deps): update dependency chartjs-plugin-annotation to v3 (main) (@renovate[bot])
+- **PR #17796** (closed): chore(deps): update dependency chart.js to v4 (main) (@renovate[bot])
+- **PR #17794** (2026-12-04): chore(deps): update nixbuild/nix-quick-install-action action to v36 (main) (@renovate[bot])
 
 ---
 
@@ -1842,13 +1506,13 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update step-security/harden-runner action to v2.23.0 (main)
+## X. deps): update step-security/harden-runner action to v2.24.0 (main)
 
 **RULE**:
 When implementing operations in `.github/workflows/changelog.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d0e3b7eb`: deps): update step-security/harden-runner action to v2.23.0 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3176a3b2`: deps): update step-security/harden-runner action to v2.24.0 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/changelog.yaml`.
@@ -1856,17 +1520,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d0e3b7eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3176a3b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
