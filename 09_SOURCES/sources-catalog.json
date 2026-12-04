@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "014f59e9",
+    "sourceVersion": "229e7cce",
     "license": "NOASSERTION",
-    "contentHash": "679a91f246172bdce5efbe7f1611353c9f1ddc4bfb8fdd8997411586f3309392",
-    "lastHarvestedAt": "2026-12-04T09:35:28.926Z",
+    "contentHash": "b0ac5a8907ce9c9f4cd6fb44e25f574b218e3b2736d9c3612670008f9bf61528",
+    "lastHarvestedAt": "2026-12-04T17:34:47.701Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "48d70ff9",
+    "sourceVersion": "3e5237fa",
     "license": "MIT",
-    "contentHash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
-    "lastHarvestedAt": "2026-12-02T20:27:21.592Z",
+    "contentHash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
+    "lastHarvestedAt": "2026-12-04T17:34:49.480Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "403d1161",
+    "sourceVersion": "1b8e895d",
     "license": "Apache-2.0",
-    "contentHash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
-    "lastHarvestedAt": "2026-12-03T18:47:31.281Z",
+    "contentHash": "00d9b200e2998429050f80fc6c64e31655489e689207080f87e29ff86e95831e",
+    "lastHarvestedAt": "2026-12-04T17:34:45.178Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {
@@ -12875,8 +12875,8 @@
     "sourceUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
     "sourceVersion": "hf-kormo-vl-kormo-web-11b",
     "license": "Open-Source",
-    "contentHash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
-    "lastHarvestedAt": "2026-11-29T23:48:04.906Z",
+    "contentHash": "013e605c89e521efecb48d899d0fde73b5c6b7f465b3c69cb7c524710b24a2cc",
+    "lastHarvestedAt": "2026-12-04T17:34:32.941Z",
     "learningId": "learn-huggingface-kormo-vl-kormo-web-11b"
   },
   "software-mansion-argent": {

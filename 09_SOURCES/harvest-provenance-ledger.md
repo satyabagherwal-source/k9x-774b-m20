@@ -16124,3 +16124,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-04T17:23:06.729Z |
 | `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `45dbae62` | Multi-dimensional audit evidence | 2026-12-04T17:23:15.147Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `d868e6c1` | Multi-dimensional audit evidence | 2026-12-04T17:23:17.607Z |
+| `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-04T17:34:32.941Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `1b8e895d` | Multi-dimensional audit evidence | 2026-12-04T17:34:45.178Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `229e7cce` | Multi-dimensional audit evidence | 2026-12-04T17:34:47.701Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `3e5237fa` | Multi-dimensional audit evidence | 2026-12-04T17:34:49.480Z |

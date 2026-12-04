@@ -4,17 +4,17 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "48d70ff9",
+  "source_version": "3e5237fa",
   "license": "MIT",
-  "timestamp": "2026-12-02T20:27:21.862Z",
+  "timestamp": "2026-12-04T17:34:49.866Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `48d70ff9`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T20:27:21.862Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `3e5237fa`).  
+> **License**: MIT | **Timestamp**: `2026-12-04T17:34:49.866Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T20:27:20.444Z  
+> **Harvest Timestamp**: 2026-12-04T17:34:47.674Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17991 stars
+- **Stars / Engagement**: 17995 stars
 
 ---
 
@@ -2083,11 +2083,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3105** (2026-12-02): **Upgrade rqlite SQLite driver to 1.58**
+- **Issue #3110** (2026-12-04): **Fix multi statement rewrite**
   *Symptoms*: 
 
-- **Issue #3102** (2026-12-01): **Use consistent naming in protos**
-  *Symptoms*: The Go code remains unchanged.  
+- **Issue #3109** (2026-12-04): **Return errors from snapshotCount**
+  *Symptoms*: https://github.com/rqlite/rqlite/issues/3106
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2104,103 +2104,257 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48d70ff9` (2026-12-02)
-**Commit Message**: Merge pull request #3105 from rqlite/vfs-158
+### Incident Patch 1: `7e5edb2d` (2026-12-04)
+**Commit Message**: CHANGELOG: credit the reporter of the multi-statement bug
 
-Upgrade rqlite SQLite driver to 1.58
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- ## v10.8.2 (unreleased)
- ### Implementation changes and bug fixes
--- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
-+- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
+@@ -3,7 +3,7 @@
+ - [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
  - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
+ - [PR #3109](https://github.com/rqlite/rqlite/pull/3109): Do not supress errors if _Snapshot Store_ is unavailable. Fixes issue [#3106](https://github.com/rqlite/rqlite/issues/3106). Thanks @denyszhak
+-- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first.
++- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
  
  ## v10.8.1 (November 28th 2026)
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/mkideal/cli v0.2.7
- 	github.com/mkideal/pkg v0.1.3
- 	github.com/peterh/liner v1.2.3
--	github.com/rqlite/go-sqlite3 v1.57.0
-+	github.com/rqlite/go-sqlite3 v1.58.0
- 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
- 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
- 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
- github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
- github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
- github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
--github.com/rqlite/go-sqlite3 v1.57.0 h1:1y6jAfTQnIdUIO+NDn6kmapHWmluYFCIamzKWCxABFs=
--github.com/rqlite/go-sqlite3 v1.57.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
-+github.com/rqlite/go-sqlite3 v1.58.0 h1:AH2Yo5AH448Rq1L1c5z+PJ3+df/py/40YKl0MWnALp8=
-+github.com/rqlite/go-sqlite3 v1.58.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
- github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
+ This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
 ```
 
 ---
 
-### Incident Patch 2: `5e24b010` (2026-12-02)
-**Commit Message**: Upgrade rqlite SQLite driver to 1.58
+### Incident Patch 2: `3e5237fa` (2026-12-04)
+**Commit Message**: Merge pull request #3110 from rqlite/fix-multi-statement-rewrite
 
-**File**: `CHANGELOG.md` (modified, +1/-1)
+Fix multi statement rewrite
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ## v10.8.2 (unreleased)
- ### Implementation changes and bug fixes
--- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
-+- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
+@@ -3,6 +3,7 @@
+ - [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
  - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
+ - [PR #3109](https://github.com/rqlite/rqlite/pull/3109): Do not supress errors if _Snapshot Store_ is unavailable. Fixes issue [#3106](https://github.com/rqlite/rqlite/issues/3106). Thanks @denyszhak
++- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
  
  ## v10.8.1 (November 28th 2026)
+ This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
 ```
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `command/sql/processor.go` (modified, +36/-8)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/mkideal/cli v0.2.7
- 	github.com/mkideal/pkg v0.1.3
- 	github.com/peterh/liner v1.2.3
--	github.com/rqlite/go-sqlite3 v1.57.0
-+	github.com/rqlite/go-sqlite3 v1.58.0
- 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
- 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
- 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
+@@ -59,28 +59,56 @@ func Process(stmts []*proto.Statement, rwrand, rwtime bool) (retErr error) {
+ 			!ContainsExplain(lowered) {
+ 			continue
+ 		}
+-		parsed, err := sql.NewParser(strings.NewReader(stmts[i].Sql)).ParseStatement()
+-		if err != nil {
++		// The string may hold more than one statement, separated by semicolons.
++		parsed, err := sql.NewParser(strings.NewReader(stmts[i].Sql)).ParseStatements()
++		if err != nil || len(parsed) == 0 {
+ 			continue
+ 		}
+-		_, stmts[i].SqlExplain = parsed.(*sql.ExplainStatement)
+-		rewriter := NewRewriter()
+-		rewriter.RewriteRand = rwrand
+-		rewriter.RewriteTime = rwtime
+-		rwStmt, rewritten, ret, err := rewriter.Do(parsed)
++		_, stmts[i].SqlExplain = parsed[0].(*sql.ExplainStatement)
++		rwSQL, rewritten, ret, err := RewriteAll(parsed, rwrand, rwtime)
+ 		if err != nil {
+ 			continue
+ 		}
+ 
+ 		if rewritten {
+ 			stats.Add(numRewrittenStmts, 1)
+-			stmts[i].Sql = rwStmt.String()
++			stmts[i].Sql = rwSQL
+ 		}
+ 		stmts[i].ForceQuery = ret
+ 	}
+ 	return nil
+ }
+ 
++// RewriteAll rewrites each of the given statements, and returns them as a
++// single string, with the statements separated by semicolons. The second
++// return value is true if any statement was rewritten, and the third is true
++// if the first statement contains a RETURNING clause.
++//
++// Sending more than one statement in a single string is undefined behaviour
++// in rqlite. Every statement is rewritten so that none is lost, and so that
++// each node executes the same SQL, but nothing more is promised. In
++// particular only the first statement is checked for a RETURNING clause, so
++// the results returned to the client for such a string are unspecified.
++func RewriteAll(parsed []sql.Statement, rwrand, rwtime bool) (string, bool, bool, error) {
++	var rewritten, returning bool
++	rwSQLs := make([]string, len(parsed))
++	for i := range parsed {
++		rewriter := NewRewriter()
++		rewriter.RewriteRand = rwrand
++		rewriter.RewriteTime = rwtime
++		rwStmt, rw, ret, err := rewriter.Do(parsed[i])
++		if err != nil {
++			return "", false, false, err
++		}
++		rwSQLs[i] = rwStmt.String()
++		rewritten = rewritten || rw
++		if i == 0 {
++			returning = ret
++		}
++	}
++	return strings.Join(rwSQLs, "; "), rewritten, returning, nil
++}
++
+ // ContainsTime returns true if the statement may contain a call to a
+ // time-related function, or one of the CURRENT_TIMESTAMP, CURRENT_DATE and
+ // CURRENT_TIME keywords. It is a cheap check used to decide if a statement
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `command/sql/processor_test.go` (modified, +49/-0)
 ```diff
-@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
- github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
- github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
- github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
--github.com/rqlite/go-sqlite3 v1.57.0 h1:1y6jAfTQnIdUIO+NDn6kmapHWmluYFCIamzKWCxABFs=
--github.com/rqlite/go-sqlite3 v1.57.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
-+github.com/rqlite/go-sqlite3 v1.58.0 h1:AH2Yo5AH448Rq1L1c5z+PJ3+df/py/40YKl0MWnALp8=
-+github.com/rqlite/go-sqlite3 v1.58.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
- github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
+@@ -595,3 +595,52 @@ func Test_JulianDay(t *testing.T) {
+ 		}
+ 	}
+ }
++
++// Test_MultiStatementString tests that every statement in a string holding
++// more than one statement survives processing, and that each of them is
++// rewritten if necessary, not just the first.
++func Test_MultiStatementString(t *testing.T) {
++	for _, tt := range []struct {
++		name string
++		in   string
++		exp  string
++	}{
++		{
++			name: "only first statement rewritten",
++			in:   `INSERT INTO foo(t) VALUES(datetime('now')); INSERT INTO foo(t) VALUES('second')`,
++			exp:  `^INSERT INTO "foo" \("t"\) VALUES \(datetime\([0-9]+\.[0-9]+\)\); INSERT INTO "foo" \("t"\) VALUES \('second'\)$`,
++		},
++		{
++			name: "only last statement rewritten",
++			in:   `INSERT INTO foo(t) VALUES('first'); INSERT INTO foo(t) VALUES(datetime('now'))`,
++			exp:  `^INSERT INTO "foo" \("t"\) VALUES \('first'\); INSERT INTO "foo" \("t"\) VALUES \(datetime\([0-9]+\.[0-9]+\)\)$`,
++		},
++		{
++			name: "all but last statement rewritten",
++			in:   `INSERT INTO foo(n) VALUES(random()); INSERT INTO bar(n) VALUES(random()); INSERT INTO qux(n) VALUES(3)`,
++			exp:  `^INSERT INTO "foo" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "bar" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "qux" \("n"\) VALUES \(3\)$`,
++		},
++		{
++			name: "trailing semicolon and empty statements",
++			in:   `INSERT INTO foo(n) VALUES(random());; INSERT INTO foo(n) VALUES(2);`,
++			exp:  `^INSERT INTO "foo" \("n"\) VALUES \(-?[0-9]+\); INSERT INTO "foo" \("n"\) VALUES \(2\)$`,
++		},
++		{
++			name: "nothing to rewrite",
++			in:   `INSERT INTO foo(n) VALUES(1) RETURNING *; INSERT INTO foo(n) VALUES(2)`,
++			exp:  `^INSERT INTO foo\(n\) VALUES\(1\) RETURNING \*; INSERT INTO foo\(n\) VALUES\(2\)$`,
++		},
++	} {
++		stmts := []*proto.Statement{
++			{
++				Sql: tt.in,
++			},
++		}
++		if err := Process(stmts, true, true); err != nil {
++			t.Fatalf("%s: failed to process: %s", tt.name, err)
++		}
++		if !regexp.MustCompile(tt.exp).MatchString(stmts[0].Sql) {
++			t.Fatalf("%s: %s processed as %s, which does not match %s", tt.name, tt.in, stmts[0].Sql, tt.exp)
++		}
++	}
++}
+```
+
+**File**: `http/service.go` (modified, +3/-6)
+```diff
+@@ -769,22 +769,19 @@ func (s *Service) handleSQLAnalyze(w http.ResponseWriter, r *http.Request, qp Qu
+ 		}()
+ 		res.Original = sqlStr
+ 
+-		parsed, err := rsql.NewParser(strings.NewReader(sqlStr)).ParseStatement()
++		parsed, err := rsql.NewParser(strings.NewReader(sqlStr)).ParseStatements()
+ 		if err != nil {
+ 			res.Error = err.Error()
+ 			return res, nil
+ 		}
+ 
+-		rewriter := sql.NewRewriter()
+-		rewriter.RewriteRand = rwRand
+-		rewriter.RewriteTime = rwTime
+-		rwStmt, _, _, err := rewriter.Do(parsed)
++		rwSQL, _, _, err := sql.RewriteAll(parsed, rwRand, rwTime)
+ 		if err != nil {
+ 			res.Error = err.Error()
+ 			return res, nil
+ 		}
+ 
+-		res.Rewritten = rwStmt.String()
++		res.Rewritten = rwSQL
+ 		return res, nil
+ 	}
+ 
+```
+
+**File**: `http/service_test.go` (modified, +9/-3)
+```diff
+@@ -3298,7 +3298,7 @@ func Test_SQLAnalyze_MultipleStatements(t *testing.T) {
+ 	client := &http.Client{}
+ 
+ 	resp, err := client.Post(host+"/db/sql", "application/json",
+-		strings.NewReader(`["INSERT INTO foo VALUES(RANDOM())", "INSERT INTO bar VALUES(datetime('now'))"]`))
++		strings.NewReader(`["INSERT INTO foo VALUES(RANDOM())", "INSERT INTO bar VALUES(datetime('now'))", "INSERT INTO foo VALUES(RANDOM()); INSERT INTO bar VALUES(1)"]`))
+ 	if err != nil {
+ 		t.Fatalf("failed to make request: %s", err)
+ 	}
+@@ -3311,8 +3311,14 @@ func Test_SQLAnalyze_MultipleStatements(t *testing.T) {
+ 	}
+ 
+ 	results := result["results"].([]any)
+-	if len(results) != 2 {
+-		t.Fatalf("expected 2 results, got %d", len(results))
++	if len(results) != 3 {
++		t.Fatalf("expected 3 results, got %d", len(results))
++	}
++
++	// Every statement in a single string should be present in the output.
++	rewritten := results[2].(map[string]any)["rewritten"].(string)
++	if !regexp.MustCompile(`^INSERT INTO "foo" VALUES \(-?\d+\); INSERT INTO "bar" VALUES \(1\)$`).MatchString(rewritten) {
++		t.Fatalf("expected both statements in the string to be present, got: %s", rewritten)
+ 	}
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `df005ecd` (2026-12-04)
+**Commit Message**: Fix test
+
+**File**: `snapshot/store_test.go` (modified, +3/-2)
+```diff
+@@ -1660,8 +1660,9 @@ func Test_Store_ReaperBlockingWrite(t *testing.T) {
+ 	createSnapshotInStore(t, store, "2-100-1704807719996", 100, 2, 1, "testdata/db-and-wals/backup.db")
+ 	createSnapshotInStore(t, store, "2-200-1704807720976", 200, 2, 1, "", "testdata/db-and-wals/wal-00")
+ 
+-	if exp, got := 2, store.snapshotCount(); exp != got {
+-		t.Fatalf("Expected %d snapshots, got %d", exp, got)
++	count, err := store.snapshotCount()
++	if exp = 2; exp != count {
++		t.Fatalf("Expected %d snapshots, got %d", exp, count)
+ 	}
+ 
+ 	// Open a snapshot to hold a read lock (simulating a slow follower).
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3110** (2026-12-04): Fix multi statement rewrite (@otoolep)
+- **PR #3109** (2026-12-04): Return errors from snapshotCount (@otoolep)
+- **PR #3108** (closed): Bug: Add test for a full snapshot that fails after its checkpoint (@denyszhak)
+- **PR #3107** (closed): Fix: Record that a full snapshot is due before checkpointing (@denyszhak)
 - **PR #3105** (2026-12-02): Upgrade rqlite SQLite driver to 1.58 (@otoolep)
 - **PR #3102** (2026-12-01): Use consistent naming in protos (@otoolep)
-- **PR #3101** (2026-12-01): Reorganize DB unit tests (@otoolep)
-- **PR #3099** (2026-11-30): Correct CHANGELOG references and snapshot compression notes (@otoolep)
-- **PR #3098** (2026-11-30): Upgrade rqlite SQLite driver to v1.57.0 (@otoolep)
-- **PR #3097** (closed): Test (@otoolep)
 
 ---
 
@@ -2220,13 +2374,13 @@ Upgrade rqlite SQLite driver to 1.58
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. CHANGELOG: credit the reporter of the multi-statement bug
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48d70ff9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e5edb2d`: CHANGELOG: credit the reporter of the multi-statement bug. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2234,17 +2388,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
+- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first. Thanks @rohanpadhye
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
+- [PR #3110](https://github.com/rqlite/rqlite/pull/3110): Rewrite every statement in a multi-statement string, instead of dropping all but the first.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48d70ff9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e5edb2d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

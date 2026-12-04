@@ -16091,3 +16091,7 @@
 | `CYCLE-20261204-5AW2` | `2026-12-04T17:23:06.722Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`2feb0c7e...`) |
 | `CYCLE-20261204-5HDW` | `2026-12-04T17:23:15.140Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12254` | Yes (`a46b4cdf...`) |
 | `CYCLE-20261204-5JA8` | `2026-12-04T17:23:17.600Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12255` | Yes (`af0a71ec...`) |
+| `CYCLE-20261204-K0DJ` | `2026-12-04T17:34:32.935Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`013e605c...`) |
+| `CYCLE-20261204-K9TG` | `2026-12-04T17:34:45.172Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12256` | Yes (`00d9b200...`) |
+| `CYCLE-20261204-KBRK` | `2026-12-04T17:34:47.696Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12257` | Yes (`b0ac5a89...`) |
+| `CYCLE-20261204-KD4Y` | `2026-12-04T17:34:49.474Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12258` | Yes (`5ff753bc...`) |

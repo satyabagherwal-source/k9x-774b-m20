@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-04T17:23:17.615Z",
-  "total_cycles_completed": 15240,
-  "total_learnings_persisted": 15240,
-  "total_rules_promoted": 13278,
+  "last_updated": "2026-12-04T17:34:49.487Z",
+  "total_cycles_completed": 15244,
+  "total_learnings_persisted": 15244,
+  "total_rules_promoted": 13281,
   "history": [
-    {
-      "timestamp": "2026-12-03T23:29:59.293Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:39:43.961Z",
-      "repository": "OliviaRossi/Minimax-h3_Singularity-x-10Eros-Max_PRISM",
-      "learningId": "learn-huggingface-oliviarossi-minimax-h3_singularity-x-10eros-max_prism",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:39:54.970Z",
-      "repository": "moby/buildkit",
-      "learningId": "learn-github-moby-buildkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-03T23:48:38.728Z",
-      "repository": "LiquidAI/LFM3-1.7B-GGUF",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-03T23:48:48.654Z",
       "repository": "higress-group/higress",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-04T17:23:17.615Z",
       "repository": "temporalio/temporal",
       "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:34:32.949Z",
+      "repository": "KORMo-VL/KORMo-Web-11B",
+      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:34:45.187Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:34:47.709Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-04T17:34:49.487Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

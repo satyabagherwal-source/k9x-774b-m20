@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-04T17:23:25.226Z",
+  "last_updated": "2026-12-04T17:34:57.920Z",
   "total_records": 3333,
   "domains": {
     "A": {
@@ -10699,8 +10699,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "11ad38d65d76e437573e574a26ecd671d6b6b8f4967dcc6afc2590bfa1695b45",
-      "created_at": "2026-12-04T09:35:29.457Z"
+      "content_hash": "463d6032e7216e5a753cb01827c09a26a6085a08e64744d069bacad557f6fcd8",
+      "created_at": "2026-12-04T17:34:48.474Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10777,8 +10777,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "e2b6cf2fda182d0a3ff49540cd79709438042760dd4569f1015ff94a65ea5338",
-      "created_at": "2026-12-04T09:40:30.931Z"
+      "content_hash": "eaf50453b3448e2c36c23a49482bae09c91dd722ac637d7223c4568fbcbc204d",
+      "created_at": "2026-12-04T17:34:57.920Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -11785,8 +11785,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "db0e3b2014a35fbb116a415b52959be96ab03092861d8648dfb235e49dcfe4b7",
-      "created_at": "2026-12-03T18:47:31.972Z"
+      "content_hash": "24dd81f545e481dec541427360b1752ac2a359ae7bfc6efa5bf8407dee0feab9",
+      "created_at": "2026-12-04T17:34:45.969Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -11905,8 +11905,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "b8312429e9f35a696e2594ecf2ef1e4c68e48a5ffef87aebbfae0176213619f4",
-      "created_at": "2026-12-03T18:47:45.091Z"
+      "content_hash": "2fc80b2b110973dede050fc44ed2d2378cc93ede24e7ae46cccb6fb92879e53a",
+      "created_at": "2026-12-04T17:34:55.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -17210,8 +17210,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "e75679de3c6dae52ecaacea2444752adc0fe3b033717c797e826f9db4b3352b7",
-      "created_at": "2026-12-02T20:27:22.098Z"
+      "content_hash": "75c67523ed57c4b7014af0bf28e7e22cba6c85c04bdb852e4295ffd5cb7b1897",
+      "created_at": "2026-12-04T17:34:50.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -32306,8 +32306,8 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-research-knowledge-intelligence-kormo-vl-kormo-web-11b.md",
       "repository": "KORMo-VL/KORMo-Web-11B",
-      "content_hash": "e6f09ab4dc18f1e2c9315b992ffe4b5c6b58b7df7e9194eeb8c3594b0f7ff1d0",
-      "created_at": "2026-11-29T23:48:05.176Z"
+      "content_hash": "ab39c7edec62a4ef03dc5368826fa625618e279df53a64adf54925e5b49c79b5",
+      "created_at": "2026-12-04T17:34:33.315Z"
     },
     "DOM-D-E01F5E82": {
       "record_id": "DOM-D-E01F5E82",
@@ -32357,8 +32357,8 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-learnings-research-knowledge-intelligence-hf-kormo-vl-.md",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
-      "content_hash": "576a1873f80c671e54fcb2b3322e708d1a097c4551342ef9934529c23ed7d17d",
-      "created_at": "2026-11-29T23:48:25.924Z"
+      "content_hash": "41e525f7f2342ae7eecc5437af9ea555e96f6dac5cc318cd58b0b22eaab4c108",
+      "created_at": "2026-12-04T17:34:54.043Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",

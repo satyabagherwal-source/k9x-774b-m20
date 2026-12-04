@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-04T17:23:17.620Z",
+  "last_updated": "2026-12-04T17:34:49.492Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "679a91f246172bdce5efbe7f1611353c9f1ddc4bfb8fdd8997411586f3309392",
-      "verified_at": "2026-12-04T09:35:28.934Z",
+      "content_hash": "b0ac5a8907ce9c9f4cd6fb44e25f574b218e3b2736d9c3612670008f9bf61528",
+      "verified_at": "2026-12-04T17:34:47.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T09:35:28.934Z"
+      "last_updated": "2026-12-04T17:34:47.713Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
-      "verified_at": "2026-12-02T20:27:21.600Z",
+      "content_hash": "5ff753bc48c626d999242c088b9781e7b3562b4225dd94ec27f6fd4fba7a3d1e",
+      "verified_at": "2026-12-04T17:34:49.491Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T20:27:21.600Z"
+      "last_updated": "2026-12-04T17:34:49.491Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "a864cda1d5f987774506ad3fa762b5b15a89b0d689c277af485b4e3a2eef39c9",
-      "verified_at": "2026-12-03T18:47:31.291Z",
+      "content_hash": "00d9b200e2998429050f80fc6c64e31655489e689207080f87e29ff86e95831e",
+      "verified_at": "2026-12-04T17:34:45.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T18:47:31.291Z"
+      "last_updated": "2026-12-04T17:34:45.193Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",
@@ -19401,14 +19401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-kormo-vl-kormo-web-11b",
-      "content_hash": "60f573cef20cc95d5dcb07be3bc7c68e4e89c52e1e0b123bc8751718d22b9eb8",
-      "verified_at": "2026-11-29T23:48:04.915Z",
+      "content_hash": "013e605c89e521efecb48d899d0fde73b5c6b7f465b3c69cb7c524710b24a2cc",
+      "verified_at": "2026-12-04T17:34:32.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:48:04.915Z"
+      "last_updated": "2026-12-04T17:34:32.952Z"
     },
     "software-mansion/argent": {
       "repository": "software-mansion/argent",

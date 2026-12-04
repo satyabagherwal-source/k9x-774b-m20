@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
   "source_version": "hf-kormo-vl-kormo-web-11b",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:48:05.175Z",
+  "timestamp": "2026-12-04T17:34:33.314Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-kormo-vl-kormo-web-11b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [KORMo-VL/KORMo-Web-11B](https://huggingface.co/KORMo-VL/KORMo-Web-11B) (Revision: `hf-kormo-v`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:48:05.175Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-04T17:34:33.314Z`  
 > **Learning ID**: `learn-huggingface-kormo-vl-kormo-web-11b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/KORMo-VL/KORMo-Web-11B](https://huggingface.co/KORMo-VL/KORMo-Web-11B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:48:04.181Z  
+> **Harvest Timestamp**: 2026-12-04T17:34:31.882Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 1722 downloads | 283 likes
+- **Stars / Engagement**: 2019 downloads | 117 likes
 
 ---
 

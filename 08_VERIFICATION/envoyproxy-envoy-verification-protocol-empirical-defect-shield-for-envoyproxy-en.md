@@ -4,22 +4,22 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "403d1161",
+  "source_version": "1b8e895d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-03T18:47:31.632Z",
+  "timestamp": "2026-12-04T17:34:45.580Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `403d1161`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-03T18:47:31.632Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `1b8e895d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-04T17:34:45.580Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `envoyproxy/envoy` (Commit: `403d1161`)
+- **Target Repository**: `envoyproxy/envoy` (Commit: `1b8e895d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-03T18:47:29.774Z  
+> **Harvest Timestamp**: 2026-12-04T17:34:43.451Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29345 stars
+- **Stars / Engagement**: 29348 stars
 
 ---
 
@@ -1056,825 +1056,383 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f521ea5d` (2026-12-03)
-**Commit Message**: dfp: publish coalesced host updates before the loop polls for new events (#49781)
+### Incident Patch 1: `ef7a6763` (2026-12-04)
+**Commit Message**: mobile: detach jni threads in release builds (#49821)
+
+JniHelper::detachCurrentThread() called DetachCurrentThread() inside
+ASSERT(). ASSERT() does not evaluate its argument when NDEBUG is
+defined, so optimized builds never detached the thread from the JVM.
+
+Call DetachCurrentThread() outside the assertion and assert on the
+result.
+
+Testing: new JniHelperTest.testDetachCurrentThread attaches a native
+thread, calls detachCurrentThread() and checks the thread is detached.
+It fails in a -c opt build without the change and passes with it.
+
+<!--
+!!!ATTENTION!!!
+
+If you are fixing **any** crash or **any** potential security issue,
+**do not
+open a pull request**.
+
+Instead, please
+[open a GitHub Security
+Advisory](https://github.com/envoyproxy/envoy/security/advisories/new)
+(preferred). Alternatively, you may email
+[REDACTED_EMAIL].
+
+Thank you in advance for helping to keep Envoy secure.
+
+!!!ATTENTION!!!
+
+For an explanation of how to fill out the fields, please see the
+relevant section
+in
+[PULL_REQUESTS.md](https://github.com/envoyproxy/envoy/blob/main/PULL_REQUESTS.md)
+
+!!!ATTENTION!!!
+
+Please check the [use of generative AI
+policy](https://github.com/envoyproxy/envoy/blob/main/CONTRIBUTI
+
+**File**: `mobile/library/jni/jni_helper.cc` (modified, +2/-1)
+```diff
+@@ -141,7 +141,8 @@ void JniHelper::addToCache(absl::string_view class_name, const std::vector<Metho
+ JavaVM* JniHelper::getJavaVm() { return java_vm_cache_.load(std::memory_order_acquire); }
+ 
+ void JniHelper::detachCurrentThread() {
+-  ASSERT(getJavaVm()->DetachCurrentThread() == JNI_OK, "Unable to detach current thread.");
++  const jint result = getJavaVm()->DetachCurrentThread();
++  ASSERT(result == JNI_OK, "Unable to detach current thread.");
+ }
+ 
+ JNIEnv* JniHelper::getThreadLocalEnv() {
+```
+
+**File**: `mobile/test/java/io/envoyproxy/envoymobile/jni/JniHelperTest.java` (modified, +6/-0)
+```diff
+@@ -118,6 +118,7 @@ public static native boolean callStaticBooleanMethod(Class<?> clazz, String name
+   public static native void callStaticVoidMethod(Class<?> clazz, String name, String signature);
+   public static native Object callStaticObjectMethod(Class<?> clazz, String name, String signature);
+   public static native Object newDirectByteBuffer();
++  public static native boolean detachCurrentThread();
+ 
+   //================================================================================
+   // Fields used for Get<Type>Field tests.
+@@ -594,4 +595,9 @@ public void testNewDirectByteBuffer() {
+     assertThat(byteBuffer.get(1)).isEqualTo(2);
+     assertThat(byteBuffer.get(2)).isEqualTo(3);
+   }
++
++  @Test
++  public void testDetachCurrentThread() {
++    assertThat(detachCurrentThread()).isTrue();
++  }
+ }
+```
+
+**File**: `mobile/test/jni/jni_helper_test.cc` (modified, +26/-0)
+```diff
+@@ -1,6 +1,7 @@
+ #include <jni.h>
+ 
+ #include <iostream>
++#include <thread>
+ 
+ #include "library/jni/jni_helper.h"
+ 
+@@ -396,3 +397,28 @@ Java_io_envoyproxy_envoymobile_jni_JniHelperTest_newDirectByteBuffer(JNIEnv* env
+   bytes[2] = 3;
+   return jni_helper.newDirectByteBuffer(reinterpret_cast<void*>(bytes), sizeof(char) * 3).release();
+ }
++
++extern "C" JNIEXPORT jboolean JNICALL
++Java_io_envoyproxy_envoymobile_jni_JniHelperTest_detachCurrentThread(JNIEnv*, jclass) {
++  bool detached = false;
++  std::thread thread([&detached]() {
++    JavaVM* java_vm = Envoy::JNI::JniHelper::getJavaVm();
++    JNIEnv* env = nullptr;
++    // A new native thread is not attached to the JVM.
++    if (java_vm->GetEnv(reinterpret_cast<void**>(&env), Envoy::JNI::JniHelper::getVersion()) !=
++        JNI_EDETACHED) {
++      return;
++    }
++    // `getThreadLocalEnv` attaches the current thread.
++    if (Envoy::JNI::JniHelper::getThreadLocalEnv() == nullptr ||
++        java_vm->GetEnv(reinterpret_cast<void**>(&env), Envoy::JNI::JniHelper::getVersion()) !=
++            JNI_OK) {
++      return;
++    }
++    Envoy::JNI::JniHelper::detachCurrentThread();
++    detached = java_vm->GetEnv(reinterpret_cast<void**>(&env),
++                               Envoy::JNI::JniHelper::getVersion()) == JNI_EDETACHED;
++  });
++  thread.join();
++  return detached ? JNI_TRUE : JNI_FALSE;
++}
+```
+
+---
+
+### Incident Patch 2: `48f32961` (2026-12-04)
+**Commit Message**: test: Fix a flake of the xDS failover integration test with GoogleGrpc (#49740)
+
+With `GoogleGrpc`, a stream that Envoy creates straight after a
+disconnect from the primary source can fail without the gRPC library
+attempting a connection: the retries of Envoy use the simulated time of
+the test, and the gRPC library handles the disconnect in real time.
+
+`StartupPrimaryNotResponding` and
+`InitialResourceVersionsSentAfterAdsReplacementAndFailure` waited for a
+connection to the primary for such an attempt, and timed out when none
+was created: as a second consecutive failure of the primary, it had
+triggered the failover.
+
+The first now accepts that the second failure of the primary happens
+without a connection. The second rejects the first attempt by failing
+its stream, so that the connection is kept and reused by the next
+attempt (as `StartupPrimaryGrpcFailure` does).
+
+Seen on `main` in the x64 release job (`Timed out waiting for new
+connection.` from `primaryConnectionFailure()`), and reproduced with the
+deflake workflow at `a4c539e` with the release options: 4 failures in
+~1600 runs of the target, all in the `GoogleGrpc` instances of these two
+tests. With a stats dump added, the fail
+
+**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +57/-9)
+```diff
+@@ -191,6 +191,46 @@ class XdsFailoverAdsIntegrationTest : public AdsDeltaSotwIntegrationSubStatePara
+     RELEASE_ASSERT(result, result.message());
+   }
+ 
++  // The retries of Envoy use the simulated time of the test, but the gRPC library handles a
++  // disconnect in real time. With GoogleGrpc, a stream that Envoy creates straight after a
++  // disconnect from the primary can fail without the gRPC library attempting a connection, in
++  // which case no connection arrives for the attempt.
++  static constexpr std::chrono::milliseconds PrimaryReconnectPollInterval{500};
++  static constexpr uint32_t PrimaryReconnectMaxPolls{10};
++
++  // As primaryConnectionFailure(), and waits for the disconnect, for an attempt that follows a
++  // disconnect from the primary. Returns once the attempt has failed (the number of CDS update
++  // failures reaches `expected_failures`), whether or not a connection was created for it.
++  void primaryReconnectionFailure(uint32_t expected_failures) {
++    if (clientType() != Grpc::ClientType::GoogleGrpc) {
++      primaryConnectionFailure();
++      AssertionResult result = xds_connection_->waitForDisconnect();
++      RELEASE_ASSERT(result, result.message());
++      return;
++    }
++    for (uint32_t i = 0; i < PrimaryReconnectMaxPolls; ++i) {
++      FakeHttpConnectionPtr connection;
++      if (xds_upstream_->waitForHttpConnection(*dispatcher_, connection,
++                                               PrimaryReconnectPollInterval)) {
++        xds_connection_ = std::move(connection);
++        // See primaryConnectionFailure() for why the stream is waited for.
++        AssertionResult result = xds_connection_->waitForNewStream(*dispatcher_, xds_stream_);
++        RELEASE_ASSERT(result, result.message());
++        result = xds_connection_->close();
++        RELEASE_ASSERT(result, result.message());
++        result = xds_connection_->waitForDisconnect();
++        RELEASE_ASSERT(result, result.message());
++        return;
++      }
++      const auto failures = test_server_->counter("cluster_manager.cds.update_failure");
++      if (failures != nullptr && failures->value() >= expected_failures) {
++        // The attempt failed without a connection to the primary.
++        return;
++      }
++    }
++    RELEASE_ASSERT(false, "Timed out waiting for the attempt to reconnect to the primary.");
++  }
++
+   envoy::config::endpoint::v3::ClusterLoadAssignment
+   buildClusterLoadAssignment(const std::string& name) {
+     return ConfigHelper::buildClusterLoadAssignment(
+@@ -351,8 +391,7 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
+ 
+   // Expect another connection attempt to the primary. Reject the stream (gRPC failure) immediately.
+   // As this is a 2nd consecutive failure, it will trigger failover.
+-  primaryConnectionFailure();
+-  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++  primaryReconnectionFailure(2);
+ 
+   // The CDS request fails when the primary disconnects.
+   test_server_->waitForCounter("cluster_manager.cds.update_failure", Ge(2));
+@@ -1147,25 +1186,34 @@ TEST_P(XdsFailoverAdsIntegrationTest, InitialResourceVersionsSentAfterAdsReplace
+   if (clientType() == Grpc::ClientType::GoogleGrpc) {
+     ASSERT_TRUE(xds_connection_->waitForDisconnect());
+     xds_connection_.reset();
+-    // Reject the initial primary server attempt.
+-    primaryConnectionFailure();
++    // Reject the initial primary server attempt, by failing the stream and
++    // keeping the connection. With GoogleGrpc, a stream that Envoy creates
++    // straight after a disconnect can fail without a connection being
++    // attempted (see primaryReconnectionFailure()), and as a second
++    // consecutive failure of the primary that would trigger failover.
++    createXdsConnection();
++    ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
++    xds_stream_->finishGrpcStream(Grpc::Status::Internal);
+   } else {
+     ASSERT(clientType() == Grpc::ClientType::EnvoyGrpc);
+     xds_stream_.reset();
+     // The connection will be re-used in then EnvoyGrpc case.
+     ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
+     // Disconnect the primary immediately.
+     ASSERT_TRUE(xds_connection_->close());
++    ASSERT_TRUE(xds_connection_->waitForDisconnect());
+   }
+ 
+-  // Wait for the second attempt to the primary source.
+-  ASSERT_TRUE(xds_connection_->waitForDisconnect());
+-  // The CDS request fails when the primary disconnects. After that fetch the config
++  // The CDS request fails when the primary attempt fails. After that fetch the config
+   // dump to ensure that the retry timer kicks in.
+   waitForPrimaryXdsRetryTimer();
+ 
+-  // Allow the second attempt to the primary to succeed.
+-  createXdsConnection();
++  // Allow the second attempt to the primary to succeed. When using GoogleGrpc
++  // the same connection is reused, whereas for EnvoyGrpc a new connection will
++  // be established.
++  if (clientType() == Grpc::ClientType::EnvoyGrpc) {
++    createXds
+```
+
+---
+
+### Incident Patch 3: `a4dea239` (2026-12-03)
+**Commit Message**: thrift: fix signed integer overflow in compact protocol length checks (#47764)
 
 ## Description
 
-`ProxyFilterIntegrationTest.ReloadClusterAndAttachToCache` flakes on
-main since #49570. The dynamic forward proxy cluster queues its host set
-publish on a zero delay timer, and that timer runs in the next event
-loop pass after the file events the pass's poll returns. When the main
-thread is slow to reach that pass, the CDS update the test writes after
-its first request runs first and replaces the cluster with the publish
-still pending. The worker never gets the host in its host set, so the
-reload does not drain the pool the first request opened to it, and the
-wait for the upstream disconnect times out.
+Fixes #47751
 
-This PR schedules the publish for the current pass instead, so it runs
-before the loop polls for new events. DNS results already queued in the
-pass still share one publish. A new integration test holds the main
-thread in the pass that handles the DNS result while the request
-completes and the CDS update is written. It fails on every run without
-the change.
+### Problem
+In `CompactProtocolImpl::readMessageBegin()` (line 59) and
+`CompactProtocolImpl::readString()` (line 412), the buffer-availability
+checks add signed `int`/`int32_t` operands and then cast the result to
+`uint64_t`. When a decoded varint length approaches `INT32_MAX`, the
+intermediate addition overflows in the signed domain — undefined
+behaviour under the C++ standard (confirmed with
+`-fsanitize=signed-integer-overflow`).
 
-A review asked to also drain the pools of hosts with a pending publish
-from the cluster's destructor, which would cover a cluster 
+### Fix
+Cast each operand to `uint64_t` individually **before** addition so all
+arithmetic happens in the unsigned 64-bit domain, which is well-defined
+for any realistic input.
 
-**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.cc` (modified, +7/-2)
+### Changes
+- `readMessageBegin()`: widened `id_size`, `name_len_size`, and
+`name_len`
+  before addition
+- `readString()`: widened `str_len` and `len_size` before addition
+- `buffer.drain()` calls are unchanged — those operands are already
+  validated non-negative at that point
+
+### Local Testing
+Verified with a standalone C++ harness:
+INT32_MAX = 2147483647
+Buggy (INT32_MAX + 5) = -2147483644 ❌ signed overflow
+Fixed (uint64 + uint64) = 2147483652 ✅ correct
+
+---------
+
+S
+
+**File**: `source/extensions/filters/network/thrift_proxy/compact_protocol_impl.cc` (modified, +3/-2)
 ```diff
-@@ -384,7 +384,12 @@ void Cluster::queueHostUpdate(const Upstream::HostVector& hosts_added,
-     pending_hosts_removed_.push_back(host);
-   }
-   if (!host_update_flush_->enabled()) {
--    host_update_flush_->scheduleCallbackNextIteration();
-+    // Publish at the end of this event loop pass, after the events the pass already holds, so the
-+    // DNS results among them share one publish. Publishing before the loop polls for new events
-+    // keeps an event that becomes ready later, such as a cluster update, from destroying the
-+    // cluster with the publish pending, which would leave the pools that requests opened to these
-+    // hosts through the host map undrained.
-+    host_update_flush_->scheduleCallbackCurrentIteration();
-   }
- }
- 
-@@ -395,7 +400,7 @@ void Cluster::flushHostUpdates() {
-   pending_hosts_removed_.clear();
-   if (!added.empty() || !removed.empty()) {
-     // updatePriorityState rebuilds the full host set from host_map_, so one call publishes every
--    // change queued since the last pass, as one update per worker.
-+    // change queued since the last publish, as one update per worker.
-     updatePriorityState(added, removed);
-   }
- }
-```
-
-**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.h` (modified, +3/-3)
-```diff
-@@ -250,9 +250,9 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
-   void updatePriorityState(const Upstream::HostVector& hosts_added,
-                            const Upstream::HostVector& hosts_removed)
-       ABSL_LOCKS_EXCLUDED(host_map_lock_);
--  // True if host-set changes are queued and published once per main-loop pass instead of once per
--  // DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier detection or health
--  // checking. Creates the flush callback on first use.
-+  // True if host-set changes are queued and published together at the end of the main-loop pass
-+  // instead of once per DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier
-+  // detection or health checking. Creates the flush callback on first use.
-   bool coalesceHostUpdates();
-   void queueHostUpdate(const Upstream::HostVector& hosts_added,
-                        const Upstream::HostVector& hosts_removed);
-```
-
-**File**: `test/extensions/clusters/dynamic_forward_proxy/cluster_test.cc` (modified, +3/-1)
-```diff
-@@ -396,7 +396,9 @@ TEST_F(ClusterTest, CoalescedAddsPublishOnce) {
-   makeTestHost("host2:0", "1.2.3.5");
-   makeTestHost("host3:0", "1.2.3.6");
- 
--  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration());
-+  // The publish runs at the end of the current loop pass, before the loop polls for new events.
-+  EXPECT_CALL(*host_update_flush_, scheduleCallbackCurrentIteration());
-+  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration()).Times(0);
-   EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
-   for (const std::string host : {"host1:0", "host2:0", "host3:0"}) {
-     EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate(host, host_map_[host]).ok());
-```
-
-**File**: `test/extensions/filters/http/dynamic_forward_proxy/BUILD` (modified, +2/-0)
-```diff
-@@ -133,6 +133,7 @@ envoy_extension_cc_test(
-     deps = [
-         ":modify_host_filter_lib",
-         ":test_resolver_lib",
-+        "//source/common/common:cleanup_lib",
-         "//source/extensions/clusters/dns:dns_cluster_lib",
-         "//source/extensions/clusters/dynamic_forward_proxy:cluster",
-         "//source/extensions/filters/http/dynamic_forward_proxy:config",
-@@ -145,6 +146,7 @@ envoy_extension_cc_test(
-         "//test/test_common:registry_lib",
-         "//test/test_common:test_runtime_lib",
-         "//test/test_common:threadsafe_singleton_injector_lib",
-+        "@abseil-cpp//absl/synchronization",
-         "@envoy_api//envoy/config/bootstrap/v3:pkg_cc_proto",
-         "@envoy_api//envoy/config/cluster/v3:pkg_cc_proto",
-         "@envoy_api//envoy/extensions/filters/network/http_connection_manager/v3:pkg_cc_proto",
-```
-
-**File**: `test/extensions/filters/http/dynamic_forward_proxy/proxy_filter_integration_test.cc` (modified, +46/-0)
-```diff
-@@ -4,6 +4,7 @@
- #include "envoy/extensions/transport_sockets/quic/v3/quic_transport.pb.h"
- #include "envoy/extensions/transport_sockets/tls/v3/cert.pb.h"
- 
-+#include "source/common/common/cleanup.h"
- #include "source/common/tls/context_config_impl.h"
- #include "source/common/tls/ssl_socket.h"
- 
-@@ -17,6 +18,8 @@
- #include "test/test_common/test_runtime.h"
- #include "test/test_common/threadsafe_singleton_injector.h"
- 
-+#include "absl/synchronization/notification.h"
-+
- using testing::Eq;
- using testing::Ge;
- using testing::HasSubstr;
-@@ -857,6 +860,49 @@ TEST_P(ProxyFilterIntegrationTest, ReloadClusterAndAttachToCache) {
-   EXPECT_EQ(1, test_server_->counter("dns_cache.foo.host_added")->value());
- }
- 
-+// Verify that a cluster reload that is ready by the time the main thread finishes the event loop
-+// pass in which it handled a DNS result still drains the connection pool that a request opened to
-+// the new host.
-+TEST_P(ProxyFilterIntegrationTest, ReloadClusterReadyInDnsResultPass) {
-+  Network::OverrideAddrInfoDnsResolverFactory factory;
-+  Registry::InjectFactory<Network::DnsResolverFactory> inject_factory(factory);
-+  Registry::InjectFactory<Network::DnsResolverFactory>::forceAllowDuplicates();
-+
-+  initializeWithArgs();
-+  // Hold the main thread in the event loop pass in which it handles the DNS result. The worker
-+  // serves the request meanwhile, through the cluster's host map.
-+  // Shared, so that the main thread can still be leaving the wait when the test body returns.
-+  auto release_main_thread = std::make_shared<absl::Notification>();
-+  Network::TestResolver::setAfterResolveCallback(
-+      [release_main_thread]() { release_main_thread->WaitForNotification(); });
-+  Cleanup release_on_exit([release_main_thread]() {
-+    Network::TestResolver::setAfterResolveCallback(nullptr);
-+    if (!release_main_thread->HasBeenNotified()) {
-+      release_main_thread->Notify();
-+    }
-+  });
-+
-+  codec_client_ = makeHttpConnection(lookupPort("http"));
-+  auto response = codec_client_->makeHeaderOnlyRequest(default_request_headers_);
-+  test_server_->waitForCounter("dns_cache.foo.dns_query_attempt", Eq(1));
-+  Network::TestResolver::unblockResolve();
-+  waitForNextUpstreamRequest();
-+  upstream_request_->encodeHeaders(default_response_headers_, true);
-+  ASSERT_TRUE(response->waitForEndStream());
-+  EXPECT_EQ("200", response->headers().getStatusValue());
-+
-+  // Write the cluster update before the main thread polls for events again.
-+  cluster_.mutable_circuit_breakers()->add_thresholds()->mutable_max_connections()->set_value(100);
-+  cds_helper_.setCds({cluster_});
-+  release_main_thread->Notify();
-+  test_server_->waitForCounter("cluster_manager.cluster_modified", Eq(1));
-+  test_server_->waitForGauge("cluster_manager.warming_clusters", Eq(0));
-+
-+  // The reload drains the pool of the old cluster's host, which closes the idle connection.
-+  ASSERT_TRUE(fake_upstream_connection_->waitForDisconnect());
-+  fake_upstream_connection_.reset();
-+}
-+
- // Verify that we expire hosts.
- TEST_P(ProxyFilterWithSimtimeIntegrationTest, RemoveHostViaTTL) {
-   initializeWithArgs();
-```
-
-**File**: `test/extensions/filters/http/dynamic_forward_proxy/test_resolver.cc` (modified, +1/-0)
-```diff
-@@ -6,6 +6,7 @@ namespace Network {
- absl::Mutex TestResolver::resolution_mutex_;
- std::list<absl::AnyInvocable<void(std::optional<std::string> dns_override)>>
-     TestResolver::blocked_resolutions_;
-+std::function<void()> TestResolver::after_resolve_callback_;
- 
- REGISTER_FACTORY(TestResolverFactory, DnsResolverFactory);
- 
-```
-
-**File**: `test/extensions/filters/http/dynamic_forward_proxy/test_resolver.h` (modified, +24/-1)
-```diff
-@@ -1,5 +1,8 @@
- #pragma once
- 
-+#include <functional>
-+#include <utility>
-+
- #include "envoy/network/dns_resolver.h"
- 
- #include "source/common/api/os_sys_calls_impl.h"
-@@ -34,10 +37,29 @@ class TestResolver : public GetAddrInfoDnsResolver {
-     }
+@@ -56,7 +56,8 @@ bool CompactProtocolImpl::readMessageBegin(Buffer::Instance& buffer, MessageMeta
+     throw EnvoyException(absl::StrCat("negative compact protocol message name length ", name_len));
    }
  
-+  // Sets a callback that runs once, on the dispatcher thread right after the callback of the next
-+  // completed resolution returns, so it runs in the same event loop pass as that callback.
-+  static void setAfterResolveCallback(std::function<void()> after_resolve) {
-+    absl::MutexLock guard(resolution_mutex_);
-+    after_resolve_callback_ = std::move(after_resolve);
-+  }
-+
-   ActiveDnsQuery* resolve(const std::string& dns_name, DnsLookupFamily dns_lookup_family,
-                           ResolveCb callback) override {
-+    ResolveCb wrapped_callback = [callback](ResolutionStatus status, absl::string_view details,
-+                                            std::list<DnsResponse>&& response) {
-+      callback(status, details, std::move(response));
-+      std::function<void()> after_resolve;
-+      {
-+        absl::MutexLock guard(resolution_mutex_);
-+        after_resolve = std::exchange(after_resolve_callback_, nullptr);
-+      }
-+      if (after_resolve) {
-+        after_resolve();
-+      }
-+    };
-     std::unique_ptr<PendingQuery> new_query =
--        std::make_unique<PendingQuery>(dns_name, dns_lookup_family, callback);
-+        std::make_unique<PendingQuery>(dns_name, dns_lookup_family, std::move(wrapped_callback));
-     PendingQuery* raw_new_query = new_query.get();
-     absl::MutexLock guard(resolution_mutex_);
-     blocked_resolutions_.push_back(
-@@ -57,6 +79,7 @@ class TestResolver : public GetAddrInfoDnsResolver {
-   static absl::Mutex resolution_mutex_;
-   static std::list<absl::AnyInvocable<void(std::optional<std::string> dns_override)>>
-       blocked_resolutions_ ABSL_GUARDED_BY(resolution_mutex_);
-+  static std::function<void()> after_resolve_callback_ ABSL_GUARDED_BY(resolution_mutex_);
- };
- 
- class TestResolverFactory : public DnsResolverFactory, public Logger::Loggable<Logger::Id::dns> {
-```
-
----
-
-### Incident Patch 2: `35bc1427` (2026-12-03)
-**Commit Message**: xds: Clarify the tests of the xDS failover crash on shutdown (#49761)
-
-Follow up to #49741, for the review of it by @ravenblackx:
-
-- **The names of the tests** that were added now say what is expected:
-- `ShutdownWithPrimaryStreamAfterPrimaryFailure` ->
-`ShutdownWithPrimaryStreamAfterPrimaryFailureDoesNotCrash`
-- `FailoverEstablishedOnTimerAfterPrimaryTwoFailures` ->
-`FailoverNotEstablishedUntilTimerAfterPrimaryTwoFailures`
-- `EstablishNewStreamBeforeFailoverConnectTimer` ->
-`EstablishNewStreamBeforeTimerDisablesTimerAndConnectsToFailover`
-- `CloseStreamBeforeFailoverConnectTimer` ->
-`CloseStreamBeforeTimerDisablesTimerAndDoesNotConnectToFailover`
-- **The integration test says that it is a regression test**, and where
-Envoy crashed before the fix. It also now has a validation of its own:
-that there is no connection to the failover once the server has shut
-down. That is only validated for EnvoyGrpc: a GoogleGrpc client may
-connect when it is created, so with it there can be a connection to the
-failover from before the shutdown.
-- **The integration test is no longer skipped for GoogleGrpc.** It was
-EnvoyGrpc that crashed, as it establishes a stream using the thread
-local cluster, whi
-
-**File**: `test/extensions/config_subscription/grpc/grpc_mux_failover_test.cc` (modified, +3/-3)
-```diff
-@@ -725,7 +725,7 @@ TEST_F(GrpcMuxFailoverTest, CloseStreamWhenConnectedToFailover) {
- 
- // Validates that the failover stream is not established from the callback of
- // the primary stream that observes the second failure, but once the timer expires.
--TEST_F(GrpcMuxFailoverTest, FailoverEstablishedOnTimerAfterPrimaryTwoFailures) {
-+TEST_F(GrpcMuxFailoverTest, FailoverNotEstablishedUntilTimerAfterPrimaryTwoFailures) {
-   connectingToPrimary();
- 
-   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
-@@ -744,7 +744,7 @@ TEST_F(GrpcMuxFailoverTest, FailoverEstablishedOnTimerAfterPrimaryTwoFailures) {
- 
- // Validates that a call to establishNewStream before the timer expires
- // disables the timer and establishes the failover stream.
--TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeFailoverConnectTimer) {
-+TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeTimerDisablesTimerAndConnectsToFailover) {
-   connectingToPrimary();
- 
-   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
-@@ -762,7 +762,7 @@ TEST_F(GrpcMuxFailoverTest, EstablishNewStreamBeforeFailoverConnectTimer) {
- 
- // Validates that closing the stream before the timer expires disables the
- // timer, so that the failover stream is not established after it.
--TEST_F(GrpcMuxFailoverTest, CloseStreamBeforeFailoverConnectTimer) {
-+TEST_F(GrpcMuxFailoverTest, CloseStreamBeforeTimerDisablesTimerAndDoesNotConnectToFailover) {
-   connectingToPrimary();
- 
-   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
-```
-
-**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +22/-9)
-```diff
-@@ -369,14 +369,16 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
-   validateAllXdsResponsesAndDataplaneRequest(failover_xds_stream_.get());
- }
- 
--// Validates that Envoy can be shut down while a stream to the primary is open, after a failure
--// of the primary and before the primary responded. The stream is closed as the server shuts
--// down, which is the second consecutive failure of the primary, and at that point a stream to
--// the failover cannot be established.
--TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailure) {
--  // With EnvoyGrpc a stream is established using the thread local cluster, which is being
--  // destroyed when the stream is closed.
--  SKIP_IF_GRPC_CLIENT(Grpc::ClientType::GoogleGrpc);
-+// Regression test: validates that Envoy does not crash, and does not connect to the failover,
-+// when it is shut down while a stream to the primary is open, after a failure of the primary and
-+// before the primary responded.
-+//
-+// The stream is closed as the server shuts down, which is the second consecutive failure of the
-+// primary, and so what triggers the failover. With EnvoyGrpc a stream is established using the
-+// thread local cluster, which is being destroyed at that point: establishing the stream to the
-+// failover from the callback of the primary stream, as was done, crashed. GoogleGrpc does not use
-+// the thread local cluster, and is run to validate that the shutdown is the same for it.
-+TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailureDoesNotCrash) {
-   initialize();
- 
-   // Expect a connection to the primary. Reject the connection immediately.
-@@ -391,10 +393,21 @@ TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailu
-   createXdsConnection();
-   ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
- 
--  // Shut the server down with the stream open.
-+  // Shut the server down with the stream open. This is where Envoy crashed before the fix: there
-+  // is no other failure to expect here, the validation is that the server shuts down, and that
-+  // the test gets past this.
-   test_server_.reset();
-   ASSERT_TRUE(xds_connection_->waitForDisconnect());
-   xds_connection_.reset();
-+
-+  // The connection to the failover is deferred, and is not made once the server is shutting down,
-+  // so a failure is expected here. Setting smaller timeout to avoid long execution times.
-+  // This is only validated for EnvoyGrpc: a GoogleGrpc client may connect when it is created,
-+  // so with it there can be a connection to the failover from before the shutdown.
-+  if (clientType() == Grpc::ClientType::EnvoyGrpc) {
-+    EXPECT_FALSE(failover_xds_upstream_->waitForHttpConnection(
-+        *dispatcher_, failover_xds_connection_, std::chrono::seconds(1)));
-+  }
- }
- 
- // Validates that when there's a failover defined, and the primary returns a
-```
-
----
-
-### Incident Patch 3: `eec824dd` (2026-12-03)
-**Commit Message**: stats: build explicit tag names and tags only when creating a stat (#49793)
-
-Commit Message: stats: build explicit tag names and tags only when
-creating a stat
-
-Additional Description:
-In the explicit-tags mode, every lookup of a stat built its
-tag-extracted name and merged the scope tags with the stat's own tags,
-although only the flat name is needed to find an existing stat. The
-tag-extracted name and the tags are only needed when the stat is
-created, so most of that work was thrown away on every lookup.
-
-- `TagStatNameJoiner`: the explicit-tags constructor now joins only the
-flat name. The tag-extracted name is joined on first use, and the
-effective tags are built on first use too. When only the scope tags or
-only the stat's own tags are present, that span is returned as is
-instead of being copied.
-- `ThreadLocalStoreImpl::safeMakeStat` takes the joiner and reads the
-tag-extracted name and tags only when it creates a stat.
-- `TaggedCodeStatsImpl`: with an empty prefix (the router, ext_authz and
-ratelimit call sites), the precomputed names are used directly instead
-of building two joiners per counter.
-
-The legacy tag-extraction mode is unaffected.
-
-Benchmark (`-c opt`, `//test/co
-
-**File**: `source/common/http/codes.cc` (modified, +12/-1)
-```diff
-@@ -300,6 +300,17 @@ void TaggedCodeStatsImpl::incCounter(Stats::Scope& scope,
- 
- void TaggedCodeStatsImpl::incCounter(Stats::Scope& scope, Stats::StatName prefix,
-                                      CodeStatName leaf) const {
-+  if (prefix.empty()) {
-+    // Most callers pass no prefix. The joiners below would only hand back the names as they are,
-+    // so use them directly and skip building the joiners on every charge.
-+    if (leaf.tag_.first.empty()) {
-+      scope.counterFromStatName(leaf.name_).inc();
-+    } else {
-+      scope.counterFromTaggedName(leaf.base_name_, Stats::StatNameTagSpan{leaf.tag_}, leaf.name_)
-+          .inc();
-+    }
-+    return;
-+  }
-   incCounter(scope, {prefix, leaf.base_name_},
-              leaf.tag_.first.empty() ? Stats::StatNameTagSpan{} : Stats::StatNameTagSpan{leaf.tag_},
-              {prefix, leaf.name_});
-@@ -397,7 +408,7 @@ void TaggedCodeStatsImpl::chargeBasicResponseStat(Stats::Scope& scope, Stats::St
-   ASSERT(&symbol_table_ == &scope.symbolTable());
- 
-   // Build a dynamic stat for the response code and increment it.
--  incCounter(scope, {prefix, basic_rq_names_.completed()});
-+  incCounter(scope, prefix, basic_rq_names_.completed());
- 
-   if (!exclude_http_code_stats) {
-     const CodeStatName rq_group = basic_rq_names_.statusClass(response_code);
-```
-
-**File**: `source/common/stats/tag_utility.cc` (modified, +38/-16)
-```diff
-@@ -28,7 +28,7 @@ StatNameVec nameAndTags(StatName tagged_prefix, StatName name, StatNameTagSpan n
- TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatName stat_name,
-                                      std::optional<StatNameTagSpan> stat_name_tags,
-                                      SymbolTable& symbol_table)
--    : stat_name_tags_(stat_name_tags) {
-+    : tag_extracted_name_joined_(true), stat_name_tags_(stat_name_tags) {
-   prefix_joiner_.join({prefix, stat_name}, symbol_table);
-   tag_extracted_name_ = prefix_joiner_.statName();
- 
-@@ -43,24 +43,16 @@ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatName stat_name,
- TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatNameTagSpan prefix_tags,
-                                      StatName tagged_prefix, StatName name,
-                                      StatNameTagSpan name_tags, StatName tagged_name,
--                                     SymbolTable& symbol_table) {
--  // The final tag-extracted name never includes tag values: it is the scope's tag-extracted
--  // prefix joined with the stat's tag-extracted name.
--  prefix_joiner_.join({prefix, name}, symbol_table);
--  tag_extracted_name_ = prefix_joiner_.statName();
--
--  // Effective tags = prefix tags (inherited from the scope) + name tags (provided by the
--  // caller). These are copied into effective_tags_, owned by this Joiner; the underlying symbols
--  // must remain valid (in the symbol table) for the Joiner's lifetime.
--  effective_tags_.reserve(prefix_tags.size() + name_tags.size());
--  effective_tags_.insert(effective_tags_.end(), prefix_tags.begin(), prefix_tags.end());
--  effective_tags_.insert(effective_tags_.end(), name_tags.begin(), name_tags.end());
--
--  if (effective_tags_.empty()) {
-+                                     SymbolTable& symbol_table)
-+    : prefix_(prefix), name_(name), prefix_tags_(prefix_tags), name_tags_(name_tags),
-+      symbol_table_(&symbol_table) {
-+  // Only the flat name is joined here, as it is all a lookup of an existing stat needs. The
-+  // tag-extracted name and the effective tags are built on first use.
-+  if (prefix_tags.empty() && name_tags.empty()) {
-     // No tags: the tagged prefix and tagged name are strictly the same as the tag-extracted
-     // prefix and tag-extracted name, respectively. In this case we can skip joining and just
-     // reuse the tag-extracted name as the tagged (full) name.
--    name_with_tags_ = tag_extracted_name_;
-+    name_with_tags_ = tagExtractedName();
-     return;
+-  if (buffer.length() < static_cast<uint64_t>(id_size + name_len_size + name_len + 2)) {
++  if (buffer.length() < static_cast<uint64_t>(id_size) + static_cast<uint64_t>(name_len_size) +
++                            static_cast<uint64_t>(name_len) + 2UL) {
+     return false;
    }
  
-@@ -86,6 +78,36 @@ TagStatNameJoiner::TagStatNameJoiner(StatName prefix, StatNameTagSpan prefix_tag
-   name_with_tags_ = full_name_joiner_.statName();
- }
- 
-+StatName TagStatNameJoiner::tagExtractedName() const {
-+  if (!tag_extracted_name_joined_) {
-+    // The final tag-extracted name never includes tag values: it is the scope's tag-extracted
-+    // prefix joined with the stat's tag-extracted name.
-+    prefix_joiner_.join({prefix_, name_}, *symbol_table_);
-+    tag_extracted_name_ = prefix_joiner_.statName();
-+    tag_extracted_name_joined_ = true;
-+  }
-+  return tag_extracted_name_;
-+}
-+
-+std::optional<StatNameTagSpan> TagStatNameJoiner::effectiveTags() const {
-+  if (stat_name_tags_.has_value()) {
-+    return stat_name_tags_;
-+  }
-+  if (prefix_tags_.empty()) {
-+    return name_tags_.empty() ? std::nullopt : std::optional<StatNameTagSpan>(name_tags_);
-+  }
-+  if (name_tags_.empty()) {
-+    return prefix_tags_;
-+  }
-+  // Effective tags = prefix tags (inherited from the scope) + name tags (provided by the caller).
-+  if (effective_tags_.empty()) {
-+    effective_tags_.reserve(prefix_tags_.size() + name_tags_.size());
-+    effective_tags_.insert(effective_tags_.end(), prefix_tags_.begin(), prefix_tags_.end());
-+    effective_tags_.insert(effective_tags_.end(), name_tags_.begin(), name_tags_.end());
-+  }
-+  return StatNameTagSpan(effective_tags_);
-+}
-+
- bool isTagValueValid(absl::string_view name) {
-   return Config::doesTagNameValueMatchInvalidCharRegex(name);
- }
-```
-
-**File**: `source/common/stats/tag_utility.h` (modified, +20/-17)
-```diff
-@@ -51,9 +51,10 @@ class TagStatNameJoiner {
-   StatName nameWithTags() const { return name_with_tags_; }
- 
-   /**
--   * @return StatName the stat name without the tags appended.
-+   * @return StatName the stat name without the tags appended. For the explicit-tags constructor
-+   * this is joined on first use, as only a stat that has to be created needs it.
-    */
--  StatName tagExtractedName() const { return tag_extracted_name_; }
-+  StatName tagExtractedName() const;
- 
-   /**
-    * @return the optional effective tags. std::nullopt (no explicit tags) is preserved so that
-@@ -63,21 +64,22 @@ class TagStatNameJoiner {
-    * the legacy constructor stores the caller-owned span directly (`stat_name_tags_`); the
-    * explicit-tags constructor derives and owns them in `effective_tags_`.
-    */
--  std::optional<StatNameTagSpan> effectiveTags() const {
--    if (stat_name_tags_.has_value()) {
--      return stat_name_tags_;
--    }
--    if (!effective_tags_.empty()) {
--      return StatNameTagSpan(effective_tags_);
--    }
--    return std::nullopt;
--  }
-+  std::optional<StatNameTagSpan> effectiveTags() const;
- 
- private:
-+  // Set only by the explicit-tags constructor, for the tag-extracted name and the effective tags
-+  // that are built on first use.
-+  StatName prefix_;
-+  StatName name_;
-+  StatNameTagSpan prefix_tags_;
-+  StatNameTagSpan name_tags_;
-+  const SymbolTable* symbol_table_{};
-+
-   // TODO(snowp): This isn't really "tag extracted", but we'll use this for the sake of consistency
-   // until we can change the naming convention throughout.
--  StatName tag_extracted_name_;
--  StatNameJoiner prefix_joiner_;
-+  mutable StatName tag_extracted_name_;
-+  mutable bool tag_extracted_name_joined_{};
-+  mutable StatNameJoiner prefix_joiner_;
-   StatNameJoiner full_name_joiner_;
-   StatName name_with_tags_;
- 
-@@ -86,10 +88,11 @@ class TagStatNameJoiner {
-   // lifetime. effectiveTags() returns this directly when set.
-   std::optional<StatNameTagSpan> stat_name_tags_;
- 
--  // Set only by the explicit-tags constructor: the inherited (prefix) tags followed by this
--  // element's own (name) tags, owned (copied) by this joiner. effectiveTags() returns a span over
--  // this when it is non-empty.
--  StatNameTagVec effective_tags_;
-+  // Built by effectiveTags() for the explicit-tags constructor when both the inherited (prefix)
-+  // tags and this element's own (name) tags are present: the prefix tags followed by the name
-+  // tags, owned (copied) by this joiner. When only one of them is present it is returned as is.
-+  // The prefix and name tags must outlive this joiner.
-+  mutable StatNameTagVec effective_tags_;
- };
- 
- bool isTagNameValid(absl::string_view name);
-```
-
-**File**: `source/common/stats/thread_local_store.cc` (modified, +7/-8)
-```diff
-@@ -609,11 +609,12 @@ bool ThreadLocalStoreImpl::checkAndRememberRejection(StatName name,
- 
- template <class StatType>
- StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
--    StatName full_stat_name, StatName name_no_tags, std::optional<StatNameTagSpan> stat_name_tags,
-+    const TagUtility::TagStatNameJoiner& joiner,
-     StatNameHashMap<RefcountPtr<StatType>>& central_cache_map,
-     StatsMatcher::FastResult fast_reject_result, StatNameStorageSet& central_rejected_stats,
-     MakeStatFn<StatType> make_stat, StatRefMap<StatType>* tls_cache,
-     StatNameHashSet* tls_rejected_stats, StatType& null_stat) {
-+  const StatName full_stat_name = joiner.nameWithTags();
- 
-   if (tls_rejected_stats != nullptr &&
-       tls_rejected_stats->find(full_stat_name) != tls_rejected_stats->end()) {
-@@ -641,6 +642,7 @@ StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
-     return null_stat;
-   } else {
-     // Stat creation here. Check limits.
-+    const std::optional<StatNameTagSpan> stat_name_tags = joiner.effectiveTags();
-     RefcountPtr<StatType> stat;
-     if constexpr (std::is_same_v<StatType, Counter>) {
-       if (limits_.max_counters.has_value() &&
-@@ -672,7 +674,7 @@ StatType& ThreadLocalStoreImpl::ScopeImpl::safeMakeStat(
-     }
-     // The allocator keeps the tags a stat was created with, so extract only for a name it lacks.
-     if (stat == nullptr) {
--      StatNameTagHelper tag_helper(parent_, name_no_tags, stat_name_tags);
-+      StatNameTagHelper tag_helper(parent_, joiner.tagExtractedName(), stat_name_tags);
-       stat = make_stat(parent_.alloc_, full_stat_name, tag_helper.tagExtractedName(),
-                        tag_helper.statNameTags());
-     }
-@@ -765,8 +767,7 @@ Counter& ThreadLocalStoreImpl::ScopeImpl::getOrCreateCounterBase(
- 
-   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
-   return safeMakeStat<Counter>(
--      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(), central_cache->counters_,
--      fast_reject_result, central_cache->rejected_stats_,
-+      joiner, central_cache->counters_, fast_reject_result, central_cache->rejected_stats_,
-       [](Allocator& allocator, StatName name, StatName tag_extracted_name, StatNameTagSpan tags)
-           -> CounterSharedPtr { return allocator.makeCounter(name, tag_extracted_name, tags); },
-       tls_cache, tls_rejected_stats, parent_.null_counter_);
-@@ -863,8 +864,7 @@ ThreadLocalStoreImpl::ScopeImpl::getOrCreateGaugeBase(const TagUtility::TagStatN
- 
-   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
-   Gauge& gauge = safeMakeStat<Gauge>(
--      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(), central_cache->gauges_,
--      fast_reject_result, central_cache->rejected_stats_,
-+      joiner, central_cache->gauges_, fast_reject_result, central_cache->rejected_stats_,
-       [import_mode](Allocator& allocator, StatName name, StatName tag_extracted_name,
-                     StatNameTagSpan tags) -> GaugeSharedPtr {
-         return allocator.makeGauge(name, tag_extracted_name, tags, import_mode);
-@@ -1041,8 +1041,7 @@ TextReadout& ThreadLocalStoreImpl::ScopeImpl::getOrCreateTextReadoutBase(
- 
-   const CentralCacheEntrySharedPtr& central_cache = centralCacheNoThreadAnalysis();
-   return safeMakeStat<TextReadout>(
--      final_stat_name, joiner.tagExtractedName(), joiner.effectiveTags(),
--      central_cache->text_readouts_, fast_reject_result, central_cache->rejected_stats_,
-+      joiner, central_cache->text_readouts_, fast_reject_result, central_cache->rejected_stats_,
-       [](Allocator& allocator, StatName name, StatName tag_extracted_name,
-          StatNameTagSpan tags) -> TextReadoutSharedPtr {
-         return allocator.makeTextReadout(name, tag_extracted_name, tags);
-```
-
-**File**: `source/common/stats/thread_local_store.h` (modified, +5/-7)
-```diff
-@@ -435,20 +435,18 @@ class ThreadLocalStoreImpl : Logger::Loggable<Logger::Id::stats>, public StoreRo
-      * allocator, or creating it. Without explicit tags, extraction and make_stat are skipped
-      * when the allocator already has the full name.
-      *
--     * @param full_stat_name the full name of the stat with appended tags.
--     * @param name_no_tags the full name without appended tags, used for extraction when needed
--     *     or as the tag-extracted name when explicit tags are supplied.
--     * @param stat_name_tags optional explicit tags. A present but empty span is explicit;
--     *     extraction occurs only when absent and the allocator lacks the full name.
-+     * @param joiner the joined names of the stat. Its full name with appended tags is the cache
-+     *     key; its tag-extracted name and optional explicit tags are read only to create the stat.
-+     *     A present but empty tag span is explicit; extraction occurs only when the tags are
-+     *     absent and the allocator lacks the full name.
-      * @param central_cache_map a map from name to the desired object in the central cache.
-      * @param make_stat a function to obtain the stat on a cache miss when tags are explicit
-      *     or the allocator lookup misses.
-      * @param tls_ref possibly null reference to a cache entry for this stat, which will be
-      *     used if non-empty, or filled in if empty (and non-null).
-      */
-     template <class StatType>
--    StatType& safeMakeStat(StatName full_stat_name, StatName name_no_tags,
--                           std::optional<StatNameTagSpan> stat_name_tags,
-+    StatType& safeMakeStat(const TagUtility::TagStatNameJoiner& joiner,
-                            StatNameHashMap<RefcountPtr<StatType>>& central_cache_map,
-                            StatsMatcher::FastResult fast_reject_result,
-                            StatNameStorageSet& central_rejected_stats,
-```
-
-**File**: `test/common/http/BUILD` (modified, +4/-0)
-```diff
-@@ -250,9 +250,13 @@ envoy_cc_benchmark_binary(
-     srcs = ["codes_speed_test.cc"],
-     deps = [
-         "//source/common/http:codes_lib",
-+        "//source/common/stats:allocator_lib",
-         "//source/common/stats:isolated_store_lib",
-         "//source/common/stats:stats_lib",
-+        "//source/common/stats:tag_producer_lib",
-+        "//source/common/stats:thread_local_store_lib",
-         "@benchmark",
-+        "@envoy_api//envoy/config/metrics/v3:pkg_cc_proto",
-     ],
- )
- 
-```
-
-**File**: `test/common/http/codes_speed_test.cc` (modified, +132/-0)
-```diff
-@@ -6,11 +6,15 @@
- #include <string>
- #include <vector>
- 
-+#include "envoy/config/metrics/v3/stats.pb.h"
- #include "envoy/stats/stats.h"
- 
- #include "source/common/http/codes.h"
-+#include "source/common/stats/allocator.h"
- #include "source/common/stats/isolated_store_impl.h"
- #include "source/common/stats/symbol_table.h"
-+#include "source/common/stats/tag_producer_impl.h"
-+#include "source/common/stats/thread_local_store.h"
- 
- #include "benchmark/benchmark.h"
- 
-@@ -96,6 +100,90 @@ template <class SymbolTableClass> class CodeUtilitySpeedTest {
-   const Stats::StatName vhost_name_;
- };
- 
-+// Charges the response stats to a ThreadLocalStoreImpl as the server does, with a tagged cluster
-+// scope, in either the explicit-tags or the tag-extraction mode.
-+class StoreCodeStatsSpeedTest {
-+public:
-+  explicit StoreCodeStatsSpeedTest(bool explicit_tags)
-+      : alloc_(symbol_table_), store_(alloc_), pool_(symbol_table_), from_az_(pool_.add("from_az")),
-+        req_vcluster_name_(pool_.add("req_vcluster_name")),
-+        test_cluster_(pool_.add("test-cluster")), test_vhost_(pool_.add("test-vhost")),
-+        to_az_(pool_.add("to_az")), vhost_name_(pool_.add("vhost_name")) {
-+    store_.setTagProducer(Stats::TagProducerImpl::createTagProducer(
-+                              envoy::config::metrics::v3::StatsConfig(), Stats::TagVector())
-+                              .value());
-+    store_.setUseExplicitTags(explicit_tags);
-+    if (explicit_tags) {
-+      code_stats_ = std::make_unique<Http::TaggedCodeStatsImpl>(symbol_table_);
-+    } else {
-+      code_stats_ = std::make_unique<Http::CodeStatsImpl>(symbol_table_);
-+    }
-+    cluster_scope_ = store_.createScopeWithTaggedName(
-+        "cluster", {Stats::TagStringView{"envoy.cluster_name", "test-cluster"}},
-+        "cluster.test-cluster.");
-+  }
-+
-+  void addResponse(uint64_t code, bool canary, bool internal_request,
-+                   Stats::StatName request_vhost_name = Stats::StatName(),
-+                   Stats::StatName request_vcluster_name = Stats::StatName(),
-+                   Stats::StatName from_az = Stats::StatName(),
-+                   Stats::StatName to_az = Stats::StatName()) {
-+    Http::CodeStats::ResponseStatInfo info{*store_.rootScope(),
-+                                           *cluster_scope_,
-+                                           Stats::StatName(),
-+                                           code,
-+                                           internal_request,
-+                                           request_vhost_name,
-+                                           Stats::StatName(),
-+                                           request_vcluster_name,
-+                                           from_az,
-+                                           to_az,
-+                                           canary};
-+
-+    code_stats_->chargeResponseStat(info, false);
-+  }
-+
-+  void addResponses() {
-+    addResponse(201, false, false);
-+    addResponse(301, false, true);
-+    addResponse(401, false, false);
-+    addResponse(501, false, true);
-+    addResponse(200, true, true);
-+    addResponse(300, false, false);
-+    addResponse(500, true, false);
-+    addResponse(200, false, false, test_vhost_, test_cluster_);
-+    addResponse(200, false, false, Stats::StatName(), Stats::StatName(), from_az_, to_az_);
-+  }
-+
-+  void responseTiming() {
-+    Http::CodeStats::ResponseTimingInfo info{*store_.rootScope(),
-+                                             *cluster_scope_,
-+                                             Stats::StatName(),
-+                                             std::chrono::milliseconds(5),
-+                                             true,
-+                                             true,
-+                                             vhost_name_,
-+                                             Stats::StatName(),
-+                                             req_vcluster_name_,
-+                                             from_az_,
-+                                             to_az_};
-+    code_stats_->chargeResponseTiming(info);
-+  }
-+
-+  Stats::SymbolTableImpl symbol_table_;
-+  Stats::Allocator alloc_;
-+  Stats::ThreadLocalStoreImpl store_;
-+  Stats::ScopeSharedPtr cluster_scope_;
-+  std::unique_ptr<Http::CodeStats> code_stats_;
-+  Stats::StatNamePool pool_;
-+  const Stats::StatName from_az_;
-+  const Stats::StatName req_vcluster_name_;
-+  const Stats::StatName test_cluster_;
-+  const Stats::StatName test_vhost_;
-+  const Stats::StatName to_az_;
-+  const Stats::StatName vhost_name_;
-+};
-+
- } // namespace Http
- } // namespace Envoy
- 
-@@ -144,3 +232,47 @@ static void BM_ResponseTimingRealSymtabWithPrefix(benchmark::State& state) {
+@@ -409,7 +410,7 @@ bool CompactProtocolImpl::readString(Buffer::Instance& buffer, std::string& valu
+     return true;
    }
- }
- BENCHMARK(BM_ResponseTimingRealSymtabWithPrefix);
-+
-+// NOLINTNEXTLINE(readability-identifier-naming)
-+static void BM_AddResponsesStoreTagExtraction(benchmark::State& state) {
-+  Envoy::Http::StoreCodeStatsSpeedTest context(false);
-+
-+  for (auto _ : state) {
-+    UNREFERENCED_PARAMETER(_);
-+   
+ 
+-  if (buffer.length() < static_cast<uint64_t>(str_len + len_size)) {
++  if (buffer.length() < static_cast<uint64_t>(str_len) + static_cast<uint64_t>(len_size)) {
+     return false;
+   }
+ 
 ```
 
-**File**: `test/common/stats/tag_utility_test.cc` (modified, +6/-1)
+**File**: `test/extensions/filters/network/thrift_proxy/compact_protocol_impl_test.cc` (modified, +32/-0)
 ```diff
-@@ -101,7 +101,12 @@ TEST_F(TagUtilityTest, TagAwareInheritedPlusOwnTags) {
-   EXPECT_EQ("cluster.rq", symbol_table_.toString(joiner.tagExtractedName()));
-   EXPECT_EQ("cluster.foo.rq.method.get", symbol_table_.toString(joiner.nameWithTags()));
-   ASSERT_TRUE(joiner.effectiveTags().has_value());
--  EXPECT_EQ(2, joiner.effectiveTags()->size());
-+  ASSERT_EQ(2, joiner.effectiveTags()->size());
-+  // Scope tags come first.
-+  EXPECT_EQ("cluster_name", symbol_table_.toString((*joiner.effectiveTags())[0].first));
-+  EXPECT_EQ("foo", symbol_table_.toString((*joiner.effectiveTags())[0].second));
-+  EXPECT_EQ("method", symbol_table_.toString((*joiner.effectiveTags())[1].first));
-+  EXPECT_EQ("get", symbol_table_.toString((*joiner.effectiveTags())[1].second));
+@@ -212,6 +212,23 @@ TEST_F(CompactProtocolTest, ReadMessageBegin) {
+     expectMetadata("the_name", MessageType::Call, 0x102);
+     EXPECT_EQ(buffer.length(), 0);
+   }
++
++  // Near-INT32_MAX name length: buffer-length comparison must not use signed arithmetic.
++  // With the old code, (id_size + name_len_size + name_len + 2) overflows in the signed
++  // domain (UB); the fix casts each operand to uint64_t individually before adding.
++  {
++    Buffer::OwnedImpl buffer;
++    resetMetadata();
++
++    buffer.writeBEInt<int16_t>(0x8221);
++    buffer.writeByte(32);
++    addSeq(buffer, {0xFF, 0xFF, 0xFF, 0xFF, 0x07}); // name_len = INT32_MAX, name_len_size = 5
++    // Buffer is 8 bytes total; nowhere near INT32_MAX bytes of name data.
++
++    EXPECT_FALSE(proto.readMessageBegin(buffer, metadata_));
++    expectDefaultMetadata();
++    EXPECT_EQ(buffer.length(), 8);
++  }
  }
  
- // An empty operand makes the join a no-op, and the joiner references the other name directly
+ TEST_F(CompactProtocolTest, ReadMessageEnd) {
+@@ -981,6 +998,21 @@ TEST_F(CompactProtocolTest, ReadString) {
+     EXPECT_EQ(value, "string");
+     EXPECT_EQ(buffer.length(), 0);
+   }
++
++  // Near-INT32_MAX string length: buffer-length comparison must not use signed arithmetic.
++  // With the old code, (str_len + len_size) overflows in the signed domain (UB);
++  // the fix casts each operand to uint64_t individually before adding.
++  {
++    Buffer::OwnedImpl buffer;
++    std::string value = "-";
++
++    addSeq(buffer, {0xFF, 0xFF, 0xFF, 0xFF, 0x07}); // str_len = INT32_MAX, len_size = 5
++    // Buffer is 5 bytes total; nowhere near INT32_MAX bytes of string data.
++
++    EXPECT_FALSE(proto.readString(buffer, value));
++    EXPECT_EQ(value, "-");
++    EXPECT_EQ(buffer.length(), 5);
++  }
+ }
+ 
+ TEST_F(CompactProtocolTest, ReadBinary) {
+```
+
+**File**: `tools/spelling/spelling_dictionary.txt` (modified, +1/-0)
+```diff
+@@ -582,6 +582,7 @@ TTLs
+ TX
+ TXT
+ UA
++UB
+ UAF
+ UBSAN
+ UDP
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49808** (2026-12-03): deps: Bump toolshed actions -> actions-v0.4.37 (@dependency-envoy[bot])
-- **PR #49802** (2026-12-03): deps: Bump `bazel-registry` -> 81bc9d3 (+envoy-examples) (@dependency-envoy[bot])
-- **PR #49798** (2026-12-03): [bp/v1.40] ext_proc: Do not send the request headers on after a local response has started (#49416) (@jwendell)
-- **PR #49796** (2026-12-03): ci/scorecard: Bump scorecard-action to v2.6.0 (@phlax)
-- **PR #49793** (2026-12-03): stats: build explicit tag names and tags only when creating a stat (@wbpcode)
-- **PR #49790** (2026-12-03): dynamic_modules: defer every upstream bridge response send made during a module hook (@agrawroh)
+- **PR #49833** (2026-12-04): deps: Attribute the prebuilt wee8 to V8, and to what is built into it (@phlax)
+- **PR #49832** (2026-12-04): Update .bazelversion from 9.3.2 to 9.3.3 (@ravenblackx)
+- **PR #49831** (2026-12-04): deps: Bump toolshed actions -> actions-v0.4.38 (@dependency-envoy[bot])
+- **PR #49829** (2026-12-04): ci/publish: Allow overriding publish artifact retention (@phlax)
+- **PR #49828** (2026-12-04): bazel/codeql: Use system include paths for external repos (@phlax)
+- **PR #49821** (2026-12-04): mobile: detach jni threads in release builds (@bsoumith)
 
 ---
 
@@ -1894,38 +1452,32 @@ Benchmark (`-c opt`, `//test/co
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dfp: publish coalesced host updates before the loop polls for new events
+## X. mobile: detach jni threads in release builds
 
 **RULE**:
-When implementing operations in `source/extensions/clusters/dynamic_forward_proxy/cluster.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mobile/library/jni/jni_helper.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f521ea5d`: dfp: publish coalesced host updates before the loop polls for new events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ef7a6763`: mobile: detach jni threads in release builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/extensions/clusters/dynamic_forward_proxy/cluster.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/library/jni/jni_helper.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    // Publish at the end of this event loop pass, after the events the pass already holds, so the
-    // DNS results among them share one publish. Publishing before the loop polls for new events
-    // keeps an event that becomes ready later, such as a cluster update, from destroying the
-    // cluster with the publish pending, which would leave the pools that requests opened to these
-    // hosts through the host map undrained.
-    host_update_flush_->scheduleCallbackCurrentIteration();
-    // change queued since the last publish, as one update per worker.
+  const jint result = getJavaVm()->DetachCurrentThread();
+  ASSERT(result == JNI_OK, "Unable to detach current thread.");
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    host_update_flush_->scheduleCallbackNextIteration();
-    // change queued since the last pass, as one update per worker.
+  ASSERT(getJavaVm()->DetachCurrentThread() == JNI_OK, "Unable to detach current thread.");
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f521ea5d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ef7a6763` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
