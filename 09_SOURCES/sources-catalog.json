@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "e892e5e1836ccf3acbec33be92667a5d795afd820852247a99438cb8e7fef51c",
-    "lastHarvestedAt": "2026-11-29T08:11:15.980Z",
+    "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
+    "lastHarvestedAt": "2026-12-04T04:55:43.977Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {

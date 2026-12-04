@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261202-G7QM",
-    "timestamp": "2026-12-02T18:52:14.254Z",
-    "repository": "microsoft/SkillOpt",
-    "learningId": "learn-github-microsoft-skillopt",
-    "contentHash": "b173cacdf2b1ce9c4118db1fadb00a98af9ff61e407c62cfec410f72e5ede5ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261202-GHO3",
     "timestamp": "2026-12-02T18:52:27.123Z",
     "repository": "zama-ai/tfhe-rs",
@@ -7492,6 +7477,21 @@
     "contentHash": "637489a8605de743dff178e5323d9658084c500d7049b6305ee27b421eb29d84",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261204-G604",
+    "timestamp": "2026-12-04T04:55:43.972Z",
+    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "dbdc5fd1f79dbff110a1ed9b42910a8bdbec2eb82edca73b32134e428cebe95d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -15989,3 +15989,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-04T04:44:17.128Z |
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `e2f40fe2` | Multi-dimensional audit evidence | 2026-12-04T04:44:25.367Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `645462bf` | Multi-dimensional audit evidence | 2026-12-04T04:44:31.583Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-04T04:55:43.977Z |

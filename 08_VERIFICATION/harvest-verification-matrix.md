@@ -15956,3 +15956,4 @@
 | `CYCLE-20261204-1G0Y` | `2026-12-04T04:44:17.122Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`19bfcbe5...`) |
 | `CYCLE-20261204-1MDT` | `2026-12-04T04:44:25.361Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12173` | Yes (`020072e9...`) |
 | `CYCLE-20261204-1R6I` | `2026-12-04T04:44:31.578Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12174` | Yes (`637489a8...`) |
+| `CYCLE-20261204-G604` | `2026-12-04T04:55:43.972Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md` | Yes (`dbdc5fd1...`) |
